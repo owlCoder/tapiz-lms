@@ -7,11 +7,10 @@ import type { IInstitutionService } from "../../Domain/services/institution/IIns
 import {
   createFacultyManagerSchema, updateFacultyManagerSchema, activateSchema,
   updateInstitutionSchema, updateStudentFacultySchema,
-  createUniversitySchema, updateUniversitySchema,
-  uploadFacultyLogoSchema,
   idParamSchema, facultyIdParamSchema, pagedEntityQuerySchema,
-  studentPagedQuerySchema, facultiesByUniversityQuerySchema,
+  studentPagedQuerySchema,
 } from "../schemas/adminSchemas";
+import { createAdminUniversityRouter } from "./adminUniversityRoutes";
 
 export function createAdminRouter(adminService: IAdminService, institutionService: IInstitutionService): Hono {
   const r = new Hono();
@@ -108,10 +107,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const query = parseQuery(c, studentPagedQuerySchema);
     const result = await adminService.getAllStudentsPaged(
       { page: query.page, limit: query.limit },
-      query.search,
-      query.universityId,
-      query.facultyId,
-      query.smer,
+      query.search, query.universityId, query.facultyId, query.smer,
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -135,62 +131,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
 
   // ── Institutions ────────────────────────────────────────────────────────────
 
-  r.get("/universities", async (c) => {
-    const result = await institutionService.getAllUniversities();
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.get("/universities/:id", async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await institutionService.getUniversityById(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.post("/universities", async (c) => {
-    const body = await parseBody(c, createUniversitySchema);
-    const result = await institutionService.createUniversity({ name: body.name, shortName: body.shortName, city: body.city ?? null, country: null, contactEmail: null, website: null, plan: "starter", licenseActive: null, licenseExpiresAt: null, licenseUpdatedAt: null, isActive: true });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
-
-  r.patch("/universities/:id", async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const body = await parseBody(c, updateUniversitySchema);
-    const result = await institutionService.updateUniversity(id, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.delete("/universities/:id", async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await institutionService.deleteUniversity(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Univerzitet obrisan" });
-  });
-
-  r.get("/faculties", async (c) => {
-    const { universityId } = parseQuery(c, facultiesByUniversityQuerySchema);
-    const result = await institutionService.getFacultiesByUniversity(universityId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.post("/faculties/:id/logo", async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const body = await parseBody(c, uploadFacultyLogoSchema);
-    const result = await institutionService.uploadFacultyLogo(id, body.logoBase64);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.delete("/faculties/:id/logo", async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await institutionService.deleteFacultyLogo(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  r.route("/", createAdminUniversityRouter(institutionService));
 
   return r;
 }

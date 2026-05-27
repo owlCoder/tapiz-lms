@@ -27,6 +27,26 @@ function mapAttachment(a: typeof materialAttachments.$inferSelect): MaterialAtta
   };
 }
 
+async function loadAttachmentsByMaterial(
+  db: Db,
+  materialIds: number[],
+): Promise<Map<number, (typeof materialAttachments.$inferSelect)[]>> {
+  const allAttachments = materialIds.length > 0
+    ? await db
+        .select()
+        .from(materialAttachments)
+        .where(sql`${materialAttachments.material_id} = ANY(ARRAY[${sql.join(materialIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
+    : [];
+
+  const map = new Map<number, (typeof materialAttachments.$inferSelect)[]>();
+  for (const a of allAttachments) {
+    const list = map.get(a.material_id) ?? [];
+    list.push(a);
+    map.set(a.material_id, list);
+  }
+  return map;
+}
+
 export class MaterialRepository implements IMaterialRepository {
   constructor(private readonly db: Db) {}
 
@@ -58,20 +78,7 @@ export class MaterialRepository implements IMaterialRepository {
         .limit(limit)
         .offset((page - 1) * limit);
 
-      const materialIds = rows.map(r => r.id);
-      const allAttachments = materialIds.length > 0
-        ? await this.db
-            .select()
-            .from(materialAttachments)
-            .where(sql`${materialAttachments.material_id} = ANY(ARRAY[${sql.join(materialIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
-        : [];
-
-      const attachmentsByMaterial = new Map<number, typeof allAttachments>();
-      for (const a of allAttachments) {
-        const list = attachmentsByMaterial.get(a.material_id) ?? [];
-        list.push(a);
-        attachmentsByMaterial.set(a.material_id, list);
-      }
+      const attachmentsByMaterial = await loadAttachmentsByMaterial(this.db, rows.map(r => r.id));
 
       const data: MaterialSummaryDto[] = rows.map(r => ({
         ...r,
@@ -103,20 +110,7 @@ export class MaterialRepository implements IMaterialRepository {
         .where(eq(materials.subject_id, subjectId))
         .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt));
 
-      const materialIds = rows.map(r => r.id);
-      const allAttachments = materialIds.length > 0
-        ? await this.db
-            .select()
-            .from(materialAttachments)
-            .where(sql`${materialAttachments.material_id} = ANY(ARRAY[${sql.join(materialIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
-        : [];
-
-      const attachmentsByMaterial = new Map<number, typeof allAttachments>();
-      for (const a of allAttachments) {
-        const list = attachmentsByMaterial.get(a.material_id) ?? [];
-        list.push(a);
-        attachmentsByMaterial.set(a.material_id, list);
-      }
+      const attachmentsByMaterial = await loadAttachmentsByMaterial(this.db, rows.map(r => r.id));
 
       const data: MaterialSummaryDto[] = rows.map(r => ({
         ...r,

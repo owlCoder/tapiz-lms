@@ -17,7 +17,7 @@ import {
   questionIdParamSchema,
   subjectIdParamSchema,
   updateQuestionBodySchema,
-} from "../schemas/knowledgeSchemas";
+} from "../schemas/bankSchemas";
 
 export function createBankRouter(
   bankService: IQuestionBankService,

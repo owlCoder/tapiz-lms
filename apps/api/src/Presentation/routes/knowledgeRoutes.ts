@@ -10,8 +10,8 @@ import { authenticate, authorize } from "../middleware/auth";
 import { sendError } from "../middleware/errorHandler";
 import { parseParams } from "../middleware/validate";
 import { parseBody } from "../middleware/validate";
-import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../schemas/knowledgeSchemas";
-import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema } from "../schemas/knowledgeSchemas";
+import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../schemas/quizSchemas";
+import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema } from "../schemas/bankSchemas";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,

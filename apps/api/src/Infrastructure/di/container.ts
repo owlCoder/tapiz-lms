@@ -10,7 +10,8 @@ import { createAuthRouter }           from "../../Presentation/routes/authRoutes
 import { createAttendanceRouter }     from "../../Presentation/routes/attendanceRoutes";
 import { createAssistantRouter }      from "../../Presentation/routes/assistantRoutes";
 import { createFormRouter }           from "../../Presentation/routes/formRoutes";
-import { createMaterialRouter, createPublicMaterialRouter } from "../../Presentation/routes/materialRoutes";
+import { createMaterialRouter }       from "../../Presentation/routes/materialRoutes";
+import { createPublicMaterialRouter } from "../../Presentation/routes/materialPublicRoutes";
 import { createNotificationRouter }   from "../../Presentation/routes/notificationRoutes";
 import { createPostRouter }           from "../../Presentation/routes/postRoutes";
 import { createReportRouter }         from "../../Presentation/routes/reportRoutes";
@@ -28,10 +29,12 @@ import { createFacultyManagerRouter } from "../../Presentation/routes/facultyMan
 import { createStatusRouter }         from "../../Presentation/routes/statusRoutes";
 import { createTodoRouter }           from "../../Presentation/routes/todoRoutes";
 import { createNewsRouter }           from "../../Presentation/routes/newsRoutes";
+import { createAttendanceFlushRouter } from "../../Presentation/routes/attendanceFlushRoutes";
 
 export interface AppRouters {
-  auth:           Hono;
-  attendance:     Hono;
+  auth:              Hono;
+  attendance:        Hono;
+  attendanceFlush:   Hono;
   assistant:      Hono;
   form:           Hono;
   material:       Hono;
@@ -65,8 +68,9 @@ export function buildContainer(db: Db): AppRouters {
   configureAttendanceBuffer({ db, logger: services.logger });
 
   return {
-    auth:           createAuthRouter(services.authService, services.twoFactorService),
-    attendance:     createAttendanceRouter(services.attendanceService),
+    auth:            createAuthRouter(services.authService, services.twoFactorService),
+    attendance:      createAttendanceRouter(services.attendanceService),
+    attendanceFlush: createAttendanceFlushRouter(),
     assistant:      createAssistantRouter(services.assistantService),
     form:           createFormRouter(services.formService),
     material:       createMaterialRouter(services.materialService, services.materialPublicTokenService),

@@ -1,13 +1,12 @@
 import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questionBanks, questions, questionOptions, quizQuestions, quizzes } from "../../db/schema";
+import { questionBanks, questions, quizQuestions, quizzes } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
 import type {
   QuestionBankSummaryDto,
   QuestionBankDetailDto,
-  QuestionDetailDto,
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
@@ -15,6 +14,7 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
 
 function rowToBank(row: typeof questionBanks.$inferSelect): QuestionBank {
   return Object.assign(new QuestionBank(), row);
@@ -105,36 +105,11 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
         .orderBy(asc(questions.position));
 
       const questionIds = questionRows.map(q => q.id);
+      const optsByQuestion = await loadOptionsByQuestion(this.db, questionIds);
 
-      const allOptions = questionIds.length > 0
-        ? await this.db
-            .select()
-            .from(questionOptions)
-            .where(inArray(questionOptions.question_id, questionIds))
-            .orderBy(asc(questionOptions.position))
-        : [];
-
-      const optsByQuestion = new Map<number, typeof allOptions>();
-      for (const opt of allOptions) {
-        const list = optsByQuestion.get(opt.question_id) ?? [];
-        list.push(opt);
-        optsByQuestion.set(opt.question_id, list);
-      }
-
-      const builtQuestions: QuestionDetailDto[] = questionRows.map(q => ({
-        id:          q.id,
-        text:        q.text,
-        type:        q.type as "single" | "multiple" | "truefalse",
-        points:      q.points,
-        explanation: q.explanation,
-        position:    q.position,
-        options:     (optsByQuestion.get(q.id) ?? []).map(o => ({
-          id:         o.id,
-          text:       o.text,
-          is_correct: o.is_correct,
-          position:   o.position,
-        })),
-      }));
+      const builtQuestions = questionRows.map(q =>
+        mapQuestionDetailDto(q, optsByQuestion.get(q.id) ?? [])
+      );
 
       return Ok({
         id:            bank.id,

@@ -1,0 +1,40 @@
+import { Hono } from "hono";
+import { sendError } from "../middleware/errorHandler";
+import { parseBody, parseParams } from "../middleware/validate";
+import type { IFacultyManagerService } from "../../Domain/services/facultyManager/IFacultyManagerService";
+import {
+  activateSchema, idParamSchema,
+} from "../schemas/facultyManagerSchemas";
+
+export function createFmStudentRouter(fmService: IFacultyManagerService): Hono {
+  const r = new Hono();
+
+  r.get("/students", async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const result = await fmService.getStudents(facultyId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/students/:id", async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const { id } = parseParams(c, idParamSchema);
+    const result = await fmService.getStudentById(id, facultyId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.patch("/students/:id/activate", async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const { id } = parseParams(c, idParamSchema);
+    const body = await parseBody(c, activateSchema);
+    const result = await fmService.activateStudent(id, facultyId, body.isActive);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Status studenta ažuriran" });
+  });
+
+  return r;
+}

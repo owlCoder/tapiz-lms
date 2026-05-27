@@ -82,14 +82,7 @@ export class SessionBaseService implements ISessionBaseService {
       session = sr.value;
     }
 
-    const secondsLeft = Math.floor((expiresAt.getTime() - Date.now()) / 1000);
-    const payload = JSON.stringify({ sessionId: session.id, token, sessionNumber });
-    const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
-
-    await Promise.all([
-      setSessionScanCache(session.id, { token, expiresAt: expiresAt.toISOString(), subjectId, sessionNumber: session.sessionNumber }),
-      getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
-    ]);
+    const { qrDataUrl, secondsLeft } = await this._buildAndCacheQR(session, token, expiresAt, subjectId);
 
     // Warm enrollment cache synchronously — must complete before QR is returned
     // so that all 200+ students hit Valkey instead of the DB on their first scan.
@@ -115,13 +108,7 @@ export class SessionBaseService implements ISessionBaseService {
     const updateResult = await this.sessionRepo.update(session);
     if (!updateResult.ok) return updateResult;
 
-    const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
-    const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
-
-    await Promise.all([
-      setSessionScanCache(session.id, { token: session.qrToken, expiresAt: session.qrExpiresAt.toISOString(), subjectId: session.subject.id, sessionNumber: session.sessionNumber }),
-      getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
-    ]);
+    const { qrDataUrl } = await this._buildAndCacheQR(session, session.qrToken, new Date(session.qrExpiresAt), session.subject.id);
 
     return Ok({ sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft });
   }
@@ -205,6 +192,19 @@ export class SessionBaseService implements ISessionBaseService {
     this._sendSummaryEmail(assistantId, session).catch(() => {});
 
     return Ok(undefined);
+  }
+
+  private async _buildAndCacheQR(
+    session: Session, token: string, expiresAt: Date, subjectId: number,
+  ): Promise<{ qrDataUrl: string; secondsLeft: number }> {
+    const secondsLeft = Math.floor((expiresAt.getTime() - Date.now()) / 1000);
+    const payload = JSON.stringify({ sessionId: session.id, token, sessionNumber: session.sessionNumber });
+    const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
+    await Promise.all([
+      setSessionScanCache(session.id, { token, expiresAt: expiresAt.toISOString(), subjectId, sessionNumber: session.sessionNumber }),
+      getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
+    ]);
+    return { qrDataUrl, secondsLeft };
   }
 
   private async _sendSummaryEmail(assistantId: number, session: Session): Promise<void> {

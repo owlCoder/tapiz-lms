@@ -21,6 +21,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/auth", routers.auth);
   app.route("/sessions", routers.session);
   app.route("/attendance", routers.attendance);
+  app.route("/attendance", routers.attendanceFlush);
   app.route("/students", routers.student);
   app.route("/subjects", routers.subject);
   app.route("/notifications", routers.notification);

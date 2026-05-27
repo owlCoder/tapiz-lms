@@ -38,12 +38,8 @@ export class TwoFactorService implements ITwoFactorService {
 
   async sendCode(email: string, identity: TwoFaIdentity): Promise<Result<void>> {
     const code = generateCode();
-    const entry: TwoFaEntry = { code, id: identity.id, role: identity.role };
-    try {
-      await getValkeyClient().setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
-    } catch {
-      return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    const stored = await this._storeEntry(email, { code, id: identity.id, role: identity.role });
+    if (!stored.ok) return stored;
     try { await this.emailService.send2FACode(email, code); } catch (e) { this.logger.error("Greška pri slanju email 2FA koda", e); }
     return Ok(undefined);
   }
@@ -51,13 +47,16 @@ export class TwoFactorService implements ITwoFactorService {
   // ── TOTP identity store (no email) ───────────────────────────────────────
 
   async storeIdentity(email: string, identity: TwoFaIdentity): Promise<Result<void>> {
-    const entry: TwoFaEntry = { code: "__totp__", id: identity.id, role: identity.role };
+    return this._storeEntry(email, { code: "__totp__", id: identity.id, role: identity.role });
+  }
+
+  private async _storeEntry(email: string, entry: TwoFaEntry): Promise<Result<void>> {
     try {
       await getValkeyClient().setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
+      return Ok(undefined);
     } catch {
-      return Err("Greška pri čuvanju identiteta", StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
     }
-    return Ok(undefined);
   }
 
   // ── Code verification ────────────────────────────────────────────────────

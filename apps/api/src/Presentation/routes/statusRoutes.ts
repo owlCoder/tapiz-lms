@@ -1,18 +1,12 @@
 import { Hono } from "hono";
 import * as crypto from "crypto";
 import { db, pool } from "../../Infrastructure/db/index";
-import { incidents, incident_updates, uptime_checks } from "../../Infrastructure/db/schema/status.schema";
-import { eq, gt, sql } from "drizzle-orm";
+import { uptime_checks } from "../../Infrastructure/db/schema/status.schema";
+import { gt, sql } from "drizzle-orm";
 import { authenticate, authorize } from "../middleware/auth";
-import { parseBody, parseParams, parseQuery } from "../middleware/validate";
+import { parseQuery } from "../middleware/validate";
 import {
-  createIncidentBodySchema,
-  createIncidentUpdateBodySchema,
-  incidentIdParamSchema,
   statusLangQuerySchema,
-  updateIdParamSchema,
-  updateIncidentBodySchema,
-  updateIncidentUpdateBodySchema,
   uptimeQuerySchema,
   type SupportedLang,
 } from "../schemas/statusSchemas";
@@ -23,8 +17,30 @@ import {
   fetchIncidents,
   recordUptimeCheck,
 } from "../../Application/services/status/StatusService";
+import { createAdminIncidentRouter } from "./adminIncidentRoutes";
 
 const FALLBACK_LANG: SupportedLang = "sr";
+
+function resolveServiceUrls() {
+  return {
+    STORAGE_URL: process.env.STORAGE_SERVICE_URL ?? "",
+    MAIL_URL:    process.env.MAIL_SERVICE_URL    ?? "",
+    PDF_URL:     process.env.PDF_SERVICE_URL     ?? "",
+    EXCEL_URL:   process.env.EXCEL_SERVICE_URL   ?? "",
+  };
+}
+
+async function probeServices(urls: ReturnType<typeof resolveServiceUrls>) {
+  const { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL } = urls;
+  const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe] = await Promise.all([
+    probeDb(),
+    STORAGE_URL ? probeHttp(STORAGE_URL + "/health", 3000) : null,
+    MAIL_URL    ? probeHttp(MAIL_URL    + "/health", 3000) : null,
+    PDF_URL     ? probeHttp(PDF_URL     + "/health", 3000) : null,
+    EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health", 3000) : null,
+  ]);
+  return { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe };
+}
 
 export function createStatusRouter(): Hono {
   const router = new Hono();
@@ -35,18 +51,9 @@ export function createStatusRouter(): Hono {
     const { lang: langQuery } = parseQuery(c, statusLangQuerySchema);
     const lang = (langQuery ?? FALLBACK_LANG) as SupportedLang;
 
-    const STORAGE_URL = process.env.STORAGE_SERVICE_URL ?? "";
-    const MAIL_URL    = process.env.MAIL_SERVICE_URL    ?? "";
-    const PDF_URL     = process.env.PDF_SERVICE_URL     ?? "";
-    const EXCEL_URL   = process.env.EXCEL_SERVICE_URL   ?? "";
-
-    const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe] = await Promise.all([
-      probeDb(),
-      STORAGE_URL ? probeHttp(STORAGE_URL + "/health", 3000) : null,
-      MAIL_URL    ? probeHttp(MAIL_URL    + "/health", 3000) : null,
-      PDF_URL     ? probeHttp(PDF_URL     + "/health", 3000) : null,
-      EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health", 3000) : null,
-    ]);
+    const urls = resolveServiceUrls();
+    const probes = await probeServices(urls);
+    const { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe } = probes;
 
     const ext = (probe: typeof storageProbe) =>
       probe ? { status: probe.status, latency: probe.latency } : { status: "operational" as const, latency: null };
@@ -88,10 +95,7 @@ export function createStatusRouter(): Hono {
       .limit(1)
       .then(recent => {
         if (recent.length > 0) return;
-        recordUptimeCheck(
-          { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe },
-          { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL },
-        ).catch(() => {});
+        recordUptimeCheck(probes, urls).catch(() => {});
       })
       .catch(() => {});
 
@@ -108,39 +112,25 @@ export function createStatusRouter(): Hono {
   });
 
   // ── Vercel cron: run uptime check every hour ─────────────────────────────
+
   router.get("/run-uptime-check", async (c) => {
     const authHeader = c.req.header("authorization") ?? "";
     const cronSecret = process.env.CRON_SECRET ?? "";
     const expected = `Bearer ${cronSecret}`;
     const isAuthorized = authHeader.length === expected.length &&
       crypto.timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected));
-    if (!isAuthorized) {
-      return c.json({ error: "Unauthorized" }, 401);
-    }
+    if (!isAuthorized) return c.json({ error: "Unauthorized" }, 401);
 
-    const STORAGE_URL = process.env.STORAGE_SERVICE_URL ?? "";
-    const MAIL_URL    = process.env.MAIL_SERVICE_URL    ?? "";
-    const PDF_URL     = process.env.PDF_SERVICE_URL     ?? "";
-    const EXCEL_URL   = process.env.EXCEL_SERVICE_URL   ?? "";
+    const urls = resolveServiceUrls();
+    const probes = await probeServices(urls);
+    await recordUptimeCheck(probes, urls);
 
-    const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe] = await Promise.all([
-      probeDb(),
-      STORAGE_URL ? probeHttp(STORAGE_URL + "/health") : null,
-      MAIL_URL    ? probeHttp(MAIL_URL    + "/health") : null,
-      PDF_URL     ? probeHttp(PDF_URL     + "/health") : null,
-      EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health") : null,
-    ]);
-
-    await recordUptimeCheck(
-      { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe },
-      { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL },
-    );
-
-    const rowCount = [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe].filter(Boolean).length + 1;
+    const rowCount = Object.values(probes).filter(Boolean).length;
     return c.json({ ok: true, checked: rowCount });
   });
 
   // ── Public uptime stats ───────────────────────────────────────────────────
+
   router.get("/uptime", async (c) => {
     const { days } = parseQuery(c, uptimeQuerySchema);
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
@@ -179,106 +169,7 @@ export function createStatusRouter(): Hono {
   // ── Admin CRUD (super_admin only) ───────────────────────────────────────────
 
   router.use("/admin/*", authenticate, authorize("super_admin"));
-
-  // GET /api/status/admin/incidents — full data with translations for admin UI
-  router.get("/admin/incidents", async (c) => {
-    const { incidentRows, updateRows } = await fetchIncidents();
-    return c.json(
-      incidentRows.map(inc => ({
-        id:           inc.id,
-        displayId:    `INC-${inc.created_at.getFullYear()}-${String(inc.id).padStart(3, "0")}`,
-        title:        inc.title,
-        translations: inc.translations ?? {},
-        severity:     inc.severity,
-        status:       inc.status,
-        createdAt:    inc.created_at.toISOString(),
-        resolvedAt:   inc.resolved_at?.toISOString() ?? null,
-        updates: updateRows
-          .filter(u => u.incident_id === inc.id)
-          .map(u => ({
-            id:           u.id,
-            message:      u.message,
-            translations: u.translations ?? {},
-            createdAt:    u.created_at.toISOString(),
-          })),
-      }))
-    );
-  });
-
-  // POST /api/status/admin/incidents
-  router.post("/admin/incidents", async (c) => {
-    const body = await parseBody(c, createIncidentBodySchema);
-
-    const [inc] = await db.insert(incidents).values({
-      title:    body.title.trim(),
-      severity: (body.severity ?? "minor") as "minor" | "major" | "critical",
-      status:   (body.status ?? "investigating") as "investigating" | "identified" | "monitoring" | "resolved",
-    }).returning();
-
-    if (body.updates?.length) {
-      await db.insert(incident_updates).values(
-        body.updates.map(u => ({ incident_id: inc.id, message: u.message }))
-      );
-    }
-
-    return c.json({ id: inc.id }, 201);
-  });
-
-  // PATCH /api/status/admin/incidents/:id
-  router.patch("/admin/incidents/:id", async (c) => {
-    const { id } = parseParams(c, incidentIdParamSchema);
-    const body = await parseBody(c, updateIncidentBodySchema);
-
-    await db.update(incidents).set({
-      ...(body.title        !== undefined && { title:       body.title }),
-      ...(body.severity     !== undefined && { severity:    body.severity as "minor" | "major" | "critical" }),
-      ...(body.status       !== undefined && { status:      body.status as "investigating" | "identified" | "monitoring" | "resolved" }),
-      ...(body.resolvedAt   !== undefined && { resolved_at: body.resolvedAt ? new Date(body.resolvedAt) : null }),
-      ...(body.translations !== undefined && { translations: body.translations }),
-    }).where(eq(incidents.id, id));
-
-    return c.json({ ok: true });
-  });
-
-  // DELETE /api/status/admin/incidents/:id
-  router.delete("/admin/incidents/:id", async (c) => {
-    const { id } = parseParams(c, incidentIdParamSchema);
-    await db.delete(incidents).where(eq(incidents.id, id));
-    return c.json({ ok: true });
-  });
-
-  // POST /api/status/admin/incidents/:id/updates
-  router.post("/admin/incidents/:id/updates", async (c) => {
-    const { id: incidentId } = parseParams(c, incidentIdParamSchema);
-    const body = await parseBody(c, createIncidentUpdateBodySchema);
-
-    const [upd] = await db.insert(incident_updates).values({
-      incident_id: incidentId,
-      message:     body.message.trim(),
-    }).returning();
-
-    return c.json({ id: upd.id }, 201);
-  });
-
-  // PATCH /api/status/admin/updates/:id
-  router.patch("/admin/updates/:id", async (c) => {
-    const { id } = parseParams(c, updateIdParamSchema);
-    const body = await parseBody(c, updateIncidentUpdateBodySchema);
-
-    await db.update(incident_updates).set({
-      ...(body.message      !== undefined && { message:      body.message }),
-      ...(body.translations !== undefined && { translations: body.translations }),
-    }).where(eq(incident_updates.id, id));
-
-    return c.json({ ok: true });
-  });
-
-  // DELETE /api/status/admin/updates/:id
-  router.delete("/admin/updates/:id", async (c) => {
-    const { id } = parseParams(c, updateIdParamSchema);
-    await db.delete(incident_updates).where(eq(incident_updates.id, id));
-    return c.json({ ok: true });
-  });
+  router.route("/admin", createAdminIncidentRouter());
 
   return router;
 }

@@ -12,7 +12,7 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import { mapQuestionDetailDto } from "./questionRowMapper";
+import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
 
 export class QuestionRepository implements IQuestionRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -93,9 +93,9 @@ export class QuestionRepository implements IQuestionRepository {
 
         const optionsByQuestion = new Map<number, typeof insertedOptions>();
         for (const optionRow of insertedOptions) {
-          const currentRows = optionsByQuestion.get(optionRow.question_id) ?? [];
-          currentRows.push(optionRow);
-          optionsByQuestion.set(optionRow.question_id, currentRows);
+          const list = optionsByQuestion.get(optionRow.question_id) ?? [];
+          list.push(optionRow);
+          optionsByQuestion.set(optionRow.question_id, list);
         }
 
         return insertedQuestions.map((questionRow) =>
@@ -225,20 +225,7 @@ export class QuestionRepository implements IQuestionRepository {
         .offset((query.page - 1) * query.limit);
 
       const questionIds = questionRows.map(q => q.id);
-      const allOptions = questionIds.length > 0
-        ? await this.db
-            .select()
-            .from(questionOptions)
-            .where(inArray(questionOptions.question_id, questionIds))
-            .orderBy(asc(questionOptions.position))
-        : [];
-
-      const optsByQ = new Map<number, typeof allOptions>();
-      for (const o of allOptions) {
-        const list = optsByQ.get(o.question_id) ?? [];
-        list.push(o);
-        optsByQ.set(o.question_id, list);
-      }
+      const optsByQ = await loadOptionsByQuestion(this.db, questionIds);
 
       const totalNum = Number(total);
       return Ok({
@@ -257,21 +244,12 @@ export class QuestionRepository implements IQuestionRepository {
   async findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>> {
     if (ids.length === 0) return Ok([]);
     try {
-      const [filtered, allOpts] = await Promise.all([
+      const [filtered, optsByQ] = await Promise.all([
         this.db.select().from(questions)
           .where(inArray(questions.id, ids))
           .orderBy(asc(questions.position)),
-        this.db.select().from(questionOptions)
-          .where(inArray(questionOptions.question_id, ids))
-          .orderBy(asc(questionOptions.position)),
+        loadOptionsByQuestion(this.db, ids),
       ]);
-
-      const optsByQ = new Map<number, typeof allOpts>();
-      for (const o of allOpts) {
-        const list = optsByQ.get(o.question_id) ?? [];
-        list.push(o);
-        optsByQ.set(o.question_id, list);
-      }
 
       return Ok(filtered.map(q => mapQuestionDetailDto(q, optsByQ.get(q.id) ?? [])));
     } catch (err) {

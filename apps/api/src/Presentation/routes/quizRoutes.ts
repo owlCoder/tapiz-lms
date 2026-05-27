@@ -5,12 +5,11 @@ import { sendError } from "../middleware/errorHandler";
 import { parseBody, parseParams, parseQuery } from "../middleware/validate";
 import type { IQuizService } from "../../Domain/services/knowledge/IQuizService";
 import {
-  pageQuerySchema,
   createQuizBodySchema,
   quizIdParamSchema,
-  subjectIdParamSchema,
   updateQuizBodySchema,
-} from "../schemas/knowledgeSchemas";
+} from "../schemas/quizSchemas";
+import { pageQuerySchema, subjectIdParamSchema } from "../schemas/bankSchemas";
 
 export function createQuizRouter(quizService: IQuizService): Hono {
   const r = new Hono();

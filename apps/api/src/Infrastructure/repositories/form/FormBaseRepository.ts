@@ -94,71 +94,84 @@ export class FormBaseRepository implements IFormBaseRepository {
           .where(eq(forms.id, formId)).limit(1);
         if (!formRows[0]) throw new Error("NOT_FOUND");
 
-        const updateData: Partial<typeof forms.$inferInsert> = {};
-        if (dto.title !== undefined) updateData.title = dto.title;
-        if (dto.description !== undefined) updateData.description = dto.description;
-        if (dto.isActive !== undefined) updateData.isActive = dto.isActive;
-        if (dto.isResultsPublic !== undefined) updateData.isResultsPublic = dto.isResultsPublic;
-        if (dto.openAt !== undefined) updateData.openAt = dto.openAt ? new Date(dto.openAt) : null;
-        if (dto.closeAt !== undefined) updateData.closeAt = dto.closeAt ? new Date(dto.closeAt) : null;
-        if (Object.keys(updateData).length > 0) {
-          updateData.updatedAt = new Date();
-          await tx.update(forms).set(updateData).where(eq(forms.id, formId));
-        }
+        await this._updateFormFields(tx, formId, dto);
 
         if (dto.questions !== undefined) {
-          const existingQs = await tx.select().from(formQuestions).where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position));
-          const newQs = dto.questions;
-          const existingIds = new Set(existingQs.map(q => q.id));
-          const newIds = new Set(newQs.filter(q => q.id).map(q => q.id as number));
-          const removedIds = [...existingIds].filter(id => !newIds.has(id));
-
-          if (removedIds.length > 0) {
-            const removedSet = new Set(removedIds.map(String));
-            const responses = await tx.select().from(formResponses).where(eq(formResponses.formId, formId));
-            const toUpdate = responses.filter(r => Object.keys(r.answers as Record<string, unknown>).some(k => removedSet.has(k)));
-            await Promise.all(toUpdate.map(resp => {
-              const answers = { ...(resp.answers as Record<string, unknown>) };
-              for (const key of removedSet) delete answers[key];
-              return tx.update(formResponses).set({ answers }).where(eq(formResponses.id, resp.id));
-            }));
-            await tx.delete(formQuestions).where(inArray(formQuestions.id, removedIds));
-          }
-
-          const newQsMap = new Map(newQs.filter(q => q.id !== undefined).map(q => [q.id as number, q]));
-          await Promise.all(
-            existingQs
-              .filter(exQ => newQsMap.has(exQ.id))
-              .map(existingQ => {
-                const match = newQsMap.get(existingQ.id);
-                if (!match) return Promise.resolve();
-                return tx.update(formQuestions).set({
-                  label: match.label,
-                  type: match.type ?? existingQ.type,
-                  required: match.required ?? existingQ.required,
-                  options: match.options ?? existingQ.options,
-                  position: match.position ?? existingQ.position,
-                }).where(eq(formQuestions.id, existingQ.id));
-              }),
-          );
-
-          const insertQs = newQs.filter(q => q.id === undefined);
-          if (insertQs.length > 0) {
-            await tx.insert(formQuestions).values(insertQs.map(q => ({
-              formId,
-              label: q.label,
-              type: q.type ?? "text",
-              required: q.required ?? false,
-              options: q.options ?? [],
-              position: q.position ?? 0,
-            })));
-          }
+          await this._syncQuestions(tx, formId, dto.questions);
         }
       });
       return Ok(undefined);
     } catch (e: unknown) {
       if (e instanceof Error && e.message === "NOT_FOUND") return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
       return Err("Greška pri ažuriranju forme", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  private async _updateFormFields(tx: Parameters<Parameters<typeof this.db.transaction>[0]>[0], formId: number, dto: UpdateFormDto): Promise<void> {
+    const updateData: Partial<typeof forms.$inferInsert> = {};
+    if (dto.title           !== undefined) updateData.title           = dto.title;
+    if (dto.description     !== undefined) updateData.description     = dto.description;
+    if (dto.isActive        !== undefined) updateData.isActive        = dto.isActive;
+    if (dto.isResultsPublic !== undefined) updateData.isResultsPublic = dto.isResultsPublic;
+    if (dto.openAt          !== undefined) updateData.openAt          = dto.openAt  ? new Date(dto.openAt)  : null;
+    if (dto.closeAt         !== undefined) updateData.closeAt         = dto.closeAt ? new Date(dto.closeAt) : null;
+    if (Object.keys(updateData).length > 0) {
+      updateData.updatedAt = new Date();
+      await tx.update(forms).set(updateData).where(eq(forms.id, formId));
+    }
+  }
+
+  private async _syncQuestions(
+    tx: Parameters<Parameters<typeof this.db.transaction>[0]>[0],
+    formId: number,
+    newQs: NonNullable<UpdateFormDto["questions"]>,
+  ): Promise<void> {
+    const existingQs = await tx.select().from(formQuestions)
+      .where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position));
+
+    const existingIds = new Set(existingQs.map(q => q.id));
+    const newIds = new Set(newQs.filter(q => q.id).map(q => q.id as number));
+    const removedIds = [...existingIds].filter(id => !newIds.has(id));
+
+    if (removedIds.length > 0) {
+      const removedSet = new Set(removedIds.map(String));
+      const responses = await tx.select().from(formResponses).where(eq(formResponses.formId, formId));
+      const toUpdate = responses.filter(r =>
+        Object.keys(r.answers as Record<string, unknown>).some(k => removedSet.has(k))
+      );
+      await Promise.all(toUpdate.map(resp => {
+        const answers = { ...(resp.answers as Record<string, unknown>) };
+        for (const key of removedSet) delete answers[key];
+        return tx.update(formResponses).set({ answers }).where(eq(formResponses.id, resp.id));
+      }));
+      await tx.delete(formQuestions).where(inArray(formQuestions.id, removedIds));
+    }
+
+    const newQsMap = new Map(newQs.filter(q => q.id !== undefined).map(q => [q.id as number, q]));
+    await Promise.all(
+      existingQs.filter(exQ => newQsMap.has(exQ.id)).map(existingQ => {
+        const match = newQsMap.get(existingQ.id);
+        if (!match) return Promise.resolve();
+        return tx.update(formQuestions).set({
+          label:    match.label,
+          type:     match.type     ?? existingQ.type,
+          required: match.required ?? existingQ.required,
+          options:  match.options  ?? existingQ.options,
+          position: match.position ?? existingQ.position,
+        }).where(eq(formQuestions.id, existingQ.id));
+      }),
+    );
+
+    const insertQs = newQs.filter(q => q.id === undefined);
+    if (insertQs.length > 0) {
+      await tx.insert(formQuestions).values(insertQs.map(q => ({
+        formId,
+        label:    q.label,
+        type:     q.type     ?? "text",
+        required: q.required ?? false,
+        options:  q.options  ?? [],
+        position: q.position ?? 0,
+      })));
     }
   }
 

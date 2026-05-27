@@ -12,24 +12,10 @@ import {
   materialAttachmentParamsSchema,
   materialIdParamSchema,
   materialListQuerySchema,
-  materialPublicTokenParamSchema,
   reorderMaterialsBodySchema,
   subjectIdParamSchema,
   updateMaterialBodySchema,
 } from "../schemas/materialSchemas";
-
-export function createPublicMaterialRouter(tokenService: IMaterialPublicTokenService): Hono {
-  const r = new Hono();
-
-  r.get("/:token", async (c) => {
-    const { token } = parseParams(c, materialPublicTokenParamSchema);
-    const result = await tokenService.getPublicMaterial(token);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  return r;
-}
 
 export function createMaterialRouter(materialService: IMaterialService, tokenService: IMaterialPublicTokenService): Hono {
   const r = new Hono();
