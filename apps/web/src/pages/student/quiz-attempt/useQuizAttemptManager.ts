@@ -5,6 +5,10 @@ import { quizService } from "../../../features/knowledge/services/knowledgeServi
 import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge/models/Quiz";
 import type { QuizAttemptPhase } from "./types";
 
+const DRAFT_INTERVAL_MS = 30_000;
+const SUBMIT_MAX_RETRIES = 3;
+const SUBMIT_RETRY_DELAY_MS = 2_000;
+
 interface UseQuizAttemptManagerParams {
   quizId: number | null;
   startErrorMessage: string;
@@ -14,6 +18,24 @@ interface UseQuizAttemptManagerParams {
 interface ErrorDto {
   message?: string;
   error?: string;
+}
+
+function answersToRecord(attempt: QuizAttemptStartDto, answers: Map<number, number[]>): Record<number, number[]> {
+  const record: Record<number, number[]> = {};
+  for (const q of attempt.questions) {
+    const selected = answers.get(q.id);
+    if (selected && selected.length > 0) record[q.id] = selected;
+  }
+  return record;
+}
+
+function restoreAnswers(draft: Record<number, number[]>): Map<number, number[]> {
+  const map = new Map<number, number[]>();
+  for (const [k, v] of Object.entries(draft)) {
+    const qId = parseInt(k, 10);
+    if (!isNaN(qId) && Array.isArray(v) && v.length > 0) map.set(qId, v);
+  }
+  return map;
 }
 
 export function useQuizAttemptManager({
@@ -28,12 +50,23 @@ export function useQuizAttemptManager({
   const [currentQ, setCurrentQ] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
+
   const submittingRef = useRef(false);
+  const submitRetriesRef = useRef(0);
+  const answersRef = useRef(answers);
+  const attemptRef = useRef(attempt);
+
+  useEffect(() => { answersRef.current = answers; });
+  useEffect(() => { attemptRef.current = attempt; });
 
   const startMutation = useMutation({
     mutationFn: (resolvedQuizId: number) => quizService.start(resolvedQuizId),
     onSuccess: (response) => {
-      setAttempt(response.data);
+      const data = response.data;
+      setAttempt(data);
+      if (data.draftAnswers && Object.keys(data.draftAnswers).length > 0) {
+        setAnswers(restoreAnswers(data.draftAnswers));
+      }
       setPhase("attempt");
     },
     onError: (errorResponse: AxiosError<ErrorDto>) => {
@@ -46,20 +79,70 @@ export function useQuizAttemptManager({
     mutationFn: (payload: { attemptId: number; answers: { questionId: number; selectedOptions: number[] }[] }) =>
       quizService.submit(payload.attemptId, payload.answers),
     onSuccess: (response) => {
+      submitRetriesRef.current = 0;
       setResult(response.data);
       setPhase("result");
     },
     onError: (errorResponse: AxiosError<ErrorDto>) => {
-      submittingRef.current = false;
-      setError(errorResponse.response?.data?.message ?? errorResponse.response?.data?.error ?? submitErrorMessage);
+      if (submitRetriesRef.current < SUBMIT_MAX_RETRIES && attemptRef.current) {
+        submitRetriesRef.current += 1;
+        const currentAttempt = attemptRef.current;
+        const currentAnswers = answersRef.current;
+        setTimeout(() => {
+          submitMutation.mutate({
+            attemptId: currentAttempt.attemptId,
+            answers: currentAttempt.questions.map((q) => ({
+              questionId: q.id,
+              selectedOptions: currentAnswers.get(q.id) ?? [],
+            })),
+          });
+        }, SUBMIT_RETRY_DELAY_MS);
+      } else {
+        submittingRef.current = false;
+        submitRetriesRef.current = 0;
+        setError(errorResponse.response?.data?.message ?? errorResponse.response?.data?.error ?? submitErrorMessage);
+      }
     },
   });
 
   useEffect(() => {
     if (!quizId) return;
-
     startQuiz(quizId);
   }, [quizId, startQuiz]);
+
+  // Auto-save draft every 30s while attempt is in progress
+  useEffect(() => {
+    if (phase !== "attempt") return;
+
+    const id = setInterval(() => {
+      const currentAttempt = attemptRef.current;
+      if (!currentAttempt || submittingRef.current) return;
+      const record = answersToRecord(currentAttempt, answersRef.current);
+      void quizService.saveDraft(currentAttempt.attemptId, record);
+    }, DRAFT_INTERVAL_MS);
+
+    return () => clearInterval(id);
+  }, [phase]);
+
+  // Save draft on page unload
+  useEffect(() => {
+    if (phase !== "attempt") return;
+
+    const handleUnload = () => {
+      const currentAttempt = attemptRef.current;
+      if (!currentAttempt || submittingRef.current) return;
+      const record = answersToRecord(currentAttempt, answersRef.current);
+      // sendBeacon keeps the request alive after page unload
+      const body = JSON.stringify({ answers: record });
+      navigator.sendBeacon(
+        `/api/knowledge/attempts/${currentAttempt.attemptId}/draft`,
+        new Blob([body], { type: "application/json" }),
+      );
+    };
+
+    window.addEventListener("beforeunload", handleUnload);
+    return () => window.removeEventListener("beforeunload", handleUnload);
+  }, [phase]);
 
   const toggleOption = useCallback(
     (questionId: number, optionId: number, questionType: AttemptQuestionDto["type"]) => {
@@ -86,16 +169,15 @@ export function useQuizAttemptManager({
     if (submittingRef.current || !attempt) return;
 
     submittingRef.current = true;
+    submitRetriesRef.current = 0;
     setShowSubmitConfirm(false);
+
     const answersPayload = attempt.questions.map((question) => ({
       questionId: question.id,
       selectedOptions: answers.get(question.id) ?? [],
     }));
 
-    submitMutation.mutate({
-      attemptId: attempt.attemptId,
-      answers: answersPayload,
-    });
+    submitMutation.mutate({ attemptId: attempt.attemptId, answers: answersPayload });
   }, [attempt, answers, submitMutation]);
 
   const answeredCount = attempt

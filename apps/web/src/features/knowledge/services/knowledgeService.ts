@@ -124,6 +124,9 @@ export const quizService = {
   start: (quizId: number) =>
     apiClient.post<QuizAttemptStartDto>(`/knowledge/quizzes/${quizId}/start`, {}),
 
+  saveDraft: (attemptId: number, answers: Record<number, number[]>) =>
+    apiClient.patch<{ ok: boolean }>(`/knowledge/attempts/${attemptId}/draft`, { answers }),
+
   submit: (attemptId: number, answers: { questionId: number; selectedOptions: number[] }[]) =>
     apiClient.post<AttemptResultDto>(`/knowledge/attempts/${attemptId}/submit`, { answers }),
 
