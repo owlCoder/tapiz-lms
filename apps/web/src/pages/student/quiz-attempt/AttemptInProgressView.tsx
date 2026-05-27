@@ -27,7 +27,7 @@ export function AttemptInProgressView({
   const answered = attempt.questions.filter((entry) => (answers.get(entry.id) ?? []).length > 0).length;
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-[var(--color-ink-100)]">
+    <div className="fixed inset-0 flex flex-col bg-ink-100">
       <AttemptTopBar
         title={attempt.title}
         answered={answered}
