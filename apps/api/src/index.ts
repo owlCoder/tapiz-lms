@@ -11,10 +11,7 @@ startWorkers();
 const logger = getAppLogger();
 
 // pg Pool establishes connections lazily — just start the server directly
-serve({ fetch: app.fetch, port: PORT }, () => {
-  logger.info(`Running at http://localhost:${PORT}/api`);
-  logger.info(`Running at http://localhost:${PORT}/api/docs`);
-});
+serve({ fetch: app.fetch, port: PORT }, () => {});
 
 async function shutdown() {
   await stopAttendanceFlushWorker().catch((err) => logger.error("Attendance flush worker shutdown failed", err));

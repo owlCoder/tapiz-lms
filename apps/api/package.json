@@ -1,6 +1,6 @@
 {
   "name": "tapiz-rest-api",
-  "version": "14.2.12",
+  "version": "15.1.33",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/api/index.js",
@@ -40,5 +40,8 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.22.3",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "esbuild": "^0.25.0"
   }
 }
