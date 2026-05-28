@@ -12,7 +12,7 @@ const REFRESH_THRESHOLD_SECONDS = 30 * 60;
 
 let refreshInFlight: Promise<string | null> | null = null;
 
-const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register"] as const;
+const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register", "/auth/verify-2fa", "/auth/admin/totp/init", "/auth/admin/totp/confirm"] as const;
 const SAFE_401_ENDPOINTS = ["/auth/2fa/totp/confirm"] as const;
 
 const isAuthEndpoint = (url?: string) =>
@@ -101,7 +101,8 @@ apiClient.interceptors.response.use(
     if (err.response?.status === 401 && !isAuthEndpoint(url) && !isSafe) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      window.location.href = "/login";
+      localStorage.removeItem("facultyLogoUrl");
+      window.dispatchEvent(new Event("auth-updated"));
     }
     return Promise.reject(err);
   },

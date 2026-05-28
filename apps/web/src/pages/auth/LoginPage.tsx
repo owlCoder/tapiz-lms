@@ -2,6 +2,7 @@ import { useNamespace } from '../../i18n/useNamespace';
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../features/auth/hooks/useAuth";
@@ -32,6 +33,7 @@ export default function LoginPage() {
   const { t } = useNamespace('auth');
   const { login } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const triggerShake = (msg: string) => {
     setError(msg);
@@ -48,8 +50,13 @@ export default function LoginPage() {
       triggerShake(t("login.errors.loginError"));
       return false;
     }
-    login(payload.token, payload.role as UserRole, payload.firstName, payload.lastName, payload.facultyLogoUrl);
-    navigate(roleHome(payload.role), { replace: true });
+    const { token, role, firstName, lastName, facultyLogoUrl } = payload as Required<typeof payload>;
+    // Write token to localStorage before navigate so apiClient interceptor
+    // can read it synchronously when dashboard queries fire on mount.
+    localStorage.setItem("token", token);
+    login(token, role as UserRole, firstName, lastName, facultyLogoUrl);
+    queryClient.clear();
+    navigate(roleHome(role), { replace: true });
     return true;
   };
 
