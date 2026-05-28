@@ -302,7 +302,9 @@
         "assign": "Asszisztens hozzárendelése",
         "unassign": "Eltávolítás",
         "empty": "Nincs hozzárendelt asszisztens",
-        "noOptions": "Minden asszisztens már hozzá van rendelve"
+        "noOptions": "Minden asszisztens már hozzá van rendelve",
+        "viewAll": "Személyzet",
+        "searchPlaceholder": "Asszisztensek keresése..."
       }
     },
     "studyPrograms": {

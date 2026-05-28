@@ -302,7 +302,9 @@
         "assign": "Assign assistant",
         "unassign": "Remove",
         "empty": "No assigned assistants",
-        "noOptions": "All assistants are already assigned"
+        "noOptions": "All assistants are already assigned",
+        "viewAll": "Staff",
+        "searchPlaceholder": "Search assistants..."
       }
     },
     "studyPrograms": {

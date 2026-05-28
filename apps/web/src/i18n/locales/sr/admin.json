@@ -302,7 +302,9 @@
         "assign": "Dodeli asistenta",
         "unassign": "Ukloni",
         "empty": "Nema dodeljenih asistenata",
-        "noOptions": "Svi asistenti su već dodeljeni"
+        "noOptions": "Svi asistenti su već dodeljeni",
+        "viewAll": "Osoblje",
+        "searchPlaceholder": "Pretraži asistente..."
       }
     },
     "studyPrograms": {

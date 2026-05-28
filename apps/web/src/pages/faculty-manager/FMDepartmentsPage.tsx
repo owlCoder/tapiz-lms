@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
@@ -6,7 +6,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Grid, Plus, Trash, Check, X, UserMinus } from "../../shared/components/icons";
+import { Grid, Plus, Trash, Check, X, UserMinus, Eye } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { Field } from "../../features/admin/components/Field";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
@@ -28,7 +28,9 @@ export default function FMDepartmentsPage() {
   const [showChairCreate, setShowChairCreate] = useState(false);
   const [deptForm, setDeptForm] = useState(EMPTY_FORM);
   const [chairForm, setChairForm] = useState(EMPTY_FORM);
-  const [assignAssistantId, setAssignAssistantId] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
   const [deleteTarget, setDeleteTarget] = useState<{ type: "dept" | "chair"; id: number; name: string } | null>(null);
 
   const { data: departments = [], isLoading } = useQuery<Department[]>({
@@ -77,7 +79,7 @@ export default function FMDepartmentsPage() {
   const assignMutation = useMutation({
     mutationFn: ({ chairId, assistantId, departmentId }: { chairId: number; assistantId: number; departmentId: number }) =>
       facultyManagerService.assignAssistantToChair(chairId, assistantId, departmentId),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); setAssignAssistantId(""); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); setSearchInput(""); setSearchOpen(false); },
   });
 
   const unassignMutation = useMutation({
@@ -85,6 +87,14 @@ export default function FMDepartmentsPage() {
       facultyManagerService.unassignAssistantFromChair(chairId, assistantId),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); },
   });
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) setSearchOpen(false);
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleDelete = () => {
     if (!deleteTarget) return;
@@ -149,7 +159,7 @@ export default function FMDepartmentsPage() {
                       {/* Desktop row */}
                       <tr
                         key={`d-${d.id}`}
-                        onClick={() => { setSelectedDept(d.id === selectedDept ? null : d.id); setSelectedChair(null); setAssignAssistantId(""); }}
+                        onClick={() => { setSelectedDept(d.id === selectedDept ? null : d.id); setSelectedChair(null); setSearchInput(""); setSearchOpen(false); }}
                         className={`hidden md:table-row border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : "hover:bg-ink-300/50"}`}
                       >
                         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{d.name}</td>
@@ -166,7 +176,7 @@ export default function FMDepartmentsPage() {
                       <tr
                         key={`dm-${d.id}`}
                         className={`md:hidden border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : ""}`}
-                        onClick={() => { setSelectedDept(d.id === selectedDept ? null : d.id); setSelectedChair(null); setAssignAssistantId(""); }}
+                        onClick={() => { setSelectedDept(d.id === selectedDept ? null : d.id); setSelectedChair(null); setSearchInput(""); setSearchOpen(false); }}
                       >
                         <td colSpan={3} className="px-4 py-3">
                           <div className="flex items-center justify-between gap-2">
@@ -242,23 +252,30 @@ export default function FMDepartmentsPage() {
                       {/* Desktop row */}
                       <tr
                         key={`ch-${ch.id}`}
-                        onClick={() => setSelectedChair(ch.id === selectedChair ? null : ch.id)}
+                        onClick={() => { setSelectedChair(ch.id === selectedChair ? null : ch.id); setSearchInput(""); setSearchOpen(false); }}
                         className={`hidden md:table-row border-t border-border cursor-pointer transition-colors ${selectedChair === ch.id ? "bg-signal-400/10 border-l-2 border-l-signal-400" : "hover:bg-ink-300/50"}`}
                       >
                         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{ch.name}</td>
                         <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName ?? "—"}</td>
                         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                          <Button
-                            variant="outline-danger" size="xs" icon={<Trash size={12} />}
-                            onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
-                            {t("fm.departments.confirm.deleteLabel")}
-                          </Button>
+                          <div className="flex gap-1.5">
+                            <Button
+                              variant="outline-secondary" size="xs" icon={<Eye size={12} />}
+                              onClick={() => { setSelectedChair(ch.id); setSearchInput(""); setSearchOpen(false); }}>
+                              {t("fm.departments.chairAssistants.viewAll")}
+                            </Button>
+                            <Button
+                              variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                              onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
+                              {t("fm.departments.confirm.deleteLabel")}
+                            </Button>
+                          </div>
                         </td>
                       </tr>
                       {/* Mobile card */}
                       <tr
                         key={`chm-${ch.id}`}
-                        onClick={() => setSelectedChair(ch.id === selectedChair ? null : ch.id)}
+                        onClick={() => { setSelectedChair(ch.id === selectedChair ? null : ch.id); setSearchInput(""); setSearchOpen(false); }}
                         className={`md:hidden border-t border-border cursor-pointer transition-colors ${selectedChair === ch.id ? "bg-signal-400/10 border-l-2 border-l-signal-400" : ""}`}
                       >
                         <td colSpan={3} className="px-4 py-3">
@@ -267,7 +284,12 @@ export default function FMDepartmentsPage() {
                               <p className="font-semibold text-txt-1 text-[13px]">{ch.name}</p>
                               {ch.shortName && <p className="font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName}</p>}
                             </div>
-                            <div onClick={(e) => e.stopPropagation()}>
+                            <div className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>
+                              <Button
+                                variant="outline-secondary" size="xs" icon={<Eye size={12} />}
+                                onClick={() => { setSelectedChair(ch.id); setSearchInput(""); setSearchOpen(false); }}>
+                                {t("fm.departments.chairAssistants.viewAll")}
+                              </Button>
                               <Button
                                 variant="outline-danger" size="xs" icon={<Trash size={12} />}
                                 onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
@@ -287,33 +309,61 @@ export default function FMDepartmentsPage() {
 
         {selectedChair && selectedDept && (() => {
           const chairAssistants = allAssistants.filter((a) => a.chairId === selectedChair);
-          const availableAssistants = allAssistants.filter((a) => a.chairId !== selectedChair);
+          const unassigned = allAssistants.filter((a) => a.chairId !== selectedChair);
+          const searchFiltered = searchInput.trim().length > 0
+            ? unassigned.filter((a) =>
+                `${a.firstName} ${a.lastName}`.toLowerCase().includes(searchInput.toLowerCase()) ||
+                a.email.toLowerCase().includes(searchInput.toLowerCase())
+              )
+            : [];
           return (
             <section className="animate-fade-in-up">
               <SectionHeader num="03" title={`${t("fm.departments.chairAssistants.title").toUpperCase()} · ${selectedChairObj?.shortName ?? selectedChairObj?.name ?? ""}`} />
               <div className="border border-border p-4 space-y-4 bg-ink-200">
-                <div className="flex gap-3 items-end">
-                  <div className="flex-1">
-                    <select
-                      className={iS}
-                      value={assignAssistantId}
-                      onChange={(e) => setAssignAssistantId(e.target.value)}
-                      disabled={availableAssistants.length === 0}
+                <div ref={searchRef} className="relative">
+                  <input
+                    type="text"
+                    className={iS}
+                    value={searchInput}
+                    placeholder={t("fm.departments.chairAssistants.searchPlaceholder")}
+                    onChange={(e) => { setSearchInput(e.target.value); setSearchOpen(true); }}
+                    onFocus={() => searchInput.trim().length > 0 && setSearchOpen(true)}
+                    onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }}
+                    autoComplete="off"
+                  />
+                  {searchInput && (
+                    <button
+                      type="button"
+                      onMouseDown={(e) => { e.preventDefault(); setSearchInput(""); setSearchOpen(false); }}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
                     >
-                      <option value="">{availableAssistants.length === 0 ? t("fm.departments.chairAssistants.noOptions") : t("fm.departments.chairAssistants.assign")}</option>
-                      {availableAssistants.map((a) => (
-                        <option key={a.id} value={a.id}>{a.firstName} {a.lastName} ({a.email})</option>
+                      <X size={14} />
+                    </button>
+                  )}
+                  {searchOpen && searchFiltered.length > 0 && (
+                    <ul className="absolute z-50 mt-1 w-full border border-border bg-ink-100 shadow-lg max-h-52 overflow-y-auto">
+                      {searchFiltered.map((a) => (
+                        <li
+                          key={a.id}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            setSearchOpen(false);
+                            setSearchInput("");
+                            assignMutation.mutate({ chairId: selectedChair, assistantId: a.id, departmentId: selectedDept });
+                          }}
+                          className="flex items-center gap-3 px-3 py-2.5 hover:bg-ink-300 cursor-pointer border-b border-border last:border-b-0"
+                        >
+                          <div className="flex items-center justify-center w-7 h-7 shrink-0 bg-primary-300/15 font-mono text-[10px] font-bold text-primary-300">
+                            {a.firstName[0]}{a.lastName[0]}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[13px] font-semibold text-txt-1 truncate">{a.firstName} {a.lastName}</p>
+                            <p className="font-mono text-[11px] text-txt-4 truncate">{a.email}</p>
+                          </div>
+                        </li>
                       ))}
-                    </select>
-                  </div>
-                  <Button
-                    variant="primary" size="xs" icon={<Plus size={12} />}
-                    disabled={!assignAssistantId}
-                    loading={assignMutation.isPending}
-                    onClick={() => assignMutation.mutate({ chairId: selectedChair, assistantId: Number(assignAssistantId), departmentId: selectedDept })}
-                  >
-                    {t("fm.departments.chairAssistants.assign")}
-                  </Button>
+                    </ul>
+                  )}
                 </div>
 
                 {chairAssistants.length === 0 ? (
@@ -321,10 +371,15 @@ export default function FMDepartmentsPage() {
                 ) : (
                   <div className="space-y-1">
                     {chairAssistants.map((a) => (
-                      <div key={a.id} className="flex items-center justify-between gap-2 px-3 py-2 border border-border bg-ink-100">
-                        <div>
-                          <span className="font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</span>
-                          <span className="ml-2 font-mono text-[11px] text-txt-4">{a.email}</span>
+                      <div key={a.id} className="flex items-center justify-between gap-2 px-3 py-2.5 border border-border bg-ink-100">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="flex items-center justify-center w-7 h-7 shrink-0 bg-primary-300/15 font-mono text-[10px] font-bold text-primary-300">
+                            {a.firstName[0]}{a.lastName[0]}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-semibold text-txt-1 text-[13px] truncate">{a.firstName} {a.lastName}</p>
+                            <p className="font-mono text-[11px] text-txt-4 truncate">{a.email}</p>
+                          </div>
                         </div>
                         <Button
                           variant="outline-danger" size="xs" icon={<UserMinus size={12} />}
