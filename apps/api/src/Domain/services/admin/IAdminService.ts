@@ -11,6 +11,7 @@ export interface IAdminService {
   getFacultyManagersByFaculty(facultyId: number): Promise<Result<FacultyManager[]>>;
   createFacultyManager(data: CreateFacultyManagerDto): Promise<Result<FacultyManager>>;
   updateFacultyManager(id: number, data: Partial<Pick<FacultyManager, "firstName" | "lastName" | "email" | "isActive">>): Promise<Result<void>>;
+  resetFacultyManagerPassword(id: number): Promise<Result<{ temporaryPassword: string }>>;
   deleteFacultyManager(id: number): Promise<Result<void>>;
 
   getAllAssistantsPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>>;

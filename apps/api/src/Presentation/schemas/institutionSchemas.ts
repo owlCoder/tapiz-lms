@@ -33,7 +33,7 @@ export const updateUniversityBodySchema = z.object({
 export const setUniversityLicenseBodySchema = z.object({
   plan: planSchema,
   licenseActive: z.boolean(),
-  licenseExpiresAt: z.string().nullable().optional(),
+  licenseExpiresAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), { message: "licenseExpiresAt mora biti validan datum" }).nullable().optional(),
 });
 
 export const createFacultyBodySchema = z.object({
@@ -61,7 +61,7 @@ export const updateFacultyBodySchema = z.object({
 export const setFacultyLicenseBodySchema = z.object({
   plan: planSchema,
   licenseActive: z.boolean(),
-  licenseExpiresAt: z.string().nullable().optional(),
+  licenseExpiresAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), { message: "licenseExpiresAt mora biti validan datum" }).nullable().optional(),
 });
 
 export const createDepartmentBodySchema = z.object({

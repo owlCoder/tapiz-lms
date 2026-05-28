@@ -80,9 +80,13 @@ const clientUrl = process.env.CLIENT_URL;
 if (!clientUrl && process.env.NODE_ENV === "production") {
   throw new Error("CLIENT_URL must be set in production");
 }
-const allowedOrigins = clientUrl?.split(',').map(url => url.trim()) ?? [];
+const allowedOrigins = clientUrl?.split(',').map(url => url.trim()).filter(Boolean) ?? [];
+const devOrigins = process.env.NODE_ENV !== "production"
+  ? ["http://localhost:3000", "http://localhost:5173"]
+  : [];
+const effectiveOrigins = [...allowedOrigins, ...devOrigins];
 app.use("*", cors({
-  origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : null),
+  origin: (origin) => effectiveOrigins.length === 0 ? null : (effectiveOrigins.includes(origin) ? origin : null),
   credentials: true,
 }));
 

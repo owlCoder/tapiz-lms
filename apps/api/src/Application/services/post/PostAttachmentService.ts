@@ -40,8 +40,7 @@ export class PostAttachmentService implements IPostAttachmentService {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`);
     } catch (e) {
       this.logger.error("[PostAttachmentService.upload] storage error", { postId, fileName, error: e });
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
     }
 
     return this.attachmentRepo.create(postId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -84,8 +83,7 @@ export class PostAttachmentService implements IPostAttachmentService {
       return Ok(url);
     } catch (e) {
       this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

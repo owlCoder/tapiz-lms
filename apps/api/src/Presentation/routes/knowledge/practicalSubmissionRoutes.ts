@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams } from "../../middleware/validate";
+import { parseBody, parseParams, checkUploadSize } from "../../middleware/validate";
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
 import {
   activityIdParamSchema,
@@ -40,6 +40,7 @@ export function createPracticalSubmissionRouter(submissionService: ISubmissionGr
     if (!fileField || typeof fileField === "string") return sendError(c, "Polje 'file' je obavezno", 400);
 
     const file   = fileField as File;
+    checkUploadSize(c, file);
     const buffer = Buffer.from(await file.arrayBuffer());
 
     const result = await submissionService.uploadSubmissionFile(

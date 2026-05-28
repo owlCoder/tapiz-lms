@@ -49,8 +49,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, `submissions/${activityId}/${studentId}`);
     } catch (e) {
       this.logger.error("[SubmissionGradingService.uploadSubmissionFile] storage error", { activityId, studentId, fileName, error: e });
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
     }
 
     return this.repo.addSubmissionFile(submissionResult.value.id, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -90,11 +89,17 @@ export class SubmissionGradingService implements ISubmissionGradingService {
     if (!fileResult.ok) return fileResult;
     if (!fileResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
+    const submResult = await this.repo.findSubmissionById(fileResult.value.submission_id);
+    if (!submResult.ok) return submResult;
+    if (!submResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
     if (requesterRole === "student") {
-      const submResult = await this.repo.findSubmissionById(fileResult.value.submission_id);
-      if (!submResult.ok) return submResult;
-      if (!submResult.value || submResult.value.student_id !== requesterId)
+      if (submResult.value.student_id !== requesterId)
         return Err("Nemate dozvolu za ovaj fajl", StatusByCode[ErrorCode.FORBIDDEN]);
+    } else {
+      const ownerResult = await this.repo.isOwner(submResult.value.activity_id, requesterId);
+      if (!ownerResult.ok) return ownerResult;
+      if (!ownerResult.value) return Err("Nemate pristup ovom radu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
 
     try {
@@ -102,8 +107,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
       return Ok(url);
     } catch (e) {
       this.logger.error("[SubmissionGradingService.getSubmissionFileDownloadUrl] storage error", { fileId, error: e });
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

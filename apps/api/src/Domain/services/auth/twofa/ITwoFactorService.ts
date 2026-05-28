@@ -18,6 +18,6 @@ export interface ITwoFactorService {
   get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>>;
   initTotpSetup(userId: number, role: "assistant" | "student", appName?: string): Promise<Result<TotpSetupResult>>;
   confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>>;
-  initAdminTotpSetup(userId: number, email: string): Promise<Result<TotpSetupResult>>;
-  confirmAdminTotpSetup(userId: number, totpCode: string): Promise<Result<{ hashedCodes: string[]; secret: string; plainCodes: string[] }>>;
+  initAdminTotpSetup(userId: number, email: string, role?: "super_admin" | "faculty_manager"): Promise<Result<TotpSetupResult>>;
+  confirmAdminTotpSetup(userId: number, totpCode: string, role?: "super_admin" | "faculty_manager"): Promise<Result<{ hashedCodes: string[]; secret: string; plainCodes: string[] }>>;
 }

@@ -10,5 +10,6 @@ export interface IFacultyManagerRepository {
   update(id: number, data: Partial<Pick<FacultyManager, "firstName" | "lastName" | "email" | "isActive">>): Promise<Result<void>>;
   updateLastLogin(id: number, lastLoginAt: Date): Promise<Result<void>>;
   updateTotp(id: number, totpSecret: string, totpRecoveryCodes: string): Promise<Result<void>>;
+  updatePassword(id: number, passwordHash: string): Promise<Result<void>>;
   delete(id: number): Promise<Result<void>>;
 }

@@ -57,6 +57,13 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     return c.json({ message: "Status menadžera ažuriran" });
   });
 
+  r.post("/faculty-managers/:id/reset-password", async (c) => {
+    const { id } = parseParams(c, idParamSchema);
+    const result = await adminService.resetFacultyManagerPassword(id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Lozinka je resetovana", temporaryPassword: result.value.temporaryPassword });
+  });
+
   r.delete("/faculty-managers/:id", async (c) => {
     const { id } = parseParams(c, idParamSchema);
     const result = await adminService.deleteFacultyManager(id);

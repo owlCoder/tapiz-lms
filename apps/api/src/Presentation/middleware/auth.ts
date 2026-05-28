@@ -18,7 +18,7 @@ export const authenticate = createMiddleware(async (c, next) => {
   }
   const token = header.slice(7);
   try {
-    const payload = jwt.verify(token, JWT_SECRET) as unknown as JwtPayload;
+    const payload = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] }) as unknown as JwtPayload;
     c.set("user", payload);
     await next();
   } catch {

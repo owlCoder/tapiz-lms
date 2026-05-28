@@ -49,7 +49,8 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.get("/2fa-status", authenticate, async (c) => {
     const user = c.get("user");
-    const result = await svc.get2FAStatus(user.sub, user.role as "assistant" | "student");
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    const result = await svc.get2FAStatus(user.sub, user.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -57,7 +58,8 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   r.post("/toggle-2fa", authenticate, async (c) => {
     const { enabled, method } = await parseBody(c, toggle2faSchema);
     const user = c.get("user");
-    const result = await svc.toggle2FA(user.sub, user.role as "assistant" | "student", enabled, method as TwoFactorMethod | undefined);
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    const result = await svc.toggle2FA(user.sub, user.role, enabled, method as TwoFactorMethod | undefined);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: enabled ? "2FA je uključena" : "2FA je isključena" });
   });
@@ -66,7 +68,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     const { studentId } = await parseBody(c, resetStudentPasswordSchema);
     const result = await svc.resetStudentPassword(Number(studentId), c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: result.value });
+    return c.json({ message: "Lozinka je resetovana", temporaryPassword: result.value.temporaryPassword });
   });
 
   r.post("/change-password", authenticate, authorize("student"), async (c) => {
@@ -125,7 +127,8 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/refresh", authenticate, async (c) => {
     const user = c.get("user");
-    const result = await svc.refreshToken(user.sub, user.role as "assistant" | "student");
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Refresh token nije podržan za ovu ulogu", 403);
+    const result = await svc.refreshToken(user.sub, user.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

@@ -27,7 +27,7 @@ export const updateIncidentBodySchema = z.object({
   title: z.string().trim().min(1).optional(),
   severity: severitySchema.optional(),
   status: incidentStatusSchema.optional(),
-  resolvedAt: z.string().nullable().optional(),
+  resolvedAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), { message: "resolvedAt mora biti validan datum" }).nullable().optional(),
   translations: z.record(z.string(), z.string()).optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 

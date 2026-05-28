@@ -31,5 +31,5 @@ export const reorderMaterialsBodySchema = z.object({
 });
 
 export const createMaterialPublicTokenBodySchema = z.object({
-  expiresAt: z.string().nullable().optional(),
+  expiresAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), { message: "expiresAt mora biti validan datum" }).nullable().optional(),
 });

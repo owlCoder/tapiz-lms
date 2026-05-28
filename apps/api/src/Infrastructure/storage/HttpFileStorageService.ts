@@ -14,7 +14,8 @@ export class HttpFileStorageService implements IFileStorageProvider {
 
   async upload(fileName: string, mimeType: string, buffer: Buffer, folderPath = "posts"): Promise<UploadResult> {
     const form = new FormData();
-    form.append("file", new Blob([buffer.buffer as ArrayBuffer], { type: mimeType }), fileName);
+    const arrayBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
+    form.append("file", new Blob([arrayBuffer], { type: mimeType }), fileName);
     form.append("folder", folderPath);
 
     const res = await fetch(`${this.config.baseUrl}/api/storage/upload`, {

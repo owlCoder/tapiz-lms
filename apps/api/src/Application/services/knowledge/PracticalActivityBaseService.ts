@@ -73,8 +73,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       uploaded = await this.storage.upload(fileName, mimeType, buffer, `practical-activities/${activityId}`);
     } catch (e) {
       this.logger.error("[PracticalActivityBaseService.uploadAttachment] storage error", { activityId, fileName, error: e });
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
     }
 
     return this.repo.addAttachment(activityId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -107,8 +106,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
       return Ok(url);
     } catch (e) {
       this.logger.error("[PracticalActivityBaseService.getAttachmentDownloadUrl] storage error", { attachmentId, error: e });
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

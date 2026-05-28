@@ -26,7 +26,7 @@ return val
 `;
 
 function verifyAuthPayload(token: string): AuthPayload {
-  const payload = jwt.verify(token, JWT_SECRET);
+  const payload = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
   if (typeof payload === "string") throw new Error("Invalid payload");
   return payload as unknown as AuthPayload;
 }
@@ -37,7 +37,8 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
   // TOTP setup — step 1
   r.post("/2fa/totp/init", authenticate, async (c) => {
     const user = c.get("user");
-    const result = await authService.initTotpSetup(user.sub, user.role as "assistant" | "student");
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    const result = await authService.initTotpSetup(user.sub, user.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -46,7 +47,8 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
   r.post("/2fa/totp/confirm", authenticate, async (c) => {
     const { totpCode } = await parseBody(c, totpConfirmSchema);
     const user = c.get("user");
-    const result = await authService.confirmTotpSetup(user.sub, user.role as "assistant" | "student", totpCode);
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    const result = await authService.confirmTotpSetup(user.sub, user.role, totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ recoveryCodes: result.value, message: "TOTP autentifikacija je aktivirana" });
   });

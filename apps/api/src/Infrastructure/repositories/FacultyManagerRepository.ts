@@ -113,6 +113,15 @@ export class FacultyManagerRepository implements IFacultyManagerRepository {
     }
   }
 
+  async updatePassword(id: number, passwordHash: string): Promise<Result<void>> {
+    try {
+      await this.db.update(facultyManagers).set({ passwordHash }).where(eq(facultyManagers.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri resetovanju lozinke", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async delete(id: number): Promise<Result<void>> {
     try {
       await this.db.delete(facultyManagers).where(eq(facultyManagers.id, id));

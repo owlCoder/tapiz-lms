@@ -3,7 +3,7 @@ import type { IPostService } from "../../../Domain/services/post/IPostService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
+import { parseBody, parseParams, parseQuery, checkUploadSize } from "../../middleware/validate";
 import {
   attachmentIdParamSchema,
   createPostBodySchema,
@@ -76,6 +76,7 @@ export function createPostRouter(postService: IPostService): Hono {
     const fileField = form.get("file");
     if (!fileField || typeof fileField === "string") return sendError(c, "Polje 'file' je obavezno", 400);
     const file     = fileField as File;
+    checkUploadSize(c, file);
     const mimeType = file.type || "application/octet-stream";
     const buffer   = Buffer.from(await file.arrayBuffer());
     const result = await postService.uploadAttachment(c.get("user").sub, postId, file.name, mimeType, buffer);

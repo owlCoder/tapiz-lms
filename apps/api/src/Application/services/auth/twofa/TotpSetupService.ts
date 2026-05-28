@@ -44,21 +44,21 @@ export class TotpSetupService {
     return Ok({ otpauthUrl, secret: base32, recoveryCodes: plainCodes });
   }
 
-  async initAdminTotpSetup(userId: number, email: string): Promise<Result<TotpSetupResult>> {
+  async initAdminTotpSetup(userId: number, email: string, role: "super_admin" | "faculty_manager" = "super_admin"): Promise<Result<TotpSetupResult>> {
     const { otpauthUrl, base32 } = generateTotpSetup(email, "Tapiz");
     const plainCodes = Array.from({ length: RECOVERY_CODE_COUNT }, () =>
       crypto.randomBytes(5).toString("hex").toUpperCase()
     );
     await getValkeyClient().setex(
-      cacheKey("totp-setup", "super_admin", userId),
+      cacheKey("totp-setup", role, userId),
       TOTP_SETUP_TTL,
       JSON.stringify({ secret: base32, plainCodes }),
     );
     return Ok({ otpauthUrl, secret: base32, recoveryCodes: plainCodes });
   }
 
-  async confirmAdminTotpSetup(userId: number, totpCode: string): Promise<Result<{ hashedCodes: string[]; secret: string; plainCodes: string[] }>> {
-    const raw = await getValkeyClient().get(cacheKey("totp-setup", "super_admin", userId));
+  async confirmAdminTotpSetup(userId: number, totpCode: string, role: "super_admin" | "faculty_manager" = "super_admin"): Promise<Result<{ hashedCodes: string[]; secret: string; plainCodes: string[] }>> {
+    const raw = await getValkeyClient().get(cacheKey("totp-setup", role, userId));
     if (!raw) return Err("Sesija podešavanja je istekla — pokrenite proces ponovo", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };

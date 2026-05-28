@@ -71,7 +71,9 @@ if not sess_raw then return "no_session" end
 
 local sess = cjson.decode(sess_raw)
 if sess.token ~= ARGV[1] then return "bad_token" end
-if tonumber(sess.expiresAt) < tonumber(ARGV[3]) then return "expired" end
+local expiresAtUnix = tonumber(sess.expiresAtUnix)
+if not expiresAtUnix then return "expired" end
+if expiresAtUnix < tonumber(ARGV[3]) then return "expired" end
 
 if ARGV[8] == "1" then
   local enrolled = redis.call('SISMEMBER', KEYS[2], ARGV[2])

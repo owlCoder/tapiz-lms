@@ -4,7 +4,7 @@ import type { IMaterialPublicTokenService } from "../../../Domain/services/mater
 import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
+import { parseBody, parseParams, parseQuery, checkUploadSize } from "../../middleware/validate";
 import {
   attachmentIdParamSchema,
   createMaterialBodySchema,
@@ -90,6 +90,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
     const fileField = form.get("file");
     if (!fileField || typeof fileField === "string") return sendError(c, "Polje 'file' je obavezno", 400);
     const file     = fileField as File;
+    checkUploadSize(c, file);
     const mimeType = file.type || "application/octet-stream";
     const buffer   = Buffer.from(await file.arrayBuffer());
     const result = await materialService.uploadAttachment(c.get("user").sub, materialId, file.name, mimeType, buffer);

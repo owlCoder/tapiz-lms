@@ -9,7 +9,15 @@ import { IStudentBaseRepository } from "../../../../Domain/repositories/student/
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES, DEFAULT_STUDENT_PASSWORD } from "../../../../shared/config";
+import { randomInt } from "crypto";
+import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
+
+function generateTemporaryPassword(length = 10): string {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz";
+  let password = "";
+  for (let i = 0; i < length; i++) password += alphabet[randomInt(0, alphabet.length)];
+  return password;
+}
 
 export class StudentAccountService implements IStudentAccountService {
   constructor(
@@ -54,15 +62,15 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok(undefined);
   }
 
-  async resetPassword(studentId: number): Promise<Result<string>> {
-    if (!DEFAULT_STUDENT_PASSWORD) return Err(".env ne sadrži podrazumevanu reset lozinku!", StatusByCode[ErrorCode.INTERNAL]);
+  async resetPassword(studentId: number): Promise<Result<{ temporaryPassword: string }>> {
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
-    student.passwordHash = await bcrypt.hash(DEFAULT_STUDENT_PASSWORD, SALT_ROUNDS);
+    const temporaryPassword = generateTemporaryPassword();
+    student.passwordHash = await bcrypt.hash(temporaryPassword, SALT_ROUNDS);
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
-    return Ok("Lozinka je uspešno resetovana");
+    return Ok({ temporaryPassword });
   }
 
   async changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> {

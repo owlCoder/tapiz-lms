@@ -44,7 +44,7 @@ export class AuthService implements IAuthService {
     return this.twoFactorService.confirmTotpSetup(userId, role, totpCode);
   }
 
-  async resetStudentPassword(studentId: number, assistantId: number): Promise<Result<string>> {
+  async resetStudentPassword(studentId: number, assistantId: number): Promise<Result<{ temporaryPassword: string }>> {
     const accessResult = await this.subjectAssistantRepo.isAssistantOfStudent(assistantId, studentId);
     if (!accessResult.ok) return accessResult;
     if (!accessResult.value) return Err("Nemate dozvolu da resetujete lozinku ovom studentu", StatusByCode[ErrorCode.FORBIDDEN]);

@@ -50,11 +50,11 @@ export class AdminAuthService implements IAdminAuthService {
       if (!saResult.ok || !saResult.value) return Err("Admin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       email = saResult.value.email;
     }
-    return this.twoFactorService.initAdminTotpSetup(userId, email);
+    return this.twoFactorService.initAdminTotpSetup(userId, email, role);
   }
 
   async confirmAdminTotpSetup(userId: number, role: "super_admin" | "faculty_manager", totpCode: string): Promise<Result<AdminTotpConfirmResult>> {
-    const result = await this.twoFactorService.confirmAdminTotpSetup(userId, totpCode);
+    const result = await this.twoFactorService.confirmAdminTotpSetup(userId, totpCode, role);
     if (!result.ok) return result;
     const { hashedCodes, secret, plainCodes } = result.value;
 
