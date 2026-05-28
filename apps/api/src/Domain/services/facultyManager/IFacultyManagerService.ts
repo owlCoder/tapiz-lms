@@ -2,6 +2,7 @@ import type { Result } from "../../../shared/result";
 import type { Assistant } from "../../models/Assistant";
 import type { Department } from "../../models/Department";
 import type { Chair } from "../../models/Chair";
+import type { StudyProgram } from "../../models/StudyProgram";
 import type { ChairUpdateDto, CreateFacultyAssistantDto, DepartmentUpdateDto } from "../../dto/facultyManager/FacultyManagerPayloadDto";
 
 export interface IFacultyManagerService {
@@ -26,4 +27,8 @@ export interface IFacultyManagerService {
   getStudents(facultyId: number): Promise<Result<any>>;
   getStudentById(id: number, facultyId: number): Promise<Result<any>>;
   activateStudent(id: number, facultyId: number, isActive: boolean): Promise<Result<void>>;
+
+  getStudyPrograms(facultyId: number): Promise<Result<StudyProgram[]>>;
+  createStudyProgram(facultyId: number, name: string, shortName: string, fullName?: string, englishName?: string): Promise<Result<StudyProgram>>;
+  setStudyProgramActive(id: number, facultyId: number, isActive: boolean): Promise<Result<StudyProgram>>;
 }

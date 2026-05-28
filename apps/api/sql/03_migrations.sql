@@ -414,6 +414,28 @@ ALTER TABLE forms ADD COLUMN IF NOT EXISTS "isResultsPublic" BOOLEAN NOT NULL DE
 
 
 -- ══════════════════════════════════════════════════════════════
+-- Feature — Smerovi po fakultetu (study_programs)
+-- Zamenjuje hardkodovanu listu smerova u frontend-u.
+-- Studenti biraju smer iz baze pri registraciji.
+-- Faculty manager kreira i deaktivira smerove.
+-- ══════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS study_programs (
+  id           SERIAL        PRIMARY KEY,
+  faculty_id   INTEGER       NOT NULL REFERENCES faculties(id),
+  name         TEXT          NOT NULL,
+  short_name   VARCHAR(20)   NOT NULL,
+  full_name    TEXT,
+  english_name TEXT,
+  is_active    BOOLEAN                  DEFAULT TRUE,
+  created_at   TIMESTAMPTZ              DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_study_programs_faculty_active
+  ON study_programs (faculty_id, is_active)
+  WHERE is_active = TRUE;
+
+-- ══════════════════════════════════════════════════════════════
 -- Feature — Draft odgovori za kviz pokušaj (offline fallback)
 -- ══════════════════════════════════════════════════════════════
 ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS "draftAnswers" JSONB DEFAULT '{}';

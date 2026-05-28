@@ -11,7 +11,8 @@ export const verify2faSchema = z.object({
 });
 
 export const registerStudentSchema = z.object({
-  smer: z.string().min(1).max(100),
+  studyProgramId: z.number().int().positive().optional(),
+  smer: z.string().min(1).max(10).optional(),
   indexNumber: z.union([z.string().regex(/^\d+$/), z.number().int().positive()]),
   enrollmentYear: z.union([z.string().regex(/^\d{4}$/), z.number().int().min(2000).max(2100)]),
   lastName: z.string().min(1).max(50),
@@ -21,6 +22,10 @@ export const registerStudentSchema = z.object({
   }),
   password: z.string().min(8),
   grupa: z.number().int().nullable().optional(),
+  universityId: z.number().int().positive().nullable().optional(),
+  facultyId: z.number().int().positive().nullable().optional(),
+}).refine((v) => v.studyProgramId !== undefined || (v.smer !== undefined && v.smer.length > 0), {
+  message: "Potrebno je navesti smer ili studyProgramId",
 });
 
 export const changePasswordSchema = z.object({

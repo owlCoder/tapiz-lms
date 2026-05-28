@@ -15,6 +15,12 @@ CREATE INDEX idx_universities_active
 CREATE INDEX idx_faculties_university
   ON faculties (university_id);
 
+-- ── study_programs ───────────────────────────────────────────
+-- findActiveByFaculty — registration dropdown (primary access pattern)
+CREATE INDEX idx_study_programs_faculty_active
+  ON study_programs (faculty_id, is_active)
+  WHERE is_active = TRUE;
+
 -- ── departments ──────────────────────────────────────────────
 -- getDepartmentsByFaculty
 CREATE INDEX idx_departments_faculty

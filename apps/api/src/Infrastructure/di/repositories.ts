@@ -38,6 +38,7 @@ import { UniversityRepository }           from "../repositories/institution/Univ
 import { FacultyRepository }              from "../repositories/institution/FacultyRepository";
 import { DepartmentRepository }           from "../repositories/institution/DepartmentRepository";
 import { ChairRepository }                from "../repositories/institution/ChairRepository";
+import { StudyProgramRepository }        from "../repositories/institution/StudyProgramRepository";
 import { TodoRepository }                from "../repositories/todo/TodoRepository";
 import { NewsRepository }                from "../repositories/news/NewsRepository";
 import { withRepositoryDbLogger } from "../db/loggedDb";
@@ -84,6 +85,7 @@ export interface AppRepositories {
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;
   chairRepo:              ChairRepository;
+  studyProgramRepo:       StudyProgramRepository;
   todoRepo:               TodoRepository;
   newsRepo:               NewsRepository;
 }
@@ -131,6 +133,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     facultyRepo:            new FacultyRepository(repoDb("FacultyRepository"), logger),
     departmentRepo:         new DepartmentRepository(repoDb("DepartmentRepository")),
     chairRepo:              new ChairRepository(repoDb("ChairRepository")),
+    studyProgramRepo:       new StudyProgramRepository(repoDb("StudyProgramRepository")),
     todoRepo:               new TodoRepository(repoDb("TodoRepository")),
     newsRepo:               new NewsRepository(repoDb("NewsRepository")),
   };

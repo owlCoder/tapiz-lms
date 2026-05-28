@@ -100,7 +100,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const planService          = new PlanService(r.universityRepo, r.facultyRepo);
   const tokenService         = new TokenService();
   const twoFactorService     = new TwoFactorService(r.studentRepo, r.assistantRepo, emailService, logger, r.superAdminRepo, r.facultyManagerRepo);
-  const studentAccountSvc    = new StudentAccountService(r.studentRepo, emailService);
+  const studentAccountSvc    = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo);
   const assistantAccountSvc  = new AssistantAccountService(r.assistantRepo, emailService);
   const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenService, planService, r.universityRepo, r.facultyRepo, r.superAdminRepo, r.facultyManagerRepo, logger);
   const adminAuthService     = new AdminAuthService(twoFactorService, r.superAdminRepo, r.facultyManagerRepo, r.facultyRepo, r.universityRepo, tokenService, planService);
@@ -171,7 +171,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const maintenanceService  = new MaintenanceService();
   const institutionService  = new InstitutionService(r.universityRepo, r.facultyRepo, r.departmentRepo, r.chairRepo);
   const adminService        = new AdminService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.facultyRepo);
-  const fmService           = new FacultyManagerService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.departmentRepo, r.chairRepo, r.facultyRepo);
+  const fmService           = new FacultyManagerService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.departmentRepo, r.chairRepo, r.facultyRepo, r.studyProgramRepo);
 
   const todoService = new TodoService(r.todoRepo);
   const newsService = new NewsService(r.newsRepo);

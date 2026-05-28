@@ -59,6 +59,18 @@ CREATE TABLE chairs (
   created_at     TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- ── study_programs ───────────────────────────────────────────
+CREATE TABLE study_programs (
+  id           SERIAL        PRIMARY KEY,
+  faculty_id   INTEGER       NOT NULL REFERENCES faculties(id),
+  name         TEXT          NOT NULL,
+  short_name   VARCHAR(20)   NOT NULL,
+  full_name    TEXT,
+  english_name TEXT,
+  is_active    BOOLEAN                  DEFAULT TRUE,
+  created_at   TIMESTAMPTZ              DEFAULT NOW()
+);
+
 -- ── super_admins ─────────────────────────────────────────────
 CREATE TABLE super_admins (
   id                    SERIAL        PRIMARY KEY,

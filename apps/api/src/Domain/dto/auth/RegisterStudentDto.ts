@@ -1,5 +1,6 @@
 export interface RegisterStudentDto {
-  smer: string;
+  studyProgramId?: number;
+  smer?: string;
   indexNumber: number;
   enrollmentYear: number;
   lastName: string;

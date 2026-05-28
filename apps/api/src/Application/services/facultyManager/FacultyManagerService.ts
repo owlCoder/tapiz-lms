@@ -6,11 +6,13 @@ import type { IStudentBaseRepository } from "../../../Domain/repositories/studen
 import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
 import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
 import type { IFacultyRepository } from "../../../Domain/repositories/institution/IFacultyRepository";
+import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
+import type { StudyProgram } from "../../../Domain/models/StudyProgram";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 import type { ChairUpdateDto, CreateFacultyAssistantDto, DepartmentUpdateDto } from "../../../Domain/dto/facultyManager/FacultyManagerPayloadDto";
 
@@ -22,6 +24,7 @@ export class FacultyManagerService implements IFacultyManagerService {
     private readonly departmentRepo: IDepartmentRepository,
     private readonly chairRepo: IChairRepository,
     private readonly facultyRepo?: IFacultyRepository,
+    private readonly studyProgramRepo?: IStudyProgramRepository,
   ) {}
 
   // ── Profile ─────────────────────────────────────────────────────────────────
@@ -181,5 +184,27 @@ export class FacultyManagerService implements IFacultyManagerService {
       return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
     return this.studentRepo.setActive(id, isActive);
+  }
+
+  // ── Study Programs ───────────────────────────────────────────────────────────
+
+  async getStudyPrograms(facultyId: number): Promise<Result<StudyProgram[]>> {
+    if (!this.studyProgramRepo) return Err("Repozitorijum smerova nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+    return this.studyProgramRepo.findByFaculty(facultyId);
+  }
+
+  async createStudyProgram(facultyId: number, name: string, shortName: string, fullName?: string, englishName?: string): Promise<Result<StudyProgram>> {
+    if (!this.studyProgramRepo) return Err("Repozitorijum smerova nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+    return this.studyProgramRepo.create({ facultyId, name, shortName, fullName: fullName ?? null, englishName: englishName ?? null, isActive: true });
+  }
+
+  async setStudyProgramActive(id: number, facultyId: number, isActive: boolean): Promise<Result<StudyProgram>> {
+    if (!this.studyProgramRepo) return Err("Repozitorijum smerova nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+    const sp = await this.studyProgramRepo.findById(id);
+    if (!sp.ok) return sp;
+    if (!sp.value || sp.value.facultyId !== facultyId) {
+      return Err("Smer nije pronađen ili ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.studyProgramRepo.setActive(id, isActive);
   }
 }

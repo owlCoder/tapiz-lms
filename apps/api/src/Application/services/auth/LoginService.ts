@@ -136,7 +136,11 @@ export class LoginService implements ILoginService {
   }
 
   private async buildStudentToken(student: Student): Promise<{ token: string; facultyLogoUrl: string | null }> {
-    const [univRes, facRes] = await Promise.all([
+    const [effectivePlan, univRes, facRes] = await Promise.all([
+      this.planService.resolveEffectivePlanByInstitution({
+        facultyId: student.facultyId,
+        universityId: student.universityId,
+      }),
       student.universityId ? this.universityRepo.findById(student.universityId) : Promise.resolve(null),
       student.facultyId ? this.facultyRepo.findById(student.facultyId) : Promise.resolve(null),
     ]);
@@ -144,7 +148,7 @@ export class LoginService implements ILoginService {
     const faculty = facRes?.ok ? (facRes.value ?? null) : null;
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
-    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, undefined, {
+    const token = this.tokenService.generateToken(student.id, student.email, "student", student.firstName, student.lastName, effectivePlan, {
       universityId: student.universityId ?? null,
       universityShortName: university?.shortName ?? null,
       universityName: university?.name ?? null,

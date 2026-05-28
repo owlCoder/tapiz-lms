@@ -8,6 +8,7 @@ import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileD
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
+import type { IStudyProgramRepository } from "../../../../Domain/repositories/institution/IStudyProgramRepository";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { randomInt } from "crypto";
 import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
@@ -23,10 +24,11 @@ export class StudentAccountService implements IStudentAccountService {
   constructor(
     private readonly studentRepo: IStudentBaseRepository,
     private readonly emailService: IEmailService,
+    private readonly studyProgramRepo?: IStudyProgramRepository,
   ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
-    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId } = dto;
+    const { studyProgramId, smer: smerDirect, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId } = dto;
     const emailLower = email.trim().toLowerCase();
     const isAcademicEmail = ALLOWED_STUDENT_EMAIL_SUFFIXES.some((suffix) => emailLower.endsWith(`.${suffix}`) || emailLower.endsWith(`@${suffix}`));
     if (!isAcademicEmail) {
@@ -39,6 +41,17 @@ export class StudentAccountService implements IStudentAccountService {
       return Err(`Godina upisa mora biti između 2012 i ${currentYear}`, StatusByCode[ErrorCode.VALIDATION]);
     if (password.length < 8)
       return Err("Lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+
+    // Resolve study program → smer shortName (new flow), or use direct smer string (admin flow)
+    let smer = smerDirect ?? "PR";
+    if (studyProgramId !== undefined && this.studyProgramRepo) {
+      const spResult = await this.studyProgramRepo.findById(studyProgramId);
+      if (!spResult.ok) return spResult;
+      if (!spResult.value || !spResult.value.isActive) {
+        return Err("Izabrani smer nije pronađen ili nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
+      }
+      smer = spResult.value.shortName;
+    }
 
     const emailResult = await this.studentRepo.findByEmail(email);
     if (!emailResult.ok) return emailResult;
@@ -53,7 +66,7 @@ export class StudentAccountService implements IStudentAccountService {
 
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
     const saveResult = await this.studentRepo.save({
-      smer: smer || "PR", indexNumber, enrollmentYear, lastName, firstName, email, passwordHash,
+      smer, indexNumber, enrollmentYear, lastName, firstName, email, passwordHash,
       grupa: grupa ?? null,
       universityId: universityId ?? null,
       facultyId: facultyId ?? null,

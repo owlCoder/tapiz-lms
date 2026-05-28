@@ -20,6 +20,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   r.post("/register", async (c) => {
     const body = await parseBody(c, registerStudentSchema);
     const result = await svc.registerStudent({
+      studyProgramId: body.studyProgramId,
       smer: body.smer,
       indexNumber: parseInt(String(body.indexNumber)),
       enrollmentYear: parseInt(String(body.enrollmentYear)),
@@ -28,6 +29,8 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
       email: body.email,
       password: body.password,
       grupa: body.grupa ?? null,
+      universityId: body.universityId ?? null,
+      facultyId: body.facultyId ?? null,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Registracija uspešna" }, 201);

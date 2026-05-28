@@ -44,6 +44,17 @@ export const activateSchema = z.object({
   isActive: z.boolean(),
 });
 
+export const createStudyProgramSchema = z.object({
+  name: z.string().min(1).max(100),
+  shortName: z.string().min(1).max(20),
+  fullName: z.string().max(200).optional(),
+  englishName: z.string().max(200).optional(),
+});
+
+export const studyProgramActivateSchema = z.object({
+  isActive: z.boolean(),
+});
+
 export const idParamSchema = z.object({
   id,
 });

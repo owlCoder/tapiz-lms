@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, integer, boolean, text, timestamp,
+  pgTable, serial, integer, boolean, text, timestamp, varchar,
 } from "drizzle-orm/pg-core";
 
 export const universities = pgTable("universities", {
@@ -53,7 +53,19 @@ export const chairs = pgTable("chairs", {
   createdAt:    timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 
-export type UniversityRow  = typeof universities.$inferSelect;
-export type FacultyRow     = typeof faculties.$inferSelect;
-export type DepartmentRow  = typeof departments.$inferSelect;
-export type ChairRow       = typeof chairs.$inferSelect;
+export const studyPrograms = pgTable("study_programs", {
+  id:          serial("id").primaryKey(),
+  facultyId:   integer("faculty_id").notNull().references(() => faculties.id),
+  name:        text("name").notNull(),
+  shortName:   varchar("short_name", { length: 20 }).notNull(),
+  fullName:    text("full_name"),
+  englishName: text("english_name"),
+  isActive:    boolean("is_active").default(true),
+  createdAt:   timestamp("created_at", { withTimezone: true }).defaultNow(),
+});
+
+export type UniversityRow    = typeof universities.$inferSelect;
+export type FacultyRow       = typeof faculties.$inferSelect;
+export type DepartmentRow    = typeof departments.$inferSelect;
+export type ChairRow         = typeof chairs.$inferSelect;
+export type StudyProgramRow  = typeof studyPrograms.$inferSelect;

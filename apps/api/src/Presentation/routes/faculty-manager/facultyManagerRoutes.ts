@@ -5,6 +5,7 @@ import type { IFacultyManagerService } from "../../../Domain/services/facultyMan
 import { createFmDepartmentRouter } from "./fmDepartmentRoutes";
 import { createFmAssistantRouter } from "./fmAssistantRoutes";
 import { createFmStudentRouter } from "./fmStudentRoutes";
+import { createFmStudyProgramRouter } from "./fmStudyProgramRoutes";
 
 export function createFacultyManagerRouter(fmService: IFacultyManagerService): Hono {
   const r = new Hono();
@@ -25,6 +26,7 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
   r.route("/", createFmDepartmentRouter(fmService));
   r.route("/", createFmAssistantRouter(fmService));
   r.route("/", createFmStudentRouter(fmService));
+  r.route("/", createFmStudyProgramRouter(fmService));
 
   return r;
 }
