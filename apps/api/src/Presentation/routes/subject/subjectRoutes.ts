@@ -71,8 +71,9 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.post("/", authenticate, authorize("assistant"), async (c) => {
+    const user = c.get("user");
     const body = await parseBody(c, createSubjectSchema);
-    const result = await svc.create(c.get("user").sub, body);
+    const result = await svc.create(user.sub, body, user.plan);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });
@@ -85,8 +86,9 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
   });
 
   r.patch("/:id/activate", authenticate, authorize("assistant"), async (c) => {
+    const user = c.get("user");
     const { id } = parseParams(c, idParamSchema);
-    const result = await svc.activate(c.get("user").sub, id);
+    const result = await svc.activate(user.sub, id, user.plan);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Predmet aktiviran" });
   });

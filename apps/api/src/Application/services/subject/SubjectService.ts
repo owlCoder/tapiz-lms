@@ -10,6 +10,7 @@ import type { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubject
 import type { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Student } from "../../../Domain/models/Student";
+import type { PlanType } from "../../../Domain/types";
 
 export class SubjectService implements ISubjectService {
   constructor(
@@ -21,10 +22,10 @@ export class SubjectService implements ISubjectService {
   getAll(): Promise<Result<Subject[]>> { return this.base.getAll(); }
   getByAssistant(assistantId: number): Promise<Result<Subject[]>> { return this.base.getByAssistant(assistantId); }
   getById(id: number): Promise<Result<Subject>> { return this.base.getById(id); }
-  create(assistantId: number, dto: CreateSubjectDto): Promise<Result<Subject>> { return this.base.create(assistantId, dto); }
+  create(assistantId: number, dto: CreateSubjectDto, plan?: PlanType): Promise<Result<Subject>> { return this.base.create(assistantId, dto, plan); }
   update(assistantId: number, subjectId: number, dto: Partial<CreateSubjectDto>): Promise<Result<Subject>> { return this.base.update(assistantId, subjectId, dto); }
   deactivate(assistantId: number, subjectId: number): Promise<Result<void>> { return this.base.deactivate(assistantId, subjectId); }
-  activate(assistantId: number, subjectId: number): Promise<Result<void>> { return this.base.activate(assistantId, subjectId); }
+  activate(assistantId: number, subjectId: number, plan?: PlanType): Promise<Result<void>> { return this.base.activate(assistantId, subjectId, plan); }
   getInactiveSubjects(assistantId: number): Promise<Result<Subject[]>> { return this.base.getInactiveSubjects(assistantId); }
   reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> { return this.base.reorder(assistantId, orderedIds); }
 

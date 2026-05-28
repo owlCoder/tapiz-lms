@@ -8,6 +8,7 @@ import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBa
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { getCurrentAcademicYear } from "../../../Domain/utils/academicYear";
+import { PLAN_LIMITS, type PlanType } from "../../../Domain/types";
 
 const SUBJECT_TTL = 60;
 
@@ -47,7 +48,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     return this.subjectRepo.findAllByAssistant(assistantId);
   }
 
-  async create(assistantId: number, dto: CreateSubjectDto): Promise<Result<Subject>> {
+  async create(assistantId: number, dto: CreateSubjectDto, plan: PlanType = "starter"): Promise<Result<Subject>> {
     if (!dto.name?.trim() || !dto.code?.trim())
       return Err("Naziv i šifra predmeta su obavezni", StatusByCode[ErrorCode.VALIDATION]);
 
@@ -67,7 +68,13 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (!assistantResult.ok) return assistantResult;
 
     const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
-    const nextOrder = allResult.ok ? allResult.value.length : 0;
+    const allSubjects = allResult.ok ? allResult.value : [];
+    const activeCount = allSubjects.filter((s) => s.isActive).length;
+    const maxSubjects = PLAN_LIMITS[plan].maxSubjects;
+    if (activeCount >= maxSubjects)
+      return Err(`Dostigli ste maksimalan broj aktivnih predmeta (${maxSubjects}) za vaš plan. Nadogradite plan za više predmeta.`, StatusByCode[ErrorCode.FORBIDDEN]);
+
+    const nextOrder = allSubjects.length;
 
     const smer = dto.smer?.trim().toUpperCase() || "PR";
 
@@ -149,7 +156,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     return Ok(undefined);
   }
 
-  async activate(assistantId: number, subjectId: number): Promise<Result<void>> {
+  async activate(assistantId: number, subjectId: number, plan: PlanType = "starter"): Promise<Result<void>> {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
@@ -157,6 +164,11 @@ export class SubjectBaseService implements ISubjectBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     if (subject.isActive) return Err("Predmet je već aktivan", StatusByCode[ErrorCode.CONFLICT]);
+    const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
+    const activeCount = allResult.ok ? allResult.value.filter((s) => s.isActive).length : 0;
+    const maxSubjects = PLAN_LIMITS[plan].maxSubjects;
+    if (activeCount >= maxSubjects)
+      return Err(`Dostigli ste maksimalan broj aktivnih predmeta (${maxSubjects}) za vaš plan. Nadogradite plan za više predmeta.`, StatusByCode[ErrorCode.FORBIDDEN]);
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;

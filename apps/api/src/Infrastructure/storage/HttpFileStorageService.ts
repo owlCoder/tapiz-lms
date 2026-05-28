@@ -12,11 +12,12 @@ export class HttpFileStorageService implements IFileStorageProvider {
     return { "x-api-secret": this.config.secret };
   }
 
-  async upload(fileName: string, mimeType: string, buffer: Buffer, folderPath = "posts"): Promise<UploadResult> {
+  async upload(fileName: string, mimeType: string, buffer: Buffer, folderPath = "posts", isPublic = false): Promise<UploadResult> {
     const form = new FormData();
     const arrayBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
     form.append("file", new Blob([arrayBuffer], { type: mimeType }), fileName);
     form.append("folder", folderPath);
+    form.append("isPublic", isPublic ? "true" : "false");
 
     const res = await fetch(`${this.config.baseUrl}/api/storage/upload`, {
       method:  "POST",

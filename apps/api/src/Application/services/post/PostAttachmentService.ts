@@ -37,7 +37,7 @@ export class PostAttachmentService implements IPostAttachmentService {
 
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`, true);
     } catch (e) {
       this.logger.error("[PostAttachmentService.upload] storage error", { postId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);

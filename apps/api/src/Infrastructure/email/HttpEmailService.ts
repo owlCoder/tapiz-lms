@@ -19,12 +19,16 @@ export class HttpEmailService implements IEmailService {
     const ctrl = new AbortController();
     const timeout = setTimeout(() => ctrl.abort(), 15_000);
     try {
-      await fetch(`${this.config.baseUrl}${path}`, {
+      const res = await fetch(`${this.config.baseUrl}${path}`, {
         method: "POST",
         headers: this.headers,
         body: JSON.stringify(body),
         signal: ctrl.signal,
       });
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`Mail service error ${res.status}: ${text.slice(0, 200)}`);
+      }
     } finally {
       clearTimeout(timeout);
     }

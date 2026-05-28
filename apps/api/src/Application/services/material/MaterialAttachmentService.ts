@@ -37,7 +37,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
 
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `materials/${materialId}`);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `materials/${materialId}`, true);
     } catch (e) {
       this.logger.error("[MaterialAttachmentService.upload] storage error", { materialId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);

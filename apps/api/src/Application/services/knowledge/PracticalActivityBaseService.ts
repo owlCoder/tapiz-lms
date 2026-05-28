@@ -70,7 +70,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
 
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `practical-activities/${activityId}`);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `practical-activities/${activityId}`, true);
     } catch (e) {
       this.logger.error("[PracticalActivityBaseService.uploadAttachment] storage error", { activityId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);

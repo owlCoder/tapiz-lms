@@ -46,7 +46,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
 
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `submissions/${activityId}/${studentId}`);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `submissions/${activityId}/${studentId}`, true);
     } catch (e) {
       this.logger.error("[SubmissionGradingService.uploadSubmissionFile] storage error", { activityId, studentId, fileName, error: e });
       return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
