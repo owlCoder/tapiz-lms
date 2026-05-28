@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePlan } from "../hooks/usePlan";
 import { PLAN_ACCENTS } from "../models/planConfig";
 import { useAuth } from "../../auth/hooks/useAuth";
+import { UpgradePlanDialog } from "./UpgradePlanDialog";
 
 function CheckIcon({ color }: { color: string }) {
   return (
@@ -15,6 +17,7 @@ export function PlanStatusCard() {
   const { t } = useTranslation("dashboard");
   const { plan, isPro, isStarter } = usePlan();
   const { user } = useAuth();
+  const [showUpgradeDialog, setShowUpgradeDialog] = useState(false);
   const accent = PLAN_ACCENTS[plan] ?? "var(--color-primary-300)";
   const planExpiresAt = user?.planExpiresAt ? new Date(user.planExpiresAt) : null;
   const hasPlanExpiry = !!(planExpiresAt && !Number.isNaN(planExpiresAt.getTime()));
@@ -25,6 +28,8 @@ export function PlanStatusCard() {
   const features = t(`plan.${plan}.features`, { returnObjects: true }) as string[];
 
   return (
+    <>
+    {showUpgradeDialog && <UpgradePlanDialog onClose={() => setShowUpgradeDialog(false)} />}
     <div
       className="border border-border bg-ink-200 flex flex-col"
       style={{ borderLeft: `3px solid ${accent}` }}
@@ -63,15 +68,15 @@ export function PlanStatusCard() {
           </div>
           <p className="font-mono text-[11px] text-txt-3 leading-relaxed">{desc}</p>
           {isStarter && (
-            <a
-              href="mailto:admin@tapiz.rs"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border text-txt-3 hover:text-txt-1 hover:border-primary-300 transition-colors font-mono text-[10px] tracking-[.08em] uppercase no-underline self-start"
+            <button
+              onClick={() => setShowUpgradeDialog(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border text-txt-3 hover:text-txt-1 hover:border-primary-300 transition-colors font-mono text-[10px] tracking-[.08em] uppercase self-start"
             >
               {t("plan.upgradeBtn")}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
               </svg>
-            </a>
+            </button>
           )}
           {isPro && (
             <div className="font-mono text-[9.5px] tracking-[.12em] text-txt-4 flex items-center gap-1.5">
@@ -97,5 +102,6 @@ export function PlanStatusCard() {
         </div>
       </div>
     </div>
+    </>
   );
 }

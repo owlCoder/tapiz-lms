@@ -2,3 +2,4 @@
 export { PlanGate } from "./PlanGate";
 export { PlanStatusCard } from "./PlanStatusCard";
 export { UpgradePrompt } from "./UpgradePrompt";
+export { UpgradePlanDialog } from "./UpgradePlanDialog";

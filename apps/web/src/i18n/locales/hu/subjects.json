@@ -253,7 +253,10 @@
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",
     "emptyInactive": "Nincs inaktív tantárgya.",
-    "dragTooltip": "Húzza át az átrendezéshez"
+    "dragTooltip": "Húzza át az átrendezéshez",
+    "hiddenSubjects_one": "+{{count}} rejtett tárgy",
+    "hiddenSubjects_other": "+{{count}} rejtett tárgy",
+    "upgradeForAccess": "Frissítsen a teljes hozzáférésért"
   },
   "card": {
     "inactive": "inaktív",

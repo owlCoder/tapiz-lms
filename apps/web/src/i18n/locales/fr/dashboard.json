@@ -275,11 +275,12 @@
         "Feuilles de notes",
         "Export PDF",
         "Protection 2FA"
-      ]
+      ],
+      "cta": "Commencer"
     },
     "pro": {
       "price": "Gratuit",
-      "period": "pendant la phase bêta",
+      "period": "pendant la bêta",
       "badge": "LE PLUS POPULAIRE",
       "desc": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
       "features": [
@@ -290,7 +291,8 @@
         "Quiz et évaluation des connaissances",
         "Rapports d'absence",
         "Support prioritaire"
-      ]
+      ],
+      "cta": "Créer un compte Pro"
     },
     "institution": {
       "price": "Sur devis",
@@ -304,7 +306,13 @@
         "Onboarding personnalisé",
         "Garantie de disponibilité SLA",
         "Gestionnaire de compte dédié"
-      ]
+      ],
+      "cta": "Nous contacter"
+    },
+    "dialog": {
+      "title": "Améliorez votre forfait",
+      "subtitle": "Débloquez plus de matières et de fonctionnalités avancées",
+      "contact": "Pour toute question, contactez"
     }
   },
   "fm": {

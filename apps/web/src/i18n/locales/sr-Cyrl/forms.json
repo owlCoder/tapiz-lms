@@ -98,8 +98,8 @@
     "toastLinkCopied": "Линк копиран у привремену меморију",
     "toastExcelOk": "Ексел фајл са одговорима креиран",
     "toastExcelError": "Грешка при извозу у Ексел",
-    "toastPdfOk": "ПДФ са подацима креиран",
-    "toastPdfError": "Грешка при извозу у ПДФ"
+    "toastPdfOk": "PDF са подацима креиран",
+    "toastPdfError": "Грешка при извозу у PDF"
   },
   "public": {
     "requiredField": "Ово поље је обавезно",
@@ -117,7 +117,7 @@
   "copyPublicLink": "Копирај јавни линк",
   "copyLink": "Копирај линк",
   "exportExcel": "Извоз у Ексел",
-  "exportPdf": "Извоз у ПДФ",
+  "exportPdf": "Извоз у PDF",
   "back": "Назад",
   "questionTypes": {
     "short": "Кратак текст",

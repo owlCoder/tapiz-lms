@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { PLAN_ACCENTS, PLAN_LABELS, type PlanType } from "./planConfig";
 
 export interface PlanDef {
@@ -15,64 +16,39 @@ export interface PlanDef {
   highlighted: boolean;
 }
 
-export const PLANS: PlanDef[] = [
-  {
-    type: "starter",
-    name: PLAN_LABELS.starter,
-    price: "Besplatno",
-    accent: PLAN_ACCENTS.starter,
-    badge: "UVEK BESPLATNO",
-    badgeColor: "#378ADD",
-    desc: "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
-    features: [
-      "Do 2 predmeta",
-      "QR evidencija prisustva",
-      "Bodovne tabele",
-      "PDF izvoz",
-      "2FA zaštita",
-    ],
-    cta: "Počni odmah",
-    ctaLink: "/register",
-    highlighted: false,
-  },
-  {
-    type: "pro",
-    name: PLAN_LABELS.pro,
-    price: "Besplatno",
-    period: "tokom beta faze",
-    accent: PLAN_ACCENTS.pro,
-    badge: "NAJPOPULARNIJI",
-    badgeColor: "#1D9E75",
-    desc: "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
-    features: [
-      "Neograničen broj predmeta",
-      "Napredna analitika i trendovi",
-      "Upravljanje studentima i grupama",
-      "CSV + PDF izvoz",
-      "Kvizovi i provera znanja",
-      "Izveštaji o izostancima",
-      "Prioritetna podrška",
-    ],
-    cta: "Kreirajte Pro nalog",
-    ctaLink: "/register",
-    highlighted: true,
-  },
-  {
-    type: "institution",
-    name: PLAN_LABELS.institution,
-    price: "Po dogovoru",
-    accent: PLAN_ACCENTS.institution,
-    desc: "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
-    features: [
-      "Sve iz Pro plana",
-      "Višekorisnički admin panel",
-      "SSO integracija",
-      "Prilagođen onboarding",
-      "SLA garancija dostupnosti",
-      "Dedicirani account manager",
-    ],
-    cta: "Kontaktirajte nas",
-    ctaLink: "mailto:admin@example.com",
-    highlighted: false,
-  },
+export interface PlanMeta {
+  type: PlanType;
+  accent: string;
+  badgeColor?: string;
+  ctaLink: string;
+  highlighted: boolean;
+}
+
+export const PLAN_BASES: PlanMeta[] = [
+  { type: "starter",     accent: PLAN_ACCENTS.starter,     badgeColor: "#378ADD", ctaLink: "/register",                      highlighted: false },
+  { type: "pro",         accent: PLAN_ACCENTS.pro,         badgeColor: "#1D9E75", ctaLink: "/register",                      highlighted: true  },
+  { type: "institution", accent: PLAN_ACCENTS.institution,                        ctaLink: "mailto:admin@example.com",    highlighted: false },
 ];
+
+const PLAN_META: Record<PlanType, PlanMeta> = Object.fromEntries(
+  PLAN_BASES.map((b) => [b.type, b])
+) as Record<PlanType, PlanMeta>;
+
+export function usePlanData(): PlanDef[] {
+  const { t } = useTranslation("dashboard");
+
+  return (["starter", "pro", "institution"] as PlanType[]).map((type) => ({
+    type,
+    name:      PLAN_LABELS[type],
+    price:     t(`plan.${type}.price`),
+    period:    t(`plan.${type}.period`) || undefined,
+    badge:     t(`plan.${type}.badge`) || undefined,
+    badgeColor: PLAN_META[type].badgeColor,
+    accent:    PLAN_ACCENTS[type],
+    desc:      t(`plan.${type}.desc`),
+    features:  t(`plan.${type}.features`, { returnObjects: true }) as string[],
+    cta:       t(`plan.${type}.cta`),
+    ctaLink:   PLAN_META[type].ctaLink,
+    highlighted: PLAN_META[type].highlighted,
+  }));
+}

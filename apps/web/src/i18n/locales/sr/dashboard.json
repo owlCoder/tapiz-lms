@@ -275,7 +275,8 @@
         "Bodovne tabele",
         "PDF izvoz",
         "2FA zaštita"
-      ]
+      ],
+      "cta": "Počni odmah"
     },
     "pro": {
       "price": "Besplatno",
@@ -290,7 +291,8 @@
         "Kvizovi i provera znanja",
         "Izveštaji o izostancima",
         "Prioritetna podrška"
-      ]
+      ],
+      "cta": "Kreirajte Pro nalog"
     },
     "institution": {
       "price": "Po dogovoru",
@@ -304,7 +306,13 @@
         "Prilagođen onboarding",
         "SLA garancija dostupnosti",
         "Dedicirani account manager"
-      ]
+      ],
+      "cta": "Kontaktirajte nas"
+    },
+    "dialog": {
+      "title": "Nadogradite plan",
+      "subtitle": "Otključajte više predmeta i naprednih funkcionalnosti",
+      "contact": "Za pitanja kontaktirajte"
     }
   },
   "fm": {

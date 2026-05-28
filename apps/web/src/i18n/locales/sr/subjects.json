@@ -274,7 +274,11 @@
   "list": {
     "emptyActive": "Nemate aktivnih predmeta.",
     "emptyInactive": "Nemate neaktivnih predmeta.",
-    "dragTooltip": "Prevuci za promenu redosleda"
+    "dragTooltip": "Prevuci za promenu redosleda",
+    "hiddenSubjects_one": "+{{count}} skriven predmet",
+    "hiddenSubjects_few": "+{{count}} skrivena predmeta",
+    "hiddenSubjects_other": "+{{count}} skrivenih predmeta",
+    "upgradeForAccess": "Nadogradite za puni pristup"
   },
   "card": {
     "inactive": "neaktivan",

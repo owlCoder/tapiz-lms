@@ -27,7 +27,7 @@ export { MessageField, RecipientModeSelector, SendNotificationFooter, SendNotifi
 export type { SendNotificationModalProps, RecipientMode, SendNotificationModalManager } from "./notifications";
 export { AdminGuide, FMGuide, OnboardingWizard, ProgressBar, QrStep, SessionStep, StepStrip, StudentsStep, SubjectStep, WelcomeStep } from "./onboarding";
 export type { OnboardingWizardProps } from "./onboarding";
-export { PlanGate, PlanStatusCard, UpgradePrompt, usePlan, PLAN_TYPES, PLAN_FEATURES, PLAN_LABELS, PLAN_ACCENTS, PLANS, planService } from "./plan";
+export { PlanGate, PlanStatusCard, UpgradePrompt, usePlan, usePlanData, PLAN_BASES, PLAN_TYPES, PLAN_FEATURES, PLAN_LABELS, PLAN_ACCENTS, planService } from "./plan";
 export type { PlanType, FeatureKey, PlanDef } from "./plan";
 export { AssistantPostList, PostAttachmentList, PostDetailModal, PostEditor, AssistantPostRow, PostsEmptyState, PostsHeader, useAssistantPostListManager, PAGE_SIZE, PostCard, PostCardContent, PostCardFooter, PostCardHeader, PostEditorModal, PostEditorModalFooter, usePostEditorModalManager, POST_INPUT_CLASSNAME, POST_LABEL_CLASSNAME, PendingPostFileList, PostForm, PostFormActions, PostFormAttachmentsSection, PostFormFields, PostFormHeader, PostPublishToggle, usePostFormManager, PREVIEW_LIMIT, PostList, StudentPostCard, usePostListManager, extractPlainText, parsePostContent, postService } from "./posts";
 export type { AssistantPostListProps, AssistantPostRowProps, PostCardProps, PostEditorModalProps, PostEditorModalManager, PostFormProps, PostFormManager, PostListProps, PostEditorState, PostAttachmentDto, PostDetailDto, PostSummaryDto, PostPage } from "./posts";

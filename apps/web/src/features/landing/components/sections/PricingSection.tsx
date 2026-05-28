@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { PLANS } from "../../../plan/planData";
+import { PLAN_BASES } from "../../../plan/models/planData";
 
 function CheckIcon({ color }: { color: string }) {
   return (
@@ -13,7 +13,7 @@ function CheckIcon({ color }: { color: string }) {
 export function PricingSection() {
   const { t } = useNamespace('landing');
 
-  const translatedPlans = PLANS.map((plan) => {
+  const translatedPlans = PLAN_BASES.map((plan) => {
     const key = plan.type as "starter" | "pro" | "institution";
     const pt = t(`pricing.plans.${key}`, { returnObjects: true }) as {
       name: string; price: string; period?: string; badge?: string; description: string; features: string[]; cta: string;

@@ -274,7 +274,10 @@
   "list": {
     "emptyActive": "Vous n'avez aucune matière active.",
     "emptyInactive": "Vous n'avez aucune matière inactive.",
-    "dragTooltip": "Glisser pour réorganiser"
+    "dragTooltip": "Glisser pour réorganiser",
+    "hiddenSubjects_one": "+{{count}} matière masquée",
+    "hiddenSubjects_other": "+{{count}} matières masquées",
+    "upgradeForAccess": "Améliorez pour un accès complet"
   },
   "card": {
     "inactive": "inactive",

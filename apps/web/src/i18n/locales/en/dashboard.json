@@ -275,11 +275,12 @@
         "Score sheets",
         "PDF export",
         "2FA protection"
-      ]
+      ],
+      "cta": "Get started"
     },
     "pro": {
       "price": "Free",
-      "period": "during beta phase",
+      "period": "during beta",
       "badge": "MOST POPULAR",
       "desc": "Full access to all features for active assistants and teachers.",
       "features": [
@@ -290,10 +291,11 @@
         "Quizzes and knowledge assessment",
         "Absence reports",
         "Priority support"
-      ]
+      ],
+      "cta": "Create Pro account"
     },
     "institution": {
-      "price": "By arrangement",
+      "price": "Custom pricing",
       "period": "",
       "badge": "",
       "desc": "For faculties and universities that want centralized management.",
@@ -304,7 +306,13 @@
         "Custom onboarding",
         "SLA availability guarantee",
         "Dedicated account manager"
-      ]
+      ],
+      "cta": "Contact us"
+    },
+    "dialog": {
+      "title": "Upgrade your plan",
+      "subtitle": "Unlock more subjects and advanced features",
+      "contact": "For questions, contact"
     }
   },
   "fm": {

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Book, Info, Plus, X } from "../../../shared/components/icons";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Button } from "../../../shared/components/ui/forms/Button";
@@ -12,6 +13,7 @@ import {
   SubjectListPanel,
   useSubjectsPageController,
 } from "../../../features/subjects";
+import { usePlan, UpgradePlanDialog } from "../../../features/plan";
 
 function SubjectsPageLoading() {
   return (
@@ -29,12 +31,19 @@ function SubjectsPageLoading() {
   );
 }
 
+const FREE_PLAN_SUBJECT_LIMIT = 2;
+
 export default function SubjectsPage() {
   const controller = useSubjectsPageController();
   const { form, t } = controller;
+  const { isStarter } = usePlan();
+  const [showUpgradeDialog, setShowUpgradeDialog] = useState(false);
+  const atSubjectLimit = isStarter && controller.subjects.length >= FREE_PLAN_SUBJECT_LIMIT;
 
   return (
     <Layout wide>
+      {showUpgradeDialog && <UpgradePlanDialog onClose={() => setShowUpgradeDialog(false)} />}
+
       {controller.confirmDeactivate && (
         <ConfirmDialog
           icon={<X className="text-red-800" size={20} />}
@@ -69,7 +78,11 @@ export default function SubjectsPage() {
               title={t("page.title")}
               subtitle={t("page.subtitle", { count: controller.subjects.length })}
               icon={<Book size={18} className="mt-1 shrink-0 text-primary-600" />}
-              action={<Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>{t("page.newSubject")}</Button>}
+              action={
+                atSubjectLimit
+                  ? <Button variant="ghost" onClick={() => setShowUpgradeDialog(true)} icon={<Plus size={14} />}>{t("page.newSubject")}</Button>
+                  : <Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>{t("page.newSubject")}</Button>
+              }
             />
 
             <InfoBanner text={t("page.info")} />
@@ -119,6 +132,8 @@ export default function SubjectsPage() {
                   onToggleSelfEnrollment={controller.handleToggleSelfEnrollment}
                   onHover={controller.handleHover}
                   onReorder={controller.handleReorder}
+                  isFreePlan={isStarter}
+                  onUpgrade={() => setShowUpgradeDialog(true)}
                 />
               </div>
 

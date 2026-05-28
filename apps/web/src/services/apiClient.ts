@@ -47,9 +47,15 @@ async function tryRefreshToken(): Promise<string | null> {
         }
         const stored = localStorage.getItem("user");
         if (stored) {
-          const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));
-          if (parsedUser.success) {
-            localStorage.setItem("user", JSON.stringify({ ...parsedUser.data, token: newToken }));
+          try {
+            const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));
+            if (parsedUser.success) {
+              localStorage.setItem("user", JSON.stringify({ ...parsedUser.data, token: newToken }));
+            } else {
+              localStorage.removeItem("user");
+            }
+          } catch {
+            localStorage.removeItem("user");
           }
         }
         window.dispatchEvent(new Event("auth-updated"));
