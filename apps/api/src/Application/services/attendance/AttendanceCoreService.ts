@@ -3,6 +3,7 @@ import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendan
 import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
@@ -19,6 +20,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     private sessionRepo: ISessionBaseRepository,
     private studentRepo: IStudentBaseRepository,
     private readonly logger: ILogger,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {
@@ -167,11 +169,17 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     return Ok({ attendances: attendancesResult.value, totalSessions: countResult.value });
   }
 
-  async getAllBySubject(subjectId: number): Promise<Result<Attendance[]>> {
+  async getAllBySubject(subjectId: number, assistantId: number): Promise<Result<Attendance[]>> {
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.attendanceBaseRepo.findAllBySubject(subjectId);
   }
 
-  async manualAdd(subjectId: number, studentId: number, sessionId: number): Promise<Result<Attendance>> {
+  async manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> {
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
@@ -179,13 +187,13 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     if (session.subject?.id !== subjectId) return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
-    const existingResult = await this.attendanceBaseRepo.findByStudentAndSession(studentId, sessionId);
-    if (!existingResult.ok) return existingResult;
-    if (existingResult.value) return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
-    return this.attendanceBaseRepo.save(studentResult.value, session);
+    return this.attendanceBaseRepo.saveOrSkipDuplicate(studentResult.value, session);
   }
 
-  async manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> {
+  async manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> {
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
@@ -196,7 +204,10 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     return Ok({ ...result.value, invalidStudents: [] });
   }
 
-  async manualDelete(attendanceId: number, subjectId: number): Promise<Result<void>> {
+  async manualDelete(attendanceId: number, subjectId: number, assistantId: number): Promise<Result<void>> {
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const attendanceResult = await this.attendanceBaseRepo.findById(attendanceId);
     if (!attendanceResult.ok) return attendanceResult;
     const attendance = attendanceResult.value;

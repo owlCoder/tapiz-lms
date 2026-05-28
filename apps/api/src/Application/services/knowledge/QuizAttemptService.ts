@@ -67,19 +67,31 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (attempt.submittedAt) return Err("Ovaj pokušaj je već predat", StatusByCode[ErrorCode.VALIDATION]);
 
+    const quizResult = await this.quizReadRepo.findById(attempt.quiz_id);
+    if (!quizResult.ok) return quizResult;
+    const quiz = quizResult.value;
+    if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    const now = new Date();
+    if (quiz.closesAt && now > new Date(quiz.closesAt))
+      return Err("Rok za predaju kviza je istekao", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (quiz.durationMinutes) {
+      const deadline = new Date(attempt.startedAt.getTime() + quiz.durationMinutes * 60_000);
+      if (now > deadline)
+        return Err("Vreme za predaju je isteklo", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+
     const bankResult = await this.questionRepo.findQuestionsByIds(attempt.questionOrder);
     if (!bankResult.ok) return bankResult;
 
-    const quizResult = await this.quizReadRepo.findById(attempt.quiz_id);
-    const quiz = quizResult.ok ? quizResult.value : null;
-    const penaltyFactor = quiz?.penaltyPercent ? quiz.penaltyPercent / 100 : 0;
+    const penaltyFactor = quiz.penaltyPercent ? quiz.penaltyPercent / 100 : 0;
 
     const { totalScore, maxScore, answers } = scoreSubmission(bankResult.value, dto, penaltyFactor);
 
     const submitResult = await this.quizAttemptRepo.submitAttempt(attemptId, totalScore, maxScore, answers);
     if (!submitResult.ok) return submitResult;
 
-    if (quiz?.scoreColumnId) {
+    if (quiz.scoreColumnId) {
       const colId = quiz.scoreColumnId;
       const colResult = await this.scoreColumnRepo.findColumnById(colId);
       if (colResult.ok && colResult.value?.sheet) {

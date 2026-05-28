@@ -34,7 +34,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   // GET /all?subjectId=N — assistant: all attendances for a subject
   r.get("/all", authenticate, authorize("assistant"), async (c) => {
     const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await attendanceService.getAllBySubject(subjectId);
+    const result = await attendanceService.getAllBySubject(subjectId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -42,7 +42,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   // GET /stats?subjectId=N
   r.get("/stats", authenticate, authorize("assistant"), async (c) => {
     const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await attendanceService.getStatsBySubject(subjectId);
+    const result = await attendanceService.getStatsBySubject(subjectId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -57,6 +57,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       query.sortKey,
       query.sortDir,
       query.absenceThreshold,
+      c.get("user").sub,
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -65,7 +66,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   // GET /matrix?subjectId=N
   r.get("/matrix", authenticate, authorize("assistant"), async (c) => {
     const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await attendanceService.getMatrixBySubject(subjectId);
+    const result = await attendanceService.getMatrixBySubject(subjectId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -78,6 +79,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       body.subjectId,
       body.studentId,
       body.sessionId,
+      c.get("user").sub,
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
@@ -86,7 +88,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   // POST /manual-bulk — assistant: bulk record attendances
   r.post("/manual-bulk", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, manualBulkAttendanceBodySchema);
-    const result = await attendanceService.manualBulkAdd(body.subjectId, body.studentIds, body.sessionId);
+    const result = await attendanceService.manualBulkAdd(body.subjectId, body.studentIds, body.sessionId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
 
     const { added, duplicates } = result.value;
@@ -100,7 +102,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
     const { id } = parseParams(c, attendanceIdParamSchema);
     const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await attendanceService.manualDelete(id, subjectId);
+    const result = await attendanceService.manualDelete(id, subjectId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Prisustvo obrisano" });
   });

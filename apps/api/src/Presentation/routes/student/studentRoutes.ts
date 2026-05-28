@@ -17,7 +17,7 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
     const enrollmentYear = queryData.enrollmentYear;
     const sortField = queryData.sortField;
     const sortDir = queryData.sortDir;
-    const result = await svc.getAllStudentsPaged(query, search, smer, enrollmentYear, sortField, sortDir);
+    const result = await svc.getAllStudentsPaged(query, search, smer, enrollmentYear, sortField, sortDir, c.get("user").facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

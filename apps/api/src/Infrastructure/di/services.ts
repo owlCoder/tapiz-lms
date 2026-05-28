@@ -118,8 +118,8 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const subjectService       = new SubjectService(subjectBaseSvc, subjectAssistantSvc, subjectEnrollmentSvc);
 
   // ── Attendance ───────────────────────────────────────────────────────────────
-  const attendanceCoreSvc  = new AttendanceBaseService(r.attendanceBaseRepo, r.enrollmentChecker, r.sessionRepo, r.studentRepo, logger);
-  const attendanceStatsSvc = new AttendanceStatisticsService(r.attendanceStatsRepo);
+  const attendanceCoreSvc  = new AttendanceBaseService(r.attendanceBaseRepo, r.enrollmentChecker, r.sessionRepo, r.studentRepo, logger, r.subjectAssistantRepo);
+  const attendanceStatsSvc = new AttendanceStatisticsService(r.attendanceStatsRepo, r.subjectAssistantRepo);
   const attendanceService  = new AttendanceService(attendanceCoreSvc, attendanceStatsSvc);
 
   // ── Session ──────────────────────────────────────────────────────────────────

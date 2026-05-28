@@ -148,4 +148,18 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
       return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
+
+  async saveOrSkipDuplicate(student: Student, session: Session): Promise<Result<Attendance>> {
+    try {
+      const rows = await this.db
+        .insert(attendances)
+        .values({ student_id: student.id, session_id: session.id })
+        .onConflictDoNothing()
+        .returning();
+      if (rows.length === 0) return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
+      return Ok(buildAttendance(rows[0], student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>));
+    } catch {
+      return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 }

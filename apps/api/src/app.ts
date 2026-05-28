@@ -76,7 +76,11 @@ const app = new Hono().basePath("/api");
 
 app.use("*", secureHeaders());
 
-const allowedOrigins = process.env.CLIENT_URL?.split(',').map(url => url.trim()) ?? [];
+const clientUrl = process.env.CLIENT_URL;
+if (!clientUrl && process.env.NODE_ENV === "production") {
+  throw new Error("CLIENT_URL must be set in production");
+}
+const allowedOrigins = clientUrl?.split(',').map(url => url.trim()) ?? [];
 app.use("*", cors({
   origin: (origin) => allowedOrigins.length === 0 ? '*' : (allowedOrigins.includes(origin) ? origin : null),
   credentials: true,

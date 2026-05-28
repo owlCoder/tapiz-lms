@@ -1,4 +1,4 @@
-import { eq, and, asc, isNull, isNotNull, inArray, count, sql } from "drizzle-orm";
+import { eq, and, asc, isNull, inArray, count, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizAttempts, attemptAnswers, questions, questionOptions, quizzes } from "../../db/schema";
 import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
@@ -19,7 +19,6 @@ export class QuizAttemptLifecycleRepository {
         .where(and(
           eq(quizAttempts.quiz_id, quizId),
           eq(quizAttempts.student_id, studentId),
-          isNotNull(quizAttempts.submittedAt),
         ));
       return Ok(total);
     } catch (err) {
