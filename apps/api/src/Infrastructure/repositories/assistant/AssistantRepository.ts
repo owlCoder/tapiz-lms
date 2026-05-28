@@ -136,10 +136,10 @@ export class AssistantRepository implements IAssistantRepository {
     }
   }
 
-  async findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>> {
+  async findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>> {
     try {
       const rows = await this.db
-        .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email })
+        .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email, isActive: assistants.isActive, departmentId: assistants.departmentId, chairId: assistants.chairId })
         .from(assistants)
         .where(eq(assistants.facultyId, facultyId))
         .orderBy(asc(assistants.lastName));

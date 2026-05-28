@@ -55,6 +55,15 @@ export const studyProgramActivateSchema = z.object({
   isActive: z.boolean(),
 });
 
+export const assignAssistantSchema = z.object({
+  assistantId: z.number().int().positive(),
+  departmentId: z.number().int().positive(),
+});
+
+export const unassignAssistantSchema = z.object({
+  assistantId: z.number().int().positive(),
+});
+
 export const idParamSchema = z.object({
   id,
 });

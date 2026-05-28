@@ -105,8 +105,19 @@ export class FacultyManagerService implements IFacultyManagerService {
 
   // ── Assistants ──────────────────────────────────────────────────────────────
 
-  async getAssistants(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>> {
+  async getAssistants(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>> {
     return this.assistantRepo.findByFaculty(facultyId);
+  }
+
+  async assignAssistantToChair(assistantId: number, facultyId: number, chairId: number | null, departmentId: number | null): Promise<Result<void>> {
+    const result = await this.assistantRepo.findById(assistantId);
+    if (!result.ok) return result;
+    if (result.value.facultyId !== facultyId) {
+      return Err("Asistent ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    const updated = { ...result.value, chairId, departmentId };
+    await this.assistantRepo.update(updated as Assistant);
+    return Ok(undefined);
   }
 
   async getAssistantById(id: number, facultyId: number): Promise<Result<Assistant>> {

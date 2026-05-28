@@ -463,3 +463,18 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_quiz_attempt_active
 -- Pokriva countAttempts (submittedAt IS NOT NULL) i autoSubmit lookup.
 CREATE INDEX IF NOT EXISTS idx_quiz_attempts_quiz_student_submitted
   ON quiz_attempts (quiz_id, student_id, "submittedAt");
+
+-- ══════════════════════════════════════════════════════════════
+-- FK fix — assistants.departmentId / chairId: ON DELETE SET NULL
+-- Brisanje katedre ili departmana automatski nulluje vezu na asistentu.
+-- ══════════════════════════════════════════════════════════════
+ALTER TABLE assistants DROP CONSTRAINT IF EXISTS assistants_departmentId_fkey;
+ALTER TABLE assistants DROP CONSTRAINT IF EXISTS assistants_chairId_fkey;
+ALTER TABLE assistants DROP CONSTRAINT IF EXISTS "assistants_departmentId_fkey";
+ALTER TABLE assistants DROP CONSTRAINT IF EXISTS "assistants_chairId_fkey";
+
+ALTER TABLE assistants
+  ADD CONSTRAINT "assistants_departmentId_fkey"
+    FOREIGN KEY ("departmentId") REFERENCES departments(id) ON DELETE SET NULL,
+  ADD CONSTRAINT "assistants_chairId_fkey"
+    FOREIGN KEY ("chairId") REFERENCES chairs(id) ON DELETE SET NULL;

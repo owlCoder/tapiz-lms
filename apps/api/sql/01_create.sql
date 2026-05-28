@@ -121,8 +121,8 @@ CREATE TABLE assistants (
   -- Institutional affiliation (nullable)
   "universityId"        INTEGER                REFERENCES universities(id),
   "facultyId"           INTEGER                REFERENCES faculties(id),
-  "departmentId"        INTEGER                REFERENCES departments(id),
-  "chairId"             INTEGER                REFERENCES chairs(id)
+  "departmentId"        INTEGER                REFERENCES departments(id) ON DELETE SET NULL,
+  "chairId"             INTEGER                REFERENCES chairs(id) ON DELETE SET NULL
 );
 
 -- ── subjects ─────────────────────────────────────────────────

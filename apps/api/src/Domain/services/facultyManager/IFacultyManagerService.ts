@@ -18,7 +18,8 @@ export interface IFacultyManagerService {
   updateChair(id: number, facultyId: number, data: ChairUpdateDto): Promise<Result<Chair>>;
   deleteChair(id: number, facultyId: number): Promise<Result<void>>;
 
-  getAssistants(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email">[]>>;
+  getAssistants(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>>;
+  assignAssistantToChair(assistantId: number, facultyId: number, chairId: number | null, departmentId: number | null): Promise<Result<void>>;
   getAssistantById(id: number, facultyId: number): Promise<Result<Assistant>>;
   createAssistant(facultyId: number, data: CreateFacultyAssistantDto): Promise<Result<Assistant>>;
   updateAssistant(id: number, facultyId: number, data: Partial<Pick<Assistant, "firstName" | "lastName" | "email" | "departmentId" | "chairId">>): Promise<Result<void>>;

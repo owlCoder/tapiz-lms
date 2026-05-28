@@ -5,6 +5,7 @@ import type { IFacultyManagerService } from "../../../Domain/services/facultyMan
 import {
   createDepartmentSchema, updateDepartmentSchema,
   createChairSchema, updateChairSchema,
+  assignAssistantSchema, unassignAssistantSchema,
   idParamSchema, departmentIdParamSchema,
 } from "../../schemas/faculty-manager/facultyManagerSchemas";
 
@@ -86,6 +87,27 @@ export function createFmDepartmentRouter(fmService: IFacultyManagerService): Hon
     const result = await fmService.deleteChair(id, facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Katedra obrisana" });
+  });
+
+  // ── Chair assistant assignment ───────────────────────────────────────────────
+
+  r.post("/chairs/:id/assign-assistant", async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const { id: chairId } = parseParams(c, idParamSchema);
+    const body = await parseBody(c, assignAssistantSchema);
+    const result = await fmService.assignAssistantToChair(body.assistantId, facultyId, chairId, body.departmentId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Asistent dodeljen katedri" });
+  });
+
+  r.post("/chairs/:id/unassign-assistant", async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const body = await parseBody(c, unassignAssistantSchema);
+    const result = await fmService.assignAssistantToChair(body.assistantId, facultyId, null, null);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Asistent uklonjen sa katedre" });
   });
 
   return r;
