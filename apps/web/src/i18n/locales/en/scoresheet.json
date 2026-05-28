@@ -61,9 +61,9 @@
     "columnDeleted": "Column deleted.",
     "columnUpdated": "Column updated.",
     "xlsxCreated": "Excel file created.",
-    "xlsxError": "Check connection to Evident XLSX API service.",
+    "xlsxError": "Check connection to Tapiz Excel API service.",
     "pdfCreated": "PDF file created.",
-    "pdfError": "Check connection to Evident PDF API service.",
+    "pdfError": "Check connection to Tapiz PDF API service.",
     "locked": "Sheet locked.",
     "unlocked": "Sheet unlocked.",
     "lockError": "Error locking sheet."

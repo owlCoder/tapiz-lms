@@ -61,9 +61,9 @@
     "columnDeleted": "Colonne supprimée.",
     "columnUpdated": "Colonne mise à jour.",
     "xlsxCreated": "Fichier Excel créé.",
-    "xlsxError": "Vérifiez la connexion au service Evident XLSX API.",
+    "xlsxError": "Vérifiez la connexion au service Tapiz Excel API.",
     "pdfCreated": "Fichier PDF créé.",
-    "pdfError": "Vérifiez la connexion au service Evident PDF API.",
+    "pdfError": "Vérifiez la connexion au service Tapiz PDF API.",
     "locked": "Feuille verrouillée.",
     "unlocked": "Feuille déverrouillée.",
     "lockError": "Erreur lors du verrouillage."

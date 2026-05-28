@@ -61,9 +61,9 @@
     "columnDeleted": "Oszlop törölve.",
     "columnUpdated": "Oszlop frissítve.",
     "xlsxCreated": "Excel fájl létrehozva.",
-    "xlsxError": "Ellenőrizze az Evident XLSX API szolgáltatással való kapcsolatot.",
+    "xlsxError": "Ellenőrizze a Tapiz Excel API szolgáltatással való kapcsolatot.",
     "pdfCreated": "PDF fájl létrehozva.",
-    "pdfError": "Ellenőrizze az Evident PDF API szolgáltatással való kapcsolatot.",
+    "pdfError": "Ellenőrizze a Tapiz PDF API szolgáltatással való kapcsolatot.",
     "locked": "Táblázat zárolva.",
     "unlocked": "Zárolás feloldva.",
     "lockError": "Hiba a zárolás során."
