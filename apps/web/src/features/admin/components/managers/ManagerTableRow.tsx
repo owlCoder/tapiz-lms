@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Edit, Trash, UserCheck, UserMinus } from "../../../../shared/components/icons";
+import { Edit, Refresh, Trash, UserCheck, UserMinus } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { ManagerEditFormCell } from "./ManagerEditFormCell";
@@ -26,12 +26,13 @@ interface Props {
   onEdit: (m: FacultyManager) => void;
   onToggleActive: (m: FacultyManager) => void;
   onDelete: (m: FacultyManager) => void;
+  onResetPassword: (m: FacultyManager) => void;
   onSaveEdit: () => void;
   onCancelEdit: () => void;
   editPending: boolean;
 }
 
-export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, facultyLabel, universities, allFaculties, onEdit, onToggleActive, onDelete, onSaveEdit, onCancelEdit, editPending }: Props) {
+export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, facultyLabel, universities, allFaculties, onEdit, onToggleActive, onDelete, onResetPassword, onSaveEdit, onCancelEdit, editPending }: Props) {
   const { t } = useNamespace('admin');
   const facLabel = m.facultyShortName ?? facultyLabel(m.facultyId);
 
@@ -60,6 +61,7 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
         onClick={() => onToggleActive(m)}>
         {m.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate")}
       </Button>
+      <Button variant="outline-secondary" size="xs" icon={<Refresh size={12} />} onClick={() => onResetPassword(m)}>{t("facultyManagers.confirm.resetLabel")}</Button>
       <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>{t("shared.actions.delete")}</Button>
     </div>
   );

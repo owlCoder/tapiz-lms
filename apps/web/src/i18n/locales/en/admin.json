@@ -214,7 +214,15 @@
       "activateLabel": "Activate",
       "deleteTitle": "Delete \"{{firstName}} {{lastName}}\"?",
       "deleteDesc": "The manager's account will be permanently deleted. This action is irreversible.",
-      "deleteLabel": "Delete"
+      "deleteLabel": "Delete",
+      "resetTitle": "Reset password?",
+      "resetDesc": "Password for {{firstName}} {{lastName}} will be reset. A temporary password will be shown.",
+      "resetLabel": "Reset password",
+      "resetSuccessTitle": "Password reset",
+      "resetSuccessDesc": "Temporary password for {{firstName}} {{lastName}}:",
+      "resetPasswordCopy": "Copy password",
+      "resetPasswordCopied": "Copied!",
+      "resetPasswordClose": "Close"
     }
   },
   "fm": {

@@ -30,6 +30,7 @@ export {
   Refresh,
   UserPlus,
   UserMinus,
+  UserCog,
   Check,
   X,
   Grid,

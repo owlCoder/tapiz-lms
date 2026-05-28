@@ -214,7 +214,15 @@
       "activateLabel": "Активирај",
       "deleteTitle": "Обрисати \"{{firstName}} {{lastName}}\"?",
       "deleteDesc": "Налог менаџера ће бити трајно обрисан. Ова акција је неповратна.",
-      "deleteLabel": "Обриши"
+      "deleteLabel": "Обриши",
+      "resetTitle": "Ресетовати лозинку?",
+      "resetDesc": "Лозинка менаџера {{firstName}} {{lastName}} биће ресетована. Приказаће се привремена лозинка.",
+      "resetLabel": "Ресетуј лозинку",
+      "resetSuccessTitle": "Лозинка је ресетована",
+      "resetSuccessDesc": "Привремена лозинка за {{firstName}} {{lastName}}:",
+      "resetPasswordCopy": "Копирај лозинку",
+      "resetPasswordCopied": "Копирано!",
+      "resetPasswordClose": "Затвори"
     }
   },
   "fm": {

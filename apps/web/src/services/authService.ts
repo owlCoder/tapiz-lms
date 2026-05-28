@@ -44,7 +44,7 @@ export const authService = {
     apiClient.post<{ message: string }>("/auth/register", data),
 
   resetStudentPassword: (studentId: number) =>
-    apiClient.post<{ message: string }>("/auth/reset-student-password", { studentId }),
+    apiClient.post<{ message: string; temporaryPassword: string }>("/auth/reset-student-password", { studentId }),
 
   changePassword: (currentPassword: string, newPassword: string) =>
     apiClient.post<{ message: string }>("/auth/change-password", { currentPassword, newPassword }),

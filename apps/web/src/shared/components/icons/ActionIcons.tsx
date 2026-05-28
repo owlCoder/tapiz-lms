@@ -53,6 +53,15 @@ export const UserMinus = ({ size = 14, className, style }: IconProps) => (
   </svg>
 );
 
+export const UserCog = ({ size = 14, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <circle cx="19" cy="19" r="2" />
+    <path d="M19 15v2M19 21v2M15.27 16.27l1.42 1.42M22.31 21.31l-1.42-1.42M15 19h2M21 19h2M15.27 21.73l1.42-1.42M22.31 16.69l-1.42 1.42" />
+  </svg>
+);
+
 export const Check = ({ size = 16, className, style }: IconProps) => (
   <svg {...base(null, size, style)} strokeWidth={2} className={className}>
     <polyline points="20 6 9 17 4 12" />

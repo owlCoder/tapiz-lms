@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
@@ -42,6 +43,8 @@ export default function StudentsPage() {
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
   const [editStudent, setEditStudent] = useState<Student | null>(null);
   const [addStudentOpen, setAddStudentOpen] = useState(false);
+  const [resetResult, setResetResult] = useState<{ student: Student; temporaryPassword: string } | null>(null);
+  const [copied, setCopied] = useState(false);
   const { showToast } = useToast();
 
   const handleSearchChange = (value: string) => {
@@ -61,10 +64,12 @@ export default function StudentsPage() {
 
   const handleResetConfirm = async () => {
     if (!confirmStudent) return;
-    resetPassword.mutate(confirmStudent.id, {
+    const student = confirmStudent;
+    resetPassword.mutate(student.id, {
       onSuccess: (data) => {
-        showToast(data.message, true);
         setConfirmStudent(null);
+        setResetResult({ student, temporaryPassword: data.temporaryPassword });
+        setCopied(false);
       },
       onError: (err: unknown) => {
         const axiosErr = err as import("axios").AxiosError<{ message?: string }>;
@@ -73,6 +78,14 @@ export default function StudentsPage() {
       },
     });
   };
+
+  const handleCopyPassword = useCallback(() => {
+    if (!resetResult) return;
+    navigator.clipboard.writeText(resetResult.temporaryPassword).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }, [resetResult]);
 
   const handleEditSave = (data: Partial<Student>) => {
     if (!editStudent) return;
@@ -130,6 +143,37 @@ export default function StudentsPage() {
           onCancel={() => setConfirmStudent(null)}
           icon={<Refresh size={22} />}
         />
+      )}
+      {resetResult && (
+        <BaseModal
+          isOpen
+          onClose={() => setResetResult(null)}
+          title={t("studentsPage.resetSuccessTitle")}
+          icon={<Refresh size={22} />}
+          xShown
+          size="sm"
+        >
+          <div className="space-y-4">
+            <p className="text-sm text-ink-600">
+              {t("studentsPage.resetSuccessDesc", {
+                name: `${resetResult.student.firstName} ${resetResult.student.lastName}`,
+              })}
+            </p>
+            <div className="flex items-center gap-2 rounded-md border border-border bg-ink-100 px-3 py-2">
+              <code className="flex-1 select-all font-mono text-sm text-primary-400 break-all">
+                {resetResult.temporaryPassword}
+              </code>
+              <Button variant="secondary" onClick={handleCopyPassword} className="shrink-0">
+                {copied ? t("studentsPage.resetPasswordCopied") : t("studentsPage.resetPasswordCopy")}
+              </Button>
+            </div>
+            <div className="flex justify-end">
+              <Button variant="primary" onClick={() => setResetResult(null)}>
+                {t("studentsPage.resetPasswordClose")}
+              </Button>
+            </div>
+          </div>
+        </BaseModal>
       )}
       {editStudent && (
         <EditStudentModal

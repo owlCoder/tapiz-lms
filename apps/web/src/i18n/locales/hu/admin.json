@@ -214,7 +214,15 @@
       "activateLabel": "Aktiválás",
       "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?",
       "deleteDesc": "A menedzser fiókja véglegesen törlésre kerül. Ez a művelet visszafordíthatatlan.",
-      "deleteLabel": "Törlés"
+      "deleteLabel": "Törlés",
+      "resetTitle": "Jelszó visszaállítása?",
+      "resetDesc": "{{firstName}} {{lastName}} jelszava visszaállításra kerül. Egy ideiglenes jelszó jelenik meg.",
+      "resetLabel": "Jelszó visszaállítása",
+      "resetSuccessTitle": "Jelszó visszaállítva",
+      "resetSuccessDesc": "Ideiglenes jelszó {{firstName}} {{lastName}} számára:",
+      "resetPasswordCopy": "Jelszó másolása",
+      "resetPasswordCopied": "Másolva!",
+      "resetPasswordClose": "Bezárás"
     }
   },
   "fm": {
