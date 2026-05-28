@@ -1,27 +1,27 @@
 import { z } from "zod";
 import type { ZodTypeAny } from "zod";
-import * as authSchemas from "../schemas/authSchemas";
+import * as authSchemas from "../schemas/auth/authSchemas";
 import * as subjectSchemas from "../schemas/subjectSchemas";
 import * as sessionSchemas from "../schemas/sessionSchemas";
-import * as scoreSheetSchemas from "../schemas/scoreSheetSchemas";
+import * as scoreSheetSchemas from "../schemas/scoresheet/scoreSheetSchemas";
 import * as formSchemas from "../schemas/formSchemas";
 import * as todoSchemas from "../schemas/todoSchemas";
-import * as adminSchemas from "../schemas/adminSchemas";
-import * as facultyManagerSchemas from "../schemas/facultyManagerSchemas";
+import * as adminSchemas from "../schemas/admin/adminSchemas";
+import * as facultyManagerSchemas from "../schemas/faculty-manager/facultyManagerSchemas";
 import * as newsSchemas from "../schemas/newsSchemas";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { RouteDescriptor } from "../docs";
 
 const SCHEMA_MODULES: Record<string, Record<string, unknown>> = {
-  "../schemas/authSchemas": authSchemas,
+  "../schemas/auth/authSchemas": authSchemas,
   "../schemas/subjectSchemas": subjectSchemas,
   "../schemas/sessionSchemas": sessionSchemas,
-  "../schemas/scoreSheetSchemas": scoreSheetSchemas,
+  "../schemas/scoresheet/scoreSheetSchemas": scoreSheetSchemas,
   "../schemas/formSchemas": formSchemas,
   "../schemas/todoSchemas": todoSchemas,
-  "../schemas/adminSchemas": adminSchemas,
-  "../schemas/facultyManagerSchemas": facultyManagerSchemas,
+  "../schemas/admin/adminSchemas": adminSchemas,
+  "../schemas/faculty-manager/facultyManagerSchemas": facultyManagerSchemas,
   "../schemas/newsSchemas": newsSchemas,
 };
 

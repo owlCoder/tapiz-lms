@@ -1,0 +1,40 @@
+import { Hono } from "hono";
+import type { ITodoService } from "../../../Domain/services/todo/ITodoService";
+import { authenticate, authorize } from "../../middleware/auth";
+import { sendError } from "../../middleware/errorHandler";
+import { parseBody, parseParams } from "../../middleware/validate";
+import { createTodoSchema, todoIdParamSchema, updateTodoSchema } from "../../schemas/todoSchemas";
+
+export function createTodoRouter(todoService: ITodoService): Hono {
+  const r = new Hono();
+
+  r.get("/", authenticate, authorize("assistant"), async (c) => {
+    const result = await todoService.list(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/", authenticate, authorize("assistant"), async (c) => {
+    const body = await parseBody(c, createTodoSchema);
+    const result = await todoService.create(c.get("user").sub, body);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value, 201);
+  });
+
+  r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
+    const body = await parseBody(c, updateTodoSchema);
+    const { id } = parseParams(c, todoIdParamSchema);
+    const result = await todoService.update(id, c.get("user").sub, body);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
+    const { id } = parseParams(c, todoIdParamSchema);
+    const result = await todoService.delete(id, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ ok: true });
+  });
+
+  return r;
+}

@@ -4,6 +4,6 @@
   "routes": [{ "src": "/(.*)", "dest": "api/index.ts" }],
   "crons": [
     { "path": "/api/status/run-uptime-check",  "schedule": "0 0 * * *" },
-    { "path": "/api/attendance/flush",          "schedule": "*/2 * * * *" }
+    { "path": "/api/attendance/flush",          "schedule": "* 0 * * *" }
   ]
 }
