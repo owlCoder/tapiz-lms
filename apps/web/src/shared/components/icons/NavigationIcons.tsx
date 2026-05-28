@@ -103,6 +103,40 @@ export const FileUpload = ({ size = 18, className, style }: IconProps) => (
   </svg>
 );
 
+export const University = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M12 3l9 3H3l9-3z" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <line x1="5" y1="6" x2="5" y2="18" />
+    <line x1="10" y1="6" x2="10" y2="18" />
+    <line x1="14" y1="6" x2="14" y2="18" />
+    <line x1="19" y1="6" x2="19" y2="18" />
+    <line x1="2" y1="18" x2="22" y2="18" />
+    <line x1="2" y1="21" x2="22" y2="21" />
+  </svg>
+);
+
+export const Faculty = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className} strokeWidth={1.5}>
+    {/* central tower */}
+    <rect x="7" y="2" width="10" height="19" />
+    {/* left wing */}
+    <rect x="2" y="8" width="5" height="13" />
+    {/* right wing */}
+    <rect x="17" y="8" width="5" height="13" />
+    {/* tower windows row 1 */}
+    <rect x="9" y="4" width="2.5" height="2.5" />
+    <rect x="12.5" y="4" width="2.5" height="2.5" />
+    {/* tower windows row 2 */}
+    <rect x="9" y="8" width="2.5" height="2.5" />
+    <rect x="12.5" y="8" width="2.5" height="2.5" />
+    {/* entrance */}
+    <rect x="10" y="15" width="4" height="6" />
+    {/* base line */}
+    <line x1="1" y1="21" x2="23" y2="21" />
+  </svg>
+);
+
 export const GraduationCap = ({ size = 18, className, style }: IconProps) => (
   <svg {...base(null, size, style)} className={className}>
     <path d="M22 10v6M2 10l10-5 10 5-10 5z" />

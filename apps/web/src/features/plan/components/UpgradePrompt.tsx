@@ -1,43 +1,34 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { FeatureKey } from "../models/planConfig";
+import { UpgradePlanDialog } from "./UpgradePlanDialog";
 
-interface Props {
-  feature: FeatureKey;
-}
+export function UpgradePrompt({ feature: _f }: { feature: FeatureKey }) {
+  void _f;
+  const { t } = useTranslation("dashboard");
+  const [open, setOpen] = useState(false);
 
-const FEATURE_LABELS: Record<FeatureKey, string> = {
-  qr_attendance: "QR prisustvo",
-  score_sheets: "Tabele bodova",
-  pdf_export: "PDF izvoz",
-  two_fa: "Dvofaktorska autentifikacija",
-  analytics: "Analitika",
-  quizzes: "Kvizovi",
-  practical_activities: "Praktične aktivnosti",
-  forms: "Formulari",
-  absence_reports: "Izveštaji o odsustvima",
-  csv_export: "CSV izvoz",
-  notifications: "Notifikacije",
-  posts: "Objave",
-  materials: "Materijali",
-};
-
-export function UpgradePrompt({ feature }: Props) {
-  const label = FEATURE_LABELS[feature] ?? feature;
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded border border-border bg-ink-200 p-8 text-center">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-txt-4">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
-      <div>
-        <div className="text-sm font-semibold text-txt-1">{label}</div>
-        <div className="mt-1 text-xs text-txt-4">Ova funkcionalnost zahteva Pro plan.</div>
+    <>
+      <div className="border border-border bg-ink-200 px-6 py-10 flex flex-col items-center gap-4 text-center">
+        <div className="grid size-10 shrink-0 place-items-center border border-border-hi bg-ink-300 text-txt-4">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <div>
+          <div className="font-mono text-[11px] tracking-[.16em] text-txt-2 font-medium uppercase">{t("plan.upgradePrompt.title")}</div>
+          <div className="mt-1.5 font-mono text-[11px] text-txt-4">{t("plan.upgradePrompt.subtitle")}</div>
+        </div>
+        <button
+          onClick={() => setOpen(true)}
+          className="bg-primary-400 font-mono text-[11px] tracking-[.08em] uppercase px-4 py-2 text-ink-100 hover:bg-primary-300 transition-colors"
+        >
+          {t("plan.upgradePrompt.cta")}
+        </button>
       </div>
-      <a
-        href="mailto:admin@tapiz.rs"
-        className="mt-1 inline-flex items-center gap-1.5 rounded bg-ink-300 px-3 py-1.5 text-xs font-medium text-txt-2 no-underline hover:text-txt-1"
-      >
-        Kontaktirajte administratora
-      </a>
-    </div>
+      {open && <UpgradePlanDialog onClose={() => setOpen(false)} />}
+    </>
   );
 }

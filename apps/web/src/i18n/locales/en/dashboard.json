@@ -38,14 +38,14 @@
       "thresholdExceeded": "Threshold exceeded!"
     },
     "sections": {
-      "enrollment": "00 · COURSE ENROLLMENT",
-      "subject": "01 · SUBJECT",
-      "announcements": "02 · ANNOUNCEMENTS",
-      "materials": "03 · MATERIALS",
-      "quizzes": "04 · QUIZZES",
-      "practical": "05 · PRACTICAL ACTIVITIES",
-      "attendanceByType": "06 · ATTENDANCE BY SESSION TYPE",
-      "about": "07 · ABOUT APP"
+      "enrollment": "COURSE ENROLLMENT",
+      "subject": "SUBJECT",
+      "announcements": "ANNOUNCEMENTS",
+      "materials": "MATERIALS",
+      "quizzes": "QUIZZES",
+      "practical": "PRACTICAL ACTIVITIES",
+      "attendanceByType": "ATTENDANCE BY SESSION TYPE",
+      "about": "ABOUT APP"
     },
     "blocks": {
       "enrollment": "COURSE ENROLLMENT",
@@ -313,6 +313,11 @@
       "title": "Upgrade your plan",
       "subtitle": "Unlock more subjects and advanced features",
       "contact": "For questions, contact"
+    },
+    "upgradePrompt": {
+      "title": "UPGRADE YOUR PLAN",
+      "subtitle": "This feature is not available in your current plan.",
+      "cta": "View plans"
     }
   },
   "fm": {
@@ -337,7 +342,9 @@
       "students": "Students",
       "studentsDesc": "Students enrolled in faculty",
       "departments": "Departments",
-      "departmentsDesc": "Faculty departments and chairs"
+      "departmentsDesc": "Faculty departments and chairs",
+      "studyPrograms": "Study Programs",
+      "studyProgramsDesc": "Manage faculty study programs"
     }
   }
 }

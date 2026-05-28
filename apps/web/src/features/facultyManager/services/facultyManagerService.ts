@@ -1,5 +1,15 @@
 import apiClient from "../../../services/apiClient";
 
+export interface StudyProgram {
+  id: number;
+  facultyId: number;
+  name: string;
+  shortName: string;
+  fullName: string | null;
+  englishName: string | null;
+  isActive: boolean | null;
+}
+
 const BASE = "/faculty-manager";
 
 export const facultyManagerService = {
@@ -28,4 +38,11 @@ export const facultyManagerService = {
   getStudents: () => apiClient.get(`${BASE}/students`),
   getStudent: (id: number) => apiClient.get(`${BASE}/students/${id}`),
   activateStudent: (id: number, isActive: boolean) => apiClient.patch(`${BASE}/students/${id}/activate`, { isActive }),
+
+  // Study programs
+  getStudyPrograms: () => apiClient.get<StudyProgram[]>(`${BASE}/study-programs`),
+  createStudyProgram: (data: { name: string; shortName: string; fullName?: string; englishName?: string }) =>
+    apiClient.post<StudyProgram>(`${BASE}/study-programs`, data),
+  setStudyProgramActive: (id: number, isActive: boolean) =>
+    apiClient.patch<StudyProgram>(`${BASE}/study-programs/${id}/activate`, { isActive }),
 };

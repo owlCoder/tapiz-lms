@@ -6,7 +6,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { CheckSquare, Plus, Refresh, Trash, UserCheck, UserMinus } from "../../shared/components/icons";
+import { Plus, Refresh, Trash, UserCheck, UserCog, UserMinus } from "../../shared/components/icons";
 import { BaseModal } from "../../shared/components/ui/modals/BaseModal";
 import { adminService } from "../../features/admin/services/adminService";
 import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
@@ -138,7 +138,7 @@ export default function AdminFacultyManagersPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<CheckSquare size={18} />}
+          icon={<UserCog size={18} />}
           title={t("facultyManagers.title")}
           subtitle={t("facultyManagers.subtitle", { count: managers.length })}
           action={

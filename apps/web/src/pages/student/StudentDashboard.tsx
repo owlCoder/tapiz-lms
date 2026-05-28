@@ -17,6 +17,7 @@ import { Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/c
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
+import { usePlan } from "../../features/plan/hooks/usePlan";
 import { SelfEnrollmentPanel } from "../../features/subjects/components/SelfEnrollmentPanel";
 import { PostList } from "../../features/posts/components";
 import { StudentMaterialView } from "../../features/materials/components";
@@ -35,9 +36,15 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
+function makeSectionCounter() {
+  let n = 0;
+  return () => String(n++).padStart(2, "0");
+}
+
 export default function StudentDashboard() {
   const { t } = useNamespace("dashboard");
   const { user } = useAuth();
+  const { hasFeature } = usePlan();
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);
@@ -134,6 +141,13 @@ export default function StudentDashboard() {
       ? t("greetings.afternoon")
       : t("greetings.evening");
 
+  const hasPosts = hasFeature("posts");
+  const hasMaterials = hasFeature("materials");
+  const hasQuizzes = hasFeature("quizzes");
+  const hasPractical = hasFeature("practical_activities");
+
+  const sectionNumber = makeSectionCounter();
+
   return (
     <Layout wide>
       <div className="flex flex-col gap-0">
@@ -158,12 +172,12 @@ export default function StudentDashboard() {
 
         <div className="flex flex-col gap-7 py-7">
           <section>
-            <SectionHeader number="00" title={t("student.sections.enrollment")} />
+            <SectionHeader number={sectionNumber()} title={t("student.sections.enrollment")} />
             <SelfEnrollmentPanel />
           </section>
 
           <section>
-            <SectionHeader number="01" title={t("student.sections.subject")} />
+            <SectionHeader number={sectionNumber()} title={t("student.sections.subject")} />
             <SectionBlock icon={<Book size={16} />} title={t("student.blocks.subjectSelection")}>
               <div className="px-4.5 py-3.5">
                 <SubjectSelector
@@ -179,9 +193,9 @@ export default function StudentDashboard() {
 
           {loading && <StudentDashboardLoading />}
 
-          {subjectId && (
+          {subjectId && hasPosts && (
             <section>
-              <SectionHeader number="02" title={t("student.sections.announcements")} />
+              <SectionHeader number={sectionNumber()} title={t("student.sections.announcements")} />
               <SectionBlock icon={<Clipboard size={16} />} title={t("student.blocks.announcements")} delay={80}>
                 <div className="p-4.5">
                   <PostList subjectId={subjectId} isAssistant={false} />
@@ -190,9 +204,9 @@ export default function StudentDashboard() {
             </section>
           )}
 
-          {subjectId && (
+          {subjectId && hasMaterials && (
             <section>
-              <SectionHeader number="03" title={t("student.sections.materials")} />
+              <SectionHeader number={sectionNumber()} title={t("student.sections.materials")} />
               <SectionBlock icon={<Layers size={16} />} title={t("student.blocks.materials")} delay={100}>
                 <div className="p-4.5">
                   <StudentMaterialView subjectId={subjectId} />
@@ -201,9 +215,9 @@ export default function StudentDashboard() {
             </section>
           )}
 
-          {subjectId && (
+          {subjectId && hasQuizzes && (
             <section>
-              <SectionHeader number="04" title={t("student.sections.quizzes")} />
+              <SectionHeader number={sectionNumber()} title={t("student.sections.quizzes")} />
               <SectionBlock icon={<CheckSquare size={16} />} title={t("student.blocks.quizzes")} delay={110}>
                 <div className="p-4.5">
                   <StudentQuizView subjectId={subjectId} />
@@ -212,9 +226,9 @@ export default function StudentDashboard() {
             </section>
           )}
 
-          {subjectId && (
+          {subjectId && hasPractical && (
             <section>
-              <SectionHeader number="05" title={t("student.sections.practical")} />
+              <SectionHeader number={sectionNumber()} title={t("student.sections.practical")} />
               <SectionBlock icon={<FileUpload size={16} />} title={t("student.blocks.practical")} delay={120}>
                 <div className="p-4.5">
                   <StudentPracticalView subjectId={subjectId} />
@@ -231,10 +245,11 @@ export default function StudentDashboard() {
             activeData={activeData}
             absenceThreshold={absenceThreshold}
             onTabChange={setActiveTab}
+            sectionNumber={sectionNumber}
           />
 
           <section>
-            <SectionHeader number="07" title={t("student.sections.about")} />
+            <SectionHeader number={sectionNumber()} title={t("student.sections.about")} />
             <AppInfoCard />
           </section>
         </div>

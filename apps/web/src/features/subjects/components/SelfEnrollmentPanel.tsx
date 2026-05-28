@@ -2,17 +2,22 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Subject } from "../../../shared/models/Subject";
 import { useBrowsableSubjects, useEnrolledSubjects, useSelfEnroll, useSelfUnenroll } from "../hooks/useSubjectQueries";
+import { usePlan } from "../../plan/hooks/usePlan";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { ArrowRight, Plus } from "../../../shared/components/icons";
+
+const FREE_PLAN_SUBJECT_LIMIT = 2;
 
 type Tab = "dostupni" | "upisani";
 
 export function SelfEnrollmentPanel() {
   const { t } = useTranslation("subjects");
+  const { isStarter } = usePlan();
   const { data: browsable = [], isLoading: loadingBrowsable } = useBrowsableSubjects();
   const { data: enrolled = [], isLoading: loadingEnrolled } = useEnrolledSubjects();
   const selfEnroll = useSelfEnroll();
   const selfUnenroll = useSelfUnenroll();
+  const atEnrollmentLimit = isStarter && enrolled.length >= FREE_PLAN_SUBJECT_LIMIT;
   const [pendingId, setPendingId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<Tab>("dostupni");
 
@@ -121,6 +126,7 @@ export function SelfEnrollmentPanel() {
               enrolled={activeTab === "upisani"}
               loading={pendingId === subject.id}
               delay={i * 40}
+              disableEnroll={atEnrollmentLimit}
               onEnroll={() => handleEnroll(subject)}
               onUnenroll={() => handleUnenroll(subject)}
             />
@@ -131,11 +137,12 @@ export function SelfEnrollmentPanel() {
   );
 }
 
-function SubjectEnrollCard({ subject, enrolled, loading, delay, onEnroll, onUnenroll }: {
+function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, onEnroll, onUnenroll }: {
   subject: Subject;
   enrolled: boolean;
   loading: boolean;
   delay: number;
+  disableEnroll: boolean;
   onEnroll: () => void;
   onUnenroll: () => void;
 }) {
@@ -162,6 +169,7 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, onEnroll, onUnen
         variant={enrolled ? "warning" : "primary"}
         size="xs"
         loading={loading}
+        disabled={!enrolled && disableEnroll}
         icon={enrolled ? <ArrowRight size={14} /> : <Plus size={14} />}
         onClick={enrolled ? onUnenroll : onEnroll}
         className="py-1.5 px-3"

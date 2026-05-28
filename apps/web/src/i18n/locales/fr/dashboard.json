@@ -38,14 +38,14 @@
       "thresholdExceeded": "Seuil dépassé !"
     },
     "sections": {
-      "enrollment": "00 · INSCRIPTION AUX COURS",
-      "subject": "01 · MATIÈRE",
-      "announcements": "02 · ANNONCES",
-      "materials": "03 · DOCUMENTS",
-      "quizzes": "04 · QUIZZES",
-      "practical": "05 · ACTIVITÉS PRATIQUES",
-      "attendanceByType": "06 · PRÉSENCE PAR TYPE DE SÉANCE",
-      "about": "07 · À PROPOS DE L'APPLICATION"
+      "enrollment": "INSCRIPTION AUX COURS",
+      "subject": "MATIÈRE",
+      "announcements": "ANNONCES",
+      "materials": "DOCUMENTS",
+      "quizzes": "QUIZZES",
+      "practical": "ACTIVITÉS PRATIQUES",
+      "attendanceByType": "PRÉSENCE PAR TYPE DE SÉANCE",
+      "about": "À PROPOS DE L'APPLICATION"
     },
     "blocks": {
       "enrollment": "INSCRIPTION AUX COURS",
@@ -313,6 +313,11 @@
       "title": "Améliorez votre forfait",
       "subtitle": "Débloquez plus de matières et de fonctionnalités avancées",
       "contact": "Pour toute question, contactez"
+    },
+    "upgradePrompt": {
+      "title": "AMÉLIOREZ VOTRE FORFAIT",
+      "subtitle": "Cette fonctionnalité n'est pas disponible dans votre forfait.",
+      "cta": "Voir les forfaits"
     }
   },
   "fm": {
@@ -337,7 +342,9 @@
       "students": "Étudiants",
       "studentsDesc": "Étudiants inscrits à la faculté",
       "departments": "Départements",
-      "departmentsDesc": "Départements et instituts de la faculté"
+      "departmentsDesc": "Départements et instituts de la faculté",
+      "studyPrograms": "Filières",
+      "studyProgramsDesc": "Gestion des filières de la faculté"
     }
   }
 }

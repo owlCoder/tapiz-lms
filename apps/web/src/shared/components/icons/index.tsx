@@ -13,6 +13,8 @@ export {
   Layers,
   FileUpload,
   GraduationCap,
+  University,
+  Faculty,
   Globe,
   CreditCard,
   HelpCircle,

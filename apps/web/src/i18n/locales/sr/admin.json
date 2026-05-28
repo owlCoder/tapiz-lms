@@ -297,6 +297,36 @@
         "deleteDesc_chair": "Ova akcija je nepovratna. Svi podaci vezani za ovu katedru biće izgubljeni.",
         "deleteLabel": "Obriši"
       }
+    },
+    "studyPrograms": {
+      "title": "Smerovi",
+      "subtitle": "Upravljanje smerovima fakulteta",
+      "toggleOpen": "Novi smer",
+      "toggleClose": "Zatvori",
+      "info": "Dodajte i upravljajte smerovima. Deaktivacija smera onemogućava odabir pri registraciji — postojeći studenti ostaju nepromenjeni.",
+      "newTitle": "Novi smer",
+      "section": "LISTA SMEROVA",
+      "empty": "Nema definisanih smerova",
+      "fields": {
+        "name": "Naziv smera",
+        "shortName": "Kratko ime (šifra)",
+        "fullName": "Puni naziv",
+        "englishName": "Naziv na engleskom"
+      },
+      "columns": {
+        "short": "ŠIFRA",
+        "name": "NAZIV",
+        "fullName": "PUNI NAZIV",
+        "english": "ENGLESKI",
+        "status": "STATUS",
+        "actions": "AKCIJE"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktivirati \"{{name}}\"?",
+        "deactivateDesc": "Smer neće biti dostupan pri registraciji. Studenti upisani na ovaj smer i dalje mogu da se prijave.",
+        "activateTitle": "Aktivirati \"{{name}}\"?",
+        "activateDesc": "Smer će ponovo biti dostupan pri registraciji."
+      }
     }
   },
   "status": {

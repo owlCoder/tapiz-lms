@@ -24,7 +24,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
 
   // Sort by sortOrder so dropdown reflects user's preferred order
   const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-  const subjects = role === "assistant" && isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
+  const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
 
   useEffect(() => {
     if (subjects.length > 0 && !value) {

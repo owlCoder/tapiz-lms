@@ -38,14 +38,14 @@
       "thresholdExceeded": "Küszöb túllépve!"
     },
     "sections": {
-      "enrollment": "00 · TÁRGYFELVÉTEL",
-      "subject": "01 · TÁRGY",
-      "announcements": "02 · KÖZLEMÉNYEK",
-      "materials": "03 · ANYAGOK",
-      "quizzes": "04 · KVIZEK",
-      "practical": "05 · GYAKORLATI TEVÉKENYSÉGEK",
-      "attendanceByType": "06 · JELENLÉT ALKALOM TÍPUS SZERINT",
-      "about": "07 · AZ ALKALMAZÁSRÓL"
+      "enrollment": "TÁRGYFELVÉTEL",
+      "subject": "TÁRGY",
+      "announcements": "KÖZLEMÉNYEK",
+      "materials": "ANYAGOK",
+      "quizzes": "KVIZEK",
+      "practical": "GYAKORLATI TEVÉKENYSÉGEK",
+      "attendanceByType": "JELENLÉT ALKALOM TÍPUS SZERINT",
+      "about": "AZ ALKALMAZÁSRÓL"
     },
     "blocks": {
       "enrollment": "TÁRGYFELVÉTEL",
@@ -313,6 +313,11 @@
       "title": "Frissítse csomagját",
       "subtitle": "Oldjon fel több tárgyat és speciális funkciókat",
       "contact": "Kérdések esetén forduljon hozzánk"
+    },
+    "upgradePrompt": {
+      "title": "FRISSÍTSE CSOMAGJÁT",
+      "subtitle": "Ez a funkció nem érhető el az Ön csomagjában.",
+      "cta": "Csomagok megtekintése"
     }
   },
   "fm": {
@@ -337,7 +342,9 @@
       "students": "Hallgatók",
       "studentsDesc": "Karokra beiratkozott hallgatók",
       "departments": "Tanszékek",
-      "departmentsDesc": "Kari tanszékek és intézetek"
+      "departmentsDesc": "Kari tanszékek és intézetek",
+      "studyPrograms": "Szakirányok",
+      "studyProgramsDesc": "Kari szakirányok kezelése"
     }
   }
 }

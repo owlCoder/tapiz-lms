@@ -1,30 +1,20 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-
-import { Book, Calendar, Hash } from "../../../../shared/components/icons";
-import { SMERS, YEARS, type RegisterForm } from "../../../../utils/register";
+import { Calendar, Hash } from "../../../../shared/components/icons";
+import { YEARS, type RegisterForm } from "../../../../utils/register";
 import { FieldWrapper, SelectWrapper } from "./FieldWrapper";
 
+/** @deprecated Use Step0StudyDetails instead. Kept for reference. */
 export function Step0({ form, set }: { form: RegisterForm; set: (k: string, v: string) => void }) {
   const { t } = useNamespace("auth");
   return (
     <div className="space-y-4 animate-fade-in-up">
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.major", "Major")}</label>
-          <SelectWrapper icon={<Book size={16} />}>
-            <select className="input-field pl-10 pr-8 appearance-none" value={form.smer} onChange={e => set("smer", e.target.value)}>
-              {SMERS.map(s => <option key={s}>{s}</option>)}
-            </select>
-          </SelectWrapper>
-        </div>
-        <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.indexNumber", "Student ID")}</label>
           <FieldWrapper icon={<Hash />}>
             <input type="number" className="input-field pl-10" min={1} max={300} placeholder="npr. 42" value={form.indexNumber} onChange={e => set("indexNumber", e.target.value)} />
           </FieldWrapper>
         </div>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.enrollmentYear", "Enrollment year")}</label>
           <SelectWrapper icon={<Calendar />}>
@@ -33,6 +23,8 @@ export function Step0({ form, set }: { form: RegisterForm; set: (k: string, v: s
             </select>
           </SelectWrapper>
         </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">
             {t("register.fields.groupNumber", "Group")} <span className="text-gray-400 font-normal">({t("register.fields.optional", "optional")})</span>

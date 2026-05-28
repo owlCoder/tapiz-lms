@@ -14,6 +14,7 @@ interface StudentAttendanceByTypeSectionProps {
   activeData: PerTypeData | null;
   absenceThreshold: number;
   onTabChange: (type: SessionType) => void;
+  sectionNumber: () => string;
 }
 
 export function StudentAttendanceByTypeSection({
@@ -24,6 +25,7 @@ export function StudentAttendanceByTypeSection({
   activeData,
   absenceThreshold,
   onTabChange,
+  sectionNumber,
 }: StudentAttendanceByTypeSectionProps) {
   const { t } = useNamespace("dashboard");
 
@@ -33,7 +35,7 @@ export function StudentAttendanceByTypeSection({
 
   return (
     <section>
-      <SectionHeader number="06" title={t("student.sections.attendanceByType")} />
+      <SectionHeader number={sectionNumber()} title={t("student.sections.attendanceByType")} />
       {perTypeDataList.length === 0 ? (
         <div className="border border-border bg-ink-200 px-4 py-8 text-center">
           <p className="font-mono text-[11px] tracking-widest text-txt-4">

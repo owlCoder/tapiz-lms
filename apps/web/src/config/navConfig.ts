@@ -30,7 +30,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
 export function getSuperAdminNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),         to: "/super-admin",              icon: Icons.home } },
-    { kind: "item", item: { label: t("nav.universities"), to: "/super-admin/universities", icon: Icons.layers } },
+    { kind: "item", item: { label: t("nav.universities"), to: "/super-admin/universities", icon: Icons.university } },
     { kind: "item", item: { label: t("nav.faculties"),    to: "/super-admin/faculties",    icon: Icons.clipboard } },
     { kind: "item", item: { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.status"),       to: "/super-admin/status",       icon: Icons.zap } },
@@ -42,7 +42,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
         items: [
           { label: t("nav.assistants"), to: "/super-admin/assistants", icon: Icons.users },
           { label: t("nav.students"),   to: "/super-admin/students",   icon: Icons.userCheck },
-          { label: t("nav.managers"),   to: "/super-admin/managers",   icon: Icons.checkSquare },
+          { label: t("nav.managers"),   to: "/super-admin/managers",   icon: Icons.fm },
         ],
       },
     },
@@ -51,10 +51,11 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
 
 export function getFacultyManagerNav(t: TFunction): NavEntry[] {
   return [
-    { kind: "item", item: { label: t("nav.home"),        to: "/faculty-manager",             icon: Icons.home } },
-    { kind: "item", item: { label: t("nav.assistants"),  to: "/faculty-manager/assistants",  icon: Icons.users } },
-    { kind: "item", item: { label: t("nav.students"),    to: "/faculty-manager/students",    icon: Icons.userCheck } },
-    { kind: "item", item: { label: t("nav.departments"), to: "/faculty-manager/departments", icon: Icons.grid } },
+    { kind: "item", item: { label: t("nav.home"),          to: "/faculty-manager",               icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.assistants"),    to: "/faculty-manager/assistants",    icon: Icons.users } },
+    { kind: "item", item: { label: t("nav.students"),      to: "/faculty-manager/students",      icon: Icons.userCheck } },
+    { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
+    { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
   ];
 }
 

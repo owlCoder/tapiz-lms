@@ -50,7 +50,7 @@ export default function Layout({
     getStudentNav(t);
 
   const navItems = useMemo((): NavEntry[] => {
-    if (user?.role !== "assistant") return rawNavItems;
+    if (user?.role !== "assistant" && user?.role !== "student") return rawNavItems;
     return rawNavItems.flatMap((entry): NavEntry[] => {
       if (entry.kind === "item") {
         if (entry.item.requiredFeature && !hasFeature(entry.item.requiredFeature)) return [];

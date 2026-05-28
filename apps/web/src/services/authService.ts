@@ -73,6 +73,9 @@ export const authService = {
   getFacultiesByUniversity: (universityId: number) =>
     apiClient.get<{ id: number; name: string; shortName: string }[]>(`/institutions/universities/${universityId}/faculties`),
 
+  getStudyProgramsByFaculty: (facultyId: number) =>
+    apiClient.get<{ id: number; name: string; shortName: string; fullName: string | null; englishName: string | null }[]>(`/institutions/faculties/${facultyId}/study-programs`),
+
   deactivateAccount: (password: string) =>
     apiClient.post("/auth/deactivate-account", { password }),
 

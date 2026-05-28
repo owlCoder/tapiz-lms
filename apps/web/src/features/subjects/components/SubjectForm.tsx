@@ -4,11 +4,12 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { Edit, Plus } from "../../../shared/components/icons";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
-import { SMERS } from "../../../utils/register";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
 
-const SMER_OPTIONS = SMERS.map((s) => ({ value: s, label: s }));
+// Study program codes — kept as local constants since subjects use the smer string directly
+const DEFAULT_SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
+const SMER_OPTIONS = DEFAULT_SMERS.map((s) => ({ value: s, label: s }));
 
 interface Props {
   mode: "create" | "edit";

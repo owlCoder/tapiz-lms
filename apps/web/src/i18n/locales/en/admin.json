@@ -297,6 +297,36 @@
         "deleteDesc_chair": "This action is irreversible. All data associated with this chair will be lost.",
         "deleteLabel": "Delete"
       }
+    },
+    "studyPrograms": {
+      "title": "Study Programs",
+      "subtitle": "Manage faculty study programs",
+      "toggleOpen": "New study program",
+      "toggleClose": "Close",
+      "info": "Add and manage study programs. Deactivating a program hides it from registration — existing students remain unaffected.",
+      "newTitle": "New study program",
+      "section": "STUDY PROGRAMS",
+      "empty": "No study programs defined",
+      "fields": {
+        "name": "Program name",
+        "shortName": "Short name (code)",
+        "fullName": "Full name",
+        "englishName": "English name"
+      },
+      "columns": {
+        "short": "CODE",
+        "name": "NAME",
+        "fullName": "FULL NAME",
+        "english": "ENGLISH",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "confirm": {
+        "deactivateTitle": "Deactivate \"{{name}}\"?",
+        "deactivateDesc": "The program will not be available for registration. Students already enrolled remain unaffected.",
+        "activateTitle": "Activate \"{{name}}\"?",
+        "activateDesc": "The program will be available for registration again."
+      }
     }
   },
   "status": {

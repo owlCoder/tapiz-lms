@@ -8,7 +8,7 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { adminService } from "../../features/admin/services/adminService";
 import { MaintenanceCard } from "../../features/dashboard/components/admin/MaintenanceCard";
-import { Layers, Clipboard, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
+import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { AdminKpiCard } from "../../features/admin/components";
@@ -51,8 +51,8 @@ export default function AdminDashboardPage() {
   const isLoading = loadingUnivs || loadingAssistants || loadingStudents || loadingManagers;
 
   const SECTIONS = [
-    { label: t("admin.modules.universities"), to: "/super-admin/universities", desc: t("admin.modules.universitiesDesc"), icon: <Layers size={18} />,    accent: "bg-primary-300" },
-    { label: t("admin.modules.faculties"),    to: "/super-admin/faculties",    desc: t("admin.modules.facultiesDesc"),    icon: <Clipboard size={18} />, accent: "bg-primary-300" },
+    { label: t("admin.modules.universities"), to: "/super-admin/universities", desc: t("admin.modules.universitiesDesc"), icon: <UniversityIcon size={18} />, accent: "bg-primary-300" },
+    { label: t("admin.modules.faculties"),    to: "/super-admin/faculties",    desc: t("admin.modules.facultiesDesc"),    icon: <Faculty size={18} />,        accent: "bg-primary-300" },
     { label: t("admin.modules.departments"),  to: "/super-admin/departments",  desc: t("admin.modules.departmentsDesc"),  icon: <Grid size={18} />,      accent: "bg-primary-300" },
     { label: t("admin.modules.assistants"),   to: "/super-admin/assistants",   desc: t("admin.modules.assistantsDesc"),   icon: <Users size={18} />,     accent: "bg-signal-400" },
     { label: t("admin.modules.students"),     to: "/super-admin/students",     desc: t("admin.modules.studentsDesc"),     icon: <UserCheck size={18} />, accent: "bg-signal-400" },

@@ -23,6 +23,7 @@ import {
   FMAssistantsPage,
   FMDashboardPage,
   FMStudentsPage,
+  FMStudyProgramsPage,
   ForbiddenPage,
   ForgotPasswordPage,
   FormsPage,
@@ -149,6 +150,7 @@ export function AppRoutes() {
       <Route path="/faculty-manager/assistants" element={protectedElement("faculty_manager", <FMAssistantsPage />)} />
       <Route path="/faculty-manager/students" element={protectedElement("faculty_manager", <FMStudentsPage />)} />
       <Route path="/faculty-manager/departments" element={protectedElement("faculty_manager", <FMDepartmentsPage />)} />
+      <Route path="/faculty-manager/study-programs" element={protectedElement("faculty_manager", <FMStudyProgramsPage />)} />
 
       <Route path="/403" element={<ForbiddenPage />} />
       <Route path="*" element={<NotFoundPage />} />

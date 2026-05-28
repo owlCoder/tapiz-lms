@@ -1,5 +1,5 @@
 import { ChevronDown } from "../../../../shared/components/icons";
-import { SMERS, YEARS } from "../../../../utils/register";
+import { YEARS } from "../../../../utils/register";
 import type { AddStudentForm } from "./types";
 
 interface AcademicFieldsSectionProps {
@@ -13,20 +13,14 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
     <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
       <div>
         <label className="label">{t("students.add.majorLabel")}</label>
-        <div className="relative">
-          <select
-            className="input-field w-full appearance-none pr-8"
-            value={form.smer}
-            onChange={(event) => onFieldChange("smer", event.target.value)}
-          >
-            {SMERS.map((smer) => (
-              <option key={smer}>{smer}</option>
-            ))}
-          </select>
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-            <ChevronDown size={14} />
-          </span>
-        </div>
+        <input
+          className="input-field w-full"
+          type="text"
+          maxLength={10}
+          placeholder="npr. PR"
+          value={form.smer}
+          onChange={(event) => onFieldChange("smer", event.target.value)}
+        />
       </div>
 
       <div>

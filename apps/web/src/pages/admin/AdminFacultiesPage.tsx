@@ -6,7 +6,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Clipboard, Plus, Trash } from "../../shared/components/icons";
+import { Faculty as FacultyIcon, Plus, Trash } from "../../shared/components/icons";
 import { adminService } from "../../features/admin/services/adminService";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
 import { FacultyCreateForm } from "../../features/admin/components/faculties/FacultyCreateForm";
@@ -69,7 +69,7 @@ export default function AdminFacultiesPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<Clipboard size={18} />}
+          icon={<FacultyIcon size={18} />}
           title={t("faculties.title")}
           subtitle={selectedUnivId ? t("faculties.subtitleSelected", { count: faculties.length, name: selectedUniv?.name ?? "" }) : t("faculties.subtitleEmpty")}
           action={
