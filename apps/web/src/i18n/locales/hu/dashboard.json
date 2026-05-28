@@ -122,6 +122,11 @@
       "monthlyHeadline": "Havi tárgy áttekintés",
       "monthlyKicker": "Jelenlét tárgyanként",
       "noMonthly": "Nincs havi adat."
+    },
+    "institutionCard": {
+      "departmentLabel": "TANSZÉK",
+      "chairLabel": "SZÉK",
+      "notAssigned": "Nincs hozzárendelve"
     }
   },
   "admin": {

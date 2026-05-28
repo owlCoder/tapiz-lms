@@ -6,7 +6,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Grid, Plus, Trash, Check, X } from "../../shared/components/icons";
+import { Grid, Plus, Trash, Check, X, UserMinus } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { Field } from "../../features/admin/components/Field";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
@@ -14,6 +14,7 @@ import { adminInputClass as iS } from "../../features/admin/components/adminForm
 
 interface Department { id: number; name: string; shortName: string | null; }
 interface Chair { id: number; name: string; shortName: string | null; }
+interface AssistantRow { id: number; firstName: string; lastName: string; email: string; isActive?: boolean; departmentId?: number | null; chairId?: number | null; }
 
 const EMPTY_FORM = { name: "", shortName: "" };
 
@@ -22,10 +23,12 @@ export default function FMDepartmentsPage() {
   const { t: tc } = useTranslation("common");
   const qc = useQueryClient();
   const [selectedDept, setSelectedDept] = useState<number | null>(null);
+  const [selectedChair, setSelectedChair] = useState<number | null>(null);
   const [showDeptCreate, setShowDeptCreate] = useState(false);
   const [showChairCreate, setShowChairCreate] = useState(false);
   const [deptForm, setDeptForm] = useState(EMPTY_FORM);
   const [chairForm, setChairForm] = useState(EMPTY_FORM);
+  const [assignAssistantId, setAssignAssistantId] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<{ type: "dept" | "chair"; id: number; name: string } | null>(null);
 
   const { data: departments = [], isLoading } = useQuery<Department[]>({
@@ -40,6 +43,12 @@ export default function FMDepartmentsPage() {
   });
 
   const selectedDeptObj = departments.find((d) => d.id === selectedDept);
+  const selectedChairObj = chairs.find((ch) => ch.id === selectedChair);
+
+  const { data: allAssistants = [] } = useQuery<AssistantRow[]>({
+    queryKey: ["fm", "assistants"],
+    queryFn: () => facultyManagerService.getAssistants().then((r) => r.data),
+  });
 
   const createDeptMutation = useMutation({
     mutationFn: () => facultyManagerService.createDepartment({ name: deptForm.name, shortName: deptForm.shortName || undefined }),
@@ -63,6 +72,18 @@ export default function FMDepartmentsPage() {
   const deleteChairMutation = useMutation({
     mutationFn: (id: number) => facultyManagerService.deleteChair(id),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "chairs", selectedDept] }); setDeleteTarget(null); },
+  });
+
+  const assignMutation = useMutation({
+    mutationFn: ({ chairId, assistantId, departmentId }: { chairId: number; assistantId: number; departmentId: number }) =>
+      facultyManagerService.assignAssistantToChair(chairId, assistantId, departmentId),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); setAssignAssistantId(""); },
+  });
+
+  const unassignMutation = useMutation({
+    mutationFn: ({ chairId, assistantId }: { chairId: number; assistantId: number }) =>
+      facultyManagerService.unassignAssistantFromChair(chairId, assistantId),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); },
   });
 
   const handleDelete = () => {
@@ -128,7 +149,7 @@ export default function FMDepartmentsPage() {
                       {/* Desktop row */}
                       <tr
                         key={`d-${d.id}`}
-                        onClick={() => setSelectedDept(d.id === selectedDept ? null : d.id)}
+                        onClick={() => { setSelectedDept(d.id === selectedDept ? null : d.id); setSelectedChair(null); setAssignAssistantId(""); }}
                         className={`hidden md:table-row border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : "hover:bg-ink-300/50"}`}
                       >
                         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{d.name}</td>
@@ -145,7 +166,7 @@ export default function FMDepartmentsPage() {
                       <tr
                         key={`dm-${d.id}`}
                         className={`md:hidden border-t border-border cursor-pointer transition-colors ${selectedDept === d.id ? "bg-primary-300/10 border-l-2 border-l-primary-300" : ""}`}
-                        onClick={() => setSelectedDept(d.id === selectedDept ? null : d.id)}
+                        onClick={() => { setSelectedDept(d.id === selectedDept ? null : d.id); setSelectedChair(null); setAssignAssistantId(""); }}
                       >
                         <td colSpan={3} className="px-4 py-3">
                           <div className="flex items-center justify-between gap-2">
@@ -219,10 +240,14 @@ export default function FMDepartmentsPage() {
                   ) : chairs.map((ch) => (
                     <>
                       {/* Desktop row */}
-                      <tr key={`ch-${ch.id}`} className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
+                      <tr
+                        key={`ch-${ch.id}`}
+                        onClick={() => setSelectedChair(ch.id === selectedChair ? null : ch.id)}
+                        className={`hidden md:table-row border-t border-border cursor-pointer transition-colors ${selectedChair === ch.id ? "bg-signal-400/10 border-l-2 border-l-signal-400" : "hover:bg-ink-300/50"}`}
+                      >
                         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{ch.name}</td>
                         <td className="px-4 py-3 font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName ?? "—"}</td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                           <Button
                             variant="outline-danger" size="xs" icon={<Trash size={12} />}
                             onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
@@ -231,18 +256,24 @@ export default function FMDepartmentsPage() {
                         </td>
                       </tr>
                       {/* Mobile card */}
-                      <tr key={`chm-${ch.id}`} className="md:hidden border-t border-border">
+                      <tr
+                        key={`chm-${ch.id}`}
+                        onClick={() => setSelectedChair(ch.id === selectedChair ? null : ch.id)}
+                        className={`md:hidden border-t border-border cursor-pointer transition-colors ${selectedChair === ch.id ? "bg-signal-400/10 border-l-2 border-l-signal-400" : ""}`}
+                      >
                         <td colSpan={3} className="px-4 py-3">
                           <div className="flex items-center justify-between gap-2">
                             <div>
                               <p className="font-semibold text-txt-1 text-[13px]">{ch.name}</p>
                               {ch.shortName && <p className="font-mono text-[10px] text-txt-4 uppercase tracking-wide">{ch.shortName}</p>}
                             </div>
-                            <Button
-                              variant="outline-danger" size="xs" icon={<Trash size={12} />}
-                              onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
-                              {t("fm.departments.confirm.deleteLabel")}
-                            </Button>
+                            <div onClick={(e) => e.stopPropagation()}>
+                              <Button
+                                variant="outline-danger" size="xs" icon={<Trash size={12} />}
+                                onClick={() => setDeleteTarget({ type: "chair", id: ch.id, name: ch.name })}>
+                                {t("fm.departments.confirm.deleteLabel")}
+                              </Button>
+                            </div>
                           </div>
                         </td>
                       </tr>
@@ -253,6 +284,63 @@ export default function FMDepartmentsPage() {
             </div>
           </section>
         </div>
+
+        {selectedChair && selectedDept && (() => {
+          const chairAssistants = allAssistants.filter((a) => a.chairId === selectedChair);
+          const availableAssistants = allAssistants.filter((a) => a.chairId !== selectedChair);
+          return (
+            <section className="animate-fade-in-up">
+              <SectionHeader num="03" title={`${t("fm.departments.chairAssistants.title").toUpperCase()} · ${selectedChairObj?.shortName ?? selectedChairObj?.name ?? ""}`} />
+              <div className="border border-border p-4 space-y-4 bg-ink-200">
+                <div className="flex gap-3 items-end">
+                  <div className="flex-1">
+                    <select
+                      className={iS}
+                      value={assignAssistantId}
+                      onChange={(e) => setAssignAssistantId(e.target.value)}
+                      disabled={availableAssistants.length === 0}
+                    >
+                      <option value="">{availableAssistants.length === 0 ? t("fm.departments.chairAssistants.noOptions") : t("fm.departments.chairAssistants.assign")}</option>
+                      {availableAssistants.map((a) => (
+                        <option key={a.id} value={a.id}>{a.firstName} {a.lastName} ({a.email})</option>
+                      ))}
+                    </select>
+                  </div>
+                  <Button
+                    variant="primary" size="xs" icon={<Plus size={12} />}
+                    disabled={!assignAssistantId}
+                    loading={assignMutation.isPending}
+                    onClick={() => assignMutation.mutate({ chairId: selectedChair, assistantId: Number(assignAssistantId), departmentId: selectedDept })}
+                  >
+                    {t("fm.departments.chairAssistants.assign")}
+                  </Button>
+                </div>
+
+                {chairAssistants.length === 0 ? (
+                  <p className="text-center text-txt-4 text-sm font-mono py-4">{t("fm.departments.chairAssistants.empty")}</p>
+                ) : (
+                  <div className="space-y-1">
+                    {chairAssistants.map((a) => (
+                      <div key={a.id} className="flex items-center justify-between gap-2 px-3 py-2 border border-border bg-ink-100">
+                        <div>
+                          <span className="font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</span>
+                          <span className="ml-2 font-mono text-[11px] text-txt-4">{a.email}</span>
+                        </div>
+                        <Button
+                          variant="outline-danger" size="xs" icon={<UserMinus size={12} />}
+                          loading={unassignMutation.isPending}
+                          onClick={() => unassignMutation.mutate({ chairId: selectedChair, assistantId: a.id })}
+                        >
+                          {t("fm.departments.chairAssistants.unassign")}
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })()}
       </div>
 
       {deleteTarget && (

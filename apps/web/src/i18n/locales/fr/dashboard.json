@@ -122,6 +122,11 @@
       "monthlyHeadline": "Aperçu mensuel des matières",
       "monthlyKicker": "Présence par matière",
       "noMonthly": "Aucune donnée mensuelle."
+    },
+    "institutionCard": {
+      "departmentLabel": "DÉPARTEMENT",
+      "chairLabel": "CHAIRE",
+      "notAssigned": "Non assigné"
     }
   },
   "admin": {

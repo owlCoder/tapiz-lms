@@ -122,6 +122,11 @@
       "monthlyHeadline": "Monthly subject overview",
       "monthlyKicker": "Attendance by subjects",
       "noMonthly": "No monthly data."
+    },
+    "institutionCard": {
+      "departmentLabel": "DEPARTMENT",
+      "chairLabel": "CHAIR",
+      "notAssigned": "Not assigned"
     }
   },
   "admin": {

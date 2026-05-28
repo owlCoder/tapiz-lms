@@ -1,5 +1,6 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { useAssistantProfile } from "../../features/settings/hooks/useProfileQueries";
 import { useAuth } from "../../features/auth/hooks/useAuth";
@@ -18,6 +19,7 @@ import { QuickActionsSection, SubjectOverviewCard } from "./dashboard/components
 import { useAssistantDashboardData } from "./dashboard/hooks";
 import { DASHBOARD_PAGE_SIZE, DASH_PLACEHOLDER } from "./dashboard/constants";
 import type { QuickLink } from "./dashboard/types";
+import apiClient from "../../services/apiClient";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -41,6 +43,23 @@ export default function AssistantDashboard() {
     subjectOptions,
     subjectsSorted,
   } = useAssistantDashboardData();
+
+  const { data: departments = [] } = useQuery<{ id: number; name: string; shortName: string | null }[]>({
+    queryKey: ["institution", "departments", user?.facultyId],
+    queryFn: () => apiClient.get(`/institution/faculties/${user!.facultyId}/departments`).then((r) => r.data),
+    enabled: !!user?.facultyId && !!user?.departmentId,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const { data: chairs = [] } = useQuery<{ id: number; name: string; shortName: string | null }[]>({
+    queryKey: ["institution", "chairs", user?.departmentId],
+    queryFn: () => apiClient.get(`/institution/departments/${user!.departmentId}/chairs`).then((r) => r.data),
+    enabled: !!user?.departmentId && !!user?.chairId,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const departmentName = departments.find((d) => d.id === user?.departmentId)?.name ?? null;
+  const chairName = chairs.find((ch) => ch.id === user?.chairId)?.name ?? null;
 
   const [now, setNow] = useState(new Date());
   const [notifOpen, setNotifOpen] = useState(false);
@@ -150,8 +169,24 @@ export default function AssistantDashboard() {
               <PlanStatusCard />
             </section>
 
+            {(user?.departmentId || user?.chairId) && (
+              <section>
+                <SectionHeader num="01" title={t("assistant.sections.shortcuts")} />
+                <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
+                  <div className="flex flex-col p-4 bg-ink-200">
+                    <span className="font-mono text-[9.5px] tracking-[.18em] text-txt-4 uppercase">{t("assistant.institutionCard.departmentLabel")}</span>
+                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{departmentName ?? t("assistant.institutionCard.notAssigned")}</span>
+                  </div>
+                  <div className="flex flex-col p-4 bg-ink-200">
+                    <span className="font-mono text-[9.5px] tracking-[.18em] text-txt-4 uppercase">{t("assistant.institutionCard.chairLabel")}</span>
+                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{chairName ?? t("assistant.institutionCard.notAssigned")}</span>
+                  </div>
+                </div>
+              </section>
+            )}
+
             <section>
-              <SectionHeader num="01" title={t("assistant.sections.shortcuts")} />
+              <SectionHeader num="02" title={t("assistant.sections.shortcuts")} />
               <QuickActionsSection
                 quickLinks={quickLinks}
                 notificationsLabel={t("assistant.shortcuts.notifications")}
@@ -161,7 +196,7 @@ export default function AssistantDashboard() {
             </section>
 
             <section>
-              <SectionHeader num="02" title={t("assistant.sections.kpi")} />
+              <SectionHeader num="03" title={t("assistant.sections.kpi")} />
               <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
                 <DashboardKpiCard
                   label={t("assistant.kpi.registeredStudents")}
@@ -197,7 +232,7 @@ export default function AssistantDashboard() {
             </section>
 
             <section>
-              <SectionHeader num="03" title={t("assistant.sections.attendanceSubjects")} />
+              <SectionHeader num="04" title={t("assistant.sections.attendanceSubjects")} />
               <div className="grid grid-cols-1 gap-px border border-border bg-border lg:grid-cols-2">
                 <AttendanceChart reports={weeklyReports} />
                 <SubjectOverviewCard
@@ -218,7 +253,7 @@ export default function AssistantDashboard() {
             </section>
 
             <section>
-              <SectionHeader num="04" title={t("assistant.sections.monthly")} />
+              <SectionHeader num="05" title={t("assistant.sections.monthly")} />
               <div className="grid grid-cols-1 gap-px border border-border bg-border lg:grid-cols-2">
                 <SubjectOverviewCard
                   title={t("assistant.charts.monthlyHeadline")}
@@ -242,7 +277,7 @@ export default function AssistantDashboard() {
             </section>
 
             <section>
-              <SectionHeader num="05" title={t("assistant.sections.about")} />
+              <SectionHeader num="06" title={t("assistant.sections.about")} />
               <AppInfoCard />
             </section>
           </div>

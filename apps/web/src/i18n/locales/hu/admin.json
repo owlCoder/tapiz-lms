@@ -296,6 +296,13 @@
         "deleteDesc_dept": "Ez a művelet visszafordíthatatlan. Az ehhez a tanszékhez tartozó összes adat elvész.",
         "deleteDesc_chair": "Ez a művelet visszafordíthatatlan. Az ehhez a székhez tartozó összes adat elvész.",
         "deleteLabel": "Törlés"
+      },
+      "chairAssistants": {
+        "title": "Szék asszisztensei",
+        "assign": "Asszisztens hozzárendelése",
+        "unassign": "Eltávolítás",
+        "empty": "Nincs hozzárendelt asszisztens",
+        "noOptions": "Minden asszisztens már hozzá van rendelve"
       }
     },
     "studyPrograms": {

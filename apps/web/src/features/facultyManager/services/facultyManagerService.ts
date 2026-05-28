@@ -26,6 +26,10 @@ export const facultyManagerService = {
   createChair: (data: { departmentId: number; name: string; shortName?: string }) => apiClient.post(`${BASE}/chairs`, data),
   updateChair: (id: number, data: object) => apiClient.patch(`${BASE}/chairs/${id}`, data),
   deleteChair: (id: number) => apiClient.delete(`${BASE}/chairs/${id}`),
+  assignAssistantToChair: (chairId: number, assistantId: number, departmentId: number) =>
+    apiClient.post(`${BASE}/chairs/${chairId}/assign-assistant`, { assistantId, departmentId }),
+  unassignAssistantFromChair: (chairId: number, assistantId: number) =>
+    apiClient.post(`${BASE}/chairs/${chairId}/unassign-assistant`, { assistantId }),
 
   // Assistants
   getAssistants: () => apiClient.get(`${BASE}/assistants`),

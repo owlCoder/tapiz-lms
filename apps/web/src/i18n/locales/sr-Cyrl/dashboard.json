@@ -122,6 +122,11 @@
       "monthlyHeadline": "Месечни преглед предмета",
       "monthlyKicker": "Присуство по предметима",
       "noMonthly": "Нема месечних података."
+    },
+    "institutionCard": {
+      "departmentLabel": "ДЕПАРТМАН",
+      "chairLabel": "КАТЕДРА",
+      "notAssigned": "Није додељен"
     }
   },
   "admin": {

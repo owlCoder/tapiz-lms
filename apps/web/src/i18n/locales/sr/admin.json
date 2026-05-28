@@ -296,6 +296,13 @@
         "deleteDesc_dept": "Ova akcija je nepovratna. Svi podaci vezani za ovaj departman biće izgubljeni.",
         "deleteDesc_chair": "Ova akcija je nepovratna. Svi podaci vezani za ovu katedru biće izgubljeni.",
         "deleteLabel": "Obriši"
+      },
+      "chairAssistants": {
+        "title": "Asistenti katedre",
+        "assign": "Dodeli asistenta",
+        "unassign": "Ukloni",
+        "empty": "Nema dodeljenih asistenata",
+        "noOptions": "Svi asistenti su već dodeljeni"
       }
     },
     "studyPrograms": {

@@ -296,6 +296,13 @@
         "deleteDesc_dept": "This action is irreversible. All data associated with this department will be lost.",
         "deleteDesc_chair": "This action is irreversible. All data associated with this chair will be lost.",
         "deleteLabel": "Delete"
+      },
+      "chairAssistants": {
+        "title": "Chair assistants",
+        "assign": "Assign assistant",
+        "unassign": "Remove",
+        "empty": "No assigned assistants",
+        "noOptions": "All assistants are already assigned"
       }
     },
     "studyPrograms": {
