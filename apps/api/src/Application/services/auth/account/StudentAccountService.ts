@@ -97,8 +97,6 @@ export class StudentAccountService implements IStudentAccountService {
         return Err("Broj grupe mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
       student.grupa = dto.grupa;
     }
-    if (dto.universityId !== undefined) student.universityId = dto.universityId;
-    if (dto.facultyId !== undefined) student.facultyId = dto.facultyId;
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);

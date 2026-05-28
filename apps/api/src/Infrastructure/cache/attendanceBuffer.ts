@@ -191,10 +191,16 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     pipeline.srem(sessionsSetKey(), String(sessionId));
     await pipeline.exec();
   } catch (err) {
-    // Restore pending keys so next flush can retry.
+    // Restore pending keys AND per-session set so next flush can retry.
     const pipeline = valkey.pipeline();
     for (const entry of entries) {
-      pipeline.set(pendingKey(entry.sessionId, entry.studentId), JSON.stringify(entry), "EX", SESSION_BUFFER_TTL_S, "NX");
+      const pk = pendingKey(entry.sessionId, entry.studentId);
+      pipeline.set(pk, JSON.stringify(entry), "EX", SESSION_BUFFER_TTL_S, "NX");
+      pipeline.sadd(sessionPendingSetKey(entry.sessionId), pk);
+      pipeline.expire(sessionPendingSetKey(entry.sessionId), SESSION_BUFFER_TTL_S);
+    }
+    if (entries.length > 0) {
+      pipeline.sadd(sessionsSetKey(), String(sessionId));
     }
     await pipeline.exec();
     throw err;

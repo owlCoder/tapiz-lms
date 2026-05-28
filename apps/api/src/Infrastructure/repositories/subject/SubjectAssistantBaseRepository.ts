@@ -1,4 +1,4 @@
-import { eq, and } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -9,6 +9,23 @@ import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistan
 
 export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {
   constructor(private readonly db: Db) {}
+
+  async isAssistantOfStudent(assistantId: number, studentId: number): Promise<Result<boolean>> {
+    try {
+      const result = await this.db.execute(sql`
+        SELECT 1 FROM student_subjects ss
+        WHERE ss.student_id = ${studentId}
+          AND (
+            EXISTS (SELECT 1 FROM subjects s WHERE s.id = ss.subject_id AND s.assistant_id = ${assistantId})
+            OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = ss.subject_id AND sa.assistant_id = ${assistantId})
+          )
+        LIMIT 1
+      `);
+      return Ok(result.rows.length > 0);
+    } catch {
+      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
 
   async hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>> {
     try {

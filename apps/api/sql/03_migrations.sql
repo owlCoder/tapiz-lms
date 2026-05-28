@@ -42,6 +42,8 @@ CREATE TABLE IF NOT EXISTS uptime_checks (
   response_time_ms INTEGER,
   checked_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+CREATE INDEX IF NOT EXISTS idx_uptime_checks_checked_service
+  ON uptime_checks (checked_at DESC, service_name);
 
 -- ══════════════════════════════════════════════════════════════
 -- Feature 9 — Branding logo za fakultet
@@ -415,3 +417,27 @@ ALTER TABLE forms ADD COLUMN IF NOT EXISTS "isResultsPublic" BOOLEAN NOT NULL DE
 -- Feature — Draft odgovori za kviz pokušaj (offline fallback)
 -- ══════════════════════════════════════════════════════════════
 ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS "draftAnswers" JSONB DEFAULT '{}';
+
+-- ══════════════════════════════════════════════════════════════
+-- Security fix — constraint i index za reliability
+-- ══════════════════════════════════════════════════════════════
+
+-- Spreči duplikate sessiona po predmetu/tipu/broju.
+-- Pre pokretanja provjeri duplikate:
+--   SELECT subject_id, "sessionNumber", "sessionType", COUNT(*)
+--   FROM sessions GROUP BY subject_id, "sessionNumber", "sessionType" HAVING COUNT(*) > 1;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_sessions_subject_number_type
+  ON sessions (subject_id, "sessionNumber", "sessionType");
+
+-- Spreči više aktivnih (nepredatih) kviz pokušaja za isti student/kviz.
+-- Pre pokretanja provjeri duplikate:
+--   SELECT quiz_id, student_id, COUNT(*)
+--   FROM quiz_attempts WHERE "submittedAt" IS NULL
+--   GROUP BY quiz_id, student_id HAVING COUNT(*) > 1;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_quiz_attempt_active
+  ON quiz_attempts (quiz_id, student_id)
+  WHERE "submittedAt" IS NULL;
+
+-- Pokriva countAttempts (submittedAt IS NOT NULL) i autoSubmit lookup.
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_quiz_student_submitted
+  ON quiz_attempts (quiz_id, student_id, "submittedAt");

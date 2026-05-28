@@ -14,8 +14,8 @@ export interface FormQuestionStat {
 export interface FormResponseStatsDto { questions: FormQuestionStat[]; }
 
 export interface IFormResponseService {
-  getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>>;
-  getResponseStats(formId: number): Promise<Result<FormResponseStatsDto | null>>;
+  getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>>;
+  getResponseStats(formId: number, assistantId: number): Promise<Result<FormResponseStatsDto | null>>;
   getResponseStatsByToken(token: string): Promise<Result<FormResponseStatsDto | null>>;
   getPublicResponsesData(token: string): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>>;
   submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>>;

@@ -1,6 +1,6 @@
 import { eq, and, asc, isNull, isNotNull, inArray, count, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { quizAttempts, attemptAnswers, questions, questionOptions } from "../../db/schema";
+import { quizAttempts, attemptAnswers, questions, questionOptions, quizzes } from "../../db/schema";
 import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -31,20 +31,26 @@ export class QuizAttemptLifecycleRepository {
   async autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
     try {
       const now = new Date();
+      // Only auto-submit attempts where durationMinutes is set AND the time has actually expired.
+      // Quizzes without a duration are never auto-submitted here.
       await this.db.execute(sql`
-        UPDATE ${quizAttempts}
+        UPDATE ${quizAttempts} AS qa
         SET
           "submittedAt" = ${now},
           score = 0,
           "maxScore" = (
             SELECT COALESCE(SUM(q.points), 0)
-            FROM jsonb_array_elements_text(${quizAttempts.questionOrder}) AS elem
+            FROM jsonb_array_elements_text(qa."questionOrder") AS elem
             JOIN ${questions} q ON q.id = elem::int
           )
+        FROM ${quizzes} AS qz
         WHERE
-          ${quizAttempts.quiz_id} = ${quizId}
-          AND ${quizAttempts.student_id} = ${studentId}
-          AND ${quizAttempts.submittedAt} IS NULL
+          qa.quiz_id = ${quizId}
+          AND qa.student_id = ${studentId}
+          AND qa."submittedAt" IS NULL
+          AND qa.quiz_id = qz.id
+          AND qz."durationMinutes" IS NOT NULL
+          AND qa."startedAt" + qz."durationMinutes" * interval '1 minute' <= ${now}
       `);
       return Ok(undefined);
     } catch (err) {

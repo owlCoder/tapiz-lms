@@ -18,14 +18,14 @@ export class FormService implements IFormService {
     private readonly publicSvc: IFormPublicService,
   ) {}
 
-  listAll(): Promise<Result<FormSummaryDto[]>> { return this.base.listAll(); }
+  listForAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> { return this.base.listForAssistant(assistantId); }
   create(assistantId: number, dto: CreateFormDto): Promise<Result<{ id: number; publicToken: string }>> { return this.base.create(assistantId, dto); }
-  findById(formId: number): Promise<Result<FormDetailDto | null>> { return this.base.findById(formId); }
-  update(formId: number, dto: UpdateFormDto): Promise<Result<void>> { return this.base.update(formId, dto); }
+  findByIdForAssistant(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> { return this.base.findByIdForAssistant(formId, assistantId); }
+  update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> { return this.base.update(formId, assistantId, dto); }
   delete(formId: number, assistantId: number): Promise<Result<boolean>> { return this.base.delete(formId, assistantId); }
 
-  getResponses(formId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> { return this.response.getResponses(formId); }
-  getResponseStats(formId: number): Promise<Result<FormResponseStatsDto | null>> { return this.response.getResponseStats(formId); }
+  getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> { return this.response.getResponses(formId, assistantId); }
+  getResponseStats(formId: number, assistantId: number): Promise<Result<FormResponseStatsDto | null>> { return this.response.getResponseStats(formId, assistantId); }
   getResponseStatsByToken(token: string): Promise<Result<FormResponseStatsDto | null>> { return this.response.getResponseStatsByToken(token); }
   getPublicResponsesData(token: string): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> { return this.response.getPublicResponsesData(token); }
   submitResponse(token: string, answers: Record<string, string | string[]>, ip: string | null): Promise<Result<void>> { return this.response.submitResponse(token, answers, ip); }

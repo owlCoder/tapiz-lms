@@ -212,6 +212,8 @@ CREATE INDEX idx_quiz_questions_quiz   ON quiz_questions (quiz_id);
 -- ── quiz_attempts ────────────────────────────────────────────
 CREATE INDEX idx_quiz_attempts_quiz_student ON quiz_attempts (quiz_id, student_id);
 CREATE INDEX idx_quiz_attempts_student      ON quiz_attempts (student_id);
+-- autoSubmit + countAttempts filter na submitted — pokriva WHERE submittedAt IS NOT NULL
+CREATE INDEX idx_quiz_attempts_quiz_student_submitted ON quiz_attempts (quiz_id, student_id, "submittedAt");
 
 -- ── attempt_answers ──────────────────────────────────────────
 CREATE INDEX idx_attempt_answers_attempt ON attempt_answers (attempt_id);
@@ -246,3 +248,8 @@ CREATE INDEX idx_material_public_tokens_material ON material_public_tokens (mate
 CREATE INDEX idx_material_public_tokens_token    ON material_public_tokens (token);
 CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts (is_published, published_at);
 CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts (created_at);
+
+-- ── uptime_checks ─────────────────────────────────────────────
+-- /uptime agregacija filtrira po checked_at i grupiše po service_name
+CREATE INDEX idx_uptime_checks_checked_service
+  ON uptime_checks (checked_at DESC, service_name);

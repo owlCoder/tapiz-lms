@@ -14,7 +14,7 @@ export function createFormRouter(formService: IFormService): Hono {
   const svc = formService;
 
   r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.listAll();
+    const result = await svc.listForAssistant(c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -56,15 +56,16 @@ export function createFormRouter(formService: IFormService): Hono {
 
   r.get("/:id", authenticate, authorize("assistant"), async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
-    const result = await svc.findById(id);
+    const result = await svc.findByIdForAssistant(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    if (!result.value) return sendError(c, "Forma nije pronađena ili nemate dozvolu", 403);
     return c.json(result.value);
   });
 
   r.put("/:id", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, updateFormSchema);
     const { id } = parseParams(c, formIdParamSchema);
-    const result = await svc.update(id, body);
+    const result = await svc.update(id, c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Forma ažurirana" });
   });
@@ -78,14 +79,14 @@ export function createFormRouter(formService: IFormService): Hono {
 
   r.get("/:id/responses", authenticate, authorize("assistant"), async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
-    const result = await svc.getResponses(id);
+    const result = await svc.getResponses(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
   r.get("/:id/response-stats", authenticate, authorize("assistant"), async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
-    const result = await svc.getResponseStats(id);
+    const result = await svc.getResponseStats(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

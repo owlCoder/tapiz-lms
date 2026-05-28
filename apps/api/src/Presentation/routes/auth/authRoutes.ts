@@ -64,7 +64,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/reset-student-password", authenticate, authorize("assistant"), async (c) => {
     const { studentId } = await parseBody(c, resetStudentPasswordSchema);
-    const result = await svc.resetStudentPassword(Number(studentId));
+    const result = await svc.resetStudentPassword(Number(studentId), c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: result.value });
   });

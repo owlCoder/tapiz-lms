@@ -50,8 +50,6 @@ export class AssistantAccountService implements IAssistantAccountService {
         return Err("Email je već u upotrebi", StatusByCode[ErrorCode.CONFLICT]);
       assistant.email = dto.email.trim();
     }
-    if (dto.universityId !== undefined) assistant.universityId = dto.universityId;
-    if (dto.facultyId !== undefined) assistant.facultyId = dto.facultyId;
     const updateResult = await this.assistantRepo.update(assistant);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);

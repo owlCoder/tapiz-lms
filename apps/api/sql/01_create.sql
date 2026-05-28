@@ -170,7 +170,8 @@ CREATE TABLE sessions (
   "isActive"       BOOLEAN       NOT NULL DEFAULT TRUE,
   "sessionType"    VARCHAR(50)   NOT NULL DEFAULT 'Računarske vežbe',
   "createdAt"      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-  subject_id       INTEGER       NOT NULL REFERENCES subjects(id)
+  subject_id       INTEGER       NOT NULL REFERENCES subjects(id),
+  UNIQUE ("sessionNumber", "sessionType", subject_id)
 );
 
 -- ── attendances ──────────────────────────────────────────────
@@ -423,6 +424,10 @@ CREATE TABLE quiz_attempts (
   "maxScore"      DOUBLE PRECISION,
   "draftAnswers"  JSONB            DEFAULT '{}'
 );
+-- Sprečava višestruke aktivne pokušaje za isti student/kviz
+CREATE UNIQUE INDEX uq_quiz_attempt_active
+  ON quiz_attempts (quiz_id, student_id)
+  WHERE "submittedAt" IS NULL;
 
 -- ── attempt_answers ──────────────────────────────────────────
 CREATE TABLE attempt_answers (

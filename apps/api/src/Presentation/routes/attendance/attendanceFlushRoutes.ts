@@ -3,7 +3,8 @@ import { Hono } from "hono";
 import { flushAll } from "../../../Infrastructure/cache/attendanceBuffer";
 
 function isAuthorizedCron(authHeader: string): boolean {
-  const cronSecret = process.env.CRON_SECRET ?? "";
+  const cronSecret = process.env.CRON_SECRET;
+  if (!cronSecret) return false;
   const expected = `Bearer ${cronSecret}`;
   return (
     authHeader.length === expected.length &&

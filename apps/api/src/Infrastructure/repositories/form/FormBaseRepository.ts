@@ -13,7 +13,7 @@ import { token } from "../../utils/tokenGen";
 export class FormBaseRepository implements IFormBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async listAll(): Promise<Result<FormSummaryDto[]>> {
+  async listForAssistant(assistantId: number): Promise<Result<FormSummaryDto[]>> {
     try {
       const rows = await this.db
         .select({
@@ -26,6 +26,7 @@ export class FormBaseRepository implements IFormBaseRepository {
         })
         .from(forms)
         .leftJoin(formResponses, eq(formResponses.formId, forms.id))
+        .where(eq(forms.assistantId, assistantId))
         .groupBy(forms.id)
         .orderBy(desc(forms.createdAt));
       return Ok(rows.map(r => ({ ...r, assistantId: r.assistantId! })));
@@ -66,9 +67,10 @@ export class FormBaseRepository implements IFormBaseRepository {
     }
   }
 
-  async findById(formId: number): Promise<Result<FormDetailDto | null>> {
+  async findByIdForAssistant(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> {
     try {
-      const formRows = await this.db.select().from(forms).where(eq(forms.id, formId)).limit(1);
+      const formRows = await this.db.select().from(forms)
+        .where(and(eq(forms.id, formId), eq(forms.assistantId, assistantId))).limit(1);
       if (!formRows[0]) return Ok(null);
       const form = formRows[0];
       const questions = await this.db.select().from(formQuestions)
@@ -87,12 +89,13 @@ export class FormBaseRepository implements IFormBaseRepository {
     }
   }
 
-  async update(formId: number, dto: UpdateFormDto): Promise<Result<void>> {
+  async update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> {
     try {
       await this.db.transaction(async (tx) => {
-        const formRows = await tx.select({ id: forms.id }).from(forms)
+        const formRows = await tx.select({ id: forms.id, assistantId: forms.assistantId }).from(forms)
           .where(eq(forms.id, formId)).limit(1);
         if (!formRows[0]) throw new Error("NOT_FOUND");
+        if (formRows[0].assistantId !== assistantId) throw new Error("FORBIDDEN");
 
         await this._updateFormFields(tx, formId, dto);
 
@@ -103,6 +106,7 @@ export class FormBaseRepository implements IFormBaseRepository {
       return Ok(undefined);
     } catch (e: unknown) {
       if (e instanceof Error && e.message === "NOT_FOUND") return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (e instanceof Error && e.message === "FORBIDDEN") return Err("Nemate dozvolu za ovu formu", StatusByCode[ErrorCode.FORBIDDEN]);
       return Err("Greška pri ažuriranju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

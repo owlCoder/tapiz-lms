@@ -8,10 +8,13 @@ import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
 import type { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 import type { StudentProfileDto } from "../../../Domain/dto/common/StudentProfileDto";
 import type { Result } from "../../../shared/result";
+import { Err } from "../../../shared/result";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import type { IAssistantAccountService } from "../../../Domain/services/auth/account/IAssistantAccountService";
 import type { IStudentAccountService } from "../../../Domain/services/auth/account/IStudentAccountService";
 import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { IAdminAuthService } from "./AdminAuthService";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 
 export class AuthService implements IAuthService {
   constructor(
@@ -20,6 +23,7 @@ export class AuthService implements IAuthService {
     private readonly loginService: ILoginService,
     private readonly twoFactorService: ITwoFactorService,
     private readonly adminAuthService: IAdminAuthService,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
@@ -40,7 +44,12 @@ export class AuthService implements IAuthService {
     return this.twoFactorService.confirmTotpSetup(userId, role, totpCode);
   }
 
-  resetStudentPassword(studentId: number): Promise<Result<string>> { return this.studentAccountService.resetPassword(studentId); }
+  async resetStudentPassword(studentId: number, assistantId: number): Promise<Result<string>> {
+    const accessResult = await this.subjectAssistantRepo.isAssistantOfStudent(assistantId, studentId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return Err("Nemate dozvolu da resetujete lozinku ovom studentu", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.studentAccountService.resetPassword(studentId);
+  }
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.studentAccountService.changePassword(studentId, dto); }
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>> { return this.studentAccountService.getProfile(studentId); }
   updateStudentProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>> { return this.studentAccountService.updateProfile(studentId, dto); }

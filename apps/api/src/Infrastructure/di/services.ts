@@ -104,7 +104,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const assistantAccountSvc  = new AssistantAccountService(r.assistantRepo, emailService);
   const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenService, planService, r.universityRepo, r.facultyRepo, r.superAdminRepo, r.facultyManagerRepo, logger);
   const adminAuthService     = new AdminAuthService(twoFactorService, r.superAdminRepo, r.facultyManagerRepo, r.facultyRepo, r.universityRepo, tokenService, planService);
-  const authService          = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService);
+  const authService          = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, r.subjectAssistantRepo);
 
   // ── Assistant / Student ─────────────────────────────────────────────────────
   const assistantService = new AssistantBaseService(r.assistantRepo);
@@ -128,7 +128,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   // ── Form ─────────────────────────────────────────────────────────────────────
   const formService = new FormService(
     new FormBaseService(r.formBaseRepo),
-    new FormResponseService(r.formResponseRepo, r.formPublicRepo),
+    new FormResponseService(r.formResponseRepo, r.formPublicRepo, r.formBaseRepo),
     new FormPublicService(r.formPublicRepo),
   );
 
