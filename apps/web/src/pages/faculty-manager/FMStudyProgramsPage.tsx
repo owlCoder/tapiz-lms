@@ -6,7 +6,7 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Book, Plus, Check, X } from "../../shared/components/icons";
+import { Book, Plus, Check, X, Ban, CheckCircle } from "../../shared/components/icons";
 import { facultyManagerService, type StudyProgram } from "../../features/facultyManager/services/facultyManagerService";
 import { Field } from "../../features/admin/components/Field";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
@@ -75,10 +75,10 @@ export default function FMStudyProgramsPage() {
               <Field label={t("fm.studyPrograms.fields.shortName")}>
                 <input className={iS} maxLength={20} value={form.shortName} onChange={(e) => setForm({ ...form, shortName: e.target.value })} />
               </Field>
-              <Field label={`${t("fm.studyPrograms.fields.fullName")} (opciono)`}>
+              <Field label={`${t("fm.studyPrograms.fields.fullName")} ${t("fm.studyPrograms.fields.optional")}`}>
                 <input className={iS} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
               </Field>
-              <Field label={`${t("fm.studyPrograms.fields.englishName")} (opciono)`}>
+              <Field label={`${t("fm.studyPrograms.fields.englishName")} ${t("fm.studyPrograms.fields.optional")}`}>
                 <input className={iS} value={form.englishName} onChange={(e) => setForm({ ...form, englishName: e.target.value })} />
               </Field>
             </div>
@@ -122,20 +122,21 @@ export default function FMStudyProgramsPage() {
                 ) : programs.length === 0 ? (
                   <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("fm.studyPrograms.empty")}</td></tr>
                 ) : programs.map((sp) => (
-                  <tr key={sp.id} className={`border-t border-border transition-colors hover:bg-ink-300/50 ${!sp.isActive ? "opacity-50" : ""}`}>
-                    <td className="px-4 py-3 font-mono text-[11px] font-bold text-primary-300 uppercase tracking-wider">{sp.shortName}</td>
-                    <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{sp.name}</td>
-                    <td className="px-4 py-3 text-txt-3 text-[12px]">{sp.fullName ?? "—"}</td>
-                    <td className="px-4 py-3 text-txt-3 text-[12px]">{sp.englishName ?? "—"}</td>
-                    <td className="px-4 py-3">
+                  <tr key={sp.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
+                    <td className={`px-4 py-3 font-mono text-[11px] font-bold text-primary-300 uppercase tracking-wider ${!sp.isActive ? "opacity-50" : ""}`}>{sp.shortName}</td>
+                    <td className={`px-4 py-3 font-semibold text-txt-1 text-[13px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.name}</td>
+                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.fullName ?? "—"}</td>
+                    <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.englishName ?? "—"}</td>
+                    <td className={`px-4 py-3 ${!sp.isActive ? "opacity-50" : ""}`}>
                       <span className={`font-mono text-[9px] tracking-[.12em] uppercase px-2 py-0.5 ${sp.isActive ? "bg-emerald-500/15 text-emerald-400" : "bg-ink-400 text-txt-4"}`}>
                         {sp.isActive ? t("shared.status.active") : t("shared.status.inactive")}
                       </span>
                     </td>
                     <td className="px-4 py-3">
                       <Button
-                        variant={sp.isActive ? "outline-danger" : "outline-secondary"}
+                        variant={sp.isActive ? "outline-danger" : "outline-success"}
                         size="xs"
+                        icon={sp.isActive ? <Ban size={12} /> : <CheckCircle size={12} />}
                         onClick={() => setConfirmToggle(sp)}
                       >
                         {sp.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate")}

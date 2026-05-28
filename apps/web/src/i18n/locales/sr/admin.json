@@ -311,7 +311,8 @@
         "name": "Naziv smera",
         "shortName": "Kratko ime (šifra)",
         "fullName": "Puni naziv",
-        "englishName": "Naziv na engleskom"
+        "englishName": "Naziv na engleskom",
+        "optional": "(opciono)"
       },
       "columns": {
         "short": "ŠIFRA",

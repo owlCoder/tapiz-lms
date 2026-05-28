@@ -42,7 +42,12 @@
     "currentYear": "(actuelle)",
     "absenceThresholdLabel": "Max. absences",
     "absencePlaceholder": "ex. 5",
-    "majorLabel": "Filière"
+    "majorLabel": "Filière",
+    "createTitle": "Nouvelle matière",
+    "editTitle": "Modifier la matière",
+    "subtitle": "Saisissez les informations de la matière",
+    "majorReadonly": "impossible de modifier",
+    "cancel": "Annuler"
   },
   "students": {
     "page": {

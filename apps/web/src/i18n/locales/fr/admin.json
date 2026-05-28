@@ -297,6 +297,37 @@
         "deleteDesc_chair": "Cette action est irréversible. Toutes les données associées à cette chaire seront perdues.",
         "deleteLabel": "Supprimer"
       }
+    },
+    "studyPrograms": {
+      "title": "Filières",
+      "subtitle": "Gérer les filières de la faculté",
+      "toggleOpen": "Nouvelle filière",
+      "toggleClose": "Fermer",
+      "info": "Ajoutez et gérez les filières. La désactivation d'une filière la masque lors de l'inscription — les étudiants existants ne sont pas affectés.",
+      "newTitle": "Nouvelle filière",
+      "section": "FILIÈRES",
+      "empty": "Aucune filière définie",
+      "fields": {
+        "name": "Nom de la filière",
+        "shortName": "Nom court (code)",
+        "fullName": "Nom complet",
+        "englishName": "Nom en anglais",
+        "optional": "(optionnel)"
+      },
+      "columns": {
+        "short": "CODE",
+        "name": "NOM",
+        "fullName": "NOM COMPLET",
+        "english": "ANGLAIS",
+        "status": "STATUT",
+        "actions": "ACTIONS"
+      },
+      "confirm": {
+        "deactivateTitle": "Désactiver \"{{name}}\" ?",
+        "deactivateDesc": "La filière ne sera plus disponible lors de l'inscription. Les étudiants inscrits ne sont pas affectés.",
+        "activateTitle": "Activer \"{{name}}\" ?",
+        "activateDesc": "La filière sera à nouveau disponible lors de l'inscription."
+      }
     }
   },
   "status": {

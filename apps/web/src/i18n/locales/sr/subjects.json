@@ -42,7 +42,12 @@
     "currentYear": "(trenutna)",
     "absenceThresholdLabel": "Maks. broj izostanaka",
     "absencePlaceholder": "npr. 5",
-    "majorLabel": "Smer"
+    "majorLabel": "Smer",
+    "createTitle": "Novi predmet",
+    "editTitle": "Izmena predmeta",
+    "subtitle": "Potrebno je uneti podatke za predmet",
+    "majorReadonly": "nije moguće menjati",
+    "cancel": "Odustani"
   },
   "students": {
     "page": {

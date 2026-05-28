@@ -42,7 +42,12 @@
     "currentYear": "(aktuális)",
     "absenceThresholdLabel": "Max. hiányzás",
     "absencePlaceholder": "pl. 5",
-    "majorLabel": "Szak"
+    "majorLabel": "Szak",
+    "createTitle": "Új tantárgy",
+    "editTitle": "Tantárgy szerkesztése",
+    "subtitle": "Adja meg a tantárgy adatait",
+    "majorReadonly": "nem módosítható",
+    "cancel": "Mégse"
   },
   "students": {
     "page": {

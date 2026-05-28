@@ -42,7 +42,12 @@
     "currentYear": "(current)",
     "absenceThresholdLabel": "Max. absences",
     "absencePlaceholder": "e.g. 5",
-    "majorLabel": "Major"
+    "majorLabel": "Major",
+    "createTitle": "New subject",
+    "editTitle": "Edit subject",
+    "subtitle": "Enter the subject details",
+    "majorReadonly": "cannot be changed",
+    "cancel": "Cancel"
   },
   "students": {
     "page": {

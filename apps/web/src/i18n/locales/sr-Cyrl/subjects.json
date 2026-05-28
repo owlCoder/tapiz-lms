@@ -42,7 +42,12 @@
     "currentYear": "(тренутна)",
     "absenceThresholdLabel": "Макс. број изостанака",
     "absencePlaceholder": "нпр. 5",
-    "majorLabel": "Смер"
+    "majorLabel": "Смер",
+    "createTitle": "Нови предмет",
+    "editTitle": "Измена предмета",
+    "subtitle": "Потребно је унети податке за предмет",
+    "majorReadonly": "није могуће мењати",
+    "cancel": "Одустани"
   },
   "students": {
     "page": {

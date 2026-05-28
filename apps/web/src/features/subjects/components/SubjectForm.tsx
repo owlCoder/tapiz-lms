@@ -44,8 +44,8 @@ export function SubjectForm({
           {mode === "edit" ? <Edit size={18} className="text-primary-600" /> : <Plus size={18} className="text-primary-600" />}
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">{mode === "edit" ? "Izmena predmeta" : "Novi predmet"}</h3>
-          <p className="text-xs text-primary-600 mt-0.5">Potrebno je uneti podatke za predmet</p>
+          <h3 className="text-base font-semibold text-gray-900">{mode === "edit" ? t("form.editTitle") : t("form.createTitle")}</h3>
+          <p className="text-xs text-primary-600 mt-0.5">{t("form.subtitle")}</p>
         </div>
       </div>
 
@@ -97,7 +97,7 @@ export function SubjectForm({
             ) : (
               <div className="flex items-center gap-2 px-3 h-9.5 rounded-lg bg-gray-50 border border-gray-200">
                 <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
-                <span className="ml-auto text-[10px] font-medium text-amber-600">nije moguće menjati</span>
+                <span className="ml-auto text-[10px] font-medium text-amber-600">{t("form.majorReadonly")}</span>
               </div>
             )}
           </div>
@@ -108,7 +108,7 @@ export function SubjectForm({
         <Button variant="primary" onClick={onSubmit} disabled={!name.trim() || !code.trim() || !academicYear} loading={loading} icon={<Check size={14} />} className="w-1/2 sm:w-auto">
           {mode === "edit" ? t("form.savingChanges") : t("form.confirm")}
         </Button>
-        <Button className="w-1/2 sm:w-auto" variant="secondary" onClick={onCancel} icon={<X size={14} />}>Odustani</Button>
+        <Button className="w-1/2 sm:w-auto" variant="secondary" onClick={onCancel} icon={<X size={14} />}>{t("form.cancel")}</Button>
       </div>
     </div>
   );

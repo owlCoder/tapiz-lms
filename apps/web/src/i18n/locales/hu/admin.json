@@ -297,6 +297,37 @@
         "deleteDesc_chair": "Ez a művelet visszafordíthatatlan. Az ehhez a székhez tartozó összes adat elvész.",
         "deleteLabel": "Törlés"
       }
+    },
+    "studyPrograms": {
+      "title": "Szakirányok",
+      "subtitle": "Kari szakirányok kezelése",
+      "toggleOpen": "Új szakirány",
+      "toggleClose": "Bezárás",
+      "info": "Szakirányok hozzáadása és kezelése. A deaktiválás elrejti a szakirányt a regisztrációból — a meglévő hallgatók nem érintettek.",
+      "newTitle": "Új szakirány",
+      "section": "SZAKIRÁNYOK",
+      "empty": "Nincs meghatározott szakirány",
+      "fields": {
+        "name": "Szakirány neve",
+        "shortName": "Rövid név (kód)",
+        "fullName": "Teljes név",
+        "englishName": "Angol név",
+        "optional": "(opcionális)"
+      },
+      "columns": {
+        "short": "KÓD",
+        "name": "NÉV",
+        "fullName": "TELJES NÉV",
+        "english": "ANGOL",
+        "status": "ÁLLAPOT",
+        "actions": "MŰVELETEK"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktiválja: \"{{name}}\"?",
+        "deactivateDesc": "A szakirány nem lesz elérhető regisztrációkor. A már beiratkozott hallgatók nem érintettek.",
+        "activateTitle": "Aktiválja: \"{{name}}\"?",
+        "activateDesc": "A szakirány ismét elérhető lesz regisztrációkor."
+      }
     }
   },
   "status": {

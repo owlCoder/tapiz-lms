@@ -311,7 +311,8 @@
         "name": "Program name",
         "shortName": "Short name (code)",
         "fullName": "Full name",
-        "englishName": "English name"
+        "englishName": "English name",
+        "optional": "(optional)"
       },
       "columns": {
         "short": "CODE",
