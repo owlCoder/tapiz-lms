@@ -143,15 +143,30 @@ export class ActivitySubmissionRepository implements IActivitySubmissionReposito
 
   async findMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>> {
     try {
-      const rows = await this.db.select().from(activitySubmissions)
+      const rows = await this.db
+        .select({
+          id:          activitySubmissions.id,
+          score:       activitySubmissions.score,
+          comment:     activitySubmissions.comment,
+          submittedAt: activitySubmissions.submittedAt,
+          fileId:       submissionFiles.id,
+          fileName:     submissionFiles.fileName,
+          mimeType:     submissionFiles.mimeType,
+          size:         submissionFiles.size,
+          fileUploadedAt: submissionFiles.uploadedAt,
+        })
+        .from(activitySubmissions)
+        .leftJoin(submissionFiles, eq(submissionFiles.submission_id, activitySubmissions.id))
         .where(and(eq(activitySubmissions.activity_id, activityId), eq(activitySubmissions.student_id, studentId)))
-        .limit(1);
+        .orderBy(asc(submissionFiles.uploadedAt));
+
       if (!rows[0]) return Ok(null);
-      const s = rows[0];
-      const files = await this.db.select().from(submissionFiles).where(eq(submissionFiles.submission_id, s.id)).orderBy(asc(submissionFiles.uploadedAt));
+      const first = rows[0];
       return Ok({
-        id: s.id, score: s.score, comment: s.comment, submittedAt: s.submittedAt,
-        files: files.map(f => ({ id: f.id, fileName: f.fileName, mimeType: f.mimeType, size: f.size, uploadedAt: f.uploadedAt })),
+        id: first.id, score: first.score, comment: first.comment, submittedAt: first.submittedAt,
+        files: rows
+          .filter(r => r.fileId != null)
+          .map(r => ({ id: r.fileId!, fileName: r.fileName!, mimeType: r.mimeType!, size: r.size!, uploadedAt: r.fileUploadedAt! })),
       });
     } catch (err) {
       this.logger.error("[ActivitySubmissionRepository.findMySubmission]", err);

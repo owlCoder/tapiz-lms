@@ -44,10 +44,12 @@ export class SessionBaseService implements ISessionBaseService {
     if (isNaN(sessionNumber) || sessionNumber < 1) return Err("Unesite validan broj termina", StatusByCode[ErrorCode.VALIDATION]);
     if (!VALID_SESSION_TYPES.includes(sessionType)) return Err("Neispravan tip termina", StatusByCode[ErrorCode.VALIDATION]);
 
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const existingResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
@@ -114,10 +116,12 @@ export class SessionBaseService implements ISessionBaseService {
   }
 
   async getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const sessionsResult = await this.sessionRepo.findActiveBySubject(subjectId);
@@ -143,10 +147,12 @@ export class SessionBaseService implements ISessionBaseService {
   }
 
   async getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.sessionRepo.findAllBySubject(subjectId);
   }

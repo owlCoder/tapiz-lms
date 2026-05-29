@@ -33,10 +33,12 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   }
 
   async enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subjectId);
     if (!enrollResult.ok) return enrollResult;
@@ -45,24 +47,26 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   }
 
   async enrollStudentsBulk(assistantId: number, subjectId: number, studentIds: number[]): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const result = await this.subjectEnrollmentRepo.enrollStudentsBulk(studentIds, subjectId);
     if (!result.ok) return result;
-    for (const id of result.value.enrolled) {
-      addEnrolledStudent(id, subjectId).catch(() => {});
-    }
+    await Promise.all(result.value.enrolled.map(id => addEnrolledStudent(id, subjectId).catch(() => {})));
     return result;
   }
 
   async unenrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const result = await this.subjectEnrollmentRepo.unenrollStudent(studentId, subjectId);
     if (!result.ok) return result;

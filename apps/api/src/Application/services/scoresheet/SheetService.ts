@@ -169,25 +169,29 @@ export class SheetService implements ISheetService {
     // For rows present in snapshot: upsert cells; for missing rows: re-create
     const cellsToUpsert: { rowId: number; columnId: number; value: string }[] = [];
 
+    // Create all missing rows in parallel, then build a key→id map
+    const missingSnapRows = snapshot.rows.filter(r => !liveRowByKey.has(snapRowKey(r)));
+    const createdRowResults = await Promise.all(
+      missingSnapRows.map(snapRow => this.rowRepo.addRow({
+        studentId:   snapRow.studentId,
+        studentName: snapRow.studentName,
+        indexNumber: snapRow.indexNumber,
+        position:    snapRow.position,
+        sheet:       { id: sheetId } as ScoreSheet,
+      })),
+    );
+    const newRowIdByKey = new Map<string, number>();
+    for (let i = 0; i < missingSnapRows.length; i++) {
+      const r = createdRowResults[i];
+      if (!r.ok) return r;
+      newRowIdByKey.set(snapRowKey(missingSnapRows[i]), r.value.id);
+    }
+
     for (const snapRow of snapshot.rows) {
-      const key     = snapRowKey(snapRow);
-      const liveRow = liveRowByKey.get(key);
-
-      let targetRowId: number;
-
-      if (liveRow) {
-        targetRowId = liveRow.id;
-      } else {
-        const created = await this.rowRepo.addRow({
-          studentId:   snapRow.studentId,
-          studentName: snapRow.studentName,
-          indexNumber: snapRow.indexNumber,
-          position:    snapRow.position,
-          sheet:       { id: sheetId } as ScoreSheet,
-        });
-        if (!created.ok) return created;
-        targetRowId = created.value.id;
-      }
+      const key       = snapRowKey(snapRow);
+      const liveRow   = liveRowByKey.get(key);
+      const targetRowId = liveRow ? liveRow.id : newRowIdByKey.get(key);
+      if (targetRowId == null) continue;
 
       for (const [snapColIdStr, value] of Object.entries(snapRow.computedCells ?? {})) {
         const snapColId = Number(snapColIdStr);

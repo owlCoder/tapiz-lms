@@ -177,24 +177,28 @@ export class AttendanceBaseService implements IAttendanceBaseService {
   }
 
   async manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> {
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    const [accessResult, sessionResult, studentResult] = await Promise.all([
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+      this.sessionRepo.findById(sessionId),
+      this.studentRepo.findByIdFull(studentId),
+    ]);
     if (!accessResult.ok) return accessResult;
     if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
-    const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
     if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (session.subject?.id !== subjectId) return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
-    const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     return this.attendanceBaseRepo.saveOrSkipDuplicate(studentResult.value, session);
   }
 
   async manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> {
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    const [accessResult, sessionResult] = await Promise.all([
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+      this.sessionRepo.findById(sessionId),
+    ]);
     if (!accessResult.ok) return accessResult;
     if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
-    const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
     if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);

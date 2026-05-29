@@ -5,6 +5,8 @@ import { Result, Err, Ok } from "../../../../shared/result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
+import type { Assistant } from "../../../../Domain/models/Assistant";
+import type { Student } from "../../../../Domain/models/Student";
 import type { ISuperAdminRepository } from "../../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../../../Domain/repositories/admin/IFacultyManagerRepository";
 import {
@@ -153,10 +155,14 @@ export class TwoFactorService implements ITwoFactorService {
   private async _verifyTotpCode(identity: TwoFaIdentity, code: string): Promise<"ok" | "invalid" | "no_secret"> {
     let totpSecret: string | null = null;
     let totpRecoveryCodes: string | null = null;
+    // Retain fetched record to avoid a second findById inside the recovery-code branch.
+    let assistantRecord: Assistant | null = null;
+    let studentRecord: Student | null = null;
 
     if (identity.role === "assistant") {
       const r = await this.assistantRepo.findById(identity.id);
       if (!r.ok || !r.value) return "no_secret";
+      assistantRecord = r.value;
       totpSecret = r.value.totpSecret;
       totpRecoveryCodes = r.value.totpRecoveryCodes;
     } else if (identity.role === "super_admin") {
@@ -174,6 +180,7 @@ export class TwoFactorService implements ITwoFactorService {
     } else {
       const r = await this.studentRepo.findByIdFull(identity.id);
       if (!r.ok || !r.value) return "no_secret";
+      studentRecord = r.value;
       totpSecret = r.value.totpSecret;
       totpRecoveryCodes = r.value.totpRecoveryCodes;
     }
@@ -188,29 +195,22 @@ export class TwoFactorService implements ITwoFactorService {
 
     if (totpRecoveryCodes) {
       const hashed: string[] = JSON.parse(totpRecoveryCodes);
-      for (let i = 0; i < hashed.length; i++) {
-        const match = await bcrypt.compare(code, hashed[i]);
-        if (match) {
-          hashed.splice(i, 1);
-          if (identity.role === "assistant") {
-            const r = await this.assistantRepo.findById(identity.id);
-            if (r.ok && r.value) {
-              r.value.totpRecoveryCodes = JSON.stringify(hashed);
-              await this.assistantRepo.update(r.value).catch(() => {});
-            }
-          } else if (identity.role === "super_admin" && this.superAdminRepo && totpSecret) {
-            await this.superAdminRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
-          } else if (identity.role === "faculty_manager" && this.facultyManagerRepo && totpSecret) {
-            await this.facultyManagerRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
-          } else {
-            const r = await this.studentRepo.findByIdFull(identity.id);
-            if (r.ok && r.value) {
-              r.value.totpRecoveryCodes = JSON.stringify(hashed);
-              await this.studentRepo.update(r.value).catch(() => {});
-            }
-          }
-          return "ok";
+      const matches = await Promise.all(hashed.map(h => bcrypt.compare(code, h)));
+      const matchIdx = matches.indexOf(true);
+      if (matchIdx !== -1) {
+        hashed.splice(matchIdx, 1);
+        if (identity.role === "assistant" && assistantRecord) {
+          assistantRecord.totpRecoveryCodes = JSON.stringify(hashed);
+          await this.assistantRepo.update(assistantRecord).catch(() => {});
+        } else if (identity.role === "super_admin" && this.superAdminRepo && totpSecret) {
+          await this.superAdminRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
+        } else if (identity.role === "faculty_manager" && this.facultyManagerRepo && totpSecret) {
+          await this.facultyManagerRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
+        } else if (studentRecord) {
+          studentRecord.totpRecoveryCodes = JSON.stringify(hashed);
+          await this.studentRepo.update(studentRecord).catch(() => {});
         }
+        return "ok";
       }
     }
 
@@ -218,28 +218,25 @@ export class TwoFactorService implements ITwoFactorService {
   }
 
   private async _verifyTotpOrRecoveryFromDB(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
-    if (this.superAdminRepo) {
-      const saResult = await this.superAdminRepo.findByEmail(email).catch(() => null);
-      if (saResult?.ok && saResult.value) {
-        const sa = saResult.value;
-        const result = await this._verifyTotpCode({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] }, code);
-        if (result === "ok") return Ok({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] });
-      }
-    }
-
-    if (this.facultyManagerRepo) {
-      const fmResult = await this.facultyManagerRepo.findByEmail(email).catch(() => null);
-      if (fmResult?.ok && fmResult.value) {
-        const fm = fmResult.value;
-        const result = await this._verifyTotpCode({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] }, code);
-        if (result === "ok") return Ok({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] });
-      }
-    }
-
-    const [aResult, sResult] = await Promise.all([
+    const [saResult, fmResult, aResult, sResult] = await Promise.all([
+      this.superAdminRepo ? this.superAdminRepo.findByEmail(email).catch(() => null) : Promise.resolve(null),
+      this.facultyManagerRepo ? this.facultyManagerRepo.findByEmail(email).catch(() => null) : Promise.resolve(null),
       this.assistantRepo.findByEmail(email).catch(() => null),
       this.studentRepo.findByEmail(email).catch(() => null),
     ]);
+
+    if (saResult?.ok && saResult.value) {
+      const sa = saResult.value;
+      const result = await this._verifyTotpCode({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] }, code);
+      if (result === "ok") return Ok({ id: sa.id, role: "super_admin" as TwoFaIdentity["role"] });
+    }
+
+    if (fmResult?.ok && fmResult.value) {
+      const fm = fmResult.value;
+      const result = await this._verifyTotpCode({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] }, code);
+      if (result === "ok") return Ok({ id: fm.id, role: "faculty_manager" as TwoFaIdentity["role"] });
+    }
+
     const assistant = aResult?.ok ? aResult.value : null;
     const student   = sResult?.ok ? sResult.value : null;
     const user      = assistant ?? student;

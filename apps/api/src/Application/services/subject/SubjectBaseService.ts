@@ -59,15 +59,16 @@ export class SubjectBaseService implements ISubjectBaseService {
     const name = dto.name.trim();
     const code = dto.code.trim().toUpperCase();
 
-    const existingResult = await this.subjectRepo.findByNameCodeYear(name, code, academicYear);
+    const [existingResult, assistantResult, allResult] = await Promise.all([
+      this.subjectRepo.findByNameCodeYear(name, code, academicYear),
+      this.assistantRepo.findById(assistantId),
+      this.subjectRepo.findAllByAssistant(assistantId),
+    ]);
     if (!existingResult.ok) return existingResult;
     if (existingResult.value)
       return Err("Predmet sa istim nazivom, šifrom i akademskom godinom već postoji", StatusByCode[ErrorCode.CONFLICT]);
-
-    const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
 
-    const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
     const allSubjects = allResult.ok ? allResult.value : [];
     const activeCount = allSubjects.filter((s) => s.isActive).length;
     const maxSubjects = PLAN_LIMITS[plan].maxSubjects;
@@ -157,11 +158,13 @@ export class SubjectBaseService implements ISubjectBaseService {
   }
 
   async activate(assistantId: number, subjectId: number, plan: PlanType = "starter"): Promise<Result<void>> {
-    const subjectResult = await this.subjectRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
     if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     if (subject.isActive) return Err("Predmet je već aktivan", StatusByCode[ErrorCode.CONFLICT]);
     const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
