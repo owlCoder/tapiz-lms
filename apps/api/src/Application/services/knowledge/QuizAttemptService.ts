@@ -2,7 +2,6 @@ import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
-import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -14,7 +13,6 @@ export class QuizAttemptService implements IQuizAttemptService {
   constructor(
     private readonly quizReadRepo: IQuizReadRepository,
     private readonly quizAttemptRepo: IQuizAttemptRepository,
-    private readonly questionRepo: IQuestionRepository,
     private readonly scoreColumnRepo: IScoreColumnRepository,
     private readonly scoreRowRepo: IScoreRowRepository,
     private readonly scoreCellRepo: IScoreCellRepository,
@@ -27,7 +25,9 @@ export class QuizAttemptService implements IQuizAttemptService {
     const quiz = quizResult.value;
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    await this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId);
+    // Best-effort — failure is non-blocking but expiration won't be processed.
+    const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId);
+    if (!expireResult.ok) return expireResult;
 
     const [countResult, bankResult] = await Promise.all([
       this.quizAttemptRepo.countAttempts(quizId, studentId),
@@ -68,9 +68,9 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (attempt.submittedAt) return Err("Ovaj pokušaj je već predat", StatusByCode[ErrorCode.VALIDATION]);
 
-    const [quizResult, bankResult] = await Promise.all([
+    const [quizResult, cachedQuestionsResult] = await Promise.all([
       this.quizReadRepo.findById(attempt.quiz_id),
-      this.questionRepo.findQuestionsByIds(attempt.questionOrder),
+      this.quizReadRepo.findQuizQuestionsWithOptions(attempt.quiz_id),
     ]);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value;
@@ -84,11 +84,12 @@ export class QuizAttemptService implements IQuizAttemptService {
       if (now > deadline)
         return Err("Vreme za predaju je isteklo", StatusByCode[ErrorCode.FORBIDDEN]);
     }
-    if (!bankResult.ok) return bankResult;
 
-    const penaltyFactor = quiz.penaltyPercent ? quiz.penaltyPercent / 100 : 0;
+    if (!cachedQuestionsResult.ok) return cachedQuestionsResult;
 
-    const { totalScore, maxScore, answers } = scoreSubmission(bankResult.value, dto, penaltyFactor);
+    const penaltyFactor = quiz.penaltyPercent != null ? quiz.penaltyPercent / 100 : 0;
+
+    const { totalScore, maxScore, answers } = scoreSubmission(cachedQuestionsResult.value, dto, penaltyFactor);
 
     const submitResult = await this.quizAttemptRepo.submitAttempt(attemptId, totalScore, maxScore, answers);
     if (!submitResult.ok) return submitResult;

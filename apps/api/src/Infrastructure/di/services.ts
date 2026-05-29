@@ -162,7 +162,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
 
   // ── Knowledge ─────────────────────────────────────────────────────────────────
   const bankService        = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo);
-  const quizService        = new QuizService(r.quizReadRepo, r.quizWriteRepo, r.quizAttemptRepo, r.questionRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const quizService        = new QuizService(r.quizReadRepo, r.quizWriteRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo);
   const practicalService   = new PracticalActivityBaseService(r.practicalRepo, storageService, logger);
   const submissionService  = new SubmissionGradingService(r.practicalRepo, storageService, logger);
   const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);

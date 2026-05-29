@@ -26,7 +26,7 @@ export class QuizAnalyticsService implements IQuizAnalyticsService {
     const subs = submissionsResult.value.filter(s => s.submittedAt !== null);
     const scores = subs.map(s => s.score ?? 0);
     const avgScore = scores.length > 0 ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
-    const maxPossible = quiz.questionCount > 0 ? (subs.find(s => s.maxScore !== null)?.maxScore ?? 0) : 0;
+    const maxPossible = quiz.questionCount > 0 ? (subs[0]?.maxScore ?? 0) : 0;
     return Ok({ quizId, title: quiz.title, totalSubmissions: subs.length, avgScore, maxPossible, distribution: buildDistribution(scores, maxPossible), submissions: subs });
   }
 

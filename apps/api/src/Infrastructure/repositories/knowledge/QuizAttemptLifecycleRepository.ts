@@ -112,21 +112,22 @@ export class QuizAttemptLifecycleRepository {
         optsByQ.set(o.question_id, list);
       }
 
-      return Ok(questionOrder.map(id => {
-        const q = qMap.get(id)!;
+      return Ok(questionOrder.flatMap(id => {
+        const q = qMap.get(id);
+        if (!q) return [];
         const opts = optsByQ.get(id) ?? [];
         const optOrder = optionOrders[id] ?? [];
         const orderedOpts = optOrder.length > 0
           ? optOrder.map(oid => opts.find(o => o.id === oid)).filter(Boolean) as typeof opts
           : opts;
 
-        return {
+        return [{
           id:      q.id,
           text:    q.text,
           type:    q.type as "single" | "multiple" | "truefalse",
           points:  q.points,
           options: orderedOpts.map(o => ({ id: o.id, text: o.text, position: o.position })),
-        };
+        }];
       }));
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findAttemptQuestions]", err);

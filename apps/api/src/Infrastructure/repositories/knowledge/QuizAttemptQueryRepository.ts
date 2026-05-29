@@ -69,7 +69,8 @@ export class QuizAttemptQueryRepository {
 
       const map = new Map<number, AttemptAnswerResultDto[]>();
       for (const a of answers) {
-        const q = qMap.get(a.question_id)!;
+        const q = qMap.get(a.question_id);
+        if (!q) continue;
         const opts = optsByQ.get(a.question_id) ?? [];
         const selected = (a.selectedOptions as number[]) ?? [];
         const correctIds = opts.filter(o => o.is_correct).map(o => o.id);

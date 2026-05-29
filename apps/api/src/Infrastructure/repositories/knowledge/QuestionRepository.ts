@@ -217,18 +217,13 @@ export class QuestionRepository implements IQuestionRepository {
 
   async findQuestionsPaged(bankId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>> {
     try {
-      const [{ total }] = await this.db
-        .select({ total: count(questions.id) })
-        .from(questions)
-        .where(eq(questions.bank_id, bankId));
-
-      const questionRows = await this.db
-        .select()
-        .from(questions)
-        .where(eq(questions.bank_id, bankId))
-        .orderBy(asc(questions.position))
-        .limit(query.limit)
-        .offset((query.page - 1) * query.limit);
+      const [[{ total }], questionRows] = await Promise.all([
+        this.db.select({ total: count(questions.id) }).from(questions).where(eq(questions.bank_id, bankId)),
+        this.db.select().from(questions).where(eq(questions.bank_id, bankId))
+          .orderBy(asc(questions.position))
+          .limit(query.limit)
+          .offset((query.page - 1) * query.limit),
+      ]);
 
       const questionIds = questionRows.map(q => q.id);
       const optsByQ = await loadOptionsByQuestion(this.db, questionIds);

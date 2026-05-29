@@ -4,7 +4,6 @@ import type { Quiz } from "../../../Domain/models/Quiz";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
-import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -26,13 +25,12 @@ export class QuizService implements IQuizService {
     quizReadRepo: IQuizReadRepository,
     quizWriteRepo: IQuizWriteRepository,
     quizAttemptRepo: IQuizAttemptRepository,
-    questionRepo: IQuestionRepository,
     scoreColumnRepo: IScoreColumnRepository,
     scoreRowRepo: IScoreRowRepository,
     scoreCellRepo: IScoreCellRepository,
   ) {
     this.crud = new QuizCrudService(quizReadRepo, quizWriteRepo);
-    this.attempt = new QuizAttemptService(quizReadRepo, quizAttemptRepo, questionRepo, scoreColumnRepo, scoreRowRepo, scoreCellRepo);
+    this.attempt = new QuizAttemptService(quizReadRepo, quizAttemptRepo, scoreColumnRepo, scoreRowRepo, scoreCellRepo);
     this.analytics = new QuizAnalyticsService(quizReadRepo, quizAttemptRepo);
   }
 
