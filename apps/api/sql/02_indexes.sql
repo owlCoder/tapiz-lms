@@ -259,3 +259,11 @@ CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts (created_at);
 -- /uptime agregacija filtrira po checked_at i grupiše po service_name
 CREATE INDEX idx_uptime_checks_checked_service
   ON uptime_checks (checked_at DESC, service_name);
+
+-- ── audit_logs ────────────────────────────────────────────────
+-- Faculty-scoped view (faculty_manager / assistant)
+CREATE INDEX idx_audit_faculty_created ON audit_logs (faculty_id, created_at DESC);
+-- Actor-scoped lookups
+CREATE INDEX idx_audit_actor_created   ON audit_logs (actor_id,   created_at DESC);
+-- Purge cron (DELETE WHERE created_at < cutoff)
+CREATE INDEX idx_audit_created_at      ON audit_logs (created_at DESC);

@@ -41,6 +41,7 @@ import { ChairRepository }                from "../repositories/institution/Chai
 import { StudyProgramRepository }        from "../repositories/institution/StudyProgramRepository";
 import { TodoRepository }                from "../repositories/todo/TodoRepository";
 import { NewsRepository }                from "../repositories/news/NewsRepository";
+import { AuditRepository }              from "../repositories/audit/AuditRepository";
 import { withRepositoryDbLogger } from "../db/loggedDb";
 import type { ILogger } from "../../Domain/ports/ILogger";
 import { getAppLogger } from "../logging/appLogger";
@@ -88,6 +89,7 @@ export interface AppRepositories {
   studyProgramRepo:       StudyProgramRepository;
   todoRepo:               TodoRepository;
   newsRepo:               NewsRepository;
+  auditRepo:              AuditRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -136,5 +138,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     studyProgramRepo:       new StudyProgramRepository(repoDb("StudyProgramRepository")),
     todoRepo:               new TodoRepository(repoDb("TodoRepository")),
     newsRepo:               new NewsRepository(repoDb("NewsRepository")),
+    auditRepo:              new AuditRepository(repoDb("AuditRepository")),
   };
 }

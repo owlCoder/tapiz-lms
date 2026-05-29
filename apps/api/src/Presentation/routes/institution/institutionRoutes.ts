@@ -4,6 +4,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseParams } from "../../middleware/validate";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
+import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import {
   departmentIdParamSchema,
   facultyIdParamSchema,
@@ -11,7 +12,7 @@ import {
 } from "../../schemas/institutionSchemas";
 import { createAdminInstitutionRouter } from "../admin/adminInstitutionRoutes";
 
-export function createInstitutionRouter(institutionService: IInstitutionService, studyProgramRepo?: IStudyProgramRepository): Hono {
+export function createInstitutionRouter(institutionService: IInstitutionService, studyProgramRepo?: IStudyProgramRepository, auditService?: IAuditService): Hono {
   const r = new Hono();
   const svc = institutionService;
 
@@ -56,7 +57,7 @@ export function createInstitutionRouter(institutionService: IInstitutionService,
 
   // ── Admin CRUD (super_admin only) ───────────────────────────────────────────
 
-  r.route("/admin", createAdminInstitutionRouter(svc));
+  r.route("/admin", createAdminInstitutionRouter(svc, auditService));
 
   return r;
 }

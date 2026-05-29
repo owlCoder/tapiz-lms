@@ -2,12 +2,13 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
+import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import { createFmDepartmentRouter } from "./fmDepartmentRoutes";
 import { createFmAssistantRouter } from "./fmAssistantRoutes";
 import { createFmStudentRouter } from "./fmStudentRoutes";
 import { createFmStudyProgramRouter } from "./fmStudyProgramRoutes";
 
-export function createFacultyManagerRouter(fmService: IFacultyManagerService): Hono {
+export function createFacultyManagerRouter(fmService: IFacultyManagerService, auditService?: IAuditService): Hono {
   const r = new Hono();
 
   r.use("*", authenticate);
@@ -23,9 +24,9 @@ export function createFacultyManagerRouter(fmService: IFacultyManagerService): H
     return c.json(safe);
   });
 
-  r.route("/", createFmDepartmentRouter(fmService));
-  r.route("/", createFmAssistantRouter(fmService));
-  r.route("/", createFmStudentRouter(fmService));
+  r.route("/", createFmDepartmentRouter(fmService, auditService));
+  r.route("/", createFmAssistantRouter(fmService, auditService));
+  r.route("/", createFmStudentRouter(fmService, auditService));
   r.route("/", createFmStudyProgramRouter(fmService));
 
   return r;

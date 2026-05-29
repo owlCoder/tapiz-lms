@@ -17,6 +17,4 @@ export interface IAssistantRepository {
   getProfile(id: number): Promise<Result<AssistantProfileDto | null>>;
   updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>>;
   findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>>;
-  clearChairAssignment(chairId: number): Promise<Result<void>>;
-  clearDepartmentAssignment(departmentId: number): Promise<Result<void>>;
 }

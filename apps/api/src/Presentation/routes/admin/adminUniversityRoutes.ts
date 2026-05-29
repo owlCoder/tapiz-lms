@@ -2,13 +2,14 @@ import { Hono } from "hono";
 import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
+import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import {
   createUniversitySchema, updateUniversitySchema,
   uploadFacultyLogoSchema,
   idParamSchema, facultiesByUniversityQuerySchema,
 } from "../../schemas/admin/adminSchemas";
 
-export function createAdminUniversityRouter(institutionService: IInstitutionService): Hono {
+export function createAdminUniversityRouter(institutionService: IInstitutionService, auditService?: IAuditService): Hono {
   const r = new Hono();
   const svc = institutionService;
 
@@ -33,6 +34,8 @@ export function createAdminUniversityRouter(institutionService: IInstitutionServ
       licenseActive: null, licenseExpiresAt: null, licenseUpdatedAt: null, isActive: true,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const user = c.get("user");
+    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_created", entityType: "university", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -48,6 +51,8 @@ export function createAdminUniversityRouter(institutionService: IInstitutionServ
     const { id } = parseParams(c, idParamSchema);
     const result = await svc.deleteUniversity(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const user = c.get("user");
+    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_deleted", entityType: "university", entityId: id });
     return c.json({ message: "Univerzitet obrisan" });
   });
 

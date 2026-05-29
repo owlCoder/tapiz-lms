@@ -2,12 +2,13 @@ import { Hono } from "hono";
 import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams } from "../../middleware/validate";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
+import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import {
   createAssistantSchema, updateAssistantSchema, activateSchema,
   idParamSchema,
 } from "../../schemas/faculty-manager/facultyManagerSchemas";
 
-export function createFmAssistantRouter(fmService: IFacultyManagerService): Hono {
+export function createFmAssistantRouter(fmService: IFacultyManagerService, auditService?: IAuditService): Hono {
   const r = new Hono();
 
   r.get("/assistants", async (c) => {
@@ -33,6 +34,8 @@ export function createFmAssistantRouter(fmService: IFacultyManagerService): Hono
     const body = await parseBody(c, createAssistantSchema);
     const result = await fmService.createAssistant(facultyId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const user = c.get("user");
+    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "assistant_created", entityType: "assistant", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -53,6 +56,8 @@ export function createFmAssistantRouter(fmService: IFacultyManagerService): Hono
     const body = await parseBody(c, activateSchema);
     const result = await fmService.activateAssistant(id, facultyId, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const user = c.get("user");
+    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "assistant_activated" : "assistant_deactivated", entityType: "assistant", entityId: id });
     return c.json({ message: "Status asistenta ažuriran" });
   });
 

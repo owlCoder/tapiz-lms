@@ -30,6 +30,7 @@ import { createStatusRouter }         from "../../Presentation/routes/system/sta
 import { createTodoRouter }           from "../../Presentation/routes/todo/todoRoutes";
 import { createNewsRouter }           from "../../Presentation/routes/news/newsRoutes";
 import { createAttendanceFlushRouter } from "../../Presentation/routes/attendance/attendanceFlushRoutes";
+import { createAuditRouter }          from "../../Presentation/routes/audit/auditRoutes";
 
 export interface AppRouters {
   auth:              Hono;
@@ -56,6 +57,7 @@ export interface AppRouters {
   status:         Hono;
   todos:          Hono;
   news:           Hono;
+  audit:          Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
@@ -86,12 +88,13 @@ export function buildContainer(db: Db): AppRouters {
     health:         createHealthRouter(services.logger),
     maintenance:    createMaintenanceRouter(services.maintenanceService),
     knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService),
-    institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo),
-    admin:          createAdminRouter(services.adminService, services.institutionService),
-    facultyManager: createFacultyManagerRouter(services.fmService),
+    institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
+    admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
+    facultyManager: createFacultyManagerRouter(services.fmService, services.auditService),
     status:         createStatusRouter(),
     todos:          createTodoRouter(services.todoService),
     news:           createNewsRouter(services.newsService),
+    audit:          createAuditRouter(services.auditService),
   };
 }
 

@@ -2,11 +2,12 @@ import { Hono } from "hono";
 import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams } from "../../middleware/validate";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
+import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import {
   activateSchema, idParamSchema,
 } from "../../schemas/faculty-manager/facultyManagerSchemas";
 
-export function createFmStudentRouter(fmService: IFacultyManagerService): Hono {
+export function createFmStudentRouter(fmService: IFacultyManagerService, auditService?: IAuditService): Hono {
   const r = new Hono();
 
   r.get("/students", async (c) => {
@@ -33,6 +34,8 @@ export function createFmStudentRouter(fmService: IFacultyManagerService): Hono {
     const body = await parseBody(c, activateSchema);
     const result = await fmService.activateStudent(id, facultyId, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const user = c.get("user");
+    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
     return c.json({ message: "Status studenta ažuriran" });
   });
 

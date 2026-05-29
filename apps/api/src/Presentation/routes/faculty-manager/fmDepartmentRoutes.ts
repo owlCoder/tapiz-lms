@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams } from "../../middleware/validate";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
+import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import {
   createDepartmentSchema, updateDepartmentSchema,
   createChairSchema, updateChairSchema,
@@ -9,7 +10,7 @@ import {
   idParamSchema, departmentIdParamSchema,
 } from "../../schemas/faculty-manager/facultyManagerSchemas";
 
-export function createFmDepartmentRouter(fmService: IFacultyManagerService): Hono {
+export function createFmDepartmentRouter(fmService: IFacultyManagerService, auditService?: IAuditService): Hono {
   const r = new Hono();
 
   // ── Departments ─────────────────────────────────────────────────────────────
@@ -28,6 +29,8 @@ export function createFmDepartmentRouter(fmService: IFacultyManagerService): Hon
     const body = await parseBody(c, createDepartmentSchema);
     const result = await fmService.createDepartment(facultyId, body.name, body.shortName);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const user = c.get("user");
+    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 

@@ -593,3 +593,30 @@ CREATE TABLE news_posts (
 
 CREATE INDEX IF NOT EXISTS idx_news_posts_published   ON news_posts(is_published, published_at);
 CREATE INDEX IF NOT EXISTS idx_news_posts_created_at  ON news_posts(created_at);
+
+-- ── audit_logs ───────────────────────────────────────────────
+CREATE TYPE audit_action AS ENUM (
+  'login', 'logout', 'password_reset', 'two_factor_enabled', 'two_factor_disabled',
+  'session_created', 'session_updated', 'session_deleted',
+  'attendance_added', 'attendance_removed',
+  'student_activated', 'student_deactivated', 'student_faculty_changed',
+  'assistant_activated', 'assistant_deactivated', 'assistant_institution_changed', 'assistant_plan_changed',
+  'sheet_created', 'sheet_deleted', 'sheet_locked', 'sheet_unlocked',
+  'form_created', 'form_deleted',
+  'quiz_created', 'quiz_deleted', 'quiz_published',
+  'assistant_created', 'department_created', 'department_archived', 'chair_created', 'chair_archived',
+  'faculty_created', 'faculty_deleted', 'university_created', 'university_deleted',
+  'manager_created', 'manager_deleted'
+);
+
+CREATE TABLE audit_logs (
+  id          SERIAL        PRIMARY KEY,
+  actor_id    INTEGER       NOT NULL,
+  actor_role  VARCHAR(30)   NOT NULL,
+  faculty_id  INTEGER       REFERENCES faculties(id) ON DELETE SET NULL,
+  action      audit_action  NOT NULL,
+  entity_type VARCHAR(60),
+  entity_id   INTEGER,
+  meta        TEXT,
+  created_at  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
