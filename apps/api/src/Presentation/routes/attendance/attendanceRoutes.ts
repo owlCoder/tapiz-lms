@@ -7,9 +7,16 @@ import {
   attendanceIdParamSchema, attendanceStudentStatsQuerySchema, manualAttendanceBodySchema,
   manualBulkAttendanceBodySchema, scanAttendanceBodySchema, subjectIdQuerySchema,
 } from "../../schemas/attendanceSchemas";
+import { flushAll } from "../../../Infrastructure/cache/attendanceBuffer";
 
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();
+
+  // POST /flush — Vercel cron safety-net: flush pending attendance from Valkey to DB
+  r.post("/flush", async (c) => {
+    await flushAll();
+    return c.json({ ok: true });
+  });
 
   // POST /scan — student scans QR code
   r.post("/scan", authenticate, authorize("student"), async (c) => {

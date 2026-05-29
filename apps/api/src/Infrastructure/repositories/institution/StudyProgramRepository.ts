@@ -5,6 +5,7 @@ import type { StudyProgram } from "../../../Domain/models/StudyProgram";
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
+import { getOrSet, invalidate as valkeyInvalidate } from "../../cache/cacheHelper";
 
 function rowToModel(row: typeof studyPrograms.$inferSelect): StudyProgram {
   return {
@@ -19,13 +20,8 @@ function rowToModel(row: typeof studyPrograms.$inferSelect): StudyProgram {
   };
 }
 
-// Per-faculty in-memory cache — smerovi se retko menjaju
-const cache = new Map<number, { data: StudyProgram[]; ts: number }>();
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-
-function invalidate(facultyId: number) {
-  cache.delete(facultyId);
-}
+const STUDY_PROGRAMS_TTL = 5 * 60; // 5 minutes
+const studyProgramsKey = (facultyId: number) => `study_programs:active:${facultyId}`;
 
 export class StudyProgramRepository implements IStudyProgramRepository {
   constructor(private readonly db: Db) {}
@@ -42,16 +38,17 @@ export class StudyProgramRepository implements IStudyProgramRepository {
   }
 
   async findActiveByFaculty(facultyId: number): Promise<Result<StudyProgram[]>> {
-    const now = Date.now();
-    const cached = cache.get(facultyId);
-    if (cached && now - cached.ts < CACHE_TTL_MS) return Ok(cached.data);
-
     try {
-      const rows = await this.db.select().from(studyPrograms)
-        .where(and(eq(studyPrograms.facultyId, facultyId), eq(studyPrograms.isActive, true)))
-        .orderBy(studyPrograms.name);
-      const data = rows.map(rowToModel);
-      cache.set(facultyId, { data, ts: now });
+      const data = await getOrSet(
+        studyProgramsKey(facultyId),
+        STUDY_PROGRAMS_TTL,
+        async () => {
+          const rows = await this.db.select().from(studyPrograms)
+            .where(and(eq(studyPrograms.facultyId, facultyId), eq(studyPrograms.isActive, true)))
+            .orderBy(studyPrograms.name);
+          return rows.map(rowToModel);
+        },
+      );
       return Ok(data);
     } catch {
       return Err("Greška pri učitavanju smerova", StatusByCode[ErrorCode.INTERNAL]);
@@ -78,7 +75,7 @@ export class StudyProgramRepository implements IStudyProgramRepository {
         englishName: data.englishName ?? null,
         isActive: data.isActive ?? true,
       }).returning();
-      invalidate(data.facultyId);
+      await valkeyInvalidate(studyProgramsKey(data.facultyId));
       return Ok(rowToModel(row));
     } catch {
       return Err("Greška pri kreiranju smera", StatusByCode[ErrorCode.INTERNAL]);
@@ -92,7 +89,7 @@ export class StudyProgramRepository implements IStudyProgramRepository {
         .where(eq(studyPrograms.id, id))
         .returning();
       if (!row) return Err("Smer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      invalidate(row.facultyId);
+      await valkeyInvalidate(studyProgramsKey(row.facultyId));
       return Ok(rowToModel(row));
     } catch {
       return Err("Greška pri ažuriranju smera", StatusByCode[ErrorCode.INTERNAL]);

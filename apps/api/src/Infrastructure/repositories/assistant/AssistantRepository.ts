@@ -109,13 +109,9 @@ export class AssistantRepository implements IAssistantRepository {
       )!);
       const where = conditions.length > 0 ? and(...conditions) : undefined;
 
-      const [{ total }] = await this.db
-        .select({ total: sql<number>`count(*)::int` })
-        .from(assistants)
-        .where(where);
-
-      const rows = await this.db
-        .select({
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: sql<number>`count(*)::int` }).from(assistants).where(where),
+        this.db.select({
           id: assistants.id,
           firstName: assistants.firstName,
           lastName: assistants.lastName,
@@ -124,11 +120,12 @@ export class AssistantRepository implements IAssistantRepository {
           facultyId: assistants.facultyId,
           universityId: assistants.universityId,
         })
-        .from(assistants)
-        .where(where)
-        .orderBy(asc(assistants.lastName))
-        .limit(query.limit)
-        .offset((query.page - 1) * query.limit);
+          .from(assistants)
+          .where(where)
+          .orderBy(asc(assistants.lastName))
+          .limit(query.limit)
+          .offset((query.page - 1) * query.limit),
+      ]);
 
       return Ok({ data: rows, total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit) });
     } catch {

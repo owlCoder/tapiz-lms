@@ -13,7 +13,7 @@ export function getValkeyClient(): Redis {
   if (!client) {
     client = new Redis(process.env.VALKEY_URL!, {
       tls: {},
-      lazyConnect: false,
+      lazyConnect: true,
       enableReadyCheck: false,
       // Fail fast on burst instead of queuing commands indefinitely.
       // The attendance scan hot-path has its own DB fallback — a queued

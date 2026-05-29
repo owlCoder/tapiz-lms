@@ -90,13 +90,15 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
 
   async assign(subjectId: number, assistantId: number): Promise<Result<void>> {
     try {
-      const subjectRows = await this.db.select({ assistantId: subjects.assistant_id }).from(subjects).where(eq(subjects.id, subjectId)).limit(1);
+      const [subjectRows, assistantRows, existing] = await Promise.all([
+        this.db.select({ assistantId: subjects.assistant_id }).from(subjects).where(eq(subjects.id, subjectId)).limit(1),
+        this.db.select({ id: assistants.id }).from(assistants).where(eq(assistants.id, assistantId)).limit(1),
+        this.db.select({ id: subjectAssistants.id }).from(subjectAssistants)
+          .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1),
+      ]);
       if (!subjectRows[0]) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       if (subjectRows[0].assistantId === assistantId) return Err("Asistent je već vlasnik predmeta", StatusByCode[ErrorCode.CONFLICT]);
-      const assistantRows = await this.db.select({ id: assistants.id }).from(assistants).where(eq(assistants.id, assistantId)).limit(1);
       if (!assistantRows[0]) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      const existing = await this.db.select({ id: subjectAssistants.id }).from(subjectAssistants)
-        .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1);
       if (existing.length > 0) return Err("Asistent je već dodeljen ovom predmetu", StatusByCode[ErrorCode.CONFLICT]);
       await this.db.insert(subjectAssistants).values({ subject_id: subjectId, assistant_id: assistantId });
       return Ok(undefined);

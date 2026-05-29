@@ -53,11 +53,12 @@ export class StudentAccountService implements IStudentAccountService {
       smer = spResult.value.shortName;
     }
 
-    const emailResult = await this.studentRepo.findByEmail(email);
+    const [emailResult, indexResult] = await Promise.all([
+      this.studentRepo.findByEmail(email),
+      this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear),
+    ]);
     if (!emailResult.ok) return emailResult;
     if (emailResult.value) return Err("Email je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
-
-    const indexResult = await this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear);
     if (!indexResult.ok) return indexResult;
     if (indexResult.value) return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
 

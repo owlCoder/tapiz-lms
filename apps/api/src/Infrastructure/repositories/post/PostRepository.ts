@@ -98,19 +98,13 @@ export class PostRepository implements IPostRepository {
 
   async findById(id: number): Promise<Result<PostDetailDto | null>> {
     try {
-      const postRows = await this.db
-        .select()
-        .from(posts)
-        .where(eq(posts.id, id))
-        .limit(1);
+      const [postRows, attachmentRows] = await Promise.all([
+        this.db.select().from(posts).where(eq(posts.id, id)).limit(1),
+        this.db.select().from(postAttachments).where(eq(postAttachments.post_id, id)),
+      ]);
 
       if (!postRows[0]) return Ok(null);
       const post = postRows[0];
-
-      const attachmentRows = await this.db
-        .select()
-        .from(postAttachments)
-        .where(eq(postAttachments.post_id, id));
 
       const attachments: PostAttachmentDto[] = attachmentRows.map((a) => ({
         id:         a.id,

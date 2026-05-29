@@ -1,6 +1,6 @@
 # tapiz-rest-api Rules
 
-TypeScript Hono REST API with Clean Architecture.
+TypeScript Hono REST API with Clean Architecture running on Vercel Serverless.
 
 ## Structure
 
