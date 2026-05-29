@@ -6,5 +6,4 @@ export interface IAuditService {
   log(dto: CreateAuditDto): Promise<void>;
   getAll(query: AuditQueryDto): Promise<Result<PageResult<AuditLogDto>>>;
   getForFaculty(facultyId: number, query: AuditQueryDto): Promise<Result<PageResult<AuditLogDto>>>;
-  purgeOld(): Promise<Result<number>>;
 }

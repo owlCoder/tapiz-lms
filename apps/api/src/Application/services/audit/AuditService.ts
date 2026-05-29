@@ -4,8 +4,6 @@ import type { CreateAuditDto, AuditQueryDto, AuditLogDto } from "../../../Domain
 import type { Result } from "../../../shared/result";
 import type { PageResult } from "../../../shared/pagination";
 
-const TWO_WEEKS_MS = 14 * 24 * 60 * 60 * 1000;
-
 export class AuditService implements IAuditService {
   constructor(private readonly repo: IAuditRepository) {}
 
@@ -19,10 +17,5 @@ export class AuditService implements IAuditService {
 
   async getForFaculty(facultyId: number, query: AuditQueryDto): Promise<Result<PageResult<AuditLogDto>>> {
     return this.repo.findAll({ ...query, facultyId });
-  }
-
-  async purgeOld(): Promise<Result<number>> {
-    const cutoff = new Date(Date.now() - TWO_WEEKS_MS);
-    return this.repo.deleteOlderThan(cutoff);
   }
 }

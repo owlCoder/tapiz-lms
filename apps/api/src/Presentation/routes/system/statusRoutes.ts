@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import * as crypto from "crypto";
 import { db } from "../../../Infrastructure/db/index";
 import { uptime_checks } from "../../../Infrastructure/db/schema/status.schema";
 import { sql } from "drizzle-orm";
@@ -160,69 +159,6 @@ export function createStatusRouter(): Hono {
       services:            liveSnapshot.services,
       incidents:           applyLang(rawIncidents, lang),
     });
-  });
-
-  // ── Vercel cron: run uptime check every hour ─────────────────────────────
-
-  router.get("/run-uptime-check", async (c) => {
-    const authHeader = c.req.header("authorization") ?? "";
-    const cronSecret = process.env.CRON_SECRET;
-    if (!cronSecret) return c.json({ error: "Unauthorized" }, 401);
-    const expected = `Bearer ${cronSecret}`;
-    const isAuthorized = authHeader.length === expected.length &&
-      crypto.timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected));
-    if (!isAuthorized) return c.json({ error: "Unauthorized" }, 401);
-
-    const urls = resolveServiceUrls();
-    const probes = await probeServices(urls);
-    const { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe } = probes;
-
-    await recordUptimeCheck(probes, urls);
-
-    const ext = (probe: typeof storageProbe) =>
-      probe ? { status: probe.status, latency: probe.latency } : { status: "operational" as const, latency: null };
-
-    const { incidentRows, updateRows } = await fetchIncidents();
-    const rawIncidentsForSnapshot: RawIncident[] = incidentRows.map(inc => ({
-      id:           `INC-${inc.created_at.getFullYear()}-${String(inc.id).padStart(3, "0")}`,
-      date:         inc.created_at.toISOString().split("T")[0],
-      resolvedAt:   inc.resolved_at?.toISOString().split("T")[0] ?? null,
-      title:        inc.title,
-      translations: inc.translations as Record<string, string> | null,
-      severity:     inc.severity,
-      status:       inc.status,
-      updates:      updateRows.filter(u => u.incident_id === inc.id).map(u => ({
-        time:         u.created_at.toLocaleTimeString("sr-Latn-RS", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Belgrade" }),
-        message:      u.message,
-        translations: u.translations as Record<string, string> | null,
-      })),
-    }));
-
-    const snapshot: StatusSnapshot = {
-      updated_at: new Date().toISOString(),
-      has_active_incident: rawIncidentsForSnapshot.some(i => i.status !== "resolved"),
-      services: [
-        { name: "Tapiz Web UI",          status: "operational", latency: 15 },
-        { name: "Tapiz REST API",        status: "operational", latency: 24 },
-        { name: "PostgreSQL",            status: dbProbe.status, latency: dbProbe.latency },
-        { name: "Valkey Service",        status: "operational", latency: 3 },
-        { name: "Tapiz Auth Service",    status: "operational", latency: 12 },
-        { name: "Tapiz Storage Service", ...ext(storageProbe) },
-        { name: "Tapiz Email Service",   ...ext(mailProbe) },
-        { name: "Tapiz PDF Service",     ...ext(pdfProbe) },
-        { name: "Tapiz Excel Service",   ...ext(excelProbe) },
-      ],
-      rawIncidents: rawIncidentsForSnapshot,
-    };
-
-    try {
-      await getValkeyClient().set(STATUS_SNAPSHOT_KEY, JSON.stringify(snapshot), "EX", STATUS_SNAPSHOT_TTL_S);
-    } catch {
-      // Non-fatal: snapshot write failure doesn't break uptime recording
-    }
-
-    const rowCount = Object.values(probes).filter(Boolean).length;
-    return c.json({ ok: true, checked: rowCount });
   });
 
   // ── Public uptime stats ───────────────────────────────────────────────────

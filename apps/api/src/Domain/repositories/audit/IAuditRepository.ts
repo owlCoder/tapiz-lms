@@ -5,5 +5,4 @@ import type { CreateAuditDto, AuditQueryDto, AuditLogDto } from "../../dto/audit
 export interface IAuditRepository {
   create(dto: CreateAuditDto): Promise<void>;
   findAll(query: AuditQueryDto): Promise<Result<PageResult<AuditLogDto>>>;
-  deleteOlderThan(cutoff: Date): Promise<Result<number>>;
 }

@@ -1,4 +1,4 @@
-import { desc, lt, eq, and, sql } from "drizzle-orm";
+import { desc, eq, and, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { auditLogs } from "../../db/schema";
 import type { IAuditRepository } from "../../../Domain/repositories/audit/IAuditRepository";
@@ -76,15 +76,4 @@ export class AuditRepository implements IAuditRepository {
     }
   }
 
-  async deleteOlderThan(cutoff: Date): Promise<Result<number>> {
-    try {
-      const result = await this.db
-        .delete(auditLogs)
-        .where(lt(auditLogs.createdAt, cutoff))
-        .returning({ id: auditLogs.id });
-      return Ok(result.length);
-    } catch {
-      return Err("Greška pri brisanju audit logova", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
 }

@@ -29,13 +29,11 @@ import { createFacultyManagerRouter } from "../../Presentation/routes/faculty-ma
 import { createStatusRouter }         from "../../Presentation/routes/system/statusRoutes";
 import { createTodoRouter }           from "../../Presentation/routes/todo/todoRoutes";
 import { createNewsRouter }           from "../../Presentation/routes/news/newsRoutes";
-import { createAttendanceFlushRouter } from "../../Presentation/routes/attendance/attendanceFlushRoutes";
 import { createAuditRouter }          from "../../Presentation/routes/audit/auditRoutes";
 
 export interface AppRouters {
   auth:              Hono;
   attendance:        Hono;
-  attendanceFlush:   Hono;
   assistant:      Hono;
   form:           Hono;
   material:       Hono;
@@ -72,7 +70,6 @@ export function buildContainer(db: Db): AppRouters {
   return {
     auth:            createAuthRouter(services.authService, services.twoFactorService),
     attendance:      createAttendanceRouter(services.attendanceService),
-    attendanceFlush: createAttendanceFlushRouter(),
     assistant:      createAssistantRouter(services.assistantService),
     form:           createFormRouter(services.formService),
     material:       createMaterialRouter(services.materialService, services.materialPublicTokenService),

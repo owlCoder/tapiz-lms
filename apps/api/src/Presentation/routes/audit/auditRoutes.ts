@@ -36,12 +36,5 @@ export function createAuditRouter(auditService: IAuditService): Hono {
     return c.json(result.value);
   });
 
-  // purge old entries (super_admin only, typically called by cron)
-  r.delete("/purge", authenticate, authorize("super_admin"), async (c) => {
-    const result = await auditService.purgeOld();
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ deleted: result.value });
-  });
-
   return r;
 }
