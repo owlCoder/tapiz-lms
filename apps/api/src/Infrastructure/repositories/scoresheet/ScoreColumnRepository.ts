@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreColumns, scoreSheets, subjects } from "../../db/schema";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
@@ -38,12 +38,15 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
   }
 
   async reorderColumns(orderedIds: number[]): Promise<Result<void>> {
+    if (orderedIds.length === 0) return Ok(undefined);
     try {
-      await this.db.transaction(async (tx) => {
-        for (let i = 0; i < orderedIds.length; i++) {
-          await tx.update(scoreColumns).set({ position: i }).where(eq(scoreColumns.id, orderedIds[i]));
-        }
-      });
+      const caseExpr = sql`CASE ${sql.join(
+        orderedIds.map((id, i) => sql`WHEN ${scoreColumns.id} = ${id} THEN ${i}`),
+        sql` `,
+      )} END`;
+      await this.db.update(scoreColumns)
+        .set({ position: caseExpr })
+        .where(inArray(scoreColumns.id, orderedIds));
       return Ok(undefined);
     } catch {
       return Err("Greška pri redosledu kolona", StatusByCode[ErrorCode.INTERNAL]);

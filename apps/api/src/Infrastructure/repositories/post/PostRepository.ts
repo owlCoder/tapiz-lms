@@ -40,28 +40,26 @@ export class PostRepository implements IPostRepository {
         ? and(eq(posts.subject_id, subjectId), eq(posts.isPublished, true))
         : eq(posts.subject_id, subjectId);
 
-      const [{ total }] = await this.db
-        .select({ total: count() })
-        .from(posts)
-        .where(condition);
-
-      const rows = await this.db
-        .select({
-          id:              posts.id,
-          title:           posts.title,
-          content:         posts.content,
-          isPublished:     posts.isPublished,
-          subject_id:      posts.subject_id,
-          assistant_id:    posts.assistant_id,
-          attachmentCount: sql<number>`(SELECT COUNT(*) FROM post_attachments WHERE post_id = ${posts.id})::int`,
-          createdAt:       posts.createdAt,
-          updatedAt:       posts.updatedAt,
-        })
-        .from(posts)
-        .where(condition)
-        .orderBy(desc(posts.createdAt))
-        .limit(limit)
-        .offset((page - 1) * limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(posts).where(condition),
+        this.db
+          .select({
+            id:              posts.id,
+            title:           posts.title,
+            content:         posts.content,
+            isPublished:     posts.isPublished,
+            subject_id:      posts.subject_id,
+            assistant_id:    posts.assistant_id,
+            attachmentCount: sql<number>`(SELECT COUNT(*) FROM post_attachments WHERE post_id = ${posts.id})::int`,
+            createdAt:       posts.createdAt,
+            updatedAt:       posts.updatedAt,
+          })
+          .from(posts)
+          .where(condition)
+          .orderBy(desc(posts.createdAt))
+          .limit(limit)
+          .offset((page - 1) * limit),
+      ]);
 
       const postIds = rows.map(r => r.id);
       const allAttachments = postIds.length > 0

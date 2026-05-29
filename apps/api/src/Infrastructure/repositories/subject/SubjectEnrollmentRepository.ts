@@ -88,13 +88,15 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       }
       const where = and(...conditions)!;
 
-      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where);
-      const rows = await this.db.select({
-        id: students.id, smer: students.smer, indexNumber: students.indexNumber,
-        enrollmentYear: students.enrollmentYear, lastName: students.lastName, firstName: students.firstName,
-      }).from(students).where(where)
-        .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
-        .limit(query.limit).offset((query.page - 1) * query.limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(students).where(where),
+        this.db.select({
+          id: students.id, smer: students.smer, indexNumber: students.indexNumber,
+          enrollmentYear: students.enrollmentYear, lastName: students.lastName, firstName: students.firstName,
+        }).from(students).where(where)
+          .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+          .limit(query.limit).offset((query.page - 1) * query.limit),
+      ]);
 
       return Ok({
         data: rows.map(r => Object.assign(new Student(), r)),

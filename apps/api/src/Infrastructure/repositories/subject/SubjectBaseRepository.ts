@@ -1,4 +1,4 @@
-import { eq, and, asc } from "drizzle-orm";
+import { eq, and, asc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -158,13 +158,15 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   }
 
   async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    if (orderedIds.length === 0) return Ok(undefined);
     try {
-      await this.db.transaction(async (tx) => {
-        for (let i = 0; i < orderedIds.length; i++) {
-          await tx.update(subjects).set({ sortOrder: i })
-            .where(and(eq(subjects.id, orderedIds[i]), eq(subjects.assistant_id, assistantId)));
-        }
-      });
+      const caseExpr = sql`CASE ${sql.join(
+        orderedIds.map((id, i) => sql`WHEN ${subjects.id} = ${id} THEN ${i}`),
+        sql` `,
+      )} END`;
+      await this.db.update(subjects)
+        .set({ sortOrder: caseExpr })
+        .where(and(inArray(subjects.id, orderedIds), eq(subjects.assistant_id, assistantId)));
       return Ok(undefined);
     } catch {
       return Err("Greška pri čuvanju redosleda predmeta", StatusByCode[ErrorCode.INTERNAL]);

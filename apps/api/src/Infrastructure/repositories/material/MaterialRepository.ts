@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, sql, count, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { materials, materialAttachments } from "../../db/schema";
 import { Material } from "../../../Domain/models/Material";
@@ -54,29 +54,27 @@ export class MaterialRepository implements IMaterialRepository {
     try {
       const condition = eq(materials.subject_id, subjectId);
 
-      const [{ total }] = await this.db
-        .select({ total: count() })
-        .from(materials)
-        .where(condition);
-
-      const rows = await this.db
-        .select({
-          id:              materials.id,
-          title:           materials.title,
-          description:     materials.description,
-          folder:          materials.folder,
-          sortOrder:       materials.sortOrder,
-          subject_id:      materials.subject_id,
-          assistant_id:    materials.assistant_id,
-          attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
-          createdAt:       materials.createdAt,
-          updatedAt:       materials.updatedAt,
-        })
-        .from(materials)
-        .where(condition)
-        .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt))
-        .limit(limit)
-        .offset((page - 1) * limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(materials).where(condition),
+        this.db
+          .select({
+            id:              materials.id,
+            title:           materials.title,
+            description:     materials.description,
+            folder:          materials.folder,
+            sortOrder:       materials.sortOrder,
+            subject_id:      materials.subject_id,
+            assistant_id:    materials.assistant_id,
+            attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
+            createdAt:       materials.createdAt,
+            updatedAt:       materials.updatedAt,
+          })
+          .from(materials)
+          .where(condition)
+          .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt))
+          .limit(limit)
+          .offset((page - 1) * limit),
+      ]);
 
       const attachmentsByMaterial = await loadAttachmentsByMaterial(this.db, rows.map(r => r.id));
 
@@ -196,15 +194,16 @@ export class MaterialRepository implements IMaterialRepository {
   }
 
   async reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    if (orderedIds.length === 0) return Ok(undefined);
     try {
-      await this.db.transaction(async (tx) => {
-        for (let i = 0; i < orderedIds.length; i++) {
-          await tx
-            .update(materials)
-            .set({ sortOrder: i, updatedAt: new Date() })
-            .where(and(eq(materials.id, orderedIds[i]), eq(materials.assistant_id, assistantId)));
-        }
-      });
+      const caseExpr = sql`CASE ${sql.join(
+        orderedIds.map((id, i) => sql`WHEN ${materials.id} = ${id} THEN ${i}`),
+        sql` `,
+      )} END`;
+      await this.db
+        .update(materials)
+        .set({ sortOrder: caseExpr, updatedAt: new Date() })
+        .where(and(inArray(materials.id, orderedIds), eq(materials.assistant_id, assistantId)));
       return Ok(undefined);
     } catch {
       return Err("Greška pri promeni redosleda", StatusByCode[ErrorCode.INTERNAL]);

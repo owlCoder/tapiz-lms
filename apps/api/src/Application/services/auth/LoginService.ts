@@ -17,7 +17,6 @@ import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Student } from "../../../Domain/models/Student";
 import type { FacultyManager } from "../../../Domain/models/FacultyManager";
 import type { SuperAdmin } from "../../../Domain/models/SuperAdmin";
-import type { PlanType } from "../../../Domain/types";
 import type { Faculty } from "../../../Domain/models/Faculty";
 import type { University } from "../../../Domain/models/University";
 import { AssistantLoginStrategy } from "./login/strategies/AssistantLoginStrategy";
@@ -188,13 +187,12 @@ export class LoginService implements ILoginService {
     const facRes = await this.facultyRepo.findById(manager.facultyId);
     const faculty = facRes?.ok ? facRes.value : null;
     const univId = faculty?.universityId ?? null;
-    const univRes = univId ? await this.universityRepo.findById(univId) : null;
-    const university = univRes?.ok ? univRes.value : null;
 
-    const fmPlan: PlanType = await this.planService.resolveEffectivePlanByInstitution({
-      facultyId: manager.facultyId,
-      universityId: univId,
-    });
+    const [univRes, fmPlan] = await Promise.all([
+      univId ? this.universityRepo.findById(univId) : Promise.resolve(null),
+      this.planService.resolveEffectivePlanByInstitution({ facultyId: manager.facultyId, universityId: univId }),
+    ]);
+    const university = univRes?.ok ? univRes.value : null;
     const planExpiresAt = this.resolvePlanExpiry(faculty, university);
 
     return this.tokenService.generateToken(

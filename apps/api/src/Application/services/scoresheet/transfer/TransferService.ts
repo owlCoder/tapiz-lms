@@ -16,8 +16,10 @@ export class TransferService implements ITransferService {
   ) {}
 
   async transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[]): Promise<Result<ScoreTransferResultDto>> {
-    const srcResult = await this.sheetBaseRepo.getSheetFull(sourceSheetId);
-    const tgtResult = await this.sheetBaseRepo.getSheetFull(targetSheetId);
+    const [srcResult, tgtResult] = await Promise.all([
+      this.sheetBaseRepo.getSheetFull(sourceSheetId),
+      this.sheetBaseRepo.getSheetFull(targetSheetId),
+    ]);
     if (!srcResult.ok) return srcResult;
     if (!tgtResult.ok) return tgtResult;
     const src = srcResult.value;

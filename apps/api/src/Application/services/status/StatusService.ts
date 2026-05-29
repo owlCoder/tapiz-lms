@@ -1,6 +1,7 @@
-import { sql, desc, lt } from "drizzle-orm";
+import { sql, desc } from "drizzle-orm";
 import { db } from "../../../Infrastructure/db/index";
-import { incidents, incident_updates, uptime_checks, type IncidentTranslations } from "../../../Infrastructure/db/schema/status.schema";
+import { incidents, incident_updates, uptime_checks } from "../../../Infrastructure/db/schema/status.schema";
+import type { IncidentTranslations } from "../../../Infrastructure/db/schema/status.schema";
 
 export type ServiceStatus = "operational" | "degraded" | "outage";
 
@@ -82,7 +83,6 @@ export async function recordUptimeCheck(
   const { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe } = probes;
   const { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL } = serviceUrls;
   const now = new Date();
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
   const rows = [
     { service_name: "Tapiz REST API",  status: "up" as const,                                          response_time_ms: dbProbe.latency ?? null },
@@ -93,6 +93,5 @@ export async function recordUptimeCheck(
     ...(EXCEL_URL   ? [{ service_name: "Tapiz Excel Service",   status: excelProbe!.ok   ? "up" as const : "down" as const, response_time_ms: excelProbe!.latency   ?? null }] : []),
   ];
 
-  await db.delete(uptime_checks).where(lt(uptime_checks.checked_at, thirtyDaysAgo));
   await db.insert(uptime_checks).values(rows.map(r => ({ ...r, checked_at: now })));
 }

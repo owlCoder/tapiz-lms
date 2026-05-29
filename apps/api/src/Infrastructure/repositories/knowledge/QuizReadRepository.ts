@@ -56,31 +56,32 @@ export class QuizReadRepository implements IQuizReadRepository {
 
   async findBySubjectPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>> {
     try {
-      const [{ total }] = await this.db
-        .select({ total: sql<number>`count(distinct ${quizzes.id})` })
-        .from(quizzes)
-        .where(eq(quizzes.subject_id, subjectId));
-
-      const rows = await this.db
-        .select({
-          id:               quizzes.id,
-          title:            quizzes.title,
-          subject_id:       quizzes.subject_id,
-          opensAt:          quizzes.opensAt,
-          closesAt:         quizzes.closesAt,
-          durationMinutes:  quizzes.durationMinutes,
-          maxAttempts:      quizzes.maxAttempts,
-          showResultsAfter: quizzes.showResultsAfter,
-          createdAt:        quizzes.createdAt,
-          questionCount:    count(quizQuestions.id),
-        })
-        .from(quizzes)
-        .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
-        .where(eq(quizzes.subject_id, subjectId))
-        .groupBy(quizzes.id)
-        .orderBy(desc(quizzes.createdAt))
-        .limit(query.limit)
-        .offset((query.page - 1) * query.limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db
+          .select({ total: sql<number>`count(distinct ${quizzes.id})` })
+          .from(quizzes)
+          .where(eq(quizzes.subject_id, subjectId)),
+        this.db
+          .select({
+            id:               quizzes.id,
+            title:            quizzes.title,
+            subject_id:       quizzes.subject_id,
+            opensAt:          quizzes.opensAt,
+            closesAt:         quizzes.closesAt,
+            durationMinutes:  quizzes.durationMinutes,
+            maxAttempts:      quizzes.maxAttempts,
+            showResultsAfter: quizzes.showResultsAfter,
+            createdAt:        quizzes.createdAt,
+            questionCount:    count(quizQuestions.id),
+          })
+          .from(quizzes)
+          .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
+          .where(eq(quizzes.subject_id, subjectId))
+          .groupBy(quizzes.id)
+          .orderBy(desc(quizzes.createdAt))
+          .limit(query.limit)
+          .offset((query.page - 1) * query.limit),
+      ]);
 
       const totalNum = Number(total);
       return Ok({

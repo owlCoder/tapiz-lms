@@ -29,12 +29,13 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
 
   async hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>> {
     try {
-      const owned = await this.db.select({ id: subjects.id }).from(subjects)
-        .where(and(eq(subjects.id, subjectId), eq(subjects.assistant_id, assistantId))).limit(1);
-      if (owned.length > 0) return Ok(true);
-      const assigned = await this.db.select({ id: subjectAssistants.id }).from(subjectAssistants)
-        .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1);
-      return Ok(assigned.length > 0);
+      const result = await this.db.execute(sql`
+        SELECT 1 FROM subjects WHERE id = ${subjectId} AND assistant_id = ${assistantId}
+        UNION ALL
+        SELECT 1 FROM subject_assistants WHERE subject_id = ${subjectId} AND assistant_id = ${assistantId}
+        LIMIT 1
+      `);
+      return Ok(result.rows.length > 0);
     } catch {
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }
