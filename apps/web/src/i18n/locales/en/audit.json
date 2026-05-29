@@ -1,0 +1,16 @@
+{
+  "pageTitle": "Audit Log",
+  "subtitle": "System action history · {{count}} records",
+  "subtitleFaculty": "Faculty action history · {{count}} records",
+  "empty": "No audit records found.",
+  "columns": {
+    "time": "TIME",
+    "action": "ACTION",
+    "actor": "ACTOR",
+    "entity": "ENTITY",
+    "meta": "META"
+  },
+  "filter": {
+    "allActions": "All actions"
+  }
+}

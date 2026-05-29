@@ -35,6 +35,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.status"),       to: "/super-admin/status",       icon: Icons.zap } },
     { kind: "item", item: { label: t("nav.news", { defaultValue: "News" }), to: "/super-admin/news", icon: Icons.fileText } },
+    { kind: "item", item: { label: t("nav.audit", { defaultValue: "Audit" }), to: "/super-admin/audit", icon: Icons.report } },
     {
       kind: "group",
       group: {
@@ -63,6 +64,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
     { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
+    { kind: "item", item: { label: t("nav.audit", { defaultValue: "Audit" }), to: "/assistant/audit", icon: Icons.report } },
 
     {
       kind: "group",

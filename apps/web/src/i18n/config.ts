@@ -20,6 +20,7 @@ export type Namespace =
   | 'calendar'
   | 'misc'
   | 'changelog'
+  | 'audit'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -42,6 +43,7 @@ const loaders: Record<Lang, NsLoaders> = {
     calendar:      () => import('./locales/sr/calendar.json'),
     misc:          () => import('./locales/sr/misc.json'),
     changelog:     () => import('./locales/sr/changelog.json'),
+    audit:         () => import('./locales/sr/audit.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -61,6 +63,7 @@ const loaders: Record<Lang, NsLoaders> = {
     calendar:      () => import('./locales/sr-Cyrl/calendar.json'),
     misc:          () => import('./locales/sr-Cyrl/misc.json'),
     changelog:     () => import('./locales/sr-Cyrl/changelog.json'),
+    audit:         () => import('./locales/sr-Cyrl/audit.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -80,6 +83,7 @@ const loaders: Record<Lang, NsLoaders> = {
     calendar:      () => import('./locales/en/calendar.json'),
     misc:          () => import('./locales/en/misc.json'),
     changelog:     () => import('./locales/en/changelog.json'),
+    audit:         () => import('./locales/en/audit.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -99,6 +103,7 @@ const loaders: Record<Lang, NsLoaders> = {
   calendar:      () => import('./locales/hu/calendar.json'),
   misc:          () => import('./locales/hu/misc.json'),
   changelog:     () => import('./locales/hu/changelog.json'),
+  audit:         () => import('./locales/hu/audit.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -118,6 +123,7 @@ fr: {
   calendar:      () => import('./locales/fr/calendar.json'),
   misc:          () => import('./locales/fr/misc.json'),
   changelog:     () => import('./locales/fr/changelog.json'),
+  audit:         () => import('./locales/fr/audit.json'),
 },
 }
 
@@ -132,7 +138,7 @@ async function loadNamespace(lang: Lang, ns: Namespace) {
 const ALL_NAMESPACES: Namespace[] = [
   'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
   'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
-  'onboarding', 'notifications', 'calendar', 'misc', 'changelog',
+  'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit',
 ]
 
 export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {

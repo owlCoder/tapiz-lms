@@ -11,6 +11,7 @@ import {
   AdminFacultiesPage,
   AdminFacultyManagersPage,
   AdminNewsPage,
+  AdminAuditPage,
   AdminStatusPage,
   AdminStudentsPage,
   AdminUniversitiesPage,
@@ -56,6 +57,7 @@ import {
   SubjectComparisonPage,
   SubjectsPage,
   TodosPage,
+  AssistantAuditPage,
 } from "./pages";
 
 function protectedElement(requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager", element: ReactNode) {
@@ -135,6 +137,7 @@ export function AppRoutes() {
       <Route path="/assistant/materials" element={protectedElement("assistant", <MaterialsPage />)} />
       <Route path="/assistant/knowledge" element={protectedElement("assistant", <KnowledgePage />)} />
       <Route path="/assistant/todos" element={protectedElement("assistant", <TodosPage />)} />
+      <Route path="/assistant/audit" element={protectedElement("assistant", <AssistantAuditPage />)} />
 
       <Route path="/super-admin" element={protectedElement("super_admin", <AdminDashboardPage />)} />
       <Route path="/super-admin/universities" element={protectedElement("super_admin", <AdminUniversitiesPage />)} />
@@ -145,6 +148,7 @@ export function AppRoutes() {
       <Route path="/super-admin/managers" element={protectedElement("super_admin", <AdminFacultyManagersPage />)} />
       <Route path="/super-admin/status" element={protectedElement("super_admin", <AdminStatusPage />)} />
       <Route path="/super-admin/news" element={protectedElement("super_admin", <AdminNewsPage />)} />
+      <Route path="/super-admin/audit" element={protectedElement("super_admin", <AdminAuditPage />)} />
 
       <Route path="/faculty-manager" element={protectedElement("faculty_manager", <FMDashboardPage />)} />
       <Route path="/faculty-manager/assistants" element={protectedElement("faculty_manager", <FMAssistantsPage />)} />
