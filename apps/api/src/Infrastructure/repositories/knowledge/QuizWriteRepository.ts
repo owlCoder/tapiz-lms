@@ -7,6 +7,8 @@ import type { CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { invalidate } from "../../cache/cacheHelper";
+import { quizQuestionsKey } from "./QuizReadRepository";
 
 function rowToQuiz(row: typeof quizzes.$inferSelect): Quiz {
   return Object.assign(new Quiz(), row);
@@ -77,6 +79,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
             dto.questionIds.map((qId, i) => ({ quiz_id: id, question_id: qId, position: i }))
           );
         }
+        await invalidate(quizQuestionsKey(id));
       }
 
       return Ok(rowToQuiz(row));
@@ -91,6 +94,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       const result = await this.db
         .delete(quizzes)
         .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)));
+      await invalidate(quizQuestionsKey(id));
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
       this.logger.error("[QuizWriteRepository.delete]", err);

@@ -63,12 +63,14 @@ export class SheetService implements ISheetService {
   }
 
   async createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>> {
-    const subjectResult = await this.subjectRepo.findById(subjectId);
+    const [subjectResult, assistantResult] = await Promise.all([
+      this.subjectRepo.findById(subjectId),
+      this.assistantRepo.findById(assistantId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, subjectId)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
-    const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
     const saveResult = await this.sheetBaseRepo.createSheet({
       name, academicYear,

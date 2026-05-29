@@ -11,6 +11,10 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import { getOrSet } from "../../cache/cacheHelper";
+
+const QUIZ_QUESTIONS_TTL = 24 * 60 * 60; // 24h fallback; invalidated on write
+export function quizQuestionsKey(quizId: number): string { return `quiz:questions:${quizId}`; }
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();
@@ -155,53 +159,62 @@ export class QuizReadRepository implements IQuizReadRepository {
 
   async findQuizQuestionsWithOptions(quizId: number): Promise<Result<QuestionDetailDto[]>> {
     try {
-      const qRows = await this.db
-        .select({
-          id:          questions.id,
-          text:        questions.text,
-          type:        questions.type,
-          points:      questions.points,
-          explanation: questions.explanation,
-          position:    questions.position,
-        })
-        .from(quizQuestions)
-        .innerJoin(questions, eq(questions.id, quizQuestions.question_id))
-        .where(eq(quizQuestions.quiz_id, quizId))
-        .orderBy(asc(quizQuestions.position));
-
-      if (qRows.length === 0) return Ok([]);
-
-      const questionIds = qRows.map(q => q.id);
-      const optRows = await this.db
-        .select()
-        .from(questionOptions)
-        .where(inArray(questionOptions.question_id, questionIds))
-        .orderBy(asc(questionOptions.position));
-
-      const optsByQ = new Map<number, typeof optRows>();
-      for (const o of optRows) {
-        const list = optsByQ.get(o.question_id) ?? [];
-        list.push(o);
-        optsByQ.set(o.question_id, list);
-      }
-
-      return Ok(qRows.map(q => ({
-        id:          q.id,
-        text:        q.text,
-        type:        q.type as "single" | "multiple" | "truefalse",
-        points:      q.points,
-        explanation: q.explanation,
-        position:    q.position,
-        options:     (optsByQ.get(q.id) ?? []).map(o => ({
-          id:         o.id,
-          text:       o.text,
-          is_correct: o.is_correct,
-          position:   o.position,
-        })),
-      })));
+      const data = await getOrSet(
+        quizQuestionsKey(quizId),
+        QUIZ_QUESTIONS_TTL,
+        () => this._fetchQuizQuestionsWithOptions(quizId),
+      );
+      return Ok(data);
     } catch (err) {
       this.logger.error("[QuizReadRepository.findQuizQuestionsWithOptions]", err);
       return Err("Greška pri učitavanju pitanja kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
+  }
+
+  private async _fetchQuizQuestionsWithOptions(quizId: number): Promise<QuestionDetailDto[]> {
+    const qRows = await this.db
+      .select({
+        id:          questions.id,
+        text:        questions.text,
+        type:        questions.type,
+        points:      questions.points,
+        explanation: questions.explanation,
+        position:    questions.position,
+      })
+      .from(quizQuestions)
+      .innerJoin(questions, eq(questions.id, quizQuestions.question_id))
+      .where(eq(quizQuestions.quiz_id, quizId))
+      .orderBy(asc(quizQuestions.position));
+
+    if (qRows.length === 0) return [];
+
+    const questionIds = qRows.map(q => q.id);
+    const optRows = await this.db
+      .select()
+      .from(questionOptions)
+      .where(inArray(questionOptions.question_id, questionIds))
+      .orderBy(asc(questionOptions.position));
+
+    const optsByQ = new Map<number, typeof optRows>();
+    for (const o of optRows) {
+      const list = optsByQ.get(o.question_id) ?? [];
+      list.push(o);
+      optsByQ.set(o.question_id, list);
+    }
+
+    return qRows.map(q => ({
+      id:          q.id,
+      text:        q.text,
+      type:        q.type as "single" | "multiple" | "truefalse",
+      points:      q.points,
+      explanation: q.explanation,
+      position:    q.position,
+      options:     (optsByQ.get(q.id) ?? []).map(o => ({
+        id:         o.id,
+        text:       o.text,
+        is_correct: o.is_correct,
+        position:   o.position,
+      })),
+    }));
   }
 }

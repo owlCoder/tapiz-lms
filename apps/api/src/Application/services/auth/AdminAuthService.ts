@@ -59,8 +59,10 @@ export class AdminAuthService implements IAdminAuthService {
     const { hashedCodes, secret, plainCodes } = result.value;
 
     if (role === "faculty_manager") {
-      await this.facultyManagerRepo.updateTotp(userId, secret, JSON.stringify(hashedCodes));
-      const fmResult = await this.facultyManagerRepo.findById(userId);
+      const [, fmResult] = await Promise.all([
+        this.facultyManagerRepo.updateTotp(userId, secret, JSON.stringify(hashedCodes)),
+        this.facultyManagerRepo.findById(userId),
+      ]);
       if (!fmResult.ok || !fmResult.value) return Err("Menadžer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       const fm = fmResult.value;
       let fmPlan: "starter" | "pro" | "institution" = "starter";
@@ -112,8 +114,10 @@ export class AdminAuthService implements IAdminAuthService {
       return Ok({ token, role: "faculty_manager", firstName: fm.firstName, lastName: fm.lastName, recoveryCodes: plainCodes });
     }
 
-    await this.superAdminRepo.updateTotp(userId, secret, JSON.stringify(hashedCodes));
-    const saResult = await this.superAdminRepo.findById(userId);
+    const [, saResult] = await Promise.all([
+      this.superAdminRepo.updateTotp(userId, secret, JSON.stringify(hashedCodes)),
+      this.superAdminRepo.findById(userId),
+    ]);
     if (!saResult.ok || !saResult.value) return Err("Admin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const sa = saResult.value;
     const token = this.tokenService.generateToken(

@@ -73,10 +73,12 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         : orderFn(students.lastName);
       const secondaryOrder = sortField === "indexNumber" ? asc(students.lastName) : asc(students.firstName);
 
-      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where);
-      const rows = await this.db.select(PUBLIC_COLS).from(students).where(where)
-        .orderBy(primaryOrder, secondaryOrder)
-        .limit(query.limit).offset((query.page - 1) * query.limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(students).where(where),
+        this.db.select(PUBLIC_COLS).from(students).where(where)
+          .orderBy(primaryOrder, secondaryOrder)
+          .limit(query.limit).offset((query.page - 1) * query.limit),
+      ]);
 
       return Ok({ data: rows.map(rowToStudent), total: Number(total), page: query.page, limit: query.limit, totalPages: Math.ceil(Number(total) / query.limit) });
     } catch {

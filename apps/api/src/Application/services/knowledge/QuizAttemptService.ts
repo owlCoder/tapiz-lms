@@ -29,11 +29,12 @@ export class QuizAttemptService implements IQuizAttemptService {
 
     await this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId);
 
-    const countResult = await this.quizAttemptRepo.countAttempts(quizId, studentId);
+    const [countResult, bankResult] = await Promise.all([
+      this.quizAttemptRepo.countAttempts(quizId, studentId),
+      this.quizReadRepo.findQuizQuestionsWithOptions(quizId),
+    ]);
     if (!countResult.ok) return countResult;
     if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
-
-    const bankResult = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
     if (!bankResult.ok) return bankResult;
     const allQuestions = bankResult.value;
 
@@ -67,7 +68,10 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (attempt.submittedAt) return Err("Ovaj pokušaj je već predat", StatusByCode[ErrorCode.VALIDATION]);
 
-    const quizResult = await this.quizReadRepo.findById(attempt.quiz_id);
+    const [quizResult, bankResult] = await Promise.all([
+      this.quizReadRepo.findById(attempt.quiz_id),
+      this.questionRepo.findQuestionsByIds(attempt.questionOrder),
+    ]);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value;
     if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
@@ -80,8 +84,6 @@ export class QuizAttemptService implements IQuizAttemptService {
       if (now > deadline)
         return Err("Vreme za predaju je isteklo", StatusByCode[ErrorCode.FORBIDDEN]);
     }
-
-    const bankResult = await this.questionRepo.findQuestionsByIds(attempt.questionOrder);
     if (!bankResult.ok) return bankResult;
 
     const penaltyFactor = quiz.penaltyPercent ? quiz.penaltyPercent / 100 : 0;
@@ -106,7 +108,10 @@ export class QuizAttemptService implements IQuizAttemptService {
   }
 
   async getAttemptResult(attemptId: number, studentId: number): Promise<Result<AttemptResultDto>> {
-    const attemptResult = await this.quizAttemptRepo.findAttempt(attemptId);
+    const [attemptResult, quizAnswersResult] = await Promise.all([
+      this.quizAttemptRepo.findAttempt(attemptId),
+      this.quizAttemptRepo.findAttemptAnswers(attemptId),
+    ]);
     if (!attemptResult.ok) return attemptResult;
     if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const attempt = attemptResult.value;
@@ -117,11 +122,7 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value!;
     const showAnswers = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
-    let detailedAnswers: AttemptResultDto["answers"];
-    if (showAnswers) {
-      const answersResult = await this.quizAttemptRepo.findAttemptAnswers(attemptId);
-      if (answersResult.ok) detailedAnswers = answersResult.value;
-    }
+    const detailedAnswers = showAnswers && quizAnswersResult.ok ? quizAnswersResult.value : undefined;
 
     return Ok(toAttemptResultDto(attemptId, attempt.score ?? 0, attempt.maxScore ?? 0, attempt.submittedAt, detailedAnswers));
   }
@@ -145,7 +146,10 @@ export class QuizAttemptService implements IQuizAttemptService {
   }
 
   async getAttemptResultForAssistant(attemptId: number, assistantId: number): Promise<Result<AttemptResultDto>> {
-    const attemptResult = await this.quizAttemptRepo.findAttempt(attemptId);
+    const [attemptResult, answersResult] = await Promise.all([
+      this.quizAttemptRepo.findAttempt(attemptId),
+      this.quizAttemptRepo.findAttemptAnswers(attemptId),
+    ]);
     if (!attemptResult.ok) return attemptResult;
     if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const attempt = attemptResult.value;
@@ -153,7 +157,6 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
     if (!attempt.submittedAt) return Err("Pokušaj nije završen", StatusByCode[ErrorCode.VALIDATION]);
-    const answersResult = await this.quizAttemptRepo.findAttemptAnswers(attemptId);
     return Ok(toAttemptResultDto(attemptId, attempt.score ?? 0, attempt.maxScore ?? 0, attempt.submittedAt, answersResult.ok ? answersResult.value : undefined));
   }
 }
