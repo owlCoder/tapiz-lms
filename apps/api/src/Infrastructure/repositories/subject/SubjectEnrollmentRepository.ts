@@ -79,7 +79,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       const enrolled = this.db.select({ id: studentSubjects.student_id }).from(studentSubjects)
         .where(eq(studentSubjects.subject_id, subjectId));
 
-      const conditions: SQL[] = [eq(students.isActive, true), not(inArray(students.id, enrolled))];
+      const conditions: SQL[] = [eq(students.isActive, true), eq(students.isApproved, true), not(inArray(students.id, enrolled))];
       if (smer) conditions.push(eq(students.smer, smer));
       if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
       if (search?.trim()) {
