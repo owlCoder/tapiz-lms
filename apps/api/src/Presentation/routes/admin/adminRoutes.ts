@@ -9,7 +9,7 @@ import {
   createFacultyManagerSchema, updateFacultyManagerSchema, activateSchema,
   updateInstitutionSchema, updateStudentFacultySchema,
   idParamSchema, facultyIdParamSchema, pagedEntityQuerySchema,
-  studentPagedQuerySchema,
+  studentPagedQuerySchema, uploadFacultyLogoSchema,
 } from "../../schemas/admin/adminSchemas";
 import { createAdminUniversityRouter } from "./adminUniversityRoutes";
 
@@ -147,6 +147,23 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const user = c.get("user");
     auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "student_faculty_changed", entityType: "student", entityId: id });
     return c.json({ message: "Fakultet studenta promenjen. Prethodni podaci su obrisani." });
+  });
+
+  // ── Faculty Logo ────────────────────────────────────────────────────────────
+
+  r.post("/faculties/:id/logo", async (c) => {
+    const { id } = parseParams(c, idParamSchema);
+    const body = await parseBody(c, uploadFacultyLogoSchema);
+    const result = await institutionService.uploadFacultyLogo(id, body.logoBase64);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.delete("/faculties/:id/logo", async (c) => {
+    const { id } = parseParams(c, idParamSchema);
+    const result = await institutionService.deleteFacultyLogo(id);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
   });
 
   // ── Institutions ────────────────────────────────────────────────────────────

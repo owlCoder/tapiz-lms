@@ -1,4 +1,6 @@
 import "dotenv/config";
+import { readFileSync } from "fs";
+import { join } from "path";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
@@ -12,8 +14,7 @@ import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocumen
 
 const API_VERSION =
   process.env.API_VERSION ??
-  process.env.npm_package_version ??
-  "1.0.0";
+  (JSON.parse(readFileSync(join(__dirname, "../package.json"), "utf-8")) as { version: string }).version;
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const routers = buildContainer(db);
