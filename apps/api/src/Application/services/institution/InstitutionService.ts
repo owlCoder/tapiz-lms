@@ -85,8 +85,8 @@ export class InstitutionService implements IInstitutionService {
   }
 
   async uploadFacultyLogo(id: number, logoBase64: string): Promise<Result<Faculty>> {
-    if (!logoBase64.startsWith("data:image/png;base64,"))
-      return Err("Logo mora biti PNG fajl", StatusByCode[ErrorCode.VALIDATION]);
+    if (!logoBase64.startsWith("data:image/png;base64,") && !logoBase64.startsWith("data:image/jpeg;base64,"))
+      return Err("Logo mora biti PNG ili JPG fajl", StatusByCode[ErrorCode.VALIDATION]);
     if (logoBase64.length > MAX_LOGO_BASE64_BYTES)
       return Err("Logo ne sme biti veći od 2 MB", StatusByCode[ErrorCode.VALIDATION]);
 
