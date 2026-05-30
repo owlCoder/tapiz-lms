@@ -57,7 +57,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const handleSave = async () => {
-    if (!univId || !facId) { setError("Izaberite univerzitet i fakultet."); return; }
+    if (!univId || !facId) { setError(t("institutionSetup.validationError")); return; }
     setSaving(true);
     setError("");
     try {
@@ -78,7 +78,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
       } catch { /* non-fatal — page will work, JWT updates on next login */ }
       onDone();
     } catch {
-      setError("Greška pri čuvanju. Pokušajte ponovo.");
+      setError(t("institutionSetup.saveError"));
     } finally {
       setSaving(false);
     }
@@ -99,23 +99,23 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             <Layers size={16} />
           </div>
           <div>
-            <div className="font-mono text-[9px] tracking-[.18em] uppercase text-primary-300 mb-0.5">TAPIZ LMS · PODEŠAVANJE</div>
-            <div className="font-display font-bold text-sm text-txt-1">Poveži nalog sa institucijom</div>
+            <div className="font-mono text-[9px] tracking-[.18em] uppercase text-primary-300 mb-0.5">{t("institutionSetup.badge")}</div>
+            <div className="font-display font-bold text-sm text-txt-1">{t("institutionSetup.title")}</div>
           </div>
         </div>
 
         {/* Body */}
         <div className="p-5 space-y-4">
           <p className="font-mono text-[11px] text-txt-3 leading-relaxed">
-            Vaš nalog još uvek nije povezan sa univerzitetom i fakultetom. Ovo je potrebno za ispravan prikaz podataka.
+            {t("institutionSetup.description")}
           </p>
 
           <div className="space-y-3">
             <div>
-              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">Univerzitet</label>
+              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">{t("institutionSetup.universityLabel")}</label>
               <SelectWrap>
                 <select className={sS} value={univId} onChange={(e) => setUnivId(e.target.value)}>
-                  <option value="">— Izaberite univerzitet —</option>
+                  <option value="">{t("institutionSetup.universityPlaceholder")}</option>
                   {universities.map((u) => (
                     <option key={u.id} value={u.id}>{u.name} ({u.shortName})</option>
                   ))}
@@ -124,7 +124,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">Fakultet</label>
+              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">{t("institutionSetup.facultyLabel")}</label>
               <SelectWrap>
                 <select
                   className={sS}
@@ -132,13 +132,13 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
                   onChange={(e) => setFacId(e.target.value)}
                   disabled={!univId || loadingFac}
                 >
-                  <option value="">— Izaberite fakultet —</option>
+                  <option value="">{t("institutionSetup.facultyPlaceholder")}</option>
                   {faculties.map((f) => (
                     <option key={f.id} value={f.id}>{f.name} ({f.shortName})</option>
                   ))}
                 </select>
               </SelectWrap>
-              {loadingFac && <p className="mt-1 font-mono text-[10px] text-txt-4">Učitavanje...</p>}
+              {loadingFac && <p className="mt-1 font-mono text-[10px] text-txt-4">{t("institutionSetup.loadingFaculties")}</p>}
             </div>
           </div>
 

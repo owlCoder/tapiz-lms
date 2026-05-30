@@ -145,5 +145,17 @@
     "suggested": "SUGGÉRÉ",
     "navigate": "naviguer",
     "select": "sélectionner"
+  },
+  "institutionSetup": {
+    "badge": "TAPIZ LMS · PARAMÈTRES",
+    "title": "Lier le compte à l'institution",
+    "description": "Votre compte n'est pas encore lié à une université et une faculté. Cela est nécessaire pour un affichage correct des données.",
+    "universityLabel": "Université",
+    "universityPlaceholder": "— Sélectionnez une université —",
+    "facultyLabel": "Faculté",
+    "facultyPlaceholder": "— Sélectionnez une faculté —",
+    "loadingFaculties": "Chargement...",
+    "validationError": "Veuillez sélectionner une université et une faculté.",
+    "saveError": "Erreur lors de l'enregistrement. Veuillez réessayer."
   }
 }
