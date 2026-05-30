@@ -15,7 +15,7 @@ import { PageSearchBar } from "./PageSearchBar";
 import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
 import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
 import { FMGuide } from "../../../features/onboarding/components/FMGuide";
-import { InstitutionSetupDialog, INSTITUTION_SETUP_KEY } from "../../../features/auth/components/InstitutionSetupDialog";
+import { InstitutionSetupDialog } from "../../../features/auth/components/InstitutionSetupDialog";
 import { usePlan } from "../../../features/plan/usePlan";
 import type { NavEntry } from "../../../types/NavItem";
 
@@ -71,8 +71,7 @@ export default function Layout({
   const isAssistant = user?.role === "assistant";
   const needsInstitutionSetup =
     (isAssistant || isStudent) &&
-    (!user?.universityId || !user?.facultyId) &&
-    localStorage.getItem(INSTITUTION_SETUP_KEY) !== "true";
+    (!user?.universityId || !user?.facultyId);
 
   const handleLogout = () => {
     logout();
