@@ -1,6 +1,7 @@
 {
   "page": {
     "title": "Formulaires",
+    "subtitle": "{{count}} formulaires · Créez des sondages et collectez des réponses",
     "subtitle_one": "{{count}} formulaire · Créez des sondages et collectez des réponses",
     "subtitle_other": "{{count}} formulaires · Créez des sondages et collectez des réponses",
     "info": "Créez des sondages et questionnaires que les étudiants remplissent via un lien public. Le formulaire doit être actif pour que les étudiants puissent le remplir — les formulaires inactifs n'acceptent pas de nouvelles réponses.",
@@ -106,7 +107,16 @@
     "submit": "Envoyer les réponses",
     "openUntil": "Formulaire ouvert jusqu'au",
     "textPlaceholder": "Votre réponse...",
-    "numberPlaceholder": "0"
+    "numberPlaceholder": "0",
+    "selectPlaceholder": "— Sélectionnez une option —",
+    "submitError": "Erreur lors de l'envoi des réponses. Veuillez réessayer.",
+    "unavailableTitle": "Formulaire indisponible",
+    "unavailableMessage": "Ce formulaire n'existe pas ou a été désactivé.",
+    "closedTitle": "Formulaire fermé",
+    "opensAt": "Le formulaire ouvre le",
+    "closedMessage": "Ce formulaire n'accepte pas de réponses pour le moment.",
+    "thankYou": "Merci !",
+    "submitSuccess": "Votre réponse a été envoyée avec succès."
   },
   "empty": "Aucun formulaire",
   "emptyHint": "Créez votre premier formulaire pour commencer à collecter des réponses.",

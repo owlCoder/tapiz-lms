@@ -14,7 +14,7 @@ export default function PublicFormPage() {
   const publicForm = usePublicFormPage({
     token,
     requiredMessage: t("public.requiredField"),
-    submitErrorMessage: t("public.submitError", { defaultValue: "Greška pri slanju odgovora. Pokušajte ponovo." }),
+    submitErrorMessage: t("public.submitError"),
   });
 
   if (publicForm.loading) return <PublicFormLoading />;
@@ -22,8 +22,8 @@ export default function PublicFormPage() {
   if (publicForm.notFound || !publicForm.form) {
     return (
       <PublicFormUnavailable
-        title={t("public.unavailableTitle", { defaultValue: "Forma nije dostupna" })}
-        message={t("public.unavailableMessage", { defaultValue: "Ova forma ne postoji ili je deaktivirana." })}
+        title={t("public.unavailableTitle")}
+        message={t("public.unavailableMessage")}
       />
     );
   }
@@ -34,10 +34,10 @@ export default function PublicFormPage() {
         variant="warning"
         status={publicForm.formStatus}
         openAt={publicForm.form.openAt ?? undefined}
-        title={t("public.closedTitle", { defaultValue: "Forma je zatvorena" })}
+        title={t("public.closedTitle")}
         message={publicForm.formStatus === "not-yet-open"
-          ? t("public.opensAt", { defaultValue: "Forma se otvara" })
-          : t("public.closedMessage", { defaultValue: "Ova forma trenutno ne prima odgovore." })}
+          ? t("public.opensAt")
+          : t("public.closedMessage")}
       />
     );
   }
@@ -46,8 +46,8 @@ export default function PublicFormPage() {
     return (
       <PublicFormUnavailable
         variant="success"
-        title={t("public.thankYou", { defaultValue: "Hvala!" })}
-        message={t("public.submitSuccess", { defaultValue: "Vaš odgovor je uspešno poslat." })}
+        title={t("public.thankYou")}
+        message={t("public.submitSuccess")}
       />
     );
   }
@@ -58,7 +58,7 @@ export default function PublicFormPage() {
       errors={publicForm.errors}
       form={publicForm.form}
       numberPlaceholder={t("public.numberPlaceholder")}
-      selectPlaceholder={t("public.selectPlaceholder", { defaultValue: "— Izaberite opciju —" })}
+      selectPlaceholder={t("public.selectPlaceholder")}
       submitError={publicForm.submitError}
       submitLabel={t("public.submit")}
       submitting={publicForm.submitting}

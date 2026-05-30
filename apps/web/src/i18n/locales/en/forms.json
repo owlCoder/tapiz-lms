@@ -1,6 +1,7 @@
 {
   "page": {
     "title": "Forms",
+    "subtitle": "{{count}} forms · Create surveys and collect responses",
     "subtitle_one": "{{count}} form · Create surveys and collect responses",
     "subtitle_other": "{{count}} forms · Create surveys and collect responses",
     "info": "Create surveys and questionnaires that students fill out via a public link. A form must be active for students to be able to fill it out — inactive forms do not accept new responses.",
@@ -106,7 +107,16 @@
     "submit": "Submit answers",
     "openUntil": "Form is open until",
     "textPlaceholder": "Your answer...",
-    "numberPlaceholder": "0"
+    "numberPlaceholder": "0",
+    "selectPlaceholder": "— Select an option —",
+    "submitError": "Error submitting answers. Please try again.",
+    "unavailableTitle": "Form unavailable",
+    "unavailableMessage": "This form does not exist or has been deactivated.",
+    "closedTitle": "Form is closed",
+    "opensAt": "Form opens at",
+    "closedMessage": "This form is not currently accepting responses.",
+    "thankYou": "Thank you!",
+    "submitSuccess": "Your response has been successfully submitted."
   },
   "empty": "No forms",
   "emptyHint": "Create your first form to start collecting responses.",

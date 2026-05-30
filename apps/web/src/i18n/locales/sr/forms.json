@@ -1,6 +1,7 @@
 {
   "page": {
     "title": "Forme",
+    "subtitle": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
     "subtitle_one": "{{count}} forma · Kreirajte ankete i prikupljajte odgovore",
     "subtitle_other": "{{count}} formi · Kreirajte ankete i prikupljajte odgovore",
     "info": "Kreirajte ankete i upitnike koje studenti popunjavaju putem javnog linka. Forma mora biti aktivna da bi studenti mogli da je popune — neaktivne forme ne prihvataju nove odgovore.",
@@ -107,7 +108,16 @@
     "submit": "Pošalji odgovore",
     "openUntil": "Forma je otvorena do",
     "textPlaceholder": "Vaš odgovor...",
-    "numberPlaceholder": "0"
+    "numberPlaceholder": "0",
+    "selectPlaceholder": "— Izaberite opciju —",
+    "submitError": "Greška pri slanju odgovora. Pokušajte ponovo.",
+    "unavailableTitle": "Forma nije dostupna",
+    "unavailableMessage": "Ova forma ne postoji ili je deaktivirana.",
+    "closedTitle": "Forma je zatvorena",
+    "opensAt": "Forma se otvara",
+    "closedMessage": "Ova forma trenutno ne prima odgovore.",
+    "thankYou": "Hvala!",
+    "submitSuccess": "Vaš odgovor je uspešno poslat."
   },
   "empty": "Nema formi",
   "emptyHint": "Kreirajte prvu formu da biste počeli da prikupljate odgovore.",

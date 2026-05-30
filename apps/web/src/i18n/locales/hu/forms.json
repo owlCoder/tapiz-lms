@@ -1,6 +1,7 @@
 {
   "page": {
     "title": "Űrlapok",
+    "subtitle": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
     "subtitle_one": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
     "subtitle_other": "{{count}} űrlap · Hozzon létre kérdőíveket és gyűjtsön válaszokat",
     "info": "Hozzon létre kérdőíveket, amelyeket a hallgatók nyilvános linken keresztül tölthetnek ki. Az űrlapnak aktívnak kell lennie — az inaktív űrlapok nem fogadnak el új válaszokat.",
@@ -106,7 +107,16 @@
     "submit": "Válaszok elküldése",
     "openUntil": "Az űrlap nyitva van eddig",
     "textPlaceholder": "Az Ön válasza...",
-    "numberPlaceholder": "0"
+    "numberPlaceholder": "0",
+    "selectPlaceholder": "— Válasszon egy lehetőséget —",
+    "submitError": "Hiba a válaszok elküldésekor. Kérjük, próbálja újra.",
+    "unavailableTitle": "Az űrlap nem elérhető",
+    "unavailableMessage": "Ez az űrlap nem létezik vagy deaktiválva lett.",
+    "closedTitle": "Az űrlap zárva van",
+    "opensAt": "Az űrlap megnyílik",
+    "closedMessage": "Ez az űrlap jelenleg nem fogad válaszokat.",
+    "thankYou": "Köszönjük!",
+    "submitSuccess": "Válaszát sikeresen elküldtük."
   },
   "empty": "Nincs űrlap",
   "emptyHint": "Hozza létre az első űrlapot a válaszok gyűjtésének megkezdéséhez.",

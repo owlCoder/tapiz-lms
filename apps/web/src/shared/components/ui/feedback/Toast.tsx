@@ -59,7 +59,7 @@ export function Toast({ message, ok, durationMs = 5000 }: ToastProps) {
         >
           {ok ? <Check size={12} /> : <X size={12} />}
         </span>
-        <span className="flex-1 leading-snug" style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}>{message}</span>
+        <span className="flex-1 leading-snug text-[12px] sm:text-[13px]" style={{ fontFamily: "var(--font-mono)" }}>{message}</span>
         <div
           className="absolute bottom-0 left-0 h-0.5 transition-none"
           style={{ width: `${progress}%`, background: accentColor }}
