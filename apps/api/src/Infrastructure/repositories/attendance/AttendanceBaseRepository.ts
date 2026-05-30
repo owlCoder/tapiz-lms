@@ -1,4 +1,4 @@
-import { eq, and, desc, sql, inArray } from "drizzle-orm";
+import { eq, and, desc, sql, inArray, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, sessions, subjects, students } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";
@@ -71,6 +71,36 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .orderBy(desc(attendances.recordedAt))
         .limit(limit);
       return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session)));
+    } catch {
+      return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAllBySubjectPaged(subjectId: number, page: number, limit: number): Promise<Result<{ rows: Attendance[]; total: number }>> {
+    try {
+      const offset = (page - 1) * limit;
+      const condition = eq(subjects.id, subjectId);
+
+      const [rows, [{ total }]] = await Promise.all([
+        this.db
+          .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
+          .from(attendances)
+          .innerJoin(students, eq(attendances.student_id, students.id))
+          .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+          .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+          .where(condition)
+          .orderBy(desc(attendances.recordedAt))
+          .limit(limit)
+          .offset(offset),
+        this.db
+          .select({ total: count() })
+          .from(attendances)
+          .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+          .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+          .where(condition),
+      ]);
+
+      return Ok({ rows: rows.map(r => buildAttendance(r.attendance, r.student, r.session)), total });
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }

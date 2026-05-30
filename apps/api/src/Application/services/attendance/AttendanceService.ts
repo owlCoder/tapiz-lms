@@ -18,6 +18,7 @@ export class AttendanceService implements IAttendanceService {
   scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> { return this.core.scan(studentId, dto); }
   getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> { return this.core.getMyAttendance(studentId, subjectId); }
   getAllBySubject(subjectId: number, assistantId: number): Promise<Result<Attendance[]>> { return this.core.getAllBySubject(subjectId, assistantId); }
+  getAllBySubjectPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<Attendance>>> { return this.core.getAllBySubjectPaged(subjectId, assistantId, query); }
   manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> { return this.core.manualAdd(subjectId, studentId, sessionId, assistantId); }
   manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>> { return this.core.manualBulkAdd(subjectId, studentIds, sessionId, assistantId); }
   manualDelete(attendanceId: number, subjectId: number, assistantId: number): Promise<Result<void>> { return this.core.manualDelete(attendanceId, subjectId, assistantId); }

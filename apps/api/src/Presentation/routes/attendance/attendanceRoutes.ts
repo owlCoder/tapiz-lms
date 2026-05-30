@@ -6,6 +6,7 @@ import { IAttendanceService } from "../../../Domain/services/attendance/IAttenda
 import {
   attendanceIdParamSchema, attendanceStudentStatsQuerySchema, manualAttendanceBodySchema,
   manualBulkAttendanceBodySchema, scanAttendanceBodySchema, subjectIdQuerySchema,
+  allAttendanceQuerySchema,
 } from "../../schemas/attendanceSchemas";
 import { flushAll } from "../../../Infrastructure/cache/attendanceBuffer";
 
@@ -42,10 +43,10 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
     return c.json(result.value);
   });
 
-  // GET /all?subjectId=N — assistant: all attendances for a subject
+  // GET /all?subjectId=N&page=1&limit=50 — assistant: paginated attendances for a subject
   r.get("/all", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await attendanceService.getAllBySubject(subjectId, c.get("user").sub);
+    const { subjectId, page, limit } = parseQuery(c, allAttendanceQuerySchema);
+    const result = await attendanceService.getAllBySubjectPaged(subjectId, c.get("user").sub, { page, limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

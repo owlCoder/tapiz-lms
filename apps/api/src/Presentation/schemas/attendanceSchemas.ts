@@ -10,6 +10,12 @@ export const subjectIdQuerySchema = z.object({
   subjectId: id,
 });
 
+export const allAttendanceQuerySchema = z.object({
+  subjectId: id,
+  page: z.coerce.number().int().positive().optional().default(1),
+  limit: z.coerce.number().int().positive().max(100).optional().default(50),
+});
+
 export const attendanceStudentStatsQuerySchema = z.object({
   subjectId: id,
   page: z.coerce.number().int().positive().optional().default(1),

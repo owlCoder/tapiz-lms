@@ -10,6 +10,7 @@ import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Err, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { atomicScan, hasPendingOrCommitted } from "../../../Infrastructure/cache/attendanceBuffer";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
@@ -170,6 +171,22 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     if (!accessResult.ok) return accessResult;
     if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.attendanceBaseRepo.findAllBySubject(subjectId);
+  }
+
+  async getAllBySubjectPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<Attendance>>> {
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    const result = await this.attendanceBaseRepo.findAllBySubjectPaged(subjectId, query.page, query.limit);
+    if (!result.ok) return result;
+    const { rows, total } = result.value;
+    return Ok({
+      data: rows,
+      total,
+      page: query.page,
+      limit: query.limit,
+      totalPages: Math.ceil(total / query.limit),
+    });
   }
 
   async manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> {
