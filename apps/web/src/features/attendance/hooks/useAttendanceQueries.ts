@@ -4,10 +4,20 @@ import { attendanceService } from "../services/attendanceService";
 import { qk } from "../../../shared/queryKeys";
 import type { SortKey, SortDir } from "../../../shared/types/StatsRow";
 
-export function useAttendances(subjectId: number | null) {
+export function useAttendances(subjectId: number | null, page = 1, limit = 50) {
   return useQuery({
-    queryKey: qk.attendances(subjectId!),
-    queryFn: () => attendanceService.getAll(subjectId!).then((r) => r.data),
+    queryKey: qk.attendances(subjectId!, page, limit),
+    queryFn: () => attendanceService.getAll(subjectId!, page, limit).then((r) => r.data),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useAttendancesFlat(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.attendances(subjectId!, 1, 5000),
+    queryFn: () => attendanceService.getAllFlat(subjectId!).then((r) => r.data),
     enabled: subjectId !== null,
     staleTime: 2 * 60 * 1000,
   });

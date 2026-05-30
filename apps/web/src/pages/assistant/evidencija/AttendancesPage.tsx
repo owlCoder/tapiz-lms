@@ -25,7 +25,7 @@ import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
-const ATTENDANCE_PER_PAGE = 10;
+const PAGE_SIZE = 50;
 
 export default function AttendancesPage() {
   "use no memo";
@@ -39,16 +39,20 @@ export default function AttendancesPage() {
   const [exporting, setExporting] = useState(false);
   const { showToast } = useToast();
   const { exportAttendances } = usePdfExport();
-  const [attendancePage, setAttendancePage] = useState(1);
+  const [serverPage, setServerPage] = useState(1);
 
   const [filterDate, setFilterDate] = useState<string>("");
   const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
   const [filterSessionType, setFilterSessionType] = useState<SessionType | null>(null);
 
-  const { data: attendances = [], isLoading } = useAttendances(subjectId);
+  const { data: pageResult, isLoading } = useAttendances(subjectId, serverPage, PAGE_SIZE);
   const { data: sessions = [] } = useSessions(subjectId);
   const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
   const enrolledStudents = enrolledRaw.map((ss) => ss.student);
+
+  const attendances = useMemo(() => pageResult?.data ?? [], [pageResult]);
+  const totalItems = pageResult?.total ?? 0;
+  const totalPages = pageResult?.totalPages ?? 1;
 
   const handleSubjectIdChange = (newSubjectId: number | null) => {
     setSubjectId(newSubjectId);
@@ -56,7 +60,15 @@ export default function AttendancesPage() {
     setFilterDate("");
     setFilterSessionNumber(null);
     setFilterSessionType(null);
-    setAttendancePage(1);
+    setServerPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    setServerPage(page);
+    setSearch("");
+    setFilterDate("");
+    setFilterSessionNumber(null);
+    setFilterSessionType(null);
   };
 
   // Compute available session types from sessions
@@ -64,13 +76,14 @@ export default function AttendancesPage() {
     return new Set(sessions.map(s => s.sessionType as SessionType));
   }, [sessions]);
 
+  const invalidateAttendances = () => {
+    qc.invalidateQueries({ queryKey: ["attendances", subjectId!] });
+  };
+
   const handleManualAdd = async (studentId: number, sessionId: number) => {
     try {
-      const res = await attendanceService.manualAdd(subjectId!, studentId, sessionId);
-      qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
-        prev ? [res.data, ...prev] : [res.data],
-      );
-
+      await attendanceService.manualAdd(subjectId!, studentId, sessionId);
+      invalidateAttendances();
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast(t("toasts.added"), true);
@@ -83,9 +96,7 @@ export default function AttendancesPage() {
   const handleManualAddBulk = async (studentIds: number[], sessionId: number) => {
     try {
       const res = await attendanceService.manualAddBulk(subjectId!, studentIds, sessionId);
-      qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
-        prev ? [...res.data.added, ...prev] : res.data.added,
-      );
+      invalidateAttendances();
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast(res.data.message, true);
@@ -98,9 +109,7 @@ export default function AttendancesPage() {
   const handleDeleteById = async (attendanceId: number) => {
     try {
       await attendanceService.manualDelete(attendanceId, subjectId!);
-      qc.setQueryData<Attendance[]>(qk.attendances(subjectId!), (prev) =>
-        prev?.filter((a) => a.id !== attendanceId),
-      );
+      invalidateAttendances();
       qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
       qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
       showToast(t("toasts.deleted"), true);
@@ -159,14 +168,7 @@ export default function AttendancesPage() {
     setFilterDate("");
     setFilterSessionNumber(null);
     setFilterSessionType(null);
-    setAttendancePage(1);
   };
-
-  const totalAttendancePages = Math.max(1, Math.ceil(filtered.length / ATTENDANCE_PER_PAGE));
-  const paginatedAttendances = filtered.slice(
-    (attendancePage - 1) * ATTENDANCE_PER_PAGE,
-    attendancePage * ATTENDANCE_PER_PAGE
-  );
 
   return (
     <Layout wide>
@@ -181,7 +183,7 @@ export default function AttendancesPage() {
       )}
 
       <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
-        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title={t("page.title")} subtitle={isLoading ? "" : t("page.subtitle", { count: filtered.length })}
+        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title={t("page.title")} subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
           action={
             <div className="flex items-center gap-2 flex-wrap">
               <SubjectSelector
@@ -220,14 +222,14 @@ export default function AttendancesPage() {
             <div className="flex-1 min-w-0">
               <AttendanceFilters
                 search={search}
-                onSearchChange={(v) => { setSearch(v); setAttendancePage(1); }}
+                onSearchChange={(v) => { setSearch(v); }}
                 filterDate={filterDate}
-                onDateChange={(v) => { setFilterDate(v); setAttendancePage(1); }}
+                onDateChange={(v) => { setFilterDate(v); }}
                 filterSessionNumber={filterSessionNumber}
-                onSessionNumberChange={(v) => { setFilterSessionNumber(v); setAttendancePage(1); }}
+                onSessionNumberChange={(v) => { setFilterSessionNumber(v); }}
                 sessionOptions={sessionOptions}
                 filterSessionType={filterSessionType}
-                onSessionTypeChange={(v) => { setFilterSessionType(v); setAttendancePage(1); }}
+                onSessionTypeChange={(v) => { setFilterSessionType(v); }}
                 availableSessionTypes={availableSessionTypes}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
@@ -258,16 +260,16 @@ export default function AttendancesPage() {
         ) : filtered.length === 0 ? (
           <EmptyState message={t("page.empty")} />
         ) : (
-          <div key={attendancePage} className="animate-fade-in-up">
+          <div key={serverPage} className="animate-fade-in-up">
             <AttendanceTable
-              attendances={paginatedAttendances}
+              attendances={filtered}
               onDeleteClick={setConfirmDelete}
               deleting={deleting}
-              page={attendancePage}
-              totalPages={totalAttendancePages}
-              onPageChange={setAttendancePage}
-              totalItems={filtered.length}
-              pageSize={ATTENDANCE_PER_PAGE}
+              page={serverPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              totalItems={totalItems}
+              pageSize={PAGE_SIZE}
             />
           </div>
         )}
