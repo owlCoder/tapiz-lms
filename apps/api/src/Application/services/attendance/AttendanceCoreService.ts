@@ -166,13 +166,6 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     return Ok({ attendances: attendancesResult.value, totalSessions: countResult.value });
   }
 
-  async getAllBySubject(subjectId: number, assistantId: number): Promise<Result<Attendance[]>> {
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
-    if (!accessResult.ok) return accessResult;
-    if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
-    return this.attendanceBaseRepo.findAllBySubject(subjectId);
-  }
-
   async getAllBySubjectPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<Attendance>>> {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok) return accessResult;
