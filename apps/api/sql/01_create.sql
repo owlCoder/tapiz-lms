@@ -34,8 +34,7 @@ CREATE TABLE faculties (
   license_expires_at  TIMESTAMPTZ,
   license_updated_at  TIMESTAMPTZ,
   is_active           BOOLEAN                  DEFAULT TRUE,
-  logo_url            VARCHAR(500),
-  logo_file_id        VARCHAR(500),
+  logo_url            TEXT,
   created_at          TIMESTAMPTZ              DEFAULT NOW()
 );
 
@@ -130,8 +129,8 @@ CREATE TABLE subjects (
   id                    SERIAL        PRIMARY KEY,
   name                  VARCHAR(200)  NOT NULL,
   code                  VARCHAR(20)   NOT NULL,
-  "academicYear"        VARCHAR(9)    NOT NULL DEFAULT '',
-  "absenceThreshold"    INTEGER       NOT NULL DEFAULT 30,
+  academic_year         VARCHAR(9)    NOT NULL DEFAULT '',
+  "absenceThreshold"    INTEGER       NOT NULL DEFAULT 5,
   "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
   "allowSelfEnrollment" BOOLEAN       NOT NULL DEFAULT FALSE,
   sort_order            INTEGER       NOT NULL DEFAULT 0,
@@ -600,7 +599,7 @@ CREATE TYPE audit_action AS ENUM (
   'login', 'logout', 'password_reset', 'two_factor_enabled', 'two_factor_disabled',
   'session_created', 'session_updated', 'session_deleted',
   'attendance_added', 'attendance_removed',
-  'student_activated', 'student_deactivated', 'student_faculty_changed',
+  'student_activated', 'student_deactivated', 'student_approved', 'student_faculty_changed',
   'assistant_activated', 'assistant_deactivated', 'assistant_institution_changed', 'assistant_plan_changed',
   'sheet_created', 'sheet_deleted', 'sheet_locked', 'sheet_unlocked',
   'form_created', 'form_deleted',
