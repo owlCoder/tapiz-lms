@@ -162,6 +162,7 @@
     "deleteTitle": "Brisanje materijala",
     "deleteDesc": "Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove.",
     "emptyState": "Nema materijala. Kreirajte prvi materijal.",
+    "studentEmpty": "Nema materijala za ovaj predmet.",
     "item_one": "{{count}} stavka",
     "item_other": "{{count}} stavki",
     "moveUp": "Pomeri gore",
@@ -215,6 +216,9 @@
     "publish": "Objavi",
     "makeDraft": "Nacrt",
     "new": "Nova objava",
+    "count_one": "{{count}} objava",
+    "count_few": "{{count}} objave",
+    "count_other": "{{count}} objava",
     "emptyAssistant": "Nema objava. Kreirajte prvu objavu.",
     "emptyStudent": "Nema objava za ovaj predmet.",
     "attachments": "Priloženi fajlovi ({{count}})",
@@ -256,6 +260,7 @@
     }
   },
   "selfEnrollment": {
+    "title": "Upis na predmete",
     "tabAvailable": "Dostupni",
     "tabEnrolled": "Upisani",
     "emptyAvailable": "Nema dostupnih predmeta za upis",

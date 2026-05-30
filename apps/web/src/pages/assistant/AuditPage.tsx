@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { FileText } from "../../shared/components/icons";
+import { History } from "../../shared/components/icons";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
 
@@ -23,13 +23,13 @@ export default function AssistantAuditPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<FileText size={18} />}
+          icon={<History size={18} />}
           title={t("pageTitle")}
           subtitle={t("subtitleFaculty", { count: data?.total ?? "—" })}
         />
 
         <div className="flex items-center gap-3">
-          <AuditActionFilter value={action} onChange={(v) => { setAction(v); setPage(1); }} />
+          <AuditActionFilter value={action} onChange={(v) => { setAction(v); setPage(1); }} scope="faculty" />
         </div>
 
         <AuditLogTable entries={data?.data ?? []} isLoading={isLoading} />

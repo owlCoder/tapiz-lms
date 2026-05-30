@@ -1,5 +1,5 @@
 {
-  "pageTitle": "Audit log",
+  "pageTitle": "Evidencija aktivnosti",
   "subtitle": "Istorija sistemskih akcija · {{count}} zapisa",
   "subtitleFaculty": "Istorija akcija fakulteta · {{count}} zapisa",
   "empty": "Nema audit zapisa.",

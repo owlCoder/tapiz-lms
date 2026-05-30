@@ -162,6 +162,7 @@
     "deleteTitle": "Supprimer le document",
     "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",
     "emptyState": "Aucun document. Créez le premier.",
+    "studentEmpty": "Aucun document pour cette matière.",
     "item_one": "{{count}} élément",
     "item_other": "{{count}} éléments",
     "moveUp": "Monter",
@@ -215,6 +216,8 @@
     "publish": "Publier",
     "makeDraft": "Brouillon",
     "new": "Nouvelle publication",
+    "count_one": "{{count}} publication",
+    "count_other": "{{count}} publications",
     "emptyAssistant": "Aucune publication. Créez la première.",
     "emptyStudent": "Aucune publication pour cette matière.",
     "attachments": "Pièces jointes ({{count}})",
@@ -256,6 +259,7 @@
     }
   },
   "selfEnrollment": {
+    "title": "Inscription aux cours",
     "tabAvailable": "Disponibles",
     "tabEnrolled": "Inscrites",
     "emptyAvailable": "Aucune matière disponible pour l'inscription",

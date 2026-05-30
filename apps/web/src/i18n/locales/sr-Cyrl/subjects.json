@@ -162,6 +162,7 @@
     "deleteTitle": "Брисање материјала",
     "deleteDesc": "Да ли сте сигурни? Ова акција је неповратна и брише све приложене фајлове.",
     "emptyState": "Нема материјала. Креирајте први материјал.",
+    "studentEmpty": "Нема материјала за овај предмет.",
     "item_one": "{{count}} ставка",
     "item_other": "{{count}} ставки",
     "moveUp": "Помери горе",
@@ -215,6 +216,9 @@
     "publish": "Објави",
     "makeDraft": "Нацрт",
     "new": "Нова објава",
+    "count_one": "{{count}} објава",
+    "count_few": "{{count}} објаве",
+    "count_other": "{{count}} објава",
     "emptyAssistant": "Нема објава. Креирајте прву објаву.",
     "emptyStudent": "Нема објава за овај предмет.",
     "attachments": "Прилози ({{count}})",
@@ -256,6 +260,7 @@
     }
   },
   "selfEnrollment": {
+    "title": "Упис на предмете",
     "tabAvailable": "Доступни",
     "tabEnrolled": "Уписани",
     "emptyAvailable": "Нема доступних предмета за упис",

@@ -1,5 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Alert, Check } from "../../../shared/components/icons";
+import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { TypeBadge } from "../../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../../constants/SessionTypes";
 import { SectionHeader } from "./SectionHeader";
@@ -37,11 +38,7 @@ export function StudentAttendanceByTypeSection({
     <section>
       <SectionHeader number={sectionNumber()} title={t("student.sections.attendanceByType")} />
       {perTypeDataList.length === 0 ? (
-        <div className="border border-border bg-ink-200 px-4 py-8 text-center">
-          <p className="font-mono text-[11px] tracking-widest text-txt-4">
-            {t("student.attendance.noSessions")}
-          </p>
-        </div>
+        <EmptyState message={t("student.attendance.noSessions")} />
       ) : (
         <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:130ms]">
           <div className="grid grid-cols-2 border-b border-border sm:flex">

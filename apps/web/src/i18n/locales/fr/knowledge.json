@@ -212,6 +212,7 @@
     "delete": "Supprimer",
     "cancel": "Annuler",
     "empty": "Aucune activité pour cette matière.",
+    "studentEmpty": "Aucune activité disponible pour cette matière.",
     "attachments": "{{count}} fichiers de tâche",
     "open": "Ouvrir",
     "edit": "Modifier",

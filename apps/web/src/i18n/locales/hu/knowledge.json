@@ -212,6 +212,7 @@
     "delete": "Törlés",
     "cancel": "Mégse",
     "empty": "Nincs tevékenység ehhez a tárgyhoz.",
+    "studentEmpty": "Ehhez a tárgyhoz nem érhető el tevékenység.",
     "attachments": "{{count}} feladatfájl",
     "open": "Megnyitás",
     "edit": "Szerkesztés",

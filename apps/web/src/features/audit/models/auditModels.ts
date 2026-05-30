@@ -2,7 +2,7 @@ export type AuditAction =
   | "login" | "logout" | "password_reset" | "two_factor_enabled" | "two_factor_disabled"
   | "session_created" | "session_updated" | "session_deleted"
   | "attendance_added" | "attendance_removed"
-  | "student_activated" | "student_deactivated" | "student_faculty_changed"
+  | "student_activated" | "student_deactivated" | "student_approved" | "student_faculty_changed"
   | "assistant_activated" | "assistant_deactivated" | "assistant_institution_changed" | "assistant_plan_changed"
   | "sheet_created" | "sheet_deleted" | "sheet_locked" | "sheet_unlocked"
   | "form_created" | "form_deleted"

@@ -212,6 +212,7 @@
     "delete": "Obriši",
     "cancel": "Odustani",
     "empty": "Nema aktivnosti za ovaj predmet.",
+    "studentEmpty": "Nema dostupnih aktivnosti za ovaj predmet.",
     "attachments": "{{count}} fajlova zadatka",
     "open": "Otvori",
     "edit": "Izmeni",

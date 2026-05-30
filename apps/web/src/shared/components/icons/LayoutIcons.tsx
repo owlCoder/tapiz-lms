@@ -1,6 +1,6 @@
-import { X, Grid, UserMinus, UserCog } from "./ActionIcons";
+import { X, Grid, UserMinus, UserCog, History } from "./ActionIcons";
 import { LockIcon, LogOut, User, UserCheck, EyeOff } from "./AuthIcons";
-import { BarChart, Book, Calendar, CheckSquare, Faculty, Home, Layers, QrCode, Report, Scan, Table, University, Users } from "./NavigationIcons";
+import { BarChart, Book, Calendar, CheckSquare, Clipboard, Faculty, Home, Layers, QrCode, Report, Scan, Table, University, Users } from "./NavigationIcons";
 import { ActivityMenu, Compare, Info, Intersect, Megaphone, Repeat, FileText } from "./FeedbackIcons";
 import { Gear } from "./SettingsIcons";
 import { CalendarWeek, FormIcon } from "./FormsIcons";
@@ -18,6 +18,7 @@ export const SectionIcons = {
 
 export const Icons = {
   clipboard:   <Faculty size={18} />,
+  postClipboard: <Clipboard size={18} />,
   university:  <University size={18} />,
   users:       <Users size={18} />,
   book:        <Book size={18} />,
@@ -52,5 +53,6 @@ export const Icons = {
   megaphone:   <Megaphone size={18} />,
   grid:        <Grid size={18} />,
   userCheck:   <UserCheck size={18} />,
-  fm:          <UserCog size={18} />
+  fm:          <UserCog size={18} />,
+  history:     <History size={18} />
 };

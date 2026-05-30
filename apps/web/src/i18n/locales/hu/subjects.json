@@ -162,6 +162,7 @@
     "deleteTitle": "Anyag törlése",
     "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",
     "emptyState": "Nincsenek anyagok. Hozza létre az első anyagot.",
+    "studentEmpty": "Ehhez a tárgyhoz nincsenek anyagok.",
     "item_one": "{{count}} elem",
     "item_other": "{{count}} elem",
     "moveUp": "Feljebb",
@@ -215,6 +216,8 @@
     "publish": "Közzététel",
     "makeDraft": "Piszkozat",
     "new": "Új bejegyzés",
+    "count_one": "{{count}} bejegyzés",
+    "count_other": "{{count}} bejegyzés",
     "emptyAssistant": "Nincsenek bejegyzések. Hozza létre az első bejegyzést.",
     "emptyStudent": "Nincsenek bejegyzések ehhez a tantárgyhoz.",
     "attachments": "Mellékletek ({{count}})",
@@ -367,6 +370,7 @@
     "searchPlaceholder": "Hallgatók keresése..."
   },
   "selfEnrollment": {
+    "title": "Tárgyfelvétel",
     "tabAvailable": "Elérhető",
     "tabEnrolled": "Felvett",
     "emptyAvailable": "Nincs felvehető tantárgy",

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { FileText } from "../../shared/components/icons";
+import { History } from "../../shared/components/icons";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
 
@@ -23,7 +23,7 @@ export default function AdminAuditPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<FileText size={18} />}
+          icon={<History size={18} />}
           title={t("pageTitle")}
           subtitle={t("subtitle", { count: data?.total ?? "—" })}
         />

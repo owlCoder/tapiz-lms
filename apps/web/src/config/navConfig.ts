@@ -35,7 +35,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.status"),       to: "/super-admin/status",       icon: Icons.zap } },
     { kind: "item", item: { label: t("nav.news", { defaultValue: "News" }), to: "/super-admin/news", icon: Icons.fileText } },
-    { kind: "item", item: { label: t("nav.audit", { defaultValue: "Audit" }), to: "/super-admin/audit", icon: Icons.report } },
+    { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
     {
       kind: "group",
       group: {
@@ -64,7 +64,6 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
     { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
-    { kind: "item", item: { label: t("nav.audit", { defaultValue: "Audit" }), to: "/assistant/audit", icon: Icons.report } },
 
     {
       kind: "group",
@@ -85,7 +84,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.subjects"),   to: "/assistant/subjects",     icon: Icons.book },
           { label: t("nav.sessions"),   to: "/assistant/sessions",     icon: Icons.calendar },
           { label: t("nav.scoresheets"), to: "/assistant/score-sheets", icon: Icons.table },
-          { label: t("nav.posts"),      to: "/assistant/posts",        icon: Icons.clipboard,   requiredFeature: "posts" },
+          { label: t("nav.posts"),      to: "/assistant/posts",        icon: Icons.postClipboard, requiredFeature: "posts" },
           { label: t("nav.materials"),  to: "/assistant/materials",    icon: Icons.layers,      requiredFeature: "materials" },
           { label: t("nav.knowledge"),  to: "/assistant/knowledge",    icon: Icons.checkSquare, requiredFeature: "quizzes" },
         ],
@@ -129,6 +128,8 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         ],
       },
     },
+
+    { kind: "item", item: { label: t("nav.audit"), to: "/assistant/audit", icon: Icons.history } },
   ];
 }
 

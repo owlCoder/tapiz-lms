@@ -1,4 +1,5 @@
 import { useNamespace } from '../../../i18n/useNamespace';
+import { Info } from '../icons';
 import { ReactNode } from "react";
 
 interface Props {
@@ -9,9 +10,13 @@ interface Props {
 export function EmptyState({ message, icon }: Props) {
   const { t } = useNamespace('common');
   return (
-    <div className="text-center text-gray-400 py-12 card">
-      {icon && <div className="mb-3 opacity-30 flex justify-center">{icon}</div>}
-      <p className="text-sm">{message ?? t("common.noData")}</p>
+    <div className="border border-border bg-ink-200 px-4 py-10 text-center">
+      <div className="mb-2 flex justify-center text-txt-4">
+        {icon ?? <Info size={22} />}
+      </div>
+      <p className="font-mono text-[11px] tracking-widest text-txt-4">
+        {message ?? t("common.noData")}
+      </p>
     </div>
   );
 }
