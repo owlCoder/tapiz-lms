@@ -272,13 +272,27 @@
         "status": "STATUS",
         "actions": "ACTIONS"
       },
+      "pending": {
+        "tab": "Pending",
+        "tabActive": "Active",
+        "title": "Pending accounts",
+        "subtitle": "New account approval · {{count}} pending",
+        "info": "New students who have registered and are awaiting approval. The student can sign in once their account is approved.",
+        "empty": "No pending accounts",
+        "approveLabel": "Approve",
+        "approving": "Approving...",
+        "approveSuccess": "Student account approved"
+      },
       "confirm": {
         "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
         "deactivateDesc": "Student will not be able to sign in to the system.",
         "activateTitle": "Activate {{firstName}} {{lastName}}?",
         "activateDesc": "Student will be able to sign in again.",
         "deactivateLabel": "Deactivate",
-        "activateLabel": "Activate"
+        "activateLabel": "Activate",
+        "approveTitle": "Approve account for {{firstName}} {{lastName}}?",
+        "approveDesc": "The student will be able to sign in after approval.",
+        "approveLabel": "Approve"
       }
     },
     "departments": {

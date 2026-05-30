@@ -83,7 +83,7 @@ export default function NewsPage() {
       <SEOHead title={t("news.metaTitle")} description={t("news.metaDescription")} canonical={canonical} />
       <div className="min-h-screen bg-ink-100">
         <Navbar />
-        <div className="mx-auto max-w-[1600px] px-4 py-10 pt-24 md:px-6">
+        <div className="mx-auto max-w-400 px-4 py-10 pt-24 md:px-6">
           <PageHeader
             icon={<FileText size={18} />}
             title={t("news.title")}

@@ -272,13 +272,27 @@
         "status": "STÁTUSZ",
         "actions": "MŰVELETEK"
       },
+      "pending": {
+        "tab": "Függőben",
+        "tabActive": "Aktív",
+        "title": "Függő fiókok",
+        "subtitle": "Új fiókok jóváhagyása · {{count}} függőben",
+        "info": "Regisztrált és jóváhagyásra váró új hallgatók. A hallgató bejelentkezhet, ha fiókját jóváhagyták.",
+        "empty": "Nincs függő fiók",
+        "approveLabel": "Jóváhagyás",
+        "approving": "Jóváhagyás...",
+        "approveSuccess": "A hallgató fiókja jóváhagyva"
+      },
       "confirm": {
         "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
         "deactivateDesc": "A hallgató nem tud majd bejelentkezni a rendszerbe.",
         "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
         "activateDesc": "A hallgató ismét be tud majd jelentkezni.",
         "deactivateLabel": "Deaktiválás",
-        "activateLabel": "Aktiválás"
+        "activateLabel": "Aktiválás",
+        "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
+        "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni.",
+        "approveLabel": "Jóváhagyás"
       }
     },
     "departments": {

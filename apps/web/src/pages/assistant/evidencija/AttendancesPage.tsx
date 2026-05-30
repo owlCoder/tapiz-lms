@@ -24,6 +24,7 @@ import { CheckSquare, Pdf, Trash } from "../../../shared/components/icons";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { ExportAttendancePdfDialog, type AttendanceExportScope } from "../../../features/attendance/components/attendance/ExportAttendancePdfDialog";
 
 const PAGE_SIZE = 50;
 
@@ -37,6 +38,7 @@ export default function AttendancesPage() {
   const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [showExportDialog, setShowExportDialog] = useState(false);
   const { showToast } = useToast();
   const { exportAttendances } = usePdfExport();
   const [serverPage, setServerPage] = useState(1);
@@ -127,11 +129,21 @@ export default function AttendancesPage() {
     }
   };
 
-  const handleExportPdf = async () => {
+  const handleExportConfirm = async (scope: AttendanceExportScope, sessionId: number | null) => {
     if (!selectedSubject) return;
     setExporting(true);
-    try { await exportAttendances(filtered, selectedSubject); }
-    catch { showToast(t("toasts.pdfError"), false); }
+    try {
+      let records = filtered;
+      if (scope === "all") {
+        const r = await attendanceService.getAllFlat(subjectId!);
+        records = r.data;
+      } else if (scope === "session" && sessionId !== null) {
+        const r = await attendanceService.getAllFlat(subjectId!);
+        records = r.data.filter((a) => a.session.id === sessionId);
+      }
+      await exportAttendances(records, selectedSubject);
+      setShowExportDialog(false);
+    } catch { showToast(t("toasts.pdfError"), false); }
     finally { setExporting(false); }
   };
 
@@ -172,6 +184,17 @@ export default function AttendancesPage() {
 
   return (
     <Layout wide>
+      {showExportDialog && selectedSubject && (
+        <ExportAttendancePdfDialog
+          sessions={sessions}
+          visibleCount={filtered.length}
+          totalCount={totalItems}
+          loading={exporting}
+          onConfirm={handleExportConfirm}
+          onCancel={() => setShowExportDialog(false)}
+        />
+      )}
+
       {confirmDelete && (
         <ConfirmDialog
           title={t("confirm.deleteTitle")}
@@ -237,11 +260,11 @@ export default function AttendancesPage() {
             </div>
 
             {/* Export button – aligned to the right on desktop */}
-            {!isLoading && filtered.length > 0 && selectedSubject && (
+            {!isLoading && totalItems > 0 && selectedSubject && (
               <div className="md:mt-0 mt-2">
                 <Button
                   variant="secondary"
-                  onClick={handleExportPdf}
+                  onClick={() => setShowExportDialog(true)}
                   loading={exporting}
                   icon={<Pdf size={16} />}
                   className="w-full md:w-auto"

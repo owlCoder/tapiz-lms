@@ -19,6 +19,19 @@
     "deleteDesc": "Attendance for student {{name}} for Session #{{number}} will be permanently deleted."
   },
   "exportPdf": "Export attendance to PDF",
+  "exportDialog": {
+    "title": "Export attendance to PDF",
+    "scopeLabel": "What to export",
+    "scopeVisible": "Visible records",
+    "scopeVisibleHint": "{{count}} records on the current page",
+    "scopeAll": "All records",
+    "scopeAllHint": "{{count}} records in total",
+    "scopeSession": "By session",
+    "scopeSessionHint": "Only attendance for the selected session",
+    "sessionOption": "Session #{{number}} · {{type}}",
+    "cancel": "Cancel",
+    "confirm": "Export PDF"
+  },
   "modal": {
     "tabAll": "All ({{count}})",
     "tabPresent": "Present ({{count}})",

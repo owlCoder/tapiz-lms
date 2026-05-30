@@ -272,13 +272,27 @@
         "status": "STATUS",
         "actions": "AKCIJE"
       },
+      "pending": {
+        "tab": "Na čekanju",
+        "tabActive": "Aktivni",
+        "title": "Nalozi na čekanju",
+        "subtitle": "Odobrenje novih naloga · {{count}} na čekanju",
+        "info": "Novi studenti koji su se registrovali i čekaju odobrenje. Nakon odobrenja student se može prijaviti na sistem.",
+        "empty": "Nema naloga na čekanju",
+        "approveLabel": "Odobri",
+        "approving": "Odobravanje...",
+        "approveSuccess": "Nalog studenta je odobren"
+      },
       "confirm": {
         "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
         "deactivateDesc": "Student neće moći da se prijavi na sistem.",
         "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
         "activateDesc": "Student će ponovo moći da se prijavi na sistem.",
         "deactivateLabel": "Deaktiviraj",
-        "activateLabel": "Aktiviraj"
+        "activateLabel": "Aktiviraj",
+        "approveTitle": "Odobriti nalog {{firstName}} {{lastName}}?",
+        "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja.",
+        "approveLabel": "Odobri"
       }
     },
     "departments": {

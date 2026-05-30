@@ -19,6 +19,19 @@
     "deleteDesc": "Prisustvo studenta {{name}} za Termin #{{number}} biće trajno obrisano."
   },
   "exportPdf": "Izvoz prisustva u PDF",
+  "exportDialog": {
+    "title": "Izvoz prisustva u PDF",
+    "scopeLabel": "Šta izvesti",
+    "scopeVisible": "Prikazano",
+    "scopeVisibleHint": "{{count}} zapisa na trenutnoj stranici",
+    "scopeAll": "Sve evidencije",
+    "scopeAllHint": "Ukupno {{count}} zapisa",
+    "scopeSession": "Po terminu",
+    "scopeSessionHint": "Samo prisustva za izabrani termin",
+    "sessionOption": "Termin #{{number}} · {{type}}",
+    "cancel": "Otkaži",
+    "confirm": "Izvezi PDF"
+  },
   "modal": {
     "tabAll": "Svi ({{count}})",
     "tabPresent": "Prisutni ({{count}})",

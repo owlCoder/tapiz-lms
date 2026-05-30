@@ -272,13 +272,27 @@
         "status": "СТАТУС",
         "actions": "АКЦИЈЕ"
       },
+      "pending": {
+        "tab": "На чекању",
+        "tabActive": "Активни",
+        "title": "Налози на чекању",
+        "subtitle": "Одобрење нових налога · {{count}} на чекању",
+        "info": "Нови студенти који су се регистровали и чекају одобрење. Студент се може пријавити након одобрења налога.",
+        "empty": "Нема налога на чекању",
+        "approveLabel": "Одобри",
+        "approving": "Одобравање...",
+        "approveSuccess": "Налог студента је одобрен"
+      },
       "confirm": {
         "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
         "deactivateDesc": "Студент неће моћи да се пријави на систем.",
         "activateTitle": "Активирати {{firstName}} {{lastName}}?",
         "activateDesc": "Студент ће поново моћи да се пријави на систем.",
         "deactivateLabel": "Деактивирај",
-        "activateLabel": "Активирај"
+        "activateLabel": "Активирај",
+        "approveTitle": "Одобрити налог {{firstName}} {{lastName}}?",
+        "approveDesc": "Студент ће моћи да се пријави на систем након одобрења.",
+        "approveLabel": "Одобри"
       }
     },
     "departments": {

@@ -272,13 +272,27 @@
         "status": "STATUT",
         "actions": "ACTIONS"
       },
+      "pending": {
+        "tab": "En attente",
+        "tabActive": "Actifs",
+        "title": "Comptes en attente",
+        "subtitle": "Approbation des nouveaux comptes · {{count}} en attente",
+        "info": "Nouveaux étudiants inscrits en attente d'approbation. L'étudiant pourra se connecter une fois son compte approuvé.",
+        "empty": "Aucun compte en attente",
+        "approveLabel": "Approuver",
+        "approving": "Approbation...",
+        "approveSuccess": "Compte étudiant approuvé"
+      },
       "confirm": {
         "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
         "deactivateDesc": "L'étudiant ne pourra plus se connecter au système.",
         "activateTitle": "Activer {{firstName}} {{lastName}} ?",
         "activateDesc": "L'étudiant pourra se connecter à nouveau.",
         "deactivateLabel": "Désactiver",
-        "activateLabel": "Activer"
+        "activateLabel": "Activer",
+        "approveTitle": "Approuver le compte de {{firstName}} {{lastName}} ?",
+        "approveDesc": "L'étudiant pourra se connecter après l'approbation.",
+        "approveLabel": "Approuver"
       }
     },
     "departments": {

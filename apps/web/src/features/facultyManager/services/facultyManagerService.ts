@@ -40,8 +40,10 @@ export const facultyManagerService = {
 
   // Students
   getStudents: () => apiClient.get(`${BASE}/students`),
+  getPendingStudents: () => apiClient.get(`${BASE}/students/pending`),
   getStudent: (id: number) => apiClient.get(`${BASE}/students/${id}`),
   activateStudent: (id: number, isActive: boolean) => apiClient.patch(`${BASE}/students/${id}/activate`, { isActive }),
+  approveStudent: (id: number) => apiClient.patch(`/auth/approve-student/${id}`),
 
   // Study programs
   getStudyPrograms: () => apiClient.get<StudyProgram[]>(`${BASE}/study-programs`),
