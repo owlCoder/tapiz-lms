@@ -22,6 +22,14 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
     return c.json(result.value);
   });
 
+  r.get("/pending", authenticate, authorize("assistant"), async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const result = await svc.getPendingStudents(facultyId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.get("/me", authenticate, authorize("student"), async (c) => {
     const result = await svc.getProfile(c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

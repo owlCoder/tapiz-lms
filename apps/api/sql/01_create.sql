@@ -161,6 +161,7 @@ CREATE TABLE students (
   email                 VARCHAR(150)  NOT NULL UNIQUE,
   "passwordHash"        TEXT          NOT NULL,
   "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
+  "isApproved"          BOOLEAN       NOT NULL DEFAULT FALSE,
   "twoFactorEnabled"    BOOLEAN       NOT NULL DEFAULT FALSE,
   "twoFactorMethod"     VARCHAR(10)   NOT NULL DEFAULT 'email',
   "totpSecret"          TEXT,

@@ -11,7 +11,8 @@ const PUBLIC_COLS = {
   id: students.id, smer: students.smer, indexNumber: students.indexNumber,
   enrollmentYear: students.enrollmentYear, lastName: students.lastName,
   firstName: students.firstName, email: students.email,
-  isActive: students.isActive, createdAt: students.createdAt, grupa: students.grupa,
+  isActive: students.isActive, isApproved: students.isApproved,
+  createdAt: students.createdAt, grupa: students.grupa,
   universityId: students.universityId, facultyId: students.facultyId,
 };
 
@@ -167,6 +168,15 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
+  async setApproved(id: number, isApproved: boolean): Promise<Result<void>> {
+    try {
+      await this.db.update(students).set({ isApproved }).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju odobrenja studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>> {
     try {
       await this.db.update(students).set({ universityId, facultyId }).where(eq(students.id, id));
@@ -184,6 +194,17 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Ok(rows.map(rowToStudent));
     } catch {
       return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findPendingByFaculty(facultyId: number): Promise<Result<Student[]>> {
+    try {
+      const rows = await this.db.select(PUBLIC_COLS).from(students)
+        .where(and(eq(students.facultyId, facultyId), eq(students.isApproved, false)))
+        .orderBy(asc(students.createdAt));
+      return Ok(rows.map(rowToStudent));
+    } catch {
+      return Err("Greška pri učitavanju studenata na čekanju", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

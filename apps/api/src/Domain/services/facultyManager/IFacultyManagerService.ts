@@ -27,7 +27,9 @@ export interface IFacultyManagerService {
 
   getStudents(facultyId: number): Promise<Result<any>>;
   getStudentById(id: number, facultyId: number): Promise<Result<any>>;
+  getPendingStudents(facultyId: number): Promise<Result<any>>;
   activateStudent(id: number, facultyId: number, isActive: boolean): Promise<Result<void>>;
+  approveStudent(id: number, facultyId: number): Promise<Result<void>>;
 
   getStudyPrograms(facultyId: number): Promise<Result<StudyProgram[]>>;
   createStudyProgram(facultyId: number, name: string, shortName: string, fullName?: string, englishName?: string): Promise<Result<StudyProgram>>;

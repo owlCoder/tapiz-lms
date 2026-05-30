@@ -32,6 +32,7 @@ export const students = pgTable("students", {
   passwordHash:      text("passwordHash").notNull(),
   grupa:             smallint("grupa"),
   isActive:          boolean("isActive").notNull().default(true),
+  isApproved:        boolean("isApproved").notNull().default(false),
   twoFactorEnabled:  boolean("twoFactorEnabled").notNull().default(false),
   twoFactorMethod:   varchar("twoFactorMethod", { length: 10 }).notNull().default("email"),
   totpSecret:        text("totpSecret"),

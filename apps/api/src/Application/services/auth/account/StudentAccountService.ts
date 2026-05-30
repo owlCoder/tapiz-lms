@@ -124,6 +124,18 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok(undefined);
   }
 
+  async approveByFaculty(studentId: number, actorFacultyId: number): Promise<Result<void>> {
+    const result = await this.studentRepo.findByIdFull(studentId);
+    if (!result.ok) return result;
+    const student = result.value;
+    if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (student.facultyId !== actorFacultyId) {
+      return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    if (student.isApproved) return Err("Nalog studenta je već odobren", StatusByCode[ErrorCode.CONFLICT]);
+    return this.studentRepo.setApproved(studentId, true);
+  }
+
   async deactivate(studentId: number, password: string): Promise<Result<void>> {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return result;

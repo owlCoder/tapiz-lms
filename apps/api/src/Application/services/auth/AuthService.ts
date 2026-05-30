@@ -50,6 +50,10 @@ export class AuthService implements IAuthService {
     if (!accessResult.value) return Err("Nemate dozvolu da resetujete lozinku ovom studentu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.studentAccountService.resetPassword(studentId);
   }
+
+  approveStudent(studentId: number, actorFacultyId: number): Promise<Result<void>> {
+    return this.studentAccountService.approveByFaculty(studentId, actorFacultyId);
+  }
   changeStudentPassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> { return this.studentAccountService.changePassword(studentId, dto); }
   getStudentProfile(studentId: number): Promise<Result<StudentProfileDto>> { return this.studentAccountService.getProfile(studentId); }
   updateStudentProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>> { return this.studentAccountService.updateProfile(studentId, dto); }

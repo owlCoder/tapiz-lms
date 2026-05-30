@@ -12,6 +12,7 @@ export class Student {
   passwordHash!: string;
   grupa!: number | null;
   isActive!: boolean;
+  isApproved!: boolean;
   twoFactorEnabled!: boolean;
   twoFactorMethod!: string;
   totpSecret!: string | null;

@@ -188,6 +188,10 @@ export class FacultyManagerService implements IFacultyManagerService {
     return result;
   }
 
+  async getPendingStudents(facultyId: number) {
+    return this.studentRepo.findPendingByFaculty(facultyId);
+  }
+
   async activateStudent(id: number, facultyId: number, isActive: boolean): Promise<Result<void>> {
     const result = await this.studentRepo.findByIdFull(id);
     if (!result.ok) return result;
@@ -195,6 +199,15 @@ export class FacultyManagerService implements IFacultyManagerService {
       return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
     }
     return this.studentRepo.setActive(id, isActive);
+  }
+
+  async approveStudent(id: number, facultyId: number): Promise<Result<void>> {
+    const result = await this.studentRepo.findByIdFull(id);
+    if (!result.ok) return result;
+    if (result.value.facultyId !== facultyId) {
+      return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    return this.studentRepo.setApproved(id, true);
   }
 
   // ── Study Programs ───────────────────────────────────────────────────────────

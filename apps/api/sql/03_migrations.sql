@@ -518,3 +518,30 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 CREATE INDEX IF NOT EXISTS idx_audit_faculty_created ON audit_logs (faculty_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_audit_actor_created   ON audit_logs (actor_id,   created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_audit_created_at      ON audit_logs (created_at DESC);
+
+-- ══════════════════════════════════════════════════════════════
+-- Feature — Odobrenje novoregistrovanih studentskih naloga
+-- Novi studenti imaju isApproved=FALSE dok FM ili asistent ne odobre.
+-- Postojeći studenti migriraju se sa isApproved=TRUE (retroaktivno).
+-- ══════════════════════════════════════════════════════════════
+ALTER TABLE students ADD COLUMN IF NOT EXISTS "isApproved" BOOLEAN NOT NULL DEFAULT FALSE;
+
+-- Postojeći studenti su već verifikovani — svi se smatraju odobrenima.
+UPDATE students SET "isApproved" = TRUE WHERE "isApproved" = FALSE;
+
+-- Partial index za brzo učitavanje reda čekanja odobrenja po fakultetu.
+CREATE INDEX IF NOT EXISTS idx_students_pending_approval
+  ON students ("facultyId", "isApproved")
+  WHERE "isApproved" = FALSE;
+
+-- Dodata vrednost u audit_action enum za logovanje odobrenja.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_enum
+    WHERE enumlabel = 'student_approved'
+      AND enumtypid = (SELECT oid FROM pg_type WHERE typname = 'audit_action')
+  ) THEN
+    ALTER TYPE audit_action ADD VALUE 'student_approved';
+  END IF;
+END $$;

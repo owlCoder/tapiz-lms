@@ -4,7 +4,8 @@ import { TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorS
 import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody } from "../../middleware/validate";
+import { parseBody, parseParams } from "../../middleware/validate";
+import { z } from "zod";
 import {
   loginSchema, registerStudentSchema, changePasswordSchema,
   requestPasswordResetSchema, confirmPasswordResetSchema,
@@ -72,6 +73,15 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     const result = await svc.resetStudentPassword(Number(studentId), c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je resetovana", temporaryPassword: result.value.temporaryPassword });
+  });
+
+  r.patch("/approve-student/:id", authenticate, authorize("assistant", "faculty_manager"), async (c) => {
+    const user = c.get("user");
+    if (!user.facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const { id } = parseParams(c, z.object({ id: z.string().regex(/^\d+$/) }));
+    const result = await svc.approveStudent(Number(id), user.facultyId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Nalog studenta je odobren" });
   });
 
   r.post("/change-password", authenticate, authorize("student"), async (c) => {

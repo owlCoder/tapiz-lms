@@ -18,6 +18,14 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
     return c.json(result.value);
   });
 
+  r.get("/students/pending", async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const result = await fmService.getPendingStudents(facultyId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.get("/students/:id", async (c) => {
     const facultyId = c.get("user").facultyId;
     if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
@@ -37,6 +45,17 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
     const user = c.get("user");
     auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
     return c.json({ message: "Status studenta ažuriran" });
+  });
+
+  r.patch("/students/:id/approve", async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const { id } = parseParams(c, idParamSchema);
+    const result = await fmService.approveStudent(id, facultyId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const user = c.get("user");
+    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "student_approved", entityType: "student", entityId: id });
+    return c.json({ message: "Nalog studenta je odobren" });
   });
 
   return r;

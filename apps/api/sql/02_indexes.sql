@@ -81,6 +81,11 @@ CREATE INDEX idx_students_faculty
   ON students ("facultyId")
   WHERE "facultyId" IS NOT NULL;
 
+-- FM pending-approval queue
+CREATE INDEX idx_students_pending_approval
+  ON students ("facultyId", "isApproved")
+  WHERE "isApproved" = FALSE;
+
 -- (email UNIQUE + smer/indexNumber/enrollmentYear UNIQUE already covered by constraints)
 
 -- ── sessions ─────────────────────────────────────────────────

@@ -17,6 +17,7 @@ export const auditActionEnum = pgEnum("audit_action", [
   // Students
   "student_activated",
   "student_deactivated",
+  "student_approved",
   "student_faculty_changed",
   // Assistants
   "assistant_activated",

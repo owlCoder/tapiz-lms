@@ -28,6 +28,10 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
       return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
 
+    if (!student.isApproved) {
+      return Err("Nalog čeka odobrenje od strane administracije fakulteta.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    }
+
     if (student.twoFactorEnabled) {
       const method = (student.twoFactorMethod as "email" | "totp") ?? "email";
       if (method === "email") {
@@ -49,6 +53,7 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     if (!result.ok) return result;
     const student = result.value;
     if (!student || !student.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!student.isApproved) return Err("Nalog čeka odobrenje od strane administracije fakulteta.", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const { token, facultyLogoUrl } = await this.buildStudentToken(student);
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt, facultyLogoUrl });
@@ -59,6 +64,7 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     if (!result.ok) return result;
     const student = result.value;
     if (!student || !student.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!student.isApproved) return Err("Nalog čeka odobrenje od strane administracije fakulteta.", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
     const { token, facultyLogoUrl } = await this.buildStudentToken(student);
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, facultyLogoUrl });
