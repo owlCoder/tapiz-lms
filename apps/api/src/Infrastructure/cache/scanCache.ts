@@ -1,9 +1,10 @@
 import { getValkeyClient } from "./valkeyClient";
+import { cacheKey } from "../../shared/cacheKey";
 
 const ENROLLMENT_TTL_S = 24 * 3600;
 
-export const sessionScanKey = (sessionId: number) => `session:scan:${sessionId}`;
-export const enrollmentSetKey = (subjectId: number) => `enrollment:${subjectId}`;
+export const sessionScanKey = (sessionId: number) => cacheKey("session", "scan", sessionId);
+export const enrollmentSetKey = (subjectId: number) => cacheKey("enrollment", subjectId);
 
 export interface SessionScanCache {
   token: string;
@@ -52,10 +53,11 @@ export async function isEnrolledCached(studentId: number, subjectId: number): Pr
   try {
     const key = enrollmentSetKey(subjectId);
     const valkey = getValkeyClient();
-    const isMember = await valkey.sismember(key, String(studentId));
+    const [[, isMember], [, exists]] = await valkey.pipeline()
+      .sismember(key, String(studentId))
+      .exists(key)
+      .exec() as [[null, number], [null, number]];
     if (isMember === 1) return true;
-    // Distinguish "not cached" (key missing) from "cached but not enrolled"
-    const exists = await valkey.exists(key);
     if (!exists) return null;
     return false;
   } catch {
@@ -67,17 +69,17 @@ export async function addEnrolledStudent(studentId: number, subjectId: number): 
   try {
     const valkey = getValkeyClient();
     const key = enrollmentSetKey(subjectId);
-    const exists = await valkey.exists(key);
+    // Single round-trip: get both exists and type together
+    const [[, exists], [, type]] = await valkey.pipeline()
+      .exists(key)
+      .type(key)
+      .exec() as [[null, number], [null, string]];
     if (!exists) return;
-    const type = await valkey.type(key);
     if (type !== "set") {
-      await valkey.del(key);
-      await valkey.sadd(key, String(studentId));
-      await valkey.expire(key, ENROLLMENT_TTL_S);
+      await valkey.pipeline().del(key).sadd(key, String(studentId)).expire(key, ENROLLMENT_TTL_S).exec();
       return;
     }
-    await valkey.sadd(key, String(studentId));
-    await valkey.expire(key, ENROLLMENT_TTL_S);
+    await valkey.pipeline().sadd(key, String(studentId)).expire(key, ENROLLMENT_TTL_S).exec();
   } catch { /* non-fatal */ }
 }
 

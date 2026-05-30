@@ -1,4 +1,4 @@
-﻿import { SessionType } from "../../../Domain/types";
+import { SessionType } from "../../types";
 
 export interface QRGenerateResult {
   sessionId: number;

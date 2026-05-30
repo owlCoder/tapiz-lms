@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, sql } from "drizzle-orm";
+import { eq, and, desc, sql, inArray, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { attendances, sessions, subjects, students } from "../../db/schema";
 import { Attendance } from "../../../Domain/models/Attendance";
@@ -9,10 +9,23 @@ import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendan
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
+// Safe columns — never read passwordHash / sensitive auth fields for attendance display
+const STUDENT_SAFE_COLS = {
+  id: students.id,
+  firstName: students.firstName,
+  lastName: students.lastName,
+  email: students.email,
+  smer: students.smer,
+  indexNumber: students.indexNumber,
+  enrollmentYear: students.enrollmentYear,
+  grupa: students.grupa,
+  isActive: students.isActive,
+};
+
 function buildAttendance(
   row: typeof attendances.$inferSelect,
-  student?: typeof students.$inferSelect,
-  session?: typeof sessions.$inferSelect,
+  student?: Partial<typeof students.$inferSelect>,
+  session?: Partial<typeof sessions.$inferSelect>,
   subject?: typeof subjects.$inferSelect,
 ): Attendance {
   const a = new Attendance();
@@ -30,7 +43,7 @@ function buildAttendance(
 export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async findByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<Attendance[]>> {
+  async findByStudentAndSubject(studentId: number, subjectId: number, limit = 500): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db
         .select({ attendance: attendances, session: sessions })
@@ -38,24 +51,56 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .where(and(eq(attendances.student_id, studentId), eq(subjects.id, subjectId)))
-        .orderBy(desc(attendances.recordedAt));
+        .orderBy(desc(attendances.recordedAt))
+        .limit(limit);
       return Ok(rows.map(r => buildAttendance(r.attendance, undefined, r.session)));
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async findAllBySubject(subjectId: number): Promise<Result<Attendance[]>> {
+  async findAllBySubject(subjectId: number, limit = 2000): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db
-        .select({ attendance: attendances, student: students, session: sessions })
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
         .from(attendances)
         .innerJoin(students, eq(attendances.student_id, students.id))
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .where(eq(subjects.id, subjectId))
-        .orderBy(desc(attendances.recordedAt));
+        .orderBy(desc(attendances.recordedAt))
+        .limit(limit);
       return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session)));
+    } catch {
+      return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAllBySubjectPaged(subjectId: number, page: number, limit: number): Promise<Result<{ rows: Attendance[]; total: number }>> {
+    try {
+      const offset = (page - 1) * limit;
+      const condition = eq(subjects.id, subjectId);
+
+      const [rows, [{ total }]] = await Promise.all([
+        this.db
+          .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
+          .from(attendances)
+          .innerJoin(students, eq(attendances.student_id, students.id))
+          .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+          .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+          .where(condition)
+          .orderBy(desc(attendances.recordedAt))
+          .limit(limit)
+          .offset(offset),
+        this.db
+          .select({ total: count() })
+          .from(attendances)
+          .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+          .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+          .where(condition),
+      ]);
+
+      return Ok({ rows: rows.map(r => buildAttendance(r.attendance, r.student, r.session)), total });
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -75,7 +120,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   async findById(id: number): Promise<Result<Attendance | null>> {
     try {
       const rows = await this.db
-        .select({ attendance: attendances, student: students, session: sessions, subject: subjects })
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions, subject: subjects })
         .from(attendances)
         .innerJoin(students, eq(attendances.student_id, students.id))
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
@@ -109,11 +154,42 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
     }
   }
 
+  async saveBulk(studentIds: number[], sessionId: number): Promise<Result<{ added: number[]; duplicates: number[] }>> {
+    try {
+      const existing = await this.db
+        .select({ student_id: attendances.student_id })
+        .from(attendances)
+        .where(and(eq(attendances.session_id, sessionId), inArray(attendances.student_id, studentIds)));
+      const duplicates = new Set(existing.map(r => r.student_id));
+      const toInsert = studentIds.filter(id => !duplicates.has(id));
+      if (toInsert.length > 0) {
+        await this.db.insert(attendances).values(toInsert.map(id => ({ student_id: id, session_id: sessionId })));
+      }
+      return Ok({ added: toInsert, duplicates: [...duplicates] });
+    } catch {
+      return Err("Greška pri grupnom čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async save(student: Student, session: Session): Promise<Result<Attendance>> {
     try {
       const [row] = await this.db.insert(attendances).values({ student_id: student.id, session_id: session.id }).returning();
-      const a = buildAttendance(row, student as typeof students.$inferSelect, session as any);
+      const a = buildAttendance(row, student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>);
       return Ok(a);
+    } catch {
+      return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async saveOrSkipDuplicate(student: Student, session: Session): Promise<Result<Attendance>> {
+    try {
+      const rows = await this.db
+        .insert(attendances)
+        .values({ student_id: student.id, session_id: session.id })
+        .onConflictDoNothing()
+        .returning();
+      if (rows.length === 0) return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
+      return Ok(buildAttendance(rows[0], student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>));
     } catch {
       return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }

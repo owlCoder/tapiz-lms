@@ -1,0 +1,26 @@
+function getRequiredEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Missing required env variable: ${name}`);
+  return value;
+}
+
+function getIntEnv(name: string, fallback: number, min = 1): number {
+  const parsed = Number.parseInt(process.env[name] ?? String(fallback), 10);
+  if (!Number.isFinite(parsed) || parsed < min) return fallback;
+  return parsed;
+}
+
+export const JWT_SECRET = getRequiredEnv("JWT_SECRET");
+export const JWT_EXPIRY = process.env.JWT_EXPIRY ?? "8h";
+export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 12, 10));
+export const CLIENT_URL = process.env.CLIENT_URL ?? "";
+export const QR_EXPIRY_SEC = getIntEnv("QR_EXPIRY_SECONDS", 300, 1);
+export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NODE_ENV ?? "dev"}`;
+export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
+export const ATTENDANCE_FLUSH_THRESHOLD = getIntEnv("ATTENDANCE_FLUSH_THRESHOLD", 50, 1);
+
+export const ALLOWED_STUDENT_EMAIL_SUFFIXES = (process.env.ALLOWED_STUDENT_EMAIL_SUFFIXES ?? "ac.rs,edu.rs")
+  .split(",")
+  .map((s) => s.trim().toLowerCase())
+  .filter(Boolean);
+export const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD ?? "";

@@ -1,4 +1,4 @@
-import type { ColumnType } from "../../../Domain/models/ScoreColumn";
+import type { ColumnType } from "../../models/ScoreColumn";
 
 export interface SheetColumnView {
   id: number;
@@ -23,6 +23,7 @@ export interface SheetFullView {
   id: number;
   name: string;
   academicYear: string;
+  isLocked?: boolean;
   subject: { id: number; name: string; code: string };
   columns: SheetColumnView[];
   rows: SheetRowView[];

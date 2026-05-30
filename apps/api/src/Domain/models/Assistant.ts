@@ -11,4 +11,8 @@ export class Assistant {
   totpSecret!: string | null;
   totpRecoveryCodes!: string | null;
   createdAt!: Date;
+  universityId!: number | null;
+  facultyId!: number | null;
+  departmentId!: number | null;
+  chairId!: number | null;
 }

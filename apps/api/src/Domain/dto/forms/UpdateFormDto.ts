@@ -4,6 +4,7 @@ export interface UpdateFormDto {
   title?: string;
   description?: string;
   isActive?: boolean;
+  isResultsPublic?: boolean;
   openAt?: string | null;
   closeAt?: string | null;
   slug?: string;

@@ -1,4 +1,4 @@
-﻿import { eq, and } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreRows, scoreSheets, subjects } from "../../db/schema";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
@@ -12,6 +12,9 @@ export class ScoreRowRepository implements IScoreRowRepository {
   constructor(private readonly db: Db) {}
 
   async addRow(data: Partial<ScoreRow>): Promise<Result<ScoreRow>> {
+    const sheetId = data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id;
+    if (!sheetId) return Err("ID tabele je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const [row] = await this.db.insert(scoreRows).values({
         position: data.position ?? 0,
@@ -19,7 +22,7 @@ export class ScoreRowRepository implements IScoreRowRepository {
         studentName: data.studentName ?? null,
         indexNumber: data.indexNumber ?? null,
         transferredFromYear: data.transferredFromYear ?? null,
-        sheet_id: (data.sheet as any)?.id ?? (data as any).sheet_id,
+        sheet_id: sheetId,
       }).returning();
       return Ok(Object.assign(new ScoreRow(), row));
     } catch {
@@ -29,7 +32,7 @@ export class ScoreRowRepository implements IScoreRowRepository {
 
   async updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
     try {
-      await this.db.update(scoreRows).set(data as any).where(eq(scoreRows.id, rowId));
+      await this.db.update(scoreRows).set(data as Partial<typeof scoreRows.$inferInsert>).where(eq(scoreRows.id, rowId));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju reda", StatusByCode[ErrorCode.INTERNAL]);

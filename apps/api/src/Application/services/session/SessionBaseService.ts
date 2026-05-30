@@ -22,10 +22,12 @@ import {
 import { db } from "../../../Infrastructure/db/index";
 import { attendances } from "../../../Infrastructure/db/schema";
 import { eq, count } from "drizzle-orm";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import { cacheKey } from "../../../shared/cacheKey";
 
-const QR_EXPIRY_SECONDS = parseInt(process.env.QR_EXPIRY_SECONDS ?? "300");
-const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Labaratorijske vežbe", "Konsultacije"];
-const qrImageKey = (sessionId: number) => `session:qr:${sessionId}`;
+import { QR_EXPIRY_SEC } from "../../../shared/config";
+const VALID_SESSION_TYPES: SessionType[] = ["Predavanja", "Računarske vežbe", "Auditorne vežbe", "Laboratorijske vežbe", "Konsultacije"];
+const qrImageKey = (sessionId: number) => cacheKey("session", "qr", sessionId);
 
 export class SessionBaseService implements ISessionBaseService {
   constructor(
@@ -33,6 +35,7 @@ export class SessionBaseService implements ISessionBaseService {
     private readonly subjectBaseRepo: ISubjectBaseRepository,
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
+    private readonly logger: ILogger,
     private readonly assistantRepo?: IAssistantRepository,
     private readonly emailService?: IEmailService,
   ) {}
@@ -41,17 +44,19 @@ export class SessionBaseService implements ISessionBaseService {
     if (isNaN(sessionNumber) || sessionNumber < 1) return Err("Unesite validan broj termina", StatusByCode[ErrorCode.VALIDATION]);
     if (!VALID_SESSION_TYPES.includes(sessionType)) return Err("Neispravan tip termina", StatusByCode[ErrorCode.VALIDATION]);
 
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const existingResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
     if (existingResult.ok && existingResult.value) {
       const oldId = existingResult.value.id;
       await Promise.all([
-        flushForSession(oldId).catch((e) => console.error("[Buffer] flush before generateQR:", e)),
+        flushForSession(oldId).catch((e) => this.logger.error("[Buffer] flush before generateQR", e)),
         deleteSessionScanCache(oldId),
         getValkeyClient().del(qrImageKey(oldId)).catch(() => {}),
       ]);
@@ -61,7 +66,7 @@ export class SessionBaseService implements ISessionBaseService {
     if (!deactivateResult.ok) return deactivateResult;
 
     const token = crypto.randomUUID();
-    const expiresAt = new Date(Date.now() + QR_EXPIRY_SECONDS * 1000);
+    const expiresAt = new Date(Date.now() + QR_EXPIRY_SEC * 1000);
 
     const refetchResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
     if (!refetchResult.ok) return refetchResult;
@@ -79,18 +84,11 @@ export class SessionBaseService implements ISessionBaseService {
       session = sr.value;
     }
 
-    const secondsLeft = Math.floor((expiresAt.getTime() - Date.now()) / 1000);
-    const payload = JSON.stringify({ sessionId: session.id, token, sessionNumber });
-    const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
-
-    await Promise.all([
-      setSessionScanCache(session.id, { token, expiresAt: expiresAt.toISOString(), subjectId, sessionNumber: session.sessionNumber }),
-      getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
-    ]);
+    const { qrDataUrl, secondsLeft } = await this._buildAndCacheQR(session, token, expiresAt, subjectId);
 
     // Warm enrollment cache synchronously — must complete before QR is returned
     // so that all 200+ students hit Valkey instead of the DB on their first scan.
-    await this._ensureEnrollmentWarm(subjectId).catch((e) => console.error("[ScanCache] warm error:", e));
+    await this._ensureEnrollmentWarm(subjectId).catch((e) => this.logger.error("[ScanCache] warm error", e));
 
     return Ok({ sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: expiresAt.toISOString(), expiresInSeconds: secondsLeft });
   }
@@ -112,31 +110,28 @@ export class SessionBaseService implements ISessionBaseService {
     const updateResult = await this.sessionRepo.update(session);
     if (!updateResult.ok) return updateResult;
 
-    const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
-    const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
-
-    await Promise.all([
-      setSessionScanCache(session.id, { token: session.qrToken, expiresAt: session.qrExpiresAt.toISOString(), subjectId: session.subject.id, sessionNumber: session.sessionNumber }),
-      getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
-    ]);
+    const { qrDataUrl } = await this._buildAndCacheQR(session, session.qrToken, new Date(session.qrExpiresAt), session.subject.id);
 
     return Ok({ sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft });
   }
 
   async getActiveBySubject(assistantId: number, subjectId: number): Promise<Result<QRGenerateResult[]>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const sessionsResult = await this.sessionRepo.findActiveBySubject(subjectId);
     if (!sessionsResult.ok) return sessionsResult;
 
-    const results: QRGenerateResult[] = [];
-    for (const session of sessionsResult.value) {
+    const activeSessions = sessionsResult.value.filter(s =>
+      Math.floor((new Date(s.qrExpiresAt).getTime() - Date.now()) / 1000) > 0,
+    );
+    const results = await Promise.all(activeSessions.map(async (session) => {
       const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
-      if (secondsLeft <= 0) continue;
       const cached = await getValkeyClient().get(qrImageKey(session.id)).catch(() => null);
       let qrDataUrl: string;
       if (cached) {
@@ -146,16 +141,18 @@ export class SessionBaseService implements ISessionBaseService {
         qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
         await getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {});
       }
-      results.push({ sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft });
-    }
+      return { sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft };
+    }));
     return Ok(results);
   }
 
   async getAllBySubject(assistantId: number, subjectId: number): Promise<Result<Session[]>> {
-    const subjectResult = await this.subjectBaseRepo.findById(subjectId);
+    const [subjectResult, accessResult] = await Promise.all([
+      this.subjectBaseRepo.findById(subjectId),
+      this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.sessionRepo.findAllBySubject(subjectId);
   }
@@ -174,7 +171,7 @@ export class SessionBaseService implements ISessionBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, sessionResult.value.subject.id);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     await Promise.all([
-      flushForSession(sessionId).catch((e) => console.error("[Buffer] flush before delete:", e)),
+      flushForSession(sessionId).catch((e) => this.logger.error("[Buffer] flush before delete", e)),
       deleteSessionScanCache(sessionId),
       getValkeyClient().del(qrImageKey(sessionId)).catch(() => {}),
     ]);
@@ -189,7 +186,7 @@ export class SessionBaseService implements ISessionBaseService {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, session.subject.id);
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     await Promise.all([
-      flushForSession(sessionId).catch((e) => console.error("[Buffer] flush before deactivate:", e)),
+      flushForSession(sessionId).catch((e) => this.logger.error("[Buffer] flush before deactivate", e)),
       deleteSessionScanCache(sessionId),
       getValkeyClient().del(qrImageKey(sessionId)).catch(() => {}),
     ]);
@@ -201,6 +198,19 @@ export class SessionBaseService implements ISessionBaseService {
     this._sendSummaryEmail(assistantId, session).catch(() => {});
 
     return Ok(undefined);
+  }
+
+  private async _buildAndCacheQR(
+    session: Session, token: string, expiresAt: Date, subjectId: number,
+  ): Promise<{ qrDataUrl: string; secondsLeft: number }> {
+    const secondsLeft = Math.floor((expiresAt.getTime() - Date.now()) / 1000);
+    const payload = JSON.stringify({ sessionId: session.id, token, sessionNumber: session.sessionNumber });
+    const qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
+    await Promise.all([
+      setSessionScanCache(session.id, { token, expiresAt: expiresAt.toISOString(), subjectId, sessionNumber: session.sessionNumber }),
+      getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {}),
+    ]);
+    return { qrDataUrl, secondsLeft };
   }
 
   private async _sendSummaryEmail(assistantId: number, session: Session): Promise<void> {
@@ -222,7 +232,9 @@ export class SessionBaseService implements ISessionBaseService {
         absentCount: Math.max(0, totalEnrolled - presentCount),
         totalEnrolled,
       });
-    } catch { /* fire-and-forget */ }
+    } catch (e) {
+      this.logger.warn("[SessionBaseService._sendSummaryEmail] failed (fire-and-forget)", { assistantId, sessionId: session.id, error: e });
+    }
   }
 
   private async _ensureEnrollmentWarm(subjectId: number): Promise<void> {
@@ -234,7 +246,7 @@ export class SessionBaseService implements ISessionBaseService {
       const studentIds = studentsResult.value.map((ss) => ss.student.id);
       await warmEnrollmentCache(subjectId, studentIds);
     } catch (e) {
-      console.error("[ScanCache] _ensureEnrollmentWarm error:", e);
+      this.logger.error("[ScanCache] _ensureEnrollmentWarm error", e);
     }
   }
 }

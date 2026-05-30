@@ -1,4 +1,4 @@
-﻿import { eq, asc, sql } from "drizzle-orm";
+import { eq, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreColumns, scoreSheets, subjects } from "../../db/schema";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
@@ -12,12 +12,15 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
   constructor(private readonly db: Db) {}
 
   async addColumn(data: Partial<ScoreColumn>): Promise<Result<ScoreColumn>> {
+    const sheetId = data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id;
+    if (!sheetId) return Err("ID tabele je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const [row] = await this.db.insert(scoreColumns).values({
-        name: data.name!, type: (data.type ?? "number") as any,
+        name: data.name!, type: (data.type ?? "number") as typeof scoreColumns.$inferInsert["type"],
         formula: data.formula ?? null, position: data.position ?? 0,
         maxPoints: data.maxPoints ?? null, isHidden: data.isHidden ?? false,
-        sheet_id: (data.sheet as any)?.id ?? (data as any).sheet_id,
+        sheet_id: sheetId,
       }).returning();
       return Ok(Object.assign(new ScoreColumn(), row));
     } catch {
@@ -27,7 +30,7 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
 
   async updateColumn(colId: number, updates: Partial<ScoreColumn>): Promise<Result<void>> {
     try {
-      await this.db.update(scoreColumns).set(updates as any).where(eq(scoreColumns.id, colId));
+      await this.db.update(scoreColumns).set(updates as Partial<typeof scoreColumns.$inferInsert>).where(eq(scoreColumns.id, colId));
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju kolone", StatusByCode[ErrorCode.INTERNAL]);
@@ -35,12 +38,15 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
   }
 
   async reorderColumns(orderedIds: number[]): Promise<Result<void>> {
+    if (orderedIds.length === 0) return Ok(undefined);
     try {
-      await this.db.transaction(async (tx) => {
-        for (let i = 0; i < orderedIds.length; i++) {
-          await tx.update(scoreColumns).set({ position: i }).where(eq(scoreColumns.id, orderedIds[i]));
-        }
-      });
+      const caseExpr = sql`CASE ${sql.join(
+        orderedIds.map((id, i) => sql`WHEN ${scoreColumns.id} = ${id} THEN ${i}`),
+        sql` `,
+      )} END`;
+      await this.db.update(scoreColumns)
+        .set({ position: caseExpr })
+        .where(inArray(scoreColumns.id, orderedIds));
       return Ok(undefined);
     } catch {
       return Err("Greška pri redosledu kolona", StatusByCode[ErrorCode.INTERNAL]);

@@ -1,50 +1,77 @@
-﻿import { sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { IAttendanceStatisticsRepository } from "../../../Domain/repositories/attendance/IAttendanceStatisticsRepository";
-import { AttendanceStats, AttendanceMatrix, AttendanceMatrixRow } from "../../../Domain/dto/attendance/AttendanceStats";
+import { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
+
+function toStringSafe(value: unknown): string {
+  return value == null ? "" : String(value);
+}
+
+function toNumberSafe(value: unknown): number {
+  if (typeof value === "number") return value;
+  const parsed = Number.parseInt(String(value ?? "0"), 10);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
 
 export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepository {
   constructor(private readonly db: Db) {}
 
   async getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>> {
     try {
-      const totalStudents = await this.db.execute(
-        sql`SELECT COUNT(*) FROM student_subjects WHERE subject_id = ${subjectId}`,
-      );
-      const totalSessions = await this.db.execute(
-        sql`SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId}`,
-      );
-      const totalAttendances = await this.db.execute(
-        sql`SELECT COUNT(a.id) FROM attendances a INNER JOIN sessions s ON a.session_id = s.id WHERE s.subject_id = ${subjectId}`,
-      );
-      const perSession = await this.db.execute(
-        sql`SELECT s.id AS "sessionId", s."sessionNumber", s."sessionType", COUNT(a.id) AS count
-            FROM sessions s LEFT JOIN attendances a ON a.session_id = s.id
-            WHERE s.subject_id = ${subjectId}
-            GROUP BY s.id, s."sessionNumber", s."sessionType"
-            ORDER BY s."sessionNumber" ASC`,
-      );
-      const perStudent = await this.db.execute(
-        sql`SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
-                   COALESCE(COUNT(a.id),0)::text AS count
-            FROM student_subjects ss
-            JOIN students st ON st.id = ss.student_id
-            LEFT JOIN sessions s ON s.subject_id = ss.subject_id
-            LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
-            WHERE ss.subject_id = ${subjectId}
-            GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
-            ORDER BY st."indexNumber" ASC`,
-      );
+      const [totals, perSession, perStudent] = await Promise.all([
+        this.db.execute(
+          sql`SELECT
+                (SELECT COUNT(*)::int FROM student_subjects WHERE subject_id = ${subjectId}) AS students,
+                (SELECT COUNT(*)::int FROM sessions         WHERE subject_id = ${subjectId}) AS sessions,
+                (SELECT COUNT(a.id)::int FROM attendances a
+                   INNER JOIN sessions s ON a.session_id = s.id
+                   WHERE s.subject_id = ${subjectId})                                        AS attendances`,
+        ),
+        this.db.execute(
+          sql`SELECT s.id AS "sessionId", s."sessionNumber", s."sessionType", COUNT(a.id)::int AS count
+              FROM sessions s LEFT JOIN attendances a ON a.session_id = s.id
+              WHERE s.subject_id = ${subjectId}
+              GROUP BY s.id, s."sessionNumber", s."sessionType"
+              ORDER BY s."sessionNumber" ASC`,
+        ),
+        this.db.execute(
+          sql`SELECT st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear",
+                     COALESCE(COUNT(a.id),0)::text AS count
+              FROM student_subjects ss
+              JOIN students st ON st.id = ss.student_id
+              LEFT JOIN sessions s ON s.subject_id = ss.subject_id
+              LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
+              WHERE ss.subject_id = ${subjectId}
+              GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+              ORDER BY st."indexNumber" ASC`,
+        ),
+      ]);
+      const t = totals.rows[0] as { students: number; sessions: number; attendances: number } | undefined;
+      const perSessionRows = (perSession.rows as Array<Record<string, unknown>>).map(r => ({
+        sessionId: toStringSafe(r.sessionId),
+        sessionNumber: toStringSafe(r.sessionNumber),
+        sessionType: toStringSafe(r.sessionType),
+        count: toStringSafe(r.count),
+      }));
+      const perStudentRows = (perStudent.rows as Array<Record<string, unknown>>).map(r => ({
+        firstName: toStringSafe(r.firstName),
+        lastName: toStringSafe(r.lastName),
+        indexNumber: toStringSafe(r.indexNumber),
+        smer: toStringSafe(r.smer),
+        enrollmentYear: toStringSafe(r.enrollmentYear),
+        count: toStringSafe(r.count),
+      }));
+
       return Ok({
-        totalStudents: parseInt((totalStudents.rows[0] as any)?.count ?? "0"),
-        totalSessions: parseInt((totalSessions.rows[0] as any)?.count ?? "0"),
-        totalAttendances: parseInt((totalAttendances.rows[0] as any)?.count ?? "0"),
-        perSession: perSession.rows as unknown as AttendanceStats["perSession"],
-        perStudent: perStudent.rows as unknown as AttendanceStats["perStudent"],
+        totalStudents:    t?.students    ?? 0,
+        totalSessions:    t?.sessions    ?? 0,
+        totalAttendances: t?.attendances ?? 0,
+        perSession: perSessionRows,
+        perStudent: perStudentRows,
       });
     } catch {
       return Err("Greška pri učitavanju statistika", StatusByCode[ErrorCode.INTERNAL]);
@@ -65,7 +92,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         switch (sortKey) {
           case "student": return sql`st."lastName" ${dir}, st."firstName" ${dir}`;
           case "index":   return sql`st."indexNumber"::int ${dir}, st."smer" ASC`;
-          case "count":   return sql`att_count ${dir}`;
+          case "count":
           case "ratio":   return sql`att_count ${dir}`;
           case "status": {
             // sort by absences ascending maps to status order Ispunio→Rizik→Nedovoljno
@@ -80,18 +107,16 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         ? sql`AND (st."lastName" ILIKE ${"%" + search + "%"} OR st."firstName" ILIKE ${"%" + search + "%"} OR st."indexNumber"::text ILIKE ${"%" + search + "%"})`
         : sql``;
 
-      const totalResult = await this.db.execute(
-        sql`SELECT COUNT(*) AS cnt
-            FROM student_subjects ss
-            JOIN students st ON st.id = ss.student_id
-            WHERE ss.subject_id = ${subjectId} ${searchCond}`,
+      const metaResult = await this.db.execute(
+        sql`SELECT
+              (SELECT COUNT(*) FROM student_subjects ss
+               JOIN students st ON st.id = ss.student_id
+               WHERE ss.subject_id = ${subjectId} ${searchCond}) AS cnt,
+              (SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId})  AS sessions`,
       );
-      const total = parseInt((totalResult.rows[0] as any)?.cnt ?? "0");
-
-      const totalSessionsResult = await this.db.execute(
-        sql`SELECT COUNT(*) FROM sessions WHERE subject_id = ${subjectId}`,
-      );
-      const totalSessions = parseInt((totalSessionsResult.rows[0] as any)?.count ?? "0");
+      const meta = metaResult.rows[0] as { cnt?: string; sessions?: string } | undefined;
+      const total         = parseInt(meta?.cnt      ?? "0");
+      const totalSessions = parseInt(meta?.sessions ?? "0");
 
       const offset = (query.page - 1) * query.limit;
       const rows = await this.db.execute(
@@ -107,8 +132,8 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
             LIMIT ${query.limit} OFFSET ${offset}`,
       );
 
-      const data: StudentStatsRow[] = (rows.rows as any[]).map((r) => {
-        const count = parseInt(r.att_count ?? "0");
+      const data: StudentStatsRow[] = (rows.rows as Array<Record<string, unknown>>).map((r) => {
+        const count = toNumberSafe(r.att_count);
         const absences = totalSessions - count;
         const ratio = totalSessions > 0 ? Math.round((count / totalSessions) * 100) : 0;
         let status: StudentStatsRow["status"];
@@ -117,11 +142,11 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
         else status = "Nedovoljno";
 
         return {
-          firstName: r.firstName,
-          lastName: r.lastName,
-          indexNumber: String(r.indexNumber),
-          smer: r.smer,
-          enrollmentYear: r.enrollmentYear,
+          firstName: toStringSafe(r.firstName),
+          lastName: toStringSafe(r.lastName),
+          indexNumber: toStringSafe(r.indexNumber),
+          smer: toStringSafe(r.smer),
+          enrollmentYear: toStringSafe(r.enrollmentYear),
           count,
           absences,
           ratio,
@@ -143,40 +168,50 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
 
   async getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>> {
     try {
-      const sessionsResult = await this.db.execute(
-        sql`SELECT id, "sessionNumber" FROM sessions WHERE subject_id = ${subjectId} ORDER BY "sessionNumber" ASC`,
-      );
-      const sessionList = sessionsResult.rows as { id: number; sessionNumber: number }[];
+      // Single query: aggregate attendance per student as a JSON map {sessionId: true},
+      // and fetch session list in a lateral subquery — avoids 3 round-trips + JS set-building.
+      const [sessionResult, matrixResult] = await Promise.all([
+        this.db.execute(
+          sql`SELECT id, "sessionNumber" FROM sessions WHERE subject_id = ${subjectId} ORDER BY "sessionNumber" ASC`,
+        ),
+        this.db.execute(
+          sql`SELECT
+                st.id                                                   AS "studentId",
+                st."firstName", st."lastName", st."indexNumber",
+                st."smer", st."enrollmentYear",
+                COALESCE(
+                  json_object_agg(s.id::text, TRUE) FILTER (WHERE s.id IS NOT NULL),
+                  '{}'::json
+                )                                                       AS sessions,
+                COUNT(a.id)::int                                        AS "totalCount"
+              FROM student_subjects ss
+              JOIN students st ON st.id = ss.student_id
+              LEFT JOIN sessions s  ON s.subject_id = ${subjectId}
+              LEFT JOIN attendances a ON a.student_id = st.id AND a.session_id = s.id
+              WHERE ss.subject_id = ${subjectId}
+              GROUP BY st.id, st."firstName", st."lastName", st."indexNumber", st."smer", st."enrollmentYear"
+              ORDER BY st."lastName" ASC, st."firstName" ASC`,
+        ),
+      ]);
+
+      const sessionList = sessionResult.rows as { id: number; sessionNumber: number }[];
       const sessionNumbers = sessionList.map(s => s.sessionNumber);
 
-      const enrolled = await this.db.execute(
-        sql`SELECT s.id AS "studentId", s."firstName", s."lastName", s."indexNumber", s."smer", s."enrollmentYear"
-            FROM student_subjects ss JOIN students s ON s.id = ss.student_id
-            WHERE ss.subject_id = ${subjectId} ORDER BY s."lastName" ASC, s."firstName" ASC`,
-      );
-      const raw = await this.db.execute(
-        sql`SELECT a.student_id AS "studentId", a.session_id AS "sessionId"
-            FROM attendances a INNER JOIN sessions s ON a.session_id = s.id
-            WHERE s.subject_id = ${subjectId}`,
-      );
-      const attended = new Set<string>((raw.rows as any[]).map(r => `${r.studentId}-${r.sessionId}`));
+      const rows = (matrixResult.rows as Array<Record<string, unknown>>).map(r => ({
+        studentId:      toNumberSafe(r.studentId),
+        firstName:      toStringSafe(r.firstName),
+        lastName:       toStringSafe(r.lastName),
+        indexNumber:    toStringSafe(r.indexNumber),
+        smer:           toStringSafe(r.smer),
+        enrollmentYear: toStringSafe(r.enrollmentYear),
+        // DB returns string keys; convert to numeric
+        sessions: Object.fromEntries(
+          Object.entries((r.sessions as Record<string, boolean> | null) ?? {}).map(([k, v]) => [toNumberSafe(k), Boolean(v)]),
+        ) as Record<number, boolean>,
+        totalCount: toNumberSafe(r.totalCount),
+      }));
 
-      const rows = (enrolled.rows as any[]).map(st => {
-        const sessionMap: Record<number, boolean> = {};
-        let totalCount = 0;
-        for (const sess of sessionList) {
-          const present = attended.has(`${st.studentId}-${sess.id}`);
-          sessionMap[sess.id] = present;
-          if (present) totalCount++;
-        }
-        return {
-          studentId: parseInt(st.studentId), firstName: st.firstName, lastName: st.lastName,
-          indexNumber: st.indexNumber, smer: st.smer, enrollmentYear: st.enrollmentYear,
-          sessions: sessionMap, totalCount,
-        };
-      });
-
-      return Ok({ sessionNumbers, rows, totalSessions: sessionList.length, enrolledCount: enrolled.rows.length });
+      return Ok({ sessionNumbers, rows, totalSessions: sessionList.length, enrolledCount: rows.length });
     } catch {
       return Err("Greška pri učitavanju matrice prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }

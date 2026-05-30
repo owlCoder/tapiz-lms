@@ -1,0 +1,84 @@
+import { z } from "zod";
+
+export const loginSchema = z.object({
+  email: z.string().min(1).email(),
+  password: z.string().min(1),
+});
+
+export const verify2faSchema = z.object({
+  email: z.string().email(),
+  code: z.string().length(6),
+});
+
+export const registerStudentSchema = z.object({
+  studyProgramId: z.number().int().positive().optional(),
+  smer: z.string().min(1).max(10).optional(),
+  indexNumber: z.union([z.string().regex(/^\d+$/), z.number().int().positive()]),
+  enrollmentYear: z.union([z.string().regex(/^\d{4}$/), z.number().int().min(2000).max(2100)]),
+  lastName: z.string().min(1).max(50),
+  firstName: z.string().min(1).max(50),
+  email: z.string().email().refine((email) => /@(.*\.)?(ac\.rs|edu\.rs)$/i.test(email), {
+    message: "Email mora završavati na ac.rs ili edu.rs",
+  }),
+  password: z.string().min(8),
+  grupa: z.number().int().nullable().optional(),
+  universityId: z.number().int().positive().nullable().optional(),
+  facultyId: z.number().int().positive().nullable().optional(),
+}).refine((v) => v.studyProgramId !== undefined || (v.smer !== undefined && v.smer.length > 0), {
+  message: "Potrebno je navesti smer ili studyProgramId",
+});
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1),
+  newPassword: z.string().min(8),
+});
+
+export const requestPasswordResetSchema = z.object({
+  email: z.string().email(),
+});
+
+export const confirmPasswordResetSchema = z.object({
+  token: z.string().min(1),
+  newPassword: z.string().min(8),
+});
+
+export const updateAssistantProfileSchema = z.object({
+  firstName: z.string().min(1).max(50).optional(),
+  lastName: z.string().min(1).max(50).optional(),
+  email: z.string().email().optional().or(z.literal("")),
+  universityId: z.number().int().optional(),
+  facultyId: z.number().int().optional(),
+});
+
+export const updateStudentProfileSchema = z.object({
+  firstName: z.string().min(1).max(50).optional(),
+  lastName: z.string().min(1).max(50).optional(),
+  grupa: z.number().int().nullable().optional(),
+  universityId: z.number().int().optional(),
+  facultyId: z.number().int().optional(),
+});
+
+export const deactivateSchema = z.object({
+  password: z.string().min(1),
+});
+
+export const toggle2faSchema = z.object({
+  enabled: z.boolean(),
+  method: z.enum(["email", "totp"]).optional(),
+});
+
+export const totpConfirmSchema = z.object({
+  totpCode: z.string().trim().min(6).max(20),
+});
+
+export const resetStudentPasswordSchema = z.object({
+  studentId: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
+});
+
+export const qrTokenSchema = z.object({
+  token: z.string().min(1),
+});
+
+export const qrPollTokenParamSchema = z.object({
+  token: z.string().trim().min(1),
+});

@@ -1,10 +1,9 @@
-﻿import { eq, and, desc, sql, count } from "drizzle-orm";
+import { eq, and, desc, sql, count } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { posts, postAttachments } from "../../db/schema";
 import { Post } from "../../../Domain/models/Post";
 import type { IPostRepository, PostPage } from "../../../Domain/repositories/post/IPostRepository";
 import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
-import type { PostSummaryDto } from "../../../Domain/dto/posts/PostSummaryDto";
 import type { PostAttachmentDto } from "../../../Domain/dto/posts/PostAttachmentDto";
 import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
@@ -41,28 +40,26 @@ export class PostRepository implements IPostRepository {
         ? and(eq(posts.subject_id, subjectId), eq(posts.isPublished, true))
         : eq(posts.subject_id, subjectId);
 
-      const [{ total }] = await this.db
-        .select({ total: count() })
-        .from(posts)
-        .where(condition);
-
-      const rows = await this.db
-        .select({
-          id:              posts.id,
-          title:           posts.title,
-          content:         posts.content,
-          isPublished:     posts.isPublished,
-          subject_id:      posts.subject_id,
-          assistant_id:    posts.assistant_id,
-          attachmentCount: sql<number>`(SELECT COUNT(*) FROM post_attachments WHERE post_id = ${posts.id})::int`,
-          createdAt:       posts.createdAt,
-          updatedAt:       posts.updatedAt,
-        })
-        .from(posts)
-        .where(condition)
-        .orderBy(desc(posts.createdAt))
-        .limit(limit)
-        .offset((page - 1) * limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(posts).where(condition),
+        this.db
+          .select({
+            id:              posts.id,
+            title:           posts.title,
+            content:         posts.content,
+            isPublished:     posts.isPublished,
+            subject_id:      posts.subject_id,
+            assistant_id:    posts.assistant_id,
+            attachmentCount: sql<number>`(SELECT COUNT(*) FROM post_attachments WHERE post_id = ${posts.id})::int`,
+            createdAt:       posts.createdAt,
+            updatedAt:       posts.updatedAt,
+          })
+          .from(posts)
+          .where(condition)
+          .orderBy(desc(posts.createdAt))
+          .limit(limit)
+          .offset((page - 1) * limit),
+      ]);
 
       const postIds = rows.map(r => r.id);
       const allAttachments = postIds.length > 0
@@ -101,19 +98,13 @@ export class PostRepository implements IPostRepository {
 
   async findById(id: number): Promise<Result<PostDetailDto | null>> {
     try {
-      const postRows = await this.db
-        .select()
-        .from(posts)
-        .where(eq(posts.id, id))
-        .limit(1);
+      const [postRows, attachmentRows] = await Promise.all([
+        this.db.select().from(posts).where(eq(posts.id, id)).limit(1),
+        this.db.select().from(postAttachments).where(eq(postAttachments.post_id, id)),
+      ]);
 
       if (!postRows[0]) return Ok(null);
       const post = postRows[0];
-
-      const attachmentRows = await this.db
-        .select()
-        .from(postAttachments)
-        .where(eq(postAttachments.post_id, id));
 
       const attachments: PostAttachmentDto[] = attachmentRows.map((a) => ({
         id:         a.id,

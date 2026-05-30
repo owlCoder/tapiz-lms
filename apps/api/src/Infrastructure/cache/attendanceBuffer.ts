@@ -1,17 +1,39 @@
 import { sql } from "drizzle-orm";
 import type Redis from "ioredis";
-import { db } from "../db/index";
 import { getValkeyClient } from "./valkeyClient";
+import type { Db } from "../db/index";
+import type { ILogger } from "../../Domain/ports/ILogger";
+import { ATTENDANCE_FLUSH_INTERVAL_MS, ATTENDANCE_FLUSH_THRESHOLD } from "../../shared/config";
+import { cacheKey } from "../../shared/cacheKey";
+import { getAppLogger } from "../logging/appLogger";
 
-export const FLUSH_INTERVAL_MS = parseInt(process.env.ATTENDANCE_FLUSH_INTERVAL_MS ?? "300000");
-const SESSION_BUFFER_TTL_S = 1800;
+let attendanceDb: Db | null = null;
+let attendanceLogger: ILogger | null = null;
+
+export const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
+export const FLUSH_THRESHOLD = ATTENDANCE_FLUSH_THRESHOLD;
+const SESSION_BUFFER_TTL_S = 72 * 3600; // 72h — must outlive external cron delay + one failed flush
 const DEDUP_TTL_S = 6 * 3600;
 
-export const pendingKey = (sessionId: number, studentId: number) => `attendance:pending:${sessionId}:${studentId}`;
-export const sessionsSetKey = () => `attendance:pending:sessions`;
+function logger(): ILogger {
+  return attendanceLogger ?? getAppLogger();
+}
+
+function getDbOrThrow(): Db {
+  if (!attendanceDb) throw new Error("Attendance buffer is not configured");
+  return attendanceDb;
+}
+
+export function configureAttendanceBuffer(deps: { db: Db; logger: ILogger }): void {
+  attendanceDb = deps.db;
+  attendanceLogger = deps.logger;
+}
+
+export const pendingKey = (sessionId: number, studentId: number) => cacheKey("attendance", "pending", sessionId, studentId);
+export const sessionsSetKey = () => cacheKey("attendance", "pending", "sessions");
 // Tracks all pending keys for a session — avoids O(N) SCAN on flush.
-export const sessionPendingSetKey = (sessionId: number) => `attendance:pending:keys:${sessionId}`;
-export const dedupKey = (sessionId: number, studentId: number) => `attendance:dedup:${sessionId}:${studentId}`;
+export const sessionPendingSetKey = (sessionId: number) => cacheKey("attendance", "pending", "keys", sessionId);
+export const dedupKey = (sessionId: number, studentId: number) => cacheKey("attendance", "dedup", sessionId, studentId);
 
 export interface PendingAttendance {
   sessionId: number;
@@ -49,7 +71,9 @@ if not sess_raw then return "no_session" end
 
 local sess = cjson.decode(sess_raw)
 if sess.token ~= ARGV[1] then return "bad_token" end
-if tonumber(sess.expiresAt) < tonumber(ARGV[3]) then return "expired" end
+local expiresAtUnix = tonumber(sess.expiresAtUnix)
+if not expiresAtUnix then return "expired" end
+if expiresAtUnix < tonumber(ARGV[3]) then return "expired" end
 
 if ARGV[8] == "1" then
   local enrolled = redis.call('SISMEMBER', KEYS[2], ARGV[2])
@@ -105,7 +129,7 @@ export async function hasPendingOrCommitted(sessionId: number, studentId: number
   return results[0] !== null || results[1] !== null;
 }
 
-const flushLockKey = (sessionId: number) => `attendance:flush:lock:${sessionId}`;
+const flushLockKey = (sessionId: number) => cacheKey("attendance", "flush", "lock", sessionId);
 const FLUSH_LOCK_TTL_S = 30;
 
 export async function flushForSession(sessionId: number): Promise<{ flushed: number; skipped: number }> {
@@ -136,7 +160,8 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     return { flushed: 0, skipped: 0 };
   }
 
-  const rawValues = await Promise.all(keys.map((k) => valkey.getdel(k)));
+  // Read without deleting — keys stay in Valkey until DB insert is confirmed.
+  const rawValues = await Promise.all(keys.map((k) => valkey.get(k)));
   const entries: PendingAttendance[] = rawValues
     .filter((v): v is string => v !== null)
     .map((v) => JSON.parse(v));
@@ -149,36 +174,36 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   let flushed = 0;
   let skipped = 0;
 
-  try {
-    const result = await db.execute(
-      sql`INSERT INTO attendances (student_id, session_id, "recordedAt")
-          SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
-          FROM jsonb_to_recordset(${JSON.stringify(entries.map(e => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))}::jsonb)
-            AS v(student_id int, session_id int, recorded_at text)
-          ON CONFLICT (student_id, session_id) DO NOTHING
-          RETURNING id`,
-    );
-    flushed = result.rows.length;
-    skipped = entries.length - flushed;
+  const result = await getDbOrThrow().execute(
+    sql`INSERT INTO attendances (student_id, session_id, "recordedAt")
+        SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
+        FROM jsonb_to_recordset(${JSON.stringify(entries.map(e => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))}::jsonb)
+          AS v(student_id int, session_id int, recorded_at text)
+        ON CONFLICT (student_id, session_id) DO NOTHING
+        RETURNING id`,
+  );
+  flushed = result.rows.length;
+  skipped = entries.length - flushed;
 
-    const pipeline = valkey.pipeline();
-    for (const entry of entries) {
-      pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
-    }
-    pipeline.del(psk);
-    pipeline.srem(sessionsSetKey(), String(sessionId));
-    await pipeline.exec();
-  } catch (err) {
-    // Restore pending keys so next flush can retry.
-    const pipeline = valkey.pipeline();
-    for (const entry of entries) {
-      pipeline.set(pendingKey(entry.sessionId, entry.studentId), JSON.stringify(entry), "EX", SESSION_BUFFER_TTL_S, "NX");
-    }
-    await pipeline.exec();
-    throw err;
+  // DB insert confirmed — now safe to remove from Valkey.
+  const pipeline = valkey.pipeline();
+  for (const entry of entries) {
+    pipeline.del(pendingKey(entry.sessionId, entry.studentId));
+    pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
   }
+  pipeline.del(psk);
+  pipeline.srem(sessionsSetKey(), String(sessionId));
+  await pipeline.exec();
 
   return { flushed, skipped };
+}
+
+export async function pendingCountForSession(sessionId: number): Promise<number> {
+  try {
+    return await getValkeyClient().scard(sessionPendingSetKey(sessionId));
+  } catch {
+    return 0;
+  }
 }
 
 export async function flushAll(): Promise<void> {
@@ -200,7 +225,7 @@ export async function flushAll(): Promise<void> {
     else errors++;
   }
   if (totalFlushed > 0 || errors > 0) {
-    console.log(`[AttendanceBuffer] flush: flushed=${totalFlushed} errors=${errors}`);
+    logger().info(`AttendanceBuffer flush: flushed=${totalFlushed} errors=${errors}`);
   }
 }
 
@@ -212,15 +237,15 @@ export function startAttendanceFlushWorker(): void {
   flushTimer = setInterval(async () => {
     if (flushRunning) return;
     flushRunning = true;
-    try { await flushAll(); } catch (err) { console.error("[AttendanceBuffer] error:", err); }
+    try { await flushAll(); } catch (err) { logger().error("AttendanceBuffer error", err); }
     finally { flushRunning = false; }
   }, FLUSH_INTERVAL_MS);
   if (flushTimer.unref) flushTimer.unref();
-  console.log(`[AttendanceBuffer] worker started (${FLUSH_INTERVAL_MS / 1000}s)`);
+  logger().info(`AttendanceBuffer worker started (${FLUSH_INTERVAL_MS / 1000}s)`);
 }
 
 export async function stopAttendanceFlushWorker(): Promise<void> {
   if (flushTimer) { clearInterval(flushTimer); flushTimer = null; }
-  try { await flushAll(); console.log("[AttendanceBuffer] final flush done"); }
-  catch (err) { console.error("[AttendanceBuffer] final flush error:", err); }
+  try { await flushAll(); logger().info("AttendanceBuffer final flush done"); }
+  catch (err) { logger().error("AttendanceBuffer final flush error", err); }
 }

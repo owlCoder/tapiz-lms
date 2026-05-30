@@ -1,5 +1,5 @@
-﻿import { Result } from "../../../shared/result";
-import { ScoreRow } from "../../../Domain/models/ScoreRow";
+import { Result } from "../../../shared/result";
+import { ScoreRow } from "../../models/ScoreRow";
 
 export interface IRowService {
   addRow(assistantId: number, sheetId: number, studentId: number | null, studentName: string | null, indexNumber: string | null): Promise<Result<ScoreRow>>;

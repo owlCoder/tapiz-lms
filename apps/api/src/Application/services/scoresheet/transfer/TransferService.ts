@@ -1,10 +1,11 @@
-﻿import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
+import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import { Err, Ok, Result } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ITransferService } from "../../../../Domain/services/scoresheet/transfer/ITransferService";
 import { IScoreCellRepository } from "../../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import { IScoreRowRepository } from "../../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import { IScoreSheetBaseRepository } from "../../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
+import { ScoreCellValueDto, ScoreTransferColumnMappingDto, ScoreTransferResultDto } from "../../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 
 export class TransferService implements ITransferService {
   constructor(
@@ -14,9 +15,11 @@ export class TransferService implements ITransferService {
     private accessHelper: IAccessHelper,
   ) {}
 
-  async transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[]): Promise<Result<{ transferred: number }>> {
-    const srcResult = await this.sheetBaseRepo.getSheetFull(sourceSheetId);
-    const tgtResult = await this.sheetBaseRepo.getSheetFull(targetSheetId);
+  async transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[]): Promise<Result<ScoreTransferResultDto>> {
+    const [srcResult, tgtResult] = await Promise.all([
+      this.sheetBaseRepo.getSheetFull(sourceSheetId),
+      this.sheetBaseRepo.getSheetFull(targetSheetId),
+    ]);
     if (!srcResult.ok) return srcResult;
     if (!tgtResult.ok) return tgtResult;
     const src = srcResult.value;
@@ -29,7 +32,7 @@ export class TransferService implements ITransferService {
 
     const tgtRowByStudent = new Map(tgt.rows.filter(r => r.studentId).map(r => [r.studentId, r]));
 
-    const cellsToUpsert: { rowId: number; columnId: number; value: string }[] = [];
+    const cellsToUpsert: ScoreCellValueDto[] = [];
     const rowIdsToUpdate = new Set<number>();
 
     for (const srcRow of src.rows) {

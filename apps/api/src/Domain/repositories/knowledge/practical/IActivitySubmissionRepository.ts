@@ -1,0 +1,21 @@
+import type { Result } from "../../../../shared/result";
+import type { ActivitySubmission } from "../../../models/ActivitySubmission";
+import type { SubmissionFile } from "../../../models/SubmissionFile";
+import type {
+  SubmissionDto,
+  MySubmissionDto,
+  GradeSubmissionDto,
+} from "../../../dto/knowledge/PracticalActivityDto";
+
+export interface IActivitySubmissionRepository {
+  findOrCreateSubmission(activityId: number, studentId: number): Promise<Result<ActivitySubmission>>;
+  findSubmission(activityId: number, studentId: number): Promise<Result<ActivitySubmission | null>>;
+  findSubmissionById(submissionId: number): Promise<Result<ActivitySubmission | null>>;
+  addSubmissionFile(submissionId: number, fileId: string, fileName: string, mimeType: string, size: number): Promise<Result<SubmissionFile>>;
+  deleteSubmissionFile(fileId: number, submissionId: number): Promise<Result<void>>;
+  findSubmissionFile(fileId: number): Promise<Result<SubmissionFile | null>>;
+  findSubmissionFiles(submissionId: number): Promise<Result<SubmissionFile[]>>;
+  gradeSubmission(submissionId: number, dto: GradeSubmissionDto): Promise<Result<void>>;
+  findAllSubmissions(activityId: number): Promise<Result<SubmissionDto[]>>;
+  findMySubmission(activityId: number, studentId: number): Promise<Result<MySubmissionDto | null>>;
+}

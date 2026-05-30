@@ -1,8 +1,9 @@
-﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { Err, Ok, Result } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { SheetFullView, SheetRowView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -51,7 +52,7 @@ export class SheetService implements ISheetService {
     }));
 
     return Ok({
-      id: sheet.id, name: sheet.name, academicYear: sheet.academicYear,
+      id: sheet.id, name: sheet.name, academicYear: sheet.academicYear, isLocked: sheet.isLocked ?? false,
       subject: { id: sheet.subject.id, name: sheet.subject.name, code: sheet.subject.code },
       columns: sheet.columns.map(c => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints,
@@ -62,12 +63,14 @@ export class SheetService implements ISheetService {
   }
 
   async createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>> {
-    const subjectResult = await this.subjectRepo.findById(subjectId);
+    const [subjectResult, assistantResult] = await Promise.all([
+      this.subjectRepo.findById(subjectId),
+      this.assistantRepo.findById(assistantId),
+    ]);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, subjectId)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
-    const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
     const saveResult = await this.sheetBaseRepo.createSheet({
       name, academicYear,
@@ -139,8 +142,8 @@ export class SheetService implements ISheetService {
     // New columns: create in parallel
     const createResults = await Promise.all(
       newCols.map(c => this.columnRepo.addColumn({
-        name: c.name, type: c.type as any, maxPoints: c.maxPoints,
-        formula: c.formula, position: c.position, sheet: { id: sheetId } as any,
+        name: c.name, type: c.type, maxPoints: c.maxPoints,
+        formula: c.formula, position: c.position, sheet: { id: sheetId } as ScoreSheet,
       })),
     );
     for (let i = 0; i < newCols.length; i++) {
@@ -151,7 +154,7 @@ export class SheetService implements ISheetService {
 
     // ── 2. Rows: delete rows not in snapshot, add rows missing from live ──
     const snapRowKey  = (r: SheetRowView) => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
-    const liveRowKey  = (r: any)          => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
+    const liveRowKey  = (r: ScoreRow)     => r.studentId != null ? `s:${r.studentId}` : `i:${r.id}`;
 
     const snapRowByKey = new Map(snapshot.rows.map(r => [snapRowKey(r), r]));
     const liveRowByKey = new Map(sheet.rows.map(r => [liveRowKey(r), r]));
@@ -166,25 +169,29 @@ export class SheetService implements ISheetService {
     // For rows present in snapshot: upsert cells; for missing rows: re-create
     const cellsToUpsert: { rowId: number; columnId: number; value: string }[] = [];
 
+    // Create all missing rows in parallel, then build a key→id map
+    const missingSnapRows = snapshot.rows.filter(r => !liveRowByKey.has(snapRowKey(r)));
+    const createdRowResults = await Promise.all(
+      missingSnapRows.map(snapRow => this.rowRepo.addRow({
+        studentId:   snapRow.studentId,
+        studentName: snapRow.studentName,
+        indexNumber: snapRow.indexNumber,
+        position:    snapRow.position,
+        sheet:       { id: sheetId } as ScoreSheet,
+      })),
+    );
+    const newRowIdByKey = new Map<string, number>();
+    for (let i = 0; i < missingSnapRows.length; i++) {
+      const r = createdRowResults[i];
+      if (!r.ok) return r;
+      newRowIdByKey.set(snapRowKey(missingSnapRows[i]), r.value.id);
+    }
+
     for (const snapRow of snapshot.rows) {
-      const key     = snapRowKey(snapRow);
-      const liveRow = liveRowByKey.get(key);
-
-      let targetRowId: number;
-
-      if (liveRow) {
-        targetRowId = liveRow.id;
-      } else {
-        const created = await this.rowRepo.addRow({
-          studentId:   snapRow.studentId,
-          studentName: snapRow.studentName,
-          indexNumber: snapRow.indexNumber,
-          position:    snapRow.position,
-          sheet:       { id: sheetId } as any,
-        });
-        if (!created.ok) return created;
-        targetRowId = created.value.id;
-      }
+      const key       = snapRowKey(snapRow);
+      const liveRow   = liveRowByKey.get(key);
+      const targetRowId = liveRow ? liveRow.id : newRowIdByKey.get(key);
+      if (targetRowId == null) continue;
 
       for (const [snapColIdStr, value] of Object.entries(snapRow.computedCells ?? {})) {
         const snapColId = Number(snapColIdStr);
@@ -199,4 +206,23 @@ export class SheetService implements ISheetService {
 
     return Ok(undefined);
   }
+
+  async lockSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    if (!sheetResult.ok) return sheetResult;
+    if (!sheetResult.value) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
+      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.sheetBaseRepo.setLocked(sheetId, true);
+  }
+
+  async unlockSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
+    if (!sheetResult.ok) return sheetResult;
+    if (!sheetResult.value) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
+      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.sheetBaseRepo.setLocked(sheetId, false);
+  }
+
 }

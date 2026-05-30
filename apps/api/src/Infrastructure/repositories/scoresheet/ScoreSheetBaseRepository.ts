@@ -1,10 +1,11 @@
-﻿import { eq, desc, asc, sql } from "drizzle-orm";
+import { eq, desc, asc, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreSheets, scoreColumns, scoreRows, scoreCells, subjects } from "../../db/schema";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { ScoreCell } from "../../../Domain/models/ScoreCell";
+import { Subject } from "../../../Domain/models/Subject";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -12,14 +13,15 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async listBySubject(subjectId: number): Promise<Result<ScoreSheet[]>> {
+  async listBySubject(subjectId: number, limit = 50): Promise<Result<ScoreSheet[]>> {
     try {
       const rows = await this.db
         .select({ sheet: scoreSheets, col: scoreColumns })
         .from(scoreSheets)
         .leftJoin(scoreColumns, eq(scoreColumns.sheet_id, scoreSheets.id))
         .where(eq(scoreSheets.subject_id, subjectId))
-        .orderBy(desc(scoreSheets.id), asc(scoreColumns.position));
+        .orderBy(desc(scoreSheets.id), asc(scoreColumns.position))
+        .limit(limit);
 
       const sheetMap = new Map<number, ScoreSheet>();
       for (const r of rows) {
@@ -29,7 +31,7 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
           sheetMap.set(r.sheet.id, s);
         }
         if (r.col) {
-          sheetMap.get(r.sheet.id)!.columns.push(Object.assign(new ScoreColumn(), r.col));
+          sheetMap.get(r.sheet.id)?.columns.push(Object.assign(new ScoreColumn(), r.col));
         }
       }
       return Ok(Array.from(sheetMap.values()));
@@ -53,23 +55,23 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
       const cells = cellsResult.rows as (typeof scoreCells.$inferSelect)[];
 
       const sheet = Object.assign(new ScoreSheet(), sheetRows[0].sheet);
-      if (sheetRows[0].subject) sheet.subject = Object.assign(new ScoreSheet(), sheetRows[0].subject) as any;
+      if (sheetRows[0].subject) sheet.subject = Object.assign(new Subject(), sheetRows[0].subject);
 
       const colMap = new Map(cols.map(c => [c.id, Object.assign(new ScoreColumn(), c)]));
       sheet.columns = Array.from(colMap.values());
 
       const cellsByRow = new Map<number, (typeof scoreCells.$inferSelect)[]>();
       for (const c of cells) {
-        const list = cellsByRow.get((c as any).row_id);
+        const list = cellsByRow.get((c as { row_id?: number }).row_id!);
         if (list) list.push(c);
-        else cellsByRow.set((c as any).row_id, [c]);
+        else cellsByRow.set((c as { row_id?: number }).row_id!, [c]);
       }
 
       sheet.rows = rows.map(r => {
         const row = Object.assign(new ScoreRow(), r);
-        row.cells = (cellsByRow.get(r.id) ?? []).map((c: any) => {
+        row.cells = (cellsByRow.get(r.id) ?? []).map((c) => {
           const cell = Object.assign(new ScoreCell(), c);
-          const col = colMap.get(c.column_id);
+          const col = colMap.get((c as { column_id?: number }).column_id!);
           if (col) cell.column = col;
           return cell;
         });
@@ -82,13 +84,18 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   }
 
   async createSheet(data: Partial<ScoreSheet>): Promise<Result<ScoreSheet>> {
+    const subjectId = data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id;
+    const assistantId = data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id;
+    if (!subjectId || !assistantId)
+      return Err("Predmet i asistent su obavezni", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const [row] = await this.db.insert(scoreSheets).values({
         name: data.name!,
         academicYear: data.academicYear ?? "",
         isActive: data.isActive ?? true,
-        subject_id: (data.subject as any)?.id ?? (data as any).subject_id,
-        assistant_id: (data.assistant as any)?.id ?? (data as any).assistant_id,
+        subject_id: subjectId,
+        assistant_id: assistantId,
       }).returning();
       return Ok(Object.assign(new ScoreSheet(), row));
     } catch {
@@ -111,6 +118,15 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
       return Ok(undefined);
     } catch {
       return Err("Greška pri preimenovanju tabele", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setLocked(sheetId: number, locked: boolean): Promise<Result<void>> {
+    try {
+      await this.db.update(scoreSheets).set({ isLocked: locked, updatedAt: new Date() }).where(eq(scoreSheets.id, sheetId));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri zaključavanju tabele", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

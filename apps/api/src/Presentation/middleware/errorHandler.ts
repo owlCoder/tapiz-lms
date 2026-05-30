@@ -8,12 +8,12 @@ export function errorHandler(err: unknown, c: Context): Response {
     return c.json({ message: err.message }, err.status);
   }
   if (err instanceof AppError) {
-    return c.json({ message: err.message }, err.statusCode as any);
+    return c.json({ message: err.message }, err.statusCode as Parameters<typeof c.json>[1]);
   }
   return c.json({ message: "Greška na serveru" }, 500);
 }
 
 /** Inline helper for early-return error responses inside handlers */
 export function sendError(c: Context, message: string, statusCode: number): Response {
-  return c.json({ message }, statusCode as any);
+  return c.json({ message }, statusCode as Parameters<typeof c.json>[1]);
 }

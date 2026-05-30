@@ -1,0 +1,46 @@
+import { z } from "zod";
+
+const id = z.coerce.number().int().positive();
+const nonEmptyString = z.string().trim().min(1);
+
+export const quizIdParamSchema   = z.object({ quizId: id });
+export const attemptIdParamSchema = z.object({ attemptId: id });
+
+export const createQuizBodySchema = z.object({
+  title:            nonEmptyString.max(300),
+  questionIds:      z.array(id).min(1),
+  opensAt:          nonEmptyString,
+  closesAt:         nonEmptyString,
+  durationMinutes:  z.number().int().positive().optional(),
+  maxAttempts:      z.number().int().positive().optional(),
+  shuffleQuestions: z.boolean().optional(),
+  shuffleOptions:   z.boolean().optional(),
+  showResultsAfter: z.enum(["submission", "closing"]).optional(),
+  scoreColumnId:    z.number().int().positive().nullable().optional(),
+  penaltyPercent:   z.number().min(0).max(100).nullable().optional(),
+});
+
+export const updateQuizBodySchema = z.object({
+  title:            nonEmptyString.max(300).optional(),
+  questionIds:      z.array(id).min(1).optional(),
+  opensAt:          z.string().nullable().optional(),
+  closesAt:         z.string().nullable().optional(),
+  durationMinutes:  z.number().int().positive().nullable().optional(),
+  maxAttempts:      z.number().int().positive().optional(),
+  shuffleQuestions: z.boolean().optional(),
+  shuffleOptions:   z.boolean().optional(),
+  showResultsAfter: z.enum(["submission", "closing"]).optional(),
+  scoreColumnId:    z.number().int().positive().nullable().optional(),
+  penaltyPercent:   z.number().min(0).max(100).nullable().optional(),
+}).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
+
+export const quizSubmitBodySchema = z.object({
+  answers: z.array(z.object({
+    questionId:      id,
+    selectedOptions: z.array(id),
+  })),
+});
+
+export const saveDraftBodySchema = z.object({
+  answers: z.record(z.string(), z.array(id)),
+});

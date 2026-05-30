@@ -1,21 +1,16 @@
-﻿
 import { Result, Ok, Err } from "../../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
 import { IScoresheetVersionBaseService } from "../../../../Domain/services/scoresheet/version/IScoresheetVersionBaseService";
 import { SheetVersion } from "../../../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
+import { CreateSheetVersionDto } from "../../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
 
 const MAX_VERSIONS = 30;
 
 export class ScoresheetVersionBaseService implements IScoresheetVersionBaseService {
   constructor(private readonly versionRepo: ISheetVersionBaseRepository) {}
 
-  async createVersion(params: {
-    sheetId: number;
-    assistantId: number;
-    label: string;
-    snapshot: object;
-  }): Promise<Result<SheetVersion>> {
+  async createVersion(params: CreateSheetVersionDto): Promise<Result<SheetVersion>> {
     const { sheetId, assistantId, label, snapshot } = params;
 
     if (!sheetId || !assistantId || !label || !snapshot) {

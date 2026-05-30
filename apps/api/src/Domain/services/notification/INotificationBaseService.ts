@@ -1,4 +1,4 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Notification } from "../../models/Notification";
 

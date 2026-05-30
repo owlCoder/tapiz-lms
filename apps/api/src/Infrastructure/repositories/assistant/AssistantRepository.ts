@@ -1,4 +1,5 @@
-﻿import { eq, asc } from "drizzle-orm";
+import { eq, asc, ilike, or, and, sql, SQL } from "drizzle-orm";
+import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
@@ -6,6 +7,7 @@ import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAs
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
+import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
 
 function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
   return Object.assign(new Assistant(), row);
@@ -92,6 +94,64 @@ export class AssistantRepository implements IAssistantRepository {
       return Ok(undefined);
     } catch {
       return Err("Greška pri deaktivaciji asistenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findAllPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number): Promise<Result<PageResult<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "facultyId" | "universityId">>>> {
+    try {
+      const conditions: SQL[] = [];
+      if (universityId) conditions.push(eq(assistants.universityId, universityId));
+      if (facultyId) conditions.push(eq(assistants.facultyId, facultyId));
+      if (search) conditions.push(or(
+        ilike(assistants.firstName, `%${search}%`),
+        ilike(assistants.lastName, `%${search}%`),
+        ilike(assistants.email, `%${search}%`),
+      )!);
+      const where = conditions.length > 0 ? and(...conditions) : undefined;
+
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: sql<number>`count(*)::int` }).from(assistants).where(where),
+        this.db.select({
+          id: assistants.id,
+          firstName: assistants.firstName,
+          lastName: assistants.lastName,
+          email: assistants.email,
+          isActive: assistants.isActive,
+          facultyId: assistants.facultyId,
+          universityId: assistants.universityId,
+        })
+          .from(assistants)
+          .where(where)
+          .orderBy(asc(assistants.lastName))
+          .limit(query.limit)
+          .offset((query.page - 1) * query.limit),
+      ]);
+
+      return Ok({ data: rows, total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit) });
+    } catch {
+      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findByFaculty(facultyId: number): Promise<Result<Pick<Assistant, "id" | "firstName" | "lastName" | "email" | "isActive" | "departmentId" | "chairId">[]>> {
+    try {
+      const rows = await this.db
+        .select({ id: assistants.id, firstName: assistants.firstName, lastName: assistants.lastName, email: assistants.email, isActive: assistants.isActive, departmentId: assistants.departmentId, chairId: assistants.chairId })
+        .from(assistants)
+        .where(eq(assistants.facultyId, facultyId))
+        .orderBy(asc(assistants.lastName));
+      return Ok(rows);
+    } catch {
+      return Err("Greška pri učitavanju asistenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async updateInstitution(id: number, data: InstitutionLinkDto): Promise<Result<void>> {
+    try {
+      await this.db.update(assistants).set(data).where(eq(assistants.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju institucionalne veze", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

@@ -1,40 +1,64 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { Result, Err, Ok } from "../../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
+import { UpdateStudentProfileDto } from "../../../../Domain/dto/auth/UpdateStudentProfileDto";
 import { StudentProfileDto } from "../../../../Domain/dto/common/StudentProfileDto";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import { IStudentAccountService } from "../../../../Domain/services/auth/account/IStudentAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
+import type { IStudyProgramRepository } from "../../../../Domain/repositories/institution/IStudyProgramRepository";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { randomInt } from "crypto";
+import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
 
-const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
-const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD;
+function generateTemporaryPassword(length = 10): string {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz";
+  let password = "";
+  for (let i = 0; i < length; i++) password += alphabet[randomInt(0, alphabet.length)];
+  return password;
+}
 
 export class StudentAccountService implements IStudentAccountService {
   constructor(
     private readonly studentRepo: IStudentBaseRepository,
     private readonly emailService: IEmailService,
+    private readonly studyProgramRepo?: IStudyProgramRepository,
   ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
-    const { smer, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa } = dto;
-    if (!email.endsWith("@uns.ac.rs"))
-      return Err("Email mora završavati sa @uns.ac.rs", StatusByCode[ErrorCode.VALIDATION]);
+    const { studyProgramId, smer: smerDirect, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId } = dto;
+    const emailLower = email.trim().toLowerCase();
+    const isAcademicEmail = ALLOWED_STUDENT_EMAIL_SUFFIXES.some((suffix) => emailLower.endsWith(`.${suffix}`) || emailLower.endsWith(`@${suffix}`));
+    if (!isAcademicEmail) {
+      return Err(`Email mora završavati na: ${ALLOWED_STUDENT_EMAIL_SUFFIXES.join(", ")}`, StatusByCode[ErrorCode.VALIDATION]);
+    }
     if (indexNumber < 1 || indexNumber > 300)
       return Err("Broj indeksa mora biti između 1 i 300", StatusByCode[ErrorCode.VALIDATION]);
     const currentYear = new Date().getFullYear();
     if (enrollmentYear < 2012 || enrollmentYear > currentYear)
       return Err(`Godina upisa mora biti između 2012 i ${currentYear}`, StatusByCode[ErrorCode.VALIDATION]);
-    if (password.length < 6)
-      return Err("Lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (password.length < 8)
+      return Err("Lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
 
-    const emailResult = await this.studentRepo.findByEmail(email);
+    // Resolve study program → smer shortName (new flow), or use direct smer string (admin flow)
+    let smer = smerDirect ?? "PR";
+    if (studyProgramId !== undefined && this.studyProgramRepo) {
+      const spResult = await this.studyProgramRepo.findById(studyProgramId);
+      if (!spResult.ok) return spResult;
+      if (!spResult.value || !spResult.value.isActive) {
+        return Err("Izabrani smer nije pronađen ili nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
+      }
+      smer = spResult.value.shortName;
+    }
+
+    const [emailResult, indexResult] = await Promise.all([
+      this.studentRepo.findByEmail(email),
+      this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear),
+    ]);
     if (!emailResult.ok) return emailResult;
     if (emailResult.value) return Err("Email je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
-
-    const indexResult = await this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear);
     if (!indexResult.ok) return indexResult;
     if (indexResult.value) return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
 
@@ -43,27 +67,29 @@ export class StudentAccountService implements IStudentAccountService {
 
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
     const saveResult = await this.studentRepo.save({
-      smer: smer || "PR", indexNumber, enrollmentYear, lastName, firstName, email, passwordHash,
+      smer, indexNumber, enrollmentYear, lastName, firstName, email, passwordHash,
       grupa: grupa ?? null,
+      universityId: universityId ?? null,
+      facultyId: facultyId ?? null,
     });
     if (!saveResult.ok) return saveResult;
     return Ok(undefined);
   }
 
-  async resetPassword(studentId: number): Promise<Result<string>> {
-    if(!DEFAULT_STUDENT_PASSWORD) return Err(".env ne sadrži podrazumevanu reset lozinku!");
+  async resetPassword(studentId: number): Promise<Result<{ temporaryPassword: string }>> {
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
-    student.passwordHash = await bcrypt.hash(DEFAULT_STUDENT_PASSWORD, SALT_ROUNDS);
+    const temporaryPassword = generateTemporaryPassword();
+    student.passwordHash = await bcrypt.hash(temporaryPassword, SALT_ROUNDS);
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
-    return Ok(`Lozinka je resetovana na: ${DEFAULT_STUDENT_PASSWORD}`);
+    return Ok({ temporaryPassword });
   }
 
   async changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    if (dto.newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (dto.newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
@@ -82,7 +108,7 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok({ email: s.email, firstName: s.firstName, lastName: s.lastName, grupa: s.grupa, createdAt: s.createdAt });
   }
 
-  async updateProfile(studentId: number, dto: { firstName?: string; lastName?: string; grupa?: number | null }): Promise<Result<void>> {
+  async updateProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>> {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return result;
     const student = result.value;
@@ -96,6 +122,18 @@ export class StudentAccountService implements IStudentAccountService {
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
     return Ok(undefined);
+  }
+
+  async approveByFaculty(studentId: number, actorFacultyId: number): Promise<Result<void>> {
+    const result = await this.studentRepo.findByIdFull(studentId);
+    if (!result.ok) return result;
+    const student = result.value;
+    if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (student.facultyId !== actorFacultyId) {
+      return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    }
+    if (student.isApproved) return Err("Nalog studenta je već odobren", StatusByCode[ErrorCode.CONFLICT]);
+    return this.studentRepo.setApproved(studentId, true);
   }
 
   async deactivate(studentId: number, password: string): Promise<Result<void>> {
@@ -117,14 +155,14 @@ export class StudentAccountService implements IStudentAccountService {
     const token = crypto.randomUUID();
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "student" }));
-    const resetLink = `${process.env.CLIENT_URL ?? ""}/reset-password?token=${token}`;
+    const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
     await this.emailService.sendPasswordResetLink(email, resetLink);
     return Ok(undefined);
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    if (newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);

@@ -1,0 +1,22 @@
+import type { Result } from "../../../shared/result";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
+import type { QuestionBank } from "../../models/QuestionBank";
+import type {
+  QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
+  CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
+} from "../../dto/knowledge/QuestionBankDto";
+
+export interface IQuestionBankService {
+  getBanks(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>>;
+  getBanksPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuestionBankSummaryDto>>>;
+  getQuestionsPaged(bankId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>>;
+  getBankDetail(bankId: number): Promise<Result<QuestionBankDetailDto>>;
+  createBank(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>>;
+  updateBank(assistantId: number, bankId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>>;
+  deleteBank(assistantId: number, bankId: number): Promise<Result<void>>;
+  drawRandomQuestions(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>>;
+  addQuestion(assistantId: number, bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>>;
+  addQuestionsBulk(assistantId: number, bankId: number, questions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>>;
+  updateQuestion(assistantId: number, bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
+  deleteQuestion(assistantId: number, bankId: number, questionId: number): Promise<Result<void>>;
+}

@@ -1,4 +1,4 @@
-﻿import { eq, and, asc } from "drizzle-orm";
+import { eq, and, asc } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions } from "../../db/schema";
 import { Result, Ok, Err } from "../../../shared/result";
@@ -25,13 +25,28 @@ export class FormPublicRepository implements IFormPublicRepository {
 
       return Ok({
         id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
-        publicToken: form.publicToken, isActive: form.isActive,
+        publicToken: form.publicToken, isActive: form.isActive, isResultsPublic: form.isResultsPublic,
         openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
-          options: (q.options as any) ?? [], position: q.position,
+          options: (q.options as unknown[]) ?? [], position: q.position,
         })),
       });
+    } catch {
+      return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findByTokenForResults(token: string): Promise<Result<{ id: number } | null>> {
+    try {
+      const rows = await this.db
+        .select({ id: forms.id, isResultsPublic: forms.isResultsPublic })
+        .from(forms)
+        .where(eq(forms.publicToken, token))
+        .limit(1);
+      if (!rows[0]) return Ok(null);
+      if (!rows[0].isResultsPublic) return Err("Rezultati nisu javno dostupni", StatusByCode[ErrorCode.FORBIDDEN]);
+      return Ok({ id: rows[0].id });
     } catch {
       return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);
     }

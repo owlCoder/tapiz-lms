@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, sql, count, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { materials, materialAttachments } from "../../db/schema";
 import { Material } from "../../../Domain/models/Material";
@@ -27,6 +27,26 @@ function mapAttachment(a: typeof materialAttachments.$inferSelect): MaterialAtta
   };
 }
 
+async function loadAttachmentsByMaterial(
+  db: Db,
+  materialIds: number[],
+): Promise<Map<number, (typeof materialAttachments.$inferSelect)[]>> {
+  const allAttachments = materialIds.length > 0
+    ? await db
+        .select()
+        .from(materialAttachments)
+        .where(sql`${materialAttachments.material_id} = ANY(ARRAY[${sql.join(materialIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
+    : [];
+
+  const map = new Map<number, (typeof materialAttachments.$inferSelect)[]>();
+  for (const a of allAttachments) {
+    const list = map.get(a.material_id) ?? [];
+    list.push(a);
+    map.set(a.material_id, list);
+  }
+  return map;
+}
+
 export class MaterialRepository implements IMaterialRepository {
   constructor(private readonly db: Db) {}
 
@@ -34,44 +54,29 @@ export class MaterialRepository implements IMaterialRepository {
     try {
       const condition = eq(materials.subject_id, subjectId);
 
-      const [{ total }] = await this.db
-        .select({ total: count() })
-        .from(materials)
-        .where(condition);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(materials).where(condition),
+        this.db
+          .select({
+            id:              materials.id,
+            title:           materials.title,
+            description:     materials.description,
+            folder:          materials.folder,
+            sortOrder:       materials.sortOrder,
+            subject_id:      materials.subject_id,
+            assistant_id:    materials.assistant_id,
+            attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
+            createdAt:       materials.createdAt,
+            updatedAt:       materials.updatedAt,
+          })
+          .from(materials)
+          .where(condition)
+          .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt))
+          .limit(limit)
+          .offset((page - 1) * limit),
+      ]);
 
-      const rows = await this.db
-        .select({
-          id:              materials.id,
-          title:           materials.title,
-          description:     materials.description,
-          folder:          materials.folder,
-          sortOrder:       materials.sortOrder,
-          subject_id:      materials.subject_id,
-          assistant_id:    materials.assistant_id,
-          attachmentCount: sql<number>`(SELECT COUNT(*) FROM material_attachments WHERE material_id = ${materials.id})::int`,
-          createdAt:       materials.createdAt,
-          updatedAt:       materials.updatedAt,
-        })
-        .from(materials)
-        .where(condition)
-        .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt))
-        .limit(limit)
-        .offset((page - 1) * limit);
-
-      const materialIds = rows.map(r => r.id);
-      const allAttachments = materialIds.length > 0
-        ? await this.db
-            .select()
-            .from(materialAttachments)
-            .where(sql`${materialAttachments.material_id} = ANY(ARRAY[${sql.join(materialIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
-        : [];
-
-      const attachmentsByMaterial = new Map<number, typeof allAttachments>();
-      for (const a of allAttachments) {
-        const list = attachmentsByMaterial.get(a.material_id) ?? [];
-        list.push(a);
-        attachmentsByMaterial.set(a.material_id, list);
-      }
+      const attachmentsByMaterial = await loadAttachmentsByMaterial(this.db, rows.map(r => r.id));
 
       const data: MaterialSummaryDto[] = rows.map(r => ({
         ...r,
@@ -103,20 +108,7 @@ export class MaterialRepository implements IMaterialRepository {
         .where(eq(materials.subject_id, subjectId))
         .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt));
 
-      const materialIds = rows.map(r => r.id);
-      const allAttachments = materialIds.length > 0
-        ? await this.db
-            .select()
-            .from(materialAttachments)
-            .where(sql`${materialAttachments.material_id} = ANY(ARRAY[${sql.join(materialIds.map(id => sql`${id}`), sql`, `)}]::int[])`)
-        : [];
-
-      const attachmentsByMaterial = new Map<number, typeof allAttachments>();
-      for (const a of allAttachments) {
-        const list = attachmentsByMaterial.get(a.material_id) ?? [];
-        list.push(a);
-        attachmentsByMaterial.set(a.material_id, list);
-      }
+      const attachmentsByMaterial = await loadAttachmentsByMaterial(this.db, rows.map(r => r.id));
 
       const data: MaterialSummaryDto[] = rows.map(r => ({
         ...r,
@@ -202,15 +194,16 @@ export class MaterialRepository implements IMaterialRepository {
   }
 
   async reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    if (orderedIds.length === 0) return Ok(undefined);
     try {
-      await this.db.transaction(async (tx) => {
-        for (let i = 0; i < orderedIds.length; i++) {
-          await tx
-            .update(materials)
-            .set({ sortOrder: i, updatedAt: new Date() })
-            .where(and(eq(materials.id, orderedIds[i]), eq(materials.assistant_id, assistantId)));
-        }
-      });
+      const caseExpr = sql`CASE ${sql.join(
+        orderedIds.map((id, i) => sql`WHEN ${materials.id} = ${id} THEN ${i}`),
+        sql` `,
+      )} END`;
+      await this.db
+        .update(materials)
+        .set({ sortOrder: caseExpr, updatedAt: new Date() })
+        .where(and(inArray(materials.id, orderedIds), eq(materials.assistant_id, assistantId)));
       return Ok(undefined);
     } catch {
       return Err("Greška pri promeni redosleda", StatusByCode[ErrorCode.INTERNAL]);

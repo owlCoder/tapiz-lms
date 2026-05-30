@@ -1,28 +1,19 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { PostAttachment } from "../../../Domain/models/PostAttachment";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
 import type { IPostAttachmentRepository } from "../../../Domain/repositories/post/IPostAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/vnd.ms-powerpoint",
-  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-  "application/zip",
-  "application/x-zip-compressed",
-  "text/plain",
-]);
-
-export class PostAttachmentService {
+export class PostAttachmentService implements IPostAttachmentService {
   constructor(
     private readonly postRepo: IPostRepository,
     private readonly attachmentRepo: IPostAttachmentRepository,
     private readonly storage: IFileStorageProvider,
+    private readonly logger: ILogger,
   ) {}
 
   async upload(
@@ -32,11 +23,11 @@ export class PostAttachmentService {
     mimeType: string,
     buffer: Buffer,
   ): Promise<Result<PostAttachment>> {
-    if (buffer.byteLength > MAX_FILE_SIZE) {
+    if (buffer.byteLength > MAX_ATTACHMENT_SIZE) {
       return Err("Fajl ne sme biti veći od 10 MB", StatusByCode[ErrorCode.VALIDATION]);
     }
 
-    if (!ALLOWED_MIME_TYPES.has(mimeType)) {
+    if (!ALLOWED_ATTACHMENT_MIME_TYPES.has(mimeType)) {
       return Err("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT", StatusByCode[ErrorCode.VALIDATION]);
     }
 
@@ -46,10 +37,10 @@ export class PostAttachmentService {
 
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `posts/${postId}`, true);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[PostAttachmentService.upload] storage error", { postId, fileName, error: e });
+      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
     }
 
     return this.attachmentRepo.create(postId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -73,8 +64,8 @@ export class PostAttachmentService {
 
     try {
       await this.storage.delete(attachResult.value.fileId);
-    } catch {
-      // best-effort: storage delete failed, still clean up the DB record
+    } catch (e) {
+      this.logger.warn("[PostAttachmentService.delete] storage delete failed (best-effort)", { attachmentId, fileId: attachResult.value.fileId, error: e });
     }
 
     const deleteResult = await this.attachmentRepo.delete(attachmentId, postId);
@@ -91,8 +82,8 @@ export class PostAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
       return Ok(url);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[PostAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
+      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

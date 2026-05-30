@@ -1,4 +1,4 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Post } from "../../../Domain/models/Post";
 import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
@@ -6,8 +6,9 @@ import type { PostPage } from "../../../Domain/repositories/post/IPostRepository
 import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
+import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
 
-export class PostBaseService {
+export class PostBaseService implements IPostBaseService {
   constructor(private readonly postRepo: IPostRepository) {}
 
   getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
@@ -22,9 +23,6 @@ export class PostBaseService {
   }
 
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
-    if (!dto.title?.trim())   return Err("Naslov je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!dto.content?.trim()) return Err("Sadržaj je obavezan", StatusByCode[ErrorCode.VALIDATION]);
-
     return this.postRepo.create(assistantId, subjectId, {
       title:       dto.title.trim(),
       content:     dto.content.trim(),

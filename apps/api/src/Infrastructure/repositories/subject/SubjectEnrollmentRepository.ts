@@ -1,10 +1,11 @@
-﻿import { eq, and, or, asc, ilike, count, not, inArray } from "drizzle-orm";
+import { eq, and, or, asc, ilike, count, not, inArray, SQL } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { subjects, students, studentSubjects } from "../../db/schema";
+import { subjects, students, studentSubjects, assistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Student } from "../../../Domain/models/Student";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
+import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
@@ -72,28 +73,30 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
   async findAvailableStudentsPaged(
     subjectId: number,
     query: PageQuery,
-    { smer, enrollmentYear, search }: { smer?: string; enrollmentYear?: number; search?: string },
+    { smer, enrollmentYear, search }: StudentAvailabilityFiltersDto,
   ): Promise<Result<PageResult<Student>>> {
     try {
       const enrolled = this.db.select({ id: studentSubjects.student_id }).from(studentSubjects)
         .where(eq(studentSubjects.subject_id, subjectId));
 
-      const conditions: any[] = [eq(students.isActive, true), not(inArray(students.id, enrolled))];
+      const conditions: SQL[] = [eq(students.isActive, true), eq(students.isApproved, true), not(inArray(students.id, enrolled))];
       if (smer) conditions.push(eq(students.smer, smer));
       if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
       if (search?.trim()) {
         const term = `%${search.toLowerCase()}%`;
-        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term)));
+        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term))!);
       }
-      const where = and(...conditions);
+      const where = and(...conditions)!;
 
-      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
-      const rows = await this.db.select({
-        id: students.id, smer: students.smer, indexNumber: students.indexNumber,
-        enrollmentYear: students.enrollmentYear, lastName: students.lastName, firstName: students.firstName,
-      }).from(students).where(where as any)
-        .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
-        .limit(query.limit).offset((query.page - 1) * query.limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(students).where(where),
+        this.db.select({
+          id: students.id, smer: students.smer, indexNumber: students.indexNumber,
+          enrollmentYear: students.enrollmentYear, lastName: students.lastName, firstName: students.firstName,
+        }).from(students).where(where)
+          .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+          .limit(query.limit).offset((query.page - 1) * query.limit),
+      ]);
 
       return Ok({
         data: rows.map(r => Object.assign(new Student(), r)),
@@ -105,10 +108,30 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
     }
   }
 
-  async findBrowsableSubjects(studentId: number, studentSmer: string): Promise<Result<Subject[]>> {
+  async findBrowsableSubjects(studentId: number, studentSmer: string, facultyId?: number): Promise<Result<Subject[]>> {
     try {
       const enrolled = this.db.select({ id: studentSubjects.subject_id }).from(studentSubjects)
         .where(eq(studentSubjects.student_id, studentId));
+
+      if (facultyId != null) {
+        // Filter po asistentima koji su vezani za isti fakultet
+        const facultyAssistants = this.db
+          .select({ id: assistants.id })
+          .from(assistants)
+          .where(eq(assistants.facultyId, facultyId));
+
+        const rows = await this.db.select().from(subjects)
+          .where(and(
+            eq(subjects.isActive, true),
+            eq(subjects.allowSelfEnrollment, true),
+            not(inArray(subjects.id, enrolled)),
+            inArray(subjects.assistant_id, facultyAssistants),
+          ))
+          .orderBy(asc(subjects.name));
+        return Ok(rows.map(r => Object.assign(new Subject(), r)));
+      }
+
+      // Staro ponašanje za studente bez fakulteta
       const rows = await this.db.select().from(subjects)
         .where(and(
           eq(subjects.isActive, true),
@@ -129,10 +152,27 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       const ss = Object.assign(new StudentSubject(), row);
       return Ok(ss);
     } catch (e: unknown) {
-      if (typeof e === "object" && e !== null && "code" in e && (e as any).code === "23505") {
+      if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
         return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
       }
       return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async enrollStudentsBulk(studentIds: number[], subjectId: number): Promise<Result<{ enrolled: number[]; duplicates: number[] }>> {
+    try {
+      const existing = await this.db
+        .select({ student_id: studentSubjects.student_id })
+        .from(studentSubjects)
+        .where(and(eq(studentSubjects.subject_id, subjectId), inArray(studentSubjects.student_id, studentIds)));
+      const duplicates = new Set(existing.map(r => r.student_id));
+      const toInsert = studentIds.filter(id => !duplicates.has(id));
+      if (toInsert.length > 0) {
+        await this.db.insert(studentSubjects).values(toInsert.map(id => ({ student_id: id, subject_id: subjectId })));
+      }
+      return Ok({ enrolled: toInsert, duplicates: [...duplicates] });
+    } catch {
+      return Err("Greška pri grupnom upisu studenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

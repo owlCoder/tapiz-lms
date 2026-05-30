@@ -1,63 +1,48 @@
 import type { IEmailService, SessionSummaryData } from "../../Domain/ports/IEmailService";
 
-export class HttpEmailService implements IEmailService {
-  private readonly baseUrl: string;
+export interface EmailServiceConfig {
+  baseUrl: string;
+  secret: string;
+}
 
-  constructor() {
-    this.baseUrl = process.env.MAIL_SERVICE_URL ?? "";
+export class HttpEmailService implements IEmailService {
+  constructor(private readonly config: EmailServiceConfig) {}
+
+  private get headers(): Record<string, string> {
+    return {
+      "Content-Type": "application/json",
+      "x-api-secret": this.config.secret,
+    };
+  }
+
+  private async post(path: string, body: unknown): Promise<void> {
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), 15_000);
+    try {
+      const res = await fetch(`${this.config.baseUrl}${path}`, {
+        method: "POST",
+        headers: this.headers,
+        body: JSON.stringify(body),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`Mail service error ${res.status}: ${text.slice(0, 200)}`);
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   async send2FACode(email: string, code: string): Promise<void> {
-    const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 15_000);
-    try {
-      await fetch(`${this.baseUrl}/api/mail/send-2fa`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-secret": process.env.MAIL_SERVICE_SECRET ?? "",
-        },
-        body: JSON.stringify({ to: email, code: code, appName: "Tapiz Labs" }),
-        signal: ctrl.signal,
-      });
-    } finally {
-      clearTimeout(timeout);
-    }
+    await this.post("/api/mail/send-2fa", { to: email, code, appName: "Tapiz Labs" });
   }
 
   async sendPasswordResetLink(email: string, resetLink: string): Promise<void> {
-    const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 15_000);
-    try {
-      await fetch(`${this.baseUrl}/api/mail/send-reset-password`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-secret": process.env.MAIL_SERVICE_SECRET ?? "",
-        },
-        body: JSON.stringify({ to: email, link: resetLink, appName: "Tapiz Labs" }),
-        signal: ctrl.signal,
-      });
-    } finally {
-      clearTimeout(timeout);
-    }
+    await this.post("/api/mail/send-reset-password", { to: email, link: resetLink, appName: "Tapiz Labs" });
   }
 
   async sendSessionSummary(email: string, data: SessionSummaryData): Promise<void> {
-    const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 15_000);
-    try {
-      await fetch(`${this.baseUrl}/api/mail/send-session-summary`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-secret": process.env.MAIL_SERVICE_SECRET ?? "",
-        },
-        body: JSON.stringify({ to: email, appName: "Tapiz Labs", ...data }),
-        signal: ctrl.signal,
-      });
-    } finally {
-      clearTimeout(timeout);
-    }
+    await this.post("/api/mail/send-session-summary", { to: email, appName: "Tapiz Labs", ...data });
   }
 }

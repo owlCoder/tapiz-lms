@@ -1,0 +1,104 @@
+import { eq, and } from "drizzle-orm";
+import type { Db } from "../../db/index";
+import { quizzes, quizQuestions } from "../../db/schema";
+import { Quiz } from "../../../Domain/models/Quiz";
+import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
+import type { CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
+import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result } from "../../../shared/result";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import { invalidate } from "../../cache/cacheHelper";
+import { quizQuestionsKey } from "./QuizReadRepository";
+
+function rowToQuiz(row: typeof quizzes.$inferSelect): Quiz {
+  return Object.assign(new Quiz(), row);
+}
+
+export class QuizWriteRepository implements IQuizWriteRepository {
+  constructor(private readonly db: Db, private readonly logger: ILogger) {}
+
+  async create(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
+    try {
+      const [row] = await this.db
+        .insert(quizzes)
+        .values({
+          title:            dto.title,
+          subject_id:       subjectId,
+          assistant_id:     assistantId,
+          opensAt:          dto.opensAt ? new Date(dto.opensAt) : null,
+          closesAt:         dto.closesAt ? new Date(dto.closesAt) : null,
+          durationMinutes:  dto.durationMinutes ?? null,
+          maxAttempts:      dto.maxAttempts ?? 1,
+          shuffleQuestions: dto.shuffleQuestions ?? false,
+          shuffleOptions:   dto.shuffleOptions ?? false,
+          showResultsAfter: dto.showResultsAfter ?? "submission",
+          scoreColumnId:    dto.scoreColumnId ?? null,
+          penaltyPercent:   dto.penaltyPercent ?? null,
+        })
+        .returning();
+
+      if (dto.questionIds.length > 0) {
+        await this.db.insert(quizQuestions).values(
+          dto.questionIds.map((qId, i) => ({ quiz_id: row.id, question_id: qId, position: i }))
+        );
+      }
+
+      return Ok(rowToQuiz(row));
+    } catch (err) {
+      this.logger.error("[QuizWriteRepository.create]", err);
+      return Err("Greška pri kreiranju kviza", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async update(id: number, assistantId: number, dto: UpdateQuizDto): Promise<Result<Quiz>> {
+    try {
+      const values: Partial<typeof quizzes.$inferInsert> = { updatedAt: new Date() };
+      if (dto.title            !== undefined) values.title            = dto.title;
+      if (dto.opensAt          !== undefined) values.opensAt          = dto.opensAt ? new Date(dto.opensAt) : null;
+      if (dto.closesAt         !== undefined) values.closesAt         = dto.closesAt ? new Date(dto.closesAt) : null;
+      if (dto.durationMinutes  !== undefined) values.durationMinutes  = dto.durationMinutes;
+      if (dto.maxAttempts      !== undefined) values.maxAttempts      = dto.maxAttempts;
+      if (dto.shuffleQuestions !== undefined) values.shuffleQuestions = dto.shuffleQuestions;
+      if (dto.shuffleOptions   !== undefined) values.shuffleOptions   = dto.shuffleOptions;
+      if (dto.showResultsAfter !== undefined) values.showResultsAfter = dto.showResultsAfter;
+      if (dto.scoreColumnId    !== undefined) values.scoreColumnId    = dto.scoreColumnId;
+      if (dto.penaltyPercent   !== undefined) values.penaltyPercent   = dto.penaltyPercent ?? null;
+
+      const [row] = await this.db
+        .update(quizzes)
+        .set(values)
+        .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)))
+        .returning();
+
+      if (!row) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+
+      if (dto.questionIds !== undefined) {
+        await this.db.delete(quizQuestions).where(eq(quizQuestions.quiz_id, id));
+        if (dto.questionIds.length > 0) {
+          await this.db.insert(quizQuestions).values(
+            dto.questionIds.map((qId, i) => ({ quiz_id: id, question_id: qId, position: i }))
+          );
+        }
+        await invalidate(quizQuestionsKey(id));
+      }
+
+      return Ok(rowToQuiz(row));
+    } catch (err) {
+      this.logger.error("[QuizWriteRepository.update]", err);
+      return Err("Greška pri ažuriranju kviza", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async delete(id: number, assistantId: number): Promise<Result<boolean>> {
+    try {
+      const result = await this.db
+        .delete(quizzes)
+        .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)));
+      await invalidate(quizQuestionsKey(id));
+      return Ok((result.rowCount ?? 0) > 0);
+    } catch (err) {
+      this.logger.error("[QuizWriteRepository.delete]", err);
+      return Err("Greška pri brisanju kviza", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+}

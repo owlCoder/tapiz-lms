@@ -1,0 +1,136 @@
+import { Hono } from "hono";
+import type { IAuthService } from "../../../Domain/services/auth/IAuthService";
+import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
+import { authenticate } from "../../middleware/auth";
+import { sendError } from "../../middleware/errorHandler";
+import { parseBody, parseParams } from "../../middleware/validate";
+import {
+  totpConfirmSchema, qrTokenSchema, qrPollTokenParamSchema,
+} from "../../schemas/auth/authSchemas";
+import jwt from "jsonwebtoken";
+import { JWT_SECRET, JWT_EXPIRY } from "../../../shared/config";
+import { randomUUID } from "crypto";
+import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { cacheKey } from "../../../shared/cacheKey";
+import type { AuthPayload } from "../../../Domain/types";
+
+const QR_TTL = 120;
+const qrKey = (token: string) => cacheKey("qr", token);
+const QR_POLL_POP_SCRIPT = `
+local val = redis.call('GET', KEYS[1])
+if not val then return nil end
+if string.sub(val, 1, 10) == "confirmed:" then
+  redis.call('DEL', KEYS[1])
+end
+return val
+`;
+
+function verifyAuthPayload(token: string): AuthPayload {
+  const payload = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
+  if (typeof payload === "string") throw new Error("Invalid payload");
+  return payload as unknown as AuthPayload;
+}
+
+export function createAuthTotpRouter(authService: IAuthService, twoFactorService?: ITwoFactorService): Hono {
+  const r = new Hono();
+
+  // TOTP setup — step 1
+  r.post("/2fa/totp/init", authenticate, async (c) => {
+    const user = c.get("user");
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    const result = await authService.initTotpSetup(user.sub, user.role);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // TOTP setup — step 2
+  r.post("/2fa/totp/confirm", authenticate, async (c) => {
+    const { totpCode } = await parseBody(c, totpConfirmSchema);
+    const user = c.get("user");
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    const result = await authService.confirmTotpSetup(user.sub, user.role, totpCode);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ recoveryCodes: result.value, message: "TOTP autentifikacija je aktivirana" });
+  });
+
+  // Admin TOTP setup — step 1
+  r.post("/admin/totp/init", async (c) => {
+    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
+    const authHeader = c.req.header("authorization");
+    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
+    let payload: AuthPayload;
+    try { payload = verifyAuthPayload(authHeader.slice(7)); } catch {
+      return sendError(c, "Nevažeći ili istekao token", 401);
+    }
+    if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
+      return sendError(c, "Nevažeći token", 403);
+    }
+    const result = await authService.initAdminTotpSetup(payload.sub, payload.role);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // Admin TOTP setup — step 2
+  r.post("/admin/totp/confirm", async (c) => {
+    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
+    const authHeader = c.req.header("authorization");
+    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
+    let payload: AuthPayload;
+    try { payload = verifyAuthPayload(authHeader.slice(7)); } catch {
+      return sendError(c, "Nevažeći ili istekao token", 401);
+    }
+    if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
+      return sendError(c, "Nevažeći token", 403);
+    }
+    const { totpCode } = await parseBody(c, totpConfirmSchema);
+    const result = await authService.confirmAdminTotpSetup(payload.sub, payload.role, totpCode);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    const { token, role, firstName, lastName, recoveryCodes } = result.value;
+    return c.json({ token, role, firstName, lastName, recoveryCodes });
+  });
+
+  // QR login — generate token (desktop)
+  r.post("/qr/generate", async (c) => {
+    const token = randomUUID();
+    await getValkeyClient().setex(qrKey(token), QR_TTL, "pending");
+    return c.json({ token, expiresIn: QR_TTL });
+  });
+
+  // QR login — confirm (mobile, must be authenticated)
+  r.post("/qr/confirm", authenticate, async (c) => {
+    if (c.req.header("x-tapiz-client") !== "qr-confirm") return sendError(c, "Nevažeći zahtev", 403);
+    const { token } = await parseBody(c, qrTokenSchema);
+    const redis = getValkeyClient();
+    const val = await redis.get(qrKey(token));
+    if (!val) return sendError(c, "QR kod je istekao ili ne postoji", 404);
+    if (val !== "pending") return sendError(c, "QR kod je već iskorišćen", 409);
+
+    const user = c.get("user") as AuthPayload;
+    const confirmPayload = {
+      sub: user.sub, email: user.email, role: user.role,
+      firstName: user.firstName, lastName: user.lastName,
+      plan: user.plan ?? null,
+      universityId: user.universityId ?? null, universityShortName: user.universityShortName ?? null, universityName: user.universityName ?? null,
+      facultyId: user.facultyId ?? null, facultyShortName: user.facultyShortName ?? null, facultyName: user.facultyName ?? null,
+      departmentId: user.departmentId ?? null, chairId: user.chairId ?? null,
+      planExpiresAt: user.planExpiresAt ?? null,
+    };
+    const desktopToken = jwt.sign(confirmPayload, JWT_SECRET, { expiresIn: JWT_EXPIRY as jwt.SignOptions["expiresIn"] });
+    await getValkeyClient().setex(qrKey(token), 60, `confirmed:${desktopToken}`);
+    return c.json({ ok: true });
+  });
+
+  // QR login — polling (desktop)
+  r.get("/qr/poll/:token", async (c) => {
+    const { token } = parseParams(c, qrPollTokenParamSchema);
+    const val = await getValkeyClient().eval(QR_POLL_POP_SCRIPT, 1, qrKey(token)) as string | null;
+    if (!val) return c.json({ status: "expired" });
+    if (val === "pending") return c.json({ status: "pending" });
+    const jwtToken = val.slice("confirmed:".length);
+    let payload: AuthPayload;
+    try { payload = verifyAuthPayload(jwtToken); } catch { return c.json({ status: "expired" }); }
+    return c.json({ status: "confirmed", token: jwtToken, role: payload.role, firstName: payload.firstName, lastName: payload.lastName });
+  });
+
+  return r;
+}

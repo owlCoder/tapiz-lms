@@ -1,42 +1,96 @@
 import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { secureHeaders } from "hono/secure-headers";
 import { db } from "./Infrastructure/db/index";
-import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { buildContainer } from "./Infrastructure/di/container";
-import { docsHtml } from "./Presentation/docs";
+import { errorHandler } from "./Presentation/middleware/errorHandler";
+import { swaggerUI } from "@hono/swagger-ui";
+import { RouteDescriptor } from "./Presentation/docs";
+import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
+import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
+
+const API_VERSION =
+  process.env.API_VERSION ??
+  process.env.npm_package_version ??
+  "1.0.0";
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const routers = buildContainer(db);
 
-  app.route("/api/auth",          routers.auth);
-  app.route("/api/sessions",      routers.session);
-  app.route("/api/attendance",    routers.attendance);
-  app.route("/api/students",      routers.student);
-  app.route("/api/subjects",      routers.subject);
-  app.route("/api/notifications", routers.notification);
-  app.route("/api/reports",       routers.report);
-  app.route("/api/assistants",    routers.assistant);
-  app.route("/api/score-sheets",  routers.scoreSheet);
-  app.route("/api/forms",         routers.form);
-  app.route("/api/posts",         routers.post);
-  app.route("/api/materials",     routers.material);
-  app.route("/api/knowledge",     routers.knowledge);
-  app.route("/api/versions",      routers.versionHistory);
-  app.route("/api/health",        routers.health);
-  app.route("/api/maintenance",   routers.maintenance);
+  app.route("/auth", routers.auth);
+  app.route("/sessions", routers.session);
+  app.route("/attendance", routers.attendance);
+  app.route("/students", routers.student);
+  app.route("/subjects", routers.subject);
+  app.route("/notifications", routers.notification);
+  app.route("/reports", routers.report);
+  app.route("/assistants", routers.assistant);
+  app.route("/score-sheets", routers.scoreSheet);
+  app.route("/forms", routers.form);
+  app.route("/posts", routers.post);
+  app.route("/materials", routers.material);
+  app.route("/public/materials", routers.publicMaterial);
+  app.route("/knowledge", routers.knowledge);
+  app.route("/institutions", routers.institution);
+  app.route("/admin", routers.admin);
+  app.route("/faculty-manager", routers.facultyManager);
+  app.route("/versions", routers.versionHistory);
+  app.route("/health", routers.health);
+  app.route("/maintenance", routers.maintenance);
+  app.route("/status", routers.status);
+  app.route("/todos", routers.todos);
+  app.route("/news", routers.news);
+  app.route("/audit", routers.audit);
 
-  app.get("/",          (c) => c.html(docsHtml));
-  app.get("/api/docs",  (c) => c.html(docsHtml));
+  app.get("/openapi.json", (c) => {
+    const reqUrl = new URL(c.req.url);
 
-  app.onError(errorHandler);
+    const serverUrl = `${reqUrl.protocol}//${reqUrl.host}`;
+
+    const doc = buildOpenApiDocument(
+      app.routes as RouteDescriptor[],
+      API_VERSION,
+      `${serverUrl}/api`,
+    );
+
+    return c.json(doc);
+  });
+
+  const swaggerDocs = swaggerUI({
+    title: `Tapiz REST API Docs v${API_VERSION}`,
+    url: "/api/openapi.json",
+
+    manuallySwaggerUIHtml: (asset) =>
+      buildSwaggerDocsHtml(asset, API_VERSION),
+  });
+
+  app.get("/docs", swaggerDocs);
+
+  app.get("/swagger", (c) =>
+    c.redirect("/api/docs", 302),
+  );
 }
 
-const app = new Hono();
+const app = new Hono().basePath("/api");
 
-const allowedOrigins = process.env.CLIENT_URL?.split(',').map(url => url.trim()) ?? ['*'];
-app.use("*", cors({ origin: allowedOrigins }));
+app.use("*", secureHeaders());
+
+const clientUrl = process.env.CLIENT_URL;
+if (!clientUrl && process.env.NODE_ENV === "production") {
+  throw new Error("CLIENT_URL must be set in production");
+}
+const allowedOrigins = clientUrl?.split(',').map(url => url.trim()).filter(Boolean) ?? [];
+const devOrigins = process.env.NODE_ENV !== "production"
+  ? ["http://localhost:3000", "http://localhost:5173"]
+  : [];
+const effectiveOrigins = [...allowedOrigins, ...devOrigins];
+app.use("*", cors({
+  origin: (origin) => effectiveOrigins.length === 0 ? null : (effectiveOrigins.includes(origin) ? origin : null),
+  credentials: true,
+}));
 
 registerRoutes(app, db);
+app.onError(errorHandler);
 
 export { app };

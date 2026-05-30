@@ -1,0 +1,52 @@
+import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
+import type { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
+import type { IColumnService } from "../../../Domain/services/scoresheet/IColumnService";
+import type { IRowService } from "../../../Domain/services/scoresheet/IRowService";
+import type { ICellService } from "../../../Domain/services/scoresheet/ICellService";
+import type { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
+import type { IEnrollmentService } from "../../../Domain/services/scoresheet/shared/IEnrollmentService";
+import type { ITransferService } from "../../../Domain/services/scoresheet/transfer/ITransferService";
+import type { Result } from "../../../shared/result";
+import type { StudentSheetView, SheetFullView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
+import type { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
+import type { ScoreTransferColumnMappingDto, ScoreTransferResultDto } from "../../../Domain/dto/scoresheet/ScoreSheetPayloadDto";
+import type { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import type { ScoreColumn } from "../../../Domain/models/ScoreColumn";
+import type { ScoreRow } from "../../../Domain/models/ScoreRow";
+
+export class ScoreSheetService implements IScoreSheetService {
+  constructor(
+    private readonly sheet: ISheetService,
+    private readonly column: IColumnService,
+    private readonly row: IRowService,
+    private readonly cell: ICellService,
+    private readonly studentQuery: IStudentSheetQueryService,
+    private readonly enrollment: IEnrollmentService,
+    private readonly transfer: ITransferService,
+  ) {}
+
+  listSubjectsWithSheetsForStudent(studentId: number): Promise<Result<SubjectWithSheets[]>> { return this.studentQuery.listSubjectsWithSheetsForStudent(studentId); }
+  getSheetForStudent(studentId: number, sheetId: number): Promise<Result<StudentSheetView>> { return this.studentQuery.getSheetForStudent(studentId, sheetId); }
+
+  listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> { return this.sheet.listBySubject(assistantId, subjectId); }
+  getSheet(assistantId: number, sheetId: number): Promise<Result<SheetFullView>> { return this.sheet.getSheet(assistantId, sheetId); }
+  createSheet(assistantId: number, subjectId: number, name: string, academicYear: string): Promise<Result<ScoreSheet>> { return this.sheet.createSheet(assistantId, subjectId, name, academicYear); }
+  deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.deleteSheet(assistantId, sheetId); }
+  renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>> { return this.sheet.renameSheet(assistantId, sheetId, name); }
+  restoreSnapshot(assistantId: number, sheetId: number, snapshot: SheetFullView): Promise<Result<void>> { return this.sheet.restoreSnapshot(assistantId, sheetId, snapshot); }
+  lockSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.lockSheet(assistantId, sheetId); }
+  unlockSheet(assistantId: number, sheetId: number): Promise<Result<void>> { return this.sheet.unlockSheet(assistantId, sheetId); }
+
+  addColumn(assistantId: number, sheetId: number, name: string, type: string, maxPoints: number | null, formula: string | null): Promise<Result<ScoreColumn>> { return this.column.addColumn(assistantId, sheetId, name, type, maxPoints, formula); }
+  updateColumn(assistantId: number, colId: number, updates: Partial<{ name: string; maxPoints: number | null; formula: string | null; isHidden: boolean }>): Promise<Result<void>> { return this.column.updateColumn(assistantId, colId, updates); }
+  reorderColumns(assistantId: number, sheetId: number, orderedIds: number[]): Promise<Result<void>> { return this.column.reorderColumns(assistantId, sheetId, orderedIds); }
+  deleteColumn(assistantId: number, colId: number): Promise<Result<void>> { return this.column.deleteColumn(assistantId, colId); }
+
+  addRow(assistantId: number, sheetId: number, studentId: number | null, studentName: string | null, indexNumber: string | null): Promise<Result<ScoreRow>> { return this.row.addRow(assistantId, sheetId, studentId, studentName, indexNumber); }
+  deleteRow(assistantId: number, rowId: number): Promise<Result<void>> { return this.row.deleteRow(assistantId, rowId); }
+
+  setCellValue(assistantId: number, rowId: number, columnId: number, value: string): Promise<Result<void>> { return this.cell.setCellValue(assistantId, rowId, columnId, value); }
+
+  importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number }>> { return this.enrollment.importStudents(assistantId, sheetId); }
+  transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[]): Promise<Result<ScoreTransferResultDto>> { return this.transfer.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping); }
+}

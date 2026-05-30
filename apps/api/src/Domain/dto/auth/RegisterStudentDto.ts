@@ -1,5 +1,6 @@
 export interface RegisterStudentDto {
-  smer: string;
+  studyProgramId?: number;
+  smer?: string;
   indexNumber: number;
   enrollmentYear: number;
   lastName: string;
@@ -7,4 +8,6 @@ export interface RegisterStudentDto {
   email: string;
   password: string;
   grupa?: number | null;
+  universityId?: number | null;
+  facultyId?: number | null;
 }

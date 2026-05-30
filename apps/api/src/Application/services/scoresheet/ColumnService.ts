@@ -1,4 +1,4 @@
-﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { Err, Result } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ColumnType, ScoreColumn } from "../../../Domain/models/ScoreColumn";
@@ -23,6 +23,7 @@ export class ColumnService implements IColumnService {
     if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
     const validTypes: ColumnType[] = ["text", "number", "formula"];
     const columnType: ColumnType = validTypes.includes(type as ColumnType) ? (type as ColumnType) : "number";
     return this.columnRepo.addColumn({
@@ -41,6 +42,8 @@ export class ColumnService implements IColumnService {
     if (!colResult.value) return Err("Kolona nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, colResult.value.sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(colResult.value.sheet.id);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
     return this.columnRepo.updateColumn(colId, updates);
   }
 
@@ -50,6 +53,7 @@ export class ColumnService implements IColumnService {
     if (!sheetResult.value) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (sheetResult.value.isLocked) return Err("SHEET_LOCKED", 423);
     return this.columnRepo.reorderColumns(orderedIds);
   }
 
@@ -59,6 +63,8 @@ export class ColumnService implements IColumnService {
     if (!colResult.value) return Err("Kolona nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, colResult.value.sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(colResult.value.sheet.id);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
     return this.columnRepo.deleteColumn(colId);
   }
 }

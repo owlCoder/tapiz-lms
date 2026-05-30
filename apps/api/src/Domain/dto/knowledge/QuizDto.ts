@@ -68,6 +68,7 @@ export interface QuizAttemptStartDto {
   questions: AttemptQuestionDto[];
   startedAt: Date;
   expiresAt: Date | null;
+  draftAnswers: Record<number, number[]>;
 }
 
 export interface SubmitAnswerDto {

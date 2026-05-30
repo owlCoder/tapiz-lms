@@ -1,10 +1,11 @@
-﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { Ok, Err, Result } from "../../../shared/result";
 import { ReportData } from "../../../Domain/dto/reports/ReportDataDto";
 import { IReportQueryRepository } from "../../../Domain/repositories/report/IReportQueryRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { IReportBaseService } from "../../../Domain/services/report/IReportBaseService";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
 const CACHE_TTL_SECONDS = 5 * 60; // 5 minutes
 
@@ -13,6 +14,7 @@ export class ReportBaseService implements IReportBaseService {
   constructor(
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
     private readonly reportQueryService: IReportQueryRepository,
+    private readonly logger: ILogger,
   ) { }
 
   private cacheKey(assistantId: number, periodDays: number): string {
@@ -27,7 +29,8 @@ export class ReportBaseService implements IReportBaseService {
         this.fetchReport(assistantId, periodDays),
       );
       return Ok(reports);
-    } catch {
+    } catch (e) {
+      this.logger.error("[ReportBaseService.buildReport] failed", { assistantId, periodDays, error: e });
       return Err("Greška pri generisanju izveštaja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

@@ -1,10 +1,10 @@
-﻿import { Result } from "../../../shared/result";
-import { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/attendance/AttendanceStats";
-import { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
+import { Result } from "../../../shared/result";
+import { AttendanceStats, AttendanceMatrix } from "../../dto/attendance/AttendanceStats";
+import { StudentStatsRow } from "../../dto/attendance/StudentStatsRow";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 
 export interface IAttendanceStatisticsService {
-  getStatsBySubject(subjectId: number): Promise<Result<AttendanceStats>>;
-  getMatrixBySubject(subjectId: number): Promise<Result<AttendanceMatrix>>;
-  getStudentStatsPaged(subjectId: number, query: PageQuery, search: string | undefined, sortKey: string, sortDir: "asc" | "desc", absenceThreshold: number): Promise<Result<PageResult<StudentStatsRow>>>;
+  getStatsBySubject(subjectId: number, assistantId: number): Promise<Result<AttendanceStats>>;
+  getMatrixBySubject(subjectId: number, assistantId: number): Promise<Result<AttendanceMatrix>>;
+  getStudentStatsPaged(subjectId: number, query: PageQuery, search: string | undefined, sortKey: string, sortDir: "asc" | "desc", absenceThreshold: number, assistantId: number): Promise<Result<PageResult<StudentStatsRow>>>;
 }

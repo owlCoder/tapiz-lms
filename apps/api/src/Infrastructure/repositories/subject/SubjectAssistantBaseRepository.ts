@@ -1,9 +1,7 @@
-﻿import { eq, and } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
-import { Assistant } from "../../../Domain/models/Assistant";
-import { SubjectAssistant } from "../../../Domain/models/SubjectAssistant";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
@@ -12,14 +10,32 @@ import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistan
 export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {
   constructor(private readonly db: Db) {}
 
+  async isAssistantOfStudent(assistantId: number, studentId: number): Promise<Result<boolean>> {
+    try {
+      const result = await this.db.execute(sql`
+        SELECT 1 FROM student_subjects ss
+        WHERE ss.student_id = ${studentId}
+          AND (
+            EXISTS (SELECT 1 FROM subjects s WHERE s.id = ss.subject_id AND s.assistant_id = ${assistantId})
+            OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = ss.subject_id AND sa.assistant_id = ${assistantId})
+          )
+        LIMIT 1
+      `);
+      return Ok(result.rows.length > 0);
+    } catch {
+      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async hasAccess(assistantId: number, subjectId: number): Promise<Result<boolean>> {
     try {
-      const owned = await this.db.select({ id: subjects.id }).from(subjects)
-        .where(and(eq(subjects.id, subjectId), eq(subjects.assistant_id, assistantId))).limit(1);
-      if (owned.length > 0) return Ok(true);
-      const assigned = await this.db.select({ id: subjectAssistants.id }).from(subjectAssistants)
-        .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1);
-      return Ok(assigned.length > 0);
+      const result = await this.db.execute(sql`
+        SELECT 1 FROM subjects WHERE id = ${subjectId} AND assistant_id = ${assistantId}
+        UNION ALL
+        SELECT 1 FROM subject_assistants WHERE subject_id = ${subjectId} AND assistant_id = ${assistantId}
+        LIMIT 1
+      `);
+      return Ok(result.rows.length > 0);
     } catch {
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -74,13 +90,15 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
 
   async assign(subjectId: number, assistantId: number): Promise<Result<void>> {
     try {
-      const subjectRows = await this.db.select({ assistantId: subjects.assistant_id }).from(subjects).where(eq(subjects.id, subjectId)).limit(1);
+      const [subjectRows, assistantRows, existing] = await Promise.all([
+        this.db.select({ assistantId: subjects.assistant_id }).from(subjects).where(eq(subjects.id, subjectId)).limit(1),
+        this.db.select({ id: assistants.id }).from(assistants).where(eq(assistants.id, assistantId)).limit(1),
+        this.db.select({ id: subjectAssistants.id }).from(subjectAssistants)
+          .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1),
+      ]);
       if (!subjectRows[0]) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       if (subjectRows[0].assistantId === assistantId) return Err("Asistent je već vlasnik predmeta", StatusByCode[ErrorCode.CONFLICT]);
-      const assistantRows = await this.db.select({ id: assistants.id }).from(assistants).where(eq(assistants.id, assistantId)).limit(1);
       if (!assistantRows[0]) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      const existing = await this.db.select({ id: subjectAssistants.id }).from(subjectAssistants)
-        .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1);
       if (existing.length > 0) return Err("Asistent je već dodeljen ovom predmetu", StatusByCode[ErrorCode.CONFLICT]);
       await this.db.insert(subjectAssistants).values({ subject_id: subjectId, assistant_id: assistantId });
       return Ok(undefined);

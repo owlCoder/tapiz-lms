@@ -4,7 +4,48 @@
 -- Each index is justified by a real query in the codebase.
 -- ============================================================
 
+-- ── universities ─────────────────────────────────────────────
+-- Lookup active universities (browse/admin queries)
+CREATE INDEX idx_universities_active
+  ON universities (is_active)
+  WHERE is_active = TRUE;
+
+-- ── faculties ────────────────────────────────────────────────
+-- getFacultiesByUniversity — primary access pattern
+CREATE INDEX idx_faculties_university
+  ON faculties (university_id);
+
+-- ── study_programs ───────────────────────────────────────────
+-- findActiveByFaculty — registration dropdown (primary access pattern)
+CREATE INDEX idx_study_programs_faculty_active
+  ON study_programs (faculty_id, is_active)
+  WHERE is_active = TRUE;
+
+-- ── departments ──────────────────────────────────────────────
+-- getDepartmentsByFaculty
+CREATE INDEX idx_departments_faculty
+  ON departments (faculty_id);
+
+-- ── chairs ───────────────────────────────────────────────────
+-- getChairsByDepartment
+CREATE INDEX idx_chairs_department
+  ON chairs (department_id);
+
+-- ── faculty_managers ─────────────────────────────────────────
+-- findByFaculty — scope-isolated FM queries
+CREATE INDEX idx_faculty_managers_faculty
+  ON faculty_managers (faculty_id);
+
 -- ── assistants ───────────────────────────────────────────────
+-- Admin listing queries filter by faculty/university
+CREATE INDEX idx_assistants_faculty
+  ON assistants ("facultyId")
+  WHERE "facultyId" IS NOT NULL;
+
+CREATE INDEX idx_assistants_university
+  ON assistants ("universityId")
+  WHERE "universityId" IS NOT NULL;
+
 -- (email UNIQUE constraint already creates an index — nothing extra needed)
 
 -- ── subjects ─────────────────────────────────────────────────
@@ -34,6 +75,16 @@ CREATE INDEX idx_students_index_number
 -- Queries that filter or group by grupa
 CREATE INDEX idx_students_grupa
   ON students (grupa);
+
+-- Admin listing by faculty
+CREATE INDEX idx_students_faculty
+  ON students ("facultyId")
+  WHERE "facultyId" IS NOT NULL;
+
+-- FM pending-approval queue
+CREATE INDEX idx_students_pending_approval
+  ON students ("facultyId", "isApproved")
+  WHERE "isApproved" = FALSE;
 
 -- (email UNIQUE + smer/indexNumber/enrollmentYear UNIQUE already covered by constraints)
 
@@ -74,9 +125,19 @@ CREATE INDEX idx_student_subjects_enrolled
   ON student_subjects (subject_id, "enrolledAt" DESC);
 
 -- ── notifications ────────────────────────────────────────────
--- All notification queries filter on student_id + isRead + order by createdAt
-CREATE INDEX idx_notifications_student_read
-  ON notifications (student_id, "isRead", "createdAt" DESC);
+-- Primary query: all notifications for a subject ordered by date
+CREATE INDEX idx_notif_subject
+  ON notifications (subject_id, "createdAt" DESC);
+
+-- Targeted notifications lookup (target_student_id IS NOT NULL branch)
+CREATE INDEX idx_notif_target_student
+  ON notifications (target_student_id)
+  WHERE target_student_id IS NOT NULL;
+
+-- ── notification_reads ───────────────────────────────────────
+-- Per-student read status lookup (JOIN condition in getUnreadCount / findAllByStudentPaged)
+CREATE INDEX idx_notif_read_student
+  ON notification_reads (student_id);
 
 -- ── score_sheets ─────────────────────────────────────────────
 -- listBySubject — primary access pattern for sheets
@@ -117,6 +178,9 @@ CREATE INDEX idx_sheet_versions_sheet
 -- FormBaseService lists forms by assistant
 CREATE INDEX idx_forms_assistant
   ON forms (assistant_id);
+-- listAll() orders by createdAt DESC — covering index avoids filesort
+CREATE INDEX idx_forms_created_at
+  ON forms ("createdAt" DESC);
 -- (publicToken UNIQUE constraint already creates an index)
 
 -- ── form_questions ───────────────────────────────────────────
@@ -146,7 +210,7 @@ CREATE INDEX idx_question_banks_subject   ON question_banks (subject_id);
 CREATE INDEX idx_question_banks_assistant ON question_banks (assistant_id);
 
 -- ── questions ────────────────────────────────────────────────
-CREATE INDEX idx_questions_bank          ON questions (bank_id);
+CREATE INDEX idx_questions_bank            ON questions (bank_id);
 CREATE INDEX idx_question_options_question ON question_options (question_id);
 
 -- ── quizzes ──────────────────────────────────────────────────
@@ -159,6 +223,8 @@ CREATE INDEX idx_quiz_questions_quiz   ON quiz_questions (quiz_id);
 -- ── quiz_attempts ────────────────────────────────────────────
 CREATE INDEX idx_quiz_attempts_quiz_student ON quiz_attempts (quiz_id, student_id);
 CREATE INDEX idx_quiz_attempts_student      ON quiz_attempts (student_id);
+-- autoSubmit + countAttempts filter na submitted — pokriva WHERE submittedAt IS NOT NULL
+CREATE INDEX idx_quiz_attempts_quiz_student_submitted ON quiz_attempts (quiz_id, student_id, "submittedAt");
 
 -- ── attempt_answers ──────────────────────────────────────────
 CREATE INDEX idx_attempt_answers_attempt ON attempt_answers (attempt_id);
@@ -174,3 +240,35 @@ CREATE INDEX idx_activity_submissions_activity ON activity_submissions (activity
 
 -- ── submission_files ─────────────────────────────────────────
 CREATE INDEX idx_submission_files_submission ON submission_files (submission_id);
+
+-- ── assistant_todos ──────────────────────────────────────────
+-- listByAssistant — primary access pattern
+CREATE INDEX idx_assistant_todos_assistant ON assistant_todos (assistant_id);
+
+-- ── incident_updates ─────────────────────────────────────────
+-- getIncidentsFull loads updates ordered by created_at per incident
+CREATE INDEX idx_incident_updates_incident ON incident_updates (incident_id, created_at);
+
+-- ── question_tags ─────────────────────────────────────────────
+CREATE INDEX idx_question_tags_bank                   ON question_tags (bank_id);
+CREATE INDEX idx_question_tag_assignments_question    ON question_tag_assignments (question_id);
+CREATE INDEX idx_question_tag_assignments_tag         ON question_tag_assignments (tag_id);
+
+-- ── material_public_tokens ────────────────────────────────────
+CREATE INDEX idx_material_public_tokens_material ON material_public_tokens (material_id);
+CREATE INDEX idx_material_public_tokens_token    ON material_public_tokens (token);
+CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts (is_published, published_at);
+CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts (created_at);
+
+-- ── uptime_checks ─────────────────────────────────────────────
+-- /uptime agregacija filtrira po checked_at i grupiše po service_name
+CREATE INDEX idx_uptime_checks_checked_service
+  ON uptime_checks (checked_at DESC, service_name);
+
+-- ── audit_logs ────────────────────────────────────────────────
+-- Faculty-scoped view (faculty_manager / assistant)
+CREATE INDEX idx_audit_faculty_created ON audit_logs (faculty_id, created_at DESC);
+-- Actor-scoped lookups
+CREATE INDEX idx_audit_actor_created   ON audit_logs (actor_id,   created_at DESC);
+-- Purge cron (DELETE WHERE created_at < cutoff)
+CREATE INDEX idx_audit_created_at      ON audit_logs (created_at DESC);

@@ -1,14 +1,15 @@
-﻿import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { Err, Ok, Result } from "../../../shared/result";
 import { StudentSheetView, SheetColumnView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IStudentSheetQueryRepository } from "../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
-import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
+import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
+import { cacheKey } from "../../../shared/cacheKey";
 
 const SHEET_TTL = 30; // seconds
 
@@ -16,7 +17,6 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   constructor(
     private studentSheetQueryRepo: IStudentSheetQueryRepository,
     private sheetBaseRepo: IScoreSheetBaseRepository,
-    private subjectRepo: ISubjectBaseRepository,
     private enrollementRepo: ISubjectEnrollmentRepository,
   ) {}
 
@@ -25,16 +25,16 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   }
 
   async getSheetForStudent(studentId: number, sheetId: number): Promise<Result<StudentSheetView>> {
-    const cacheKey = `sheet:${sheetId}:student:${studentId}`;
+    const sheetCacheKey = cacheKey("sheet", sheetId, "student", studentId);
     try {
-      const view = await getOrSet<StudentSheetView>(cacheKey, SHEET_TTL, () =>
+      const view = await getOrSet<StudentSheetView>(sheetCacheKey, SHEET_TTL, () =>
         this._fetchSheetView(studentId, sheetId),
       );
       return Ok(view);
-    } catch (err: any) {
-      if (err?.message === "NOT_FOUND")
+    } catch (err: unknown) {
+      if (err instanceof Error && err.message === "NOT_FOUND")
         return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
-      if (err?.message === "FORBIDDEN")
+      if (err instanceof Error && err.message === "FORBIDDEN")
         return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
       // Valkey down — fall back directly to DB
       return this._fetchSheetViewAsResult(studentId, sheetId);
@@ -43,7 +43,7 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
 
   /** Called by CellService after a cell write to bust this student's cached view. */
   async invalidateSheetCache(studentId: number, sheetId: number): Promise<void> {
-    await invalidate(`sheet:${sheetId}:student:${studentId}`);
+    await invalidate(cacheKey("sheet", sheetId, "student", studentId));
   }
 
   // ── private helpers ──────────────────────────────────────────────────────────
@@ -76,12 +76,12 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
     return Ok(this._buildView(studentId, sheet));
   }
 
-  private _buildView(studentId: number, sheet: any): StudentSheetView {
-    sheet.columns.sort((a: any, b: any) => a.position - b.position);
-    const studentRow = sheet.rows.find((r: any) => r.studentId === studentId) ?? null;
+  private _buildView(studentId: number, sheet: ScoreSheet): StudentSheetView {
+    sheet.columns.sort((a, b) => a.position - b.position);
+    const studentRow = sheet.rows.find((r) => r.studentId === studentId) ?? null;
     const visibleColumns: SheetColumnView[] = sheet.columns
-      .filter((c: any) => !c.isHidden)
-      .map((c: any) => ({
+      .filter((c) => !c.isHidden)
+      .map((c) => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints,
         position: c.position, formula: c.formula,
       }));

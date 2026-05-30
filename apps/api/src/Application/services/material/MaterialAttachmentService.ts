@@ -1,28 +1,19 @@
-﻿import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, Err } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
+import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-
-const ALLOWED_MIME_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/vnd.ms-powerpoint",
-  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-  "application/zip",
-  "application/x-zip-compressed",
-  "text/plain",
-]);
-
-export class MaterialAttachmentService {
+export class MaterialAttachmentService implements IMaterialAttachmentService {
   constructor(
     private readonly materialRepo: IMaterialRepository,
     private readonly attachmentRepo: IMaterialAttachmentRepository,
     private readonly storage: IFileStorageProvider,
+    private readonly logger: ILogger,
   ) {}
 
   async upload(
@@ -32,11 +23,11 @@ export class MaterialAttachmentService {
     mimeType: string,
     buffer: Buffer,
   ): Promise<Result<MaterialAttachment>> {
-    if (buffer.byteLength > MAX_FILE_SIZE) {
+    if (buffer.byteLength > MAX_ATTACHMENT_SIZE) {
       return Err("Fajl ne sme biti veći od 10 MB", StatusByCode[ErrorCode.VALIDATION]);
     }
 
-    if (!ALLOWED_MIME_TYPES.has(mimeType)) {
+    if (!ALLOWED_ATTACHMENT_MIME_TYPES.has(mimeType)) {
       return Err("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT", StatusByCode[ErrorCode.VALIDATION]);
     }
 
@@ -46,10 +37,10 @@ export class MaterialAttachmentService {
 
     let uploaded;
     try {
-      uploaded = await this.storage.upload(fileName, mimeType, buffer, `materials/${materialId}`);
+      uploaded = await this.storage.upload(fileName, mimeType, buffer, `materials/${materialId}`, true);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri upload-u fajla: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[MaterialAttachmentService.upload] storage error", { materialId, fileName, error: e });
+      return Err("Greška pri upload-u fajla",  StatusByCode[ErrorCode.INTERNAL]);
     }
 
     return this.attachmentRepo.create(materialId, uploaded.fileId, uploaded.fileName, uploaded.mimeType, uploaded.size);
@@ -73,8 +64,8 @@ export class MaterialAttachmentService {
 
     try {
       await this.storage.delete(attachResult.value.fileId);
-    } catch {
-      // best-effort
+    } catch (e) {
+      this.logger.warn("[MaterialAttachmentService.delete] storage delete failed (best-effort)", { attachmentId, fileId: attachResult.value.fileId, error: e });
     }
 
     const deleteResult = await this.attachmentRepo.delete(attachmentId, materialId);
@@ -91,8 +82,8 @@ export class MaterialAttachmentService {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
       return Ok(url);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      return Err(`Greška pri dobijanju download linka: ${msg}`, StatusByCode[ErrorCode.INTERNAL]);
+      this.logger.error("[MaterialAttachmentService.getDownloadUrl] storage error", { attachmentId, error: e });
+      return Err("Greška pri dobijanju download linka",  StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

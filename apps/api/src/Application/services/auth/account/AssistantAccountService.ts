@@ -1,14 +1,14 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { Result, Err, Ok } from "../../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
+import { UpdateAssistantProfileDto } from "../../../../Domain/dto/auth/UpdateAssistantProfileDto";
 import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProfileDto";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-
-const SALT_ROUNDS = Math.max(12, parseInt(process.env.SALT_ROUNDS ?? "12"));
+import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
 
 export class AssistantAccountService implements IAssistantAccountService {
   constructor(
@@ -17,8 +17,8 @@ export class AssistantAccountService implements IAssistantAccountService {
   ) {}
 
   async changePassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    if (dto.newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (dto.newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
     const assistant = assistantResult.value;
@@ -37,7 +37,7 @@ export class AssistantAccountService implements IAssistantAccountService {
     return Ok(result.value);
   }
 
-  async updateProfile(assistantId: number, dto: { firstName?: string; lastName?: string; email?: string }): Promise<Result<void>> {
+  async updateProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>> {
     const result = await this.assistantRepo.findById(assistantId);
     if (!result.ok) return result;
     const assistant = result.value;
@@ -70,14 +70,14 @@ export class AssistantAccountService implements IAssistantAccountService {
     const token = crypto.randomUUID();
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "assistant" }));
-    const resetLink = `${process.env.CLIENT_URL ?? ""}/reset-password?token=${token}`;
+    const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
     await this.emailService.sendPasswordResetLink(email, resetLink);
     return Ok(undefined);
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    if (newPassword.length < 6)
-      return Err("Nova lozinka mora imati najmanje 6 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+    if (newPassword.length < 8)
+      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);

@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, or, sql } from "drizzle-orm";
+import { eq, and, asc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
@@ -7,14 +7,33 @@ import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISu
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
-function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
+// Safe subset — never read passwordHash / totpSecret for display
+const ASSISTANT_SAFE_COLS = {
+  id: assistants.id,
+  firstName: assistants.firstName,
+  lastName: assistants.lastName,
+  email: assistants.email,
+  isActive: assistants.isActive,
+};
+
+type AssistantSafe = Pick<typeof assistants.$inferSelect, "id" | "firstName" | "lastName" | "email" | "isActive">;
+
+function rowToAssistant(row: AssistantSafe): Assistant {
   return Object.assign(new Assistant(), row);
 }
 
-function rowToSubject(row: typeof subjects.$inferSelect, assistant?: typeof assistants.$inferSelect): Subject {
-  const s = Object.assign(new Subject(), row) as Subject;
-  s.academicYear = (row as any).academicYear ?? (row as any).academic_year ?? "";
-  s.sortOrder = (row as any).sortOrder ?? (row as any).sort_order ?? 0;
+function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSafe): Subject {
+  const s = new Subject();
+  s.id                  = row.id;
+  s.name                = row.name;
+  s.code                = row.code;
+  s.academicYear        = row.academicYear;
+  s.sortOrder           = row.sortOrder;
+  s.absenceThreshold    = row.absenceThreshold;
+  s.isActive            = row.isActive;
+  s.allowSelfEnrollment = row.allowSelfEnrollment;
+  s.smer                = row.smer;
+  s.createdAt           = row.createdAt;
   if (assistant) s.assistant = rowToAssistant(assistant);
   return s;
 }
@@ -24,7 +43,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findAll(): Promise<Result<Subject[]>> {
     try {
-      const rows = await this.db.select({ subject: subjects, assistant: assistants })
+      const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
         .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .orderBy(asc(subjects.name));
       return Ok(rows.map(r => rowToSubject(r.subject, r.assistant ?? undefined)));
@@ -46,7 +65,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async findById(id: number): Promise<Result<Subject | null>> {
     try {
-      const rows = await this.db.select({ subject: subjects, assistant: assistants })
+      const rows = await this.db.select({ subject: subjects, assistant: ASSISTANT_SAFE_COLS })
         .from(subjects).leftJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(eq(subjects.id, id)).limit(1);
       if (!rows[0]) return Ok(null);
@@ -76,6 +95,9 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   }
 
   async save(data: Partial<Subject>): Promise<Result<Subject>> {
+    const assistantId = data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id;
+    if (!assistantId) return Err("Asistent je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+
     try {
       const insert: typeof subjects.$inferInsert = {
         name: data.name!, code: data.code!,
@@ -85,7 +107,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
         smer: data.smer ?? "PR",
-        assistant_id: (data.assistant as any)?.id ?? (data as any).assistant_id,
+        assistant_id: assistantId,
       };
       const [row] = await this.db.insert(subjects).values(insert).returning();
       const result = rowToSubject(row);
@@ -136,13 +158,15 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
   }
 
   async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
+    if (orderedIds.length === 0) return Ok(undefined);
     try {
-      await this.db.transaction(async (tx) => {
-        for (let i = 0; i < orderedIds.length; i++) {
-          await tx.update(subjects).set({ sortOrder: i })
-            .where(and(eq(subjects.id, orderedIds[i]), eq(subjects.assistant_id, assistantId)));
-        }
-      });
+      const caseExpr = sql`CASE ${sql.join(
+        orderedIds.map((id, i) => sql`WHEN ${subjects.id} = ${id} THEN ${i}`),
+        sql` `,
+      )} END`;
+      await this.db.update(subjects)
+        .set({ sortOrder: caseExpr })
+        .where(and(inArray(subjects.id, orderedIds), eq(subjects.assistant_id, assistantId)));
       return Ok(undefined);
     } catch {
       return Err("Greška pri čuvanju redosleda predmeta", StatusByCode[ErrorCode.INTERNAL]);

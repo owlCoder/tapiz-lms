@@ -8,6 +8,7 @@ export class ScoreSheet {
   name!: string;
   academicYear!: string;
   isActive!: boolean;
+  isLocked!: boolean;
   createdAt!: Date;
   updatedAt!: Date;
   subject!: Subject;

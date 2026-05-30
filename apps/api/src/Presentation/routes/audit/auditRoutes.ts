@@ -1,0 +1,30 @@
+import { Hono } from "hono";
+import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
+import { authenticate, authorize } from "../../middleware/auth";
+import { sendError } from "../../middleware/errorHandler";
+import { parseQuery } from "../../middleware/validate";
+import { auditQuerySchema } from "../../schemas/auditSchemas";
+
+export function createAuditRouter(auditService: IAuditService): Hono {
+  const r = new Hono();
+
+  // super_admin sees all logs (optionally filtered by facultyId)
+  r.get("/", authenticate, authorize("super_admin"), async (c) => {
+    const query = parseQuery(c, auditQuerySchema);
+    const result = await auditService.getAll(query);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // faculty_manager sees only their faculty's logs
+  r.get("/my-faculty", authenticate, authorize("faculty_manager"), async (c) => {
+    const user = c.get("user");
+    if (!user.facultyId) return sendError(c, "Menadžer nije vezan za fakultet", 403);
+    const query = parseQuery(c, auditQuerySchema);
+    const result = await auditService.getForFaculty(user.facultyId, query);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  return r;
+}

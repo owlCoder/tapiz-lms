@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc, or, ilike, sql, count } from "drizzle-orm";
+import { eq, and, asc, desc, or, ilike, sql, count, SQL } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { students } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
@@ -11,7 +11,9 @@ const PUBLIC_COLS = {
   id: students.id, smer: students.smer, indexNumber: students.indexNumber,
   enrollmentYear: students.enrollmentYear, lastName: students.lastName,
   firstName: students.firstName, email: students.email,
-  isActive: students.isActive, createdAt: students.createdAt, grupa: students.grupa,
+  isActive: students.isActive, isApproved: students.isApproved,
+  createdAt: students.createdAt, grupa: students.grupa,
+  universityId: students.universityId, facultyId: students.facultyId,
 };
 
 function rowToStudent(row: object): Student {
@@ -31,13 +33,15 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
-  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc"): Promise<Result<PageResult<Student>>> {
+  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number): Promise<Result<PageResult<Student>>> {
     try {
-      const conditions: ReturnType<typeof eq>[] = [];
-      if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()) as any);
-      if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear) as any);
+      const conditions: ReturnType<typeof eq>[] = [eq(students.isApproved, true)];
+      if (universityId) conditions.push(eq(students.universityId, universityId));
+      if (facultyId) conditions.push(eq(students.facultyId, facultyId));
+      if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()));
+      if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
 
-      let searchCondition: any = undefined;
+      let searchCondition: SQL | undefined = undefined;
       if (search?.trim()) {
         const trimmed = search.trim().toLowerCase();
         const fullMatch = trimmed.match(/^(\w+)?\s*(\d+)\/(\d{4})$/);
@@ -45,7 +49,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
           const searchSmer = fullMatch[1]?.toUpperCase();
           const indexNum = parseInt(fullMatch[2], 10);
           const searchYear = parseInt(fullMatch[3], 10);
-          const parts: any[] = [eq(students.indexNumber, indexNum), eq(students.enrollmentYear, searchYear)];
+          const parts: SQL[] = [eq(students.indexNumber, indexNum), eq(students.enrollmentYear, searchYear)];
           if (searchSmer) parts.push(eq(students.smer, searchSmer));
           searchCondition = and(...parts);
         } else if (/^\w*\s*\d+$/.test(trimmed)) {
@@ -53,7 +57,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
           const searchSmer = parts.length === 2 ? parts[0].toUpperCase() : undefined;
           const prefix = parts.length === 2 ? parts[1] : parts[0];
           const castCond = sql`CAST(${students.indexNumber} AS TEXT) LIKE ${prefix + "%"}`;
-          searchCondition = searchSmer ? and(castCond as any, eq(students.smer, searchSmer)) : castCond;
+          searchCondition = searchSmer ? and(castCond, eq(students.smer, searchSmer)) : castCond;
         } else {
           const term = `%${trimmed}%`;
           searchCondition = or(ilike(students.lastName, term), ilike(students.firstName, term), ilike(students.email, term));
@@ -61,7 +65,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       }
 
       const allConds = [...conditions, ...(searchCondition ? [searchCondition] : [])];
-      const where = allConds.length > 0 ? and(...allConds as any) : undefined;
+      const where = allConds.length > 0 ? and(...allConds) : undefined;
 
       const orderFn = sortDir === "desc" ? desc : asc;
       const primaryOrder = sortField === "indexNumber" ? orderFn(students.indexNumber)
@@ -70,10 +74,12 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         : orderFn(students.lastName);
       const secondaryOrder = sortField === "indexNumber" ? asc(students.lastName) : asc(students.firstName);
 
-      const [{ total }] = await this.db.select({ total: count() }).from(students).where(where as any);
-      const rows = await this.db.select(PUBLIC_COLS).from(students).where(where as any)
-        .orderBy(primaryOrder, secondaryOrder)
-        .limit(query.limit).offset((query.page - 1) * query.limit);
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() }).from(students).where(where),
+        this.db.select(PUBLIC_COLS).from(students).where(where)
+          .orderBy(primaryOrder, secondaryOrder)
+          .limit(query.limit).offset((query.page - 1) * query.limit),
+      ]);
 
       return Ok({ data: rows.map(rowToStudent), total: Number(total), page: query.page, limit: query.limit, totalPages: Math.ceil(Number(total) / query.limit) });
     } catch {
@@ -87,9 +93,10 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         id: students.id, smer: students.smer, indexNumber: students.indexNumber,
         enrollmentYear: students.enrollmentYear, lastName: students.lastName,
         firstName: students.firstName, email: students.email, grupa: students.grupa,
+        universityId: students.universityId, facultyId: students.facultyId,
       }).from(students).where(eq(students.id, id)).limit(1);
       if (!rows[0]) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      return Ok(rowToStudent(rows[0] as any));
+      return Ok(rowToStudent(rows[0]));
     } catch {
       return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -149,6 +156,55 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Ok(Number(total));
     } catch {
       return Err("Greška pri brojanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setActive(id: number, isActive: boolean): Promise<Result<void>> {
+    try {
+      await this.db.update(students).set({ isActive }).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju statusa studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async setApproved(id: number, isApproved: boolean): Promise<Result<void>> {
+    try {
+      await this.db.update(students).set({ isApproved }).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri ažuriranju odobrenja studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>> {
+    try {
+      await this.db.update(students).set({ universityId, facultyId }).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch {
+      return Err("Greška pri promeni fakulteta studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findByFaculty(facultyId: number): Promise<Result<Student[]>> {
+    try {
+      const rows = await this.db.select(PUBLIC_COLS).from(students)
+        .where(and(eq(students.facultyId, facultyId), eq(students.isActive, true)))
+        .orderBy(asc(students.lastName), asc(students.firstName));
+      return Ok(rows.map(rowToStudent));
+    } catch {
+      return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findPendingByFaculty(facultyId: number): Promise<Result<Student[]>> {
+    try {
+      const rows = await this.db.select(PUBLIC_COLS).from(students)
+        .where(and(eq(students.facultyId, facultyId), eq(students.isApproved, false)))
+        .orderBy(asc(students.createdAt));
+      return Ok(rows.map(rowToStudent));
+    } catch {
+      return Err("Greška pri učitavanju studenata na čekanju", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

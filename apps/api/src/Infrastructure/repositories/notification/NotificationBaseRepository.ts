@@ -1,69 +1,143 @@
-﻿import { eq, and, asc, desc, sql } from "drizzle-orm";
+import { eq, and, or, isNull, sql, desc } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { notifications, subjects } from "../../db/schema";
+import { notifications, notificationReads, subjects, studentSubjects } from "../../db/schema";
 import { Notification, NotificationType } from "../../../Domain/models/Notification";
-import { Student } from "../../../Domain/models/Student";
 import { Subject } from "../../../Domain/models/Subject";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 
-function rowToNotification(row: typeof notifications.$inferSelect, subjectRow?: typeof subjects.$inferSelect | null): Notification {
-  const n = Object.assign(new Notification(), row) as Notification;
+function rowToNotification(
+  row: typeof notifications.$inferSelect,
+  isRead: boolean,
+  subjectRow?: typeof subjects.$inferSelect | null,
+): Notification {
+  const n = new Notification();
+  n.id = row.id;
   n.type = row.type as NotificationType;
+  n.message = row.message;
+  n.isRead = isRead;
+  n.assistantId = row.assistant_id;
+  n.targetStudentId = row.target_student_id;
+  n.createdAt = row.createdAt;
   if (subjectRow) n.subject = Object.assign(new Subject(), subjectRow);
   return n;
 }
 
+// A student can see a notification if:
+//  - it is targeted at them (target_student_id = studentId), OR
+//  - it is a broadcast (target_student_id IS NULL) and they are enrolled in the subject.
+//
+// Implemented as a LEFT JOIN on student_subjects instead of a correlated EXISTS subquery
+// so the planner can use the index on (student_id, subject_id) as a hash join rather
+// than evaluating a subquery per row.
+function visibleToStudent(studentId: number) {
+  return or(
+    eq(notifications.target_student_id, studentId),
+    and(
+      isNull(notifications.target_student_id),
+      sql`${studentSubjects.student_id} IS NOT NULL`,
+    ),
+  );
+}
+
+// JOIN condition used alongside visibleToStudent — must be applied as a leftJoin.
+const enrollmentJoin = (studentId: number) =>
+  and(
+    eq(studentSubjects.subject_id, notifications.subject_id),
+    eq(studentSubjects.student_id, studentId),
+  );
+
 export class NotificationBaseRepository implements INotificationBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async findUnreadByStudent(studentId: number): Promise<Result<Notification[]>> {
-    try {
-      const rows = await this.db.select({ n: notifications, s: subjects })
-        .from(notifications).leftJoin(subjects, eq(notifications.subject_id, subjects.id))
-        .where(and(eq(notifications.student_id, studentId), eq(notifications.isRead, false)))
-        .orderBy(desc(notifications.createdAt)).limit(20);
-      return Ok(rows.map(r => rowToNotification(r.n, r.s)));
-    } catch {
-      return Err("Greška pri učitavanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
-
-  async findAllByStudent(studentId: number): Promise<Result<Notification[]>> {
-    try {
-      const rows = await this.db.select({ n: notifications, s: subjects })
-        .from(notifications).leftJoin(subjects, eq(notifications.subject_id, subjects.id))
-        .where(eq(notifications.student_id, studentId))
-        .orderBy(desc(notifications.createdAt)).limit(50);
-      return Ok(rows.map(r => rowToNotification(r.n, r.s)));
-    } catch {
-      return Err("Greška pri učitavanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
-
   async findAllByStudentPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>> {
     try {
-      const where = eq(notifications.student_id, studentId);
-      const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` }).from(notifications).where(where);
-      const rows = await this.db.select({ n: notifications, s: subjects })
-        .from(notifications).leftJoin(subjects, eq(notifications.subject_id, subjects.id))
-        .where(where).orderBy(desc(notifications.createdAt))
-        .limit(query.limit).offset((query.page - 1) * query.limit);
+      const visible = visibleToStudent(studentId);
+      const [{ total }] = await this.db
+        .select({ total: sql<number>`count(distinct ${notifications.id})::int` })
+        .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
+        .where(visible);
+
+      const rows = await this.db
+        .select({
+          n: notifications,
+          s: subjects,
+          readAt: notificationReads.readAt,
+        })
+        .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
+        .leftJoin(subjects, eq(notifications.subject_id, subjects.id))
+        .leftJoin(
+          notificationReads,
+          and(
+            eq(notificationReads.notification_id, notifications.id),
+            eq(notificationReads.student_id, studentId),
+          ),
+        )
+        .where(visible)
+        .orderBy(desc(notifications.createdAt))
+        .limit(query.limit)
+        .offset((query.page - 1) * query.limit);
+
       return Ok({
-        data: rows.map(r => rowToNotification(r.n, r.s)),
-        total, page: query.page, limit: query.limit, totalPages: Math.ceil(total / query.limit),
+        data: rows.map((r) => rowToNotification(r.n, r.readAt != null, r.s)),
+        total,
+        page: query.page,
+        limit: query.limit,
+        totalPages: Math.ceil(total / query.limit),
       });
     } catch {
       return Err("Greška pri učitavanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
+  async getUnreadCount(studentId: number): Promise<Result<number>> {
+    try {
+      const visible = visibleToStudent(studentId);
+      const [{ count }] = await this.db
+        .select({ count: sql<number>`count(distinct ${notifications.id})::int` })
+        .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
+        .leftJoin(
+          notificationReads,
+          and(
+            eq(notificationReads.notification_id, notifications.id),
+            eq(notificationReads.student_id, studentId),
+          ),
+        )
+        .where(and(visible, isNull(notificationReads.readAt)));
+      return Ok(count);
+    } catch {
+      return Err("Greška pri brojanju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async markAllRead(studentId: number): Promise<Result<void>> {
     try {
-      await this.db.update(notifications).set({ isRead: true })
-        .where(and(eq(notifications.student_id, studentId), eq(notifications.isRead, false)));
+      // Find all visible notification ids not yet read by this student, then insert reads
+      const visible = visibleToStudent(studentId);
+      const unread = await this.db
+        .select({ id: notifications.id })
+        .from(notifications)
+        .leftJoin(studentSubjects, enrollmentJoin(studentId))
+        .leftJoin(
+          notificationReads,
+          and(
+            eq(notificationReads.notification_id, notifications.id),
+            eq(notificationReads.student_id, studentId),
+          ),
+        )
+        .where(and(visible, isNull(notificationReads.readAt)));
+
+      if (unread.length === 0) return Ok(undefined);
+
+      await this.db
+        .insert(notificationReads)
+        .values(unread.map((r) => ({ notification_id: r.id, student_id: studentId })))
+        .onConflictDoNothing();
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
@@ -72,45 +146,60 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
 
   async markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
     try {
-      await this.db.update(notifications).set({ isRead: true })
-        .where(and(eq(notifications.id, notificationId), eq(notifications.student_id, studentId)));
+      await this.db
+        .insert(notificationReads)
+        .values({ notification_id: notificationId, student_id: studentId })
+        .onConflictDoNothing();
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju notifikacije", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async create(student: Student, subject: Subject | undefined, type: NotificationType, message: string): Promise<Result<Notification>> {
+  async createBroadcast(
+    assistantId: number,
+    subjectId: number | null,
+    type: NotificationType,
+    message: string,
+    targetStudentId?: number | null,
+  ): Promise<Result<{ id: number }>> {
     try {
-      const [row] = await this.db.insert(notifications).values({
-        student_id: student.id, subject_id: subject?.id ?? null, type, message,
-      }).returning();
-      const n = rowToNotification(row, subject ? Object.assign({}, subject) as any : null);
-      if (subject) n.subject = subject;
-      return Ok(n);
+      const [row] = await this.db
+        .insert(notifications)
+        .values({ assistant_id: assistantId, subject_id: subjectId, type, message, target_student_id: targetStudentId ?? null })
+        .returning({ id: notifications.id });
+      return Ok({ id: row.id });
     } catch {
       return Err("Greška pri kreiranju notifikacije", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async existsUnread(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>> {
+  async existsUnreadForStudent(studentId: number, subjectId: number, type: NotificationType): Promise<Result<boolean>> {
     try {
-      const [{ total }] = await this.db.select({ total: sql<number>`count(*)::int` }).from(notifications)
-        .where(and(eq(notifications.student_id, studentId), eq(notifications.subject_id, subjectId), eq(notifications.type, type), eq(notifications.isRead, false)));
-      return Ok(total > 0);
+      const [{ count }] = await this.db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(notifications)
+        .leftJoin(
+          notificationReads,
+          and(
+            eq(notificationReads.notification_id, notifications.id),
+            eq(notificationReads.student_id, studentId),
+          ),
+        )
+        .where(
+          and(
+            eq(notifications.subject_id, subjectId),
+            eq(notifications.type, type),
+            or(
+              eq(notifications.target_student_id, studentId),
+              isNull(notifications.target_student_id),
+            ),
+            isNull(notificationReads.readAt),
+          ),
+        );
+      return Ok(count > 0);
     } catch {
       return Err("Greška pri proveri notifikacija", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
-
-  async createMany(studentIds: number[], subjectId: number | null, type: NotificationType, message: string): Promise<Result<number>> {
-    if (studentIds.length === 0) return Ok(0);
-    try {
-      const values = studentIds.map(sid => ({ student_id: sid, subject_id: subjectId, type, message }));
-      await this.db.insert(notifications).values(values);
-      return Ok(studentIds.length);
-    } catch {
-      return Err("Greška pri slanju obaveštenja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

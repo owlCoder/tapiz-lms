@@ -3,6 +3,107 @@
 -- Run this first, then run 02_indexes.sql
 -- ============================================================
 
+-- ── universities ─────────────────────────────────────────────
+CREATE TABLE universities (
+  id                  SERIAL        PRIMARY KEY,
+  name                TEXT          NOT NULL,
+  short_name          TEXT          NOT NULL,
+  city                TEXT,
+  country             TEXT                     DEFAULT 'Serbia',
+  contact_email       TEXT,
+  website             TEXT,
+  plan                TEXT          NOT NULL    DEFAULT 'starter',
+  license_active      BOOLEAN                  DEFAULT FALSE,
+  license_expires_at  TIMESTAMPTZ,
+  license_updated_at  TIMESTAMPTZ,
+  is_active           BOOLEAN                  DEFAULT TRUE,
+  created_at          TIMESTAMPTZ              DEFAULT NOW()
+);
+
+-- ── faculties ────────────────────────────────────────────────
+CREATE TABLE faculties (
+  id                  SERIAL        PRIMARY KEY,
+  university_id       INTEGER       NOT NULL REFERENCES universities(id),
+  name                TEXT          NOT NULL,
+  short_name          TEXT          NOT NULL,
+  city                TEXT,
+  contact_email       TEXT,
+  website             TEXT,
+  plan                TEXT          NOT NULL    DEFAULT 'starter',
+  license_active      BOOLEAN                  DEFAULT FALSE,
+  license_expires_at  TIMESTAMPTZ,
+  license_updated_at  TIMESTAMPTZ,
+  is_active           BOOLEAN                  DEFAULT TRUE,
+  logo_url            VARCHAR(500),
+  logo_file_id        VARCHAR(500),
+  created_at          TIMESTAMPTZ              DEFAULT NOW()
+);
+
+-- ── departments ──────────────────────────────────────────────
+CREATE TABLE departments (
+  id           SERIAL  PRIMARY KEY,
+  faculty_id   INTEGER NOT NULL REFERENCES faculties(id),
+  name         TEXT    NOT NULL,
+  short_name   TEXT,
+  is_active    BOOLEAN DEFAULT TRUE,
+  created_at   TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ── chairs ───────────────────────────────────────────────────
+CREATE TABLE chairs (
+  id             SERIAL  PRIMARY KEY,
+  department_id  INTEGER NOT NULL REFERENCES departments(id),
+  name           TEXT    NOT NULL,
+  short_name     TEXT,
+  is_active      BOOLEAN DEFAULT TRUE,
+  created_at     TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ── study_programs ───────────────────────────────────────────
+CREATE TABLE study_programs (
+  id           SERIAL        PRIMARY KEY,
+  faculty_id   INTEGER       NOT NULL REFERENCES faculties(id),
+  name         TEXT          NOT NULL,
+  short_name   VARCHAR(20)   NOT NULL,
+  full_name    TEXT,
+  english_name TEXT,
+  is_active    BOOLEAN                  DEFAULT TRUE,
+  created_at   TIMESTAMPTZ              DEFAULT NOW()
+);
+
+-- ── super_admins ─────────────────────────────────────────────
+CREATE TABLE super_admins (
+  id                    SERIAL        PRIMARY KEY,
+  email                 TEXT          NOT NULL UNIQUE,
+  password_hash         TEXT          NOT NULL,
+  first_name            TEXT          NOT NULL,
+  last_name             TEXT          NOT NULL,
+  two_factor_enabled    BOOLEAN                DEFAULT TRUE,
+  two_factor_method     TEXT                   DEFAULT 'totp',
+  totp_secret           TEXT,
+  totp_recovery_codes   TEXT,
+  last_login_at         TIMESTAMPTZ,
+  is_active             BOOLEAN                DEFAULT TRUE,
+  created_at            TIMESTAMPTZ            DEFAULT NOW()
+);
+
+-- ── faculty_managers ─────────────────────────────────────────
+CREATE TABLE faculty_managers (
+  id                    SERIAL        PRIMARY KEY,
+  faculty_id            INTEGER       NOT NULL REFERENCES faculties(id),
+  email                 TEXT          NOT NULL UNIQUE,
+  password_hash         TEXT          NOT NULL,
+  first_name            TEXT          NOT NULL,
+  last_name             TEXT          NOT NULL,
+  two_factor_enabled    BOOLEAN                DEFAULT TRUE,
+  two_factor_method     TEXT                   DEFAULT 'totp',
+  totp_secret           TEXT,
+  totp_recovery_codes   TEXT,
+  last_login_at         TIMESTAMPTZ,
+  is_active             BOOLEAN                DEFAULT TRUE,
+  created_at            TIMESTAMPTZ            DEFAULT NOW()
+);
+
 -- ── assistants ───────────────────────────────────────────────
 CREATE TABLE assistants (
   id                    SERIAL        PRIMARY KEY,
@@ -16,7 +117,12 @@ CREATE TABLE assistants (
   "totpSecret"          TEXT,
   "totpRecoveryCodes"   TEXT,
   "lastLoginAt"         TIMESTAMPTZ            DEFAULT NULL,
-  "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  -- Institutional affiliation (nullable)
+  "universityId"        INTEGER                REFERENCES universities(id),
+  "facultyId"           INTEGER                REFERENCES faculties(id),
+  "departmentId"        INTEGER                REFERENCES departments(id) ON DELETE SET NULL,
+  "chairId"             INTEGER                REFERENCES chairs(id) ON DELETE SET NULL
 );
 
 -- ── subjects ─────────────────────────────────────────────────
@@ -55,12 +161,16 @@ CREATE TABLE students (
   email                 VARCHAR(150)  NOT NULL UNIQUE,
   "passwordHash"        TEXT          NOT NULL,
   "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
+  "isApproved"          BOOLEAN       NOT NULL DEFAULT FALSE,
   "twoFactorEnabled"    BOOLEAN       NOT NULL DEFAULT FALSE,
   "twoFactorMethod"     VARCHAR(10)   NOT NULL DEFAULT 'email',
   "totpSecret"          TEXT,
   "totpRecoveryCodes"   TEXT,
   grupa                 SMALLINT,
   "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  -- Institutional affiliation (nullable)
+  "universityId"        INTEGER                REFERENCES universities(id),
+  "facultyId"           INTEGER                REFERENCES faculties(id),
   UNIQUE (smer, "indexNumber", "enrollmentYear")
 );
 
@@ -73,7 +183,8 @@ CREATE TABLE sessions (
   "isActive"       BOOLEAN       NOT NULL DEFAULT TRUE,
   "sessionType"    VARCHAR(50)   NOT NULL DEFAULT 'Računarske vežbe',
   "createdAt"      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-  subject_id       INTEGER       NOT NULL REFERENCES subjects(id)
+  subject_id       INTEGER       NOT NULL REFERENCES subjects(id),
+  UNIQUE ("sessionNumber", "sessionType", subject_id)
 );
 
 -- ── attendances ──────────────────────────────────────────────
@@ -94,15 +205,26 @@ CREATE TABLE student_subjects (
   UNIQUE (student_id, subject_id)
 );
 
--- ── notifications ────────────────────────────────────────────
+-- ── notifications (broadcast model) ──────────────────────────
+-- One row per send action. Recipients determined by enrollment or target_student_id.
 CREATE TABLE notifications (
-  id          SERIAL       PRIMARY KEY,
-  student_id  INTEGER      NOT NULL REFERENCES students(id)  ON DELETE CASCADE,
-  subject_id  INTEGER               REFERENCES subjects(id)  ON DELETE CASCADE,
-  type        VARCHAR(50)  NOT NULL DEFAULT 'ABSENCE_WARNING',
-  message     TEXT         NOT NULL,
-  "isRead"    BOOLEAN      NOT NULL DEFAULT FALSE,
-  "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+  id                SERIAL       PRIMARY KEY,
+  subject_id        INTEGER               REFERENCES subjects(id)   ON DELETE CASCADE,
+  assistant_id      INTEGER               REFERENCES assistants(id) ON DELETE SET NULL,
+  type              VARCHAR(50)  NOT NULL DEFAULT 'ABSENCE_WARNING',
+  message           TEXT         NOT NULL,
+  -- NULL = broadcast to all enrolled; non-null = targeted to one student
+  target_student_id INTEGER               REFERENCES students(id)   ON DELETE CASCADE,
+  "createdAt"       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- ── notification_reads ───────────────────────────────────────
+-- Tracks per-student read status. Absence of row = unread.
+CREATE TABLE notification_reads (
+  notification_id  INTEGER      NOT NULL REFERENCES notifications(id) ON DELETE CASCADE,
+  student_id       INTEGER      NOT NULL REFERENCES students(id)      ON DELETE CASCADE,
+  "readAt"         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (notification_id, student_id)
 );
 
 -- ── score_sheets ─────────────────────────────────────────────
@@ -111,6 +233,7 @@ CREATE TABLE score_sheets (
   name            VARCHAR(200)  NOT NULL,
   "academicYear"  VARCHAR(20)   NOT NULL,
   "isActive"      BOOLEAN       NOT NULL DEFAULT TRUE,
+  is_locked       BOOLEAN       NOT NULL DEFAULT FALSE,
   "createdAt"     TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   "updatedAt"     TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   subject_id      INTEGER       NOT NULL REFERENCES subjects(id)   ON DELETE CASCADE,
@@ -166,8 +289,9 @@ CREATE TABLE forms (
   id            SERIAL        PRIMARY KEY,
   title         VARCHAR(200)  NOT NULL,
   description   TEXT,
-  "publicToken" VARCHAR(64)   NOT NULL UNIQUE,
-  "isActive"    BOOLEAN       NOT NULL DEFAULT TRUE,
+  "publicToken"       VARCHAR(64)   NOT NULL UNIQUE,
+  "isActive"          BOOLEAN       NOT NULL DEFAULT TRUE,
+  "isResultsPublic"   BOOLEAN       NOT NULL DEFAULT FALSE,
   "openAt"      TIMESTAMPTZ,
   "closeAt"     TIMESTAMPTZ,
   assistant_id  INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
@@ -295,7 +419,7 @@ CREATE TABLE quizzes (
 CREATE TABLE quiz_questions (
   id          SERIAL  PRIMARY KEY,
   quiz_id     INTEGER NOT NULL REFERENCES quizzes(id)   ON DELETE CASCADE,
-  question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE RESTRICT,
+  question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
   position    INTEGER NOT NULL DEFAULT 0,
   UNIQUE (quiz_id, question_id)
 );
@@ -310,8 +434,13 @@ CREATE TABLE quiz_attempts (
   "startedAt"     TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
   "submittedAt"   TIMESTAMPTZ,
   score           DOUBLE PRECISION,
-  "maxScore"      DOUBLE PRECISION
+  "maxScore"      DOUBLE PRECISION,
+  "draftAnswers"  JSONB            DEFAULT '{}'
 );
+-- Sprečava višestruke aktivne pokušaje za isti student/kviz
+CREATE UNIQUE INDEX uq_quiz_attempt_active
+  ON quiz_attempts (quiz_id, student_id)
+  WHERE "submittedAt" IS NULL;
 
 -- ── attempt_answers ──────────────────────────────────────────
 CREATE TABLE attempt_answers (
@@ -372,4 +501,123 @@ CREATE TABLE submission_files (
   "mimeType"    VARCHAR(127)  NOT NULL DEFAULT 'application/octet-stream',
   size          INTEGER       NOT NULL DEFAULT 0,
   "uploadedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+-- ── assistant_todos ──────────────────────────────────────────
+CREATE TABLE assistant_todos (
+  id           SERIAL        PRIMARY KEY,
+  assistant_id INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  content      TEXT          NOT NULL,
+  is_done      BOOLEAN       NOT NULL DEFAULT FALSE,
+  position     INTEGER       NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+-- ── incidents ────────────────────────────────────────────────
+CREATE TYPE incident_severity AS ENUM ('minor', 'major', 'critical');
+CREATE TYPE incident_status   AS ENUM ('investigating', 'identified', 'monitoring', 'resolved');
+
+CREATE TABLE incidents (
+  id           SERIAL             PRIMARY KEY,
+  title        VARCHAR(200)       NOT NULL,
+  translations JSONB,
+  severity     incident_severity  NOT NULL DEFAULT 'minor',
+  status       incident_status    NOT NULL DEFAULT 'investigating',
+  created_at   TIMESTAMPTZ        NOT NULL DEFAULT NOW(),
+  resolved_at  TIMESTAMPTZ
+);
+
+-- ── incident_updates ─────────────────────────────────────────
+CREATE TABLE incident_updates (
+  id           SERIAL       PRIMARY KEY,
+  incident_id  INTEGER      NOT NULL REFERENCES incidents(id) ON DELETE CASCADE,
+  message      TEXT         NOT NULL,
+  translations JSONB,
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- ── question_tags ─────────────────────────────────────────────
+CREATE TABLE question_tags (
+  id       SERIAL       PRIMARY KEY,
+  bank_id  INTEGER      NOT NULL REFERENCES question_banks(id) ON DELETE CASCADE,
+  name     VARCHAR(50)  NOT NULL,
+  color    VARCHAR(7)   NOT NULL DEFAULT '#6366f1',
+  UNIQUE(bank_id, name)
+);
+
+CREATE TABLE question_tag_assignments (
+  question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+  tag_id      INTEGER NOT NULL REFERENCES question_tags(id) ON DELETE CASCADE,
+  PRIMARY KEY (question_id, tag_id)
+);
+
+-- ── material_public_tokens ────────────────────────────────────
+CREATE TABLE material_public_tokens (
+  id          SERIAL      PRIMARY KEY,
+  token       UUID        NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+  material_id INTEGER     NOT NULL REFERENCES materials(id) ON DELETE CASCADE,
+  expires_at  TIMESTAMPTZ NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- ── uptime_checks ─────────────────────────────────────────────
+CREATE TABLE uptime_checks (
+  id               SERIAL       PRIMARY KEY,
+  service_name     VARCHAR(100) NOT NULL,
+  status           VARCHAR(20)  NOT NULL,
+  response_time_ms INTEGER,
+  checked_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- -- news_posts -----------------------------------------------
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'news_post_type') THEN
+    CREATE TYPE news_post_type AS ENUM ('maintenance', 'news', 'info');
+  END IF;
+END $$;
+
+CREATE TABLE news_posts (
+  id                SERIAL         PRIMARY KEY,
+  title             VARCHAR(220)   NOT NULL,
+  summary           TEXT           NOT NULL,
+  content_markdown  TEXT           NOT NULL,
+  type              news_post_type NOT NULL DEFAULT 'news',
+  is_published      BOOLEAN        NOT NULL DEFAULT FALSE,
+  author_id         INTEGER                 REFERENCES super_admins(id) ON DELETE SET NULL,
+  author_role       VARCHAR(30)    NOT NULL DEFAULT 'super_admin',
+  created_at        TIMESTAMPTZ    NOT NULL DEFAULT NOW(),
+  updated_at        TIMESTAMPTZ    NOT NULL DEFAULT NOW(),
+  published_at      TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS idx_news_posts_published   ON news_posts(is_published, published_at);
+CREATE INDEX IF NOT EXISTS idx_news_posts_created_at  ON news_posts(created_at);
+
+-- ── audit_logs ───────────────────────────────────────────────
+CREATE TYPE audit_action AS ENUM (
+  'login', 'logout', 'password_reset', 'two_factor_enabled', 'two_factor_disabled',
+  'session_created', 'session_updated', 'session_deleted',
+  'attendance_added', 'attendance_removed',
+  'student_activated', 'student_deactivated', 'student_faculty_changed',
+  'assistant_activated', 'assistant_deactivated', 'assistant_institution_changed', 'assistant_plan_changed',
+  'sheet_created', 'sheet_deleted', 'sheet_locked', 'sheet_unlocked',
+  'form_created', 'form_deleted',
+  'quiz_created', 'quiz_deleted', 'quiz_published',
+  'assistant_created', 'department_created', 'department_archived', 'chair_created', 'chair_archived',
+  'faculty_created', 'faculty_deleted', 'university_created', 'university_deleted',
+  'manager_created', 'manager_deleted'
+);
+
+CREATE TABLE audit_logs (
+  id          SERIAL        PRIMARY KEY,
+  actor_id    INTEGER       NOT NULL,
+  actor_role  VARCHAR(30)   NOT NULL,
+  faculty_id  INTEGER       REFERENCES faculties(id) ON DELETE SET NULL,
+  action      audit_action  NOT NULL,
+  entity_type VARCHAR(60),
+  entity_id   INTEGER,
+  meta        TEXT,
+  created_at  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );

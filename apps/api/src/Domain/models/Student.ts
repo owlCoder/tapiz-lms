@@ -12,11 +12,14 @@ export class Student {
   passwordHash!: string;
   grupa!: number | null;
   isActive!: boolean;
+  isApproved!: boolean;
   twoFactorEnabled!: boolean;
   twoFactorMethod!: string;
   totpSecret!: string | null;
   totpRecoveryCodes!: string | null;
   createdAt!: Date;
+  universityId!: number | null;
+  facultyId!: number | null;
   attendances?: Attendance[];
   studentSubjects?: StudentSubject[];
 }

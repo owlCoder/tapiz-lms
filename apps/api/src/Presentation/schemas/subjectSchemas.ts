@@ -1,0 +1,63 @@
+import { z } from "zod";
+
+const id = z.coerce.number().int().positive();
+
+export const createSubjectSchema = z.object({
+  name: z.string().min(1).max(100),
+  code: z.string().min(1).max(20),
+  academicYear: z.string().optional(),
+  absenceThreshold: z.number().int().min(0).optional(),
+  smer: z.string().optional(),
+  allowSelfEnrollment: z.boolean().optional(),
+});
+
+export const updateSubjectSchema = z.object({
+  name: z.string().min(1).max(100).optional(),
+  code: z.string().min(1).max(20).optional(),
+  academicYear: z.string().optional(),
+  absenceThreshold: z.number().int().min(0).optional(),
+  smer: z.string().optional(),
+  allowSelfEnrollment: z.boolean().optional(),
+});
+
+export const reorderSchema = z.object({
+  orderedIds: z.array(z.number().int()).min(1),
+});
+
+export const enrollStudentSchema = z.object({
+  studentId: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
+});
+
+export const enrollStudentsBulkSchema = z.object({
+  studentIds: z.array(z.union([z.number().int().positive(), z.string().regex(/^\d+$/)])).min(1),
+});
+
+export const addAssistantSchema = z.object({
+  assistantId: z.union([z.number().int().positive(), z.string().regex(/^\d+$/)]),
+});
+
+export const subjectIdParamSchema = z.object({
+  subjectId: id,
+});
+
+export const idParamSchema = z.object({
+  id,
+});
+
+export const subjectStudentParamSchema = z.object({
+  id,
+  studentId: id,
+});
+
+export const subjectAssistantParamSchema = z.object({
+  id,
+  assistantId: id,
+});
+
+export const availableStudentsQuerySchema = z.object({
+  page: z.coerce.number().int().positive().optional().default(1),
+  limit: z.coerce.number().int().positive().max(100).optional().default(10),
+  smer: z.string().trim().optional(),
+  enrollmentYear: z.coerce.number().int().positive().optional(),
+  search: z.string().trim().optional(),
+});

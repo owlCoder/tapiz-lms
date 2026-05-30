@@ -1,29 +1,13 @@
 import "dotenv/config";
 
 import type { IncomingMessage, ServerResponse } from "http";
-import { Hono } from "hono";
-import { cors } from "hono/cors";
-import { db, pool } from "../src/Infrastructure/db/index";
-import { registerRoutes } from "../src/app";
-import { stopAttendanceFlushWorker } from "../src/Infrastructure/cache/attendanceBuffer";
+import { app } from "../src/app";
 
 export const config = { runtime: "nodejs" };
-
-const app = new Hono();
-app.use("*", cors({ origin: process.env.CLIENT_URL ?? "*" }));
-
-registerRoutes(app, db);
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   return bridge(req, res);
 }
-
-process.on("SIGTERM", async () => {
-  console.log("[SIGTERM] Flushing attendance buffer...");
-  await stopAttendanceFlushWorker().catch(console.error);
-  await pool.end().catch(console.error);
-  console.log("[SIGTERM] Shutdown complete");
-});
 
 async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const proto = (req.headers["x-forwarded-proto"] as string) ?? "https";

@@ -1,30 +1,25 @@
 import type { IFileStorageProvider, UploadResult } from "../../Domain/ports/IFileStorageProvider";
 
+export interface FileStorageConfig {
+  baseUrl: string;
+  secret: string;
+}
+
 export class HttpFileStorageService implements IFileStorageProvider {
-  private readonly baseUrl: string;
-  private readonly secret: string;
-
-  constructor() {
-    this.baseUrl = this.require("STORAGE_SERVICE_URL");
-    this.secret  = this.require("STORAGE_SERVICE_SECRET");
-  }
-
-  private require(key: string): string {
-    const val = process.env[key];
-    if (!val) throw new Error(`Missing required env variable: ${key}`);
-    return val;
-  }
+  constructor(private readonly config: FileStorageConfig) {}
 
   private get headers(): Record<string, string> {
-    return { "x-api-secret": this.secret };
+    return { "x-api-secret": this.config.secret };
   }
 
-  async upload(fileName: string, mimeType: string, buffer: Buffer, folderPath = "posts"): Promise<UploadResult> {
+  async upload(fileName: string, mimeType: string, buffer: Buffer, folderPath = "posts", isPublic = false): Promise<UploadResult> {
     const form = new FormData();
-    form.append("file", new Blob([buffer.buffer as ArrayBuffer], { type: mimeType }), fileName);
+    const arrayBuffer = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
+    form.append("file", new Blob([arrayBuffer], { type: mimeType }), fileName);
     form.append("folder", folderPath);
+    form.append("isPublic", isPublic ? "true" : "false");
 
-    const res = await fetch(`${this.baseUrl}/api/storage/upload`, {
+    const res = await fetch(`${this.config.baseUrl}/api/storage/upload`, {
       method:  "POST",
       headers: this.headers,
       body:    form,
@@ -39,7 +34,7 @@ export class HttpFileStorageService implements IFileStorageProvider {
   }
 
   async delete(fileId: string): Promise<void> {
-    const res = await fetch(`${this.baseUrl}/api/storage/files/${encodeURIComponent(fileId)}`, {
+    const res = await fetch(`${this.config.baseUrl}/api/storage/files/${encodeURIComponent(fileId)}`, {
       method:  "DELETE",
       headers: this.headers,
     });
@@ -51,7 +46,7 @@ export class HttpFileStorageService implements IFileStorageProvider {
   }
 
   async getDownloadUrl(fileId: string): Promise<string> {
-    const res = await fetch(`${this.baseUrl}/api/storage/download-url/${encodeURIComponent(fileId)}`, {
+    const res = await fetch(`${this.config.baseUrl}/api/storage/download-url/${encodeURIComponent(fileId)}`, {
       headers: this.headers,
     });
 

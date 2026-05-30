@@ -1,12 +1,15 @@
-﻿import type { INotificationBaseService, SendNotificationDto } from "../../../Domain/services/notification/INotificationBaseService";
+import type { INotificationBaseService, SendNotificationDto } from "../../../Domain/services/notification/INotificationBaseService";
 import type { Notification } from "../../../Domain/models/Notification";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
+import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+
+const UNREAD_TTL = 120;
+const unreadKey = (studentId: number) => `notif:unread:${studentId}`;
 
 export class NotificationBaseService implements INotificationBaseService {
   constructor(
@@ -15,8 +18,8 @@ export class NotificationBaseService implements INotificationBaseService {
     private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
   ) {}
 
-  async getAll(studentId: number): Promise<Result<Notification[]>> {
-    return this.notificationRepo.findAllByStudent(studentId);
+  async getAll(_studentId: number): Promise<Result<Notification[]>> {
+    return Err("Use getAllPaged", 400);
   }
 
   async getAllPaged(studentId: number, query: PageQuery): Promise<Result<PageResult<Notification>>> {
@@ -25,23 +28,26 @@ export class NotificationBaseService implements INotificationBaseService {
 
   async getUnreadCount(studentId: number): Promise<Result<number>> {
     const count = await getOrSet(
-      `notif:unread:${studentId}`,
-      120,
+      unreadKey(studentId),
+      UNREAD_TTL,
       async () => {
-        const result = await this.notificationRepo.findUnreadByStudent(studentId);
-        if (!result.ok) return 0;
-        return result.value.length;
-      }
+        const r = await this.notificationRepo.getUnreadCount(studentId);
+        return r.ok ? r.value : 0;
+      },
     );
     return Ok(count);
   }
 
   async markAllRead(studentId: number): Promise<Result<void>> {
-    return this.notificationRepo.markAllRead(studentId);
+    const result = await this.notificationRepo.markAllRead(studentId);
+    if (result.ok) await invalidate(unreadKey(studentId));
+    return result;
   }
 
   async markOneRead(notificationId: number, studentId: number): Promise<Result<void>> {
-    return this.notificationRepo.markOneRead(notificationId, studentId);
+    const result = await this.notificationRepo.markOneRead(notificationId, studentId);
+    if (result.ok) await invalidate(unreadKey(studentId));
+    return result;
   }
 
   async send(assistantId: number, dto: SendNotificationDto): Promise<Result<{ sent: number }>> {
@@ -49,19 +55,28 @@ export class NotificationBaseService implements INotificationBaseService {
     if (!access.ok) return Err(access.error, access.statusCode);
     if (!access.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
+    // Single broadcast record — no fan-out at write time
+    const result = await this.notificationRepo.createBroadcast(
+      assistantId,
+      dto.subjectId,
+      "INFO",
+      dto.message,
+      dto.targetStudentId ?? null,
+    );
+    if (!result.ok) return Err(result.error, result.statusCode);
+
     if (dto.targetStudentId) {
-      const count = await this.notificationRepo.createMany([dto.targetStudentId], dto.subjectId, "INFO", dto.message);
-      if (!count.ok) return Err(count.error, count.statusCode);
-      return Ok({ sent: count.value });
+      await invalidate(unreadKey(dto.targetStudentId));
+      return Ok({ sent: 1 });
     }
 
+    // Invalidate cache for all enrolled students
     const enrolled = await this.enrollmentQueryRepo.findEnrolledStudents(dto.subjectId);
-    if (!enrolled.ok) return Err(enrolled.error, enrolled.statusCode);
-    if (enrolled.value.length === 0) return Ok({ sent: 0 });
+    if (enrolled.ok) {
+      await Promise.all(enrolled.value.map((s) => invalidate(unreadKey(s.id))));
+      return Ok({ sent: enrolled.value.length });
+    }
 
-    const studentIds = enrolled.value.map(s => s.id);
-    const count = await this.notificationRepo.createMany(studentIds, dto.subjectId, "INFO", dto.message);
-    if (!count.ok) return Err(count.error, count.statusCode);
-    return Ok({ sent: count.value });
+    return Ok({ sent: 0 });
   }
 }

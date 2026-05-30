@@ -1,0 +1,59 @@
+import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
+import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
+import { Err, Ok, type Result } from "../../../../../shared/result";
+import type { ISuperAdminRepository } from "../../../../../Domain/repositories/admin/ISuperAdminRepository";
+import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ITokenService } from "../../../../../Domain/services/auth/token/ITokenService";
+import type { SuperAdmin } from "../../../../../Domain/models/SuperAdmin";
+import type { ComparePasswordFn, LoginAttemptInput, LoginRoleStrategy } from "./types";
+import type { TwoFaIdentity } from "../../../../../Domain/types";
+
+export class SuperAdminLoginStrategy implements LoginRoleStrategy {
+  readonly role = "super_admin" as const;
+
+  constructor(
+    private readonly superAdminRepo: ISuperAdminRepository,
+    private readonly twoFactorService: ITwoFactorService,
+    private readonly tokenService: ITokenService,
+    private readonly comparePasswordOrDummy: ComparePasswordFn,
+    private readonly buildSuperAdminToken: (admin: SuperAdmin) => string,
+  ) {}
+
+  async tryLogin(input: LoginAttemptInput): Promise<Result<LoginResult> | null> {
+    const admin = input.candidates.superAdmin;
+    const match = await this.comparePasswordOrDummy(input.password, admin?.passwordHash);
+    if (!admin || !match) return null;
+
+    if (!admin.isActive) {
+      return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    }
+
+    if (!admin.totpSecret) {
+      const tempToken = this.tokenService.generateTempToken(admin.id, this.role);
+      return Ok({
+        requiresTotpSetup: true,
+        tempToken,
+        role: this.role,
+        email: input.email,
+        firstName: admin.firstName,
+        lastName: admin.lastName,
+      });
+    }
+
+    await this.superAdminRepo.updateLastLogin(admin.id, new Date());
+    await this.twoFactorService.storeIdentity(input.email, { id: admin.id, role: this.role });
+    return Ok({ twoFactorRequired: true, twoFactorMethod: "totp", email: input.email });
+  }
+
+  async verifyIdentity(identity: TwoFaIdentity): Promise<Result<LoginResult> | null> {
+    if (identity.role !== this.role) return null;
+
+    const result = await this.superAdminRepo.findById(identity.id);
+    if (!result.ok) return result;
+    const admin = result.value;
+    if (!admin || !admin.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+
+    const token = this.buildSuperAdminToken(admin);
+    return Ok({ token, role: this.role, firstName: admin.firstName, lastName: admin.lastName });
+  }
+}

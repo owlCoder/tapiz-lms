@@ -1,4 +1,4 @@
-﻿import type { IStudentBaseService } from "../../../Domain/services/student/IStudentBaseService";
+import type { IStudentBaseService } from "../../../Domain/services/student/IStudentBaseService";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import type { Student } from "../../../Domain/models/Student";
 import { Result } from "../../../shared/result";
@@ -9,8 +9,12 @@ export class StudentBaseService implements IStudentBaseService {
 
   async getAllStudents(): Promise<Result<Student[]>> { return this.studentRepo.findAll(); }
 
-  async getAllStudentsPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc"): Promise<Result<PageResult<Student>>> {
-    return this.studentRepo.findAllPaged(query, search, smer, enrollmentYear, sortField, sortDir);
+  async getPendingStudents(facultyId: number): Promise<Result<Student[]>> {
+    return this.studentRepo.findPendingByFaculty(facultyId);
+  }
+
+  async getAllStudentsPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", facultyId?: number | null): Promise<Result<PageResult<Student>>> {
+    return this.studentRepo.findAllPaged(query, search, smer, enrollmentYear, sortField, sortDir, undefined, facultyId ?? undefined);
   }
 
   async getProfile(studentId: number): Promise<Result<Student>> { return this.studentRepo.findById(studentId); }

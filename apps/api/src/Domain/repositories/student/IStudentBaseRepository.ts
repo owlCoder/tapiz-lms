@@ -1,10 +1,10 @@
-﻿import { Result } from "../../../shared/result";
+import { Result } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Student } from "../../models/Student";
 
 export interface IStudentBaseRepository {
   findAll(): Promise<Result<Student[]>>;
-  findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc"): Promise<Result<PageResult<Student>>>;
+  findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number): Promise<Result<PageResult<Student>>>;
   findById(id: number): Promise<Result<Student>>;
   findByIdFull(id: number): Promise<Result<Student>>;
   findByEmail(email: string): Promise<Result<Student | null>>;
@@ -12,4 +12,9 @@ export interface IStudentBaseRepository {
   save(student: Partial<Student>): Promise<Result<Student>>;
   update(student: Student): Promise<Result<Student>>;
   count(): Promise<Result<number>>;
+  setActive(id: number, isActive: boolean): Promise<Result<void>>;
+  setApproved(id: number, isApproved: boolean): Promise<Result<void>>;
+  updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>>;
+  findByFaculty(facultyId: number): Promise<Result<Student[]>>;
+  findPendingByFaculty(facultyId: number): Promise<Result<Student[]>>;
 }

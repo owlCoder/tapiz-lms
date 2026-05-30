@@ -1,4 +1,4 @@
-﻿import { eq, and, asc, desc } from "drizzle-orm";
+import { eq, and, asc, desc } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions, formResponses } from "../../db/schema";
 import { Result, Ok, Err } from "../../../shared/result";
@@ -6,6 +6,19 @@ import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
+
+function normalizeAnswers(input: unknown): Record<string, string | string[]> {
+  if (!input || typeof input !== "object") return {};
+  const out: Record<string, string | string[]> = {};
+  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+    if (Array.isArray(value)) {
+      out[key] = value.map(v => String(v));
+      continue;
+    }
+    out[key] = String(value ?? "");
+  }
+  return out;
+}
 
 export class FormResponseRepository implements IFormResponseRepository {
   constructor(private readonly db: Db) {}
@@ -18,16 +31,16 @@ export class FormResponseRepository implements IFormResponseRepository {
 
       const [questions, responses] = await Promise.all([
         this.db.select().from(formQuestions).where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position)),
-        this.db.select().from(formResponses).where(eq(formResponses.formId, formId)).orderBy(desc(formResponses.submittedAt)),
+        this.db.select().from(formResponses).where(eq(formResponses.formId, formId)).orderBy(desc(formResponses.submittedAt)).limit(1000),
       ]);
 
       return Ok({
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
-          options: (q.options as any) ?? [], position: q.position,
+          options: (q.options as unknown[]) ?? [], position: q.position,
         })),
         responses: responses.map(r => ({
-          id: r.id, answers: r.answers as any, submittedAt: r.submittedAt,
+          id: r.id, answers: normalizeAnswers(r.answers), submittedAt: r.submittedAt,
         })),
       });
     } catch {
@@ -48,6 +61,22 @@ export class FormResponseRepository implements IFormResponseRepository {
       return Ok(true);
     } catch {
       return Err("Greška pri brisanju odgovora", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async updateResponse(responseId: number, assistantId: number, answers: Record<string, string | string[]>): Promise<Result<boolean>> {
+    try {
+      const rows = await this.db
+        .select({ responseId: formResponses.id })
+        .from(formResponses)
+        .innerJoin(forms, eq(formResponses.formId, forms.id))
+        .where(and(eq(formResponses.id, responseId), eq(forms.assistantId, assistantId)))
+        .limit(1);
+      if (!rows[0]) return Ok(false);
+      await this.db.update(formResponses).set({ answers }).where(eq(formResponses.id, responseId));
+      return Ok(true);
+    } catch {
+      return Err("Greška pri izmeni odgovora", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

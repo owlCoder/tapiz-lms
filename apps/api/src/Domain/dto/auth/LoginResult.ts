@@ -7,4 +7,7 @@ export interface LoginResult {
   createdAt?: Date;
   twoFactorRequired?: boolean;
   twoFactorMethod?: "email" | "totp";
+  requiresTotpSetup?: boolean;
+  tempToken?: string;
+  facultyLogoUrl?: string | null;
 }
