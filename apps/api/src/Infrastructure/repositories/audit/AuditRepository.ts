@@ -1,6 +1,6 @@
-import { desc, eq, and, sql } from "drizzle-orm";
+import { desc, eq, and, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { auditLogs } from "../../db/schema";
+import { auditLogs, faculties } from "../../db/schema";
 import type { IAuditRepository } from "../../../Domain/repositories/audit/IAuditRepository";
 import type { CreateAuditDto, AuditQueryDto, AuditLogDto } from "../../../Domain/dto/audit/AuditDto";
 import type { PageResult } from "../../../shared/pagination";
@@ -42,10 +42,17 @@ export class AuditRepository implements IAuditRepository {
 
   async findAll(query: AuditQueryDto): Promise<Result<PageResult<AuditLogDto>>> {
     try {
-      const { page, limit, facultyId, action } = query;
+      const { page, limit, universityId, facultyId, action } = query;
       const offset = (page - 1) * limit;
 
       const conditions = [];
+      if (universityId !== undefined) {
+        const facultyIds = await this.db
+          .select({ id: faculties.id })
+          .from(faculties)
+          .where(eq(faculties.universityId, universityId));
+        conditions.push(inArray(auditLogs.facultyId, facultyIds.map(f => f.id)));
+      }
       if (facultyId !== undefined) conditions.push(eq(auditLogs.facultyId, facultyId));
       if (action !== undefined)    conditions.push(eq(auditLogs.action, action));
 

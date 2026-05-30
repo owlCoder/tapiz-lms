@@ -12,6 +12,7 @@ export interface CreateAuditDto {
 }
 
 export interface AuditQueryDto extends PageQuery {
+  universityId?: number;
   facultyId?: number;
   action?: AuditAction;
 }
