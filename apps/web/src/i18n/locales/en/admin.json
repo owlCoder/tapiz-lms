@@ -136,6 +136,17 @@
       "deleteTitle": "Delete \"{{name}}\"?",
       "deleteDesc": "This action is irreversible. All data associated with this faculty will be lost.",
       "deleteLabel": "Delete"
+    },
+    "logo": {
+      "section": "Branding — faculty logo",
+      "hint": "Click to select a PNG or JPG logo (max. 2 MB)",
+      "save": "Save logo",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "errorUpload": "Error uploading logo.",
+      "errorDelete": "Error deleting logo.",
+      "errorFormat": "Allowed formats: PNG and JPG/JPEG.",
+      "errorSize": "Maximum size: 2 MB."
     }
   },
   "departments": {

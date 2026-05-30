@@ -136,6 +136,17 @@
       "deleteTitle": "Törli a \"{{name}}\"?",
       "deleteDesc": "Ez a művelet visszafordíthatatlan. A karhoz tartozó összes adat elvész.",
       "deleteLabel": "Törlés"
+    },
+    "logo": {
+      "section": "Branding — kar logója",
+      "hint": "Kattintson a PNG vagy JPG logó kiválasztásához (max. 2 MB)",
+      "save": "Logó mentése",
+      "cancel": "Mégse",
+      "remove": "Eltávolítás",
+      "errorUpload": "Hiba a logó feltöltésekor.",
+      "errorDelete": "Hiba a logó törlésekor.",
+      "errorFormat": "Engedélyezett formátumok: PNG és JPG/JPEG.",
+      "errorSize": "Maximális méret: 2 MB."
     }
   },
   "departments": {

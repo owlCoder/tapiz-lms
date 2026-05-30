@@ -136,6 +136,17 @@
       "deleteTitle": "Supprimer \"{{name}}\" ?",
       "deleteDesc": "Cette action est irréversible. Toutes les données associées à cette faculté seront perdues.",
       "deleteLabel": "Supprimer"
+    },
+    "logo": {
+      "section": "Branding — logo de la faculté",
+      "hint": "Cliquez pour sélectionner un logo PNG ou JPG (max. 2 Mo)",
+      "save": "Enregistrer le logo",
+      "cancel": "Annuler",
+      "remove": "Supprimer",
+      "errorUpload": "Erreur lors du téléchargement du logo.",
+      "errorDelete": "Erreur lors de la suppression du logo.",
+      "errorFormat": "Formats autorisés : PNG et JPG/JPEG.",
+      "errorSize": "Taille maximale : 2 Mo."
     }
   },
   "departments": {

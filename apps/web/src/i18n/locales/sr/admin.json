@@ -136,6 +136,17 @@
       "deleteTitle": "Obrisati \"{{name}}\"?",
       "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni.",
       "deleteLabel": "Obriši"
+    },
+    "logo": {
+      "section": "Branding — logo fakulteta",
+      "hint": "Kliknite za odabir PNG ili JPG loga (maks. 2 MB)",
+      "save": "Sačuvaj logo",
+      "cancel": "Otkaži",
+      "remove": "Ukloni",
+      "errorUpload": "Greška pri upload-u loga.",
+      "errorDelete": "Greška pri brisanju loga.",
+      "errorFormat": "Dozvoljeni formati: PNG i JPG/JPEG.",
+      "errorSize": "Maksimalna veličina: 2 MB."
     }
   },
   "departments": {
