@@ -14,12 +14,3 @@ jobs:
         run: |
           curl -sf -X POST https://api.tapiz.site/api/attendance/flush \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET_PROD }}"
-
-  flush-preview:
-    name: Flush Preview
-    runs-on: ubuntu-latest
-    steps:
-      - name: POST /attendance/flush
-        run: |
-          curl -sf -X POST https://tapiz-api-dev.vercel.app/api/attendance/flush \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET_PREVIEW }}"
