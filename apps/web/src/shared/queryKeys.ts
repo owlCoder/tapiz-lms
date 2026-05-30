@@ -4,6 +4,7 @@ import { AvailableStudentFilters } from "./types/studentFilters";
 export const qk = {
   students:          ()               => ["students"]                         as const,
   studentMe:         ()               => ["students", "me"]                   as const,
+  studentsPending:   ()               => ["students", "pending"]              as const,
   subjects:          ()               => ["subjects"]                         as const,
   subjectsMy:        ()               => ["subjects", "my"]                   as const,
   subjectsMyInactive:()               => ["subjects", "my", "inactive"]       as const,

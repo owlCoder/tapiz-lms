@@ -116,7 +116,7 @@
       "groupPlaceholder": "1–100",
       "lastNamePlaceholder": "Jovanović",
       "firstNamePlaceholder": "Danijel",
-      "emailPlaceholder": "prezime.pr55.2020@ftn.ac.rs",
+      "emailPlaceholder": "prezime.pr55.2020@uns.ac.rs",
       "revertEmail": "Vrati na automatski",
       "emailManual": "E-mail je ručno izmenjen",
       "emailAuto": "E-mail je automatski generisan — možete ga izmeniti",
@@ -343,7 +343,16 @@
     "toastUpdateError": "Greška pri ažuriranju",
     "toastAdded": "Student je uspešno dodat",
     "toastAddError": "Greška pri dodavanju studenta",
-    "toastResetError": "Greška pri resetovanju"
+    "toastResetError": "Greška pri resetovanju",
+    "pendingTab": "Na čekanju",
+    "activeTab": "Aktivni",
+    "pendingEmpty": "Nema naloga na čekanju",
+    "pendingInfo": "Novi studenti koji su se registrovali i čekaju odobrenje fakulteta.",
+    "approveLabel": "Odobri",
+    "approving": "Odobravanje...",
+    "approveSuccess": "Nalog studenta je odobren",
+    "approveTitle": "Odobriti nalog {{firstName}} {{lastName}}?",
+    "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja."
   },
   "trendPage": {
     "title": "Pregled detalja o studentu",

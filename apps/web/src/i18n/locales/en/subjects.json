@@ -342,7 +342,16 @@
     "toastUpdateError": "Error updating student",
     "toastAdded": "Student successfully added",
     "toastAddError": "Error adding student",
-    "toastResetError": "Error resetting password"
+    "toastResetError": "Error resetting password",
+    "pendingTab": "Pending",
+    "activeTab": "Active",
+    "pendingEmpty": "No pending accounts",
+    "pendingInfo": "New students who registered and are awaiting faculty approval.",
+    "approveLabel": "Approve",
+    "approving": "Approving...",
+    "approveSuccess": "Student account approved",
+    "approveTitle": "Approve account for {{firstName}} {{lastName}}?",
+    "approveDesc": "The student will be able to sign in after approval."
   },
   "trendPage": {
     "title": "Student detail view",

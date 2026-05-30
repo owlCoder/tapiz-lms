@@ -5,7 +5,7 @@ import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { UserCheck, UserMinus } from "../../shared/components/icons";
+import { UserCheck, UserMinus, Clock } from "../../shared/components/icons";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
 import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
 import { InfoBanner } from "../../features/admin/components/InfoBanner";
@@ -63,8 +63,8 @@ export default function FMStudentsPage() {
     : source;
 
   const tabs: { key: Tab; label: string; count: number }[] = [
-    { key: "active", label: t("fm.students.pending.tabActive"), count: students.length },
-    { key: "pending", label: t("fm.students.pending.tab"), count: pendingStudents.length },
+    { key: "active",  label: t("fm.students.pending.tabActive"), count: students.length },
+    { key: "pending", label: t("fm.students.pending.tab"),       count: pendingStudents.length },
   ];
 
   return (
@@ -83,20 +83,21 @@ export default function FMStudentsPage() {
         <InfoBanner text={tab === "active" ? t("fm.students.info") : t("fm.students.pending.info")} />
 
         {/* Tabs */}
-        <div className="flex gap-0 border-b border-border">
+        <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-xl w-fit">
           {tabs.map(({ key, label, count }) => (
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`px-4 py-2 text-[11px] font-mono tracking-widest border-b-2 transition-colors ${
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
                 tab === key
-                  ? "border-primary-300 text-primary-300"
-                  : "border-transparent text-txt-3 hover:text-txt-2"
+                  ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm"
+                  : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
               }`}
             >
-              {label.toUpperCase()}
+              {key === "active" ? <UserCheck size={14} /> : <Clock size={14} />}
+              {label}
               {key === "pending" && count > 0 && (
-                <span className="ml-1.5 inline-flex items-center justify-center w-4 h-4 text-[9px] rounded-full bg-amber-400/20 text-amber-400">
+                <span className="inline-flex items-center justify-center w-4 h-4 text-[9px] rounded-full bg-primary-300/20 text-primary-300">
                   {count}
                 </span>
               )}

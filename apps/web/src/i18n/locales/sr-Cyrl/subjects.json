@@ -343,7 +343,16 @@
     "toastUpdateError": "Грешка при ажурирању",
     "toastAdded": "Студент је успешно додат",
     "toastAddError": "Грешка при додавању студента",
-    "toastResetError": "Грешка при ресетовању"
+    "toastResetError": "Грешка при ресетовању",
+    "pendingTab": "На чекању",
+    "activeTab": "Активни",
+    "pendingEmpty": "Нема налога на чекању",
+    "pendingInfo": "Нови студенти који су се регистровали и чекају одобрење факултета.",
+    "approveLabel": "Одобри",
+    "approving": "Одобравање...",
+    "approveSuccess": "Налог студента је одобрен",
+    "approveTitle": "Одобрити налог {{firstName}} {{lastName}}?",
+    "approveDesc": "Студент ће моћи да се пријави на систем након одобрења."
   },
   "trendPage": {
     "title": "Детаљан преглед студента",

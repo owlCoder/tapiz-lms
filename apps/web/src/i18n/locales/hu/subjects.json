@@ -321,7 +321,16 @@
     "toastUpdateError": "Hiba a hallgató frissítésekor",
     "toastAdded": "Hallgató sikeresen hozzáadva",
     "toastAddError": "Hiba a hallgató hozzáadásakor",
-    "toastResetError": "Hiba a jelszó visszaállításakor"
+    "toastResetError": "Hiba a jelszó visszaállításakor",
+    "pendingTab": "Függőben",
+    "activeTab": "Aktív",
+    "pendingEmpty": "Nincs függő fiók",
+    "pendingInfo": "Regisztrált és a kar jóváhagyására váró új hallgatók.",
+    "approveLabel": "Jóváhagyás",
+    "approving": "Jóváhagyás...",
+    "approveSuccess": "A hallgató fiókja jóváhagyva",
+    "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
+    "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni."
   },
   "trendPage": {
     "title": "Hallgatói részletes nézet",

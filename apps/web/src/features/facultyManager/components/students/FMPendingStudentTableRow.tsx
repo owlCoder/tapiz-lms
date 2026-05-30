@@ -35,7 +35,7 @@ export function FMPendingStudentTableRow({ s, onApprove, approving }: Props) {
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{smerLabel}</td>
         <td className="px-4 py-3">
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono tracking-[.1em] text-amber-400 bg-amber-400/10 px-2 py-0.5">
+          <span className="inline-flex items-center gap-1 text-[10px] font-mono tracking-[.1em] text-primary-300 bg-primary-300/10 px-2 py-0.5">
             {t("fm.students.pending.tab").toUpperCase()}
           </span>
         </td>
@@ -50,7 +50,7 @@ export function FMPendingStudentTableRow({ s, onApprove, approving }: Props) {
               <p className="font-mono text-[11px] text-txt-3 truncate">{s.email}</p>
               {s.smer && <p className="font-mono text-[10px] text-txt-4 mt-0.5">{smerLabel}</p>}
             </div>
-            <span className="text-[10px] font-mono text-amber-400 shrink-0">{t("fm.students.pending.tab").toUpperCase()}</span>
+            <span className="text-[10px] font-mono text-primary-300 shrink-0">{t("fm.students.pending.tab").toUpperCase()}</span>
           </div>
           <div className="mt-2">{approveBtn}</div>
         </td>

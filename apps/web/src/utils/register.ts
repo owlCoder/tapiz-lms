@@ -26,8 +26,8 @@ function transliterateSrb(str: string): string {
 
 /**
  * Generates institutional email using a generic academic domain.
- * Format: prezime.smerBrojUpisa.godinaUpisa@ftn.ac.rs
- * Example: PR 55/2020, Danijel Jovanovic -> jovanovic.pr55.2020@ftn.ac.rs
+ * Format: prezime.smerBrojUpisa.godinaUpisa@uns.ac.rs
+ * Example: PR 55/2020, Danijel Jovanovic -> jovanovic.pr55.2020@uns.ac.rs
  * The suffix is only a default; user can override with any valid academic email.
  */
 export function generateEmail(
@@ -41,7 +41,7 @@ export function generateEmail(
   const smerLower = studyProgramShortName.toLowerCase();
   const idx = String(indexNumber);
   const year = String(enrollmentYear);
-  return `${last}.${smerLower}${idx}.${year}@ftn.ac.rs`;
+  return `${last}.${smerLower}${idx}.${year}@uns.ac.rs`;
 }
 const CURRENT_YEAR = new Date().getFullYear();
 export const YEARS = Array.from({ length: CURRENT_YEAR - 2012 + 1 }, (_, i) => CURRENT_YEAR - i);

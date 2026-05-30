@@ -88,7 +88,11 @@ export default function LoginPage() {
     } catch (err) {
       if (err instanceof AxiosError && err.response) {
         const status = err.response.status;
-        if (status === 401) triggerShake(t("login.errors.wrongCredentials"));
+        if (status === 401) {
+          const msg: string = err.response.data?.message ?? "";
+          if (msg.includes("odobrenje")) triggerShake(t("login.errors.accountPending"));
+          else triggerShake(t("login.errors.wrongCredentials"));
+        }
         else if (status === 403) triggerShake(t("login.errors.accountDeactivated"));
         else if (status === 429) triggerShake(t("login.errors.tooManyAttempts"));
         else triggerShake(t("login.errors.loginError"));

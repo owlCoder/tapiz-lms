@@ -57,3 +57,21 @@ export function useResetStudentPassword() {
       ),
   });
 }
+
+export function usePendingStudents() {
+  return useQuery({
+    queryKey: qk.studentsPending(),
+    queryFn: () => studentService.getPending().then((r) => r.data),
+  });
+}
+
+export function useApproveStudent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (studentId: number) => studentService.approve(studentId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.studentsPending() });
+      qc.invalidateQueries({ queryKey: qk.students() });
+    },
+  });
+}
