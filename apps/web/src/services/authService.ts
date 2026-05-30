@@ -44,7 +44,7 @@ export const authService = {
     apiClient.post<{ message: string }>("/auth/register", data),
 
   resetStudentPassword: (studentId: number) =>
-    apiClient.post<{ message: string }>("/auth/reset-student-password", { studentId }),
+    apiClient.post<{ message: string; temporaryPassword: string }>("/auth/reset-student-password", { studentId }),
 
   changePassword: (currentPassword: string, newPassword: string) =>
     apiClient.post<{ message: string }>("/auth/change-password", { currentPassword, newPassword }),
@@ -72,6 +72,9 @@ export const authService = {
 
   getFacultiesByUniversity: (universityId: number) =>
     apiClient.get<{ id: number; name: string; shortName: string }[]>(`/institutions/universities/${universityId}/faculties`),
+
+  getStudyProgramsByFaculty: (facultyId: number) =>
+    apiClient.get<{ id: number; name: string; shortName: string; fullName: string | null; englishName: string | null }[]>(`/institutions/faculties/${facultyId}/study-programs`),
 
   deactivateAccount: (password: string) =>
     apiClient.post("/auth/deactivate-account", { password }),

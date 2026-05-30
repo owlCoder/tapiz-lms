@@ -1,5 +1,27 @@
 [
   {
+    "version": "26.6.1",
+    "date": "2026-06-01",
+    "tag": "release",
+    "changes": [
+      { "type": "improved", "key": "v26_6_1_attendance_pagination" },
+      { "type": "new",      "key": "v26_6_1_attendance_export_dialog" },
+      { "type": "improved", "key": "v26_6_1_attendance_buffer_ttl" },
+      { "type": "fix",      "key": "v26_6_1_flush_protected" }
+    ]
+  },
+  {
+    "version": "26.5.25",
+    "date": "2026-05-26",
+    "tag": "release",
+    "changes": [
+      { "type": "fix",      "key": "v26_5_25_faculty_logo_dashboard" },
+      { "type": "improved", "key": "v26_5_25_logo_kpi_card" },
+      { "type": "improved", "key": "v26_5_25_logo_responsive_text" },
+      { "type": "fix",      "key": "v26_5_25_auth_missing_translations" }
+    ]
+  },
+  {
     "version": "26.5.23",
     "date": "2026-05-23",
     "tag": "release",

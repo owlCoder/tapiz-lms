@@ -38,14 +38,14 @@
       "thresholdExceeded": "Prekoračen prag!"
     },
     "sections": {
-      "enrollment": "00 · UPIS NA PREDMETE",
-      "subject": "01 · PREDMET",
-      "announcements": "02 · OBJAVE",
-      "materials": "03 · MATERIJALI",
-      "quizzes": "04 · KVIZOVI",
-      "practical": "05 · PRAKTIČNE AKTIVNOSTI",
-      "attendanceByType": "06 · PRISUSTVO PO TIPU NASTAVE",
-      "about": "07 · O APLIKACIJI"
+      "enrollment": "UPIS NA PREDMETE",
+      "subject": "PREDMET",
+      "announcements": "OBJAVE",
+      "materials": "MATERIJALI",
+      "quizzes": "KVIZOVI",
+      "practical": "PRAKTIČNE AKTIVNOSTI",
+      "attendanceByType": "PRISUSTVO PO TIPU NASTAVE",
+      "about": "O APLIKACIJI"
     },
     "blocks": {
       "enrollment": "UPIS NA PREDMETE",
@@ -122,6 +122,11 @@
       "monthlyHeadline": "Mesečni pregled predmeta",
       "monthlyKicker": "Prisustvo po predmetima",
       "noMonthly": "Nema mesečnih podataka."
+    },
+    "institutionCard": {
+      "departmentLabel": "DEPARTMAN",
+      "chairLabel": "KATEDRA",
+      "notAssigned": "Nije dodeljen"
     }
   },
   "admin": {
@@ -275,7 +280,8 @@
         "Bodovne tabele",
         "PDF izvoz",
         "2FA zaštita"
-      ]
+      ],
+      "cta": "Počni odmah"
     },
     "pro": {
       "price": "Besplatno",
@@ -290,7 +296,8 @@
         "Kvizovi i provera znanja",
         "Izveštaji o izostancima",
         "Prioritetna podrška"
-      ]
+      ],
+      "cta": "Kreirajte Pro nalog"
     },
     "institution": {
       "price": "Po dogovoru",
@@ -304,7 +311,18 @@
         "Prilagođen onboarding",
         "SLA garancija dostupnosti",
         "Dedicirani account manager"
-      ]
+      ],
+      "cta": "Kontaktirajte nas"
+    },
+    "dialog": {
+      "title": "Nadogradite plan",
+      "subtitle": "Otključajte više predmeta i naprednih funkcionalnosti",
+      "contact": "Za pitanja kontaktirajte"
+    },
+    "upgradePrompt": {
+      "title": "NADOGRADITE PLAN",
+      "subtitle": "Ova funkcionalnost nije dostupna u vašem planu.",
+      "cta": "Pogledajte planove"
     }
   },
   "fm": {
@@ -329,7 +347,9 @@
       "students": "Studenti",
       "studentsDesc": "Studenti upisani na fakultet",
       "departments": "Departmani",
-      "departmentsDesc": "Departmani i katedre fakulteta"
+      "departmentsDesc": "Departmani i katedre fakulteta",
+      "studyPrograms": "Smerovi",
+      "studyProgramsDesc": "Upravljanje smerovima fakulteta"
     }
   }
 }

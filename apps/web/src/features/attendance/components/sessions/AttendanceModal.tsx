@@ -34,9 +34,9 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
     (async () => {
       setLoading(true);
       try {
-        const r = await attendanceService.getAll(subjectId);
+        const r = await attendanceService.getAllFlat(subjectId);
         if (!cancelled) {
-          const filtered = (r.data as Attendance[]).filter((a) => a.session.id === session.id);
+          const filtered = r.data.filter((a) => a.session.id === session.id);
           setAttendances(filtered);
         }
       } catch {

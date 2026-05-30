@@ -1,13 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { RotateCcw, Trash, Compare } from "../../../../shared/components/icons";
+import { Trash, Compare } from "../../../../shared/components/icons";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
   versions: SheetVersionSummary[];
-  restoring: number | null;
   deleting: number | null;
-  onRestore: (v: SheetVersionSummary) => void;
   onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
   onVsCurrent?: (v: SheetVersionSummary) => void;
@@ -19,9 +17,7 @@ interface Props {
 
 export function VersionMobileCards({
   versions,
-  restoring,
   deleting,
-  onRestore,
   onDelete,
   formatDate,
   onVsCurrent,
@@ -101,16 +97,6 @@ export function VersionMobileCards({
                       : <Compare size={14} />}
                   </button>
                 )}
-                <button
-                  onClick={() => onRestore(v)}
-                  disabled={restoring === v.id}
-                  className="p-2 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-600 transition-colors disabled:opacity-50"
-                  title={t("versionTable.restoreTitle")}
-                >
-                  {restoring === v.id
-                    ? <span className="w-3.5 h-3.5 rounded-full border-2 border-primary-700 border-t-transparent animate-spin block" />
-                    : <RotateCcw size={14} />}
-                </button>
                 {onDelete && (
                   <button
                     onClick={() => onDelete(v)}

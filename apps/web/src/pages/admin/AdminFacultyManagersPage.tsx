@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
@@ -6,7 +6,8 @@ import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { CheckSquare, Plus, Trash, UserCheck, UserMinus } from "../../shared/components/icons";
+import { Plus, Refresh, Trash, UserCheck, UserCog, UserMinus } from "../../shared/components/icons";
+import { BaseModal } from "../../shared/components/ui/modals/BaseModal";
 import { adminService } from "../../features/admin/services/adminService";
 import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
 import { FilterBar } from "../../features/admin/components/FilterBar";
@@ -28,6 +29,9 @@ export default function AdminFacultyManagersPage() {
   const [editForm, setEditForm] = useState(EMPTY_EDIT);
   const [deleteTarget, setDeleteTarget] = useState<FacultyManager | null>(null);
   const [confirmToggle, setConfirmToggle] = useState<FacultyManager | null>(null);
+  const [resetTarget, setResetTarget] = useState<FacultyManager | null>(null);
+  const [resetResult, setResetResult] = useState<{ manager: FacultyManager; temporaryPassword: string } | null>(null);
+  const [copied, setCopied] = useState(false);
   const [filterUnivId, setFilterUnivId] = useState<number | null>(null);
   const [filterFacId, setFilterFacId] = useState<number | null>(null);
   const [search, setSearch] = useState("");
@@ -84,6 +88,24 @@ export default function AdminFacultyManagersPage() {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculty-managers"] }); setDeleteTarget(null); },
   });
 
+  const resetPasswordMutation = useMutation({
+    mutationFn: (id: number) => adminService.resetFacultyManagerPassword(id).then((r) => r.data),
+    onSuccess: (data) => {
+      if (!resetTarget) return;
+      setResetResult({ manager: resetTarget, temporaryPassword: data.temporaryPassword });
+      setResetTarget(null);
+      setCopied(false);
+    },
+  });
+
+  const handleCopyPassword = useCallback(() => {
+    if (!resetResult) return;
+    navigator.clipboard.writeText(resetResult.temporaryPassword).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }, [resetResult]);
+
   const openEdit = (m: FacultyManager) => {
     setEditForm({ firstName: m.firstName, lastName: m.lastName, email: m.email });
     setEditTarget(m);
@@ -116,7 +138,7 @@ export default function AdminFacultyManagersPage() {
     <Layout wide>
       <div className="space-y-5">
         <PageHeader
-          icon={<CheckSquare size={18} />}
+          icon={<UserCog size={18} />}
           title={t("facultyManagers.title")}
           subtitle={t("facultyManagers.subtitle", { count: managers.length })}
           action={
@@ -177,6 +199,7 @@ export default function AdminFacultyManagersPage() {
                     onEdit={openEdit}
                     onToggleActive={setConfirmToggle}
                     onDelete={setDeleteTarget}
+                    onResetPassword={setResetTarget}
                     onSaveEdit={() => editMutation.mutate(m.id)}
                     onCancelEdit={() => setEditTarget(null)}
                     editPending={editMutation.isPending}
@@ -211,6 +234,51 @@ export default function AdminFacultyManagersPage() {
           onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
           onCancel={() => setDeleteTarget(null)}
         />
+      )}
+
+      {resetTarget && (
+        <ConfirmDialog
+          title={t("facultyManagers.confirm.resetTitle")}
+          description={t("facultyManagers.confirm.resetDesc", { firstName: resetTarget.firstName, lastName: resetTarget.lastName })}
+          confirmLabel={t("facultyManagers.confirm.resetLabel")}
+          icon={<Refresh size={16} />}
+          loading={resetPasswordMutation.isPending}
+          onConfirm={() => resetPasswordMutation.mutate(resetTarget.id)}
+          onCancel={() => setResetTarget(null)}
+        />
+      )}
+
+      {resetResult && (
+        <BaseModal
+          isOpen
+          onClose={() => setResetResult(null)}
+          title={t("facultyManagers.confirm.resetSuccessTitle")}
+          icon={<Refresh size={22} />}
+          xShown
+          size="sm"
+        >
+          <div className="space-y-4">
+            <p className="text-sm text-ink-600">
+              {t("facultyManagers.confirm.resetSuccessDesc", {
+                firstName: resetResult.manager.firstName,
+                lastName: resetResult.manager.lastName,
+              })}
+            </p>
+            <div className="flex items-center gap-2 rounded-md border border-border bg-ink-100 px-3 py-2">
+              <code className="flex-1 select-all font-mono text-sm text-primary-400 break-all">
+                {resetResult.temporaryPassword}
+              </code>
+              <Button variant="secondary" onClick={handleCopyPassword} className="shrink-0">
+                {copied ? t("facultyManagers.confirm.resetPasswordCopied") : t("facultyManagers.confirm.resetPasswordCopy")}
+              </Button>
+            </div>
+            <div className="flex justify-end">
+              <Button variant="primary" onClick={() => setResetResult(null)}>
+                {t("facultyManagers.confirm.resetPasswordClose")}
+              </Button>
+            </div>
+          </div>
+        </BaseModal>
       )}
     </Layout>
   );

@@ -75,6 +75,8 @@ export const adminService = {
   updateFacultyManager: (id: number, data: object) => apiClient.patch(`${BASE}/faculty-managers/${id}`, data),
   activateFacultyManager: (id: number, isActive: boolean) =>
     apiClient.patch(`${BASE}/faculty-managers/${id}/activate`, { isActive }),
+  resetFacultyManagerPassword: (id: number) =>
+    apiClient.post<{ message: string; temporaryPassword: string }>(`${BASE}/faculty-managers/${id}/reset-password`, {}),
   deleteFacultyManager: (id: number) => apiClient.delete(`${BASE}/faculty-managers/${id}`),
 
   // ── Status / Incidents ────────────────────────────────────────────────────

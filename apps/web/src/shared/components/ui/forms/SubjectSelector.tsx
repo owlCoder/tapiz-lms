@@ -1,8 +1,11 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects/hooks/useSubjectQueries";
+import { usePlan } from "../../../../features/plan/hooks/usePlan";
 import { Subject } from "../../../../shared/models/Subject";
 import { Skeleton } from "../skeleton/Skeleton";
+
+const FREE_PLAN_SUBJECT_LIMIT = 2;
 
 interface SubjectSelectorProps {
   value: number | null;
@@ -14,12 +17,14 @@ interface SubjectSelectorProps {
 
 export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "" }: SubjectSelectorProps) {
   const { t } = useTranslation("subjects");
+  const { isStarter } = usePlan();
   const assistantQ = useMySubjects();
   const studentQ   = useEnrolledSubjects();
   const { data: rawSubjects = [], isLoading } = role === "student" ? studentQ : assistantQ;
 
   // Sort by sortOrder so dropdown reflects user's preferred order
-  const subjects = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
 
   useEffect(() => {
     if (subjects.length > 0 && !value) {

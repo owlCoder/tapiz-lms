@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  VITE_API_URL: z.string().url(),
-  VITE_EXCEL_API_URL: z.string().url(),
-  VITE_PDF_API_URL: z.string().url(),
-  VITE_PROD_URL: z.string().url().optional(),
+  VITE_API_URL: z.url(),
+  VITE_EXCEL_API_URL: z.url(),
+  VITE_PDF_API_URL: z.url(),
+  VITE_PROD_URL: z.url().optional(),
   VITE_DEV_ENV: z.string().optional(),
   VITE_QR_EXPIRY: z.string().optional(),
 });

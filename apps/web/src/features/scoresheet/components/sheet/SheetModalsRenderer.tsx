@@ -8,6 +8,7 @@ import { EditColumnModal } from "../columns/modals/EditColumnModal";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
 import { NewSheetModal } from "../modals/NewSheetModal";
 import { TransferWizard } from "../modals/TransferWizard";
+import { ExportColumnsDialog } from "../modals/ExportColumnsDialog";
 
 type ColumnUpdates = {
   name: string;
@@ -33,6 +34,10 @@ interface SheetModalsRendererProps {
   onConfirmCancel: () => void;
   sheet: SheetFull | null;
   sheets: SheetSummary[];
+  showExportDialog: boolean;
+  exportingPdf: boolean;
+  onExportConfirm: (selectedIds: string[]) => void;
+  onExportCancel: () => void;
 }
 
 export function SheetModalsRenderer({
@@ -52,6 +57,10 @@ export function SheetModalsRenderer({
   onConfirmCancel,
   sheet,
   sheets,
+  showExportDialog,
+  exportingPdf,
+  onExportConfirm,
+  onExportCancel,
 }: SheetModalsRendererProps) {
   return (
     <>
@@ -85,6 +94,14 @@ export function SheetModalsRenderer({
           allSheets={sheets}
           onClose={onCloseTransfer}
           onDone={onTransferDone}
+        />
+      )}
+      {showExportDialog && sheet && (
+        <ExportColumnsDialog
+          columns={sheet.columns}
+          loading={exportingPdf}
+          onConfirm={onExportConfirm}
+          onCancel={onExportCancel}
         />
       )}
     </>

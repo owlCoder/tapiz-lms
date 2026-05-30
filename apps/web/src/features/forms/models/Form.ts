@@ -7,6 +7,7 @@ export interface Form {
   description: string | null;
   publicToken: string;
   isActive: boolean;
+  isResultsPublic: boolean;
   openAt?: string | null;
   closeAt?: string | null;
   createdAt: string;

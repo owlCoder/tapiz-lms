@@ -38,14 +38,14 @@
       "thresholdExceeded": "Seuil dépassé !"
     },
     "sections": {
-      "enrollment": "00 · INSCRIPTION AUX COURS",
-      "subject": "01 · MATIÈRE",
-      "announcements": "02 · ANNONCES",
-      "materials": "03 · DOCUMENTS",
-      "quizzes": "04 · QUIZZES",
-      "practical": "05 · ACTIVITÉS PRATIQUES",
-      "attendanceByType": "06 · PRÉSENCE PAR TYPE DE SÉANCE",
-      "about": "07 · À PROPOS DE L'APPLICATION"
+      "enrollment": "INSCRIPTION AUX COURS",
+      "subject": "MATIÈRE",
+      "announcements": "ANNONCES",
+      "materials": "DOCUMENTS",
+      "quizzes": "QUIZZES",
+      "practical": "ACTIVITÉS PRATIQUES",
+      "attendanceByType": "PRÉSENCE PAR TYPE DE SÉANCE",
+      "about": "À PROPOS DE L'APPLICATION"
     },
     "blocks": {
       "enrollment": "INSCRIPTION AUX COURS",
@@ -122,6 +122,11 @@
       "monthlyHeadline": "Aperçu mensuel des matières",
       "monthlyKicker": "Présence par matière",
       "noMonthly": "Aucune donnée mensuelle."
+    },
+    "institutionCard": {
+      "departmentLabel": "DÉPARTEMENT",
+      "chairLabel": "CHAIRE",
+      "notAssigned": "Non assigné"
     }
   },
   "admin": {
@@ -275,11 +280,12 @@
         "Feuilles de notes",
         "Export PDF",
         "Protection 2FA"
-      ]
+      ],
+      "cta": "Commencer"
     },
     "pro": {
       "price": "Gratuit",
-      "period": "pendant la phase bêta",
+      "period": "pendant la bêta",
       "badge": "LE PLUS POPULAIRE",
       "desc": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
       "features": [
@@ -290,7 +296,8 @@
         "Quiz et évaluation des connaissances",
         "Rapports d'absence",
         "Support prioritaire"
-      ]
+      ],
+      "cta": "Créer un compte Pro"
     },
     "institution": {
       "price": "Sur devis",
@@ -304,7 +311,18 @@
         "Onboarding personnalisé",
         "Garantie de disponibilité SLA",
         "Gestionnaire de compte dédié"
-      ]
+      ],
+      "cta": "Nous contacter"
+    },
+    "dialog": {
+      "title": "Améliorez votre forfait",
+      "subtitle": "Débloquez plus de matières et de fonctionnalités avancées",
+      "contact": "Pour toute question, contactez"
+    },
+    "upgradePrompt": {
+      "title": "AMÉLIOREZ VOTRE FORFAIT",
+      "subtitle": "Cette fonctionnalité n'est pas disponible dans votre forfait.",
+      "cta": "Voir les forfaits"
     }
   },
   "fm": {
@@ -329,7 +347,9 @@
       "students": "Étudiants",
       "studentsDesc": "Étudiants inscrits à la faculté",
       "departments": "Départements",
-      "departmentsDesc": "Départements et instituts de la faculté"
+      "departmentsDesc": "Départements et instituts de la faculté",
+      "studyPrograms": "Filières",
+      "studyProgramsDesc": "Gestion des filières de la faculté"
     }
   }
 }

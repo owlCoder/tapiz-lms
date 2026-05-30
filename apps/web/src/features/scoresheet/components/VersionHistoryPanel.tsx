@@ -4,10 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
-import { History, RotateCcw } from "../../../shared/components/icons";
+import { History } from "../../../shared/components/icons";
 import { sheetVersionService } from "../services/scoresheetVersionService";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";
 import { VersionPagination } from "./versioning/VersionPagination";
@@ -21,22 +20,17 @@ function formatDate(iso: string) {
 
 interface Props {
   sheet: SheetFull;
-  onRestore: (snapshot: SheetFull) => Promise<void>;
-  onRequestClose?: () => void;
   /** Live current sheet passed down so VersionDiffModal can offer "vs Current" mode */
   currentSheet?: SheetFull;
 }
 
 const PAGE_SIZE = 3;
 
-export function VersionHistoryContent({ sheet, onRestore, onRequestClose, currentSheet }: Props) {
+export function VersionHistoryContent({ sheet, currentSheet }: Props) {
   const { t } = useNamespace("scoresheet");
   const { t: tc } = useTranslation("common");
   const [versions, setVersions] = useState<SheetVersionSummary[]>([]);
   const [loading, setLoading] = useState(true);
-  const [restoring, setRestoring] = useState<number | null>(null);
-  const [restoringFull, setRestoringFull] = useState(false);
-  const [confirmRestore, setConfirmRestore] = useState<SheetVersionSummary | null>(null);
   const [page, setPage] = useState(1);
   const [prevVersionCount, setPrevVersionCount] = useState(0);
 
@@ -67,21 +61,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
   }, [sheet.id]);
 
   useEffect(() => { (async () => { await loadVersions(); })(); }, [loadVersions]);
-
-  const handleRestore = async () => {
-    if (!confirmRestore) return;
-    setRestoring(confirmRestore.id);
-    setRestoringFull(true);
-    setConfirmRestore(null);
-    try {
-      const snapshot = await sheetVersionService.getSnapshot(sheet.id, confirmRestore.id);
-      await onRestore(snapshot);
-      onRequestClose?.();
-    } finally {
-      setRestoring(null);
-      setRestoringFull(false);
-    }
-  };
 
   const handleVsCurrent = async (v: SheetVersionSummary) => {
     setVsCurrentLoading(v.id);
@@ -124,14 +103,6 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
 
   return (
     <div className="flex flex-col relative">
-      {restoringFull && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-2xl gap-3">
-          <span className="w-8 h-8 rounded-full border-4 border-primary-200 border-t-primary-600 animate-spin" />
-          <p className="text-sm font-medium text-gray-700">{t("versionHistory.restoring")}</p>
-          <p className="text-xs text-gray-400">Molimo sačekajte</p>
-        </div>
-      )}
-
       {/* Modal za diff */}
       {diffResult && (
         <VersionDiffModal
@@ -193,9 +164,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
               <>
                 <VersionTable
                   versions={paginatedVersions}
-                  restoring={restoring}
                   deleting={null}
-                  onRestore={setConfirmRestore}
                   onDelete={undefined}
                   formatDate={formatDate}
                   vsCurrentLoading={vsCurrentLoading}
@@ -206,9 +175,7 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
                 />
                 <VersionMobileCards
                   versions={paginatedVersions}
-                  restoring={restoring}
                   deleting={null}
-                  onRestore={setConfirmRestore}
                   onDelete={undefined}
                   formatDate={formatDate}
                   vsCurrentLoading={vsCurrentLoading}
@@ -231,29 +198,11 @@ export function VersionHistoryContent({ sheet, onRestore, onRequestClose, curren
 
           {/* Usage */}
           <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
-            Sačuvane verzije: {versions.length}/30
+            {t("versionHistory.savedCount", { count: versions.length })}
           </div>
         </>
       )}
 
-      {confirmRestore && (
-        <ConfirmDialog
-          title={t("versionHistory.restoreTitle")}
-          description={
-            <>
-              Da li želite da vratite tabelu na verziju{" "}
-              <span className="font-medium text-gray-800">„{confirmRestore.label}"</span>?
-              <br />
-              Trenutno stanje će biti izgubljeno ako nije sačuvano.
-            </>
-          }
-          confirmLabel={t("versionHistory.restoreLabel")}
-          loading={restoring === confirmRestore.id}
-          onConfirm={handleRestore}
-          onCancel={() => setConfirmRestore(null)}
-          icon={<RotateCcw size={22} className="text-primary-600" />}
-        />
-      )}
     </div>
   );
 }

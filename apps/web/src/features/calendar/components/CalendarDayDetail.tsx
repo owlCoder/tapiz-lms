@@ -2,14 +2,7 @@ import { useNamespace } from '../../../i18n/useNamespace';
 import { Calendar } from "../../../shared/components/icons";
 import { TypeBadge } from "../../../features/attendance/components/sessions/TypeBadge";
 import type { SessionType } from "../../../constants/SessionTypes";
-import type { MinimalSession } from "./SessionCalendar";
-
-interface CalendarDayDetailProps<TSession extends MinimalSession> {
-  selectedDate: Date | null;
-  sessions: TSession[];
-  attendedSessionIds: Set<number>;
-  showAttendance: boolean;
-}
+import type { CalendarDayDetailProps, MinimalSession } from "./types";
 
 export function CalendarDayDetail<TSession extends MinimalSession>({
   selectedDate, sessions, attendedSessionIds, showAttendance,

@@ -1,8 +1,21 @@
 // LocalStorage-backed version snapshot storage for score sheets.
 // Versions are created automatically; manual save/delete is not exposed.
+import { z } from "zod";
+
 const LS_KEY = (sheetId: number) => `sheet_versions_${sheetId}`;
 const MAX_VERSIONS = 30;
 const cache = new Map<number, LocalVersion[]>();
+
+const localVersionSchema = z.object({
+  id: z.number(),
+  sheetId: z.number(),
+  label: z.string(),
+  createdAt: z.string(),
+  createdByName: z.string(),
+  snapshot: z.unknown(),
+});
+
+const localVersionsSchema = z.array(localVersionSchema).catch([]);
 
 interface LocalVersion {
   id: number;
@@ -18,7 +31,7 @@ export const localVersionStorage = {
     const cached = cache.get(sheetId);
     if (cached) return cached;
     try {
-      const parsed = JSON.parse(localStorage.getItem(LS_KEY(sheetId)) ?? "[]") as LocalVersion[];
+      const parsed = localVersionsSchema.parse(JSON.parse(localStorage.getItem(LS_KEY(sheetId)) ?? "[]")) as LocalVersion[];
       cache.set(sheetId, parsed);
       return parsed;
     } catch {

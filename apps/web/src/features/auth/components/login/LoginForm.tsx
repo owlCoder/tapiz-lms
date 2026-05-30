@@ -107,7 +107,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 <input
                   type="email"
                   className="input-field pl-10"
-                  placeholder="prezime.pr1.2026@ftn.ac.rs"
+                  placeholder="prezime.pr1.2026@uns.ac.rs"
                   autoComplete="email"
                   {...register("email", { onChange: () => onErrorClear() })}
                 />

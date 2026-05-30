@@ -1,5 +1,3 @@
-export const SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
-
 const ACADEMIC_EMAIL_REGEX = /@(.*\.)?(ac\.rs|edu\.rs)$/i;
 
 /** Transliterates Serbian Cyrillic/Latin special chars to ASCII. */
@@ -28,54 +26,56 @@ function transliterateSrb(str: string): string {
 
 /**
  * Generates institutional email using a generic academic domain.
- * Format: prezime.smerBrojUpisa.godinaUpisa@ftn.ac.rs
- * Example: PR 55/2020, Danijel Jovanovic -> jovanovic.pr55.2020@ftn.ac.rs
+ * Format: prezime.smerBrojUpisa.godinaUpisa@uns.ac.rs
+ * Example: PR 55/2020, Danijel Jovanovic -> jovanovic.pr55.2020@uns.ac.rs
  * The suffix is only a default; user can override with any valid academic email.
  */
 export function generateEmail(
   lastName: string,
-  smer: string,
+  studyProgramShortName: string,
   indexNumber: string | number,
   enrollmentYear: string | number,
 ): string {
-  if (!lastName.trim() || !smer || !indexNumber || !enrollmentYear) return "";
+  if (!lastName.trim() || !studyProgramShortName || !indexNumber || !enrollmentYear) return "";
   const last = transliterateSrb(lastName.trim()).toLowerCase();
-  const smerLower = smer.toLowerCase();
+  const smerLower = studyProgramShortName.toLowerCase();
   const idx = String(indexNumber);
   const year = String(enrollmentYear);
-  return `${last}.${smerLower}${idx}.${year}@ftn.ac.rs`;
+  return `${last}.${smerLower}${idx}.${year}@uns.ac.rs`;
 }
 const CURRENT_YEAR = new Date().getFullYear();
 export const YEARS = Array.from({ length: CURRENT_YEAR - 2012 + 1 }, (_, i) => CURRENT_YEAR - i);
 
 export const STEPS = [
-  { label: "Studije",      desc: "Smer i indeks"        },
-  { label: "Institucija",  desc: "Univerzitet i fakultet" },
-  { label: "Lični podaci", desc: "Ime i kontakt"          },
-  { label: "Lozinka",      desc: "Pristup nalogu"         },
+  { label: "Institucija",  desc: "Univerzitet, fakultet i smer" },
+  { label: "Studije",      desc: "Indeks i godina upisa"        },
+  { label: "Lični podaci", desc: "Ime i kontakt"                },
+  { label: "Lozinka",      desc: "Pristup nalogu"               },
 ];
 
 export interface RegisterForm {
-  smer: string;
-  indexNumber: string;
-  enrollmentYear: string;
-  grupa: string;
-  universityId: string;
-  facultyId: string;
-  lastName: string;
-  firstName: string;
-  email: string;
-  password: string;
+  universityId:    string;
+  facultyId:       string;
+  studyProgramId:  string;
+  studyProgramShortName: string;
+  indexNumber:     string;
+  enrollmentYear:  string;
+  grupa:           string;
+  lastName:        string;
+  firstName:       string;
+  email:           string;
+  password:        string;
   confirmPassword: string;
 }
 
 export const defaultForm: RegisterForm = {
-  smer:            "PR",
+  universityId:    "",
+  facultyId:       "",
+  studyProgramId:  "",
+  studyProgramShortName: "",
   indexNumber:     "",
   enrollmentYear:  String(CURRENT_YEAR),
   grupa:           "",
-  universityId:    "",
-  facultyId:       "",
   lastName:        "",
   firstName:       "",
   email:           "",
@@ -85,10 +85,14 @@ export const defaultForm: RegisterForm = {
 
 export function validateStep(step: number, form: RegisterForm): string | null {
   if (step === 0) {
+    if (!form.universityId) return "Izaberite univerzitet";
+    if (!form.facultyId) return "Izaberite fakultet";
+    if (!form.studyProgramId) return "Izaberite smer";
+  }
+  if (step === 1) {
     const idx = parseInt(form.indexNumber);
     if (isNaN(idx) || idx < 1 || idx > 300) return "Broj indeksa mora biti izmedju 1 i 300";
   }
-  // step 1 (institution) is optional - no validation required
   if (step === 2) {
     if (!form.lastName.trim() || !form.firstName.trim()) return "Ime i prezime su obavezni";
     if (!form.email.includes("@") || !form.email.includes(".")) return "Email adresa nije ispravna";

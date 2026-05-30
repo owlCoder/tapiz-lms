@@ -38,14 +38,14 @@
       "thresholdExceeded": "Küszöb túllépve!"
     },
     "sections": {
-      "enrollment": "00 · TÁRGYFELVÉTEL",
-      "subject": "01 · TÁRGY",
-      "announcements": "02 · KÖZLEMÉNYEK",
-      "materials": "03 · ANYAGOK",
-      "quizzes": "04 · KVIZEK",
-      "practical": "05 · GYAKORLATI TEVÉKENYSÉGEK",
-      "attendanceByType": "06 · JELENLÉT ALKALOM TÍPUS SZERINT",
-      "about": "07 · AZ ALKALMAZÁSRÓL"
+      "enrollment": "TÁRGYFELVÉTEL",
+      "subject": "TÁRGY",
+      "announcements": "KÖZLEMÉNYEK",
+      "materials": "ANYAGOK",
+      "quizzes": "KVIZEK",
+      "practical": "GYAKORLATI TEVÉKENYSÉGEK",
+      "attendanceByType": "JELENLÉT ALKALOM TÍPUS SZERINT",
+      "about": "AZ ALKALMAZÁSRÓL"
     },
     "blocks": {
       "enrollment": "TÁRGYFELVÉTEL",
@@ -122,6 +122,11 @@
       "monthlyHeadline": "Havi tárgy áttekintés",
       "monthlyKicker": "Jelenlét tárgyanként",
       "noMonthly": "Nincs havi adat."
+    },
+    "institutionCard": {
+      "departmentLabel": "TANSZÉK",
+      "chairLabel": "SZÉK",
+      "notAssigned": "Nincs hozzárendelve"
     }
   },
   "admin": {
@@ -275,11 +280,12 @@
         "Pontozólapok",
         "PDF exportálás",
         "2FA védelem"
-      ]
+      ],
+      "cta": "Kezdés"
     },
     "pro": {
       "price": "Ingyenes",
-      "period": "béta fázis alatt",
+      "period": "béta alatt",
       "badge": "LEGNÉPSZERŰBB",
       "desc": "Teljes hozzáférés az összes funkcióhoz aktív oktatók és tanárok számára.",
       "features": [
@@ -290,10 +296,11 @@
         "Kvízek és tudásfelmérés",
         "Távolmaradási jelentések",
         "Prioritásos támogatás"
-      ]
+      ],
+      "cta": "Pro fiók létrehozása"
     },
     "institution": {
-      "price": "Megegyezés szerint",
+      "price": "Egyedi árazás",
       "period": "",
       "badge": "",
       "desc": "Karoknak és egyetemeknek, amelyek központosított kezelést szeretnének.",
@@ -304,7 +311,18 @@
         "Egyedi bevezetés",
         "SLA rendelkezésre állási garancia",
         "Dedikált fiókkezelő"
-      ]
+      ],
+      "cta": "Kapcsolatfelvétel"
+    },
+    "dialog": {
+      "title": "Frissítse csomagját",
+      "subtitle": "Oldjon fel több tárgyat és speciális funkciókat",
+      "contact": "Kérdések esetén forduljon hozzánk"
+    },
+    "upgradePrompt": {
+      "title": "FRISSÍTSE CSOMAGJÁT",
+      "subtitle": "Ez a funkció nem érhető el az Ön csomagjában.",
+      "cta": "Csomagok megtekintése"
     }
   },
   "fm": {
@@ -329,7 +347,9 @@
       "students": "Hallgatók",
       "studentsDesc": "Karokra beiratkozott hallgatók",
       "departments": "Tanszékek",
-      "departmentsDesc": "Kari tanszékek és intézetek"
+      "departmentsDesc": "Kari tanszékek és intézetek",
+      "studyPrograms": "Szakirányok",
+      "studyProgramsDesc": "Kari szakirányok kezelése"
     }
   }
 }

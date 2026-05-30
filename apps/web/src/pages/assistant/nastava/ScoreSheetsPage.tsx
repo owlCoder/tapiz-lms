@@ -87,6 +87,10 @@ export default function ScoreSheetsPage() {
         onConfirmCancel={() => actions.setConfirm(null)}
         sheet={sheet}
         sheets={sheets}
+        showExportDialog={actions.showExportDialog}
+        exportingPdf={actions.exportingPdf}
+        onExportConfirm={actions.handlePdfExportConfirm}
+        onExportCancel={() => actions.setShowExportDialog(false)}
       />
 
       <div className="space-y-5">
@@ -186,8 +190,6 @@ export default function ScoreSheetsPage() {
         <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title={t("history.title")} subtitle={t("history.subtitle")} size="lg">
           <VersionHistoryContent
             sheet={sheet}
-            onRestore={actions.handleRestoreVersion}
-            onRequestClose={() => actions.setShowHistory(false)}
             currentSheet={sheet}
           />
         </BaseModal>

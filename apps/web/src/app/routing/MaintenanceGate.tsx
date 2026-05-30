@@ -9,7 +9,6 @@ interface MaintenanceGateProps {
 export function MaintenanceGate({ children }: MaintenanceGateProps) {
   const { isActive, activatedBy } = useMaintenance();
   const { user } = useAuth();
-  if (isActive && user?.sub !== activatedBy) return <MaintenancePage />;
-  if (isActive && !user) return <MaintenancePage />;
+  if (isActive && (!user || user.sub !== activatedBy)) return <MaintenancePage />;
   return <>{children}</>;
 }

@@ -42,7 +42,12 @@
     "currentYear": "(тренутна)",
     "absenceThresholdLabel": "Макс. број изостанака",
     "absencePlaceholder": "нпр. 5",
-    "majorLabel": "Смер"
+    "majorLabel": "Смер",
+    "createTitle": "Нови предмет",
+    "editTitle": "Измена предмета",
+    "subtitle": "Потребно је унети податке за предмет",
+    "majorReadonly": "није могуће мењати",
+    "cancel": "Одустани"
   },
   "students": {
     "page": {
@@ -157,6 +162,7 @@
     "deleteTitle": "Брисање материјала",
     "deleteDesc": "Да ли сте сигурни? Ова акција је неповратна и брише све приложене фајлове.",
     "emptyState": "Нема материјала. Креирајте први материјал.",
+    "studentEmpty": "Нема материјала за овај предмет.",
     "item_one": "{{count}} ставка",
     "item_other": "{{count}} ставки",
     "moveUp": "Помери горе",
@@ -210,6 +216,9 @@
     "publish": "Објави",
     "makeDraft": "Нацрт",
     "new": "Нова објава",
+    "count_one": "{{count}} објава",
+    "count_few": "{{count}} објаве",
+    "count_other": "{{count}} објава",
     "emptyAssistant": "Нема објава. Креирајте прву објаву.",
     "emptyStudent": "Нема објава за овај предмет.",
     "attachments": "Прилози ({{count}})",
@@ -251,6 +260,7 @@
     }
   },
   "selfEnrollment": {
+    "title": "Упис на предмете",
     "tabAvailable": "Доступни",
     "tabEnrolled": "Уписани",
     "emptyAvailable": "Нема доступних предмета за упис",
@@ -274,7 +284,11 @@
   "list": {
     "emptyActive": "Немате активних предмета.",
     "emptyInactive": "Немате неактивних предмета.",
-    "dragTooltip": "Превуци за промену редоследа"
+    "dragTooltip": "Превуци за промену редоследа",
+    "hiddenSubjects_one": "+{{count}} скривен предмет",
+    "hiddenSubjects_few": "+{{count}} скривена предмета",
+    "hiddenSubjects_other": "+{{count}} скривених предмета",
+    "upgradeForAccess": "Надоградите за пуни приступ"
   },
   "card": {
     "inactive": "неактиван",
@@ -323,13 +337,27 @@
     "searchPlaceholder": "Претражите студенте...",
     "empty": "Нема студената који одговарају претрази.",
     "resetTitle": "Ресетовање лозинке",
-    "resetDesc": "Лозинка студента {{name}} биће ресетована на подразумевану вредност.",
+    "resetDesc": "Лозинка студента {{name}} биће ресетована. Приказаће се привремена лозинка коју треба проследити студенту.",
     "resetConfirm": "Потврди",
+    "resetSuccessTitle": "Лозинка је ресетована",
+    "resetSuccessDesc": "Привремена лозинка за студента {{name}}:",
+    "resetPasswordCopy": "Копирај лозинку",
+    "resetPasswordCopied": "Копирано!",
+    "resetPasswordClose": "Затвори",
     "toastUpdated": "Подаци студента су успешно ажурирани",
     "toastUpdateError": "Грешка при ажурирању",
     "toastAdded": "Студент је успешно додат",
     "toastAddError": "Грешка при додавању студента",
-    "toastResetError": "Грешка при ресетовању"
+    "toastResetError": "Грешка при ресетовању",
+    "pendingTab": "На чекању",
+    "activeTab": "Активни",
+    "pendingEmpty": "Нема налога на чекању",
+    "pendingInfo": "Нови студенти који су се регистровали и чекају одобрење факултета.",
+    "approveLabel": "Одобри",
+    "approving": "Одобравање...",
+    "approveSuccess": "Налог студента је одобрен",
+    "approveTitle": "Одобрити налог {{firstName}} {{lastName}}?",
+    "approveDesc": "Студент ће моћи да се пријави на систем након одобрења."
   },
   "trendPage": {
     "title": "Детаљан преглед студента",

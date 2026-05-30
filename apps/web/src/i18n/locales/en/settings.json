@@ -78,7 +78,11 @@
     "tagUpToDate": "// SYSTEM · UP TO DATE",
     "descIdle": "Regular updates ensure the latest security patches, performance optimizations and improvements. Click the button to check for a new version.",
     "descChecking": "Checking server for the latest version...",
-    "descUpToDate": "You are already using the latest available version of Tapiz."
+    "descUpToDate": "You are already using the latest available version of Tapiz.",
+    "latestRelease": "Version",
+    "whatsNew": "WHAT'S NEW",
+    "loadingRelease": "Loading release info...",
+    "releaseUnavailable": "Release information unavailable."
   },
   "password": {
     "title": "Change password",

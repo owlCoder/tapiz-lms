@@ -1,18 +1,18 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
-import { Step0 } from "../../features/auth/components/register/Step0";
 import { Step1Institution } from "../../features/auth/components/register/Step1Institution";
+import { Step0StudyDetails } from "../../features/auth/components/register/Step0StudyDetails";
 import { Step1 } from "../../features/auth/components/register/Step1";
 import { Step2 } from "../../features/auth/components/register/Step2";
 import { Check, ArrowLeft, ArrowRight, LogoMark } from "../../shared/components/icons";
 import { FormError } from "../../shared/components/ui/feedback/FormError";
 import { Button } from "../../shared/components/ui/forms/Button";
-import { RegisterSuccessView } from "../../features/auth/components/register/RegisterSuccessView";
+import { PendingApprovalView } from "../../features/auth/components/register/PendingApprovalView";
 import { RegisterSidePanel } from "../../features/auth/components/register/RegisterSidePanel";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -30,13 +30,12 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
   const [emailManuallyEdited, setEmailManuallyEdited] = useState(false);
-  const stepTitles = [t("register.steps.study"), t("register.steps.institution"), t("register.steps.personal"), t("register.steps.security")];
+  const stepTitles = [t("register.steps.institution"), t("register.steps.study"), t("register.steps.personal"), t("register.steps.security")];
   const stepDescriptions = [
-    t("register.stepDescriptions.study"),
     t("register.stepDescriptions.institution"),
+    t("register.stepDescriptions.study"),
     t("register.stepDescriptions.personal"),
     t("register.stepDescriptions.security"),
   ];
@@ -44,10 +43,10 @@ export default function RegisterPage() {
   const set = (k: string, v: string) => {
     setForm(p => {
       const next = { ...p, [k]: v };
-      if (!emailManuallyEdited && ["lastName", "smer", "indexNumber", "enrollmentYear"].includes(k)) {
+      if (!emailManuallyEdited && ["lastName", "studyProgramShortName", "indexNumber", "enrollmentYear"].includes(k)) {
         const auto = generateEmail(
           k === "lastName" ? v : next.lastName,
-          k === "smer" ? v : next.smer,
+          k === "studyProgramShortName" ? v : next.studyProgramShortName,
           k === "indexNumber" ? v : next.indexNumber,
           k === "enrollmentYear" ? v : next.enrollmentYear,
         );
@@ -74,15 +73,15 @@ export default function RegisterPage() {
       const grupaNum = form.grupa.trim() ? parseInt(form.grupa) : null;
       const univId = form.universityId ? parseInt(form.universityId) : null;
       const facId = form.facultyId ? parseInt(form.facultyId) : null;
-      await authService.register({ smer: form.smer, indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum, universityId: univId, facultyId: facId });
-      setSuccess(true); setTimeout(() => navigate("/login"), 2800);
+      await authService.register({ studyProgramId: parseInt(form.studyProgramId), indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum, universityId: univId, facultyId: facId });
+      setSuccess(true);
     } catch (err: unknown) {
       const ax = err as import("axios").AxiosError<{ message?: string }>;
       setError(ax.response?.data?.message ?? t("register.error")); setLoading(false);
     }
   };
 
-  if (success) return <RegisterSuccessView t={t} />;
+  if (success) return <PendingApprovalView t={t} />;
   
 
   return (
@@ -151,9 +150,9 @@ export default function RegisterPage() {
 
             <FormError message={error} className="mb-5" />
 
-            {step === 0 && <Step0 form={form} set={set} />}
+            {step === 0 && <Step1Institution form={form} set={set} />}
 
-            {step === 1 && <Step1Institution form={form} set={set} />}
+            {step === 1 && <Step0StudyDetails form={form} set={set} />}
 
             {step === 2 && (
               <Step1

@@ -1,6 +1,6 @@
 // Desktop table showing saved sheet versions with diff-select and vs-current support.
 import React from "react";
-import { RotateCcw, Trash, Compare } from "../../../../shared/components/icons";
+import { Trash, Compare } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { Spinner } from "../../../../shared/components/ui/feedback/Spinner";
@@ -8,9 +8,7 @@ import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
   versions: SheetVersionSummary[];
-  restoring: number | null;
   deleting: number | null;
-  onRestore: (v: SheetVersionSummary) => void;
   /** Optional — when not provided the delete button is hidden */
   onDelete?: (v: SheetVersionSummary) => void;
   formatDate: (iso: string) => string;
@@ -25,9 +23,7 @@ interface Props {
 
 export function VersionTable({
   versions,
-  restoring,
   deleting,
-  onRestore,
   onDelete,
   formatDate,
   onVsCurrent,
@@ -116,17 +112,6 @@ export function VersionTable({
                           : <Compare size={12} />}
                       </button>
                     )}
-                    <Button
-                      variant="outline-secondary"
-                      onClick={() => onRestore(v)}
-                      disabled={restoring === v.id}
-                      className="gap-1! text-xs! px-2.5! py-1.5! border-0!"
-                      title={t("versionTable.restoreTitle")}
-                    >
-                      {restoring === v.id
-                        ? <Spinner />
-                        : <RotateCcw size={13} />}
-                    </Button>
                     {onDelete && (
                       <Button
                         variant="outline-danger"

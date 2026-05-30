@@ -42,7 +42,12 @@
     "currentYear": "(aktuális)",
     "absenceThresholdLabel": "Max. hiányzás",
     "absencePlaceholder": "pl. 5",
-    "majorLabel": "Szak"
+    "majorLabel": "Szak",
+    "createTitle": "Új tantárgy",
+    "editTitle": "Tantárgy szerkesztése",
+    "subtitle": "Adja meg a tantárgy adatait",
+    "majorReadonly": "nem módosítható",
+    "cancel": "Mégse"
   },
   "students": {
     "page": {
@@ -157,6 +162,7 @@
     "deleteTitle": "Anyag törlése",
     "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",
     "emptyState": "Nincsenek anyagok. Hozza létre az első anyagot.",
+    "studentEmpty": "Ehhez a tárgyhoz nincsenek anyagok.",
     "item_one": "{{count}} elem",
     "item_other": "{{count}} elem",
     "moveUp": "Feljebb",
@@ -210,6 +216,8 @@
     "publish": "Közzététel",
     "makeDraft": "Piszkozat",
     "new": "Új bejegyzés",
+    "count_one": "{{count}} bejegyzés",
+    "count_other": "{{count}} bejegyzés",
     "emptyAssistant": "Nincsenek bejegyzések. Hozza létre az első bejegyzést.",
     "emptyStudent": "Nincsenek bejegyzések ehhez a tantárgyhoz.",
     "attachments": "Mellékletek ({{count}})",
@@ -253,7 +261,10 @@
   "list": {
     "emptyActive": "Nincs aktív tantárgya.",
     "emptyInactive": "Nincs inaktív tantárgya.",
-    "dragTooltip": "Húzza át az átrendezéshez"
+    "dragTooltip": "Húzza át az átrendezéshez",
+    "hiddenSubjects_one": "+{{count}} rejtett tárgy",
+    "hiddenSubjects_other": "+{{count}} rejtett tárgy",
+    "upgradeForAccess": "Frissítsen a teljes hozzáférésért"
   },
   "card": {
     "inactive": "inaktív",
@@ -302,13 +313,27 @@
     "searchPlaceholder": "Hallgatók keresése...",
     "empty": "Nincs a keresésnek megfelelő hallgató.",
     "resetTitle": "Jelszó visszaállítása",
-    "resetDesc": "A(z) {{name}} hallgató jelszava visszaállításra kerül az alapértelmezett értékre.",
+    "resetDesc": "A(z) {{name}} hallgató jelszava visszaállításra kerül. Egy ideiglenes jelszó jelenik meg, amelyet meg kell osztani a hallgatóval.",
     "resetConfirm": "Megerősítés",
+    "resetSuccessTitle": "Jelszó visszaállítva",
+    "resetSuccessDesc": "Ideiglenes jelszó a(z) {{name}} hallgató számára:",
+    "resetPasswordCopy": "Jelszó másolása",
+    "resetPasswordCopied": "Másolva!",
+    "resetPasswordClose": "Bezárás",
     "toastUpdated": "Hallgatói adatok sikeresen frissítve",
     "toastUpdateError": "Hiba a hallgató frissítésekor",
     "toastAdded": "Hallgató sikeresen hozzáadva",
     "toastAddError": "Hiba a hallgató hozzáadásakor",
-    "toastResetError": "Hiba a jelszó visszaállításakor"
+    "toastResetError": "Hiba a jelszó visszaállításakor",
+    "pendingTab": "Függőben",
+    "activeTab": "Aktív",
+    "pendingEmpty": "Nincs függő fiók",
+    "pendingInfo": "Regisztrált és a kar jóváhagyására váró új hallgatók.",
+    "approveLabel": "Jóváhagyás",
+    "approving": "Jóváhagyás...",
+    "approveSuccess": "A hallgató fiókja jóváhagyva",
+    "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
+    "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni."
   },
   "trendPage": {
     "title": "Hallgatói részletes nézet",
@@ -345,6 +370,7 @@
     "searchPlaceholder": "Hallgatók keresése..."
   },
   "selfEnrollment": {
+    "title": "Tárgyfelvétel",
     "tabAvailable": "Elérhető",
     "tabEnrolled": "Felvett",
     "emptyAvailable": "Nincs felvehető tantárgy",

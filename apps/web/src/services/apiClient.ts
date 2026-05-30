@@ -2,6 +2,7 @@
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import { env } from "../lib/env";
+import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 
 interface JwtClaims {
   exp: number;
@@ -11,7 +12,7 @@ const REFRESH_THRESHOLD_SECONDS = 30 * 60;
 
 let refreshInFlight: Promise<string | null> | null = null;
 
-const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register"] as const;
+const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register", "/auth/verify-2fa", "/auth/admin/totp/init", "/auth/admin/totp/confirm"] as const;
 const SAFE_401_ENDPOINTS = ["/auth/2fa/totp/confirm"] as const;
 
 const isAuthEndpoint = (url?: string) =>
@@ -33,7 +34,7 @@ async function tryRefreshToken(): Promise<string | null> {
 
   if (!refreshInFlight) {
     refreshInFlight = axios
-      .post<{ token: string; role: string; firstName: string; lastName: string }>(
+      .post<{ token: string; role: string; firstName: string; lastName: string; facultyLogoUrl?: string | null }>(
         `${env.VITE_API_URL}/auth/refresh`,
         {},
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } },
@@ -41,11 +42,21 @@ async function tryRefreshToken(): Promise<string | null> {
       .then((res) => {
         const newToken = res.data.token;
         localStorage.setItem("token", newToken);
+        if (res.data.facultyLogoUrl != null) {
+          localStorage.setItem("facultyLogoUrl", res.data.facultyLogoUrl);
+        }
         const stored = localStorage.getItem("user");
         if (stored) {
-          const user = JSON.parse(stored) as Record<string, unknown>;
-          user.token = newToken;
-          localStorage.setItem("user", JSON.stringify(user));
+          try {
+            const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));
+            if (parsedUser.success) {
+              localStorage.setItem("user", JSON.stringify({ ...parsedUser.data, token: newToken }));
+            } else {
+              localStorage.removeItem("user");
+            }
+          } catch {
+            localStorage.removeItem("user");
+          }
         }
         window.dispatchEvent(new Event("auth-updated"));
         return newToken;
@@ -90,7 +101,8 @@ apiClient.interceptors.response.use(
     if (err.response?.status === 401 && !isAuthEndpoint(url) && !isSafe) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      window.location.href = "/login";
+      localStorage.removeItem("facultyLogoUrl");
+      window.dispatchEvent(new Event("auth-updated"));
     }
     return Promise.reject(err);
   },

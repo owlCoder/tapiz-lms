@@ -4,6 +4,7 @@ import { AvailableStudentFilters } from "./types/studentFilters";
 export const qk = {
   students:          ()               => ["students"]                         as const,
   studentMe:         ()               => ["students", "me"]                   as const,
+  studentsPending:   ()               => ["students", "pending"]              as const,
   subjects:          ()               => ["subjects"]                         as const,
   subjectsMy:        ()               => ["subjects", "my"]                   as const,
   subjectsMyInactive:()               => ["subjects", "my", "inactive"]       as const,
@@ -13,7 +14,7 @@ export const qk = {
   subjectAssistants: (id: number)     => ["subjects", id, "assistants"]       as const,
   sessions:          (sid: number)    => ["sessions", sid]                    as const,
   sessionsActive:    (sid: number)    => ["sessions", sid, "active"]          as const,
-  attendances:       (sid: number)    => ["attendances", sid]                 as const,
+  attendances:       (sid: number, page = 1, limit = 50) => ["attendances", sid, page, limit] as const,
   attendanceStats:   (sid: number)    => ["attendances", sid, "stats"]        as const,
   attendanceMatrix:  (sid: number)    => ["attendances", sid, "matrix"]       as const,
   attendanceMy:      (sid: number)    => ["attendances", "my", sid]           as const,
@@ -33,6 +34,7 @@ export const qk = {
   // Knowledge — theoretical
   questionBanks:     (subjectId: number) => ["knowledge", "banks", subjectId]           as const,
   questionBank:      (bankId: number)    => ["knowledge", "banks", "detail", bankId]    as const,
+  bankQuestions:     (bankId: number)    => ["knowledge", "banks", bankId, "questions"]  as const,
   bankTags:          (bankId: number)    => ["knowledge", "banks", bankId, "tags"]       as const,
   quizzes:           (subjectId: number) => ["knowledge", "quizzes", subjectId]         as const,
   quiz:              (quizId: number)    => ["knowledge", "quizzes", "detail", quizId]  as const,

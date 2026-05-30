@@ -1,0 +1,6 @@
+// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
+export { useAutoVersion } from "./useAutoVersion";
+export { useSheetActions } from "./useSheetActions";
+export { useSheets, useSheet, useStudentScoreSubjects, useStudentSheetView } from "./useSheetQueries";
+export type { StudentSubjectWithSheets, StudentSheetView } from "./useSheetQueries";
+export { useCellSaveQueue, useColumnDragDrop } from "./useSpreadsheets";

@@ -133,5 +133,21 @@
     "addOption": "Add option",
     "required": "Required field",
     "remove": "Remove question"
+  },
+  "publicResults": {
+    "title": "Survey Results",
+    "subtitle": "Overview of collected responses",
+    "notFound": "Results not available",
+    "notFoundMsg": "This survey does not exist or the results are not publicly shared.",
+    "shareResults": "Share Results",
+    "copyLink": "Copy Results Link",
+    "unshare": "Unshare Results",
+    "linkCopied": "Results link copied.",
+    "shareToast": "Results are now publicly accessible.",
+    "unshareToast": "Results sharing has been revoked.",
+    "toggleError": "Failed to change results visibility.",
+    "noResponses": "No responses yet.",
+    "tabTable": "Table",
+    "tabStats": "Statistics"
   }
 }

@@ -19,6 +19,19 @@
     "deleteDesc": "{{name}} hallgató jelenléte a #{{number}}. foglalkozáson véglegesen törlődik."
   },
   "exportPdf": "Jelenlét exportálása PDF-be",
+  "exportDialog": {
+    "title": "Jelenlét exportálása PDF-be",
+    "scopeLabel": "Mit exportáljon",
+    "scopeVisible": "Látható bejegyzések",
+    "scopeVisibleHint": "{{count}} bejegyzés az aktuális oldalon",
+    "scopeAll": "Összes bejegyzés",
+    "scopeAllHint": "Összesen {{count}} bejegyzés",
+    "scopeSession": "Foglalkozásonként",
+    "scopeSessionHint": "Csak a kiválasztott foglalkozás jelenlétei",
+    "sessionOption": "Foglalkozás #{{number}} · {{type}}",
+    "cancel": "Mégse",
+    "confirm": "PDF exportálása"
+  },
   "modal": {
     "tabAll": "Összes ({{count}})",
     "tabPresent": "Jelen ({{count}})",

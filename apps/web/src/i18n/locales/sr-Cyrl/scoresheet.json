@@ -30,7 +30,8 @@
   "versionHistory": {
     "restoring": "Враћање верзије...",
     "restoreTitle": "Враћање верзије",
-    "restoreLabel": "Врати"
+    "restoreLabel": "Врати",
+    "savedCount": "Сачуване верзије: {{count}}/30"
   },
   "pagination": {
     "prev": "Претходна",
@@ -60,9 +61,9 @@
     "columnDeleted": "Колона обрисана.",
     "columnUpdated": "Колона ажурирана.",
     "xlsxCreated": "Ексел фајл креиран.",
-    "xlsxError": "Проверите везу са Evident XLSX API сервисом.",
-    "pdfCreated": "ПДФ фајл креиран.",
-    "pdfError": "Проверите везу са Evident PDF API сервисом.",
+    "xlsxError": "Проверите везу са Tapiz Excel API сервисом.",
+    "pdfCreated": "PDF фајл креиран.",
+    "pdfError": "Проверите везу са Tapiz PDF API сервисом.",
     "locked": "Табела закључана.",
     "unlocked": "Табела откључана.",
     "lockError": "Грешка при закључавању табеле."
@@ -146,5 +147,11 @@
     "confirmBtn": "Потврди",
     "cancelBtn": "Откажи",
     "addBtn": "Додај"
+  },
+  "exportDialog": {
+    "title": "Извоз у PDF",
+    "description": "Одаберите колоне које желите да укључите у PDF.",
+    "selectAll": "Све колоне",
+    "confirm": "Извези PDF"
   }
 }

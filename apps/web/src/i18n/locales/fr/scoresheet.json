@@ -30,7 +30,8 @@
   "versionHistory": {
     "restoring": "Restauration en cours...",
     "restoreTitle": "Restaurer la version",
-    "restoreLabel": "Restaurer"
+    "restoreLabel": "Restaurer",
+    "savedCount": "Versions sauvegardées: {{count}}/30"
   },
   "pagination": {
     "prev": "Précédent",
@@ -60,9 +61,9 @@
     "columnDeleted": "Colonne supprimée.",
     "columnUpdated": "Colonne mise à jour.",
     "xlsxCreated": "Fichier Excel créé.",
-    "xlsxError": "Vérifiez la connexion au service Evident XLSX API.",
+    "xlsxError": "Vérifiez la connexion au service Tapiz Excel API.",
     "pdfCreated": "Fichier PDF créé.",
-    "pdfError": "Vérifiez la connexion au service Evident PDF API.",
+    "pdfError": "Vérifiez la connexion au service Tapiz PDF API.",
     "locked": "Feuille verrouillée.",
     "unlocked": "Feuille déverrouillée.",
     "lockError": "Erreur lors du verrouillage."
@@ -146,5 +147,11 @@
     "confirmBtn": "Confirmer",
     "cancelBtn": "Annuler",
     "addBtn": "Ajouter"
+  },
+  "exportDialog": {
+    "title": "Exporter en PDF",
+    "description": "Sélectionnez les colonnes à inclure dans le PDF.",
+    "selectAll": "Toutes les colonnes",
+    "confirm": "Exporter PDF"
   }
 }

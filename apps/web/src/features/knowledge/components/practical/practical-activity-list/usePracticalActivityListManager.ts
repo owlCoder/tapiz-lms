@@ -1,0 +1,120 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../../../shared/queryKeys";
+import { practicalService } from "../../../services/knowledgeService";
+import type { PracticalActivitySummaryDto } from "../../../models/PracticalActivity";
+import type { ActivityFormMode, ActivityFormState } from "./types";
+import { emptyActivityForm, formFromDetail, toActivityPayload } from "./utils";
+
+interface UsePracticalActivityListManagerParams {
+  subjectId: number;
+}
+
+export function usePracticalActivityListManager({ subjectId }: UsePracticalActivityListManagerParams) {
+  const queryClient = useQueryClient();
+
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [formMode, setFormMode] = useState<ActivityFormMode | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [loadingEditId, setLoadingEditId] = useState<number | null>(null);
+  const [form, setForm] = useState<ActivityFormState>(emptyActivityForm());
+  const [confirmDelete, setConfirmDelete] = useState<PracticalActivitySummaryDto | null>(null);
+
+  const { data: activities = [], isLoading } = useQuery({
+    queryKey: qk.practicalActivities(subjectId),
+    queryFn: () => practicalService.list(subjectId).then((response) => response.data),
+  });
+
+  const createMutation = useMutation({
+    mutationFn: (state: ActivityFormState) =>
+      practicalService.create(subjectId, {
+        ...toActivityPayload(state),
+        visibleFrom: state.visibleFrom || undefined,
+        uploadsOpenAt: state.uploadsOpenAt || undefined,
+        uploadsCloseAt: state.uploadsCloseAt || undefined,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+      setFormMode(null);
+      setForm(emptyActivityForm());
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ activityId, state }: { activityId: number; state: ActivityFormState }) =>
+      practicalService.update(activityId, toActivityPayload(state)),
+    onSuccess: (_, vars) => {
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivity(vars.activityId) });
+      setFormMode(null);
+      setEditingId(null);
+      setForm(emptyActivityForm());
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (activityId: number) => practicalService.delete(activityId),
+    onSuccess: (_, activityId) => {
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+      if (selectedId === activityId) setSelectedId(null);
+      setConfirmDelete(null);
+    },
+  });
+
+  const openCreate = () => {
+    setEditingId(null);
+    setForm(emptyActivityForm());
+    setFormMode("create");
+  };
+
+  const openEdit = async (activityId: number) => {
+    setLoadingEditId(activityId);
+    try {
+      const detail = await practicalService.get(activityId).then((response) => response.data);
+      setEditingId(activityId);
+      setForm(formFromDetail(detail));
+      setFormMode("edit");
+    } finally {
+      setLoadingEditId(null);
+    }
+  };
+
+  const cancelForm = () => {
+    setFormMode(null);
+    setEditingId(null);
+    setForm(emptyActivityForm());
+  };
+
+  const submitForm = () => {
+    if (formMode === "edit" && editingId !== null) {
+      updateMutation.mutate({ activityId: editingId, state: form });
+      return;
+    }
+
+    createMutation.mutate(form);
+  };
+
+  return {
+    activities,
+    isLoading,
+    selectedId,
+    formMode,
+    loadingEditId,
+    form,
+    confirmDelete,
+    isFormPending: createMutation.isPending || updateMutation.isPending,
+    isDeletePending: deleteMutation.isPending,
+    hasFormTitle: form.title.trim().length > 0,
+    setSelectedId,
+    setForm,
+    setConfirmDelete,
+    openCreate,
+    openEdit,
+    cancelForm,
+    submitForm,
+    confirmDeleteActivity: () => {
+      if (!confirmDelete) return;
+      deleteMutation.mutate(confirmDelete.id);
+    },
+  };
+}

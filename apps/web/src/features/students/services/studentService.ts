@@ -15,6 +15,8 @@ export const studentService = {
     return apiClient.get<PageResult<Student>>(`/students?${params}`);
   },
   getMe: () => apiClient.get<Student>("/students/me"),
+  getPending: () => apiClient.get<Student[]>("/students/pending"),
+  approve: (id: number) => apiClient.patch(`/auth/approve-student/${id}`),
   update: (id: number, data: Partial<Student>) => apiClient.put<Student>(`/students/${id}`, data),
   create: (data: RegisterDto) => apiClient.post<{ message: string }>("/auth/register", data),
 };

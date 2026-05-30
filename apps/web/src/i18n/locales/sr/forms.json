@@ -134,5 +134,21 @@
     "addOption": "Dodaj opciju",
     "required": "Obavezno polje",
     "remove": "Ukloni pitanje"
+  },
+  "publicResults": {
+    "title": "Rezultati ankete",
+    "subtitle": "Pregled prikupljenih odgovora",
+    "notFound": "Rezultati nisu dostupni",
+    "notFoundMsg": "Ova anketa ne postoji ili rezultati nisu javno objavljeni.",
+    "shareResults": "Podeli rezultate",
+    "copyLink": "Kopiraj link rezultata",
+    "unshare": "Povuci deljenje",
+    "linkCopied": "Link za rezultate je kopiran.",
+    "shareToast": "Rezultati su sada javno dostupni.",
+    "unshareToast": "Deljenje rezultata je povučeno.",
+    "toggleError": "Greška pri promeni vidljivosti rezultata.",
+    "noResponses": "Nema odgovora.",
+    "tabTable": "Tabela",
+    "tabStats": "Statistika"
   }
 }

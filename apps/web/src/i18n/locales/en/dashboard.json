@@ -38,14 +38,14 @@
       "thresholdExceeded": "Threshold exceeded!"
     },
     "sections": {
-      "enrollment": "00 · COURSE ENROLLMENT",
-      "subject": "01 · SUBJECT",
-      "announcements": "02 · ANNOUNCEMENTS",
-      "materials": "03 · MATERIALS",
-      "quizzes": "04 · QUIZZES",
-      "practical": "05 · PRACTICAL ACTIVITIES",
-      "attendanceByType": "06 · ATTENDANCE BY SESSION TYPE",
-      "about": "07 · ABOUT APP"
+      "enrollment": "COURSE ENROLLMENT",
+      "subject": "SUBJECT",
+      "announcements": "ANNOUNCEMENTS",
+      "materials": "MATERIALS",
+      "quizzes": "QUIZZES",
+      "practical": "PRACTICAL ACTIVITIES",
+      "attendanceByType": "ATTENDANCE BY SESSION TYPE",
+      "about": "ABOUT APP"
     },
     "blocks": {
       "enrollment": "COURSE ENROLLMENT",
@@ -122,6 +122,11 @@
       "monthlyHeadline": "Monthly subject overview",
       "monthlyKicker": "Attendance by subjects",
       "noMonthly": "No monthly data."
+    },
+    "institutionCard": {
+      "departmentLabel": "DEPARTMENT",
+      "chairLabel": "CHAIR",
+      "notAssigned": "Not assigned"
     }
   },
   "admin": {
@@ -275,11 +280,12 @@
         "Score sheets",
         "PDF export",
         "2FA protection"
-      ]
+      ],
+      "cta": "Get started"
     },
     "pro": {
       "price": "Free",
-      "period": "during beta phase",
+      "period": "during beta",
       "badge": "MOST POPULAR",
       "desc": "Full access to all features for active assistants and teachers.",
       "features": [
@@ -290,10 +296,11 @@
         "Quizzes and knowledge assessment",
         "Absence reports",
         "Priority support"
-      ]
+      ],
+      "cta": "Create Pro account"
     },
     "institution": {
-      "price": "By arrangement",
+      "price": "Custom pricing",
       "period": "",
       "badge": "",
       "desc": "For faculties and universities that want centralized management.",
@@ -304,7 +311,18 @@
         "Custom onboarding",
         "SLA availability guarantee",
         "Dedicated account manager"
-      ]
+      ],
+      "cta": "Contact us"
+    },
+    "dialog": {
+      "title": "Upgrade your plan",
+      "subtitle": "Unlock more subjects and advanced features",
+      "contact": "For questions, contact"
+    },
+    "upgradePrompt": {
+      "title": "UPGRADE YOUR PLAN",
+      "subtitle": "This feature is not available in your current plan.",
+      "cta": "View plans"
     }
   },
   "fm": {
@@ -329,7 +347,9 @@
       "students": "Students",
       "studentsDesc": "Students enrolled in faculty",
       "departments": "Departments",
-      "departmentsDesc": "Faculty departments and chairs"
+      "departmentsDesc": "Faculty departments and chairs",
+      "studyPrograms": "Study Programs",
+      "studyProgramsDesc": "Manage faculty study programs"
     }
   }
 }

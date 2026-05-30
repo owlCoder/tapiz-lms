@@ -1,0 +1,18 @@
+{
+  "pageTitle": "Journal d'audit",
+  "subtitle": "Historique des actions système · {{count}} enregistrements",
+  "subtitleFaculty": "Historique des actions de la faculté · {{count}} enregistrements",
+  "empty": "Aucun enregistrement d'audit.",
+  "columns": {
+    "time": "HEURE",
+    "action": "ACTION",
+    "actor": "ACTEUR",
+    "entity": "ENTITÉ",
+    "meta": "META"
+  },
+  "filter": {
+    "allActions": "Toutes les actions",
+    "allUniversities": "Toutes les universités",
+    "allFaculties": "Toutes les facultés"
+  }
+}

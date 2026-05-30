@@ -28,7 +28,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
           <input
             type="email"
             className="input-field pl-10"
-            placeholder="prezime.pr1.2026@ftn.ac.rs"
+            placeholder="prezime.pr1.2026@uns.ac.rs"
             value={form.email}
             onChange={e => setEmail ? setEmail(e.target.value) : set("email", e.target.value)}
             autoComplete="email"

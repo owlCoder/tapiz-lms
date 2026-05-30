@@ -1,4 +1,5 @@
 import apiClient from "../../../services/apiClient";
+import type { PageResult } from "../../../shared/types/pagination";
 import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto } from "../models/QuestionBank";
 import type {
   QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto, QuizQuestionStatsDto,
@@ -10,11 +11,14 @@ import type {
 
 // ── Question Banks ─────────────────────────────────────────────────────────────
 export const bankService = {
-  list: (subjectId: number) =>
-    apiClient.get<QuestionBankSummaryDto[]>(`/knowledge/banks/subject/${subjectId}`),
+  list: (subjectId: number, page = 1, limit = 10) =>
+    apiClient.get<PageResult<QuestionBankSummaryDto>>(`/knowledge/banks/subject/${subjectId}?page=${page}&limit=${limit}`),
 
   get: (bankId: number) =>
     apiClient.get<QuestionBankDetailDto>(`/knowledge/banks/${bankId}`),
+
+  getQuestions: (bankId: number, page = 1, limit = 10) =>
+    apiClient.get<PageResult<QuestionDetailDto>>(`/knowledge/banks/${bankId}/questions?page=${page}&limit=${limit}`),
 
   create: (subjectId: number, name: string) =>
     apiClient.post<QuestionBankDetailDto>(`/knowledge/banks/subject/${subjectId}`, { name }),
@@ -32,6 +36,14 @@ export const bankService = {
     explanation?: string;
     options: { text: string; is_correct: boolean }[];
   }) => apiClient.post<QuestionDetailDto>(`/knowledge/banks/${bankId}/questions`, data),
+
+  addQuestionsBulk: (bankId: number, questions: Array<{
+    text: string;
+    type: "single" | "multiple" | "truefalse";
+    points: number;
+    explanation?: string;
+    options: { text: string; is_correct: boolean }[];
+  }>) => apiClient.post<QuestionDetailDto[]>(`/knowledge/banks/${bankId}/questions/bulk`, { questions }),
 
   updateQuestion: (bankId: number, questionId: number, data: Partial<{
     text: string;
@@ -65,8 +77,8 @@ export const bankService = {
 
 // ── Quizzes ────────────────────────────────────────────────────────────────────
 export const quizService = {
-  list: (subjectId: number) =>
-    apiClient.get<QuizSummaryDto[]>(`/knowledge/quizzes/subject/${subjectId}`),
+  list: (subjectId: number, page = 1, limit = 10) =>
+    apiClient.get<PageResult<QuizSummaryDto>>(`/knowledge/quizzes/subject/${subjectId}?page=${page}&limit=${limit}`),
 
   get: (quizId: number) =>
     apiClient.get<QuizDetailDto>(`/knowledge/quizzes/${quizId}`),
@@ -111,6 +123,9 @@ export const quizService = {
   // Student
   start: (quizId: number) =>
     apiClient.post<QuizAttemptStartDto>(`/knowledge/quizzes/${quizId}/start`, {}),
+
+  saveDraft: (attemptId: number, answers: Record<number, number[]>) =>
+    apiClient.patch<{ ok: boolean }>(`/knowledge/attempts/${attemptId}/draft`, { answers }),
 
   submit: (attemptId: number, answers: { questionId: number; selectedOptions: number[] }[]) =>
     apiClient.post<AttemptResultDto>(`/knowledge/attempts/${attemptId}/submit`, { answers }),

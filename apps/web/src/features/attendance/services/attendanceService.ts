@@ -15,8 +15,11 @@ export const attendanceService = {
     apiClient.get<{ attendances: MyAttendance[]; totalSessions: number }>(
       `/attendance/my?subjectId=${subjectId}`,
     ),
-  getAll: (subjectId: number) =>
-    apiClient.get<Attendance[]>(`/attendance/all?subjectId=${subjectId}`),
+  getAll: (subjectId: number, page = 1, limit = 50) =>
+    apiClient.get<PageResult<Attendance>>(`/attendance/all?subjectId=${subjectId}&page=${page}&limit=${limit}`),
+  getAllFlat: (subjectId: number) =>
+    apiClient.get<PageResult<Attendance>>(`/attendance/all?subjectId=${subjectId}&page=1&limit=5000`)
+      .then(r => ({ ...r, data: r.data.data })),
   getStats: (subjectId: number) =>
     apiClient.get<AttendanceStats>(`/attendance/stats?subjectId=${subjectId}`),
   getMatrix: (subjectId: number) =>

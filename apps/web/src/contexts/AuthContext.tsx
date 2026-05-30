@@ -1,6 +1,7 @@
 import { useState, useEffect, ReactNode } from "react";
 import { jwtDecode } from "jwt-decode";
 import type { AuthUser } from "../models/auth/AuthUser";
+import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 import type { UserRole } from "../types/UserRole";
 import { AuthContext } from "../features/auth/hooks/useAuth";
 
@@ -23,14 +24,6 @@ interface JwtClaims {
   planExpiresAt?: string | null;
 }
 
-export interface AuthContextType {
-  user: AuthUser | null;
-  login: (token: string, role: UserRole, firstName: string, lastName: string, facultyLogoUrl?: string | null) => void;
-  logout: () => void;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-}
-
 const FACULTY_LOGO_STORAGE_KEY = "facultyLogoUrl";
 
 function toStoredUser(user: AuthUser): Omit<AuthUser, "facultyLogoUrl"> {
@@ -46,7 +39,7 @@ function initAuthState(): AuthUser | null {
     if (token && stored) {
       const decoded = jwtDecode<JwtClaims>(token);
       if (decoded.exp * 1000 > Date.now()) {
-        const parsed = JSON.parse(stored) as AuthUser;
+        const parsed = storedAuthUserSchema.parse(JSON.parse(stored)) as AuthUser;
         return {
           ...parsed,
           token,

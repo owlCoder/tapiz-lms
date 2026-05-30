@@ -1,0 +1,86 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../../shared/queryKeys";
+import { postService } from "../../services/postService";
+import { PAGE_SIZE } from "./utils";
+
+interface UseAssistantPostListManagerParams {
+  subjectId: number;
+}
+
+export function useAssistantPostListManager({ subjectId }: UseAssistantPostListManagerParams) {
+  const queryClient = useQueryClient();
+  const [page, setPage] = useState(1);
+  const [showNew, setShowNew] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+
+  const invalidateKey = ["posts", "subject", subjectId] as const;
+
+  const { data, isLoading } = useQuery({
+    queryKey: qk.postsBySubject(subjectId, page, PAGE_SIZE),
+    queryFn: () => postService.listBySubject(subjectId, page, PAGE_SIZE).then((response) => response.data),
+    placeholderData: (prev) => prev,
+    staleTime: 2 * 60 * 1000,
+  });
+
+  const posts = data?.data ?? [];
+  const total = data?.total ?? 0;
+  const totalPages = data?.totalPages ?? 1;
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => postService.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: invalidateKey });
+      setDeleteId(null);
+    },
+  });
+
+  const togglePublishMutation = useMutation({
+    mutationFn: ({ id, isPublished }: { id: number; isPublished: boolean }) =>
+      postService.update(id, { isPublished }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: invalidateKey }),
+  });
+
+  const onPageChange = (next: number) => {
+    setPage(next);
+    setEditingId(null);
+    setShowNew(false);
+    if (next < totalPages) {
+      queryClient.prefetchQuery({
+        queryKey: qk.postsBySubject(subjectId, next + 1, PAGE_SIZE),
+        queryFn: () => postService.listBySubject(subjectId, next + 1, PAGE_SIZE).then((response) => response.data),
+        staleTime: 30_000,
+      });
+    }
+  };
+
+  return {
+    page,
+    showNew,
+    editingId,
+    deleteId,
+    posts,
+    total,
+    totalPages,
+    isLoading,
+    invalidateKey,
+    deletePending: deleteMutation.isPending,
+    listPending: isLoading && !data,
+    setShowNew,
+    setEditingId,
+    setDeleteId,
+    onPageChange,
+    onCreateDone: () => {
+      setShowNew(false);
+      queryClient.invalidateQueries({ queryKey: invalidateKey });
+    },
+    onDeleteConfirm: () => {
+      if (deleteId == null) return;
+      deleteMutation.mutate(deleteId);
+    },
+    onTogglePublish: (id: number, isPublished: boolean) => {
+      togglePublishMutation.mutate({ id, isPublished });
+    },
+  };
+}

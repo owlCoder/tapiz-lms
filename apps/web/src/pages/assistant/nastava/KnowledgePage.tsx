@@ -3,12 +3,13 @@ import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useNamespace } from "../../../i18n/useNamespace";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { SectionHeader } from "../../../features/dashboard/components/SectionHeader";
 import * as Icon from "../../../shared/components/icons";
 import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
 import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge/components/theoretical";
-import { PracticalActivityList } from "../../../features/knowledge/components/practical/PracticalActivityList";
+import { PracticalActivityList } from "../../../features/knowledge/components/practical";
 import { PlanGate } from "../../../features/plan/PlanGate";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";
@@ -31,6 +32,7 @@ export default function KnowledgePage() {
   const [activeTab, setActiveTab] = useState<KnowledgeTab>("banks");
   const resolvedId = selectedId ?? defaultId;
   const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
+  const activeTabIndex = TABS.findIndex((tab) => tab.id === activeTab);
 
   return (
     <Layout wide>
@@ -91,7 +93,7 @@ export default function KnowledgePage() {
 
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-gray-100 p-1 rounded-xl">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-gray-100 p-1 rounded-xl w-full">
                   {TABS.map(tab => {
                     const active = activeTab === tab.id;
                     return (
@@ -110,11 +112,17 @@ export default function KnowledgePage() {
                   })}
                 </div>
 
-                <div>
-                  {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
-                  {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
-                  {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
-                  {activeTab === "examDraw"  && <ExamDrawView subjectId={resolvedId} />}
+                <div className="space-y-3">
+                  {activeTab === "examDraw" ? (
+                    <ExamDrawView subjectId={resolvedId} />
+                  ) : (
+                    <>
+                      <SectionHeader num="01" title={TABS[activeTabIndex]?.label ?? ""} />
+                      {activeTab === "banks"     && <QuestionBankList subjectId={resolvedId} />}
+                      {activeTab === "quizzes"   && <QuizList subjectId={resolvedId} />}
+                      {activeTab === "practical" && <PracticalActivityList subjectId={resolvedId} />}
+                    </>
+                  )}
                 </div>
               </div>
             )}

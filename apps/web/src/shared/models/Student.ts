@@ -7,6 +7,7 @@ export interface Student {
   firstName: string;
   email: string;
   isActive: boolean;
+  isApproved: boolean;
   createdAt: string;
   grupa?: number | null;
 }

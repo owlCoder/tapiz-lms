@@ -8,27 +8,15 @@ import { SectionHeader } from "../../features/dashboard/components/SectionHeader
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { adminService } from "../../features/admin/services/adminService";
 import { MaintenanceCard } from "../../features/dashboard/components/admin/MaintenanceCard";
-import { Layers, Clipboard, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
-import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
+import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
+import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
+import { AdminKpiCard } from "../../features/admin/components";
 
 interface University { id: number; name: string; isActive: boolean | null; }
 interface PageResult { total: number; }
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
-
-function KpiCard({ label, value, sub, icon }: { label: string; value: string; sub?: string; icon: React.ReactNode }) {
-  return (
-    <div className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
-      <div className="flex items-center gap-2 mb-0.5">
-        <span className="text-primary-300">{icon}</span>
-        <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
-      </div>
-      <div className="font-display font-bold text-[28px] leading-none text-txt-1">{value}</div>
-      {sub && <div className="font-mono text-[10px] text-txt-4">{sub}</div>}
-    </div>
-  );
-}
 
 export default function AdminDashboardPage() {
   const { t } = useTranslation("dashboard");
@@ -63,8 +51,8 @@ export default function AdminDashboardPage() {
   const isLoading = loadingUnivs || loadingAssistants || loadingStudents || loadingManagers;
 
   const SECTIONS = [
-    { label: t("admin.modules.universities"), to: "/super-admin/universities", desc: t("admin.modules.universitiesDesc"), icon: <Layers size={18} />,    accent: "bg-primary-300" },
-    { label: t("admin.modules.faculties"),    to: "/super-admin/faculties",    desc: t("admin.modules.facultiesDesc"),    icon: <Clipboard size={18} />, accent: "bg-primary-300" },
+    { label: t("admin.modules.universities"), to: "/super-admin/universities", desc: t("admin.modules.universitiesDesc"), icon: <UniversityIcon size={18} />, accent: "bg-primary-300" },
+    { label: t("admin.modules.faculties"),    to: "/super-admin/faculties",    desc: t("admin.modules.facultiesDesc"),    icon: <Faculty size={18} />,        accent: "bg-primary-300" },
     { label: t("admin.modules.departments"),  to: "/super-admin/departments",  desc: t("admin.modules.departmentsDesc"),  icon: <Grid size={18} />,      accent: "bg-primary-300" },
     { label: t("admin.modules.assistants"),   to: "/super-admin/assistants",   desc: t("admin.modules.assistantsDesc"),   icon: <Users size={18} />,     accent: "bg-signal-400" },
     { label: t("admin.modules.students"),     to: "/super-admin/students",     desc: t("admin.modules.studentsDesc"),     icon: <UserCheck size={18} />, accent: "bg-signal-400" },
@@ -133,10 +121,10 @@ export default function AdminDashboardPage() {
                 </>
               ) : (
                 <>
-                  <KpiCard label={t("admin.kpi.universities")} value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} ${t("admin.kpi.active")}` : undefined} icon={<Layers size={14} />} />
-                  <KpiCard label={t("admin.kpi.assistants")} value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<Users size={14} />} />
-                  <KpiCard label={t("admin.kpi.students")} value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<UserCheck size={14} />} />
-                  <KpiCard label={t("admin.kpi.managers")} value={String(managers.length)} sub={t("admin.kpi.facultyManagers")} icon={<CheckSquare size={14} />} />
+                  <AdminKpiCard label={t("admin.kpi.universities")} value={String(universities.length)} sub={activeUnivs > 0 ? `${activeUnivs} ${t("admin.kpi.active")}` : undefined} icon={<Layers size={14} />} />
+                  <AdminKpiCard label={t("admin.kpi.assistants")} value={assistantsPage?.total != null ? String(assistantsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<Users size={14} />} />
+                  <AdminKpiCard label={t("admin.kpi.students")} value={studentsPage?.total != null ? String(studentsPage.total) : "—"} sub={t("admin.kpi.registered")} icon={<UserCheck size={14} />} />
+                  <AdminKpiCard label={t("admin.kpi.managers")} value={String(managers.length)} sub={t("admin.kpi.facultyManagers")} icon={<CheckSquare size={14} />} />
                 </>
               )}
             </div>
@@ -182,3 +170,4 @@ export default function AdminDashboardPage() {
     </Layout>
   );
 }
+

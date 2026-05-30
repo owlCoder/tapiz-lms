@@ -197,6 +197,7 @@ type ExportSheet = {
 export async function exportScoreSheetPdf(
   sheet: ExportSheet,
   PDF_API: string,
+  exportColumns?: string[],
 ): Promise<void> {
   const visCols = sheet.columns.filter(c => !c.isHidden);
 
@@ -206,6 +207,7 @@ export async function exportScoreSheetPdf(
     body: JSON.stringify({
       name: sheet.name,
       academicYear: sheet.academicYear,
+      ...(exportColumns && exportColumns.length > 0 ? { exportColumns } : {}),
 
       columns: visCols.map(c => ({
         id: c.id,

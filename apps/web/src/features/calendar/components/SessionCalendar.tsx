@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import type { MyAttendance } from "../../../shared/models/Attendance";
 import { SessionType } from "../../../constants/SessionTypes";
 import {
   toDateKey,
@@ -11,28 +10,7 @@ import {
 import { DayCell, type DayCellSession } from "./DayCell";
 import { CalendarHeader } from "./CalendarHeader";
 import { CalendarDayDetail } from "./CalendarDayDetail";
-
-export interface MinimalSession {
-  id: number;
-  sessionNumber: number;
-  sessionType: string;
-  createdAt: string | Date;
-  subjectName?: string;
-}
-
-interface CalendarDay<TSession extends MinimalSession> {
-  date: Date;
-  isCurrentMonth: boolean;
-  sessions: TSession[];
-  attended: boolean;
-}
-
-interface Props<TSession extends MinimalSession> {
-  sessions: TSession[];
-  myAttendances?: MyAttendance[];
-  showAttendance?: boolean;
-  loading?: boolean;
-}
+import type { CalendarDay, MinimalSession, SessionCalendarProps } from "./types";
 
 function isSameDay(a: Date, b: Date): boolean {
   return (
@@ -49,7 +27,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
   myAttendances = [],
   showAttendance = false,
   loading = false,
-}: Props<TSession>) {
+}: SessionCalendarProps<TSession>) {
   const [year, setYear] = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth());
   const [selectedDay, setSelectedDay] = useState<CalendarDay<TSession> | null>(null);

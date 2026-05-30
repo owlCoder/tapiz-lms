@@ -30,7 +30,8 @@
   "versionHistory": {
     "restoring": "Restoring version...",
     "restoreTitle": "Restore version",
-    "restoreLabel": "Restore"
+    "restoreLabel": "Restore",
+    "savedCount": "Saved versions: {{count}}/30"
   },
   "pagination": {
     "prev": "Previous",
@@ -60,9 +61,9 @@
     "columnDeleted": "Column deleted.",
     "columnUpdated": "Column updated.",
     "xlsxCreated": "Excel file created.",
-    "xlsxError": "Check connection to Evident XLSX API service.",
+    "xlsxError": "Check connection to Tapiz Excel API service.",
     "pdfCreated": "PDF file created.",
-    "pdfError": "Check connection to Evident PDF API service.",
+    "pdfError": "Check connection to Tapiz PDF API service.",
     "locked": "Sheet locked.",
     "unlocked": "Sheet unlocked.",
     "lockError": "Error locking sheet."
@@ -146,5 +147,11 @@
     "confirmBtn": "Confirm",
     "cancelBtn": "Cancel",
     "addBtn": "Add"
+  },
+  "exportDialog": {
+    "title": "Export to PDF",
+    "description": "Select the columns you want to include in the PDF.",
+    "selectAll": "All columns",
+    "confirm": "Export PDF"
   }
 }

@@ -42,7 +42,12 @@
     "currentYear": "(actuelle)",
     "absenceThresholdLabel": "Max. absences",
     "absencePlaceholder": "ex. 5",
-    "majorLabel": "Filière"
+    "majorLabel": "Filière",
+    "createTitle": "Nouvelle matière",
+    "editTitle": "Modifier la matière",
+    "subtitle": "Saisissez les informations de la matière",
+    "majorReadonly": "impossible de modifier",
+    "cancel": "Annuler"
   },
   "students": {
     "page": {
@@ -157,6 +162,7 @@
     "deleteTitle": "Supprimer le document",
     "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",
     "emptyState": "Aucun document. Créez le premier.",
+    "studentEmpty": "Aucun document pour cette matière.",
     "item_one": "{{count}} élément",
     "item_other": "{{count}} éléments",
     "moveUp": "Monter",
@@ -210,6 +216,8 @@
     "publish": "Publier",
     "makeDraft": "Brouillon",
     "new": "Nouvelle publication",
+    "count_one": "{{count}} publication",
+    "count_other": "{{count}} publications",
     "emptyAssistant": "Aucune publication. Créez la première.",
     "emptyStudent": "Aucune publication pour cette matière.",
     "attachments": "Pièces jointes ({{count}})",
@@ -251,6 +259,7 @@
     }
   },
   "selfEnrollment": {
+    "title": "Inscription aux cours",
     "tabAvailable": "Disponibles",
     "tabEnrolled": "Inscrites",
     "emptyAvailable": "Aucune matière disponible pour l'inscription",
@@ -274,7 +283,10 @@
   "list": {
     "emptyActive": "Vous n'avez aucune matière active.",
     "emptyInactive": "Vous n'avez aucune matière inactive.",
-    "dragTooltip": "Glisser pour réorganiser"
+    "dragTooltip": "Glisser pour réorganiser",
+    "hiddenSubjects_one": "+{{count}} matière masquée",
+    "hiddenSubjects_other": "+{{count}} matières masquées",
+    "upgradeForAccess": "Améliorez pour un accès complet"
   },
   "card": {
     "inactive": "inactive",
@@ -323,13 +335,27 @@
     "searchPlaceholder": "Rechercher des étudiants...",
     "empty": "Aucun étudiant ne correspond à la recherche.",
     "resetTitle": "Réinitialiser le mot de passe",
-    "resetDesc": "Le mot de passe de l'étudiant {{name}} sera réinitialisé à la valeur par défaut.",
+    "resetDesc": "Le mot de passe de l'étudiant {{name}} sera réinitialisé. Un mot de passe temporaire s'affichera pour être transmis à l'étudiant.",
     "resetConfirm": "Confirmer",
+    "resetSuccessTitle": "Mot de passe réinitialisé",
+    "resetSuccessDesc": "Mot de passe temporaire pour l'étudiant {{name}} :",
+    "resetPasswordCopy": "Copier le mot de passe",
+    "resetPasswordCopied": "Copié !",
+    "resetPasswordClose": "Fermer",
     "toastUpdated": "Données de l'étudiant mises à jour",
     "toastUpdateError": "Erreur lors de la mise à jour",
     "toastAdded": "Étudiant ajouté avec succès",
     "toastAddError": "Erreur lors de l'ajout",
-    "toastResetError": "Erreur lors de la réinitialisation du mot de passe"
+    "toastResetError": "Erreur lors de la réinitialisation du mot de passe",
+    "pendingTab": "En attente",
+    "activeTab": "Actifs",
+    "pendingEmpty": "Aucun compte en attente",
+    "pendingInfo": "Nouveaux étudiants inscrits en attente d'approbation de la faculté.",
+    "approveLabel": "Approuver",
+    "approving": "Approbation...",
+    "approveSuccess": "Compte étudiant approuvé",
+    "approveTitle": "Approuver le compte de {{firstName}} {{lastName}} ?",
+    "approveDesc": "L'étudiant pourra se connecter après l'approbation."
   },
   "trendPage": {
     "title": "Vue détaillée de l'étudiant",

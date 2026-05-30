@@ -1,9 +1,10 @@
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, type Content } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { normalizePostEditorContent, parsePostEditorContent } from "./post-list/utils";
 
 interface PostEditorProps {
   content: string;
@@ -55,7 +56,7 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
       Link.configure({ openOnClick: false, HTMLAttributes: { class: "tiptap-link" } }),
       Placeholder.configure({ placeholder }),
     ],
-    content: (() => { try { return content ? JSON.parse(content) : ""; } catch { return ""; } })(),
+    content: parsePostEditorContent(content) as Content,
     editable: !readOnly,
     onUpdate: ({ editor }) => {
       onChange(JSON.stringify(editor.getJSON()));
@@ -66,10 +67,10 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     try {
-      const incoming = content ? JSON.stringify(JSON.parse(content)) : "";
+      const incoming = normalizePostEditorContent(content);
       const current  = JSON.stringify(editor.getJSON());
       if (incoming !== current) {
-        editor.commands.setContent(content ? JSON.parse(content) : "");
+        editor.commands.setContent(parsePostEditorContent(content) as Content);
       }
     } catch { /* ignore invalid content */ }
   }, [content, editor]);

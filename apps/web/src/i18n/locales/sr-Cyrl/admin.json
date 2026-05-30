@@ -214,7 +214,15 @@
       "activateLabel": "Активирај",
       "deleteTitle": "Обрисати \"{{firstName}} {{lastName}}\"?",
       "deleteDesc": "Налог менаџера ће бити трајно обрисан. Ова акција је неповратна.",
-      "deleteLabel": "Обриши"
+      "deleteLabel": "Обриши",
+      "resetTitle": "Ресетовати лозинку?",
+      "resetDesc": "Лозинка менаџера {{firstName}} {{lastName}} биће ресетована. Приказаће се привремена лозинка.",
+      "resetLabel": "Ресетуј лозинку",
+      "resetSuccessTitle": "Лозинка је ресетована",
+      "resetSuccessDesc": "Привремена лозинка за {{firstName}} {{lastName}}:",
+      "resetPasswordCopy": "Копирај лозинку",
+      "resetPasswordCopied": "Копирано!",
+      "resetPasswordClose": "Затвори"
     }
   },
   "fm": {
@@ -264,13 +272,27 @@
         "status": "СТАТУС",
         "actions": "АКЦИЈЕ"
       },
+      "pending": {
+        "tab": "На чекању",
+        "tabActive": "Активни",
+        "title": "Налози на чекању",
+        "subtitle": "Одобрење нових налога · {{count}} на чекању",
+        "info": "Нови студенти који су се регистровали и чекају одобрење. Студент се може пријавити након одобрења налога.",
+        "empty": "Нема налога на чекању",
+        "approveLabel": "Одобри",
+        "approving": "Одобравање...",
+        "approveSuccess": "Налог студента је одобрен"
+      },
       "confirm": {
         "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
         "deactivateDesc": "Студент неће моћи да се пријави на систем.",
         "activateTitle": "Активирати {{firstName}} {{lastName}}?",
         "activateDesc": "Студент ће поново моћи да се пријави на систем.",
         "deactivateLabel": "Деактивирај",
-        "activateLabel": "Активирај"
+        "activateLabel": "Активирај",
+        "approveTitle": "Одобрити налог {{firstName}} {{lastName}}?",
+        "approveDesc": "Студент ће моћи да се пријави на систем након одобрења.",
+        "approveLabel": "Одобри"
       }
     },
     "departments": {
@@ -288,6 +310,46 @@
         "deleteDesc_dept": "Ова акција је неповратна. Сви подаци везани за овај департман биће изгубљени.",
         "deleteDesc_chair": "Ова акција је неповратна. Сви подаци везани за ову катедру биће изгубљени.",
         "deleteLabel": "Обриши"
+      },
+      "chairAssistants": {
+        "title": "Асистенти катедре",
+        "assign": "Додели асистента",
+        "unassign": "Уклони",
+        "empty": "Нема додељених асистената",
+        "noOptions": "Сви асистенти су већ додељени",
+        "viewAll": "Особље",
+        "searchPlaceholder": "Претражи асистенте..."
+      }
+    },
+    "studyPrograms": {
+      "title": "Смерови",
+      "subtitle": "Управљање смеровима факултета",
+      "toggleOpen": "Нови смер",
+      "toggleClose": "Затвори",
+      "info": "Додајте и управљајте смеровима. Деактивација смера онемогућава одабир при регистрацији — постојећи студенти остају непромењени.",
+      "newTitle": "Нови смер",
+      "section": "ЛИСТА СМЕРОВА",
+      "empty": "Нема дефинисаних смерова",
+      "fields": {
+        "name": "Назив смера",
+        "shortName": "Кратко име (шифра)",
+        "fullName": "Пуни назив",
+        "englishName": "Назив на енглеском",
+        "optional": "(опционо)"
+      },
+      "columns": {
+        "short": "ШИФРА",
+        "name": "НАЗИВ",
+        "fullName": "ПУНИ НАЗИВ",
+        "english": "ЕНГЛЕСКИ",
+        "status": "СТАТУС",
+        "actions": "АКЦИЈЕ"
+      },
+      "confirm": {
+        "deactivateTitle": "Деактивирати \"{{name}}\"?",
+        "deactivateDesc": "Смер неће бити доступан при регистрацији. Студенти уписани на овај смер и даље могу да се пријаве.",
+        "activateTitle": "Активирати \"{{name}}\"?",
+        "activateDesc": "Смер ће поново бити доступан при регистрацији."
       }
     }
   },

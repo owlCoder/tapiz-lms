@@ -1,18 +1,5 @@
 import { Helmet } from "react-helmet-async";
-
-const SITE_NAME = "Tapiz LMS";
-const DEFAULT_DESCRIPTION =
-  "Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi.";
-const DEFAULT_OG_IMAGE = "/og-image.png";
-const BASE_URL = import.meta.env.VITE_APP_URL ?? "https://tapizlabs.com";
-
-interface SEOHeadProps {
-  title?: string;
-  description?: string;
-  ogImage?: string;
-  canonical?: string;
-  noIndex?: boolean;
-}
+import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_NAME, buildSeoMetadata, type SEOHeadProps } from "./seo-head";
 
 export function SEOHead({
   title,
@@ -21,8 +8,7 @@ export function SEOHead({
   canonical,
   noIndex = false,
 }: SEOHeadProps) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Tapiz Labs`;
-  const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : undefined;
+  const { fullTitle, canonicalUrl, ogImageUrl } = buildSeoMetadata({ title, description, ogImage, canonical });
 
   return (
     <Helmet>
@@ -35,7 +21,7 @@ export function SEOHead({
       <meta property="og:type" content="website" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={`${BASE_URL}${ogImage}`} />
+      <meta property="og:image" content={ogImageUrl} />
       {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:site_name" content={SITE_NAME} />
 
@@ -43,7 +29,7 @@ export function SEOHead({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={`${BASE_URL}${ogImage}`} />
+      <meta name="twitter:image" content={ogImageUrl} />
     </Helmet>
   );
 }

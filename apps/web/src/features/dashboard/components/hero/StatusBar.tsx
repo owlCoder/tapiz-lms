@@ -19,12 +19,12 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
   const { data: health, isError } = useHealthQuery();
 
   const ok = !isError && health?.status === "healthy";
-  const dbOk = health?.database.status === "connected";
+  const dbOk = health?.database?.status === "connected";
 
   const pills = [
     { label: t("statusBar.uptime"), value: health ? formatUptime(health.uptime) : "—" },
-    { label: t("statusBar.api"), value: health ? `v${health.version} · ${health.database.latency_ms ?? "—"}ms` : "—" },
-    { label: t("statusBar.database"), value: health ? (dbOk ? `pg ${health.node.version.startsWith("v") ? "17.9" : "17.9"}` : "—") : "—" },
+    { label: t("statusBar.api"), value: health ? `v${health.version} · ${health.database?.latency_ms ?? "—"}ms` : "—" },
+    { label: t("statusBar.database"), value: health ? (dbOk ? `pg ${health.node?.version?.startsWith("v") ? "17.9" : "17.9"}` : "—") : "—" },
     { label: t("statusBar.infrastructure"), value: t("statusBar.operational"), cls: ok ? "text-good" : "text-warn" },
   ];
 

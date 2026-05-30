@@ -16,7 +16,7 @@ import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { FormIcon, Plus, X, ArrowLeft } from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { FormList } from "../../../features/forms/components/FormList";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/PageSkeletons";
+import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 type View = "list" | "edit" | "responses";

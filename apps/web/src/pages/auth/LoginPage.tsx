@@ -2,6 +2,7 @@ import { useNamespace } from '../../i18n/useNamespace';
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../features/auth/hooks/useAuth";
@@ -32,6 +33,7 @@ export default function LoginPage() {
   const { t } = useNamespace('auth');
   const { login } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const triggerShake = (msg: string) => {
     setError(msg);
@@ -39,7 +41,7 @@ export default function LoginPage() {
     setTimeout(() => setShake(false), 450);
   };
 
-  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string }) => {
+  const applyLogin = (payload: { token?: string; role?: string; firstName?: string; lastName?: string; facultyLogoUrl?: string | null }) => {
     if (!payload.token || !payload.role || !payload.firstName || !payload.lastName) {
       triggerShake(t("login.errors.loginError"));
       return false;
@@ -48,8 +50,13 @@ export default function LoginPage() {
       triggerShake(t("login.errors.loginError"));
       return false;
     }
-    login(payload.token, payload.role as UserRole, payload.firstName, payload.lastName);
-    navigate(roleHome(payload.role), { replace: true });
+    const { token, role, firstName, lastName, facultyLogoUrl } = payload as Required<typeof payload>;
+    // Write token to localStorage before navigate so apiClient interceptor
+    // can read it synchronously when dashboard queries fire on mount.
+    localStorage.setItem("token", token);
+    login(token, role as UserRole, firstName, lastName, facultyLogoUrl);
+    queryClient.clear();
+    navigate(roleHome(role), { replace: true });
     return true;
   };
 
@@ -81,7 +88,11 @@ export default function LoginPage() {
     } catch (err) {
       if (err instanceof AxiosError && err.response) {
         const status = err.response.status;
-        if (status === 401) triggerShake(t("login.errors.wrongCredentials"));
+        if (status === 401) {
+          const msg: string = err.response.data?.message ?? "";
+          if (msg.includes("odobrenje")) triggerShake(t("login.errors.accountPending"));
+          else triggerShake(t("login.errors.wrongCredentials"));
+        }
         else if (status === 403) triggerShake(t("login.errors.accountDeactivated"));
         else if (status === 429) triggerShake(t("login.errors.tooManyAttempts"));
         else triggerShake(t("login.errors.loginError"));
@@ -144,7 +155,7 @@ export default function LoginPage() {
             <p className="text-sm font-semibold text-gray-900">Tapiz LMS</p>
           </div>
         )}
-        <div className="w-full max-w-90 animate-fade-in-up [animation-delay:100ms]">
+        <div className="w-full max-w-90 animate-fade-in-up animate-delay-100">
           {view === "2fa" && (
             <TwoFactorForm
               email={twoFactorEmail}

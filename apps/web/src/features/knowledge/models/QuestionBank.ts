@@ -39,6 +39,11 @@ export interface QuestionDrawDto {
   text: string;
   type: "single" | "multiple" | "truefalse";
   points: number;
+  tags?: Array<{
+    id: number;
+    name: string;
+    color: string;
+  }>;
 }
 
 export interface QuestionTagDto {

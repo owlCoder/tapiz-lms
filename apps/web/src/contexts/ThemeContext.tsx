@@ -1,12 +1,6 @@
 import { useState, useLayoutEffect, ReactNode, useCallback } from "react";
 import { ThemeContext } from "../shared/hooks/useTheme";
-
-type Theme = "light" | "dark";
-
-export interface ThemeContextType {
-  theme: Theme;
-  setTheme: (t: Theme) => void;
-}
+import { themeSchema, type Theme } from "./ThemeContext.types";
 
 // Apply class synchronously — before any paint — to avoid flash
 function applyThemeClass(t: Theme) {
@@ -17,7 +11,7 @@ function applyThemeClass(t: Theme) {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    return (localStorage.getItem("ev-theme") as Theme) ?? "dark";
+    return themeSchema.catch("dark").parse(localStorage.getItem("ev-theme"));
   });
 
   // useLayoutEffect fires synchronously after DOM mutation but before browser paint.

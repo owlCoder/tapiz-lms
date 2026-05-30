@@ -8,6 +8,7 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { Check, X, Scan, ArrowLeft, QrCode } from "../../../shared/components/icons";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { qrScanPayloadSchema } from "./scanSchema";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 
@@ -71,7 +72,7 @@ export default function ScanPage() {
         if (result) {
           stopCamera();
           try {
-            const data = JSON.parse(result);
+            const data = qrScanPayloadSchema.parse(JSON.parse(result));
             const res = await attendanceService.scan(data.sessionId, data.token);
             setScanState("success");
             setMessage(res.data.message);

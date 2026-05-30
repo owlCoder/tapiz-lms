@@ -8,4 +8,5 @@ export interface LoginResult {
   email?: string;
   requiresTotpSetup?: boolean;
   tempToken?: string;
+  facultyLogoUrl?: string | null;
 }

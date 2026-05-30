@@ -1,0 +1,4 @@
+// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
+export { useAbsences } from "./useAbsences";
+export { useAttendances, useAttendancesFlat, useAttendanceStats, useAttendanceMatrix, useMyAttendance, useStudentStatsPaged } from "./useAttendanceQueries";
+export { useSessions, useStudentSessions, useDeleteSession, useActiveSessions } from "./useSessionQueries";

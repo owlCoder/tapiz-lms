@@ -7,8 +7,8 @@ import { useAuth } from "../../features/auth/hooks/useAuth";
 import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
-import { Users, Grid, UserCheck } from "../../shared/components/icons";
-import { AppInfoCard } from "../../features/dashboard/components/AppInfoCard";
+import { Users, Grid, UserCheck, Book } from "../../shared/components/icons";
+import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 
@@ -55,9 +55,10 @@ export default function FMDashboardPage() {
   const isLoading = loadingAssistants || loadingStudents || loadingDepts;
 
   const SECTIONS = [
-    { label: t("fm.modules.assistants"),  to: "/faculty-manager/assistants",  desc: t("fm.modules.assistantsDesc"),  icon: <Users size={18} />,     accent: "bg-primary-300" },
-    { label: t("fm.modules.students"),    to: "/faculty-manager/students",    desc: t("fm.modules.studentsDesc"),    icon: <UserCheck size={18} />, accent: "bg-primary-300" },
-    { label: t("fm.modules.departments"), to: "/faculty-manager/departments", desc: t("fm.modules.departmentsDesc"), icon: <Grid size={18} />,      accent: "bg-signal-400" },
+    { label: t("fm.modules.assistants"),    to: "/faculty-manager/assistants",    desc: t("fm.modules.assistantsDesc"),    icon: <Users size={18} />,     accent: "bg-primary-300" },
+    { label: t("fm.modules.students"),      to: "/faculty-manager/students",      desc: t("fm.modules.studentsDesc"),      icon: <UserCheck size={18} />, accent: "bg-primary-300" },
+    { label: t("fm.modules.departments"),   to: "/faculty-manager/departments",   desc: t("fm.modules.departmentsDesc"),   icon: <Grid size={18} />,      accent: "bg-signal-400" },
+    { label: t("fm.modules.studyPrograms"), to: "/faculty-manager/study-programs", desc: t("fm.modules.studyProgramsDesc"), icon: <Book size={18} />,      accent: "bg-signal-400" },
   ];
 
   const dayName = t(`greetings.days.${now.getDay()}`);
@@ -188,3 +189,4 @@ export default function FMDashboardPage() {
     </Layout>
   );
 }
+

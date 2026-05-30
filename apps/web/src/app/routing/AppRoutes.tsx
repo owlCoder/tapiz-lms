@@ -1,8 +1,7 @@
 ﻿import type { ReactNode } from "react";
 import { Route, Routes } from "react-router-dom";
-import { ErrorBoundary } from "../../shared/components/ui/feedback/ErrorBoundary";
-import ProtectedRoute from "../../features/auth/components/ProtectedRoute";
 import { HomeRedirect } from "./HomeRedirect";
+import { ProtectedPageRoute } from "./ProtectedPageRoute";
 import { PublicOnlyRoute } from "./PublicOnlyRoute";
 import {
   AbsencesReportPage,
@@ -12,6 +11,7 @@ import {
   AdminFacultiesPage,
   AdminFacultyManagersPage,
   AdminNewsPage,
+  AdminAuditPage,
   AdminStatusPage,
   AdminStudentsPage,
   AdminUniversitiesPage,
@@ -24,6 +24,7 @@ import {
   FMAssistantsPage,
   FMDashboardPage,
   FMStudentsPage,
+  FMStudyProgramsPage,
   ForbiddenPage,
   ForgotPasswordPage,
   FormsPage,
@@ -36,6 +37,7 @@ import {
   NotFoundPage,
   PostsPage,
   PublicFormPage,
+  PublicFormResultsPage,
   PublicMaterialPage,
   QrConfirmPage,
   QRPage,
@@ -55,13 +57,12 @@ import {
   SubjectComparisonPage,
   SubjectsPage,
   TodosPage,
+  FMAuditPage,
 } from "./pages";
 
 function protectedElement(requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager", element: ReactNode) {
   return (
-    <ErrorBoundary>
-      <ProtectedRoute requiredRole={requiredRole}>{element}</ProtectedRoute>
-    </ErrorBoundary>
+    <ProtectedPageRoute requiredRole={requiredRole}>{element}</ProtectedPageRoute>
   );
 }
 
@@ -104,6 +105,7 @@ export function AppRoutes() {
       />
       <Route path="/qr-confirm" element={<QrConfirmPage />} />
       <Route path="/forms/:token" element={<PublicFormPage />} />
+      <Route path="/forms/:token/results" element={<PublicFormResultsPage />} />
       <Route path="/public/materials/:token" element={<PublicMaterialPage />} />
       <Route path="/status" element={<StatusPage />} />
       <Route path="/changelog" element={<ChangelogPage />} />
@@ -145,15 +147,17 @@ export function AppRoutes() {
       <Route path="/super-admin/managers" element={protectedElement("super_admin", <AdminFacultyManagersPage />)} />
       <Route path="/super-admin/status" element={protectedElement("super_admin", <AdminStatusPage />)} />
       <Route path="/super-admin/news" element={protectedElement("super_admin", <AdminNewsPage />)} />
+      <Route path="/super-admin/audit" element={protectedElement("super_admin", <AdminAuditPage />)} />
 
       <Route path="/faculty-manager" element={protectedElement("faculty_manager", <FMDashboardPage />)} />
       <Route path="/faculty-manager/assistants" element={protectedElement("faculty_manager", <FMAssistantsPage />)} />
       <Route path="/faculty-manager/students" element={protectedElement("faculty_manager", <FMStudentsPage />)} />
       <Route path="/faculty-manager/departments" element={protectedElement("faculty_manager", <FMDepartmentsPage />)} />
+      <Route path="/faculty-manager/study-programs" element={protectedElement("faculty_manager", <FMStudyProgramsPage />)} />
+      <Route path="/faculty-manager/audit" element={protectedElement("faculty_manager", <FMAuditPage />)} />
 
       <Route path="/403" element={<ForbiddenPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
-

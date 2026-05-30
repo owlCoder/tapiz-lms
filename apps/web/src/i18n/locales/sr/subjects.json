@@ -42,7 +42,12 @@
     "currentYear": "(trenutna)",
     "absenceThresholdLabel": "Maks. broj izostanaka",
     "absencePlaceholder": "npr. 5",
-    "majorLabel": "Smer"
+    "majorLabel": "Smer",
+    "createTitle": "Novi predmet",
+    "editTitle": "Izmena predmeta",
+    "subtitle": "Potrebno je uneti podatke za predmet",
+    "majorReadonly": "nije moguće menjati",
+    "cancel": "Odustani"
   },
   "students": {
     "page": {
@@ -111,7 +116,7 @@
       "groupPlaceholder": "1–100",
       "lastNamePlaceholder": "Jovanović",
       "firstNamePlaceholder": "Danijel",
-      "emailPlaceholder": "prezime.pr55.2020@ftn.ac.rs",
+      "emailPlaceholder": "prezime.pr55.2020@uns.ac.rs",
       "revertEmail": "Vrati na automatski",
       "emailManual": "E-mail je ručno izmenjen",
       "emailAuto": "E-mail je automatski generisan — možete ga izmeniti",
@@ -157,6 +162,7 @@
     "deleteTitle": "Brisanje materijala",
     "deleteDesc": "Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove.",
     "emptyState": "Nema materijala. Kreirajte prvi materijal.",
+    "studentEmpty": "Nema materijala za ovaj predmet.",
     "item_one": "{{count}} stavka",
     "item_other": "{{count}} stavki",
     "moveUp": "Pomeri gore",
@@ -210,6 +216,9 @@
     "publish": "Objavi",
     "makeDraft": "Nacrt",
     "new": "Nova objava",
+    "count_one": "{{count}} objava",
+    "count_few": "{{count}} objave",
+    "count_other": "{{count}} objava",
     "emptyAssistant": "Nema objava. Kreirajte prvu objavu.",
     "emptyStudent": "Nema objava za ovaj predmet.",
     "attachments": "Priloženi fajlovi ({{count}})",
@@ -251,6 +260,7 @@
     }
   },
   "selfEnrollment": {
+    "title": "Upis na predmete",
     "tabAvailable": "Dostupni",
     "tabEnrolled": "Upisani",
     "emptyAvailable": "Nema dostupnih predmeta za upis",
@@ -274,7 +284,11 @@
   "list": {
     "emptyActive": "Nemate aktivnih predmeta.",
     "emptyInactive": "Nemate neaktivnih predmeta.",
-    "dragTooltip": "Prevuci za promenu redosleda"
+    "dragTooltip": "Prevuci za promenu redosleda",
+    "hiddenSubjects_one": "+{{count}} skriven predmet",
+    "hiddenSubjects_few": "+{{count}} skrivena predmeta",
+    "hiddenSubjects_other": "+{{count}} skrivenih predmeta",
+    "upgradeForAccess": "Nadogradite za puni pristup"
   },
   "card": {
     "inactive": "neaktivan",
@@ -323,13 +337,27 @@
     "searchPlaceholder": "Pretražite studente...",
     "empty": "Nema studenata koji odgovaraju pretrazi.",
     "resetTitle": "Resetovanje lozinke",
-    "resetDesc": "Lozinka studenta {{name}} biće resetovana na podrazumevanu vrednost.",
+    "resetDesc": "Lozinka studenta {{name}} biće resetovana. Prikazaće se privremena lozinka koju treba proslediti studentu.",
     "resetConfirm": "Potvrdi",
+    "resetSuccessTitle": "Lozinka je resetovana",
+    "resetSuccessDesc": "Privremena lozinka za studenta {{name}}:",
+    "resetPasswordCopy": "Kopiraj lozinku",
+    "resetPasswordCopied": "Kopirano!",
+    "resetPasswordClose": "Zatvori",
     "toastUpdated": "Podaci studenta su uspešno ažurirani",
     "toastUpdateError": "Greška pri ažuriranju",
     "toastAdded": "Student je uspešno dodat",
     "toastAddError": "Greška pri dodavanju studenta",
-    "toastResetError": "Greška pri resetovanju"
+    "toastResetError": "Greška pri resetovanju",
+    "pendingTab": "Na čekanju",
+    "activeTab": "Aktivni",
+    "pendingEmpty": "Nema naloga na čekanju",
+    "pendingInfo": "Novi studenti koji su se registrovali i čekaju odobrenje fakulteta.",
+    "approveLabel": "Odobri",
+    "approving": "Odobravanje...",
+    "approveSuccess": "Nalog studenta je odobren",
+    "approveTitle": "Odobriti nalog {{firstName}} {{lastName}}?",
+    "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja."
   },
   "trendPage": {
     "title": "Pregled detalja o studentu",

@@ -214,7 +214,15 @@
       "activateLabel": "Aktiválás",
       "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?",
       "deleteDesc": "A menedzser fiókja véglegesen törlésre kerül. Ez a művelet visszafordíthatatlan.",
-      "deleteLabel": "Törlés"
+      "deleteLabel": "Törlés",
+      "resetTitle": "Jelszó visszaállítása?",
+      "resetDesc": "{{firstName}} {{lastName}} jelszava visszaállításra kerül. Egy ideiglenes jelszó jelenik meg.",
+      "resetLabel": "Jelszó visszaállítása",
+      "resetSuccessTitle": "Jelszó visszaállítva",
+      "resetSuccessDesc": "Ideiglenes jelszó {{firstName}} {{lastName}} számára:",
+      "resetPasswordCopy": "Jelszó másolása",
+      "resetPasswordCopied": "Másolva!",
+      "resetPasswordClose": "Bezárás"
     }
   },
   "fm": {
@@ -264,13 +272,27 @@
         "status": "STÁTUSZ",
         "actions": "MŰVELETEK"
       },
+      "pending": {
+        "tab": "Függőben",
+        "tabActive": "Aktív",
+        "title": "Függő fiókok",
+        "subtitle": "Új fiókok jóváhagyása · {{count}} függőben",
+        "info": "Regisztrált és jóváhagyásra váró új hallgatók. A hallgató bejelentkezhet, ha fiókját jóváhagyták.",
+        "empty": "Nincs függő fiók",
+        "approveLabel": "Jóváhagyás",
+        "approving": "Jóváhagyás...",
+        "approveSuccess": "A hallgató fiókja jóváhagyva"
+      },
       "confirm": {
         "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
         "deactivateDesc": "A hallgató nem tud majd bejelentkezni a rendszerbe.",
         "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
         "activateDesc": "A hallgató ismét be tud majd jelentkezni.",
         "deactivateLabel": "Deaktiválás",
-        "activateLabel": "Aktiválás"
+        "activateLabel": "Aktiválás",
+        "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
+        "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni.",
+        "approveLabel": "Jóváhagyás"
       }
     },
     "departments": {
@@ -288,6 +310,46 @@
         "deleteDesc_dept": "Ez a művelet visszafordíthatatlan. Az ehhez a tanszékhez tartozó összes adat elvész.",
         "deleteDesc_chair": "Ez a művelet visszafordíthatatlan. Az ehhez a székhez tartozó összes adat elvész.",
         "deleteLabel": "Törlés"
+      },
+      "chairAssistants": {
+        "title": "Szék asszisztensei",
+        "assign": "Asszisztens hozzárendelése",
+        "unassign": "Eltávolítás",
+        "empty": "Nincs hozzárendelt asszisztens",
+        "noOptions": "Minden asszisztens már hozzá van rendelve",
+        "viewAll": "Személyzet",
+        "searchPlaceholder": "Asszisztensek keresése..."
+      }
+    },
+    "studyPrograms": {
+      "title": "Szakirányok",
+      "subtitle": "Kari szakirányok kezelése",
+      "toggleOpen": "Új szakirány",
+      "toggleClose": "Bezárás",
+      "info": "Szakirányok hozzáadása és kezelése. A deaktiválás elrejti a szakirányt a regisztrációból — a meglévő hallgatók nem érintettek.",
+      "newTitle": "Új szakirány",
+      "section": "SZAKIRÁNYOK",
+      "empty": "Nincs meghatározott szakirány",
+      "fields": {
+        "name": "Szakirány neve",
+        "shortName": "Rövid név (kód)",
+        "fullName": "Teljes név",
+        "englishName": "Angol név",
+        "optional": "(opcionális)"
+      },
+      "columns": {
+        "short": "KÓD",
+        "name": "NÉV",
+        "fullName": "TELJES NÉV",
+        "english": "ANGOL",
+        "status": "ÁLLAPOT",
+        "actions": "MŰVELETEK"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktiválja: \"{{name}}\"?",
+        "deactivateDesc": "A szakirány nem lesz elérhető regisztrációkor. A már beiratkozott hallgatók nem érintettek.",
+        "activateTitle": "Aktiválja: \"{{name}}\"?",
+        "activateDesc": "A szakirány ismét elérhető lesz regisztrációkor."
       }
     }
   },

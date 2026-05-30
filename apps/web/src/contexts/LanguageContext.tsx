@@ -1,10 +1,11 @@
 import { useState, useEffect, ReactNode } from 'react'
 import i18n, { loadAndSwitch } from '../i18n/config'
 import { LanguageContext, type Language } from './languageContextValue'
+import { languageSchema } from '../i18n/languageSchema'
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(
-    () => (localStorage.getItem('ev-lang') as Language) ?? 'sr'
+    () => languageSchema.catch('sr').parse(localStorage.getItem('ev-lang'))
   )
   const [ready, setReady] = useState(
     () => i18n.isInitialized && i18n.hasResourceBundle(language, 'common')

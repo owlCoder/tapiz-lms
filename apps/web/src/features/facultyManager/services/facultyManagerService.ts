@@ -1,5 +1,15 @@
 import apiClient from "../../../services/apiClient";
 
+export interface StudyProgram {
+  id: number;
+  facultyId: number;
+  name: string;
+  shortName: string;
+  fullName: string | null;
+  englishName: string | null;
+  isActive: boolean | null;
+}
+
 const BASE = "/faculty-manager";
 
 export const facultyManagerService = {
@@ -16,6 +26,10 @@ export const facultyManagerService = {
   createChair: (data: { departmentId: number; name: string; shortName?: string }) => apiClient.post(`${BASE}/chairs`, data),
   updateChair: (id: number, data: object) => apiClient.patch(`${BASE}/chairs/${id}`, data),
   deleteChair: (id: number) => apiClient.delete(`${BASE}/chairs/${id}`),
+  assignAssistantToChair: (chairId: number, assistantId: number, departmentId: number) =>
+    apiClient.post(`${BASE}/chairs/${chairId}/assign-assistant`, { assistantId, departmentId }),
+  unassignAssistantFromChair: (chairId: number, assistantId: number) =>
+    apiClient.post(`${BASE}/chairs/${chairId}/unassign-assistant`, { assistantId }),
 
   // Assistants
   getAssistants: () => apiClient.get(`${BASE}/assistants`),
@@ -26,6 +40,15 @@ export const facultyManagerService = {
 
   // Students
   getStudents: () => apiClient.get(`${BASE}/students`),
+  getPendingStudents: () => apiClient.get(`${BASE}/students/pending`),
   getStudent: (id: number) => apiClient.get(`${BASE}/students/${id}`),
   activateStudent: (id: number, isActive: boolean) => apiClient.patch(`${BASE}/students/${id}/activate`, { isActive }),
+  approveStudent: (id: number) => apiClient.patch(`/auth/approve-student/${id}`),
+
+  // Study programs
+  getStudyPrograms: () => apiClient.get<StudyProgram[]>(`${BASE}/study-programs`),
+  createStudyProgram: (data: { name: string; shortName: string; fullName?: string; englishName?: string }) =>
+    apiClient.post<StudyProgram>(`${BASE}/study-programs`, data),
+  setStudyProgramActive: (id: number, isActive: boolean) =>
+    apiClient.patch<StudyProgram>(`${BASE}/study-programs/${id}/activate`, { isActive }),
 };

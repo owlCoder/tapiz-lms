@@ -214,7 +214,15 @@
       "activateLabel": "Activer",
       "deleteTitle": "Supprimer \"{{firstName}} {{lastName}}\" ?",
       "deleteDesc": "Le compte du responsable sera définitivement supprimé. Cette action est irréversible.",
-      "deleteLabel": "Supprimer"
+      "deleteLabel": "Supprimer",
+      "resetTitle": "Réinitialiser le mot de passe ?",
+      "resetDesc": "Le mot de passe de {{firstName}} {{lastName}} sera réinitialisé. Un mot de passe temporaire s'affichera.",
+      "resetLabel": "Réinitialiser le mot de passe",
+      "resetSuccessTitle": "Mot de passe réinitialisé",
+      "resetSuccessDesc": "Mot de passe temporaire pour {{firstName}} {{lastName}} :",
+      "resetPasswordCopy": "Copier le mot de passe",
+      "resetPasswordCopied": "Copié !",
+      "resetPasswordClose": "Fermer"
     }
   },
   "fm": {
@@ -264,13 +272,27 @@
         "status": "STATUT",
         "actions": "ACTIONS"
       },
+      "pending": {
+        "tab": "En attente",
+        "tabActive": "Actifs",
+        "title": "Comptes en attente",
+        "subtitle": "Approbation des nouveaux comptes · {{count}} en attente",
+        "info": "Nouveaux étudiants inscrits en attente d'approbation. L'étudiant pourra se connecter une fois son compte approuvé.",
+        "empty": "Aucun compte en attente",
+        "approveLabel": "Approuver",
+        "approving": "Approbation...",
+        "approveSuccess": "Compte étudiant approuvé"
+      },
       "confirm": {
         "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
         "deactivateDesc": "L'étudiant ne pourra plus se connecter au système.",
         "activateTitle": "Activer {{firstName}} {{lastName}} ?",
         "activateDesc": "L'étudiant pourra se connecter à nouveau.",
         "deactivateLabel": "Désactiver",
-        "activateLabel": "Activer"
+        "activateLabel": "Activer",
+        "approveTitle": "Approuver le compte de {{firstName}} {{lastName}} ?",
+        "approveDesc": "L'étudiant pourra se connecter après l'approbation.",
+        "approveLabel": "Approuver"
       }
     },
     "departments": {
@@ -288,6 +310,46 @@
         "deleteDesc_dept": "Cette action est irréversible. Toutes les données associées à ce département seront perdues.",
         "deleteDesc_chair": "Cette action est irréversible. Toutes les données associées à cette chaire seront perdues.",
         "deleteLabel": "Supprimer"
+      },
+      "chairAssistants": {
+        "title": "Assistants de la chaire",
+        "assign": "Assigner un assistant",
+        "unassign": "Retirer",
+        "empty": "Aucun assistant assigné",
+        "noOptions": "Tous les assistants sont déjà assignés",
+        "viewAll": "Personnel",
+        "searchPlaceholder": "Rechercher des assistants..."
+      }
+    },
+    "studyPrograms": {
+      "title": "Filières",
+      "subtitle": "Gérer les filières de la faculté",
+      "toggleOpen": "Nouvelle filière",
+      "toggleClose": "Fermer",
+      "info": "Ajoutez et gérez les filières. La désactivation d'une filière la masque lors de l'inscription — les étudiants existants ne sont pas affectés.",
+      "newTitle": "Nouvelle filière",
+      "section": "FILIÈRES",
+      "empty": "Aucune filière définie",
+      "fields": {
+        "name": "Nom de la filière",
+        "shortName": "Nom court (code)",
+        "fullName": "Nom complet",
+        "englishName": "Nom en anglais",
+        "optional": "(optionnel)"
+      },
+      "columns": {
+        "short": "CODE",
+        "name": "NOM",
+        "fullName": "NOM COMPLET",
+        "english": "ANGLAIS",
+        "status": "STATUT",
+        "actions": "ACTIONS"
+      },
+      "confirm": {
+        "deactivateTitle": "Désactiver \"{{name}}\" ?",
+        "deactivateDesc": "La filière ne sera plus disponible lors de l'inscription. Les étudiants inscrits ne sont pas affectés.",
+        "activateTitle": "Activer \"{{name}}\" ?",
+        "activateDesc": "La filière sera à nouveau disponible lors de l'inscription."
       }
     }
   },

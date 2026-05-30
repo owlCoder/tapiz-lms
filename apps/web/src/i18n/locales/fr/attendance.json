@@ -19,6 +19,19 @@
     "deleteDesc": "La présence de l'étudiant {{name}} pour la séance n°{{number}} sera définitivement supprimée."
   },
   "exportPdf": "Exporter les présences en PDF",
+  "exportDialog": {
+    "title": "Exporter les présences en PDF",
+    "scopeLabel": "Que faut-il exporter",
+    "scopeVisible": "Enregistrements visibles",
+    "scopeVisibleHint": "{{count}} enregistrements sur la page actuelle",
+    "scopeAll": "Tous les enregistrements",
+    "scopeAllHint": "{{count}} enregistrements au total",
+    "scopeSession": "Par séance",
+    "scopeSessionHint": "Uniquement les présences de la séance sélectionnée",
+    "sessionOption": "Séance #{{number}} · {{type}}",
+    "cancel": "Annuler",
+    "confirm": "Exporter PDF"
+  },
   "modal": {
     "tabAll": "Tous ({{count}})",
     "tabPresent": "Présents ({{count}})",

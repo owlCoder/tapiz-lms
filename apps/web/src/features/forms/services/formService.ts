@@ -33,6 +33,9 @@ export const formService = {
 
   delete: (id: number) => apiClient.delete<{ message: string }>(`/forms/${id}`),
 
+  setResultsPublic: (id: number, isResultsPublic: boolean) =>
+    apiClient.put<{ message: string }>(`/forms/${id}`, { isResultsPublic }),
+
   getResponses: (id: number) => apiClient.get<FormResponsesData>(`/forms/${id}/responses`),
   getResponseStats: (id: number) => apiClient.get<FormResponseStatsDto>(`/forms/${id}/response-stats`),
 
@@ -47,4 +50,7 @@ export const formService = {
 
   submitPublic: (token: string, answers: Record<string, string | string[]>) =>
     apiClient.post<{ message: string }>(`/forms/public/${token}/submit`, { answers }),
+
+  getPublicResults: (token: string) =>
+    apiClient.get<{ stats: FormResponseStatsDto; data: FormResponsesData | null }>(`/forms/public/${token}/results`),
 };

@@ -1,0 +1,4 @@
+// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
+export { FMStudentSkeletonRows } from "./FMStudentSkeletonRows";
+export { FMStudentTableRow } from "./FMStudentTableRow";
+export type { FMStudentRow } from "./FMStudentTableRow";

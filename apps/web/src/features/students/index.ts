@@ -1,0 +1,5 @@
+// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
+export { AddStudentModal, EditStudentModal, StudentTable, AcademicFieldsSection, IdentityFieldsSection, useAddStudentModalManager, createDefaultForm, getAutoEmail, toPayload } from "./components";
+export type { AddStudentForm, AddStudentPayload, AddStudentModalProps } from "./components";
+export { useStudents, useStudentMe, useUpdateStudent, useCreateStudent, useResetStudentPassword } from "./hooks";
+export { studentService } from "./services";

@@ -1,6 +1,7 @@
 import { createContext } from "react";
+import type { Lang } from "../i18n/languageSchema";
 
-export type Language = "sr" | "sr-Cyrl" | "en" | "hu" | "fr";
+export type Language = Lang;
 
 export interface LanguageContextValue {
   language: Language;
@@ -8,4 +9,3 @@ export interface LanguageContextValue {
 }
 
 export const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
-

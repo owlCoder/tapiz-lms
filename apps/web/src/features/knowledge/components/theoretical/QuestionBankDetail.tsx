@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { Plus, Trash } from "../../../../shared/components/icons";
 import { BankTagsPanel } from "./BankTagsPanel";
 import {
@@ -67,13 +68,15 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         <div>
           <h3 className="text-sm font-semibold text-txt-1">{bankName}</h3>
           <p className="mt-0.5 text-xs text-txt-4">
-            {t("banks.questions_other", { count: manager.questions.length })}
+            {t("banks.questions_other", { count: manager.totalQuestions })}
           </p>
         </div>
         {!manager.isFormOpen && (
-          <Button icon={<Plus size={15} />} onClick={manager.openNew}>
-            {t("banks.addQuestion")}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" icon={<Plus size={15} />} onClick={manager.openNew}>
+              {t("banks.addQuestion")}
+            </Button>
+          </div>
         )}
       </div>
 
@@ -93,17 +96,18 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         />
       )}
 
-      {manager.questions.length === 0 && !manager.isFormOpen ? (
+      {manager.totalQuestions === 0 && !manager.isFormOpen ? (
         <div className="border border-dashed border-border-hi py-10 text-center">
           <p className="text-sm text-txt-3">{t("banks.noQuestionsEmpty")}</p>
         </div>
       ) : (
+        <>
         <div className="space-y-2">
           {manager.questions.map((question: QuestionWithTags, index) => (
             <QuestionCard
               key={question.id}
               question={question}
-              index={index}
+              index={(manager.page - 1) * manager.PAGE_SIZE + index}
               bankId={bankId}
               bankTags={manager.bankTags}
               typeLabel={t(`banks.typeLabels.${question.type}`)}
@@ -116,6 +120,8 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
             />
           ))}
         </div>
+        <Pagination page={manager.page} totalPages={manager.totalPages} onChange={manager.setPage} totalItems={manager.totalQuestions} pageSize={manager.PAGE_SIZE} />
+        </>
       )}
 
       {manager.confirmDeleteQuestion && (

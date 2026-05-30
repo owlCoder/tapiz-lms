@@ -16,7 +16,7 @@ import { FormResponsesHeaderActions } from "./responses/FormResponsesHeaderActio
 import { ResponsesLoadingSkeleton } from "./responses/LoadingSkeleton";
 import { ResponsesStats } from "./responses/ResponsesStats";
 import { ResponsesTable } from "./responses/ResponsesTable";
-import { FormResponseStatsView } from "./responses/FormResponseStatsView";
+import { FormResponseStatsView } from "./responses";
 
 interface Props {
   form: Form;
@@ -30,6 +30,7 @@ export function FormResponsesView({ form, onBack }: Props) {
   const [data, setData] = useState<FormResponsesData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [isResultsPublic, setIsResultsPublic] = useState(form.isResultsPublic);
   const [activeTab, setActiveTab] = useState<"tabela" | "statistika">("tabela");
   const [detailIdx, setDetailIdx] = useState<number | null>(null);
   const [detailStartEditing, setDetailStartEditing] = useState(false);
@@ -71,6 +72,23 @@ export function FormResponsesView({ form, onBack }: Props) {
     const url = `${window.location.origin}/forms/${form.publicToken}`;
     navigator.clipboard.writeText(url);
     showToast(t("responses.toastLinkCopied"), true);
+  };
+
+  const copyResultsLink = () => {
+    const url = `${window.location.origin}/forms/${form.publicToken}/results`;
+    navigator.clipboard.writeText(url);
+    showToast(t("publicResults.linkCopied"), true);
+  };
+
+  const handleToggleResultsPublic = async () => {
+    const next = !isResultsPublic;
+    try {
+      await formService.setResultsPublic(form.id, next);
+      setIsResultsPublic(next);
+      showToast(next ? t("publicResults.shareToast") : t("publicResults.unshareToast"), true);
+    } catch {
+      showToast(t("publicResults.toggleError"), false);
+    }
   };
 
   const handleExportExcel = async () => {
@@ -127,10 +145,13 @@ export function FormResponsesView({ form, onBack }: Props) {
           action={
             <FormResponsesHeaderActions
               onCopyLink={copyLink}
+              onCopyResultsLink={copyResultsLink}
+              onToggleResultsPublic={() => void handleToggleResultsPublic()}
               onExportExcel={handleExportExcel}
               onExportPdf={handleExportPdf}
               onBack={onBack}
               hasResponses={!!data && data.responses.length > 0}
+              isResultsPublic={isResultsPublic}
               exportingExcel={exportingExcel}
               exportingPdf={exportingPdf}
             />
@@ -144,7 +165,7 @@ export function FormResponsesView({ form, onBack }: Props) {
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
             >
-              {tab === "tabela" ? <><Table size={13} />Tabela</> : <><BarChart size={13} />Statistika</>}
+              {tab === "tabela" ? <><Table size={13} />{t("publicResults.tabTable")}</> : <><BarChart size={13} />{t("publicResults.tabStats")}</>}
             </button>
           ))}
         </div>
