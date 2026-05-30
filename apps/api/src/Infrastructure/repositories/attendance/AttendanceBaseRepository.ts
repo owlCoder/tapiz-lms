@@ -43,7 +43,7 @@ function buildAttendance(
 export class AttendanceBaseRepository implements IAttendanceBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async findByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<Attendance[]>> {
+  async findByStudentAndSubject(studentId: number, subjectId: number, limit = 500): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db
         .select({ attendance: attendances, session: sessions })
@@ -51,14 +51,15 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .where(and(eq(attendances.student_id, studentId), eq(subjects.id, subjectId)))
-        .orderBy(desc(attendances.recordedAt));
+        .orderBy(desc(attendances.recordedAt))
+        .limit(limit);
       return Ok(rows.map(r => buildAttendance(r.attendance, undefined, r.session)));
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async findAllBySubject(subjectId: number): Promise<Result<Attendance[]>> {
+  async findAllBySubject(subjectId: number, limit = 2000): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db
         .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
@@ -67,7 +68,8 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .innerJoin(sessions, eq(attendances.session_id, sessions.id))
         .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
         .where(eq(subjects.id, subjectId))
-        .orderBy(desc(attendances.recordedAt));
+        .orderBy(desc(attendances.recordedAt))
+        .limit(limit);
       return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session)));
     } catch {
       return Err("Greška pri učitavanju prisustva", StatusByCode[ErrorCode.INTERNAL]);

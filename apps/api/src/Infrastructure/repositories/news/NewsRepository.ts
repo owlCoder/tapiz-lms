@@ -28,22 +28,23 @@ function toModel(row: typeof newsPosts.$inferSelect): NewsPost {
 export class NewsRepository implements INewsRepository {
   constructor(private readonly db: Db) {}
 
-  async listAll(): Promise<Result<NewsPost[]>> {
+  async listAll(limit = 200): Promise<Result<NewsPost[]>> {
     try {
-      const rows = await this.db.select().from(newsPosts).orderBy(desc(newsPosts.created_at));
+      const rows = await this.db.select().from(newsPosts).orderBy(desc(newsPosts.created_at)).limit(limit);
       return Ok(rows.map(toModel));
     } catch {
       return Err("Greška pri učitavanju vesti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async listPublic(): Promise<Result<NewsPost[]>> {
+  async listPublic(limit = 200): Promise<Result<NewsPost[]>> {
     try {
       const rows = await this.db
         .select()
         .from(newsPosts)
         .where(eq(newsPosts.is_published, true))
-        .orderBy(desc(newsPosts.published_at), desc(newsPosts.created_at));
+        .orderBy(desc(newsPosts.published_at), desc(newsPosts.created_at))
+        .limit(limit);
       return Ok(rows.map(toModel));
     } catch {
       return Err("Greška pri učitavanju javnih vesti", StatusByCode[ErrorCode.INTERNAL]);

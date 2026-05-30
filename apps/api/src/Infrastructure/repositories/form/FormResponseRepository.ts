@@ -31,7 +31,7 @@ export class FormResponseRepository implements IFormResponseRepository {
 
       const [questions, responses] = await Promise.all([
         this.db.select().from(formQuestions).where(eq(formQuestions.formId, formId)).orderBy(asc(formQuestions.position)),
-        this.db.select().from(formResponses).where(eq(formResponses.formId, formId)).orderBy(desc(formResponses.submittedAt)),
+        this.db.select().from(formResponses).where(eq(formResponses.formId, formId)).orderBy(desc(formResponses.submittedAt)).limit(1000),
       ]);
 
       return Ok({

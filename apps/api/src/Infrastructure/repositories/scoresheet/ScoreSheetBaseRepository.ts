@@ -13,14 +13,15 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   constructor(private readonly db: Db) {}
 
-  async listBySubject(subjectId: number): Promise<Result<ScoreSheet[]>> {
+  async listBySubject(subjectId: number, limit = 50): Promise<Result<ScoreSheet[]>> {
     try {
       const rows = await this.db
         .select({ sheet: scoreSheets, col: scoreColumns })
         .from(scoreSheets)
         .leftJoin(scoreColumns, eq(scoreColumns.sheet_id, scoreSheets.id))
         .where(eq(scoreSheets.subject_id, subjectId))
-        .orderBy(desc(scoreSheets.id), asc(scoreColumns.position));
+        .orderBy(desc(scoreSheets.id), asc(scoreColumns.position))
+        .limit(limit);
 
       const sheetMap = new Map<number, ScoreSheet>();
       for (const r of rows) {
