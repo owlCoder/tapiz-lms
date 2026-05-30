@@ -146,7 +146,8 @@
       "errorUpload": "Error uploading logo.",
       "errorDelete": "Error deleting logo.",
       "errorFormat": "Allowed formats: PNG and JPG/JPEG.",
-      "errorSize": "Maximum size: 2 MB."
+      "errorSize": "Maximum size: 2 MB.",
+      "toggleClose": "Close"
     }
   },
   "departments": {

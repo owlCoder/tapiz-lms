@@ -146,7 +146,8 @@
       "errorUpload": "Greška pri upload-u loga.",
       "errorDelete": "Greška pri brisanju loga.",
       "errorFormat": "Dozvoljeni formati: PNG i JPG/JPEG.",
-      "errorSize": "Maksimalna veličina: 2 MB."
+      "errorSize": "Maksimalna veličina: 2 MB.",
+      "toggleClose": "Zatvori"
     }
   },
   "departments": {

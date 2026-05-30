@@ -146,7 +146,8 @@
       "errorUpload": "Hiba a logó feltöltésekor.",
       "errorDelete": "Hiba a logó törlésekor.",
       "errorFormat": "Engedélyezett formátumok: PNG és JPG/JPEG.",
-      "errorSize": "Maximális méret: 2 MB."
+      "errorSize": "Maximális méret: 2 MB.",
+      "toggleClose": "Bezárás"
     }
   },
   "departments": {

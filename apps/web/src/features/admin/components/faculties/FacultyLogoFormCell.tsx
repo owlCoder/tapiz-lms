@@ -172,7 +172,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
           )}
           {!file && (
             <Button size="xs" variant="ghost" onClick={onClose}>
-              {t("toggleClose")}
+              {t("faculties.logo.toggleClose")}
             </Button>
           )}
         </div>

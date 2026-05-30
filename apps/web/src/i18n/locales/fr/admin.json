@@ -146,7 +146,8 @@
       "errorUpload": "Erreur lors du téléchargement du logo.",
       "errorDelete": "Erreur lors de la suppression du logo.",
       "errorFormat": "Formats autorisés : PNG et JPG/JPEG.",
-      "errorSize": "Taille maximale : 2 Mo."
+      "errorSize": "Taille maximale : 2 Mo.",
+      "toggleClose": "Fermer"
     }
   },
   "departments": {
