@@ -1,5 +1,16 @@
 [
   {
+    "version": "26.6.1",
+    "date": "2026-06-01",
+    "tag": "release",
+    "changes": [
+      { "type": "improved", "key": "v26_6_1_attendance_pagination" },
+      { "type": "new",      "key": "v26_6_1_attendance_export_dialog" },
+      { "type": "improved", "key": "v26_6_1_attendance_buffer_ttl" },
+      { "type": "fix",      "key": "v26_6_1_flush_protected" }
+    ]
+  },
+  {
     "version": "26.5.25",
     "date": "2026-05-26",
     "tag": "release",

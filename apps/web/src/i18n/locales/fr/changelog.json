@@ -1,4 +1,8 @@
 {
+  "v26_6_1_attendance_pagination": "Présences — pagination côté serveur ; les matières avec des milliers d'enregistrements n'affectent plus les performances",
+  "v26_6_1_attendance_export_dialog": "Export PDF des présences — boîte de dialogue avec choix de la portée : visible, tous les enregistrements ou par séance",
+  "v26_6_1_attendance_buffer_ttl": "Le tampon de scan QR conserve les données 72h — aucune perte de présence même en cas de délai de synchronisation",
+  "v26_6_1_flush_protected": "Le point de terminaison de synchronisation des présences est protégé par une clé secrète — empêche les appels non autorisés",
   "v26_5_25_faculty_logo_dashboard": "Le logo de la faculté s'affiche correctement sur le tableau de bord — correction du flux de connexion et de rafraîchissement du token",
   "v26_5_25_logo_kpi_card": "Logo et nom de l'institution affichés dans la première carte KPI des tableaux de bord assistant et étudiant",
   "v26_5_25_logo_responsive_text": "Sur les petits écrans, le nom de l'institution est abrégé en shortName ou initiales",

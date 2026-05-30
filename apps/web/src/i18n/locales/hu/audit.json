@@ -11,6 +11,8 @@
     "meta": "META"
   },
   "filter": {
-    "allActions": "Összes művelet"
+    "allActions": "Összes művelet",
+    "allUniversities": "Összes egyetem",
+    "allFaculties": "Összes kar"
   }
 }

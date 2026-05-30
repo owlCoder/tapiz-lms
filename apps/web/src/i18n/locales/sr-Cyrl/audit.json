@@ -11,6 +11,8 @@
     "meta": "МЕТА"
   },
   "filter": {
-    "allActions": "Све акције"
+    "allActions": "Све акције",
+    "allUniversities": "Сви универзитети",
+    "allFaculties": "Сви факултети"
   }
 }

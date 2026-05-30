@@ -31,7 +31,7 @@ export const ReportsPage = lazyWithNs(() => import("../../pages/assistant/analit
 export const SubjectComparisonPage = lazyWithNs(() => import("../../pages/assistant/analitika/SubjectComparisonPage"), ["analytics"]);
 export const FormsPage = lazyWithNs(() => import("../../pages/assistant/forme/FormsPage"), ["forms"]);
 export const TodosPage = lazyWithNs(() => import("../../pages/assistant/TodosPage"), ["common"]);
-export const AssistantAuditPage = lazyWithNs(() => import("../../pages/assistant/AuditPage"), ["audit", "common"]);
+export const FMAuditPage = lazyWithNs(() => import("../../pages/faculty-manager/FMAuditPage"), ["audit", "common"]);
 
 export const PublicFormPage = lazyWithNs(() => import("../../pages/public/PublicFormPage"), ["forms"]);
 export const PublicFormResultsPage = lazyWithNs(() => import("../../pages/public/PublicFormResultsPage"), ["forms"]);

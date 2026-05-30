@@ -13,7 +13,7 @@ export function PostsHeader({ total, showNew, onShowNew }: PostsHeaderProps) {
 
   return (
     <div className="flex items-center justify-between">
-      <p className="mt-0.5 text-xs text-[var(--color-txt-4)]">
+      <p className="mt-0.5 text-xs text-txt-4">
         {t("posts.count", { count: total })}
       </p>
       {!showNew && (

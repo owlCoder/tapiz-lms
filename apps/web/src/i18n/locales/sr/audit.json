@@ -11,6 +11,8 @@
     "meta": "META"
   },
   "filter": {
-    "allActions": "Sve akcije"
+    "allActions": "Sve akcije",
+    "allUniversities": "Svi univerziteti",
+    "allFaculties": "Svi fakulteti"
   }
 }

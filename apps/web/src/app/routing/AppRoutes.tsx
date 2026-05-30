@@ -57,7 +57,7 @@ import {
   SubjectComparisonPage,
   SubjectsPage,
   TodosPage,
-  AssistantAuditPage,
+  FMAuditPage,
 } from "./pages";
 
 function protectedElement(requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager", element: ReactNode) {
@@ -137,7 +137,6 @@ export function AppRoutes() {
       <Route path="/assistant/materials" element={protectedElement("assistant", <MaterialsPage />)} />
       <Route path="/assistant/knowledge" element={protectedElement("assistant", <KnowledgePage />)} />
       <Route path="/assistant/todos" element={protectedElement("assistant", <TodosPage />)} />
-      <Route path="/assistant/audit" element={protectedElement("assistant", <AssistantAuditPage />)} />
 
       <Route path="/super-admin" element={protectedElement("super_admin", <AdminDashboardPage />)} />
       <Route path="/super-admin/universities" element={protectedElement("super_admin", <AdminUniversitiesPage />)} />
@@ -155,6 +154,7 @@ export function AppRoutes() {
       <Route path="/faculty-manager/students" element={protectedElement("faculty_manager", <FMStudentsPage />)} />
       <Route path="/faculty-manager/departments" element={protectedElement("faculty_manager", <FMDepartmentsPage />)} />
       <Route path="/faculty-manager/study-programs" element={protectedElement("faculty_manager", <FMStudyProgramsPage />)} />
+      <Route path="/faculty-manager/audit" element={protectedElement("faculty_manager", <FMAuditPage />)} />
 
       <Route path="/403" element={<ForbiddenPage />} />
       <Route path="*" element={<NotFoundPage />} />

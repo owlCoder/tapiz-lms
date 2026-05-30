@@ -11,6 +11,8 @@
     "meta": "META"
   },
   "filter": {
-    "allActions": "All actions"
+    "allActions": "All actions",
+    "allUniversities": "All universities",
+    "allFaculties": "All faculties"
   }
 }

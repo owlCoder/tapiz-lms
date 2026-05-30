@@ -8,14 +8,14 @@ import { History } from "../../shared/components/icons";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
 
-export default function AssistantAuditPage() {
+export default function FMAuditPage() {
   const { t } = useTranslation("audit");
   const [page, setPage] = useState(1);
   const [action, setAction] = useState("");
 
   const { data, isLoading } = useQuery<AuditPageResult>({
-    queryKey: ["audit", "faculty", page, action],
-    queryFn: () => auditService.getForFaculty(page, 50, action || undefined).then((r) => r.data),
+    queryKey: ["audit", "my-faculty", page, action],
+    queryFn: () => auditService.getForMyFaculty(page, 50, action || undefined).then((r) => r.data),
     placeholderData: (prev) => prev,
   });
 

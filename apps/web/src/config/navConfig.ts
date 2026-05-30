@@ -57,6 +57,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.students"),      to: "/faculty-manager/students",      icon: Icons.userCheck } },
     { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
+    { kind: "item", item: { label: t("nav.audit"),         to: "/faculty-manager/audit",         icon: Icons.history } },
   ];
 }
 
@@ -129,7 +130,6 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
       },
     },
 
-    { kind: "item", item: { label: t("nav.audit"), to: "/assistant/audit", icon: Icons.history } },
   ];
 }
 
