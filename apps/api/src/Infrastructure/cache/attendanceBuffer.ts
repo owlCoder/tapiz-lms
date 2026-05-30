@@ -12,7 +12,7 @@ let attendanceLogger: ILogger | null = null;
 
 export const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
 export const FLUSH_THRESHOLD = ATTENDANCE_FLUSH_THRESHOLD;
-const SESSION_BUFFER_TTL_S = 1800;
+const SESSION_BUFFER_TTL_S = 72 * 3600; // 72h — must outlive external cron delay + one failed flush
 const DEDUP_TTL_S = 6 * 3600;
 
 function logger(): ILogger {
@@ -160,7 +160,8 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     return { flushed: 0, skipped: 0 };
   }
 
-  const rawValues = await Promise.all(keys.map((k) => valkey.getdel(k)));
+  // Read without deleting — keys stay in Valkey until DB insert is confirmed.
+  const rawValues = await Promise.all(keys.map((k) => valkey.get(k)));
   const entries: PendingAttendance[] = rawValues
     .filter((v): v is string => v !== null)
     .map((v) => JSON.parse(v));
@@ -173,40 +174,26 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   let flushed = 0;
   let skipped = 0;
 
-  try {
-    const result = await getDbOrThrow().execute(
-      sql`INSERT INTO attendances (student_id, session_id, "recordedAt")
-          SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
-          FROM jsonb_to_recordset(${JSON.stringify(entries.map(e => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))}::jsonb)
-            AS v(student_id int, session_id int, recorded_at text)
-          ON CONFLICT (student_id, session_id) DO NOTHING
-          RETURNING id`,
-    );
-    flushed = result.rows.length;
-    skipped = entries.length - flushed;
+  const result = await getDbOrThrow().execute(
+    sql`INSERT INTO attendances (student_id, session_id, "recordedAt")
+        SELECT v.student_id::int, v.session_id::int, v.recorded_at::timestamptz
+        FROM jsonb_to_recordset(${JSON.stringify(entries.map(e => ({ student_id: e.studentId, session_id: e.sessionId, recorded_at: e.recordedAt })))}::jsonb)
+          AS v(student_id int, session_id int, recorded_at text)
+        ON CONFLICT (student_id, session_id) DO NOTHING
+        RETURNING id`,
+  );
+  flushed = result.rows.length;
+  skipped = entries.length - flushed;
 
-    const pipeline = valkey.pipeline();
-    for (const entry of entries) {
-      pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
-    }
-    pipeline.del(psk);
-    pipeline.srem(sessionsSetKey(), String(sessionId));
-    await pipeline.exec();
-  } catch (err) {
-    // Restore pending keys AND per-session set so next flush can retry.
-    const pipeline = valkey.pipeline();
-    for (const entry of entries) {
-      const pk = pendingKey(entry.sessionId, entry.studentId);
-      pipeline.set(pk, JSON.stringify(entry), "EX", SESSION_BUFFER_TTL_S, "NX");
-      pipeline.sadd(sessionPendingSetKey(entry.sessionId), pk);
-      pipeline.expire(sessionPendingSetKey(entry.sessionId), SESSION_BUFFER_TTL_S);
-    }
-    if (entries.length > 0) {
-      pipeline.sadd(sessionsSetKey(), String(sessionId));
-    }
-    await pipeline.exec();
-    throw err;
+  // DB insert confirmed — now safe to remove from Valkey.
+  const pipeline = valkey.pipeline();
+  for (const entry of entries) {
+    pipeline.del(pendingKey(entry.sessionId, entry.studentId));
+    pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
   }
+  pipeline.del(psk);
+  pipeline.srem(sessionsSetKey(), String(sessionId));
+  await pipeline.exec();
 
   return { flushed, skipped };
 }

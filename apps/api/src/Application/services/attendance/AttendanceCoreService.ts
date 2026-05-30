@@ -9,7 +9,7 @@ import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Err, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { atomicScan, hasPendingOrCommitted, flushForSession, pendingCountForSession, FLUSH_THRESHOLD } from "../../../Infrastructure/cache/attendanceBuffer";
+import { atomicScan, hasPendingOrCommitted } from "../../../Infrastructure/cache/attendanceBuffer";
 import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
@@ -47,7 +47,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
           nowSeconds,
         });
         if (result !== "no_session") {
-          return this._handleAtomicResult(result, dto.sessionId, cachedSession.sessionNumber);
+          return this._handleAtomicResult(result, cachedSession.sessionNumber);
         }
         // session key expired between GET and Lua eval (very rare) — fall through
         cachedSession = null;
@@ -92,7 +92,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
           nowSeconds,
         });
         if (result !== "no_session") {
-          return this._handleAtomicResult(result, dto.sessionId, sessionNumber);
+          return this._handleAtomicResult(result, sessionNumber);
         }
       } catch (e) {
         this.logger.warn("[AttendanceBaseService.scan] atomicScan retry failed, falling through to DB enrollment check", { sessionId: dto.sessionId, studentId, error: e });
@@ -137,7 +137,6 @@ export class AttendanceBaseService implements IAttendanceBaseService {
 
   private _handleAtomicResult(
     result: string,
-    sessionId: number,
     sessionNumber: number,
   ): Result<ScanResult> {
     switch (result) {
@@ -146,9 +145,6 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       case "not_enrolled":return Err("Niste upisani na ovaj predmet.", StatusByCode[ErrorCode.FORBIDDEN]);
       case "duplicate":   return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
       case "ok":
-        pendingCountForSession(sessionId).then((n) => {
-          if (n >= FLUSH_THRESHOLD) flushForSession(sessionId).catch((e) => this.logger.error("[AttendanceBaseService] flushForSession failed", { sessionId, error: e }));
-        }).catch((e) => this.logger.warn("[AttendanceBaseService] pendingCountForSession failed", { sessionId, error: e }));
         return Ok({
           message: "Prisustvo je uspešno evidentirano!",
           sessionNumber,

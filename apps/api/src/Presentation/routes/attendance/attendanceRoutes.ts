@@ -12,8 +12,12 @@ import { flushAll } from "../../../Infrastructure/cache/attendanceBuffer";
 export function createAttendanceRouter(attendanceService: IAttendanceService): Hono {
   const r = new Hono();
 
-  // POST /flush — Vercel cron safety-net: flush pending attendance from Valkey to DB
+  // POST /flush — protected external cron endpoint; requires CRON_SECRET bearer token
   r.post("/flush", async (c) => {
+    const secret = process.env.CRON_SECRET;
+    if (!secret || c.req.header("authorization") !== `Bearer ${secret}`) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
     await flushAll();
     return c.json({ ok: true });
   });
