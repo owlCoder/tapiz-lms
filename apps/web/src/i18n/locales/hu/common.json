@@ -145,5 +145,17 @@
     "suggested": "AJÁNLOTT",
     "navigate": "navigálás",
     "select": "kiválasztás"
+  },
+  "institutionSetup": {
+    "badge": "TAPIZ LMS · BEÁLLÍTÁSOK",
+    "title": "Fiók összekapcsolása intézménnyel",
+    "description": "A fiókja még nincs összekapcsolva egyetemmel és karral. Ez szükséges az adatok helyes megjelenítéséhez.",
+    "universityLabel": "Egyetem",
+    "universityPlaceholder": "— Válasszon egyetemet —",
+    "facultyLabel": "Kar",
+    "facultyPlaceholder": "— Válasszon kart —",
+    "loadingFaculties": "Betöltés...",
+    "validationError": "Kérjük, válasszon egyetemet és kart.",
+    "saveError": "Hiba a mentés során. Kérjük, próbálja újra."
   }
 }

@@ -145,5 +145,17 @@
     "suggested": "ПРЕПОРУЧЕНО",
     "navigate": "навигација",
     "select": "одабери"
+  },
+  "institutionSetup": {
+    "badge": "TAPIZ LMS · ПОДЕШАВАЊЕ",
+    "title": "Повежи налог са институцијом",
+    "description": "Ваш налог још увек није повезан са универзитетом и факултетом. Ово је потребно за исправан приказ података.",
+    "universityLabel": "Универзитет",
+    "universityPlaceholder": "— Изаберите универзитет —",
+    "facultyLabel": "Факултет",
+    "facultyPlaceholder": "— Изаберите факултет —",
+    "loadingFaculties": "Учитавање...",
+    "validationError": "Изаберите универзитет и факултет.",
+    "saveError": "Грешка при чувању. Покушајте поново."
   }
 }

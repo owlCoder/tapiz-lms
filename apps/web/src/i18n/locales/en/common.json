@@ -145,5 +145,17 @@
     "suggested": "SUGGESTED",
     "navigate": "navigate",
     "select": "select"
+  },
+  "institutionSetup": {
+    "badge": "TAPIZ LMS · SETTINGS",
+    "title": "Link account to institution",
+    "description": "Your account is not yet linked to a university and faculty. This is required for correct data display.",
+    "universityLabel": "University",
+    "universityPlaceholder": "— Select university —",
+    "facultyLabel": "Faculty",
+    "facultyPlaceholder": "— Select faculty —",
+    "loadingFaculties": "Loading...",
+    "validationError": "Please select a university and faculty.",
+    "saveError": "Error saving. Please try again."
   }
 }

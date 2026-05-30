@@ -25,10 +25,10 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
         <h2 className="text-lg font-bold text-gray-900 mb-1">{t("login.totpSetup.recoveryTitle")}</h2>
         <p className="text-sm text-gray-500">{t("login.totpSetup.recoveryDescPre")}<strong>{t("login.totpSetup.recoveryDescOnce")}</strong>{t("login.totpSetup.recoveryDescPost")}</p>
       </div>
-      <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4">
+      <div className="bg-ink-300 border border-ink-500 rounded-2xl p-4">
         <div className="grid grid-cols-2 gap-2">
           {recoveryCodes.map((code) => (
-            <code key={code} className="font-mono text-sm text-gray-800 bg-white px-3 py-2 rounded-lg border border-gray-200 text-center tracking-widest">{code}</code>
+            <code key={code} className="font-mono text-sm text-txt-1 bg-ink-400 px-3 py-2 rounded-lg border border-ink-500 text-center tracking-widest">{code}</code>
           ))}
         </div>
       </div>
@@ -41,7 +41,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
         )}
         {copied ? t("login.totpSetup.copied") : t("login.totpSetup.copyRecoveryCodes")}
       </button>
-      <InfoBanner variant="warn" text="Ovi kodovi se ne mogu ponovo prikazati. Ako ih izgubite i izgubite pristup aplikaciji, nećete moći da se prijavite." />
+      <InfoBanner variant="warn" text={t("login.totpSetup.recoveryWarn")} />
       <Button variant="primary" fullWidth onClick={onDone} icon={<Check size={14} />}>{t("login.totpSetup.activated")}</Button>
     </div>
   );
