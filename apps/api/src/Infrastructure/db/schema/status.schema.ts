@@ -22,7 +22,7 @@ export const incidents = pgTable("incidents", {
 
 export const incident_updates = pgTable("incident_updates", {
   id:           serial("id").primaryKey(),
-  incident_id:  serial("incident_id").notNull().references(() => incidents.id, { onDelete: "cascade" }),
+  incident_id:  integer("incident_id").notNull().references(() => incidents.id, { onDelete: "cascade" }),
   message:      text("message").notNull(),
   translations: jsonb("translations").$type<IncidentTranslations>(),
   created_at:   timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

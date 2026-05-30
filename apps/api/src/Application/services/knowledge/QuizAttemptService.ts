@@ -25,9 +25,8 @@ export class QuizAttemptService implements IQuizAttemptService {
     const quiz = quizResult.value;
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    // Best-effort — failure is non-blocking but expiration won't be processed.
-    const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId);
-    if (!expireResult.ok) return expireResult;
+    // Best-effort fire-and-forget — expiration miss is acceptable, don't block start.
+    this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId).catch(() => {});
 
     const [countResult, bankResult] = await Promise.all([
       this.quizAttemptRepo.countAttempts(quizId, studentId),

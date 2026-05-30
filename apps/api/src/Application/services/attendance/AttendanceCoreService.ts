@@ -9,7 +9,7 @@ import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Err, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { atomicScan, hasPendingOrCommitted } from "../../../Infrastructure/cache/attendanceBuffer";
+import { atomicScan, hasPendingOrCommitted, pendingCountForSession, flushForSession, FLUSH_THRESHOLD } from "../../../Infrastructure/cache/attendanceBuffer";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -48,6 +48,11 @@ export class AttendanceBaseService implements IAttendanceBaseService {
           nowSeconds,
         });
         if (result !== "no_session") {
+          if (result === "ok") {
+            pendingCountForSession(dto.sessionId)
+              .then(count => { if (count >= FLUSH_THRESHOLD) flushForSession(dto.sessionId).catch(() => {}); })
+              .catch(() => {});
+          }
           return this._handleAtomicResult(result, cachedSession.sessionNumber);
         }
         // session key expired between GET and Lua eval (very rare) — fall through

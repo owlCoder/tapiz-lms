@@ -161,7 +161,7 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   }
 
   // Read without deleting — keys stay in Valkey until DB insert is confirmed.
-  const rawValues = await Promise.all(keys.map((k) => valkey.get(k)));
+  const rawValues = await valkey.mget(...keys);
   const entries: PendingAttendance[] = rawValues
     .filter((v): v is string => v !== null)
     .map((v) => JSON.parse(v));

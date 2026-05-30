@@ -30,6 +30,7 @@ export async function invalidate(key: string): Promise<void> {
   } catch {}
 }
 
+// O(N) over all Valkey keys — use only on cold/admin paths, never on hot paths.
 export async function invalidatePattern(pattern: string): Promise<void> {
   const redis = getValkeyClient();
   try {

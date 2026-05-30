@@ -73,7 +73,10 @@ export class QuizAttemptLifecycleRepository {
         })
         .returning();
       return Ok(rowToAttempt(row));
-    } catch (err) {
+    } catch (err: unknown) {
+      if (typeof err === "object" && err !== null && "code" in err && (err as { code: string }).code === "23505") {
+        return Err("Kviz je već aktivan, osvežite stranicu", 409);
+      }
       this.logger.error("[QuizAttemptLifecycleRepository.createAttempt]", err);
       return Err("Greška pri pokretanju kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
