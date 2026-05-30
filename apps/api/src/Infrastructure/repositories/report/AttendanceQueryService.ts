@@ -34,7 +34,7 @@ export class AttendanceQueryService implements IReportQueryRepository {
       sessionNumber: asNumber(r.sessionNumber),
       sessionType: asString(r.sessionType),
       sessionCreatedAt: new Date(asString(r.sessionCreatedAt)),
-      attendanceCount: asString(r.attendanceCount),
+      attendanceCount: asNumber(r.attendanceCount),
     }));
   }
 
@@ -64,7 +64,7 @@ export class AttendanceQueryService implements IReportQueryRepository {
       indexNumber: asString(r.indexNumber),
       smer: asString(r.smer),
       enrollmentYear: asString(r.enrollmentYear),
-      attended: asString(r.attended),
+      attended: asNumber(r.attended),
     }));
   }
 
@@ -94,7 +94,7 @@ export class AttendanceQueryService implements IReportQueryRepository {
         sessionNumber: asNumber(r.sessionNumber),
         sessionType: asString(r.sessionType),
         sessionCreatedAt: new Date(asString(r.sessionCreatedAt)),
-        attendanceCount: asString(r.attendanceCount),
+        attendanceCount: asNumber(r.attendanceCount),
       });
     }
     return map;
@@ -134,7 +134,7 @@ export class AttendanceQueryService implements IReportQueryRepository {
         indexNumber: asString(r.indexNumber),
         smer: asString(r.smer),
         enrollmentYear: asString(r.enrollmentYear),
-        attended: asString(r.attended),
+        attended: asNumber(r.attended),
       });
     }
     return map;

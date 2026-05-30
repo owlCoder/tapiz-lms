@@ -3,7 +3,7 @@ export interface SessionRow {
   sessionNumber: number;
   sessionType: string; 
   sessionCreatedAt: Date;
-  attendanceCount: string;
+  attendanceCount: number;
 }
 
 export interface EnrolledRow {
@@ -13,5 +13,5 @@ export interface EnrolledRow {
   indexNumber: string;
   smer: string;
   enrollmentYear: string;
-  attended: string;
+  attended: number;
 }
