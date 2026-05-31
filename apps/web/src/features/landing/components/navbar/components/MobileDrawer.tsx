@@ -37,7 +37,13 @@ export function MobileDrawer({ dashboardHref, isAuthenticated, isLoading, naviga
           <div className="my-2 border-t border-border" />
           <div className="px-3 py-2 font-mono text-[10px] font-bold tracking-widest text-txt-4">{t("navbar.sections.navigation")}</div>
           {navigationItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={onClose} className="flex items-center gap-3 px-3 py-2.5 text-sm text-txt-2 transition-colors hover:bg-ink-300">
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={onClose}
+              {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="flex items-center gap-3 px-3 py-2.5 text-sm text-txt-2 transition-colors hover:bg-ink-300"
+            >
               <span className="text-primary-300 opacity-80">{item.icon}</span>
               {item.label}
             </a>

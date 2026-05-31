@@ -82,7 +82,12 @@ export function DesktopNav({ productItems, navigationItems, productOpen, t, drop
         onOpenChange={onProductOpenChange}
       />
       {navigationItems.map((item) => (
-        <a key={item.href} href={item.href} className="flex items-center gap-1.5 px-3.5 py-2 text-sm text-txt-3 transition-colors duration-150 hover:text-txt-1">
+        <a
+          key={item.href}
+          href={item.href}
+          {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className="flex items-center gap-1.5 px-3.5 py-2 text-sm text-txt-3 transition-colors duration-150 hover:text-txt-1"
+        >
           <span className="opacity-60">{item.icon}</span>
           {item.label}
         </a>

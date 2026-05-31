@@ -5,6 +5,7 @@ export type NavbarItem = {
   label: string;
   href: string;
   desc?: string;
+  external?: boolean;
 };
 
 export type NavbarTranslationFn = (key: string) => string;

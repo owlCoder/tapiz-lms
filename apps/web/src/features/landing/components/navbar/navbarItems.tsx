@@ -16,5 +16,6 @@ export function createNavigationItems(t: NavbarTranslationFn): NavbarItem[] {
   return [
     { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard /> },
     { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle /> },
+    { label: t("navbar.docs"), href: "https://owlcoder.github.io/tapiz-docs/", icon: <HelpCircle />, external: true },
   ];
 }
