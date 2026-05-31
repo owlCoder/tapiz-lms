@@ -33,6 +33,21 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     }
   }
 
+  async update(tagId: number, name: string, color: string): Promise<Result<QuestionTag>> {
+    try {
+      const [row] = await this.db
+        .update(questionTags)
+        .set({ name, color })
+        .where(eq(questionTags.id, tagId))
+        .returning();
+      if (!row) return Err("Tag nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      return Ok(toTag(row));
+    } catch (err) {
+      this.logger.error("[QuestionTagRepository.update]", err);
+      return Err("Tag sa tim imenom već postoji", StatusByCode[ErrorCode.VALIDATION]);
+    }
+  }
+
   async delete(tagId: number): Promise<Result<void>> {
     try {
       await this.db.delete(questionTags).where(eq(questionTags.id, tagId));
@@ -137,6 +152,5 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     }
   }
 }
-
 
 

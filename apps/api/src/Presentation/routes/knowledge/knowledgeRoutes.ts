@@ -12,7 +12,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseParams } from "../../middleware/validate";
 import { parseBody } from "../../middleware/validate";
 import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../../schemas/knowledge/quizSchemas";
-import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema, bulkSetQuestionTagsBodySchema } from "../../schemas/knowledge/bankSchemas";
+import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema, bulkSetQuestionTagsBodySchema, updateTagBodySchema } from "../../schemas/knowledge/bankSchemas";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,
@@ -65,6 +65,14 @@ export function createKnowledgeRouter(
 
   // Tag routes that sit at /knowledge/tags and /knowledge/questions (not under /banks)
   if (tagService) {
+    r.patch("/tags/:tagId", authenticate, authorize("assistant"), async (c) => {
+      const { tagId } = parseParams(c, tagIdParamSchema);
+      const body = await parseBody(c, updateTagBodySchema);
+      const result = await tagService.updateTag(tagId, c.get("user").sub, body.name.trim(), body.color);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value);
+    });
+
     r.delete("/tags/:tagId", authenticate, authorize("assistant"), async (c) => {
       const { tagId } = parseParams(c, tagIdParamSchema);
       const result = await tagService.deleteTag(tagId, c.get("user").sub);

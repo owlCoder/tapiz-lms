@@ -6,6 +6,7 @@ import type { TagDistributionEntryDto } from "../../dto/knowledge/QuestionTagPay
 export interface IQuestionTagService {
   listTags(bankId: number, assistantId: number): Promise<Result<QuestionTag[]>>;
   createTag(bankId: number, assistantId: number, name: string, color?: string): Promise<Result<QuestionTag>>;
+  updateTag(tagId: number, assistantId: number, name: string, color: string): Promise<Result<QuestionTag>>;
   deleteTag(tagId: number, assistantId: number): Promise<Result<void>>;
   setQuestionTags(questionId: number, assistantId: number, tagIds: number[]): Promise<Result<void>>;
   setBulkQuestionTags(assignments: Array<{ questionId: number; tagIds: number[] }>): Promise<Result<void>>;

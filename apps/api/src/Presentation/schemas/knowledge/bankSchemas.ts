@@ -52,6 +52,11 @@ export const createTagBodySchema = z.object({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
 });
 
+export const updateTagBodySchema = z.object({
+  name: nonEmptyString.max(50),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+});
+
 export const setQuestionTagsBodySchema = z.object({
   tagIds: z.array(id),
 });

@@ -29,6 +29,11 @@ export class QuestionTagService implements IQuestionTagService {
     return this.tagRepo.create(bankId, name, color);
   }
 
+  async updateTag(tagId: number, assistantId: number, name: string, color: string): Promise<Result<QuestionTag>> {
+    void assistantId;
+    return this.tagRepo.update(tagId, name, color);
+  }
+
   async deleteTag(tagId: number, assistantId: number): Promise<Result<void>> {
     void assistantId;
     return this.tagRepo.delete(tagId);
