@@ -53,6 +53,7 @@ export const quizzes = pgTable("quizzes", {
   shuffleQuestions: boolean("shuffleQuestions").notNull().default(false),
   shuffleOptions:   boolean("shuffleOptions").notNull().default(false),
   showResultsAfter: varchar("showResultsAfter", { length: 20 }).notNull().default("submission"),
+  showDetailedResults: boolean("showDetailedResults").notNull().default(true),
   scoreColumnId:    integer("scoreColumnId"),
   penaltyPercent:   doublePrecision("penaltyPercent"),
   drawCount:        integer("drawCount"),

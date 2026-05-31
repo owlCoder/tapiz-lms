@@ -408,6 +408,7 @@ CREATE TABLE quizzes (
   "shuffleQuestions"  BOOLEAN          NOT NULL DEFAULT FALSE,
   "shuffleOptions"    BOOLEAN          NOT NULL DEFAULT FALSE,
   "showResultsAfter"  VARCHAR(20)      NOT NULL DEFAULT 'submission',  -- submission | closing
+  "showDetailedResults" BOOLEAN        NOT NULL DEFAULT TRUE,
   "scoreColumnId"     INTEGER,
   "penaltyPercent"    DOUBLE PRECISION,
   "drawCount"         INTEGER,

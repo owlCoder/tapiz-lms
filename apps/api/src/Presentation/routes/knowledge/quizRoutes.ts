@@ -64,6 +64,7 @@ export function createQuizRouter(quizService: IQuizService): Hono {
       scoreColumnId: body.scoreColumnId ?? undefined,
       penaltyPercent: body.penaltyPercent ?? undefined,
       drawCount: body.drawCount ?? undefined,
+      showDetailedResults: body.showDetailedResults ?? undefined,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);

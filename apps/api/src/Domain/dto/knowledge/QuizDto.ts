@@ -9,6 +9,7 @@ export interface QuizSummaryDto {
   durationMinutes: number | null;
   maxAttempts: number;
   showResultsAfter: "submission" | "closing";
+  showDetailedResults: boolean;
   status: "draft" | "open" | "closed";
   questionCount: number;
   drawCount: number | null;
@@ -34,6 +35,7 @@ export interface CreateQuizDto {
   shuffleQuestions?: boolean;
   shuffleOptions?: boolean;
   showResultsAfter?: "submission" | "closing";
+  showDetailedResults?: boolean;
   scoreColumnId?: number;
   penaltyPercent?: number;
   drawCount?: number;
@@ -49,6 +51,7 @@ export interface UpdateQuizDto {
   shuffleQuestions?: boolean;
   shuffleOptions?: boolean;
   showResultsAfter?: "submission" | "closing";
+  showDetailedResults?: boolean;
   scoreColumnId?: number | null;
   penaltyPercent?: number | null;
   drawCount?: number | null;

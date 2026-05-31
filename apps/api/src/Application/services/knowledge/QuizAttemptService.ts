@@ -183,8 +183,11 @@ export class QuizAttemptService implements IQuizAttemptService {
 
     const quiz = await this._cachedQuiz(attempt.quiz_id);
     if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const showAnswers = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
-    const detailedAnswers = showAnswers && quizAnswersResult.ok ? quizAnswersResult.value : undefined;
+    const visibilityReached = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
+    const showAnswers = visibilityReached && quiz.showDetailedResults;
+    const detailedAnswers = showAnswers && quizAnswersResult.ok && quizAnswersResult.value.length > 0
+      ? quizAnswersResult.value
+      : undefined;
 
     return Ok(toAttemptResultDto(attemptId, attempt.score ?? 0, attempt.maxScore ?? 0, attempt.submittedAt, detailedAnswers));
   }
@@ -196,7 +199,8 @@ export class QuizAttemptService implements IQuizAttemptService {
     ]);
     if (!attemptsResult.ok) return attemptsResult;
     if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const showAnswers = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
+    const visibilityReached = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
+    const showAnswers = visibilityReached && quiz.showDetailedResults;
     const submitted = attemptsResult.value.filter(a => a.submittedAt);
     let answersMap = new Map<number, AttemptResultDto["answers"]>();
     if (showAnswers && submitted.length > 0) {
@@ -204,7 +208,13 @@ export class QuizAttemptService implements IQuizAttemptService {
       if (batchResult.ok) answersMap = batchResult.value;
     }
     return Ok(submitted.map(attempt =>
-      toAttemptResultDto(attempt.id, attempt.score ?? 0, attempt.maxScore ?? 0, attempt.submittedAt!, showAnswers ? (answersMap.get(attempt.id) ?? undefined) : undefined),
+      toAttemptResultDto(
+        attempt.id,
+        attempt.score ?? 0,
+        attempt.maxScore ?? 0,
+        attempt.submittedAt!,
+        showAnswers && (answersMap.get(attempt.id)?.length ?? 0) > 0 ? answersMap.get(attempt.id) : undefined,
+      ),
     ));
   }
 

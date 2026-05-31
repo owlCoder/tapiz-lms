@@ -46,3 +46,28 @@ SELECT cron.schedule(
     WHERE "submittedAt" IS NOT NULL
       AND "draftAnswers" IS NOT NULL$$
 );
+
+-- 6. After 90 days keep score history, but remove per-question resolution details
+SELECT cron.schedule(
+  'cleanup-old-attempt-answers',
+  '25 1 * * *',
+  $$DELETE FROM attempt_answers
+    WHERE attempt_id IN (
+      SELECT id
+      FROM quiz_attempts
+      WHERE "submittedAt" IS NOT NULL
+        AND "submittedAt" < NOW() - INTERVAL '90 days'
+    )$$
+);
+
+SELECT cron.schedule(
+  'redact-old-attempt-payload',
+  '26 1 * * *',
+  $$UPDATE quiz_attempts
+    SET
+      "questionOrder" = '[]'::jsonb,
+      "optionOrders" = '{}'::jsonb,
+      "draftAnswers" = NULL
+    WHERE "submittedAt" IS NOT NULL
+      AND "submittedAt" < NOW() - INTERVAL '90 days'$$
+);

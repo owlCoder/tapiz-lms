@@ -10,6 +10,7 @@ export class Quiz {
   shuffleQuestions!: boolean;
   shuffleOptions!: boolean;
   showResultsAfter!: "submission" | "closing";
+  showDetailedResults!: boolean;
   scoreColumnId!: number | null;
   penaltyPercent!: number | null;
   drawCount!: number | null;
