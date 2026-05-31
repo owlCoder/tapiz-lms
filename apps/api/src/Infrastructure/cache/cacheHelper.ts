@@ -3,6 +3,23 @@ import { getValkeyClient } from "./valkeyClient";
 const SINGLEFLIGHT_LOCK_TTL_MS = 3000;
 const SINGLEFLIGHT_WAIT_MS = 50;
 const SINGLEFLIGHT_MAX_WAITS = 20;
+const VALKEY_OP_TIMEOUT_MS = 250;
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("valkey_timeout")), timeoutMs);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      },
+    );
+  });
+}
 
 export async function getOrSet<T>(
   key: string,
@@ -11,7 +28,7 @@ export async function getOrSet<T>(
 ): Promise<T> {
   const redis = getValkeyClient();
   try {
-    const cached = await redis.get(key);
+    const cached = await withTimeout(redis.get(key), VALKEY_OP_TIMEOUT_MS);
     if (cached !== null) {
       return JSON.parse(cached) as T;
     }
@@ -21,12 +38,15 @@ export async function getOrSet<T>(
 
   const lockKey = `${key}:lock`;
   try {
-    const lock = await redis.set(lockKey, "1", "PX", SINGLEFLIGHT_LOCK_TTL_MS, "NX");
+    const lock = await withTimeout(
+      redis.set(lockKey, "1", "PX", SINGLEFLIGHT_LOCK_TTL_MS, "NX"),
+      VALKEY_OP_TIMEOUT_MS,
+    );
     if (!lock) {
       // Another request is already fetching the value; wait briefly for cache fill.
       for (let i = 0; i < SINGLEFLIGHT_MAX_WAITS; i++) {
         await new Promise((resolve) => setTimeout(resolve, SINGLEFLIGHT_WAIT_MS));
-        const cached = await redis.get(key);
+        const cached = await withTimeout(redis.get(key), VALKEY_OP_TIMEOUT_MS);
         if (cached !== null) return JSON.parse(cached) as T;
       }
     }
@@ -37,14 +57,14 @@ export async function getOrSet<T>(
   try {
     const fresh = await fetchFn();
     try {
-      await redis.setex(key, ttlSeconds, JSON.stringify(fresh));
+      await withTimeout(redis.setex(key, ttlSeconds, JSON.stringify(fresh)), VALKEY_OP_TIMEOUT_MS);
     } catch {
       //
     }
     return fresh;
   } finally {
     try {
-      await redis.del(lockKey);
+      await withTimeout(redis.del(lockKey), VALKEY_OP_TIMEOUT_MS);
     } catch {
       //
     }
