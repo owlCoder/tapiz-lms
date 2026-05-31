@@ -139,6 +139,7 @@
     "penaltyPlaceholder": "0 = no penalty",
     "shuffleQuestions": "Shuffle questions",
     "shuffleOptions": "Shuffle options",
+    "showDetailedResults": "Show student detailed answer review",
     "resultsVisible": "Results visible",
     "afterSubmission": "Right after submission",
     "afterClosing": "When quiz closes",

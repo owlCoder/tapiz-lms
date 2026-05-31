@@ -121,6 +121,16 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
       </div>
 
       <div>
+        <Checkbox
+          label={t("quiz.showDetailedResults")}
+          checked={form.showDetailedResults}
+          onChange={(event) =>
+            setForm((currentForm) => ({ ...currentForm, showDetailedResults: event.target.checked }))
+          }
+        />
+      </div>
+
+      <div>
         <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
           {t("quiz.resultsVisible")}
         </label>

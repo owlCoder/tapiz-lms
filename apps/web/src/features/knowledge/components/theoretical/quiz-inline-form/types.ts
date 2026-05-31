@@ -13,6 +13,7 @@ export interface QuizFormState {
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   showResultsAfter: "submission" | "closing";
+  showDetailedResults: boolean;
   selectedQuestionIds: number[];
   randomCount: string;
   drawCount: string;

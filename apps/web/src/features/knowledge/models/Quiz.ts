@@ -12,6 +12,7 @@ export interface QuizSummaryDto {
   durationMinutes: number | null;
   maxAttempts: number;
   showResultsAfter: ShowResultsAfter;
+  showDetailedResults: boolean;
   status: QuizStatus;
   questionCount: number;
   drawCount: number | null;

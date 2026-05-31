@@ -108,6 +108,7 @@ export const quizService = {
     shuffleQuestions?: boolean;
     shuffleOptions?: boolean;
     showResultsAfter?: "submission" | "closing";
+    showDetailedResults?: boolean;
     scoreColumnId?: number;
     penaltyPercent?: number;
     drawCount?: number;
@@ -123,6 +124,7 @@ export const quizService = {
     shuffleQuestions: boolean;
     shuffleOptions: boolean;
     showResultsAfter: "submission" | "closing";
+    showDetailedResults: boolean;
     scoreColumnId: number | null;
     penaltyPercent: number | null;
     drawCount: number | null;
