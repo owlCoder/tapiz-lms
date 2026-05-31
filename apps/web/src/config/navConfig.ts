@@ -5,6 +5,7 @@ import { Icons, SectionIcons } from "../shared/components/icons";
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.overview"), to: "/dashboard", icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.docs"), to: "https://owlcoder.github.io/tapiz-docs/", icon: Icons.externalLink, external: true } },
     {
       kind: "group",
       group: {
@@ -36,6 +37,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.status"),       to: "/super-admin/status",       icon: Icons.zap } },
     { kind: "item", item: { label: t("nav.news", { defaultValue: "News" }), to: "/super-admin/news", icon: Icons.fileText } },
     { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
+    { kind: "item", item: { label: t("nav.docs"), to: "https://owlcoder.github.io/tapiz-docs/", icon: Icons.externalLink, external: true } },
     {
       kind: "group",
       group: {
@@ -58,6 +60,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
     { kind: "item", item: { label: t("nav.audit"),         to: "/faculty-manager/audit",         icon: Icons.history } },
+    { kind: "item", item: { label: t("nav.docs"),          to: "https://owlcoder.github.io/tapiz-docs/", icon: Icons.externalLink, external: true } },
   ];
 }
 
@@ -65,6 +68,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
   return [
     { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
     { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
+    { kind: "item", item: { label: t("nav.docs"),  to: "https://owlcoder.github.io/tapiz-docs/", icon: Icons.externalLink, external: true } },
 
     {
       kind: "group",

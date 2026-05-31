@@ -34,6 +34,7 @@
     "qrCode": "Code QR",
     "reports": "Rapports",
     "comparison": "Comparaison",
+    "docs": "Documentation",
     "groups": {
       "teaching": "enseignement",
       "attendance": "présences",

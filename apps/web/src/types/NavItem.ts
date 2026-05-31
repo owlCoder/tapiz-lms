@@ -6,6 +6,7 @@ export interface NavItem {
   to: string;
   icon: ReactNode;
   requiredFeature?: FeatureKey;
+  external?: boolean;
 }
 
 export interface NavGroup {

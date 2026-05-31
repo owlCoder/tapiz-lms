@@ -1,4 +1,4 @@
-import { X, Grid, UserMinus, UserCog, History } from "./ActionIcons";
+import { X, Grid, UserMinus, UserCog, History, ExternalLink } from "./ActionIcons";
 import { LockIcon, LogOut, User, UserCheck, EyeOff } from "./AuthIcons";
 import { BarChart, Book, Calendar, CheckSquare, Clipboard, Faculty, Home, Layers, QrCode, Report, Scan, Table, University, Users } from "./NavigationIcons";
 import { ActivityMenu, Compare, Info, Intersect, Megaphone, Repeat, FileText } from "./FeedbackIcons";
@@ -54,5 +54,6 @@ export const Icons = {
   grid:        <Grid size={18} />,
   userCheck:   <UserCheck size={18} />,
   fm:          <UserCog size={18} />,
-  history:     <History size={18} />
+  history:     <History size={18} />,
+  externalLink: <ExternalLink size={18} />
 };
