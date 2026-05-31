@@ -5,16 +5,16 @@ import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { KpiCard } from "../../../features/analytics/components/cards/KpiCard";
-import { useSessions } from "../../../features/attendance/hooks/useSessionQueries";
-import { useAttendanceMatrix } from "../../../features/attendance/hooks/useAttendanceQueries";
+import { KpiCard } from "../../../features/analytics";
+import { useSessions } from "../../../features/attendance";
+import { useAttendanceMatrix } from "../../../features/attendance";
 import { Compare, Info } from "../../../shared/components/icons";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { Tooltip } from "../../../shared/components/ui/Tooltip";
-import { SessionPicker } from "../../../features/analytics/components/comparison/SessionPicker";
-import { ComparisonResultSkeleton } from "../../../features/analytics/components/comparison/ComparisonResultSkeleton";
-import { ComparisonStudentRow } from "../../../features/analytics/components/comparison/ComparisonStudentRow";
+import { SessionPicker } from "../../../features/analytics";
+import { ComparisonResultSkeleton } from "../../../features/analytics";
+import { ComparisonStudentRow } from "../../../features/analytics";
 import { AttendanceMatrixRow } from "../../../shared/models/AttendanceStats";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
@@ -236,3 +236,4 @@ export default function SessionComparisonPage() {
     </Layout>
   );
 }
+

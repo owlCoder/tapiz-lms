@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { sessionService } from "../../../../features/attendance/services/sessionService";
+import { sessionService } from "../../../../features/attendance";
 import { ChevronRight } from "../../../../shared/components/icons";
 import { FormError } from "../../../../shared/components/ui/feedback/FormError";
 

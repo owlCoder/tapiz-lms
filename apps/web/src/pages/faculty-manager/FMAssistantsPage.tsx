@@ -3,23 +3,23 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Users, Plus, UserCheck, UserMinus } from "../../shared/components/icons";
-import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
-import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { FMAssistantCreateForm } from "../../features/facultyManager/components/assistants/FMAssistantCreateForm";
-import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager/components/assistants/FMAssistantTableRow";
-import { FMAssistantSkeletonRows } from "../../features/facultyManager/components/assistants/FMAssistantSkeletonRows";
+import { facultyManagerService } from "../../features/facultyManager";
+import { AdminSearchInput } from "../../features/admin";
+import { InfoBanner } from "../../features/admin";
+import { FMAssistantCreateForm } from "../../features/facultyManager";
+import { FMAssistantTableRow, type FMAssistantRow } from "../../features/facultyManager";
+import { FMAssistantSkeletonRows } from "../../features/facultyManager";
 import {
   EMPTY_FM_ASSISTANT_CREATE,
   EMPTY_FM_ASSISTANT_EDIT,
   type FMAssistantEditForm,
   type FMChairOption,
   type FMDeptOption,
-} from "../../features/facultyManager/components/assistants/fmAssistantFormTypes";
+} from "../../features/facultyManager";
 
 export default function FMAssistantsPage() {
   const { t } = useTranslation("admin");
@@ -187,4 +187,5 @@ export default function FMAssistantsPage() {
     </Layout>
   );
 }
+
 

@@ -3,16 +3,16 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { UserCheck, UserMinus } from "../../shared/components/icons";
-import { adminService } from "../../features/admin/services/adminService";
-import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
-import { FilterBar } from "../../features/admin/components/FilterBar";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { StudentTableRow, type StudentRow } from "../../features/admin/components/students/StudentTableRow";
-import { StudentSkeletonRows } from "../../features/admin/components/students/StudentSkeletonRows";
+import { adminService } from "../../features/admin";
+import { AdminSearchInput } from "../../features/admin";
+import { FilterBar } from "../../features/admin";
+import { InfoBanner } from "../../features/admin";
+import { StudentTableRow, type StudentRow } from "../../features/admin";
+import { StudentSkeletonRows } from "../../features/admin";
 
 interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }
@@ -156,4 +156,5 @@ export default function AdminStudentsPage() {
     </Layout>
   );
 }
+
 

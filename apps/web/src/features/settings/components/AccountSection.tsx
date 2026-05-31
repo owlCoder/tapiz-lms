@@ -1,13 +1,13 @@
 // Settings section for profile info, password change, and account deactivation.
 import { useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { useAuth } from "../../../features/auth";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";
-import { useProfile } from "../../../features/settings/hooks/useProfile";
-import { useFacultyManagerProfile, useAdminProfile } from "../../../features/settings/hooks/useProfileQueries";
+import { useProfile } from "../hooks/useProfile";
+import { useFacultyManagerProfile, useAdminProfile } from "../hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
 import { Ban, ChevronRight, Edit, LockIcon, QrCode, Shield } from "../../../shared/components/icons";
 import { SRow } from "./shared/SRow";

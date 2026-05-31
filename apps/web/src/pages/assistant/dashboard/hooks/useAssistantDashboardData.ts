@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { useWeeklyReport, useMonthlyReport } from "../../../../features/analytics/hooks/useReportQueries";
-import { useStudents } from "../../../../features/students/hooks/useStudentQueries";
-import { useMySubjects, useInactiveSubjects } from "../../../../features/subjects/hooks/useSubjectQueries";
+import { useMonthlyReport, useWeeklyReport } from "../../../../features/analytics";
+import { useStudents } from "../../../../features/students";
+import { useInactiveSubjects, useMySubjects } from "../../../../features/subjects";
 import type { AtRiskStudent } from "../../../../shared/types/StatsRow";
 import type { DashboardDataModel } from "../types";
 

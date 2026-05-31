@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "../../../../shared/components/icons";
-import { useMaintenance } from "../../../../features/dashboard/hooks/useMaintenance";
-import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
+import { useMaintenance } from "../../hooks/useMaintenance";
+import { useHealthQuery } from "../../hooks/useHealthQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
@@ -248,3 +248,4 @@ export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
     </>
   );
 }
+

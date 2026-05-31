@@ -6,9 +6,7 @@ import { authService } from "../../services/authService";
 import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "../../shared/components/icons";
 import { FormError } from "../../shared/components/ui/feedback/FormError";
 import { Button } from "../../shared/components/ui/forms/Button";
-import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
-import { TapizCaptcha } from "../../features/auth/components/TapizCaptcha";
-import { forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth/schemas/authSchemas";
+import { LoginLeftPanel, TapizCaptcha, forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
 import { useState } from "react";
 
 export default function ForgotPasswordPage() {

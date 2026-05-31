@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { useAuth } from "../../features/auth/hooks/useAuth";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { useAuth } from "../../features/auth";
+import { SectionHeader } from "../../features/dashboard";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
+import { facultyManagerService } from "../../features/facultyManager";
 import { Users, Grid, UserCheck, Book } from "../../shared/components/icons";
 import { AppInfoCard } from "../../features/dashboard";
-import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
+import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -189,4 +189,5 @@ export default function FMDashboardPage() {
     </Layout>
   );
 }
+
 

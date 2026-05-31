@@ -5,11 +5,11 @@ import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
-import { SectionHeader } from "../../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../../features/dashboard";
 import * as Icon from "../../../shared/components/icons";
-import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
-import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge/components/theoretical";
-import { PracticalActivityList } from "../../../features/knowledge/components/practical";
+import { useMySubjects } from "../../../features/subjects";
+import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge";
+import { PracticalActivityList } from "../../../features/knowledge";
 import { PlanGate } from "../../../features/plan/PlanGate";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";
@@ -134,3 +134,4 @@ export default function KnowledgePage() {
     </Layout>
   );
 }
+

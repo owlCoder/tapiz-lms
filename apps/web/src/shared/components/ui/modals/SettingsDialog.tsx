@@ -4,11 +4,11 @@ import { createPortal } from "react-dom";
 import { Section } from "../../../../types/SettingsDialog";
 import { NAV_SECTION_IDS, NAV_ICONS } from "../../../../config/settingsConstants";
 import { X } from "../../icons";
-import { AboutSection } from "../../../../features/settings/components/AboutSection";
-import { AccountSection } from "../../../../features/settings/components/AccountSection";
-import { MobileNav } from "../../../../features/settings/components/shared/MobileNav";
-import { DesktopNav } from "../../../../features/settings/components/shared/DesktopNav";
-import { UpdateCheckPage } from "../../../../features/settings/components/UpdateSection";
+import { AboutSection } from "../../../../features/settings";
+import { AccountSection } from "../../../../features/settings";
+import { MobileNav } from "../../../../features/settings";
+import { DesktopNav } from "../../../../features/settings";
+import { UpdateCheckPage } from "../../../../features/settings";
 
 interface SettingsDialogProps {
   onClose: () => void;
@@ -60,3 +60,4 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
     document.body
   );
 }
+

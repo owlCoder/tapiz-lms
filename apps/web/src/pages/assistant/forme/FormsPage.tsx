@@ -3,19 +3,19 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { PlanGate } from "../../../features/plan/PlanGate";
-import { useForms } from "../../../features/forms/hooks/useFormQueries";
+import { useForms } from "../../../features/forms";
 import { qk } from "../../../shared/queryKeys";
-import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { useAuth } from "../../../features/auth";
 import Layout from "../../../shared/components/layout/UILayout";
-import { FormBuilder } from "../../../features/forms/components/FormBuilder";
-import { FormResponsesView } from "../../../features/forms/components/FormResponsesView";
-import { formService } from "../../../features/forms/services/formService";
-import { Form } from "../../../features/forms/models/Form";
+import { FormBuilder } from "../../../features/forms";
+import { FormResponsesView } from "../../../features/forms";
+import { formService } from "../../../features/forms";
+import { Form } from "../../../features/forms";
 import { useToast } from "../../../shared/hooks/useToast";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { FormIcon, Plus, X, ArrowLeft } from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { FormList } from "../../../features/forms/components/FormList";
+import { FormList } from "../../../features/forms";
 import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
@@ -180,3 +180,4 @@ export default function FormsPage() {
     </Layout>
   );
 }
+

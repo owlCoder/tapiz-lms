@@ -3,14 +3,14 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Book, Plus, Check, X, Ban, CheckCircle } from "../../shared/components/icons";
-import { facultyManagerService, type StudyProgram } from "../../features/facultyManager/services/facultyManagerService";
-import { Field } from "../../features/admin/components/Field";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { adminInputClass as iS } from "../../features/admin/components/adminFormStyles";
+import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
+import { Field } from "../../features/admin";
+import { InfoBanner } from "../../features/admin";
+import { adminInputClass as iS } from "../../features/admin";
 
 const EMPTY_FORM = { name: "", shortName: "", fullName: "", englishName: "" };
 
@@ -169,3 +169,4 @@ export default function FMStudyProgramsPage() {
     </Layout>
   );
 }
+

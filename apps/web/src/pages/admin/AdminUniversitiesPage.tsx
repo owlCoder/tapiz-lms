@@ -3,21 +3,22 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Layers, Plus, Trash } from "../../shared/components/icons";
-import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { UniversityCreateForm } from "../../features/admin/components/universities/UniversityCreateForm";
-import { UniversityRow, type University, type ActiveRow } from "../../features/admin/components/universities/UniversityRow";
-import { UniversitySkeletonRows } from "../../features/admin/components/universities/UniversitySkeletonRows";
+import { adminService } from "../../features/admin";
+import { InfoBanner } from "../../features/admin";
+import { UniversityCreateForm } from "../../features/admin";
+import { UniversityRow, type University } from "../../features/admin";
+import { UniversitySkeletonRows } from "../../features/admin";
+import type { UniversityActiveRow } from "../../features/admin";
 
 export default function AdminUniversitiesPage() {
   const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [showCreate, setShowCreate] = useState(false);
-  const [activeRow, setActiveRow] = useState<ActiveRow>(null);
+  const [activeRow, setActiveRow] = useState<UniversityActiveRow>(null);
   const [form, setForm] = useState({ name: "", shortName: "", city: "" });
   const [licForm, setLicForm] = useState({ plan: "pro", licenseActive: false, licenseExpiresAt: "" });
   const [deleteTarget, setDeleteTarget] = useState<University | null>(null);
@@ -133,4 +134,5 @@ export default function AdminUniversitiesPage() {
     </Layout>
   );
 }
+
 

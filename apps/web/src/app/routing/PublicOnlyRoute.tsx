@@ -1,5 +1,5 @@
-﻿import { Navigate } from "react-router-dom";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 
 interface PublicOnlyRouteProps {
@@ -14,3 +14,4 @@ export function PublicOnlyRoute({ children }: PublicOnlyRouteProps) {
   }
   return <>{children}</>;
 }
+

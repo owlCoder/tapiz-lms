@@ -3,7 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import type { AuthUser } from "../models/auth/AuthUser";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 import type { UserRole } from "../types/UserRole";
-import { AuthContext } from "../features/auth/hooks/useAuth";
+import { AuthContext } from "../features/auth";
 
 interface JwtClaims {
   sub: number;
@@ -140,3 +140,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     </AuthContext.Provider>
   );
 }
+

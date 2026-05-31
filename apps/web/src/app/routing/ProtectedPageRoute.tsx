@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ErrorBoundary } from "../../shared/components/ui/feedback/ErrorBoundary";
-import ProtectedRoute from "../../features/auth/components/ProtectedRoute";
+import { ProtectedRoute } from "../../features/auth";
 
 interface ProtectedPageRouteProps {
   requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager";

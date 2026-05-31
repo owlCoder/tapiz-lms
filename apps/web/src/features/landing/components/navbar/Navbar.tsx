@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { useAuth } from "../../../../features/auth/hooks/useAuth";
+import { useAuth } from "../../../../features/auth";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { DesktopNav, MobileDrawer, NavbarActions, NavbarBrand } from "./components";
 import { createNavigationItems, createProductItems } from "./navbarItems";
@@ -68,3 +68,4 @@ export function Navbar() {
     </>
   );
 }
+

@@ -1,5 +1,5 @@
 import { Gear } from "../../../../shared/components/icons";
-import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
+import { useHealthQuery } from "../../hooks/useHealthQuery";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 function formatUptime(sec: number) {
@@ -57,3 +57,4 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
     </div>
   );
 }
+

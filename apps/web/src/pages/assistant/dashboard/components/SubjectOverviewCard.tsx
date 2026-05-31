@@ -1,6 +1,6 @@
 import { EmptyState } from "../../../../shared/components/shared/EmptyState";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { SubjectRow } from "../../../../features/dashboard/components/SubjectRow";
+import { SubjectRow } from "../../../../features/dashboard";
 import { Info, Table } from "../../../../shared/components/icons";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
 
@@ -88,3 +88,4 @@ export function SubjectOverviewCard({
     </div>
   );
 }
+

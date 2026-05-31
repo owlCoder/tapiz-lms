@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { materialService } from "../../features/materials/services/materialService";
+import { materialService } from "../../features/materials";
 import { LogoMark } from "../../shared/components/icons";
 import styles from "./PublicMaterialPage.module.css";
 
@@ -117,3 +117,4 @@ export default function PublicMaterialPage() {
     </div>
   );
 }
+

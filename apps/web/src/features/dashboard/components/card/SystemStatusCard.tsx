@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Activity, Alert, CheckCircle, Database, Clock, HardDrive, Cpu, Server } from "../../../../shared/components/icons";
-import { useHealthQuery } from "../../../../features/dashboard/hooks/useHealthQuery";
+import { useHealthQuery } from "../../hooks/useHealthQuery";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
@@ -193,3 +193,4 @@ export function SystemStatusCard() {
     </div>
   );
 }
+

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
-import { quizService } from "../../../features/knowledge/services/knowledgeService";
-import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge/models/Quiz";
+import { quizService } from "../../../features/knowledge";
+import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
 import type { QuizAttemptPhase } from "./types";
 
 const DRAFT_INTERVAL_MS = 30_000;
@@ -201,3 +201,4 @@ export function useQuizAttemptManager({
     submitAttempt,
   };
 }
+

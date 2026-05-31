@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useNamespace } from "../../i18n/useNamespace";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { useAuth } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 
 export default function NotFoundPage() {
@@ -92,3 +92,4 @@ export default function NotFoundPage() {
     </div>
   );
 }
+

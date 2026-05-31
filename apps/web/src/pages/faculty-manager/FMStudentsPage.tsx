@@ -3,15 +3,15 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { UserCheck, UserMinus, Clock } from "../../shared/components/icons";
-import { facultyManagerService } from "../../features/facultyManager/services/facultyManagerService";
-import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager/components/students/FMStudentTableRow";
-import { FMStudentSkeletonRows } from "../../features/facultyManager/components/students/FMStudentSkeletonRows";
-import { FMPendingStudentTableRow } from "../../features/facultyManager/components/students/FMPendingStudentTableRow";
+import { facultyManagerService } from "../../features/facultyManager";
+import { AdminSearchInput } from "../../features/admin";
+import { InfoBanner } from "../../features/admin";
+import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyManager";
+import { FMStudentSkeletonRows } from "../../features/facultyManager";
+import { FMPendingStudentTableRow } from "../../features/facultyManager";
 import { useToast } from "../../shared/hooks/useToast";
 
 type Tab = "active" | "pending";
@@ -215,3 +215,4 @@ export default function FMStudentsPage() {
     </Layout>
   );
 }
+

@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
+import { useNotifications } from "../../../../features/dashboard";
 import { Bell, CheckCircle, X } from "../../icons";
 
 function formatTime(iso: string) {
@@ -199,3 +199,4 @@ export function NotificationBell({ className = "" }: { className?: string }) {
     </>
   );
 }
+

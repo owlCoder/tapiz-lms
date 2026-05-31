@@ -3,13 +3,13 @@ import { useState, useCallback, useMemo } from "react";
 import { env } from "../../../lib/env";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { useActiveSessions } from "../../../features/attendance/hooks/useSessionQueries";
+import { useActiveSessions } from "../../../features/attendance";
 import { qk } from "../../../shared/queryKeys";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { sessionService } from "../../../features/attendance/services/sessionService";
+import { sessionService } from "../../../features/attendance";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
 import { QrCode } from "../../../shared/components/icons";
@@ -168,3 +168,4 @@ export default function QRPage() {
     </Layout>
   );
 }
+

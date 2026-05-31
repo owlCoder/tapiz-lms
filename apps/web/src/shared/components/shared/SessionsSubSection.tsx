@@ -1,7 +1,7 @@
 // Prikaz aktivne sesije unutar podsekcije Bezbednost u Nalogu.
 import { useEffect, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { useAuth } from "../../../features/auth";
 import {
   CurrentSessionCard,
   LogoutPanel,
@@ -58,3 +58,4 @@ export function SessionsSubSection({ onBack }: SessionsSubSectionProps) {
     </div>
   );
 }
+

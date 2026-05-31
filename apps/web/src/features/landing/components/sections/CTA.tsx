@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { useAuth } from "../../../../features/auth/hooks/useAuth";
+import { useAuth } from "../../../../features/auth";
 import { ArrowRight } from "../icons/LandingIcons";
 
 export function CTA() {
@@ -41,3 +41,4 @@ export function CTA() {
     </section>
   );
 }
+

@@ -1,6 +1,6 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
 import { useTranslation } from "react-i18next";
-import { useStudentSheetView } from "../../../features/scoresheet/hooks/useSheetQueries";
+import { useStudentSheetView } from "../../../features/scoresheet";
 import { NumberIcon, TextIcon, FormulaIcon, Table } from "../../../shared/components/icons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { ScoreBar } from "./ScoreBar";
@@ -126,3 +126,4 @@ export function SheetCard({ sheetId }: SheetCardProps) {
     </div>
   );
 }
+

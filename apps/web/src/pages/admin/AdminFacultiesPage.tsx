@@ -3,15 +3,16 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Faculty as FacultyIcon, Plus, Trash } from "../../shared/components/icons";
-import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { FacultyCreateForm } from "../../features/admin/components/faculties/FacultyCreateForm";
-import { FacultyRow, type Faculty, type ActiveRow } from "../../features/admin/components/faculties/FacultyRow";
-import { FacultySkeletonRows } from "../../features/admin/components/faculties/FacultySkeletonRows";
+import { adminService } from "../../features/admin";
+import { InfoBanner } from "../../features/admin";
+import { FacultyCreateForm } from "../../features/admin";
+import { FacultyRow, type Faculty } from "../../features/admin";
+import { FacultySkeletonRows } from "../../features/admin";
+import type { FacultyActiveRow } from "../../features/admin";
 
 interface University { id: number; name: string; shortName: string; }
 
@@ -20,7 +21,7 @@ export default function AdminFacultiesPage() {
   const qc = useQueryClient();
   const [selectedUnivId, setSelectedUnivId] = useState<number | null>(null);
   const [showCreate, setShowCreate] = useState(false);
-  const [activeRow, setActiveRow] = useState<ActiveRow>(null);
+  const [activeRow, setActiveRow] = useState<FacultyActiveRow>(null);
   const [nameForm, setNameForm] = useState({ name: "", shortName: "" });
   const [licForm, setLicForm] = useState({ plan: "pro", licenseActive: false, licenseExpiresAt: "" });
   const [deleteTarget, setDeleteTarget] = useState<Faculty | null>(null);
@@ -157,4 +158,5 @@ export default function AdminFacultiesPage() {
     </Layout>
   );
 }
+
 

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects/hooks/useSubjectQueries";
-import { usePlan } from "../../../../features/plan/hooks/usePlan";
+import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects";
+import { usePlan } from "../../../../features/plan";
 import { Subject } from "../../../../shared/models/Subject";
 import { Skeleton } from "../skeleton/Skeleton";
 
@@ -62,3 +62,4 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
     </select>
   );
 }
+

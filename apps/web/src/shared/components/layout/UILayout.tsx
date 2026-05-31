@@ -1,10 +1,10 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 // Main app shell — sidebar on desktop, drawer on mobile.
 import { ReactNode, useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { CommandPalette } from "../../../features/search/components/CommandPalette";
-import { useCommandPalette } from "../../../features/search/hooks/useCommandPalette";
+import { CommandPalette } from "../../../features/search";
+import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../../../features/auth/hooks/useAuth";
+import { useAuth } from "../../../features/auth";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { NotificationBell } from "../ui/feedback/NotificationBell";
@@ -13,10 +13,10 @@ import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { PageSearchBar } from "./PageSearchBar";
 import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
-import { AdminGuide } from "../../../features/onboarding/components/AdminGuide";
-import { FMGuide } from "../../../features/onboarding/components/FMGuide";
-import { InstitutionSetupDialog } from "../../../features/auth/components/InstitutionSetupDialog";
-import { usePlan } from "../../../features/plan/usePlan";
+import { AdminGuide } from "../../../features/onboarding";
+import { FMGuide } from "../../../features/onboarding";
+import { InstitutionSetupDialog } from "../../../features/auth";
+import { usePlan } from "../../../features/plan";
 import type { NavEntry } from "../../../types/NavItem";
 
 export default function Layout({
@@ -187,3 +187,4 @@ export default function Layout({
     </div>
   );
 }
+

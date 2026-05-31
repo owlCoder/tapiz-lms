@@ -1,7 +1,7 @@
 // Assistant page for periodic attendance reports across all subjects.
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { ReportsTab } from "../../../features/analytics/components/report/ReportsTab";
+import { ReportsTab } from "../../../features/analytics";
 import { FileText } from "../../../shared/components/icons";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
@@ -28,3 +28,4 @@ export default function ReportsPage() {
     </Layout>
   );
 }
+

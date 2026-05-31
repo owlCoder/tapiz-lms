@@ -5,7 +5,7 @@ import { useState } from "react";
 import { StudentStatsRowDesktop } from "./StudentStatsRowDesktop";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { StudentStatsMobile } from "./StudentStatsMobile";
-import { useStudentStatsPaged } from "../../../../features/attendance/hooks/useAttendanceQueries";
+import { useStudentStatsPaged } from "../../../../features/attendance";
 import { useStudentStatsData } from "../../hooks/useStudentStatsData";
 import { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { SortKey, SortDir } from "../../../../shared/types/StatsRow";
@@ -137,3 +137,4 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
     </>
   );
 }
+

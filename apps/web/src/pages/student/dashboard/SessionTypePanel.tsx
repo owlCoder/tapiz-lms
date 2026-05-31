@@ -1,7 +1,7 @@
 import { memo, useMemo } from "react";
 import { Doughnut } from "react-chartjs-2";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { RadialProgress } from "../../../features/attendance/components/attendance/RadialProgress";
+import { RadialProgress } from "../../../features/attendance";
 import { getCssVar } from "../../../utils/theme";
 import { ThresholdBadge } from "./ThresholdBadge";
 import type { PerTypeData } from "./types";
@@ -145,3 +145,4 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceTh
     </div>
   );
 });
+

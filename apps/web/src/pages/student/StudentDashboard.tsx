@@ -1,6 +1,6 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { useMemo, useState, useCallback } from "react";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { useAuth } from "../../features/auth";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
   PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
@@ -9,20 +9,18 @@ import Layout from "../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
 import type { Subject } from "../../shared/models/Subject";
-import { useMyAttendance } from "../../features/attendance/hooks/useAttendanceQueries";
-import { useStudentSessions } from "../../features/attendance/hooks/useSessionQueries";
-import { useStudentMe } from "../../features/students/hooks/useStudentQueries";
-import { useEnrolledSubjects } from "../../features/subjects/hooks/useSubjectQueries";
+import { useMyAttendance, useStudentSessions } from "../../features/attendance";
+import { useStudentMe } from "../../features/students";
+import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subjects";
 import { Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/components/icons";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
-import { usePlan } from "../../features/plan/hooks/usePlan";
-import { SelfEnrollmentPanel } from "../../features/subjects/components/SelfEnrollmentPanel";
+import { usePlan } from "../../features/plan";
 import { PostList } from "../../features/posts/components";
 import { StudentMaterialView } from "../../features/materials/components";
-import { StudentQuizView } from "../../features/knowledge/components/theoretical";
-import { StudentPracticalView } from "../../features/knowledge/components/practical";
+import { StudentQuizView } from "../../features/knowledge";
+import { StudentPracticalView } from "../../features/knowledge";
 import { SectionHeader } from "./dashboard/SectionHeader";
 import { SectionBlock } from "./dashboard/SectionBlock";
 import { StudentDashboardHero } from "./dashboard/StudentDashboardHero";
@@ -257,3 +255,4 @@ export default function StudentDashboard() {
     </Layout>
   );
 }
+

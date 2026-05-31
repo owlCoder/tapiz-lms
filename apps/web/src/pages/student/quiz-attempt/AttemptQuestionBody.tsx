@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { AttemptQuestionDto } from "../../../features/knowledge/models/Quiz";
+import type { AttemptQuestionDto } from "../../../features/knowledge";
 import * as Icon from "../../../shared/components/icons";
 
 interface AttemptQuestionBodyProps {
@@ -81,3 +81,4 @@ export function AttemptQuestionBody({
     </div>
   );
 }
+

@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
-import { subjectService } from "../../../../features/subjects/services/subjectService";
+import { subjectService } from "../../../../features/subjects";
 import { X, Check, ArrowRight, Repeat } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
@@ -173,3 +173,4 @@ export function TransferWizard({ sheet, onClose, onDone }: {
     </BaseModal>
   );
 }
+

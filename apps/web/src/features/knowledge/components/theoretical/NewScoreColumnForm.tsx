@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { scoreSheetService } from "../../../../features/scoresheet/services/scoreSheetService";
+import { scoreSheetService } from "../../../../features/scoresheet";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../../shared/components/icons";
 
@@ -77,3 +77,4 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
     </div>
   );
 }
+

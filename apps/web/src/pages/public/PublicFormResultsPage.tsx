@@ -2,11 +2,11 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { usePublicFormStats } from "../../features/forms";
-import { FormResponseStatsView } from "../../features/forms/components/responses/form-response-stats-view";
-import { DetailModal } from "../../features/forms/components/responses/DetailModal";
-import { ResponsesTable } from "../../features/forms/components/responses/ResponsesTable";
-import { ResponsesStats } from "../../features/forms/components/responses/ResponsesStats";
-import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms/components/public-form";
+import { FormResponseStatsView } from "../../features/forms";
+import { DetailModal } from "../../features/forms";
+import { ResponsesTable } from "../../features/forms";
+import { ResponsesStats } from "../../features/forms";
+import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
 import { LogoMark, Table, BarChart } from "../../shared/components/icons";
 
 export default function PublicFormResultsPage() {
@@ -105,3 +105,4 @@ export default function PublicFormResultsPage() {
     </div>
   );
 }
+

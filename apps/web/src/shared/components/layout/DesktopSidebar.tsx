@@ -1,7 +1,7 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useLocation } from "react-router-dom";
 import { SettingsDialog } from "../ui/modals/SettingsDialog";
-import { OnboardingWizard } from "../../../features/onboarding/components/OnboardingWizard";
+import { OnboardingWizard } from "../../../features/onboarding";
 import type { NavEntry } from "../../../types/NavItem";
 import type { AuthUser } from "../../../models/auth/AuthUser";
 import { DesktopSidebarBrand } from "./desktop-sidebar/DesktopSidebarBrand";
@@ -85,3 +85,4 @@ export function DesktopSidebar({
     </>
   );
 }
+

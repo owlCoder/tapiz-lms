@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
+import { useMySubjects } from "../../../features/subjects";
 import { ProgressBar } from "./ProgressBar";
 import { WelcomeStep } from "./steps/WelcomeStep";
 import { SubjectStep } from "./steps/SubjectStep";

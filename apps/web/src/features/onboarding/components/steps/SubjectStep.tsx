@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { subjectService } from "../../../../features/subjects/services/subjectService";
+import { subjectService } from "../../../../features/subjects";
 import { getCurrentAcademicYear } from "../../../../utils/academicYear";
 import { CheckCircle, ChevronRight } from "../../../../shared/components/icons";
 import { FormError } from "../../../../shared/components/ui/feedback/FormError";
@@ -71,3 +71,4 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
     </div>
   );
 }
+

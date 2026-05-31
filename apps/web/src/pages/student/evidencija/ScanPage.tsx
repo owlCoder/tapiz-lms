@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { attendanceService } from "../../../features/attendance/services/attendanceService";
+import { attendanceService } from "../../../features/attendance";
 import Layout from "../../../shared/components/layout/UILayout";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Check, X, Scan, ArrowLeft, QrCode } from "../../../shared/components/icons";
@@ -188,3 +188,4 @@ export default function ScanPage() {
     </Layout>
   );
 }
+

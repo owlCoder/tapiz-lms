@@ -1,5 +1,5 @@
-﻿import { useAuth } from "../../features/auth/hooks/useAuth";
-import { useMaintenance } from "../../features/dashboard/hooks/useMaintenance";
+import { useAuth } from "../../features/auth";
+import { useMaintenance } from "../../features/dashboard";
 import MaintenancePage from "../../pages/public/MaintenancePage";
 
 interface MaintenanceGateProps {
@@ -12,3 +12,4 @@ export function MaintenanceGate({ children }: MaintenanceGateProps) {
   if (isActive && (!user || user.sub !== activatedBy)) return <MaintenancePage />;
   return <>{children}</>;
 }
+

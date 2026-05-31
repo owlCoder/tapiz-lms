@@ -7,9 +7,8 @@ import { authService } from "../../services/authService";
 import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
 import { FormError } from "../../shared/components/ui/feedback/FormError";
 import { Button } from "../../shared/components/ui/forms/Button";
-import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
+import { LoginLeftPanel, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
-import { resetPasswordSchema, type ResetPasswordFields } from "../../features/auth/schemas/authSchemas";
 
 export default function ResetPasswordPage() {
   const { t } = useNamespace('auth');

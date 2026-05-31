@@ -3,7 +3,7 @@ import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Refresh, Trash, UserCheck, UserMinus } from "../../../shared/components/icons";
-import type { FacultyManager } from "../../../features/admin/components/managers/ManagerTableRow";
+import type { FacultyManager } from "../../../features/admin";
 
 type ResetResult = {
   manager: FacultyManager;

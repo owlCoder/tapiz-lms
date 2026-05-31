@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useSubjectAssistants, useAddAssistant, useRemoveAssistant, useAllAssistants } from "../../../features/subjects/hooks/useSubjectQueries";
+import { useSubjectAssistants, useAddAssistant, useRemoveAssistant, useAllAssistants } from "../hooks/useSubjectQueries";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { UserMinus, Users, X } from "../../../shared/components/icons";
@@ -244,3 +244,4 @@ export function AssistantPanel({
     </div>
   );
 }
+

@@ -1,7 +1,7 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Alert, Check } from "../../../shared/components/icons";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import { TypeBadge } from "../../../features/attendance/components/sessions/TypeBadge";
+import { TypeBadge } from "../../../features/attendance";
 import type { SessionType } from "../../../constants/SessionTypes";
 import { SectionHeader } from "./SectionHeader";
 import { SessionTypePanel } from "./SessionTypePanel";
@@ -83,3 +83,4 @@ export function StudentAttendanceByTypeSection({
     </section>
   );
 }
+

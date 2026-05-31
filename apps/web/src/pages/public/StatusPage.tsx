@@ -5,7 +5,7 @@ import { LogoMark } from "../../shared/components/icons";
 import * as Icon from "../../shared/components/icons";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useLanguage } from "../../shared/hooks/useLanguage";
-import { UptimeGraph } from "../../features/dashboard/components/uptime/UptimeGraph";
+import { UptimeGraph } from "../../features/dashboard";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { SVC_COLOR, SeverityDot, SkeletonRow, StatusBadge, type StatusData } from "../../features/status";
 
@@ -234,3 +234,4 @@ export default function StatusPage() {
     </div>
   );
 }
+

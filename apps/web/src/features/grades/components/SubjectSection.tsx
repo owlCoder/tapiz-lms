@@ -1,6 +1,6 @@
 // Grouped section showing a subject's score sheets for the student grades view.
 import { useState } from "react";
-import { StudentSubjectWithSheets } from "../../../features/scoresheet/hooks/useSheetQueries";
+import { StudentSubjectWithSheets } from "../../../features/scoresheet";
 import { ChevronDown } from "../../../shared/components/icons";
 import { SheetCard } from "./SheetCard";
 
@@ -40,3 +40,4 @@ export function SubjectSection({ item }: SubjectSectionProps) {
     </div>
   );
 }
+

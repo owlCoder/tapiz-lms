@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 import { Calendar } from "../../../shared/components/icons";
-import { TypeBadge } from "../../../features/attendance/components/sessions/TypeBadge";
+import { TypeBadge } from "../../../features/attendance";
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { CalendarDayDetailProps, MinimalSession } from "./types";
 
@@ -63,3 +63,4 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
     </div>
   );
 }
+

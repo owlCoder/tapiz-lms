@@ -1,7 +1,7 @@
 // Server-side maintenance mode — state is stored in Valkey (via REST API),
 // polled every 10 s so all clients reflect the real server state.
 import { useState, useEffect, useCallback, ReactNode } from "react";
-import { Ctx } from "../features/dashboard/hooks/useMaintenance";
+import { Ctx } from "../features/dashboard";
 import { env } from "../lib/env";
 
 const API_BASE = env.VITE_API_URL;

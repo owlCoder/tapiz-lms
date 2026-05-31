@@ -8,7 +8,7 @@ import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { Calendar } from "../../../shared/components/icons";
 import { SessionCalendar } from "../../../features/calendar";
 import type { MinimalSession } from "../../../features/calendar";
-import { useMyAttendance } from "../../../features/attendance/hooks/useAttendanceQueries";
+import { useMyAttendance } from "../../../features/attendance";
 import type { MyAttendance } from "../../../shared/models/Attendance";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 
@@ -62,3 +62,4 @@ export default function StudentCalendarPage() {
     </Layout>
   );
 }
+

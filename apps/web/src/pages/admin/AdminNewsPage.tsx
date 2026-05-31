@@ -1,7 +1,7 @@
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { InfoBanner } from "../../features/admin";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { FileText, Plus } from "../../shared/components/icons";
 import { useNamespace } from "../../i18n/useNamespace";
@@ -72,3 +72,4 @@ export default function AdminNewsPage() {
     </Layout>
   );
 }
+

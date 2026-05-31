@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { FacultyManager } from "../../../features/admin/components/managers/ManagerTableRow";
+import type { FacultyManager } from "../../../features/admin";
 import type { Faculty } from "./types";
 
 interface Params {

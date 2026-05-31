@@ -1,5 +1,5 @@
-﻿import { Navigate } from "react-router-dom";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 
 export function HomeRedirect() {
@@ -8,3 +8,4 @@ export function HomeRedirect() {
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   return <Navigate to={roleHome(user?.role)} replace />;
 }
+

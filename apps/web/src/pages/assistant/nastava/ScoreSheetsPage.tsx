@@ -3,21 +3,21 @@ import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Table, Plus, History } from "../../../shared/components/icons";
 import Layout from "../../../shared/components/layout/UILayout";
-import { SheetActionBar } from "../../../features/scoresheet/components/sheet/SheetActionBar";
-import { SheetContent } from "../../../features/scoresheet/components/sheet/SheetContent";
-import { SheetList } from "../../../features/scoresheet/components/sheet/SheetList";
-import { SheetModalsRenderer } from "../../../features/scoresheet/components/sheet/SheetModalsRenderer";
+import { SheetActionBar } from "../../../features/scoresheet";
+import { SheetContent } from "../../../features/scoresheet";
+import { SheetList } from "../../../features/scoresheet";
+import { SheetModalsRenderer } from "../../../features/scoresheet";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { applyFormulas } from "../../../utils/scoreSheet";
-import { useSheets, useSheet } from "../../../features/scoresheet/hooks/useSheetQueries";
-import { useCellSaveQueue, useColumnDragDrop } from "../../../features/scoresheet/hooks/useSpreadsheets";
-import { useSheetActions } from "../../../features/scoresheet/hooks/useSheetActions";
+import { useSheets, useSheet } from "../../../features/scoresheet";
+import { useCellSaveQueue, useColumnDragDrop } from "../../../features/scoresheet";
+import { useSheetActions } from "../../../features/scoresheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
-import { VersionHistoryContent } from "../../../features/scoresheet/components/VersionHistoryPanel";
+import { VersionHistoryContent } from "../../../features/scoresheet";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function ScoreSheetsPage() {
@@ -197,3 +197,4 @@ export default function ScoreSheetsPage() {
     </Layout>
   );
 }
+

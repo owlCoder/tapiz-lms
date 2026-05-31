@@ -2,4 +2,5 @@
 export { useHealthQuery } from "./useHealthQuery";
 export { Ctx, useMaintenance } from "./useMaintenance";
 export type { MaintenanceCtx } from "./useMaintenance";
-export { NOTIF_PAGE, NOTIF_LIMIT, useNotifications, useUnreadCount } from "./useNotificationQueries";
+export { useNotifications } from "./useNotifications";
+export { NOTIF_PAGE, NOTIF_LIMIT, useNotifications as useNotificationsQuery, useUnreadCount } from "./useNotificationQueries";

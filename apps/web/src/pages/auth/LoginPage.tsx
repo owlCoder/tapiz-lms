@@ -5,12 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { useAuth } from "../../features/auth";
 import { LogoMark } from "../../shared/components/icons";
-import LoginForm from "../../features/auth/components/login/LoginForm";
-import LoginLeftPanel from "../../features/auth/components/login/LoginLeftPanel";
-import TwoFactorForm from "../../features/auth/components/login/TwoFactorForm";
-import TotpSetupWizard from "../../features/auth/components/TotpSetupWizard";
+import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import type { UserRole } from "../../types/UserRole";
 
@@ -190,3 +187,4 @@ export default function LoginPage() {
     </>
   );
 }
+

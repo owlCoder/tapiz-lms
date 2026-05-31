@@ -1,4 +1,4 @@
-import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge/models/Quiz";
+import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
 
 export type QuizAttemptPhase = "loading" | "attempt" | "result";
 
@@ -21,3 +21,4 @@ export interface QuizAttemptResultProps {
   result: AttemptResultDto;
   onClose: () => void;
 }
+

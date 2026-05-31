@@ -7,7 +7,7 @@ import { AssistantMaterialList } from "../../../features/materials/components";
 import { SkeletonPageHeader, SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import * as Icon from "../../../shared/components/icons";
-import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
+import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
 
 export default function MaterialsPage() {
@@ -85,3 +85,4 @@ export default function MaterialsPage() {
     </Layout>
   );
 }
+

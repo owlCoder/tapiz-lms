@@ -5,8 +5,8 @@ import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
 import { formService } from "../services/formService";
-import { useAuth } from "../../../features/auth/hooks/useAuth";
-import { exportFormResponsesExcel, exportFormResponsesPdf } from "../../../features/forms/hooks/useFormExport";
+import { useAuth } from "../../../features/auth";
+import { exportFormResponsesExcel, exportFormResponsesPdf } from "../hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";
 import { Table, BarChart } from "../../../shared/components/icons";
 import { DetailModal } from "./responses/DetailModal";
@@ -202,3 +202,4 @@ export function FormResponsesView({ form, onBack }: Props) {
     </>
   );
 }
+

@@ -3,14 +3,14 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { useAuth } from "../../features/auth/hooks/useAuth";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { useAuth } from "../../features/auth";
+import { SectionHeader } from "../../features/dashboard";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { adminService } from "../../features/admin/services/adminService";
-import { MaintenanceCard } from "../../features/dashboard/components/admin/MaintenanceCard";
+import { adminService } from "../../features/admin";
+import { MaintenanceCard } from "../../features/dashboard";
 import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
 import { AppInfoCard } from "../../features/dashboard";
-import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
+import { StatusBar } from "../../features/dashboard";
 import { AdminKpiCard } from "../../features/admin/components";
 
 interface University { id: number; name: string; isActive: boolean | null; }
@@ -170,4 +170,5 @@ export default function AdminDashboardPage() {
     </Layout>
   );
 }
+
 

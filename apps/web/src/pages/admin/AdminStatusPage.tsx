@@ -1,14 +1,14 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { InfoBanner } from "../../features/admin";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { Plus, Zap } from "../../shared/components/icons";
-import { adminService } from "../../features/admin/services/adminService";
+import { adminService } from "../../features/admin";
 import { IncidentRow, NewIncidentForm, type Incident } from "../../features/admin/status";
 
 export default function AdminStatusPage() {
@@ -65,3 +65,4 @@ export default function AdminStatusPage() {
     </Layout>
   );
 }
+

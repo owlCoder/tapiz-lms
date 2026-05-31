@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { useAuth } from "../../../../features/auth/hooks/useAuth";
+import { useAuth } from "../../../../features/auth";
 import { ArrowRight } from "../icons/LandingIcons";
 import { DashboardMockup } from "./DashboardMockup";
 
@@ -95,3 +95,4 @@ export function Hero() {
     </section>
   );
 }
+
