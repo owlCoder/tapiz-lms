@@ -1,14 +1,11 @@
 import { Button } from "../../../../../shared/components/ui/forms/Button";
 import { Edit, Trash } from "../../../../../shared/components/icons";
 import { QuestionTagSelector } from "../QuestionTagSelector";
-import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuestionWithTags } from "./types";
 
 interface QuestionCardProps {
   question: QuestionWithTags;
   index: number;
-  bankId: number;
-  bankTags: QuestionTagDto[];
   typeLabel: string;
   pointLabel: string;
   explanationPrefix: string;
@@ -21,8 +18,6 @@ interface QuestionCardProps {
 export function QuestionCard({
   question,
   index,
-  bankId,
-  bankTags,
   typeLabel,
   pointLabel,
   explanationPrefix,
@@ -79,9 +74,6 @@ export function QuestionCard({
       )}
 
       <QuestionTagSelector
-        questionId={question.id}
-        bankId={bankId}
-        bankTags={bankTags}
         questionTags={question.tags ?? []}
       />
     </div>

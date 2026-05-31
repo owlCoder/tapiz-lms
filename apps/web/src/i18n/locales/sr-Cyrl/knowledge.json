@@ -80,7 +80,13 @@
       "editTitle": "Измени таг",
       "saveEdit": "Сачувај таг",
       "addToQuestion": "Додај таг питању",
-      "removeFromQuestion": "Уклони таг са питања"
+      "removeFromQuestion": "Уклони таг са питања",
+      "createSuccess": "Таг је додат.",
+      "createError": "Грешка при додавању тага.",
+      "updateSuccess": "Таг је ажуриран.",
+      "updateError": "Грешка при ажурирању тага.",
+      "deleteSuccess": "Таг је обрисан.",
+      "deleteError": "Грешка при брисању тага."
     },
     "deleteBank": "Обриши банку",
     "deleteBankTitle": "Обрисати банку питања?",

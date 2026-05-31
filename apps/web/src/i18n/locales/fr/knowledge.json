@@ -80,7 +80,13 @@
       "saveEdit": "Enregistrer l'étiquette",
       "addToQuestion": "Ajouter l'étiquette à la question",
       "removeFromQuestion": "Retirer l'étiquette de la question",
-      "deleteDesc": "Supprimer l'étiquette \"{{name}}\" ?"
+      "deleteDesc": "Supprimer l'étiquette \"{{name}}\" ?",
+      "createSuccess": "Étiquette ajoutée.",
+      "createError": "Échec de l'ajout de l'étiquette.",
+      "updateSuccess": "Étiquette mise à jour.",
+      "updateError": "Échec de la mise à jour de l'étiquette.",
+      "deleteSuccess": "Étiquette supprimée.",
+      "deleteError": "Échec de la suppression de l'étiquette."
     },
     "deleteBank": "Supprimer la banque",
     "deleteBankTitle": "Supprimer la banque de questions ?",

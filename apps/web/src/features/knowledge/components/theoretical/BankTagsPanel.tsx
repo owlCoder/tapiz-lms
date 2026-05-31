@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { bankService } from "../../services/knowledgeService";
 import { qk } from "../../../../shared/queryKeys";
+import { useToast } from "../../../../shared/hooks/useToast";
 import type { QuestionTagDto } from "../../models/QuestionBank";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
@@ -13,6 +14,7 @@ interface Props { bankId: number; }
 
 export function BankTagsPanel({ bankId }: Props) {
   const { t } = useTranslation("knowledge");
+  const { showToast } = useToast();
   const qc = useQueryClient();
   const [newName, setNewName] = useState("");
   const [newColor, setNewColor] = useState("#6366f1");
@@ -28,7 +30,12 @@ export function BankTagsPanel({ bankId }: Props) {
 
   const createMutation = useMutation({
     mutationFn: () => bankService.createTag(bankId, newName.trim(), newColor),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: qk.bankTags(bankId) }); setNewName(""); },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.bankTags(bankId) });
+      setNewName("");
+      showToast(t("banks.tags.createSuccess"), true);
+    },
+    onError: () => showToast(t("banks.tags.createError"), false),
   });
 
   const updateMutation = useMutation({
@@ -39,7 +46,9 @@ export function BankTagsPanel({ bankId }: Props) {
       qc.invalidateQueries({ queryKey: qk.bankQuestions(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
       setEditingTagId(null);
+      showToast(t("banks.tags.updateSuccess"), true);
     },
+    onError: () => showToast(t("banks.tags.updateError"), false),
   });
 
   const deleteMutation = useMutation({
@@ -49,7 +58,9 @@ export function BankTagsPanel({ bankId }: Props) {
       qc.invalidateQueries({ queryKey: qk.bankQuestions(bankId) });
       qc.invalidateQueries({ queryKey: qk.questionBank(bankId) });
       setConfirmDeleteTag(null);
+      showToast(t("banks.tags.deleteSuccess"), true);
     },
+    onError: () => showToast(t("banks.tags.deleteError"), false),
   });
 
   return (
@@ -72,21 +83,20 @@ export function BankTagsPanel({ bankId }: Props) {
                 value={editingColor}
                 onChange={(event) => setEditingColor(event.target.value)}
               />
-              <button
-                className={styles.tagAction}
+              <Button
+                size="xs"
+                icon={<Icon.Check size={12} />}
                 onClick={() => updateMutation.mutate({ tagId: tag.id, name: editingName.trim(), color: editingColor })}
-                title={t("banks.tags.saveEdit")}
                 disabled={!editingName.trim()}
-              >
-                ✓
-              </button>
-              <button
-                className={styles.tagAction}
+                title={t("banks.tags.saveEdit")}
+              />
+              <Button
+                size="xs"
+                variant="secondary"
+                icon={<Icon.X size={12} />}
                 onClick={() => setEditingTagId(null)}
                 title={t("banks.cancel")}
-              >
-                ×
-              </button>
+              />
             </span>
           ) : (
             <span key={tag.id} className={styles.tag} style={{ borderColor: tag.color, color: tag.color }}>
@@ -141,7 +151,7 @@ export function BankTagsPanel({ bankId }: Props) {
         <ConfirmDialog
           title={t("banks.tags.deleteTitle")}
           description={t("banks.tags.deleteDesc", { name: confirmDeleteTag.name })}
-          confirmLabel={t("banks.delete")}
+          confirmLabel={t("banks.deleteQuestionConfirm")}
           danger
           loading={deleteMutation.isPending}
           onConfirm={() => deleteMutation.mutate(confirmDeleteTag.id)}

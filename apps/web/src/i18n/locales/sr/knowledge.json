@@ -80,7 +80,13 @@
       "editTitle": "Izmeni tag",
       "saveEdit": "Sačuvaj tag",
       "addToQuestion": "Dodaj tag pitanju",
-      "removeFromQuestion": "Ukloni tag sa pitanja"
+      "removeFromQuestion": "Ukloni tag sa pitanja",
+      "createSuccess": "Tag je dodat.",
+      "createError": "Greška pri dodavanju taga.",
+      "updateSuccess": "Tag je ažuriran.",
+      "updateError": "Greška pri ažuriranju taga.",
+      "deleteSuccess": "Tag je obrisan.",
+      "deleteError": "Greška pri brisanju taga."
     },
     "deleteBank": "Obriši banku",
     "deleteBankTitle": "Obrisati banku pitanja?",

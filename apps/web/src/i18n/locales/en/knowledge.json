@@ -80,7 +80,13 @@
       "editTitle": "Edit tag",
       "saveEdit": "Save tag",
       "addToQuestion": "Add tag to question",
-      "removeFromQuestion": "Remove tag from question"
+      "removeFromQuestion": "Remove tag from question",
+      "createSuccess": "Tag added.",
+      "createError": "Failed to add tag.",
+      "updateSuccess": "Tag updated.",
+      "updateError": "Failed to update tag.",
+      "deleteSuccess": "Tag deleted.",
+      "deleteError": "Failed to delete tag."
     },
     "deleteBank": "Delete bank",
     "deleteBankTitle": "Delete question bank?",

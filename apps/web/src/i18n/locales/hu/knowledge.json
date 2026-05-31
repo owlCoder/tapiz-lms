@@ -80,7 +80,13 @@
       "saveEdit": "Címke mentése",
       "addToQuestion": "Címke hozzáadása a kérdéshez",
       "removeFromQuestion": "Címke eltávolítása a kérdésről",
-      "deleteDesc": "Törli a(z) \"{{name}}\" címkét?"
+      "deleteDesc": "Törli a(z) \"{{name}}\" címkét?",
+      "createSuccess": "Címke hozzáadva.",
+      "createError": "Nem sikerült hozzáadni a címkét.",
+      "updateSuccess": "Címke frissítve.",
+      "updateError": "Nem sikerült frissíteni a címkét.",
+      "deleteSuccess": "Címke törölve.",
+      "deleteError": "Nem sikerült törölni a címkét."
     },
     "deleteBank": "Bank törlése",
     "deleteBankTitle": "Törlöd a kérdésbankot?",

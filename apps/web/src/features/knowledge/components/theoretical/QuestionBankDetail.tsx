@@ -108,8 +108,6 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
               key={question.id}
               question={question}
               index={(manager.page - 1) * manager.PAGE_SIZE + index}
-              bankId={bankId}
-              bankTags={manager.bankTags}
               typeLabel={t(`banks.typeLabels.${question.type}`)}
               pointLabel={question.points === 1 ? t("banks.pointSingular") : t("banks.pointPlural")}
               explanationPrefix={t("banks.explanationPrefix")}
