@@ -89,10 +89,6 @@ export default function AdminDepartmentsPage() {
   const openEditChair = (ch: Chair) => { setEditForm({ name: ch.name, shortName: ch.shortName ?? "" }); setEditTarget({ kind: "chair", item: ch }); };
 
   const archiveLabel = archiveTarget?.item.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate");
-  const archiveDesc = archiveTarget?.item.isActive
-    ? t("shared.errors.deleteDataLost")
-    : t("shared.errors.deleteDataLost");
-
   return (
     <Layout wide>
       <div className="space-y-5">
@@ -242,7 +238,7 @@ export default function AdminDepartmentsPage() {
       {archiveTarget && (
         <ConfirmDialog
           title={archiveTarget.item.isActive ? t("departments.confirm.archiveTitle", { name: archiveTarget.item.name }) : t("departments.confirm.restoreTitle", { name: archiveTarget.item.name })}
-          description={archiveDesc}
+          description={t("shared.errors.deleteDataLost")}
           confirmLabel={archiveLabel}
           danger={archiveTarget.item.isActive}
           icon={archiveTarget.item.isActive ? <Ban size={16} /> : <RefreshCw size={16} />}

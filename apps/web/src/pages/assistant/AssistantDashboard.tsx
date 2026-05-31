@@ -12,19 +12,16 @@ import { DashboardHero } from "../../features/dashboard/components/hero/Dashboar
 import { StatusBar } from "../../features/dashboard/components/hero/StatusBar";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { SendNotificationModal } from "../../features/notifications";
-import { QrCode, FileText, Calendar } from "../../shared/components/icons";
 import { AppInfoCard } from "../../features/dashboard";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
 import { QuickActionsSection, SubjectOverviewCard } from "./dashboard/components";
 import { useAssistantDashboardData } from "./dashboard/hooks";
 import { DASHBOARD_PAGE_SIZE, DASH_PLACEHOLDER } from "./dashboard/constants";
-import type { QuickLink } from "./dashboard/types";
+import { buildHeroPills, buildKpiSparks, buildQuickLinks } from "./dashboard/view-model";
 import apiClient from "../../services/apiClient";
-
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
-
 export default function AssistantDashboard() {
   const { t } = useNamespace("dashboard");
   const { user } = useAuth();
@@ -43,34 +40,28 @@ export default function AssistantDashboard() {
     subjectOptions,
     subjectsSorted,
   } = useAssistantDashboardData();
-
   const { data: departments = [] } = useQuery<{ id: number; name: string; shortName: string | null }[]>({
     queryKey: ["institution", "departments", user?.facultyId],
     queryFn: () => apiClient.get(`/institution/faculties/${user!.facultyId}/departments`).then((r) => r.data),
     enabled: !!user?.facultyId && !!user?.departmentId,
     staleTime: 5 * 60 * 1000,
   });
-
   const { data: chairs = [] } = useQuery<{ id: number; name: string; shortName: string | null }[]>({
     queryKey: ["institution", "chairs", user?.departmentId],
     queryFn: () => apiClient.get(`/institution/departments/${user!.departmentId}/chairs`).then((r) => r.data),
     enabled: !!user?.departmentId && !!user?.chairId,
     staleTime: 5 * 60 * 1000,
   });
-
   const departmentName = departments.find((d) => d.id === user?.departmentId)?.name ?? null;
   const chairName = chairs.find((ch) => ch.id === user?.chairId)?.name ?? null;
-
   const [now, setNow] = useState(new Date());
   const [notifOpen, setNotifOpen] = useState(false);
   const [weeklyPage, setWeeklyPage] = useState(1);
   const [monthlyPage, setMonthlyPage] = useState(1);
-
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
-
   const weeklyPageCount = Math.ceil(subjectsSorted.length / DASHBOARD_PAGE_SIZE);
   const weeklyPaged = useMemo(
     () =>
@@ -80,7 +71,6 @@ export default function AssistantDashboard() {
       ),
     [subjectsSorted, weeklyPage],
   );
-
   const monthlyPageCount = Math.ceil(monthlyReports.length / DASHBOARD_PAGE_SIZE);
   const monthlyPaged = useMemo(
     () =>
@@ -90,59 +80,30 @@ export default function AssistantDashboard() {
       ),
     [monthlyReports, monthlyPage],
   );
-
-  const quickLinks: QuickLink[] = [
-    {
-      label: t("assistant.shortcuts.qr"),
-      to: "/assistant/qr",
-      icon: <QrCode size={18} />,
-      meta: t("assistant.shortcuts.qrMeta"),
-    },
-    {
-      label: t("assistant.shortcuts.scoresheets"),
-      to: "/assistant/score-sheets",
-      icon: <FileText size={18} />,
-      meta: t("assistant.shortcuts.scoresheetsMeta"),
-    },
-    {
-      label: t("assistant.shortcuts.calendar"),
-      to: "/assistant/calendar",
-      icon: <Calendar size={18} />,
-      meta: t("assistant.shortcuts.calendarMeta"),
-    },
-  ];
-
-  const kpiSparks = {
-    students: [0, totalStudents ?? 0],
-    subjects: Array(9).fill(activeSubjCount ?? 0),
-    attend: weeklyReports.map((report) => Math.round(report.avgAttendancePct)),
-    risk: monthlyReports.map((report) => report.studentsAtRisk.length),
-  };
-
+  const quickLinks = buildQuickLinks({
+    qrLabel: t("assistant.shortcuts.qr"),
+    qrMeta: t("assistant.shortcuts.qrMeta"),
+    scoresheetsLabel: t("assistant.shortcuts.scoresheets"),
+    scoresheetsMeta: t("assistant.shortcuts.scoresheetsMeta"),
+    calendarLabel: t("assistant.shortcuts.calendar"),
+    calendarMeta: t("assistant.shortcuts.calendarMeta"),
+  });
+  const kpiSparks = buildKpiSparks({ totalStudents, activeSubjCount, weeklyReports, monthlyReports });
   const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  const pillData = [
-    { label: t("assistant.kpi.registeredStudents"), value: String(totalStudents ?? DASH_PLACEHOLDER), cls: "" },
-    {
-      label: t("assistant.shortcuts.attendance", "Attendance"),
-      value: weeklyAvg !== null ? `${weeklyAvg}%` : DASH_PLACEHOLDER,
-      cls: "",
-    },
-    {
-      label: t("assistant.shortcuts.atRisk"),
-      value: String(uniqueAtRisk.length),
-      cls: uniqueAtRisk.length > 0 ? "text-warn" : "",
-    },
-    {
-      label: t("assistant.shortcuts.time"),
-      value: <span className="font-mono">{timeStr}</span>,
-      cls: "hidden text-primary-300 lg:flex",
-    },
-  ];
-
+  const pillData = buildHeroPills({
+    studentsLabel: t("assistant.kpi.registeredStudents"),
+    attendanceLabel: t("assistant.shortcuts.attendance", "Attendance"),
+    atRiskLabel: t("assistant.shortcuts.atRisk"),
+    timeLabel: t("assistant.shortcuts.time"),
+    totalStudents,
+    weeklyAvg,
+    uniqueAtRiskCount: uniqueAtRisk.length,
+    timeStr,
+    placeholder: DASH_PLACEHOLDER,
+  });
   if (isLoading) {
     return <DashboardSkeleton />;
   }
-
   return (
     <>
       <Layout wide>
@@ -160,15 +121,12 @@ export default function AssistantDashboard() {
             universityName={user?.universityName}
             universityShortName={user?.universityShortName}
           />
-
           <StatusBar />
-
           <div className="flex flex-col gap-7 py-7">
             <section>
               <SectionHeader num="00" title={t("assistant.sections.licenseStatus")} />
               <PlanStatusCard />
             </section>
-
             {(user?.departmentId || user?.chairId) && (
               <section>
                 <SectionHeader num="01" title={t("assistant.sections.shortcuts")} />
@@ -184,7 +142,6 @@ export default function AssistantDashboard() {
                 </div>
               </section>
             )}
-
             <section>
               <SectionHeader num="02" title={t("assistant.sections.shortcuts")} />
               <QuickActionsSection
@@ -194,7 +151,6 @@ export default function AssistantDashboard() {
                 onNotificationOpen={() => setNotifOpen(true)}
               />
             </section>
-
             <section>
               <SectionHeader num="03" title={t("assistant.sections.kpi")} />
               <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
@@ -230,7 +186,6 @@ export default function AssistantDashboard() {
                 />
               </div>
             </section>
-
             <section>
               <SectionHeader num="04" title={t("assistant.sections.attendanceSubjects")} />
               <div className="grid grid-cols-1 gap-px border border-border bg-border lg:grid-cols-2">
@@ -251,7 +206,6 @@ export default function AssistantDashboard() {
                 />
               </div>
             </section>
-
             <section>
               <SectionHeader num="05" title={t("assistant.sections.monthly")} />
               <div className="grid grid-cols-1 gap-px border border-border bg-border lg:grid-cols-2">
@@ -275,7 +229,6 @@ export default function AssistantDashboard() {
                 </div>
               </div>
             </section>
-
             <section>
               <SectionHeader num="06" title={t("assistant.sections.about")} />
               <AppInfoCard />
@@ -283,9 +236,7 @@ export default function AssistantDashboard() {
           </div>
         </div>
       </Layout>
-
       {notifOpen && <SendNotificationModal onClose={() => setNotifOpen(false)} />}
     </>
   );
 }
-

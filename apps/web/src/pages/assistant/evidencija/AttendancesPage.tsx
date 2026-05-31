@@ -1,4 +1,3 @@
-// Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -27,9 +26,7 @@ import { CheckSquare, Pdf, Trash } from "../../../shared/components/icons";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
-
 const PAGE_SIZE = 50;
-
 export default function AttendancesPage() {
   "use no memo";
   const { t } = useTranslation("attendance");
@@ -43,26 +40,21 @@ export default function AttendancesPage() {
   const { showToast } = useToast();
   const { exportAttendances } = usePdfExport();
   const [serverPage, setServerPage] = useState(1);
-
   const [filterDate, setFilterDate] = useState<string>("");
   const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
   const [filterSessionType, setFilterSessionType] = useState<SessionType | null>(null);
-
   const { data: pageResult, isLoading } = useAttendances(subjectId, serverPage, PAGE_SIZE);
   const { data: sessions = [] } = useSessions(subjectId);
   const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
   const enrolledStudents = enrolledRaw.map((ss) => ss.student);
-
   const { handleManualAdd, handleManualAddBulk, handleDeleteById } = useAttendancePageActions({
     subjectId,
     t,
     showToast,
   });
-
   const attendances = useMemo(() => pageResult?.data ?? [], [pageResult]);
   const totalItems = pageResult?.total ?? 0;
   const totalPages = pageResult?.totalPages ?? 1;
-
   const handleSubjectIdChange = (newSubjectId: number | null) => {
     setSubjectId(newSubjectId);
     setSearch("");
@@ -71,7 +63,6 @@ export default function AttendancesPage() {
     setFilterSessionType(null);
     setServerPage(1);
   };
-
   const handlePageChange = (page: number) => {
     setServerPage(page);
     setSearch("");
@@ -79,12 +70,7 @@ export default function AttendancesPage() {
     setFilterSessionNumber(null);
     setFilterSessionType(null);
   };
-
-  // Compute available session types from sessions
-  const availableSessionTypes = useMemo(() => {
-    return new Set(sessions.map(s => s.sessionType as SessionType));
-  }, [sessions]);
-
+  const availableSessionTypes = useMemo(() => new Set(sessions.map((session) => session.sessionType as SessionType)), [sessions]);
   const handleDelete = async () => {
     if (!confirmDelete) return;
     setDeleting(true);
@@ -95,7 +81,6 @@ export default function AttendancesPage() {
       setConfirmDelete(null);
     }
   };
-
   const handleExportConfirm = async (scope: AttendanceExportScope, sessionId: number | null) => {
     if (!selectedSubject) return;
     setExporting(true);
@@ -110,12 +95,13 @@ export default function AttendancesPage() {
       }
       await exportAttendances(records, selectedSubject);
       setShowExportDialog(false);
-    } catch { showToast(t("toasts.pdfError"), false); }
-    finally { setExporting(false); }
+    } catch {
+      showToast(t("toasts.pdfError"), false);
+    } finally {
+      setExporting(false);
+    }
   };
-
   const deferredSearch = useDeferredValue(search);
-
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const filtered = useMemo(() => {
     const q = deferredSearch.toLowerCase();
@@ -134,13 +120,10 @@ export default function AttendancesPage() {
       return true;
     });
   }, [attendances, deferredSearch, filterDate, filterSessionNumber, filterSessionType]);
-
-  const sessionOptions = useMemo(() => sessions
-    .map(s => s.sessionNumber)
-    .filter((value, index, self) => self.indexOf(value) === index)
-    .sort((a, b) => a - b),
-    [sessions]);
-
+  const sessionOptions = useMemo(
+    () => sessions.map((session) => session.sessionNumber).filter((value, index, self) => self.indexOf(value) === index).sort((a, b) => a - b),
+    [sessions],
+  );
   const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== null;
   const clearFilters = () => {
     setSearch("");
@@ -148,7 +131,6 @@ export default function AttendancesPage() {
     setFilterSessionNumber(null);
     setFilterSessionType(null);
   };
-
   return (
     <Layout wide>
       {showExportDialog && selectedSubject && (
@@ -161,19 +143,23 @@ export default function AttendancesPage() {
           onCancel={() => setShowExportDialog(false)}
         />
       )}
-
       {confirmDelete && (
         <ConfirmDialog
           title={t("confirm.deleteTitle")}
           description={t("confirm.deleteDesc", { name: `${confirmDelete.student.firstName} ${confirmDelete.student.lastName}`, number: confirmDelete.session.sessionNumber })}
-          confirmLabel={t("confirm.deleteTitle")} loading={deleting} onConfirm={handleDelete} onCancel={() => setConfirmDelete(null)}
+          confirmLabel={t("confirm.deleteTitle")}
+          loading={deleting}
+          onConfirm={handleDelete}
+          onCancel={() => setConfirmDelete(null)}
           danger
           icon={<Trash size={22} className="text-red-500" />}
         />
       )}
-
       <div className="space-y-5 animate-fade-in-up">
-        <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title={t("page.title")} subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
+        <PageHeader
+          icon={<CheckSquare size={18} className="text-primary-600 mt-1" />}
+          title={t("page.title")}
+          subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
           action={
             <div className="flex items-center gap-2 flex-wrap">
               <SubjectSelector
@@ -186,15 +172,12 @@ export default function AttendancesPage() {
             </div>
           }
         />
-
         <InfoBanner text={t("page.info")} />
-
         {subjectId && isLoading && (
           <div className="card animate-pulse h-24 flex items-center justify-center">
             <div className="h-4 bg-gray-200 rounded w-48" />
           </div>
         )}
-
         {subjectId && !isLoading && (
           <SessionAttendancePanel
             sessions={sessions}
@@ -205,10 +188,8 @@ export default function AttendancesPage() {
             onDeleteRequest={(att) => setConfirmDelete(att)}
           />
         )}
-
         {subjectId && !isLoading && (
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-            {/* Filters – takes remaining space */}
             <div className="flex-1 min-w-0">
               <AttendanceFilters
                 search={search}
@@ -225,8 +206,6 @@ export default function AttendancesPage() {
                 onClearFilters={clearFilters}
               />
             </div>
-
-            {/* Export button – aligned to the right on desktop */}
             {!isLoading && totalItems > 0 && selectedSubject && (
               <div className="md:mt-0 mt-2">
                 <Button
@@ -242,7 +221,6 @@ export default function AttendancesPage() {
             )}
           </div>
         )}
-
         {isLoading ? (
           <SkeletonTable rows={8} cols={5} />
         ) : !subjectId ? (
@@ -267,4 +245,3 @@ export default function AttendancesPage() {
     </Layout>
   );
 }
-

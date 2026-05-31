@@ -24,7 +24,6 @@ export default function StudentTrendPage() {
   const [page, setPage] = useState(1);
   const [selectedStudentId, setSelectedStudentId] = useState<number | null>(null);
 
-  // -- Server-side paginated + filtered student list -----------------------------
   const { data: pageResult, isLoading: loadingStudents } = useStudents(
     page,
     PAGE_SIZE,
@@ -38,15 +37,12 @@ export default function StudentTrendPage() {
   const totalItems = pageResult?.total ?? 0;
   const totalPages = pageResult?.totalPages ?? 1;
 
-  // -- Subject filter: get enrolled student IDs from the existing endpoint -------
   const { data: enrolledRaw = [], isLoading: loadingEnrolled } = useSubjectStudents(selectedSubjectForStudentFilter);
   const enrolledIds = useMemo(() => {
     if (!selectedSubjectForStudentFilter) return null;
     return new Set(enrolledRaw.map((ss) => ss.student.id));
   }, [enrolledRaw, selectedSubjectForStudentFilter]);
 
-  // When subject filter is active, filter the current page client-side.
-  // The server already scoped by smer/year/search; subject enrollment is a secondary pass.
   const visibleStudents = useMemo(() => {
     if (!enrolledIds) return students;
     return students.filter((s) => enrolledIds.has(s.id));
@@ -54,7 +50,6 @@ export default function StudentTrendPage() {
 
   const { data: subjects = [], isLoading: loadingSubjects } = useMySubjects();
 
-  // -- Options for dropdowns (first 100 students, no filters) --------------------
   const { data: allForOptions } = useStudents(1, 100);
   const smerOptions = useMemo(() => {
     const set = new Set((allForOptions?.data ?? []).map((s) => s.smer).filter(Boolean));
@@ -67,7 +62,6 @@ export default function StudentTrendPage() {
 
   const selectedStudent = visibleStudents.find((s) => s.id === selectedStudentId) ?? null;
 
-  // -- Handlers -----------------------------------------------------------------
   const resetFilters = useCallback(() => {
     setSearch("");
     setSelectedSmer("");
@@ -94,16 +88,12 @@ export default function StudentTrendPage() {
   const isSubjectFilterLoading = selectedSubjectForStudentFilter ? loadingEnrolled : false;
   const studentPickerLoading = loadingStudents || isSubjectFilterLoading;
 
-  // When subject filter is active, pagination is collapsed to just the visible results
   const displayTotal = enrolledIds ? visibleStudents.length : totalItems;
   const displayPages = enrolledIds ? 1 : totalPages;
 
   return (
     <Layout wide>
-      {loadingStudents ? (
-
-        <SkeletonStudentsTrendPage />
-      ) : (
+      {loadingStudents ? <SkeletonStudentsTrendPage /> : (
         <div className="space-y-5 animate-fade-in-up">
           <PageHeader
             icon={<User size={18} className="text-primary-600 mt-1" />}
@@ -114,10 +104,8 @@ export default function StudentTrendPage() {
           <InfoBanner text={t("trendPage.info")} />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {/* Left column: student selector */}
             <div className="lg:col-span-1">
               <div className="border border-border bg-ink-200 sticky top-6">
-                {/* Panel header */}
                 <div className="border-b border-border px-4.5 py-3.5 flex items-center gap-2.5">
                   <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
                     <User size={16} />
@@ -225,7 +213,6 @@ export default function StudentTrendPage() {
               </div>
             </div>
 
-            {/* Right column: subject cards */}
             <div className="lg:col-span-2">
               {!selectedStudent && !loadingStudents && (
                 <div className="border border-border bg-ink-200 flex flex-col items-center justify-center py-16 text-txt-4">
@@ -261,6 +248,6 @@ export default function StudentTrendPage() {
         </div>
       )}
     </Layout>
-  )
+  );
 }
 

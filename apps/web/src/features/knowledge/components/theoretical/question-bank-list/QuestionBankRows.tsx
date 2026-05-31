@@ -1,0 +1,77 @@
+import { Pagination } from "../../../../../shared/components/shared/Pagination";
+import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
+import { QuestionBankRow } from "./QuestionBankRow";
+
+interface Props {
+  banks: QuestionBankSummaryDto[];
+  page: number;
+  totalPages: number;
+  totalItems?: number;
+  pageSize: number;
+  renamingBankId: number | null;
+  renameValue: string;
+  renaming: boolean;
+  exportingBankId: number | null;
+  loadingPdfBankId: number | null;
+  onPageChange: (page: number) => void;
+  onOpen: (bankId: number) => void;
+  onOpenWithNewQuestion: (bankId: number) => void;
+  onRenameStart: (bank: QuestionBankSummaryDto) => void;
+  onRenameValueChange: (value: string) => void;
+  onRenameSubmit: (bankId: number) => void;
+  onRenameCancel: () => void;
+  onExport: (bankId: number, bankName: string) => void;
+  onPdfExport: (bankId: number, bankName: string) => void;
+  onDelete: (bankId: number) => void;
+}
+
+export function QuestionBankRows({
+  banks,
+  page,
+  totalPages,
+  totalItems,
+  pageSize,
+  renamingBankId,
+  renameValue,
+  renaming,
+  exportingBankId,
+  loadingPdfBankId,
+  onPageChange,
+  onOpen,
+  onOpenWithNewQuestion,
+  onRenameStart,
+  onRenameValueChange,
+  onRenameSubmit,
+  onRenameCancel,
+  onExport,
+  onPdfExport,
+  onDelete,
+}: Props) {
+  return (
+    <>
+      <div className="space-y-2">
+        {banks.map((bank) => (
+          <QuestionBankRow
+            key={bank.id}
+            bank={bank}
+            isRenaming={renamingBankId === bank.id}
+            renameValue={renameValue}
+            renaming={renaming}
+            exporting={exportingBankId === bank.id}
+            loadingPdf={loadingPdfBankId === bank.id}
+            onOpen={onOpen}
+            onOpenWithNewQuestion={onOpenWithNewQuestion}
+            onRenameStart={onRenameStart}
+            onRenameValueChange={onRenameValueChange}
+            onRenameSubmit={onRenameSubmit}
+            onRenameCancel={onRenameCancel}
+            onExport={onExport}
+            onPdfExport={onPdfExport}
+            onDelete={onDelete}
+          />
+        ))}
+      </div>
+      <Pagination page={page} totalPages={totalPages} onChange={onPageChange} totalItems={totalItems} pageSize={pageSize} />
+    </>
+  );
+}

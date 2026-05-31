@@ -1,24 +1,24 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Plus, Refresh, Trash, UserCheck, UserCog, UserMinus } from "../../shared/components/icons";
-import { BaseModal } from "../../shared/components/ui/modals/BaseModal";
-import { adminService } from "../../features/admin/services/adminService";
-import { AdminSearchInput } from "../../features/admin/components/AdminSearchInput";
-import { FilterBar } from "../../features/admin/components/FilterBar";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { ManagerCreateForm } from "../../features/admin/components/managers/ManagerCreateForm";
-import { ManagerTableRow, type FacultyManager } from "../../features/admin/components/managers/ManagerTableRow";
-import { ManagerSkeletonRows } from "../../features/admin/components/managers/ManagerSkeletonRows";
-import { EMPTY_CREATE, EMPTY_EDIT } from "../../features/admin/components/managers/managerFormDefaults";
-
-interface University { id: number; name: string; shortName: string; }
-interface Faculty { id: number; name: string; shortName: string; }
+import { Plus, UserCog } from "../../shared/components/icons";
+import {
+  adminService,
+  AdminSearchInput,
+  FilterBar,
+  InfoBanner,
+  ManagerCreateForm,
+  ManagerTableRow,
+  ManagerSkeletonRows,
+  EMPTY_CREATE,
+  EMPTY_EDIT,
+  type FacultyManager,
+} from "../../features/admin";
+import { AdminFacultyManagersDialogs, useFacultyManagersView, type Faculty, type University } from "./admin-faculty-managers-page";
 
 export default function AdminFacultyManagersPage() {
   const { t } = useTranslation("admin");
@@ -111,28 +111,14 @@ export default function AdminFacultyManagersPage() {
     setEditTarget(m);
   };
 
-  const facultyLabel = (facId: number) => {
-    const f = allFaculties.find((x) => x.id === facId);
-    return f ? f.shortName : `F${facId}`;
-  };
-
-  const filtered = useMemo(() => {
-    let list = managers;
-    if (filterFacId) {
-      list = list.filter((m) => m.facultyId === filterFacId);
-    } else if (filterUnivId) {
-      const facIds = new Set(filterFaculties.map((f) => f.id));
-      list = list.filter((m) => facIds.has(m.facultyId));
-    }
-    if (search.trim()) {
-      const q = search.trim().toLowerCase();
-      list = list.filter((m) =>
-        `${m.firstName} ${m.lastName}`.toLowerCase().includes(q) ||
-        m.email.toLowerCase().includes(q)
-      );
-    }
-    return list;
-  }, [managers, filterUnivId, filterFacId, filterFaculties, search]);
+  const { filtered, facultyLabel } = useFacultyManagersView({
+    managers,
+    filterUnivId,
+    filterFacId,
+    filterFaculties,
+    search,
+    allFaculties,
+  });
 
   return (
     <Layout wide>
@@ -211,76 +197,33 @@ export default function AdminFacultyManagersPage() {
         </section>
       </div>
 
-      {confirmToggle && (
-        <ConfirmDialog
-          title={confirmToggle.isActive ? t("facultyManagers.confirm.deactivateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName }) : t("facultyManagers.confirm.activateTitle", { firstName: confirmToggle.firstName, lastName: confirmToggle.lastName })}
-          description={confirmToggle.isActive ? t("facultyManagers.confirm.deactivateDesc") : t("facultyManagers.confirm.activateDesc")}
-          confirmLabel={confirmToggle.isActive ? t("facultyManagers.confirm.deactivateLabel") : t("facultyManagers.confirm.activateLabel")}
-          danger={confirmToggle.isActive ?? false}
-          icon={confirmToggle.isActive ? <UserMinus size={16} /> : <UserCheck size={16} />}
-          loading={activateMutation.isPending}
-          onConfirm={() => activateMutation.mutate({ id: confirmToggle.id, isActive: !confirmToggle.isActive })}
-          onCancel={() => setConfirmToggle(null)}
-        />
-      )}
-
-      {deleteTarget && (
-        <ConfirmDialog
-          title={t("facultyManagers.confirm.deleteTitle", { firstName: deleteTarget.firstName, lastName: deleteTarget.lastName })}
-          description={t("facultyManagers.confirm.deleteDesc")}
-          confirmLabel={t("facultyManagers.confirm.deleteLabel")} danger
-          icon={<Trash size={16} />}
-          loading={deleteMutation.isPending}
-          onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
-          onCancel={() => setDeleteTarget(null)}
-        />
-      )}
-
-      {resetTarget && (
-        <ConfirmDialog
-          title={t("facultyManagers.confirm.resetTitle")}
-          description={t("facultyManagers.confirm.resetDesc", { firstName: resetTarget.firstName, lastName: resetTarget.lastName })}
-          confirmLabel={t("facultyManagers.confirm.resetLabel")}
-          icon={<Refresh size={16} />}
-          loading={resetPasswordMutation.isPending}
-          onConfirm={() => resetPasswordMutation.mutate(resetTarget.id)}
-          onCancel={() => setResetTarget(null)}
-        />
-      )}
-
-      {resetResult && (
-        <BaseModal
-          isOpen
-          onClose={() => setResetResult(null)}
-          title={t("facultyManagers.confirm.resetSuccessTitle")}
-          icon={<Refresh size={22} />}
-          xShown
-          size="sm"
-        >
-          <div className="space-y-4">
-            <p className="text-sm text-ink-600">
-              {t("facultyManagers.confirm.resetSuccessDesc", {
-                firstName: resetResult.manager.firstName,
-                lastName: resetResult.manager.lastName,
-              })}
-            </p>
-            <div className="flex items-center gap-2 rounded-md border border-border bg-ink-100 px-3 py-2">
-              <code className="flex-1 select-all font-mono text-sm text-primary-400 break-all">
-                {resetResult.temporaryPassword}
-              </code>
-              <Button variant="secondary" onClick={handleCopyPassword} className="shrink-0">
-                {copied ? t("facultyManagers.confirm.resetPasswordCopied") : t("facultyManagers.confirm.resetPasswordCopy")}
-              </Button>
-            </div>
-            <div className="flex justify-end">
-              <Button variant="primary" onClick={() => setResetResult(null)}>
-                {t("facultyManagers.confirm.resetPasswordClose")}
-              </Button>
-            </div>
-          </div>
-        </BaseModal>
-      )}
+      <AdminFacultyManagersDialogs
+        confirmToggle={confirmToggle}
+        deleteTarget={deleteTarget}
+        resetTarget={resetTarget}
+        resetResult={resetResult}
+        copied={copied}
+        activatePending={activateMutation.isPending}
+        deletePending={deleteMutation.isPending}
+        resetPending={resetPasswordMutation.isPending}
+        onConfirmToggle={() => {
+          if (!confirmToggle) return;
+          activateMutation.mutate({ id: confirmToggle.id, isActive: !confirmToggle.isActive });
+        }}
+        onCancelToggle={() => setConfirmToggle(null)}
+        onConfirmDelete={() => {
+          if (!deleteTarget) return;
+          deleteMutation.mutate(deleteTarget.id);
+        }}
+        onCancelDelete={() => setDeleteTarget(null)}
+        onConfirmReset={() => {
+          if (!resetTarget) return;
+          resetPasswordMutation.mutate(resetTarget.id);
+        }}
+        onCancelReset={() => setResetTarget(null)}
+        onCopyPassword={handleCopyPassword}
+        onCloseResetResult={() => setResetResult(null)}
+      />
     </Layout>
   );
 }
-
