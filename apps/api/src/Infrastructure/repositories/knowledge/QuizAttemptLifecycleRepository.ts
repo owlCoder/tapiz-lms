@@ -7,6 +7,17 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToAttempt } from "./quizAttemptHelpers";
+import { getValkeyClient } from "../../cache/valkeyClient";
+import { cacheKey } from "../../../shared/cacheKey";
+
+// Attempt questions are fixed at creation time — safe to cache until submit/expire.
+const ATTEMPT_QUESTIONS_TTL_S = 24 * 3600;
+// Draft TTL: max quiz duration (4h) + 1h buffer so late submissions still find the draft.
+const DRAFT_TTL_S = 5 * 3600;
+
+const attemptQuestionsKey = (attemptId: number) => cacheKey("attempt", attemptId, "questions");
+// studentId is part of the key so that one student cannot overwrite another student's draft.
+const attemptDraftKey     = (attemptId: number, studentId: number) => cacheKey("attempt", attemptId, "draft", studentId);
 
 export class QuizAttemptLifecycleRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
@@ -86,7 +97,17 @@ export class QuizAttemptLifecycleRepository {
     try {
       const rows = await this.db.select().from(quizAttempts).where(eq(quizAttempts.id, attemptId)).limit(1);
       if (!rows[0]) return Ok(null);
-      return Ok(rowToAttempt(rows[0]));
+      const attempt = rowToAttempt(rows[0]);
+
+      // Overlay in-Valkey draft — may be fresher than the DB column.
+      try {
+        const raw = await getValkeyClient().get(attemptDraftKey(attemptId, attempt.student_id));
+        if (raw !== null) {
+          attempt.draftAnswers = JSON.parse(raw) as Record<number, number[]>;
+        }
+      } catch { /* non-fatal — DB value is used as-is */ }
+
+      return Ok(attempt);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findAttempt]", err);
       return Err("Greška pri učitavanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
@@ -95,6 +116,13 @@ export class QuizAttemptLifecycleRepository {
 
   async findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>> {
     try {
+      const valkey = getValkeyClient();
+      // Hot path: attempt questions are immutable after creation — serve from Valkey.
+      try {
+        const cached = await valkey.get(attemptQuestionsKey(attemptId));
+        if (cached !== null) return Ok(JSON.parse(cached) as AttemptQuestionDto[]);
+      } catch { /* Valkey miss — fall through to DB */ }
+
       const [attempt] = await this.db.select().from(quizAttempts).where(eq(quizAttempts.id, attemptId)).limit(1);
       if (!attempt) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
@@ -115,7 +143,7 @@ export class QuizAttemptLifecycleRepository {
         optsByQ.set(o.question_id, list);
       }
 
-      return Ok(questionOrder.flatMap(id => {
+      const dto = questionOrder.flatMap(id => {
         const q = qMap.get(id);
         if (!q) return [];
         const opts = optsByQ.get(id) ?? [];
@@ -130,8 +158,13 @@ export class QuizAttemptLifecycleRepository {
           type:    q.type as "single" | "multiple" | "truefalse",
           points:  q.points,
           options: orderedOpts.map(o => ({ id: o.id, text: o.text, position: o.position })),
-        }];
-      }));
+        }] satisfies AttemptQuestionDto[];
+      });
+
+      // Best-effort cache — miss is non-fatal.
+      valkey.setex(attemptQuestionsKey(attemptId), ATTEMPT_QUESTIONS_TTL_S, JSON.stringify(dto)).catch(() => {});
+
+      return Ok(dto);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findAttemptQuestions]", err);
       return Err("Greška pri učitavanju pitanja za pokušaj", StatusByCode[ErrorCode.INTERNAL]);
@@ -139,18 +172,30 @@ export class QuizAttemptLifecycleRepository {
   }
 
   async saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
+    // Write draft to Valkey only — avoids a DB write on every auto-save tick.
+    // The draft is flushed to DB (or superseded) when the attempt is submitted.
+    // studentId ownership is enforced by the service layer before this call.
     try {
-      const result = await this.db
-        .update(quizAttempts)
-        .set({ draftAnswers: answers as unknown as typeof quizAttempts.$inferInsert["draftAnswers"] })
-        .where(and(eq(quizAttempts.id, attemptId), eq(quizAttempts.student_id, studentId), isNull(quizAttempts.submittedAt)));
-      if ((result.rowCount ?? 0) === 0) {
-        return Err("Pokušaj nije pronađen ili je već predat", StatusByCode[ErrorCode.FORBIDDEN]);
-      }
+      await getValkeyClient().setex(
+        attemptDraftKey(attemptId, studentId),
+        DRAFT_TTL_S,
+        JSON.stringify(answers),
+      );
       return Ok(undefined);
     } catch (err) {
-      this.logger.error("[QuizAttemptLifecycleRepository.saveDraft]", err);
-      return Err("Greška pri čuvanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+      // Valkey unavailable — fall back to DB so the student doesn't lose work.
+      try {
+        const result = await this.db
+          .update(quizAttempts)
+          .set({ draftAnswers: answers as unknown as typeof quizAttempts.$inferInsert["draftAnswers"] })
+          .where(and(eq(quizAttempts.id, attemptId), eq(quizAttempts.student_id, studentId), isNull(quizAttempts.submittedAt)));
+        if ((result.rowCount ?? 0) === 0)
+          return Err("Pokušaj nije pronađen ili je već predat", StatusByCode[ErrorCode.FORBIDDEN]);
+        return Ok(undefined);
+      } catch (dbErr) {
+        this.logger.error("[QuizAttemptLifecycleRepository.saveDraft]", dbErr);
+        return Err("Greška pri čuvanju nacrta", StatusByCode[ErrorCode.INTERNAL]);
+      }
     }
   }
 
@@ -168,6 +213,12 @@ export class QuizAttemptLifecycleRepository {
           ).onConflictDoNothing();
         }
       });
+
+      // Invalidate attempt-questions cache — attempt is now immutable; no more resume calls expected.
+      // Draft key expires on its own TTL (studentId is part of the key, not available here).
+      // Fire-and-forget: submit already committed; stale questions key is never read post-submit.
+      getValkeyClient().del(attemptQuestionsKey(attemptId)).catch(() => {});
+
       return Ok(undefined);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.submitAttempt]", err);
