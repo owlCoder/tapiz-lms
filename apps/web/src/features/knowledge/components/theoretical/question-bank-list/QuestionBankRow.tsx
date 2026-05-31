@@ -80,12 +80,12 @@ export function QuestionBankRow({
       </div>
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center">
           <button className="min-w-0 flex-1 text-left" onClick={() => onOpen(bank.id)}>
             <span className="block truncate text-sm font-semibold text-txt-1">{bank.name}</span>
           </button>
           <button
-            className="shrink-0 p-0.5 opacity-60 transition-opacity hover:opacity-100"
+            className="ml-2 shrink-0 p-0.5 opacity-60 transition-opacity hover:opacity-100"
             title={t("banks.rename")}
             onClick={() => onRenameStart(bank)}
           >

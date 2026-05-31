@@ -75,7 +75,12 @@
       "deleteTitle": "Supprimer l'étiquette",
       "namePlaceholder": "Nom de l'étiquette",
       "add": "Ajouter",
-      "addTagTitle": "Ajouter une étiquette"
+      "addTagTitle": "Ajouter une étiquette",
+      "editTitle": "Modifier l'étiquette",
+      "saveEdit": "Enregistrer l'étiquette",
+      "addToQuestion": "Ajouter l'étiquette à la question",
+      "removeFromQuestion": "Retirer l'étiquette de la question",
+      "deleteDesc": "Supprimer l'étiquette \"{{name}}\" ?"
     },
     "deleteBank": "Supprimer la banque",
     "deleteBankTitle": "Supprimer la banque de questions ?",
@@ -269,3 +274,4 @@
     "errorQuizClosed": "La date limite de soumission du quiz est dépassée"
   }
 }
+

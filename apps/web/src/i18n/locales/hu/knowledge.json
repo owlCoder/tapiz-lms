@@ -75,7 +75,12 @@
       "deleteTitle": "Címke törlése",
       "namePlaceholder": "Címke neve",
       "add": "Hozzáad",
-      "addTagTitle": "Címke hozzáadása"
+      "addTagTitle": "Címke hozzáadása",
+      "editTitle": "Címke szerkesztése",
+      "saveEdit": "Címke mentése",
+      "addToQuestion": "Címke hozzáadása a kérdéshez",
+      "removeFromQuestion": "Címke eltávolítása a kérdésről",
+      "deleteDesc": "Törli a(z) \"{{name}}\" címkét?"
     },
     "deleteBank": "Bank törlése",
     "deleteBankTitle": "Törlöd a kérdésbankot?",
@@ -269,3 +274,4 @@
     "errorQuizClosed": "A kvíz beküldési határideje elmúlt"
   }
 }
+

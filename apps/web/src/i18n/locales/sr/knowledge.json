@@ -73,9 +73,14 @@
       "panelTitle": "Tagovi banke",
       "empty": "Nema tagova",
       "deleteTitle": "Obriši tag",
+      "deleteDesc": "Obrisati tag \"{{name}}\"?",
       "namePlaceholder": "Naziv taga",
       "add": "Dodaj",
-      "addTagTitle": "Dodaj tag"
+      "addTagTitle": "Dodaj tag",
+      "editTitle": "Izmeni tag",
+      "saveEdit": "Sačuvaj tag",
+      "addToQuestion": "Dodaj tag pitanju",
+      "removeFromQuestion": "Ukloni tag sa pitanja"
     },
     "deleteBank": "Obriši banku",
     "deleteBankTitle": "Obrisati banku pitanja?",
@@ -270,3 +275,7 @@
     "errorQuizClosed": "Rok za predaju kviza je istekao"
   }
 }
+
+
+
+

@@ -73,9 +73,14 @@
       "panelTitle": "Тагови банке",
       "empty": "Нема тагова",
       "deleteTitle": "Обриши таг",
+      "deleteDesc": "Обрисати таг \"{{name}}\"?",
       "namePlaceholder": "Назив тага",
       "add": "Додај",
-      "addTagTitle": "Додај таг"
+      "addTagTitle": "Додај таг",
+      "editTitle": "Измени таг",
+      "saveEdit": "Сачувај таг",
+      "addToQuestion": "Додај таг питању",
+      "removeFromQuestion": "Уклони таг са питања"
     },
     "deleteBank": "Обриши банку",
     "deleteBankTitle": "Обрисати банку питања?",
@@ -156,7 +161,7 @@
     "scoreColumn": "Упиши у табелу поена",
     "scoreColumnOptional": "(опционо)",
     "noSheets": "Нема табела поена за овај предмет.",
-    "noScoreColumn": "Не уписивај",
+    "noScoreColumn": "Не уписуј",
     "newColumn": "Нова колона у табели",
     "columnName": "Назив колоне",
     "columnMax": "Макс.",
@@ -270,3 +275,7 @@
     "errorQuizClosed": "Рок за предају квиза је истекао"
   }
 }
+
+
+
+

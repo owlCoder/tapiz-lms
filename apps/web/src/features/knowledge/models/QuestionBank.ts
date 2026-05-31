@@ -19,6 +19,7 @@ export interface QuestionSummaryDto {
 export interface QuestionDetailDto extends QuestionSummaryDto {
   explanation: string | null;
   options: QuestionOptionWithCorrectDto[];
+  tags?: QuestionTagDto[];
 }
 
 export interface QuestionBankSummaryDto {

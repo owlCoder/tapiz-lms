@@ -73,9 +73,14 @@
       "panelTitle": "Bank tags",
       "empty": "No tags",
       "deleteTitle": "Delete tag",
+      "deleteDesc": "Delete tag \"{{name}}\"?",
       "namePlaceholder": "Tag name",
       "add": "Add",
-      "addTagTitle": "Add tag"
+      "addTagTitle": "Add tag",
+      "editTitle": "Edit tag",
+      "saveEdit": "Save tag",
+      "addToQuestion": "Add tag to question",
+      "removeFromQuestion": "Remove tag from question"
     },
     "deleteBank": "Delete bank",
     "deleteBankTitle": "Delete question bank?",
@@ -270,3 +275,7 @@
     "errorQuizClosed": "The quiz submission deadline has passed"
   }
 }
+
+
+
+

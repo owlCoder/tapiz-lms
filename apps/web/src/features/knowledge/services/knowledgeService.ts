@@ -65,6 +65,9 @@ export const bankService = {
   createTag: (bankId: number, name: string, color?: string) =>
     apiClient.post<QuestionTagDto>(`/knowledge/banks/${bankId}/tags`, { name, color }),
 
+  updateTag: (tagId: number, name: string, color: string) =>
+    apiClient.patch<QuestionTagDto>(`/knowledge/tags/${tagId}`, { name, color }),
+
   deleteTag: (tagId: number) =>
     apiClient.delete<{ message: string }>(`/knowledge/tags/${tagId}`),
 

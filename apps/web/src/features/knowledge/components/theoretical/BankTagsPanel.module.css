@@ -35,6 +35,39 @@
   background: transparent;
 }
 
+.tagEdit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.25rem;
+  border: 1px solid var(--color-border-hi);
+  background: var(--color-ink-400);
+}
+
+.editNameInput {
+  width: 100px;
+  padding: 0.125rem 0.25rem;
+  border: 1px solid var(--color-border-hi);
+  background: var(--color-ink-300);
+  color: var(--color-txt-1);
+  font-size: 0.75rem;
+  outline: none;
+}
+
+.tagAction {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  padding: 0;
+  line-height: 1;
+}
+
+.tagAction:hover {
+  opacity: 1;
+}
+
 .tagDelete {
   background: none;
   border: none;
