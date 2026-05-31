@@ -5,8 +5,9 @@ import type { AxiosError } from "axios";
 import { quizService } from "../../../features/knowledge";
 import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
 import type { QuizAttemptPhase } from "./types";
+import { env } from "../../../lib/env";
 
-const DRAFT_INTERVAL_MS = 30_000;
+const DRAFT_INTERVAL_MS = 10_000;
 const SUBMIT_MAX_RETRIES = 3;
 const SUBMIT_RETRY_DELAY_MS = 2_000;
 
@@ -63,13 +64,16 @@ export function useQuizAttemptManager({
   const submitRetriesRef = useRef(0);
   const answersRef = useRef(answers);
   const attemptRef = useRef(attempt);
+  const startedQuizIdRef = useRef<number | null>(null);
+  const startInFlightQuizIdRef = useRef<number | null>(null);
 
   useEffect(() => { answersRef.current = answers; });
   useEffect(() => { attemptRef.current = attempt; });
 
   const startMutation = useMutation({
     mutationFn: (resolvedQuizId: number) => quizService.start(resolvedQuizId),
-    onSuccess: (response) => {
+    onSuccess: (response, resolvedQuizId) => {
+      startedQuizIdRef.current = resolvedQuizId;
       const data = response.data;
       setAttempt(data);
       if (data.draftAnswers && Object.keys(data.draftAnswers).length > 0) {
@@ -114,9 +118,28 @@ export function useQuizAttemptManager({
   });
 
   useEffect(() => {
-    if (!quizId) return;
+    if (!quizId) {
+      startedQuizIdRef.current = null;
+      startInFlightQuizIdRef.current = null;
+      return;
+    }
+    if (startedQuizIdRef.current === quizId) return;
+    if (startInFlightQuizIdRef.current === quizId) return;
+    startInFlightQuizIdRef.current = quizId;
     startQuiz(quizId);
   }, [quizId, startQuiz]);
+
+  useEffect(() => {
+    if (!startMutation.isPending) {
+      startInFlightQuizIdRef.current = null;
+    }
+  }, [startMutation.isPending]);
+
+  useEffect(() => {
+    if (attempt && phase === "loading") {
+      setPhase("attempt");
+    }
+  }, [attempt, phase]);
 
   // Auto-save draft every 30s while attempt is in progress
   useEffect(() => {
@@ -140,12 +163,17 @@ export function useQuizAttemptManager({
       const currentAttempt = attemptRef.current;
       if (!currentAttempt || submittingRef.current) return;
       const record = answersToRecord(currentAttempt, answersRef.current);
-      // sendBeacon keeps the request alive after page unload
-      const body = JSON.stringify({ answers: record });
-      navigator.sendBeacon(
-        `/api/knowledge/attempts/${currentAttempt.attemptId}/draft`,
-        new Blob([body], { type: "application/json" }),
-      );
+      const token = localStorage.getItem("token");
+      // keepalive lets the browser finish the request during navigation/unload.
+      void fetch(`${env.VITE_API_URL}/knowledge/attempts/${currentAttempt.attemptId}/draft`, {
+        method: "PATCH",
+        keepalive: true,
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ answers: record }),
+      });
     };
 
     window.addEventListener("beforeunload", handleUnload);
@@ -209,4 +237,3 @@ export function useQuizAttemptManager({
     submitAttempt,
   };
 }
-

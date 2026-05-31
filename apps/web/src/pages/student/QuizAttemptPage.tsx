@@ -44,7 +44,7 @@ export default function QuizAttemptPage() {
 
   if (invalidQuizId) return <AttemptErrorState error={t("attempt.errorStart")} onBack={handleBack} />;
   if (manager.error) return <AttemptErrorState error={manager.error} onBack={handleBack} />;
-  if (manager.phase === "loading" || manager.startPending) return <AttemptLoadingState />;
+  if (manager.phase === "loading" && !manager.attempt) return <AttemptLoadingState />;
   if (manager.phase === "result" && manager.result) {
     return <AttemptResultView title={manager.attempt?.title ?? null} result={manager.result} onClose={handleBack} />;
   }
