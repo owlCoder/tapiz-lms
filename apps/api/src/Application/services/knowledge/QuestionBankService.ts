@@ -8,6 +8,7 @@ import type { IQuestionRepository } from "../../../Domain/repositories/knowledge
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
+  ImportBankDto, ImportBankResultDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { IQuestionBankService } from "../../../Domain/services/knowledge/IQuestionBankService";
 
@@ -81,6 +82,15 @@ export class QuestionBankService implements IQuestionBankService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
     return this.questionRepo.updateQuestion(questionId, bankId, dto);
+  }
+
+  async importBank(
+    assistantId: number,
+    subjectId: number,
+    name: string,
+    questions: ImportBankDto["questions"],
+  ): Promise<Result<ImportBankResultDto>> {
+    return this.bankWriteRepo.importBank({ assistantId, subjectId, name: name.trim(), questions });
   }
 
   async deleteQuestion(assistantId: number, bankId: number, questionId: number): Promise<Result<void>> {

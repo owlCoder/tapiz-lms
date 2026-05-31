@@ -5,9 +5,17 @@ import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowle
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
-import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { scoreSubmission, toAttemptResultDto, shuffle } from "./quizScoringHelper";
+import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
+
+// Quiz detail and questions are identical for every student taking the same quiz.
+// Cache them for 60s to absorb burst when 500 students hit start simultaneously.
+const QUIZ_CACHE_TTL = 60;
+const quizDetailKey = (quizId: number) => cacheKey("quiz", quizId, "detail");
+const quizQuestionsKey = (quizId: number) => cacheKey("quiz", quizId, "questions");
 
 export class QuizAttemptService implements IQuizAttemptService {
   constructor(
@@ -18,28 +26,55 @@ export class QuizAttemptService implements IQuizAttemptService {
     private readonly scoreCellRepo: IScoreCellRepository,
   ) {}
 
+  private async _cachedQuiz(quizId: number): Promise<QuizDetailDto | null> {
+    return getOrSet(
+      quizDetailKey(quizId),
+      QUIZ_CACHE_TTL,
+      () => this.quizReadRepo.findById(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value!; }),
+    ).catch(() => null);
+  }
+
+  private async _cachedQuestions(quizId: number) {
+    return getOrSet(
+      quizQuestionsKey(quizId),
+      QUIZ_CACHE_TTL,
+      () => this.quizReadRepo.findQuizQuestionsWithOptions(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; }),
+    ).catch(() => null);
+  }
+
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
-    const quizResult = await this.quizReadRepo.findById(quizId);
-    if (!quizResult.ok) return quizResult;
-    if (!quizResult.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    const quiz = quizResult.value;
+    const [cachedQuiz, cachedQuestions, countResult] = await Promise.all([
+      this._cachedQuiz(quizId),
+      this._cachedQuestions(quizId),
+      this.quizAttemptRepo.countAttempts(quizId, studentId),
+    ]);
+
+    // Fall back to DB if Valkey missed — rare (cold start or eviction)
+    let quiz = cachedQuiz;
+    if (!quiz) {
+      const r = await this.quizReadRepo.findById(quizId);
+      if (!r.ok) return r;
+      if (!r.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      quiz = r.value;
+    }
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    if (!countResult.ok) return countResult;
+    if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
+
+    let questions = cachedQuestions;
+    if (!questions) {
+      const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
+      if (!r.ok) return r;
+      questions = r.value;
+    }
 
     // Best-effort fire-and-forget — expiration miss is acceptable, don't block start.
     this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId).catch(() => {});
 
-    const [countResult, bankResult] = await Promise.all([
-      this.quizAttemptRepo.countAttempts(quizId, studentId),
-      this.quizReadRepo.findQuizQuestionsWithOptions(quizId),
-    ]);
-    if (!countResult.ok) return countResult;
-    if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
-    if (!bankResult.ok) return bankResult;
-    const allQuestions = bankResult.value;
-
-    const questionOrder = quiz.shuffleQuestions ? shuffle(allQuestions.map(q => q.id)) : allQuestions.map(q => q.id);
+    const questionOrder = quiz.shuffleQuestions ? shuffle(questions.map(q => q.id)) : questions.map(q => q.id);
     const optionOrders: Record<number, number[]> = {};
-    for (const q of allQuestions) {
+    for (const q of questions) {
       optionOrders[q.id] = quiz.shuffleOptions ? shuffle(q.options.map(o => o.id)) : q.options.map(o => o.id);
     }
 
@@ -67,13 +102,12 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (attempt.submittedAt) return Err("Ovaj pokušaj je već predat", StatusByCode[ErrorCode.VALIDATION]);
 
-    const [quizResult, cachedQuestionsResult] = await Promise.all([
-      this.quizReadRepo.findById(attempt.quiz_id),
-      this.quizReadRepo.findQuizQuestionsWithOptions(attempt.quiz_id),
+    const [quiz, questions] = await Promise.all([
+      this._cachedQuiz(attempt.quiz_id),
+      this._cachedQuestions(attempt.quiz_id),
     ]);
-    if (!quizResult.ok) return quizResult;
-    const quiz = quizResult.value;
     if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!questions) return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
 
     const now = new Date();
     if (quiz.closesAt && now > new Date(quiz.closesAt))
@@ -84,23 +118,20 @@ export class QuizAttemptService implements IQuizAttemptService {
         return Err("Vreme za predaju je isteklo", StatusByCode[ErrorCode.FORBIDDEN]);
     }
 
-    if (!cachedQuestionsResult.ok) return cachedQuestionsResult;
-
     const penaltyFactor = quiz.penaltyPercent != null ? quiz.penaltyPercent / 100 : 0;
+    const { totalScore, maxScore, answers } = scoreSubmission(questions, dto, penaltyFactor);
 
-    const { totalScore, maxScore, answers } = scoreSubmission(cachedQuestionsResult.value, dto, penaltyFactor);
-
-    const submitResult = await this.quizAttemptRepo.submitAttempt(attemptId, totalScore, maxScore, answers);
+    // Fetch score column in parallel with submit — only used if assistant linked a column.
+    const [submitResult, colResult] = await Promise.all([
+      this.quizAttemptRepo.submitAttempt(attemptId, totalScore, maxScore, answers),
+      quiz.scoreColumnId ? this.scoreColumnRepo.findColumnById(quiz.scoreColumnId) : Promise.resolve(null),
+    ]);
     if (!submitResult.ok) return submitResult;
 
-    if (quiz.scoreColumnId) {
-      const colId = quiz.scoreColumnId;
-      const colResult = await this.scoreColumnRepo.findColumnById(colId);
-      if (colResult.ok && colResult.value?.sheet) {
-        const rowResult = await this.scoreRowRepo.findRowByStudentAndSheet(studentId, colResult.value.sheet.id);
-        if (rowResult.ok && rowResult.value) {
-          await this.scoreCellRepo.upsertCell(rowResult.value.id, colId, String(totalScore));
-        }
+    if (quiz.scoreColumnId && colResult?.ok && colResult.value?.sheet) {
+      const rowResult = await this.scoreRowRepo.findRowByStudentAndSheet(studentId, colResult.value.sheet.id);
+      if (rowResult.ok && rowResult.value) {
+        await this.scoreCellRepo.upsertCell(rowResult.value.id, quiz.scoreColumnId, String(totalScore));
       }
     }
 
@@ -118,9 +149,8 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (!attempt.submittedAt) return Err("Pokušaj nije završen", StatusByCode[ErrorCode.VALIDATION]);
 
-    const quizResult = await this.quizReadRepo.findById(attempt.quiz_id);
-    if (!quizResult.ok) return quizResult;
-    const quiz = quizResult.value!;
+    const quiz = await this._cachedQuiz(attempt.quiz_id);
+    if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const showAnswers = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
     const detailedAnswers = showAnswers && quizAnswersResult.ok ? quizAnswersResult.value : undefined;
 
@@ -128,11 +158,12 @@ export class QuizAttemptService implements IQuizAttemptService {
   }
 
   async getMyAttempts(quizId: number, studentId: number): Promise<Result<AttemptResultDto[]>> {
-    const attemptsResult = await this.quizAttemptRepo.findStudentAttempts(quizId, studentId);
+    const [attemptsResult, quiz] = await Promise.all([
+      this.quizAttemptRepo.findStudentAttempts(quizId, studentId),
+      this._cachedQuiz(quizId),
+    ]);
     if (!attemptsResult.ok) return attemptsResult;
-    const quizResult = await this.quizReadRepo.findById(quizId);
-    if (!quizResult.ok) return quizResult;
-    const quiz = quizResult.value!;
+    if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     const showAnswers = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
     const submitted = attemptsResult.value.filter(a => a.submittedAt);
     let answersMap = new Map<number, AttemptResultDto["answers"]>();

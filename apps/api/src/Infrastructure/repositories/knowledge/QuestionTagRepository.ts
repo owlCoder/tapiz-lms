@@ -43,6 +43,24 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     }
   }
 
+  async setBulkQuestionTags(assignments: Array<{ questionId: number; tagIds: number[] }>): Promise<Result<void>> {
+    if (assignments.length === 0) return Ok(undefined);
+    try {
+      const questionIds = assignments.map(a => a.questionId);
+      const allValues = assignments.flatMap(a => a.tagIds.map(tag_id => ({ question_id: a.questionId, tag_id })));
+      await this.db.transaction(async (tx) => {
+        await tx.delete(questionTagAssignments).where(inArray(questionTagAssignments.question_id, questionIds));
+        if (allValues.length > 0) {
+          await tx.insert(questionTagAssignments).values(allValues);
+        }
+      });
+      return Ok(undefined);
+    } catch (err) {
+      this.logger.error("[QuestionTagRepository.setBulkQuestionTags]", err);
+      return Err("Greška pri postavljanju tagova", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async setTagsForQuestion(questionId: number, tagIds: number[]): Promise<Result<void>> {
     try {
       await this.db.delete(questionTagAssignments).where(eq(questionTagAssignments.question_id, questionId));

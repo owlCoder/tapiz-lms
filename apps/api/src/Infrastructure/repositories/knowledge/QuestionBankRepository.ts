@@ -1,6 +1,6 @@
 import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questionBanks, questions, quizQuestions, quizzes } from "../../db/schema";
+import { questionBanks, questions, questionOptions, questionTags, questionTagAssignments, quizQuestions, quizzes } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
@@ -9,6 +9,8 @@ import type {
   QuestionBankDetailDto,
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
+  ImportBankDto,
+  ImportBankResultDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -203,6 +205,81 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
     } catch (err) {
       this.logger.error("[QuestionBankRepository.delete]", err);
       return Err("Greška pri brisanju banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async importBank(dto: ImportBankDto): Promise<Result<ImportBankResultDto>> {
+    try {
+      const result = await this.db.transaction(async (tx) => {
+        const [bankRow] = await tx
+          .insert(questionBanks)
+          .values({ name: dto.name, subject_id: dto.subjectId, assistant_id: dto.assistantId })
+          .returning();
+
+        const [{ startPos }] = await tx
+          .select({ startPos: count(questions.id) })
+          .from(questions)
+          .where(eq(questions.bank_id, bankRow.id));
+
+        const insertedQuestions = await tx
+          .insert(questions)
+          .values(dto.questions.map((q, i) => ({
+            bank_id:     bankRow.id,
+            text:        q.text,
+            type:        q.type,
+            points:      q.points,
+            explanation: q.explanation ?? null,
+            position:    startPos + i,
+          })))
+          .returning();
+
+        const optionInserts = insertedQuestions.flatMap((qRow, qi) =>
+          dto.questions[qi].options.map((o, oi) => ({
+            question_id: qRow.id,
+            text:        o.text,
+            is_correct:  o.is_correct,
+            position:    oi,
+          }))
+        );
+        if (optionInserts.length > 0) {
+          await tx.insert(questionOptions).values(optionInserts);
+        }
+
+        // Collect unique tags
+        const uniqueTags = new Map<string, { name: string; color: string }>();
+        for (const q of dto.questions) {
+          for (const tag of q.tags ?? []) {
+            const key = tag.name.trim().toLowerCase();
+            if (key && !uniqueTags.has(key)) uniqueTags.set(key, { name: tag.name.trim(), color: tag.color });
+          }
+        }
+
+        const tagIdByKey = new Map<string, number>();
+        if (uniqueTags.size > 0) {
+          const insertedTags = await tx
+            .insert(questionTags)
+            .values([...uniqueTags.entries()].map(([, t]) => ({ bank_id: bankRow.id, name: t.name, color: t.color })))
+            .returning();
+          insertedTags.forEach((t) => tagIdByKey.set(t.name.trim().toLowerCase(), t.id));
+        }
+
+        const assignments = insertedQuestions.flatMap((qRow, qi) =>
+          (dto.questions[qi].tags ?? [])
+            .map((tag) => tagIdByKey.get(tag.name.trim().toLowerCase()))
+            .filter((tagId): tagId is number => tagId !== undefined)
+            .map((tag_id) => ({ question_id: qRow.id, tag_id }))
+        );
+        if (assignments.length > 0) {
+          await tx.insert(questionTagAssignments).values(assignments);
+        }
+
+        return { id: bankRow.id, name: bankRow.name, questionCount: insertedQuestions.length };
+      });
+
+      return Ok(result);
+    } catch (err) {
+      this.logger.error("[QuestionBankRepository.importBank]", err);
+      return Err("Greška pri uvozu banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

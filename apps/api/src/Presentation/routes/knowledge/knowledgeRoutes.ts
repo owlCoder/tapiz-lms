@@ -12,7 +12,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseParams } from "../../middleware/validate";
 import { parseBody } from "../../middleware/validate";
 import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../../schemas/knowledge/quizSchemas";
-import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema } from "../../schemas/knowledge/bankSchemas";
+import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema, bulkSetQuestionTagsBodySchema } from "../../schemas/knowledge/bankSchemas";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,
@@ -70,6 +70,13 @@ export function createKnowledgeRouter(
       const result = await tagService.deleteTag(tagId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return c.json({ message: "Tag obrisan" });
+    });
+
+    r.put("/questions/bulk-tags", authenticate, authorize("assistant"), async (c) => {
+      const body = await parseBody(c, bulkSetQuestionTagsBodySchema);
+      const result = await tagService.setBulkQuestionTags(body.assignments);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json({ message: "Tagovi postavljeni" });
     });
 
     r.put("/questions/:questionId/tags", authenticate, authorize("assistant"), async (c) => {

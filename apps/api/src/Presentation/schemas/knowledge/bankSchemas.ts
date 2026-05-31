@@ -56,6 +56,30 @@ export const setQuestionTagsBodySchema = z.object({
   tagIds: z.array(id),
 });
 
+export const bulkSetQuestionTagsBodySchema = z.object({
+  assignments: z.array(z.object({
+    questionId: id,
+    tagIds: z.array(id),
+  })).min(1).max(500),
+});
+
+const importTagSchema = z.object({
+  name:  nonEmptyString.max(50),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#6366f1"),
+});
+
+export const importBankBodySchema = z.object({
+  name: nonEmptyString.max(200),
+  questions: z.array(z.object({
+    text:        nonEmptyString,
+    type:        questionTypeSchema.default("single"),
+    points:      z.number().positive(),
+    explanation: z.string().optional(),
+    options:     z.array(z.object({ text: nonEmptyString.max(500), is_correct: z.boolean() })).min(2),
+    tags:        z.array(importTagSchema).optional(),
+  })).min(1).max(500),
+});
+
 export const drawByDistributionBodySchema = z.object({
   distribution: z.array(z.object({
     tagId: id,

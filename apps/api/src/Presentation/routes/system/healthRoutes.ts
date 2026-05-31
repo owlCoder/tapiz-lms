@@ -4,42 +4,75 @@ import { db, pool } from "../../../Infrastructure/db/index";
 import { sql } from "drizzle-orm";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
+import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
+
+const HEALTH_CACHE_TTL = 1800; // 30 min — DB status doesn't change frequently
+const HEALTH_CACHE_KEY = cacheKey("health", "full");
 
 export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   const router = new Hono();
 
-  // Full health — used by the dashboard.
+  // Full health — used by the dashboard. Cached 30 min so 500 concurrent students
+  // don't each fire a SELECT 1 against the DB on page load.
   router.get("/", async (c) => {
-    let dbStatus = "disconnected";
-    let dbLatencyMs: number | null = null;
-    let poolSize = 0;
-    let activeConnections = 0;
+    const cached = await getOrSet(HEALTH_CACHE_KEY, HEALTH_CACHE_TTL, async () => {
+      let dbStatus = "disconnected";
+      let dbLatencyMs: number | null = null;
+      let poolSize = 0;
+      let activeConnections = 0;
 
-    try {
-      const start = Date.now();
-      await db.execute(sql`SELECT 1`);
-      dbLatencyMs = Date.now() - start;
-      dbStatus = "connected";
-      poolSize = pool.totalCount ?? 0;
-      activeConnections = pool.idleCount !== undefined ? pool.totalCount - pool.idleCount : 0;
-    } catch (err) {
-      dbStatus = "error";
-      logger.error("[Health] DB check failed", err);
-    }
+      try {
+        const start = Date.now();
+        await db.execute(sql`SELECT 1`);
+        dbLatencyMs = Date.now() - start;
+        dbStatus = "connected";
+        poolSize = pool.totalCount ?? 0;
+        activeConnections = pool.idleCount !== undefined ? pool.totalCount - pool.idleCount : 0;
+      } catch (err) {
+        dbStatus = "error";
+        logger.error("[Health] DB check failed", err);
+      }
 
-    const healthy = dbStatus === "connected";
+      return {
+        dbStatus,
+        dbLatencyMs,
+        poolSize,
+        activeConnections,
+        version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
+        environment: process.env.NODE_ENV ?? "development",
+        node: { version: process.version, platform: os.platform(), arch: os.arch() },
+      };
+    }).catch(async () => {
+      // Valkey down — fall back to live DB check
+      let dbStatus = "disconnected";
+      let dbLatencyMs: number | null = null;
+      try {
+        const start = Date.now();
+        await db.execute(sql`SELECT 1`);
+        dbLatencyMs = Date.now() - start;
+        dbStatus = "connected";
+      } catch { dbStatus = "error"; }
+      return { dbStatus, dbLatencyMs, poolSize: 0, activeConnections: 0,
+        version: process.env.npm_package_version ?? "1.0.0",
+        environment: process.env.NODE_ENV ?? "development",
+        node: { version: process.version, platform: os.platform(), arch: os.arch() },
+      };
+    });
+
+    const healthy = cached.dbStatus === "connected";
     return c.json({
       status: healthy ? "healthy" : "unhealthy",
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
       service: "tapiz-rest-api",
-      version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
-      environment: process.env.NODE_ENV ?? "development",
-      node: { version: process.version, platform: os.platform(), arch: os.arch() },
+      version: cached.version,
+      environment: cached.environment,
+      node: cached.node,
       database: {
-        status: dbStatus,
-        latency_ms: dbLatencyMs,
-        pool: { total: poolSize, active: activeConnections },
+        status: cached.dbStatus,
+        latency_ms: cached.dbLatencyMs,
+        pool: { total: cached.poolSize, active: cached.activeConnections },
       },
       memory: {
         rss_mb: Math.round(process.memoryUsage().rss / 1024 / 1024),

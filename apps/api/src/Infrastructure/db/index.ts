@@ -13,7 +13,7 @@ export const pool = new Pool({
   // per instance is sufficient. Aiven free tier allows 20 total connections —
   // keeping max=1 ensures we never exhaust them even under concurrent deploys.
   max: 1,
-  idleTimeoutMillis: 30000,
+  idleTimeoutMillis: 5000,
   connectionTimeoutMillis: 8000,
   statement_timeout: 8000,
   query_timeout: 8000,

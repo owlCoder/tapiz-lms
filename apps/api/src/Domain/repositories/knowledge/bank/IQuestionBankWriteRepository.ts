@@ -3,10 +3,13 @@ import type { QuestionBank } from "../../../models/QuestionBank";
 import type {
   CreateQuestionBankDto,
   UpdateQuestionBankDto,
+  ImportBankDto,
+  ImportBankResultDto,
 } from "../../../dto/knowledge/QuestionBankDto";
 
 export interface IQuestionBankWriteRepository {
   create(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>>;
   update(id: number, assistantId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>>;
   delete(id: number, assistantId: number): Promise<Result<boolean>>;
+  importBank(dto: ImportBankDto): Promise<Result<ImportBankResultDto>>;
 }

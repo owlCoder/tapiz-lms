@@ -13,6 +13,7 @@ import {
   createTagBodySchema,
   drawByDistributionBodySchema,
   drawRandomQuerySchema,
+  importBankBodySchema,
   pageQuerySchema,
   questionIdParamSchema,
   subjectIdParamSchema,
@@ -60,6 +61,15 @@ export function createBankRouter(
     const result = await bankService.drawRandomQuestions(bankId, count);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
+  });
+
+  // POST /knowledge/banks/subject/:subjectId/import
+  r.post("/subject/:subjectId/import", authenticate, authorize("assistant"), requireFeature("quizzes"), async (c) => {
+    const { subjectId } = parseParams(c, subjectIdParamSchema);
+    const body = await parseBody(c, importBankBodySchema);
+    const result = await bankService.importBank(c.get("user").sub, subjectId, body.name, body.questions);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value, 201);
   });
 
   // POST /knowledge/banks/subject/:subjectId

@@ -8,5 +8,6 @@ export interface IQuestionTagService {
   createTag(bankId: number, assistantId: number, name: string, color?: string): Promise<Result<QuestionTag>>;
   deleteTag(tagId: number, assistantId: number): Promise<Result<void>>;
   setQuestionTags(questionId: number, assistantId: number, tagIds: number[]): Promise<Result<void>>;
+  setBulkQuestionTags(assignments: Array<{ questionId: number; tagIds: number[] }>): Promise<Result<void>>;
   drawByDistribution(bankId: number, assistantId: number, distribution: TagDistributionEntryDto[]): Promise<Result<QuestionDrawDto[]>>;
 }

@@ -62,6 +62,21 @@ export interface UpdateQuestionDto {
   options?: { text: string; is_correct: boolean }[];
 }
 
+export interface ImportBankDto {
+  name: string;
+  subjectId: number;
+  assistantId: number;
+  questions: Array<CreateQuestionDto & {
+    tags?: Array<{ name: string; color: string }>;
+  }>;
+}
+
+export interface ImportBankResultDto {
+  id: number;
+  name: string;
+  questionCount: number;
+}
+
 export interface QuestionDrawDto {
   id: number;
   text: string;

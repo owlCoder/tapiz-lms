@@ -4,6 +4,7 @@ import type { QuestionBank } from "../../models/QuestionBank";
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
+  ImportBankDto, ImportBankResultDto,
 } from "../../dto/knowledge/QuestionBankDto";
 
 export interface IQuestionBankService {
@@ -19,4 +20,5 @@ export interface IQuestionBankService {
   addQuestionsBulk(assistantId: number, bankId: number, questions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>>;
   updateQuestion(assistantId: number, bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
   deleteQuestion(assistantId: number, bankId: number, questionId: number): Promise<Result<void>>;
+  importBank(assistantId: number, subjectId: number, name: string, questions: ImportBankDto["questions"]): Promise<Result<ImportBankResultDto>>;
 }

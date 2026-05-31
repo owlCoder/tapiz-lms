@@ -39,6 +39,10 @@ export class QuestionTagService implements IQuestionTagService {
     return this.tagRepo.setTagsForQuestion(questionId, tagIds);
   }
 
+  async setBulkQuestionTags(assignments: Array<{ questionId: number; tagIds: number[] }>): Promise<Result<void>> {
+    return this.tagRepo.setBulkQuestionTags(assignments);
+  }
+
   async drawByDistribution(
     bankId: number,
     assistantId: number,

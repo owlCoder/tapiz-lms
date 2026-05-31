@@ -11,6 +11,11 @@ import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Student } from "../../../Domain/models/Student";
 import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
 import { addEnrolledStudent, removeEnrolledStudent } from "../../../Infrastructure/cache/scanCache";
+import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
+
+const ENROLLED_SUBJECTS_TTL = 120;
+const enrolledSubjectsKey = (studentId: number) => cacheKey("subjects", "student", studentId);
 
 export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   constructor(
@@ -21,6 +26,12 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
   ) {}
 
   async getStudentSubjects(studentId: number): Promise<Result<Subject[]>> {
+    const data = await getOrSet(
+      enrolledSubjectsKey(studentId),
+      ENROLLED_SUBJECTS_TTL,
+      () => this.subjectEnrollmentRepo.findStudentSubjects(studentId).then((r) => { if (!r.ok) throw new Error(r.error); return r.value; }),
+    ).catch(() => null);
+    if (data) return Ok(data);
     return this.subjectEnrollmentRepo.findStudentSubjects(studentId);
   }
 
@@ -43,6 +54,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subjectId);
     if (!enrollResult.ok) return enrollResult;
     addEnrolledStudent(studentId, subjectId).catch(() => {});
+    invalidate(enrolledSubjectsKey(studentId)).catch(() => {});
     return Ok(undefined);
   }
 
@@ -56,7 +68,10 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
     const result = await this.subjectEnrollmentRepo.enrollStudentsBulk(studentIds, subjectId);
     if (!result.ok) return result;
-    await Promise.all(result.value.enrolled.map(id => addEnrolledStudent(id, subjectId).catch(() => {})));
+    await Promise.all(result.value.enrolled.map(id => Promise.all([
+      addEnrolledStudent(id, subjectId).catch(() => {}),
+      invalidate(enrolledSubjectsKey(id)).catch(() => {}),
+    ])));
     return result;
   }
 
@@ -71,6 +86,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     const result = await this.subjectEnrollmentRepo.unenrollStudent(studentId, subjectId);
     if (!result.ok) return result;
     removeEnrolledStudent(studentId, subjectId).catch(() => {});
+    invalidate(enrolledSubjectsKey(studentId)).catch(() => {});
     return Ok(undefined);
   }
 
@@ -104,6 +120,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     const enrollResult = await this.subjectEnrollmentRepo.enrollStudent(studentId, subjectId);
     if (!enrollResult.ok) return enrollResult;
     addEnrolledStudent(studentId, subjectId).catch(() => {});
+    invalidate(enrolledSubjectsKey(studentId)).catch(() => {});
     return Ok(undefined);
   }
 
@@ -115,6 +132,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     const result = await this.subjectEnrollmentRepo.unenrollStudent(studentId, subjectId);
     if (!result.ok) return result;
     removeEnrolledStudent(studentId, subjectId).catch(() => {});
+    invalidate(enrolledSubjectsKey(studentId)).catch(() => {});
     return Ok(undefined);
   }
 }

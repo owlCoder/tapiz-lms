@@ -6,6 +6,11 @@ import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge
 import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
 import type { QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizCrudService";
+import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
+
+const quizDetailKey = (id: number) => cacheKey("quiz", id, "detail");
+const quizQuestionsKey = (id: number) => cacheKey("quiz", id, "questions");
 
 export class QuizCrudService implements IQuizCrudService {
   constructor(
@@ -36,13 +41,20 @@ export class QuizCrudService implements IQuizCrudService {
     const ownerResult = await this.quizReadRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
-    return this.quizWriteRepo.update(quizId, assistantId, dto);
+    const result = await this.quizWriteRepo.update(quizId, assistantId, dto);
+    if (result.ok) {
+      invalidate(quizDetailKey(quizId)).catch(() => {});
+      invalidate(quizQuestionsKey(quizId)).catch(() => {});
+    }
+    return result;
   }
 
   async deleteQuiz(assistantId: number, quizId: number): Promise<Result<void>> {
     const result = await this.quizWriteRepo.delete(quizId, assistantId);
     if (!result.ok) return result;
     if (!result.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    invalidate(quizDetailKey(quizId)).catch(() => {});
+    invalidate(quizQuestionsKey(quizId)).catch(() => {});
     return Ok(undefined);
   }
 }
