@@ -71,6 +71,21 @@ export const bankService = {
   setQuestionTags: (questionId: number, tagIds: number[]) =>
     apiClient.put<{ message: string }>(`/knowledge/questions/${questionId}/tags`, { tagIds }),
 
+  setBulkQuestionTags: (assignments: Array<{ questionId: number; tagIds: number[] }>) =>
+    apiClient.put<{ message: string }>(`/knowledge/questions/bulk-tags`, { assignments }),
+
+  importBank: (subjectId: number, name: string, questions: Array<{
+    text: string;
+    type: "single" | "multiple" | "truefalse";
+    points: number;
+    explanation?: string;
+    options: { text: string; is_correct: boolean }[];
+    tags?: { name: string; color: string }[];
+  }>) => apiClient.post<{ id: number; name: string; questionCount: number }>(
+    `/knowledge/banks/subject/${subjectId}/import`,
+    { name, questions },
+  ),
+
   drawByDistribution: (bankId: number, distribution: { tagId: number; count: number }[]) =>
     apiClient.post<QuestionDrawDto[]>(`/knowledge/banks/${bankId}/draw-by-distribution`, { distribution }),
 };

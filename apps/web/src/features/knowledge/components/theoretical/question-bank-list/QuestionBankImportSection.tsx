@@ -5,7 +5,6 @@ import { qk } from "../../../../../shared/queryKeys";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { bankService } from "../../../services/knowledgeService";
 import * as Icon from "../../../../../shared/components/icons";
-import type { QuestionDetailDto } from "../../../models/QuestionBank";
 import { QuestionBankImportControls } from "./QuestionBankImportControls";
 import { QuestionImportPreview } from "./QuestionImportPreview";
 import type { ImportedQuestionDraft, QuestionBankImportSectionProps } from "./types";
@@ -31,60 +30,25 @@ export function QuestionBankImportSection({ subjectId, onImported }: QuestionBan
       if (!sanitizedBankName) throw new Error("missing-bank-name");
 
       const validQuestions = importedQuestions
-        .map((question) => ({
-          ...question,
-          text: question.text.trim(),
-          explanation: question.explanation.trim(),
-          options: ensureValidOptions(question.type, question.options),
+        .map((q) => ({
+          text:        q.text.trim(),
+          type:        q.type,
+          points:      q.points,
+          explanation: q.explanation.trim(),
+          options:     ensureValidOptions(q.type, q.options),
+          tags:        q.tags.map((t) => ({ name: t.name.trim(), color: t.color?.trim() || "#6366f1" })).filter((t) => t.name),
         }))
-        .filter((question) => question.text.length > 0 && question.options.length >= 2);
+        .filter((q) => q.text.length > 0 && q.options.length >= 2);
 
       if (validQuestions.length === 0) throw new Error("missing-questions");
 
-      const createdBank = await bankService.create(subjectId, sanitizedBankName);
-      const newBankId = createdBank.data.id;
-      const bulkPayload = validQuestions.map((question) => ({
-        text: question.text,
-        type: question.type,
-        points: question.points,
-        explanation: question.explanation,
-        options: question.options,
-      }));
-
-      const createdQuestionsResponse = await bankService.addQuestionsBulk(newBankId, bulkPayload);
-      const createdQuestions = createdQuestionsResponse.data;
-      const uniqueTagByName = new Map<string, { name: string; color: string }>();
-
-      validQuestions.forEach((question) => {
-        question.tags.forEach((tag) => {
-          const normalized = tag.name.trim().toLowerCase();
-          if (!normalized) return;
-          if (!uniqueTagByName.has(normalized)) {
-            uniqueTagByName.set(normalized, { name: tag.name.trim(), color: tag.color?.trim() || "#6366f1" });
-          }
-        });
-      });
-
-      const tagIdByName = new Map<string, number>();
-      for (const [normalizedName, tagData] of uniqueTagByName.entries()) {
-        const createdTag = await bankService.createTag(newBankId, tagData.name, tagData.color);
-        tagIdByName.set(normalizedName, createdTag.data.id);
-      }
-
-      const tagAssignments: Array<Promise<unknown>> = [];
-      createdQuestions.forEach((createdQuestion: QuestionDetailDto, index: number) => {
-        const tagIds = validQuestions[index].tags
-          .map((tag) => tagIdByName.get(tag.name.trim().toLowerCase()))
-          .filter((tagId): tagId is number => typeof tagId === "number");
-        if (tagIds.length > 0) tagAssignments.push(bankService.setQuestionTags(createdQuestion.id, tagIds));
-      });
-      await Promise.all(tagAssignments);
+      const { data } = await bankService.importBank(subjectId, sanitizedBankName, validQuestions);
 
       await queryClient.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
-      await queryClient.invalidateQueries({ queryKey: qk.questionBank(newBankId) });
-      await queryClient.invalidateQueries({ queryKey: qk.bankTags(newBankId) });
+      await queryClient.invalidateQueries({ queryKey: qk.questionBank(data.id) });
+      await queryClient.invalidateQueries({ queryKey: qk.bankTags(data.id) });
 
-      return { count: createdQuestions.length, bankId: newBankId };
+      return { count: data.questionCount, bankId: data.id };
     },
     onSuccess: ({ count, bankId }) => {
       showToast(t("banks.importSuccess", { count }), true);
