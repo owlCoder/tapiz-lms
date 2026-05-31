@@ -1,4 +1,4 @@
-import { sql, desc } from "drizzle-orm";
+import { sql, desc, inArray } from "drizzle-orm";
 import { db } from "../../../Infrastructure/db/index";
 import { incidents, incident_updates, uptime_checks } from "../../../Infrastructure/db/schema/status.schema";
 import type { IncidentTranslations } from "../../../Infrastructure/db/schema/status.schema";
@@ -63,7 +63,7 @@ export async function fetchIncidents(): Promise<{
     ? await db
         .select()
         .from(incident_updates)
-        .where(sql`incident_id = ANY(ARRAY[${sql.raw(incidentIds.join(","))}]::int[])`)
+        .where(inArray(incident_updates.incident_id, incidentIds))
         .orderBy(desc(incident_updates.created_at))
     : [];
 

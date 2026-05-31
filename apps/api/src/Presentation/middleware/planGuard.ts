@@ -12,11 +12,7 @@ export const requireFeature = (feature: FeatureKey) =>
     const user = c.get("user");
     if (!hasFeature(user.plan, feature)) {
       return c.json(
-        {
-          error: "PLAN_LIMIT_REACHED",
-          message: `Ova funkcionalnost nije dostupna na ${user.plan} planu.`,
-          upgradeRequired: true,
-        },
+        { message: `Ova funkcionalnost nije dostupna na ${user.plan} planu.` },
         403,
       );
     }

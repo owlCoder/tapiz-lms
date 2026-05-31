@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, checkUploadSize } from "../../middleware/validate";
+import { parseBody, parseParams, checkUploadSize, checkUploadMime } from "../../middleware/validate";
 import type { IPracticalActivityService } from "../../../Domain/services/knowledge/IPracticalActivityService";
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
 import {
@@ -83,6 +83,7 @@ export function createPracticalRouter(practicalService: IPracticalActivityServic
 
     const file   = fileField as File;
     checkUploadSize(c, file);
+    checkUploadMime(file);
     const buffer = Buffer.from(await file.arrayBuffer());
 
     const result = await practicalService.uploadAttachment(

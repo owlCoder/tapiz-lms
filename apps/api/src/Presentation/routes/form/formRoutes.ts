@@ -42,7 +42,8 @@ export function createFormRouter(formService: IFormService): Hono {
     ]);
     if (!statsResult.ok) return sendError(c, statsResult.error, statsResult.statusCode);
     if (!statsResult.value) return c.json({ error: "Forma nije pronađena" }, 404);
-    return c.json({ stats: statsResult.value, data: dataResult.ok ? (dataResult.value ?? null) : null });
+    if (!dataResult.ok) return sendError(c, dataResult.error, dataResult.statusCode);
+    return c.json({ stats: statsResult.value, data: dataResult.value ?? null });
   });
 
   r.post("/public/:token/submit", async (c) => {
@@ -92,7 +93,6 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.put("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
-    parseParams(c, formIdParamSchema);
     const body = await parseBody(c, updateResponseSchema);
     const { responseId } = parseParams(c, responseIdParamSchema);
     const result = await svc.updateResponse(responseId, c.get("user").sub, body.answers);
@@ -102,7 +102,6 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   r.delete("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
-    parseParams(c, formIdParamSchema);
     const { responseId } = parseParams(c, responseIdParamSchema);
     const result = await svc.deleteResponse(responseId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

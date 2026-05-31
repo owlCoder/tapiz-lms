@@ -4,10 +4,19 @@ const id = z.coerce.number().int().positive();
 const token = z.string().trim().min(1);
 const answerValueSchema = z.union([z.string(), z.array(z.string())]);
 
+const questionSchema = z.object({
+  id: z.number().int().optional(),
+  label: z.string().min(1),
+  type: z.string().min(1),
+  required: z.boolean(),
+  options: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).optional(),
+  position: z.number().int().optional(),
+});
+
 export const createFormSchema = z.object({
   title: z.string().min(1).max(200),
   description: z.string().optional(),
-  questions: z.array(z.any()).optional(),
+  questions: z.array(questionSchema).optional(),
   openAt: z.string().datetime().nullable().optional(),
   closeAt: z.string().datetime().nullable().optional(),
 });
@@ -15,7 +24,7 @@ export const createFormSchema = z.object({
 export const updateFormSchema = z.object({
   title: z.string().min(1).max(200).optional(),
   description: z.string().optional(),
-  questions: z.array(z.any()).optional(),
+  questions: z.array(questionSchema).optional(),
   isActive: z.boolean().optional(),
   isResultsPublic: z.boolean().optional(),
   openAt: z.string().datetime().nullable().optional(),

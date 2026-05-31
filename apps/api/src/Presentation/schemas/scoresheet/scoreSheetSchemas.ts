@@ -13,7 +13,30 @@ export const renameSheetSchema = z.object({
 });
 
 export const restoreSnapshotSchema = z.object({
-  snapshot: z.any(),
+  snapshot: z.object({
+    id: z.number().int(),
+    name: z.string(),
+    academicYear: z.string(),
+    isLocked: z.boolean().optional(),
+    subject: z.object({ id: z.number().int(), name: z.string(), code: z.string() }),
+    columns: z.array(z.object({
+      id: z.number().int(),
+      name: z.string(),
+      type: z.enum(["text", "number", "formula"]),
+      maxPoints: z.number().nullable(),
+      position: z.number().int(),
+      formula: z.string().nullable(),
+    })),
+    rows: z.array(z.object({
+      id: z.number().int(),
+      position: z.number().int(),
+      studentId: z.number().nullable(),
+      studentName: z.string().nullable(),
+      indexNumber: z.string().nullable(),
+      transferredFromYear: z.string().nullable(),
+      computedCells: z.record(z.string(), z.string()),
+    })),
+  }),
 });
 
 export const addColumnSchema = z.object({
@@ -49,7 +72,10 @@ export const addRowSchema = z.object({
 export const transferSchema = z.object({
   sourceSheetId: z.number().int().positive(),
   targetSheetId: z.number().int().positive(),
-  columnMapping: z.array(z.any()),
+  columnMapping: z.array(z.object({
+    sourceColId: z.number().int().positive(),
+    targetColId: z.number().int().positive(),
+  })),
 });
 
 export const sheetIdParamSchema = z.object({

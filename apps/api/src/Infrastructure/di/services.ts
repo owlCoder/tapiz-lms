@@ -6,6 +6,7 @@ import { TwoFactorService }              from "../../Application/services/auth/t
 import { StudentAccountService }         from "../../Application/services/auth/account/StudentAccountService";
 import { AssistantAccountService }       from "../../Application/services/auth/account/AssistantAccountService";
 import { LoginService }                  from "../../Application/services/auth/LoginService";
+import { TokenBuilderService }           from "../../Application/services/auth/TokenBuilderService";
 import { AdminAuthService }              from "../../Application/services/auth/AdminAuthService";
 import { AuthService }                   from "../../Application/services/auth/AuthService";
 import { PlanService }                   from "../../Application/services/plan/PlanService";
@@ -104,7 +105,8 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const twoFactorService     = new TwoFactorService(r.studentRepo, r.assistantRepo, emailService, logger, r.superAdminRepo, r.facultyManagerRepo);
   const studentAccountSvc    = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo);
   const assistantAccountSvc  = new AssistantAccountService(r.assistantRepo, emailService);
-  const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenService, planService, r.universityRepo, r.facultyRepo, r.superAdminRepo, r.facultyManagerRepo, logger);
+  const tokenBuilder         = new TokenBuilderService(tokenService, planService, r.universityRepo, r.facultyRepo);
+  const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenBuilder, r.superAdminRepo, r.facultyManagerRepo, logger);
   const adminAuthService     = new AdminAuthService(twoFactorService, r.superAdminRepo, r.facultyManagerRepo, r.facultyRepo, r.universityRepo, tokenService, planService);
   const authService          = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, r.subjectAssistantRepo);
 

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "crypto";
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
@@ -16,7 +17,9 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   // POST /flush — protected external cron endpoint; requires CRON_SECRET bearer token
   r.post("/flush", async (c) => {
     const secret = process.env.CRON_SECRET;
-    if (!secret || c.req.header("authorization") !== `Bearer ${secret}`) {
+    const provided = Buffer.from(c.req.header("authorization") ?? "");
+    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
+    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     await flushAll();

@@ -4,6 +4,38 @@ import { HTTPException } from "hono/http-exception";
 
 const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB
 
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "application/zip",
+  "application/x-zip-compressed",
+  "text/plain",
+  "text/csv",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/svg+xml",
+  "video/mp4",
+  "video/webm",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/ogg",
+]);
+
+/** Rejects the request with 415 if the file MIME type is not in the allowed list. */
+export function checkUploadMime(file: File): void {
+  const mime = file.type || "application/octet-stream";
+  if (!ALLOWED_MIME_TYPES.has(mime)) {
+    throw new HTTPException(415, { message: `Tip fajla nije dozvoljen: ${mime}` });
+  }
+}
+
 /** Rejects the request with 413 if the file exceeds MAX_UPLOAD_BYTES.
  *  Must be called before arrayBuffer() to avoid buffering oversized data. */
 export function checkUploadSize(c: Context, file: File): void {

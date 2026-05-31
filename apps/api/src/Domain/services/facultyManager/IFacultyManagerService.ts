@@ -3,10 +3,12 @@ import type { Assistant } from "../../models/Assistant";
 import type { Department } from "../../models/Department";
 import type { Chair } from "../../models/Chair";
 import type { StudyProgram } from "../../models/StudyProgram";
+import type { FacultyManager } from "../../models/FacultyManager";
+import type { Student } from "../../models/Student";
 import type { ChairUpdateDto, CreateFacultyAssistantDto, DepartmentUpdateDto } from "../../dto/facultyManager/FacultyManagerPayloadDto";
 
 export interface IFacultyManagerService {
-  getProfile(managerId: number): Promise<Result<any>>;
+  getProfile(managerId: number): Promise<Result<FacultyManager | null>>;
 
   getDepartments(facultyId: number): Promise<Result<Department[]>>;
   createDepartment(facultyId: number, name: string, shortName?: string): Promise<Result<Department>>;
@@ -25,9 +27,9 @@ export interface IFacultyManagerService {
   updateAssistant(id: number, facultyId: number, data: Partial<Pick<Assistant, "firstName" | "lastName" | "email" | "departmentId" | "chairId">>): Promise<Result<void>>;
   activateAssistant(id: number, facultyId: number, isActive: boolean): Promise<Result<void>>;
 
-  getStudents(facultyId: number): Promise<Result<any>>;
-  getStudentById(id: number, facultyId: number): Promise<Result<any>>;
-  getPendingStudents(facultyId: number): Promise<Result<any>>;
+  getStudents(facultyId: number): Promise<Result<Student[]>>;
+  getStudentById(id: number, facultyId: number): Promise<Result<Student>>;
+  getPendingStudents(facultyId: number): Promise<Result<Student[]>>;
   activateStudent(id: number, facultyId: number, isActive: boolean): Promise<Result<void>>;
   approveStudent(id: number, facultyId: number): Promise<Result<void>>;
 
