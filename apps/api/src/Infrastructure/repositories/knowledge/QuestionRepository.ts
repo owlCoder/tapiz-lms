@@ -266,10 +266,32 @@ export class QuestionRepository implements IQuestionRepository {
 
       const questionIds = questionRows.map(q => q.id);
       const optsByQ = await loadOptionsByQuestion(this.db, questionIds);
+      const tagRows = questionIds.length > 0
+        ? await this.db
+            .select({
+              questionId: questionTagAssignments.question_id,
+              id: questionTags.id,
+              name: questionTags.name,
+              color: questionTags.color,
+            })
+            .from(questionTagAssignments)
+            .innerJoin(questionTags, eq(questionTagAssignments.tag_id, questionTags.id))
+            .where(inArray(questionTagAssignments.question_id, questionIds))
+            .orderBy(asc(questionTags.name))
+        : [];
+      const tagsByQuestion = new Map<number, Array<{ id: number; name: string; color: string }>>();
+      for (const row of tagRows) {
+        const existing = tagsByQuestion.get(row.questionId) ?? [];
+        existing.push({ id: row.id, name: row.name, color: row.color });
+        tagsByQuestion.set(row.questionId, existing);
+      }
 
       const totalNum = Number(total);
       return Ok({
-        data: questionRows.map(q => mapQuestionDetailDto(q, optsByQ.get(q.id) ?? [])),
+        data: questionRows.map((q) => ({
+          ...mapQuestionDetailDto(q, optsByQ.get(q.id) ?? []),
+          tags: tagsByQuestion.get(q.id) ?? [],
+        })),
         total: totalNum,
         page: query.page,
         limit: query.limit,
