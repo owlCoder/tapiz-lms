@@ -1,6 +1,6 @@
 import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questions, questionOptions, questionTagAssignments, questionTags } from "../../db/schema";
+import { questions, questionOptions, questionTagAssignments, questionTags, quizAttempts, quizQuestions } from "../../db/schema";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type {
   QuestionDetailDto,
@@ -13,6 +13,8 @@ import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
+import { invalidate } from "../../cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
 
 function groupById<T>(items: T[], keyFn: (item: T) => number): Map<number, T[]> {
   const map = new Map<number, T[]>();
@@ -27,6 +29,32 @@ function groupById<T>(items: T[], keyFn: (item: T) => number): Map<number, T[]> 
 
 export class QuestionRepository implements IQuestionRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
+
+  private async _linkedQuizIds(questionId: number): Promise<number[]> {
+    const rows = await this.db
+      .select({ quizId: quizQuestions.quiz_id })
+      .from(quizQuestions)
+      .where(eq(quizQuestions.question_id, questionId));
+    return [...new Set(rows.map((r) => r.quizId))];
+  }
+
+  private async _hasStartedAttempts(questionId: number): Promise<boolean> {
+    const rows = await this.db
+      .select({ id: quizAttempts.id })
+      .from(quizQuestions)
+      .innerJoin(quizAttempts, eq(quizAttempts.quiz_id, quizQuestions.quiz_id))
+      .where(eq(quizQuestions.question_id, questionId))
+      .limit(1);
+    return rows.length > 0;
+  }
+
+  private async _invalidateQuizCaches(quizIds: number[]): Promise<void> {
+    if (quizIds.length === 0) return;
+    await Promise.all(quizIds.flatMap((quizId) => [
+      invalidate(cacheKey("quiz", quizId, "detail")),
+      invalidate(cacheKey("quiz", quizId, "questions")),
+    ]));
+  }
 
   async addQuestion(bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
@@ -118,6 +146,11 @@ export class QuestionRepository implements IQuestionRepository {
 
   async updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
+      if (await this._hasStartedAttempts(questionId)) {
+        return Err("Pitanje je zaključano jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
+      }
+      const linkedQuizIds = await this._linkedQuizIds(questionId);
+
       const values: Partial<typeof questions.$inferInsert> = {};
       if (dto.text        !== undefined) values.text        = dto.text;
       if (dto.type        !== undefined) values.type        = dto.type;
@@ -152,6 +185,7 @@ export class QuestionRepository implements IQuestionRepository {
         .where(eq(questionOptions.question_id, questionId))
         .orderBy(asc(questionOptions.position));
 
+      this._invalidateQuizCaches(linkedQuizIds).catch(() => {});
       return Ok(mapQuestionDetailDto(qRow, optRows));
     } catch (err) {
       this.logger.error("[QuestionRepository.updateQuestion]", err);
@@ -161,9 +195,14 @@ export class QuestionRepository implements IQuestionRepository {
 
   async deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>> {
     try {
+      if (await this._hasStartedAttempts(questionId)) {
+        return Err("Pitanje je zaključano jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
+      }
+      const linkedQuizIds = await this._linkedQuizIds(questionId);
       const result = await this.db
         .delete(questions)
         .where(and(eq(questions.id, questionId), eq(questions.bank_id, bankId)));
+      this._invalidateQuizCaches(linkedQuizIds).catch(() => {});
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
       this.logger.error("[QuestionRepository.deleteQuestion]", err);

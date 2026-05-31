@@ -1,5 +1,9 @@
 import { getValkeyClient } from "./valkeyClient";
 
+const SINGLEFLIGHT_LOCK_TTL_MS = 3000;
+const SINGLEFLIGHT_WAIT_MS = 50;
+const SINGLEFLIGHT_MAX_WAITS = 20;
+
 export async function getOrSet<T>(
   key: string,
   ttlSeconds: number,
@@ -15,13 +19,36 @@ export async function getOrSet<T>(
     //
   }
 
-  const fresh = await fetchFn();
+  const lockKey = `${key}:lock`;
   try {
-    await redis.setex(key, ttlSeconds, JSON.stringify(fresh));
+    const lock = await redis.set(lockKey, "1", "PX", SINGLEFLIGHT_LOCK_TTL_MS, "NX");
+    if (!lock) {
+      // Another request is already fetching the value; wait briefly for cache fill.
+      for (let i = 0; i < SINGLEFLIGHT_MAX_WAITS; i++) {
+        await new Promise((resolve) => setTimeout(resolve, SINGLEFLIGHT_WAIT_MS));
+        const cached = await redis.get(key);
+        if (cached !== null) return JSON.parse(cached) as T;
+      }
+    }
   } catch {
     //
   }
-  return fresh;
+
+  try {
+    const fresh = await fetchFn();
+    try {
+      await redis.setex(key, ttlSeconds, JSON.stringify(fresh));
+    } catch {
+      //
+    }
+    return fresh;
+  } finally {
+    try {
+      await redis.del(lockKey);
+    } catch {
+      //
+    }
+  }
 }
 
 export async function invalidate(key: string): Promise<void> {

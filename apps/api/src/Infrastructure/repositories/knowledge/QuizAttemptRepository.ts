@@ -42,8 +42,8 @@ export class QuizAttemptRepository implements IQuizAttemptRepository {
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
     return this.lifecycle.saveDraft(attemptId, studentId, answers);
   }
-  submitAttempt(attemptId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
-    return this.lifecycle.submitAttempt(attemptId, score, maxScore, answers);
+  submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
+    return this.lifecycle.submitAttempt(attemptId, studentId, score, maxScore, answers);
   }
   findStudentAttempts(quizId: number, studentId: number): Promise<Result<QuizAttempt[]>> {
     return this.lifecycle.findStudentAttempts(quizId, studentId);

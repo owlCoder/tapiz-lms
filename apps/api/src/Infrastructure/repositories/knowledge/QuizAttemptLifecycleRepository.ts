@@ -224,10 +224,21 @@ export class QuizAttemptLifecycleRepository {
     }
   }
 
-  async submitAttempt(attemptId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
+  async submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>> {
     try {
-      await this.db.transaction(async (tx) => {
-        await tx.update(quizAttempts).set({ submittedAt: new Date(), score, maxScore }).where(eq(quizAttempts.id, attemptId));
+      const submittedAt = new Date();
+      const updateResult = await this.db.transaction(async (tx) => {
+        const updated = await tx
+          .update(quizAttempts)
+          .set({ submittedAt, score, maxScore })
+          .where(and(
+            eq(quizAttempts.id, attemptId),
+            eq(quizAttempts.student_id, studentId),
+            isNull(quizAttempts.submittedAt),
+          ))
+          .returning({ id: quizAttempts.id });
+        if (updated.length === 0) return false;
+
         if (answers.length > 0) {
           await tx.insert(attemptAnswers).values(
             answers.map(a => ({
@@ -237,12 +248,19 @@ export class QuizAttemptLifecycleRepository {
             }))
           ).onConflictDoNothing();
         }
+        return true;
       });
+      if (!updateResult) {
+        return Err("Pokušaj nije pronađen ili je već predat", StatusByCode[ErrorCode.VALIDATION]);
+      }
 
       // Invalidate attempt-questions cache — attempt is now immutable; no more resume calls expected.
-      // Draft key expires on its own TTL (studentId is part of the key, not available here).
-      // Fire-and-forget: submit already committed; stale questions key is never read post-submit.
-      getValkeyClient().del(attemptQuestionsKey(attemptId)).catch(() => {});
+      // Draft key is deleted eagerly; cron still nullifies DB draftAnswers as a safety net.
+      // Fire-and-forget: submit is already committed.
+      getValkeyClient().del(
+        attemptQuestionsKey(attemptId),
+        attemptDraftKey(attemptId, studentId),
+      ).catch(() => {});
 
       return Ok(undefined);
     } catch (err) {

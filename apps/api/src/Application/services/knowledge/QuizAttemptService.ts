@@ -44,12 +44,7 @@ export class QuizAttemptService implements IQuizAttemptService {
   }
 
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
-    const [cachedQuiz, cachedQuestions, countResult, activeResult] = await Promise.all([
-      this._cachedQuiz(quizId),
-      this._cachedQuestions(quizId),
-      this.quizAttemptRepo.countAttempts(quizId, studentId),
-      this.quizAttemptRepo.findActiveAttempt(quizId, studentId),
-    ]);
+    const cachedQuiz = await this._cachedQuiz(quizId);
 
     // Fall back to DB if Valkey missed — rare (cold start or eviction)
     let quiz = cachedQuiz;
@@ -61,11 +56,15 @@ export class QuizAttemptService implements IQuizAttemptService {
     }
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
+    // Expiration cleanup must happen before active-attempt lookup to avoid
+    // returning an already-expired attempt on the first click.
+    const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId);
+    if (!expireResult.ok) return expireResult;
+    const [countResult, activeResult] = await Promise.all([
+      this.quizAttemptRepo.countAttempts(quizId, studentId),
+      this.quizAttemptRepo.findActiveAttempt(quizId, studentId),
+    ]);
     if (!activeResult.ok) return activeResult;
-
-    // Best-effort fire-and-forget — runs in both branches so expired attempts are cleaned up
-    // regardless of whether the student is resuming or starting fresh.
-    this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId).catch(() => {});
 
     // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
     if (activeResult.value) {
@@ -79,7 +78,7 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (!countResult.ok) return countResult;
     if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    let questions = cachedQuestions;
+    let questions = await this._cachedQuestions(quizId);
     if (!questions) {
       const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
       if (!r.ok) return r;
@@ -156,7 +155,7 @@ export class QuizAttemptService implements IQuizAttemptService {
 
     // Fetch score column in parallel with submit — only used if assistant linked a column.
     const [submitResult, colResult] = await Promise.all([
-      this.quizAttemptRepo.submitAttempt(attemptId, totalScore, maxScore, answers),
+      this.quizAttemptRepo.submitAttempt(attemptId, studentId, totalScore, maxScore, answers),
       quiz.scoreColumnId ? this.scoreColumnRepo.findColumnById(quiz.scoreColumnId) : Promise.resolve(null),
     ]);
     if (!submitResult.ok) return submitResult;

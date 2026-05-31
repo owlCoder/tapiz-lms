@@ -11,7 +11,14 @@ import { Result, Err, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { atomicScan, hasPendingOrCommitted, pendingCountForSession, flushForSession, FLUSH_THRESHOLD } from "../../../Infrastructure/cache/attendanceBuffer";
 import { PageQuery, PageResult } from "../../../shared/pagination";
-import { sessionScanKey, enrollmentSetKey, getSessionScanCache, isEnrolledCached } from "../../../Infrastructure/cache/scanCache";
+import {
+  sessionScanKey,
+  enrollmentSetKey,
+  getSessionScanCache,
+  isEnrolledCached,
+  setSessionScanCache,
+  addEnrolledStudent,
+} from "../../../Infrastructure/cache/scanCache";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
@@ -84,6 +91,14 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       if (new Date() > session.qrExpiresAt) return Err("QR kod je istekao. Zamolite asistenta da generiše novi.", StatusByCode[ErrorCode.GONE]);
       sessionNumber = session.sessionNumber;
       subjectId = session.subject?.id;
+      if (subjectId !== undefined) {
+        setSessionScanCache(dto.sessionId, {
+          token: session.qrToken,
+          expiresAt: session.qrExpiresAt.toISOString(),
+          subjectId,
+          sessionNumber: session.sessionNumber,
+        }).catch(() => {});
+      }
     }
 
     if (subjectId !== undefined) {
@@ -110,6 +125,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
         const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
         if (!enrolledResult.ok) return enrolledResult;
         if (!enrolledResult.value) return Err("Niste upisani na ovaj predmet.", StatusByCode[ErrorCode.FORBIDDEN]);
+        addEnrolledStudent(studentId, subjectId).catch(() => {});
       } else if (!cachedEnrolled) {
         return Err("Niste upisani na ovaj predmet.", StatusByCode[ErrorCode.FORBIDDEN]);
       }

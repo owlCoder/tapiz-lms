@@ -97,7 +97,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
           case "status": {
             // sort by absences ascending maps to status order Ispunio→Rizik→Nedovoljno
             const statusDir = sortDir === "asc" ? sql`ASC` : sql`DESC`;
-            return sql`(${subjectId}::int - att_count) ${statusDir}`;
+            return sql`((SELECT COUNT(*)::int FROM sessions WHERE subject_id = ${subjectId}) - att_count) ${statusDir}`;
           }
           default:        return sql`st."indexNumber"::int ASC`;
         }
@@ -180,7 +180,7 @@ export class AttendanceStatisticsRepository implements IAttendanceStatisticsRepo
                 st."firstName", st."lastName", st."indexNumber",
                 st."smer", st."enrollmentYear",
                 COALESCE(
-                  json_object_agg(s.id::text, TRUE) FILTER (WHERE s.id IS NOT NULL),
+                  json_object_agg(s.id::text, TRUE) FILTER (WHERE a.id IS NOT NULL),
                   '{}'::json
                 )                                                       AS sessions,
                 COUNT(a.id)::int                                        AS "totalCount"

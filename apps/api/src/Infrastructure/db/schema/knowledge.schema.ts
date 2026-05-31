@@ -2,6 +2,7 @@ import {
   pgTable, serial, varchar, integer, boolean, text, doublePrecision,
   smallint, jsonb, timestamp, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { assistants, students } from "./auth.schema";
 import { subjects } from "./subject.schema";
 
@@ -86,6 +87,7 @@ export const quizAttempts = pgTable("quiz_attempts", {
 }, (t) => [
   index("idx_quiz_attempts_quiz_student").on(t.quiz_id, t.student_id),
   index("idx_quiz_attempts_student").on(t.student_id),
+  uniqueIndex("uq_quiz_attempt_active").on(t.quiz_id, t.student_id).where(sql`${t.submittedAt} IS NULL`),
 ]);
 
 export const attemptAnswers = pgTable("attempt_answers", {

@@ -1,6 +1,6 @@
 import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questionBanks, questions, questionOptions, questionTags, questionTagAssignments, quizQuestions, quizzes } from "../../db/schema";
+import { questionBanks, questions, questionOptions, questionTags, questionTagAssignments, quizQuestions, quizzes, quizAttempts } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
@@ -183,6 +183,19 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
         .where(and(eq(questionBanks.id, id), eq(questionBanks.assistant_id, assistantId)))
         .limit(1);
       if (bankRows.length === 0) return Ok(false);
+
+      const startedAttempts = await this.db
+        .select({ id: quizAttempts.id })
+        .from(quizQuestions)
+        .innerJoin(quizAttempts, eq(quizAttempts.quiz_id, quizQuestions.quiz_id))
+        .where(inArray(
+          quizQuestions.question_id,
+          this.db.select({ id: questions.id }).from(questions).where(eq(questions.bank_id, id)),
+        ))
+        .limit(1);
+      if (startedAttempts.length > 0) {
+        return Err("Banka pitanja je zaključana jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
+      }
 
       await this.db.transaction(async (tx) => {
         await tx.delete(quizzes).where(
