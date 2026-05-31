@@ -14,6 +14,7 @@ export interface QuizSummaryDto {
   showResultsAfter: ShowResultsAfter;
   status: QuizStatus;
   questionCount: number;
+  drawCount: number | null;
   createdAt: string;
 }
 

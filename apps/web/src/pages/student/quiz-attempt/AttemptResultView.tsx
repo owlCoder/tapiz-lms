@@ -70,7 +70,7 @@ export function AttemptResultView({ title, result, onClose }: QuizAttemptResultP
                           : "border-[var(--color-warn)] bg-[rgba(255,122,77,0.08)] text-[var(--color-warn)]"
                       }`}
                     >
-                      {correct ? `+${answer.earnedPoints}` : `0 / ${answer.points}`} bod.
+                      {correct ? t("quiz.pointsEarned", { points: answer.earnedPoints }) : t("quiz.pointsMissed", { points: answer.points })}
                     </span>
                   </div>
                   {answer.explanation && (

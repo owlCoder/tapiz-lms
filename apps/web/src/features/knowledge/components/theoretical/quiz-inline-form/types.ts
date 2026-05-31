@@ -15,6 +15,7 @@ export interface QuizFormState {
   showResultsAfter: "submission" | "closing";
   selectedQuestionIds: number[];
   randomCount: string;
+  drawCount: string;
   scoreColumnId: number | null;
   penaltyPercent: string;
 }

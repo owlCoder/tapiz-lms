@@ -149,6 +149,9 @@
     "selectAll": "Select all",
     "clearAll": "Clear",
     "selectedCount": "{{selected}} / {{total}} questions selected",
+    "drawCountLabel": "Draw per student",
+    "drawCountPlaceholder": "all",
+    "drawCountHint": "from {{total}} selected",
     "scoreColumn": "Save to score sheet",
     "scoreColumnOptional": "(optional)",
     "noSheets": "No score sheets for this subject.",
@@ -261,6 +264,8 @@
     "hintTrueFalse": "True or false",
     "hintMultiple": "Select all correct answers",
     "errorStart": "Error starting quiz",
-    "errorSubmit": "Error submitting quiz"
+    "errorSubmit": "Error submitting quiz",
+    "errorTimeExpired": "Time to submit has expired",
+    "errorQuizClosed": "The quiz submission deadline has passed"
   }
 }

@@ -149,6 +149,9 @@
     "selectAll": "Összes kiválasztása",
     "clearAll": "Törlés",
     "selectedCount": "{{selected}} / {{total}} kérdés kiválasztva",
+    "drawCountLabel": "Kérdések diákonként",
+    "drawCountPlaceholder": "mind",
+    "drawCountHint": "{{total}} kiválasztottból",
     "scoreColumn": "Mentés pontlapba",
     "scoreColumnOptional": "(opcionális)",
     "noSheets": "Nincs pontlap ehhez a tárgyhoz.",
@@ -261,6 +264,8 @@
     "hintTrueFalse": "Igaz vagy hamis",
     "hintMultiple": "Válassza ki az összes helyes választ",
     "errorStart": "Hiba a kvíz indításakor",
-    "errorSubmit": "Hiba a kvíz beküldésekor"
+    "errorSubmit": "Hiba a kvíz beküldésekor",
+    "errorTimeExpired": "A beküldési határidő lejárt",
+    "errorQuizClosed": "A kvíz beküldési határideje elmúlt"
   }
 }

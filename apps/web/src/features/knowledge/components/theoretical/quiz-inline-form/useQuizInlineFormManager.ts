@@ -67,6 +67,7 @@ export function useQuizInlineFormManager({
         showResultsAfter: form.showResultsAfter,
         scoreColumnId: form.scoreColumnId ?? undefined,
         penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : undefined,
+        drawCount: form.drawCount ? parseInt(form.drawCount, 10) : undefined,
       }),
     onSuccess: onCreated,
   });
@@ -85,6 +86,7 @@ export function useQuizInlineFormManager({
         questionIds: form.selectedQuestionIds.length > 0 ? form.selectedQuestionIds : undefined,
         scoreColumnId: form.scoreColumnId,
         penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : null,
+        drawCount: form.drawCount ? parseInt(form.drawCount, 10) : null,
       }),
     onSuccess: onCreated,
   });

@@ -35,7 +35,7 @@ export function QuizCard({ quiz, isOpen, onToggleOpen }: QuizCardProps) {
             </span>
           </div>
           <div className="flex flex-wrap gap-3 text-xs text-txt-4">
-            <span>{t("quiz.questions", { count: quiz.questionCount })}</span>
+            <span>{t("quiz.questions", { count: quiz.drawCount ?? quiz.questionCount })}</span>
             {quiz.durationMinutes && <span>{t("quiz.duration", { minutes: quiz.durationMinutes })}</span>}
             <span>{t("quiz.maxAttempts", { count: quiz.maxAttempts })}</span>
           </div>

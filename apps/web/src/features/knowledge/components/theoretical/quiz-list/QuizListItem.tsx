@@ -50,7 +50,7 @@ export function QuizListItem({
           </span>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-txt-4">
-          <span>{t("quiz.questions", { count: quiz.questionCount })}</span>
+          <span>{t("quiz.questions", { count: quiz.drawCount ?? quiz.questionCount })}</span>
           <span>{t("quiz.maxAttempts", { count: quiz.maxAttempts })}</span>
           {quiz.durationMinutes && <span>{t("quiz.duration", { minutes: quiz.durationMinutes })}</span>}
           <span>{t("quiz.opensAt")}: {formatQuizDate(quiz.opensAt)}</span>

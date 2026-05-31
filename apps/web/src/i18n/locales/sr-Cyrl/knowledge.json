@@ -149,6 +149,9 @@
     "selectAll": "Изабери све",
     "clearAll": "Поништи",
     "selectedCount": "{{selected}} / {{total}} питања изабрано",
+    "drawCountLabel": "Питања по студенту",
+    "drawCountPlaceholder": "сва",
+    "drawCountHint": "од {{total}} изабраних",
     "scoreColumn": "Упиши у табелу поена",
     "scoreColumnOptional": "(опционо)",
     "noSheets": "Нема табела поена за овај предмет.",
@@ -261,6 +264,8 @@
     "hintTrueFalse": "Тачно или нетачно",
     "hintMultiple": "Изаберите све тачне одговоре",
     "errorStart": "Грешка при покретању квиза",
-    "errorSubmit": "Грешка при предаји"
+    "errorSubmit": "Грешка при предаји",
+    "errorTimeExpired": "Време за предају је истекло",
+    "errorQuizClosed": "Рок за предају квиза је истекао"
   }
 }

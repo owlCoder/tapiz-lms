@@ -177,6 +177,26 @@ export function QuizQuestionSelectionSection({
               total: allQuestionsInBank.length,
             })}
           </p>
+
+          {form.selectedQuestionIds.length > 1 && (
+            <div className="mt-2 flex items-center gap-2">
+              <label className="text-xs text-txt-3">{t("quiz.drawCountLabel")}</label>
+              <input
+                type="number"
+                min={1}
+                max={form.selectedQuestionIds.length}
+                value={form.drawCount}
+                onChange={(event) =>
+                  setForm((currentForm) => ({ ...currentForm, drawCount: event.target.value }))
+                }
+                placeholder={t("quiz.drawCountPlaceholder")}
+                className="w-20 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+              />
+              <span className="text-xs text-txt-4">
+                {t("quiz.drawCountHint", { total: form.selectedQuestionIds.length })}
+              </span>
+            </div>
+          )}
         </>
       )}
     </div>

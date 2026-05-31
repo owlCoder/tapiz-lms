@@ -26,6 +26,7 @@ function createEmptyForm(): QuizFormState {
     showResultsAfter: "submission",
     selectedQuestionIds: [],
     randomCount: "",
+    drawCount: "",
     scoreColumnId: null,
     penaltyPercent: "",
   };
@@ -43,6 +44,7 @@ function formFromDetail(detail: QuizDetailDto, titlePrefix = ""): QuizFormState 
     showResultsAfter: detail.showResultsAfter,
     selectedQuestionIds: detail.questionIds ?? [],
     randomCount: "",
+    drawCount: detail.drawCount != null ? String(detail.drawCount) : "",
     scoreColumnId: detail.scoreColumnId ?? null,
     penaltyPercent: detail.penaltyPercent != null ? String(detail.penaltyPercent) : "",
   };

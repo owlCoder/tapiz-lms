@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import type { AxiosError } from "axios";
 import { quizService } from "../../../features/knowledge";
 import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "../../../features/knowledge";
@@ -38,11 +39,18 @@ function restoreAnswers(draft: Record<number, number[]>): Map<number, number[]> 
   return map;
 }
 
+function resolveError(t: (key: string) => string, apiMessage: string | undefined, fallback: string): string {
+  if (!apiMessage) return fallback;
+  const translated = t(apiMessage);
+  return translated !== apiMessage ? translated : apiMessage;
+}
+
 export function useQuizAttemptManager({
   quizId,
   startErrorMessage,
   submitErrorMessage,
 }: UseQuizAttemptManagerParams) {
+  const { t } = useTranslation("knowledge");
   const [phase, setPhase] = useState<QuizAttemptPhase>("loading");
   const [attempt, setAttempt] = useState<QuizAttemptStartDto | null>(null);
   const [answers, setAnswers] = useState<Map<number, number[]>>(new Map());
@@ -70,7 +78,7 @@ export function useQuizAttemptManager({
       setPhase("attempt");
     },
     onError: (errorResponse: AxiosError<ErrorDto>) => {
-      setError(errorResponse.response?.data?.message ?? errorResponse.response?.data?.error ?? startErrorMessage);
+      setError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, startErrorMessage));
     },
   });
   const startQuiz = startMutation.mutate;
@@ -100,7 +108,7 @@ export function useQuizAttemptManager({
       } else {
         submittingRef.current = false;
         submitRetriesRef.current = 0;
-        setError(errorResponse.response?.data?.message ?? errorResponse.response?.data?.error ?? submitErrorMessage);
+        setError(resolveError(t, errorResponse.response?.data?.message ?? errorResponse.response?.data?.error, submitErrorMessage));
       }
     },
   });

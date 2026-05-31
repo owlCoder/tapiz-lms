@@ -149,6 +149,9 @@
     "selectAll": "Tout sélectionner",
     "clearAll": "Effacer",
     "selectedCount": "{{selected}} / {{total}} questions sélectionnées",
+    "drawCountLabel": "Questions par étudiant",
+    "drawCountPlaceholder": "toutes",
+    "drawCountHint": "sur {{total}} sélectionnées",
     "scoreColumn": "Enregistrer dans la feuille de notes",
     "scoreColumnOptional": "(optionnel)",
     "noSheets": "Aucune feuille de notes pour cette matière.",
@@ -261,6 +264,8 @@
     "hintTrueFalse": "Vrai ou faux",
     "hintMultiple": "Sélectionnez toutes les bonnes réponses",
     "errorStart": "Erreur lors du démarrage du quiz",
-    "errorSubmit": "Erreur lors de la soumission du quiz"
+    "errorSubmit": "Erreur lors de la soumission du quiz",
+    "errorTimeExpired": "Le délai de soumission a expiré",
+    "errorQuizClosed": "La date limite de soumission du quiz est dépassée"
   }
 }
