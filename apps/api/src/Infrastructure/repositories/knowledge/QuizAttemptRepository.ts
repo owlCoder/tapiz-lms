@@ -24,6 +24,9 @@ export class QuizAttemptRepository implements IQuizAttemptRepository {
   countAttempts(quizId: number, studentId: number): Promise<Result<number>> {
     return this.lifecycle.countAttempts(quizId, studentId);
   }
+  findActiveAttempt(quizId: number, studentId: number): Promise<Result<QuizAttempt | null>> {
+    return this.lifecycle.findActiveAttempt(quizId, studentId);
+  }
   autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
     return this.lifecycle.autoSubmitExpiredAttempts(quizId, studentId);
   }

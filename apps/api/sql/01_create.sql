@@ -410,6 +410,7 @@ CREATE TABLE quizzes (
   "showResultsAfter"  VARCHAR(20)      NOT NULL DEFAULT 'submission',  -- submission | closing
   "scoreColumnId"     INTEGER,
   "penaltyPercent"    DOUBLE PRECISION,
+  "drawCount"         INTEGER,
   "createdAt"         TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
   "updatedAt"         TIMESTAMPTZ      NOT NULL DEFAULT NOW()
 );

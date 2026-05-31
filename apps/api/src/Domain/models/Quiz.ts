@@ -12,6 +12,7 @@ export class Quiz {
   showResultsAfter!: "submission" | "closing";
   scoreColumnId!: number | null;
   penaltyPercent!: number | null;
+  drawCount!: number | null;
   createdAt!: Date;
   updatedAt!: Date;
 }

@@ -18,16 +18,31 @@ export function createQuizRouter(quizService: IQuizService): Hono {
   r.get("/subject/:subjectId", authenticate, async (c) => {
     const user = c.get("user");
     const { subjectId } = parseParams(c, subjectIdParamSchema);
+    const { page, limit } = parseQuery(c, pageQuerySchema);
 
     if (user.role === "student") {
       const result = await quizService.getQuizzes(subjectId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json(result.value.filter(q => q.status === "open" || q.status === "closed"));
+
+      const visibleQuizzes = result.value.filter(
+        (q) => q.status === "open" || q.status === "closed"
+      );
+
+      const start = (page - 1) * limit;
+      const pagedData = visibleQuizzes.slice(start, start + limit);
+
+      return c.json({
+        data: pagedData,
+        total: visibleQuizzes.length,
+        page,
+        limit,
+        totalPages: Math.ceil(visibleQuizzes.length / limit),
+      });
     }
 
-    const { page, limit } = parseQuery(c, pageQuerySchema);
     const result = await quizService.getQuizzesPaged(subjectId, { page, limit });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+
     return c.json(result.value);
   });
 
@@ -48,6 +63,7 @@ export function createQuizRouter(quizService: IQuizService): Hono {
       ...body,
       scoreColumnId: body.scoreColumnId ?? undefined,
       penaltyPercent: body.penaltyPercent ?? undefined,
+      drawCount: body.drawCount ?? undefined,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);

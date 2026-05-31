@@ -40,6 +40,7 @@ export class QuizReadRepository implements IQuizReadRepository {
           showResultsAfter: quizzes.showResultsAfter,
           createdAt:        quizzes.createdAt,
           questionCount:    count(quizQuestions.id),
+          drawCount:        quizzes.drawCount,
         })
         .from(quizzes)
         .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -49,6 +50,7 @@ export class QuizReadRepository implements IQuizReadRepository {
 
       return Ok(rows.map(r => ({
         ...r,
+        drawCount:        r.drawCount ?? null,
         showResultsAfter: r.showResultsAfter as "submission" | "closing",
         status: getQuizStatus(r.opensAt, r.closesAt),
       })));
@@ -77,6 +79,7 @@ export class QuizReadRepository implements IQuizReadRepository {
             showResultsAfter: quizzes.showResultsAfter,
             createdAt:        quizzes.createdAt,
             questionCount:    count(quizQuestions.id),
+            drawCount:        quizzes.drawCount,
           })
           .from(quizzes)
           .leftJoin(quizQuestions, eq(quizQuestions.quiz_id, quizzes.id))
@@ -91,6 +94,7 @@ export class QuizReadRepository implements IQuizReadRepository {
       return Ok({
         data: rows.map(r => ({
           ...r,
+          drawCount:        r.drawCount ?? null,
           showResultsAfter: r.showResultsAfter as "submission" | "closing",
           status: getQuizStatus(r.opensAt, r.closesAt),
         })),
@@ -131,6 +135,7 @@ export class QuizReadRepository implements IQuizReadRepository {
         showResultsAfter: q.showResultsAfter as "submission" | "closing",
         scoreColumnId:    q.scoreColumnId,
         penaltyPercent:   q.penaltyPercent ?? null,
+        drawCount:        q.drawCount ?? null,
         questionCount:    questionIds.length,
         questionIds,
         status:           getQuizStatus(q.opensAt, q.closesAt),

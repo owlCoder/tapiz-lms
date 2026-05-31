@@ -11,6 +11,7 @@ export interface QuizSummaryDto {
   showResultsAfter: "submission" | "closing";
   status: "draft" | "open" | "closed";
   questionCount: number;
+  drawCount: number | null;
   createdAt: Date;
 }
 
@@ -19,6 +20,7 @@ export interface QuizDetailDto extends QuizSummaryDto {
   shuffleOptions: boolean;
   scoreColumnId: number | null;
   penaltyPercent: number | null;
+  drawCount: number | null;
   questionIds: number[];
   updatedAt: Date;
 }
@@ -34,6 +36,7 @@ export interface CreateQuizDto {
   showResultsAfter?: "submission" | "closing";
   scoreColumnId?: number;
   penaltyPercent?: number;
+  drawCount?: number;
   questionIds: number[];
 }
 
@@ -48,6 +51,7 @@ export interface UpdateQuizDto {
   showResultsAfter?: "submission" | "closing";
   scoreColumnId?: number | null;
   penaltyPercent?: number | null;
+  drawCount?: number | null;
   questionIds?: number[];
 }
 

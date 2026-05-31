@@ -6,6 +6,7 @@ import type { IScoreColumnRepository } from "../../../Domain/repositories/scores
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { scoreSubmission, toAttemptResultDto, shuffle } from "./quizScoringHelper";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
@@ -43,10 +44,11 @@ export class QuizAttemptService implements IQuizAttemptService {
   }
 
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
-    const [cachedQuiz, cachedQuestions, countResult] = await Promise.all([
+    const [cachedQuiz, cachedQuestions, countResult, activeResult] = await Promise.all([
       this._cachedQuiz(quizId),
       this._cachedQuestions(quizId),
       this.quizAttemptRepo.countAttempts(quizId, studentId),
+      this.quizAttemptRepo.findActiveAttempt(quizId, studentId),
     ]);
 
     // Fall back to DB if Valkey missed — rare (cold start or eviction)
@@ -59,6 +61,21 @@ export class QuizAttemptService implements IQuizAttemptService {
     }
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
+    if (!activeResult.ok) return activeResult;
+
+    // Best-effort fire-and-forget — runs in both branches so expired attempts are cleaned up
+    // regardless of whether the student is resuming or starting fresh.
+    this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId).catch(() => {});
+
+    // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
+    if (activeResult.value) {
+      const active = activeResult.value;
+      const questionsResult = await this.quizAttemptRepo.findAttemptQuestions(active.id);
+      if (!questionsResult.ok) return questionsResult;
+      const expiresAt = quiz.durationMinutes ? new Date(active.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
+      return Ok({ attemptId: active.id, quizId, title: quiz.title, durationMinutes: quiz.durationMinutes, questions: questionsResult.value, startedAt: active.startedAt, expiresAt, draftAnswers: active.draftAnswers ?? {} });
+    }
+
     if (!countResult.ok) return countResult;
     if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
 
@@ -69,18 +86,31 @@ export class QuizAttemptService implements IQuizAttemptService {
       questions = r.value;
     }
 
-    // Best-effort fire-and-forget — expiration miss is acceptable, don't block start.
-    this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId).catch(() => {});
-
-    const questionOrder = quiz.shuffleQuestions ? shuffle(questions.map(q => q.id)) : questions.map(q => q.id);
+    // If drawCount is set, randomly sample that many questions from the pool per attempt.
+    const pool = quiz.drawCount && quiz.drawCount < questions.length
+      ? shuffle(questions.map(q => q.id)).slice(0, quiz.drawCount)
+      : questions.map(q => q.id);
+    const questionOrder = quiz.shuffleQuestions ? shuffle(pool) : pool;
     const optionOrders: Record<number, number[]> = {};
     for (const q of questions) {
       optionOrders[q.id] = quiz.shuffleOptions ? shuffle(q.options.map(o => o.id)) : q.options.map(o => o.id);
     }
 
-    const attemptResult = await this.quizAttemptRepo.createAttempt(quizId, studentId, questionOrder, optionOrders);
-    if (!attemptResult.ok) return attemptResult;
-    const attempt = attemptResult.value;
+    const createResult = await this.quizAttemptRepo.createAttempt(quizId, studentId, questionOrder, optionOrders);
+    let attempt: QuizAttempt;
+    if (!createResult.ok) {
+      // Concurrent start (double-tap, React strict mode) — another request won the insert race.
+      // Recover by resuming the attempt that was just created.
+      if (createResult.statusCode === 409) {
+        const active = await this.quizAttemptRepo.findActiveAttempt(quizId, studentId);
+        if (active.ok && active.value) { attempt = active.value; }
+        else return createResult;
+      } else {
+        return createResult;
+      }
+    } else {
+      attempt = createResult.value;
+    }
 
     const questionsResult = await this.quizAttemptRepo.findAttemptQuestions(attempt.id);
     if (!questionsResult.ok) return questionsResult;
@@ -111,15 +141,18 @@ export class QuizAttemptService implements IQuizAttemptService {
 
     const now = new Date();
     if (quiz.closesAt && now > new Date(quiz.closesAt))
-      return Err("Rok za predaju kviza je istekao", StatusByCode[ErrorCode.FORBIDDEN]);
+      return Err("attempt.errorQuizClosed", StatusByCode[ErrorCode.FORBIDDEN]);
     if (quiz.durationMinutes) {
       const deadline = new Date(attempt.startedAt.getTime() + quiz.durationMinutes * 60_000);
       if (now > deadline)
-        return Err("Vreme za predaju je isteklo", StatusByCode[ErrorCode.FORBIDDEN]);
+        return Err("attempt.errorTimeExpired", StatusByCode[ErrorCode.FORBIDDEN]);
     }
 
     const penaltyFactor = quiz.penaltyPercent != null ? quiz.penaltyPercent / 100 : 0;
-    const { totalScore, maxScore, answers } = scoreSubmission(questions, dto, penaltyFactor);
+    // Score only the questions drawn for this specific attempt, not the full pool.
+    const drawnIds = new Set(attempt.questionOrder as number[]);
+    const drawnQuestions = questions.filter(q => drawnIds.has(q.id));
+    const { totalScore, maxScore, answers } = scoreSubmission(drawnQuestions, dto, penaltyFactor);
 
     // Fetch score column in parallel with submit — only used if assistant linked a column.
     const [submitResult, colResult] = await Promise.all([

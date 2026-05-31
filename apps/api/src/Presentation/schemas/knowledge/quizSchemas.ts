@@ -18,6 +18,7 @@ export const createQuizBodySchema = z.object({
   showResultsAfter: z.enum(["submission", "closing"]).optional(),
   scoreColumnId:    z.number().int().positive().nullable().optional(),
   penaltyPercent:   z.number().min(0).max(100).nullable().optional(),
+  drawCount:        z.number().int().positive().nullable().optional(),
 });
 
 export const updateQuizBodySchema = z.object({
@@ -32,6 +33,7 @@ export const updateQuizBodySchema = z.object({
   showResultsAfter: z.enum(["submission", "closing"]).optional(),
   scoreColumnId:    z.number().int().positive().nullable().optional(),
   penaltyPercent:   z.number().min(0).max(100).nullable().optional(),
+  drawCount:        z.number().int().positive().nullable().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
 
 export const quizSubmitBodySchema = z.object({

@@ -1,6 +1,4 @@
 import "dotenv/config";
-import { readFileSync } from "fs";
-import { join } from "path";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
@@ -12,9 +10,7 @@ import { RouteDescriptor } from "./Presentation/docs";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
 import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
 
-const API_VERSION =
-  process.env.API_VERSION ??
-  (JSON.parse(readFileSync(join(__dirname, "../package.json"), "utf-8")) as { version: string }).version;
+const API_VERSION = process.env.API_VERSION ?? "0.0.0";
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
   const routers = buildContainer(db);
@@ -77,11 +73,8 @@ const app = new Hono().basePath("/api");
 
 app.use("*", secureHeaders());
 
-const clientUrl = process.env.CLIENT_URL;
-if (!clientUrl && process.env.NODE_ENV === "production") {
-  throw new Error("CLIENT_URL must be set in production");
-}
-const allowedOrigins = clientUrl?.split(',').map(url => url.trim()).filter(Boolean) ?? [];
+const clientUrl = process.env.CLIENT_URL ?? "";
+const allowedOrigins = clientUrl.split(',').map(url => url.trim()).filter(Boolean);
 const devOrigins = process.env.NODE_ENV !== "production"
   ? ["http://localhost:3000", "http://localhost:5173"]
   : [];

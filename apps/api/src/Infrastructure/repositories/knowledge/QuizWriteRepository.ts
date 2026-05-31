@@ -34,6 +34,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
           showResultsAfter: dto.showResultsAfter ?? "submission",
           scoreColumnId:    dto.scoreColumnId ?? null,
           penaltyPercent:   dto.penaltyPercent ?? null,
+          drawCount:        dto.drawCount ?? null,
         })
         .returning();
 
@@ -63,6 +64,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       if (dto.showResultsAfter !== undefined) values.showResultsAfter = dto.showResultsAfter;
       if (dto.scoreColumnId    !== undefined) values.scoreColumnId    = dto.scoreColumnId;
       if (dto.penaltyPercent   !== undefined) values.penaltyPercent   = dto.penaltyPercent ?? null;
+      if (dto.drawCount        !== undefined) values.drawCount        = dto.drawCount;
 
       const [row] = await this.db
         .update(quizzes)

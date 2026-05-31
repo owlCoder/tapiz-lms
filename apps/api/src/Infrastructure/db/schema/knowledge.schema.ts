@@ -54,6 +54,7 @@ export const quizzes = pgTable("quizzes", {
   showResultsAfter: varchar("showResultsAfter", { length: 20 }).notNull().default("submission"),
   scoreColumnId:    integer("scoreColumnId"),
   penaltyPercent:   doublePrecision("penaltyPercent"),
+  drawCount:        integer("drawCount"),
   createdAt:        timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:        timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [

@@ -38,6 +38,25 @@ export class QuizAttemptLifecycleRepository {
     }
   }
 
+  async findActiveAttempt(quizId: number, studentId: number): Promise<Result<QuizAttempt | null>> {
+    try {
+      const rows = await this.db
+        .select()
+        .from(quizAttempts)
+        .where(and(
+          eq(quizAttempts.quiz_id, quizId),
+          eq(quizAttempts.student_id, studentId),
+          isNull(quizAttempts.submittedAt),
+        ))
+        .limit(1);
+      if (!rows[0]) return Ok(null);
+      return Ok(rowToAttempt(rows[0]));
+    } catch (err) {
+      this.logger.error("[QuizAttemptLifecycleRepository.findActiveAttempt]", err);
+      return Err("Greška pri pretraži aktivnog pokušaja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
     try {
       const now = new Date();
@@ -85,7 +104,13 @@ export class QuizAttemptLifecycleRepository {
         .returning();
       return Ok(rowToAttempt(row));
     } catch (err: unknown) {
-      if (typeof err === "object" && err !== null && "code" in err && (err as { code: string }).code === "23505") {
+      const isDuplicateKey = (e: unknown): boolean => {
+        if (typeof e !== "object" || e === null) return false;
+        if ("code" in e && (e as { code: string }).code === "23505") return true;
+        if ("cause" in e) return isDuplicateKey((e as { cause: unknown }).cause);
+        return false;
+      };
+      if (isDuplicateKey(err)) {
         return Err("Kviz je već aktivan, osvežite stranicu", 409);
       }
       this.logger.error("[QuizAttemptLifecycleRepository.createAttempt]", err);
