@@ -3,16 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { SectionHeader } from "../../features/dashboard/components/SectionHeader";
+import { SectionHeader } from "../../features/dashboard";
 import { Button } from "../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
 import { Grid, Plus, Ban, RefreshCw } from "../../shared/components/icons";
-import { adminService } from "../../features/admin/services/adminService";
-import { InfoBanner } from "../../features/admin/components/InfoBanner";
-import { NameForm } from "../../features/admin/components/departments/NameForm";
-import { DepartmentCard, type Department } from "../../features/admin/components/departments/DepartmentCard";
-import { ChairCard, type Chair } from "../../features/admin/components/departments/ChairCard";
+import { adminService, InfoBanner, NameForm, DepartmentCard, ChairCard, type Department, type Chair } from "../../features/admin";
 
 interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }
@@ -114,8 +110,7 @@ export default function AdminDepartmentsPage() {
             <div className="flex items-center gap-3">
               <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">{t("departments.universityLabel")}</label>
               <select
-                className="px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
-                style={{ minWidth: 220 }}
+                className="min-w-[220px] border border-border bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
                 value={selectedUnivId ?? ""}
                 onChange={(e) => { setSelectedUnivId(e.target.value ? Number(e.target.value) : null); setSelectedFacId(null); setSelectedDeptId(null); setShowDeptForm(false); setShowChairForm(false); setEditTarget(null); }}
               >
@@ -130,8 +125,7 @@ export default function AdminDepartmentsPage() {
                   <Skeleton className="h-9 w-48" />
                 ) : (
                   <select
-                    className="px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
-                    style={{ minWidth: 220 }}
+                    className="min-w-[220px] border border-border bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
                     value={selectedFacId ?? ""}
                     onChange={(e) => { setSelectedFacId(e.target.value ? Number(e.target.value) : null); setSelectedDeptId(null); setShowDeptForm(false); setShowChairForm(false); setEditTarget(null); }}
                   >

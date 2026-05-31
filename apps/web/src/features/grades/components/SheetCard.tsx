@@ -34,7 +34,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
   const { row, columns } = sheet;
 
   return (
-    <div className="card space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+    <div className="card space-y-4 animate-fade-in-up">
       {}
       <div className="flex items-center justify-between">
         <div>

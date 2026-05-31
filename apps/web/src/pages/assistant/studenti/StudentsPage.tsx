@@ -4,13 +4,12 @@ import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { useStudents, useUpdateStudent, useResetStudentPassword, useCreateStudent, usePendingStudents, useApproveStudent } from "../../../features/students/hooks/useStudentQueries";
+import { useStudents, useUpdateStudent, useResetStudentPassword, useCreateStudent, usePendingStudents, useApproveStudent, AddStudentModal, EditStudentModal, StudentTable } from "../../../features/students";
 import { qk } from "../../../shared/queryKeys";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import { AddStudentModal, EditStudentModal, StudentTable } from "../../../features/students/components";
 import { useToast } from "../../../shared/hooks/useToast";
 import { Student } from "../../../shared/models/Student";
 import { Refresh, Users, UserPlus, UserCheck, Clock } from "../../../shared/components/icons";
@@ -18,8 +17,7 @@ import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialo
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
-import { FMPendingStudentTableRow } from "../../../features/facultyManager/components/students/FMPendingStudentTableRow";
-import type { FMStudentRow } from "../../../features/facultyManager/components/students/FMStudentTableRow";
+import { FMPendingStudentTableRow, type FMStudentRow } from "../../../features/facultyManager";
 
 const LIMIT = 12;
 
@@ -209,7 +207,7 @@ export default function StudentsPage() {
         />
       )}
 
-      <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="space-y-5 animate-fade-in-up">
         {isLoading ? (
           <>
             <SkeletonPageHeader />
@@ -346,3 +344,4 @@ export default function StudentsPage() {
     </Layout>
   );
 }
+

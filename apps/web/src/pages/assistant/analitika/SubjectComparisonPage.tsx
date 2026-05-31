@@ -3,17 +3,12 @@ import { useState, useMemo } from "react";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance/hooks/useAttendanceQueries";
-import { useMySubjects } from "../../../features/subjects/hooks/useSubjectQueries";
+import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance";
+import { useMySubjects } from "../../../features/subjects";
 import { Compare, BarChart, Alert, Info, Activity } from "../../../shared/components/icons";
 import { calcAvgAttendance, calcAtRiskCount } from "../../../utils/comparisonHelpers";
-import { SubjectPicker } from "../../../features/analytics/components/comparison/SubjectPicker";
-import { SubjectSummaryCard } from "../../../features/analytics/components/comparison/SubjectSummaryCard";
-import { TrendCompareChart } from "../../../features/analytics/components/comparison/TrendCompareChart";
-import { DistCompareChart } from "../../../features/analytics/components/comparison/DistCompareChart";
-import { AtRiskList } from "../../../features/analytics/components/comparison/AtRiskList";
+import { SubjectPicker, SubjectSummaryCard, TrendCompareChart, DistCompareChart, AtRiskList, DirectComparison } from "../../../features/analytics";
 import type { Subject } from "../../../shared/models/Subject";
-import { DirectComparison } from "../../../features/analytics/components/comparison/DirectComparation";
 import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
@@ -149,7 +144,7 @@ export default function SubjectComparisonPage() {
   return (
     <Layout wide>
       <PlanGate feature="analytics">
-      <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="space-y-4 animate-fade-in-up">
         <PageHeader
           icon={<Compare size={18} className="text-primary-600 mt-1" />}
           title={t("comparePage.title")}

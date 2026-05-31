@@ -6,8 +6,8 @@ import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { Table } from "../../../shared/components/icons";
-import { useStudentScoreSubjects } from "../../../features/scoresheet/hooks/useSheetQueries";
-import { SubjectSection } from "../../../features/grades/components/SubjectSection";
+import { useStudentScoreSubjects } from "../../../features/scoresheet";
+import { SubjectSection } from "../../../features/grades";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
 export default function GradesPage() {
@@ -21,7 +21,7 @@ export default function GradesPage() {
 
   return (
     <Layout wide>
-      <div className="space-y-6" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="space-y-6 animate-fade-in-up">
         <PageHeader
           icon={<Table size={18} className="text-primary-600 mt-1" />}
           title={t("grades.page.title")}

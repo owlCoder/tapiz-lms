@@ -2,9 +2,7 @@ import { useTranslation } from "react-i18next";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "../../shared/components/shared/PageHeader";
 import { CheckSquare } from "../../shared/components/icons";
-import { useTodos, useTodoMutations } from "../../features/todos/hooks/useTodos";
-import { TodoList } from "../../features/todos/components/TodoList";
-import { TodoAddForm } from "../../features/todos/components/TodoAddForm";
+import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
 import { useToast } from "../../shared/hooks/useToast";
 
 export default function TodosPage() {

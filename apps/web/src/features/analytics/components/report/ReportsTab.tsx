@@ -93,7 +93,7 @@ export function ReportsTab() {
 
   if (loading) {
     return (
-      <div className="space-y-4" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="space-y-4 animate-fade-in-up">
         {[0, 1, 2].map((i) => (
           <div key={i} className="card space-y-3">
             <Skeleton className="h-5 w-48" />

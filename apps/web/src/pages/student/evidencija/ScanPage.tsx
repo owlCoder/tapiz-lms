@@ -97,7 +97,7 @@ export default function ScanPage() {
   return (
     <Layout wide>
       <div className="space-y-5">
-        <div style={{ animation: "var(--animate-fade-in-up)" }}>
+        <div className="animate-fade-in-up">
           <PageHeader
             icon={<QrCode size={18} className="text-primary-600 mt-1" />}
             title={t("scan.page.title")}
@@ -108,8 +108,7 @@ export default function ScanPage() {
         <InfoBanner text={t("scan.page.info")} />
 
         <div
-          className="md:max-w-sm md:mx-auto relative rounded-2xl overflow-hidden bg-white dark:bg-gray-900 aspect-square shadow-lg"
-          style={{ animation: "var(--animate-scale-in)", animationDelay: "80ms" }}
+          className="md:max-w-sm md:mx-auto relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg animate-scale-in [animation-delay:80ms] dark:bg-gray-900"
         >
           <video ref={videoRef} className="w-full h-full object-cover" playsInline muted />
           <canvas ref={canvasRef} className="hidden" />
@@ -117,7 +116,7 @@ export default function ScanPage() {
           {scanState !== "scanning" && (
             <div className="absolute inset-0 flex items-center justify-center">
               {scanState === "success" && (
-                <div className="text-center px-6" style={{ animation: "var(--animate-bounce-in)" }}>
+                <div className="text-center px-6 animate-bounce-in">
                   <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <Check size={32} className="text-white" />
                   </div>
@@ -125,7 +124,7 @@ export default function ScanPage() {
                 </div>
               )}
               {scanState === "error" && (
-                <div className="text-center px-6" style={{ animation: "var(--animate-shake)" }}>
+                <div className="text-center px-6 animate-shake">
                   <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
                     <X size={32} className="text-white" />
                   </div>
@@ -133,7 +132,7 @@ export default function ScanPage() {
                 </div>
               )}
               {scanState === "idle" && (
-                <div className="text-center" style={{ animation: "var(--animate-fade-in)" }}>
+                <div className="text-center animate-fade-in">
                   <Scan size={48} className="mx-auto mb-2 text-primary-500" />
                   <p className="text-sm text-gray-600 dark:text-gray-400">{t("scan.camera.inactive")}</p>
                 </div>
@@ -149,8 +148,7 @@ export default function ScanPage() {
                 <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary-400 rounded-bl-lg" />
                 <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary-400 rounded-br-lg" />
                 <div
-                  className="absolute left-0 right-0 h-0.5 bg-primary-400/70"
-                  style={{ animation: "scan-line 2s ease-in-out infinite" }}
+                  className="absolute left-0 right-0 h-0.5 bg-primary-400/70 [animation:scan-line_2s_ease-in-out_infinite]"
                 />
               </div>
             </div>
@@ -158,8 +156,7 @@ export default function ScanPage() {
         </div>
 
         <div
-          className="flex gap-3 md:max-w-sm md:mx-auto"
-          style={{ animation: "var(--animate-fade-in-up)", animationDelay: "160ms" }}
+          className="md:max-w-sm md:mx-auto flex gap-3 animate-fade-in-up [animation-delay:160ms]"
         >
           {scanState !== "scanning" ? (
             <Button variant="primary" fullWidth size="lg" onClick={startScan} icon={<Scan size={16} />}>

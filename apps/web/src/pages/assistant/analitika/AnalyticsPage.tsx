@@ -5,19 +5,12 @@ import { resolveTotalStudents } from "../../../utils/math";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { usePdfActions } from "../../../features/analytics/hooks/usePdfActions";
+import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, type AnalyticsTab } from "../../../features/analytics";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { Subject } from "../../../shared/models/Subject";
-import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance/hooks/useAttendanceQueries";
-import { useSessions } from "../../../features/attendance/hooks/useSessionQueries";
+import { useAttendanceStats, useAttendanceMatrix, useSessions, TypeFilterBar } from "../../../features/attendance";
 import { BarChart, Download, Eye, Table, Printer, Trophy } from "../../../shared/components/icons";
-import { AnalyticsKpiRow } from "../../../features/analytics/components/AnalyticsKpiRow";
-import { AnalyticsOverviewTab } from "../../../features/analytics/components/AnalyticsOverviewTab";
-import { PerformerTable } from "../../../features/analytics/components/tables/PerformerTable";
-import { StudentStatsTable } from "../../../features/analytics/components/tables/StudentStatsTable";
-import type { AnalyticsTab } from "../../../features/analytics/types/analyticsTypes";
 import type { SessionType } from "../../../constants/SessionTypes";
-import { TypeFilterBar } from "../../../features/attendance/components/sessions/TypeFilterBar";
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
@@ -194,13 +187,13 @@ export default function AnalyticsPage() {
             )}
 
             {activeTab === "rang" && (
-              <div style={{ animation: "var(--animate-fade-in-up)" }}>
+              <div className="animate-fade-in-up">
                 <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
               </div>
             )}
 
             {activeTab === "detalji" && (
-              <div style={{ animation: "var(--animate-fade-in-up)" }}>
+              <div className="animate-fade-in-up">
                 <StudentStatsTable
                   subjectId={subjectId}
                   absenceThreshold={absenceThreshold}

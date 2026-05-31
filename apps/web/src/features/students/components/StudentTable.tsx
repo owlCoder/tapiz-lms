@@ -23,22 +23,11 @@ interface Props {
   onSort?: (field: string) => void;
 }
 
-const TH_BASE: React.CSSProperties = {
-  textAlign: "left",
-  padding: "10px 16px",
-  fontFamily: "var(--font-mono)",
-  fontSize: 9,
-  fontWeight: 600,
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
-  background: "var(--color-ink-300)",
-  borderBottom: "1px solid var(--color-border)",
-  cursor: "pointer",
-  userSelect: "none",
-  whiteSpace: "nowrap",
-};
-
-const TD: React.CSSProperties = { padding: "10px 16px", borderBottom: "1px solid var(--color-border)" };
+const TH_BASE =
+  "border-b border-border bg-ink-300 px-4 py-2.5 text-left font-mono text-[9px] font-semibold uppercase tracking-[0.18em] select-none whitespace-nowrap";
+const TD_BASE = "border-b border-border px-4 py-2.5";
+const INDEX_PILL =
+  "inline-block whitespace-nowrap border border-primary-300/20 bg-primary-300/5 px-1.5 py-0.5 font-mono text-[10px] font-bold text-primary-300";
 
 export const StudentTable = memo(function StudentTable({
   students,
@@ -57,16 +46,16 @@ export const StudentTable = memo(function StudentTable({
   const { t } = useTranslation("subjects");
   const totalPages = Math.ceil(totalItems / pageSize);
 
-  const thSort = (field: string, label: string, extraStyle: React.CSSProperties = {}) => {
+  const thSort = (field: string, label: string) => {
     const active = sortField === field;
-    const arrow = active && sortDir === "desc" ? "?" : "?";
+    const arrow = active ? (sortDir === "desc" ? "↓" : "↑") : "";
     return (
       <th
-        style={{ ...TH_BASE, color: active ? "var(--color-primary-300)" : "var(--color-txt-4)", ...extraStyle }}
+        className={`${TH_BASE} cursor-pointer ${active ? "text-primary-300" : "text-txt-4"}`}
         onClick={() => onSort?.(field)}
       >
         {label}
-        <span style={{ marginLeft: 4, fontSize: 8, opacity: 0.7 }}>{active ? arrow : ""}</span>
+        <span className="ml-1 text-[8px] opacity-70">{arrow}</span>
       </th>
     );
   };
@@ -75,24 +64,9 @@ export const StudentTable = memo(function StudentTable({
     const editBtn = (
       <button
         onClick={() => onEditRequest(student)}
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 5,
-          padding: "5px 10px",
-          fontSize: 11,
-          fontWeight: 600,
-          color: "var(--color-primary-300)",
-          background: "transparent",
-          border: "1px solid rgba(94,231,255,0.2)",
-          cursor: "pointer",
-          whiteSpace: "nowrap",
-          flex: isMobile ? 1 : undefined,
-          transition: "background 0.12s ease",
-        }}
-        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(94,231,255,0.08)"}
-        onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
+        className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap border border-primary-300/20 px-2.5 py-1 text-[11px] font-semibold text-primary-300 transition-colors hover:bg-primary-300/10 ${
+          isMobile ? "flex-1" : ""
+        }`}
       >
         <Edit size={13} />
         {t("students.table.editData")}
@@ -103,25 +77,9 @@ export const StudentTable = memo(function StudentTable({
       <button
         onClick={() => onResetRequest(student)}
         disabled={resetting === student.id}
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 5,
-          padding: "5px 10px",
-          fontSize: 11,
-          fontWeight: 600,
-          color: "var(--color-good)",
-          background: "transparent",
-          border: "1px solid rgba(77,214,163,0.2)",
-          cursor: resetting === student.id ? "not-allowed" : "pointer",
-          opacity: resetting === student.id ? 0.5 : 1,
-          whiteSpace: "nowrap",
-          flex: isMobile ? 1 : undefined,
-          transition: "background 0.12s ease",
-        }}
-        onMouseEnter={e => { if (resetting !== student.id) (e.currentTarget as HTMLElement).style.background = "rgba(77,214,163,0.08)"; }}
-        onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}
+        className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap border border-good/30 px-2.5 py-1 text-[11px] font-semibold text-good transition-colors hover:bg-good/10 disabled:cursor-not-allowed disabled:opacity-50 ${
+          isMobile ? "flex-1" : ""
+        }`}
       >
         {resetting === student.id
           ? <Spinner color="border-current" />
@@ -131,51 +89,37 @@ export const StudentTable = memo(function StudentTable({
     );
 
     if (isMobile) {
-      return <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, width: "100%" }}>{editBtn}{resetBtn}</div>;
+      return <div className="grid w-full grid-cols-2 gap-2">{editBtn}{resetBtn}</div>;
     }
-    return <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end", gap: 6 }}>{editBtn}{resetBtn}</div>;
+    return <div className="flex flex-wrap items-center justify-end gap-1.5">{editBtn}{resetBtn}</div>;
   };
 
   return (
-    <div style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
+    <div className="border border-border bg-ink-200">
 
       {/* Mobile card view */}
       <div className="block md:hidden">
         {students.map((s, idx) => (
           <div
             key={s.id}
-            style={{
-              padding: 14,
-              borderBottom: "1px solid var(--color-border)",
-              background: idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)",
-              display: "flex",
-              flexDirection: "column",
-              gap: 8,
-            }}
+            className={`flex flex-col gap-2 border-b border-border p-3.5 ${idx % 2 === 0 ? "bg-ink-200" : "bg-ink-100"}`}
           >
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
+            <div className="flex items-start justify-between">
               <div>
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, marginBottom: 4 }}>
-                  <span style={{
-                    padding: "1px 6px",
-                    background: "rgba(94,231,255,0.06)",
-                    border: "1px solid rgba(94,231,255,0.2)",
-                    color: "var(--color-primary-300)",
-                    fontSize: 10,
-                    fontWeight: 700,
-                  }}>
+                <div className="mb-1 font-mono text-[10px]">
+                  <span className={INDEX_PILL}>
                     {s.smer} {s.indexNumber}/{s.enrollmentYear}
                   </span>
                 </div>
-                <div style={{ fontWeight: 600, color: "var(--color-txt-1)", marginBottom: 2 }}>{s.lastName} {s.firstName}</div>
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", wordBreak: "break-all" }}>{s.email}</div>
+                <div className="mb-0.5 font-semibold text-txt-1">{s.lastName} {s.firstName}</div>
+                <div className="break-all font-mono text-[10px] text-txt-3">{s.email}</div>
                 {s.grupa != null && (
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-primary-300)", marginTop: 2 }}>
+                  <div className="mt-0.5 font-mono text-[10px] text-primary-300">
                     {t("students.table.groupLabel", { number: s.grupa })}
                   </div>
                 )}
               </div>
-              <div style={{ flexShrink: 0 }}>
+              <div className="shrink-0">
                 <StatusBadge variant={s.isActive ? "active" : "inactive"} label={s.isActive ? t("students.table.active") : t("students.table.inactive")} />
               </div>
             </div>
@@ -187,49 +131,38 @@ export const StudentTable = memo(function StudentTable({
 
       {/* Desktop table */}
       <div className="hidden md:block overflow-x-auto">
-        <table className="w-full text-sm" style={{ minWidth: 720 }}>
+        <table className="min-w-[720px] w-full text-sm">
           <thead>
             <tr>
               {thSort("indexNumber", t("students.table.index"))}
               {thSort("lastName", t("students.table.name"))}
-              <th style={{ ...TH_BASE, cursor: "default" }}>Email</th>
+              <th className={`${TH_BASE} cursor-default text-txt-4`}>Email</th>
               {thSort("grupa", t("students.table.group"))}
-              <th style={{ ...TH_BASE, textAlign: "right", cursor: "default" }}>{t("students.table.actions")}</th>
+              <th className={`${TH_BASE} cursor-default text-right text-txt-4`}>{t("students.table.actions")}</th>
             </tr>
           </thead>
           <tbody>
             {students.map((s, idx) => (
               <tr
                 key={s.id}
-                style={{ background: idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)" }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "var(--color-ink-300)"}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = idx % 2 === 0 ? "var(--color-ink-200)" : "var(--color-ink-100)"}
+                className={`${idx % 2 === 0 ? "bg-ink-200" : "bg-ink-100"} hover:bg-ink-300`}
               >
-                <td style={TD}>
-                  <span style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    padding: "1px 6px",
-                    background: "rgba(94,231,255,0.06)",
-                    border: "1px solid rgba(94,231,255,0.2)",
-                    color: "var(--color-primary-300)",
-                    whiteSpace: "nowrap",
-                  }}>
+                <td className={TD_BASE}>
+                  <span className={INDEX_PILL}>
                     {s.smer} {s.indexNumber}/{s.enrollmentYear}
                   </span>
                 </td>
-                <td style={TD}>
-                  <span style={{ fontWeight: 600, color: "var(--color-txt-1)" }}>{s.lastName} {s.firstName}</span>
-                  <p className="lg:hidden" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", marginTop: 2, wordBreak: "break-all" }}>{s.email}</p>
+                <td className={TD_BASE}>
+                  <span className="font-semibold text-txt-1">{s.lastName} {s.firstName}</span>
+                  <p className="mt-0.5 break-all font-mono text-[10px] text-txt-3 lg:hidden">{s.email}</p>
                 </td>
-                <td className="hidden lg:table-cell" style={{ ...TD, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", wordBreak: "break-all" }}>{s.email}</td>
-                <td className="hidden xl:table-cell" style={TD}>
+                <td className={`${TD_BASE} hidden break-all font-mono text-[10px] text-txt-3 lg:table-cell`}>{s.email}</td>
+                <td className={`${TD_BASE} hidden xl:table-cell`}>
                   {s.grupa != null
-                    ? <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 700, color: "var(--color-primary-300)", padding: "1px 5px", border: "1px solid rgba(94,231,255,0.2)" }}>G{s.grupa}</span>
-                    : <span style={{ color: "var(--color-txt-4)" }}>—</span>}
+                    ? <span className="border border-primary-300/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-primary-300">G{s.grupa}</span>
+                    : <span className="text-txt-4">—</span>}
                 </td>
-                <td style={{ ...TD, textAlign: "right" }}>
+                <td className={`${TD_BASE} text-right`}>
                   {renderActions(s)}
                 </td>
               </tr>
@@ -244,7 +177,7 @@ export const StudentTable = memo(function StudentTable({
       </div>
 
       {showPagination && totalPages > 1 && (
-        <div style={{ padding: "10px 16px", borderTop: "1px solid var(--color-border)" }}>
+        <div className="border-t border-border px-4 py-2.5">
           <Pagination page={page} totalPages={totalPages} onChange={onPageChange} totalItems={totalItems} pageSize={pageSize} />
         </div>
       )}

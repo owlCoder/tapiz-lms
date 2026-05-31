@@ -18,7 +18,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
   const chartHeight = "h-80";
 
   return (
-    <div style={{ animation: "var(--animate-fade-in-up)" }} className="space-y-5">
+    <div className="space-y-5 animate-fade-in-up">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="card">
           <div className="flex items-center gap-3 mb-5">

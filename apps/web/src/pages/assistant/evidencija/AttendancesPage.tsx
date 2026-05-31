@@ -1,37 +1,38 @@
 // Assistant page showing all attendance records for a subject with export.
 import { useState, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useQueryClient } from "@tanstack/react-query";
-import { useAttendances } from "../../../features/attendance/hooks/useAttendanceQueries";
-import { useSessions } from "../../../features/attendance/hooks/useSessionQueries";
-import { useSubjectStudents } from "../../../features/subjects/hooks/useSubjectQueries";
-import { qk } from "../../../shared/queryKeys";
+import {
+  useAttendances,
+  useSessions,
+  SessionAttendancePanel,
+  AttendanceFilters,
+  AttendanceTable,
+  useAttendancePageActions,
+  ExportAttendancePdfDialog,
+  type AttendanceExportScope,
+  attendanceService,
+} from "../../../features/attendance";
+import { useSubjectStudents } from "../../../features/subjects";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
 import { Button } from "../../../shared/components/ui/forms/Button";
-import { SessionAttendancePanel } from "../../../features/attendance/components/attendance/SessionAttendancePanel";
-import { AttendanceFilters } from "../../../features/attendance/components/attendance/AttendanceFilters";
-import { attendanceService } from "../../../features/attendance/services/attendanceService";
-import { usePdfExport } from "../../../features/analytics/hooks/usePdfExport";
+import { usePdfExport } from "../../../features/analytics";
 import { useToast } from "../../../shared/hooks/useToast";
 import type { Attendance } from "../../../shared/models/Attendance";
 import type { Subject } from "../../../shared/models/Subject";
-import { AttendanceTable } from "../../../features/attendance/components/attendance/SessionAttendanceTable";
 import { CheckSquare, Pdf, Trash } from "../../../shared/components/icons";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
-import { ExportAttendancePdfDialog, type AttendanceExportScope } from "../../../features/attendance/components/attendance/ExportAttendancePdfDialog";
 
 const PAGE_SIZE = 50;
 
 export default function AttendancesPage() {
   "use no memo";
   const { t } = useTranslation("attendance");
-  const qc = useQueryClient();
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [search, setSearch] = useState("");
@@ -51,6 +52,12 @@ export default function AttendancesPage() {
   const { data: sessions = [] } = useSessions(subjectId);
   const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
   const enrolledStudents = enrolledRaw.map((ss) => ss.student);
+
+  const { handleManualAdd, handleManualAddBulk, handleDeleteById } = useAttendancePageActions({
+    subjectId,
+    t,
+    showToast,
+  });
 
   const attendances = useMemo(() => pageResult?.data ?? [], [pageResult]);
   const totalItems = pageResult?.total ?? 0;
@@ -77,46 +84,6 @@ export default function AttendancesPage() {
   const availableSessionTypes = useMemo(() => {
     return new Set(sessions.map(s => s.sessionType as SessionType));
   }, [sessions]);
-
-  const invalidateAttendances = () => {
-    qc.invalidateQueries({ queryKey: ["attendances", subjectId!] });
-  };
-
-  const handleManualAdd = async (studentId: number, sessionId: number) => {
-    try {
-      await attendanceService.manualAdd(subjectId!, studentId, sessionId);
-      invalidateAttendances();
-      qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
-      qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
-      showToast(t("toasts.added"), true);
-    } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? t("toasts.addError"), false);
-    }
-  };
-
-  const handleManualAddBulk = async (studentIds: number[], sessionId: number) => {
-    try {
-      const res = await attendanceService.manualAddBulk(subjectId!, studentIds, sessionId);
-      invalidateAttendances();
-      qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
-      qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
-      showToast(res.data.message, true);
-    } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ message?: string }>;
-      showToast(ax.response?.data?.message ?? t("toasts.bulkAddError"), false);
-    }
-  };
-
-  const handleDeleteById = async (attendanceId: number) => {
-    try {
-      await attendanceService.manualDelete(attendanceId, subjectId!);
-      invalidateAttendances();
-      qc.invalidateQueries({ queryKey: qk.attendanceStats(subjectId!) });
-      qc.invalidateQueries({ queryKey: qk.attendanceMatrix(subjectId!) });
-      showToast(t("toasts.deleted"), true);
-    } catch { showToast(t("toasts.deleteError"), false); }
-  };
 
   const handleDelete = async () => {
     if (!confirmDelete) return;
@@ -205,7 +172,7 @@ export default function AttendancesPage() {
         />
       )}
 
-      <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+      <div className="space-y-5 animate-fade-in-up">
         <PageHeader icon={<CheckSquare size={18} className="text-primary-600 mt-1" />} title={t("page.title")} subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
           action={
             <div className="flex items-center gap-2 flex-wrap">
@@ -300,3 +267,4 @@ export default function AttendancesPage() {
     </Layout>
   );
 }
+

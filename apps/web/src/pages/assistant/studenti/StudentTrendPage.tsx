@@ -3,13 +3,12 @@ import { useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { useStudents } from "../../../features/students/hooks/useStudentQueries";
-import { useMySubjects, useSubjectStudents } from "../../../features/subjects/hooks/useSubjectQueries";
+import { useStudents } from "../../../features/students";
+import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { User, Book, Search, X } from "../../../shared/components/icons";
-import { StudentPicker } from "../../../features/analytics/components/student-trend/StudentPicker";
+import { StudentPicker, SubjectDataFetcher } from "../../../features/analytics";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
-import { SubjectDataFetcher } from "../../../features/analytics/components/student-trend/SubjectAttendanceCard";
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 
@@ -105,7 +104,7 @@ export default function StudentTrendPage() {
 
         <SkeletonStudentsTrendPage />
       ) : (
-        <div className="space-y-5" style={{ animation: "var(--animate-fade-in-up)" }}>
+        <div className="space-y-5 animate-fade-in-up">
           <PageHeader
             icon={<User size={18} className="text-primary-600 mt-1" />}
             title={t("trendPage.title")}
@@ -264,3 +263,4 @@ export default function StudentTrendPage() {
     </Layout>
   )
 }
+
