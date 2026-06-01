@@ -7,7 +7,7 @@ import type { AttemptQuestionDto, AttemptResultDto, QuizAttemptStartDto } from "
 import type { QuizAttemptPhase } from "./types";
 import { env } from "../../../lib/env";
 
-const DRAFT_INTERVAL_MS = 10_000;
+const DRAFT_INTERVAL_MS = 30_000;
 const SUBMIT_MAX_RETRIES = 3;
 const SUBMIT_RETRY_DELAY_MS = 2_000;
 
@@ -134,12 +134,6 @@ export function useQuizAttemptManager({
       startInFlightQuizIdRef.current = null;
     }
   }, [startMutation.isPending]);
-
-  useEffect(() => {
-    if (attempt && phase === "loading") {
-      setPhase("attempt");
-    }
-  }, [attempt, phase]);
 
   // Auto-save draft every 30s while attempt is in progress
   useEffect(() => {

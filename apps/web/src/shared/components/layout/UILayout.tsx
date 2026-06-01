@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 // Main app shell — sidebar on desktop, drawer on mobile.
-import { ReactNode, useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -13,11 +13,18 @@ import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { PageSearchBar } from "./PageSearchBar";
 import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
-import { AdminGuide } from "../../../features/onboarding";
-import { FMGuide } from "../../../features/onboarding";
-import { InstitutionSetupDialog } from "../../../features/auth";
 import { usePlan } from "../../../features/plan";
 import type { NavEntry } from "../../../types/NavItem";
+
+const AdminGuide = lazy(() =>
+  import("../../../features/onboarding/components/AdminGuide").then((m) => ({ default: m.AdminGuide }))
+);
+const FMGuide = lazy(() =>
+  import("../../../features/onboarding/components/FMGuide").then((m) => ({ default: m.FMGuide }))
+);
+const InstitutionSetupDialog = lazy(() =>
+  import("../../../features/auth/components/InstitutionSetupDialog").then((m) => ({ default: m.InstitutionSetupDialog }))
+);
 
 export default function Layout({
   children,
@@ -143,11 +150,13 @@ export default function Layout({
           onGuideOpen={() => setShowOnboarding(true)}
           onLogout={handleLogout}
         />
-        {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
-        {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
-        {needsInstitutionSetup && (
-          <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => {}} />
-        )}
+        <Suspense fallback={null}>
+          {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
+          {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
+          {needsInstitutionSetup && (
+            <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => {}} />
+          )}
+        </Suspense>
 
         {/* Main content */}
         <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
@@ -187,4 +196,3 @@ export default function Layout({
     </div>
   );
 }
-

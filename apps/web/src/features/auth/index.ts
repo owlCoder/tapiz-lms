@@ -1,5 +1,5 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { INSTITUTION_SETUP_KEY, InstitutionSetupDialog, ProtectedRoute, TapizCaptcha, TotpSetupWizard, LoginForm, LoginLeftPanel, QrLoginPanel, TwoFactorForm, FieldWrapper, SelectWrapper, RegisterSidePanel, RegisterSuccessView, PendingApprovalView, Step0, Step0StudyDetails, Step1, Step1Institution, Step2, TotpStepRecovery, TotpStepScan, TotpStepVerify } from "./components";
+export { INSTITUTION_SETUP_KEY, InstitutionSetupDialog, ProtectedRoute, TapizCaptcha, TotpSetupWizard, LoginForm, LoginLeftPanel, TwoFactorForm, FieldWrapper, SelectWrapper, RegisterSidePanel, RegisterSuccessView, PendingApprovalView, Step0StudyDetails, Step1, Step1Institution, Step2, TotpStepRecovery, TotpStepScan, TotpStepVerify } from "./components";
 export { AuthContext, useAuth } from "./hooks";
 export type { LoginFields, ForgotPasswordFields, ResetPasswordFields } from "./models";
 export { loginSchema, forgotPasswordSchema, resetPasswordSchema } from "./schemas";
