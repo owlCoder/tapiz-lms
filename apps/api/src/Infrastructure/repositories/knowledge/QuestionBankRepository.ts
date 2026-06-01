@@ -1,6 +1,6 @@
-import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
+import { eq, and, asc, count, inArray, isNull, isNotNull, gt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questionBanks, questions, questionOptions, questionTags, questionTagAssignments, quizQuestions, quizzes, quizAttempts } from "../../db/schema";
+import { questionBanks, questions, questionOptions, questionTags, questionTagAssignments, quizQuestions, quizzes, quizAttempts, students } from "../../db/schema";
 import { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionBankWriteRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankWriteRepository";
@@ -11,6 +11,8 @@ import type {
   UpdateQuestionBankDto,
   ImportBankDto,
   ImportBankResultDto,
+  BankDeleteSummaryDto,
+  BankAttemptExportRowDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -184,17 +186,22 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
         .limit(1);
       if (bankRows.length === 0) return Ok(false);
 
-      const startedAttempts = await this.db
+      const cutoff = new Date(Date.now() - 3 * 60 * 60 * 1000);
+      const activeAttempts = await this.db
         .select({ id: quizAttempts.id })
         .from(quizQuestions)
         .innerJoin(quizAttempts, eq(quizAttempts.quiz_id, quizQuestions.quiz_id))
-        .where(inArray(
-          quizQuestions.question_id,
-          this.db.select({ id: questions.id }).from(questions).where(eq(questions.bank_id, id)),
+        .where(and(
+          inArray(
+            quizQuestions.question_id,
+            this.db.select({ id: questions.id }).from(questions).where(eq(questions.bank_id, id)),
+          ),
+          isNull(quizAttempts.submittedAt),
+          gt(quizAttempts.startedAt, cutoff),
         ))
         .limit(1);
-      if (startedAttempts.length > 0) {
-        return Err("Banka pitanja je zaključana jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
+      if (activeAttempts.length > 0) {
+        return Err("Banka pitanja je zaključana jer student trenutno rješava kviz", StatusByCode[ErrorCode.VALIDATION]);
       }
 
       await this.db.transaction(async (tx) => {
@@ -293,6 +300,112 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
     } catch (err) {
       this.logger.error("[QuestionBankRepository.importBank]", err);
       return Err("Greška pri uvozu banke pitanja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getDeleteSummary(bankId: number): Promise<Result<BankDeleteSummaryDto>> {
+    try {
+      const bankQuestionIds = this.db
+        .select({ id: questions.id })
+        .from(questions)
+        .where(eq(questions.bank_id, bankId));
+
+      const quizIdsForBank = this.db
+        .select({ quiz_id: quizQuestions.quiz_id })
+        .from(quizQuestions)
+        .where(inArray(quizQuestions.question_id, bankQuestionIds));
+
+      const [{ total }] = await this.db
+        .select({ total: sql<number>`cast(count(*) as integer)` })
+        .from(quizAttempts)
+        .where(and(
+          inArray(quizAttempts.quiz_id, quizIdsForBank),
+          isNotNull(quizAttempts.submittedAt),
+        ));
+
+      const totalAttempts = Number(total ?? 0);
+
+      if (totalAttempts === 0) {
+        return Ok({ hasCompletedAttempts: false, hasUnscoredAttempts: false, totalAttempts: 0 });
+      }
+
+      const unscoredRow = await this.db
+        .select({ id: quizAttempts.id })
+        .from(quizAttempts)
+        .innerJoin(quizzes, eq(quizzes.id, quizAttempts.quiz_id))
+        .where(and(
+          inArray(quizAttempts.quiz_id, quizIdsForBank),
+          isNotNull(quizAttempts.submittedAt),
+          isNull(quizzes.scoreColumnId),
+        ))
+        .limit(1);
+
+      return Ok({
+        hasCompletedAttempts: true,
+        hasUnscoredAttempts: unscoredRow.length > 0,
+        totalAttempts,
+      });
+    } catch (err) {
+      this.logger.error("[QuestionBankRepository.getDeleteSummary]", err);
+      return Err("Greška pri provjeri pokušaja kviza", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async getAttemptsExport(bankId: number): Promise<Result<BankAttemptExportRowDto[]>> {
+    try {
+      const bankQuestionIds = this.db
+        .select({ id: questions.id })
+        .from(questions)
+        .where(eq(questions.bank_id, bankId));
+
+      const rows = await this.db
+        .select({
+          quizTitle:      quizzes.title,
+          studentIndex:   students.indexNumber,
+          smer:           students.smer,
+          enrollmentYear: students.enrollmentYear,
+          firstName:      students.firstName,
+          lastName:       students.lastName,
+          score:          quizAttempts.score,
+          maxScore:       quizAttempts.maxScore,
+          submittedAt:    quizAttempts.submittedAt,
+        })
+        .from(quizAttempts)
+        .innerJoin(quizzes, eq(quizzes.id, quizAttempts.quiz_id))
+        .innerJoin(students, eq(students.id, quizAttempts.student_id))
+        .innerJoin(quizQuestions, eq(quizQuestions.quiz_id, quizAttempts.quiz_id))
+        .where(and(
+          inArray(quizQuestions.question_id, bankQuestionIds),
+          isNotNull(quizAttempts.submittedAt),
+        ))
+        .groupBy(
+          quizAttempts.id,
+          quizzes.title,
+          students.indexNumber,
+          students.smer,
+          students.enrollmentYear,
+          students.firstName,
+          students.lastName,
+          quizAttempts.score,
+          quizAttempts.maxScore,
+          quizAttempts.submittedAt,
+        )
+        .orderBy(asc(quizzes.title), asc(students.indexNumber));
+
+      return Ok(rows.map((r) => ({
+        quizTitle:      r.quizTitle,
+        studentIndex:   r.studentIndex,
+        smer:           r.smer,
+        enrollmentYear: r.enrollmentYear,
+        firstName:      r.firstName,
+        lastName:       r.lastName,
+        score:          r.score ?? 0,
+        maxScore:       r.maxScore ?? 0,
+        submittedAt:    r.submittedAt!.toISOString(),
+      })));
+    } catch (err) {
+      this.logger.error("[QuestionBankRepository.getAttemptsExport]", err);
+      return Err("Greška pri izvozu pokušaja kviza", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

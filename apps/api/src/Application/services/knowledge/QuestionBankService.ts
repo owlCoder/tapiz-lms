@@ -8,7 +8,7 @@ import type { IQuestionRepository } from "../../../Domain/repositories/knowledge
 import type {
   QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto,
   CreateQuestionBankDto, UpdateQuestionBankDto, CreateQuestionDto, UpdateQuestionDto,
-  ImportBankDto, ImportBankResultDto,
+  ImportBankDto, ImportBankResultDto, BankDeleteSummaryDto, BankAttemptExportRowDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { IQuestionBankService } from "../../../Domain/services/knowledge/IQuestionBankService";
 
@@ -101,5 +101,19 @@ export class QuestionBankService implements IQuestionBankService {
     if (!result.ok) return result;
     if (!result.value) return Err("Pitanje nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
     return Ok(undefined);
+  }
+
+  async getDeleteSummary(assistantId: number, bankId: number): Promise<Result<BankDeleteSummaryDto>> {
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.bankReadRepo.getDeleteSummary(bankId);
+  }
+
+  async getAttemptsExport(assistantId: number, bankId: number): Promise<Result<BankAttemptExportRowDto[]>> {
+    const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.bankReadRepo.getAttemptsExport(bankId);
   }
 }

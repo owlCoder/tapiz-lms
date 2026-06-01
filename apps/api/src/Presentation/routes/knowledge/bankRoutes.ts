@@ -37,6 +37,22 @@ export function createBankRouter(
     return c.json(result.value);
   });
 
+  // GET /knowledge/banks/:bankId/delete-summary
+  r.get("/:bankId/delete-summary", authenticate, authorize("assistant"), async (c) => {
+    const { bankId } = parseParams(c, bankIdParamSchema);
+    const result = await bankService.getDeleteSummary(c.get("user").sub, bankId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // GET /knowledge/banks/:bankId/attempts-export
+  r.get("/:bankId/attempts-export", authenticate, authorize("assistant"), async (c) => {
+    const { bankId } = parseParams(c, bankIdParamSchema);
+    const result = await bankService.getAttemptsExport(c.get("user").sub, bankId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   // GET /knowledge/banks/:bankId
   r.get("/:bankId", authenticate, authorize("assistant"), async (c) => {
     const { bankId } = parseParams(c, bankIdParamSchema);
