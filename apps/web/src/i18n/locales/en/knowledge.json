@@ -62,6 +62,8 @@
     "tfTrue": "True",
     "tfFalse": "False",
     "noQuestionsEmpty": "No questions in this bank.",
+    "noQuestionsSearch": "No questions match your search.",
+    "searchQuestions": "Search questions...",
     "explanationPrefix": "Explanation: ",
     "formTypePitanja": "TIP PITANJA",
     "formTextPitanja": "QUESTION TEXT",

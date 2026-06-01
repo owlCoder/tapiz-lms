@@ -41,6 +41,24 @@ export function formatTime(iso: string): string {
   });
 }
 
+// ── Form input helpers ────────────────────────────────────────────────────────
+
+/**
+ * Converts a `datetime-local` input value ("2024-01-15T10:00") to a full ISO
+ * string with the browser's local UTC offset ("2024-01-15T10:00:00+01:00").
+ * Returns null for empty/nullish values so callers can pass the result to the API.
+ */
+export function localDatetimeToIso(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const d = new Date(value);
+  const offset = -d.getTimezoneOffset();
+  const sign = offset >= 0 ? "+" : "-";
+  const abs = Math.abs(offset);
+  const hh = String(Math.floor(abs / 60)).padStart(2, "0");
+  const mm = String(abs % 60).padStart(2, "0");
+  return `${value}:00${sign}${hh}:${mm}`;
+}
+
 // ── Calendar helpers ──────────────────────────────────────────────────────────
 
 export function startOfMonth(y: number, m: number): Date {

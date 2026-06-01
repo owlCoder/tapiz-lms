@@ -3,6 +3,7 @@ import { Button } from "../../../../shared/components/ui/forms/Button";
 import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
+import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { Plus, Trash } from "../../../../shared/components/icons";
 import { BankTagsPanel } from "./BankTagsPanel";
 import {
@@ -96,9 +97,19 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         />
       )}
 
+      <SearchInput
+        value={manager.searchInput}
+        onChange={manager.setSearchInput}
+        placeholder={t("banks.searchQuestions")}
+        className="w-full"
+        inputClassName="input-field w-full text-sm"
+      />
+
       {manager.totalQuestions === 0 && !manager.isFormOpen ? (
         <div className="border border-dashed border-border-hi py-10 text-center">
-          <p className="text-sm text-txt-3">{t("banks.noQuestionsEmpty")}</p>
+          <p className="text-sm text-txt-3">
+            {manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")}
+          </p>
         </div>
       ) : (
         <>

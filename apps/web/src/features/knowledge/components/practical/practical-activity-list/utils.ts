@@ -1,3 +1,4 @@
+import { localDatetimeToIso } from "../../../../../utils/date";
 import type { PracticalActivityDetailDto } from "../../../models/PracticalActivity";
 import type { ActivityFormState } from "./types";
 
@@ -50,9 +51,9 @@ export function toActivityPayload(form: ActivityFormState) {
     title: form.title,
     activityType: form.activityType,
     description: form.description,
-    visibleFrom: form.visibleFrom || null,
-    uploadsOpenAt: form.uploadsOpenAt || null,
-    uploadsCloseAt: form.uploadsCloseAt || null,
+    visibleFrom: localDatetimeToIso(form.visibleFrom),
+    uploadsOpenAt: localDatetimeToIso(form.uploadsOpenAt),
+    uploadsCloseAt: localDatetimeToIso(form.uploadsCloseAt),
     maxFileSizeMb: parseInt(form.maxFileSizeMb, 10) || 10,
     allowedMimeTypes: form.allowedMimeTypes,
   };

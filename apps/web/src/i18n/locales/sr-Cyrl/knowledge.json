@@ -62,6 +62,8 @@
     "tfTrue": "Тачно",
     "tfFalse": "Нетачно",
     "noQuestionsEmpty": "Нема питања у овој банци.",
+    "noQuestionsSearch": "Нема питања која одговарају претрази.",
+    "searchQuestions": "Претражи питања...",
     "explanationPrefix": "Објашњење: ",
     "formTypePitanja": "ТИП ПИТАЊА",
     "formTextPitanja": "ТЕКСТ ПИТАЊА",

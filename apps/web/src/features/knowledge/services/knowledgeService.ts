@@ -17,8 +17,11 @@ export const bankService = {
   get: (bankId: number) =>
     apiClient.get<QuestionBankDetailDto>(`/knowledge/banks/${bankId}`),
 
-  getQuestions: (bankId: number, page = 1, limit = 10) =>
-    apiClient.get<PageResult<QuestionDetailDto>>(`/knowledge/banks/${bankId}/questions?page=${page}&limit=${limit}`),
+  getQuestions: (bankId: number, page = 1, limit = 10, search?: string) => {
+    const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+    if (search) params.set("search", search);
+    return apiClient.get<PageResult<QuestionDetailDto>>(`/knowledge/banks/${bankId}/questions?${params}`);
+  },
 
   create: (subjectId: number, name: string) =>
     apiClient.post<QuestionBankDetailDto>(`/knowledge/banks/subject/${subjectId}`, { name }),

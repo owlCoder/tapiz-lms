@@ -62,6 +62,8 @@
     "tfTrue": "Igaz",
     "tfFalse": "Hamis",
     "noQuestionsEmpty": "Nincsenek kérdések ebben a bankban.",
+    "noQuestionsSearch": "Nincs a keresésnek megfelelő kérdés.",
+    "searchQuestions": "Kérdések keresése...",
     "explanationPrefix": "Magyarázat: ",
     "formTypePitanja": "KÉRDÉS TÍPUSA",
     "formTextPitanja": "KÉRDÉS SZÖVEGE",

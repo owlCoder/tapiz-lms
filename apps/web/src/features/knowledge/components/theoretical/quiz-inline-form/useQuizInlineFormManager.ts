@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { scoreSheetService } from "../../../../scoresheet/services/scoreSheetService";
 import { bankService, quizService } from "../../../services/knowledgeService";
+import { localDatetimeToIso } from "../../../../../utils/date";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { ScoreColumnOption, QuizInlineFormProps } from "./types";
 
@@ -58,8 +59,8 @@ export function useQuizInlineFormManager({
       quizService.create(subjectId, {
         title: form.title,
         questionIds: form.selectedQuestionIds,
-        opensAt: form.opensAt,
-        closesAt: form.closesAt,
+        opensAt: localDatetimeToIso(form.opensAt)!,
+        closesAt: localDatetimeToIso(form.closesAt)!,
         durationMinutes: form.durationMinutes ? parseInt(form.durationMinutes, 10) : undefined,
         maxAttempts: parseInt(form.maxAttempts, 10),
         shuffleQuestions: form.shuffleQuestions,
@@ -77,8 +78,8 @@ export function useQuizInlineFormManager({
     mutationFn: () =>
       quizService.update(editingQuiz!.id, {
         title: form.title,
-        opensAt: form.opensAt || null,
-        closesAt: form.closesAt || null,
+        opensAt: localDatetimeToIso(form.opensAt),
+        closesAt: localDatetimeToIso(form.closesAt),
         durationMinutes: form.durationMinutes ? parseInt(form.durationMinutes, 10) : null,
         maxAttempts: parseInt(form.maxAttempts, 10),
         shuffleQuestions: form.shuffleQuestions,

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
+import { localDatetimeToIso } from "../../../../../utils/date";
 import type { PracticalActivitySummaryDto } from "../../../models/PracticalActivity";
 import type { ActivityFormMode, ActivityFormState } from "./types";
 import { emptyActivityForm, formFromDetail, toActivityPayload } from "./utils";
@@ -29,9 +30,9 @@ export function usePracticalActivityListManager({ subjectId }: UsePracticalActiv
     mutationFn: (state: ActivityFormState) =>
       practicalService.create(subjectId, {
         ...toActivityPayload(state),
-        visibleFrom: state.visibleFrom || undefined,
-        uploadsOpenAt: state.uploadsOpenAt || undefined,
-        uploadsCloseAt: state.uploadsCloseAt || undefined,
+        visibleFrom: localDatetimeToIso(state.visibleFrom) ?? undefined,
+        uploadsOpenAt: localDatetimeToIso(state.uploadsOpenAt) ?? undefined,
+        uploadsCloseAt: localDatetimeToIso(state.uploadsCloseAt) ?? undefined,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });

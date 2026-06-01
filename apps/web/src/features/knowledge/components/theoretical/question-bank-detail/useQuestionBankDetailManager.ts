@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { bankService } from "../../../services/knowledgeService";
@@ -29,6 +29,16 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
   const [pageState, setPageState] = useState<{ bankId: number; page: number }>({ bankId, page: 1 });
   const page = pageState.bankId === bankId ? pageState.page : 1;
   const setPage = (p: number) => setPageState({ bankId, page: p });
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setSearch(searchInput.trim());
+      setPageState({ bankId, page: 1 });
+    }, 350);
+    return () => clearTimeout(t);
+  }, [searchInput, bankId]);
 
   const { data: bank, isLoading: bankLoading } = useQuery({
     queryKey: qk.questionBank(bankId),
@@ -36,8 +46,8 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
   });
 
   const { data: questionPage, isLoading: questionsLoading } = useQuery({
-    queryKey: [...qk.bankQuestions(bankId), page],
-    queryFn: () => bankService.getQuestions(bankId, page, PAGE_SIZE).then((r) => r.data),
+    queryKey: [...qk.bankQuestions(bankId), page, search],
+    queryFn: () => bankService.getQuestions(bankId, page, PAGE_SIZE, search || undefined).then((r) => r.data),
   });
 
   const { data: bankTags = [] } = useQuery({
@@ -161,6 +171,9 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
     totalPages: questionPage?.totalPages ?? 1,
     PAGE_SIZE,
     setPage,
+    searchInput,
+    setSearchInput,
+    search,
     isFormOpen,
     showForm,
     editingQuestion,
