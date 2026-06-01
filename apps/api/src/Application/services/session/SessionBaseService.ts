@@ -11,6 +11,7 @@ import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subje
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IEmailService } from "../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
 import { SessionType } from "../../../Domain/types";
 import { flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
 import {
@@ -132,15 +133,17 @@ export class SessionBaseService implements ISessionBaseService {
     );
     const results = await Promise.all(activeSessions.map(async (session) => {
       const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
-      const cached = await getValkeyClient().get(qrImageKey(session.id)).catch(() => null);
-      let qrDataUrl: string;
-      if (cached) {
-        qrDataUrl = cached;
-      } else {
-        const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
-        qrDataUrl = await QRCode.toDataURL(payload, { width: 300, margin: 2 });
-        await getValkeyClient().setex(qrImageKey(session.id), secondsLeft, qrDataUrl).catch(() => {});
-      }
+      // QR data URL is stored verbatim (not JSON) — identity (de)serializers preserve the exact format.
+      const qrDataUrl = await cacheWithFallback<string>({
+        key: qrImageKey(session.id),
+        ttlSeconds: secondsLeft,
+        serialize: (v) => v,
+        deserialize: (raw) => raw,
+        fetch: () => {
+          const payload = JSON.stringify({ sessionId: session.id, token: session.qrToken, sessionNumber: session.sessionNumber });
+          return QRCode.toDataURL(payload, { width: 300, margin: 2 });
+        },
+      });
       return { sessionId: session.id, sessionNumber: session.sessionNumber, sessionType: session.sessionType, qrDataUrl, expiresAt: session.qrExpiresAt.toISOString(), expiresInSeconds: secondsLeft };
     }));
     return Ok(results);

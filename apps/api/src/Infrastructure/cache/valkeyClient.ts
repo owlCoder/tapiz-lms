@@ -9,6 +9,14 @@ export function setValkeyLogger(logger: ILogger): void {
   valkeyLogger = logger;
 }
 
+/**
+ * Test seam: inject a fake client (or reset with `null` to force lazy re-creation).
+ * Mirrors `setValkeyLogger` / `setAppLogger`. Not used by production code.
+ */
+export function setValkeyClient(instance: Redis | null): void {
+  client = instance;
+}
+
 export function getValkeyClient(): Redis {
   if (!client) {
     client = new Redis(process.env.VALKEY_URL!, {
