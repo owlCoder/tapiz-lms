@@ -20,16 +20,9 @@ interface Props {
   autoOpenForm?: boolean;
 }
 
-function QuestionBankDetailSkeleton() {
+function QuestionListSkeleton() {
   return (
-    <div className="animate-pulse space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="space-y-1.5">
-          <Skeleton className="h-4 w-40" />
-          <Skeleton className="h-3 w-20" />
-        </div>
-        <Skeleton className="h-9 w-32" />
-      </div>
+    <div className="animate-pulse space-y-2">
       {[0, 1, 2].map((index) => (
         <div key={index} className="space-y-2 border border-border-hi bg-ink-300 px-4 py-3">
           <div className="flex justify-between gap-3">
@@ -52,6 +45,22 @@ function QuestionBankDetailSkeleton() {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+function QuestionBankDetailSkeleton() {
+  return (
+    <div className="animate-pulse space-y-4">
+      <div className="flex items-center justify-between">
+        <div className="space-y-1.5">
+          <Skeleton className="h-4 w-40" />
+          <Skeleton className="h-3 w-20" />
+        </div>
+        <Skeleton className="h-9 w-32" />
+      </div>
+      <Skeleton className="h-8 w-full" />
+      <QuestionListSkeleton />
     </div>
   );
 }
@@ -105,7 +114,9 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
         inputClassName="input-field w-full text-sm"
       />
 
-      {manager.totalQuestions === 0 && !manager.isFormOpen ? (
+      {manager.isQuestionsLoading ? (
+        <QuestionListSkeleton />
+      ) : manager.totalQuestions === 0 && !manager.isFormOpen ? (
         <div className="border border-dashed border-border-hi py-10 text-center">
           <p className="text-sm text-txt-3">
             {manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")}

@@ -36,7 +36,7 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
     const t = setTimeout(() => {
       setSearch(searchInput.trim());
       setPageState({ bankId, page: 1 });
-    }, 350);
+    }, 600);
     return () => clearTimeout(t);
   }, [searchInput, bankId]);
 
@@ -159,11 +159,13 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
 
   const questions = (questionPage?.data ?? []) as QuestionWithTags[];
   const isFormOpen = showForm || editingQuestion !== null;
-  const isLoading = bankLoading || questionsLoading;
+  const isLoading = bankLoading;
+  const isQuestionsLoading = questionsLoading;
 
   return {
     bank,
     isLoading,
+    isQuestionsLoading,
     bankTags,
     questions,
     totalQuestions: questionPage?.total ?? bank?.questionCount ?? 0,
