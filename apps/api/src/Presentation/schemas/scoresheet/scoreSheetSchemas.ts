@@ -97,3 +97,21 @@ export const columnIdParamSchema = z.object({
 export const scoreSheetListQuerySchema = z.object({
   subjectId: id,
 });
+
+// ── Bulk grade import ────────────────────────────────────────────────────────
+
+/** Multipart context fields sent alongside the CSV file in the preview request. */
+export const bulkGradeImportContextSchema = z.object({
+  sheetId: z.coerce.number().int().positive(),
+  columnId: z.coerce.number().int().positive(),
+});
+
+/** Commit request body: the target context plus the rows to apply. */
+export const bulkGradeCommitSchema = z.object({
+  sheetId: z.number().int().positive(),
+  columnId: z.number().int().positive(),
+  rows: z.array(z.object({
+    studentIdentifier: z.string().min(1),
+    value: z.string(),
+  })).min(1, "Nema redova za upis"),
+});

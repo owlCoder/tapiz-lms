@@ -1,19 +1,25 @@
 import { Hono } from "hono";
 import type { IScoreSheetService } from "../../../Domain/services/scoresheet/IScoreSheetService";
+import type { IBulkGradeImportService } from "../../../Domain/services/scoresheet/IBulkGradeImportService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
+import { parseBody, parseParams, parseQuery, checkUploadMime, checkUploadSize } from "../../middleware/validate";
 import {
   createSheetSchema, renameSheetSchema, restoreSnapshotSchema,
   addColumnSchema, updateColumnSchema, reorderColumnsSchema,
   setCellSchema, addRowSchema, transferSchema,
   columnIdParamSchema, rowIdParamSchema, sheetIdParamSchema,
   scoreSheetListQuerySchema, studentSheetIdParamSchema,
+  bulkGradeImportContextSchema, bulkGradeCommitSchema,
 } from "../../schemas/scoresheet/scoreSheetSchemas";
 
-export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): Hono {
+export function createScoreSheetRouter(
+  scoreSheetService: IScoreSheetService,
+  bulkGradeImportService: IBulkGradeImportService,
+): Hono {
   const r = new Hono();
   const svc = scoreSheetService;
+  const bulk = bulkGradeImportService;
 
   r.get("/student/subjects", authenticate, authorize("student"), async (c) => {
     const result = await svc.listSubjectsWithSheetsForStudent(c.get("user").sub);
@@ -39,6 +45,35 @@ export function createScoreSheetRouter(scoreSheetService: IScoreSheetService): H
   r.post("/transfer", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, transferSchema);
     const result = await svc.transferPoints(c.get("user").sub, body.sourceSheetId, body.targetSheetId, body.columnMapping);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // Bulk grade import (named routes — must precede wildcard /:id)
+  r.post("/bulk-grade-import/preview", authenticate, authorize("assistant"), async (c) => {
+    let form: FormData;
+    try { form = await c.req.formData(); } catch { return sendError(c, "Neispravan multipart/form-data zahtev", 400); }
+    const fileField = form.get("file");
+    if (!fileField || typeof fileField === "string") return sendError(c, "Polje 'file' je obavezno", 400);
+    const file = fileField as File;
+    checkUploadSize(c, file);
+    checkUploadMime(file);
+
+    const ctx = bulkGradeImportContextSchema.safeParse({
+      sheetId: form.get("sheetId"),
+      columnId: form.get("columnId"),
+    });
+    if (!ctx.success) return sendError(c, ctx.error.issues[0]?.message ?? "Neispravan zahtev", 400);
+
+    const csv = await file.text();
+    const result = await bulk.preview(c.get("user").sub, ctx.data.sheetId, ctx.data.columnId, csv);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/bulk-grade-import/commit", authenticate, authorize("assistant"), async (c) => {
+    const body = await parseBody(c, bulkGradeCommitSchema);
+    const result = await bulk.commit(c.get("user").sub, body.sheetId, body.columnId, body.rows);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
