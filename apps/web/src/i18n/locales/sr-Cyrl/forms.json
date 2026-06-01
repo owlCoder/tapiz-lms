@@ -97,8 +97,8 @@
     "toastDeleted": "Одговор обрисан",
     "toastDeleteError": "Грешка при брисању одговора",
     "toastLinkCopied": "Линк копиран у привремену меморију",
-    "toastExcelOk": "Ексел фајл са одговорима креиран",
-    "toastExcelError": "Грешка при извозу у Ексел",
+    "toastExcelOk": "Excel фајл са одговорима креиран",
+    "toastExcelError": "Грешка при извозу у Excel",
     "toastPdfOk": "PDF са подацима креиран",
     "toastPdfError": "Грешка при извозу у PDF"
   },
@@ -126,7 +126,7 @@
   "noResponsesHint": "Поделите јавни линк да бисте прикупили одговоре.",
   "copyPublicLink": "Копирај јавни линк",
   "copyLink": "Копирај линк",
-  "exportExcel": "Извоз у Ексел",
+  "exportExcel": "Извоз у Excel",
   "exportPdf": "Извоз у PDF",
   "back": "Назад",
   "questionTypes": {

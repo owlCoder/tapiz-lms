@@ -60,7 +60,7 @@
   "toasts": {
     "columnDeleted": "Колона обрисана.",
     "columnUpdated": "Колона ажурирана.",
-    "xlsxCreated": "Ексел фајл креиран.",
+    "xlsxCreated": "Excel фајл креиран.",
     "xlsxError": "Проверите везу са Tapiz Excel API сервисом.",
     "pdfCreated": "PDF фајл креиран.",
     "pdfError": "Проверите везу са Tapiz PDF API сервисом.",
