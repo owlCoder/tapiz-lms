@@ -77,7 +77,7 @@ export function buildContainer(db: Db): AppRouters {
     notification:   createNotificationRouter(services.notificationService),
     post:           createPostRouter(services.postService),
     report:         createReportRouter(services.reportService),
-    scoreSheet:     createScoreSheetRouter(services.scoreSheetService),
+    scoreSheet:     createScoreSheetRouter(services.scoreSheetService, services.bulkGradeImportService),
     session:        createSessionRouter(services.sessionService),
     student:        createStudentRouter(services.studentService),
     subject:        createSubjectRouter(services.subjectService),

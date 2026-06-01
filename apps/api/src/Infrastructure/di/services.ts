@@ -34,6 +34,7 @@ import { StudentSheetQueryService }      from "../../Application/services/scores
 import { EnrollmentService }             from "../../Application/services/scoresheet/shared/EnrollmentService";
 import { TransferService }               from "../../Application/services/scoresheet/transfer/TransferService";
 import { ScoreSheetService }             from "../../Application/services/scoresheet/ScoreSheetService";
+import { BulkGradeImportService }         from "../../Application/services/scoresheet/bulk_import/BulkGradeImportService";
 import { PostBaseService }               from "../../Application/services/post/PostBaseService";
 import { PostAttachmentService }         from "../../Application/services/post/PostAttachmentService";
 import { PostService }                   from "../../Application/services/post/PostService";
@@ -71,6 +72,7 @@ export interface AppServices {
   formService:             FormService;
   notificationService:     NotificationBaseService;
   scoreSheetService:       ScoreSheetService;
+  bulkGradeImportService:  BulkGradeImportService;
   postService:             PostService;
   materialService:             MaterialService;
   materialPublicTokenService:  MaterialPublicTokenService;
@@ -148,6 +150,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const enrollmentSvc   = new EnrollmentService(r.sheetBaseRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
   const transferSvc     = new TransferService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, accessHelper);
   const scoreSheetService = new ScoreSheetService(sheetSvc, columnSvc, rowSvc, cellSvc, studentQuerySvc, enrollmentSvc, transferSvc);
+  const bulkGradeImportService = new BulkGradeImportService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
 
   // ── Post ──────────────────────────────────────────────────────────────────────
   const postService = new PostService(
@@ -185,6 +188,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     logger,
     authService, twoFactorService, assistantService, studentService, subjectService,
     attendanceService, sessionService, formService, notificationService, scoreSheetService,
+    bulkGradeImportService,
     postService, materialService, materialPublicTokenService, quizService, bankService, practicalService, submissionService, questionTagService,
     reportService, sheetVersionService, maintenanceService, institutionService, adminService, fmService,
     todoService,
