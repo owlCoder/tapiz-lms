@@ -207,7 +207,7 @@ export class QuizAttemptLifecycleRepository {
         JSON.stringify(answers),
       );
       return Ok(undefined);
-    } catch (err) {
+    } catch {
       // Valkey unavailable — fall back to DB so the student doesn't lose work.
       try {
         const result = await this.db
