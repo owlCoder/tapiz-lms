@@ -13,6 +13,7 @@
     "studentEnrolled": "Student enrolled",
     "studentUnenrolled": "Student unenrolled",
     "bulkUnenrolled": "Successfully unenrolled {{count}} students",
+    "bulkUnenrolledPartial": "Unenrolled {{succeeded}} of {{total}} students",
     "bulkEnrollError": "Error with bulk enrollment",
     "bulkUnenrollError": "Error with bulk unenrollment",
     "selfEnrollEnabled": "Self-enrollment enabled",

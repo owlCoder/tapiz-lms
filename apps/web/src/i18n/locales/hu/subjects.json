@@ -13,6 +13,7 @@
     "studentEnrolled": "Hallgató felvéve",
     "studentUnenrolled": "Hallgató kijelentkeztetve",
     "bulkUnenrolled": "Sikeresen kijelentkeztetve {{count}} hallgató",
+    "bulkUnenrolledPartial": "{{total}} hallgatóból {{succeeded}} kijelentkeztetve",
     "bulkEnrollError": "Hiba a tömeges felvétel során",
     "bulkUnenrollError": "Hiba a tömeges kijelentkeztetés során",
     "selfEnrollEnabled": "Önálló felvétel engedélyezve",

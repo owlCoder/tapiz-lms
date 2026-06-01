@@ -13,6 +13,7 @@
     "studentEnrolled": "Student upisan",
     "studentUnenrolled": "Student ispisan",
     "bulkUnenrolled": "Uspešno ispisano {{count}} studenata",
+    "bulkUnenrolledPartial": "Ispisano {{succeeded}} od {{total}} studenata",
     "bulkEnrollError": "Greška pri grupnom upisu",
     "bulkUnenrollError": "Greška pri grupnom ispisu",
     "selfEnrollEnabled": "Samostalni upis omogućen",

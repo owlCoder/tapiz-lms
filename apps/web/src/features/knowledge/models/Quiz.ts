@@ -89,6 +89,8 @@ export interface QuizResultsSummaryDto {
   submissions: StudentAttemptRowDto[];
 }
 
+export type DiscriminationLabel = "good" | "fair" | "poor";
+
 export interface QuestionStatEntry {
   questionId: number;
   questionText: string;
@@ -97,6 +99,8 @@ export interface QuestionStatEntry {
   incorrectCount: number;
   correctPercentage: number;
   difficulty: "easy" | "medium" | "hard";
+  discrimination: number | null;
+  discriminationLabel: DiscriminationLabel | null;
 }
 
 export interface QuizQuestionStatsDto {

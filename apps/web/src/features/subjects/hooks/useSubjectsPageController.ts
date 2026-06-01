@@ -172,19 +172,29 @@ export function useSubjectsPageController() {
 
   const handleBatchUnenroll = async (studentIds: number[]) => {
     if (!selectedSubject) return;
+    const subjectId = selectedSubject.id;
     setBatchUnenrollLoading(true);
-    try {
-      for (const studentId of studentIds) {
-        await new Promise((resolve, reject) => {
-          unenrollStudent.mutate({ subjectId: selectedSubject.id, studentId }, { onSuccess: resolve, onError: reject });
-        });
-      }
-      invalidateAvailableStudents();
-      showToast(t("toasts.bulkUnenrolled", { count: studentIds.length }), true);
-    } catch {
+    // Run every unenroll regardless of individual failures, then report how many succeeded.
+    const outcomes = await Promise.all(
+      studentIds.map((studentId) =>
+        new Promise<boolean>((resolve) => {
+          unenrollStudent.mutate(
+            { subjectId, studentId },
+            { onSuccess: () => resolve(true), onError: () => resolve(false) },
+          );
+        }),
+      ),
+    );
+    const succeeded = outcomes.filter(Boolean).length;
+    queryClient.invalidateQueries({ queryKey: qk.subjectStudents(subjectId) });
+    invalidateAvailableStudents();
+    setBatchUnenrollLoading(false);
+    if (succeeded === studentIds.length) {
+      showToast(t("toasts.bulkUnenrolled", { count: succeeded }), true);
+    } else if (succeeded > 0) {
+      showToast(t("toasts.bulkUnenrolledPartial", { succeeded, total: studentIds.length }), false);
+    } else {
       showToast(t("toasts.bulkUnenrollError"), false);
-    } finally {
-      setBatchUnenrollLoading(false);
     }
   };
 

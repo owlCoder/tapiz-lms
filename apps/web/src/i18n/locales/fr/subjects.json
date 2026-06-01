@@ -13,6 +13,7 @@
     "studentEnrolled": "Étudiant inscrit",
     "studentUnenrolled": "Étudiant désinscrit",
     "bulkUnenrolled": "{{count}} étudiants désinscrits avec succès",
+    "bulkUnenrolledPartial": "{{succeeded}} sur {{total}} étudiants désinscrits",
     "bulkEnrollError": "Erreur lors de l'inscription en masse",
     "bulkUnenrollError": "Erreur lors de la désinscription en masse",
     "selfEnrollEnabled": "Auto-inscription activée",

@@ -1,6 +1,7 @@
 export { DifficultyBadge } from "./DifficultyBadge";
+export { DiscriminationBadge } from "./DiscriminationBadge";
 export { ProgressBar } from "./ProgressBar";
 export { QuestionStatsEmptyState } from "./QuestionStatsEmptyState";
 export { QuestionStatsTable } from "./QuestionStatsTable";
 export { QuizQuestionStatsSkeleton } from "./QuizQuestionStatsSkeleton";
-export type { DifficultyBadgeProps, ProgressBarProps, QuestionStatsTableProps, QuizQuestionStatsProps } from "./types";
+export type { DifficultyBadgeProps, DiscriminationBadgeProps, ProgressBarProps, QuestionStatsTableProps, QuizQuestionStatsProps } from "./types";

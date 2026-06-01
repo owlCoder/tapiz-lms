@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { qk } from "../../../../shared/queryKeys";
 import { quizService } from "../../services/knowledgeService";
 import {
@@ -9,6 +10,7 @@ import {
 } from "./quiz-question-stats";
 
 export function QuizQuestionStats({ quizId }: QuizQuestionStatsProps) {
+  const { t } = useTranslation("knowledge");
   const { data, isLoading } = useQuery({
     queryKey: qk.quizQuestionStats(quizId),
     queryFn: () => quizService.getQuestionStats(quizId).then((response) => response.data),
@@ -28,9 +30,7 @@ export function QuizQuestionStats({ quizId }: QuizQuestionStatsProps) {
 
   return (
     <div className="space-y-4">
-      <p className="text-xs text-txt-4">
-        Na osnovu <span className="font-semibold text-txt-2">{data.totalAttempts}</span> završenih predaja
-      </p>
+      <p className="text-xs text-txt-4">{t("quiz.qstats.basedOn", { count: data.totalAttempts })}</p>
 
       <QuestionStatsTable questions={data.questions} />
     </div>
