@@ -5,6 +5,7 @@ import { secureHeaders } from "hono/secure-headers";
 import { db } from "./Infrastructure/db/index";
 import { buildContainer } from "./Infrastructure/di/container";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
+import { correlationId } from "./Presentation/middleware/correlationId";
 import { swaggerUI } from "@hono/swagger-ui";
 import { RouteDescriptor } from "./Presentation/docs";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
@@ -70,6 +71,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
 }
 
 const app = new Hono().basePath("/api");
+app.use("*", correlationId);
 app.use("*", secureHeaders());
 
 const clientUrl = process.env.CLIENT_URL ?? "";

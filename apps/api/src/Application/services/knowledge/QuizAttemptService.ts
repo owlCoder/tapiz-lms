@@ -9,7 +9,7 @@ import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizDetailDt
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { scoreSubmission, toAttemptResultDto, shuffle } from "./quizScoringHelper";
-import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
 import { cacheKey } from "../../../shared/cacheKey";
 
 // Quiz detail and questions are identical for every student taking the same quiz.
@@ -28,19 +28,19 @@ export class QuizAttemptService implements IQuizAttemptService {
   ) {}
 
   private async _cachedQuiz(quizId: number): Promise<QuizDetailDto | null> {
-    return getOrSet(
-      quizDetailKey(quizId),
-      QUIZ_CACHE_TTL,
-      () => this.quizReadRepo.findById(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value!; }),
-    ).catch(() => null);
+    return cacheWithFallback({
+      key: quizDetailKey(quizId),
+      ttlSeconds: QUIZ_CACHE_TTL,
+      fetch: () => this.quizReadRepo.findById(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value!; }),
+    }).catch(() => null);
   }
 
   private async _cachedQuestions(quizId: number) {
-    return getOrSet(
-      quizQuestionsKey(quizId),
-      QUIZ_CACHE_TTL,
-      () => this.quizReadRepo.findQuizQuestionsWithOptions(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; }),
-    ).catch(() => null);
+    return cacheWithFallback({
+      key: quizQuestionsKey(quizId),
+      ttlSeconds: QUIZ_CACHE_TTL,
+      fetch: () => this.quizReadRepo.findQuizQuestionsWithOptions(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; }),
+    }).catch(() => null);
   }
 
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
