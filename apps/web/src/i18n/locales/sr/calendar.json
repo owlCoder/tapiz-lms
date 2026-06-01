@@ -17,6 +17,10 @@
     "selectSubject": "Odaberite predmet za prikaz QR izostanaka.",
     "info": "Izveštaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu (ili su ispod zadatog praga) — bez obzira da li je prisustvo evidentirano putem QR koda ili ručnog unosa. Koristite filtere za preciznije pretraživanje."
   },
+  "export": {
+    "button": "Izvezi u kalendar",
+    "tooltip": "Preuzmite .ics datoteku za uvoz u Google, Apple ili Outlook kalendar"
+  },
   "shared": {
     "today": "Danas",
     "loading": "Učitavanje...",

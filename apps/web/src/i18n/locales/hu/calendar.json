@@ -17,6 +17,10 @@
     "selectSubject": "Válasszon tárgyat a QR-hiányzások megtekintéséhez.",
     "info": "Ez a jelentés azokat a beiratkozott hallgatókat mutatja, akik egyetlen alkalmon sem rendelkeznek rögzített jelenléttel (vagy a beállított küszöb alatt vannak), függetlenül attól, hogy a jelenlét QR-kóddal vagy manuálisan került rögzítésre. A pontosításhoz használja a szűrőket."
   },
+  "export": {
+    "button": "Exportálás naptárba",
+    "tooltip": "Töltsön le egy .ics fájlt a Google, Apple vagy Outlook naptárba való importáláshoz"
+  },
   "shared": {
     "today": "Ma",
     "loading": "Betöltés...",

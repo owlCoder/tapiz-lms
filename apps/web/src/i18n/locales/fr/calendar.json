@@ -17,6 +17,10 @@
     "selectSubject": "Sélectionnez une matière pour voir les absences QR.",
     "info": "Ce rapport affiche les étudiants inscrits qui n'ont enregistré aucune présence (ou sont sous le seuil défini), que la présence soit saisie par QR ou manuellement. Utilisez les filtres pour affiner la recherche."
   },
+  "export": {
+    "button": "Exporter vers le calendrier",
+    "tooltip": "Téléchargez un fichier .ics à importer dans Google, Apple ou Outlook Agenda"
+  },
   "shared": {
     "today": "Aujourd'hui",
     "loading": "Chargement...",

@@ -6,7 +6,7 @@ import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import { Calendar } from "../../../shared/components/icons";
-import { SessionCalendar } from "../../../features/calendar";
+import { SessionCalendar, ExportCalendarButton } from "../../../features/calendar";
 import type { MinimalSession } from "../../../features/calendar";
 import { useMyAttendance } from "../../../features/attendance";
 import type { MyAttendance } from "../../../shared/models/Attendance";
@@ -35,11 +35,14 @@ export default function StudentCalendarPage() {
           title={t("student.title")}
           subtitle={t("student.subtitle")}
           action={
-            <SubjectSelector
-              value={subjectId}
-              onChange={setSubjectId}
-              role="student"
-            />
+            <div className="flex items-center gap-2">
+              <SubjectSelector
+                value={subjectId}
+                onChange={setSubjectId}
+                role="student"
+              />
+              {sessions.length > 0 && <ExportCalendarButton sessions={sessions} />}
+            </div>
           }
         />
 

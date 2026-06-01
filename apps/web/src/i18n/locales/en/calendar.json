@@ -17,6 +17,10 @@
     "selectSubject": "Select a subject to view QR absences.",
     "info": "This report shows enrolled students who have not recorded attendance in any session (or are below the set threshold) — regardless of whether attendance was recorded via QR code or manual entry. Use filters for more precise searching."
   },
+  "export": {
+    "button": "Export to calendar",
+    "tooltip": "Download an .ics file to import into Google, Apple, or Outlook calendar"
+  },
   "shared": {
     "today": "Today",
     "loading": "Loading...",
