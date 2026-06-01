@@ -47,7 +47,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   r.post("/verify-2fa", async (c) => {
     const body = await parseBody(c, verify2faSchema);
     const result = await svc.verify2FA(body.email, body.code);
-    if (!result.ok) return sendError(c, result.error, 403);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
