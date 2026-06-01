@@ -70,7 +70,6 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
 }
 
 const app = new Hono().basePath("/api");
-
 app.use("*", secureHeaders());
 
 const clientUrl = process.env.CLIENT_URL ?? "";
