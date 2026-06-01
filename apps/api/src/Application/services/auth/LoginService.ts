@@ -75,16 +75,23 @@ export class LoginService implements ILoginService {
       this.studentRepo.findByEmail(email),
     ]);
 
-    if (!superAdminResult.ok) return superAdminResult;
-    if (!facultyManagerResult.ok) return facultyManagerResult;
-    if (!assistantResult.ok) return assistantResult;
-    if (!studentResult.ok) return studentResult;
+    // A single repo lookup failing (e.g. DB connection pressure on the Aiven free tier)
+    // must not fail the whole login when another role's lookup succeeded. Treat an errored
+    // lookup as "no candidate for this role"; only fail if every lookup errored.
+    const results = [superAdminResult, facultyManagerResult, assistantResult, studentResult];
+    if (results.every((res) => !res.ok)) {
+      this.logger.error("[LoginService] all role lookups failed", { email });
+      return superAdminResult as Result<LoginResult>;
+    }
+    for (const res of results) {
+      if (!res.ok) this.logger.warn("[LoginService] role lookup failed, skipping", { email });
+    }
 
     const candidates: LoginCandidates = {
-      superAdmin: superAdminResult.value,
-      facultyManager: facultyManagerResult.value,
-      assistant: assistantResult.value,
-      student: studentResult.value,
+      superAdmin: superAdminResult.ok ? superAdminResult.value : null,
+      facultyManager: facultyManagerResult.ok ? facultyManagerResult.value : null,
+      assistant: assistantResult.ok ? assistantResult.value : null,
+      student: studentResult.ok ? studentResult.value : null,
     };
 
     for (const strategy of this.strategies) {

@@ -71,6 +71,42 @@ export function buildDistribution(scores: number[], maxPossible: number): { rang
   }));
 }
 
+/**
+ * Upper-lower group discrimination index per question.
+ * Ranks attempts by total score, compares the top group vs the bottom group
+ * (27% each — the classic psychometric split), and for each question returns
+ * (proportion correct in top) − (proportion correct in bottom), in −1..1.
+ * Returns an empty map when there are too few attempts to form groups.
+ */
+export function computeDiscrimination(
+  attempts: { attemptId: number; score: number }[],
+  correctByAttempt: Map<number, Set<number>>,
+  questionIds: number[],
+): Map<number, number> {
+  const result = new Map<number, number>();
+  // Need at least a few attempts for the split to mean anything.
+  if (attempts.length < 4) return result;
+
+  const ranked = [...attempts].sort((a, b) => b.score - a.score);
+  const groupSize = Math.max(1, Math.round(ranked.length * 0.27));
+  const top = ranked.slice(0, groupSize);
+  const bottom = ranked.slice(ranked.length - groupSize);
+
+  const proportionCorrect = (group: { attemptId: number }[], questionId: number): number => {
+    const correct = group.reduce(
+      (acc, a) => acc + (correctByAttempt.get(a.attemptId)?.has(questionId) ? 1 : 0),
+      0,
+    );
+    return group.length > 0 ? correct / group.length : 0;
+  };
+
+  for (const questionId of questionIds) {
+    const d = proportionCorrect(top, questionId) - proportionCorrect(bottom, questionId);
+    result.set(questionId, Math.round(d * 100) / 100);
+  }
+  return result;
+}
+
 export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {

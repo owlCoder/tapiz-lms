@@ -4,7 +4,13 @@ import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { QuizResultsSummaryDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizAnalyticsService, QuestionStatsDto, QuestionStatEntry } from "../../../Domain/services/knowledge/IQuizAnalyticsService";
-import { buildDistribution } from "./quizScoringHelper";
+import { buildDistribution, computeDiscrimination } from "./quizScoringHelper";
+
+function discriminationLabel(value: number): "good" | "fair" | "poor" {
+  if (value >= 0.3) return "good";
+  if (value >= 0.1) return "fair";
+  return "poor";
+}
 
 export class QuizAnalyticsService implements IQuizAnalyticsService {
   constructor(
@@ -44,18 +50,38 @@ export class QuizAnalyticsService implements IQuizAnalyticsService {
     if (!batchResult.ok) return batchResult;
 
     const statsMap = new Map<number, { text: string; total: number; correct: number }>();
-    for (const [, answers] of batchResult.value) {
+    // Per attempt: the set of question ids answered correctly — feeds the discrimination index.
+    const correctByAttempt = new Map<number, Set<number>>();
+    for (const [attemptId, answers] of batchResult.value) {
+      const correctSet = new Set<number>();
       for (const ans of answers) {
         const entry = statsMap.get(ans.questionId) ?? { text: ans.questionText, total: 0, correct: 0 };
         entry.total++;
-        if (ans.isCorrect) entry.correct++;
+        if (ans.isCorrect) {
+          entry.correct++;
+          correctSet.add(ans.questionId);
+        }
         statsMap.set(ans.questionId, entry);
       }
+      correctByAttempt.set(attemptId, correctSet);
     }
+
+    const discriminationByQuestion = computeDiscrimination(
+      submitted.map(a => ({ attemptId: a.attemptId, score: a.score ?? 0 })),
+      correctByAttempt,
+      Array.from(statsMap.keys()),
+    );
 
     const questions: QuestionStatEntry[] = Array.from(statsMap.entries()).map(([questionId, s]) => {
       const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
-      return { questionId, questionText: s.text, totalAnswers: s.total, correctCount: s.correct, incorrectCount: s.total - s.correct, correctPercentage: pct, difficulty: pct >= 70 ? "easy" : pct >= 40 ? "medium" : "hard" };
+      const discrimination = discriminationByQuestion.has(questionId) ? discriminationByQuestion.get(questionId)! : null;
+      return {
+        questionId, questionText: s.text, totalAnswers: s.total, correctCount: s.correct,
+        incorrectCount: s.total - s.correct, correctPercentage: pct,
+        difficulty: pct >= 70 ? "easy" : pct >= 40 ? "medium" : "hard",
+        discrimination,
+        discriminationLabel: discrimination === null ? null : discriminationLabel(discrimination),
+      };
     });
 
     return Ok({ quizId, totalAttempts: submitted.length, questions });
