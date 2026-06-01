@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
@@ -17,7 +17,8 @@ import {
   QuestionBankRows,
   useQuestionBankExports,
 } from "./question-bank-list";
-import type { QuestionBankSummaryDto } from "../../models/QuestionBank";
+import { env } from "../../../../lib/env";
+import type { QuestionBankSummaryDto, BankAttemptExportRowDto } from "../../models/QuestionBank";
 
 interface Props {
   subjectId: number;
@@ -93,6 +94,51 @@ export function QuestionBankList({ subjectId }: Props) {
     },
     onError: () => showToast(t("banks.renameError"), false),
   });
+
+  const { data: deleteSummary } = useQuery({
+    queryKey: ["bankDeleteSummary", deletingBankId],
+    queryFn: () => bankService.getDeleteSummary(deletingBankId!).then((r) => r.data),
+    enabled: deletingBankId !== null,
+  });
+
+  const [exportingScores, setExportingScores] = useState(false);
+
+  const handleExportScores = useCallback(async (bankId: number, bankName: string) => {
+    setExportingScores(true);
+    try {
+      const rows: BankAttemptExportRowDto[] = (await bankService.getAttemptsExport(bankId)).data;
+      const response = await fetch(`${env.VITE_PDF_API_URL}/api/pdf/quiz-scores`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bankName,
+          rows: rows.map((r) => ({
+            quizTitle:    r.quizTitle,
+            studentIndex: `${r.smer}/${r.studentIndex}/${r.enrollmentYear}`,
+            firstName:    r.firstName,
+            lastName:     r.lastName,
+            score:        r.score,
+            maxScore:     r.maxScore,
+            submittedAt:  r.submittedAt,
+          })),
+        }),
+      });
+      if (!response.ok) throw new Error("PDF generation failed");
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `poeni-banka-${bankId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      showToast(t("banks.exportScoresError"), false);
+    } finally {
+      setExportingScores(false);
+    }
+  }, [showToast, t]);
 
   const deleteMutation = useMutation({
     mutationFn: (bankId: number) => bankService.delete(bankId),
@@ -189,7 +235,30 @@ export function QuestionBankList({ subjectId }: Props) {
       {deletingBankId !== null && (
         <ConfirmDialog
           title={t("banks.deleteBankTitle")}
-          description={t("banks.deleteBankWarning")}
+          description={
+            <span className="flex flex-col gap-3">
+              <span>{t("banks.deleteBankWarning")}</span>
+              {deleteSummary?.hasUnscoredAttempts && (
+                <span className="flex flex-col gap-2">
+                  <span style={{ color: "var(--color-warning, #fbbf24)" }}>
+                    {t("banks.deleteBankUnscoredWarning", { count: deleteSummary.totalAttempts })}
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={<Icon.Download size={12} />}
+                    loading={exportingScores}
+                    onClick={() => {
+                      const name = banks.find((b) => b.id === deletingBankId)?.name ?? "";
+                      void handleExportScores(deletingBankId, name);
+                    }}
+                  >
+                    {t("banks.exportScores")}
+                  </Button>
+                </span>
+              )}
+            </span>
+          }
           confirmLabel={t("banks.deleteBank")}
           onConfirm={() => deleteMutation.mutate(deletingBankId)}
           onCancel={() => setDeletingBankId(null)}

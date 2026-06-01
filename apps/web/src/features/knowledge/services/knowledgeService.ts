@@ -1,6 +1,6 @@
 import apiClient from "../../../services/apiClient";
 import type { PageResult } from "../../../shared/types/pagination";
-import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto } from "../models/QuestionBank";
+import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto, BankDeleteSummaryDto, BankAttemptExportRowDto } from "../models/QuestionBank";
 import type {
   QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto, QuizQuestionStatsDto,
 } from "../models/Quiz";
@@ -28,6 +28,12 @@ export const bankService = {
 
   delete: (bankId: number) =>
     apiClient.delete<{ message: string }>(`/knowledge/banks/${bankId}`),
+
+  getDeleteSummary: (bankId: number) =>
+    apiClient.get<BankDeleteSummaryDto>(`/knowledge/banks/${bankId}/delete-summary`),
+
+  getAttemptsExport: (bankId: number) =>
+    apiClient.get<BankAttemptExportRowDto[]>(`/knowledge/banks/${bankId}/attempts-export`),
 
   addQuestion: (bankId: number, data: {
     text: string;

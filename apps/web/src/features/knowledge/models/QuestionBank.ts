@@ -53,3 +53,21 @@ export interface QuestionTagDto {
   name: string;
   color: string;
 }
+
+export interface BankDeleteSummaryDto {
+  hasCompletedAttempts: boolean;
+  hasUnscoredAttempts: boolean;
+  totalAttempts: number;
+}
+
+export interface BankAttemptExportRowDto {
+  quizTitle: string;
+  studentIndex: number;
+  smer: string;
+  enrollmentYear: number;
+  firstName: string;
+  lastName: string;
+  score: number;
+  maxScore: number;
+  submittedAt: string;
+}
