@@ -15,6 +15,7 @@ import {
   drawRandomQuerySchema,
   importBankBodySchema,
   pageQuerySchema,
+  questionsPageQuerySchema,
   questionIdParamSchema,
   subjectIdParamSchema,
   updateQuestionBodySchema,
@@ -61,11 +62,11 @@ export function createBankRouter(
     return c.json(result.value);
   });
 
-  // GET /knowledge/banks/:bankId/questions?page=1&limit=10
+  // GET /knowledge/banks/:bankId/questions?page=1&limit=10&search=...
   r.get("/:bankId/questions", authenticate, authorize("assistant"), async (c) => {
     const { bankId } = parseParams(c, bankIdParamSchema);
-    const { page, limit } = parseQuery(c, pageQuerySchema);
-    const result = await bankService.getQuestionsPaged(bankId, { page, limit });
+    const { page, limit, search } = parseQuery(c, questionsPageQuerySchema);
+    const result = await bankService.getQuestionsPaged(bankId, { page, limit, search });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

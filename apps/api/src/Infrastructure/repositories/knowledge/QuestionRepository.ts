@@ -1,4 +1,4 @@
-import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
+import { eq, and, asc, count, inArray, ilike, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questions, questionOptions, questionTagAssignments, questionTags, quizAttempts, quizQuestions } from "../../db/schema";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
@@ -254,11 +254,18 @@ export class QuestionRepository implements IQuestionRepository {
     }
   }
 
-  async findQuestionsPaged(bankId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>> {
+  async findQuestionsPaged(bankId: number, query: PageQuery & { search?: string }): Promise<Result<PageResult<QuestionDetailDto>>> {
     try {
+      const searchFilter = query.search
+        ? ilike(questions.text, `%${query.search}%`)
+        : undefined;
+      const where = searchFilter
+        ? and(eq(questions.bank_id, bankId), searchFilter)
+        : eq(questions.bank_id, bankId);
+
       const [[{ total }], questionRows] = await Promise.all([
-        this.db.select({ total: count(questions.id) }).from(questions).where(eq(questions.bank_id, bankId)),
-        this.db.select().from(questions).where(eq(questions.bank_id, bankId))
+        this.db.select({ total: count(questions.id) }).from(questions).where(where),
+        this.db.select().from(questions).where(where)
           .orderBy(asc(questions.position))
           .limit(query.limit)
           .offset((query.page - 1) * query.limit),

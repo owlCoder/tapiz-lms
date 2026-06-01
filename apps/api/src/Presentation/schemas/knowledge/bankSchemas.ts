@@ -27,6 +27,10 @@ export const pageQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(10),
 });
 
+export const questionsPageQuerySchema = pageQuerySchema.extend({
+  search: z.string().trim().max(200).optional(),
+});
+
 export const createQuestionBodySchema = z.object({
   text:        nonEmptyString,
   type:        questionTypeSchema.default("single"),

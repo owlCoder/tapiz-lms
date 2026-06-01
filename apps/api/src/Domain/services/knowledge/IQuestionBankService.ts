@@ -10,7 +10,7 @@ import type {
 export interface IQuestionBankService {
   getBanks(subjectId: number): Promise<Result<QuestionBankSummaryDto[]>>;
   getBanksPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuestionBankSummaryDto>>>;
-  getQuestionsPaged(bankId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>>;
+  getQuestionsPaged(bankId: number, query: PageQuery & { search?: string }): Promise<Result<PageResult<QuestionDetailDto>>>;
   getBankDetail(bankId: number): Promise<Result<QuestionBankDetailDto>>;
   createBank(assistantId: number, subjectId: number, dto: CreateQuestionBankDto): Promise<Result<QuestionBank>>;
   updateBank(assistantId: number, bankId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>>;

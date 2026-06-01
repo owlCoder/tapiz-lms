@@ -13,6 +13,6 @@ export interface IQuestionRepository {
   updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>>;
   deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>>;
   findQuestionsByIds(ids: number[]): Promise<Result<QuestionDetailDto[]>>;
-  findQuestionsPaged(bankId: number, query: PageQuery): Promise<Result<PageResult<QuestionDetailDto>>>;
+  findQuestionsPaged(bankId: number, query: PageQuery & { search?: string }): Promise<Result<PageResult<QuestionDetailDto>>>;
   drawRandom(bankId: number, count: number): Promise<Result<QuestionDrawDto[]>>;
 }
