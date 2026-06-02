@@ -40,7 +40,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { passwordHash: _, ...safe } = result.value;
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "manager_created", entityType: "faculty_manager", entityId: safe.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "manager_created", entityType: "faculty_manager", entityId: safe.id });
     return c.json(safe, 201);
   });
 
@@ -72,7 +72,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const result = await adminService.deleteFacultyManager(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "manager_deleted", entityType: "faculty_manager", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "manager_deleted", entityType: "faculty_manager", entityId: id });
     return c.json({ message: "Menadžer obrisan" });
   });
 
@@ -103,7 +103,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "assistant_institution_changed", entityType: "assistant", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "assistant_institution_changed", entityType: "assistant", entityId: id });
     return c.json({ message: "Institucionalna veza ažurirana" });
   });
 
@@ -113,7 +113,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const result = await adminService.activateAssistant(id, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: body.isActive ? "assistant_activated" : "assistant_deactivated", entityType: "assistant", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: body.isActive ? "assistant_activated" : "assistant_deactivated", entityType: "assistant", entityId: id });
     return c.json({ message: "Status asistenta ažuriran" });
   });
 
@@ -135,7 +135,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const result = await adminService.activateStudent(id, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
     return c.json({ message: "Status studenta ažuriran" });
   });
 
@@ -145,7 +145,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const result = await adminService.updateStudentFaculty(id, body.universityId ?? null, body.facultyId ?? null);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "student_faculty_changed", entityType: "student", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "student_faculty_changed", entityType: "student", entityId: id });
     return c.json({ message: "Fakultet studenta promenjen. Prethodni podaci su obrisani." });
   });
 

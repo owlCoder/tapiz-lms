@@ -35,7 +35,7 @@ export function createAdminUniversityRouter(institutionService: IInstitutionServ
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_created", entityType: "university", entityId: result.value.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_created", entityType: "university", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -52,7 +52,7 @@ export function createAdminUniversityRouter(institutionService: IInstitutionServ
     const result = await svc.deleteUniversity(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_deleted", entityType: "university", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_deleted", entityType: "university", entityId: id });
     return c.json({ message: "Univerzitet obrisan" });
   });
 

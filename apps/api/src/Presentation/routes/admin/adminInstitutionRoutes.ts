@@ -44,7 +44,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_created", entityType: "university", entityId: result.value.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_created", entityType: "university", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -74,7 +74,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     const result = await svc.deleteUniversity(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_deleted", entityType: "university", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "university_deleted", entityType: "university", entityId: id });
     return c.json({ message: "Univerzitet obrisan" });
   });
 
@@ -98,7 +98,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: result.value.id, action: "faculty_created", entityType: "faculty", entityId: result.value.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: result.value.id, action: "faculty_created", entityType: "faculty", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -128,7 +128,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     const result = await svc.deleteFaculty(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: id, action: "faculty_deleted", entityType: "faculty", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: id, action: "faculty_deleted", entityType: "faculty", entityId: id });
     return c.json({ message: "Fakultet obrisan" });
   });
 
@@ -151,7 +151,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -168,7 +168,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     const result = await svc.deleteDepartment(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "department_archived", entityType: "department", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "department_archived", entityType: "department", entityId: id });
     return c.json({ message: "Departman obrisan" });
   });
 
@@ -191,7 +191,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "chair_created", entityType: "chair", entityId: result.value.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "chair_created", entityType: "chair", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -208,7 +208,7 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
     const result = await svc.deleteChair(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "chair_archived", entityType: "chair", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "chair_archived", entityType: "chair", entityId: id });
     return c.json({ message: "Katedra obrisana" });
   });
 

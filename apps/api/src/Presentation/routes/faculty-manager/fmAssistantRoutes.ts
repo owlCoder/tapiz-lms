@@ -35,7 +35,7 @@ export function createFmAssistantRouter(fmService: IFacultyManagerService, audit
     const result = await fmService.createAssistant(facultyId, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "assistant_created", entityType: "assistant", entityId: result.value.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "assistant_created", entityType: "assistant", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
@@ -57,7 +57,7 @@ export function createFmAssistantRouter(fmService: IFacultyManagerService, audit
     const result = await fmService.activateAssistant(id, facultyId, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "assistant_activated" : "assistant_deactivated", entityType: "assistant", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "assistant_activated" : "assistant_deactivated", entityType: "assistant", entityId: id });
     return c.json({ message: "Status asistenta ažuriran" });
   });
 

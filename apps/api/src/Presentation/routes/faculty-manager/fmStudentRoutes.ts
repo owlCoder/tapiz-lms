@@ -43,7 +43,7 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
     const result = await fmService.activateStudent(id, facultyId, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
     return c.json({ message: "Status studenta ažuriran" });
   });
 
@@ -54,7 +54,7 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
     const result = await fmService.approveStudent(id, facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "student_approved", entityType: "student", entityId: id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "student_approved", entityType: "student", entityId: id });
     return c.json({ message: "Nalog studenta je odobren" });
   });
 

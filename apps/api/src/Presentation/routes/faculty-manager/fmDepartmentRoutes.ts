@@ -30,7 +30,7 @@ export function createFmDepartmentRouter(fmService: IFacultyManagerService, audi
     const result = await fmService.createDepartment(facultyId, body.name, body.shortName);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const user = c.get("user");
-    auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
+    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
