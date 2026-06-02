@@ -9,4 +9,6 @@ export { ReportsTab, SubjectReportCard, AtRiskTab, OverviewTab, useSubjectReport
 export type { Tab, LowestSession, AtRiskStudent } from "./report";
 export { AttendanceDotGrid, AttendanceTrendChart, StudentPicker, SubjectDataFetcher } from "./student-trend";
 export type { StudentPickerProps } from "./student-trend";
+export { StudentProgressDashboard, StudentProgressSection, StudentRateTrendChart, StudentSessionBarChart } from "./student-progress";
+export type { StudentProgressDashboardProps } from "./student-progress";
 export { PerformerTable, SortableHeader, StudentStatsMobile, StudentStatsRowDesktop, StudentStatsTable, StudentTableHeader } from "./tables";

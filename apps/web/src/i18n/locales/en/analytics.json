@@ -205,5 +205,32 @@
     "bottomStudents": "Frequently absent students",
     "noStudentsNorm": "No students meeting the norm (={{threshold}} abs.)",
     "allPresentNorm": "All students meet the norm (={{threshold}} abs.)"
+  },
+  "studentProgress": {
+    "session": "T{{number}}",
+    "scopedTo": "Trajectory for: {{subject}}",
+    "empty": "No attendance data for this student yet",
+    "kpi": {
+      "rate": "Attendance rate",
+      "present": "Attended",
+      "absent": "Missed",
+      "ofSessions": "of {{count}} sessions"
+    },
+    "rateTrend": {
+      "title": "Attendance rate over time",
+      "subtitle": "Cumulative attendance rate after each session",
+      "dataset": "Cumulative rate",
+      "yAxis": "Attendance rate (%)",
+      "tooltip": "{{pct}}% cumulative",
+      "noData": "No attendance data available"
+    },
+    "sessions": {
+      "title": "Session-by-session attendance",
+      "subtitle": "Presence on each held session",
+      "dataset": "Attendance",
+      "present": "Present",
+      "absent": "Absent",
+      "noData": "No sessions recorded"
+    }
   }
 }

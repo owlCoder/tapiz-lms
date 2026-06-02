@@ -205,5 +205,32 @@
     "bottomStudents": "Često odsutni studenti",
     "noStudentsNorm": "Nema studenata koji ispunjavaju normu (={{threshold}} izost.)",
     "allPresentNorm": "Svi studenti ispunjavaju normu (={{threshold}} izost.)"
+  },
+  "studentProgress": {
+    "session": "T{{number}}",
+    "scopedTo": "Putanja za: {{subject}}",
+    "empty": "Još nema podataka o prisustvu za ovog studenta",
+    "kpi": {
+      "rate": "Stopa prisustva",
+      "present": "Prisutan",
+      "absent": "Odsutan",
+      "ofSessions": "od {{count}} termina"
+    },
+    "rateTrend": {
+      "title": "Stopa prisustva kroz vreme",
+      "subtitle": "Kumulativna stopa prisustva posle svakog termina",
+      "dataset": "Kumulativna stopa",
+      "yAxis": "Stopa prisustva (%)",
+      "tooltip": "{{pct}}% kumulativno",
+      "noData": "Nema dostupnih podataka o prisustvu"
+    },
+    "sessions": {
+      "title": "Prisustvo po terminima",
+      "subtitle": "Prisustvo na svakom održanom terminu",
+      "dataset": "Prisustvo",
+      "present": "Prisutan",
+      "absent": "Odsutan",
+      "noData": "Nema zabeleženih termina"
+    }
   }
 }

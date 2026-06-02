@@ -205,5 +205,32 @@
     "bottomStudents": "Étudiants fréquemment absents",
     "noStudentsNorm": "Aucun étudiant respectant la norme (={{threshold}} abs.)",
     "allPresentNorm": "Tous les étudiants respectent la norme (={{threshold}} abs.)"
+  },
+  "studentProgress": {
+    "session": "S{{number}}",
+    "scopedTo": "Trajectoire pour : {{subject}}",
+    "empty": "Aucune donnée de présence pour cet étudiant pour le moment",
+    "kpi": {
+      "rate": "Taux de présence",
+      "present": "Présences",
+      "absent": "Absences",
+      "ofSessions": "sur {{count}} séances"
+    },
+    "rateTrend": {
+      "title": "Taux de présence dans le temps",
+      "subtitle": "Taux de présence cumulé après chaque séance",
+      "dataset": "Taux cumulé",
+      "yAxis": "Taux de présence (%)",
+      "tooltip": "{{pct}} % cumulé",
+      "noData": "Aucune donnée de présence disponible"
+    },
+    "sessions": {
+      "title": "Présence séance par séance",
+      "subtitle": "Présence à chaque séance tenue",
+      "dataset": "Présence",
+      "present": "Présent",
+      "absent": "Absent",
+      "noData": "Aucune séance enregistrée"
+    }
   }
 }

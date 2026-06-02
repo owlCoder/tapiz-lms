@@ -205,5 +205,32 @@
     "bottomStudents": "Gyakran hiányzó hallgatók",
     "noStudentsNorm": "Nincs a normát teljesítő hallgató (={{threshold}} hiányzás)",
     "allPresentNorm": "Minden hallgató teljesíti a normát (={{threshold}} hiányzás)"
+  },
+  "studentProgress": {
+    "session": "{{number}}. ó.",
+    "scopedTo": "Pálya: {{subject}}",
+    "empty": "Ehhez a hallgatóhoz még nincs jelenléti adat",
+    "kpi": {
+      "rate": "Jelenléti arány",
+      "present": "Jelen volt",
+      "absent": "Hiányzott",
+      "ofSessions": "{{count}} foglalkozásból"
+    },
+    "rateTrend": {
+      "title": "Jelenléti arány az időben",
+      "subtitle": "Halmozott jelenléti arány minden foglalkozás után",
+      "dataset": "Halmozott arány",
+      "yAxis": "Jelenléti arány (%)",
+      "tooltip": "{{pct}}% halmozott",
+      "noData": "Nincs elérhető jelenléti adat"
+    },
+    "sessions": {
+      "title": "Jelenlét foglalkozásonként",
+      "subtitle": "Jelenlét minden megtartott foglalkozáson",
+      "dataset": "Jelenlét",
+      "present": "Jelen",
+      "absent": "Hiányzott",
+      "noData": "Nincs rögzített foglalkozás"
+    }
   }
 }

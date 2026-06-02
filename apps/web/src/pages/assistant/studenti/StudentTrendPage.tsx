@@ -7,7 +7,7 @@ import { useStudents } from "../../../features/students";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { User, Book, Search, X } from "../../../shared/components/icons";
-import { StudentPicker, SubjectDataFetcher } from "../../../features/analytics";
+import { StudentPicker, SubjectDataFetcher, StudentProgressSection } from "../../../features/analytics";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
 import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
@@ -61,6 +61,7 @@ export default function StudentTrendPage() {
   }, [allForOptions]);
 
   const selectedStudent = visibleStudents.find((s) => s.id === selectedStudentId) ?? null;
+  const selectedSubjectObj = subjects.find((s) => s.id === selectedSubjectForStudentFilter) ?? null;
 
   const resetFilters = useCallback(() => {
     setSearch("");
@@ -237,10 +238,19 @@ export default function StudentTrendPage() {
               )}
 
               {selectedStudent && !loadingSubjects && subjects.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-                  {subjects.map((subject) => (
-                    <SubjectDataFetcher key={subject.id} subject={subject} student={selectedStudent} />
-                  ))}
+                <div className="space-y-4">
+                  {selectedSubjectObj && (
+                    <StudentProgressSection
+                      studentId={selectedStudent.id}
+                      subjectId={selectedSubjectObj.id}
+                      subjectName={selectedSubjectObj.name}
+                    />
+                  )}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                    {subjects.map((subject) => (
+                      <SubjectDataFetcher key={subject.id} subject={subject} student={selectedStudent} />
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

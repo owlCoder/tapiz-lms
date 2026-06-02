@@ -3,3 +3,5 @@ export { usePdfActions } from "./usePdfActions";
 export { usePdfExport } from "./usePdfExport";
 export { useWeeklyReport, useMonthlyReport } from "./useReportQueries";
 export { useStudentStatsData } from "./useStudentStatsData";
+export { useStudentProgress } from "./useStudentProgress";
+export type { UseStudentProgressResult } from "./useStudentProgress";
