@@ -102,9 +102,10 @@ export default function ScoreSheetsPage() {
           title={t("page.title")}
           subtitle={t("page.subtitle")}
           action={
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex flex-col gap-2 items-end">
+              <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full sm:w-90" />
               {sheet && (
-                <>
+                <div className="flex flex-wrap gap-2 justify-end">
                   <SheetActionBar
                     onExcelExport={actions.handleExcelExport}
                     onPdfExport={actions.handlePdfExport}
@@ -121,9 +122,8 @@ export default function ScoreSheetsPage() {
                   >
                     {t("bulkImport.openButton")}
                   </Button>
-                </>
+                </div>
               )}
-              <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-90" />
             </div>
           }
         />

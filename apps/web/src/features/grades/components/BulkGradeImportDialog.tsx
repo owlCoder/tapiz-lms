@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { FileUpload, Check, Alert, LockIcon } from "../../../shared/components/icons";
+import { FileUpload, Check, Alert, LockIcon, X } from "../../../shared/components/icons";
 import { Button } from "../../../shared/components/ui/forms/Button";
 import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
@@ -52,6 +52,9 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
     >
       <div className="space-y-4">
         <p className="text-xs text-[var(--color-txt-3)]">{t("bulkImport.formatHint")}</p>
+        <pre className="rounded border border-border bg-ink-300 px-3 py-2 font-mono text-[11px] text-txt-2 leading-5 select-all overflow-x-auto">
+{`indexNumber,value\n1234/2024,18\n5678/2023,12`}
+        </pre>
 
         {/* Column selection (only when more than one number column is available). */}
         {columns.length > 1 && (
@@ -163,7 +166,7 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
 
         {/* Footer actions. */}
         <div className="flex justify-end gap-2 pt-2">
-          <Button variant="secondary" size="sm" onClick={onClose}>
+          <Button variant="secondary" size="sm" icon={<X size={14} />} onClick={onClose}>
             {commitResult ? t("bulkImport.close") : t("bulkImport.cancel")}
           </Button>
           {!commitResult && (

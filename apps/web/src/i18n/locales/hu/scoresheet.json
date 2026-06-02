@@ -197,5 +197,19 @@
       "sheetLocked": "A tábla zárolva van. Oldja fel a pontok importálása előtt.",
       "generic": "A pontok csoportos importálása sikertelen."
     }
+  },
+  "stats": {
+    "noNumericCols": "Nincs numerikus oszlop a statisztikához.",
+    "maxPoints": "Maximális pontszám",
+    "noMax": "Nincs limit",
+    "avg": "Átlag",
+    "max": "Max",
+    "min": "Min",
+    "passed": "Átment 50%",
+    "distribution": "Megoszlás",
+    "range0": "0–25%",
+    "range1": "25–50%",
+    "range2": "50–75%",
+    "range3": "75–100%"
   }
 }

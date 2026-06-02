@@ -137,7 +137,7 @@ export function DataTable<T>({
         <thead>
           <tr className="border-b border-border bg-ink-300">
             {columns.map((column) => {
-              const baseClass = `px-3 py-2.5 ${ALIGN_CLASS[column.align ?? "left"]} font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold whitespace-nowrap`;
+              const baseClass = `px-3 py-2.5 ${ALIGN_CLASS[column.align ?? "left"]} font-mono text-[11px] tracking-[.08em] text-txt-4 font-semibold whitespace-nowrap`;
 
               if (!column.sortable || !column.sortAccessor) {
                 return (
@@ -177,7 +177,7 @@ export function DataTable<T>({
               );
             })}
             {hasActions && (
-              <th scope="col" className="px-3 py-2.5 text-right font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold whitespace-nowrap" />
+              <th scope="col" className="px-3 py-2.5 text-right font-mono text-[11px] tracking-[.08em] text-txt-4 font-semibold whitespace-nowrap" />
             )}
           </tr>
         </thead>

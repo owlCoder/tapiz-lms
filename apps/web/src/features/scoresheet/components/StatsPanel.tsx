@@ -8,7 +8,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   if (numCols.length === 0)
     return (
       <div className="text-center text-gray-400 py-6 text-sm">
-        Nema numeričkih kolona za statistiku.
+        {t("stats.noNumericCols")}
       </div>
     );
 
@@ -18,7 +18,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {numCols.map((col) => {
 
         const vals = sheet.rows
@@ -65,7 +65,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                     {col.name}
                   </h3>
                   <p className="text-xs text-primary-600 mt-0.5">
-                    Maksimalan broj poena: {col.maxPoints ?? "Nema"}
+                    {t("stats.maxPoints")}: {col.maxPoints ?? t("stats.noMax")}
                   </p>
                 </div>
               </div>
@@ -76,19 +76,19 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   {isNaN(avg) ? "0" : formatNumber(avg)}
                 </p>
                 <p className="text-[10px] text-gray-400 uppercase tracking-wide">
-                  Prosek
+                  {t("stats.avg")}
                 </p>
               </div>
               <div className="text-center p-2 bg-gray-50 rounded-lg">
                 <p className="text-lg font-bold" style={{ color: "var(--color-good, #4ade80)" }}>{formatNumber(max)}</p>
                 <p className="text-[10px] text-gray-400 uppercase tracking-wide">
-                  Maks
+                  {t("stats.max")}
                 </p>
               </div>
               <div className="text-center p-2 bg-gray-50 rounded-lg">
                 <p className="text-lg font-bold" style={{ color: "var(--color-warn, #fb923c)" }}>{formatNumber(min)}</p>
                 <p className="text-[10px] text-gray-400 uppercase tracking-wide">
-                  Min
+                  {t("stats.min")}
                 </p>
               </div>
               {pass !== null && (
@@ -97,7 +97,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                     {pass}/{vals.length}
                   </p>
                   <p className="text-[10px] text-gray-400 uppercase tracking-wide">
-                    Prošlo 50%
+                    {t("stats.passed")}
                   </p>
                 </div>
               )}
@@ -119,28 +119,28 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
             )}
             {col.maxPoints != null && (
               <div>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-2">
-                  Distribucija
+                <p className="text-[10px] text-txt-4 uppercase tracking-wide font-mono font-semibold mb-3">
+                  {t("stats.distribution")}
                 </p>
-                <div className="flex items-end gap-1 h-12">
+                <div className="flex items-end gap-2 h-20">
                   {buckets.map((b, i) => {
-                    const labels = ["0–25%", "25–50%", "50–75%", "75–100%"];
-                    const colors = ["var(--color-danger, #f87171)", "var(--color-warn, #fb923c)", "color-mix(in srgb, var(--color-warn, #fb923c) 50%, var(--color-good, #4ade80) 50%)", "var(--color-good, #4ade80)"];
+                    const rangeKeys = ["stats.range0","stats.range1","stats.range2","stats.range3"] as const;
+                    const colors = [
+                      "var(--color-danger, #f87171)",
+                      "var(--color-warn, #fb923c)",
+                      "#a3c4a0",
+                      "var(--color-good, #4ade80)",
+                    ];
+                    const barH = Math.round((b / maxB) * 56) + 4;
                     return (
-                      <div
-                        key={i}
-                        className="flex-1 flex flex-col items-center gap-0.5"
-                      >
-                        <span className="text-[9px] text-gray-500">{b}</span>
+                      <div key={i} className="flex-1 flex flex-col items-center gap-1 min-w-0">
+                        <span className="text-[11px] font-semibold text-txt-2 tabular-nums">{b}</span>
                         <div
-                          className="w-full rounded-t"
-                          style={{
-                            height: `${Math.round((b / maxB) * 36) + 4}px`,
-                            backgroundColor: colors[i],
-                          }}
+                          className="w-full rounded-t transition-all duration-300"
+                          style={{ height: `${barH}px`, backgroundColor: colors[i] }}
                         />
-                        <span className="text-[8px] text-gray-400">
-                          {labels[i]}
+                        <span className="text-[9px] text-txt-4 truncate w-full text-center">
+                          {t(rangeKeys[i])}
                         </span>
                       </div>
                     );
