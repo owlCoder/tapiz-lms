@@ -9,6 +9,14 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
   const r = new Hono();
   const svc = studentService;
 
+  r.get("/filter-options", authenticate, authorize("assistant"), async (c) => {
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const result = await svc.getFilterOptions(facultyId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.get("/", authenticate, authorize("assistant"), async (c) => {
     const queryData = parseQuery(c, studentListQuerySchema);
     const query = { page: queryData.page, limit: queryData.limit };

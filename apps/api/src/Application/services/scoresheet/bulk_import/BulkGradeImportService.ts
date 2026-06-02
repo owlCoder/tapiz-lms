@@ -113,7 +113,9 @@ export class BulkGradeImportService implements IBulkGradeImportService {
 
     const enrolledByIndex = new Map<string, number>();
     for (const s of enrolledResult.value) {
-      enrolledByIndex.set(normalizeIdentifier(String(s.indexNumber)), s.id);
+      // CSV format: "PR 1/2024" — derived from smer, indexNumber, enrollmentYear
+      const key = normalizeIdentifier(`${s.smer} ${s.indexNumber}/${s.enrollmentYear}`);
+      enrolledByIndex.set(key, s.id);
     }
 
     return Ok({

@@ -13,6 +13,10 @@ export class StudentBaseService implements IStudentBaseService {
     return this.studentRepo.findPendingByFaculty(facultyId);
   }
 
+  async getFilterOptions(facultyId: number) {
+    return this.studentRepo.findFilterOptions(facultyId);
+  }
+
   async getAllStudentsPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", facultyId?: number | null): Promise<Result<PageResult<Student>>> {
     return this.studentRepo.findAllPaged(query, search, smer, enrollmentYear, sortField, sortDir, undefined, facultyId ?? undefined);
   }

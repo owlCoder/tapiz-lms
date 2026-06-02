@@ -2,7 +2,7 @@ import { eq, and, asc, desc, or, ilike, sql, count, SQL } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { students } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
-import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
@@ -84,6 +84,30 @@ export class StudentBaseRepository implements IStudentBaseRepository {
       return Ok({ data: rows.map(rowToStudent), total: Number(total), page: query.page, limit: query.limit, totalPages: Math.ceil(Number(total) / query.limit) });
     } catch {
       return Err("Greška pri učitavanju studenata", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async findFilterOptions(facultyId: number): Promise<Result<StudentFilterOptions>> {
+    try {
+      const rows = await this.db.select({
+        smer: students.smer,
+        enrollmentYear: students.enrollmentYear,
+      }).from(students).where(and(
+        eq(students.facultyId, facultyId),
+        eq(students.isApproved, true),
+      ));
+
+      const smerOptions = Array.from(new Set(
+        rows.map((row) => row.smer?.trim()).filter((value): value is string => Boolean(value)),
+      )).sort((a, b) => a.localeCompare(b));
+
+      const enrollmentYearOptions = Array.from(new Set(
+        rows.map((row) => row.enrollmentYear).filter((value): value is number => typeof value === "number"),
+      )).sort((a, b) => b - a);
+
+      return Ok({ smerOptions, enrollmentYearOptions });
+    } catch {
+      return Err("Greška pri učitavanju studentskih filter opcija", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

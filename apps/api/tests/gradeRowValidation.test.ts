@@ -72,21 +72,21 @@ test("validateValue allows any non-negative number when maxPoints is null", () =
 
 test("maps a known enrolled student to ok with resolved id", () => {
   const rows = validateGradeRows(
-    [{ studentIdentifier: "123", value: "18" }],
+    [{ studentIdentifier: "PR 1/2024", value: "18" }],
     column,
-    lookupOf([["123", 7]]),
+    lookupOf([["pr 1/2024", 7]]),
   );
   assert.deepEqual(rows[0], {
-    rowIndex: 0, studentIdentifier: "123", value: "18",
+    rowIndex: 0, studentIdentifier: "PR 1/2024", value: "18",
     resolvedStudentId: 7, status: "ok",
   });
 });
 
 test("flags student not found / not enrolled", () => {
   const rows = validateGradeRows(
-    [{ studentIdentifier: "999", value: "18" }],
+    [{ studentIdentifier: "PR 99/2024", value: "18" }],
     column,
-    lookupOf([["123", 7]]),
+    lookupOf([["pr 1/2024", 7]]),
   );
   assert.equal(rows[0].status, "error");
   assert.equal(rows[0].resolvedStudentId, null);
@@ -94,9 +94,9 @@ test("flags student not found / not enrolled", () => {
 
 test("flags value out of range but still resolves the student id", () => {
   const rows = validateGradeRows(
-    [{ studentIdentifier: "123", value: "50" }],
+    [{ studentIdentifier: "PR 1/2024", value: "50" }],
     column,
-    lookupOf([["123", 7]]),
+    lookupOf([["pr 1/2024", 7]]),
   );
   assert.equal(rows[0].status, "error");
   assert.equal(rows[0].resolvedStudentId, 7);
@@ -106,11 +106,11 @@ test("flags value out of range but still resolves the student id", () => {
 test("flags the second occurrence of a duplicate student", () => {
   const rows = validateGradeRows(
     [
-      { studentIdentifier: "123", value: "18" },
-      { studentIdentifier: "123", value: "12" },
+      { studentIdentifier: "PR 1/2024", value: "18" },
+      { studentIdentifier: "PR 1/2024", value: "12" },
     ],
     column,
-    lookupOf([["123", 7]]),
+    lookupOf([["pr 1/2024", 7]]),
   );
   assert.equal(rows[0].status, "ok");
   assert.equal(rows[1].status, "error");
@@ -121,7 +121,7 @@ test("flags a missing identifier", () => {
   const rows = validateGradeRows(
     [{ studentIdentifier: "", value: "18" }],
     column,
-    lookupOf([["123", 7]]),
+    lookupOf([["pr 1/2024", 7]]),
   );
   assert.equal(rows[0].status, "error");
   assert.equal(rows[0].resolvedStudentId, null);
@@ -129,9 +129,9 @@ test("flags a missing identifier", () => {
 
 test("matches identifiers case-insensitively", () => {
   const rows = validateGradeRows(
-    [{ studentIdentifier: "RN123", value: "18" }],
+    [{ studentIdentifier: "pr 1/2024", value: "18" }],
     column,
-    lookupOf([["rn123", 7]]),
+    lookupOf([["pr 1/2024", 7]]),
   );
   assert.equal(rows[0].status, "ok");
   assert.equal(rows[0].resolvedStudentId, 7);

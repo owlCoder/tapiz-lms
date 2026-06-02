@@ -2,9 +2,15 @@ import { Result } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { Student } from "../../models/Student";
 
+export interface StudentFilterOptions {
+  smerOptions: string[];
+  enrollmentYearOptions: number[];
+}
+
 export interface IStudentBaseRepository {
   findAll(): Promise<Result<Student[]>>;
   findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number): Promise<Result<PageResult<Student>>>;
+  findFilterOptions(facultyId: number): Promise<Result<StudentFilterOptions>>;
   findById(id: number): Promise<Result<Student>>;
   findByIdFull(id: number): Promise<Result<Student>>;
   findByEmail(email: string): Promise<Result<Student | null>>;
