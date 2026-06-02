@@ -71,6 +71,7 @@
     "title": "Étudiants à risque",
     "avgAttendance": "Présence moyenne : {{pct}}%",
     "monthlyData": "Données mensuelles",
+    "filterLabel": "MATIÈRE",
     "students": "étudiants",
     "allSubjects": "Toutes les matières",
     "emptyForSubject": "Aucun étudiant à risque pour cette matière",
@@ -92,6 +93,7 @@
     },
     "sections": {
       "licenseStatus": "STATUT DE LA LICENCE",
+      "institutionContext": "DÉPARTEMENT ET CHAIRE",
       "shortcuts": "RACCOURCIS RAPIDES",
       "kpi": "INDICATEURS CLÉS",
       "attendanceSubjects": "PRÉSENCE ET MATIÈRES",

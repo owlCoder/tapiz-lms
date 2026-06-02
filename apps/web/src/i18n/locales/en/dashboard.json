@@ -71,6 +71,7 @@
     "title": "At-risk students",
     "avgAttendance": "Avg attendance: {{pct}}%",
     "monthlyData": "Monthly data",
+    "filterLabel": "SUBJECT",
     "students": "students",
     "allSubjects": "All subjects",
     "emptyForSubject": "No at-risk students for this subject",
@@ -92,6 +93,7 @@
     },
     "sections": {
       "licenseStatus": "LICENSE STATUS",
+      "institutionContext": "DEPARTMENT & CHAIR",
       "shortcuts": "QUICK SHORTCUTS",
       "kpi": "KEY INDICATORS",
       "attendanceSubjects": "ATTENDANCE & SUBJECTS",

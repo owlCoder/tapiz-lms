@@ -1,5 +1,18 @@
 [
   {
+    "version": "26.6.2",
+    "date": "2026-06-02",
+    "tag": "release",
+    "changes": [
+      { "type": "improved", "key": "v26_6_2_scoresheet_filter_redesign" },
+      { "type": "improved", "key": "v26_6_2_form_panel_consistency" },
+      { "type": "improved", "key": "v26_6_2_knowledge_action_menus" },
+      { "type": "improved", "key": "v26_6_2_dashboard_polish" },
+      { "type": "fix",      "key": "v26_6_2_assistant_institution_routes" },
+      { "type": "fix",      "key": "v26_6_2_fm_module_grid" }
+    ]
+  },
+  {
     "version": "26.6.1",
     "date": "2026-06-01",
     "tag": "release",

@@ -188,6 +188,7 @@
     "deleteDesc": "\"{{name}}\" will be permanently deleted.",
     "delete": "Delete",
     "results": "Results",
+    "actions": "Actions",
     "edit": "Edit",
     "duplicate": "Duplicate",
     "copyPrefix": "Copy — ",
@@ -255,6 +256,7 @@
     "studentEmpty": "No activities available for this subject.",
     "attachments": "{{count}} task files",
     "open": "Open",
+    "actions": "Actions",
     "edit": "Edit",
     "downloadTitle": "Download",
     "deleteFileTitle": "Delete",
@@ -306,6 +308,5 @@
     "errorQuizClosed": "The quiz submission deadline has passed"
   }
 }
-
 
 

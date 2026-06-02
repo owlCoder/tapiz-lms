@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { MaterialForm } from "../material-form";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { MaterialPublicLinkDialog } from "../MaterialPublicLinkDialog";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { ActionMenu } from "../../../../shared/components/ui/actions/ActionMenu";
 import * as Icon from "../../../../shared/components/icons";
 import { materialService } from "../../services/materialService";
 import { useToast } from "../../../../shared/hooks/useToast";
@@ -57,7 +57,7 @@ export function MaterialRow({
   };
 
   return (
-    <div className="border border-[var(--color-border-hi)] bg-[var(--color-ink-200)]">
+    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300">
       <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start">
         <div className="shrink-0 self-start pt-0.5 flex flex-col gap-0.5">
           <button
@@ -110,22 +110,33 @@ export function MaterialRow({
           </div>
         </div>
 
-        <div className="shrink-0 self-start pl-9 sm:pl-0 flex items-center gap-2" onClick={(event) => event.stopPropagation()}>
-          <Button
-            variant="secondary"
-            size="xs"
-            icon={loadingEdit ? undefined : <Icon.Edit size={11} />}
-            loading={loadingEdit}
-            onClick={handleStartEdit}
-          >
-            {t("materials.edit")}
-          </Button>
-          <Button variant="secondary" size="xs" onClick={() => setShowPublicLink(true)}>
-            {t("materials.publicLink.button")}
-          </Button>
-          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>
-            {t("materials.delete")}
-          </Button>
+        <div className="shrink-0 self-start pl-9 sm:pl-0" onClick={(event) => event.stopPropagation()}>
+          <ActionMenu
+            label={t("materials.actions")}
+            icon={<Icon.Gear size={12} />}
+            items={[
+              {
+                key: "edit",
+                label: t("materials.edit"),
+                icon: <Icon.Edit size={14} />,
+                loading: loadingEdit,
+                onSelect: handleStartEdit,
+              },
+              {
+                key: "public-link",
+                label: t("materials.publicLink.button"),
+                icon: <Icon.ExternalLink size={14} />,
+                onSelect: () => setShowPublicLink(true),
+              },
+              {
+                key: "delete",
+                label: t("materials.delete"),
+                icon: <Icon.Trash size={14} />,
+                danger: true,
+                onSelect: onDelete,
+              },
+            ]}
+          />
         </div>
 
         {showPublicLink && <MaterialPublicLinkDialog materialId={material.id} onClose={() => setShowPublicLink(false)} />}

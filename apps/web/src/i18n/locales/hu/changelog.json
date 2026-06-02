@@ -1,4 +1,10 @@
 {
+  "v26_6_2_scoresheet_filter_redesign": "A ponttábla szűrése újratervezve — inline panel, toolbar kapcsoló, jobb reszponzivitás, érthetőbb AND/OR feltételek és finomabb animációk",
+  "v26_6_2_form_panel_consistency": "Az űrlapok vizuálisan egységesebbek lettek az egész alkalmazásban — közös felső primary szegély, következetesebb felépítés és jobb elhelyezés az info bannerek alatt",
+  "v26_6_2_knowledge_action_menus": "A kérdésbankok, kvízek, gyakorlati ellenőrzések, anyagok és bejegyzések most egységesebb action dropdown menüt használnak a zsúfolt ikonok helyett",
+  "v26_6_2_dashboard_polish": "A dashboard megjelenése finomhangolva lett — intézményi kontextus cím, egységesebb FM modul elrendezés és letisztultabb veszélyeztetett hallgatói kártya",
+  "v26_6_2_assistant_institution_routes": "Az assistant dashboard intézményi útvonalai javítva lettek — többé nincs 404 hiba a tanszékek és részlegek betöltésekor",
+  "v26_6_2_fm_module_grid": "Az FM modul szekció többé nem hagy üres blokkot — a kártyák ismét tömörek és rendesen kitöltik a rácsot",
   "v26_6_1_attendance_pagination": "Jelenlét — szerveroldali lapozás; több ezer bejegyzést tartalmazó tárgyak már nem lassítják az oldalt",
   "v26_6_1_attendance_export_dialog": "Jelenlét PDF exportálása — párbeszédablak hatókör-választással: látható, összes bejegyzés vagy foglalkozásonként",
   "v26_6_1_attendance_buffer_ttl": "A QR-beolvasó puffer 72 óráig megőrzi az adatokat — szinkronizálási késés esetén sem vész el jelenlét",

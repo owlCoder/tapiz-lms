@@ -160,7 +160,9 @@
       "mb": "MB"
     },
     "new": "Novi materijal",
+    "actions": "Akcije",
     "edit": "Izmeni",
+    "actions": "Akcije",
     "delete": "Obriši",
     "deleteTitle": "Brisanje materijala",
     "deleteDesc": "Da li ste sigurni? Ova akcija je nepovratna i briše sve priložene fajlove.",

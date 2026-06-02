@@ -158,7 +158,9 @@
       "mb": "MB"
     },
     "new": "Új anyag",
+    "actions": "Műveletek",
     "edit": "Szerkesztés",
+    "actions": "Műveletek",
     "delete": "Törlés",
     "deleteTitle": "Anyag törlése",
     "deleteDesc": "Biztos vagy benne? Ez a művelet visszafordíthatatlan, és az összes csatolt fájlt törli.",

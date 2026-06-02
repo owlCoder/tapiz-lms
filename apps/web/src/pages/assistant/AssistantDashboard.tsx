@@ -36,13 +36,13 @@ export default function AssistantDashboard() {
   } = useAssistantDashboardData();
   const { data: departments = [] } = useQuery<{ id: number; name: string; shortName: string | null }[]>({
     queryKey: ["institution", "departments", user?.facultyId],
-    queryFn: () => apiClient.get(`/institution/faculties/${user!.facultyId}/departments`).then((r) => r.data),
+    queryFn: () => apiClient.get(`/institutions/faculties/${user!.facultyId}/departments`).then((r) => r.data),
     enabled: !!user?.facultyId && !!user?.departmentId,
     staleTime: 5 * 60 * 1000,
   });
   const { data: chairs = [] } = useQuery<{ id: number; name: string; shortName: string | null }[]>({
     queryKey: ["institution", "chairs", user?.departmentId],
-    queryFn: () => apiClient.get(`/institution/departments/${user!.departmentId}/chairs`).then((r) => r.data),
+    queryFn: () => apiClient.get(`/institutions/departments/${user!.departmentId}/chairs`).then((r) => r.data),
     enabled: !!user?.departmentId && !!user?.chairId,
     staleTime: 5 * 60 * 1000,
   });
@@ -123,7 +123,7 @@ export default function AssistantDashboard() {
             </section>
             {(user?.departmentId || user?.chairId) && (
               <section>
-                <SectionHeader num="01" title={t("assistant.sections.shortcuts")} />
+                <SectionHeader num="01" title={t("assistant.sections.institutionContext")} />
                 <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
                   <div className="flex flex-col p-4 bg-ink-200">
                     <span className="font-mono text-[9.5px] tracking-[.18em] text-txt-4 uppercase">{t("assistant.institutionCard.departmentLabel")}</span>

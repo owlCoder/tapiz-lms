@@ -160,7 +160,9 @@
       "mb": "MB"
     },
     "new": "New material",
+    "actions": "Actions",
     "edit": "Edit",
+    "actions": "Actions",
     "delete": "Delete",
     "deleteTitle": "Delete material",
     "deleteDesc": "Are you sure This action is irreversible and deletes all attached files.",

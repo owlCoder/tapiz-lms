@@ -71,6 +71,7 @@
     "title": "Studenti u riziku",
     "avgAttendance": "Prosek prisustva: {{pct}}%",
     "monthlyData": "Mesečni podaci",
+    "filterLabel": "PREDMET",
     "students": "studenata",
     "allSubjects": "Svi predmeti",
     "emptyForSubject": "Nema studenata u riziku za ovaj predmet",
@@ -92,6 +93,7 @@
     },
     "sections": {
       "licenseStatus": "STATUS LICENCE",
+      "institutionContext": "DEPARTMAN I KATEDRA",
       "shortcuts": "BRZE PREČICE",
       "kpi": "KLJUČNI POKAZATELJI",
       "attendanceSubjects": "PRISUSTVO I PREDMETI",

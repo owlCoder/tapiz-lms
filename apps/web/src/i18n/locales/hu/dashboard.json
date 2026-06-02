@@ -71,6 +71,7 @@
     "title": "Veszélyeztetett hallgatók",
     "avgAttendance": "Átlagos jelenlét: {{pct}}%",
     "monthlyData": "Havi adatok",
+    "filterLabel": "TÁRGY",
     "students": "hallgatók",
     "allSubjects": "Minden tárgy",
     "emptyForSubject": "Nincsenek veszélyeztetett hallgatók ehhez a tárgyhoz",
@@ -92,6 +93,7 @@
     },
     "sections": {
       "licenseStatus": "LICENC ÁLLAPOT",
+      "institutionContext": "TANSZÉK ÉS RÉSZLEG",
       "shortcuts": "GYORS PARANCSOK",
       "kpi": "KULCS MUTATÓK",
       "attendanceSubjects": "JELENLÉT ÉS TÁRGYAK",

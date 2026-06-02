@@ -1,4 +1,10 @@
 {
+  "v26_6_2_scoresheet_filter_redesign": "Le filtrage des tableaux de points a été repensé — panneau inline, bouton dans la barre d'outils, meilleure réactivité, conditions ET/OU plus claires et animations plus fluides",
+  "v26_6_2_form_panel_consistency": "Les formulaires sont désormais visuellement harmonisés dans l'application — bordure primaire en haut, structure plus cohérente et meilleur placement sous les bannières d'information",
+  "v26_6_2_knowledge_action_menus": "Les banques de questions, quiz, évaluations pratiques, documents et publications utilisent maintenant un menu d'actions commun plus clair au lieu d'icônes surchargées",
+  "v26_6_2_dashboard_polish": "Le dashboard a été peaufiné — titre du contexte institutionnel, disposition plus cohérente des modules manager et carte des étudiants à risque plus lisible",
+  "v26_6_2_assistant_institution_routes": "Les routes institutionnelles du dashboard assistant ont été corrigées — plus d'erreurs 404 lors du chargement des départements et chaires",
+  "v26_6_2_fm_module_grid": "La section des modules manager ne laisse plus de bloc vide — les cartes sont de nouveau compactes et remplissent correctement la grille",
   "v26_6_1_attendance_pagination": "Présences — pagination côté serveur ; les matières avec des milliers d'enregistrements n'affectent plus les performances",
   "v26_6_1_attendance_export_dialog": "Export PDF des présences — boîte de dialogue avec choix de la portée : visible, tous les enregistrements ou par séance",
   "v26_6_1_attendance_buffer_ttl": "Le tampon de scan QR conserve les données 72h — aucune perte de présence même en cas de délai de synchronisation",

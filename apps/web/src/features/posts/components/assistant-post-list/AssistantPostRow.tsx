@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PostForm } from "../post-form";
 import { PostAttachmentList } from "../PostAttachmentList";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { ActionMenu } from "../../../../shared/components/ui/actions/ActionMenu";
 import * as Icon from "../../../../shared/components/icons";
 import { postService } from "../../services/postService";
 import { useToast } from "../../../../shared/hooks/useToast";
@@ -51,7 +51,7 @@ export function AssistantPostRow({
   };
 
   return (
-    <div className="border border-[var(--color-border-hi)] bg-[var(--color-ink-200)]">
+    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300">
       <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <div className="mt-0.5 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.08)] p-2">
@@ -92,27 +92,33 @@ export function AssistantPostRow({
           </div>
         </div>
 
-        <div className="shrink-0 self-start pl-9 sm:pl-0 flex items-center gap-2" onClick={(event) => event.stopPropagation()}>
-          <Button
-            variant="secondary"
-            size="xs"
-            icon={loadingEdit ? undefined : <Icon.Edit size={11} />}
-            loading={loadingEdit}
-            onClick={handleStartEdit}
-          >
-            Izmeni
-          </Button>
-          <Button
-            variant={post.isPublished ? "outline-secondary" : "success"}
-            size="xs"
-            icon={post.isPublished ? <Icon.EyeOff size={11} /> : <Icon.Eye size={11} />}
-            onClick={onTogglePublish}
-          >
-            {post.isPublished ? "Nacrt" : "Objavi"}
-          </Button>
-          <Button variant="danger" size="xs" icon={<Icon.Trash size={11} />} onClick={onDelete}>
-            {t("posts.delete")}
-          </Button>
+        <div className="shrink-0 self-start pl-9 sm:pl-0" onClick={(event) => event.stopPropagation()}>
+          <ActionMenu
+            label={t("posts.actions")}
+            icon={<Icon.Gear size={12} />}
+            items={[
+              {
+                key: "edit",
+                label: t("posts.edit"),
+                icon: <Icon.Edit size={14} />,
+                loading: loadingEdit,
+                onSelect: handleStartEdit,
+              },
+              {
+                key: "publish",
+                label: post.isPublished ? t("posts.makeDraft") : t("posts.publish"),
+                icon: post.isPublished ? <Icon.EyeOff size={14} /> : <Icon.Eye size={14} />,
+                onSelect: onTogglePublish,
+              },
+              {
+                key: "delete",
+                label: t("posts.delete"),
+                icon: <Icon.Trash size={14} />,
+                danger: true,
+                onSelect: onDelete,
+              },
+            ]}
+          />
         </div>
       </div>
 

@@ -153,12 +153,12 @@ export default function FMDashboardPage() {
           {/* Module quick nav */}
           <section>
             <SectionHeader num="02" title={t("fm.sections.modules")} />
-            <div className="grid grid-cols-1 sm:grid-cols-3 border border-border bg-border gap-px">
+            <div className="grid grid-cols-1 border border-border bg-border gap-px md:grid-cols-2 xl:grid-cols-4">
               {SECTIONS.map(({ label, to, desc, icon, accent }) => (
                 <Link
                   key={to}
                   to={to}
-                  className="group flex items-center gap-3.5 p-[18px_20px] bg-ink-200 relative hover:bg-ink-300 transition-colors no-underline"
+                  className="group relative flex items-center gap-3.5 bg-ink-200 p-[18px_20px] transition-colors hover:bg-ink-300 no-underline"
                 >
                   <span className={`absolute left-0 top-0 bottom-0 w-0.75 ${accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
                   <span className="w-9 h-9 bg-ink-300 border border-border-hi flex items-center justify-center text-primary-300 shrink-0">
@@ -189,5 +189,3 @@ export default function FMDashboardPage() {
     </Layout>
   );
 }
-
-

@@ -1,4 +1,10 @@
 {
+  "v26_6_2_scoresheet_filter_redesign": "Filter tabele bodova je redizajniran — inline panel, toolbar toggle, bolja responsivnost, jasniji AND/OR uslovi i uglađenije animacije",
+  "v26_6_2_form_panel_consistency": "Forme su vizuelno ujednačene kroz sistem — zajednički top primary border, dosledniji raspored i bolja integracija ispod info bannera",
+  "v26_6_2_knowledge_action_menus": "Banke pitanja, kvizovi, praktične provere, materijali i objave sada koriste dosledniji action dropdown obrazac umesto prenatrpanih ikonica",
+  "v26_6_2_dashboard_polish": "Dashboard je stilski doteran — naslov institucionalnog konteksta, ujednačen FM modul raspored i preglednija kartica studenata u riziku",
+  "v26_6_2_assistant_institution_routes": "Ispravljene su assistant dashboard institution putanje — više nema 404 greške pri učitavanju departmana i katedri",
+  "v26_6_2_fm_module_grid": "FM modul sekcija više ne ostavlja prazan blok — kartice su ponovo zbijene i pravilno popunjavaju grid",
   "v26_6_1_attendance_pagination": "Prisustva — server-side paginacija; predmeti sa više hiljada zapisa više ne usporavaju stranicu",
   "v26_6_1_attendance_export_dialog": "Izvoz prisustva u PDF — dijalog sa izborom: prikazano, sve evidencije ili po terminu",
   "v26_6_1_attendance_buffer_ttl": "Buffer za QR skeniranje drži podatke 72h — nema gubitka prisustva ni u slučaju kašnjenja sinhronizacije",

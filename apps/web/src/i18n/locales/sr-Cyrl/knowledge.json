@@ -188,6 +188,7 @@
     "deleteDesc": "\"{{name}}\" ће бити трајно обрисан.",
     "delete": "Обриши",
     "results": "Резултати",
+    "actions": "Акције",
     "edit": "Измени",
     "duplicate": "Дупликат",
     "copyPrefix": "Копија — ",
@@ -255,6 +256,7 @@
     "studentEmpty": "Нема доступних активности за овај предмет.",
     "attachments": "{{count}} фајлова задатка",
     "open": "Отвори",
+    "actions": "Акције",
     "edit": "Измени",
     "downloadTitle": "Преузми",
     "deleteFileTitle": "Обриши",
@@ -306,6 +308,5 @@
     "errorQuizClosed": "Рок за предају квиза је истекао"
   }
 }
-
 
 

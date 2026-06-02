@@ -158,7 +158,9 @@
       "mb": "Mo"
     },
     "new": "Nouveau document",
+    "actions": "Actions",
     "edit": "Modifier",
+    "actions": "Actions",
     "delete": "Supprimer",
     "deleteTitle": "Supprimer le document",
     "deleteDesc": "Êtes-vous sûr ? Cette action est irréversible et supprime tous les fichiers joints.",

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { ActionMenu } from "../../../../../shared/components/ui/actions/ActionMenu";
 import * as Icon from "../../../../../shared/components/icons";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
@@ -40,30 +40,6 @@ export function QuestionBankRow({
   onDelete,
 }: Props) {
   const { t } = useTranslation("knowledge");
-  const [actionsOpen, setActionsOpen] = useState(false);
-  const actionsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function onOutside(event: MouseEvent) {
-      if (actionsRef.current && !actionsRef.current.contains(event.target as Node)) {
-        setActionsOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", onOutside);
-    return () => document.removeEventListener("mousedown", onOutside);
-  }, []);
-
-  const menuStyle: React.CSSProperties = {
-    background: "var(--color-ink-200)",
-    border: "1px solid var(--color-border-hi)",
-    borderTop: "2px solid var(--color-primary-300)",
-    boxShadow: "0 16px 48px -8px rgba(0,0,0,0.45)",
-    maxHeight: "min(320px, calc(100vh - 180px))",
-  };
-
-  const itemBase =
-    "w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-colors duration-100 disabled:opacity-40 disabled:cursor-not-allowed border-l-2 border-transparent hover:border-[var(--color-primary-300)] hover:text-[var(--color-txt-1)]";
 
   if (isRenaming) {
     return (
@@ -122,91 +98,49 @@ export function QuestionBankRow({
         </div>
       </div>
 
-      <div ref={actionsRef} className="relative mt-auto w-full shrink-0">
-        <Button
-          size="sm"
-          variant="secondary"
+      <div className="mt-auto w-full shrink-0">
+        <ActionMenu
+          label={t("banks.actions")}
           icon={<Icon.Gear size={12} />}
-          iconRight={<Icon.ChevronDown size={11} />}
-          onClick={() => setActionsOpen((open) => !open)}
-          className="w-full"
-        >
-          {t("banks.actions")}
-        </Button>
-
-        {actionsOpen && (
-          <>
-            <button
-              type="button"
-              className="fixed inset-0 z-40 bg-black/10 backdrop-blur-[3px]"
-              aria-label={t("banks.actions")}
-              onClick={() => setActionsOpen(false)}
-            />
-            <div
-              className="absolute bottom-full left-0 right-0 z-50 mb-1 overflow-auto"
-              style={menuStyle}
-            >
-              <button
-                className={itemBase}
-                style={{ color: "var(--color-txt-2)" }}
-                onClick={() => {
-                  setActionsOpen(false);
-                  onOpen(bank.id);
-                }}
-              >
-                <Icon.Eye size={14} className="shrink-0 text-primary-300" />
-                {t("banks.viewQuestions")}
-              </button>
-              <button
-                className={itemBase}
-                style={{ color: "var(--color-txt-2)" }}
-                onClick={() => {
-                  setActionsOpen(false);
-                  onOpenWithNewQuestion(bank.id);
-                }}
-              >
-                <Icon.Plus size={14} className="shrink-0 text-primary-300" />
-                {t("banks.newQuestion")}
-              </button>
-              <button
-                className={itemBase}
-                style={{ color: "var(--color-txt-2)" }}
-                disabled={exporting}
-                onClick={() => {
-                  setActionsOpen(false);
-                  onExport(bank.id, bank.name);
-                }}
-              >
-                <Icon.Download size={14} className="shrink-0 text-primary-300" />
-                {t("banks.export")}
-              </button>
-              <button
-                className={itemBase}
-                style={{ color: "var(--color-txt-2)" }}
-                disabled={loadingPdf}
-                onClick={() => {
-                  setActionsOpen(false);
-                  onPdfExport(bank.id, bank.name);
-                }}
-              >
-                <Icon.Pdf size={14} className="shrink-0 text-primary-300" />
-                {t("banks.pdfExport")}
-              </button>
-              <div style={{ borderTop: "1px solid var(--color-border)" }} />
-              <button
-                className={itemBase}
-                style={{ color: "var(--color-warn)" }}
-                onClick={() => {
-                  setActionsOpen(false);
-                  onDelete(bank.id);
-                }}
-              >
-                <Icon.Trash size={14} className="shrink-0 text-warn" />
-                {t("banks.deleteBank")}
-              </button>
-            </div>
-          </>
-        )}
+          fullWidth
+          buttonClassName="w-full"
+          menuClassName="absolute bottom-full left-0 right-0 z-50 mb-1 overflow-auto"
+          items={[
+            {
+              key: "view",
+              label: t("banks.viewQuestions"),
+              icon: <Icon.Eye size={14} />,
+              onSelect: () => onOpen(bank.id),
+            },
+            {
+              key: "new-question",
+              label: t("banks.newQuestion"),
+              icon: <Icon.Plus size={14} />,
+              onSelect: () => onOpenWithNewQuestion(bank.id),
+            },
+            {
+              key: "export",
+              label: t("banks.export"),
+              icon: <Icon.Download size={14} />,
+              disabled: exporting,
+              onSelect: () => onExport(bank.id, bank.name),
+            },
+            {
+              key: "pdf",
+              label: t("banks.pdfExport"),
+              icon: <Icon.Pdf size={14} />,
+              disabled: loadingPdf,
+              onSelect: () => onPdfExport(bank.id, bank.name),
+            },
+            {
+              key: "delete",
+              label: t("banks.deleteBank"),
+              icon: <Icon.Trash size={14} />,
+              danger: true,
+              onSelect: () => onDelete(bank.id),
+            },
+          ]}
+        />
       </div>
     </div>
   );

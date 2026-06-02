@@ -38,7 +38,7 @@ export function QuizInlineForm({
     mode === "edit" ? t("quiz.editTitle") : mode === "duplicate" ? t("quiz.duplicateTitle") : t("quiz.newTitle");
 
   return (
-    <div className="animate-fade-in-up space-y-4 border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
+    <div className="form-panel animate-fade-in-up space-y-4">
       <div className="flex items-center gap-3">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/20 bg-primary-300/10">
           <CheckSquare size={14} className="text-primary-300" />

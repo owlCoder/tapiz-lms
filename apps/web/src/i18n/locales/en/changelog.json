@@ -1,4 +1,10 @@
 {
+  "v26_6_2_scoresheet_filter_redesign": "Scoresheet filtering has been redesigned — inline panel, toolbar toggle, better responsiveness, clearer AND/OR conditions, and smoother animations",
+  "v26_6_2_form_panel_consistency": "Forms are now visually aligned across the app — shared top primary border, more consistent structure, and better placement below info banners",
+  "v26_6_2_knowledge_action_menus": "Question banks, quizzes, practical checks, materials, and posts now use a cleaner shared action dropdown instead of crowded icon clusters",
+  "v26_6_2_dashboard_polish": "Dashboard styling has been polished — institutional context heading, more consistent faculty-manager module layout, and a cleaner at-risk students card",
+  "v26_6_2_assistant_institution_routes": "Assistant dashboard institution routes were fixed — no more 404 errors when loading departments and chairs",
+  "v26_6_2_fm_module_grid": "The faculty-manager modules section no longer leaves an empty block — cards are compact again and fill the grid properly",
   "v26_6_1_attendance_pagination": "Attendance — server-side pagination; subjects with thousands of records no longer slow down the page",
   "v26_6_1_attendance_export_dialog": "Attendance PDF export — dialog with scope choice: visible records, all records, or by session",
   "v26_6_1_attendance_buffer_ttl": "QR scan buffer retains data for 72h — no attendance loss even if sync is delayed",
