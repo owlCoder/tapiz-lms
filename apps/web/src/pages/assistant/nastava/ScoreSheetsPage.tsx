@@ -1,5 +1,5 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Table, Plus, History } from "../../../shared/components/icons";
 import Layout from "../../../shared/components/layout/UILayout";
@@ -11,7 +11,7 @@ import { SheetModalsRenderer } from "../../../features/scoresheet";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../../features/scoresheet";
-import { useCellSaveQueue, useColumnDragDrop } from "../../../features/scoresheet";
+import { useCellSaveQueue, useColumnDragDrop, useSheetFilter } from "../../../features/scoresheet";
 import { useSheetActions } from "../../../features/scoresheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { Button } from "../../../shared/components/ui/forms/Button";
@@ -45,6 +45,17 @@ export default function ScoreSheetsPage() {
   const visibleCols = useMemo(() => sheet?.columns.filter((c) => !c.isHidden) ?? [], [sheet?.columns]);
   const hiddenCount = useMemo(() => (sheet?.columns.length ?? 0) - visibleCols.length, [sheet?.columns, visibleCols]);
   const numberCols = useMemo(() => sheet?.columns.filter((c) => c.type === "number") ?? [], [sheet?.columns]);
+  const {
+    filterState,
+    addCondition,
+    removeCondition,
+    updateCondition,
+    setLogic,
+    setActive,
+    reset,
+    matchingRows,
+    matchCount,
+  } = useSheetFilter(sheet?.rows ?? [], numberCols);
 
   const { savingCell, handleCellSave } = useCellSaveQueue(activeSheetId);
   const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId);
@@ -52,10 +63,15 @@ export default function ScoreSheetsPage() {
   const actions = useSheetActions(activeSheetId, subjectId, sheet, sheets, setActiveSheetId);
 
   const handleSubjectChange = (id: number | null) => {
+    reset();
     setSubjectId(id);
     setActiveSheetId(null);
     actions.setShowHistory(false);
   };
+
+  useEffect(() => {
+    reset();
+  }, [activeSheetId, reset]);
 
   // Auto-select first sheet
   const [lastSheetsKey, setLastSheetsKey] = useState<number | null>(null);
@@ -162,10 +178,22 @@ export default function ScoreSheetsPage() {
                 key={activeSheetId}
                 sheet={sheet}
                 visibleCols={visibleCols}
+                numberCols={numberCols}
                 savingCell={savingCell}
                 isLocked={sheet.isLocked}
                 onLockToggle={() => actions.handleLockToggle(sheet.isLocked)}
                 layout={{ activeTab, onTabChange: setActiveTab, hiddenCount }}
+                filter={{
+                  filterState,
+                  matchCount,
+                  matchingRows,
+                  onAdd: addCondition,
+                  onRemove: removeCondition,
+                  onUpdate: updateCondition,
+                  onSetLogic: setLogic,
+                  onSetActive: setActive,
+                  onReset: reset,
+                }}
                 columnActions={{
                   onRenameCol: actions.handleRenameCol,
                   onDeleteCol: actions.handleDeleteCol,
@@ -212,4 +240,3 @@ export default function ScoreSheetsPage() {
     </Layout>
   );
 }
-

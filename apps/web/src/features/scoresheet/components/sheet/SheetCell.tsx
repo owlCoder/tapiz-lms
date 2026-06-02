@@ -6,12 +6,13 @@ interface Props {
   value: string;
   isFormula: boolean;
   isText: boolean;
+  isReadOnly?: boolean;
   rowId: number;
   colId: number;
   onSave: (rowId: number, colId: number, v: string) => void;
 }
 
-export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Props) => {
+export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId, colId, onSave }: Props) => {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -47,7 +48,12 @@ export const Cell = memo(({ value, isFormula, isText, rowId, colId, onSave }: Pr
   }
 
   return (
-    <td className="border-b border-r border-gray-100 px-0 py-0 text-xs" onDoubleClick={() => setEditing(true)}>
+    <td
+      className="border-b border-r border-gray-100 px-0 py-0 text-xs"
+      onDoubleClick={() => {
+        if (!isReadOnly) setEditing(true);
+      }}
+    >
       {editing ? (
         isText ? (
           <textarea

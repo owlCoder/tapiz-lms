@@ -5,6 +5,7 @@ export { Cell } from "./SheetCell";
 export { ColHeader } from "./SheetColumnHeader";
 export { SheetContent } from "./SheetContent";
 export type { SheetContentProps } from "./SheetContent";
+export { SheetFilterPanel } from "./SheetFilterPanel";
 export { SheetList } from "./SheetList";
 export { SheetLockedBanner } from "./SheetLockedBanner";
 export { SheetModalsRenderer } from "./SheetModalsRenderer";

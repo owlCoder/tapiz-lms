@@ -59,6 +59,27 @@
   "lock": "Zárolás",
   "unlock": "Feloldás",
   "lockedBanner": "A táblázat zárolva van — a szerkesztés nem engedélyezett.",
+  "filter": {
+    "addCondition": "Feltétel hozzáadása",
+    "columnLabel": "Oszlop",
+    "operatorLabel": "Operátor",
+    "valueLabel": "Érték",
+    "operators": {
+      "gt": "nagyobb mint (>)",
+      "lt": "kisebb mint (<)",
+      "gte": "nagyobb vagy egyenlő (>=)",
+      "lte": "kisebb vagy egyenlő (<=)",
+      "eq": "egyenlő (=)",
+      "neq": "nem egyenlő (!=)"
+    },
+    "logicAnd": "AND",
+    "logicOr": "OR",
+    "matchCount": "Eredmény: {{count}} hallgató",
+    "matchCountZero": "Nincs a feltételnek megfelelő hallgató",
+    "showInTable": "Megjelenítés a táblában",
+    "reset": "Visszaállítás",
+    "activeModeBanner": "A szűrő aktív — csak a szűrt sorok láthatók (csak olvasható)"
+  },
   "toasts": {
     "columnDeleted": "Oszlop törölve.",
     "columnUpdated": "Oszlop frissítve.",

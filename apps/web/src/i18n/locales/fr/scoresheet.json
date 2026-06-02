@@ -59,6 +59,27 @@
   "lock": "Verrouiller",
   "unlock": "Déverrouiller",
   "lockedBanner": "La feuille est verrouillée — les modifications ne sont pas autorisées.",
+  "filter": {
+    "addCondition": "Ajouter une condition",
+    "columnLabel": "Colonne",
+    "operatorLabel": "Opérateur",
+    "valueLabel": "Valeur",
+    "operators": {
+      "gt": "supérieur à (>)",
+      "lt": "inférieur à (<)",
+      "gte": "supérieur ou égal (>=)",
+      "lte": "inférieur ou égal (<=)",
+      "eq": "égal (=)",
+      "neq": "différent (!=)"
+    },
+    "logicAnd": "AND",
+    "logicOr": "OR",
+    "matchCount": "Résultat : {{count}} étudiants",
+    "matchCountZero": "Aucun étudiant ne correspond à la condition",
+    "showInTable": "Afficher dans le tableau",
+    "reset": "Réinitialiser",
+    "activeModeBanner": "Filtre actif — seules les lignes filtrées sont affichées (lecture seule)"
+  },
   "toasts": {
     "columnDeleted": "Colonne supprimée.",
     "columnUpdated": "Colonne mise à jour.",

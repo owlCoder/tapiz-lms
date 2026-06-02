@@ -6,7 +6,10 @@ import { SheetFull } from "../../../../shared/models/SheetFull";
 import { Table, BarChart } from "../../../../shared/components/icons";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
+import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
+import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 import { SheetLockedBanner } from "./SheetLockedBanner";
+import { SheetFilterPanel } from "./SheetFilterPanel";
 
 interface SheetLayoutProps {
   activeTab: "grid" | "stats";
@@ -37,26 +40,42 @@ interface SheetDragHandlers {
   onDrop: (colId: number) => void;
 }
 
+interface SheetFilterControls {
+  filterState: SheetFilterState;
+  matchCount: number;
+  matchingRows: SheetFull["rows"];
+  onAdd: () => void;
+  onRemove: (id: string) => void;
+  onUpdate: (id: string, patch: Partial<FilterCondition>) => void;
+  onSetLogic: (logic: FilterLogic) => void;
+  onSetActive: (active: boolean) => void;
+  onReset: () => void;
+}
+
 export interface SheetContentProps {
   sheet: SheetFull;
   visibleCols: Column[];
+  numberCols: Column[];
   savingCell: boolean;
   isLocked: boolean;
   layout: SheetLayoutProps;
+  filter: SheetFilterControls;
   columnActions: SheetColumnActions;
   rowActions: SheetRowActions;
   dragHandlers: SheetDragHandlers;
   onLockToggle: () => void;
 }
 
-export function SheetContent({ sheet, visibleCols, savingCell, isLocked, layout, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
+export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLocked, layout, filter, columnActions, rowActions, dragHandlers, onLockToggle }: SheetContentProps) {
   const { t } = useNamespace('scoresheet');
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
+  const baseRows = filter.filterState.active ? filter.matchingRows : sheet.rows;
+  const isReadOnly = isLocked || filter.filterState.active;
 
   const processedRows = useMemo(
-    () => sortRows(sheet.rows, visibleCols, sortConfig, searchQuery),
-    [sheet.rows, visibleCols, sortConfig, searchQuery],
+    () => sortRows(baseRows, visibleCols, sortConfig, searchQuery),
+    [baseRows, visibleCols, sortConfig, searchQuery],
   );
 
   const noop = () => {};
@@ -64,6 +83,7 @@ export function SheetContent({ sheet, visibleCols, savingCell, isLocked, layout,
   return (
     <>
       {isLocked && <SheetLockedBanner />}
+      {filter.filterState.active && <InfoBanner text={t("filter.activeModeBanner")} />}
 
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
@@ -85,24 +105,39 @@ export function SheetContent({ sheet, visibleCols, savingCell, isLocked, layout,
         </div>
       </div>
 
+      {numberCols.length > 0 && (
+        <SheetFilterPanel
+          columns={numberCols}
+          filterState={filter.filterState}
+          matchCount={filter.matchCount}
+          onAdd={filter.onAdd}
+          onRemove={filter.onRemove}
+          onUpdate={filter.onUpdate}
+          onSetLogic={filter.onSetLogic}
+          onSetActive={filter.onSetActive}
+          onReset={filter.onReset}
+        />
+      )}
+
       {layout.activeTab === "grid" && (
         <SheetGrid
           sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
           dragOverColId={dragHandlers.dragOverColId}
-          onCellSave={isLocked ? noop : rowActions.onCellSave}
+          onCellSave={isReadOnly ? noop : rowActions.onCellSave}
           onRenameCol={columnActions.onRenameCol}
           onDeleteCol={columnActions.onDeleteCol} onToggleHide={columnActions.onToggleHide}
           onEditCol={columnActions.onEditCol} onDragStart={dragHandlers.onDragStart}
           onDragOver={dragHandlers.onDragOver} onDrop={dragHandlers.onDrop}
-          onDeleteRow={isLocked ? noop : rowActions.onDeleteRow}
+          onDeleteRow={isReadOnly ? noop : rowActions.onDeleteRow}
           onUnhideAll={columnActions.onUnhideAll}
-          onImportStudents={isLocked ? noop : rowActions.onImportStudents}
-          onAddRow={isLocked ? noop : rowActions.onAddRow}
-          onAddCol={isLocked ? noop : columnActions.onAddCol}
+          onImportStudents={isReadOnly ? noop : rowActions.onImportStudents}
+          onAddRow={isReadOnly ? noop : rowActions.onAddRow}
+          onAddCol={isReadOnly ? noop : columnActions.onAddCol}
           rows={processedRows}
           searchQuery={searchQuery} onSearchChange={setSearchQuery}
           sortConfig={sortConfig} onSort={setSortConfig}
           isLocked={isLocked}
+          isReadOnly={isReadOnly}
           onLockToggle={onLockToggle}
         />
       )}

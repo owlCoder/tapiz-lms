@@ -59,6 +59,27 @@
   "lock": "Lock",
   "unlock": "Unlock",
   "lockedBanner": "Sheet is locked. Edits are not allowed.",
+  "filter": {
+    "addCondition": "Add condition",
+    "columnLabel": "Column",
+    "operatorLabel": "Operator",
+    "valueLabel": "Value",
+    "operators": {
+      "gt": "greater than (>)",
+      "lt": "less than (<)",
+      "gte": "greater than or equal (>=)",
+      "lte": "less than or equal (<=)",
+      "eq": "equal (=)",
+      "neq": "not equal (!=)"
+    },
+    "logicAnd": "AND",
+    "logicOr": "OR",
+    "matchCount": "Result: {{count}} students",
+    "matchCountZero": "No students match the condition",
+    "showInTable": "Show in table",
+    "reset": "Reset",
+    "activeModeBanner": "Filter active — only filtered rows are shown (read-only)"
+  },
   "toasts": {
     "columnDeleted": "Column deleted.",
     "columnUpdated": "Column updated.",

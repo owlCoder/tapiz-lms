@@ -9,6 +9,7 @@ interface SheetVirtualRowsProps {
   rows: SheetRow[];
   visibleCols: Column[];
   virtualizer: Virtualizer<HTMLDivElement, Element>;
+  isReadOnly: boolean;
   onCellSave: (rowId: number, colId: number, value: string) => void;
   onDeleteRow: (rowId: number) => void;
 }
@@ -17,6 +18,7 @@ export function SheetVirtualRows({
   rows,
   visibleCols,
   virtualizer,
+  isReadOnly,
   onCellSave,
   onDeleteRow,
 }: SheetVirtualRowsProps) {
@@ -71,13 +73,15 @@ export function SheetVirtualRows({
                 value={row.computedCells[col.id] ?? ""}
                 isFormula={col.type === "formula"}
                 isText={col.type === "text"}
+                isReadOnly={isReadOnly}
                 onSave={onCellSave}
               />
             ))}
             <td className="border-b border-gray-100 px-2 py-2 flex items-center justify-center">
               <button
                 onClick={() => onDeleteRow(row.id)}
-                className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-red-600 hover:bg-red-50 hover:text-red-600 transition-all"
+                disabled={isReadOnly}
+                className="group-hover:opacity-100 w-5 h-5 flex text-center items-center justify-center rounded text-red-600 hover:bg-red-50 hover:text-red-600 transition-all disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <X size={14} />
               </button>

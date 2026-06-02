@@ -59,6 +59,27 @@
   "lock": "Закључај",
   "unlock": "Откључај",
   "lockedBanner": "Табела је закључана — измене нису дозвољене.",
+  "filter": {
+    "addCondition": "Додај услов",
+    "columnLabel": "Колона",
+    "operatorLabel": "Оператор",
+    "valueLabel": "Вредност",
+    "operators": {
+      "gt": "веће од (>)",
+      "lt": "мање од (<)",
+      "gte": "веће или једнако (>=)",
+      "lte": "мање или једнако (<=)",
+      "eq": "једнако (=)",
+      "neq": "није једнако (!=)"
+    },
+    "logicAnd": "AND",
+    "logicOr": "OR",
+    "matchCount": "Резултат: {{count}} студената",
+    "matchCountZero": "Нема студената који задовољавају услов",
+    "showInTable": "Прикажи у табели",
+    "reset": "Ресетуј",
+    "activeModeBanner": "Филтер је активан — приказани су само филтрирани редови (read-only)"
+  },
   "toasts": {
     "columnDeleted": "Колона обрисана.",
     "columnUpdated": "Колона ажурирана.",

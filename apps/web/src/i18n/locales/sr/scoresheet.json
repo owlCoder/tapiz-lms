@@ -59,6 +59,27 @@
   "lock": "Zaključaj",
   "unlock": "Otključaj",
   "lockedBanner": "Tabela je zaključana — izmene nisu dozvoljene.",
+  "filter": {
+    "addCondition": "Dodaj uslov",
+    "columnLabel": "Kolona",
+    "operatorLabel": "Operator",
+    "valueLabel": "Vrednost",
+    "operators": {
+      "gt": "veće od (>)",
+      "lt": "manje od (<)",
+      "gte": "veće ili jednako (>=)",
+      "lte": "manje ili jednako (<=)",
+      "eq": "jednako (=)",
+      "neq": "nije jednako (!=)"
+    },
+    "logicAnd": "AND",
+    "logicOr": "OR",
+    "matchCount": "Rezultat: {{count}} studenata",
+    "matchCountZero": "Nema studenata koji zadovoljavaju uslov",
+    "showInTable": "Prikaži u tabeli",
+    "reset": "Resetuj",
+    "activeModeBanner": "Filter aktivan — prikazani su samo filtrirani redovi (read-only)"
+  },
   "toasts": {
     "columnDeleted": "Kolona obrisana.",
     "columnUpdated": "Kolona ažurirana.",

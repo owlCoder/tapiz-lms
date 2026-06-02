@@ -5,7 +5,7 @@ export { AddColumnModal, ColumnTypeSelector, EditColumnModal } from "./columns";
 export type { ColumnType } from "./columns";
 export { FormulaBuilder, FormulaSection } from "./formula";
 export { NewSheetModal, TransferWizard } from "./modals";
-export { SheetActionBar, Cell, ColHeader, SheetContent, SheetList, SheetLockedBanner, SheetModalsRenderer } from "./sheet";
+export { SheetActionBar, Cell, ColHeader, SheetContent, SheetFilterPanel, SheetList, SheetLockedBanner, SheetModalsRenderer } from "./sheet";
 export type { SheetContentProps } from "./sheet";
 export { SheetGrid, SheetGridFooter, SheetTableHeader, SheetToolbar, SheetVirtualRows, SortIcon } from "./sheetgrid";
 export { Badge, ValuePill, TabularDiffView, VersionDiffModal, VersionMobileCards, VersionPagination, VersionTable } from "./versioning";

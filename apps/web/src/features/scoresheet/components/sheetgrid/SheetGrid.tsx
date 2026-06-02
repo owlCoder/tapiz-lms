@@ -20,6 +20,7 @@ interface Props {
   hiddenCount: number;
   savingCell: boolean;
   isLocked: boolean;
+  isReadOnly?: boolean;
   dragOverColId: number | null;
   onCellSave: (rowId: number, colId: number, v: string) => void;
   onRenameCol: (id: number, name: string) => void;
@@ -48,6 +49,7 @@ export function SheetGrid({  sheet,
   hiddenCount,
   savingCell,
   isLocked,
+  isReadOnly = false,
   searchQuery,
   onSearchChange,
   sortConfig,
@@ -191,6 +193,7 @@ export function SheetGrid({  sheet,
                   rows={rows}
                   visibleCols={visibleCols}
                   virtualizer={rowVirtualizer}
+                  isReadOnly={isReadOnly}
                   onCellSave={onCellSave}
                   onDeleteRow={onDeleteRow}
                 />
