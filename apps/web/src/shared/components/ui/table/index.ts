@@ -1,3 +1,3 @@
 export { DataTable } from "./DataTable";
 export type { DataTableProps } from "./DataTable";
-export type { Column, ColumnAlign, SortDirection, SortState } from "./types";
+export type { Column, ColumnAlign, ServerSort, SortDirection, SortState } from "./types";

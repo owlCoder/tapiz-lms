@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, type ReactNode } from "react";
 import type { Column, ColumnAlign } from "./types";
 
 const ALIGN_CLASS: Record<ColumnAlign, string> = {
@@ -11,9 +11,10 @@ interface DataTableRowProps<T> {
   row: T;
   columns: Column<T>[];
   onRowClick?: (row: T) => void;
+  rowActions?: (row: T) => ReactNode;
 }
 
-function DataTableRowInner<T>({ row, columns, onRowClick }: DataTableRowProps<T>) {
+function DataTableRowInner<T>({ row, columns, onRowClick, rowActions }: DataTableRowProps<T>) {
   const clickable = Boolean(onRowClick);
   return (
     <tr
@@ -32,6 +33,9 @@ function DataTableRowInner<T>({ row, columns, onRowClick }: DataTableRowProps<T>
           {column.cell(row)}
         </td>
       ))}
+      {rowActions !== undefined && (
+        <td className="px-3 py-2 text-right">{rowActions(row)}</td>
+      )}
     </tr>
   );
 }

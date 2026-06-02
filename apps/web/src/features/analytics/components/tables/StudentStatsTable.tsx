@@ -1,18 +1,18 @@
 // Paginated table of per-student attendance statistics with search and sort.
 // Uses server-side pagination when no session-type filter is active;
 // falls back to client-side when a filtered AttendanceStats override is provided.
-import { useState } from "react";
-import { StudentStatsRowDesktop } from "./StudentStatsRowDesktop";
+import { useCallback, useMemo, useState } from "react";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
-import { StudentStatsMobile } from "./StudentStatsMobile";
 import { useStudentStatsPaged } from "../../../../features/attendance";
 import { useStudentStatsData } from "../../hooks/useStudentStatsData";
 import { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { SortKey, SortDir } from "../../../../shared/types/StatsRow";
+import { SortKey, SortDir, Row } from "../../../../shared/types/StatsRow";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
-import { StudentTableHeader } from "./StudentTableHeader";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
+import { DataTable } from "../../../../shared/components/ui/table";
+import type { Column } from "../../../../shared/components/ui/table";
 
 const PAGE_SIZE = 20;
 
@@ -53,17 +53,16 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
 
   const isClientMode = !!filteredStats;
 
-  const pagedRows = isClientMode
-    ? (() => {
-        const safePage = Math.min(page, Math.max(1, Math.ceil(clientRows.length / PAGE_SIZE)));
-        return clientRows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-      })()
-    : (serverQuery.data?.data ?? []);
+  const pagedRows = useMemo(() => {
+    if (!isClientMode) return serverQuery.data?.data ?? [];
+    const safePage = Math.min(page, Math.max(1, Math.ceil(clientRows.length / PAGE_SIZE)));
+    return clientRows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  }, [isClientMode, clientRows, serverQuery.data, page]);
 
   const totalItems = isClientMode ? clientRows.length : (serverQuery.data?.total ?? 0);
   const totalPages = Math.ceil(totalItems / PAGE_SIZE);
 
-  const toggleSort = (key: SortKey) => {
+  const toggleSort = useCallback((key: SortKey) => {
     if (sortKey === key) {
       setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
     } else {
@@ -71,7 +70,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
       setSortDir(key === "index" ? "asc" : "desc");
     }
     setPage(1);
-  };
+  }, [sortKey]);
 
   const handleSearch = (val: string) => {
     setSearch(val);
@@ -80,6 +79,87 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
 
   const dimmed = !isClientMode && serverQuery.isPlaceholderData;
 
+  const columns = useMemo<Column<Row>[]>(
+    () => [
+      {
+        id: "rowNum",
+        header: "#",
+        cell: (row) => {
+          const idx = pagedRows.indexOf(row);
+          return <span className="text-gray-400 text-xs">{(page - 1) * PAGE_SIZE + idx + 1}</span>;
+        },
+      },
+      {
+        id: "student",
+        header: t("table.student"),
+        sortable: true,
+        cell: (row) => <span className="font-medium text-gray-900">{row.lastName} {row.firstName}</span>,
+      },
+      {
+        id: "index",
+        header: t("table.index"),
+        sortable: true,
+        cell: (row) => (
+          <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold font-mono">
+            {row.smer} {row.indexNumber}/{row.enrollmentYear}
+          </span>
+        ),
+      },
+      {
+        id: "count",
+        header: t("table.attendance"),
+        sortable: true,
+        cell: (row) => (
+          <span className="text-xs text-gray-500 font-mono">{row.count}/{totalSessions}</span>
+        ),
+      },
+      {
+        id: "ratio",
+        header: t("table.percent"),
+        sortable: true,
+        cell: (row) => {
+          const ok = row.status === "Ispunio";
+          const warn = row.status === "Rizik";
+          const ratioColor = ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626";
+          return (
+            <span className="font-mono text-xs font-semibold" style={{ color: ratioColor }}>
+              {row.ratio}%
+            </span>
+          );
+        },
+      },
+      {
+        id: "status",
+        header: t("table.status"),
+        sortable: true,
+        cell: (row) => <StatusBadge status={row.status} />,
+      },
+    ],
+    [t, totalSessions, pagedRows, page],
+  );
+
+  const serverSort = useMemo(
+    () => ({
+      field: sortKey,
+      dir: sortDir,
+      onSort: (field: string) => toggleSort(field as SortKey),
+    }),
+    [sortKey, sortDir, toggleSort],
+  );
+
+  const footer =
+    totalPages > 1 ? (
+      <div className="px-4 pb-4">
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onChange={setPage}
+          totalItems={totalItems}
+          pageSize={PAGE_SIZE}
+        />
+      </div>
+    ) : undefined;
+
   return (
     <>
       <div className="pb-4">
@@ -87,52 +167,49 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
       </div>
 
       <div className={`card overflow-hidden p-0 transition-opacity duration-150 ${dimmed ? "opacity-60" : ""}`}>
-        <StudentStatsMobile
-          rows={pagedRows}
-          totalSessions={totalSessions}
+        <DataTable<Row>
+          data={pagedRows}
+          columns={columns}
+          rowKey={(row) => `${row.indexNumber}-${row.enrollmentYear}`}
+          emptyState={<NoStudentsState message={t("table.noResults")} className="py-6" />}
+          serverSort={serverSort}
+          mobileCard={(row) => {
+            const idx = pagedRows.indexOf(row);
+            const ok = row.status === "Ispunio";
+            const warn = row.status === "Rizik";
+            const ratioColor = ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626";
+            const cardBg = idx % 2 === 0 ? "bg-white" : "bg-gray-50";
+            return (
+              <div className={`${cardBg} border-b border-gray-200 p-4 space-y-3 hover:bg-gray-50/70 transition-all`}>
+                <div className="flex items-start justify-between">
+                  <div>
+                    <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs -ml-1 font-semibold">
+                      {row.smer} {row.indexNumber}/{row.enrollmentYear}
+                    </span>
+                    <div className="font-medium text-gray-900 mt-1">
+                      {row.lastName} {row.firstName}
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
+                  <div>
+                    <div className="text-gray-400">Prisustva</div>
+                    <div className="font-mono text-gray-600">{row.count}/{totalSessions}</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-400">Procenat</div>
+                    <div className="font-semibold font-mono" style={{ color: ratioColor }}>{row.ratio}%</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-400">Status</div>
+                    <StatusBadge status={row.status} />
+                  </div>
+                </div>
+              </div>
+            );
+          }}
+          footer={footer}
         />
-
-        <div className="hidden md:block overflow-x-auto">
-          <table className="w-full text-sm">
-            <StudentTableHeader
-              sortKey={sortKey}
-              sortDir={sortDir}
-              onToggleSort={toggleSort}
-            />
-
-            <tbody className="divide-y divide-primary-50">
-              {pagedRows.length === 0 && (
-                <tr>
-                  <td colSpan={6}>
-                    <NoStudentsState message={t("table.noResults")} className="py-6" />
-                  </td>
-                </tr>
-              )}
-
-              {pagedRows.map((student, idx) => (
-                <StudentStatsRowDesktop
-                  key={`${student.indexNumber}-${student.enrollmentYear}-${idx}`}
-                  student={student}
-                  index={(page - 1) * PAGE_SIZE + idx}
-                  totalSessions={totalSessions}
-                  animationDelay={idx * 20}
-                />
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {totalPages > 1 && (
-          <div className="px-4 pb-4">
-            <Pagination
-              page={page}
-              totalPages={totalPages}
-              onChange={setPage}
-              totalItems={totalItems}
-              pageSize={PAGE_SIZE}
-            />
-          </div>
-        )}
       </div>
     </>
   );

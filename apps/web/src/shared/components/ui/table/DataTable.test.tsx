@@ -99,4 +99,60 @@ describe("DataTable", () => {
     fireEvent.click(screen.getByText("Alice"));
     expect(onRowClick).toHaveBeenCalledWith(people[1]);
   });
+
+  it("rowActions: renders an extra header cell and an action cell per row", () => {
+    renderTable({
+      rowActions: (p) => <button type="button">action-{p.id}</button>,
+    });
+    // Extra <th> has no label — there should be 3 column headers (Name, Age, empty)
+    const headers = screen.getAllByRole("columnheader");
+    expect(headers).toHaveLength(3);
+    // Action button rendered for each row
+    expect(screen.getByRole("button", { name: "action-1" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "action-2" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "action-3" })).toBeTruthy();
+  });
+
+  it("serverSort: calls onSort with the column id; does not sort internally", () => {
+    const onSort = vi.fn();
+    renderTable({
+      serverSort: { field: "name", dir: "asc", onSort },
+    });
+    // Click the Name sortable header button
+    const nameHeaderButton = screen.getByRole("button", { name: /Name/ });
+    fireEvent.click(nameHeaderButton);
+    expect(onSort).toHaveBeenCalledWith("name");
+    // Data order must be unchanged (Charlie, Alice, Bob — the original order)
+    expect(bodyRowNames()).toEqual(["Charlie", "Alice", "Bob"]);
+  });
+
+  it("footer: renders below the table", () => {
+    renderTable({ footer: <div>my-footer</div> });
+    expect(screen.getByText("my-footer")).toBeTruthy();
+    // Confirm the table is still present
+    expect(screen.getByRole("table")).toBeTruthy();
+    // Footer must appear after the table in the DOM
+    const container = screen.getByRole("table").closest("div")!;
+    const footerEl = screen.getByText("my-footer");
+    expect(container.contains(footerEl)).toBe(true);
+    // The table element should come before the footer element
+    const nodes = Array.from(container.childNodes);
+    const tableIndex = nodes.findIndex((n) => n === screen.getByRole("table"));
+    const footerIndex = nodes.findIndex((n) => (n as HTMLElement).textContent === "my-footer");
+    expect(tableIndex).toBeLessThan(footerIndex);
+  });
+
+  it("mobileCard: renders mobile cards and applies hidden md:table class to the table", () => {
+    renderTable({
+      mobileCard: (p) => <div>card-{p.id}</div>,
+    });
+    // Cards rendered
+    expect(screen.getByText("card-1")).toBeTruthy();
+    expect(screen.getByText("card-2")).toBeTruthy();
+    expect(screen.getByText("card-3")).toBeTruthy();
+    // Table has the responsive class
+    const table = screen.getByRole("table");
+    expect(table.className).toContain("hidden");
+    expect(table.className).toContain("md:table");
+  });
 });

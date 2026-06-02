@@ -31,3 +31,13 @@ export interface SortState {
   columnId: string;
   direction: SortDirection;
 }
+
+/** Controls server-driven sort when passed to {@link DataTable}. */
+export interface ServerSort {
+  /** The currently sorted column id. */
+  field: string;
+  /** Current sort direction. */
+  dir: SortDirection;
+  /** Called with the column id when a sortable header is clicked. */
+  onSort: (field: string) => void;
+}

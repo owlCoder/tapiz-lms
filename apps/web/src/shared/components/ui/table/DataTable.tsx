@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "../../icons";
 import { DataTableRow } from "./DataTableRow";
-import type { Column, ColumnAlign, SortDirection, SortState } from "./types";
+import type { Column, ColumnAlign, ServerSort, SortDirection, SortState } from "./types";
 
 const ALIGN_CLASS: Record<ColumnAlign, string> = {
   left: "text-left",
@@ -20,6 +20,30 @@ export interface DataTableProps<T> {
   onRowClick?: (row: T) => void;
   /** Number of skeleton rows shown while loading. Defaults to 8. */
   loadingRows?: number;
+  /**
+   * When provided, renders an extra right-aligned column at the end of every
+   * row. The function receives the row and must return a `ReactNode` (e.g.
+   * action buttons). When omitted, no extra column is added.
+   */
+  rowActions?: (row: T) => ReactNode;
+  /**
+   * When provided, disables internal client-side sort and delegates sorting to
+   * the caller. Clicking a sortable column header calls `onSort(column.id)`.
+   * `aria-sort` reflects `field` and `dir`.
+   */
+  serverSort?: ServerSort;
+  /**
+   * When provided, renders the node below the `<table>` inside the outer
+   * border wrapper. No styling is added — callers own all padding/layout.
+   */
+  footer?: ReactNode;
+  /**
+   * When provided:
+   * - The `<table>` is hidden on small screens (`hidden md:table`).
+   * - A `<div className="md:hidden">` is rendered before the table, mapping
+   *   each row to a card via this function (keyed by `rowKey(row)`).
+   */
+  mobileCard?: (row: T) => ReactNode;
 }
 
 function compareValues(
@@ -45,8 +69,11 @@ function ariaSort(active: boolean, direction: SortDirection): "ascending" | "des
  *
  * - Pass already-translated `ReactNode`s for headers and `emptyState`; the
  *   component never hardcodes user-facing strings (full i18n compatibility).
- * - Sorting toggles asc/desc on sortable columns and is purely client-side.
+ * - Sorting toggles asc/desc on sortable columns and is purely client-side
+ *   unless `serverSort` is provided.
  * - Rows are memoized and the sorted view is memoized via `useMemo`.
+ * - Optional `rowActions`, `serverSort`, `footer`, and `mobileCard` props are
+ *   all additive — existing usages continue to work with zero changes.
  */
 export function DataTable<T>({
   data,
@@ -56,37 +83,61 @@ export function DataTable<T>({
   emptyState,
   onRowClick,
   loadingRows = 8,
+  rowActions,
+  serverSort,
+  footer,
+  mobileCard,
 }: DataTableProps<T>) {
   const [sort, setSort] = useState<SortState | null>(null);
 
+  // When serverSort is active, skip client-side sort entirely.
   const sortedData = useMemo(() => {
+    if (serverSort) return data;
     if (!sort) return data;
     const column = columns.find((c) => c.id === sort.columnId);
     if (!column?.sortAccessor) return data;
     const accessor = column.sortAccessor;
     const factor = sort.direction === "asc" ? 1 : -1;
     return [...data].sort((a, b) => compareValues(accessor(a), accessor(b)) * factor);
-  }, [data, columns, sort]);
+  }, [data, columns, sort, serverSort]);
 
   const toggleSort = (columnId: string) => {
+    if (serverSort) {
+      serverSort.onSort(columnId);
+      return;
+    }
     setSort((prev) => {
       if (prev?.columnId !== columnId) return { columnId, direction: "asc" };
       return { columnId, direction: prev.direction === "asc" ? "desc" : "asc" };
     });
   };
 
-  const colCount = columns.length;
+  const hasActions = rowActions !== undefined;
+  const colCount = columns.length + (hasActions ? 1 : 0);
+  const tableClass = mobileCard !== undefined ? "hidden md:table w-full text-sm table-collapse" : "w-full text-sm table-collapse";
 
   return (
     <div className="border border-border overflow-x-auto">
-      <table className="w-full text-sm table-collapse">
+      {/* Mobile card slot — only present when mobileCard is provided */}
+      {mobileCard !== undefined && (
+        <div className="md:hidden">
+          {isLoading
+            ? Array.from({ length: loadingRows }).map((_, i) => (
+                <div key={i} className="h-16 animate-pulse bg-ink-300" />
+              ))
+            : sortedData.length === 0
+              ? emptyState
+              : sortedData.map((row) => (
+                  <div key={rowKey(row)}>{mobileCard(row)}</div>
+                ))}
+        </div>
+      )}
+
+      <table className={tableClass}>
         <thead>
           <tr className="border-b border-border bg-ink-300">
             {columns.map((column) => {
-              const active = sort?.columnId === column.id;
-              const direction = sort?.direction ?? "asc";
-              const alignClass = ALIGN_CLASS[column.align ?? "left"];
-              const baseClass = `px-3 py-2.5 ${alignClass} font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold whitespace-nowrap`;
+              const baseClass = `px-3 py-2.5 ${ALIGN_CLASS[column.align ?? "left"]} font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold whitespace-nowrap`;
 
               if (!column.sortable || !column.sortAccessor) {
                 return (
@@ -95,6 +146,14 @@ export function DataTable<T>({
                   </th>
                 );
               }
+
+              // aria-sort: serverSort drives the active column; fall back to local sort state.
+              const active = serverSort
+                ? serverSort.field === column.id
+                : sort?.columnId === column.id;
+              const direction = serverSort
+                ? serverSort.dir
+                : (sort?.direction ?? "asc");
 
               return (
                 <th
@@ -117,14 +176,17 @@ export function DataTable<T>({
                 </th>
               );
             })}
+            {hasActions && (
+              <th scope="col" className="px-3 py-2.5 text-right font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold whitespace-nowrap" />
+            )}
           </tr>
         </thead>
         <tbody>
           {isLoading ? (
             Array.from({ length: loadingRows }).map((_, rowIndex) => (
               <tr key={rowIndex} className="border-b border-border">
-                {columns.map((column) => (
-                  <td key={column.id} className="px-3 py-2">
+                {Array.from({ length: colCount }).map((__, colIndex) => (
+                  <td key={colIndex} className="px-3 py-2">
                     <div className="h-4 bg-ink-300 rounded animate-pulse w-24" />
                   </td>
                 ))}
@@ -143,11 +205,14 @@ export function DataTable<T>({
                 row={row}
                 columns={columns}
                 onRowClick={onRowClick}
+                rowActions={rowActions}
               />
             ))
           )}
         </tbody>
       </table>
+
+      {footer !== undefined && footer}
     </div>
   );
 }

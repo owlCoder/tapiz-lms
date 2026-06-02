@@ -1,7 +1,10 @@
 // Sortable table of form responses with per-row detail/edit/delete actions.
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "../../../../shared/components/icons";
 import { FormResponse } from "../../models/FormResponse";
+import { DataTable } from "../../../../shared/components/ui/table";
+import type { Column } from "../../../../shared/components/ui/table";
 
 interface ResponsesTableProps {
   responses: FormResponse[];
@@ -13,8 +16,6 @@ interface ResponsesTableProps {
 
 export function ResponsesTable({ responses, questions, onViewDetails, onEditResponse, onDeleteResponse }: ResponsesTableProps) {
   const { t, i18n } = useTranslation("forms");
-  const previewCols = questions.slice(0, 3);
-  const hasMoreCols = questions.length > 3;
 
   const formatDate = (dateStr: string) =>
     new Date(dateStr).toLocaleString(i18n.language, {
@@ -22,7 +23,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       hour: "2-digit", minute: "2-digit",
     });
 
-  const getAnswerDisplay = (answer: unknown) => {
+  const getAnswerDisplay = (answer: unknown): string | null => {
     if (answer === undefined || answer === null) return null;
     if (Array.isArray(answer)) return answer.join(", ");
     return String(answer);
@@ -71,103 +72,100 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
     return <span className="text-sm wrap-break-word" style={{ color: "var(--color-txt-2)" }}>{display}</span>;
   };
 
-  const thStyle = "text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap";
+  const columns = useMemo<Column<FormResponse>[]>(() => {
+    const previewCols = questions.slice(0, 3);
+    const hasMoreCols = questions.length > 3;
+
+    const cols: Column<FormResponse>[] = [
+      {
+        id: "rowNum",
+        header: "#",
+        cell: (r) => (
+          <span className="font-mono" style={{ color: "var(--color-txt-4)" }}>
+            {responses.indexOf(r) + 1}
+          </span>
+        ),
+      },
+      {
+        id: "date",
+        header: t("table.date"),
+        cell: (r) => (
+          <span className="whitespace-nowrap" style={{ color: "var(--color-txt-4)" }}>
+            {formatDate(r.submittedAt)}
+          </span>
+        ),
+      },
+      ...previewCols.map<Column<FormResponse>>((q) => ({
+        id: `q-${q.id}`,
+        header: <span className="block truncate max-w-40" title={q.label}>{q.label}</span>,
+        className: "max-w-48",
+        cell: (r) => renderAnswerCell(getAnswerDisplay(r.answers[q.id])),
+      })),
+    ];
+
+    if (hasMoreCols) {
+      cols.push({
+        id: "moreFields",
+        header: `+${questions.length - 3} ${t("table.moreFields")}`,
+        cell: () => <span style={{ color: "var(--color-txt-4)" }}>···</span>,
+      });
+    }
+
+    return cols;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questions, t, responses, i18n.language]);
 
   return (
-    <>
-      {/* Desktop */}
-      <div className="hidden md:block card overflow-x-auto p-0">
-        <table className="w-full text-sm min-w-max">
-          <thead>
-            <tr style={{ background: "var(--color-ink-300)", borderBottom: "1px solid var(--color-border)" }}>
-              <th className={`${thStyle} w-10`} style={{ color: "var(--color-txt-4)" }}>#</th>
-              <th className={thStyle} style={{ color: "var(--color-txt-4)" }}>{t("table.date")}</th>
-              {previewCols.map(q => (
-                <th key={q.id} className={thStyle} style={{ color: "var(--color-txt-3)" }}>
-                  <span className="block truncate max-w-40" title={q.label}>{q.label}</span>
-                </th>
-              ))}
-              {hasMoreCols && (
-                <th className={thStyle} style={{ color: "var(--color-txt-4)" }}>
-                  +{questions.length - 3} {t("table.moreFields")}
-                </th>
+    <DataTable<FormResponse>
+        data={responses}
+        columns={columns}
+        rowKey={(r) => String(r.id)}
+        emptyState={
+          <span style={{ color: "var(--color-txt-4)" }}>{t("table.empty")}</span>
+        }
+        rowActions={(r) => {
+          const i = responses.indexOf(r);
+          return (
+            <div className="flex items-center justify-end gap-1.5">
+              {onViewDetails && (
+                <button
+                  onClick={() => onViewDetails(i)}
+                  className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
+                  style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                >
+                  <Icon.Eye size={12} /> {t("table.details")}
+                </button>
               )}
-              <th className="px-4 py-3 w-32" />
-            </tr>
-          </thead>
-          <tbody>
-            {responses.map((r, i) => (
-              <tr
-                key={r.id}
-                className="transition-colors"
-                style={{ borderBottom: "1px solid var(--color-border)" }}
-              >
-                <td className="px-4 py-3 text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{i + 1}</td>
-                <td className="px-4 py-3 text-xs whitespace-nowrap" style={{ color: "var(--color-txt-4)" }}>
-                  {formatDate(r.submittedAt)}
-                </td>
-                {previewCols.map(q => (
-                  <td key={q.id} className="px-4 py-3 max-w-48">
-                    {renderAnswerCell(getAnswerDisplay(r.answers[q.id]))}
-                  </td>
-                ))}
-                {hasMoreCols && (
-                  <td className="px-4 py-3">
-                    <span className="text-xs" style={{ color: "var(--color-txt-4)" }}>···</span>
-                  </td>
-                )}
-                <td className="px-4 py-3 text-right">
-                  <div className="flex items-center justify-end gap-1.5">
-                    {onViewDetails && (
-                      <button
-                        onClick={() => onViewDetails(i)}
-                        className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                        style={{ color: "var(--color-primary-400)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
-                      >
-                        <Icon.Eye size={12} /> {t("table.details")}
-                      </button>
-                    )}
-                    {onEditResponse && (
-                      <button
-                        onClick={() => onEditResponse(i)}
-                        className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                        style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
-                      >
-                        <Icon.Edit size={12} />
-                      </button>
-                    )}
-                    {onDeleteResponse && (
-                      <button
-                        onClick={() => onDeleteResponse(r.id)}
-                        className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                        style={{ color: "var(--color-danger, #f87171)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
-                      >
-                        <Icon.Trash size={12} />
-                      </button>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {responses.length === 0 && (
-          <div className="text-center py-8 text-sm" style={{ color: "var(--color-txt-4)" }}>{t("table.empty")}</div>
-        )}
-      </div>
-
-      {/* Mobile */}
-      <div className="md:hidden space-y-3">
-        {responses.map((r, i) => {
+              {onEditResponse && (
+                <button
+                  onClick={() => onEditResponse(i)}
+                  className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
+                  style={{ color: "var(--color-txt-2)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                >
+                  <Icon.Edit size={12} />
+                </button>
+              )}
+              {onDeleteResponse && (
+                <button
+                  onClick={() => onDeleteResponse(r.id)}
+                  className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
+                  style={{ color: "var(--color-danger, #f87171)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                >
+                  <Icon.Trash size={12} />
+                </button>
+              )}
+            </div>
+          );
+        }}
+        mobileCard={(r) => {
+          const i = responses.indexOf(r);
           const previewAnswers = questions.slice(0, 2).map(q => ({
             label: q.label,
             value: getAnswerDisplay(r.answers[q.id]),
           }));
           const remainingCount = questions.length - 2;
-
           return (
             <div
-              key={r.id}
               className="p-4"
               style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}
             >
@@ -206,7 +204,6 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                   )}
                 </div>
               </div>
-
               <div className="space-y-2 mt-2 pt-2" style={{ borderTop: "1px solid var(--color-border)" }}>
                 {previewAnswers.map((ans, idx) => (
                   <div key={idx} className="flex flex-col">
@@ -224,11 +221,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
               </div>
             </div>
           );
-        })}
-        {responses.length === 0 && (
-          <div className="text-center py-8 text-sm" style={{ color: "var(--color-txt-4)" }}>{t("table.empty")}</div>
-        )}
-      </div>
-    </>
+        }}
+      />
   );
 }
