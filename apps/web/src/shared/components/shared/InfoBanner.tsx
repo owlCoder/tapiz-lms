@@ -15,11 +15,11 @@ export function InfoBanner({ text, variant = "info", className = "" }: InfoBanne
       : "bg-primary-500/10 border-primary-100 text-primary-500";
 
   const icon = variant === "lock"
-    ? <LockIcon size={14} className="shrink-0 mt-0.5" />
-    : <Info size={14} className="shrink-0 mt-0.5" />;
+    ? <LockIcon size={14} className="shrink-0 mt-1" />
+    : <Info size={14} className="shrink-0 mt-1" />;
 
   return (
-    <div className={`flex items-start gap-2 px-3 py-2.5 border text-xs ${styles} ${className}`}>
+    <div className={`flex items-start gap-2 px-3 py-2.5 border text-[13px] ${styles} ${className}`}>
       {icon}
       <p style={{ fontFamily: "var(--font-mono)" }}>{text}</p>
     </div>

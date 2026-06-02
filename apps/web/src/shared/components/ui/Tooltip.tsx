@@ -6,12 +6,13 @@ interface Props {
   position?: "top" | "bottom";
   align?: "center" | "right";
   width?: string;
+  wFull?: boolean;
 }
 
-export function Tooltip({ text, children, position = "top", align = "center", width = "max-w-[200px]" }: Props) {
+export function Tooltip({ text, children, position = "top", align = "center", width = "max-w-[200px]", wFull }: Props) {
   const alignClass = align === "right" ? "right-0" : "left-1/2 -translate-x-1/2";
   return (
-    <span className="group relative inline-flex items-center">
+    <span className={`group relative inline-flex items-center${wFull ? " w-full" : ""}`}>
       {children}
       <span
         className={`pointer-events-none absolute ${alignClass} z-60 ${width} w-max px-2.5 py-1.5

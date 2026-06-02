@@ -1,7 +1,7 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Table, Plus, History, FileUpload } from "../../../shared/components/icons";
+import { Table, Plus, History } from "../../../shared/components/icons";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SheetActionBar } from "../../../features/scoresheet";
 import { BulkGradeImportDialog } from "../../../features/grades";
@@ -105,23 +105,17 @@ export default function ScoreSheetsPage() {
             <div className="flex flex-col gap-2 items-end">
               <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full sm:w-90" />
               {sheet && (
-                <div className="flex flex-wrap gap-2 justify-end">
+                <div className="w-full sm:w-auto flex flex-wrap gap-2 justify-start sm:justify-end">
                   <SheetActionBar
                     onExcelExport={actions.handleExcelExport}
                     onPdfExport={actions.handlePdfExport}
+                    onBulkImport={() => setShowBulkImport(true)}
                     onTransfer={() => actions.setShowTransfer(true)}
                     onHistory={() => actions.setShowHistory(true)}
                     exportingExcel={actions.exportingExcel}
                     exportingPdf={actions.exportingPdf}
+                    bulkImportDisabled={sheet.isLocked || numberCols.length === 0}
                   />
-                  <Button
-                    variant="secondary"
-                    onClick={() => setShowBulkImport(true)}
-                    disabled={sheet.isLocked || numberCols.length === 0}
-                    icon={<FileUpload size={14} />}
-                  >
-                    {t("bulkImport.openButton")}
-                  </Button>
                 </div>
               )}
             </div>

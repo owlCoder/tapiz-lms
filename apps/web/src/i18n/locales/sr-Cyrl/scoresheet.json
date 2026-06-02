@@ -14,11 +14,13 @@
   "newSheet": "Нова табела",
   "sheetTab": "Табела",
   "statsTab": "Статистика",
+  "exportDropdown": "Извоз",
   "exportExcel": "Извоз у Excel",
   "exportPdf": "Извоз у PDF",
   "transferPoints": "Пренос поена",
   "transferTooltip": "Пренеси поене из претходне верзије табеле у тренутну",
   "historyTooltip": "Прегледај све претходне верзије и измене ове табеле",
+  "bulkImportTooltip": "Увези поене за више студената одједном из CSV фајла",
   "changeLog": "Списак измена",
   "averagePerformance": "Просечан учинак",
   "grid": {

@@ -15,10 +15,12 @@
   "sheetTab": "Sheet",
   "statsTab": "Statistics",
   "exportExcel": "Excel Export",
+  "exportDropdown": "Export",
   "exportPdf": "PDF Export",
   "transferPoints": "Transfer points",
   "transferTooltip": "Transfer points from a previous sheet version to the current one",
   "historyTooltip": "View all previous versions and changes to this sheet",
+  "bulkImportTooltip": "Import grades for multiple students at once from a CSV file",
   "changeLog": "Changelog",
   "averagePerformance": "Average performance",
   "grid": {

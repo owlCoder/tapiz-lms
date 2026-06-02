@@ -34,8 +34,11 @@
   },
   "modal": {
     "tabAll": "Svi ({{count}})",
+    "tabAllTooltip": "Prikaži sve upisane studente sa statusom prisustva",
     "tabPresent": "Prisutni ({{count}})",
+    "tabPresentTooltip": "Prikaži samo studente koji su prisustvovali ovom terminu",
     "tabAbsent": "Odsutni ({{count}})",
+    "tabAbsentTooltip": "Prikaži samo studente koji nisu prisustvovali ovom terminu",
     "presentBadge": "{{count}} prisutnih",
     "absentBadge": "{{count}} odsutnih",
     "allGroups": "Sve grupe",

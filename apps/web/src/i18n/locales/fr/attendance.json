@@ -34,8 +34,11 @@
   },
   "modal": {
     "tabAll": "Tous ({{count}})",
+    "tabAllTooltip": "Afficher tous les étudiants inscrits avec leur statut de présence",
     "tabPresent": "Présents ({{count}})",
+    "tabPresentTooltip": "Afficher uniquement les étudiants présents à cette séance",
     "tabAbsent": "Absents ({{count}})",
+    "tabAbsentTooltip": "Afficher uniquement les étudiants absents à cette séance",
     "presentBadge": "{{count}} présents",
     "absentBadge": "{{count}} absents",
     "allGroups": "Tous les groupes",

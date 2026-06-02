@@ -14,11 +14,13 @@
   "newSheet": "Új lap",
   "sheetTab": "Lap",
   "statsTab": "Statisztikák",
+  "exportDropdown": "Exportálás",
   "exportExcel": "Exportálás Excelbe",
   "exportPdf": "Exportálás PDF-be",
   "transferPoints": "Pontok átvitele",
   "transferTooltip": "Pontok átvitele egy korábbi lapverzióból az aktuálisba",
   "historyTooltip": "Az összes korábbi verzió és változás megtekintése",
+  "bulkImportTooltip": "Több hallgató jegyének egyszeri importálása CSV fájlból",
   "changeLog": "Változásnapló",
   "averagePerformance": "Átlagos teljesítmény",
   "grid": {

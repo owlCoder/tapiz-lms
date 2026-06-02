@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { CheckCircle, X } from "../../../../shared/components/icons";
+import { Tooltip } from "../../../../shared/components/ui/Tooltip";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { attendanceService } from "../../services/attendanceService";
 import type { Attendance } from "../../../../shared/models/Attendance";
@@ -85,10 +86,10 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
   const presentCount = attendances.length;
   const absentCount = absentStudents.length;
 
-  const tabs: { id: AttendanceTab; label: string }[] = [
-    { id: "svi", label: `Svi (${presentCount + absentCount})` },
-    { id: "prisutni", label: `Prisutni (${presentCount})` },
-    { id: "odsutni", label: `Odsutni (${absentCount})` },
+  const tabs: { id: AttendanceTab; label: string; tooltip: string }[] = [
+    { id: "svi", label: t("modal.tabAll", { count: presentCount + absentCount }), tooltip: t("modal.tabAllTooltip") },
+    { id: "prisutni", label: t("modal.tabPresent", { count: presentCount }), tooltip: t("modal.tabPresentTooltip") },
+    { id: "odsutni", label: t("modal.tabAbsent", { count: absentCount }), tooltip: t("modal.tabAbsentTooltip") },
   ];
 
   const handleTabChange = (t: AttendanceTab) => { setTab(t); setSearch(""); setGrupaFilter(null); };
@@ -139,13 +140,15 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
 
               {/* Tabs */}
               <div className="flex gap-1 px-5 pt-3 pb-0 shrink-0">
-                {tabs.map((t) => (
-                  <button key={t.id} onClick={() => handleTabChange(t.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                      tab === t.id ? "bg-primary-50 text-primary-700" : "text-gray-500 hover:text-gray-700 hover:bg-gray-100"
-                    }`}>
-                    {t.label}
-                  </button>
+                {tabs.map((tabItem) => (
+                  <Tooltip key={tabItem.id} text={tabItem.tooltip} position="bottom">
+                    <button onClick={() => handleTabChange(tabItem.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                        tab === tabItem.id ? "bg-primary-50 text-primary-700" : "text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+                      }`}>
+                      {tabItem.label}
+                    </button>
+                  </Tooltip>
                 ))}
               </div>
 

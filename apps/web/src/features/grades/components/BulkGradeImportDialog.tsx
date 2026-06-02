@@ -51,9 +51,9 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
       size="xl"
     >
       <div className="space-y-4">
-        <p className="text-xs text-[var(--color-txt-3)]">{t("bulkImport.formatHint")}</p>
+        <p className="text-xs text-txt-3">{t("bulkImport.formatHint")}</p>
         <pre className="rounded border border-border bg-ink-300 px-3 py-2 font-mono text-[11px] text-txt-2 leading-5 select-all overflow-x-auto">
-{`indexNumber,value\n1234/2024,18\n5678/2023,12`}
+{`indexNumber,value\nPR 1/2024,18\nPR 2/2024,12`}
         </pre>
 
         {/* Column selection (only when more than one number column is available). */}
@@ -76,7 +76,7 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
           </label>
         )}
         {columns.length === 1 && (
-          <p className="text-xs text-[var(--color-txt-3)]">
+          <p className="text-xs text-txt-3">
             {t("bulkImport.targetColumn", { name: columns[0].name })}
           </p>
         )}
@@ -98,7 +98,7 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
           >
             {t("bulkImport.chooseFile")}
           </Button>
-          <span className="text-xs text-[var(--color-txt-3)] truncate">
+          <span className="text-xs text-txt-3 truncate">
             {file ? file.name : t("bulkImport.noFile")}
           </span>
           <Button
@@ -114,7 +114,7 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
         </div>
 
         {columns.length === 0 && (
-          <p className="text-xs text-[var(--color-warn)]">{t("bulkImport.noColumns")}</p>
+          <p className="text-xs text-warn">{t("bulkImport.noColumns")}</p>
         )}
 
         {/* Preview summary + table. */}
@@ -124,14 +124,14 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
               <span className="font-semibold text-txt-1">
                 {t("bulkImport.summary.column", { name: previewResult.columnName })}
               </span>
-              <span className="text-[var(--color-txt-3)]">
+              <span className="text-txt-3">
                 {t("bulkImport.summary.total", { count: previewResult.totalRows })}
               </span>
-              <span className="inline-flex items-center gap-1 text-[var(--color-good)]">
+              <span className="inline-flex items-center gap-1 text-good">
                 <Check size={12} />
                 {t("bulkImport.summary.ok", { count: previewResult.okCount })}
               </span>
-              <span className="inline-flex items-center gap-1 text-[var(--color-warn)]">
+              <span className="inline-flex items-center gap-1 text-warn">
                 <Alert size={12} />
                 {t("bulkImport.summary.errors", { count: previewResult.errorCount })}
               </span>
@@ -144,17 +144,17 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
         {/* Commit result. */}
         {commitResult && (
           <div className="space-y-2 border border-border-hi bg-ink-300 p-3 text-xs">
-            <p className="inline-flex items-center gap-1 font-semibold text-[var(--color-good)]">
+            <p className="inline-flex items-center gap-1 font-semibold text-good">
               <Check size={13} />
               {t("bulkImport.result.applied", { count: commitResult.applied })}
             </p>
-            <p className="text-[var(--color-txt-3)]">
+            <p className="text-txt-3">
               {t("bulkImport.result.skipped", { count: commitResult.skipped })}
             </p>
             {commitResult.errors.length > 0 && (
               <ul className="space-y-0.5">
                 {commitResult.errors.map((err) => (
-                  <li key={err.studentIdentifier} className="inline-flex items-center gap-1 text-[var(--color-warn)]">
+                  <li key={err.studentIdentifier} className="inline-flex items-center gap-1 text-warn">
                     <Alert size={12} />
                     <span className="font-mono">{err.studentIdentifier}</span>: {err.error}
                   </li>

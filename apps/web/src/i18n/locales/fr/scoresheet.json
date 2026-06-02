@@ -14,11 +14,13 @@
   "newSheet": "Nouvelle feuille",
   "sheetTab": "Feuille",
   "statsTab": "Statistiques",
+  "exportDropdown": "Exporter",
   "exportExcel": "Exporter en Excel",
   "exportPdf": "Exporter en PDF",
   "transferPoints": "Transférer les points",
   "transferTooltip": "Transférer les points d'une version précédente vers la version actuelle",
   "historyTooltip": "Voir toutes les versions précédentes et les modifications",
+  "bulkImportTooltip": "Importer les notes de plusieurs étudiants à la fois depuis un fichier CSV",
   "changeLog": "Journal des modifications",
   "averagePerformance": "Performance moyenne",
   "grid": {

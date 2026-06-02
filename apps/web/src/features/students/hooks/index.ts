@@ -1,2 +1,2 @@
 // Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
-export { useStudents, useStudentMe, useUpdateStudent, useCreateStudent, useResetStudentPassword, usePendingStudents, useApproveStudent } from "./useStudentQueries";
+export { useStudents, useStudentFilterOptions, useStudentMe, useUpdateStudent, useCreateStudent, useResetStudentPassword, usePendingStudents, useApproveStudent } from "./useStudentQueries";

@@ -1,5 +1,6 @@
 // API calls for student CRUD operations.
 import { Student } from "../../../shared/models/Student";
+import type { StudentFilterOptions } from "../../../shared/types/studentFilterOptions";
 import apiClient from "../../../services/apiClient";
 import type { PageResult } from "../../../types/pagination";
 import { RegisterDto } from "../../../models/auth/RegisterDto";
@@ -14,6 +15,7 @@ export const studentService = {
     if (sortDir) params.set("sortDir", sortDir);
     return apiClient.get<PageResult<Student>>(`/students?${params}`);
   },
+  getFilterOptions: () => apiClient.get<StudentFilterOptions>("/students/filter-options"),
   getMe: () => apiClient.get<Student>("/students/me"),
   getPending: () => apiClient.get<Student[]>("/students/pending"),
   approve: (id: number) => apiClient.patch(`/auth/approve-student/${id}`),

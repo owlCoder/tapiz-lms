@@ -12,6 +12,14 @@ export function useStudents(page = 1, limit = 10, search?: string, smer?: string
   });
 }
 
+export function useStudentFilterOptions() {
+  return useQuery({
+    queryKey: qk.studentFilterOptions(),
+    queryFn: () => studentService.getFilterOptions().then((r) => r.data),
+    staleTime: 10 * 60 * 1000,
+  });
+}
+
 export function useStudentMe() {
   return useQuery({
     queryKey: qk.studentMe(),

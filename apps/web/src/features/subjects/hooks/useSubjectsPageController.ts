@@ -107,7 +107,7 @@ export function useSubjectsPageController() {
         setConfirmActivate(null);
       },
       onError: (error) => {
-        showToast(getErrorMessage(error, t("toasts.activated")), false);
+        showToast(getErrorMessage(error, t("toasts.activateError")), false);
         setConfirmActivate(null);
       },
     });
@@ -122,7 +122,7 @@ export function useSubjectsPageController() {
         setConfirmDeactivate(null);
       },
       onError: (error) => {
-        showToast(getErrorMessage(error, t("toasts.deactivated")), false);
+        showToast(getErrorMessage(error, t("toasts.deactivateError")), false);
         setConfirmDeactivate(null);
       },
     });

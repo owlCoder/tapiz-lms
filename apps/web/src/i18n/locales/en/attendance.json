@@ -34,8 +34,11 @@
   },
   "modal": {
     "tabAll": "All ({{count}})",
+    "tabAllTooltip": "Show all enrolled students with their attendance status",
     "tabPresent": "Present ({{count}})",
+    "tabPresentTooltip": "Show only students who attended this session",
     "tabAbsent": "Absent ({{count}})",
+    "tabAbsentTooltip": "Show only students who did not attend this session",
     "presentBadge": "{{count}} present",
     "absentBadge": "{{count}} absent",
     "allGroups": "All groups",

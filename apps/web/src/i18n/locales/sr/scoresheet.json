@@ -15,11 +15,13 @@
   "sheetTab": "Tabela",
   "statsTab": "Statistika",
   "averagePerformance": "Prosečan učinak",
+  "exportDropdown": "Izvoz",
   "exportExcel": "Izvoz u Excel",
   "exportPdf": "Izvoz u PDF",
   "transferPoints": "Prenos poena",
   "transferTooltip": "Prenesi poene iz prethodne verzije tabele u trenutnu",
   "historyTooltip": "Pregledaj sve prethodne verzije i izmene ove tabele",
+  "bulkImportTooltip": "Uvezi poene za više studenata odjednom iz CSV fajla",
   "changeLog": "Spisak izmena",
   "grid": {
     "scrollLeft": "Skroluj levo",

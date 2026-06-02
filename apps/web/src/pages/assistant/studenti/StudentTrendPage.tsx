@@ -3,7 +3,7 @@ import { useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { useStudents } from "../../../features/students";
+import { useStudentFilterOptions, useStudents } from "../../../features/students";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { User, Book, Search, X } from "../../../shared/components/icons";
@@ -50,18 +50,19 @@ export default function StudentTrendPage() {
 
   const { data: subjects = [], isLoading: loadingSubjects } = useMySubjects();
 
-  const { data: allForOptions } = useStudents(1, 100);
-  const smerOptions = useMemo(() => {
-    const set = new Set((allForOptions?.data ?? []).map((s) => s.smer).filter(Boolean));
-    return Array.from(set).sort();
-  }, [allForOptions]);
-  const yearOptions = useMemo(() => {
-    const set = new Set((allForOptions?.data ?? []).map((s) => String(s.enrollmentYear)).filter(Boolean));
-    return Array.from(set).sort((a, b) => Number(b) - Number(a));
-  }, [allForOptions]);
+  const { data: filterOptions } = useStudentFilterOptions();
+  const smerOptions = filterOptions?.smerOptions ?? [];
+  const yearOptions = useMemo(
+    () => (filterOptions?.enrollmentYearOptions ?? []).map(String),
+    [filterOptions],
+  );
 
   const selectedStudent = visibleStudents.find((s) => s.id === selectedStudentId) ?? null;
   const selectedSubjectObj = subjects.find((s) => s.id === selectedSubjectForStudentFilter) ?? null;
+  const subjectsToRender = useMemo(() => {
+    if (selectedSubjectObj) return [selectedSubjectObj];
+    return subjects;
+  }, [selectedSubjectObj, subjects]);
 
   const resetFilters = useCallback(() => {
     setSearch("");
@@ -237,7 +238,7 @@ export default function StudentTrendPage() {
                 </div>
               )}
 
-              {selectedStudent && !loadingSubjects && subjects.length > 0 && (
+              {selectedStudent && !loadingSubjects && subjectsToRender.length > 0 && (
                 <div className="space-y-4">
                   {selectedSubjectObj && (
                     <StudentProgressSection
@@ -247,7 +248,7 @@ export default function StudentTrendPage() {
                     />
                   )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-                    {subjects.map((subject) => (
+                    {subjectsToRender.map((subject) => (
                       <SubjectDataFetcher key={subject.id} subject={subject} student={selectedStudent} />
                     ))}
                   </div>
@@ -260,4 +261,3 @@ export default function StudentTrendPage() {
     </Layout>
   );
 }
-
