@@ -153,5 +153,49 @@
     "description": "Odaberite kolone koje želite da uključite u PDF.",
     "selectAll": "Sve kolone",
     "confirm": "Izvezi PDF"
+  },
+  "bulkImport": {
+    "openButton": "Uvoz poena iz CSV-a",
+    "title": "Uvoz poena iz CSV-a",
+    "subtitle": "Otpremite CSV, pregledajte proverene redove, pa potvrdite",
+    "formatHint": "CSV mora imati red zaglavlja sa kolonama: indexNumber, value (bilo kojim redosledom, bez razlike u veličini slova). Studenti se povezuju po broju indeksa.",
+    "columnLabel": "Ciljna kolona",
+    "targetColumn": "Ciljna kolona: {{name}}",
+    "noColumns": "Ova tabela nema numeričke kolone za uvoz.",
+    "chooseFile": "Odaberite CSV fajl",
+    "noFile": "Nije odabran fajl",
+    "preview": "Pregled",
+    "commit": "Potvrdi {{count}} redova",
+    "close": "Zatvori",
+    "cancel": "Odustani",
+    "status": {
+      "ok": "Ispravno",
+      "error": "Greška"
+    },
+    "summary": {
+      "column": "Kolona: {{name}}",
+      "total": "Ukupno: {{count}}",
+      "ok": "Ispravno: {{count}}",
+      "errors": "Greške: {{count}}"
+    },
+    "table": {
+      "status": "Status",
+      "row": "Red",
+      "indexNumber": "Broj indeksa",
+      "value": "Vrednost",
+      "error": "Greška",
+      "empty": "Nema redova"
+    },
+    "result": {
+      "applied": "Primenjeno: {{count}}",
+      "skipped": "Preskočeno: {{count}}"
+    },
+    "toasts": {
+      "committed": "Uvezeno {{applied}} poena."
+    },
+    "errors": {
+      "sheetLocked": "Tabela je zaključana. Otključajte je pre uvoza poena.",
+      "generic": "Uvoz poena nije uspeo."
+    }
   }
 }

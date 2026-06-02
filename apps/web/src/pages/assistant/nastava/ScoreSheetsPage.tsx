@@ -1,9 +1,10 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Table, Plus, History } from "../../../shared/components/icons";
+import { Table, Plus, History, FileUpload } from "../../../shared/components/icons";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SheetActionBar } from "../../../features/scoresheet";
+import { BulkGradeImportDialog } from "../../../features/grades";
 import { SheetContent } from "../../../features/scoresheet";
 import { SheetList } from "../../../features/scoresheet";
 import { SheetModalsRenderer } from "../../../features/scoresheet";
@@ -25,6 +26,7 @@ export default function ScoreSheetsPage() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
+  const [showBulkImport, setShowBulkImport] = useState(false);
 
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
   const { data: rawSheet, isLoading: loadingSheet } = useSheet(activeSheetId);
@@ -42,6 +44,7 @@ export default function ScoreSheetsPage() {
 
   const visibleCols = useMemo(() => sheet?.columns.filter((c) => !c.isHidden) ?? [], [sheet?.columns]);
   const hiddenCount = useMemo(() => (sheet?.columns.length ?? 0) - visibleCols.length, [sheet?.columns, visibleCols]);
+  const numberCols = useMemo(() => sheet?.columns.filter((c) => c.type === "number") ?? [], [sheet?.columns]);
 
   const { savingCell, handleCellSave } = useCellSaveQueue(activeSheetId);
   const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId);
@@ -101,14 +104,24 @@ export default function ScoreSheetsPage() {
           action={
             <div className="flex items-center gap-2 flex-wrap">
               {sheet && (
-                <SheetActionBar
-                  onExcelExport={actions.handleExcelExport}
-                  onPdfExport={actions.handlePdfExport}
-                  onTransfer={() => actions.setShowTransfer(true)}
-                  onHistory={() => actions.setShowHistory(true)}
-                  exportingExcel={actions.exportingExcel}
-                  exportingPdf={actions.exportingPdf}
-                />
+                <>
+                  <SheetActionBar
+                    onExcelExport={actions.handleExcelExport}
+                    onPdfExport={actions.handlePdfExport}
+                    onTransfer={() => actions.setShowTransfer(true)}
+                    onHistory={() => actions.setShowHistory(true)}
+                    exportingExcel={actions.exportingExcel}
+                    exportingPdf={actions.exportingPdf}
+                  />
+                  <Button
+                    variant="secondary"
+                    onClick={() => setShowBulkImport(true)}
+                    disabled={sheet.isLocked || numberCols.length === 0}
+                    icon={<FileUpload size={14} />}
+                  >
+                    {t("bulkImport.openButton")}
+                  </Button>
+                </>
               )}
               <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="sm:w-90" />
             </div>
@@ -185,6 +198,14 @@ export default function ScoreSheetsPage() {
         )}
 
       </div>
+
+      {sheet && showBulkImport && (
+        <BulkGradeImportDialog
+          onClose={() => setShowBulkImport(false)}
+          sheetId={sheet.id}
+          columns={numberCols}
+        />
+      )}
 
       {actions.showHistory && sheet && (
         <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title={t("history.title")} subtitle={t("history.subtitle")} size="lg">

@@ -153,5 +153,49 @@
     "description": "Sélectionnez les colonnes à inclure dans le PDF.",
     "selectAll": "Toutes les colonnes",
     "confirm": "Exporter PDF"
+  },
+  "bulkImport": {
+    "openButton": "Importer les notes depuis un CSV",
+    "title": "Importer les notes depuis un CSV",
+    "subtitle": "Téléversez un CSV, prévisualisez les lignes validées, puis confirmez",
+    "formatHint": "Le CSV doit comporter une ligne d'en-tête avec les colonnes : indexNumber, value (dans n'importe quel ordre, insensible à la casse). Les étudiants sont identifiés par leur numéro d'index.",
+    "columnLabel": "Colonne cible",
+    "targetColumn": "Colonne cible : {{name}}",
+    "noColumns": "Cette feuille n'a aucune colonne numérique pour l'import.",
+    "chooseFile": "Choisir un fichier CSV",
+    "noFile": "Aucun fichier sélectionné",
+    "preview": "Aperçu",
+    "commit": "Confirmer {{count}} lignes",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "status": {
+      "ok": "Valide",
+      "error": "Erreur"
+    },
+    "summary": {
+      "column": "Colonne : {{name}}",
+      "total": "Total : {{count}}",
+      "ok": "Valides : {{count}}",
+      "errors": "Erreurs : {{count}}"
+    },
+    "table": {
+      "status": "Statut",
+      "row": "Ligne",
+      "indexNumber": "Numéro d'index",
+      "value": "Valeur",
+      "error": "Erreur",
+      "empty": "Aucune ligne"
+    },
+    "result": {
+      "applied": "Appliquées : {{count}}",
+      "skipped": "Ignorées : {{count}}"
+    },
+    "toasts": {
+      "committed": "{{applied}} notes importées."
+    },
+    "errors": {
+      "sheetLocked": "La feuille est verrouillée. Déverrouillez-la avant d'importer les notes.",
+      "generic": "L'import groupé des notes a échoué."
+    }
   }
 }

@@ -153,5 +153,49 @@
     "description": "Válassza ki a PDF-be felvenni kívánt oszlopokat.",
     "selectAll": "Minden oszlop",
     "confirm": "PDF exportálása"
+  },
+  "bulkImport": {
+    "openButton": "Pontok importálása CSV-ből",
+    "title": "Pontok importálása CSV-ből",
+    "subtitle": "Töltsön fel egy CSV-t, tekintse meg az ellenőrzött sorokat, majd véglegesítsen",
+    "formatHint": "A CSV-nek tartalmaznia kell egy fejlécsort az alábbi oszlopokkal: indexNumber, value (tetszőleges sorrendben, kis- és nagybetűktől függetlenül). A hallgatók az indexszámuk alapján azonosíthatók.",
+    "columnLabel": "Cél oszlop",
+    "targetColumn": "Cél oszlop: {{name}}",
+    "noColumns": "Ennek a táblának nincs szám típusú oszlopa az importáláshoz.",
+    "chooseFile": "CSV-fájl kiválasztása",
+    "noFile": "Nincs kiválasztott fájl",
+    "preview": "Előnézet",
+    "commit": "{{count}} sor véglegesítése",
+    "close": "Bezárás",
+    "cancel": "Mégse",
+    "status": {
+      "ok": "Érvényes",
+      "error": "Hiba"
+    },
+    "summary": {
+      "column": "Oszlop: {{name}}",
+      "total": "Összesen: {{count}}",
+      "ok": "Érvényes: {{count}}",
+      "errors": "Hibák: {{count}}"
+    },
+    "table": {
+      "status": "Állapot",
+      "row": "Sor",
+      "indexNumber": "Indexszám",
+      "value": "Érték",
+      "error": "Hiba",
+      "empty": "Nincsenek sorok"
+    },
+    "result": {
+      "applied": "Alkalmazva: {{count}}",
+      "skipped": "Kihagyva: {{count}}"
+    },
+    "toasts": {
+      "committed": "{{applied}} pont importálva."
+    },
+    "errors": {
+      "sheetLocked": "A tábla zárolva van. Oldja fel a pontok importálása előtt.",
+      "generic": "A pontok csoportos importálása sikertelen."
+    }
   }
 }
