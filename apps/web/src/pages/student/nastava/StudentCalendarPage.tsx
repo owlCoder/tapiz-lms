@@ -35,19 +35,12 @@ export default function StudentCalendarPage() {
           title={t("student.title")}
           subtitle={t("student.subtitle")}
           action={
-            <div className="flex flex-col gap-2 items-end">
-              <SubjectSelector
-                value={subjectId}
-                onChange={setSubjectId}
-                role="student"
-                className="w-full sm:w-90"
-              />
-              {sessions.length > 0 && (
-                <div className="flex justify-end">
-                  <ExportCalendarButton sessions={sessions} />
-                </div>
-              )}
-            </div>
+            <SubjectSelector
+              value={subjectId}
+              onChange={setSubjectId}
+              role="student"
+              className="w-full sm:w-90"
+            />
           }
         />
 
@@ -60,11 +53,18 @@ export default function StudentCalendarPage() {
         )}
 
         {subjectId && !isLoading && attendances.length > 0 && (
-          <SessionCalendar
-            sessions={sessions}
-            myAttendances={attendances}
-            showAttendance={true}
-          />
+          <>
+            {sessions.length > 0 && (
+              <div className="flex justify-end">
+                <ExportCalendarButton sessions={sessions} />
+              </div>
+            )}
+            <SessionCalendar
+              sessions={sessions}
+              myAttendances={attendances}
+              showAttendance={true}
+            />
+          </>
         )}
       </div>
     </Layout>
