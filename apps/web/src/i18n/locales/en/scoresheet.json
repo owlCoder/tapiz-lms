@@ -40,13 +40,14 @@
     "next": "Next"
   },
   "toolbar": {
+    "filter": "Filter",
     "searchPlaceholder": "Search table...",
     "shiftEnterHint": "Shift+Enter to insert a new line in text columns",
     "doubleClickHint": "Double-click a cell to edit",
     "transferredPoints": "Transferred points",
     "saving": "Saving...",
     "unhideAll": "Show all ({{count}})",
-    "importStudents": "Import students",
+    "importStudents": "Import",
     "addRow": "Row",
     "addCol": "Column"
   },
@@ -60,6 +61,10 @@
   "unlock": "Unlock",
   "lockedBanner": "Sheet is locked. Edits are not allowed.",
   "filter": {
+    "title": "Sheet filter",
+    "subtitle": "Build numeric conditions and preview matching rows",
+    "helper": "Add a condition first, then enable table view for filtered rows only.",
+    "empty": "Add your first condition to isolate students by values from numeric columns.",
     "addCondition": "Add condition",
     "columnLabel": "Column",
     "operatorLabel": "Operator",
@@ -74,6 +79,8 @@
     },
     "logicAnd": "AND",
     "logicOr": "OR",
+    "logicAndHint": "All conditions must be satisfied.",
+    "logicOrHint": "Any one of the conditions is enough.",
     "matchCount": "Result: {{count}} students",
     "matchCountZero": "No students match the condition",
     "showInTable": "Show in table",

@@ -111,6 +111,7 @@
     "importSectionTitle": "Question bank import",
     "importSectionHint": "Upload a JSON file, review questions, then create a new bank with bulk import.",
     "viewQuestions": "View questions",
+    "actions": "Actions",
     "rename": "Rename",
     "renameSave": "Save name",
     "renameSuccess": "Bank name updated.",
@@ -305,7 +306,6 @@
     "errorQuizClosed": "The quiz submission deadline has passed"
   }
 }
-
 
 
 

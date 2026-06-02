@@ -14,7 +14,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: AddStudentModalPro
   const manager = useAddStudentModalManager({ onSave, t });
 
   return (
-    <div className="card border-2 border-primary-200">
+    <div className="form-panel">
       <div className="mb-5 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50">
           <UserPlus size={18} className="text-primary-600" />

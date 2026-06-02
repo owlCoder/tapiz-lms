@@ -7,14 +7,14 @@ interface DrawnQuestionsListProps {
 
 export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
       {drawn.length === 0 ? (
         <div className="border border-dashed border-border-hi py-8 text-center">
           <p className="text-sm text-txt-3">{t("examDraw.notEnough")}</p>
         </div>
       ) : (
         drawn.map((question, index) => (
-          <div key={question.id} className="flex items-start gap-3 border border-border-hi bg-ink-300 p-4">
+          <div key={question.id} className="flex items-start gap-3 border border-border-hi bg-ink-200 p-4">
             <span className="mt-0.5 w-6 shrink-0 text-right font-mono text-sm font-bold text-primary-300">
               {index + 1}.
             </span>

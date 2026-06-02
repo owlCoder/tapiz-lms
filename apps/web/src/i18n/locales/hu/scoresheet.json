@@ -40,13 +40,14 @@
     "next": "Következő"
   },
   "toolbar": {
+    "filter": "Szűrő",
     "searchPlaceholder": "Táblázat keresése...",
     "shiftEnterHint": "Shift+Enter az új sor beszúrásához szöveg oszlopokban",
     "doubleClickHint": "Dupla kattintás a cellára a szerkesztéshez",
     "transferredPoints": "Átvitt pontok",
     "saving": "Mentés...",
     "unhideAll": "Összes megjelenítése ({{count}})",
-    "importStudents": "Hallgatók importálása",
+    "importStudents": "Importálás",
     "addRow": "Sor",
     "addCol": "Oszlop"
   },
@@ -60,6 +61,10 @@
   "unlock": "Feloldás",
   "lockedBanner": "A táblázat zárolva van — a szerkesztés nem engedélyezett.",
   "filter": {
+    "title": "Táblaszűrő",
+    "subtitle": "Állítson össze numerikus feltételeket, és nézze meg a megfelelő sorokat",
+    "helper": "Először adjon hozzá egy feltételt, majd kapcsolja be csak a szűrt sorok megjelenítését.",
+    "empty": "Adja meg az első feltételt, hogy a hallgatókat a numerikus oszlopok értékei alapján szűrje.",
     "addCondition": "Feltétel hozzáadása",
     "columnLabel": "Oszlop",
     "operatorLabel": "Operátor",
@@ -74,6 +79,8 @@
     },
     "logicAnd": "AND",
     "logicOr": "OR",
+    "logicAndHint": "Minden feltételnek teljesülnie kell.",
+    "logicOrHint": "Bármelyik feltétel teljesülése elegendő.",
     "matchCount": "Eredmény: {{count}} hallgató",
     "matchCountZero": "Nincs a feltételnek megfelelő hallgató",
     "showInTable": "Megjelenítés a táblában",

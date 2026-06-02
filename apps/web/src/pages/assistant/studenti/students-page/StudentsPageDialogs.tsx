@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { AddStudentModal, EditStudentModal, type AddStudentPayload } from "../../../../features/students";
+import { EditStudentModal } from "../../../../features/students";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
 import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
@@ -29,10 +29,6 @@ interface Props {
   updateLoading: boolean;
   onEditSave: (data: Partial<Student>) => void;
   onEditCancel: () => void;
-  addStudentOpen: boolean;
-  createLoading: boolean;
-  onAddStudent: (data: AddStudentPayload) => void;
-  onAddCancel: () => void;
 }
 
 export function StudentsPageDialogs({
@@ -52,10 +48,6 @@ export function StudentsPageDialogs({
   updateLoading,
   onEditSave,
   onEditCancel,
-  addStudentOpen,
-  createLoading,
-  onAddStudent,
-  onAddCancel,
 }: Props) {
   const { t } = useTranslation("subjects");
 
@@ -114,8 +106,6 @@ export function StudentsPageDialogs({
       {editStudent && (
         <EditStudentModal student={editStudent} saving={updateLoading} onSave={onEditSave} onCancel={onEditCancel} />
       )}
-
-      {addStudentOpen && <AddStudentModal saving={createLoading} onSave={onAddStudent} onCancel={onAddCancel} />}
     </>
   );
 }

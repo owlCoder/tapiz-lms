@@ -40,13 +40,14 @@
     "next": "Suivant"
   },
   "toolbar": {
+    "filter": "Filtre",
     "searchPlaceholder": "Rechercher dans le tableau...",
     "shiftEnterHint": "Shift+Entrée pour insérer une nouvelle ligne dans les colonnes texte",
     "doubleClickHint": "Double-cliquez sur une cellule pour la modifier",
     "transferredPoints": "Points transférés",
     "saving": "Enregistrement...",
     "unhideAll": "Tout afficher ({{count}})",
-    "importStudents": "Importer des étudiants",
+    "importStudents": "Importer",
     "addRow": "Ligne",
     "addCol": "Colonne"
   },
@@ -60,6 +61,10 @@
   "unlock": "Déverrouiller",
   "lockedBanner": "La feuille est verrouillée — les modifications ne sont pas autorisées.",
   "filter": {
+    "title": "Filtre de feuille",
+    "subtitle": "Composez des conditions numériques et prévisualisez les lignes correspondantes",
+    "helper": "Ajoutez d'abord une condition, puis activez l'affichage des seules lignes filtrées.",
+    "empty": "Ajoutez votre première condition pour isoler les étudiants selon les valeurs des colonnes numériques.",
     "addCondition": "Ajouter une condition",
     "columnLabel": "Colonne",
     "operatorLabel": "Opérateur",
@@ -74,6 +79,8 @@
     },
     "logicAnd": "AND",
     "logicOr": "OR",
+    "logicAndHint": "Toutes les conditions doivent être remplies.",
+    "logicOrHint": "Une seule des conditions suffit.",
     "matchCount": "Résultat : {{count}} étudiants",
     "matchCountZero": "Aucun étudiant ne correspond à la condition",
     "showInTable": "Afficher dans le tableau",

@@ -1,5 +1,5 @@
 // Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Search, X, Eye, UserPlus, Plus, Info, LockIcon } from "../../../../shared/components/icons";
+import { Search, X, Eye, UserPlus, Plus, Info, LockIcon, Intersect, ChevronDown, ChevronUp } from "../../../../shared/components/icons";
 import { Button } from "../../../../shared/components/ui/forms/Button";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -9,7 +9,10 @@ interface SheetToolbarProps {
   savingCell: boolean;
   hiddenCount: number;
   isLocked: boolean;
+  hasFilter: boolean;
+  isFilterOpen: boolean;
   onUnhideAll: () => void;
+  onToggleFilter: () => void;
   onImportStudents: () => void;
   onAddRow: () => void;
   onAddCol: () => void;
@@ -22,7 +25,10 @@ export function SheetToolbar({
   savingCell,
   hiddenCount,
   isLocked,
+  hasFilter,
+  isFilterOpen,
   onUnhideAll,
+  onToggleFilter,
   onImportStudents,
   onAddRow,
   onAddCol,
@@ -81,6 +87,16 @@ export function SheetToolbar({
           >
             <Eye size={12} />{t("toolbar.unhideAll", { count: hiddenCount })}
           </button>
+        )}
+        {hasFilter && (
+          <Button
+            variant={isFilterOpen ? "muted-primary" : "outline-primary"}
+            onClick={onToggleFilter}
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
+          >
+            <Intersect size={14} />{t("toolbar.filter")}
+            {isFilterOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </Button>
         )}
         <Button
           variant="secondary"

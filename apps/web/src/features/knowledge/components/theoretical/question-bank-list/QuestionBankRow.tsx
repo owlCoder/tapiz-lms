@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../../../shared/components/ui/forms/Button";
 import * as Icon from "../../../../../shared/components/icons";
@@ -39,15 +40,39 @@ export function QuestionBankRow({
   onDelete,
 }: Props) {
   const { t } = useTranslation("knowledge");
+  const [actionsOpen, setActionsOpen] = useState(false);
+  const actionsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onOutside(event: MouseEvent) {
+      if (actionsRef.current && !actionsRef.current.contains(event.target as Node)) {
+        setActionsOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
+
+  const menuStyle: React.CSSProperties = {
+    background: "var(--color-ink-200)",
+    border: "1px solid var(--color-border-hi)",
+    borderTop: "2px solid var(--color-primary-300)",
+    boxShadow: "0 16px 48px -8px rgba(0,0,0,0.45)",
+    maxHeight: "min(320px, calc(100vh - 180px))",
+  };
+
+  const itemBase =
+    "w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-colors duration-100 disabled:opacity-40 disabled:cursor-not-allowed border-l-2 border-transparent hover:border-[var(--color-primary-300)] hover:text-[var(--color-txt-1)]";
 
   if (isRenaming) {
     return (
-      <div className="flex items-center gap-3 border border-border-hi bg-ink-300 px-4 py-3">
+      <div className="flex h-full flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
           <Icon.Book size={15} className="text-primary-300" />
         </div>
         <form
-          className="flex min-w-0 flex-1 items-center gap-2"
+          className="flex min-w-0 flex-1 flex-col gap-2"
           onSubmit={(event) => {
             event.preventDefault();
             if (renameValue.trim()) onRenameSubmit(bank.id);
@@ -74,43 +99,114 @@ export function QuestionBankRow({
   }
 
   return (
-    <div className="flex items-center gap-3 border border-border-hi bg-ink-300 px-4 py-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
-        <Icon.Book size={15} className="text-primary-300" />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center">
-          <button className="min-w-0 flex-1 text-left" onClick={() => onOpen(bank.id)}>
-            <span className="block truncate text-sm font-semibold text-txt-1">{bank.name}</span>
-          </button>
-          <button
-            className="ml-2 shrink-0 p-0.5 opacity-60 transition-opacity hover:opacity-100"
-            title={t("banks.rename")}
-            onClick={() => onRenameStart(bank)}
-          >
-            <Icon.Edit size={11} className="text-txt-3" />
-          </button>
+    <div className="flex h-full flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
+      <div className="flex items-center gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+          <Icon.Book size={15} className="text-primary-300" />
         </div>
-        <p className="mt-0.5 text-xs text-txt-4">{t("banks.questions_other", { count: bank.questionCount })}</p>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <button className="min-w-0 text-left" onClick={() => onOpen(bank.id)}>
+              <span className="block truncate text-sm font-semibold text-txt-1">{bank.name}</span>
+            </button>
+            <button
+              className="shrink-0 p-0.5 opacity-60 transition-opacity hover:opacity-100"
+              title={t("banks.rename")}
+              onClick={() => onRenameStart(bank)}
+            >
+              <Icon.Edit size={11} className="text-txt-3" />
+            </button>
+          </div>
+          <p className="mt-0.5 text-xs text-txt-4">{t("banks.questions_other", { count: bank.questionCount })}</p>
+        </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5">
-        <Button size="sm" variant="secondary" icon={<Icon.Eye size={12} />} onClick={() => onOpen(bank.id)}>
-          <span className="hidden sm:inline">{t("banks.viewQuestions")}</span>
+      <div ref={actionsRef} className="relative mt-auto w-full shrink-0">
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={<Icon.Gear size={12} />}
+          iconRight={<Icon.ChevronDown size={11} />}
+          onClick={() => setActionsOpen((open) => !open)}
+          className="w-full"
+        >
+          {t("banks.actions")}
         </Button>
-        <Button size="sm" variant="secondary" icon={<Icon.Download size={12} />} loading={exporting} onClick={() => onExport(bank.id, bank.name)}>
-          <span className="hidden lg:inline">{t("banks.export")}</span>
-        </Button>
-        <Button size="sm" variant="secondary" icon={<Icon.Pdf size={12} />} loading={loadingPdf} onClick={() => onPdfExport(bank.id, bank.name)}>
-          <span className="hidden lg:inline">{t("banks.pdfExport")}</span>
-        </Button>
-        <Button size="sm" icon={<Icon.Plus size={12} />} onClick={() => onOpenWithNewQuestion(bank.id)}>
-          <span className="hidden sm:inline">{t("banks.newQuestion")}</span>
-        </Button>
-        <Button size="sm" variant="danger" icon={<Icon.Trash size={12} />} onClick={() => onDelete(bank.id)}>
-          <span className="hidden sm:inline">{t("banks.deleteBank")}</span>
-        </Button>
+
+        {actionsOpen && (
+          <>
+            <button
+              type="button"
+              className="fixed inset-0 z-40 bg-black/10 backdrop-blur-[3px]"
+              aria-label={t("banks.actions")}
+              onClick={() => setActionsOpen(false)}
+            />
+            <div
+              className="absolute bottom-full left-0 right-0 z-50 mb-1 overflow-auto"
+              style={menuStyle}
+            >
+              <button
+                className={itemBase}
+                style={{ color: "var(--color-txt-2)" }}
+                onClick={() => {
+                  setActionsOpen(false);
+                  onOpen(bank.id);
+                }}
+              >
+                <Icon.Eye size={14} className="shrink-0 text-primary-300" />
+                {t("banks.viewQuestions")}
+              </button>
+              <button
+                className={itemBase}
+                style={{ color: "var(--color-txt-2)" }}
+                onClick={() => {
+                  setActionsOpen(false);
+                  onOpenWithNewQuestion(bank.id);
+                }}
+              >
+                <Icon.Plus size={14} className="shrink-0 text-primary-300" />
+                {t("banks.newQuestion")}
+              </button>
+              <button
+                className={itemBase}
+                style={{ color: "var(--color-txt-2)" }}
+                disabled={exporting}
+                onClick={() => {
+                  setActionsOpen(false);
+                  onExport(bank.id, bank.name);
+                }}
+              >
+                <Icon.Download size={14} className="shrink-0 text-primary-300" />
+                {t("banks.export")}
+              </button>
+              <button
+                className={itemBase}
+                style={{ color: "var(--color-txt-2)" }}
+                disabled={loadingPdf}
+                onClick={() => {
+                  setActionsOpen(false);
+                  onPdfExport(bank.id, bank.name);
+                }}
+              >
+                <Icon.Pdf size={14} className="shrink-0 text-primary-300" />
+                {t("banks.pdfExport")}
+              </button>
+              <div style={{ borderTop: "1px solid var(--color-border)" }} />
+              <button
+                className={itemBase}
+                style={{ color: "var(--color-warn)" }}
+                onClick={() => {
+                  setActionsOpen(false);
+                  onDelete(bank.id);
+                }}
+              >
+                <Icon.Trash size={14} className="shrink-0 text-warn" />
+                {t("banks.deleteBank")}
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

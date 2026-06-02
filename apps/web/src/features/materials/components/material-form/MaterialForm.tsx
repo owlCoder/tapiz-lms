@@ -27,7 +27,7 @@ export function MaterialForm({
       className={
         inline
           ? "flex flex-col gap-4 border-t border-[var(--color-border)] bg-[var(--color-ink-300)] p-4"
-          : "flex flex-col gap-4 border border-[var(--color-border-hi)] border-t-2 border-t-[var(--color-primary-300)] bg-[var(--color-ink-200)] p-4"
+          : "form-panel flex flex-col gap-4"
       }
     >
       {!inline && <MaterialFormHeader isEdit={manager.isEdit} />}
@@ -70,4 +70,3 @@ export function MaterialForm({
     </div>
   );
 }
-

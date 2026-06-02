@@ -40,13 +40,14 @@
     "next": "Sledeća"
   },
   "toolbar": {
+    "filter": "Filter",
     "searchPlaceholder": "Pretražite tabelu...",
     "shiftEnterHint": "Shift+Enter za prelazak u novi red u tekst koloni",
     "doubleClickHint": "Dupli klik na ćeliju za izmenu",
     "transferredPoints": "Preneti poeni",
     "saving": "Čuvanje...",
     "unhideAll": "Prikaži sve ({{count}})",
-    "importStudents": "Uvoz studenata",
+    "importStudents": "Uvoz",
     "addRow": "Red",
     "addCol": "Kolona"
   },
@@ -60,6 +61,10 @@
   "unlock": "Otključaj",
   "lockedBanner": "Tabela je zaključana — izmene nisu dozvoljene.",
   "filter": {
+    "title": "Filter tabele",
+    "subtitle": "Sastavite numeričke uslove i pregledajte odgovarajuće redove",
+    "helper": "Prvo dodajte uslov, pa uključite prikaz samo filtriranih redova.",
+    "empty": "Dodajte prvi uslov da biste izdvojili studente po vrednostima iz numeričkih kolona.",
     "addCondition": "Dodaj uslov",
     "columnLabel": "Kolona",
     "operatorLabel": "Operator",
@@ -74,6 +79,8 @@
     },
     "logicAnd": "AND",
     "logicOr": "OR",
+    "logicAndHint": "Svi uslovi moraju biti ispunjeni.",
+    "logicOrHint": "Dovoljan je bilo koji od uslova.",
     "matchCount": "Rezultat: {{count}} studenata",
     "matchCountZero": "Nema studenata koji zadovoljavaju uslov",
     "showInTable": "Prikaži u tabeli",

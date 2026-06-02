@@ -38,7 +38,7 @@ export function SubjectForm({
   const smerBadge = smer ? smerStyle(smer) : null;
 
   return (
-    <div className="card border-2 border-primary-200">
+    <div className="form-panel">
       <div className="flex items-center gap-3 mb-5">
         <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
           {mode === "edit" ? <Edit size={18} className="text-primary-600" /> : <Plus size={18} className="text-primary-600" />}

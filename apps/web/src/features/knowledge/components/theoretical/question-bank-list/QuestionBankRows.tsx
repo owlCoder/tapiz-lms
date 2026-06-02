@@ -49,7 +49,7 @@ export function QuestionBankRows({
 }: Props) {
   return (
     <>
-      <div className="space-y-2">
+      <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
         {banks.map((bank) => (
           <QuestionBankRow
             key={bank.id}

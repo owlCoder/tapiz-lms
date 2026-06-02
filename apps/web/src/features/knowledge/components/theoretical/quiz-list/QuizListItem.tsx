@@ -41,7 +41,11 @@ export function QuizListItem({
   onDelete,
 }: QuizListItemProps) {
   return (
-    <div className="flex items-center gap-3 border border-border-hi bg-ink-300 px-4 py-3">
+    <div className="flex items-center gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+        <BarChart size={15} className="text-primary-300" />
+      </div>
+
       <div className="min-w-0 flex-1">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <p className="text-sm font-semibold text-txt-1">{quiz.title}</p>
@@ -58,36 +62,36 @@ export function QuizListItem({
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5">
+      <div className="flex shrink-0 items-center gap-1">
         <Button
-          size="sm"
-          variant="secondary"
+          size="xs"
+          variant="ghost"
           icon={<BarChart size={12} />}
           onClick={() => onViewResults(quiz.id)}
-        >
-          <span className="hidden sm:inline">{t("quiz.results")}</span>
-        </Button>
+          title={t("quiz.results")}
+        />
         <Button
-          size="sm"
-          variant="secondary"
+          size="xs"
+          variant="ghost"
           icon={<Edit size={12} />}
           loading={loadingEdit}
           onClick={() => onEdit(quiz)}
-        >
-          <span className="hidden lg:inline">{t("quiz.edit")}</span>
-        </Button>
+          title={t("quiz.edit")}
+        />
         <Button
-          size="sm"
-          variant="secondary"
+          size="xs"
+          variant="ghost"
           icon={<Copy size={12} />}
           loading={loadingDuplicate}
           onClick={() => onDuplicate(quiz)}
+          title={t("quiz.duplicate")}
         />
         <Button
-          size="sm"
-          variant="danger"
+          size="xs"
+          variant="outline-danger"
           icon={<Trash size={12} />}
           onClick={() => onDelete(quiz)}
+          title={t("quiz.delete")}
         />
       </div>
     </div>

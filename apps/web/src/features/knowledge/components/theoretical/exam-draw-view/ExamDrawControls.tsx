@@ -30,7 +30,7 @@ export function ExamDrawControls({
   onReset,
 }: ExamDrawControlsProps) {
   return (
-    <div className="flex flex-col gap-3 border border-border-hi bg-ink-300 p-4 lg:flex-row lg:items-end">
+    <div className="flex flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4 lg:flex-row lg:items-end">
       <div className="flex flex-col gap-1 lg:flex-1">
         <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
           {t("examDraw.bankLabel")}

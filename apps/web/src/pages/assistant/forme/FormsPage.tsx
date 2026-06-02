@@ -106,7 +106,7 @@ export default function FormsPage() {
 
         {/* Edit mode (inline, but hides list and builder) */}
         {view === "edit" && selectedForm && (
-          <div className="card border-2 border-primary-200 p-4">
+          <div className="form-panel p-4">
             <FormBuilder
               initialForm={selectedForm}
               onSave={async ({ openAt, closeAt, ...data }) => {
@@ -122,7 +122,7 @@ export default function FormsPage() {
 
         {/* New form builder (inline, above list) */}
         {showInlineBuilder && (
-          <div className="card border-2 border-primary-200 p-4">
+          <div className="form-panel p-4">
             <FormBuilder
               onSave={async (data) => {
                 const res = await formService.create(data);
@@ -180,4 +180,3 @@ export default function FormsPage() {
     </Layout>
   );
 }
-

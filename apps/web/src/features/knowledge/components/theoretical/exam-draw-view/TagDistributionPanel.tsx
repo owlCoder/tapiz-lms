@@ -22,7 +22,7 @@ export function TagDistributionPanel({
   onReset,
 }: TagDistributionPanelProps) {
   return (
-    <div className="space-y-4 border border-border-hi bg-ink-300 p-4">
+    <div className="space-y-4 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.tagDistribTitle")}</p>
 
       {bankTags.length === 0 ? (

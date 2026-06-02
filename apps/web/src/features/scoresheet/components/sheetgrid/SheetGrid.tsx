@@ -21,6 +21,8 @@ interface Props {
   savingCell: boolean;
   isLocked: boolean;
   isReadOnly?: boolean;
+  hasFilter: boolean;
+  isFilterOpen: boolean;
   dragOverColId: number | null;
   onCellSave: (rowId: number, colId: number, v: string) => void;
   onRenameCol: (id: number, name: string) => void;
@@ -36,6 +38,7 @@ interface Props {
   onAddRow: () => void;
   onAddCol: () => void;
   onLockToggle: () => void;
+  onToggleFilter: () => void;
   rows: SheetFull["rows"];
   searchQuery: string;
   onSearchChange: (v: string) => void;
@@ -50,6 +53,8 @@ export function SheetGrid({  sheet,
   savingCell,
   isLocked,
   isReadOnly = false,
+  hasFilter,
+  isFilterOpen,
   searchQuery,
   onSearchChange,
   sortConfig,
@@ -69,6 +74,7 @@ export function SheetGrid({  sheet,
   onAddRow,
   onAddCol,
   onLockToggle,
+  onToggleFilter,
 }: Props) {
   "use no memo";
   const { t } = useTranslation("scoresheet");
@@ -127,7 +133,10 @@ export function SheetGrid({  sheet,
         savingCell={savingCell}
         hiddenCount={hiddenCount}
         isLocked={isLocked}
+        hasFilter={hasFilter}
+        isFilterOpen={isFilterOpen}
         onUnhideAll={onUnhideAll}
+        onToggleFilter={onToggleFilter}
         onImportStudents={onImportStudents}
         onAddRow={onAddRow}
         onAddCol={onAddCol}

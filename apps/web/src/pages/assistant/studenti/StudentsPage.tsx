@@ -12,7 +12,7 @@ import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkele
 import { Refresh, Users, UserPlus } from "../../../shared/components/icons";
 import { qk } from "../../../shared/queryKeys";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { useStudents, usePendingStudents, StudentTable } from "../../../features/students";
+import { AddStudentModal, useStudents, usePendingStudents, StudentTable } from "../../../features/students";
 import type { FMStudentRow } from "../../../features/facultyManager";
 import {
   useStudentsPageActions,
@@ -78,10 +78,6 @@ export default function StudentsPage() {
         updateLoading={actions.updateStudent.isPending}
         onEditSave={actions.handleEditSave}
         onEditCancel={() => actions.setEditStudent(null)}
-        addStudentOpen={actions.addStudentOpen}
-        createLoading={actions.createStudent.isPending}
-        onAddStudent={actions.handleAddStudent}
-        onAddCancel={() => actions.setAddStudentOpen(false)}
       />
 
       <div className="space-y-5 animate-fade-in-up">
@@ -132,6 +128,13 @@ export default function StudentsPage() {
             />
 
             <InfoBanner text={tab === "active" ? t("studentsPage.info") : t("studentsPage.pendingInfo")} />
+            {actions.addStudentOpen && (
+              <AddStudentModal
+                saving={actions.createStudent.isPending}
+                onSave={actions.handleAddStudent}
+                onCancel={() => actions.setAddStudentOpen(false)}
+              />
+            )}
             <StudentsPageTabs tab={tab} pendingCount={pendingRows.length} onChange={setTab} />
 
             {tab === "pending" ? (
