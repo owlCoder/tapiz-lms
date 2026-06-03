@@ -11,6 +11,11 @@ import type { IPostAttachmentService } from "../../../Domain/services/post/IPost
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
 import type { ActivityLogService } from "../activityLog/ActivityLogService";
 
+function isVisibleNow(publishAt: Date | null, expiresAt: Date | null): boolean {
+  const now = new Date();
+  return (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
+}
+
 export class PostService implements IPostService {
   constructor(
     private readonly base: IPostBaseService,
@@ -26,8 +31,9 @@ export class PostService implements IPostService {
     const result = await this.base.create(assistantId, subjectId, dto);
     if (result.ok) {
       const p = result.value;
-      this.activityLog?.log({ assistantId, subjectId: p.subject_id, entity: "post", action: p.isPublished ? "published" : "created", entityId: p.id, entityTitle: p.title }).catch(() => {});
-      if (p.isPublished && p.notifyOnPublish && this.notificationSvc) {
+      const visible = p.isPublished && isVisibleNow(p.publishAt, p.expiresAt);
+      this.activityLog?.log({ assistantId, subjectId: p.subject_id, entity: "post", action: visible ? "published" : "created", entityId: p.id, entityTitle: p.title }).catch(() => {});
+      if (visible && p.notifyOnPublish && this.notificationSvc) {
         this.notificationSvc.send(assistantId, { subjectId: p.subject_id, message: `Nova objava: ${p.title}` }).catch(() => {});
       }
     }
@@ -38,9 +44,10 @@ export class PostService implements IPostService {
     const result = await this.base.update(assistantId, id, dto);
     if (result.ok) {
       const p = result.value;
-      const action = dto.isPublished === true ? "published" : dto.isPublished === false ? "unpublished" : "updated";
+      const visible = p.isPublished && isVisibleNow(p.publishAt, p.expiresAt);
+      const action = dto.isPublished === false ? "unpublished" : dto.isPublished === true && visible ? "published" : "updated";
       this.activityLog?.log({ assistantId, subjectId: p.subject_id, entity: "post", action, entityId: p.id, entityTitle: p.title }).catch(() => {});
-      if (dto.isPublished === true && p.notifyOnPublish && this.notificationSvc) {
+      if (dto.isPublished === true && visible && p.notifyOnPublish && this.notificationSvc) {
         this.notificationSvc.send(assistantId, { subjectId: p.subject_id, message: `Nova objava: ${p.title}` }).catch(() => {});
       }
     }

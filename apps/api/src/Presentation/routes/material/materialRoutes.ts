@@ -18,9 +18,9 @@ import {
   updateMaterialBodySchema,
 } from "../../schemas/materialSchemas";
 
-function isStudentVisibleMaterial(isPublished: boolean, publishAt: Date | null, expiresAt: Date | null): boolean {
+function isStudentVisibleMaterial(publishAt: Date | null, expiresAt: Date | null): boolean {
   const now = new Date();
-  return isPublished && (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
+  return (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
 }
 
 export function createMaterialRouter(materialService: IMaterialService, tokenService: IMaterialPublicTokenService): Hono {
@@ -54,7 +54,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     if (
       c.get("user").role === "student" &&
-      !isStudentVisibleMaterial(result.value.isPublished, result.value.publishAt, result.value.expiresAt)
+      !isStudentVisibleMaterial(result.value.publishAt, result.value.expiresAt)
     ) {
       return sendError(c, "Materijal nije pronađen", 404);
     }
