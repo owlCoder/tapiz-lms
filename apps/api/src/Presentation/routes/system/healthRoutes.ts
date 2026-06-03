@@ -6,6 +6,7 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
+import { authenticate, authorize } from "../../middleware/auth";
 
 const HEALTH_CACHE_TTL = 1800; // 30 min — DB status doesn't change frequently
 const HEALTH_CACHE_KEY = cacheKey("health", "full");
@@ -13,9 +14,8 @@ const HEALTH_CACHE_KEY = cacheKey("health", "full");
 export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   const router = new Hono();
 
-  // Full health — used by the dashboard. Cached 30 min so 500 concurrent students
-  // don't each fire a SELECT 1 against the DB on page load.
-  router.get("/", async (c) => {
+  // Full health — detailed system info, restricted to super_admin.
+  router.get("/", authenticate, authorize("super_admin"), async (c) => {
     const cached = await getOrSet(HEALTH_CACHE_KEY, HEALTH_CACHE_TTL, async () => {
       let dbStatus = "disconnected";
       let dbLatencyMs: number | null = null;
@@ -92,7 +92,7 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   // Liveness probe — no DB, safe to call frequently.
   router.get("/live", (c) => c.json({ status: "ok", timestamp: new Date().toISOString() }));
 
-  // Readiness probe — lightweight DB ping for orchestrators.
+  // Readiness probe — lightweight DB ping. Public. Used by dashboard StatusBar.
   router.get("/ready", async (c) => {
     let dbStatus = "disconnected";
     let dbLatencyMs: number | null = null;
@@ -109,6 +109,8 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
     return c.json({
       status: healthy ? "healthy" : "unhealthy",
       timestamp: new Date().toISOString(),
+      uptime: process.uptime(),
+      version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
       database: { status: dbStatus, latency_ms: dbLatencyMs },
     }, healthy ? 200 : 503);
   });

@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { AppError } from "../../shared/errors";
+import { getAppLogger } from "../../Infrastructure/logging/appLogger";
 
 /** Global Hono error handler — registered via app.onError() */
 export function errorHandler(err: unknown, c: Context): Response {
@@ -10,7 +11,7 @@ export function errorHandler(err: unknown, c: Context): Response {
   if (err instanceof AppError) {
     return c.json({ message: err.message }, err.statusCode as Parameters<typeof c.json>[1]);
   }
-  console.error("[errorHandler] Unhandled error:", err);
+  getAppLogger().error("[errorHandler] Unhandled error", err);
   return c.json({ message: "Greška na serveru" }, 500);
 }
 

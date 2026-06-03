@@ -13,4 +13,4 @@ RUN npm install --omit=dev
 COPY --from=builder /app/dist ./dist
 COPY package.json ./dist/package.json
 EXPOSE 3001
-CMD ["node", "dist/src/index.js"]
+CMD ["npm", "run", "start:server"]

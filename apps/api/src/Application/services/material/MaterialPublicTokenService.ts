@@ -51,17 +51,14 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
 
     const { material, attachments } = materialCtx.value;
 
-    const attachmentsWithUrls = await Promise.all(
-      attachments.map(async (att) => {
-        try {
-          const url = await this.storage.getDownloadUrl(att.fileId);
-          return { ...att, downloadUrl: url };
-        } catch (e) {
-          this.logger.warn("[MaterialPublicTokenService] getDownloadUrl failed for attachment", { fileId: att.fileId, error: e });
-          return { ...att, downloadUrl: null };
-        }
-      })
-    );
+    // downloadUrl is only used by the UI as a truthiness check — the actual
+    // download is served through the public proxy route (/:token/attachments/:id/download).
+    // We do not call storage.getDownloadUrl here to avoid an unnecessary round-trip
+    // that required the storage API key and caused 401s on the public material page.
+    const attachmentsWithUrls = attachments.map((att) => ({
+      ...att,
+      downloadUrl: att.fileId ? "available" : null,
+    }));
 
     return Ok({
       id: material.id,

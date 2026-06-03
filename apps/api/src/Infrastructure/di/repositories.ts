@@ -34,6 +34,7 @@ import { QuizAttemptRepository }          from "../repositories/knowledge/QuizAt
 import { PracticalActivityRepository }    from "../repositories/knowledge/PracticalActivityRepository";
 import { SuperAdminRepository }           from "../repositories/SuperAdminRepository";
 import { FacultyManagerRepository }       from "../repositories/FacultyManagerRepository";
+import { LoginCandidateRepository }       from "../repositories/auth/LoginCandidateRepository";
 import { UniversityRepository }           from "../repositories/institution/UniversityRepository";
 import { FacultyRepository }              from "../repositories/institution/FacultyRepository";
 import { DepartmentRepository }           from "../repositories/institution/DepartmentRepository";
@@ -86,6 +87,7 @@ export interface AppRepositories {
   practicalRepo:          PracticalActivityRepository;
   superAdminRepo:         SuperAdminRepository;
   facultyManagerRepo:     FacultyManagerRepository;
+  loginCandidateRepo:     LoginCandidateRepository;
   universityRepo:         UniversityRepository;
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;
@@ -139,6 +141,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     practicalRepo:          new PracticalActivityRepository(repoDb("PracticalActivityRepository"), logger),
     superAdminRepo:         new SuperAdminRepository(repoDb("SuperAdminRepository")),
     facultyManagerRepo:     new FacultyManagerRepository(repoDb("FacultyManagerRepository")),
+    loginCandidateRepo:     new LoginCandidateRepository(repoDb("LoginCandidateRepository")),
     universityRepo:         new UniversityRepository(repoDb("UniversityRepository")),
     facultyRepo:            new FacultyRepository(repoDb("FacultyRepository"), logger),
     departmentRepo:         new DepartmentRepository(repoDb("DepartmentRepository")),

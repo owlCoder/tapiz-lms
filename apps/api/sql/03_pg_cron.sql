@@ -21,11 +21,11 @@ SELECT cron.schedule(
   $$DELETE FROM notifications WHERE "createdAt" < NOW() - INTERVAL '30 days'$$
 );
 
--- 3. Audit logs older than 14 days
+-- 3. Audit logs older than 90 days
 SELECT cron.schedule(
   'cleanup-audit-logs',
   '10 1 * * *',
-  $$DELETE FROM audit_logs WHERE created_at < NOW() - INTERVAL '14 days'$$
+  $$DELETE FROM audit_logs WHERE created_at < NOW() - INTERVAL '90 days'$$
 );
 
 -- 4. Abandoned (never submitted) quiz attempts older than 7 days

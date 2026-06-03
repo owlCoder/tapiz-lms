@@ -116,7 +116,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const studentAccountSvc    = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo);
   const assistantAccountSvc  = new AssistantAccountService(r.assistantRepo, emailService);
   const tokenBuilder         = new TokenBuilderService(tokenService, planService, r.universityRepo, r.facultyRepo);
-  const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenBuilder, r.superAdminRepo, r.facultyManagerRepo, logger);
+  const loginService         = new LoginService(r.studentRepo, r.assistantRepo, twoFactorService, tokenBuilder, r.superAdminRepo, r.facultyManagerRepo, logger, r.loginCandidateRepo);
   const adminAuthService     = new AdminAuthService(twoFactorService, r.superAdminRepo, r.facultyManagerRepo, r.facultyRepo, r.universityRepo, tokenService, planService);
   const authService          = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, r.subjectAssistantRepo);
 
