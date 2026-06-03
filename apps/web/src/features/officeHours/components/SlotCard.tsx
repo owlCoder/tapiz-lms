@@ -29,7 +29,7 @@ export function SlotCard({ slot, role, isBooked, onBook, onCancel, onDelete }: S
             {formatTime(slot.startsAt)} — {new Date(slot.endsAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
           </div>
           {slot.location && (
-            <div className="text-txt-3">📍 {slot.location}</div>
+            <div className="text-txt-3">{slot.location}</div>
           )}
           {slot.notes && (
             <div className="text-txt-3">{slot.notes}</div>
