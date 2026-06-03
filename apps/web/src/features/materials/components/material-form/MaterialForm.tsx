@@ -64,8 +64,7 @@ export function MaterialForm({
         <button
           type="button"
           onClick={() => manager.setShowSchedule(!manager.showSchedule)}
-          className="text-xs underline"
-          style={{ color: "var(--color-txt-3)" }}
+          className="text-xs text-txt-3 underline"
         >
           {manager.showSchedule ? "Sakrij zakazivanje" : "Zakaži objavljivanje"}
         </button>
