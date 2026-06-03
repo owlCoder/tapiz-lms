@@ -54,9 +54,12 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
     const { subjectId } = parseParams(c, subjectIdParamSchema);
     const body = await parseBody(c, createMaterialBodySchema);
     const result = await materialService.create(c.get("user").sub, subjectId, {
-      title:       body.title,
-      description: body.description ?? "",
-      folder:      body.folder ?? "",
+      title:           body.title,
+      description:     body.description ?? "",
+      folder:          body.folder ?? "",
+      publishAt:       body.publishAt != null ? new Date(body.publishAt) : null,
+      expiresAt:       body.expiresAt != null ? new Date(body.expiresAt) : null,
+      notifyOnPublish: body.notifyOnPublish ?? false,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
