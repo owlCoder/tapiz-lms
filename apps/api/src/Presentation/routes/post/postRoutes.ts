@@ -47,9 +47,13 @@ export function createPostRouter(postService: IPostService): Hono {
     const { subjectId } = parseParams(c, subjectIdParamSchema);
     const body = await parseBody(c, createPostBodySchema);
     const result = await postService.create(c.get("user").sub, subjectId, {
-      title:       body.title,
-      content:     body.content,
-      isPublished: body.isPublished ?? false,
+      title:              body.title,
+      content:            body.content,
+      isPublished:        body.isPublished ?? false,
+      publishAt:          body.publishAt  != null ? new Date(body.publishAt)  : null,
+      expiresAt:          body.expiresAt  != null ? new Date(body.expiresAt)  : null,
+      notifyOnPublish:    body.notifyOnPublish    ?? false,
+      publishToAllGroups: body.publishToAllGroups ?? false,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
