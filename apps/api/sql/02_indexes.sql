@@ -272,3 +272,24 @@ CREATE INDEX idx_audit_faculty_created ON audit_logs (faculty_id, created_at DES
 CREATE INDEX idx_audit_actor_created   ON audit_logs (actor_id,   created_at DESC);
 -- Purge cron (DELETE WHERE created_at < cutoff)
 CREATE INDEX idx_audit_created_at      ON audit_logs (created_at DESC);
+
+-- ── posts (scheduled release) ─────────────────────────────────
+CREATE INDEX idx_posts_publish_at ON posts (publish_at) WHERE publish_at IS NOT NULL;
+
+-- ── materials (scheduled release) ────────────────────────────
+CREATE INDEX idx_materials_publish_at ON materials (publish_at) WHERE publish_at IS NOT NULL;
+
+-- ── office_hours_slots ────────────────────────────────────────
+CREATE INDEX idx_oh_slots_assistant  ON office_hours_slots (assistant_id, starts_at);
+CREATE INDEX idx_oh_slots_subject    ON office_hours_slots (subject_id)  WHERE subject_id IS NOT NULL;
+CREATE INDEX idx_oh_bookings_student ON office_hours_bookings (student_id);
+
+-- ── activity_logs ─────────────────────────────────────────────
+CREATE INDEX idx_al_assistant_created ON activity_logs (assistant_id, created_at DESC) WHERE assistant_id IS NOT NULL;
+CREATE INDEX idx_al_faculty_created   ON activity_logs (faculty_id,   created_at DESC) WHERE faculty_id   IS NOT NULL;
+CREATE INDEX idx_al_subject_created   ON activity_logs (subject_id,   created_at DESC) WHERE subject_id   IS NOT NULL;
+CREATE INDEX idx_al_created           ON activity_logs (created_at DESC);
+
+-- ── content_drafts ────────────────────────────────────────────
+-- Purge cron (DELETE WHERE expires_at < NOW())
+CREATE INDEX idx_drafts_expires_at ON content_drafts (expires_at);

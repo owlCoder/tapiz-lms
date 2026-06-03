@@ -321,14 +321,19 @@ CREATE TABLE form_responses (
 
 -- ── posts ────────────────────────────────────────────────────
 CREATE TABLE posts (
-  id             SERIAL        PRIMARY KEY,
-  title          VARCHAR(300)  NOT NULL,
-  content        TEXT          NOT NULL,
-  "isPublished"  BOOLEAN       NOT NULL DEFAULT FALSE,
-  subject_id     INTEGER       NOT NULL REFERENCES subjects(id)    ON DELETE CASCADE,
-  assistant_id   INTEGER       NOT NULL REFERENCES assistants(id)  ON DELETE CASCADE,
-  "createdAt"    TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-  "updatedAt"    TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  id                      SERIAL        PRIMARY KEY,
+  title                   VARCHAR(300)  NOT NULL,
+  content                 TEXT          NOT NULL,
+  "isPublished"           BOOLEAN       NOT NULL DEFAULT FALSE,
+  subject_id              INTEGER       NOT NULL REFERENCES subjects(id)   ON DELETE CASCADE,
+  assistant_id            INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  publish_at              TIMESTAMPTZ   NULL,
+  expires_at              TIMESTAMPTZ   NULL,
+  lock_after              TIMESTAMPTZ   NULL,
+  notify_on_publish       BOOLEAN       NOT NULL DEFAULT FALSE,
+  publish_to_all_groups   BOOLEAN       NOT NULL DEFAULT FALSE,
+  "createdAt"             TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  "updatedAt"             TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE post_attachments (
@@ -343,15 +348,21 @@ CREATE TABLE post_attachments (
 
 -- ── materials ────────────────────────────────────────────────
 CREATE TABLE materials (
-  id           SERIAL        PRIMARY KEY,
-  title        VARCHAR(300)  NOT NULL,
-  description  TEXT          NOT NULL DEFAULT '',
-  folder       VARCHAR(200)  NOT NULL DEFAULT '',
-  "sortOrder"  INTEGER       NOT NULL DEFAULT 0,
-  subject_id   INTEGER       NOT NULL REFERENCES subjects(id)   ON DELETE CASCADE,
-  assistant_id INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
-  "createdAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-  "updatedAt"  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+  id                 SERIAL        PRIMARY KEY,
+  title              VARCHAR(300)  NOT NULL,
+  description        TEXT          NOT NULL DEFAULT '',
+  folder             VARCHAR(200)  NOT NULL DEFAULT '',
+  "sortOrder"        INTEGER       NOT NULL DEFAULT 0,
+  subject_id         INTEGER       NOT NULL REFERENCES subjects(id)   ON DELETE CASCADE,
+  assistant_id       INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  is_published       BOOLEAN       NOT NULL DEFAULT FALSE,
+  is_locked          BOOLEAN       NOT NULL DEFAULT FALSE,
+  publish_at         TIMESTAMPTZ   NULL,
+  expires_at         TIMESTAMPTZ   NULL,
+  lock_after         TIMESTAMPTZ   NULL,
+  notify_on_publish  BOOLEAN       NOT NULL DEFAULT FALSE,
+  "createdAt"        TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  "updatedAt"        TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE material_attachments (
@@ -621,4 +632,71 @@ CREATE TABLE audit_logs (
   entity_id   INTEGER,
   meta        TEXT,
   created_at  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+-- ── content_drafts (autosave, 7-day TTL) ─────────────────────
+CREATE TABLE content_drafts (
+  id           SERIAL        PRIMARY KEY,
+  entity_type  VARCHAR(30)   NOT NULL,
+  entity_id    INTEGER       NULL,
+  assistant_id INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  subject_id   INTEGER       NULL     REFERENCES subjects(id)   ON DELETE CASCADE,
+  content      JSONB         NOT NULL DEFAULT '{}',
+  created_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  expires_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW() + INTERVAL '7 days'
+);
+-- NULL entity_id needs two partial indexes (PostgreSQL NULL ≠ NULL in UNIQUE)
+CREATE UNIQUE INDEX uq_content_drafts_entity_non_null
+  ON content_drafts(entity_type, entity_id, assistant_id)
+  WHERE entity_id IS NOT NULL;
+CREATE UNIQUE INDEX uq_content_drafts_entity_null
+  ON content_drafts(entity_type, assistant_id)
+  WHERE entity_id IS NULL;
+
+-- ── office_hours_slots ────────────────────────────────────────
+CREATE TABLE office_hours_slots (
+  id           SERIAL       PRIMARY KEY,
+  assistant_id INTEGER      NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  subject_id   INTEGER      NULL     REFERENCES subjects(id)   ON DELETE SET NULL,
+  starts_at    TIMESTAMPTZ  NOT NULL,
+  ends_at      TIMESTAMPTZ  NOT NULL,
+  location     VARCHAR(200) NOT NULL DEFAULT '',
+  max_bookings SMALLINT     NOT NULL DEFAULT 1,
+  is_active    BOOLEAN      NOT NULL DEFAULT TRUE,
+  notes        TEXT         NOT NULL DEFAULT '',
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE office_hours_bookings (
+  id           SERIAL       PRIMARY KEY,
+  slot_id      INTEGER      NOT NULL REFERENCES office_hours_slots(id) ON DELETE CASCADE,
+  student_id   INTEGER      NOT NULL REFERENCES students(id)           ON DELETE CASCADE,
+  status       VARCHAR(20)  NOT NULL DEFAULT 'confirmed',
+  note         TEXT         NOT NULL DEFAULT '',
+  booked_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  cancelled_at TIMESTAMPTZ  NULL,
+  UNIQUE(slot_id, student_id)
+);
+
+-- ── activity_logs ─────────────────────────────────────────────
+CREATE TYPE activity_log_entity AS ENUM (
+  'post', 'material', 'quiz', 'form', 'session', 'scoresheet', 'practical'
+);
+
+CREATE TYPE activity_log_action AS ENUM (
+  'created', 'updated', 'deleted', 'published', 'unpublished',
+  'locked', 'graded', 'submitted'
+);
+
+CREATE TABLE activity_logs (
+  id           SERIAL                PRIMARY KEY,
+  assistant_id INTEGER               NULL REFERENCES assistants(id) ON DELETE SET NULL,
+  faculty_id   INTEGER               NULL,
+  subject_id   INTEGER               NULL REFERENCES subjects(id)   ON DELETE CASCADE,
+  entity       activity_log_entity   NOT NULL,
+  action       activity_log_action   NOT NULL,
+  entity_id    INTEGER               NULL,
+  entity_title VARCHAR(300)          NOT NULL DEFAULT '',
+  created_at   TIMESTAMPTZ           NOT NULL DEFAULT NOW()
 );
