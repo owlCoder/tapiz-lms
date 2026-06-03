@@ -20,11 +20,18 @@ export const materialService = {
   get: (id: number) =>
     apiClient.get<MaterialDetailDto>(`/materials/${id}`),
 
-  create: (subjectId: number, data: { title: string; description?: string; folder?: string }) =>
-    apiClient.post<MaterialDetailDto>(`/materials/subject/${subjectId}`, data),
+  create: (subjectId: number, data: {
+    title: string; description?: string; folder?: string;
+    publishAt?: string | null; expiresAt?: string | null;
+    notifyOnPublish?: boolean;
+  }) => apiClient.post<MaterialDetailDto>(`/materials/subject/${subjectId}`, data),
 
-  update: (id: number, data: { title?: string; description?: string; folder?: string }) =>
-    apiClient.patch<MaterialDetailDto>(`/materials/${id}`, data),
+  update: (id: number, data: {
+    title?: string; description?: string; folder?: string;
+    isPublished?: boolean; isLocked?: boolean;
+    publishAt?: string | null; expiresAt?: string | null; lockAfter?: string | null;
+    notifyOnPublish?: boolean;
+  }) => apiClient.patch<MaterialDetailDto>(`/materials/${id}`, data),
 
   delete: (id: number) =>
     apiClient.delete<{ message: string }>(`/materials/${id}`),

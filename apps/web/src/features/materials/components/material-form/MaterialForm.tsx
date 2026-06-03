@@ -3,6 +3,7 @@ import { MaterialFormActions } from "./MaterialFormActions";
 import { MaterialFormAttachmentsSection } from "./MaterialFormAttachmentsSection";
 import { MaterialFormFields } from "./MaterialFormFields";
 import { MaterialFormHeader } from "./MaterialFormHeader";
+import { MaterialSchedulePanel } from "./MaterialSchedulePanel";
 import { useMaterialFormManager } from "./useMaterialFormManager";
 import type { MaterialFormProps } from "./types";
 
@@ -58,6 +59,32 @@ export function MaterialForm({
         onRemovePendingFile={manager.removePendingFile}
         onOpenFilePicker={manager.openFilePicker}
       />
+
+      <div>
+        <button
+          type="button"
+          onClick={() => manager.setShowSchedule(!manager.showSchedule)}
+          className="text-xs underline"
+          style={{ color: "var(--color-txt-3)" }}
+        >
+          {manager.showSchedule ? "Sakrij zakazivanje" : "Zakaži objavljivanje"}
+        </button>
+        {manager.showSchedule && (
+          <MaterialSchedulePanel
+            publishAt={manager.publishAt}
+            setPublishAt={manager.setPublishAt}
+            expiresAt={manager.expiresAt}
+            setExpiresAt={manager.setExpiresAt}
+            notifyOnPublish={manager.notifyOnPublish}
+            setNotifyOnPublish={manager.setNotifyOnPublish}
+            onClear={() => {
+              manager.setPublishAt("");
+              manager.setExpiresAt("");
+              manager.setShowSchedule(false);
+            }}
+          />
+        )}
+      </div>
 
       <FormError message={manager.error} />
 

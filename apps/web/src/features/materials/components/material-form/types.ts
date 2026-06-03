@@ -20,6 +20,14 @@ export interface MaterialFormManager {
   setDescription: (value: string) => void;
   folder: string;
   setFolder: (value: string) => void;
+  showSchedule: boolean;
+  setShowSchedule: (value: boolean) => void;
+  publishAt: string;
+  setPublishAt: (value: string) => void;
+  expiresAt: string;
+  setExpiresAt: (value: string) => void;
+  notifyOnPublish: boolean;
+  setNotifyOnPublish: (value: boolean) => void;
   attachments: MaterialAttachmentDto[];
   pendingFiles: File[];
   uploadingFile: boolean;

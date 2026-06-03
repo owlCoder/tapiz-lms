@@ -20,6 +20,14 @@ export function useMaterialFormManager({
   const [title, setTitle] = useState(material?.title ?? "");
   const [description, setDescription] = useState(material?.description ?? "");
   const [folder, setFolder] = useState(material?.folder ?? "");
+  const [showSchedule, setShowSchedule] = useState(!!(material?.publishAt));
+  const [publishAt, setPublishAt] = useState(
+    material?.publishAt ? new Date(material.publishAt).toISOString().slice(0, 16) : "",
+  );
+  const [expiresAt, setExpiresAt] = useState(
+    material?.expiresAt ? new Date(material.expiresAt).toISOString().slice(0, 16) : "",
+  );
+  const [notifyOnPublish, setNotifyOnPublish] = useState(material?.notifyOnPublish ?? false);
   const [attachments, setAttachments] = useState<MaterialAttachmentDto[]>(material?.attachments ?? []);
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
   const [uploadingFile, setUploadingFile] = useState(false);
@@ -30,12 +38,19 @@ export function useMaterialFormManager({
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!title.trim()) throw new Error("Naslov je obavezan");
+
+      const scheduleFields = showSchedule ? {
+        publishAt:       publishAt  ? new Date(publishAt).toISOString()  : null,
+        expiresAt:       expiresAt  ? new Date(expiresAt).toISOString()  : null,
+        notifyOnPublish,
+      } : {};
+
       if (isEdit) {
-        await materialService.update(material.id, { title, description, folder });
+        await materialService.update(material.id, { title, description, folder, ...scheduleFields });
         return;
       }
 
-      const createRes = await materialService.create(subjectId, { title, description, folder });
+      const createRes = await materialService.create(subjectId, { title, description, folder, ...scheduleFields });
       const newId = createRes.data.id;
       for (const file of pendingFiles) {
         await materialService.uploadAttachment(newId, file);
@@ -111,6 +126,14 @@ export function useMaterialFormManager({
     setDescription,
     folder,
     setFolder,
+    showSchedule,
+    setShowSchedule,
+    publishAt,
+    setPublishAt,
+    expiresAt,
+    setExpiresAt,
+    notifyOnPublish,
+    setNotifyOnPublish,
     attachments,
     pendingFiles,
     uploadingFile,

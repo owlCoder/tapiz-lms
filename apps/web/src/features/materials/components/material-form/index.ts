@@ -5,6 +5,7 @@ export { MaterialFormActions } from "./MaterialFormActions";
 export { MaterialFormAttachmentsSection } from "./MaterialFormAttachmentsSection";
 export { MaterialFormFields } from "./MaterialFormFields";
 export { MaterialFormHeader } from "./MaterialFormHeader";
+export { MaterialSchedulePanel } from "./MaterialSchedulePanel";
 export { PendingFileList } from "./PendingFileList";
 export type { MaterialFormProps, MaterialFormManager } from "./types";
 export { useMaterialFormManager } from "./useMaterialFormManager";
