@@ -55,17 +55,19 @@ export class QuizService implements IQuizService {
     const result = await this.crud.updateQuiz(assistantId, quizId, dto);
     if (result.ok) {
       const q = result.value;
-      // detect publish: quiz becomes "published" when opensAt is set for the first time
-      const action = dto.opensAt !== undefined ? "published" : "updated";
+      const action = dto.opensAt === null ? "unpublished" : dto.opensAt != null ? "published" : "updated";
       this.activityLog?.log({ assistantId, subjectId: q.subject_id, entity: "quiz", action, entityId: q.id, entityTitle: q.title }).catch(() => {});
     }
     return result;
   }
 
   async deleteQuiz(assistantId: number, quizId: number): Promise<Result<void>> {
+    const existing = await this.crud.getQuizDetail(quizId);
     const result = await this.crud.deleteQuiz(assistantId, quizId);
     if (result.ok) {
-      this.activityLog?.log({ assistantId, entity: "quiz", action: "deleted", entityId: quizId }).catch(() => {});
+      const subjectId = existing.ok ? existing.value.subject_id : undefined;
+      const entityTitle = existing.ok ? existing.value.title : undefined;
+      this.activityLog?.log({ assistantId, subjectId, entity: "quiz", action: "deleted", entityId: quizId, entityTitle }).catch(() => {});
     }
     return result;
   }

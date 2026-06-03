@@ -10,11 +10,7 @@ import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseSe
 import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
 import type { ActivityLogService } from "../activityLog/ActivityLogService";
-
-function isVisibleNow(publishAt: Date | null, expiresAt: Date | null): boolean {
-  const now = new Date();
-  return (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
-}
+import { isVisibleNow } from "../../../shared/visibility";
 
 export class PostService implements IPostService {
   constructor(
@@ -55,9 +51,12 @@ export class PostService implements IPostService {
   }
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
+    const existing = await this.base.getById(id);
     const result = await this.base.delete(assistantId, id);
     if (result.ok) {
-      this.activityLog?.log({ assistantId, entity: "post", action: "deleted", entityId: id }).catch(() => {});
+      const subjectId = existing.ok ? existing.value.subject_id : undefined;
+      const entityTitle = existing.ok ? existing.value.title : undefined;
+      this.activityLog?.log({ assistantId, subjectId, entity: "post", action: "deleted", entityId: id, entityTitle }).catch(() => {});
     }
     return result;
   }

@@ -16,7 +16,4 @@ export class ActivityLogService {
     return this.repo.getByFaculty(facultyId, days);
   }
 
-  getBySubject(subjectId: number, days?: number): Promise<Result<ActivityLogDto[]>> {
-    return this.repo.getBySubject(subjectId, days);
-  }
 }

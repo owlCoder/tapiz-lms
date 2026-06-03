@@ -1,4 +1,4 @@
-import { eq, and, gte, sql } from "drizzle-orm";
+import { eq, and, gte, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { officeHoursSlots, officeHoursBookings } from "../../db/schema";
 import { studentSubjects, subjectAssistants } from "../../db/schema";
@@ -31,6 +31,31 @@ export interface BookingDto {
 
 export class OfficeHoursRepository {
   constructor(private readonly db: Db) {}
+
+  private async findConfirmedBookingCounts(slotIds: number[]): Promise<Map<number, number>> {
+    if (slotIds.length === 0) return new Map();
+
+    const rows = await this.db
+      .select({
+        slotId: officeHoursBookings.slotId,
+        bookingCount: sql<number>`count(*)::int`,
+      })
+      .from(officeHoursBookings)
+      .where(
+        and(
+          eq(officeHoursBookings.status, "confirmed"),
+          inArray(officeHoursBookings.slotId, slotIds),
+        ),
+      )
+      .groupBy(officeHoursBookings.slotId);
+
+    return new Map(rows.map((row) => [row.slotId, row.bookingCount]));
+  }
+
+  private async getConfirmedBookingCount(slotId: number): Promise<number> {
+    const counts = await this.findConfirmedBookingCounts([slotId]);
+    return counts.get(slotId) ?? 0;
+  }
 
   async createSlot(data: {
     assistantId: number;
@@ -91,12 +116,16 @@ export class OfficeHoursRepository {
           isActive: officeHoursSlots.isActive,
           notes: officeHoursSlots.notes,
           createdAt: officeHoursSlots.createdAt,
-          bookingCount: sql<number>`(SELECT COUNT(*) FROM office_hours_bookings WHERE slot_id = ${officeHoursSlots.id} AND status = 'confirmed')::int`,
         })
         .from(officeHoursSlots)
         .where(condition)
         .orderBy(officeHoursSlots.startsAt);
-      return Ok(rows);
+
+      const bookingCounts = await this.findConfirmedBookingCounts(rows.map((row) => row.id));
+      return Ok(rows.map((row) => ({
+        ...row,
+        bookingCount: bookingCounts.get(row.id) ?? 0,
+      })));
     } catch {
       return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -116,7 +145,6 @@ export class OfficeHoursRepository {
           isActive: officeHoursSlots.isActive,
           notes: officeHoursSlots.notes,
           createdAt: officeHoursSlots.createdAt,
-          bookingCount: sql<number>`(SELECT COUNT(*) FROM office_hours_bookings WHERE slot_id = ${officeHoursSlots.id} AND status = 'confirmed')::int`,
         })
         .from(officeHoursSlots)
         .where(
@@ -127,7 +155,12 @@ export class OfficeHoursRepository {
           ),
         )
         .orderBy(officeHoursSlots.startsAt);
-      return Ok(rows);
+
+      const bookingCounts = await this.findConfirmedBookingCounts(rows.map((row) => row.id));
+      return Ok(rows.map((row) => ({
+        ...row,
+        bookingCount: bookingCounts.get(row.id) ?? 0,
+      })));
     } catch {
       return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -169,14 +202,16 @@ export class OfficeHoursRepository {
           maxBookings: officeHoursSlots.maxBookings,
           isActive: officeHoursSlots.isActive,
           startsAt: officeHoursSlots.startsAt,
-          bookingCount: sql<number>`(SELECT COUNT(*) FROM office_hours_bookings WHERE slot_id = ${officeHoursSlots.id} AND status = 'confirmed')::int`,
         })
         .from(officeHoursSlots)
         .where(eq(officeHoursSlots.id, slotId))
         .limit(1);
 
       if (!slotRows[0]) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      const slot = slotRows[0];
+      const slot = {
+        ...slotRows[0],
+        bookingCount: await this.getConfirmedBookingCount(slotId),
+      };
       if (!slot.isActive) return Err("Termin nije aktivan", 400);
       if (slot.startsAt < new Date()) return Err("Termin je već prošao", 400);
       if (slot.bookingCount >= slot.maxBookings) return Err("Termin je popunjen", 409);
