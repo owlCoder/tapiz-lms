@@ -45,7 +45,7 @@ export function ActionMenu({
   buttonSize = "sm",
   buttonVariant = "secondary",
   buttonClassName = "",
-  menuClassName = "absolute bottom-full right-0 z-50 mb-1 min-w-52 overflow-auto",
+  menuClassName = "absolute bottom-full right-0 z-50 mb-1 w-[min(20rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-auto sm:min-w-52 sm:w-auto",
   menuStyle,
   fullWidth = false,
   closeLabel,

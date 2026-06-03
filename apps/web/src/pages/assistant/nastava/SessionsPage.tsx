@@ -172,7 +172,7 @@ export default function SessionsPage() {
                 onChange={(id) => { setSubjectId(id); setSessionsPage(1); }}
                 onSubjectChange={(subject: Subject) => setSubjectName(subject.name)}
                 role="assistant"
-                className="sm:w-90"
+                className="w-full sm:w-90"
               />
             </div>
           }
@@ -188,9 +188,9 @@ export default function SessionsPage() {
           <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.empty")} />
         ) : (
           <>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
               <TypeFilterBar active={effectiveFilter} available={availableTypes} onChange={handleTypeFilter} />
-              <div className="sm:ml-auto sm:w-56 w-full shrink-0">
+              <div className="w-full shrink-0 lg:ml-auto lg:w-56">
                 <SearchInput value={pageSearch} onChange={handleSearch} placeholder={t("sessions.page.searchPlaceholder")} />
               </div>
             </div>
@@ -230,4 +230,3 @@ export default function SessionsPage() {
     </Layout>
   );
 }
-

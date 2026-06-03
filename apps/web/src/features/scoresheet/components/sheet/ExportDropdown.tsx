@@ -52,7 +52,7 @@ export function ExportDropdown({
       </Button>
       {open && !busy && (
         <div
-          className="absolute right-0 top-full mt-1 z-50 min-w-48 overflow-hidden"
+          className="absolute left-0 top-full z-50 mt-1 w-[min(20rem,calc(100vw-2rem))] overflow-hidden sm:left-auto sm:right-0 sm:min-w-48 sm:w-auto"
           style={menuStyle}
         >
           <button

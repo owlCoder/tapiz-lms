@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { materialService } from "../../features/materials";
+import { env } from "../../lib/env";
 import { LogoMark } from "../../shared/components/icons";
 import styles from "./PublicMaterialPage.module.css";
 
@@ -94,9 +95,7 @@ export default function PublicMaterialPage() {
                       </div>
                       {att.downloadUrl ? (
                         <a
-                          href={att.downloadUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href={`${env.VITE_API_URL}/public/materials/${token}/attachments/${att.id}/download`}
                           className={styles.downloadBtn}
                         >
                           Preuzmi
@@ -117,4 +116,3 @@ export default function PublicMaterialPage() {
     </div>
   );
 }
-

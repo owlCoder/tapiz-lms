@@ -33,7 +33,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
     }
   }, [subjects.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (isLoading) return <Skeleton className={`h-9 w-48 ${className}`} />;
+  if (isLoading) return <Skeleton className={`h-9 w-48 max-w-full ${className}`} />;
 
   if (subjects.length === 0) {
     return (
@@ -45,7 +45,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
 
   return (
     <select
-      className={`input-field text-sm ${className}`}
+      className={`input-field min-w-0 max-w-full text-sm ${className}`}
       value={value ?? ""}
       onChange={(e) => {
         const id = parseInt(e.target.value);
@@ -62,4 +62,3 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
     </select>
   );
 }
-

@@ -7,7 +7,7 @@ import { StatusBadge } from "../../../../../shared/components/ui/feedback/Status
 import { TypeBadge } from "../TypeBadge";
 import { Users, Trash } from "../../../../../shared/components/icons";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Spinner } from "../../../../../shared/components/ui/feedback/Spinner";
+import { Button } from "../../../../../shared/components/ui/forms/Button";
 
 interface TableProps {
   sessions: Session[];
@@ -70,24 +70,29 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
         rowKey={(s) => String(s.id)}
         rowActions={(s) => (
           <div className="flex justify-end gap-2 flex-nowrap">
-            <button
+            <Button
               onClick={() => onOpen(s)}
               title={t("sessionTable.viewBtnTitle")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-primary-300 border border-primary-300/20 bg-transparent hover:bg-primary-300/8 transition-colors whitespace-nowrap"
+              variant="muted-primary"
+              size="sm"
+              icon={<Users size={13} />}
+              className="whitespace-nowrap"
             >
-              <Users size={13} />
               <span className="hidden sm:inline">{t("sessionTable.viewBtn")}</span>
               <span className="sm:hidden">{t("sessionTable.viewBtnShort")}</span>
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={() => onDelete(s.id)}
               disabled={deletingId === s.id}
               title={t("sessionTable.deleteTitle")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-warn border border-warn/20 bg-transparent hover:bg-warn/8 transition-colors whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+              variant="outline-danger"
+              size="sm"
+              icon={deletingId === s.id ? undefined : <Trash size={13} />}
+              loading={deletingId === s.id}
+              className="whitespace-nowrap"
             >
-              {deletingId === s.id ? <Spinner color="border-red-700" /> : <Trash size={13} />}
               <span>{t("sessionCard.deleting")}</span>
-            </button>
+            </Button>
           </div>
         )}
       />

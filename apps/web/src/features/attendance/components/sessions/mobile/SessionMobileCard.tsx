@@ -4,6 +4,7 @@ import { Session } from "../../../../../shared/models/Session";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
 import { Users, Trash } from "../../../../../shared/components/icons";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
+import { Button } from "../../../../../shared/components/ui/forms/Button";
 import { TypeBadge } from "../TypeBadge";
 
 interface TableProps {
@@ -39,19 +40,26 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
               </span>
               <span>{formatDateLong(s.createdAt)}</span>
             </div>
-            <div className="flex gap-2">
-              <button onClick={() => onOpen(s)}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 py-2 rounded-xl transition-colors">
-                <Users size={15} />
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <Button
+                variant="muted-primary"
+                size="md"
+                fullWidth
+                icon={<Users size={15} />}
+                onClick={() => onOpen(s)}
+              >
                 {t("sessionTable.viewBtn")}
-              </button>
-              <button onClick={() => onDelete(s.id)} disabled={deletingId === s.id}
-                className="flex-1 flex items-center justify-center gap-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 py-2 rounded-xl transition-colors disabled:opacity-40">
-                {deletingId === s.id
-                  ? <span className="w-3.5 h-3.5 rounded-full border-2 border-red-600 border-t-transparent animate-spin" />
-                  : <Trash size={15} />}
-                <span>{t("sessionCard.deleting")}</span>
-              </button>
+              </Button>
+              <Button
+                variant="outline-danger"
+                size="md"
+                fullWidth
+                icon={deletingId === s.id ? undefined : <Trash size={15} />}
+                loading={deletingId === s.id}
+                onClick={() => onDelete(s.id)}
+              >
+                {t("sessionCard.deleting")}
+              </Button>
             </div>
           </div>
         );
