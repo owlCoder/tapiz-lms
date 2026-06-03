@@ -8,6 +8,12 @@ export interface MaterialSummaryDto {
   sortOrder: number;
   subject_id: number;
   assistant_id: number;
+  isPublished: boolean;
+  isLocked: boolean;
+  publishAt: Date | null;
+  expiresAt: Date | null;
+  lockAfter: Date | null;
+  notifyOnPublish: boolean;
   attachmentCount: number;
   attachments: MaterialAttachmentDto[];
   createdAt: Date;
