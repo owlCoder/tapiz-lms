@@ -13,7 +13,7 @@ export function SlotCard({ slot, role, isBooked, onBook, onCancel, onDelete }: S
   const isFull = slot.bookingCount >= slot.maxBookings;
 
   const formatTime = (iso: string) =>
-    new Date(iso).toLocaleString("sr", {
+    new Date(iso).toLocaleString("sr-RS", {
       weekday: "short",
       month:   "short",
       day:     "numeric",
@@ -26,7 +26,7 @@ export function SlotCard({ slot, role, isBooked, onBook, onCancel, onDelete }: S
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-1">
           <div className="font-medium text-txt-1">
-            {formatTime(slot.startsAt)} — {new Date(slot.endsAt).toLocaleTimeString("sr", { hour: "2-digit", minute: "2-digit" })}
+            {formatTime(slot.startsAt)} — {new Date(slot.endsAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
           </div>
           {slot.location && (
             <div className="text-txt-3">📍 {slot.location}</div>

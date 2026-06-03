@@ -23,6 +23,7 @@ import { StudentQuizView } from "../../features/knowledge";
 import { StudentPracticalView } from "../../features/knowledge";
 import { SectionHeader } from "./dashboard/SectionHeader";
 import { SectionBlock } from "./dashboard/SectionBlock";
+import { StudentOfficeHoursPanel } from "../../features/officeHours";
 import { StudentDashboardHero } from "./dashboard/StudentDashboardHero";
 import { StudentDashboardLoading } from "./dashboard/StudentDashboardLoading";
 import { StudentAttendanceByTypeSection } from "./dashboard/StudentAttendanceByTypeSection";
@@ -230,6 +231,17 @@ export default function StudentDashboard() {
               <SectionBlock icon={<FileUpload size={16} />} title={t("student.blocks.practical")} delay={120}>
                 <div className="p-4.5">
                   <StudentPracticalView subjectId={subjectId} />
+                </div>
+              </SectionBlock>
+            </section>
+          )}
+
+          {subjectId && (
+            <section>
+              <SectionHeader number={sectionNumber()} title="Konsultacije" />
+              <SectionBlock icon={<Book size={16} />} title="Konsultacije" delay={130}>
+                <div className="p-4.5">
+                  <StudentOfficeHoursPanel subjectId={subjectId} />
                 </div>
               </SectionBlock>
             </section>

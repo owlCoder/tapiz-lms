@@ -46,7 +46,7 @@ export function ActivityTimeline({ items, loading }: ActivityTimelineProps) {
 
   const grouped = new Map<string, ActivityLogDto[]>();
   for (const item of items) {
-    const day = new Date(item.createdAt).toLocaleDateString("sr", {
+    const day = new Date(item.createdAt).toLocaleDateString("sr-RS", {
       weekday: "long",
       month:   "long",
       day:     "numeric",
@@ -74,7 +74,7 @@ export function ActivityTimeline({ items, loading }: ActivityTimelineProps) {
 
 function ActivityItem({ item }: { item: ActivityLogDto }) {
   const color = entityColor[item.entity] ?? "#6b7280";
-  const time  = new Date(item.createdAt).toLocaleTimeString("sr", {
+  const time  = new Date(item.createdAt).toLocaleTimeString("sr-RS", {
     hour:   "2-digit",
     minute: "2-digit",
   });
