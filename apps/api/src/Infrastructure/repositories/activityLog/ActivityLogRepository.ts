@@ -1,6 +1,6 @@
-import { eq, and, desc, gte } from "drizzle-orm";
+import { eq, and, desc, gte, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { activityLogs } from "../../db/schema";
+import { activityLogs, assistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
@@ -66,10 +66,19 @@ export class ActivityLogRepository {
   async getByFaculty(facultyId: number, days = 7): Promise<Result<ActivityLogDto[]>> {
     try {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      // Resolve all assistant IDs belonging to this faculty, then filter logs by assistantId.
+      // activity_logs.faculty_id is intentionally not populated at write time (no extra DB
+      // lookup in hot path), so we join through assistants instead.
+      const facultyAssistants = await this.db
+        .select({ id: assistants.id })
+        .from(assistants)
+        .where(eq(assistants.facultyId, facultyId));
+      if (facultyAssistants.length === 0) return Ok([]);
+      const ids = facultyAssistants.map((a) => a.id);
       const rows = await this.db
         .select()
         .from(activityLogs)
-        .where(and(eq(activityLogs.facultyId, facultyId), gte(activityLogs.createdAt, since)))
+        .where(and(inArray(activityLogs.assistantId, ids), gte(activityLogs.createdAt, since)))
         .orderBy(desc(activityLogs.createdAt))
         .limit(200);
       return Ok(rows.map(rowToDto));
