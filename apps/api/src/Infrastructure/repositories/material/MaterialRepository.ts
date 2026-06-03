@@ -150,16 +150,22 @@ export class MaterialRepository implements IMaterialRepository {
         .where(eq(materialAttachments.material_id, id));
 
       return Ok({
-        id:           m.id,
-        title:        m.title,
-        description:  m.description,
-        folder:       m.folder,
-        sortOrder:    m.sortOrder,
-        subject_id:   m.subject_id,
-        assistant_id: m.assistant_id,
-        attachments:  attachmentRows.map(mapAttachment),
-        createdAt:    m.createdAt,
-        updatedAt:    m.updatedAt,
+        id:              m.id,
+        title:           m.title,
+        description:     m.description,
+        folder:          m.folder,
+        sortOrder:       m.sortOrder,
+        subject_id:      m.subject_id,
+        assistant_id:    m.assistant_id,
+        isPublished:     m.isPublished,
+        isLocked:        m.isLocked,
+        attachments:     attachmentRows.map(mapAttachment),
+        publishAt:       m.publishAt       ?? null,
+        expiresAt:       m.expiresAt       ?? null,
+        lockAfter:       m.lockAfter       ?? null,
+        notifyOnPublish: m.notifyOnPublish ?? false,
+        createdAt:       m.createdAt,
+        updatedAt:       m.updatedAt,
       });
     } catch {
       return Err("Greška pri učitavanju materijala", StatusByCode[ErrorCode.INTERNAL]);

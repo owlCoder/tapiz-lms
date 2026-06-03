@@ -126,15 +126,20 @@ export class PostRepository implements IPostRepository {
       }));
 
       return Ok({
-        id:          post.id,
-        title:       post.title,
-        content:     post.content,
-        isPublished: post.isPublished,
-        subject_id:  post.subject_id,
-        assistant_id: post.assistant_id,
+        id:                 post.id,
+        title:              post.title,
+        content:            post.content,
+        isPublished:        post.isPublished,
+        subject_id:         post.subject_id,
+        assistant_id:       post.assistant_id,
         attachments,
-        createdAt:   post.createdAt,
-        updatedAt:   post.updatedAt,
+        publishAt:          post.publishAt          ?? null,
+        expiresAt:          post.expiresAt          ?? null,
+        lockAfter:          post.lockAfter           ?? null,
+        notifyOnPublish:    post.notifyOnPublish    ?? false,
+        publishToAllGroups: post.publishToAllGroups ?? false,
+        createdAt:          post.createdAt,
+        updatedAt:          post.updatedAt,
       });
     } catch {
       return Err("Greška pri učitavanju objave", StatusByCode[ErrorCode.INTERNAL]);
