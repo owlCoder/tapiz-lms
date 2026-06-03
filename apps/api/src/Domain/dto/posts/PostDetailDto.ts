@@ -8,6 +8,11 @@ export interface PostDetailDto {
   subject_id: number;
   assistant_id: number;
   attachments: PostAttachmentDto[];
+  publishAt: Date | null;
+  expiresAt: Date | null;
+  lockAfter: Date | null;
+  notifyOnPublish: boolean;
+  publishToAllGroups: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
