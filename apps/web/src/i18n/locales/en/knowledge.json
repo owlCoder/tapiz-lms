@@ -214,7 +214,10 @@
       "diffHard": "Hard",
       "discrimGood": "Good discrimination",
       "discrimFair": "Moderate",
-      "discrimPoor": "Poor / review"
+      "discrimPoor": "Poor / review",
+      "empty": "Not enough data for question statistics yet.",
+      "suspect_one": "{{count}} question has suspicious quality — review its wording.",
+      "suspect_other": "{{count}} questions have suspicious quality — review their wording."
     },
     "byTags": "By tags",
     "tagDistribTitle": "Balanced selection by tags",
@@ -308,5 +311,4 @@
     "errorQuizClosed": "The quiz submission deadline has passed"
   }
 }
-
 

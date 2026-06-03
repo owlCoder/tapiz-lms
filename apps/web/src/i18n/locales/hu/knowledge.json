@@ -213,7 +213,10 @@
       "diffHard": "Nehéz",
       "discrimGood": "Jó megkülönböztetés",
       "discrimFair": "Közepes",
-      "discrimPoor": "Gyenge / ellenőrizni"
+      "discrimPoor": "Gyenge / ellenőrizni",
+      "empty": "Még nincs elég adat a kérdésstatisztikához.",
+      "suspect_one": "{{count}} kérdés gyanús minőségű — ellenőrizd a megfogalmazását.",
+      "suspect_other": "{{count}} kérdés gyanús minőségű — ellenőrizd a megfogalmazásukat."
     },
     "byTags": "Címkék szerint",
     "tagDistribTitle": "Kiegyensúlyozott kiválasztás címkék szerint",

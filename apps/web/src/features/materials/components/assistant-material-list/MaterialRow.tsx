@@ -25,11 +25,12 @@ export function MaterialRow({
   onMoveUp,
   onMoveDown,
 }: MaterialRowProps) {
-  const { t } = useTranslation("subjects");
+  const { t, i18n } = useTranslation("subjects");
   const [editMaterial, setEditMaterial] = useState<MaterialDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
   const [showPublicLink, setShowPublicLink] = useState(false);
   const { showToast } = useToast();
+  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -103,7 +104,7 @@ export function MaterialRow({
               {material.publishAt && new Date(material.publishAt) > new Date() && (
                 <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[.12em] uppercase px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
                   {t("materials.scheduled")} &middot;{" "}
-                  {new Date(material.publishAt).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+                  {new Date(material.publishAt).toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                 </span>
               )}
             </div>

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 interface PostSchedulePanelProps {
   publishAt:             string;
   setPublishAt:          (v: string) => void;
@@ -23,13 +25,18 @@ export function PostSchedulePanel({
   setPublishToAllGroups,
   onClear,
 }: PostSchedulePanelProps) {
+  const { t } = useTranslation("subjects");
+
   return (
-    <div className="mt-3 space-y-3 border border-border bg-ink-300 p-3 text-sm">
-      <div className="text-xs font-semibold text-txt-2">Zakazano objavljivanje</div>
+    <div className="space-y-3 border border-border-hi bg-ink-300 p-3 text-sm">
+      <div className="space-y-1 border-b border-border pb-3">
+        <div className="text-xs font-semibold uppercase tracking-[.12em] text-txt-2">{t("posts.scheduleTitle")}</div>
+        <p className="text-xs text-txt-4">{t("posts.scheduleHint")}</p>
+      </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs text-txt-3">Objavi u</label>
+          <label className="mb-1 block text-xs text-txt-3">{t("posts.publishAtLabel")}</label>
           <input
             type="datetime-local"
             value={publishAt}
@@ -38,7 +45,7 @@ export function PostSchedulePanel({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs text-txt-3">Istekne u</label>
+          <label className="mb-1 block text-xs text-txt-3">{t("posts.expiresAtLabel")}</label>
           <input
             type="datetime-local"
             value={expiresAt}
@@ -55,7 +62,7 @@ export function PostSchedulePanel({
             checked={notifyOnPublish}
             onChange={(e) => setNotifyOnPublish(e.target.checked)}
           />
-          Pošalji notifikaciju pri objavi
+          {t("posts.notifyOnPublish")}
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-xs text-txt-2">
           <input
@@ -63,7 +70,7 @@ export function PostSchedulePanel({
             checked={publishToAllGroups}
             onChange={(e) => setPublishToAllGroups(e.target.checked)}
           />
-          Objavi svim grupama
+          {t("posts.publishToAllGroups")}
         </label>
       </div>
 
@@ -72,7 +79,7 @@ export function PostSchedulePanel({
         onClick={onClear}
         className="text-xs text-txt-3 underline"
       >
-        Obriši zakazivanje
+        {t("posts.clearSchedule")}
       </button>
     </div>
   );

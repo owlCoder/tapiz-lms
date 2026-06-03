@@ -213,7 +213,10 @@
       "diffHard": "Difficile",
       "discrimGood": "Bonne discrimination",
       "discrimFair": "Modérée",
-      "discrimPoor": "Faible / à vérifier"
+      "discrimPoor": "Faible / à vérifier",
+      "empty": "Pas encore assez de données pour les statistiques des questions.",
+      "suspect_one": "{{count}} question semble de qualité douteuse — vérifiez sa formulation.",
+      "suspect_other": "{{count}} questions semblent de qualité douteuse — vérifiez leur formulation."
     },
     "byTags": "Par étiquettes",
     "tagDistribTitle": "Sélection équilibrée par étiquettes",

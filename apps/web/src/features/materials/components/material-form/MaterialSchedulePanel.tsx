@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 interface MaterialSchedulePanelProps {
   publishAt:          string;
   setPublishAt:       (v: string) => void;
@@ -19,13 +21,18 @@ export function MaterialSchedulePanel({
   setNotifyOnPublish,
   onClear,
 }: MaterialSchedulePanelProps) {
+  const { t } = useTranslation("subjects");
+
   return (
-    <div className="mt-3 space-y-3 border border-border bg-ink-300 p-3 text-sm">
-      <div className="text-xs font-semibold text-txt-2">Zakazano objavljivanje</div>
+    <div className="space-y-3 border border-border-hi bg-ink-300 p-3 text-sm">
+      <div className="space-y-1 border-b border-border pb-3">
+        <div className="text-xs font-semibold uppercase tracking-[.12em] text-txt-2">{t("materials.scheduleTitle")}</div>
+        <p className="text-xs text-txt-4">{t("materials.scheduleHint")}</p>
+      </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs text-txt-3">Objavi u</label>
+          <label className="mb-1 block text-xs text-txt-3">{t("materials.publishAtLabel")}</label>
           <input
             type="datetime-local"
             value={publishAt}
@@ -34,7 +41,7 @@ export function MaterialSchedulePanel({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs text-txt-3">Istekne u</label>
+          <label className="mb-1 block text-xs text-txt-3">{t("materials.expiresAtLabel")}</label>
           <input
             type="datetime-local"
             value={expiresAt}
@@ -50,7 +57,7 @@ export function MaterialSchedulePanel({
           checked={notifyOnPublish}
           onChange={(e) => setNotifyOnPublish(e.target.checked)}
         />
-        Pošalji notifikaciju pri objavi
+        {t("materials.notifyOnPublish")}
       </label>
 
       <button
@@ -58,7 +65,7 @@ export function MaterialSchedulePanel({
         onClick={onClear}
         className="text-xs text-txt-3 underline"
       >
-        Obriši zakazivanje
+        {t("materials.clearSchedule")}
       </button>
     </div>
   );

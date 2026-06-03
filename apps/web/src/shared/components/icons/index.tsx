@@ -11,6 +11,7 @@ export {
   Report,
   QrCode,
   Layers,
+  OfficeHours,
   FileUpload,
   GraduationCap,
   University,

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../shared/queryKeys";
+import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
 import { quizService } from "../../services/knowledgeService";
 import {
   QuestionStatsEmptyState,
@@ -35,12 +36,10 @@ export function QuizQuestionStats({ quizId }: QuizQuestionStatsProps) {
       <p className="text-xs text-txt-4">{t("quiz.qstats.basedOn", { count: data.totalAttempts })}</p>
 
       {suspectCount > 0 && (
-        <div className="flex items-center gap-2 border border-warn/25 bg-warn/8 px-3 py-2 text-sm text-warn">
-          <span>⚠</span>
-          <span>
-            {suspectCount} {suspectCount === 1 ? "pitanje ima" : "pitanja imaju"} sumnjiv kvalitet — proverite formulaciju.
-          </span>
-        </div>
+        <InfoBanner
+          variant="warn"
+          text={t(`quiz.qstats.suspect_${suspectCount === 1 ? "one" : "other"}`, { count: suspectCount })}
+        />
       )}
 
       <QuestionStatsTable questions={data.questions} />

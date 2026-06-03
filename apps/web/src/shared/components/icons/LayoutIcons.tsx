@@ -1,6 +1,6 @@
 import { X, Grid, UserMinus, UserCog, History, ExternalLink } from "./ActionIcons";
 import { LockIcon, LogOut, User, UserCheck, EyeOff } from "./AuthIcons";
-import { BarChart, Book, Calendar, CheckSquare, Clipboard, Faculty, Home, Layers, QrCode, Report, Scan, Table, University, Users } from "./NavigationIcons";
+import { BarChart, Book, Calendar, CheckSquare, Clipboard, Faculty, Home, Layers, OfficeHours, QrCode, Report, Scan, Table, University, Users } from "./NavigationIcons";
 import { ActivityMenu, Compare, Info, Intersect, Megaphone, Repeat, FileText } from "./FeedbackIcons";
 import { Gear } from "./SettingsIcons";
 import { CalendarWeek, FormIcon } from "./FormsIcons";
@@ -23,6 +23,7 @@ export const Icons = {
   users:       <Users size={18} />,
   book:        <Book size={18} />,
   layers:      <Layers size={18} />,
+  officeHours: <OfficeHours size={18} />,
   calendar:    <Calendar size={18} />,
   calendarAlt: <CalendarWeek size={18} />,
   checkSquare: <CheckSquare size={18} />,

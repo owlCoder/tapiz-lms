@@ -2,17 +2,9 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { bankService, quizService } from "../../../services/knowledgeService";
+import { isoToLocalDatetimeInput } from "../../../../../utils/date";
 import type { QuizDetailDto, QuizSummaryDto } from "../../../models/Quiz";
 import type { FormMode, QuizFormState } from "../quiz-inline-form";
-
-function isoLocal(value: string | null) {
-  if (!value) return "";
-  const date = new Date(value);
-  const pad = (num: number) => String(num).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
-    date.getHours()
-  )}:${pad(date.getMinutes())}`;
-}
 
 function createEmptyForm(): QuizFormState {
   return {
@@ -36,8 +28,8 @@ function createEmptyForm(): QuizFormState {
 function formFromDetail(detail: QuizDetailDto, titlePrefix = ""): QuizFormState {
   return {
     title: titlePrefix + detail.title,
-    opensAt: isoLocal(detail.opensAt),
-    closesAt: isoLocal(detail.closesAt),
+    opensAt: isoToLocalDatetimeInput(detail.opensAt),
+    closesAt: isoToLocalDatetimeInput(detail.closesAt),
     durationMinutes: detail.durationMinutes ? String(detail.durationMinutes) : "",
     maxAttempts: String(detail.maxAttempts),
     shuffleQuestions: detail.shuffleQuestions,

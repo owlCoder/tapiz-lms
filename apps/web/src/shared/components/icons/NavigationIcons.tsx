@@ -94,6 +94,17 @@ export const Layers = ({ size = 18, className, style }: IconProps) => (
   </svg>
 );
 
+export const OfficeHours = ({ size = 18, className, style }: IconProps) => (
+  <svg {...base(null, size, style)} className={className}>
+    <path d="M8 3h8" />
+    <path d="M9 2v2M15 2v2" />
+    <rect x="4" y="5" width="16" height="15" rx="2" />
+    <path d="M4 10h16" />
+    <path d="M12 13v4" />
+    <path d="M12 13l2.5-1.5" />
+  </svg>
+);
+
 export const FileUpload = ({ size = 18, className, style }: IconProps) => (
   <svg {...base(null, size, style)} className={className}>
     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />

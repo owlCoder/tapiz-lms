@@ -7,6 +7,7 @@ import { FormQuestion } from "../models/FormQuestion";
 import { FormQuestionCard } from "./FormQuestionCard";
 import { Check, Edit, Plus, X } from "../../../shared/components/icons";
 import { FormError } from "../../../shared/components/ui/feedback/FormError";
+import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 
 interface Props {
   initialForm?: Form;
@@ -21,20 +22,13 @@ interface Props {
   onCancel: () => void;
 }
 
-function toDatetimeLocal(iso: string | null | undefined): string {
-  if (!iso) return "";
-  const d = new Date(iso);
-  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0, 16);
-}
-
 export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   const { t } = useTranslation("forms");
   const [title, setTitle] = useState(initialForm?.title ?? "");
   const [description, setDescription] = useState(initialForm?.description ?? "");
   const [publicToken] = useState(initialForm?.publicToken ?? "");
-  const [openAt, setOpenAt] = useState(toDatetimeLocal(initialForm?.openAt));
-  const [closeAt, setCloseAt] = useState(toDatetimeLocal(initialForm?.closeAt));
+  const [openAt, setOpenAt] = useState(isoToLocalDatetimeInput(initialForm?.openAt));
+  const [closeAt, setCloseAt] = useState(isoToLocalDatetimeInput(initialForm?.closeAt));
   const [questions, setQuestions] = useState<FormQuestion[]>(
     initialForm?.questions?.map((q) => ({ ...q, options: q.options ?? [] })) ?? [],
   );
@@ -81,8 +75,8 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         title: title.trim(),
         description: description.trim() || undefined,
         publicToken: publicToken.trim() || undefined,
-        openAt: openAt ? new Date(openAt).toISOString() : null,
-        closeAt: closeAt ? new Date(closeAt).toISOString() : null,
+        openAt: localDatetimeToIso(openAt),
+        closeAt: localDatetimeToIso(closeAt),
         questions: questions.map((q, idx) => ({ ...q, position: idx })),
       });
     } catch {

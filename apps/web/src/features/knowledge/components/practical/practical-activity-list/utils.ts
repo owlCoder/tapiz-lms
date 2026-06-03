@@ -1,4 +1,4 @@
-import { localDatetimeToIso } from "../../../../../utils/date";
+import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../../utils/date";
 import type { PracticalActivityDetailDto } from "../../../models/PracticalActivity";
 import type { ActivityFormState } from "./types";
 
@@ -11,13 +11,6 @@ export function formatDate(value: string | null) {
     hour: "2-digit",
     minute: "2-digit",
   });
-}
-
-function toIsoLocal(value: string | null) {
-  if (!value) return "";
-  const date = new Date(value);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
 export function emptyActivityForm(): ActivityFormState {
@@ -38,9 +31,9 @@ export function formFromDetail(detail: PracticalActivityDetailDto): ActivityForm
     title: detail.title,
     activityType: detail.activityType,
     description: detail.description,
-    visibleFrom: toIsoLocal(detail.visibleFrom),
-    uploadsOpenAt: toIsoLocal(detail.uploadsOpenAt),
-    uploadsCloseAt: toIsoLocal(detail.uploadsCloseAt),
+    visibleFrom: isoToLocalDatetimeInput(detail.visibleFrom),
+    uploadsOpenAt: isoToLocalDatetimeInput(detail.uploadsOpenAt),
+    uploadsCloseAt: isoToLocalDatetimeInput(detail.uploadsCloseAt),
     maxFileSizeMb: String(detail.maxFileSizeMb),
     allowedMimeTypes: detail.allowedMimeTypes,
   };

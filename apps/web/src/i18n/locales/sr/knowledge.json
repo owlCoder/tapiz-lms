@@ -214,7 +214,10 @@
       "diffHard": "Teško",
       "discrimGood": "Dobro razlikuje",
       "discrimFair": "Osrednje",
-      "discrimPoor": "Slabo / proveriti"
+      "discrimPoor": "Slabo / proveriti",
+      "empty": "Nema dovoljno podataka za statistiku pitanja.",
+      "suspect_one": "{{count}} pitanje ima sumnjiv kvalitet — proverite formulaciju.",
+      "suspect_other": "{{count}} pitanja imaju sumnjiv kvalitet — proverite formulaciju."
     },
     "byTags": "Po tagovima",
     "tagDistribTitle": "Balansirani izbor po tagovima",
@@ -308,5 +311,4 @@
     "errorQuizClosed": "Rok za predaju kviza je istekao"
   }
 }
-
 

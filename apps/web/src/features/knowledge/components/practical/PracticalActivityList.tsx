@@ -73,7 +73,7 @@ export function PracticalActivityList({ subjectId }: PracticalActivityListProps)
       {manager.activities.length === 0 && !manager.formMode ? (
         <PracticalActivitiesEmptyState />
       ) : (
-        <div className="space-y-2">
+        <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
           {manager.activities.map((activity) => (
             <PracticalActivityRow
               key={activity.id}

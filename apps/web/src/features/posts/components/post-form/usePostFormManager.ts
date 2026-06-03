@@ -23,7 +23,7 @@ export function usePostFormManager({
   const [title, setTitle] = useState(post?.title ?? "");
   const [content, setContent] = useState(post?.content ?? "");
   const [isPublished, setIsPublished] = useState(post?.isPublished ?? false);
-  const [showSchedule, setShowSchedule] = useState(Boolean(post?.publishAt || post?.expiresAt));
+  const [showSchedule, setShowSchedule] = useState(true);
   const [scheduleCleared, setScheduleCleared] = useState(false);
   const [publishAt, setPublishAtState] = useState(isoToLocalDatetimeInput(post?.publishAt));
   const [expiresAt, setExpiresAtState] = useState(isoToLocalDatetimeInput(post?.expiresAt));
@@ -155,7 +155,6 @@ export function usePostFormManager({
     setNotifyOnPublish(false);
     setPublishToAllGroups(false);
     setScheduleCleared(true);
-    setShowSchedule(false);
   };
 
   return {

@@ -1,7 +1,9 @@
+import { useTranslation } from "react-i18next";
+import { EmptyState } from "../../../../../shared/components/shared/EmptyState";
+import { BarChart } from "../../../../../shared/components/icons";
+
 export function QuestionStatsEmptyState() {
-  return (
-    <p className="text-sm text-center py-8 text-txt-4">
-      Nema dovoljno podataka (potrebne su završene predaje).
-    </p>
-  );
+  const { t } = useTranslation("knowledge");
+
+  return <EmptyState icon={<BarChart size={22} />} message={t("quiz.qstats.empty")} />;
 }

@@ -23,7 +23,7 @@ export function useMaterialFormManager({
   const [title, setTitle] = useState(material?.title ?? "");
   const [description, setDescription] = useState(material?.description ?? "");
   const [folder, setFolder] = useState(material?.folder ?? "");
-  const [showSchedule, setShowSchedule] = useState(Boolean(material?.publishAt || material?.expiresAt));
+  const [showSchedule, setShowSchedule] = useState(true);
   const [scheduleCleared, setScheduleCleared] = useState(false);
   const [publishAt, setPublishAtState] = useState(isoToLocalDatetimeInput(material?.publishAt));
   const [expiresAt, setExpiresAtState] = useState(isoToLocalDatetimeInput(material?.expiresAt));
@@ -151,7 +151,6 @@ export function useMaterialFormManager({
     setExpiresAtState("");
     setNotifyOnPublish(false);
     setScheduleCleared(true);
-    setShowSchedule(false);
   };
 
   return {

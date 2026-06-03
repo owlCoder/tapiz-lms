@@ -7,6 +7,7 @@ import { PostPublishToggle } from "./PostPublishToggle";
 import { PostSchedulePanel } from "./PostSchedulePanel";
 import type { PostFormProps } from "./types";
 import { usePostFormManager } from "./usePostFormManager";
+import { useTranslation } from "react-i18next";
 
 export function PostForm({
   subjectId,
@@ -16,6 +17,7 @@ export function PostForm({
   invalidateKey,
   inline = false,
 }: PostFormProps) {
+  const { t } = useTranslation("subjects");
   const manager = usePostFormManager({
     subjectId,
     post,
@@ -57,33 +59,27 @@ export function PostForm({
         onOpenFilePicker={manager.openFilePicker}
       />
 
-      <div>
+      <div className="space-y-3">
         <div className="flex items-center gap-3">
           <PostPublishToggle
             isPublished={manager.isPublished}
             onToggle={() => manager.setIsPublished(!manager.isPublished)}
           />
-          <button
-            type="button"
-            onClick={() => manager.setShowSchedule(!manager.showSchedule)}
-            className="text-xs text-txt-3 underline"
-          >
-            {manager.showSchedule ? "Sakrij zakazivanje" : "Zakaži"}
-          </button>
+          <span className="font-mono text-[10px] uppercase tracking-[.12em] text-txt-4">
+            {t("posts.scheduleInlineLabel")}
+          </span>
         </div>
-        {manager.showSchedule && (
-          <PostSchedulePanel
-            publishAt={manager.publishAt}
-            setPublishAt={manager.setPublishAt}
-            expiresAt={manager.expiresAt}
-            setExpiresAt={manager.setExpiresAt}
-            notifyOnPublish={manager.notifyOnPublish}
-            setNotifyOnPublish={manager.setNotifyOnPublish}
-            publishToAllGroups={manager.publishToAllGroups}
-            setPublishToAllGroups={manager.setPublishToAllGroups}
-            onClear={manager.clearSchedule}
-          />
-        )}
+        <PostSchedulePanel
+          publishAt={manager.publishAt}
+          setPublishAt={manager.setPublishAt}
+          expiresAt={manager.expiresAt}
+          setExpiresAt={manager.setExpiresAt}
+          notifyOnPublish={manager.notifyOnPublish}
+          setNotifyOnPublish={manager.setNotifyOnPublish}
+          publishToAllGroups={manager.publishToAllGroups}
+          setPublishToAllGroups={manager.setPublishToAllGroups}
+          onClear={manager.clearSchedule}
+        />
       </div>
 
       <FormError message={manager.error} />

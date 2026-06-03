@@ -88,7 +88,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.posts"),      to: "/assistant/posts",        icon: Icons.postClipboard, requiredFeature: "posts" },
           { label: t("nav.materials"),  to: "/assistant/materials",    icon: Icons.layers,      requiredFeature: "materials" },
           { label: t("nav.knowledge"),  to: "/assistant/knowledge",    icon: Icons.checkSquare, requiredFeature: "quizzes" },
-          { label: t("nav.officeHours"), to: "/assistant/office-hours", icon: Icons.calendarAlt },
+          { label: t("nav.officeHours"), to: "/assistant/office-hours", icon: Icons.officeHours },
         ],
       },
     },
@@ -133,4 +133,3 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
 
   ];
 }
-

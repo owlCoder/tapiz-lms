@@ -6,6 +6,7 @@ import { MaterialFormHeader } from "./MaterialFormHeader";
 import { MaterialSchedulePanel } from "./MaterialSchedulePanel";
 import { useMaterialFormManager } from "./useMaterialFormManager";
 import type { MaterialFormProps } from "./types";
+import { useTranslation } from "react-i18next";
 
 export function MaterialForm({
   subjectId,
@@ -16,6 +17,7 @@ export function MaterialForm({
   inline = false,
   folderSuggestions = [],
 }: MaterialFormProps) {
+  const { t } = useTranslation("subjects");
   const manager = useMaterialFormManager({
     subjectId,
     material,
@@ -60,25 +62,19 @@ export function MaterialForm({
         onOpenFilePicker={manager.openFilePicker}
       />
 
-      <div>
-        <button
-          type="button"
-          onClick={() => manager.setShowSchedule(!manager.showSchedule)}
-          className="text-xs text-txt-3 underline"
-        >
-          {manager.showSchedule ? "Sakrij zakazivanje" : "Zakaži objavljivanje"}
-        </button>
-        {manager.showSchedule && (
-          <MaterialSchedulePanel
-            publishAt={manager.publishAt}
-            setPublishAt={manager.setPublishAt}
-            expiresAt={manager.expiresAt}
-            setExpiresAt={manager.setExpiresAt}
-            notifyOnPublish={manager.notifyOnPublish}
-            setNotifyOnPublish={manager.setNotifyOnPublish}
-            onClear={manager.clearSchedule}
-          />
-        )}
+      <div className="space-y-3">
+        <span className="font-mono text-[10px] uppercase tracking-[.12em] text-txt-4">
+          {t("materials.scheduleInlineLabel")}
+        </span>
+        <MaterialSchedulePanel
+          publishAt={manager.publishAt}
+          setPublishAt={manager.setPublishAt}
+          expiresAt={manager.expiresAt}
+          setExpiresAt={manager.setExpiresAt}
+          notifyOnPublish={manager.notifyOnPublish}
+          setNotifyOnPublish={manager.setNotifyOnPublish}
+          onClear={manager.clearSchedule}
+        />
       </div>
 
       <FormError message={manager.error} />

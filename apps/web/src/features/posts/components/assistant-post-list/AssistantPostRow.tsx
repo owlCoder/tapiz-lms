@@ -20,10 +20,11 @@ export function AssistantPostRow({
   onDelete,
   onTogglePublish,
 }: AssistantPostRowProps) {
-  const { t } = useTranslation("subjects");
+  const { t, i18n } = useTranslation("subjects");
   const [editPost, setEditPost] = useState<PostDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
   const { showToast } = useToast();
+  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
 
   const handleDownload = async (attachmentId: number) => {
     try {
@@ -68,7 +69,7 @@ export function AssistantPostRow({
                     : "border-border-hi bg-transparent text-txt-4"
                 }`}
               >
-                {post.isPublished ? "Objavljeno" : "Nacrt"}
+                {post.isPublished ? t("posts.published") : t("posts.draft")}
               </span>
             </div>
 
@@ -79,7 +80,18 @@ export function AssistantPostRow({
               {post.attachmentCount > 0 && (
                 <span className="flex items-center gap-1">
                   <Icon.FileText size={10} />
-                  {post.attachmentCount} {post.attachmentCount === 1 ? "fajl" : "fajlova"}
+                  {t("posts.files_other", { count: post.attachmentCount })}
+                </span>
+              )}
+              {post.publishAt && new Date(post.publishAt) > new Date() && (
+                <span className="inline-flex items-center gap-1 border border-signal-400/30 bg-signal-400/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[.12em] text-signal-400">
+                  {t("posts.scheduled")} &middot;{" "}
+                  {new Date(post.publishAt).toLocaleString(locale, {
+                    day: "2-digit",
+                    month: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 </span>
               )}
             </div>
