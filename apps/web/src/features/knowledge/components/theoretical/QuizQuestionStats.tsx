@@ -35,10 +35,7 @@ export function QuizQuestionStats({ quizId }: QuizQuestionStatsProps) {
       <p className="text-xs text-txt-4">{t("quiz.qstats.basedOn", { count: data.totalAttempts })}</p>
 
       {suspectCount > 0 && (
-        <div
-          className="flex items-center gap-2 rounded px-3 py-2 text-sm"
-          style={{ background: "#f59e0b18", border: "1px solid #f59e0b44", color: "#b45309" }}
-        >
+        <div className="flex items-center gap-2 border border-warn/25 bg-warn/8 px-3 py-2 text-sm text-warn">
           <span>⚠</span>
           <span>
             {suspectCount} {suspectCount === 1 ? "pitanje ima" : "pitanja imaju"} sumnjiv kvalitet — proverite formulaciju.

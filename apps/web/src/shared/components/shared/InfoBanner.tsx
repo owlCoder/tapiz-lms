@@ -11,7 +11,7 @@ export function InfoBanner({ text, variant = "info", className = "" }: InfoBanne
     variant === "warn"
       ? "bg-warn/8 border-warn/25 text-warn"
       : variant === "lock"
-      ? "bg-yellow-300/10 border-yellow-500/40 text-yellow-600"
+      ? "bg-warn/8 border-warn/30 text-warn"
       : "bg-primary-500/10 border-primary-100 text-primary-500";
 
   const icon = variant === "lock"

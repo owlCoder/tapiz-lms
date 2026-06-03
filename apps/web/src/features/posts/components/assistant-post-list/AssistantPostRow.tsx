@@ -54,27 +54,27 @@ export function AssistantPostRow({
     <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300">
       <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start">
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="mt-0.5 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.08)] p-2">
-            <Icon.FileText size={14} className="text-[var(--color-primary-300)]" />
+          <div className="mt-0.5 shrink-0 border border-primary-300/12 bg-primary-300/8 p-2">
+            <Icon.FileText size={14} className="text-primary-300" />
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-semibold text-[var(--color-txt-1)]">{post.title}</span>
+              <span className="text-sm font-semibold text-txt-1">{post.title}</span>
               <span
                 className={`shrink-0 border px-1.5 py-0.5 text-[10px] font-semibold ${
                   post.isPublished
-                    ? "border-[rgba(77,214,163,0.25)] bg-[rgba(77,214,163,0.1)] text-[var(--color-good)]"
-                    : "border-[var(--color-border-hi)] bg-transparent text-[var(--color-txt-4)]"
+                    ? "border-good/25 bg-good/10 text-good"
+                    : "border-border-hi bg-transparent text-txt-4"
                 }`}
               >
                 {post.isPublished ? "Objavljeno" : "Nacrt"}
               </span>
             </div>
 
-            {post.contentPreview && <p className="line-clamp-2 text-xs text-[var(--color-txt-3)]">{post.contentPreview}</p>}
+            {post.contentPreview && <p className="line-clamp-2 text-xs text-txt-3">{post.contentPreview}</p>}
 
-            <div className="flex items-center gap-3 text-[11px] text-[var(--color-txt-4)]">
+            <div className="flex items-center gap-3 text-[11px] text-txt-4">
               <span>{timeAgo(post.createdAt)}</span>
               {post.attachmentCount > 0 && (
                 <span className="flex items-center gap-1">

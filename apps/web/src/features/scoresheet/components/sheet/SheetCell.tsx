@@ -41,15 +41,15 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
   if (isFormula) {
     const n = numVal(value);
     return (
-      <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-center bg-primary-50">
-        <span className="font-semibold text-primary-700">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
+      <td className="border-b border-r border-border bg-ink-300 px-3 py-2 text-xs text-center">
+        <span className="font-semibold text-primary-300">{n != null ? n.toFixed(2).replace(/\.?0+$/, "") : "—"}</span>
       </td>
     );
   }
 
   return (
     <td
-      className="border-b border-r border-gray-100 px-0 py-0 text-xs"
+      className="border-b border-r border-border px-0 py-0 text-xs"
       onDoubleClick={() => {
         if (!isReadOnly) setEditing(true);
       }}
@@ -67,7 +67,7 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
               if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); commit(); }
               if (e.key === "Escape") { setDraft(value); setEditing(false); }
             }}
-            className="w-full px-3 py-2 bg-primary-50 border-2 border-primary-400 outline-none text-gray-900 resize-none overflow-hidden"
+            className="w-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1 resize-none overflow-hidden"
             style={{ minWidth: 80, minHeight: 32 }}
             rows={1}
           />
@@ -75,12 +75,12 @@ export const Cell = memo(({ value, isFormula, isText, isReadOnly = false, rowId,
           <input autoFocus value={draft} type="number"
             onChange={(e) => setDraft(e.target.value)} onBlur={commit}
             onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") { setDraft(value); setEditing(false); } }}
-            className="w-full h-full px-3 py-2 bg-primary-50 border-2 border-primary-400 outline-none text-gray-900" style={{ minWidth: 80 }}
+            className="w-full h-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1" style={{ minWidth: 80 }}
           />
         )
       ) : (
         <div
-          className={`px-3 py-2 cursor-default min-h-8 ${!value ? "text-gray-300" : "text-gray-800"}`}
+          className={`px-3 py-2 cursor-default min-h-8 ${!value ? "text-txt-4" : "text-txt-2"}`}
           style={isText ? { whiteSpace: "pre-wrap", wordBreak: "break-word", minWidth: 80 } : {}}
         >
           {value || "—"}

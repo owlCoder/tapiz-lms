@@ -97,7 +97,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="bg-white w-full sm:max-w-lg sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col max-h-[80vh]"
+      <div className="bg-ink-200 border border-border w-full sm:max-w-lg flex flex-col max-h-[80vh]"
         style={{ animation: "var(--animate-scale-in)" }}>
 
         <AttendanceModalHeader session={session} onClose={onClose} />
@@ -109,10 +109,10 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
             <div className="flex flex-col flex-1 overflow-hidden">
               {/* Summary chips */}
               <div className="flex gap-2 px-5 pt-3 pb-0 shrink-0 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-xs font-medium px-2.5 py-1 rounded-lg">
+                <span className="inline-flex items-center gap-1.5 border border-good/25 bg-good/10 text-good text-xs font-medium px-2.5 py-1">
                   <CheckCircle size={12} />{presentCount} prisutnih
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-red-50 text-red-600 text-xs font-medium px-2.5 py-1 rounded-lg">
+                <span className="inline-flex items-center gap-1.5 border border-warn/25 bg-warn/10 text-warn text-xs font-medium px-2.5 py-1">
                   <X size={12} />{absentCount} odsutnih
                 </span>
               </div>
@@ -122,7 +122,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
                 <div className="flex gap-1.5 px-5 pt-2 pb-0 shrink-0 flex-wrap">
                   <button
                     onClick={() => setGrupaFilter(null)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${grupaFilter === null ? "bg-primary-100 text-primary-700" : "text-gray-400 hover:bg-gray-100 hover:text-gray-600"}`}
+                    className={`px-2.5 py-1 text-xs font-medium transition-colors ${grupaFilter === null ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:bg-ink-400 hover:text-txt-2"}`}
                   >
                     Sve grupe
                   </button>
@@ -130,7 +130,7 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
                     <button
                       key={g}
                       onClick={() => setGrupaFilter(grupaFilter === g ? null : g)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${grupaFilter === g ? "bg-primary-100 text-primary-700" : "text-gray-400 hover:bg-gray-100 hover:text-gray-600"}`}
+                      className={`px-2.5 py-1 text-xs font-medium transition-colors ${grupaFilter === g ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:bg-ink-400 hover:text-txt-2"}`}
                     >
                       Grupa {g}
                     </button>
@@ -143,8 +143,8 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
                 {tabs.map((tabItem) => (
                   <Tooltip key={tabItem.id} text={tabItem.tooltip} position="bottom">
                     <button onClick={() => handleTabChange(tabItem.id)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                        tab === tabItem.id ? "bg-primary-50 text-primary-700" : "text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${
+                        tab === tabItem.id ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:text-txt-2 hover:bg-ink-400"
                       }`}>
                       {tabItem.label}
                     </button>

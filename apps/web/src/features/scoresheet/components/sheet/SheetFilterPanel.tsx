@@ -98,7 +98,7 @@ function ConditionCard({
           <button
             type="button"
             onClick={() => onRemove(condition.id)}
-            className="h-[42px] w-full border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-red-100 hover:bg-red-50 hover:text-red-600 sm:w-11"
+            className="h-10.5 w-full border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-warn/30 hover:bg-warn/8 hover:text-warn sm:w-11"
             aria-label={t("filter.reset")}
           >
             ×
@@ -135,12 +135,12 @@ export function SheetFilterPanel({
       }}
     >
       <div className="mb-4 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center bg-primary-50">
-          <Intersect size={18} className="text-primary-600" />
+        <div className="flex h-10 w-10 items-center justify-center bg-primary-300/10">
+          <Intersect size={18} className="text-primary-300" />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">{t("filter.subtitle")}</h3>
-          <p className="mt-0.5 text-xs text-primary-600">{t("filter.helper")}</p>
+          <h3 className="text-base font-semibold text-txt-1">{t("filter.subtitle")}</h3>
+          <p className="mt-0.5 text-xs text-primary-300">{t("filter.helper")}</p>
         </div>
       </div>
 

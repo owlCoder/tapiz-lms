@@ -40,12 +40,12 @@ export function SubjectForm({
   return (
     <div className="form-panel">
       <div className="flex items-center gap-3 mb-5">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-          {mode === "edit" ? <Edit size={18} className="text-primary-600" /> : <Plus size={18} className="text-primary-600" />}
+        <div className="flex items-center justify-center w-10 h-10 bg-primary-300/10">
+          {mode === "edit" ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">{mode === "edit" ? t("form.editTitle") : t("form.createTitle")}</h3>
-          <p className="text-xs text-primary-600 mt-0.5">{t("form.subtitle")}</p>
+          <h3 className="text-base font-semibold text-txt-1">{mode === "edit" ? t("form.editTitle") : t("form.createTitle")}</h3>
+          <p className="text-xs text-primary-300 mt-0.5">{t("form.subtitle")}</p>
         </div>
       </div>
 
@@ -89,15 +89,15 @@ export function SubjectForm({
                   ))}
                 </select>
                 {smerBadge && (
-                  <span className={`shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge.bg} ${smerBadge.text}`}>
+                  <span className={`shrink-0 px-2 py-0.5 text-xs font-semibold ${smerBadge.bg} ${smerBadge.text}`}>
                     {smer}
                   </span>
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2 px-3 h-9.5 rounded-lg bg-gray-50 border border-gray-200">
-                <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
-                <span className="ml-auto text-[10px] font-medium text-amber-600">{t("form.majorReadonly")}</span>
+              <div className="flex items-center gap-2 px-3 h-9.5 border border-border bg-ink-300">
+                <span className={`px-2 py-0.5 text-xs font-semibold ${smerBadge?.bg} ${smerBadge?.text}`}>{smer}</span>
+                <span className="ml-auto text-[10px] font-medium text-warn">{t("form.majorReadonly")}</span>
               </div>
             )}
           </div>

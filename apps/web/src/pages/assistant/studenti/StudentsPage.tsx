@@ -90,7 +90,7 @@ export default function StudentsPage() {
           <>
             <PageHeader
               title={t("studentsPage.title")}
-              icon={<Users size={18} className="mt-1 text-primary-600" />}
+              icon={<Users size={18} className="mt-1 text-primary-300" />}
               subtitle={
                 search
                   ? t("studentsPage.subtitleSearch", { count: total, search })

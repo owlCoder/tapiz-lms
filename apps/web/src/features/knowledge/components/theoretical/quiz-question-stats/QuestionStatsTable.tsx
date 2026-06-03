@@ -59,8 +59,7 @@ export function QuestionStatsTable({ questions }: QuestionStatsTableProps) {
       header: "Quality",
       cell: (q) => q.suspectFlag ? (
         <span
-          className="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium"
-          style={{ background: "#f59e0b22", color: "#f59e0b" }}
+          className="inline-block border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-[11px] font-medium text-warn"
           title="Sumnjiva formulacija pitanja"
         >
           ⚠ suspect

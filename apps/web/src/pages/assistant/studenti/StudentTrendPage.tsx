@@ -98,7 +98,7 @@ export default function StudentTrendPage() {
       {loadingStudents ? <SkeletonStudentsTrendPage /> : (
         <div className="space-y-5 animate-fade-in-up">
           <PageHeader
-            icon={<User size={18} className="text-primary-600 mt-1" />}
+            icon={<User size={18} className="text-primary-300 mt-1" />}
             title={t("trendPage.title")}
             subtitle={t("trendPage.subtitle")}
           />

@@ -113,13 +113,13 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
       {filter.filterState.active && <InfoBanner text={t("filter.activeModeBanner")} />}
 
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
+        <div className="flex gap-1 bg-ink-300 border border-border p-1">
           {(["grid", "stats"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => layout.onTabChange(tab)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                layout.activeTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+              className={`px-4 py-1.5 text-sm font-medium transition-all ${
+                layout.activeTab === tab ? "bg-ink-100 text-txt-1" : "text-txt-3 hover:text-txt-2"
               }`}
             >
               {tab === "grid" ? (

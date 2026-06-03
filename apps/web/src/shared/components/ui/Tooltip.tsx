@@ -30,9 +30,10 @@ export function Tooltip({ text, children, position = "top", align = "center", wi
         {text}
         <span
           className={`absolute left-1/2 -translate-x-1/2 w-0 h-0 border-x-4 border-x-transparent
-            ${position === "top"
-              ? "top-full border-t-4 border-t-border-hi"
-              : "bottom-full border-b-4 border-b-border-hi"}`}
+            ${position === "top" ? "top-full border-t-4" : "bottom-full border-b-4"}`}
+          style={position === "top"
+            ? { borderTopColor: "var(--color-border-hi)" }
+            : { borderBottomColor: "var(--color-border-hi)" }}
         />
       </span>
     </span>
