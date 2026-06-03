@@ -3,6 +3,8 @@ import type { ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { materialService } from "../../services/materialService";
+import { draftService } from "../../../drafts/draftService";
+import { useDraftAutosave } from "../../../drafts/useDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
 import type { MaterialFormManager, MaterialFormProps } from "./types";
 import type { MaterialAttachmentDto } from "../../models/MaterialAttachmentDto";
@@ -35,6 +37,15 @@ export function useMaterialFormManager({
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  useDraftAutosave({
+    entityType: "material",
+    subjectId,
+    entityId:  material?.id ?? null,
+    title,
+    content:   description,
+    enabled:   true,
+  });
+
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!title.trim()) throw new Error("Naslov je obavezan");
@@ -47,6 +58,7 @@ export function useMaterialFormManager({
 
       if (isEdit) {
         await materialService.update(material.id, { title, description, folder, ...scheduleFields });
+        draftService.delete("material", material.id).catch(() => undefined);
         return;
       }
 
@@ -55,6 +67,7 @@ export function useMaterialFormManager({
       for (const file of pendingFiles) {
         await materialService.uploadAttachment(newId, file);
       }
+      draftService.delete("material", null).catch(() => undefined);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: invalidateKey });

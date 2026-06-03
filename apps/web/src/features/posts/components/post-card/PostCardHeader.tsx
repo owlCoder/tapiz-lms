@@ -41,7 +41,7 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
           {post.publishAt && new Date(post.publishAt) > new Date() && (
             <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[.12em] uppercase px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
               {t("posts.scheduled")} &middot;{" "}
-              {new Date(post.publishAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+              {new Date(post.publishAt).toLocaleString("sr-RS", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
             </span>
           )}
         </div>

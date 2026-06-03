@@ -45,7 +45,8 @@
       "quizzes": "QUIZZES",
       "practical": "PRACTICAL ACTIVITIES",
       "attendanceByType": "ATTENDANCE BY SESSION TYPE",
-      "about": "ABOUT APP"
+      "about": "ABOUT APP",
+      "officeHours": "OFFICE HOURS"
     },
     "blocks": {
       "enrollment": "COURSE ENROLLMENT",
@@ -55,7 +56,8 @@
       "materials": "MATERIALS",
       "quizzes": "QUIZZES",
       "practical": "PRACTICAL ACTIVITIES",
-      "subjectSelection": "SUBJECT SELECTION"
+      "subjectSelection": "SUBJECT SELECTION",
+      "officeHours": "Office Hours"
     },
     "attendance": {
       "attendanceCard": "ATTENDANCE",

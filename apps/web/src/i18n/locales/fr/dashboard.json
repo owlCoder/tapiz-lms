@@ -45,7 +45,8 @@
       "quizzes": "QUIZZES",
       "practical": "ACTIVITÉS PRATIQUES",
       "attendanceByType": "PRÉSENCE PAR TYPE DE SÉANCE",
-      "about": "À PROPOS DE L'APPLICATION"
+      "about": "À PROPOS DE L'APPLICATION",
+      "officeHours": "HEURES DE CONSULTATION"
     },
     "blocks": {
       "enrollment": "INSCRIPTION AUX COURS",
@@ -55,7 +56,8 @@
       "materials": "DOCUMENTS",
       "quizzes": "QUIZZES",
       "practical": "ACTIVITÉS PRATIQUES",
-      "subjectSelection": "SÉLECTION DE LA MATIÈRE"
+      "subjectSelection": "SÉLECTION DE LA MATIÈRE",
+      "officeHours": "Heures de consultation"
     },
     "attendance": {
       "attendanceCard": "PRÉSENCE",

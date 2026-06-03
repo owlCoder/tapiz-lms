@@ -45,7 +45,8 @@
       "quizzes": "КВИЗОВИ",
       "practical": "ПРАКТИЧНЕ АКТИВНОСТИ",
       "attendanceByType": "ПРИСУСТВО ПО ТИПУ НАСТАВЕ",
-      "about": "О АПЛИКАЦИЈИ"
+      "about": "О АПЛИКАЦИЈИ",
+      "officeHours": "КОНСУЛТАЦИЈЕ"
     },
     "blocks": {
       "enrollment": "УПИС НА ПРЕДМЕТЕ",
@@ -55,7 +56,8 @@
       "materials": "МАТЕРИЈАЛИ",
       "quizzes": "КВИЗОВИ",
       "practical": "ПРАКТИЧНЕ АКТИВНОСТИ",
-      "subjectSelection": "ИЗБОР ПРЕДМЕТА"
+      "subjectSelection": "ИЗБОР ПРЕДМЕТА",
+      "officeHours": "Консултације"
     },
     "attendance": {
       "attendanceCard": "ПРИСУСТВО",

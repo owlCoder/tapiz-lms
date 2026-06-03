@@ -45,7 +45,8 @@
       "quizzes": "KVIZEK",
       "practical": "GYAKORLATI TEVÉKENYSÉGEK",
       "attendanceByType": "JELENLÉT ALKALOM TÍPUS SZERINT",
-      "about": "AZ ALKALMAZÁSRÓL"
+      "about": "AZ ALKALMAZÁSRÓL",
+      "officeHours": "FOGADÓÓRÁK"
     },
     "blocks": {
       "enrollment": "TÁRGYFELVÉTEL",
@@ -55,7 +56,8 @@
       "materials": "ANYAGOK",
       "quizzes": "KVIZEK",
       "practical": "GYAKORLATI TEVÉKENYSÉGEK",
-      "subjectSelection": "TÁRGY VÁLASZTÁS"
+      "subjectSelection": "TÁRGY VÁLASZTÁS",
+      "officeHours": "Fogadóórák"
     },
     "attendance": {
       "attendanceCard": "JELENLÉT",

@@ -238,8 +238,8 @@ export default function StudentDashboard() {
 
           {subjectId && (
             <section>
-              <SectionHeader number={sectionNumber()} title="Konsultacije" />
-              <SectionBlock icon={<Book size={16} />} title="Konsultacije" delay={130}>
+              <SectionHeader number={sectionNumber()} title={t("student.sections.officeHours")} />
+              <SectionBlock icon={<Book size={16} />} title={t("student.blocks.officeHours")} delay={130}>
                 <div className="p-4.5">
                   <StudentOfficeHoursPanel subjectId={subjectId} />
                 </div>
