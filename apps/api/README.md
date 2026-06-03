@@ -30,6 +30,29 @@ Copy `.env.example` to `.env` and fill in values. Required variables:
 | `MAIL_SERVICE_URL` / `MAIL_SERVICE_SECRET` | Mail service |
 | `STORAGE_SERVICE_URL` / `STORAGE_SERVICE_SECRET` | Storage service |
 
+## Vercel
+
+This API is designed to run on Vercel Node.js serverless functions through [api/index.ts](api/index.ts).
+
+Required production env vars on Vercel:
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection |
+| `VALKEY_URL` | Valkey/Redis connection |
+| `JWT_SECRET` | JWT signing |
+| `CRON_SECRET` | Scheduled endpoint protection |
+| `CLIENT_URL` | Allowed frontend origin(s), comma-separated |
+| `MAIL_SERVICE_URL` / `MAIL_SERVICE_SECRET` | Mail microservice |
+| `STORAGE_SERVICE_URL` / `STORAGE_SERVICE_SECRET` | Storage microservice |
+| `PDF_SERVICE_URL` | PDF microservice |
+| `EXCEL_SERVICE_URL` | Excel microservice |
+
+Notes:
+
+- The Vercel bridge disables the default body parser and forwards request/response streams so file downloads work correctly in serverless mode.
+- For production, set `STORAGE_SERVICE_URL`, `MAIL_SERVICE_URL`, `PDF_SERVICE_URL`, and `EXCEL_SERVICE_URL` to deployed HTTPS service URLs, not localhost values.
+
 ## Scheduled Jobs
 
 See [CRONS.md](CRONS.md) for the full list of scheduled endpoints, how they are triggered, and setup instructions.

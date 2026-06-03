@@ -1,9 +1,13 @@
 import "dotenv/config";
 
 import type { IncomingMessage, ServerResponse } from "http";
+import { Readable } from "stream";
 import { app } from "../src/app";
 
-export const config = { runtime: "nodejs" };
+export const config = {
+  runtime: "nodejs",
+  api: { bodyParser: false },
+};
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   return bridge(req, res);
@@ -37,6 +41,17 @@ async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
   const webRes = await app.fetch(webReq);
   res.writeHead(webRes.status, Object.fromEntries(webRes.headers.entries()));
-  const responseBody = await webRes.arrayBuffer();
-  res.end(Buffer.from(responseBody));
+
+  if (!webRes.body) {
+    res.end();
+    return;
+  }
+
+  await new Promise<void>((resolve, reject) => {
+    const stream = Readable.fromWeb(webRes.body as any);
+    stream.on("error", reject);
+    res.on("error", reject);
+    res.on("finish", resolve);
+    stream.pipe(res);
+  });
 }
