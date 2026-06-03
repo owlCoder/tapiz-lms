@@ -82,6 +82,7 @@
     "remaining": "{{count}} supplémentaire(s) autorisé(s)"
   },
   "assistant": {
+    "heroFallback": "assistant",
     "kpi": {
       "registeredStudents": "ÉTUDIANTS INSCRITS",
       "onSubjects": "sur {{count}} matières",
@@ -131,6 +132,30 @@
       "departmentLabel": "DÉPARTEMENT",
       "chairLabel": "CHAIRE",
       "notAssigned": "Non assigné"
+    }
+  },
+  "activity": {
+    "title": "Activité récente",
+    "empty": "Aucune activité",
+    "rangeDays": "{{count}} j",
+    "entities": {
+      "post": "Publication",
+      "material": "Matériel",
+      "quiz": "Quiz",
+      "form": "Formulaire",
+      "session": "Séance",
+      "scoresheet": "Barème",
+      "practical": "Activité"
+    },
+    "actions": {
+      "created": "créée",
+      "updated": "modifiée",
+      "deleted": "supprimée",
+      "published": "publiée",
+      "unpublished": "retirée",
+      "locked": "verrouillée",
+      "graded": "notée",
+      "submitted": "soumise"
     }
   },
   "admin": {
@@ -335,6 +360,7 @@
       "licenseStatus": "STATUT DE LA LICENCE",
       "facultyOverview": "APERÇU DE LA FACULTÉ",
       "modules": "MODULES",
+      "subjectAnalytics": "ANALYTIQUE PAR MATIÈRE",
       "about": "À PROPOS DE L'APPLICATION"
     },
     "kpi": {

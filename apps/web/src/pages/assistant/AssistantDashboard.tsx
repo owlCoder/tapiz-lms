@@ -14,11 +14,13 @@ import { useAssistantDashboardData } from "./dashboard/hooks";
 import { DASHBOARD_PAGE_SIZE, DASH_PLACEHOLDER } from "./dashboard/constants";
 import { buildHeroPills, buildKpiSparks, buildQuickLinks } from "./dashboard/view-model";
 import apiClient from "../../services/apiClient";
+import { latinToCyrillic } from "../../utils/latinToCyrillic";
+
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 export default function AssistantDashboard() {
-  const { t } = useNamespace("dashboard");
+  const { t, i18n } = useNamespace("dashboard");
   const { user } = useAuth();
   const { data: profile } = useAssistantProfile();
   const {
@@ -49,6 +51,9 @@ export default function AssistantDashboard() {
   });
   const departmentName = departments.find((d) => d.id === user?.departmentId)?.name ?? null;
   const chairName = chairs.find((ch) => ch.id === user?.chairId)?.name ?? null;
+  const isCyrillic = i18n.language === "sr-Cyrl";
+  const institutionLabel = (value: string | null) =>
+    value && isCyrillic ? latinToCyrillic(value) : value;
   const [now, setNow] = useState(new Date());
   const [notifOpen, setNotifOpen] = useState(false);
   const [weeklyPage, setWeeklyPage] = useState(1);
@@ -105,7 +110,7 @@ export default function AssistantDashboard() {
         <div className="flex flex-col gap-0">
           <DashboardHero
             now={now}
-            firstName={profile?.firstName ?? user?.firstName ?? "asistent"}
+            firstName={profile?.firstName ?? user?.firstName ?? t("assistant.heroFallback")}
             activeSubjCount={activeSubjCount}
             weeklyTotalSessions={weeklyTotalSessions}
             uniqueAtRiskCount={uniqueAtRisk.length}
@@ -128,11 +133,11 @@ export default function AssistantDashboard() {
                 <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
                   <div className="flex flex-col p-4 bg-ink-200">
                     <span className="font-mono text-[9.5px] tracking-[.18em] text-txt-4 uppercase">{t("assistant.institutionCard.departmentLabel")}</span>
-                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{departmentName ?? t("assistant.institutionCard.notAssigned")}</span>
+                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(departmentName) ?? t("assistant.institutionCard.notAssigned")}</span>
                   </div>
                   <div className="flex flex-col p-4 bg-ink-200">
                     <span className="font-mono text-[9.5px] tracking-[.18em] text-txt-4 uppercase">{t("assistant.institutionCard.chairLabel")}</span>
-                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{chairName ?? t("assistant.institutionCard.notAssigned")}</span>
+                    <span className="mt-1 font-semibold text-txt-1 text-[14px]">{institutionLabel(chairName) ?? t("assistant.institutionCard.notAssigned")}</span>
                   </div>
                 </div>
               </section>
@@ -225,7 +230,7 @@ export default function AssistantDashboard() {
               </div>
             </section>
             <section>
-              <SectionHeader num="07" title="Nedavna aktivnost" />
+              <SectionHeader num="07" title={t("activity.title")} />
               <ActivityTimelinePanel />
             </section>
             <section>

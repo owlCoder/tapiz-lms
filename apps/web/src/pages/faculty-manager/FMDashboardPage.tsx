@@ -181,13 +181,13 @@ export default function FMDashboardPage() {
 
           {/* 03 · Analytics KPI */}
           <section>
-            <SectionHeader num="03" title="Analitika po predmetima" />
+            <SectionHeader num="03" title={t("fm.sections.subjectAnalytics")} />
             <FacultyKpiDashboard />
           </section>
 
           {/* 04 · Activity timeline */}
           <section>
-            <SectionHeader num="04" title="Nedavna aktivnost" />
+            <SectionHeader num="04" title={t("activity.title")} />
             <ActivityTimelinePanel mode="faculty" />
           </section>
 

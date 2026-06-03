@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useMyActivity, useFacultyActivity } from "../hooks/useActivityLog";
 import { ActivityTimeline } from "./ActivityTimeline";
 
@@ -13,13 +14,14 @@ function useActivityData(mode: "my" | "faculty", days: number) {
 }
 
 export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProps) {
+  const { t } = useNamespace("dashboard");
   const [days, setDays] = useState(7);
   const { data = [], isLoading } = useActivityData(mode, days);
 
   return (
     <div className="bg-ink-200 border border-border p-4">
       <div className="mb-3 flex items-center gap-2">
-        <span className="text-sm font-medium text-txt-1">Nedavna aktivnost</span>
+        <span className="text-sm font-medium text-txt-1">{t("activity.title")}</span>
         <div className="ml-auto flex gap-1">
           {([7, 14, 30] as const).map((d) => (
             <button
@@ -32,7 +34,7 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
                   : "bg-ink-300 text-txt-2 hover:bg-ink-400"
               }`}
             >
-              {d}d
+              {t("activity.rangeDays", { count: d })}
             </button>
           ))}
         </div>

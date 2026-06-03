@@ -82,6 +82,7 @@
     "remaining": "{{count}} more allowed"
   },
   "assistant": {
+    "heroFallback": "assistant",
     "kpi": {
       "registeredStudents": "REGISTERED STUDENTS",
       "onSubjects": "on {{count}} subjects",
@@ -131,6 +132,30 @@
       "departmentLabel": "DEPARTMENT",
       "chairLabel": "CHAIR",
       "notAssigned": "Not assigned"
+    }
+  },
+  "activity": {
+    "title": "Recent activity",
+    "empty": "No activity yet",
+    "rangeDays": "{{count}}d",
+    "entities": {
+      "post": "Post",
+      "material": "Material",
+      "quiz": "Quiz",
+      "form": "Form",
+      "session": "Session",
+      "scoresheet": "Scoresheet",
+      "practical": "Activity"
+    },
+    "actions": {
+      "created": "created",
+      "updated": "updated",
+      "deleted": "deleted",
+      "published": "published",
+      "unpublished": "unpublished",
+      "locked": "locked",
+      "graded": "graded",
+      "submitted": "submitted"
     }
   },
   "admin": {
@@ -335,6 +360,7 @@
       "licenseStatus": "LICENSE STATUS",
       "facultyOverview": "FACULTY OVERVIEW",
       "modules": "MODULES",
+      "subjectAnalytics": "SUBJECT ANALYTICS",
       "about": "ABOUT APP"
     },
     "kpi": {

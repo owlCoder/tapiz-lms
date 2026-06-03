@@ -82,6 +82,7 @@
     "remaining": "још {{count}} дозвољено"
   },
   "assistant": {
+    "heroFallback": "асистент",
     "kpi": {
       "registeredStudents": "РЕГИСТРОВАНИ СТУДЕНТИ",
       "onSubjects": "на {{count}} предмета",
@@ -131,6 +132,30 @@
       "departmentLabel": "ДЕПАРТМАН",
       "chairLabel": "КАТЕДРА",
       "notAssigned": "Није додељен"
+    }
+  },
+  "activity": {
+    "title": "Недавна активност",
+    "empty": "Нема активности",
+    "rangeDays": "{{count}}д",
+    "entities": {
+      "post": "Објава",
+      "material": "Материјал",
+      "quiz": "Квиз",
+      "form": "Форма",
+      "session": "Сеанса",
+      "scoresheet": "Таблица",
+      "practical": "Активност"
+    },
+    "actions": {
+      "created": "креирана",
+      "updated": "измењена",
+      "deleted": "обрисана",
+      "published": "објављена",
+      "unpublished": "повучена",
+      "locked": "закључана",
+      "graded": "оцењена",
+      "submitted": "предата"
     }
   },
   "admin": {
@@ -335,6 +360,7 @@
       "licenseStatus": "СТАТУС ЛИЦЕНЦЕ",
       "facultyOverview": "ПРЕГЛЕД ФАКУЛТЕТА",
       "modules": "МОДУЛИ",
+      "subjectAnalytics": "АНАЛИТИКА ПО ПРЕДМЕТИМА",
       "about": "О АПЛИКАЦИЈИ"
     },
     "kpi": {

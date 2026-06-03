@@ -82,6 +82,7 @@
     "remaining": "Még {{count}} megengedett"
   },
   "assistant": {
+    "heroFallback": "asszisztens",
     "kpi": {
       "registeredStudents": "REGISZTRÁLT HALLGATÓK",
       "onSubjects": "{{count}} tárgyon",
@@ -131,6 +132,30 @@
       "departmentLabel": "TANSZÉK",
       "chairLabel": "SZÉK",
       "notAssigned": "Nincs hozzárendelve"
+    }
+  },
+  "activity": {
+    "title": "Legutóbbi aktivitás",
+    "empty": "Nincs aktivitás",
+    "rangeDays": "{{count}} n",
+    "entities": {
+      "post": "Bejegyzés",
+      "material": "Anyag",
+      "quiz": "Kvíz",
+      "form": "Űrlap",
+      "session": "Óra",
+      "scoresheet": "Ponttábla",
+      "practical": "Aktivitás"
+    },
+    "actions": {
+      "created": "létrehozva",
+      "updated": "módosítva",
+      "deleted": "törölve",
+      "published": "közzétéve",
+      "unpublished": "visszavonva",
+      "locked": "lezárva",
+      "graded": "értékelve",
+      "submitted": "beküldve"
     }
   },
   "admin": {
@@ -335,6 +360,7 @@
       "licenseStatus": "LICENC ÁLLAPOT",
       "facultyOverview": "KARI ÁTTEKINTÉS",
       "modules": "MODULOK",
+      "subjectAnalytics": "TANTÁRGYI ANALITIKA",
       "about": "AZ ALKALMAZÁSRÓL"
     },
     "kpi": {

@@ -82,6 +82,7 @@
     "remaining": "još {{count}} dozvoljeno"
   },
   "assistant": {
+    "heroFallback": "asistent",
     "kpi": {
       "registeredStudents": "REGISTROVANI STUDENTI",
       "onSubjects": "na {{count}} predmeta",
@@ -131,6 +132,30 @@
       "departmentLabel": "DEPARTMAN",
       "chairLabel": "KATEDRA",
       "notAssigned": "Nije dodeljen"
+    }
+  },
+  "activity": {
+    "title": "Nedavna aktivnost",
+    "empty": "Nema aktivnosti",
+    "rangeDays": "{{count}}d",
+    "entities": {
+      "post": "Objava",
+      "material": "Materijal",
+      "quiz": "Kviz",
+      "form": "Forma",
+      "session": "Seansa",
+      "scoresheet": "Tablica",
+      "practical": "Aktivnost"
+    },
+    "actions": {
+      "created": "kreirana",
+      "updated": "izmenjena",
+      "deleted": "obrisana",
+      "published": "objavljena",
+      "unpublished": "povučena",
+      "locked": "zaključana",
+      "graded": "ocenjena",
+      "submitted": "predata"
     }
   },
   "admin": {
@@ -335,6 +360,7 @@
       "licenseStatus": "STATUS LICENCE",
       "facultyOverview": "PREGLED FAKULTETA",
       "modules": "MODULI",
+      "subjectAnalytics": "ANALITIKA PO PREDMETIMA",
       "about": "O APLIKACIJI"
     },
     "kpi": {
