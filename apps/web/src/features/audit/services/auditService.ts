@@ -17,6 +17,4 @@ export const auditService = {
     if (action) params.set("action", action);
     return apiClient.get<AuditPageResult>(`${BASE}/my-faculty?${params}`);
   },
-
-  purgeOld: () => apiClient.delete<{ deleted: number }>(`${BASE}/purge`),
 };
