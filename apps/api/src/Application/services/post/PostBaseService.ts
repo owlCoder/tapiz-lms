@@ -23,6 +23,10 @@ export class PostBaseService implements IPostBaseService {
   }
 
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
+    if (dto.publishAt && dto.expiresAt && dto.expiresAt <= dto.publishAt) {
+      return Err("Datum isteka mora biti posle datuma objave", 400);
+    }
+
     return this.postRepo.create(assistantId, subjectId, {
       title:              dto.title.trim(),
       content:            dto.content.trim(),
@@ -39,6 +43,9 @@ export class PostBaseService implements IPostBaseService {
     const ownerResult = await this.postRepo.isOwner(id, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    const currentResult = await this.postRepo.findById(id);
+    if (!currentResult.ok) return currentResult;
+    if (!currentResult.value) return Err("Objava nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
 
     const patch: UpdatePostDto = {};
     if (dto.title              !== undefined) patch.title              = dto.title.trim();
@@ -49,6 +56,12 @@ export class PostBaseService implements IPostBaseService {
     if (dto.lockAfter          !== undefined) patch.lockAfter          = dto.lockAfter;
     if (dto.notifyOnPublish    !== undefined) patch.notifyOnPublish    = dto.notifyOnPublish;
     if (dto.publishToAllGroups !== undefined) patch.publishToAllGroups = dto.publishToAllGroups;
+
+    const nextPublishAt = patch.publishAt !== undefined ? patch.publishAt : currentResult.value.publishAt;
+    const nextExpiresAt = patch.expiresAt !== undefined ? patch.expiresAt : currentResult.value.expiresAt;
+    if (nextPublishAt && nextExpiresAt && nextExpiresAt <= nextPublishAt) {
+      return Err("Datum isteka mora biti posle datuma objave", 400);
+    }
 
     return this.postRepo.update(id, assistantId, patch);
   }
