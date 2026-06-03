@@ -46,6 +46,52 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   }
 
   async getPublicMaterial(token: string): Promise<Result<PublicMaterialDto>> {
+    const materialCtx = await this.resolvePublicMaterialContext(token);
+    if (!materialCtx.ok) return materialCtx;
+
+    const { material, attachments } = materialCtx.value;
+
+    const attachmentsWithUrls = await Promise.all(
+      attachments.map(async (att) => {
+        try {
+          const url = await this.storage.getDownloadUrl(att.fileId);
+          return { ...att, downloadUrl: url };
+        } catch (e) {
+          this.logger.warn("[MaterialPublicTokenService] getDownloadUrl failed for attachment", { fileId: att.fileId, error: e });
+          return { ...att, downloadUrl: null };
+        }
+      })
+    );
+
+    return Ok({
+      id: material.id,
+      title: material.title,
+      description: material.description,
+      folder: material.folder,
+      attachments: attachmentsWithUrls,
+    });
+  }
+
+  async downloadPublicAttachment(token: string, attachmentId: number) {
+    const materialCtx = await this.resolvePublicMaterialContext(token);
+    if (!materialCtx.ok) return materialCtx;
+
+    const attachment = materialCtx.value.attachments.find((item) => item.id === attachmentId);
+    if (!attachment) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+
+    try {
+      return Ok(await this.storage.download(attachment.fileId));
+    } catch (e) {
+      this.logger.error("[MaterialPublicTokenService.downloadPublicAttachment] storage error", {
+        attachmentId,
+        fileId: attachment.fileId,
+        error: e,
+      });
+      return Err("Greška pri preuzimanju fajla", 502);
+    }
+  }
+
+  private async resolvePublicMaterialContext(token: string) {
     const tokenResult = await this.tokenRepo.findByToken(token);
     if (!tokenResult.ok) return tokenResult;
     if (!tokenResult.value) return Err("Link ne postoji", StatusByCode[ErrorCode.NOT_FOUND]);
@@ -61,24 +107,9 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     const attachmentsResult = await this.attachmentRepo.findByMaterial(tokenResult.value.material_id);
     if (!attachmentsResult.ok) return attachmentsResult;
 
-    const attachmentsWithUrls = await Promise.all(
-      attachmentsResult.value.map(async (att) => {
-        try {
-          const url = await this.storage.getDownloadUrl(att.fileId);
-          return { ...att, downloadUrl: url };
-        } catch (e) {
-          this.logger.warn("[MaterialPublicTokenService] getDownloadUrl failed for attachment", { fileId: att.fileId, error: e });
-          return { ...att, downloadUrl: null };
-        }
-      })
-    );
-
     return Ok({
-      id: materialResult.value.id,
-      title: materialResult.value.title,
-      description: materialResult.value.description,
-      folder: materialResult.value.folder,
-      attachments: attachmentsWithUrls,
+      material: materialResult.value,
+      attachments: attachmentsResult.value,
     });
   }
 }
