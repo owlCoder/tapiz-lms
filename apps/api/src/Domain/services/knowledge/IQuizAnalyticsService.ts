@@ -18,6 +18,13 @@ export interface QuestionStatEntry {
    */
   discrimination: number | null;
   discriminationLabel: DiscriminationLabel | null;
+  /**
+   * true when the question is likely flawed:
+   * - correctPercentage > 95 (trivially easy / bad question)
+   * - discrimination < 0 (negative discrimination — wrong students get it right)
+   * - correctPercentage < 5 AND discrimination < 0.1 (too hard and no discrimination power)
+   */
+  suspectFlag: boolean;
 }
 
 export interface QuestionStatsDto {

@@ -40,11 +40,24 @@ export class MaterialBaseService implements IMaterialBaseService {
     if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const patch: UpdateMaterialDto = {};
-    if (dto.title       !== undefined) patch.title       = dto.title.trim();
-    if (dto.description !== undefined) patch.description = dto.description.trim();
-    if (dto.folder      !== undefined) patch.folder      = dto.folder.trim();
+    if (dto.title           !== undefined) patch.title           = dto.title.trim();
+    if (dto.description     !== undefined) patch.description     = dto.description.trim();
+    if (dto.folder          !== undefined) patch.folder          = dto.folder.trim();
+    if (dto.isLocked        !== undefined) patch.isLocked        = dto.isLocked;
+    if (dto.isPublished     !== undefined) patch.isPublished     = dto.isPublished;
+    if (dto.publishAt       !== undefined) patch.publishAt       = dto.publishAt;
+    if (dto.expiresAt       !== undefined) patch.expiresAt       = dto.expiresAt;
+    if (dto.lockAfter       !== undefined) patch.lockAfter       = dto.lockAfter;
+    if (dto.notifyOnPublish !== undefined) patch.notifyOnPublish = dto.notifyOnPublish;
 
     return this.materialRepo.update(id, assistantId, patch);
+  }
+
+  async schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> {
+    const ownerResult = await this.materialRepo.isOwner(id, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.materialRepo.schedule(id, assistantId, publishAt, notifyOnPublish);
   }
 
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {

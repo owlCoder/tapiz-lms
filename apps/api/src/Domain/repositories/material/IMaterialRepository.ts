@@ -21,4 +21,5 @@ export interface IMaterialRepository {
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>>;
   delete(id: number, assistantId: number): Promise<Result<boolean>>;
   isOwner(id: number, assistantId: number): Promise<Result<boolean>>;
+  schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>>;
 }

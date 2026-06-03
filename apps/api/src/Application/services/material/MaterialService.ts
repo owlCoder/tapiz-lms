@@ -23,6 +23,7 @@ export class MaterialService implements IMaterialService {
   update(assistantId: number, id: number, dto: UpdateMaterialDto): Promise<Result<Material>> { return this.base.update(assistantId, id, dto); }
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> { return this.base.reorderInFolder(assistantId, orderedIds); }
   delete(assistantId: number, id: number): Promise<Result<void>> { return this.base.delete(assistantId, id); }
+  schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> { return this.base.schedule(assistantId, id, publishAt, notifyOnPublish); }
 
   uploadAttachment(assistantId: number, materialId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<MaterialAttachment>> { return this.attachment.upload(assistantId, materialId, fileName, mimeType, buffer); }
   deleteAttachment(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>> { return this.attachment.delete(assistantId, materialId, attachmentId); }

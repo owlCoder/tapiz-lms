@@ -75,12 +75,17 @@ export class QuizAnalyticsService implements IQuizAnalyticsService {
     const questions: QuestionStatEntry[] = Array.from(statsMap.entries()).map(([questionId, s]) => {
       const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
       const discrimination = discriminationByQuestion.has(questionId) ? discriminationByQuestion.get(questionId)! : null;
+      const suspectFlag =
+        pct > 95 ||
+        (discrimination !== null && discrimination < 0) ||
+        (pct < 5 && (discrimination === null || discrimination < 0.1));
       return {
         questionId, questionText: s.text, totalAnswers: s.total, correctCount: s.correct,
         incorrectCount: s.total - s.correct, correctPercentage: pct,
         difficulty: pct >= 70 ? "easy" : pct >= 40 ? "medium" : "hard",
         discrimination,
         discriminationLabel: discrimination === null ? null : discriminationLabel(discrimination),
+        suspectFlag,
       };
     });
 

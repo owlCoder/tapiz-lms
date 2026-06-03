@@ -11,12 +11,18 @@ export const posts = pgTable("posts", {
   isPublished: boolean("isPublished").notNull().default(false),
   subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
-  createdAt:   timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt:   timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+  createdAt:            timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:            timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+  publishAt:            timestamp("publish_at", { withTimezone: true }),
+  expiresAt:            timestamp("expires_at", { withTimezone: true }),
+  lockAfter:            timestamp("lock_after", { withTimezone: true }),
+  notifyOnPublish:      boolean("notify_on_publish").notNull().default(false),
+  publishToAllGroups:   boolean("publish_to_all_groups").notNull().default(false),
 }, (t) => [
   index("idx_posts_subject").on(t.subject_id),
   index("idx_posts_subject_created").on(t.subject_id, t.createdAt),
   index("idx_posts_assistant").on(t.assistant_id),
+  index("idx_posts_publish_at").on(t.publishAt),
 ]);
 
 export const postAttachments = pgTable("post_attachments", {

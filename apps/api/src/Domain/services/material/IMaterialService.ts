@@ -15,6 +15,7 @@ export interface IMaterialService {
   update(assistantId: number, id: number, dto: UpdateMaterialDto): Promise<Result<Material>>;
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>>;
   delete(assistantId: number, id: number): Promise<Result<void>>;
+  schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>>;
   uploadAttachment(assistantId: number, materialId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<MaterialAttachment>>;
   deleteAttachment(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>>;
   getAttachmentDownloadUrl(attachmentId: number): Promise<Result<string>>;

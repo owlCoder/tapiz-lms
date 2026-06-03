@@ -159,11 +159,15 @@ export class MaterialRepository implements IMaterialRepository {
       const [row] = await this.db
         .insert(materials)
         .values({
-          title:        dto.title,
-          description:  dto.description ?? "",
-          folder:       dto.folder ?? "",
-          subject_id:   subjectId,
-          assistant_id: assistantId,
+          title:           dto.title,
+          description:     dto.description ?? "",
+          folder:          dto.folder ?? "",
+          subject_id:      subjectId,
+          assistant_id:    assistantId,
+          publishAt:       dto.publishAt ?? null,
+          expiresAt:       dto.expiresAt ?? null,
+          lockAfter:       dto.lockAfter ?? null,
+          notifyOnPublish: dto.notifyOnPublish ?? false,
         })
         .returning();
       return Ok(rowToMaterial(row));
@@ -175,10 +179,16 @@ export class MaterialRepository implements IMaterialRepository {
   async update(id: number, assistantId: number, dto: UpdateMaterialDto): Promise<Result<Material>> {
     try {
       const values: Partial<typeof materials.$inferInsert> = { updatedAt: new Date() };
-      if (dto.title       !== undefined) values.title       = dto.title;
-      if (dto.description !== undefined) values.description = dto.description;
-      if (dto.folder      !== undefined) values.folder      = dto.folder;
-      if (dto.sortOrder   !== undefined) values.sortOrder   = dto.sortOrder;
+      if (dto.title           !== undefined) values.title           = dto.title;
+      if (dto.description     !== undefined) values.description     = dto.description;
+      if (dto.folder          !== undefined) values.folder          = dto.folder;
+      if (dto.sortOrder       !== undefined) values.sortOrder       = dto.sortOrder;
+      if (dto.isLocked        !== undefined) values.isLocked        = dto.isLocked;
+      if (dto.isPublished     !== undefined) values.isPublished     = dto.isPublished;
+      if (dto.publishAt       !== undefined) values.publishAt       = dto.publishAt;
+      if (dto.expiresAt       !== undefined) values.expiresAt       = dto.expiresAt;
+      if (dto.lockAfter       !== undefined) values.lockAfter       = dto.lockAfter;
+      if (dto.notifyOnPublish !== undefined) values.notifyOnPublish = dto.notifyOnPublish;
 
       const [row] = await this.db
         .update(materials)
@@ -231,6 +241,20 @@ export class MaterialRepository implements IMaterialRepository {
       return Ok(rows.length > 0);
     } catch {
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> {
+    try {
+      const [row] = await this.db
+        .update(materials)
+        .set({ publishAt, notifyOnPublish, updatedAt: new Date() })
+        .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)))
+        .returning();
+      if (!row) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return Ok(rowToMaterial(row));
+    } catch {
+      return Err("Greška pri zakazivanju materijala", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

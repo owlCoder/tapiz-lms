@@ -3,4 +3,10 @@ export interface UpdateMaterialDto {
   description?: string;
   folder?: string;
   sortOrder?: number;
+  isLocked?: boolean;
+  isPublished?: boolean;
+  publishAt?: Date | null;
+  expiresAt?: Date | null;
+  lockAfter?: Date | null;
+  notifyOnPublish?: boolean;
 }

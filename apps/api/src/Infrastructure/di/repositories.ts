@@ -42,6 +42,10 @@ import { StudyProgramRepository }        from "../repositories/institution/Study
 import { TodoRepository }                from "../repositories/todo/TodoRepository";
 import { NewsRepository }                from "../repositories/news/NewsRepository";
 import { AuditRepository }              from "../repositories/audit/AuditRepository";
+import { DraftRepository }              from "../repositories/draft/DraftRepository";
+import { OfficeHoursRepository }        from "../repositories/officeHours/OfficeHoursRepository";
+import { FacultyAnalyticsRepository }   from "../repositories/analytics/FacultyAnalyticsRepository";
+import { ActivityLogRepository }        from "../repositories/activityLog/ActivityLogRepository";
 import { withRepositoryDbLogger } from "../db/loggedDb";
 import type { ILogger } from "../../Domain/ports/ILogger";
 import { getAppLogger } from "../logging/appLogger";
@@ -90,6 +94,10 @@ export interface AppRepositories {
   todoRepo:               TodoRepository;
   newsRepo:               NewsRepository;
   auditRepo:              AuditRepository;
+  draftRepo:              DraftRepository;
+  officeHoursRepo:        OfficeHoursRepository;
+  facultyAnalyticsRepo:   FacultyAnalyticsRepository;
+  activityLogRepo:        ActivityLogRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -139,5 +147,9 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     todoRepo:               new TodoRepository(repoDb("TodoRepository")),
     newsRepo:               new NewsRepository(repoDb("NewsRepository")),
     auditRepo:              new AuditRepository(repoDb("AuditRepository")),
+    draftRepo:              new DraftRepository(repoDb("DraftRepository")),
+    officeHoursRepo:        new OfficeHoursRepository(repoDb("OfficeHoursRepository")),
+    facultyAnalyticsRepo:   new FacultyAnalyticsRepository(repoDb("FacultyAnalyticsRepository")),
+    activityLogRepo:        new ActivityLogRepository(repoDb("ActivityLogRepository")),
   };
 }
