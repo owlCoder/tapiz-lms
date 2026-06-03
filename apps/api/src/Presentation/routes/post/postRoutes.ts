@@ -10,6 +10,7 @@ import {
   postAttachmentParamsSchema,
   postIdParamSchema,
   postListQuerySchema,
+  schedulePostBodySchema,
   subjectIdParamSchema,
   updatePostBodySchema,
 } from "../../schemas/postSchemas";
@@ -57,7 +58,25 @@ export function createPostRouter(postService: IPostService): Hono {
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
     const { id } = parseParams(c, postIdParamSchema);
     const body = await parseBody(c, updatePostBodySchema);
-    const result = await postService.update(c.get("user").sub, id, body);
+    const result = await postService.update(c.get("user").sub, id, {
+      ...body,
+      publishAt:  body.publishAt  != null ? new Date(body.publishAt)  : (body.publishAt === null ? null : undefined),
+      expiresAt:  body.expiresAt  != null ? new Date(body.expiresAt)  : (body.expiresAt  === null ? null : undefined),
+      lockAfter:  body.lockAfter  != null ? new Date(body.lockAfter)  : (body.lockAfter  === null ? null : undefined),
+    });
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.patch("/:id/schedule", authenticate, authorize("assistant"), requireFeature("posts"), async (c) => {
+    const { id } = parseParams(c, postIdParamSchema);
+    const body = await parseBody(c, schedulePostBodySchema);
+    const result = await postService.schedule(
+      c.get("user").sub, id,
+      body.publishAt ? new Date(body.publishAt) : null,
+      body.notifyOnPublish ?? false,
+      body.publishToAllGroups ?? false,
+    );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });

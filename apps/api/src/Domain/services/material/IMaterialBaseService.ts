@@ -14,4 +14,5 @@ export interface IMaterialBaseService {
   update(assistantId: number, id: number, dto: UpdateMaterialDto): Promise<Result<Material>>;
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>>;
   delete(assistantId: number, id: number): Promise<Result<void>>;
+  schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>>;
 }

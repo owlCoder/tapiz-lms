@@ -56,6 +56,10 @@ import { FacultyManagerService }         from "../../Application/services/facult
 import { TodoService }                   from "../../Application/services/todo/TodoService";
 import { NewsService }                   from "../../Application/services/news/NewsService";
 import { AuditService }                  from "../../Application/services/audit/AuditService";
+import { DraftService }                  from "../../Application/services/draft/DraftService";
+import { OfficeHoursService }            from "../../Application/services/officeHours/OfficeHoursService";
+import { FacultyAnalyticsService }       from "../../Application/services/analytics/FacultyAnalyticsService";
+import { ActivityLogService }            from "../../Application/services/activityLog/ActivityLogService";
 import { getAppLogger }                  from "../logging/appLogger";
 import type { ILogger }                  from "../../Domain/ports/ILogger";
 
@@ -89,6 +93,10 @@ export interface AppServices {
   fmService:               FacultyManagerService;
   newsService:             NewsService;
   auditService:            AuditService;
+  draftService:            DraftService;
+  officeHoursService:      OfficeHoursService;
+  facultyAnalyticsService: FacultyAnalyticsService;
+  activityLogService:      ActivityLogService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
@@ -180,9 +188,13 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const adminService        = new AdminService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.facultyRepo);
   const fmService           = new FacultyManagerService(r.facultyManagerRepo, r.assistantRepo, r.studentRepo, r.departmentRepo, r.chairRepo, r.facultyRepo, r.studyProgramRepo);
 
-  const todoService  = new TodoService(r.todoRepo);
-  const newsService  = new NewsService(r.newsRepo);
-  const auditService = new AuditService(r.auditRepo);
+  const todoService         = new TodoService(r.todoRepo);
+  const newsService         = new NewsService(r.newsRepo);
+  const auditService        = new AuditService(r.auditRepo);
+  const draftService            = new DraftService(r.draftRepo);
+  const officeHoursService      = new OfficeHoursService(r.officeHoursRepo);
+  const facultyAnalyticsService = new FacultyAnalyticsService(r.facultyAnalyticsRepo);
+  const activityLogService      = new ActivityLogService(r.activityLogRepo);
 
   return {
     logger,
@@ -194,5 +206,9 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     todoService,
     newsService,
     auditService,
+    draftService,
+    officeHoursService,
+    facultyAnalyticsService,
+    activityLogService,
   };
 }

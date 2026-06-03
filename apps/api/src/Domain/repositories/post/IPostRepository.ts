@@ -19,4 +19,5 @@ export interface IPostRepository {
   update(id: number, assistantId: number, dto: UpdatePostDto): Promise<Result<Post>>;
   delete(id: number, assistantId: number): Promise<Result<boolean>>;
   isOwner(id: number, assistantId: number): Promise<Result<boolean>>;
+  schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>>;
 }

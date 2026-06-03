@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, text, timestamp, index, uuid,
+  pgTable, serial, varchar, integer, boolean, text, timestamp, index, uuid,
 } from "drizzle-orm/pg-core";
 import { assistants } from "./auth.schema";
 import { subjects } from "./subject.schema";
@@ -12,12 +12,19 @@ export const materials = pgTable("materials", {
   sortOrder:   integer("sortOrder").notNull().default(0),
   subject_id:  integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
-  createdAt:   timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt:   timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+  createdAt:          timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:          timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
+  publishAt:          timestamp("publish_at", { withTimezone: true }),
+  expiresAt:          timestamp("expires_at", { withTimezone: true }),
+  lockAfter:          timestamp("lock_after", { withTimezone: true }),
+  notifyOnPublish:    boolean("notify_on_publish").notNull().default(false),
+  isLocked:           boolean("is_locked").notNull().default(false),
+  isPublished:        boolean("is_published").notNull().default(false),
 }, (t) => [
   index("idx_materials_subject").on(t.subject_id),
   index("idx_materials_subject_folder").on(t.subject_id, t.folder),
   index("idx_materials_assistant").on(t.assistant_id),
+  index("idx_materials_publish_at").on(t.publishAt),
 ]);
 
 export const materialAttachments = pgTable("material_attachments", {

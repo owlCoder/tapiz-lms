@@ -36,11 +36,23 @@ export class PostBaseService implements IPostBaseService {
     if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const patch: UpdatePostDto = {};
-    if (dto.title     !== undefined) patch.title       = dto.title.trim();
-    if (dto.content   !== undefined) patch.content     = dto.content.trim();
-    if (dto.isPublished !== undefined) patch.isPublished = dto.isPublished;
+    if (dto.title              !== undefined) patch.title              = dto.title.trim();
+    if (dto.content            !== undefined) patch.content            = dto.content.trim();
+    if (dto.isPublished        !== undefined) patch.isPublished        = dto.isPublished;
+    if (dto.publishAt          !== undefined) patch.publishAt          = dto.publishAt;
+    if (dto.expiresAt          !== undefined) patch.expiresAt          = dto.expiresAt;
+    if (dto.lockAfter          !== undefined) patch.lockAfter          = dto.lockAfter;
+    if (dto.notifyOnPublish    !== undefined) patch.notifyOnPublish    = dto.notifyOnPublish;
+    if (dto.publishToAllGroups !== undefined) patch.publishToAllGroups = dto.publishToAllGroups;
 
     return this.postRepo.update(id, assistantId, patch);
+  }
+
+  async schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>> {
+    const ownerResult = await this.postRepo.isOwner(id, assistantId);
+    if (!ownerResult.ok) return ownerResult;
+    if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.postRepo.schedule(id, assistantId, publishAt, notifyOnPublish, publishToAllGroups);
   }
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {

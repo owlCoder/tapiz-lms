@@ -1,4 +1,4 @@
-import { eq, and, desc, sql, count } from "drizzle-orm";
+import { eq, and, desc, sql, count, isNull, lte, or } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { posts, postAttachments } from "../../db/schema";
 import { Post } from "../../../Domain/models/Post";
@@ -37,7 +37,11 @@ export class PostRepository implements IPostRepository {
   async findBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
     try {
       const condition = publishedOnly
-        ? and(eq(posts.subject_id, subjectId), eq(posts.isPublished, true))
+        ? and(
+            eq(posts.subject_id, subjectId),
+            eq(posts.isPublished, true),
+            or(isNull(posts.publishAt), lte(posts.publishAt, sql`NOW()`)),
+          )
         : eq(posts.subject_id, subjectId);
 
       const [[{ total }], rows] = await Promise.all([
@@ -137,11 +141,16 @@ export class PostRepository implements IPostRepository {
       const [row] = await this.db
         .insert(posts)
         .values({
-          title:       dto.title,
-          content:     dto.content,
-          isPublished: dto.isPublished ?? false,
-          subject_id:  subjectId,
-          assistant_id: assistantId,
+          title:              dto.title,
+          content:            dto.content,
+          isPublished:        dto.isPublished ?? false,
+          subject_id:         subjectId,
+          assistant_id:       assistantId,
+          publishAt:          dto.publishAt ?? null,
+          expiresAt:          dto.expiresAt ?? null,
+          lockAfter:          dto.lockAfter ?? null,
+          notifyOnPublish:    dto.notifyOnPublish ?? false,
+          publishToAllGroups: dto.publishToAllGroups ?? false,
         })
         .returning();
       return Ok(rowToPost(row));
@@ -153,9 +162,14 @@ export class PostRepository implements IPostRepository {
   async update(id: number, assistantId: number, dto: UpdatePostDto): Promise<Result<Post>> {
     try {
       const values: Partial<typeof posts.$inferInsert> = { updatedAt: new Date() };
-      if (dto.title     !== undefined) values.title       = dto.title;
-      if (dto.content   !== undefined) values.content     = dto.content;
-      if (dto.isPublished !== undefined) values.isPublished = dto.isPublished;
+      if (dto.title              !== undefined) values.title              = dto.title;
+      if (dto.content            !== undefined) values.content            = dto.content;
+      if (dto.isPublished        !== undefined) values.isPublished        = dto.isPublished;
+      if (dto.publishAt          !== undefined) values.publishAt          = dto.publishAt;
+      if (dto.expiresAt          !== undefined) values.expiresAt          = dto.expiresAt;
+      if (dto.lockAfter          !== undefined) values.lockAfter          = dto.lockAfter;
+      if (dto.notifyOnPublish    !== undefined) values.notifyOnPublish    = dto.notifyOnPublish;
+      if (dto.publishToAllGroups !== undefined) values.publishToAllGroups = dto.publishToAllGroups;
 
       const [row] = await this.db
         .update(posts)
@@ -191,6 +205,20 @@ export class PostRepository implements IPostRepository {
       return Ok(rows.length > 0);
     } catch {
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async schedule(id: number, assistantId: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>> {
+    try {
+      const [row] = await this.db
+        .update(posts)
+        .set({ publishAt, notifyOnPublish, publishToAllGroups, updatedAt: new Date() })
+        .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)))
+        .returning();
+      if (!row) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return Ok(rowToPost(row));
+    } catch {
+      return Err("Greška pri zakazivanju objave", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 }

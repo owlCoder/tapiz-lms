@@ -20,6 +20,7 @@ export class PostService implements IPostService {
   create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> { return this.base.create(assistantId, subjectId, dto); }
   update(assistantId: number, id: number, dto: UpdatePostDto): Promise<Result<Post>> { return this.base.update(assistantId, id, dto); }
   delete(assistantId: number, id: number): Promise<Result<void>> { return this.base.delete(assistantId, id); }
+  schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>> { return this.base.schedule(assistantId, id, publishAt, notifyOnPublish, publishToAllGroups); }
 
   uploadAttachment(assistantId: number, postId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<PostAttachment>> { return this.attachment.upload(assistantId, postId, fileName, mimeType, buffer); }
   deleteAttachment(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> { return this.attachment.delete(assistantId, postId, attachmentId); }

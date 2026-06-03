@@ -11,4 +11,5 @@ export interface IPostBaseService {
   create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>>;
   update(assistantId: number, id: number, dto: UpdatePostDto): Promise<Result<Post>>;
   delete(assistantId: number, id: number): Promise<Result<void>>;
+  schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>>;
 }

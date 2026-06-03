@@ -30,6 +30,9 @@ import { createStatusRouter }         from "../../Presentation/routes/system/sta
 import { createTodoRouter }           from "../../Presentation/routes/todo/todoRoutes";
 import { createNewsRouter }           from "../../Presentation/routes/news/newsRoutes";
 import { createAuditRouter }          from "../../Presentation/routes/audit/auditRoutes";
+import { createDraftRouter }          from "../../Presentation/routes/draft/draftRoutes";
+import { createOfficeHoursRouter }    from "../../Presentation/routes/officeHours/officeHoursRoutes";
+import { createActivityLogRouter }    from "../../Presentation/routes/activityLog/activityLogRoutes";
 
 export interface AppRouters {
   auth:              Hono;
@@ -56,6 +59,9 @@ export interface AppRouters {
   todos:          Hono;
   news:           Hono;
   audit:          Hono;
+  draft:          Hono;
+  officeHours:    Hono;
+  activityLog:    Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
@@ -92,6 +98,9 @@ export function buildContainer(db: Db): AppRouters {
     todos:          createTodoRouter(services.todoService),
     news:           createNewsRouter(services.newsService),
     audit:          createAuditRouter(services.auditService),
+    draft:          createDraftRouter(services.draftService),
+    officeHours:    createOfficeHoursRouter(services.officeHoursService),
+    activityLog:    createActivityLogRouter(services.activityLogService),
   };
 }
 

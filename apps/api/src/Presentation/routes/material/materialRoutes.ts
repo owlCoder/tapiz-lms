@@ -13,6 +13,7 @@ import {
   materialIdParamSchema,
   materialListQuerySchema,
   reorderMaterialsBodySchema,
+  scheduleMaterialBodySchema,
   subjectIdParamSchema,
   updateMaterialBodySchema,
 } from "../../schemas/materialSchemas";
@@ -64,7 +65,12 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
   r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
     const { id } = parseParams(c, materialIdParamSchema);
     const body = await parseBody(c, updateMaterialBodySchema);
-    const result = await materialService.update(c.get("user").sub, id, body);
+    const result = await materialService.update(c.get("user").sub, id, {
+      ...body,
+      publishAt: body.publishAt != null ? new Date(body.publishAt) : (body.publishAt === null ? null : undefined),
+      expiresAt: body.expiresAt != null ? new Date(body.expiresAt) : (body.expiresAt === null ? null : undefined),
+      lockAfter: body.lockAfter != null ? new Date(body.lockAfter) : (body.lockAfter === null ? null : undefined),
+    });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -74,6 +80,18 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
     const result = await materialService.reorderInFolder(c.get("user").sub, body.orderedIds);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Redosled ažuriran" });
+  });
+
+  r.patch("/:id/schedule", authenticate, authorize("assistant"), requireFeature("materials"), async (c) => {
+    const { id } = parseParams(c, materialIdParamSchema);
+    const body = await parseBody(c, scheduleMaterialBodySchema);
+    const result = await materialService.schedule(
+      c.get("user").sub, id,
+      body.publishAt ? new Date(body.publishAt) : null,
+      body.notifyOnPublish ?? false,
+    );
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
   });
 
   r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
