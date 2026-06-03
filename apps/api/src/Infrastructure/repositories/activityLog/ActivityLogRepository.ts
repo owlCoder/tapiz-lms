@@ -1,4 +1,4 @@
-import { eq, and, desc, gte, inArray } from "drizzle-orm";
+import { eq, and, desc, gte } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { activityLogs, assistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -66,37 +66,16 @@ export class ActivityLogRepository {
   async getByFaculty(facultyId: number, days = 7): Promise<Result<ActivityLogDto[]>> {
     try {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
-      // Resolve all assistant IDs belonging to this faculty, then filter logs by assistantId.
-      // activity_logs.faculty_id is intentionally not populated at write time (no extra DB
-      // lookup in hot path), so we join through assistants instead.
-      const facultyAssistants = await this.db
-        .select({ id: assistants.id })
-        .from(assistants)
-        .where(eq(assistants.facultyId, facultyId));
-      if (facultyAssistants.length === 0) return Ok([]);
-      const ids = facultyAssistants.map((a) => a.id);
+      // activity_logs.faculty_id is never populated at write time; join through assistants instead.
+      // Inner join naturally excludes logs whose assistantId was set to null (deleted assistants).
       const rows = await this.db
-        .select()
+        .select({ log: activityLogs })
         .from(activityLogs)
-        .where(and(inArray(activityLogs.assistantId, ids), gte(activityLogs.createdAt, since)))
+        .innerJoin(assistants, eq(activityLogs.assistantId, assistants.id))
+        .where(and(eq(assistants.facultyId, facultyId), gte(activityLogs.createdAt, since)))
         .orderBy(desc(activityLogs.createdAt))
         .limit(200);
-      return Ok(rows.map(rowToDto));
-    } catch {
-      return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
-    }
-  }
-
-  async getBySubject(subjectId: number, days = 7): Promise<Result<ActivityLogDto[]>> {
-    try {
-      const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
-      const rows = await this.db
-        .select()
-        .from(activityLogs)
-        .where(and(eq(activityLogs.subjectId, subjectId), gte(activityLogs.createdAt, since)))
-        .orderBy(desc(activityLogs.createdAt))
-        .limit(100);
-      return Ok(rows.map(rowToDto));
+      return Ok(rows.map((r) => rowToDto(r.log)));
     } catch {
       return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }

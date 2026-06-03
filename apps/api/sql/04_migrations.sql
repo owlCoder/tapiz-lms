@@ -104,6 +104,23 @@ CREATE INDEX IF NOT EXISTS idx_activity_logs_assistant ON activity_logs(assistan
 CREATE INDEX IF NOT EXISTS idx_activity_logs_faculty   ON activity_logs(faculty_id,   created_at DESC) WHERE faculty_id   IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_activity_logs_subject   ON activity_logs(subject_id,   created_at DESC) WHERE subject_id   IS NOT NULL;
 
+-- ── 7. Fix activity_logs: subject FK cascade→set null, drop unused indexes ──
+-- subject_id ON DELETE CASCADE permanently deleted activity history on subject removal.
+-- faculty_id and subject_id indexes are unused (faculty_id never populated at write time;
+-- getBySubject endpoint removed).
+DO $$ BEGIN
+  ALTER TABLE activity_logs
+    DROP CONSTRAINT IF EXISTS activity_logs_subject_id_fkey;
+  ALTER TABLE activity_logs
+    ADD CONSTRAINT activity_logs_subject_id_fkey
+      FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL;
+EXCEPTION WHEN others THEN NULL; END $$;
+
+DROP INDEX IF EXISTS idx_activity_logs_faculty;
+DROP INDEX IF EXISTS idx_activity_logs_subject;
+DROP INDEX IF EXISTS idx_al_faculty_created;
+DROP INDEX IF EXISTS idx_al_subject_created;
+
 -- ══════════════════════════════════════════════════════════════
 -- pg_cron additions (run only if pg_cron extension is enabled)
 -- Aiven: Services → Extensions → pg_cron must be ON first.

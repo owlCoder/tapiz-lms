@@ -16,7 +16,7 @@ export const activityLogs = pgTable("activity_logs", {
   id:          serial("id").primaryKey(),
   assistantId: integer("assistant_id").references(() => assistants.id, { onDelete: "set null" }),
   facultyId:   integer("faculty_id"),
-  subjectId:   integer("subject_id").references(() => subjects.id, { onDelete: "cascade" }),
+  subjectId:   integer("subject_id").references(() => subjects.id, { onDelete: "set null" }),
   entity:      activityLogEntityEnum("entity").notNull(),
   action:      activityLogActionEnum("action").notNull(),
   entityId:    integer("entity_id"),
@@ -24,8 +24,6 @@ export const activityLogs = pgTable("activity_logs", {
   createdAt:   timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index("idx_al_assistant_created").on(t.assistantId, t.createdAt),
-  index("idx_al_faculty_created").on(t.facultyId, t.createdAt),
-  index("idx_al_subject_created").on(t.subjectId, t.createdAt),
   index("idx_al_created").on(t.createdAt),
 ]);
 

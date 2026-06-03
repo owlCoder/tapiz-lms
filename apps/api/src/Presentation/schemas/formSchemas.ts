@@ -3,6 +3,7 @@ import { z } from "zod";
 const id = z.coerce.number().int().positive();
 const token = z.string().trim().min(1);
 const answerValueSchema = z.union([z.string(), z.array(z.string())]);
+const isoDateTime = z.string().datetime({ offset: true });
 
 const questionSchema = z.object({
   id: z.number().int().optional(),
@@ -17,8 +18,8 @@ export const createFormSchema = z.object({
   title: z.string().min(1).max(200),
   description: z.string().optional(),
   questions: z.array(questionSchema).optional(),
-  openAt: z.string().datetime().nullable().optional(),
-  closeAt: z.string().datetime().nullable().optional(),
+  openAt: isoDateTime.nullable().optional(),
+  closeAt: isoDateTime.nullable().optional(),
 });
 
 export const updateFormSchema = z.object({
@@ -27,8 +28,8 @@ export const updateFormSchema = z.object({
   questions: z.array(questionSchema).optional(),
   isActive: z.boolean().optional(),
   isResultsPublic: z.boolean().optional(),
-  openAt: z.string().datetime().nullable().optional(),
-  closeAt: z.string().datetime().nullable().optional(),
+  openAt: isoDateTime.nullable().optional(),
+  closeAt: isoDateTime.nullable().optional(),
 });
 
 export const submitResponseSchema = z.object({

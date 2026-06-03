@@ -11,11 +11,7 @@ import type { IMaterialBaseService } from "../../../Domain/services/material/IMa
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
 import type { ActivityLogService } from "../activityLog/ActivityLogService";
-
-function isVisibleNow(publishAt: Date | null, expiresAt: Date | null): boolean {
-  const now = new Date();
-  return (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
-}
+import { isVisibleNow } from "../../../shared/visibility";
 
 export class MaterialService implements IMaterialService {
   constructor(
@@ -37,7 +33,7 @@ export class MaterialService implements IMaterialService {
     const result = await this.base.create(assistantId, subjectId, dto);
     if (result.ok) {
       const m = result.value;
-      const visible = isVisibleNow(m.publishAt, m.expiresAt);
+      const visible = m.isPublished && isVisibleNow(m.publishAt, m.expiresAt);
       this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action: visible ? "published" : "created", entityId: m.id, entityTitle: m.title }).catch(() => {});
       if (visible && m.notifyOnPublish && this.notificationSvc) {
         this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }).catch(() => {});
@@ -63,9 +59,12 @@ export class MaterialService implements IMaterialService {
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> { return this.base.reorderInFolder(assistantId, orderedIds); }
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
+    const existing = await this.base.getById(id);
     const result = await this.base.delete(assistantId, id);
     if (result.ok) {
-      this.activityLog?.log({ assistantId, entity: "material", action: "deleted", entityId: id }).catch(() => {});
+      const subjectId = existing.ok ? existing.value.subject_id : undefined;
+      const entityTitle = existing.ok ? existing.value.title : undefined;
+      this.activityLog?.log({ assistantId, subjectId, entity: "material", action: "deleted", entityId: id, entityTitle }).catch(() => {});
     }
     return result;
   }

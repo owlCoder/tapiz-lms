@@ -1,12 +1,13 @@
 import { z } from "zod";
 
 const id = z.coerce.number().int().positive();
+const isoDateTime = z.string().datetime({ offset: true });
 
 export const createSlotBodySchema = z
   .object({
     subjectId: z.number().int().positive().optional().nullable(),
-    startsAt: z.string().datetime(),
-    endsAt: z.string().datetime(),
+    startsAt: isoDateTime,
+    endsAt: isoDateTime,
     location: z.string().max(200).optional().default(""),
     maxBookings: z.number().int().min(1).max(100).optional().default(1),
     notes: z.string().max(1000).optional().default(""),
