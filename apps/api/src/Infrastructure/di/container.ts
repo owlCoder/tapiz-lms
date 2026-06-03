@@ -93,7 +93,7 @@ export function buildContainer(db: Db): AppRouters {
     knowledge:      createKnowledgeRouter(services.quizService, services.bankService, services.practicalService, services.submissionService, services.questionTagService),
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
-    facultyManager: createFacultyManagerRouter(services.fmService, services.auditService),
+    facultyManager: createFacultyManagerRouter(services.fmService, services.auditService, services.facultyAnalyticsService),
     status:         createStatusRouter(),
     todos:          createTodoRouter(services.todoService),
     news:           createNewsRouter(services.newsService),

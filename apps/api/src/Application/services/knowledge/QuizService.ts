@@ -15,11 +15,13 @@ import type { IQuizService, QuestionStatsDto } from "../../../Domain/services/kn
 import { QuizCrudService } from "./QuizCrudService";
 import { QuizAttemptService } from "./QuizAttemptService";
 import { QuizAnalyticsService } from "./QuizAnalyticsService";
+import type { ActivityLogService } from "../activityLog/ActivityLogService";
 
 export class QuizService implements IQuizService {
   private readonly crud: QuizCrudService;
   private readonly attempt: QuizAttemptService;
   private readonly analytics: QuizAnalyticsService;
+  private readonly activityLog?: ActivityLogService;
 
   constructor(
     quizReadRepo: IQuizReadRepository,
@@ -28,18 +30,45 @@ export class QuizService implements IQuizService {
     scoreColumnRepo: IScoreColumnRepository,
     scoreRowRepo: IScoreRowRepository,
     scoreCellRepo: IScoreCellRepository,
+    activityLog?: ActivityLogService,
   ) {
     this.crud = new QuizCrudService(quizReadRepo, quizWriteRepo);
     this.attempt = new QuizAttemptService(quizReadRepo, quizAttemptRepo, scoreColumnRepo, scoreRowRepo, scoreCellRepo);
     this.analytics = new QuizAnalyticsService(quizReadRepo, quizAttemptRepo);
+    this.activityLog = activityLog;
   }
 
   getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>> { return this.crud.getQuizzes(subjectId); }
   getQuizzesPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>> { return this.crud.getQuizzesPaged(subjectId, query); }
   getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>> { return this.crud.getQuizDetail(quizId); }
-  createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> { return this.crud.createQuiz(assistantId, subjectId, dto); }
-  updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>> { return this.crud.updateQuiz(assistantId, quizId, dto); }
-  deleteQuiz(assistantId: number, quizId: number): Promise<Result<void>> { return this.crud.deleteQuiz(assistantId, quizId); }
+
+  async createQuiz(assistantId: number, subjectId: number, dto: CreateQuizDto): Promise<Result<Quiz>> {
+    const result = await this.crud.createQuiz(assistantId, subjectId, dto);
+    if (result.ok) {
+      const q = result.value;
+      this.activityLog?.log({ assistantId, subjectId: q.subject_id, entity: "quiz", action: "created", entityId: q.id, entityTitle: q.title }).catch(() => {});
+    }
+    return result;
+  }
+
+  async updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>> {
+    const result = await this.crud.updateQuiz(assistantId, quizId, dto);
+    if (result.ok) {
+      const q = result.value;
+      // detect publish: quiz becomes "published" when opensAt is set for the first time
+      const action = dto.opensAt !== undefined ? "published" : "updated";
+      this.activityLog?.log({ assistantId, subjectId: q.subject_id, entity: "quiz", action, entityId: q.id, entityTitle: q.title }).catch(() => {});
+    }
+    return result;
+  }
+
+  async deleteQuiz(assistantId: number, quizId: number): Promise<Result<void>> {
+    const result = await this.crud.deleteQuiz(assistantId, quizId);
+    if (result.ok) {
+      this.activityLog?.log({ assistantId, entity: "quiz", action: "deleted", entityId: quizId }).catch(() => {});
+    }
+    return result;
+  }
 
   startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> { return this.attempt.startAttempt(quizId, studentId); }
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> { return this.attempt.saveDraft(attemptId, studentId, answers); }
