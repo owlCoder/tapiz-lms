@@ -93,7 +93,7 @@ export default function FormsPage() {
           <SkeletonPageHeader />
         ) : (
           <PageHeader
-            icon={<FormIcon size={18} className="text-primary-600 mt-1" />}
+            icon={<FormIcon size={18} className="text-primary-300 mt-1" />}
             title={t("page.title")}
             subtitle={t("page.subtitle", { count: forms.length })}
             action={getHeaderAction()}
