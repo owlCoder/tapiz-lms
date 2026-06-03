@@ -42,6 +42,7 @@
     "academicYearLabel": "Année académique",
     "currentYear": "(actuelle)",
     "absenceThresholdLabel": "Max. absences",
+    "sessionTypeLimitsLabel": "Absences par type de séance",
     "absencePlaceholder": "ex. 5",
     "majorLabel": "Filière",
     "createTitle": "Nouvelle matière",

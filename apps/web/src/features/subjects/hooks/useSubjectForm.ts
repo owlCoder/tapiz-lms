@@ -11,6 +11,7 @@ interface UseSubjectFormReturn {
   formAcademicYear: string; setFormAcademicYear: (v: string) => void;
   formThreshold: number; setFormThreshold: (v: number) => void;
   formSmer: string; setFormSmer: (v: string) => void;
+  formSessionTypeLimits: Record<string, number>; setFormSessionTypeLimits: (v: Record<string, number>) => void;
   formLoading: boolean;
   showCreateForm: boolean; setShowCreateForm: (v: boolean) => void;
   editingSubject: Subject | null;
@@ -31,31 +32,36 @@ export function useSubjectForm(): UseSubjectFormReturn {
   const [formAcademicYear, setFormAcademicYear] = useState(DEFAULT_YEAR);
   const [formThreshold, setFormThreshold]     = useState(30);
   const [formSmer, setFormSmer]               = useState("PR");
+  const [formSessionTypeLimits, setFormSessionTypeLimits] = useState<Record<string, number>>({});
   const [formLoading, setFormLoading]         = useState(false);
   const [showCreateForm, setShowCreateForm]   = useState(false);
   const [editingSubject, setEditingSubject]   = useState<Subject | null>(null);
 
   const cancelForm = () => {
     setShowCreateForm(false); setEditingSubject(null);
-    setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR");
+    setFormName(""); setFormCode(""); setFormAcademicYear(DEFAULT_YEAR);
+    setFormThreshold(30); setFormSmer("PR"); setFormSessionTypeLimits({});
   };
 
   const startCreate = () => {
     setEditingSubject(null); setFormName(""); setFormCode("");
-    setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR"); setShowCreateForm(true);
+    setFormAcademicYear(DEFAULT_YEAR); setFormThreshold(30); setFormSmer("PR");
+    setFormSessionTypeLimits({}); setShowCreateForm(true);
   };
 
   const startEdit = (s: Subject) => {
     setEditingSubject(s); setFormName(s.name); setFormCode(s.code);
     setFormAcademicYear(s.academicYear || DEFAULT_YEAR);
-    setFormThreshold(s.absenceThreshold); setShowCreateForm(false);
+    setFormThreshold(s.absenceThreshold);
+    setFormSessionTypeLimits(s.sessionTypeLimits ?? {});
+    setShowCreateForm(false);
   };
 
   const handleCreate = async (onDone: (s: Subject) => void, onError: (msg: string) => void) => {
     if (!formName.trim() || !formCode.trim() || !formAcademicYear) return;
     setFormLoading(true);
     try {
-      const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer);
+      const res = await subjectService.create(formName, formCode, formAcademicYear, formThreshold, formSmer, formSessionTypeLimits);
       cancelForm(); onDone(res.data);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
@@ -72,7 +78,8 @@ export function useSubjectForm(): UseSubjectFormReturn {
     setFormLoading(true);
     try {
       const res = await subjectService.update(editingSubject.id, {
-        name: formName, code: formCode, academicYear: formAcademicYear, absenceThreshold: formThreshold,
+        name: formName, code: formCode, academicYear: formAcademicYear,
+        absenceThreshold: formThreshold, sessionTypeLimits: formSessionTypeLimits,
       });
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
     } catch (e) {
@@ -86,6 +93,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
     formAcademicYear, setFormAcademicYear,
     formThreshold, setFormThreshold,
     formSmer, setFormSmer,
+    formSessionTypeLimits, setFormSessionTypeLimits,
     formLoading, showCreateForm, setShowCreateForm,
     editingSubject, startCreate, startEdit, cancelForm, handleCreate, handleUpdate,
   };

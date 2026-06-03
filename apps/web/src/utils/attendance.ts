@@ -75,11 +75,14 @@ export function computeStats(
   totalSessions: number,
   selectedSubject: Subject | null,
   sessionTypeFilter?: string | null,
+  sessionTypeLimits?: Record<string, number>,
 ) {
   const attended = attendances.length;
   const pct = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
   const missing = totalSessions - attended;
-  const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
+  const limits = sessionTypeLimits ?? selectedSubject?.sessionTypeLimits ?? {};
+  const typeLimit = sessionTypeFilter ? limits[sessionTypeFilter] : undefined;
+  const absenceThreshold = (typeLimit != null && typeLimit > 0) ? typeLimit : (selectedSubject?.absenceThreshold ?? 5);
   const remainingAbsences = Math.max(0, absenceThreshold - missing);
   const meetsRequirement = missing <= absenceThreshold;
   const needed = Math.max(0, missing - absenceThreshold);

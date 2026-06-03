@@ -4,6 +4,7 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { Edit, Plus } from "../../../shared/components/icons";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
+import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";
 
 const YEAR_OPTIONS = getAcademicYearOptions(2, 2);
 
@@ -17,20 +18,22 @@ interface Props {
   code: string;
   academicYear: string;
   absenceThreshold: number;
+  sessionTypeLimits: Record<string, number>;
   smer?: string;
   loading: boolean;
   onNameChange: (v: string) => void;
   onCodeChange: (v: string) => void;
   onAcademicYearChange: (v: string) => void;
   onThresholdChange: (v: number) => void;
+  onLimitsChange: (v: Record<string, number>) => void;
   onSmerChange?: (v: string) => void;
   onSubmit: () => void;
   onCancel: () => void;
 }
 
 export function SubjectForm({
-  mode, name, code, academicYear, absenceThreshold, smer = "PR", loading,
-  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onSmerChange,
+  mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, smer = "PR", loading,
+  onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onSmerChange,
   onSubmit, onCancel,
 }: Props) {
   const { t } = useTranslation("subjects");
@@ -101,6 +104,34 @@ export function SubjectForm({
               </div>
             )}
           </div>
+        </div>
+        {/* Izostanci po tipu nastave */}
+        <div>
+          <label className="label mb-1.5 block">{t("form.sessionTypeLimitsLabel")}</label>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {ALL_SESSION_TYPES.map((type) => (
+              <div key={type}>
+                <label className="font-mono text-[9.5px] tracking-widest uppercase text-txt-4 block mb-1 truncate" title={type}>{type}</label>
+                <input
+                  className="input-field w-full"
+                  type="number"
+                  min={0}
+                  max={99}
+                  step={1}
+                  placeholder="0"
+                  value={sessionTypeLimits[type] ?? ""}
+                  onChange={(e) => {
+                    const val = Math.max(0, Number(e.target.value));
+                    const next = { ...sessionTypeLimits };
+                    if (val === 0) delete next[type];
+                    else next[type] = val;
+                    onLimitsChange(next);
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          <p className="font-mono text-[10px] text-txt-4 mt-1.5">0 ili prazno = neograničeno</p>
         </div>
       </div>
 

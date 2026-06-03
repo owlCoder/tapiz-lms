@@ -95,12 +95,14 @@ export default function SubjectsPage() {
                   code={form.formCode}
                   academicYear={form.formAcademicYear}
                   absenceThreshold={form.formThreshold}
+                  sessionTypeLimits={form.formSessionTypeLimits}
                   smer={form.editingSubject ? (form.editingSubject.smer ?? "") : form.formSmer}
                   loading={form.formLoading}
                   onNameChange={form.setFormName}
                   onCodeChange={form.setFormCode}
                   onAcademicYearChange={form.setFormAcademicYear}
                   onThresholdChange={form.setFormThreshold}
+                  onLimitsChange={form.setFormSessionTypeLimits}
                   onSmerChange={form.setFormSmer}
                   onSubmit={form.editingSubject
                     ? () => form.handleUpdate(

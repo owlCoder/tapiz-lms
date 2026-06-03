@@ -44,6 +44,7 @@
     "academicYearLabel": "Academic year",
     "currentYear": "(current)",
     "absenceThresholdLabel": "Max. absences",
+    "sessionTypeLimitsLabel": "Absences per session type",
     "absencePlaceholder": "e.g. 5",
     "majorLabel": "Major",
     "createTitle": "New subject",

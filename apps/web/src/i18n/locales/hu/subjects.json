@@ -42,6 +42,7 @@
     "academicYearLabel": "Tanév",
     "currentYear": "(aktuális)",
     "absenceThresholdLabel": "Max. hiányzás",
+    "sessionTypeLimitsLabel": "Hiányzások típusonként",
     "absencePlaceholder": "pl. 5",
     "majorLabel": "Szak",
     "createTitle": "Új tantárgy",

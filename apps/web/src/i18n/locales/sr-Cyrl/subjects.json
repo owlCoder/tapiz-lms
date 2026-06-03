@@ -42,6 +42,7 @@
     "academicYearLabel": "Академска година",
     "currentYear": "(тренутна)",
     "absenceThresholdLabel": "Макс. број изостанака",
+    "sessionTypeLimitsLabel": "Изостанци по врсти наставе",
     "absencePlaceholder": "нпр. 5",
     "majorLabel": "Смер",
     "createTitle": "Нови предмет",

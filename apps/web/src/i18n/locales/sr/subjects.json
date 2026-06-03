@@ -44,6 +44,7 @@
     "academicYearLabel": "Akademska godina",
     "currentYear": "(trenutna)",
     "absenceThresholdLabel": "Maks. broj izostanaka",
+    "sessionTypeLimitsLabel": "Izostanci po tipu nastave",
     "absencePlaceholder": "npr. 5",
     "majorLabel": "Smer",
     "createTitle": "Novi predmet",
