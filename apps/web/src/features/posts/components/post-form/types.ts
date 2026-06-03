@@ -42,6 +42,6 @@ export interface PostFormManager {
   handleDownload: (attachmentId: number) => Promise<void>;
   removePendingFile: (index: number) => void;
   openFilePicker: () => void;
+  clearSchedule: () => void;
   handleSave: () => void;
 }
-

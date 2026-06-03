@@ -76,11 +76,7 @@ export function MaterialForm({
             setExpiresAt={manager.setExpiresAt}
             notifyOnPublish={manager.notifyOnPublish}
             setNotifyOnPublish={manager.setNotifyOnPublish}
-            onClear={() => {
-              manager.setPublishAt("");
-              manager.setExpiresAt("");
-              manager.setShowSchedule(false);
-            }}
+            onClear={manager.clearSchedule}
           />
         )}
       </div>

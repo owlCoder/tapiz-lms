@@ -6,6 +6,7 @@ import { materialService } from "../../services/materialService";
 import { draftService } from "../../../drafts/draftService";
 import { useDraftAutosave } from "../../../drafts/useDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
+import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../utils/date";
 import type { MaterialFormManager, MaterialFormProps } from "./types";
 import type { MaterialAttachmentDto } from "../../models/MaterialAttachmentDto";
 
@@ -22,13 +23,10 @@ export function useMaterialFormManager({
   const [title, setTitle] = useState(material?.title ?? "");
   const [description, setDescription] = useState(material?.description ?? "");
   const [folder, setFolder] = useState(material?.folder ?? "");
-  const [showSchedule, setShowSchedule] = useState(!!(material?.publishAt));
-  const [publishAt, setPublishAt] = useState(
-    material?.publishAt ? new Date(material.publishAt).toISOString().slice(0, 16) : "",
-  );
-  const [expiresAt, setExpiresAt] = useState(
-    material?.expiresAt ? new Date(material.expiresAt).toISOString().slice(0, 16) : "",
-  );
+  const [showSchedule, setShowSchedule] = useState(Boolean(material?.publishAt || material?.expiresAt));
+  const [scheduleCleared, setScheduleCleared] = useState(false);
+  const [publishAt, setPublishAtState] = useState(isoToLocalDatetimeInput(material?.publishAt));
+  const [expiresAt, setExpiresAtState] = useState(isoToLocalDatetimeInput(material?.expiresAt));
   const [notifyOnPublish, setNotifyOnPublish] = useState(material?.notifyOnPublish ?? false);
   const [attachments, setAttachments] = useState<MaterialAttachmentDto[]>(material?.attachments ?? []);
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
@@ -49,10 +47,17 @@ export function useMaterialFormManager({
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!title.trim()) throw new Error("Naslov je obavezan");
+      if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
+        throw new Error("Datum isteka mora biti posle datuma objave");
+      }
 
-      const scheduleFields = showSchedule ? {
-        publishAt:       publishAt  ? new Date(publishAt).toISOString()  : null,
-        expiresAt:       expiresAt  ? new Date(expiresAt).toISOString()  : null,
+      const scheduleFields = scheduleCleared ? {
+        publishAt:       null,
+        expiresAt:       null,
+        notifyOnPublish: false,
+      } : showSchedule ? {
+        publishAt:       localDatetimeToIso(publishAt),
+        expiresAt:       localDatetimeToIso(expiresAt),
         notifyOnPublish,
       } : {};
 
@@ -131,6 +136,24 @@ export function useMaterialFormManager({
     setPendingFiles((prev) => prev.filter((_, currentIndex) => currentIndex !== index));
   };
 
+  const setPublishAt = (value: string) => {
+    setScheduleCleared(false);
+    setPublishAtState(value);
+  };
+
+  const setExpiresAt = (value: string) => {
+    setScheduleCleared(false);
+    setExpiresAtState(value);
+  };
+
+  const clearSchedule = () => {
+    setPublishAtState("");
+    setExpiresAtState("");
+    setNotifyOnPublish(false);
+    setScheduleCleared(true);
+    setShowSchedule(false);
+  };
+
   return {
     isEdit,
     title,
@@ -160,6 +183,7 @@ export function useMaterialFormManager({
     handleDownload,
     removePendingFile,
     openFilePicker: () => fileInputRef.current?.click(),
+    clearSchedule,
     handleSave: () => {
       setError(null);
       saveMutation.mutate();

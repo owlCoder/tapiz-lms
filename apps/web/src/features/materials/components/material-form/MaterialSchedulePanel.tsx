@@ -23,7 +23,7 @@ export function MaterialSchedulePanel({
     <div className="mt-3 space-y-3 border border-border bg-ink-300 p-3 text-sm">
       <div className="text-xs font-semibold text-txt-2">Zakazano objavljivanje</div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-xs text-txt-3">Objavi u</label>
           <input

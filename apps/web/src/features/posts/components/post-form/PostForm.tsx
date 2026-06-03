@@ -81,11 +81,7 @@ export function PostForm({
             setNotifyOnPublish={manager.setNotifyOnPublish}
             publishToAllGroups={manager.publishToAllGroups}
             setPublishToAllGroups={manager.setPublishToAllGroups}
-            onClear={() => {
-              manager.setPublishAt("");
-              manager.setExpiresAt("");
-              manager.setShowSchedule(false);
-            }}
+            onClear={manager.clearSchedule}
           />
         )}
       </div>
@@ -101,4 +97,3 @@ export function PostForm({
     </div>
   );
 }
-

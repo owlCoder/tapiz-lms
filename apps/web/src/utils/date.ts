@@ -59,6 +59,14 @@ export function localDatetimeToIso(value: string | null | undefined): string | n
   return `${value}:00${sign}${hh}:${mm}`;
 }
 
+/** Converts an ISO timestamp to a `datetime-local` input value in the user's local time. */
+export function isoToLocalDatetimeInput(value: string | null | undefined): string {
+  if (!value) return "";
+  const d = new Date(value);
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 16);
+}
+
 // ── Calendar helpers ──────────────────────────────────────────────────────────
 
 export function startOfMonth(y: number, m: number): Date {

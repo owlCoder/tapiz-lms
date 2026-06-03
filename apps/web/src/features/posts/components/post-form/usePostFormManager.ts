@@ -6,6 +6,7 @@ import { postService } from "../../services/postService";
 import { draftService } from "../../services/draftService";
 import { usePostDraftAutosave } from "../../hooks/usePostDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
+import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../../utils/date";
 import type { PostFormManager, PostFormProps } from "./types";
 import type { PostAttachmentDto } from "../../models/PostAttachmentDto";
 
@@ -22,13 +23,10 @@ export function usePostFormManager({
   const [title, setTitle] = useState(post?.title ?? "");
   const [content, setContent] = useState(post?.content ?? "");
   const [isPublished, setIsPublished] = useState(post?.isPublished ?? false);
-  const [showSchedule, setShowSchedule] = useState(!!(post?.publishAt));
-  const [publishAt, setPublishAt] = useState(
-    post?.publishAt ? new Date(post.publishAt).toISOString().slice(0, 16) : "",
-  );
-  const [expiresAt, setExpiresAt] = useState(
-    post?.expiresAt ? new Date(post.expiresAt).toISOString().slice(0, 16) : "",
-  );
+  const [showSchedule, setShowSchedule] = useState(Boolean(post?.publishAt || post?.expiresAt));
+  const [scheduleCleared, setScheduleCleared] = useState(false);
+  const [publishAt, setPublishAtState] = useState(isoToLocalDatetimeInput(post?.publishAt));
+  const [expiresAt, setExpiresAtState] = useState(isoToLocalDatetimeInput(post?.expiresAt));
   const [notifyOnPublish,    setNotifyOnPublish]    = useState(post?.notifyOnPublish    ?? false);
   const [publishToAllGroups, setPublishToAllGroups] = useState(post?.publishToAllGroups ?? false);
   const [attachments, setAttachments] = useState<PostAttachmentDto[]>(post?.attachments ?? []);
@@ -50,10 +48,18 @@ export function usePostFormManager({
     mutationFn: async () => {
       if (!title.trim()) throw new Error("Naslov je obavezan");
       if (!content.trim() || content === "{}") throw new Error("Sadržaj je obavezan");
+      if (publishAt && expiresAt && new Date(expiresAt) <= new Date(publishAt)) {
+        throw new Error("Datum isteka mora biti posle datuma objave");
+      }
 
-      const scheduleFields = showSchedule ? {
-        publishAt:          publishAt  ? new Date(publishAt).toISOString()  : null,
-        expiresAt:          expiresAt  ? new Date(expiresAt).toISOString()  : null,
+      const scheduleFields = scheduleCleared ? {
+        publishAt:          null,
+        expiresAt:          null,
+        notifyOnPublish:    false,
+        publishToAllGroups: false,
+      } : showSchedule ? {
+        publishAt:          localDatetimeToIso(publishAt),
+        expiresAt:          localDatetimeToIso(expiresAt),
         notifyOnPublish,
         publishToAllGroups,
       } : {};
@@ -133,6 +139,25 @@ export function usePostFormManager({
     setPendingFiles((prev) => prev.filter((_, currentIndex) => currentIndex !== index));
   };
 
+  const setPublishAt = (value: string) => {
+    setScheduleCleared(false);
+    setPublishAtState(value);
+  };
+
+  const setExpiresAt = (value: string) => {
+    setScheduleCleared(false);
+    setExpiresAtState(value);
+  };
+
+  const clearSchedule = () => {
+    setPublishAtState("");
+    setExpiresAtState("");
+    setNotifyOnPublish(false);
+    setPublishToAllGroups(false);
+    setScheduleCleared(true);
+    setShowSchedule(false);
+  };
+
   return {
     isEdit,
     title,
@@ -164,10 +189,10 @@ export function usePostFormManager({
     handleDownload,
     removePendingFile,
     openFilePicker: () => fileInputRef.current?.click(),
+    clearSchedule,
     handleSave: () => {
       setError(null);
       saveMutation.mutate();
     },
   };
 }
-

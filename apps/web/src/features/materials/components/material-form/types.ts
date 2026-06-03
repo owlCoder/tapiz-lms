@@ -41,5 +41,6 @@ export interface MaterialFormManager {
   handleDownload: (attachmentId: number) => Promise<void>;
   removePendingFile: (index: number) => void;
   openFilePicker: () => void;
+  clearSchedule: () => void;
   handleSave: () => void;
 }
