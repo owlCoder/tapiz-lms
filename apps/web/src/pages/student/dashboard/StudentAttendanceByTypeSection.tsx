@@ -40,7 +40,7 @@ export function StudentAttendanceByTypeSection({
       {perTypeDataList.length === 0 ? (
         <EmptyState message={t("student.attendance.noSessions")} />
       ) : (
-        <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:130ms]">
+        <div className="animate-fade-in-up border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)] [animation-delay:130ms]">
           <div className="grid grid-cols-2 border-b border-border sm:flex">
             {perTypeDataList.map((d, i) => {
               const isActive = d.type === resolvedTab;
@@ -83,4 +83,3 @@ export function StudentAttendanceByTypeSection({
     </section>
   );
 }
-

@@ -9,8 +9,8 @@ export default function OfficeHoursPage() {
   const { t } = useTranslation("subjects");
 
   return (
-    <Layout>
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-2 py-6">
+    <Layout wide>
+      <div className="flex w-full flex-col gap-6 py-6">
         <div className="flex flex-col gap-3">
           <PageHeader
             title={t("officeHoursPage.title")}

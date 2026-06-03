@@ -56,7 +56,7 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="flex items-center gap-3">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/15 bg-primary-300/8">
           <Icon.OfficeHours size={14} className="text-primary-300" />
@@ -77,7 +77,7 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
           </select>
         </div>
       )}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-4">
         <div>
           <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.startsAtLabel")}</label>
           <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} required />
@@ -86,28 +86,28 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
           <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.endsAtLabel")}</label>
           <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className={inputCls} required />
         </div>
-      </div>
-      <div>
-        <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.locationLabel")}</label>
-        <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("officeHours.form.locationPlaceholder")} className={inputCls} maxLength={200} />
-      </div>
-      <div>
-        <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.maxBookingsLabel")}</label>
-        <input
-          type="number"
-          value={maxBookings}
-          onChange={(e) => setMaxBookings(Number(e.target.value))}
-          min={1}
-          max={100}
-          className="w-20 border border-border bg-ink-400 px-2.5 py-1.5 text-[13px] text-txt-1 outline-none focus:border-primary-300"
-        />
+        <div>
+          <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.locationLabel")}</label>
+          <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("officeHours.form.locationPlaceholder")} className={inputCls} maxLength={200} />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.maxBookingsLabel")}</label>
+          <input
+            type="number"
+            value={maxBookings}
+            onChange={(e) => setMaxBookings(Number(e.target.value))}
+            min={1}
+            max={100}
+            className={inputCls}
+          />
+        </div>
       </div>
       <div>
         <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.notesLabel")}</label>
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputCls} maxLength={1000} />
       </div>
       <FormError message={error} />
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button type="submit" size="sm" icon={<Icon.Check size={13} />} loading={isPending}>
           {isPending ? t("officeHours.form.saving") : t("officeHours.form.save")}
         </Button>

@@ -48,7 +48,7 @@ export function StudentDashboardHero({
   };
 
   return (
-    <section className="grid grid-cols-1 gap-7 border-b border-border pb-7 pt-2 lg:grid-cols-2">
+    <section className="grid grid-cols-1 gap-7 border-b border-border pb-7 pt-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
       <div>
         <div className="mb-3.5 flex items-center gap-3 font-mono text-[10.5px] tracking-[.18em] text-txt-3">
           <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
@@ -63,9 +63,9 @@ export function StudentDashboardHero({
           <span className="text-signal-400">.</span>
         </h1>
       </div>
-      <div className="flex self-end border border-border bg-ink-200">
+      <div className="flex self-end overflow-hidden border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)]">
         {facultyLogoUrl ? (
-          <div className="flex flex-1 items-center gap-2 border-r border-border p-3.5 px-4">
+          <div className="flex flex-1 items-center gap-2 border-r border-border bg-ink-300/45 p-3.5 px-4">
             <img
               src={facultyLogoUrl}
               alt={facultyName ?? "Faculty logo"}
@@ -95,7 +95,7 @@ export function StudentDashboardHero({
             </div>
           </div>
         ) : (
-          <div className="flex flex-1 flex-col border-r border-border p-3.5 px-4">
+          <div className="flex flex-1 flex-col border-r border-border bg-ink-300/45 p-3.5 px-4">
             <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">{enrollmentLabel}</div>
             <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
               {enrolledSubjectsCount}
@@ -112,7 +112,7 @@ export function StudentDashboardHero({
           )}
         </div>
         {facultyLogoUrl && (
-          <div className="flex flex-1 flex-col border-r border-border p-3.5 px-4 last:border-r-0">
+          <div className="flex flex-1 flex-col border-r border-border bg-ink-300/25 p-3.5 px-4 last:border-r-0">
             <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">{enrollmentLabel}</div>
             <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
               {enrolledSubjectsCount}

@@ -14,24 +14,29 @@ export function AssistantOfficeHoursPanel() {
   const { mutate: deleteSlot } = useDeleteSlot();
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-sm font-semibold text-txt-1">{t("officeHours.title")}</h3>
-          <p className="mt-1 text-xs text-txt-4">{t("officeHours.count", { count: slots.length })}</p>
-        </div>
-        {!showForm && (
-          <Button size="sm" icon={<Icon.Plus size={14} />} onClick={() => setShowForm(true)}>
-            {t("officeHours.newSlot")}
+    <div className="space-y-5">
+      <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-200">
+        <div className="flex flex-col gap-4 border-b border-border px-4.5 py-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 className="text-sm font-semibold text-txt-1">{t("officeHours.title")}</h3>
+            <p className="mt-1 text-xs text-txt-4">{t("officeHours.count", { count: slots.length })}</p>
+          </div>
+          <Button
+            size="sm"
+            variant={showForm ? "ghost" : "primary"}
+            icon={showForm ? <Icon.X size={14} /> : <Icon.Plus size={14} />}
+            onClick={() => setShowForm((current) => !current)}
+          >
+            {showForm ? t("officeHours.form.cancel") : t("officeHours.newSlot")}
           </Button>
+        </div>
+
+        {showForm && (
+          <div className="animate-fade-in-up px-4.5 py-4">
+            <CreateSlotForm onDone={() => setShowForm(false)} />
+          </div>
         )}
       </div>
-
-      {showForm && (
-        <div className="animate-fade-in-up border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
-          <CreateSlotForm onDone={() => setShowForm(false)} />
-        </div>
-      )}
 
       {isLoading && <div className="text-sm text-txt-3">{t("officeHours.loading")}</div>}
 
