@@ -1,6 +1,7 @@
 import { eq, and, gte, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { officeHoursSlots, officeHoursBookings } from "../../db/schema";
+import { studentSubjects, subjectAssistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
@@ -41,6 +42,20 @@ export class OfficeHoursRepository {
     notes?: string;
   }): Promise<Result<SlotDto>> {
     try {
+      if (data.subjectId != null) {
+        const subjectRows = await this.db
+          .select({ id: subjectAssistants.subject_id })
+          .from(subjectAssistants)
+          .where(and(
+            eq(subjectAssistants.subject_id, data.subjectId),
+            eq(subjectAssistants.assistant_id, data.assistantId),
+          ))
+          .limit(1);
+        if (!subjectRows[0]) {
+          return Err("Nemate dozvolu za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+        }
+      }
+
       const [row] = await this.db
         .insert(officeHoursSlots)
         .values({
@@ -118,6 +133,22 @@ export class OfficeHoursRepository {
     }
   }
 
+  async isStudentEnrolledInSubject(studentId: number, subjectId: number): Promise<Result<boolean>> {
+    try {
+      const rows = await this.db
+        .select({ id: studentSubjects.id })
+        .from(studentSubjects)
+        .where(and(
+          eq(studentSubjects.student_id, studentId),
+          eq(studentSubjects.subject_id, subjectId),
+        ))
+        .limit(1);
+      return Ok(rows.length > 0);
+    } catch {
+      return Err("Greška pri proveri upisa na predmet", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async deleteSlot(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
       const result = await this.db
@@ -134,6 +165,7 @@ export class OfficeHoursRepository {
       const slotRows = await this.db
         .select({
           id: officeHoursSlots.id,
+          subjectId: officeHoursSlots.subjectId,
           maxBookings: officeHoursSlots.maxBookings,
           isActive: officeHoursSlots.isActive,
           startsAt: officeHoursSlots.startsAt,
@@ -148,16 +180,35 @@ export class OfficeHoursRepository {
       if (!slot.isActive) return Err("Termin nije aktivan", 400);
       if (slot.startsAt < new Date()) return Err("Termin je već prošao", 400);
       if (slot.bookingCount >= slot.maxBookings) return Err("Termin je popunjen", 409);
+      if (slot.subjectId != null) {
+        const enrolledResult = await this.isStudentEnrolledInSubject(studentId, slot.subjectId);
+        if (!enrolledResult.ok) return enrolledResult;
+        if (!enrolledResult.value) return Err("Niste upisani na ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+      }
+
+      // Upsert: if a cancelled booking exists, reactivate it; otherwise insert
+      const existing = await this.db
+        .select({ id: officeHoursBookings.id, status: officeHoursBookings.status })
+        .from(officeHoursBookings)
+        .where(and(eq(officeHoursBookings.slotId, slotId), eq(officeHoursBookings.studentId, studentId)))
+        .limit(1);
+
+      if (existing[0]) {
+        if (existing[0].status === "confirmed") return Err("Već ste prijavili ovaj termin", 409);
+        const [row] = await this.db
+          .update(officeHoursBookings)
+          .set({ status: "confirmed", note, cancelledAt: null })
+          .where(eq(officeHoursBookings.id, existing[0].id))
+          .returning();
+        return Ok(rowToBookingDto(row));
+      }
 
       const [row] = await this.db
         .insert(officeHoursBookings)
         .values({ slotId, studentId, note })
         .returning();
       return Ok(rowToBookingDto(row));
-    } catch (e: unknown) {
-      if (e instanceof Error && e.message.includes("unique")) {
-        return Err("Već ste prijavili ovaj termin", 409);
-      }
+    } catch {
       return Err("Greška pri prijavi termina", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
