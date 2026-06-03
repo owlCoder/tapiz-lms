@@ -67,6 +67,8 @@ export function QuizListItem({
           <ActionMenu
             label={t("quiz.actions")}
             icon={<Edit size={12} />}
+            fullWidth
+            buttonClassName="w-full sm:w-auto"
             items={[
               {
                 key: "results",

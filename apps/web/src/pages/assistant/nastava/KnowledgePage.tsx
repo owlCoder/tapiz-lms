@@ -3,6 +3,7 @@ import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useNamespace } from "../../../i18n/useNamespace";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
 import { SectionHeader } from "../../../features/dashboard";
@@ -63,37 +64,14 @@ export default function KnowledgePage() {
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap gap-2">
-              {subjects.map(s => {
-                const active = resolvedId === s.id;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSelectedId(s.id)}
-                    className="flex flex-col items-start px-3 py-2 text-left transition-colors"
-                    style={{
-                      background: active ? "rgba(94,231,255,0.08)" : "var(--color-ink-300)",
-                      border: active ? "1px solid var(--color-primary-300)" : "1px solid var(--color-border-hi)",
-                      borderTop: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
-                    }}
-                  >
-                    <span className="text-xs font-semibold" style={{ color: active ? "var(--color-primary-300)" : "var(--color-txt-2)" }}>
-                      {s.name}
-                    </span>
-                    <span className="text-[10px] font-mono mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-                      {s.academicYear}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />
 
             {isLoading && <SkeletonKnowledgeList />}
 
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-gray-100 p-1 rounded-xl w-full">
+                <div className="flex overflow-x-auto border border-border bg-ink-300 p-1">
+                  <div className="grid min-w-full grid-cols-2 gap-1 sm:flex sm:min-w-max">
                   {TABS.map(tab => {
                     const active = activeTab === tab.id;
                     return (
@@ -101,8 +79,8 @@ export default function KnowledgePage() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                          active ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                        className={`flex min-w-[10rem] items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium transition-all ${
+                          active ? "bg-ink-100 text-txt-1" : "text-txt-3 hover:text-txt-2"
                         }`}
                       >
                         {tab.icon}
@@ -110,6 +88,7 @@ export default function KnowledgePage() {
                       </button>
                     );
                   })}
+                  </div>
                 </div>
 
                 <div className="space-y-3">
@@ -134,4 +113,3 @@ export default function KnowledgePage() {
     </Layout>
   );
 }
-

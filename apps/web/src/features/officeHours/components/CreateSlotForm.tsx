@@ -108,11 +108,11 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputCls} maxLength={1000} />
       </div>
       <FormError message={error} />
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" size="sm" icon={<Icon.Check size={13} />} loading={isPending}>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Button type="submit" size="sm" icon={<Icon.Check size={13} />} loading={isPending} className="w-full sm:w-auto">
           {isPending ? t("officeHours.form.saving") : t("officeHours.form.save")}
         </Button>
-        <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onDone}>
+        <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onDone} className="w-full sm:w-auto">
           {t("officeHours.form.cancel")}
         </Button>
       </div>

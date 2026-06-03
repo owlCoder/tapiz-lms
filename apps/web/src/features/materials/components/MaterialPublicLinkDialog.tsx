@@ -99,14 +99,14 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
       ) : (
         <div className="space-y-4">
           {token && (
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 className="flex-1 min-w-0 px-3 py-2 text-xs outline-none bg-ink-400 border border-border-hi text-txt-2 font-mono"
                 value={publicUrl ?? ""}
                 readOnly
                 onClick={e => (e.target as HTMLInputElement).select()}
               />
-              <Button size="sm" variant="secondary" icon={<Icon.Copy size={13} />} onClick={handleCopy}>
+              <Button size="sm" variant="secondary" icon={<Icon.Copy size={13} />} onClick={handleCopy} className="w-full sm:w-auto">
                 {t("materials.publicLink.copy")}
               </Button>
             </div>
@@ -136,17 +136,18 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
             />
           </div>
 
-          <div className="flex items-center gap-2 pt-1 border-t border-border">
+          <div className="flex flex-col gap-2 border-t border-border pt-1 sm:flex-row sm:items-center">
             <Button
               icon={<Icon.ExternalLink size={13} />}
               size="sm"
               loading={saving}
               onClick={handleGenerate}
+              className="w-full sm:w-auto"
             >
               {token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
             </Button>
             {token && (
-              <Button variant="outline-danger" size="sm" icon={<Icon.Trash size={13} />} onClick={handleRevoke} disabled={saving}>
+              <Button variant="outline-danger" size="sm" icon={<Icon.Trash size={13} />} onClick={handleRevoke} disabled={saving} className="w-full sm:w-auto">
                 {t("materials.publicLink.revoke")}
               </Button>
             )}

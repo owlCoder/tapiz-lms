@@ -43,6 +43,8 @@ export function PracticalActivityRow({
           <ActionMenu
             label={t("practical.actions")}
             icon={<Icon.Gear size={12} />}
+            fullWidth
+            buttonClassName="w-full sm:w-auto"
             items={[
               {
                 key: "open",

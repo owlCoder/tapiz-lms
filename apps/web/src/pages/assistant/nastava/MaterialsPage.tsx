@@ -3,6 +3,7 @@ import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantMaterialList } from "../../../features/materials/components";
 import { SkeletonPageHeader, SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
@@ -50,33 +51,7 @@ export default function MaterialsPage() {
             <Icon.Layers size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
             <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("materialsPage.noSubjects")}</p>
           </div>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {subjects.map(s => {
-              const active = resolvedId === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setSelectedId(s.id)}
-                  className="flex flex-col items-start px-3 py-2 text-left transition-colors"
-                  style={{
-                    background: active ? "rgba(94,231,255,0.08)" : "var(--color-ink-300)",
-                    border: active ? "1px solid var(--color-primary-300)" : "1px solid var(--color-border-hi)",
-                    borderTop: active ? "2px solid var(--color-primary-300)" : "2px solid transparent",
-                  }}
-                >
-                  <span className="text-xs font-semibold" style={{ color: active ? "var(--color-primary-300)" : "var(--color-txt-2)" }}>
-                    {s.name}
-                  </span>
-                  <span className="text-[10px] font-mono mt-0.5" style={{ color: "var(--color-txt-4)" }}>
-                    {s.academicYear}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        ) : <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />}
 
         {/* Material list */}
         {isLoading ? <SkeletonMaterialList /> : selected && <AssistantMaterialList subjectId={selected.id} />}
@@ -85,4 +60,3 @@ export default function MaterialsPage() {
     </Layout>
   );
 }
-
