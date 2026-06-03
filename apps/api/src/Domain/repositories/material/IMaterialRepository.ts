@@ -13,8 +13,8 @@ export interface MaterialPage {
 }
 
 export interface IMaterialRepository {
-  findBySubject(subjectId: number, page: number, limit: number): Promise<Result<MaterialPage>>;
-  findBySubjectGrouped(subjectId: number): Promise<Result<MaterialSummaryDto[]>>;
+  findBySubject(subjectId: number, page: number, limit: number, visibleOnly?: boolean): Promise<Result<MaterialPage>>;
+  findBySubjectGrouped(subjectId: number, visibleOnly?: boolean): Promise<Result<MaterialSummaryDto[]>>;
   findById(id: number): Promise<Result<MaterialDetailDto | null>>;
   create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>>;
   update(id: number, assistantId: number, dto: UpdateMaterialDto): Promise<Result<Material>>;

@@ -1,4 +1,5 @@
 import type { OfficeHoursRepository, SlotDto, BookingDto } from "../../../Infrastructure/repositories/officeHours/OfficeHoursRepository";
+import { Err } from "../../../shared/result";
 import type { Result } from "../../../shared/result";
 
 export class OfficeHoursService {
@@ -23,6 +24,13 @@ export class OfficeHoursService {
   }
 
   listBySubject(subjectId: number): Promise<Result<SlotDto[]>> {
+    return this.repo.findSlotsBySubject(subjectId);
+  }
+
+  async listBySubjectForStudent(studentId: number, subjectId: number): Promise<Result<SlotDto[]>> {
+    const enrolledResult = await this.repo.isStudentEnrolledInSubject(studentId, subjectId);
+    if (!enrolledResult.ok) return enrolledResult;
+    if (!enrolledResult.value) return Err("Niste upisani na ovaj predmet", 403);
     return this.repo.findSlotsBySubject(subjectId);
   }
 

@@ -11,12 +11,12 @@ import type { IMaterialBaseService } from "../../../Domain/services/material/IMa
 export class MaterialBaseService implements IMaterialBaseService {
   constructor(private readonly materialRepo: IMaterialRepository) {}
 
-  getBySubject(subjectId: number, page: number, limit: number): Promise<Result<MaterialPage>> {
-    return this.materialRepo.findBySubject(subjectId, page, limit);
+  getBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
+    return this.materialRepo.findBySubject(subjectId, page, limit, visibleOnly);
   }
 
-  getBySubjectGrouped(subjectId: number): Promise<Result<MaterialSummaryDto[]>> {
-    return this.materialRepo.findBySubjectGrouped(subjectId);
+  getBySubjectGrouped(subjectId: number, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
+    return this.materialRepo.findBySubjectGrouped(subjectId, visibleOnly);
   }
 
   async getById(id: number): Promise<Result<MaterialDetailDto>> {
@@ -27,6 +27,10 @@ export class MaterialBaseService implements IMaterialBaseService {
   }
 
   async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
+    if (dto.publishAt && dto.expiresAt && dto.expiresAt <= dto.publishAt) {
+      return Err("Datum isteka mora biti posle datuma objave", 400);
+    }
+
     return this.materialRepo.create(assistantId, subjectId, {
       title:           dto.title.trim(),
       description:     dto.description?.trim() ?? "",
@@ -42,6 +46,9 @@ export class MaterialBaseService implements IMaterialBaseService {
     const ownerResult = await this.materialRepo.isOwner(id, assistantId);
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    const currentResult = await this.materialRepo.findById(id);
+    if (!currentResult.ok) return currentResult;
+    if (!currentResult.value) return Err("Materijal nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
     const patch: UpdateMaterialDto = {};
     if (dto.title           !== undefined) patch.title           = dto.title.trim();
@@ -53,6 +60,12 @@ export class MaterialBaseService implements IMaterialBaseService {
     if (dto.expiresAt       !== undefined) patch.expiresAt       = dto.expiresAt;
     if (dto.lockAfter       !== undefined) patch.lockAfter       = dto.lockAfter;
     if (dto.notifyOnPublish !== undefined) patch.notifyOnPublish = dto.notifyOnPublish;
+
+    const nextPublishAt = patch.publishAt !== undefined ? patch.publishAt : currentResult.value.publishAt;
+    const nextExpiresAt = patch.expiresAt !== undefined ? patch.expiresAt : currentResult.value.expiresAt;
+    if (nextPublishAt && nextExpiresAt && nextExpiresAt <= nextPublishAt) {
+      return Err("Datum isteka mora biti posle datuma objave", 400);
+    }
 
     return this.materialRepo.update(id, assistantId, patch);
   }

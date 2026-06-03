@@ -18,12 +18,17 @@ import {
   updateMaterialBodySchema,
 } from "../../schemas/materialSchemas";
 
+function isStudentVisibleMaterial(isPublished: boolean, publishAt: Date | null, expiresAt: Date | null): boolean {
+  const now = new Date();
+  return isPublished && (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
+}
+
 export function createMaterialRouter(materialService: IMaterialService, tokenService: IMaterialPublicTokenService): Hono {
   const r = new Hono();
 
   r.get("/subject/:subjectId/grouped", authenticate, async (c) => {
     const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const result = await materialService.getBySubjectGrouped(subjectId);
+    const result = await materialService.getBySubjectGrouped(subjectId, c.get("user").role === "student");
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -31,7 +36,7 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
   r.get("/subject/:subjectId", authenticate, async (c) => {
     const { subjectId } = parseParams(c, subjectIdParamSchema);
     const { page, limit } = parseQuery(c, materialListQuerySchema);
-    const result = await materialService.getBySubject(subjectId, page, limit);
+    const result = await materialService.getBySubject(subjectId, page, limit, c.get("user").role === "student");
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -47,6 +52,12 @@ export function createMaterialRouter(materialService: IMaterialService, tokenSer
     const { id } = parseParams(c, materialIdParamSchema);
     const result = await materialService.getById(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    if (
+      c.get("user").role === "student" &&
+      !isStudentVisibleMaterial(result.value.isPublished, result.value.publishAt, result.value.expiresAt)
+    ) {
+      return sendError(c, "Materijal nije pronađen", 404);
+    }
     return c.json(result.value);
   });
 

@@ -11,6 +11,15 @@ import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMate
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
+function visibleCondition(subjectId: number) {
+  return and(
+    eq(materials.subject_id, subjectId),
+    eq(materials.isPublished, true),
+    sql`(${materials.publishAt} IS NULL OR ${materials.publishAt} <= NOW())`,
+    sql`(${materials.expiresAt} IS NULL OR ${materials.expiresAt} > NOW())`,
+  );
+}
+
 function rowToMaterial(row: typeof materials.$inferSelect): Material {
   return Object.assign(new Material(), row);
 }
@@ -50,9 +59,9 @@ async function loadAttachmentsByMaterial(
 export class MaterialRepository implements IMaterialRepository {
   constructor(private readonly db: Db) {}
 
-  async findBySubject(subjectId: number, page: number, limit: number): Promise<Result<MaterialPage>> {
+  async findBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
     try {
-      const condition = eq(materials.subject_id, subjectId);
+      const condition = visibleOnly ? visibleCondition(subjectId) : eq(materials.subject_id, subjectId);
 
       const [[{ total }], rows] = await Promise.all([
         this.db.select({ total: count() }).from(materials).where(condition),
@@ -95,8 +104,10 @@ export class MaterialRepository implements IMaterialRepository {
     }
   }
 
-  async findBySubjectGrouped(subjectId: number): Promise<Result<MaterialSummaryDto[]>> {
+  async findBySubjectGrouped(subjectId: number, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
     try {
+      const condition = visibleOnly ? visibleCondition(subjectId) : eq(materials.subject_id, subjectId);
+
       const rows = await this.db
         .select({
           id:              materials.id,
@@ -117,7 +128,7 @@ export class MaterialRepository implements IMaterialRepository {
           updatedAt:       materials.updatedAt,
         })
         .from(materials)
-        .where(eq(materials.subject_id, subjectId))
+        .where(condition)
         .orderBy(asc(materials.folder), asc(materials.sortOrder), desc(materials.createdAt));
 
       const attachmentsByMaterial = await loadAttachmentsByMaterial(this.db, rows.map(r => r.id));

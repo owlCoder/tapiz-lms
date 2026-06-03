@@ -10,6 +10,15 @@ import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 
+function postVisibleCondition(subjectId: number) {
+  return and(
+    eq(posts.subject_id, subjectId),
+    eq(posts.isPublished, true),
+    or(isNull(posts.publishAt), lte(posts.publishAt, sql`NOW()`)),
+    sql`(${posts.expiresAt} IS NULL OR ${posts.expiresAt} > NOW())`,
+  );
+}
+
 function rowToPost(row: typeof posts.$inferSelect): Post {
   return Object.assign(new Post(), row);
 }
@@ -37,11 +46,7 @@ export class PostRepository implements IPostRepository {
   async findBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> {
     try {
       const condition = publishedOnly
-        ? and(
-            eq(posts.subject_id, subjectId),
-            eq(posts.isPublished, true),
-            or(isNull(posts.publishAt), lte(posts.publishAt, sql`NOW()`)),
-          )
+        ? postVisibleCondition(subjectId)
         : eq(posts.subject_id, subjectId);
 
       const [[{ total }], rows] = await Promise.all([

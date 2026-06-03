@@ -15,6 +15,11 @@ import {
   updatePostBodySchema,
 } from "../../schemas/postSchemas";
 
+function isStudentVisibleContent(isPublished: boolean, publishAt: Date | null, expiresAt: Date | null): boolean {
+  const now = new Date();
+  return isPublished && (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
+}
+
 export function createPostRouter(postService: IPostService): Hono {
   const r = new Hono();
 
@@ -39,7 +44,12 @@ export function createPostRouter(postService: IPostService): Hono {
     const { id } = parseParams(c, postIdParamSchema);
     const result = await postService.getById(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    if (c.get("user").role === "student" && !result.value.isPublished) return sendError(c, "Objava nije pronađena", 404);
+    if (
+      c.get("user").role === "student" &&
+      !isStudentVisibleContent(result.value.isPublished, result.value.publishAt, result.value.expiresAt)
+    ) {
+      return sendError(c, "Objava nije pronađena", 404);
+    }
     return c.json(result.value);
   });
 

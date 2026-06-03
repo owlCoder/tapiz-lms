@@ -20,8 +20,12 @@ export class MaterialService implements IMaterialService {
     private readonly activityLog?: ActivityLogService,
   ) {}
 
-  getBySubject(subjectId: number, page: number, limit: number): Promise<Result<MaterialPage>> { return this.base.getBySubject(subjectId, page, limit); }
-  getBySubjectGrouped(subjectId: number): Promise<Result<MaterialSummaryDto[]>> { return this.base.getBySubjectGrouped(subjectId); }
+  getBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {
+    return this.base.getBySubject(subjectId, page, limit, visibleOnly);
+  }
+  getBySubjectGrouped(subjectId: number, visibleOnly = false): Promise<Result<MaterialSummaryDto[]>> {
+    return this.base.getBySubjectGrouped(subjectId, visibleOnly);
+  }
   getById(id: number): Promise<Result<MaterialDetailDto>> { return this.base.getById(id); }
 
   async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {

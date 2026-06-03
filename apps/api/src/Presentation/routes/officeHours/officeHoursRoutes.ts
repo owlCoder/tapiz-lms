@@ -54,9 +54,9 @@ export function createOfficeHoursRouter(service: OfficeHoursService): Hono {
 
   // ── Student routes ────────────────────────────────────────────────────────────
 
-  r.get("/subject/:subjectId", authenticate, async (c) => {
+  r.get("/subject/:subjectId", authenticate, authorize("student"), async (c) => {
     const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const result = await service.listBySubject(subjectId);
+    const result = await service.listBySubjectForStudent(c.get("user").sub, subjectId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
