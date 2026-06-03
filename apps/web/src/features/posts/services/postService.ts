@@ -17,11 +17,20 @@ export const postService = {
   get: (id: number) =>
     apiClient.get<PostDetailDto>(`/posts/${id}`),
 
-  create: (subjectId: number, data: { title: string; content: string; isPublished?: boolean }) =>
-    apiClient.post<PostDetailDto>(`/posts/subject/${subjectId}`, data),
+  create: (subjectId: number, data: {
+    title: string; content: string; isPublished?: boolean;
+    publishAt?: string | null; expiresAt?: string | null;
+    notifyOnPublish?: boolean; publishToAllGroups?: boolean;
+  }) => apiClient.post<PostDetailDto>(`/posts/subject/${subjectId}`, data),
 
-  update: (id: number, data: { title?: string; content?: string; isPublished?: boolean }) =>
-    apiClient.patch<PostDetailDto>(`/posts/${id}`, data),
+  update: (id: number, data: {
+    title?: string; content?: string; isPublished?: boolean;
+    publishAt?: string | null; expiresAt?: string | null; lockAfter?: string | null;
+    notifyOnPublish?: boolean; publishToAllGroups?: boolean;
+  }) => apiClient.patch<PostDetailDto>(`/posts/${id}`, data),
+
+  schedule: (id: number, data: { publishAt: string | null; notifyOnPublish?: boolean; publishToAllGroups?: boolean }) =>
+    apiClient.patch<PostDetailDto>(`/posts/${id}/schedule`, data),
 
   delete: (id: number) =>
     apiClient.delete<{ message: string }>(`/posts/${id}`),

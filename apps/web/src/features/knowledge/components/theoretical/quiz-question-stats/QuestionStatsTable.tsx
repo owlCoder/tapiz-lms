@@ -54,6 +54,19 @@ export function QuestionStatsTable({ questions }: QuestionStatsTableProps) {
         <DiscriminationBadge value={q.discrimination} label={q.discriminationLabel} />
       ),
     },
+    {
+      id: "suspect",
+      header: "Quality",
+      cell: (q) => q.suspectFlag ? (
+        <span
+          className="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium"
+          style={{ background: "#f59e0b22", color: "#f59e0b" }}
+          title="Sumnjiva formulacija pitanja"
+        >
+          ⚠ suspect
+        </span>
+      ) : null,
+    },
   ];
 
   return (

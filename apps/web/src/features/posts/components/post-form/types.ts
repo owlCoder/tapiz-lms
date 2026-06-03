@@ -19,6 +19,16 @@ export interface PostFormManager {
   setContent: (value: string) => void;
   isPublished: boolean;
   setIsPublished: (value: boolean) => void;
+  showSchedule: boolean;
+  setShowSchedule: (value: boolean) => void;
+  publishAt: string;
+  setPublishAt: (value: string) => void;
+  expiresAt: string;
+  setExpiresAt: (value: string) => void;
+  notifyOnPublish: boolean;
+  setNotifyOnPublish: (value: boolean) => void;
+  publishToAllGroups: boolean;
+  setPublishToAllGroups: (value: boolean) => void;
   attachments: PostAttachmentDto[];
   pendingFiles: File[];
   uploadingFile: boolean;

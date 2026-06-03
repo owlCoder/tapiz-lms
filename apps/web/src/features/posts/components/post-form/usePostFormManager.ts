@@ -3,6 +3,8 @@ import type { ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postService } from "../../services/postService";
+import { draftService } from "../../services/draftService";
+import { usePostDraftAutosave } from "../../hooks/usePostDraftAutosave";
 import { ALLOWED_MIME_TYPES } from "./constants";
 import type { PostFormManager, PostFormProps } from "./types";
 import type { PostAttachmentDto } from "../../models/PostAttachmentDto";
@@ -20,6 +22,15 @@ export function usePostFormManager({
   const [title, setTitle] = useState(post?.title ?? "");
   const [content, setContent] = useState(post?.content ?? "");
   const [isPublished, setIsPublished] = useState(post?.isPublished ?? false);
+  const [showSchedule, setShowSchedule] = useState(!!(post?.publishAt));
+  const [publishAt, setPublishAt] = useState(
+    post?.publishAt ? new Date(post.publishAt).toISOString().slice(0, 16) : "",
+  );
+  const [expiresAt, setExpiresAt] = useState(
+    post?.expiresAt ? new Date(post.expiresAt).toISOString().slice(0, 16) : "",
+  );
+  const [notifyOnPublish,    setNotifyOnPublish]    = useState(post?.notifyOnPublish    ?? false);
+  const [publishToAllGroups, setPublishToAllGroups] = useState(post?.publishToAllGroups ?? false);
   const [attachments, setAttachments] = useState<PostAttachmentDto[]>(post?.attachments ?? []);
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
   const [uploadingFile, setUploadingFile] = useState(false);
@@ -27,20 +38,38 @@ export function usePostFormManager({
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  usePostDraftAutosave({
+    subjectId,
+    entityId:  post?.id ?? null,
+    title,
+    content,
+    enabled:   true,
+  });
+
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!title.trim()) throw new Error("Naslov je obavezan");
       if (!content.trim() || content === "{}") throw new Error("Sadržaj je obavezan");
+
+      const scheduleFields = showSchedule ? {
+        publishAt:          publishAt  ? new Date(publishAt).toISOString()  : null,
+        expiresAt:          expiresAt  ? new Date(expiresAt).toISOString()  : null,
+        notifyOnPublish,
+        publishToAllGroups,
+      } : {};
+
       if (isEdit) {
-        await postService.update(post.id, { title, content, isPublished });
+        await postService.update(post.id, { title, content, isPublished, ...scheduleFields });
+        draftService.delete("post", post.id).catch(() => undefined);
         return;
       }
 
-      const createRes = await postService.create(subjectId, { title, content, isPublished });
+      const createRes = await postService.create(subjectId, { title, content, isPublished, ...scheduleFields });
       const newPostId = createRes.data.id;
       for (const file of pendingFiles) {
         await postService.uploadAttachment(newPostId, file);
       }
+      draftService.delete("post", null).catch(() => undefined);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: invalidateKey });
@@ -112,6 +141,16 @@ export function usePostFormManager({
     setContent,
     isPublished,
     setIsPublished,
+    showSchedule,
+    setShowSchedule,
+    publishAt,
+    setPublishAt,
+    expiresAt,
+    setExpiresAt,
+    notifyOnPublish,
+    setNotifyOnPublish,
+    publishToAllGroups,
+    setPublishToAllGroups,
     attachments,
     pendingFiles,
     uploadingFile,

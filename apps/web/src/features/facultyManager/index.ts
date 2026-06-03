@@ -3,3 +3,6 @@ export { FMAssistantCreateForm, FMAssistantEditFormCell, EMPTY_FM_ASSISTANT_CREA
 export type { FMDeptOption, FMChairOption, FMAssistantEditForm, FMAssistantRow, FMStudentRow, FMDepartment, FMChair, FMDepartmentAssistantRow } from "./components";
 export { facultyManagerService } from "./services";
 export type { StudyProgram } from "./services";
+export { FacultyKpiDashboard }  from "./components/analytics/FacultyKpiDashboard";
+export { useFacultyKpi }        from "./hooks/useFacultyAnalytics";
+export type { FacultyKpiSummary, SubjectActivityKpi } from "./services/facultyAnalyticsService";

@@ -101,6 +101,7 @@ export interface QuestionStatEntry {
   difficulty: "easy" | "medium" | "hard";
   discrimination: number | null;
   discriminationLabel: DiscriminationLabel | null;
+  suspectFlag: boolean;
 }
 
 export interface QuizQuestionStatsDto {

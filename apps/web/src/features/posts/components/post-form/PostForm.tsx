@@ -4,6 +4,7 @@ import { PostFormAttachmentsSection } from "./PostFormAttachmentsSection";
 import { PostFormFields } from "./PostFormFields";
 import { PostFormHeader } from "./PostFormHeader";
 import { PostPublishToggle } from "./PostPublishToggle";
+import { PostSchedulePanel } from "./PostSchedulePanel";
 import type { PostFormProps } from "./types";
 import { usePostFormManager } from "./usePostFormManager";
 
@@ -56,10 +57,39 @@ export function PostForm({
         onOpenFilePicker={manager.openFilePicker}
       />
 
-      <PostPublishToggle
-        isPublished={manager.isPublished}
-        onToggle={() => manager.setIsPublished(!manager.isPublished)}
-      />
+      <div>
+        <div className="flex items-center gap-3">
+          <PostPublishToggle
+            isPublished={manager.isPublished}
+            onToggle={() => manager.setIsPublished(!manager.isPublished)}
+          />
+          <button
+            type="button"
+            onClick={() => manager.setShowSchedule(!manager.showSchedule)}
+            className="text-xs underline"
+            style={{ color: "var(--color-txt-3)" }}
+          >
+            {manager.showSchedule ? "Sakrij zakazivanje" : "Zakaži"}
+          </button>
+        </div>
+        {manager.showSchedule && (
+          <PostSchedulePanel
+            publishAt={manager.publishAt}
+            setPublishAt={manager.setPublishAt}
+            expiresAt={manager.expiresAt}
+            setExpiresAt={manager.setExpiresAt}
+            notifyOnPublish={manager.notifyOnPublish}
+            setNotifyOnPublish={manager.setNotifyOnPublish}
+            publishToAllGroups={manager.publishToAllGroups}
+            setPublishToAllGroups={manager.setPublishToAllGroups}
+            onClear={() => {
+              manager.setPublishAt("");
+              manager.setExpiresAt("");
+              manager.setShowSchedule(false);
+            }}
+          />
+        )}
+      </div>
 
       <FormError message={manager.error} />
 
