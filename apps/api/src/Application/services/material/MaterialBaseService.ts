@@ -35,6 +35,7 @@ export class MaterialBaseService implements IMaterialBaseService {
       title:           dto.title.trim(),
       description:     dto.description?.trim() ?? "",
       folder:          dto.folder?.trim() ?? "",
+      isPublished:     dto.isPublished     ?? true,
       publishAt:       dto.publishAt       ?? null,
       expiresAt:       dto.expiresAt       ?? null,
       lockAfter:       dto.lockAfter       ?? null,

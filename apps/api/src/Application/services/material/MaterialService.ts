@@ -12,6 +12,11 @@ import type { IMaterialAttachmentService } from "../../../Domain/services/materi
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
 import type { ActivityLogService } from "../activityLog/ActivityLogService";
 
+function isVisibleNow(publishAt: Date | null, expiresAt: Date | null): boolean {
+  const now = new Date();
+  return (!publishAt || publishAt <= now) && (!expiresAt || expiresAt > now);
+}
+
 export class MaterialService implements IMaterialService {
   constructor(
     private readonly base: IMaterialBaseService,
@@ -32,8 +37,9 @@ export class MaterialService implements IMaterialService {
     const result = await this.base.create(assistantId, subjectId, dto);
     if (result.ok) {
       const m = result.value;
-      this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action: m.isPublished ? "published" : "created", entityId: m.id, entityTitle: m.title }).catch(() => {});
-      if (m.isPublished && m.notifyOnPublish && this.notificationSvc) {
+      const visible = isVisibleNow(m.publishAt, m.expiresAt);
+      this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action: visible ? "published" : "created", entityId: m.id, entityTitle: m.title }).catch(() => {});
+      if (visible && m.notifyOnPublish && this.notificationSvc) {
         this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }).catch(() => {});
       }
     }
@@ -44,9 +50,10 @@ export class MaterialService implements IMaterialService {
     const result = await this.base.update(assistantId, id, dto);
     if (result.ok) {
       const m = result.value;
-      const action = dto.isPublished === true ? "published" : dto.isPublished === false ? "unpublished" : "updated";
+      const visible = isVisibleNow(m.publishAt, m.expiresAt);
+      const action = dto.isPublished === false ? "unpublished" : dto.isPublished === true && visible ? "published" : "updated";
       this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action, entityId: m.id, entityTitle: m.title }).catch(() => {});
-      if (dto.isPublished === true && m.notifyOnPublish && this.notificationSvc) {
+      if (dto.isPublished === true && visible && m.notifyOnPublish && this.notificationSvc) {
         this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }).catch(() => {});
       }
     }

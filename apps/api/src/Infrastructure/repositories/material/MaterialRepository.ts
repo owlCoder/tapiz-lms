@@ -14,7 +14,6 @@ import { Result, Ok, Err } from "../../../shared/result";
 function visibleCondition(subjectId: number) {
   return and(
     eq(materials.subject_id, subjectId),
-    eq(materials.isPublished, true),
     sql`(${materials.publishAt} IS NULL OR ${materials.publishAt} <= NOW())`,
     sql`(${materials.expiresAt} IS NULL OR ${materials.expiresAt} > NOW())`,
   );
@@ -193,6 +192,7 @@ export class MaterialRepository implements IMaterialRepository {
           folder:          dto.folder ?? "",
           subject_id:      subjectId,
           assistant_id:    assistantId,
+          isPublished:     dto.isPublished ?? true,
           publishAt:       dto.publishAt ?? null,
           expiresAt:       dto.expiresAt ?? null,
           lockAfter:       dto.lockAfter ?? null,
