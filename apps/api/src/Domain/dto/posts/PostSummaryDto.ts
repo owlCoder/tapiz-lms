@@ -9,6 +9,11 @@ export interface PostSummaryDto {
   assistant_id: number;
   attachmentCount: number;
   attachments: PostAttachmentDto[];
+  publishAt: Date | null;
+  expiresAt: Date | null;
+  lockAfter: Date | null;
+  notifyOnPublish: boolean;
+  publishToAllGroups: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

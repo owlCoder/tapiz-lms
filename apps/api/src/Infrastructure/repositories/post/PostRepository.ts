@@ -48,15 +48,20 @@ export class PostRepository implements IPostRepository {
         this.db.select({ total: count() }).from(posts).where(condition),
         this.db
           .select({
-            id:              posts.id,
-            title:           posts.title,
-            content:         posts.content,
-            isPublished:     posts.isPublished,
-            subject_id:      posts.subject_id,
-            assistant_id:    posts.assistant_id,
-            attachmentCount: sql<number>`(SELECT COUNT(*) FROM post_attachments WHERE post_id = ${posts.id})::int`,
-            createdAt:       posts.createdAt,
-            updatedAt:       posts.updatedAt,
+            id:                 posts.id,
+            title:              posts.title,
+            content:            posts.content,
+            isPublished:        posts.isPublished,
+            subject_id:         posts.subject_id,
+            assistant_id:       posts.assistant_id,
+            attachmentCount:    sql<number>`(SELECT COUNT(*) FROM post_attachments WHERE post_id = ${posts.id})::int`,
+            publishAt:          posts.publishAt,
+            expiresAt:          posts.expiresAt,
+            lockAfter:          posts.lockAfter,
+            notifyOnPublish:    posts.notifyOnPublish,
+            publishToAllGroups: posts.publishToAllGroups,
+            createdAt:          posts.createdAt,
+            updatedAt:          posts.updatedAt,
           })
           .from(posts)
           .where(condition)

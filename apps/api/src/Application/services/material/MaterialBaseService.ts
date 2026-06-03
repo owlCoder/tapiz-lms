@@ -28,9 +28,13 @@ export class MaterialBaseService implements IMaterialBaseService {
 
   async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
     return this.materialRepo.create(assistantId, subjectId, {
-      title:       dto.title.trim(),
-      description: dto.description?.trim() ?? "",
-      folder:      dto.folder?.trim() ?? "",
+      title:           dto.title.trim(),
+      description:     dto.description?.trim() ?? "",
+      folder:          dto.folder?.trim() ?? "",
+      publishAt:       dto.publishAt       ?? null,
+      expiresAt:       dto.expiresAt       ?? null,
+      lockAfter:       dto.lockAfter       ?? null,
+      notifyOnPublish: dto.notifyOnPublish ?? false,
     });
   }
 

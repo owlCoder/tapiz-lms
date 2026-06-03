@@ -24,9 +24,14 @@ export class PostBaseService implements IPostBaseService {
 
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
     return this.postRepo.create(assistantId, subjectId, {
-      title:       dto.title.trim(),
-      content:     dto.content.trim(),
-      isPublished: dto.isPublished ?? false,
+      title:              dto.title.trim(),
+      content:            dto.content.trim(),
+      isPublished:        dto.isPublished        ?? false,
+      publishAt:          dto.publishAt          ?? null,
+      expiresAt:          dto.expiresAt          ?? null,
+      lockAfter:          dto.lockAfter          ?? null,
+      notifyOnPublish:    dto.notifyOnPublish    ?? false,
+      publishToAllGroups: dto.publishToAllGroups ?? false,
     });
   }
 
