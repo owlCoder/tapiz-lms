@@ -1,4 +1,4 @@
-import type { IFileStorageProvider, UploadResult } from "../../Domain/ports/IFileStorageProvider";
+import type { DownloadResult, IFileStorageProvider, UploadResult } from "../../Domain/ports/IFileStorageProvider";
 
 export interface FileStorageConfig {
   baseUrl: string;
@@ -57,5 +57,23 @@ export class HttpFileStorageService implements IFileStorageProvider {
 
     const data = await res.json() as { url: string };
     return data.url;
+  }
+
+  async download(fileId: string): Promise<DownloadResult> {
+    const res = await fetch(`${this.config.baseUrl}/api/storage/download/content/${encodeURIComponent(fileId)}`, {
+      headers: this.headers,
+    });
+
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`Storage download failed (${res.status}): ${body}`);
+    }
+
+    return {
+      body: new Uint8Array(await res.arrayBuffer()),
+      contentType: res.headers.get("content-type"),
+      contentDisposition: res.headers.get("content-disposition"),
+      contentLength: res.headers.get("content-length"),
+    };
   }
 }

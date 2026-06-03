@@ -1,4 +1,5 @@
 import type { Result } from "../../../shared/result";
+import type { DownloadResult } from "../../ports/IFileStorageProvider";
 import type { MaterialAttachmentDto } from "../../dto/materials/MaterialAttachmentDto";
 
 export interface PublicTokenDto {
@@ -19,4 +20,5 @@ export interface IMaterialPublicTokenService {
   getToken(assistantId: number, materialId: number): Promise<Result<PublicTokenDto | null>>;
   revokeToken(assistantId: number, materialId: number): Promise<Result<void>>;
   getPublicMaterial(token: string): Promise<Result<PublicMaterialDto>>;
+  downloadPublicAttachment(token: string, attachmentId: number): Promise<Result<DownloadResult>>;
 }
