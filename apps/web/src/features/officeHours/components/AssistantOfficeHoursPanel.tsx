@@ -7,11 +7,19 @@ import { Button } from "../../../shared/components/ui/forms/Button";
 import { EmptyState } from "../../../shared/components/shared/EmptyState";
 import * as Icon from "../../../shared/components/icons";
 
+type Tab = "upcoming" | "past";
+
 export function AssistantOfficeHoursPanel() {
   const { t } = useTranslation("subjects");
   const [showForm, setShowForm] = useState(false);
-  const { data: slots = [], isLoading } = useAssistantSlots(true);
+  const [tab, setTab] = useState<Tab>("upcoming");
+
+  const { data: upcoming = [], isLoading: loadingUpcoming } = useAssistantSlots(true);
+  const { data: past = [],     isLoading: loadingPast     } = useAssistantSlots(false);
   const { mutate: deleteSlot } = useDeleteSlot();
+
+  const slots    = tab === "upcoming" ? upcoming : past.filter((s) => new Date(s.startsAt) < new Date());
+  const isLoading = tab === "upcoming" ? loadingUpcoming : loadingPast;
 
   return (
     <div className="space-y-5">
@@ -31,6 +39,22 @@ export function AssistantOfficeHoursPanel() {
           </Button>
         </div>
 
+        <div className="flex border-b border-border bg-ink-300">
+          {(["upcoming", "past"] as Tab[]).map((t2) => (
+            <button
+              key={t2}
+              onClick={() => setTab(t2)}
+              className={`px-4 py-2 text-xs font-medium tracking-wide transition-colors border-b-2 ${
+                tab === t2
+                  ? "text-txt-1 border-primary-300 bg-ink-200"
+                  : "text-txt-4 border-transparent hover:text-txt-2"
+              }`}
+            >
+              {t(`officeHours.tab.${t2}`)}
+            </button>
+          ))}
+        </div>
+
         {showForm && (
           <div className="animate-fade-in-up px-4.5 py-4">
             <CreateSlotForm onDone={() => setShowForm(false)} />
@@ -41,7 +65,7 @@ export function AssistantOfficeHoursPanel() {
       {isLoading && <div className="text-sm text-txt-3">{t("officeHours.loading")}</div>}
 
       {!isLoading && slots.length === 0 && !showForm && (
-        <EmptyState icon={<Icon.OfficeHours size={22} />} message={t("officeHours.emptyAssistant")} />
+        <EmptyState icon={<Icon.OfficeHours size={22} />} message={t(`officeHours.empty.${tab}`)} />
       )}
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">

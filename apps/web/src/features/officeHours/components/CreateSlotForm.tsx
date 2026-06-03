@@ -32,6 +32,7 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
     setError(null);
     if (subjects.length > 0 && !subjectId) { setError(t("officeHours.form.subjectRequired")); return; }
     if (!startsAt || !endsAt) { setError(t("officeHours.form.dateRequired")); return; }
+    if (new Date(startsAt) <= new Date()) { setError(t("officeHours.form.startInFuture")); return; }
     if (new Date(endsAt) <= new Date(startsAt)) { setError(t("officeHours.form.endAfterStart")); return; }
     mutate(
       {

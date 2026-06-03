@@ -335,8 +335,15 @@
     "count_other": "{{count}} időpont",
     "newSlot": "Új időpont",
     "loading": "Konzultációs időpontok betöltése...",
-    "emptyAssistant": "Még nincsenek konzultációs időpontok. Hozza létre az elsőt.",
+    "empty": {
+      "upcoming": "Nincsenek közelgő konzultációs időpontok. Hozza létre az elsőt.",
+      "past": "Nincsenek korábbi konzultációs időpontok."
+    },
     "emptyStudent": "Ehhez a tantárgyhoz nincs elérhető konzultációs időpont.",
+    "tab": {
+      "upcoming": "Közelgők",
+      "past": "Korábbiak"
+    },
     "capacity": "{{booked}} / {{total}} foglalva",
     "full": "Betelt",
     "delete": "Törlés",
@@ -359,6 +366,7 @@
       "subjectRequired": "Válasszon tantárgyat.",
       "dateRequired": "A kezdési és befejezési idő kötelező.",
       "endAfterStart": "A befejezésnek a kezdés után kell lennie.",
+      "startInFuture": "A kezdési időpontnak a jövőben kell lennie.",
       "createError": "Nem sikerült létrehozni a konzultációs időpontot."
     }
   },

@@ -359,8 +359,15 @@
     "count_other": "{{count}} slots",
     "newSlot": "New slot",
     "loading": "Loading consultation slots...",
-    "emptyAssistant": "No consultation slots yet. Create the first one.",
+    "empty": {
+      "upcoming": "No upcoming consultation slots. Create the first one.",
+      "past": "No past consultation slots."
+    },
     "emptyStudent": "There are no available consultation slots for this subject.",
+    "tab": {
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
     "capacity": "{{booked}} / {{total}} booked",
     "full": "Full",
     "delete": "Delete",
@@ -383,6 +390,7 @@
       "subjectRequired": "Please select a subject.",
       "dateRequired": "Start and end time are required.",
       "endAfterStart": "End time must be after start time.",
+      "startInFuture": "Start time must be in the future.",
       "createError": "Failed to create consultation slot."
     }
   },

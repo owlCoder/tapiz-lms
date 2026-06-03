@@ -362,8 +362,15 @@
     "count_other": "{{count}} termina",
     "newSlot": "Novi termin",
     "loading": "Učitavanje termina konsultacija...",
-    "emptyAssistant": "Još nema termina konsultacija. Kreirajte prvi termin.",
+    "empty": {
+      "upcoming": "Nema predstojećih termina konsultacija. Kreirajte prvi termin.",
+      "past": "Nema prošlih termina konsultacija."
+    },
     "emptyStudent": "Nema dostupnih termina konsultacija za ovaj predmet.",
+    "tab": {
+      "upcoming": "Predstojeci",
+      "past": "Prosli"
+    },
     "capacity": "{{booked}} / {{total}} rezervisano",
     "full": "Popunjeno",
     "delete": "Obriši",
@@ -386,6 +393,7 @@
       "subjectRequired": "Potrebno je da izaberete predmet.",
       "dateRequired": "Početak i kraj termina su obavezni.",
       "endAfterStart": "Kraj termina mora biti nakon početka.",
+      "startInFuture": "Početak termina mora biti u budućnosti.",
       "createError": "Greška pri kreiranju termina konsultacija."
     }
   },

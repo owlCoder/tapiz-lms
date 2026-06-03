@@ -357,8 +357,15 @@
     "count_other": "{{count}} créneaux",
     "newSlot": "Nouveau créneau",
     "loading": "Chargement des créneaux de consultation...",
-    "emptyAssistant": "Aucun créneau de consultation pour le moment. Créez le premier.",
+    "empty": {
+      "upcoming": "Aucun créneau à venir. Créez le premier.",
+      "past": "Aucun créneau passé."
+    },
     "emptyStudent": "Aucun créneau de consultation disponible pour cette matière.",
+    "tab": {
+      "upcoming": "À venir",
+      "past": "Passés"
+    },
     "capacity": "{{booked}} / {{total}} réservé(s)",
     "full": "Complet",
     "delete": "Supprimer",
@@ -381,6 +388,7 @@
       "subjectRequired": "Veuillez sélectionner une matière.",
       "dateRequired": "L'heure de début et de fin est obligatoire.",
       "endAfterStart": "L'heure de fin doit être après le début.",
+      "startInFuture": "L'heure de début doit être dans le futur.",
       "createError": "Échec de la création du créneau de consultation."
     }
   },
