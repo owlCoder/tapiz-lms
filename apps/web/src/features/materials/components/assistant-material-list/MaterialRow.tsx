@@ -92,12 +92,18 @@ export function MaterialRow({
               <p className="line-clamp-2 text-xs text-[var(--color-txt-3)]">{material.description}</p>
             )}
 
-            <div className="flex items-center gap-3 text-[11px] text-[var(--color-txt-4)]">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--color-txt-4)]">
               <span>{timeAgo(material.createdAt)}</span>
               {material.attachmentCount > 0 && (
                 <span className="flex items-center gap-1">
                   <Icon.FileText size={10} />
                   {t("materials.item_other", { count: material.attachmentCount })}
+                </span>
+              )}
+              {material.publishAt && new Date(material.publishAt) > new Date() && (
+                <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[.12em] uppercase px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
+                  {t("materials.scheduled")} &middot;{" "}
+                  {new Date(material.publishAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                 </span>
               )}
             </div>

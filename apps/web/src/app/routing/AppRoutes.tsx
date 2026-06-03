@@ -33,6 +33,7 @@ import {
   LandingPage,
   LoginPage,
   MaterialsPage,
+  OfficeHoursPage,
   NewsPage,
   NotFoundPage,
   PostsPage,
@@ -135,6 +136,7 @@ export function AppRoutes() {
       <Route path="/assistant/reports" element={protectedElement("assistant", <ReportsPage />)} />
       <Route path="/assistant/posts" element={protectedElement("assistant", <PostsPage />)} />
       <Route path="/assistant/materials" element={protectedElement("assistant", <MaterialsPage />)} />
+      <Route path="/assistant/office-hours" element={protectedElement("assistant", <OfficeHoursPage />)} />
       <Route path="/assistant/knowledge" element={protectedElement("assistant", <KnowledgePage />)} />
       <Route path="/assistant/todos" element={protectedElement("assistant", <TodosPage />)} />
 

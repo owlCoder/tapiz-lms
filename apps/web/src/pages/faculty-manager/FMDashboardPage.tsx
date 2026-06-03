@@ -6,7 +6,8 @@ import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
 import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { facultyManagerService } from "../../features/facultyManager";
+import { facultyManagerService, FacultyKpiDashboard } from "../../features/facultyManager";
+import { ActivityTimelinePanel } from "../../features/activityLog";
 import { Users, Grid, UserCheck, Book } from "../../shared/components/icons";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
@@ -178,9 +179,21 @@ export default function FMDashboardPage() {
             </div>
           </section>
 
-          {/* 03 · O aplikaciji */}
+          {/* 03 · Analytics KPI */}
           <section>
-            <SectionHeader num="03" title={t("fm.sections.about")} />
+            <SectionHeader num="03" title="Analitika po predmetima" />
+            <FacultyKpiDashboard />
+          </section>
+
+          {/* 04 · Activity timeline */}
+          <section>
+            <SectionHeader num="04" title="Nedavna aktivnost" />
+            <ActivityTimelinePanel mode="faculty" />
+          </section>
+
+          {/* 05 · O aplikaciji */}
+          <section>
+            <SectionHeader num="05" title={t("fm.sections.about")} />
             <AppInfoCard />
           </section>
 

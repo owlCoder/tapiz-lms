@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { AppInfoCard, AtRiskCard, AttendanceChart, DashboardHero, DashboardKpiCard, SectionHeader, StatusBar } from "../../features/dashboard";
+import { ActivityTimelinePanel } from "../../features/activityLog";
 import { SendNotificationModal } from "../../features/notifications";
 import { PlanStatusCard } from "../../features/plan";
 import { useAssistantProfile } from "../../features/settings";
@@ -224,7 +225,11 @@ export default function AssistantDashboard() {
               </div>
             </section>
             <section>
-              <SectionHeader num="06" title={t("assistant.sections.about")} />
+              <SectionHeader num="07" title="Nedavna aktivnost" />
+              <ActivityTimelinePanel />
+            </section>
+            <section>
+              <SectionHeader num="08" title={t("assistant.sections.about")} />
               <AppInfoCard />
             </section>
           </div>

@@ -30,12 +30,18 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
           </span>
         </div>
 
-        <div className="mt-0.5 flex items-center gap-3 text-[11px] text-[var(--color-txt-4)]">
+        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--color-txt-4)]">
           <span>{timeAgo(post.createdAt)}</span>
           {post.attachmentCount > 0 && (
             <span className="flex items-center gap-1">
               <Icon.FileText size={10} />
               {t("posts.files_other", { count: post.attachmentCount })}
+            </span>
+          )}
+          {post.publishAt && new Date(post.publishAt) > new Date() && (
+            <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[.12em] uppercase px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
+              {t("posts.scheduled")} &middot;{" "}
+              {new Date(post.publishAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
             </span>
           )}
         </div>

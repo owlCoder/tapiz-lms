@@ -9,11 +9,12 @@ export function useMyActivity(days = 7) {
   });
 }
 
-export function useFacultyActivity(days = 7) {
+export function useFacultyActivity(days = 7, enabled = true) {
   return useQuery({
     queryKey: ["activity-log", "faculty", days],
     queryFn: () => activityLogService.getFaculty(days).then((r) => r.data),
     staleTime: 30_000,
+    enabled,
   });
 }
 

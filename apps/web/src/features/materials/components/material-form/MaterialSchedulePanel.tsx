@@ -8,6 +8,8 @@ interface MaterialSchedulePanelProps {
   onClear:            () => void;
 }
 
+const inputCls = "w-full border border-border bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none focus:border-primary-300";
+
 export function MaterialSchedulePanel({
   publishAt,
   setPublishAt,
@@ -17,54 +19,36 @@ export function MaterialSchedulePanel({
   setNotifyOnPublish,
   onClear,
 }: MaterialSchedulePanelProps) {
-  const inputStyle: React.CSSProperties = {
-    background:   "var(--color-surface-3)",
-    border:       "1px solid var(--color-border-lo)",
-    color:        "var(--color-txt-1)",
-    borderRadius: "6px",
-    padding:      "5px 8px",
-    fontSize:     "12px",
-  };
-
   return (
-    <div
-      className="mt-3 space-y-3 rounded-lg p-3 text-sm"
-      style={{
-        background: "var(--color-surface-2)",
-        border:     "1px solid var(--color-border-lo)",
-      }}
-    >
-      <div className="text-xs font-semibold" style={{ color: "var(--color-txt-2)" }}>
-        Zakazano objavljivanje
-      </div>
+    <div className="mt-3 space-y-3 border border-border bg-ink-300 p-3 text-sm">
+      <div className="text-xs font-semibold text-txt-2">Zakazano objavljivanje</div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-1 block text-xs" style={{ color: "var(--color-txt-3)" }}>Objavi u</label>
+          <label className="mb-1 block text-xs text-txt-3">Objavi u</label>
           <input
             type="datetime-local"
             value={publishAt}
             onChange={(e) => setPublishAt(e.target.value)}
-            style={inputStyle}
+            className={inputCls}
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs" style={{ color: "var(--color-txt-3)" }}>Istekne u</label>
+          <label className="mb-1 block text-xs text-txt-3">Istekne u</label>
           <input
             type="datetime-local"
             value={expiresAt}
             onChange={(e) => setExpiresAt(e.target.value)}
-            style={inputStyle}
+            className={inputCls}
           />
         </div>
       </div>
 
-      <label className="flex cursor-pointer items-center gap-2 text-xs" style={{ color: "var(--color-txt-2)" }}>
+      <label className="flex cursor-pointer items-center gap-2 text-xs text-txt-2">
         <input
           type="checkbox"
           checked={notifyOnPublish}
           onChange={(e) => setNotifyOnPublish(e.target.checked)}
-          className="rounded"
         />
         Pošalji notifikaciju pri objavi
       </label>
@@ -72,8 +56,7 @@ export function MaterialSchedulePanel({
       <button
         type="button"
         onClick={onClear}
-        className="text-xs underline"
-        style={{ color: "var(--color-txt-3)" }}
+        className="text-xs text-txt-3 underline"
       >
         Obriši zakazivanje
       </button>

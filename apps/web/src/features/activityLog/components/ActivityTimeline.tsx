@@ -38,18 +38,18 @@ const entityColor: Record<string, string> = {
 
 export function ActivityTimeline({ items, loading }: ActivityTimelineProps) {
   if (loading) {
-    return <div className="text-sm" style={{ color: "var(--color-txt-3)" }}>Učitavanje...</div>;
+    return <div className="text-sm text-txt-3">Učitavanje...</div>;
   }
   if (!items.length) {
-    return <div className="text-sm" style={{ color: "var(--color-txt-3)" }}>Nema aktivnosti</div>;
+    return <div className="text-sm text-txt-3">Nema aktivnosti</div>;
   }
 
   const grouped = new Map<string, ActivityLogDto[]>();
   for (const item of items) {
     const day = new Date(item.createdAt).toLocaleDateString("sr", {
       weekday: "long",
-      month: "long",
-      day: "numeric",
+      month:   "long",
+      day:     "numeric",
     });
     const list = grouped.get(day) ?? [];
     list.push(item);
@@ -60,9 +60,7 @@ export function ActivityTimeline({ items, loading }: ActivityTimelineProps) {
     <div className="space-y-4">
       {Array.from(grouped.entries()).map(([day, dayItems]) => (
         <div key={day}>
-          <div className="mb-2 text-xs font-medium" style={{ color: "var(--color-txt-3)" }}>
-            {day}
-          </div>
+          <div className="mb-2 text-xs font-medium text-txt-3">{day}</div>
           <div className="space-y-1">
             {dayItems.map((item) => (
               <ActivityItem key={item.id} item={item} />
@@ -84,17 +82,15 @@ function ActivityItem({ item }: { item: ActivityLogDto }) {
   return (
     <div className="flex items-start gap-3 py-1.5">
       <div
-        className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full"
-        style={{ background: color }}
+        className="mt-1.5 h-2 w-2 shrink-0"
+        style={{ background: color, borderRadius: "50%" }}
       />
-      <div className="min-w-0 flex-1 text-sm" style={{ color: "var(--color-txt-1)" }}>
+      <div className="min-w-0 flex-1 text-sm text-txt-1">
         <span className="font-medium">{entityLabel[item.entity] ?? item.entity}</span>
         {item.entityTitle ? ` „${item.entityTitle}"` : ""}{" "}
-        <span style={{ color: "var(--color-txt-3)" }}>{actionLabel[item.action] ?? item.action}</span>
+        <span className="text-txt-3">{actionLabel[item.action] ?? item.action}</span>
       </div>
-      <span className="flex-shrink-0 text-xs" style={{ color: "var(--color-txt-3)" }}>
-        {time}
-      </span>
+      <span className="shrink-0 text-xs text-txt-3">{time}</span>
     </div>
   );
 }

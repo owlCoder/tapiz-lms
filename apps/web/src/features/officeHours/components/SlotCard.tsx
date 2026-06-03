@@ -22,36 +22,29 @@ export function SlotCard({ slot, role, isBooked, onBook, onCancel, onDelete }: S
     });
 
   return (
-    <div
-      className="rounded-lg p-4 text-sm"
-      style={{
-        background:   "var(--color-surface-2)",
-        border:       "1px solid var(--color-border-lo)",
-      }}
-    >
+    <div className="border border-border bg-ink-300 p-4 text-sm">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-1">
-          <div className="font-medium" style={{ color: "var(--color-txt-1)" }}>
+          <div className="font-medium text-txt-1">
             {formatTime(slot.startsAt)} — {new Date(slot.endsAt).toLocaleTimeString("sr", { hour: "2-digit", minute: "2-digit" })}
           </div>
           {slot.location && (
-            <div style={{ color: "var(--color-txt-3)" }}>📍 {slot.location}</div>
+            <div className="text-txt-3">📍 {slot.location}</div>
           )}
           {slot.notes && (
-            <div style={{ color: "var(--color-txt-3)" }}>{slot.notes}</div>
+            <div className="text-txt-3">{slot.notes}</div>
           )}
-          <div style={{ color: isFull ? "var(--color-error)" : "var(--color-txt-3)" }}>
+          <div className={isFull ? "text-warn" : "text-txt-3"}>
             {slot.bookingCount}/{slot.maxBookings} {isFull ? "— popunjeno" : "mesta"}
           </div>
         </div>
 
-        <div className="flex flex-shrink-0 gap-2">
+        <div className="flex shrink-0 gap-2">
           {role === "assistant" && onDelete && (
             <button
               type="button"
               onClick={onDelete}
-              className="rounded px-2 py-1 text-xs transition-colors"
-              style={{ background: "var(--color-surface-3)", color: "var(--color-txt-3)" }}
+              className="bg-ink-400 px-2 py-1 text-xs text-txt-3 transition-colors hover:text-warn"
             >
               Obriši
             </button>
@@ -60,8 +53,7 @@ export function SlotCard({ slot, role, isBooked, onBook, onCancel, onDelete }: S
             <button
               type="button"
               onClick={onBook}
-              className="rounded px-2 py-1 text-xs font-medium transition-colors"
-              style={{ background: "var(--color-primary-300)", color: "#000" }}
+              className="bg-primary-300 px-2 py-1 text-xs font-medium text-ink-000 transition-colors"
             >
               Prijavi se
             </button>
@@ -70,8 +62,7 @@ export function SlotCard({ slot, role, isBooked, onBook, onCancel, onDelete }: S
             <button
               type="button"
               onClick={onCancel}
-              className="rounded px-2 py-1 text-xs transition-colors"
-              style={{ background: "var(--color-surface-3)", color: "var(--color-txt-3)" }}
+              className="bg-ink-400 px-2 py-1 text-xs text-txt-3 transition-colors"
             >
               Otkaži
             </button>
