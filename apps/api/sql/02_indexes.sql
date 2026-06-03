@@ -286,8 +286,6 @@ CREATE INDEX idx_oh_bookings_student ON office_hours_bookings (student_id);
 
 -- ── activity_logs ─────────────────────────────────────────────
 CREATE INDEX idx_al_assistant_created ON activity_logs (assistant_id, created_at DESC) WHERE assistant_id IS NOT NULL;
-CREATE INDEX idx_al_faculty_created   ON activity_logs (faculty_id,   created_at DESC) WHERE faculty_id   IS NOT NULL;
-CREATE INDEX idx_al_subject_created   ON activity_logs (subject_id,   created_at DESC) WHERE subject_id   IS NOT NULL;
 CREATE INDEX idx_al_created           ON activity_logs (created_at DESC);
 
 -- ── content_drafts ────────────────────────────────────────────

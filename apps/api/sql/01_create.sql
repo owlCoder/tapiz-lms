@@ -693,7 +693,7 @@ CREATE TABLE activity_logs (
   id           SERIAL                PRIMARY KEY,
   assistant_id INTEGER               NULL REFERENCES assistants(id) ON DELETE SET NULL,
   faculty_id   INTEGER               NULL,
-  subject_id   INTEGER               NULL REFERENCES subjects(id)   ON DELETE CASCADE,
+  subject_id   INTEGER               NULL REFERENCES subjects(id)   ON DELETE SET NULL,
   entity       activity_log_entity   NOT NULL,
   action       activity_log_action   NOT NULL,
   entity_id    INTEGER               NULL,
