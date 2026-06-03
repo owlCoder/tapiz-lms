@@ -10,14 +10,11 @@ import { IStudentAccountService } from "../../../../Domain/services/auth/account
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import type { IStudyProgramRepository } from "../../../../Domain/repositories/institution/IStudyProgramRepository";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
-import { randomInt } from "crypto";
+import { randomBytes } from "crypto";
 import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
 
-function generateTemporaryPassword(length = 10): string {
-  const alphabet = "abcdefghijklmnopqrstuvwxyz";
-  let password = "";
-  for (let i = 0; i < length; i++) password += alphabet[randomInt(0, alphabet.length)];
-  return password;
+function generateTemporaryPassword(): string {
+  return randomBytes(12).toString("base64url");
 }
 
 export class StudentAccountService implements IStudentAccountService {

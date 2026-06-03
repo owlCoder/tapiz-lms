@@ -30,6 +30,24 @@ export class ScoreRowRepository implements IScoreRowRepository {
     }
   }
 
+  async addRows(rows: Partial<ScoreRow>[]): Promise<Result<ScoreRow[]>> {
+    if (rows.length === 0) return Ok([]);
+    const values = rows.map((data) => ({
+      position: data.position ?? 0,
+      studentId: data.studentId ?? null,
+      studentName: data.studentName ?? null,
+      indexNumber: data.indexNumber ?? null,
+      transferredFromYear: data.transferredFromYear ?? null,
+      sheet_id: data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id ?? 0,
+    }));
+    try {
+      const inserted = await this.db.insert(scoreRows).values(values).returning();
+      return Ok(inserted.map((r) => Object.assign(new ScoreRow(), r)));
+    } catch {
+      return Err("Greška pri grupnom dodavanju redova", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
     try {
       await this.db.update(scoreRows).set(data as Partial<typeof scoreRows.$inferInsert>).where(eq(scoreRows.id, rowId));

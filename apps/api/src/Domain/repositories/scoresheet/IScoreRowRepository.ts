@@ -3,6 +3,7 @@ import { ScoreRow } from "../../models/ScoreRow";
 
 export interface IScoreRowRepository {
   addRow(data: Partial<ScoreRow>): Promise<Result<ScoreRow>>;
+  addRows(rows: Partial<ScoreRow>[]): Promise<Result<ScoreRow[]>>;
   updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>>;
   deleteRow(rowId: number): Promise<Result<void>>;
   findRowById(rowId: number): Promise<Result<ScoreRow | null>>;

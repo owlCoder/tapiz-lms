@@ -8,11 +8,12 @@ export const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
-  // Vercel serverless: each function instance is short-lived, so 1 connection
-  // per instance is sufficient. Aiven free tier allows 20 total connections —
-  // keeping max=1 ensures we never exhaust them even under concurrent deploys.
-  max: 1,
+  ssl: process.env.DB_SSL === "true"
+    ? { rejectUnauthorized: true, ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA } : {}) }
+    : false,
+  // Vercel serverless: keep max=1 (Aiven free tier, 20 total connections).
+  // Docker/long-running: set DB_POOL_MAX=10 (or higher) via env.
+  max: parseInt(process.env.DB_POOL_MAX ?? "1"),
   idleTimeoutMillis: 5000,
   connectionTimeoutMillis: 8000,
   statement_timeout: 8000,

@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { randomInt } from "crypto";
+import { randomBytes } from "crypto";
 import { SALT_ROUNDS } from "../../../shared/config";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
@@ -58,9 +58,7 @@ export class AdminService implements IAdminService {
     if (!managerResult.ok) return managerResult;
     if (!managerResult.value) return Err("Menadžer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
 
-    const alphabet = "abcdefghijklmnopqrstuvwxyz";
-    let temporaryPassword = "";
-    for (let i = 0; i < 10; i++) temporaryPassword += alphabet[randomInt(0, alphabet.length)];
+    const temporaryPassword = randomBytes(12).toString("base64url");
 
     const passwordHash = await bcrypt.hash(temporaryPassword, SALT_ROUNDS);
     const updateResult = await this.facultyManagerRepo.updatePassword(id, passwordHash);

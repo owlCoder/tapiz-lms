@@ -63,19 +63,38 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     const validated = validateGradeRows(toRawRows(rows), column, lookup);
 
     const errors: BulkGradeCommitError[] = [];
-    const toWrite: ScoreCellValueDto[] = [];
+    const okRows = validated.filter((r) => r.status !== "error");
+    for (const r of validated) {
+      if (r.status === "error") errors.push({ studentIdentifier: r.studentIdentifier, error: r.error ?? "Greška" });
+    }
 
-    for (const row of validated) {
-      if (row.status === "error") {
-        errors.push({ studentIdentifier: row.studentIdentifier, error: row.error ?? "Greška" });
+    // Batch-insert rows that are not yet in the sheet (avoids N+1 INSERTs).
+    const needsInsert = okRows.filter((r) => r.resolvedStudentId !== null && !sheet.rows.find((sr) => sr.studentId === r.resolvedStudentId));
+    if (needsInsert.length > 0) {
+      const batchResult = await this.rowRepo.addRows(
+        needsInsert.map((r, i) => ({
+          sheet,
+          studentId: r.resolvedStudentId!,
+          indexNumber: r.studentIdentifier,
+          position: sheet.rows.length + i,
+        })),
+      );
+      if (!batchResult.ok) return batchResult;
+      sheet.rows.push(...batchResult.value);
+    }
+
+    const toWrite: ScoreCellValueDto[] = [];
+    for (const row of okRows) {
+      if (row.resolvedStudentId === null) {
+        errors.push({ studentIdentifier: row.studentIdentifier, error: "Student nije razrešen" });
         continue;
       }
-      const rowIdResult = await this.resolveRowId(sheet, row);
-      if (!rowIdResult.ok) {
-        errors.push({ studentIdentifier: row.studentIdentifier, error: rowIdResult.error });
+      const existing = sheet.rows.find((r) => r.studentId === row.resolvedStudentId);
+      if (!existing) {
+        errors.push({ studentIdentifier: row.studentIdentifier, error: "Red nije pronađen" });
         continue;
       }
-      toWrite.push({ rowId: rowIdResult.value, columnId, value: row.value });
+      toWrite.push({ rowId: existing.id, columnId, value: row.value });
     }
 
     if (toWrite.length > 0) {
@@ -138,25 +157,6 @@ export class BulkGradeImportService implements IBulkGradeImportService {
       errorCount: rows.length - okCount,
       rows,
     };
-  }
-
-  /** Find the score row for the resolved student on this sheet, creating it if absent. */
-  private async resolveRowId(sheet: ScoreSheet, row: BulkGradePreviewRow): Promise<Result<number>> {
-    const studentId = row.resolvedStudentId;
-    if (studentId === null) return Err("Student nije razrešen", StatusByCode[ErrorCode.VALIDATION]);
-
-    const existing = sheet.rows.find(r => r.studentId === studentId);
-    if (existing) return Ok(existing.id);
-
-    const addResult = await this.rowRepo.addRow({
-      sheet,
-      studentId,
-      indexNumber: row.studentIdentifier,
-      position: sheet.rows.length,
-    });
-    if (!addResult.ok) return addResult;
-    sheet.rows.push(addResult.value); // keep position counter and dedup consistent within this commit
-    return Ok(addResult.value.id);
   }
 
   /** Best-effort cache busting for each student whose row was written. */

@@ -20,7 +20,7 @@ export function setValkeyClient(instance: Redis | null): void {
 export function getValkeyClient(): Redis {
   if (!client) {
     client = new Redis(process.env.VALKEY_URL!, {
-      tls: {},
+      tls: { rejectUnauthorized: true },
       lazyConnect: true,
       enableReadyCheck: false,
       // Fail fast on burst instead of queuing commands indefinitely.

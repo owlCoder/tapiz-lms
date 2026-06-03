@@ -8,12 +8,13 @@ import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwo
 import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { LoginCandidateRepository } from "../../../Infrastructure/repositories/auth/LoginCandidateRepository";
 import { TokenBuilderService } from "./TokenBuilderService";
 import { AssistantLoginStrategy } from "./login/strategies/AssistantLoginStrategy";
 import { FacultyManagerLoginStrategy } from "./login/strategies/FacultyManagerLoginStrategy";
 import { StudentLoginStrategy } from "./login/strategies/StudentLoginStrategy";
 import { SuperAdminLoginStrategy } from "./login/strategies/SuperAdminLoginStrategy";
-import type { LoginCandidates, LoginRole, LoginRoleStrategy } from "./login/strategies/types";
+import type { LoginRole, LoginRoleStrategy } from "./login/strategies/types";
 
 export class LoginService implements ILoginService {
   private readonly strategies: LoginRoleStrategy[];
@@ -27,6 +28,7 @@ export class LoginService implements ILoginService {
     private readonly superAdminRepo: ISuperAdminRepository,
     private readonly facultyManagerRepo: IFacultyManagerRepository,
     private readonly logger: ILogger,
+    private readonly loginCandidateRepo: LoginCandidateRepository,
   ) {
     const superAdminStrategy = new SuperAdminLoginStrategy(
       this.superAdminRepo,
@@ -68,31 +70,12 @@ export class LoginService implements ILoginService {
   }
 
   async login(email: string, password: string): Promise<Result<LoginResult>> {
-    const [superAdminResult, facultyManagerResult, assistantResult, studentResult] = await Promise.all([
-      this.superAdminRepo.findByEmail(email),
-      this.facultyManagerRepo.findByEmail(email),
-      this.assistantRepo.findByEmail(email),
-      this.studentRepo.findByEmail(email),
-    ]);
-
-    // A single repo lookup failing (e.g. DB connection pressure on the Aiven free tier)
-    // must not fail the whole login when another role's lookup succeeded. Treat an errored
-    // lookup as "no candidate for this role"; only fail if every lookup errored.
-    const results = [superAdminResult, facultyManagerResult, assistantResult, studentResult];
-    if (results.every((res) => !res.ok)) {
-      this.logger.error("[LoginService] all role lookups failed", { email });
-      return superAdminResult as Result<LoginResult>;
+    const candidatesResult = await this.loginCandidateRepo.findCandidatesByEmail(email);
+    if (!candidatesResult.ok) {
+      this.logger.error("[LoginService] candidate lookup failed", { email });
+      return candidatesResult as Result<LoginResult>;
     }
-    for (const res of results) {
-      if (!res.ok) this.logger.warn("[LoginService] role lookup failed, skipping", { email });
-    }
-
-    const candidates: LoginCandidates = {
-      superAdmin: superAdminResult.ok ? superAdminResult.value : null,
-      facultyManager: facultyManagerResult.ok ? facultyManagerResult.value : null,
-      assistant: assistantResult.ok ? assistantResult.value : null,
-      student: studentResult.ok ? studentResult.value : null,
-    };
+    const candidates = candidatesResult.value;
 
     for (const strategy of this.strategies) {
       const result = await strategy.tryLogin({ email, password, candidates });
