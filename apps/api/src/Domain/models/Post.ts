@@ -5,6 +5,11 @@ export class Post {
   isPublished!: boolean;
   subject_id!: number;
   assistant_id!: number;
+  publishAt!: Date | null;
+  expiresAt!: Date | null;
+  lockAfter!: Date | null;
+  notifyOnPublish!: boolean;
+  publishToAllGroups!: boolean;
   createdAt!: Date;
   updatedAt!: Date;
 }

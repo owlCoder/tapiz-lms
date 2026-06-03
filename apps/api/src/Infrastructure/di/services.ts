@@ -160,22 +160,28 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const scoreSheetService = new ScoreSheetService(sheetSvc, columnSvc, rowSvc, cellSvc, studentQuerySvc, enrollmentSvc, transferSvc);
   const bulkGradeImportService = new BulkGradeImportService(r.sheetBaseRepo, r.cellRepo, r.rowRepo, r.enrollmentQueryRepo, accessHelper);
 
+  const activityLogService      = new ActivityLogService(r.activityLogRepo);
+
   // ── Post ──────────────────────────────────────────────────────────────────────
   const postService = new PostService(
     new PostBaseService(r.postRepo),
     new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger),
+    notificationService,
+    activityLogService,
   );
 
   // ── Material ──────────────────────────────────────────────────────────────────
   const materialService = new MaterialService(
     new MaterialBaseService(r.materialRepo),
     new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger),
+    notificationService,
+    activityLogService,
   );
   const materialPublicTokenService = new MaterialPublicTokenService(r.materialRepo, r.materialAttachmentRepo, r.materialPublicTokenRepo, storageService, logger);
 
   // ── Knowledge ─────────────────────────────────────────────────────────────────
   const bankService        = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo);
-  const quizService        = new QuizService(r.quizReadRepo, r.quizWriteRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const quizService        = new QuizService(r.quizReadRepo, r.quizWriteRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo, activityLogService);
   const practicalService   = new PracticalActivityBaseService(r.practicalRepo, storageService, logger);
   const submissionService  = new SubmissionGradingService(r.practicalRepo, storageService, logger);
   const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);
@@ -194,7 +200,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const draftService            = new DraftService(r.draftRepo);
   const officeHoursService      = new OfficeHoursService(r.officeHoursRepo);
   const facultyAnalyticsService = new FacultyAnalyticsService(r.facultyAnalyticsRepo);
-  const activityLogService      = new ActivityLogService(r.activityLogRepo);
 
   return {
     logger,

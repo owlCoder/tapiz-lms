@@ -9,20 +9,55 @@ import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMate
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
 import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
+import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
+import type { ActivityLogService } from "../activityLog/ActivityLogService";
 
 export class MaterialService implements IMaterialService {
   constructor(
     private readonly base: IMaterialBaseService,
     private readonly attachment: IMaterialAttachmentService,
+    private readonly notificationSvc?: INotificationBaseService,
+    private readonly activityLog?: ActivityLogService,
   ) {}
 
   getBySubject(subjectId: number, page: number, limit: number): Promise<Result<MaterialPage>> { return this.base.getBySubject(subjectId, page, limit); }
   getBySubjectGrouped(subjectId: number): Promise<Result<MaterialSummaryDto[]>> { return this.base.getBySubjectGrouped(subjectId); }
   getById(id: number): Promise<Result<MaterialDetailDto>> { return this.base.getById(id); }
-  create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> { return this.base.create(assistantId, subjectId, dto); }
-  update(assistantId: number, id: number, dto: UpdateMaterialDto): Promise<Result<Material>> { return this.base.update(assistantId, id, dto); }
+
+  async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
+    const result = await this.base.create(assistantId, subjectId, dto);
+    if (result.ok) {
+      const m = result.value;
+      this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action: m.isPublished ? "published" : "created", entityId: m.id, entityTitle: m.title }).catch(() => {});
+      if (m.isPublished && m.notifyOnPublish && this.notificationSvc) {
+        this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }).catch(() => {});
+      }
+    }
+    return result;
+  }
+
+  async update(assistantId: number, id: number, dto: UpdateMaterialDto): Promise<Result<Material>> {
+    const result = await this.base.update(assistantId, id, dto);
+    if (result.ok) {
+      const m = result.value;
+      const action = dto.isPublished === true ? "published" : dto.isPublished === false ? "unpublished" : "updated";
+      this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action, entityId: m.id, entityTitle: m.title }).catch(() => {});
+      if (dto.isPublished === true && m.notifyOnPublish && this.notificationSvc) {
+        this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }).catch(() => {});
+      }
+    }
+    return result;
+  }
+
   reorderInFolder(assistantId: number, orderedIds: number[]): Promise<Result<void>> { return this.base.reorderInFolder(assistantId, orderedIds); }
-  delete(assistantId: number, id: number): Promise<Result<void>> { return this.base.delete(assistantId, id); }
+
+  async delete(assistantId: number, id: number): Promise<Result<void>> {
+    const result = await this.base.delete(assistantId, id);
+    if (result.ok) {
+      this.activityLog?.log({ assistantId, entity: "material", action: "deleted", entityId: id }).catch(() => {});
+    }
+    return result;
+  }
   schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> { return this.base.schedule(assistantId, id, publishAt, notifyOnPublish); }
 
   uploadAttachment(assistantId: number, materialId: number, fileName: string, mimeType: string, buffer: Buffer): Promise<Result<MaterialAttachment>> { return this.attachment.upload(assistantId, materialId, fileName, mimeType, buffer); }
