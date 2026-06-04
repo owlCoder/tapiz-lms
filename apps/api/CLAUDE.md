@@ -17,6 +17,8 @@ TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless*
 - Repository owns persistence and must not know HTTP/status/response details.
 - Keep DTO, schema, service interface, implementation, repository, and route aligned.
 - Do not return raw database rows when DTO mapping exists or public API expects DTO.
+- Keep DI modular: add new repositories/services to the matching `src/Infrastructure/di/repositories/build*.ts` or `src/Infrastructure/di/services/build*.ts` domain module instead of expanding one giant wiring file.
+- When introducing a new domain area, create a new DI builder module for it rather than appending unrelated wiring into an existing catch-all block.
 - Prefer named repository methods over duplicated query logic.
 - For bulk operations, prefer bulk repository/service methods and clear transaction behavior.
 - No `any` for request payloads. Use `z.infer<typeof schema>` or named DTO.

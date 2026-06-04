@@ -1,0 +1,80 @@
+import { NotificationBaseService } from "../../../Application/services/notification/NotificationBaseService";
+import { PostBaseService } from "../../../Application/services/post/PostBaseService";
+import { PostAttachmentService } from "../../../Application/services/post/PostAttachmentService";
+import { PostService } from "../../../Application/services/post/PostService";
+import { MaterialBaseService } from "../../../Application/services/material/MaterialBaseService";
+import { MaterialAttachmentService } from "../../../Application/services/material/MaterialAttachmentService";
+import { MaterialPublicTokenService } from "../../../Application/services/material/MaterialPublicTokenService";
+import { MaterialService } from "../../../Application/services/material/MaterialService";
+import { ActivityLogService } from "../../../Application/services/activityLog/ActivityLogService";
+import { TodoService } from "../../../Application/services/todo/TodoService";
+import { NewsService } from "../../../Application/services/news/NewsService";
+import { AuditService } from "../../../Application/services/audit/AuditService";
+import { DraftService } from "../../../Application/services/draft/DraftService";
+import { OfficeHoursService } from "../../../Application/services/officeHours/OfficeHoursService";
+import { FacultyAnalyticsService } from "../../../Application/services/analytics/FacultyAnalyticsService";
+import { HttpFileStorageService } from "../../storage/HttpFileStorageService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { AppRepositories } from "../repositories";
+import type { AppServices } from "../services";
+
+export function buildContentServices(
+  r: AppRepositories,
+  logger: ILogger,
+  storageService: HttpFileStorageService,
+): Pick<
+  AppServices,
+  | "notificationService"
+  | "postService"
+  | "materialService"
+  | "materialPublicTokenService"
+  | "todoService"
+  | "newsService"
+  | "auditService"
+  | "draftService"
+  | "officeHoursService"
+  | "facultyAnalyticsService"
+  | "activityLogService"
+> {
+  const notificationService = new NotificationBaseService(r.notificationRepo, r.enrollmentQueryRepo, r.subjectAssistantRepo);
+  const activityLogService = new ActivityLogService(r.activityLogRepo);
+  const postService = new PostService(
+    new PostBaseService(r.postRepo),
+    new PostAttachmentService(r.postRepo, r.postAttachmentRepo, storageService, logger),
+    notificationService,
+    activityLogService,
+  );
+  const materialService = new MaterialService(
+    new MaterialBaseService(r.materialRepo),
+    new MaterialAttachmentService(r.materialRepo, r.materialAttachmentRepo, storageService, logger),
+    notificationService,
+    activityLogService,
+  );
+  const materialPublicTokenService = new MaterialPublicTokenService(
+    r.materialRepo,
+    r.materialAttachmentRepo,
+    r.materialPublicTokenRepo,
+    storageService,
+    logger,
+  );
+  const todoService = new TodoService(r.todoRepo);
+  const newsService = new NewsService(r.newsRepo);
+  const auditService = new AuditService(r.auditRepo);
+  const draftService = new DraftService(r.draftRepo);
+  const officeHoursService = new OfficeHoursService(r.officeHoursRepo);
+  const facultyAnalyticsService = new FacultyAnalyticsService(r.facultyAnalyticsRepo);
+
+  return {
+    notificationService,
+    postService,
+    materialService,
+    materialPublicTokenService,
+    todoService,
+    newsService,
+    auditService,
+    draftService,
+    officeHoursService,
+    facultyAnalyticsService,
+    activityLogService,
+  };
+}
