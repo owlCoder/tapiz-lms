@@ -1,9 +1,9 @@
 // Button that marks all students in the current view as present at once.
 import { useTranslation } from "react-i18next";
-import { Plus } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { Spinner } from "@tapiz/ui";
-import { Tooltip } from "@tapiz/ui";
+import { Plus } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { Spinner } from "@tapizlabs/ui";
+import { Tooltip } from "@tapizlabs/ui";
 
 interface BulkAddButtonProps {
   count: number;

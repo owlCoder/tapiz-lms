@@ -1,4 +1,4 @@
-import { CreditCard, HelpCircle, NavAnalytics, NavQrAttendance, NavScoresheet, NavSecurity } from "@tapiz/ui";
+import { CreditCard, HelpCircle, NavAnalytics, NavQrAttendance, NavScoresheet, NavSecurity } from "@tapizlabs/ui";
 import type { NavbarItem, NavbarTranslationFn } from "./types";
 
 const PRODUCT_ICONS = [<NavQrAttendance />, <NavScoresheet />, <NavAnalytics />, <NavSecurity />];

@@ -1,5 +1,5 @@
 // Error placeholder shown when responses fail to load.
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 
 export function ErrorState() {
   return (

@@ -1,8 +1,8 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { Table, X, Plus } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
+import { Table, X, Plus } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
 
 interface SheetListProps {
   sheets: SheetSummary[];

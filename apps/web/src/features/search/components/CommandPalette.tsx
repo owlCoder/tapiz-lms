@@ -10,7 +10,7 @@ import {
 import { useSearch, type SearchResult } from "../hooks/useSearch";
 import { useSearchExtras } from "../hooks/useSearchExtras";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Search, X, Clock, ArrowRight } from "@tapiz/ui";
+import { Search, X, Clock, ArrowRight } from "@tapizlabs/ui";
 import type { NavEntry } from "../../../types/NavItem";
 import { createPortal } from "react-dom";
 

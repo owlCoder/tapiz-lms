@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { X, Check } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { X, Check } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { Field } from "../Field";
 import { adminInputClass as iS } from "../adminFormStyles";
 

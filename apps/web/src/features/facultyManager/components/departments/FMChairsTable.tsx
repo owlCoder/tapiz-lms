@@ -1,6 +1,6 @@
-import { Eye, Trash } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { DataTable, type Column } from "@tapiz/ui";
+import { Eye, Trash } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMChair } from "./types";
 
 interface FMChairsTableProps {

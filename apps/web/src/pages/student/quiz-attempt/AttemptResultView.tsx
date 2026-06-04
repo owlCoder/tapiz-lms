@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import type { QuizAttemptResultProps } from "./types";
 
 export function AttemptResultView({ title, result, onClose }: QuizAttemptResultProps) {

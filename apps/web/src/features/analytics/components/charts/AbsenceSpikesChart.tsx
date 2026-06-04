@@ -4,7 +4,7 @@ import { resolveTotalStudents } from "../../../../utils/math";
 import { getCssVar } from "../../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { BarChart } from "@tapiz/ui";
+import { BarChart } from "@tapizlabs/ui";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { useNamespace } from "../../../../i18n/useNamespace";
 

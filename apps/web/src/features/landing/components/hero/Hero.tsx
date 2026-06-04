@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { ArrowRight } from "@tapiz/ui";
+import { ArrowRight } from "@tapizlabs/ui";
 import { useAuth } from "../../../../features/auth";
 import { DashboardMockup } from "./DashboardMockup";
 

@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Edit, Ban, RefreshCw } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Edit, Ban, RefreshCw } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 
 export interface Chair { id: number; name: string; shortName: string | null; isActive?: boolean; }
 

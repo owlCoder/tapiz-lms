@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { authService } from "../../../services/authService";
-import { Button } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import { X, Check, LockIcon } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import { X, Check, LockIcon } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { passwordChangeSchema, type PasswordChangeFields } from "../schemas/settingsSchemas";
 

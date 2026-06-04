@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Bell } from "@tapiz/ui";
+import { Bell } from "@tapizlabs/ui";
 import type { QuickLink } from "../types";
 
 interface QuickActionsSectionProps {

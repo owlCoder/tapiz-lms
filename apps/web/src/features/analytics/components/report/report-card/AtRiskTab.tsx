@@ -1,4 +1,4 @@
-import { Alert, Check, Info } from "@tapiz/ui";
+import { Alert, Check, Info } from "@tapizlabs/ui";
 import type { SessionType } from "../../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import type { AtRiskStudent } from "./types";

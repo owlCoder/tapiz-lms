@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FormError } from "@tapiz/ui";
+import { FormError } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import {
   DrawnQuestionsList,

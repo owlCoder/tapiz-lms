@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { FileUpload, X } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { FileUpload, X } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { QuestionBankImportControlsProps } from "./types";
 
 export function QuestionBankImportControls({

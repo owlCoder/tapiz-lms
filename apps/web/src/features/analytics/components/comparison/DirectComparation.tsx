@@ -1,4 +1,4 @@
-import { Compare } from "@tapiz/ui";
+import { Compare } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface DirectComparisonProps {

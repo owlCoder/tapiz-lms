@@ -1,9 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState } from "react";
 import { currentAcademicYear } from "../../../../utils/scoreSheet";
-import { X, Plus } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { BaseModal } from "@tapiz/ui";
+import { X, Plus } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { BaseModal } from "@tapizlabs/ui";
 
 export function NewSheetModal({ onClose, onCreate }: {
   onClose: () => void; onCreate: (name: string, year: string) => void;

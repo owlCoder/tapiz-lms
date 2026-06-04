@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { ArrowRight, Check } from "@tapiz/ui";
+import { ArrowRight, Check } from "@tapizlabs/ui";
 import { PLAN_BASES } from "../../../plan/models/planData";
 
 export function PricingSection() {

@@ -1,5 +1,5 @@
 import type { Section } from "../types/SettingsDialog";
-import { User, RefreshCw, Info } from "@tapiz/ui";
+import { User, RefreshCw, Info } from "@tapizlabs/ui";
 
 export const NAV_SECTION_IDS: Section[] = ["account", "update", "about"];
 

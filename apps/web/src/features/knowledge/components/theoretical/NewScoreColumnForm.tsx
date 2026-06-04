@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { scoreSheetService } from "../../../../features/scoresheet";
-import { Button } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 
 const INPUT_STYLE = { background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" };
 

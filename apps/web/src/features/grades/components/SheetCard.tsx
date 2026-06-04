@@ -1,8 +1,8 @@
 // Card displaying a score sheet name, academic year, and a link to open it.
 import { useTranslation } from "react-i18next";
 import { useStudentSheetView } from "../../../features/scoresheet";
-import { NumberIcon, TextIcon, FormulaIcon, Table } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
+import { NumberIcon, TextIcon, FormulaIcon, Table } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
 import { ScoreBar } from "./ScoreBar";
 
 interface SheetCardProps {

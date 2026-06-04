@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode-generator";
-import { Check, Shield, X, ArrowRight } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Check, Shield, X, ArrowRight } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 
 interface Props {
   otpauthUrl: string;

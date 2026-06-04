@@ -1,5 +1,5 @@
-import { Button } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import type { NewsPost } from "../../models";
 
 interface NewsPostCardProps {

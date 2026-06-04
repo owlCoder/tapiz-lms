@@ -1,12 +1,12 @@
 // Drag-and-drop question builder for creating and editing survey forms.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
 import { FormQuestionCard } from "./FormQuestionCard";
-import { Check, Edit, Plus, X } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { Check, Edit, Plus, X } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 
 interface Props {

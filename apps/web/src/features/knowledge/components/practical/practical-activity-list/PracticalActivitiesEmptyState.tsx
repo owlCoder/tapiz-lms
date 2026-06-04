@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 
 export function PracticalActivitiesEmptyState() {
   const { t } = useTranslation("knowledge");

@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
-import { InfoBanner } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { AssistantOfficeHoursPanel } from "../../../features/officeHours";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 
 export default function OfficeHoursPage() {
   const { t } = useTranslation("subjects");

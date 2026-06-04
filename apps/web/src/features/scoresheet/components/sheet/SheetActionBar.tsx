@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Repeat, History } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { Tooltip } from "@tapiz/ui";
+import { Repeat, History } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { Tooltip } from "@tapizlabs/ui";
 import { ExportDropdown } from "./ExportDropdown";
 
 interface SheetActionBarProps {

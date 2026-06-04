@@ -1,4 +1,4 @@
-import { Check, Search } from "@tapiz/ui";
+import { Check, Search } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
 

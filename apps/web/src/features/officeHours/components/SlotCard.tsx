@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { SlotDto } from "../services/officeHoursService";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 
 interface SlotCardProps {
   slot:      SlotDto;

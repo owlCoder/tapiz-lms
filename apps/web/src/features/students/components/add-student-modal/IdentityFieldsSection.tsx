@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Info } from "@tapiz/ui";
+import { Eye, EyeOff, Info } from "@tapizlabs/ui";
 import type { AddStudentForm } from "./types";
 
 interface IdentityFieldsSectionProps {

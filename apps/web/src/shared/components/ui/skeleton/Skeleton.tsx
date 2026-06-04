@@ -1,2 +1,2 @@
-export { Skeleton } from "@tapiz/ui";
-export type { SkeletonProps } from "@tapiz/ui";
+export { Skeleton } from "@tapizlabs/ui";
+export type { SkeletonProps } from "@tapizlabs/ui";

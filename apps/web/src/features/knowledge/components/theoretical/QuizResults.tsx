@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { BarChart, FileText } from "@tapiz/ui";
+import { BarChart, FileText } from "@tapizlabs/ui";
 import { quizService } from "../../services/knowledgeService";
 import { QuizQuestionStats } from "./QuizQuestionStats";
 import {

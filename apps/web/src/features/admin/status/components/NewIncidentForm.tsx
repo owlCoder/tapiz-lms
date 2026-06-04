@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Field } from "../../components/Field";
 import { adminInputClass as iS } from "../../components/adminFormStyles";
 import { adminService } from "../../services/adminService";
-import { Button } from "@tapiz/ui";
-import { Check, X } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Check, X } from "@tapizlabs/ui";
 import type { Severity } from "../types";
 
 interface NewIncidentFormProps {

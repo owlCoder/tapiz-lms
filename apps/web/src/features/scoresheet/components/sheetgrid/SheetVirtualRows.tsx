@@ -3,7 +3,7 @@ import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetRow } from "../../../../shared/models/SheetRow";
 import { Cell } from "../sheet/SheetCell";
-import { X } from "@tapiz/ui";
+import { X } from "@tapizlabs/ui";
 
 interface SheetVirtualRowsProps {
   rows: SheetRow[];

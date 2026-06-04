@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-import { Calendar } from "@tapiz/ui";
+import { Calendar } from "@tapizlabs/ui";
 import { TypeBadge } from "../../../features/attendance";
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { CalendarDayDetailProps, MinimalSession } from "./types";

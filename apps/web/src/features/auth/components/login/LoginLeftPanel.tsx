@@ -1,4 +1,4 @@
-import { LogoMark } from "@tapiz/ui";
+import { LogoMark } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 declare const __APP_VERSION__: string;

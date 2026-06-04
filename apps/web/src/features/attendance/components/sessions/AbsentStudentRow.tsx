@@ -1,4 +1,4 @@
-import { X } from "@tapiz/ui";
+import { X } from "@tapizlabs/ui";
 
 interface AbsentRowProps {
   firstName: string;

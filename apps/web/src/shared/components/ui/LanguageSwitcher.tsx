@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../i18n/useNamespace'
 import { useState, useRef, useEffect } from 'react'
 import { useLanguage, type Language } from '../../hooks/useLanguage'
-import { Globe } from '@tapiz/ui'
+import { Globe } from '@tapizlabs/ui'
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (

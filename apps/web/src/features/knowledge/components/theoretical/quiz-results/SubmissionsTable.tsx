@@ -1,4 +1,4 @@
-import { ChevronRight, FileText } from "@tapiz/ui";
+import { ChevronRight, FileText } from "@tapizlabs/ui";
 import { AttemptAnswerPanel } from "./AttemptAnswerPanel";
 import { formatAttemptDate, formatScorePercent } from "./utils";
 import type { StudentGroup } from "./types";

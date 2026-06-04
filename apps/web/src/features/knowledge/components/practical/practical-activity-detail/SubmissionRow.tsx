@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { practicalService } from "../../../services/knowledgeService";
 import type { SubmissionDto } from "../../../models/PracticalActivity";
 

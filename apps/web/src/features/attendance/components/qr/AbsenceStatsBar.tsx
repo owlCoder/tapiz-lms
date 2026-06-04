@@ -1,6 +1,6 @@
 // KPI strip: no-shows count, % of enrolled, total sessions scoped to filter.
 import { useTranslation } from "react-i18next";
-import { Users, Alert, CheckCircle } from "@tapiz/ui";
+import { Users, Alert, CheckCircle } from "@tapizlabs/ui";
 
 interface Props {
   totalEnrolled: number;

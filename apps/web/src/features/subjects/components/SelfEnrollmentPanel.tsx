@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import type { Subject } from "../../../shared/models/Subject";
 import { useBrowsableSubjects, useEnrolledSubjects, useSelfEnroll, useSelfUnenroll } from "../hooks/useSubjectQueries";
 import { usePlan } from "../../plan/hooks/usePlan";
-import { Button } from "@tapiz/ui";
-import { ArrowRight, Plus, UserPlus, Check } from "@tapiz/ui";
-import { EmptyState } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { ArrowRight, Plus, UserPlus, Check } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 

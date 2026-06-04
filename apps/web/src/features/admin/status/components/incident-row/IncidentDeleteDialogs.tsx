@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
 import type { IncidentDeleteDialogsProps } from "./types";
 
 export function IncidentDeleteDialogs({

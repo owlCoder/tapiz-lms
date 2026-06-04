@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, LogoMark } from "@tapiz/ui";
+import { Check, LogoMark } from "@tapizlabs/ui";
 
 interface RegisterSidePanelProps {
   step: number;

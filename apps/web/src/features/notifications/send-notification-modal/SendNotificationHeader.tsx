@@ -1,4 +1,4 @@
-import { Bell, X } from "@tapiz/ui";
+import { Bell, X } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface SendNotificationHeaderProps {

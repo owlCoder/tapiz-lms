@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { Bell, CheckCircle, X } from "@tapiz/ui";
+import { Bell, CheckCircle, X } from "@tapizlabs/ui";
 import { useNotifications } from "../../../../features/dashboard";
 
 function formatTime(iso: string) {

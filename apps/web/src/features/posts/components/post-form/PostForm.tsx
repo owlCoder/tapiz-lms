@@ -1,4 +1,4 @@
-import { FormError } from "@tapiz/ui";
+import { FormError } from "@tapizlabs/ui";
 import { PostFormActions } from "./PostFormActions";
 import { PostFormAttachmentsSection } from "./PostFormAttachmentsSection";
 import { PostFormFields } from "./PostFormFields";

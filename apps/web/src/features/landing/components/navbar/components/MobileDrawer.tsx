@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FileText } from "@tapiz/ui";
+import { FileText } from "@tapizlabs/ui";
 import type { NavbarItem, NavbarTranslationFn } from "../types";
 
 type MobileDrawerProps = {

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Book, Alert, CheckCircle, Info } from "@tapiz/ui";
+import { Book, Alert, CheckCircle, Info } from "@tapizlabs/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../../features/attendance";
 import { useSessions } from "../../../../features/attendance";
 import {

@@ -1,5 +1,5 @@
-import { Alert, Check, Clock, LogoMark } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Alert, Check, Clock, LogoMark } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { Form } from "../../models";
 import { PublicFormQuestionField } from "./PublicFormQuestionField";
 import type { PublicFormAnswers, PublicFormErrors } from "./types";

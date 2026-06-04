@@ -1,14 +1,14 @@
 // Table of registered students with edit and password-reset actions.
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Edit, Refresh } from "@tapiz/ui";
+import { Edit, Refresh } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { Student } from "../../../shared/models/Student";
 import { StatusBadge } from "../../../shared/components/ui/feedback/StatusBadge";
-import { Spinner } from "@tapiz/ui";
-import { DataTable } from "@tapiz/ui";
-import type { Column } from "@tapiz/ui";
+import { Spinner } from "@tapizlabs/ui";
+import { DataTable } from "@tapizlabs/ui";
+import type { Column } from "@tapizlabs/ui";
 
 interface Props {
   students: Student[];

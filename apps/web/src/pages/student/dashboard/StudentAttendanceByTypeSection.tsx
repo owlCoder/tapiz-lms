@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Alert, Check } from "@tapiz/ui";
-import { EmptyState } from "@tapiz/ui";
+import { Alert, Check } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { TypeBadge } from "../../../features/attendance";
 import type { SessionType } from "../../../constants/SessionTypes";
 import { SectionHeader } from "./SectionHeader";

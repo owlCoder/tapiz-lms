@@ -1,5 +1,5 @@
-import { GraduationCap } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
+import { GraduationCap } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
 
 interface EmptyStateProps {
   message: string;

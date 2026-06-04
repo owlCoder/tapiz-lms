@@ -1,4 +1,4 @@
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { formatKilobytes } from "./utils";
 
 interface PendingFileListProps {

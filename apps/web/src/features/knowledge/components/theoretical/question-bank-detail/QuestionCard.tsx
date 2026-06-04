@@ -1,5 +1,5 @@
-import { Button } from "@tapiz/ui";
-import { Edit, Trash } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Edit, Trash } from "@tapizlabs/ui";
 import { QuestionTagSelector } from "../QuestionTagSelector";
 import type { QuestionWithTags } from "./types";
 

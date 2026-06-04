@@ -1,4 +1,4 @@
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import type { Question } from "./types";
 import { isUrl } from "./utils";
 

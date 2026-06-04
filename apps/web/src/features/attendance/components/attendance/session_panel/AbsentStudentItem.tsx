@@ -1,8 +1,8 @@
 // Row for an absent student with a quick mark-present button.
 import { useTranslation } from "react-i18next";
 import { Student } from "../../../../../shared/models/Student";
-import { Plus } from "@tapiz/ui";
-import { Spinner } from "@tapiz/ui";
+import { Plus } from "@tapizlabs/ui";
+import { Spinner } from "@tapizlabs/ui";
 
 interface AbsentStudentItemProps {
   student: Student;

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { InfoBanner } from "@tapiz/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "@tapiz/ui";
-import { EmptyState } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { AbsencePanel } from "../../../features/attendance";
-import { UserMinus } from "@tapiz/ui";
+import { UserMinus } from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
 
 export default function AbsencesReportPage() {

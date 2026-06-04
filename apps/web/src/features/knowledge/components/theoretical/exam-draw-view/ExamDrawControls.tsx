@@ -1,5 +1,5 @@
-import { Button } from "@tapiz/ui";
-import { Refresh, X } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Refresh, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
 interface ExamDrawControlsProps {

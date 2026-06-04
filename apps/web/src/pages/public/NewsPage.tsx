@@ -6,9 +6,9 @@ import type { NewsPost, NewsPostType } from "../../features/news/models";
 import { newsService } from "../../features/news/services";
 import { NEWS_LOCALE_MAP, extractFirstImage } from "../../features/news/utils";
 import { useNamespace } from "../../i18n/useNamespace";
-import { FileText, Search as SearchIcon } from "@tapiz/ui";
+import { FileText, Search as SearchIcon } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { matchesQuery } from "../../utils/search";
 
 export default function NewsPage() {

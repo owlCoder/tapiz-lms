@@ -1,6 +1,6 @@
-import { Button } from "@tapiz/ui";
-import { Checkbox } from "@tapiz/ui";
-import { Check, Refresh, X } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Checkbox } from "@tapizlabs/ui";
+import { Check, Refresh, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuizFormState } from "./types";
 

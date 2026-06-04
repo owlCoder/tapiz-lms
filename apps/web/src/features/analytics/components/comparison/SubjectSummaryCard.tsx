@@ -1,4 +1,4 @@
-import { Users, Calendar, Alert } from "@tapiz/ui";
+import { Users, Calendar, Alert } from "@tapizlabs/ui";
 import { resolveEnrolled, calcAvgAttendance, calcAtRiskCount } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import type { Subject } from "../../../../shared/models/Subject";

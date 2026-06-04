@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapiz/ui";
+import { ChevronDown } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {

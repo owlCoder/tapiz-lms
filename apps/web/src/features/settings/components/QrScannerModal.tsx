@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "../../../services/authService";
-import { X } from "@tapiz/ui";
+import { X } from "@tapizlabs/ui";
 
 // jsQR je lightweight lib za dekodovanje QR iz canvas-a
 // Ako nije instaliran, fallback na manual URL unos nije potreban — koristimo dinamicki import

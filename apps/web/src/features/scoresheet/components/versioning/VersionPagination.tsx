@@ -1,6 +1,6 @@
 // Pagination strip for the version history list.
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight } from "@tapiz/ui";
+import { ChevronLeft, ChevronRight } from "@tapizlabs/ui";
 
 interface Props {
   page: number;

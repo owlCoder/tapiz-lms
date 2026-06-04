@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Bar } from "react-chartjs-2";
 import { getPrimaryColor } from "../../../../utils/comparisonHelpers";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import { BarChart as BarChartIcon } from "@tapiz/ui";
+import { BarChart as BarChartIcon } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 const AMBER = "#f59e0b";

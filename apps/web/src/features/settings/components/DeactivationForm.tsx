@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRef, useEffect, useState } from "react";
 import { authService } from "../../../services/authService";
-import { Button } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import { X, Alert, Ban } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import { X, Alert, Ban } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";
 

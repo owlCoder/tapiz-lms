@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, Intersect, Plus, Refresh } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Check, Intersect, Plus, Refresh } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { Column } from "../../../../shared/models/Column";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 

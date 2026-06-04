@@ -4,10 +4,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { attendanceService } from "../../../features/attendance";
 import Layout from "../../../shared/components/layout/UILayout";
-import { Button } from "@tapiz/ui";
-import { Check, X, Scan, ArrowLeft, QrCode } from "@tapiz/ui";
-import { PageHeader } from "@tapiz/ui";
-import { InfoBanner } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Check, X, Scan, ArrowLeft, QrCode } from "@tapizlabs/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { qrScanPayloadSchema } from "./scanSchema";
 
 type ScanState = "idle" | "scanning" | "success" | "error";

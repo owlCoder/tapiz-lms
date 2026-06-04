@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "@tapiz/ui";
+import { X } from "@tapizlabs/ui";
 import { Section } from "../../../../types/SettingsDialog";
 import { NAV_SECTION_IDS, NAV_ICONS } from "../../../../config/settingsConstants";
 import { AboutSection } from "../../../../features/settings";

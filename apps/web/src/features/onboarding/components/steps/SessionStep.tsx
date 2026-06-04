@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { sessionService } from "../../../../features/attendance";
-import { ChevronRight } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { ChevronRight } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 
 interface SessionStepProps {
   subjectId: number;

@@ -1,4 +1,4 @@
-import { Spinner } from "@tapiz/ui";
+import { Spinner } from "@tapizlabs/ui";
 
 type QRImagePanelProps = {
   qrDataUrl: string;

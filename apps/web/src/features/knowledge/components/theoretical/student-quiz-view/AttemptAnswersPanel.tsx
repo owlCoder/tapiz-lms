@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Check, X } from "@tapiz/ui";
+import { Check, X } from "@tapizlabs/ui";
 import type { AttemptResultDto } from "../../../models/Quiz";
 
 interface AttemptAnswersPanelProps {

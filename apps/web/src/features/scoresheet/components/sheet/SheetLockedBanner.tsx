@@ -1,4 +1,4 @@
-import { InfoBanner } from "@tapiz/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function SheetLockedBanner() {

@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
-import { Plus, Trash } from "@tapiz/ui";
+import { Plus, Trash } from "@tapizlabs/ui";
 import { BankTagsPanel } from "./BankTagsPanel";
 import {
   QuestionCard,

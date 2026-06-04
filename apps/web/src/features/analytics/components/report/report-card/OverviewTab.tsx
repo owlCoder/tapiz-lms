@@ -1,7 +1,7 @@
 import type { SessionType } from "../../../../../constants/SessionTypes";
-import { Info } from "@tapiz/ui";
-import { SectionTitle } from "@tapiz/ui";
-import { EmptyState } from "@tapiz/ui";
+import { Info } from "@tapizlabs/ui";
+import { SectionTitle } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import type { SubjectReport } from "../../../../../shared/models/SubjectReport";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { TrendChart } from "./TrendChart";

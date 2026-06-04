@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { X } from "@tapiz/ui";
+import { X } from "@tapizlabs/ui";
 import { usePlanData } from "../models/planData";
 import type { PlanDef } from "../models/planData";
 

@@ -2,10 +2,10 @@
 import { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
-import { EmptyState } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { Session } from "../../../shared/models/Session";
-import { Calendar, Info } from "@tapiz/ui";
+import { Calendar, Info } from "@tapizlabs/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { useSubjectStudents } from "../../../features/subjects";
 import { qk } from "../../../shared/queryKeys";
@@ -16,17 +16,17 @@ import { AttendanceModal } from "../../../features/attendance";
 import { TypeFilterBar } from "../../../features/attendance";
 import { SessionsDesktopTable } from "../../../features/attendance";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-import { ConfirmDialog } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Pdf, Refresh, Trash } from "@tapiz/ui";
+import { Pdf, Refresh, Trash } from "@tapizlabs/ui";
 import { SessionsMobileCards } from "../../../features/attendance";
 import { useDeleteSession, useSessions } from "../../../features/attendance";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics";
 import { Subject } from "../../../shared/models/Subject";
-import { SkeletonTable } from "@tapiz/ui";
-import { InfoBanner } from "@tapiz/ui";
+import { SkeletonTable } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 
 const SESSIONS_PER_PAGE = 10;
 

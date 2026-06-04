@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { materialService } from "../../features/materials";
 import { env } from "../../lib/env";
-import { LogoMark } from "@tapiz/ui";
+import { LogoMark } from "@tapizlabs/ui";
 import styles from "./PublicMaterialPage.module.css";
 
 interface Attachment {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { MaterialRow } from "./MaterialRow";
 import type { FolderGroupProps } from "./types";
 

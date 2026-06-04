@@ -1,4 +1,4 @@
-import { CheckCircle, RefreshCw } from "@tapiz/ui";
+import { CheckCircle, RefreshCw } from "@tapizlabs/ui";
 import type { UpdateStatusIconProps } from "./types";
 
 export function UpdateStatusIcon({ status, isSuccess }: UpdateStatusIconProps) {

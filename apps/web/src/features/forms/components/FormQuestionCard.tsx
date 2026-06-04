@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-import * as Icon from "@tapiz/ui";
-import { Checkbox } from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
+import { Checkbox } from "@tapizlabs/ui";
 import { FormQuestion } from "../models/FormQuestion";
 import { QuestionType } from "../../../types/question";
 

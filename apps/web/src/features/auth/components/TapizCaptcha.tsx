@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Mail, Edit, Book, Trophy, Calendar, BarChart, Clipboard, CheckCircle,
-} from "@tapiz/ui";
+} from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 type CaptchaIcon = {

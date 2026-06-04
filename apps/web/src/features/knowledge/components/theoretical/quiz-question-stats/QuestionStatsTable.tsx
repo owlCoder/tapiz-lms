@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { DataTable, type Column } from "@tapiz/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { DiscriminationBadge } from "./DiscriminationBadge";
 import { ProgressBar } from "./ProgressBar";

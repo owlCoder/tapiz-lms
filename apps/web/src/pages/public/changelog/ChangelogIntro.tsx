@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { History } from "@tapiz/ui";
-import { PageHeader } from "@tapiz/ui";
+import { History } from "@tapizlabs/ui";
+import { PageHeader } from "@tapizlabs/ui";
 
 export function ChangelogIntro() {
   const { t } = useTranslation("misc");

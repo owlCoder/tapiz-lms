@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Book, Info, Plus, X } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { InfoBanner } from "@tapiz/ui";
+import { Book, Info, Plus, X } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
-import { SkeletonPageHeader } from "@tapiz/ui";
+import { SkeletonPageHeader } from "@tapizlabs/ui";
 import {
   SubjectDetailPanel,
   SubjectForm,

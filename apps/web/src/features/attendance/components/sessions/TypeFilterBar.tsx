@@ -1,4 +1,4 @@
-import { UserCheck, Clock } from "@tapiz/ui";
+import { UserCheck, Clock } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 
 interface TypeFilterProps {

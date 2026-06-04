@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Check } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Check } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { adminInputClass as inputClass } from "../../../components/adminFormStyles";
 import { TranslationFields } from "../TranslationFields";
 import type { IncidentTitleEditorProps } from "./types";

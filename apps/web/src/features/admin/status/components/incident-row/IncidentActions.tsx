@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Check, Trash } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Check, Trash } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { IncidentActionsProps } from "./types";
 
 export function IncidentActions({ status, resolving, onResolve, onDelete }: IncidentActionsProps) {

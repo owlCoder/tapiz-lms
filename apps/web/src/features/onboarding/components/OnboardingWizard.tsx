@@ -8,7 +8,7 @@ import { SubjectStep } from "./steps/SubjectStep";
 import { StudentsStep } from "./steps/StudentsStep";
 import { SessionStep } from "./steps/SessionStep";
 import { QrStep } from "./steps/QrStep";
-import { ChevronLeft } from "@tapiz/ui";
+import { ChevronLeft } from "@tapizlabs/ui";
 import { STEPS } from "../../../constants/OnboardingSteps";
 import { StepStrip } from "./steps/StepStrip";
 import { ONBOARDING_KEY } from "../../../constants/OnboardingSteps";

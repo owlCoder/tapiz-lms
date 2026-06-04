@@ -1,4 +1,4 @@
-import { Skeleton, SkeletonKpiCard } from "@tapiz/ui";
+import { Skeleton, SkeletonKpiCard } from "@tapizlabs/ui";
 
 export function StudentDashboardLoading() {
   return (

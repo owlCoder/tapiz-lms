@@ -2,9 +2,9 @@ import { useNamespace } from "../../../../../i18n/useNamespace";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { Session } from "../../../../../shared/models/Session";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Users, Trash } from "@tapiz/ui";
+import { Users, Trash } from "@tapizlabs/ui";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 import { TypeBadge } from "../TypeBadge";
 
 interface TableProps {

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { DataTable, type Column } from "@tapiz/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 import type { AuditLogEntry } from "../models/auditModels";
 import { AuditActionBadge } from "./AuditActionBadge";
 

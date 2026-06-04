@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import { BaseModal } from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import { BaseModal } from "@tapizlabs/ui";
 import { PostFormAttachmentsSection } from "../post-form/PostFormAttachmentsSection";
 import { PostFormFields } from "../post-form/PostFormFields";
 import { PostPublishToggle } from "../post-form/PostPublishToggle";

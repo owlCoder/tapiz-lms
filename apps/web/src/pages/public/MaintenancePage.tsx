@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useMaintenance } from "../../features/dashboard";
-import { LogoMark } from "@tapiz/ui";
+import { LogoMark } from "@tapizlabs/ui";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 

@@ -1,4 +1,4 @@
-import { UserCheck, Users, Shield } from "@tapiz/ui";
+import { UserCheck, Users, Shield } from "@tapizlabs/ui";
 import { MockupAssistant } from "./MockupAssistant";
 import { MockupSecurity } from "./MockupSecurity";
 import { MockupStudent } from "./MockupStudent";

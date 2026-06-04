@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import { ActionMenu } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { ActionMenu } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
 interface Props {

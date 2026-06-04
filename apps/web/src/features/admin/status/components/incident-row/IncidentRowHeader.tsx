@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapiz/ui";
+import { ChevronDown } from "@tapizlabs/ui";
 import { SEV_COLOR, STA_COLOR } from "../../constants";
 import { localizedText } from "../../utils";
 import { StatusBadge } from "../StatusBadge";

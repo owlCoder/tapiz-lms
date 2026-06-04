@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@tapiz/ui";
-import { BarChart } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { BarChart } from "@tapizlabs/ui";
 
 export function QuestionStatsEmptyState() {
   const { t } = useTranslation("knowledge");

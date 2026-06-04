@@ -1,4 +1,4 @@
-import { Calendar, FileText, QrCode } from "@tapiz/ui";
+import { Calendar, FileText, QrCode } from "@tapizlabs/ui";
 import type { QuickLink } from "./types";
 
 interface QuickLinkLabels {

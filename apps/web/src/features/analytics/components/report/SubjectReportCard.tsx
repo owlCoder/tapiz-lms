@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { ChevronDown, Eye, Users } from "@tapiz/ui";
+import { ChevronDown, Eye, Users } from "@tapizlabs/ui";
 import { SessionType } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import {

@@ -1,4 +1,4 @@
-import { StatusBadge as TapizStatusBadge } from "@tapiz/ui";
+import { StatusBadge as TapizStatusBadge } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { Row } from "../../../../shared/types/StatsRow";
 

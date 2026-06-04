@@ -1,9 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from "react";
 
-import { Check, ArrowLeft, Shield } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { Check, ArrowLeft, Shield } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 
 type TwoFaMode = "otp" | "recovery";
 

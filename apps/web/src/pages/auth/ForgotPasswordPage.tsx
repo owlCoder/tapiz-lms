@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, TapizCaptcha, forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
 import { useState } from "react";
 

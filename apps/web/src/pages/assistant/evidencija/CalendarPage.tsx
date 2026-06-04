@@ -2,14 +2,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { SessionCalendar } from "../../../features/calendar";
-import { EmptyState } from "@tapiz/ui";
-import { Calendar, Info } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { Calendar, Info } from "@tapizlabs/ui";
 import { sessionService } from "../../../features/attendance";
 import { subjectService } from "../../../features/subjects";
 import { SkeletonCalendarPage } from "../../../shared/components/ui/skeleton/CalendarSkeleton";
-import { InfoBanner } from "@tapiz/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 
 export default function CalendarPage() {
   const { t } = useTranslation("calendar");

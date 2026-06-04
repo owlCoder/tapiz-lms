@@ -4,10 +4,10 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
-import { FormError } from "@tapiz/ui";
-import { FingerprintIcon, TwoFAIcon, Gear } from "@tapiz/ui";
+import { FormError } from "@tapizlabs/ui";
+import { FingerprintIcon, TwoFAIcon, Gear } from "@tapizlabs/ui";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 
 type View = "row" | "totp-setup";
 

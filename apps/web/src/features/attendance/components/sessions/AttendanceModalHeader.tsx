@@ -1,6 +1,6 @@
 // Header bar for the AttendanceModal showing session info and close button.
 import { useTranslation } from "react-i18next";
-import { Users, X } from "@tapiz/ui";
+import { Users, X } from "@tapizlabs/ui";
 import type { Session } from "../../../../shared/models/Session";
 
 interface Props {

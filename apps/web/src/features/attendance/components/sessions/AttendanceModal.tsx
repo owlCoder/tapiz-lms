@@ -1,8 +1,8 @@
 import { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import { CheckCircle, X } from "@tapiz/ui";
-import { Tooltip } from "@tapiz/ui";
+import { CheckCircle, X } from "@tapizlabs/ui";
+import { Tooltip } from "@tapizlabs/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { attendanceService } from "../../services/attendanceService";
 import type { Attendance } from "../../../../shared/models/Attendance";

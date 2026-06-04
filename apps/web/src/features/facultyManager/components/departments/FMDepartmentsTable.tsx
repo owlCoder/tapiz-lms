@@ -1,6 +1,6 @@
-import { Trash } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { DataTable, type Column } from "@tapiz/ui";
+import { Trash } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMDepartment } from "./types";
 
 interface FMDepartmentsTableProps {

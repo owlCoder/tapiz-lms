@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import { X, Layers, Book, Users, ActivityMenu, Clipboard } from "@tapiz/ui";
+import { X, Layers, Book, Users, ActivityMenu, Clipboard } from "@tapizlabs/ui";
 
 interface Props { open: boolean; onClose: () => void; }
 

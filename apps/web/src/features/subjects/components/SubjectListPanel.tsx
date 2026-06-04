@@ -9,8 +9,8 @@ import {
 } from "@dnd-kit/sortable";
 import { Subject } from "../../../shared/models/Subject";
 import { SubjectCard } from "./SubjectCard";
-import { EmptyState } from "@tapiz/ui";
-import { Info } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { Info } from "@tapizlabs/ui";
 import { SortableSubjectCard } from "./SortableSubjectCard";
 import type { SubjectListPanelProps } from "./SubjectListPanel.types";
 import type { SubjectTab } from "../types";

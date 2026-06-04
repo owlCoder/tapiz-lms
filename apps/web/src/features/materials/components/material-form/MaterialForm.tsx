@@ -1,4 +1,4 @@
-import { FormError } from "@tapiz/ui";
+import { FormError } from "@tapizlabs/ui";
 import { MaterialFormActions } from "./MaterialFormActions";
 import { MaterialFormAttachmentsSection } from "./MaterialFormAttachmentsSection";
 import { MaterialFormFields } from "./MaterialFormFields";

@@ -1,5 +1,4 @@
-@import "@tapiz/ui/theme.css";
+@import "@tapizlabs/ui/theme.css";
 @import "./css/login-form.css";
 @import "./css/news.css";
 @import "./css/admin-tables.css";
-@source "../node_modules/@tapiz/ui/dist/**/*.js";

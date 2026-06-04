@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-import { CheckCircle } from "@tapiz/ui";
+import { CheckCircle } from "@tapizlabs/ui";
 
 interface Props {
   message?: string;

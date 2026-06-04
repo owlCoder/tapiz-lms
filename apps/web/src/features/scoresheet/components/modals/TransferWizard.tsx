@@ -4,10 +4,10 @@ import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
 import { subjectService } from "../../../../features/subjects";
-import { X, Check, ArrowRight, Repeat } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
-import { BaseModal } from "@tapiz/ui";
+import { X, Check, ArrowRight, Repeat } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
+import { BaseModal } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface SheetOption {

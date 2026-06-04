@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Spinner } from "@tapiz/ui";
+import { Spinner } from "@tapizlabs/ui";
 
 export function AttemptLoadingState() {
   const { t } = useTranslation("knowledge");

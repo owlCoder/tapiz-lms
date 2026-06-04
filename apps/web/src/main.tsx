@@ -1,5 +1,5 @@
 import "./lib/env";
-import "@tapiz/ui/fonts";
+import "@tapizlabs/ui/fonts";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";

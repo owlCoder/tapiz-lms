@@ -1,7 +1,7 @@
 // Toggle between Present and Absent tabs in the session attendance panel.
 import { useTranslation } from "react-i18next";
 import { Tab } from "../../../../../types/SessionAttendanceTabs";
-import { CheckCircle, X } from "@tapiz/ui";
+import { CheckCircle, X } from "@tapizlabs/ui";
 
 interface TabButtonsProps {
   activeTab: Tab;

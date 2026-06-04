@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { TodoSummaryDto } from "../models/TodoDto";
 import { TodoItem } from "./TodoItem";
-import { CheckSquare } from "@tapiz/ui";
+import { CheckSquare } from "@tapizlabs/ui";
 
 interface Props {
   todos: TodoSummaryDto[];

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { PostEditor } from "../../../../posts/components/PostEditor";
-import * as Icon from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { ACTIVITY_TYPES } from "./constants";
 import type { ActivityFormMode, ActivityFormState } from "./types";
 

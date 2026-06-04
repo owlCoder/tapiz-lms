@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "@tapiz/ui";
+import { Tooltip } from "@tapizlabs/ui";
 
 export function AbsenceThresholdBadge({ threshold }: { threshold: number }) {
   const { t } = useTranslation("subjects");

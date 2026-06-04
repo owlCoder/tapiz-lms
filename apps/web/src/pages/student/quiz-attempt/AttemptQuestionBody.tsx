@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { AttemptQuestionDto } from "../../../features/knowledge";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 
 interface AttemptQuestionBodyProps {
   question: AttemptQuestionDto;

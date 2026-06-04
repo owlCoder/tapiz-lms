@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { CheckSquare, ChevronLeft, Plus, Trash } from "@tapiz/ui";
+import { CheckSquare, ChevronLeft, Plus, Trash } from "@tapizlabs/ui";
 import { QuizResults } from "./QuizResults";
 import { SkeletonQuizList } from "./SkeletonQuizList";
 import { QuizInlineForm } from "./QuizInlineForm";

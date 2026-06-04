@@ -1,5 +1,5 @@
-import { RadioButton } from "@tapiz/ui";
-import { Plus } from "@tapiz/ui";
+import { RadioButton } from "@tapizlabs/ui";
+import { Plus } from "@tapizlabs/ui";
 import { NewScoreColumnForm } from "../NewScoreColumnForm";
 import type { QuizFormState, ScoreColumnOption } from "./types";
 

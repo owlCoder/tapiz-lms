@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Table, Pdf, FileUpload, Download, ChevronDown } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Table, Pdf, FileUpload, Download, ChevronDown } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 
 interface ExportDropdownProps {
   onExcelExport: () => void;

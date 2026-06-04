@@ -5,11 +5,11 @@ import { useAbsences } from "../../hooks/useAbsences";
 import { AbsenceStatsBar } from "./AbsenceStatsBar";
 import { AbsenceFilterBar } from "./AbsenceFilterBar";
 import { AbsenceTable } from "./absence-table";
-import { EmptyState } from "@tapiz/ui";
-import { SkeletonTable } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { SkeletonTable } from "@tapizlabs/ui";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
 import type { Subject } from "../../../../shared/models/Subject";
-import { UserMinus } from "@tapiz/ui";
+import { UserMinus } from "@tapizlabs/ui";
 
 const PAGE_SIZE = 15;
 

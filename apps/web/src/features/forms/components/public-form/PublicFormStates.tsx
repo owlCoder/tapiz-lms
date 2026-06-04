@@ -1,5 +1,5 @@
-import { Alert, Check, Clock } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
+import { Alert, Check, Clock } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
 import { formatPublicFormDateTime } from "./utils";
 import type { PublicFormStatus } from "./types";
 

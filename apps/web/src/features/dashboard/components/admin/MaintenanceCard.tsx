@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Shield, Ban, Check, X } from "@tapiz/ui";
+import { Shield, Ban, Check, X } from "@tapizlabs/ui";
 import { useMaintenance } from "../../hooks/useMaintenance";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }

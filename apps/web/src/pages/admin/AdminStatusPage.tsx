@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
-import { Plus, Zap } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
+import { Plus, Zap } from "@tapizlabs/ui";
 import { adminService } from "../../features/admin";
 import { IncidentRow, NewIncidentForm, type Incident } from "../../features/admin/status";
 

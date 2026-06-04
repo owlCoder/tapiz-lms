@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Section } from "../../../../types/SettingsDialog";
-import { Gear } from "@tapiz/ui";
+import { Gear } from "@tapizlabs/ui";
 
 interface DesktopNavProps {
   section: Section;

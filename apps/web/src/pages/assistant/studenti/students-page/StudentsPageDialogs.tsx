@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { EditStudentModal } from "../../../../features/students";
-import { Button } from "@tapiz/ui";
-import { BaseModal } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
-import { Refresh, UserCheck } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { BaseModal } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import { Refresh, UserCheck } from "@tapizlabs/ui";
 import type { Student } from "../../../../shared/models/Student";
 import type { FMStudentRow } from "../../../../features/facultyManager";
 

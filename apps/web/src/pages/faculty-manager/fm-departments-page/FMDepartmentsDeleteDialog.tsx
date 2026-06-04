@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "@tapiz/ui";
-import { Trash } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import { Trash } from "@tapizlabs/ui";
 import type { DeleteTarget } from "./types";
 
 interface Props {

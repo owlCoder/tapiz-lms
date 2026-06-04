@@ -1,14 +1,14 @@
 import { useState, useMemo } from "react";
-import { InfoBanner } from "@tapiz/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { AssistantPostList } from "../../../features/posts/components";
 import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { SkeletonPageHeader } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
 

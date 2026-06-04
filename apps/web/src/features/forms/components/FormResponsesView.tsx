@@ -1,14 +1,14 @@
 // Full responses panel with stats, table, and export actions.
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
 import { formService } from "../services/formService";
 import { useAuth } from "../../../features/auth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Table, BarChart } from "@tapiz/ui";
+import { Table, BarChart } from "@tapizlabs/ui";
 import { DetailModal } from "./responses/DetailModal";
 import { EmptyResponses } from "./responses/EmptyResponses";
 import { ErrorState } from "./responses/ErrorState";

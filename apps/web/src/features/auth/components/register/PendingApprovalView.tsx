@@ -1,4 +1,4 @@
-import { Clock } from "@tapiz/ui";
+import { Clock } from "@tapizlabs/ui";
 import { Link } from "react-router-dom";
 
 interface PendingApprovalViewProps {

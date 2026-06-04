@@ -11,8 +11,8 @@ import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { DataTable } from "@tapiz/ui";
-import type { Column } from "@tapiz/ui";
+import { DataTable } from "@tapizlabs/ui";
+import type { Column } from "@tapizlabs/ui";
 
 const PAGE_SIZE = 20;
 

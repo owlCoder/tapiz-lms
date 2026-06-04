@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 import { Student } from "../../../shared/models/Student";
-import { Edit, X, Check } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { Edit, X, Check } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 
 interface Props {
   student: Student;

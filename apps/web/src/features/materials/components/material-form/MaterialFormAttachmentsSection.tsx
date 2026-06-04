@@ -1,7 +1,7 @@
 import type { ChangeEvent, RefObject } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { ALLOWED_ACCEPT, MATERIAL_LABEL_CLASSNAME } from "./constants";
 import { PendingFileList } from "./PendingFileList";

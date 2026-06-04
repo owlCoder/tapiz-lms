@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { MaterialAttachmentDto } from "../models/MaterialAttachmentDto";
 
 function formatSize(bytes: number): string {

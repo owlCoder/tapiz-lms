@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Edit, Trash, Gear } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Edit, Trash, Gear } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { PlanBadge } from "../PlanBadge";
 import { UniversityEditFormCell } from "./UniversityEditFormCell";
 import { UniversityLicenseFormCell } from "./UniversityLicenseFormCell";

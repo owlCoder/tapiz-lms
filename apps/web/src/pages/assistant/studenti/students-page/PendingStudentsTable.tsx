@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { UserCheck } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { DataTable, type Column } from "@tapiz/ui";
+import { UserCheck } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMStudentRow } from "../../../../features/facultyManager";
 
 interface Props {

@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { PostForm } from "./post-form";
-import { ConfirmDialog } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import {
   AssistantPostRow,
   PAGE_SIZE,

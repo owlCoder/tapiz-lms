@@ -1,13 +1,13 @@
 // Table listing all attendances for a given subject with sorting and delete actions.
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Trash, User } from "@tapiz/ui";
+import { Trash, User } from "@tapizlabs/ui";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import { SessionType } from "../../../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { DataTable, type Column } from "@tapiz/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 
 interface AttendanceTableProps {
   attendances: Attendance[];

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ChevronDown, FileText } from "@tapiz/ui";
+import { ChevronDown, FileText } from "@tapizlabs/ui";
 import type { NavbarItem, NavbarTranslationFn } from "../types";
 
 type ProductDropdownProps = {

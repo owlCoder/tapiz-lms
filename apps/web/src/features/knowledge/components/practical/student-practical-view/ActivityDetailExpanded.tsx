@@ -3,11 +3,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
-import { Button } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { formatBytes, isJsonContent } from "./utils";
 
 interface ActivityDetailExpandedProps {

@@ -1,7 +1,7 @@
 import type { ChangeEvent, RefObject } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { PostAttachmentDto } from "../../models/PostAttachmentDto";
 import { PostAttachmentList } from "../PostAttachmentList";
 import { ALLOWED_ACCEPT, POST_LABEL_CLASSNAME } from "./constants";

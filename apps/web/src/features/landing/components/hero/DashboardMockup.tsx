@@ -1,5 +1,5 @@
 // components/landing/DashboardMockup.tsx
-import { LogoMark } from "@tapiz/ui";
+import { LogoMark } from "@tapizlabs/ui";
 
 export function DashboardMockup() {
   const bars = [38, 55, 47, 68, 72, 65, 80];

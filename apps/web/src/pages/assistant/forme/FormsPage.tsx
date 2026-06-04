@@ -12,12 +12,12 @@ import { FormResponsesView } from "../../../features/forms";
 import { formService } from "../../../features/forms";
 import { Form } from "../../../features/forms";
 import { useToast } from "../../../shared/hooks/useToast";
-import { PageHeader } from "@tapiz/ui";
-import { FormIcon, Plus, X, ArrowLeft } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { FormIcon, Plus, X, ArrowLeft } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { FormList } from "../../../features/forms";
-import { SkeletonPageHeader } from "@tapiz/ui";
-import { InfoBanner } from "@tapiz/ui";
+import { SkeletonPageHeader } from "@tapizlabs/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 
 type View = "list" | "edit" | "responses";
 

@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import { Check, Plus, X } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Check, Plus, X } from "@tapizlabs/ui";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuestionFormState, QuestionType } from "./types";
 

@@ -1,5 +1,5 @@
-export { SkeletonBanner, SkeletonCard, SkeletonKpiCard } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
+export { SkeletonBanner, SkeletonCard, SkeletonKpiCard } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
 
 export function SkeletonSubjectCard() {
   return (

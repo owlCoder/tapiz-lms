@@ -16,8 +16,8 @@ vi.mock("../../../shared/components/layout/UILayout", () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
-vi.mock("@tapiz/ui", async () => {
-  const actual = await vi.importActual<typeof import("@tapiz/ui")>("@tapiz/ui");
+vi.mock("@tapizlabs/ui", async () => {
+  const actual = await vi.importActual<typeof import("@tapizlabs/ui")>("@tapizlabs/ui");
   return {
     ...actual,
     PageHeader: ({ title, subtitle, action }: { title: string; subtitle: string; action?: React.ReactNode }) => (

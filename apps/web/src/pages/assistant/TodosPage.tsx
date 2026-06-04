@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
-import { CheckSquare } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { CheckSquare } from "@tapizlabs/ui";
 import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
 import { useToast } from "../../shared/hooks/useToast";
 

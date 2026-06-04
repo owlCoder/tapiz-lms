@@ -1,6 +1,6 @@
 import React from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Alert, Check } from "@tapiz/ui";
+import { Alert, Check } from "@tapizlabs/ui";
 
 interface Props { meetsRequirement: boolean; remainingAbsences: number; }
 

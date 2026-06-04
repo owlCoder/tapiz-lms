@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Button } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 
 interface FormResponsesHeaderActionsProps {
   onCopyLink: () => void;

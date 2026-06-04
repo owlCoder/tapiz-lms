@@ -2,10 +2,10 @@ import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapiz/ui";
-import { Plus, UserCog } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Plus, UserCog } from "@tapizlabs/ui";
 import {
   adminService,
   AdminSearchInput,

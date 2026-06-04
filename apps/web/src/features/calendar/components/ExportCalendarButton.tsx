@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Button } from "@tapiz/ui";
-import { Download } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Download } from "@tapizlabs/ui";
 import { generateIcsCalendar } from "../utils/ics";
 import { downloadIcsFile } from "../utils/downloadIcs";
 import { minimalSessionToExport } from "../utils/sessionToExport";

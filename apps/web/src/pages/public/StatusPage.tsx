@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { env } from "../../lib/env";
 import { Link } from "react-router-dom";
-import { LogoMark } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { LogoMark } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useLanguage } from "../../shared/hooks/useLanguage";
 import { UptimeGraph } from "../../features/dashboard";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { SVC_COLOR, SeverityDot, SkeletonRow, StatusBadge, type StatusData } from "../../features/status";
 
 /* ─── Page ───────────────────────────────────────────────── */

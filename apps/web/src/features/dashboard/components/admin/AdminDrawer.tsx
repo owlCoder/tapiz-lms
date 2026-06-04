@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "@tapiz/ui";
+import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "@tapizlabs/ui";
 import { useMaintenance } from "../../hooks/useMaintenance";
 import { useHealthQuery } from "../../hooks/useHealthQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { Skeleton } from "@tapiz/ui";
+import { Skeleton } from "@tapizlabs/ui";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 

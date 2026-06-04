@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapiz/ui";
-import { Grid, Plus } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Grid, Plus } from "@tapizlabs/ui";
 import { InfoBanner, NameForm } from "../../features/admin";
 import {
   FMChairAssistantsPanel,

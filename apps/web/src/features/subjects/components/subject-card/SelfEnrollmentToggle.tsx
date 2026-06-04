@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "@tapiz/ui";
+import { Tooltip } from "@tapizlabs/ui";
 import type { Subject } from "../../../../shared/models/Subject";
 
 export function SelfEnrollmentToggle({

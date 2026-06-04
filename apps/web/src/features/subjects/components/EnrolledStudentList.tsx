@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
-import { UserPlus, UserMinus } from "@tapiz/ui";
+import { UserPlus, UserMinus } from "@tapizlabs/ui";
 import { StudentSubject } from "../../../shared/models/StudentSubject";
 import { smerStyle } from "../../../config/smerConfig";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
-import { Spinner } from "@tapiz/ui";
+import { Spinner } from "@tapizlabs/ui";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 
 interface EnrolledProps {

@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../features/auth";
-import { LogoMark } from "@tapiz/ui";
+import { LogoMark } from "@tapizlabs/ui";
 import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import type { UserRole } from "../../types/UserRole";

@@ -1,4 +1,4 @@
-import { Compare, X } from "@tapiz/ui";
+import { Compare, X } from "@tapizlabs/ui";
 
 interface VersionDiffModalHeaderProps {
   title: string;

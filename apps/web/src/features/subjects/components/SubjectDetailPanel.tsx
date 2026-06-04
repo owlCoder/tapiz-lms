@@ -1,11 +1,11 @@
 // Right-side panel in SubjectsPage: shows student enrollment or inactive subject state.
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Users, UserCheck } from "@tapiz/ui";
+import { Users, UserCheck } from "@tapizlabs/ui";
 import { EnrollmentPanel } from "./EnrollmentPanel";
 import { AssistantPanel } from "./AssistantPanel";
-import { EmptyState } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { CheckCircle, Info } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { CheckCircle, Info } from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
 import type { Student } from "../../../shared/models/Student";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";

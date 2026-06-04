@@ -1,13 +1,13 @@
 // Desktop table for the sessions page.
 import { useNamespace } from "../../../../../i18n/useNamespace";
-import { DataTable, type Column } from "@tapiz/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 import type { Session } from "../../../../../shared/models/Session";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
-import { Users, Trash } from "@tapiz/ui";
+import { Users, Trash } from "@tapizlabs/ui";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 
 interface TableProps {
   sessions: Session[];

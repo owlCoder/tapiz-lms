@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, SectionIcons } from "@tapiz/ui";
+import { Icons, SectionIcons } from "@tapizlabs/ui";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { Form } from "../models/Form";
-import { Tooltip } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Tooltip } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 
 function formatDt(iso: string, locale: string): string {
   return new Date(iso).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });

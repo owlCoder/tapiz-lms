@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Icons } from "@tapiz/ui";
+import { Icons } from "@tapizlabs/ui";
 import type { AuthUser } from "../../../../models/auth/AuthUser";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { NotificationBell } from "../../ui/feedback/NotificationBell";

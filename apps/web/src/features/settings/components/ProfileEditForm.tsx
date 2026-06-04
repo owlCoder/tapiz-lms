@@ -2,9 +2,9 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { Button } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import { X, Check, User } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import { X, Check, User } from "@tapizlabs/ui";
 import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../hooks/useProfileQueries";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { profileStudentSchema, profileAssistantSchema, type ProfileStudentFields, type ProfileAssistantFields } from "../schemas/settingsSchemas";

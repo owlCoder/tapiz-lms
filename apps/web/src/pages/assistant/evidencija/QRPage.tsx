@@ -7,16 +7,16 @@ import { useActiveSessions } from "../../../features/attendance";
 import { qk } from "../../../shared/queryKeys";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { sessionService } from "../../../features/attendance";
-import { Skeleton } from "@tapiz/ui";
+import { Skeleton } from "@tapizlabs/ui";
 import { QRGenerateResponse } from "../../../shared/models/QRGenerateResponse";
-import { QrCode } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { QrCode } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 import { RollingQRCard } from "../../../features/attendance";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
-import { InfoBanner } from "@tapiz/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 
 export default function QRPage() {
   const { t } = useTranslation("attendance");

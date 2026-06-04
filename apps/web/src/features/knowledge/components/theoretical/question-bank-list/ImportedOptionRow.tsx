@@ -1,4 +1,4 @@
-import { Trash } from "@tapiz/ui";
+import { Trash } from "@tapizlabs/ui";
 import type { ImportedOptionRowProps } from "./types";
 import { ensureValidOptions } from "./utils";
 

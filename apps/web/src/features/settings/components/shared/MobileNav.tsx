@@ -1,5 +1,5 @@
 import { Section } from "../../../../types/SettingsDialog";
-import { X } from "@tapiz/ui";
+import { X } from "@tapizlabs/ui";
 
 interface MobileNavProps {
   section: Section;

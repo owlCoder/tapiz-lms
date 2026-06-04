@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { useAssistantSlots, useDeleteSlot } from "../hooks/useOfficeHours";
 import { SlotCard } from "./SlotCard";
 import { CreateSlotForm } from "./CreateSlotForm";
-import { Button } from "@tapiz/ui";
-import { EmptyState } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 
 type Tab = "upcoming" | "past";
 

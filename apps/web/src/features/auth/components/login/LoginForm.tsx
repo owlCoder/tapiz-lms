@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";
 import { Link } from "react-router-dom";
-import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon, QrCode } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon, QrCode } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
 import { useState, lazy, Suspense } from "react";
 

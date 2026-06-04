@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 
-import { Eye, EyeOff, LockIcon } from "@tapiz/ui";
+import { Eye, EyeOff, LockIcon } from "@tapizlabs/ui";
 import { type RegisterForm, passwordStrength } from "../../../../utils/register";
 
 export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfirm }: {

@@ -2,7 +2,7 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { formatDateTime } from "../../../utils/date";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
-import { Mail, Clock, Calendar, Copy, Check } from "@tapiz/ui";
+import { Mail, Clock, Calendar, Copy, Check } from "@tapizlabs/ui";
 import { useState } from "react";
 
 export function ProfileCard({

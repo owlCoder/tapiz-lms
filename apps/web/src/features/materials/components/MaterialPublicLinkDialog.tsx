@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { materialService } from "../services/materialService";
 import { useToast } from "../../../shared/hooks/useToast";
-import { BaseModal } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { BaseModal } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 
 interface Props {
   materialId: number;

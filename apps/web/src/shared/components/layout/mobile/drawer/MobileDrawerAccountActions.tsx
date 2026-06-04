@@ -1,4 +1,4 @@
-import { Icons } from "@tapiz/ui";
+import { Icons } from "@tapizlabs/ui";
 import type { ReactNode } from "react";
 import type { UserNavBarInfo } from "../../../../../types/UserNavBarInfo";
 

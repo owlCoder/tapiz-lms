@@ -1,7 +1,7 @@
-import { EmptyState } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SubjectRow } from "../../../../features/dashboard";
-import { Info, Table } from "@tapiz/ui";
+import { Info, Table } from "@tapizlabs/ui";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
 
 interface SubjectOverviewCardProps {

@@ -1,6 +1,6 @@
 // Bar chart showing attendance grouped into buckets of 4 sessions.
 import { Bar } from "react-chartjs-2";
-import { Info } from "@tapiz/ui";
+import { Info } from "@tapizlabs/ui";
 import { getCssVar } from "../../../../utils/theme";
 import { useNamespace } from "../../../../i18n/useNamespace";
 

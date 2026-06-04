@@ -1,4 +1,4 @@
-import { Skeleton } from "@tapiz/ui";
+import { Skeleton } from "@tapizlabs/ui";
 
 export function FacultySkeletonRows({ cols }: { cols: number }) {
   return (

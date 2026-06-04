@@ -1,11 +1,11 @@
 // Tab content rendering weekly and monthly attendance report cards.
 import { useState, useCallback, useMemo } from "react";
-import { Button } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
 import { SubjectReportCard } from "../report/SubjectReportCard";
-import { Skeleton } from "@tapiz/ui";
+import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "../../../../services/reportService";
-import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "@tapiz/ui";
+import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
 

@@ -1,4 +1,4 @@
-import { ChevronRight } from "@tapiz/ui";
+import { ChevronRight } from "@tapizlabs/ui";
 
 export function SRow({
   icon,

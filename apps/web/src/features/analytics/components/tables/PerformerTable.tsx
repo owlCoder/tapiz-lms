@@ -4,8 +4,8 @@ import type { AttendanceStats } from "../../../../shared/models/AttendanceStats"
 import { pct } from "../../../../utils/math";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
-import { SectionTitle } from "@tapiz/ui";
-import { Icons } from "@tapiz/ui";
+import { SectionTitle } from "@tapizlabs/ui";
+import { Icons } from "@tapizlabs/ui";
 
 
 interface Props {

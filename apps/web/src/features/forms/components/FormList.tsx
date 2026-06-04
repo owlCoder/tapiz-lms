@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useState } from "react";
-import { Button, FormIcon, Plus, SkeletonCard, SkeletonPageHeader } from "@tapiz/ui";
+import { Button, FormIcon, Plus, SkeletonCard, SkeletonPageHeader } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormCard } from "./FormCard";
 import { DeleteFormDialog } from "./DeleteFormDialog";

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@tapiz/ui";
-import { CheckSquare, ChevronDown, ChevronRight } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { CheckSquare, ChevronDown, ChevronRight } from "@tapizlabs/ui";
 import type { QuizSummaryDto } from "../../../models/Quiz";
 import { QuizAttemptHistory } from "./QuizAttemptHistory";
 

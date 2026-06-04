@@ -1,9 +1,9 @@
 // Presentational preview table for bulk grade import rows (ok vs error styled distinctly).
 import { useMemo } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Check, Alert } from "@tapiz/ui";
-import { DataTable } from "@tapiz/ui";
-import type { Column } from "@tapiz/ui";
+import { Check, Alert } from "@tapizlabs/ui";
+import { DataTable } from "@tapizlabs/ui";
+import type { Column } from "@tapizlabs/ui";
 import type { BulkGradeImportPreviewRow } from "../models/bulkGradeImport.types";
 
 interface BulkGradeImportPreviewTableProps {

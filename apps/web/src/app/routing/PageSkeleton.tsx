@@ -1,4 +1,4 @@
-import { SkeletonBanner } from "@tapiz/ui";
+import { SkeletonBanner } from "@tapizlabs/ui";
 
 export function PageSkeleton() {
   return (

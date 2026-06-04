@@ -1,10 +1,10 @@
 // Desktop table showing saved sheet versions with diff-select and vs-current support.
 import React from "react";
-import { Trash, Compare } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { DataTable, type Column } from "@tapiz/ui";
+import { Trash, Compare } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { DataTable, type Column } from "@tapizlabs/ui";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
-import { Spinner } from "@tapiz/ui";
+import { Spinner } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {

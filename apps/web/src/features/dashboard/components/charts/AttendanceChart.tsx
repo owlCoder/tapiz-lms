@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { Info, BarChart } from "@tapiz/ui";
+import { Info, BarChart } from "@tapizlabs/ui";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const { t } = useTranslation("dashboard");

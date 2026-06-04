@@ -3,8 +3,8 @@
 // present/absent breakdown for a single student. Receives already-shaped data.
 import type { ReactNode } from "react";
 import { KpiCard } from "../cards";
-import { EmptyState } from "@tapiz/ui";
-import { Activity, BarChart, History, Calendar } from "@tapiz/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { Activity, BarChart, History, Calendar } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { StudentRateTrendChart } from "./StudentRateTrendChart";
 import { StudentSessionBarChart } from "./StudentSessionBarChart";

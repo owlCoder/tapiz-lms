@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../shared/queryKeys";
-import { InfoBanner } from "@tapiz/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 import { quizService } from "../../services/knowledgeService";
 import {
   QuestionStatsEmptyState,

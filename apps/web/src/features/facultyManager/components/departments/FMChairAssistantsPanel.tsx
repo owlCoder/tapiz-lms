@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
-import { UserMinus, X } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { UserMinus, X } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { adminInputClass as inputClassName } from "../../../admin";
 import type { FMAssistantRow } from "./types";
 

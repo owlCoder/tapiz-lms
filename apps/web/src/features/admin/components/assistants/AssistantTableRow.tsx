@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Users, UserCheck, UserMinus } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Users, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { InstitutionFormCell } from "./InstitutionFormCell";
 

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Clock, UserCheck } from "@tapiz/ui";
+import { Clock, UserCheck } from "@tapizlabs/ui";
 
 interface Props {
   tab: "active" | "pending";

@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapiz/ui";
+import { ChevronDown } from "@tapizlabs/ui";
 
 export function FieldWrapper({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (

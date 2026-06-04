@@ -1,4 +1,4 @@
-import { CheckCircle } from "@tapiz/ui";
+import { CheckCircle } from "@tapizlabs/ui";
 
 interface PresentRowProps {
   id: number;

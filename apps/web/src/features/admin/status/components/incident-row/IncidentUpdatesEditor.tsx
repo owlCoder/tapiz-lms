@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Plus } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Plus } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { adminInputClass as inputClass } from "../../../components/adminFormStyles";
 import { UpdateRow } from "../UpdateRow";
 import type { IncidentUpdatesEditorProps } from "./types";

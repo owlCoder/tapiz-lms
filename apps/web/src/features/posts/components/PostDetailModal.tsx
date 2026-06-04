@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { BaseModal } from "@tapiz/ui";
+import { BaseModal } from "@tapizlabs/ui";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { postService } from "../services/postService";
 import { useToast } from "../../../shared/hooks/useToast";

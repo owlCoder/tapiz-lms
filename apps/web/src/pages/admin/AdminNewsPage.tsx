@@ -1,9 +1,9 @@
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapiz/ui";
-import { FileText, Plus } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { FileText, Plus } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useToast } from "../../shared/hooks/useToast";
 import { AdminNewsPostsSection, NewsComposer } from "../../features/news/components";

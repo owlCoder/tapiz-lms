@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../hooks/useAuth";
-import { Check, Layers, ChevronDown } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Check, Layers, ChevronDown } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 
 export const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
 

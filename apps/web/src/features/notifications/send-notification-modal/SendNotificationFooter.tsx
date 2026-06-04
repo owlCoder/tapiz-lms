@@ -1,5 +1,5 @@
-import { Bell, X } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Bell, X } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface SendNotificationFooterProps {

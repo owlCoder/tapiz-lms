@@ -1,5 +1,5 @@
-import { ActionMenu } from "@tapiz/ui";
-import { BarChart, Copy, Edit, Trash } from "@tapiz/ui";
+import { ActionMenu } from "@tapizlabs/ui";
+import { BarChart, Copy, Edit, Trash } from "@tapizlabs/ui";
 import type { QuizSummaryDto } from "../../../models/Quiz";
 
 const QUIZ_STATUS_CLASSES: Record<QuizSummaryDto["status"], string> = {

@@ -3,7 +3,7 @@ export { adminInputClass, adminLabelClass } from "./adminFormStyles";
 export { AdminSearchInput } from "./AdminSearchInput";
 export { Field } from "./Field";
 export { FilterBar } from "./FilterBar";
-export { InfoBanner } from "@tapiz/ui";
+export { InfoBanner } from "@tapizlabs/ui";
 export { PlanBadge } from "./PlanBadge";
 export { AssistantSkeletonRows, AssistantTableRow, InstitutionFormCell, PlanFormCell } from "./assistants";
 export type { AssistantRow, ActiveRow } from "./assistants";

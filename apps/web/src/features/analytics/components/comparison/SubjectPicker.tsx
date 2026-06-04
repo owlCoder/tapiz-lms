@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapiz/ui";
+import { ChevronDown } from "@tapizlabs/ui";
 import type { Subject } from "../../../../shared/models/Subject";
 import { useNamespace } from "../../../../i18n/useNamespace";
 

@@ -5,9 +5,9 @@ import { bankService } from "../../services/knowledgeService";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { QuestionTagDto } from "../../models/QuestionBank";
-import { Button } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import styles from "./BankTagsPanel.module.css";
 
 interface Props { bankId: number; }

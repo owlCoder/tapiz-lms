@@ -1,4 +1,4 @@
-import { Button, CheckCircle, LogOut, X } from "@tapiz/ui";
+import { Button, CheckCircle, LogOut, X } from "@tapizlabs/ui";
 import type { LogoutState, TranslationFn } from "./types";
 
 type LogoutPanelProps = {

@@ -1,4 +1,4 @@
-import { ChevronDown } from "@tapiz/ui";
+import { ChevronDown } from "@tapizlabs/ui";
 import { YEARS } from "../../../../utils/register";
 import type { AddStudentForm } from "./types";
 

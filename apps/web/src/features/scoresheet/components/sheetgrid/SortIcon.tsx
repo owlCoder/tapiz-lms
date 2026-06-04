@@ -1,5 +1,5 @@
 // Small up/down arrow icon indicating sort direction in table headers.
-import { ChevronUp, ChevronDown } from "@tapiz/ui";
+import { ChevronUp, ChevronDown } from "@tapizlabs/ui";
 
 interface SortIconProps {
   colId: number | "studentName" | "indexNumber";

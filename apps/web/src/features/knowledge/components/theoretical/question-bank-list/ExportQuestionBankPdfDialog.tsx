@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import { Pdf, X, Download } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Pdf, X, Download } from "@tapizlabs/ui";
 import type { QuestionDetailDto } from "../../../models/QuestionBank";
 
 interface Props {

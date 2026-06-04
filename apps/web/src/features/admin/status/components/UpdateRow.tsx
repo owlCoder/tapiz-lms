@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Check, Info, Trash } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Check, Info, Trash } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { adminInputClass as iS } from "../../components/adminFormStyles";
 import { LANG_LABELS } from "../constants";
 import type { IncidentUpdate, Langs } from "../types";

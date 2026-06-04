@@ -1,5 +1,5 @@
 import { useState } from "react";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { MaterialCard } from "./MaterialCard";
 import type { FolderSectionProps } from "./types";
 

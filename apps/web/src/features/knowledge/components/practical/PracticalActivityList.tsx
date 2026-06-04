@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import { PracticalActivityDetail } from "./PracticalActivityDetail";
 import {
   PracticalActivitiesEmptyState,

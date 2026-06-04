@@ -2,13 +2,13 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
-import { EmptyState } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
-import { Table } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
+import { Table } from "@tapizlabs/ui";
 import { useStudentScoreSubjects } from "../../../features/scoresheet";
 import { SubjectSection } from "../../../features/grades";
-import { InfoBanner } from "@tapiz/ui";
+import { InfoBanner } from "@tapizlabs/ui";
 
 export default function GradesPage() {
   const { t } = useTranslation("subjects");

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { subjectService } from "../../../../features/subjects";
 import { getCurrentAcademicYear } from "../../../../utils/academicYear";
-import { CheckCircle, ChevronRight } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { CheckCircle, ChevronRight } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 
 interface SubjectStepProps {
   onNext: (subjectId: number, subjectName: string) => void;

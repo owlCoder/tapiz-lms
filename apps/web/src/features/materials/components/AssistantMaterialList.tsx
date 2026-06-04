@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
 import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { MaterialForm } from "./material-form";
 import {
   FolderGroup,

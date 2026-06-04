@@ -1,4 +1,4 @@
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import type { NewsPost } from "../../models";
 import { NewsPostCard } from "./NewsPostCard";
 import { NewsStateMessage } from "../public";

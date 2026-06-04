@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Book, Users, Calendar, QrCode, ChevronRight } from "@tapiz/ui";
+import { Book, Users, Calendar, QrCode, ChevronRight } from "@tapizlabs/ui";
 
 export function WelcomeStep({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation("onboarding");

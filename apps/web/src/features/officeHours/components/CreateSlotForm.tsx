@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useCreateSlot } from "../hooks/useOfficeHours";
 import { localDatetimeToIso } from "../../../utils/date";
 import { useMySubjects } from "../../subjects";
-import { Button } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
-import * as Icon from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 
 interface CreateSlotFormProps {
   onDone: () => void;

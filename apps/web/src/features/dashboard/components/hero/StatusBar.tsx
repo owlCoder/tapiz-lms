@@ -1,4 +1,4 @@
-import { Gear } from "@tapiz/ui";
+import { Gear } from "@tapizlabs/ui";
 import { useHealthReadyQuery } from "../../hooks/useHealthReadyQuery";
 import { useNamespace } from "../../../../i18n/useNamespace";
 

@@ -4,9 +4,9 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { FileUpload, Check, Alert, LockIcon, X } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { BaseModal } from "@tapiz/ui";
+import { FileUpload, Check, Alert, LockIcon, X } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { BaseModal } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
 import { BulkGradeImportPreviewTable } from "./BulkGradeImportPreviewTable";
 

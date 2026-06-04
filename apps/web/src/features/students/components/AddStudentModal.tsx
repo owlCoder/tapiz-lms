@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@tapiz/ui";
-import { UserPlus, X, Check } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { UserPlus, X, Check } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 import {
   AcademicFieldsSection,
   IdentityFieldsSection,

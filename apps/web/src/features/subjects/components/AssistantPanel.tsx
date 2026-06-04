@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSubjectAssistants, useAddAssistant, useRemoveAssistant, useAllAssistants } from "../hooks/useSubjectQueries";
-import { Button } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
-import { UserMinus, Users, X } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
+import { UserMinus, Users, X } from "@tapizlabs/ui";
 
 interface AssistantPanelProps {
   subjectId: number;

@@ -4,7 +4,7 @@ import type { Session } from "../../../../shared/models/Session";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
 import { Tab } from "../../../../types/SessionAttendanceTabs";
-import { Calendar } from "@tapiz/ui";
+import { Calendar } from "@tapizlabs/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { SessionSelector } from "./session_panel/SessionSelector";
 import { TabButtons } from "./session_panel/TabButtons";

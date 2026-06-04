@@ -2,8 +2,8 @@
 import { useTranslation } from "react-i18next";
 import { Attendance } from "../../../../../shared/models/Attendance";
 import { Student } from "../../../../../shared/models/Student";
-import { X } from "@tapiz/ui";
-import { Spinner } from "@tapiz/ui";
+import { X } from "@tapizlabs/ui";
+import { Spinner } from "@tapizlabs/ui";
 
 interface PresentStudentItemProps {
   student: Student;

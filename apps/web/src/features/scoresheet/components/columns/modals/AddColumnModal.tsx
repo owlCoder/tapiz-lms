@@ -3,11 +3,11 @@ import { useState } from "react";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
-import { X, Plus } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { X, Plus } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
-import { BaseModal } from "@tapiz/ui";
+import { BaseModal } from "@tapizlabs/ui";
 
 interface AddColumnModalProps {
   sheetColumns: Column[];

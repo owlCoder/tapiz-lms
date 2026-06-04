@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { Refresh, Trash, UserCheck, UserMinus } from "@tapiz/ui";
+import { BaseModal } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { Refresh, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
 import type { FacultyManager } from "../../../features/admin";
 
 type ResetResult = {

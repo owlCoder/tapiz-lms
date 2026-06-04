@@ -1,5 +1,5 @@
 import { useTranslation, Trans } from "react-i18next";
-import { ChevronRight } from "@tapiz/ui";
+import { ChevronRight } from "@tapizlabs/ui";
 
 export function StudentsStep({ subjectName, onNext }: { subjectName: string; onNext: () => void }) {
   const { t } = useTranslation("onboarding");

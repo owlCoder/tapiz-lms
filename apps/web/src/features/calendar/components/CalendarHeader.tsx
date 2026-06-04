@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-import { ChevronLeft, ChevronRight } from "@tapiz/ui";
+import { ChevronLeft, ChevronRight } from "@tapizlabs/ui";
 import { TYPE_DOT_LEGEND, type SessionType } from "../../../constants/SessionTypes";
 import { MONTH_NAMES } from "../../../utils/date";
 

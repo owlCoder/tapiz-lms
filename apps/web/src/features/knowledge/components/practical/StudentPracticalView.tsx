@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import {
   ActivityDetailExpanded,
   StudentPracticalViewEmptyState,

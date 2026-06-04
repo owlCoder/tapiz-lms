@@ -3,7 +3,7 @@ import { useRef, useEffect } from "react";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { Info } from "@tapiz/ui";
+import { Info } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 Chart.register(...registerables);

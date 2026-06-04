@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import type { PostSummaryDto } from "../../models/PostSummaryDto";
 import { timeAgo } from "./utils";
 

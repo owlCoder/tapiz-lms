@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { RefreshCw } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { RefreshCw } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { UpdateActionButtonProps } from "./types";
 
 export function UpdateActionButton({ status, onStartCheck }: UpdateActionButtonProps) {

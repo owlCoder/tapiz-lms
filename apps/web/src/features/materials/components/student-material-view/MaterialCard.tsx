@@ -1,5 +1,5 @@
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
-import * as Icon from "@tapiz/ui";
+import * as Icon from "@tapizlabs/ui";
 import { materialService } from "../../services/materialService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";

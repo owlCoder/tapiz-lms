@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Trash, Edit, Check, X } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
+import { Trash, Edit, Check, X } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import type { TodoSummaryDto } from "../models/TodoDto";
 
 interface Props {

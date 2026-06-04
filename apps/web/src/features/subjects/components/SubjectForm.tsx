@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Check, X } from "@tapiz/ui";
-import { Button } from "@tapiz/ui";
-import { Edit, Plus } from "@tapiz/ui";
+import { Check, X } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
+import { Edit, Plus } from "@tapizlabs/ui";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
 import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";

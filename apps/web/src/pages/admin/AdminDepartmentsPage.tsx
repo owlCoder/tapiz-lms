@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapiz/ui";
+import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapiz/ui";
-import { Skeleton } from "@tapiz/ui";
-import { ConfirmDialog } from "@tapiz/ui";
-import { Grid, Plus, Ban, RefreshCw } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Skeleton } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import { Grid, Plus, Ban, RefreshCw } from "@tapizlabs/ui";
 import { adminService, InfoBanner, NameForm, DepartmentCard, ChairCard, type Department, type Chair } from "../../features/admin";
 
 interface University { id: number; name: string; shortName: string; }

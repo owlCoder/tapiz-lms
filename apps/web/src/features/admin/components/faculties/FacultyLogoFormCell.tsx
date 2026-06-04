@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { adminService } from "../../services/adminService";
-import { Button } from "@tapiz/ui";
-import { Trash, Image } from "@tapiz/ui";
-import { FormError } from "@tapiz/ui";
+import { Button } from "@tapizlabs/ui";
+import { Trash, Image } from "@tapizlabs/ui";
+import { FormError } from "@tapizlabs/ui";
 
 interface Props {
   facultyId: number;
