@@ -1,6 +1,6 @@
 import { eq, and, gte, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { officeHoursSlots, officeHoursBookings } from "../../db/schema";
+import { officeHoursSlots, officeHoursBookings, students } from "../../db/schema";
 import { studentSubjects, subjectAssistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -27,6 +27,9 @@ export interface BookingDto {
   note: string;
   bookedAt: Date;
   cancelledAt: Date | null;
+  smer: string | null;
+  indexNumber: number | null;
+  enrollmentYear: number | null;
 }
 
 export class OfficeHoursRepository {
@@ -312,8 +315,20 @@ export class OfficeHoursRepository {
         return Err("Termin nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
       }
       const rows = await this.db
-        .select()
+        .select({
+          id: officeHoursBookings.id,
+          slotId: officeHoursBookings.slotId,
+          studentId: officeHoursBookings.studentId,
+          status: officeHoursBookings.status,
+          note: officeHoursBookings.note,
+          bookedAt: officeHoursBookings.bookedAt,
+          cancelledAt: officeHoursBookings.cancelledAt,
+          smer: students.smer,
+          indexNumber: students.indexNumber,
+          enrollmentYear: students.enrollmentYear,
+        })
         .from(officeHoursBookings)
+        .innerJoin(students, eq(students.id, officeHoursBookings.studentId))
         .where(eq(officeHoursBookings.slotId, slotId));
       return Ok(rows.map(rowToBookingDto));
     } catch {
@@ -339,7 +354,13 @@ export class OfficeHoursRepository {
   }
 }
 
-function rowToBookingDto(row: typeof officeHoursBookings.$inferSelect): BookingDto {
+type BookingRow = typeof officeHoursBookings.$inferSelect & {
+  smer?: string | null;
+  indexNumber?: number | null;
+  enrollmentYear?: number | null;
+};
+
+function rowToBookingDto(row: BookingRow): BookingDto {
   return {
     id: row.id,
     slotId: row.slotId,
@@ -348,5 +369,8 @@ function rowToBookingDto(row: typeof officeHoursBookings.$inferSelect): BookingD
     note: row.note,
     bookedAt: row.bookedAt,
     cancelledAt: row.cancelledAt,
+    smer: row.smer ?? null,
+    indexNumber: row.indexNumber ?? null,
+    enrollmentYear: row.enrollmentYear ?? null,
   };
 }

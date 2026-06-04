@@ -7,6 +7,7 @@ import { Result, Err, Ok } from "../../../shared/result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
 import { getCurrentAcademicYear } from "../../../Domain/utils/academicYear";
 import { PLAN_LIMITS, type PlanType } from "../../../Domain/types";
 
@@ -26,7 +27,7 @@ export class SubjectBaseService implements ISubjectBaseService {
   ) {}
 
   async getAll(): Promise<Result<Subject[]>> {
-    const data = await getOrSet("subjects:all", SUBJECT_TTL, () =>
+    const data = await getOrSet(cacheKey("subjects", "all"), SUBJECT_TTL, () =>
       this.subjectRepo.findAll().then((r) => { if (!r.ok) throw new Error(r.error); return r.value; })
     ).catch(() => null);
     if (data) return Ok(data);
@@ -41,7 +42,7 @@ export class SubjectBaseService implements ISubjectBaseService {
   }
 
   async getByAssistant(assistantId: number): Promise<Result<Subject[]>> {
-    const data = await getOrSet(`subjects:assistant:${assistantId}`, SUBJECT_TTL, () =>
+    const data = await getOrSet(cacheKey("subjects", "assistant", assistantId), SUBJECT_TTL, () =>
       this.subjectRepo.findAllByAssistant(assistantId).then((r) => { if (!r.ok) throw new Error(r.error); return r.value; })
     ).catch(() => null);
     if (data) return Ok(data);
@@ -91,7 +92,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     });
     if (!saveResult.ok) return saveResult;
     await this.subjectAssistantRepo.assign(saveResult.value.id, assistantId).catch(() => {});
-    await invalidatePattern("subjects:*");
+    await invalidatePattern(cacheKey("subjects") + ":*");
     return saveResult;
   }
 
@@ -127,7 +128,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     if (dto.sessionTypeLimits !== undefined) subject.sessionTypeLimits = dto.sessionTypeLimits;
     if (dto.allowSelfEnrollment !== undefined) subject.allowSelfEnrollment = dto.allowSelfEnrollment;
     const updateResult = await this.subjectRepo.update(subject);
-    if (updateResult.ok) await invalidatePattern("subjects:*");
+    if (updateResult.ok) await invalidatePattern(cacheKey("subjects") + ":*");
     return updateResult;
   }
 
@@ -142,7 +143,7 @@ export class SubjectBaseService implements ISubjectBaseService {
       return Err("Jedan ili više predmeta ne pripada vašem nalogu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const result = await this.subjectRepo.reorder(assistantId, orderedIds);
-    if (result.ok) await invalidatePattern("subjects:*");
+    if (result.ok) await invalidatePattern(cacheKey("subjects") + ":*");
     return result;
   }
 
@@ -155,7 +156,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.isActive = false;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
-    await invalidatePattern("subjects:*");
+    await invalidatePattern(cacheKey("subjects") + ":*");
     return Ok(undefined);
   }
 
@@ -177,7 +178,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
-    await invalidatePattern("subjects:*");
+    await invalidatePattern(cacheKey("subjects") + ":*");
     return Ok(undefined);
   }
 
