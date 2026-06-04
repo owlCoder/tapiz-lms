@@ -70,7 +70,9 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/reset-student-password", authenticate, authorize("assistant"), async (c) => {
     const { studentId } = await parseBody(c, resetStudentPasswordSchema);
-    const result = await svc.resetStudentPassword(Number(studentId), c.get("user").sub);
+    const facultyId = c.get("user").facultyId;
+    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    const result = await svc.resetStudentPassword(Number(studentId), facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Lozinka je resetovana", temporaryPassword: result.value.temporaryPassword });
   });

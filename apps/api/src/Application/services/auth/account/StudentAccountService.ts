@@ -73,6 +73,15 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok(undefined);
   }
 
+  async resetPasswordByFaculty(studentId: number, actorFacultyId: number): Promise<Result<{ temporaryPassword: string }>> {
+    const studentResult = await this.studentRepo.findByIdFull(studentId);
+    if (!studentResult.ok) return studentResult;
+    const student = studentResult.value;
+    if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (student.facultyId !== actorFacultyId) return Err("Nemate dozvolu da resetujete lozinku ovom studentu", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.resetPassword(studentId);
+  }
+
   async resetPassword(studentId: number): Promise<Result<{ temporaryPassword: string }>> {
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
