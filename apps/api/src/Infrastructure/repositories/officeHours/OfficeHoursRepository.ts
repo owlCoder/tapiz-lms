@@ -182,6 +182,39 @@ export class OfficeHoursRepository {
     }
   }
 
+  async updateSlot(
+    id: number,
+    assistantId: number,
+    data: {
+      subjectId?: number | null;
+      startsAt: Date;
+      endsAt: Date;
+      location?: string;
+      maxBookings?: number;
+      notes?: string;
+    },
+  ): Promise<Result<SlotDto>> {
+    try {
+      const [row] = await this.db
+        .update(officeHoursSlots)
+        .set({
+          subjectId: data.subjectId ?? null,
+          startsAt: data.startsAt,
+          endsAt: data.endsAt,
+          location: data.location ?? "",
+          maxBookings: data.maxBookings ?? 1,
+          notes: data.notes ?? "",
+        })
+        .where(and(eq(officeHoursSlots.id, id), eq(officeHoursSlots.assistantId, assistantId)))
+        .returning();
+      if (!row) return Err("Termin nije pronađen", 404);
+      const bookingCount = await this.getConfirmedBookingCount(id);
+      return Ok({ ...row, bookingCount });
+    } catch {
+      return Err("Greška pri izmeni termina", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async deleteSlot(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
       const result = await this.db
