@@ -28,7 +28,14 @@ SELECT cron.schedule(
   $$DELETE FROM audit_logs WHERE created_at < NOW() - INTERVAL '90 days'$$
 );
 
--- 4. Abandoned (never submitted) quiz attempts older than 7 days
+-- 4. Activity logs older than 90 days
+SELECT cron.schedule(
+  'cleanup-activity-logs',
+  '12 1 * * *',
+  $$DELETE FROM activity_logs WHERE created_at < NOW() - INTERVAL '90 days'$$
+);
+
+-- 5. Abandoned (never submitted) quiz attempts older than 7 days
 SELECT cron.schedule(
   'cleanup-abandoned-attempts',
   '15 1 * * *',
@@ -37,7 +44,7 @@ SELECT cron.schedule(
       AND "startedAt" < NOW() - INTERVAL '7 days'$$
 );
 
--- 5. Null out draftAnswers on submitted attempts — data is in attempt_answers, draft is waste
+-- 6. Null out draftAnswers on submitted attempts — data is in attempt_answers, draft is waste
 SELECT cron.schedule(
   'nullify-draft-answers',
   '20 1 * * *',
@@ -47,7 +54,7 @@ SELECT cron.schedule(
       AND "draftAnswers" IS NOT NULL$$
 );
 
--- 6. After 90 days keep score history, but remove per-question resolution details
+-- 7. After 90 days keep score history, but remove per-question resolution details
 SELECT cron.schedule(
   'cleanup-old-attempt-answers',
   '25 1 * * *',
@@ -70,4 +77,20 @@ SELECT cron.schedule(
       "draftAnswers" = NULL
     WHERE "submittedAt" IS NOT NULL
       AND "submittedAt" < NOW() - INTERVAL '90 days'$$
+);
+
+-- 8. Remove score sheet version history only for sheets whose entire history
+-- is older than 30 days. This is conservative on purpose: versions can be
+-- stored as diffs via parentVersionId, so deleting only some old rows could
+-- break reconstruction for newer versions.
+SELECT cron.schedule(
+  'cleanup-stale-sheet-versions',
+  '30 1 * * *',
+  $$DELETE FROM sheet_versions sv
+    WHERE sv.sheet_id IN (
+      SELECT sheet_id
+      FROM sheet_versions
+      GROUP BY sheet_id
+      HAVING MAX("createdAt") < NOW() - INTERVAL '30 days'
+    )$$
 );

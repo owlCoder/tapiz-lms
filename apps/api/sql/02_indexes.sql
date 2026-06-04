@@ -6,43 +6,43 @@
 
 -- ── universities ─────────────────────────────────────────────
 -- Lookup active universities (browse/admin queries)
-CREATE INDEX idx_universities_active
+CREATE INDEX IF NOT EXISTS idx_universities_active
   ON universities (is_active)
   WHERE is_active = TRUE;
 
 -- ── faculties ────────────────────────────────────────────────
 -- getFacultiesByUniversity — primary access pattern
-CREATE INDEX idx_faculties_university
+CREATE INDEX IF NOT EXISTS idx_faculties_university
   ON faculties (university_id);
 
 -- ── study_programs ───────────────────────────────────────────
 -- findActiveByFaculty — registration dropdown (primary access pattern)
-CREATE INDEX idx_study_programs_faculty_active
+CREATE INDEX IF NOT EXISTS idx_study_programs_faculty_active
   ON study_programs (faculty_id, is_active)
   WHERE is_active = TRUE;
 
 -- ── departments ──────────────────────────────────────────────
 -- getDepartmentsByFaculty
-CREATE INDEX idx_departments_faculty
+CREATE INDEX IF NOT EXISTS idx_departments_faculty
   ON departments (faculty_id);
 
 -- ── chairs ───────────────────────────────────────────────────
 -- getChairsByDepartment
-CREATE INDEX idx_chairs_department
+CREATE INDEX IF NOT EXISTS idx_chairs_department
   ON chairs (department_id);
 
 -- ── faculty_managers ─────────────────────────────────────────
 -- findByFaculty — scope-isolated FM queries
-CREATE INDEX idx_faculty_managers_faculty
+CREATE INDEX IF NOT EXISTS idx_faculty_managers_faculty
   ON faculty_managers (faculty_id);
 
 -- ── assistants ───────────────────────────────────────────────
 -- Admin listing queries filter by faculty/university
-CREATE INDEX idx_assistants_faculty
+CREATE INDEX IF NOT EXISTS idx_assistants_faculty
   ON assistants ("facultyId")
   WHERE "facultyId" IS NOT NULL;
 
-CREATE INDEX idx_assistants_university
+CREATE INDEX IF NOT EXISTS idx_assistants_university
   ON assistants ("universityId")
   WHERE "universityId" IS NOT NULL;
 
@@ -50,39 +50,34 @@ CREATE INDEX idx_assistants_university
 
 -- ── subjects ─────────────────────────────────────────────────
 -- findSubjectsByAssistant filters active subjects by owner
-CREATE INDEX idx_subjects_assistant_active
+CREATE INDEX IF NOT EXISTS idx_subjects_assistant_active
   ON subjects (assistant_id, "isActive")
   WHERE "isActive" = TRUE;
 
 -- Subject list ordered by sort_order within an assistant
-CREATE INDEX idx_subjects_sort_order
+CREATE INDEX IF NOT EXISTS idx_subjects_sort_order
   ON subjects (assistant_id, sort_order);
 
 -- Browsable/filter queries that filter by academicYear
-CREATE INDEX idx_subjects_academic_year
-  ON subjects ("academicYear");
-
--- ── subject_assistants ───────────────────────────────────────
--- hasAccess / assign / unassign always query on (subject_id, assistant_id)
-CREATE INDEX idx_subject_assistants_lookup
-  ON subject_assistants (subject_id, assistant_id);
+CREATE INDEX IF NOT EXISTS idx_subjects_academic_year
+  ON subjects (academic_year);
 
 -- ── students ─────────────────────────────────────────────────
 -- findByIndexNumber — registration dedup check
-CREATE INDEX idx_students_index_number
+CREATE INDEX IF NOT EXISTS idx_students_index_number
   ON students ("indexNumber");
 
 -- Queries that filter or group by grupa
-CREATE INDEX idx_students_grupa
+CREATE INDEX IF NOT EXISTS idx_students_grupa
   ON students (grupa);
 
 -- Admin listing by faculty
-CREATE INDEX idx_students_faculty
+CREATE INDEX IF NOT EXISTS idx_students_faculty
   ON students ("facultyId")
   WHERE "facultyId" IS NOT NULL;
 
 -- FM pending-approval queue
-CREATE INDEX idx_students_pending_approval
+CREATE INDEX IF NOT EXISTS idx_students_pending_approval
   ON students ("facultyId", "isApproved")
   WHERE "isApproved" = FALSE;
 
@@ -90,204 +85,202 @@ CREATE INDEX idx_students_pending_approval
 
 -- ── sessions ─────────────────────────────────────────────────
 -- findAllBySubject + report aggregations order by sessionNumber
-CREATE INDEX idx_sessions_subject_number
+CREATE INDEX IF NOT EXISTS idx_sessions_subject_number
   ON sessions (subject_id, "sessionNumber");
 
 -- findActiveBySubject — filters isActive=true + qrExpiresAt
-CREATE INDEX idx_sessions_active_expires
+CREATE INDEX IF NOT EXISTS idx_sessions_active_expires
   ON sessions (subject_id, "isActive", "qrExpiresAt")
   WHERE "isActive" = TRUE;
 
 -- QR scan lookup — high-frequency point query
-CREATE INDEX idx_sessions_qr_token
+CREATE INDEX IF NOT EXISTS idx_sessions_qr_token
   ON sessions ("qrToken");
 
 -- ── attendances ──────────────────────────────────────────────
 -- getStatsBySubject — groups by session with student filter
-CREATE INDEX idx_attendances_session_stats
+CREATE INDEX IF NOT EXISTS idx_attendances_session_stats
   ON attendances (session_id, student_id, "recordedAt");
-
--- getMatrixBySubject — joins on (session_id, student_id) pair
-CREATE INDEX idx_attendances_session_student
-  ON attendances (session_id, student_id);
 
 -- ── student_subjects ─────────────────────────────────────────
 -- findEnrollment(studentId, subjectId) + enrollment checker
-CREATE INDEX idx_student_subjects_subject_student
+CREATE INDEX IF NOT EXISTS idx_student_subjects_subject_student
   ON student_subjects (subject_id, student_id);
 
 -- findStudentSubjects — lists subjects for a student
-CREATE INDEX idx_student_subjects_student_id
+CREATE INDEX IF NOT EXISTS idx_student_subjects_student_id
   ON student_subjects (student_id);
 
 -- findSubjectStudents — lists students ordered by enrolledAt
-CREATE INDEX idx_student_subjects_enrolled
+CREATE INDEX IF NOT EXISTS idx_student_subjects_enrolled
   ON student_subjects (subject_id, "enrolledAt" DESC);
 
 -- ── notifications ────────────────────────────────────────────
 -- Primary query: all notifications for a subject ordered by date
-CREATE INDEX idx_notif_subject
+CREATE INDEX IF NOT EXISTS idx_notif_subject
   ON notifications (subject_id, "createdAt" DESC);
 
 -- Targeted notifications lookup (target_student_id IS NOT NULL branch)
-CREATE INDEX idx_notif_target_student
+CREATE INDEX IF NOT EXISTS idx_notif_target_student
   ON notifications (target_student_id)
   WHERE target_student_id IS NOT NULL;
 
 -- ── notification_reads ───────────────────────────────────────
 -- Per-student read status lookup (JOIN condition in getUnreadCount / findAllByStudentPaged)
-CREATE INDEX idx_notif_read_student
+CREATE INDEX IF NOT EXISTS idx_notif_read_student
   ON notification_reads (student_id);
 
 -- ── score_sheets ─────────────────────────────────────────────
 -- listBySubject — primary access pattern for sheets
-CREATE INDEX idx_score_sheets_subject
+CREATE INDEX IF NOT EXISTS idx_score_sheets_subject
   ON score_sheets (subject_id);
 
 -- ── score_columns ────────────────────────────────────────────
 -- getSheetFull loads all columns for a sheet
-CREATE INDEX idx_score_columns_sheet
+CREATE INDEX IF NOT EXISTS idx_score_columns_sheet
   ON score_columns (sheet_id);
 
 -- ── score_rows ───────────────────────────────────────────────
 -- getSheetFull loads all rows for a sheet
-CREATE INDEX idx_score_rows_sheet
+CREATE INDEX IF NOT EXISTS idx_score_rows_sheet
   ON score_rows (sheet_id);
 
 -- Partial: StudentSheetQueryService finds a student's own row
-CREATE INDEX idx_score_rows_student_id
+CREATE INDEX IF NOT EXISTS idx_score_rows_student_id
   ON score_rows ("studentId")
   WHERE "studentId" IS NOT NULL;
 
 -- ── score_cells ──────────────────────────────────────────────
 -- Every cell load — cells fetched by row_id
-CREATE INDEX idx_score_cells_row
+CREATE INDEX IF NOT EXISTS idx_score_cells_row
   ON score_cells (row_id);
 
 -- upsert conflict detection — unique (row, column) pair
 -- Note: the UNIQUE constraint in CREATE TABLE already creates this index.
-CREATE UNIQUE INDEX idx_score_cells_row_col
+CREATE UNIQUE INDEX IF NOT EXISTS idx_score_cells_row_col
   ON score_cells (row_id, column_id);
 
 -- ── sheet_versions ───────────────────────────────────────────
 -- Version history queries filter + order by (sheet_id, createdAt)
-CREATE INDEX idx_sheet_versions_sheet
+CREATE INDEX IF NOT EXISTS idx_sheet_versions_sheet
   ON sheet_versions (sheet_id, "createdAt");
 
 -- ── forms ────────────────────────────────────────────────────
 -- FormBaseService lists forms by assistant
-CREATE INDEX idx_forms_assistant
+CREATE INDEX IF NOT EXISTS idx_forms_assistant
   ON forms (assistant_id);
 -- listAll() orders by createdAt DESC — covering index avoids filesort
-CREATE INDEX idx_forms_created_at
+CREATE INDEX IF NOT EXISTS idx_forms_created_at
   ON forms ("createdAt" DESC);
 -- (publicToken UNIQUE constraint already creates an index)
 
 -- ── form_questions ───────────────────────────────────────────
 -- Form detail queries load questions by form_id
-CREATE INDEX idx_form_questions_form
+CREATE INDEX IF NOT EXISTS idx_form_questions_form
   ON form_questions (form_id);
 
 -- ── form_responses ───────────────────────────────────────────
 -- FormResponseService queries responses by form_id
-CREATE INDEX idx_form_responses_form
+CREATE INDEX IF NOT EXISTS idx_form_responses_form
   ON form_responses (form_id);
 
+-- Responses are listed newest-first within one form
+CREATE INDEX IF NOT EXISTS idx_form_responses_form_submitted
+  ON form_responses (form_id, "submittedAt" DESC);
+
 -- ── posts ────────────────────────────────────────────────────
-CREATE INDEX idx_posts_subject         ON posts (subject_id);
-CREATE INDEX idx_posts_subject_created ON posts (subject_id, "createdAt" DESC);
-CREATE INDEX idx_posts_assistant       ON posts (assistant_id);
-CREATE INDEX idx_post_attachments_post ON post_attachments (post_id);
+CREATE INDEX IF NOT EXISTS idx_posts_subject         ON posts (subject_id);
+CREATE INDEX IF NOT EXISTS idx_posts_subject_created ON posts (subject_id, "createdAt" DESC);
+CREATE INDEX IF NOT EXISTS idx_posts_assistant       ON posts (assistant_id);
+CREATE INDEX IF NOT EXISTS idx_post_attachments_post ON post_attachments (post_id);
 
 -- ── materials ────────────────────────────────────────────────
-CREATE INDEX idx_materials_subject             ON materials (subject_id);
-CREATE INDEX idx_materials_subject_folder      ON materials (subject_id, folder);
-CREATE INDEX idx_materials_assistant           ON materials (assistant_id);
-CREATE INDEX idx_material_attachments_material ON material_attachments (material_id);
+CREATE INDEX IF NOT EXISTS idx_materials_subject             ON materials (subject_id);
+CREATE INDEX IF NOT EXISTS idx_materials_subject_folder      ON materials (subject_id, folder);
+CREATE INDEX IF NOT EXISTS idx_materials_assistant           ON materials (assistant_id);
+CREATE INDEX IF NOT EXISTS idx_material_attachments_material ON material_attachments (material_id);
 
 -- ── question_banks ───────────────────────────────────────────
-CREATE INDEX idx_question_banks_subject   ON question_banks (subject_id);
-CREATE INDEX idx_question_banks_assistant ON question_banks (assistant_id);
+CREATE INDEX IF NOT EXISTS idx_question_banks_subject   ON question_banks (subject_id);
+CREATE INDEX IF NOT EXISTS idx_question_banks_assistant ON question_banks (assistant_id);
 
 -- ── questions ────────────────────────────────────────────────
-CREATE INDEX idx_questions_bank            ON questions (bank_id);
-CREATE INDEX idx_question_options_question ON question_options (question_id);
+CREATE INDEX IF NOT EXISTS idx_questions_bank            ON questions (bank_id);
+CREATE INDEX IF NOT EXISTS idx_question_options_question ON question_options (question_id);
 
 -- ── quizzes ──────────────────────────────────────────────────
-CREATE INDEX idx_quizzes_subject       ON quizzes (subject_id);
-CREATE INDEX idx_quizzes_opens_closes  ON quizzes (subject_id, "opensAt", "closesAt");
+CREATE INDEX IF NOT EXISTS idx_quizzes_opens_closes  ON quizzes (subject_id, "opensAt", "closesAt");
 
 -- ── quiz_questions ───────────────────────────────────────────
-CREATE INDEX idx_quiz_questions_quiz   ON quiz_questions (quiz_id);
+CREATE INDEX IF NOT EXISTS idx_quiz_questions_quiz   ON quiz_questions (quiz_id);
 
 -- ── quiz_attempts ────────────────────────────────────────────
-CREATE INDEX idx_quiz_attempts_quiz_student ON quiz_attempts (quiz_id, student_id);
-CREATE INDEX idx_quiz_attempts_student      ON quiz_attempts (student_id);
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_student      ON quiz_attempts (student_id);
 -- autoSubmit + countAttempts filter na submitted — pokriva WHERE submittedAt IS NOT NULL
-CREATE INDEX idx_quiz_attempts_quiz_student_submitted ON quiz_attempts (quiz_id, student_id, "submittedAt");
+CREATE INDEX IF NOT EXISTS idx_quiz_attempts_quiz_student_submitted ON quiz_attempts (quiz_id, student_id, "submittedAt");
 
 -- ── attempt_answers ──────────────────────────────────────────
-CREATE INDEX idx_attempt_answers_attempt ON attempt_answers (attempt_id);
+CREATE INDEX IF NOT EXISTS idx_attempt_answers_attempt ON attempt_answers (attempt_id);
 
 -- ── practical_activities ─────────────────────────────────────
-CREATE INDEX idx_practical_activities_subject ON practical_activities (subject_id);
+CREATE INDEX IF NOT EXISTS idx_practical_activities_subject ON practical_activities (subject_id);
 
 -- ── activity_attachments ─────────────────────────────────────
-CREATE INDEX idx_activity_attachments_activity ON activity_attachments (activity_id);
+CREATE INDEX IF NOT EXISTS idx_activity_attachments_activity ON activity_attachments (activity_id);
 
 -- ── activity_submissions ─────────────────────────────────────
-CREATE INDEX idx_activity_submissions_activity ON activity_submissions (activity_id);
+CREATE INDEX IF NOT EXISTS idx_activity_submissions_activity ON activity_submissions (activity_id);
 
 -- ── submission_files ─────────────────────────────────────────
-CREATE INDEX idx_submission_files_submission ON submission_files (submission_id);
+CREATE INDEX IF NOT EXISTS idx_submission_files_submission ON submission_files (submission_id);
 
 -- ── assistant_todos ──────────────────────────────────────────
 -- listByAssistant — primary access pattern
-CREATE INDEX idx_assistant_todos_assistant ON assistant_todos (assistant_id);
+CREATE INDEX IF NOT EXISTS idx_assistant_todos_assistant ON assistant_todos (assistant_id);
 
 -- ── incident_updates ─────────────────────────────────────────
 -- getIncidentsFull loads updates ordered by created_at per incident
-CREATE INDEX idx_incident_updates_incident ON incident_updates (incident_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_incident_updates_incident ON incident_updates (incident_id, created_at);
 
 -- ── question_tags ─────────────────────────────────────────────
-CREATE INDEX idx_question_tags_bank                   ON question_tags (bank_id);
-CREATE INDEX idx_question_tag_assignments_question    ON question_tag_assignments (question_id);
-CREATE INDEX idx_question_tag_assignments_tag         ON question_tag_assignments (tag_id);
+CREATE INDEX IF NOT EXISTS idx_question_tags_bank                   ON question_tags (bank_id);
+CREATE INDEX IF NOT EXISTS idx_question_tag_assignments_question    ON question_tag_assignments (question_id);
+CREATE INDEX IF NOT EXISTS idx_question_tag_assignments_tag         ON question_tag_assignments (tag_id);
 
 -- ── material_public_tokens ────────────────────────────────────
-CREATE INDEX idx_material_public_tokens_material ON material_public_tokens (material_id);
-CREATE INDEX idx_material_public_tokens_token    ON material_public_tokens (token);
+CREATE INDEX IF NOT EXISTS idx_material_public_tokens_material ON material_public_tokens (material_id);
+CREATE INDEX IF NOT EXISTS idx_material_public_tokens_token    ON material_public_tokens (token);
 CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts (is_published, published_at);
 CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts (created_at);
 
 -- ── uptime_checks ─────────────────────────────────────────────
 -- /uptime agregacija filtrira po checked_at i grupiše po service_name
-CREATE INDEX idx_uptime_checks_checked_service
+CREATE INDEX IF NOT EXISTS idx_uptime_checks_checked_service
   ON uptime_checks (checked_at DESC, service_name);
 
 -- ── audit_logs ────────────────────────────────────────────────
 -- Faculty-scoped view (faculty_manager / assistant)
-CREATE INDEX idx_audit_faculty_created ON audit_logs (faculty_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_faculty_created ON audit_logs (faculty_id, created_at DESC);
 -- Actor-scoped lookups
-CREATE INDEX idx_audit_actor_created   ON audit_logs (actor_id,   created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_actor_created   ON audit_logs (actor_id,   created_at DESC);
 -- Purge cron (DELETE WHERE created_at < cutoff)
-CREATE INDEX idx_audit_created_at      ON audit_logs (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_created_at      ON audit_logs (created_at DESC);
 
 -- ── posts (scheduled release) ─────────────────────────────────
-CREATE INDEX idx_posts_publish_at ON posts (publish_at) WHERE publish_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_posts_publish_at ON posts (publish_at) WHERE publish_at IS NOT NULL;
 
 -- ── materials (scheduled release) ────────────────────────────
-CREATE INDEX idx_materials_publish_at ON materials (publish_at) WHERE publish_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_materials_publish_at ON materials (publish_at) WHERE publish_at IS NOT NULL;
 
 -- ── office_hours_slots ────────────────────────────────────────
-CREATE INDEX idx_oh_slots_assistant  ON office_hours_slots (assistant_id, starts_at);
-CREATE INDEX idx_oh_slots_subject    ON office_hours_slots (subject_id)  WHERE subject_id IS NOT NULL;
-CREATE INDEX idx_oh_bookings_student ON office_hours_bookings (student_id);
+CREATE INDEX IF NOT EXISTS idx_oh_slots_assistant  ON office_hours_slots (assistant_id, starts_at);
+CREATE INDEX IF NOT EXISTS idx_oh_slots_subject    ON office_hours_slots (subject_id)  WHERE subject_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_oh_bookings_student ON office_hours_bookings (student_id);
 
 -- ── activity_logs ─────────────────────────────────────────────
-CREATE INDEX idx_al_assistant_created ON activity_logs (assistant_id, created_at DESC) WHERE assistant_id IS NOT NULL;
-CREATE INDEX idx_al_created           ON activity_logs (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_al_assistant_created ON activity_logs (assistant_id, created_at DESC) WHERE assistant_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_al_created           ON activity_logs (created_at DESC);
 
 -- ── content_drafts ────────────────────────────────────────────
 -- Purge cron (DELETE WHERE expires_at < NOW())
-CREATE INDEX idx_drafts_expires_at ON content_drafts (expires_at);
+CREATE INDEX IF NOT EXISTS idx_drafts_expires_at ON content_drafts (expires_at);
