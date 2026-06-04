@@ -97,32 +97,24 @@ export default function StudentsPage() {
                   : t("studentsPage.subtitleAll", { count: total })
               }
               action={
-                <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-                  <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
-                    <Button
-                      variant="primary"
-                      onClick={() => actions.setAddStudentOpen(true)}
-                      icon={<UserPlus size={15} />}
-                      className="flex-1 sm:flex-initial"
-                    >
-                      {t("studentsPage.newStudent")}
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
-                      loading={isFetching}
-                      icon={<Refresh size={15} />}
-                      className="flex-1 sm:flex-initial"
-                    >
-                      {t("studentsPage.refresh")}
-                    </Button>
-                  </div>
-                  <SearchInput
-                    value={search}
-                    onChange={handleSearchChange}
-                    placeholder={t("studentsPage.searchPlaceholder")}
-                    className="w-full sm:w-80"
-                  />
+                <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+                  <Button
+                    variant="primary"
+                    onClick={() => actions.setAddStudentOpen(true)}
+                    icon={<UserPlus size={15} />}
+                    className="flex-1 sm:flex-initial"
+                  >
+                    {t("studentsPage.newStudent")}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
+                    loading={isFetching}
+                    icon={<Refresh size={15} />}
+                    className="flex-1 sm:flex-initial"
+                  >
+                    {t("studentsPage.refresh")}
+                  </Button>
                 </div>
               }
             />
@@ -136,6 +128,15 @@ export default function StudentsPage() {
               />
             )}
             <StudentsPageTabs tab={tab} pendingCount={pendingRows.length} onChange={setTab} />
+
+            {tab === "active" && (
+              <SearchInput
+                value={search}
+                onChange={handleSearchChange}
+                placeholder={t("studentsPage.searchPlaceholder")}
+                className="w-full sm:w-96"
+              />
+            )}
 
             {tab === "pending" ? (
               loadingPending ? (
