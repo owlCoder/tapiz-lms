@@ -26,6 +26,10 @@ export const attendanceStudentStatsQuerySchema = z.object({
   absenceThreshold: z.coerce.number().int().min(0).optional().default(5),
 });
 
+export const sessionIdParamSchema = z.object({
+  sessionId: id,
+});
+
 export const scanAttendanceBodySchema = z.object({
   sessionId: id,
   token: z.string().trim().min(1),

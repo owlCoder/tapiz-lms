@@ -11,4 +11,5 @@ export interface IAttendanceBaseService {
   manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>>;
   manualBulkAdd(subjectId: number, studentIds: number[], sessionId: number, assistantId: number): Promise<Result<{ added: number[]; duplicates: number[]; invalidStudents: number[] }>>;
   manualDelete(attendanceId: number, subjectId: number, assistantId: number): Promise<Result<void>>;
+  getBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>>;
 }

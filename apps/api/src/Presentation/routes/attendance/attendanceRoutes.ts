@@ -7,7 +7,7 @@ import { IAttendanceService } from "../../../Domain/services/attendance/IAttenda
 import {
   attendanceIdParamSchema, attendanceStudentStatsQuerySchema, manualAttendanceBodySchema,
   manualBulkAttendanceBodySchema, scanAttendanceBodySchema, subjectIdQuerySchema,
-  allAttendanceQuerySchema,
+  allAttendanceQuerySchema, sessionIdParamSchema,
 } from "../../schemas/attendanceSchemas";
 import { flushAll } from "../../../Infrastructure/cache/attendanceBuffer";
 
@@ -42,6 +42,14 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   r.get("/my", authenticate, authorize("student"), async (c) => {
     const { subjectId } = parseQuery(c, subjectIdQuerySchema);
     const result = await attendanceService.getMyAttendance(c.get("user").sub, subjectId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  // GET /by-session/:sessionId — assistant: all attendances for a specific session
+  r.get("/by-session/:sessionId", authenticate, authorize("assistant"), async (c) => {
+    const { sessionId } = parseParams(c, sessionIdParamSchema);
+    const result = await attendanceService.getBySession(sessionId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
