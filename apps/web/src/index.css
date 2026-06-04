@@ -6,7 +6,6 @@
 @import "./css/admin-tables.css";
 @import "./features/landing/styles/effects.css";
 
-@source "../node_modules/@tapizlabs/ui/dist/**/*.js";
 @source "./**/*.{ts,tsx}";
 
 @theme {
