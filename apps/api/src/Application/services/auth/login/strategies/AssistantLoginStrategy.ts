@@ -20,24 +20,27 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
   ) {}
 
   async tryLogin(input: LoginAttemptInput): Promise<Result<LoginResult> | null> {
-    const assistant = input.candidates.assistant;
-    const match = await this.comparePasswordOrDummy(input.password, assistant?.passwordHash);
-    if (!assistant || !match) return null;
+    const candidate = input.candidates.assistant;
+    const match = await this.comparePasswordOrDummy(input.password, candidate?.passwordHash);
+    if (!candidate || !match) return null;
 
-    if (!assistant.isActive) {
+    if (!candidate.isActive) {
       return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
 
-    if (assistant.twoFactorEnabled) {
-      const method = (assistant.twoFactorMethod as "email" | "totp") ?? "email";
+    if (candidate.twoFactorEnabled) {
+      const method = (candidate.twoFactorMethod as "email" | "totp") ?? "email";
       if (method === "email") {
-        await this.twoFactorService.sendCode(input.email, { id: assistant.id, role: "assistant" });
+        await this.twoFactorService.sendCode(input.email, { id: candidate.id, role: "assistant" });
       } else {
-        await this.twoFactorService.storeIdentity(input.email, { id: assistant.id, role: "assistant" });
+        await this.twoFactorService.storeIdentity(input.email, { id: candidate.id, role: "assistant" });
       }
       return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email });
     }
 
+    const fullResult = await this.assistantRepo.findById(candidate.id);
+    if (!fullResult.ok) return fullResult;
+    const assistant = fullResult.value;
     await this.assistantRepo.updateLastLogin(assistant.id, new Date());
     const { token, facultyLogoUrl } = await this.buildAssistantToken(assistant);
     return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName, facultyLogoUrl });

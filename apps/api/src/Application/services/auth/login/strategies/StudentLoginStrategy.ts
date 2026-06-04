@@ -20,28 +20,31 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
   ) {}
 
   async tryLogin(input: LoginAttemptInput): Promise<Result<LoginResult> | null> {
-    const student = input.candidates.student;
-    const match = await this.comparePasswordOrDummy(input.password, student?.passwordHash);
-    if (!student || !match) return null;
+    const candidate = input.candidates.student;
+    const match = await this.comparePasswordOrDummy(input.password, candidate?.passwordHash);
+    if (!candidate || !match) return null;
 
-    if (!student.isActive) {
+    if (!candidate.isActive) {
       return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
 
-    if (!student.isApproved) {
+    if (!candidate.isApproved) {
       return Err("Nalog čeka odobrenje od strane administracije fakulteta.", StatusByCode[ErrorCode.UNAUTHORIZED]);
     }
 
-    if (student.twoFactorEnabled) {
-      const method = (student.twoFactorMethod as "email" | "totp") ?? "email";
+    if (candidate.twoFactorEnabled) {
+      const method = (candidate.twoFactorMethod as "email" | "totp") ?? "email";
       if (method === "email") {
-        await this.twoFactorService.sendCode(input.email, { id: student.id, role: "student" });
+        await this.twoFactorService.sendCode(input.email, { id: candidate.id, role: "student" });
       } else {
-        await this.twoFactorService.storeIdentity(input.email, { id: student.id, role: "student" });
+        await this.twoFactorService.storeIdentity(input.email, { id: candidate.id, role: "student" });
       }
       return Ok({ twoFactorRequired: true, twoFactorMethod: method, email: input.email });
     }
 
+    const fullResult = await this.studentRepo.findByIdFull(candidate.id);
+    if (!fullResult.ok) return fullResult;
+    const student = fullResult.value;
     const { token, facultyLogoUrl } = await this.buildStudentToken(student);
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt, facultyLogoUrl });
   }
