@@ -3,21 +3,10 @@ import type { Db } from "../../db/index";
 import { contentDrafts } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { DraftContent, DraftDto } from "../../../Domain/dto/draft/DraftDto";
+import type { IDraftRepository } from "../../../Domain/repositories/draft/IDraftRepository";
 
-export type DraftContent = Record<string, unknown>;
-
-export interface DraftDto {
-  id: number;
-  entityType: string;
-  entityId: number | null;
-  assistantId: number;
-  subjectId: number | null;
-  content: DraftContent;
-  updatedAt: Date;
-  expiresAt: Date;
-}
-
-export class DraftRepository {
+export class DraftRepository implements IDraftRepository {
   constructor(private readonly db: Db) {}
 
   async upsert(

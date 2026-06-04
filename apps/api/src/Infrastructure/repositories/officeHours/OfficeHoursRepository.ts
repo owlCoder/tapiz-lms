@@ -4,35 +4,10 @@ import { officeHoursSlots, officeHoursBookings, students } from "../../db/schema
 import { studentSubjects, subjectAssistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
+import type { IOfficeHoursRepository, OfficeHoursSlotInput, OfficeHoursSlotUpdate } from "../../../Domain/repositories/officeHours/IOfficeHoursRepository";
 
-export interface SlotDto {
-  id: number;
-  assistantId: number;
-  subjectId: number | null;
-  startsAt: Date;
-  endsAt: Date;
-  location: string;
-  maxBookings: number;
-  isActive: boolean;
-  notes: string;
-  createdAt: Date;
-  bookingCount: number;
-}
-
-export interface BookingDto {
-  id: number;
-  slotId: number;
-  studentId: number;
-  status: string;
-  note: string;
-  bookedAt: Date;
-  cancelledAt: Date | null;
-  smer: string | null;
-  indexNumber: number | null;
-  enrollmentYear: number | null;
-}
-
-export class OfficeHoursRepository {
+export class OfficeHoursRepository implements IOfficeHoursRepository {
   constructor(private readonly db: Db) {}
 
   private async findConfirmedBookingCounts(slotIds: number[]): Promise<Map<number, number>> {
@@ -60,15 +35,7 @@ export class OfficeHoursRepository {
     return counts.get(slotId) ?? 0;
   }
 
-  async createSlot(data: {
-    assistantId: number;
-    subjectId?: number | null;
-    startsAt: Date;
-    endsAt: Date;
-    location?: string;
-    maxBookings?: number;
-    notes?: string;
-  }): Promise<Result<SlotDto>> {
+  async createSlot(data: OfficeHoursSlotInput): Promise<Result<SlotDto>> {
     try {
       if (data.subjectId != null) {
         const subjectRows = await this.db
@@ -188,14 +155,7 @@ export class OfficeHoursRepository {
   async updateSlot(
     id: number,
     assistantId: number,
-    data: {
-      subjectId?: number | null;
-      startsAt: Date;
-      endsAt: Date;
-      location?: string;
-      maxBookings?: number;
-      notes?: string;
-    },
+    data: OfficeHoursSlotUpdate,
   ): Promise<Result<SlotDto>> {
     try {
       const [row] = await this.db

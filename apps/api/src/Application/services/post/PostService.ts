@@ -9,7 +9,7 @@ import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
 import type { IPostBaseService } from "../../../Domain/services/post/IPostBaseService";
 import type { IPostAttachmentService } from "../../../Domain/services/post/IPostAttachmentService";
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
-import type { ActivityLogService } from "../activityLog/ActivityLogService";
+import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 import { isVisibleNow } from "../../../shared/visibility";
 
 export class PostService implements IPostService {
@@ -17,7 +17,7 @@ export class PostService implements IPostService {
     private readonly base: IPostBaseService,
     private readonly attachment: IPostAttachmentService,
     private readonly notificationSvc?: INotificationBaseService,
-    private readonly activityLog?: ActivityLogService,
+    private readonly activityLog?: IActivityLogService,
   ) {}
 
   getBySubject(subjectId: number, publishedOnly: boolean, page: number, limit: number): Promise<Result<PostPage>> { return this.base.getBySubject(subjectId, publishedOnly, page, limit); }

@@ -1,42 +1,23 @@
 import type { Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Quiz } from "../../../Domain/models/Quiz";
-import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
-import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
-import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
-import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
-import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
-import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
 import type {
   QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto,
   QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizResultsSummaryDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizService, QuestionStatsDto } from "../../../Domain/services/knowledge/IQuizService";
-import { QuizCrudService } from "./QuizCrudService";
-import { QuizAttemptService } from "./QuizAttemptService";
-import { QuizAnalyticsService } from "./QuizAnalyticsService";
-import type { ActivityLogService } from "../activityLog/ActivityLogService";
+import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizCrudService";
+import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
+import type { IQuizAnalyticsService } from "../../../Domain/services/knowledge/IQuizAnalyticsService";
+import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 
 export class QuizService implements IQuizService {
-  private readonly crud: QuizCrudService;
-  private readonly attempt: QuizAttemptService;
-  private readonly analytics: QuizAnalyticsService;
-  private readonly activityLog?: ActivityLogService;
-
   constructor(
-    quizReadRepo: IQuizReadRepository,
-    quizWriteRepo: IQuizWriteRepository,
-    quizAttemptRepo: IQuizAttemptRepository,
-    scoreColumnRepo: IScoreColumnRepository,
-    scoreRowRepo: IScoreRowRepository,
-    scoreCellRepo: IScoreCellRepository,
-    activityLog?: ActivityLogService,
-  ) {
-    this.crud = new QuizCrudService(quizReadRepo, quizWriteRepo);
-    this.attempt = new QuizAttemptService(quizReadRepo, quizAttemptRepo, scoreColumnRepo, scoreRowRepo, scoreCellRepo);
-    this.analytics = new QuizAnalyticsService(quizReadRepo, quizAttemptRepo);
-    this.activityLog = activityLog;
-  }
+    private readonly crud: IQuizCrudService,
+    private readonly attempt: IQuizAttemptService,
+    private readonly analytics: IQuizAnalyticsService,
+    private readonly activityLog?: IActivityLogService,
+  ) {}
 
   getQuizzes(subjectId: number): Promise<Result<QuizSummaryDto[]>> { return this.crud.getQuizzes(subjectId); }
   getQuizzesPaged(subjectId: number, query: PageQuery): Promise<Result<PageResult<QuizSummaryDto>>> { return this.crud.getQuizzesPaged(subjectId, query); }

@@ -9,17 +9,38 @@ import type {
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type { Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import { QuizAttemptLifecycleRepository } from "./QuizAttemptLifecycleRepository";
-import { QuizAttemptQueryRepository } from "./QuizAttemptQueryRepository";
+
+interface IQuizAttemptLifecycleRepository {
+  countAttempts(quizId: number, studentId: number): Promise<Result<number>>;
+  findActiveAttempt(quizId: number, studentId: number): Promise<Result<QuizAttempt | null>>;
+  autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>>;
+  createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>): Promise<Result<QuizAttempt>>;
+  findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
+  findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;
+  saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>>;
+  submitAttempt(attemptId: number, studentId: number, score: number, maxScore: number, answers: SubmitAnswerDto[]): Promise<Result<void>>;
+  findStudentAttempts(quizId: number, studentId: number): Promise<Result<QuizAttempt[]>>;
+}
+
+interface IQuizAttemptQueryRepository {
+  findAttemptAnswers(attemptId: number): Promise<Result<AttemptAnswerResultDto[]>>;
+  findAttemptAnswersBatch(attemptIds: number[]): Promise<Result<Map<number, AttemptAnswerResultDto[]>>>;
+  findSubmissions(quizId: number): Promise<Result<StudentAttemptRowDto[]>>;
+}
 
 export class QuizAttemptRepository implements IQuizAttemptRepository {
-  private readonly lifecycle: QuizAttemptLifecycleRepository;
-  private readonly query: QuizAttemptQueryRepository;
-
-  constructor(db: Db, logger: ILogger) {
-    this.lifecycle = new QuizAttemptLifecycleRepository(db, logger);
-    this.query     = new QuizAttemptQueryRepository(db, logger);
+  constructor(
+    lifecycle: IQuizAttemptLifecycleRepository,
+    query: IQuizAttemptQueryRepository,
+    _logger?: ILogger,
+    _db?: Db,
+  ) {
+    this.lifecycle = lifecycle;
+    this.query = query;
   }
+
+  private readonly lifecycle: IQuizAttemptLifecycleRepository;
+  private readonly query: IQuizAttemptQueryRepository;
 
   countAttempts(quizId: number, studentId: number): Promise<Result<number>> {
     return this.lifecycle.countAttempts(quizId, studentId);

@@ -1,8 +1,9 @@
-import type { FacultyAnalyticsRepository, FacultyKpiSummary } from "../../../Infrastructure/repositories/analytics/FacultyAnalyticsRepository";
+import type { FacultyKpiSummary } from "../../../Domain/dto/analytics/FacultyAnalyticsDto";
+import type { IFacultyAnalyticsRepository } from "../../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import type { Result } from "../../../shared/result";
 
 export class FacultyAnalyticsService {
-  constructor(private readonly repo: FacultyAnalyticsRepository) {}
+  constructor(private readonly repo: IFacultyAnalyticsRepository) {}
 
   getKpi(facultyId: number, days = 30): Promise<Result<FacultyKpiSummary>> {
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);

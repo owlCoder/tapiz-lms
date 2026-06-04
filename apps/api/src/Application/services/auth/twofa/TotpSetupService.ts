@@ -5,6 +5,7 @@ import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
 import type { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import type { TotpSetupResult } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ITotpSetupService } from "../../../../Domain/services/auth/twofa/ITotpSetupService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { cacheKey } from "../../../../shared/cacheKey";
 import { buildTotp, generateTotpSetup } from "../../../../Infrastructure/utils/totpHelper";
@@ -13,7 +14,7 @@ const TOTP_SETUP_TTL = 10 * 60;
 const RECOVERY_CODE_COUNT = 8;
 const BCRYPT_ROUNDS = 10;
 
-export class TotpSetupService {
+export class TotpSetupService implements ITotpSetupService {
   constructor(
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,

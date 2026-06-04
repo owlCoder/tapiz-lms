@@ -3,6 +3,7 @@ import { HttpEmailService }              from "../email/HttpEmailService";
 import { HttpFileStorageService }        from "../storage/HttpFileStorageService";
 import { TokenService }                  from "../../Application/services/auth/token/TokenService";
 import { TwoFactorService }              from "../../Application/services/auth/twofa/TwoFactorService";
+import { TotpSetupService }              from "../../Application/services/auth/twofa/TotpSetupService";
 import { StudentAccountService }         from "../../Application/services/auth/account/StudentAccountService";
 import { AssistantAccountService }       from "../../Application/services/auth/account/AssistantAccountService";
 import { LoginService }                  from "../../Application/services/auth/LoginService";
@@ -43,6 +44,9 @@ import { MaterialAttachmentService }     from "../../Application/services/materi
 import { MaterialPublicTokenService }    from "../../Application/services/material/MaterialPublicTokenService";
 import { MaterialService }               from "../../Application/services/material/MaterialService";
 import { QuizService }                   from "../../Application/services/knowledge/QuizService";
+import { QuizCrudService }               from "../../Application/services/knowledge/QuizCrudService";
+import { QuizAttemptService }            from "../../Application/services/knowledge/QuizAttemptService";
+import { QuizAnalyticsService }          from "../../Application/services/knowledge/QuizAnalyticsService";
 import { QuestionBankService }           from "../../Application/services/knowledge/QuestionBankService";
 import { QuestionTagService }            from "../../Application/services/knowledge/QuestionTagService";
 import { PracticalActivityBaseService }  from "../../Application/services/knowledge/PracticalActivityBaseService";
@@ -62,6 +66,7 @@ import { FacultyAnalyticsService }       from "../../Application/services/analyt
 import { ActivityLogService }            from "../../Application/services/activityLog/ActivityLogService";
 import { getAppLogger }                  from "../logging/appLogger";
 import type { ILogger }                  from "../../Domain/ports/ILogger";
+import type { IActivityLogService }      from "../../Domain/services/activityLog/IActivityLogService";
 
 export interface AppServices {
   logger:                  ILogger;
@@ -96,7 +101,7 @@ export interface AppServices {
   draftService:            DraftService;
   officeHoursService:      OfficeHoursService;
   facultyAnalyticsService: FacultyAnalyticsService;
-  activityLogService:      ActivityLogService;
+  activityLogService:      IActivityLogService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
@@ -112,7 +117,8 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   // ── Auth ────────────────────────────────────────────────────────────────────
   const planService          = new PlanService(r.universityRepo, r.facultyRepo);
   const tokenService         = new TokenService();
-  const twoFactorService     = new TwoFactorService(r.studentRepo, r.assistantRepo, emailService, logger, r.superAdminRepo, r.facultyManagerRepo);
+  const totpSetupService     = new TotpSetupService(r.studentRepo, r.assistantRepo);
+  const twoFactorService     = new TwoFactorService(r.studentRepo, r.assistantRepo, emailService, logger, totpSetupService, r.superAdminRepo, r.facultyManagerRepo);
   const studentAccountSvc    = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo);
   const assistantAccountSvc  = new AssistantAccountService(r.assistantRepo, emailService);
   const tokenBuilder         = new TokenBuilderService(tokenService, planService, r.universityRepo, r.facultyRepo);
@@ -181,7 +187,10 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
 
   // ── Knowledge ─────────────────────────────────────────────────────────────────
   const bankService        = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo);
-  const quizService        = new QuizService(r.quizReadRepo, r.quizWriteRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo, activityLogService);
+  const quizCrudService    = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo);
+  const quizAttemptService = new QuizAttemptService(r.quizReadRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const quizAnalyticsSvc   = new QuizAnalyticsService(r.quizReadRepo, r.quizAttemptRepo);
+  const quizService        = new QuizService(quizCrudService, quizAttemptService, quizAnalyticsSvc, activityLogService);
   const practicalService   = new PracticalActivityBaseService(r.practicalRepo, storageService, logger);
   const submissionService  = new SubmissionGradingService(r.practicalRepo, storageService, logger);
   const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);

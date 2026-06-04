@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import type { ActivityLogService } from "../../../Application/services/activityLog/ActivityLogService";
+import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { parseQuery } from "../../middleware/validate";
@@ -12,7 +12,7 @@ const daysQuerySchema = z.object({
 });
 
 
-export function createActivityLogRouter(service: ActivityLogService): Hono {
+export function createActivityLogRouter(service: IActivityLogService): Hono {
   const r = new Hono();
 
   r.get("/my", authenticate, authorize("assistant"), async (c) => {

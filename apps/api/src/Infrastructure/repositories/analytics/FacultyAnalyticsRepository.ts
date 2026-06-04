@@ -3,33 +3,10 @@ import type { Db } from "../../db/index";
 import { subjects, quizzes, posts, sessions, assistants, students } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { FacultyKpiSummary, SubjectActivityKpi } from "../../../Domain/dto/analytics/FacultyAnalyticsDto";
+import type { IFacultyAnalyticsRepository } from "../../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 
-export interface SubjectActivityKpi {
-  subjectId: number;
-  subjectName: string;
-  activeQuizCount: number;
-  postCount: number;
-  sessionCount: number;
-  avgAttendanceRate: number | null;
-}
-
-export interface AtRiskStudentKpi {
-  studentId: number;
-  studentName: string;
-  subjectId: number;
-  subjectName: string;
-  absences: number;
-  totalSessions: number;
-}
-
-export interface FacultyKpiSummary {
-  subjectActivity: SubjectActivityKpi[];
-  atRiskStudents: AtRiskStudentKpi[];
-  totalActiveAssistants: number;
-  totalActiveStudents: number;
-}
-
-export class FacultyAnalyticsRepository {
+export class FacultyAnalyticsRepository implements IFacultyAnalyticsRepository {
   constructor(private readonly db: Db) {}
 
   async getKpiSummary(facultyId: number, sinceDate: Date): Promise<Result<FacultyKpiSummary>> {

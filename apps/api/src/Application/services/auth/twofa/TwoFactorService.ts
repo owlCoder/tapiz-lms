@@ -12,29 +12,26 @@ import type { IFacultyManagerRepository } from "../../../../Domain/repositories/
 import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
 } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
+import type { ITotpSetupService } from "../../../../Domain/services/auth/twofa/ITotpSetupService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { TwoFaEntry, TwoFaIdentity } from "../../../../Domain/types";
 import { generateCode } from "../../../../Domain/utils/generateCode";
 import type { ILogger } from "../../../../Domain/ports/ILogger";
 import { cacheKey } from "../../../../shared/cacheKey";
-import { TotpSetupService } from "./TotpSetupService";
 import { buildTotp } from "../../../../Infrastructure/utils/totpHelper";
 
 const TWO_FA_TTL = 15 * 60;  // 15 min
 
 export class TwoFactorService implements ITwoFactorService {
-  private readonly totpSetup: TotpSetupService;
-
   constructor(
     private readonly studentRepo: IStudentBaseRepository,
     private readonly assistantRepo: IAssistantRepository,
     private readonly emailService: IEmailService,
     private readonly logger: ILogger,
+    private readonly totpSetup: ITotpSetupService,
     private readonly superAdminRepo?: ISuperAdminRepository,
     private readonly facultyManagerRepo?: IFacultyManagerRepository,
-  ) {
-    this.totpSetup = new TotpSetupService(studentRepo, assistantRepo);
-  }
+  ) {}
 
   // ── Email OTP ────────────────────────────────────────────────────────────
 
