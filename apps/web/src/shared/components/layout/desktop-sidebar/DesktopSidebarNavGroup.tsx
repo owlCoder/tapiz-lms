@@ -71,7 +71,7 @@ export function DesktopSidebarNavGroup({
                     to={item.to}
                     className={`flex items-center gap-2 py-2 pr-3.5 text-[13px] no-underline transition-[background,color] duration-100 border-l-2 ${
                       active
-                        ? "border-l-primary-300 bg-ink-300 font-semibold text-txt-1 pl-[34px]"
+                        ? "border-l-primary-300 bg-ink-300 font-semibold text-txt-1 pl-8.5"
                         : "border-l-transparent pl-9 font-medium text-txt-3 hover:bg-ink-300 hover:text-txt-1"
                     }`}
                   >

@@ -2,21 +2,34 @@ import { useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useMyActivity, useFacultyActivity } from "../hooks/useActivityLog";
 import { ActivityTimeline } from "./ActivityTimeline";
+import { Pagination } from "../../../shared/components/shared/Pagination";
 
 interface ActivityTimelinePanelProps {
   mode?: "my" | "faculty";
 }
 
-function useActivityData(mode: "my" | "faculty", days: number) {
-  const my      = useMyActivity(days);
-  const faculty = useFacultyActivity(days, mode === "faculty");
+const PAGE_SIZE = 5;
+
+function useActivityData(mode: "my" | "faculty", days: number, page: number) {
+  const my      = useMyActivity(days, page, PAGE_SIZE);
+  const faculty = useFacultyActivity(days, page, PAGE_SIZE, mode === "faculty");
   return mode === "faculty" ? faculty : my;
 }
 
 export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProps) {
   const { t } = useNamespace("dashboard");
   const [days, setDays] = useState(7);
-  const { data = [], isLoading } = useActivityData(mode, days);
+  const [page, setPage] = useState(1);
+  const { data, isLoading } = useActivityData(mode, days, page);
+
+  const items = data?.data ?? [];
+  const totalPages = data?.totalPages ?? 1;
+  const totalItems = data?.total ?? 0;
+
+  const handleRangeChange = (nextDays: 7 | 14 | 30) => {
+    setDays(nextDays);
+    setPage(1);
+  };
 
   return (
     <div className="bg-ink-200 border border-border p-4">
@@ -27,7 +40,7 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
             <button
               key={d}
               type="button"
-              onClick={() => setDays(d)}
+              onClick={() => handleRangeChange(d)}
               className={`px-2 py-1 text-xs transition-colors ${
                 days === d
                   ? "bg-primary-300 text-ink-000"
@@ -39,7 +52,18 @@ export function ActivityTimelinePanel({ mode = "my" }: ActivityTimelinePanelProp
           ))}
         </div>
       </div>
-      <ActivityTimeline items={data} loading={isLoading} />
+      <ActivityTimeline items={items} loading={isLoading} />
+      {!isLoading && totalPages > 1 ? (
+        <div className="mt-4 pt-2">
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onChange={setPage}
+            totalItems={totalItems}
+            pageSize={PAGE_SIZE}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -18,9 +18,11 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
   const atRisk = calcAtRiskCount(stats, subject.absenceThreshold);
 
   const isPrimary = colorTheme === "primary";
-  const borderColor = isPrimary ? "border-primary-500" : "border-amber-400";
-  const badgeColor = isPrimary ? "bg-primary-50 text-primary-700" : "bg-amber-50 text-amber-700";
-  const progressColor = isPrimary ? "bg-primary-600" : "bg-amber-500";
+  const accentBorderClass = isPrimary ? "border-t-primary-300" : "border-t-amber-400";
+  const badgeColor = isPrimary
+    ? "border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] text-primary-300"
+    : "border-amber-400/30 bg-amber-400/10 text-amber-300";
+  const progressColor = isPrimary ? "bg-primary-300" : "bg-amber-400";
 
   const attendancePct = Math.round(avgAttendance);
   const attendanceColor =
@@ -31,54 +33,54 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
         : "text-red-500";
 
   return (
-    <div className={`rounded-xl border bg-white shadow-sm overflow-hidden border-l-4 ${borderColor}`}>
+    <div className={`overflow-hidden border border-border-hi border-t-2 bg-ink-300 ${accentBorderClass}`}>
       <div className="p-4">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-txt-4">
               {isPrimary ? t("compare.subjectA") : t("compare.subjectB")}
             </p>
-            <p className="font-semibold text-gray-900 text-base mt-0.5">{subject.name}</p>
-            <p className="text-xs text-gray-400">[{subject.code}]</p>
+            <p className="mt-1 text-base font-semibold text-txt-1">{subject.name}</p>
+            <p className="text-xs text-txt-4">[{subject.code}]</p>
           </div>
-          <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${badgeColor}`}>
+          <span className={`inline-flex items-center gap-1 border px-2 py-0.5 text-xs font-medium ${badgeColor}`}>
             {t("compare.threshold", { count: subject.absenceThreshold })}
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-3 mt-3">
           <div className="flex items-center gap-2">
-            <Users size={14} className="text-gray-400" />
+            <Users size={14} className="text-txt-4" />
             <div>
-              <p className="text-[10px] text-gray-400">{t("compare.enrolled")}</p>
-              <p className="text-sm font-semibold text-gray-800">{enrolled}</p>
+              <p className="text-[10px] text-txt-4">{t("compare.enrolled")}</p>
+              <p className="text-sm font-semibold text-txt-1">{enrolled}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar size={14} className="text-gray-400" />
+            <Calendar size={14} className="text-txt-4" />
             <div>
-              <p className="text-[10px] text-gray-400">{t("compare.sessions")}</p>
-              <p className="text-sm font-semibold text-gray-800">{sessions}</p>
+              <p className="text-[10px] text-txt-4">{t("compare.sessions")}</p>
+              <p className="text-sm font-semibold text-txt-1">{sessions}</p>
             </div>
           </div>
         </div>
 
         <div className="mt-3">
           <div className="flex justify-between items-center mb-1">
-            <p className="text-[10px] text-gray-400">{t("compare.avgAttendance")}</p>
+            <p className="text-[10px] text-txt-4">{t("compare.avgAttendance")}</p>
             <p className={`text-sm font-bold ${attendanceColor}`}>{attendancePct}%</p>
           </div>
-          <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
+          <div className="h-1.5 overflow-hidden rounded-full bg-ink-500">
             <div className={`h-full rounded-full ${progressColor}`} style={{ width: `${attendancePct}%` }} />
           </div>
         </div>
 
         <div className="mt-3 flex justify-between items-center">
           <div className="flex items-center gap-1">
-            <Alert size={12} className={atRisk > 0 ? "text-red-500" : "text-gray-400"} />
-            <p className="mt-0.5 text-[10px] text-gray-500">{t("compare.atRiskStudents")}</p>
+            <Alert size={12} className={atRisk > 0 ? "text-red-500" : "text-txt-4"} />
+            <p className="mt-0.5 text-[10px] text-txt-4">{t("compare.atRiskStudents")}</p>
           </div>
-          <p className={`text-sm font-bold ${atRisk > 0 ? "text-red-600" : "text-gray-500"}`}>{atRisk}</p>
+          <p className={`text-sm font-bold ${atRisk > 0 ? "text-red-500" : "text-txt-3"}`}>{atRisk}</p>
         </div>
       </div>
     </div>

@@ -24,9 +24,9 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
   const paginatedStudents = allAtRisk.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
 
-  const borderColorClass = colorTheme === "primary" ? "border-primary-200" : "border-amber-200";
-  const bgColorClass = colorTheme === "primary" ? "bg-primary-50/5" : "bg-amber-50/5";
-  const textColorClass = colorTheme === "primary" ? "text-primary-600" : "text-amber-600";
+  const borderColorClass = colorTheme === "primary" ? "border-primary-300/40" : "border-amber-400/30";
+  const bgColorClass = colorTheme === "primary" ? "bg-[rgba(94,231,255,0.04)]" : "bg-amber-400/5";
+  const textColorClass = colorTheme === "primary" ? "text-primary-300" : "text-amber-300";
 
   if (totalItems === 0) {
     return <AllPresentState message={t("atRisk.allOk")} sub={t("atRisk.allOkSub")} />;
@@ -48,17 +48,17 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
               className={`space-y-1.5 rounded-xl border p-3 [animation:var(--animate-fade-in-up)] ${borderColorClass} ${bgColorClass}`}
               style={{ animationDelay: `${idx * 50}ms` }}
             >
-              <p className="text-xs font-semibold text-gray-800 truncate">
+              <p className="truncate text-xs font-semibold text-txt-1">
                 {student.firstName} {student.lastName}
               </p>
-              <p className="text-[10px] text-gray-600 truncate font-mono">
+              <p className="truncate font-mono text-[10px] text-txt-4">
                 {student.smer} / {student.indexNumber}
               </p>
               <div className="flex justify-between items-baseline">
-                <span className="text-[11px] text-gray-600">
+                <span className="text-[11px] text-txt-3">
                   {student.count}/{stats.totalSessions} {t("atRisk.absShort")}
                 </span>
-                <span className="text-sm font-bold text-red-600">{attendancePct}%</span>
+                <span className="text-sm font-bold text-red-500">{attendancePct}%</span>
               </div>
               <p className={`text-[9px] ${textColorClass}`}>
                 {t("atRisk.remaining", { count: remainingAllowed < 0 ? 0 : remainingAllowed })}

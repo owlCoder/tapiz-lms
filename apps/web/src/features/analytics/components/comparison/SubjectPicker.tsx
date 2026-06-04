@@ -16,10 +16,10 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
   const available = subjects.filter((s) => s.id !== exclude);
   return (
     <div className="flex-1 min-w-0">
-      <label className={`block text-xs font-medium mb-1 ${colorClass}`}>{label}</label>
+      <label className={`mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] ${colorClass}`}>{label}</label>
       <div className="relative">
         <select
-          className="input-field text-sm w-full appearance-none pr-8"
+          className="input-field w-full appearance-none pr-8 text-sm"
           value={value ?? ""}
           onChange={(e) => {
             const id = parseInt(e.target.value);
@@ -34,9 +34,8 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
             </option>
           ))}
         </select>
-        <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+        <ChevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-txt-4" />
       </div>
     </div>
   );
 }
-

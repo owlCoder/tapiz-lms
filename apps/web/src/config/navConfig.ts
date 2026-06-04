@@ -120,16 +120,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
       },
     },
 
-    {
-      kind: "group",
-      group: {
-        key: "forme", label: t("nav.forms"), icon: SectionIcons.forme,
-        requiredFeature: "forms",
-        items: [
-          { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon },
-        ],
-      },
-    },
+    { kind: "item", item: { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon, requiredFeature: "forms" } },
 
   ];
 }
