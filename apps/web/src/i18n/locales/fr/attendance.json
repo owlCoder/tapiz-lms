@@ -55,7 +55,10 @@
     "attendanceBtn": "Présence",
     "absenceBtn": "Absence",
     "noPresent": "Aucun étudiant présent",
-    "allPresent": "Tous les étudiants sont présents"
+    "allPresent": "Tous les étudiants sont présents",
+    "panelTitle": "Présence par séance",
+    "panelSubtitle": "Consulter et enregistrer les présences par séance et type",
+    "selectSession": "— Sélectionner une séance —"
   },
   "filters": {
     "allSessions": "Toutes les séances",
@@ -178,5 +181,13 @@
       "noActiveQRs": "Aucun code QR actif",
       "noActiveQRsHint": "Créez un nouveau code"
     }
+  },
+  "sessionTypes": {
+    "Predavanja": "Cours",
+    "Računarske vežbe": "Travaux informatiques",
+    "Auditorne vežbe": "Travaux dirigés",
+    "Laboratorijske vežbe": "Travaux pratiques",
+    "Konsultacije": "Consultations",
+    "all": "Tous"
   }
 }

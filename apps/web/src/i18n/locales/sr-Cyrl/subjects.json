@@ -9,7 +9,9 @@
     "created": "Предмет креиран",
     "updated": "Предмет ажуриран",
     "activated": "Предмет активиран",
+    "activateError": "Грешка при активацији предмета",
     "deactivated": "Предмет деактивиран",
+    "deactivateError": "Грешка при деактивацији предмета",
     "studentEnrolled": "Студент уписан",
     "studentUnenrolled": "Студент исписан",
     "bulkUnenrolled": "Успешно исписано {{count}} студената",
@@ -301,7 +303,13 @@
   },
   "selector": {
     "emptyStudent": "Нисте уписани ни на један предмет",
-    "emptyAssistant": "Немате предмета"
+    "emptyAssistant": "Немате предмета",
+    "activeLabel": "Активни предмет",
+    "change": "Промени",
+    "close": "Затвори",
+    "pickTitle": "Одабир предмета",
+    "searchPlaceholder": "Претражите предмет, шифру или годину",
+    "noResults": "Нема предмета за унети појам."
   },
   "list": {
     "emptyActive": "Немате активних предмета.",

@@ -156,6 +156,7 @@
     "penaltyPlaceholder": "0 = nincs büntetés",
     "shuffleQuestions": "Kérdések keverése",
     "shuffleOptions": "Válaszlehetőségek keverése",
+    "showDetailedResults": "Részletes válaszáttekintés megjelenítése a hallgatónak",
     "resultsVisible": "Eredmények láthatók",
     "afterSubmission": "Azonnal beküldés után",
     "afterClosing": "Kvíz zárásakor",

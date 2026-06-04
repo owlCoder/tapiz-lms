@@ -46,7 +46,7 @@ export function QuestionBankRow({
   if (isRenaming) {
     return (
       <div className="flex h-full flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
             <span className="font-mono text-xs font-semibold text-primary-300">
               B{String(index).padStart(2, "0")}
@@ -78,7 +78,7 @@ export function QuestionBankRow({
 
   return (
     <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
-      <div className="flex items-start gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
           <span className="font-mono text-xs font-semibold text-primary-300">
             B{String(index).padStart(2, "0")}
@@ -92,11 +92,12 @@ export function QuestionBankRow({
           <p className="mt-0.5 text-xs text-txt-4">{t("banks.questions_other", { count: bank.questionCount })}</p>
         </div>
 
-        <div className="shrink-0">
+        <div className="sm:self-start">
           <ActionMenu
             label={t("banks.actions")}
             icon={<Icon.Gear size={12} />}
-            menuClassName="min-w-44"
+            fullWidth
+            buttonClassName="w-full sm:w-auto"
             items={[
               {
                 key: "view",
@@ -144,4 +145,3 @@ export function QuestionBankRow({
     </div>
   );
 }
-

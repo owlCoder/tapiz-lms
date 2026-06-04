@@ -170,7 +170,7 @@ export default function Layout({
       </div>
 
       {/* Mobile main content */}
-      <main className="sm:hidden flex-1 pb-24 overflow-x-hidden">
+      <main className="sm:hidden flex-1 pb-24">
         <PageSearchBar />
         <div key={location.pathname} className="px-4 pt-4 animate-fade-in-up [animation-delay:60ms]">
           {children}

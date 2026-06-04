@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
@@ -15,6 +15,7 @@ interface SheetLayoutProps {
   activeTab: "grid" | "stats";
   onTabChange: (tab: "grid" | "stats") => void;
   hiddenCount: number;
+  actionBarSlot?: React.ReactNode;
 }
 
 interface SheetColumnActions {
@@ -130,6 +131,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
             </button>
           ))}
         </div>
+        {layout.actionBarSlot ?? null}
       </div>
 
       {layout.activeTab === "grid" && (

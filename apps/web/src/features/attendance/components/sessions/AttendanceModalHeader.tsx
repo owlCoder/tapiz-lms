@@ -9,7 +9,8 @@ interface Props {
 }
 
 export function AttendanceModalHeader({ session, onClose }: Props) {
-  const { t } = useTranslation("common");
+  const { t: tc } = useTranslation("common");
+  const { t } = useTranslation("attendance");
   return (
     <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
       <div className="flex items-center gap-3">
@@ -18,10 +19,10 @@ export function AttendanceModalHeader({ session, onClose }: Props) {
         </div>
         <div>
           <p className="text-sm font-semibold text-gray-900">Termin #{session.sessionNumber}</p>
-          <p className="text-xs text-gray-400">{session.sessionType}</p>
+          <p className="text-xs text-gray-400">{t(`sessionTypes.${session.sessionType}`, { defaultValue: session.sessionType })}</p>
         </div>
       </div>
-      <button onClick={onClose} title={t("common.close")}
+      <button onClick={onClose} title={tc("common.close")}
         className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-400 transition-colors">
         <X size={14} />
       </button>

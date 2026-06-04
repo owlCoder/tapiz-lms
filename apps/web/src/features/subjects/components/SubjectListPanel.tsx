@@ -9,18 +9,17 @@ import {
 } from "@dnd-kit/sortable";
 import { Subject } from "../../../shared/models/Subject";
 import { SubjectCard } from "./SubjectCard";
-import { EmptyState, Button } from "@tapizlabs/ui";
-import { Info, Plus } from "@tapizlabs/ui";
+import { EmptyState } from "@tapizlabs/ui";
+import { Info } from "@tapizlabs/ui";
 import { SortableSubjectCard } from "./SortableSubjectCard";
 import type { SubjectListPanelProps } from "./SubjectListPanel.types";
-import type { SubjectTab } from "../types";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 
 export function SubjectListPanel({
   subjects, inactiveSubjects, tab, selectedSubjectId,
-  onTabChange, onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onHover, onReorder,
-  isFreePlan = false, onUpgrade, onNew,
+  onSelect, onEdit, onDeactivate, onActivate, onToggleSelfEnrollment, onHover, onReorder,
+  isFreePlan = false, onUpgrade,
 }: SubjectListPanelProps) {
   const { t } = useTranslation("subjects");
   const [localOrder, setLocalOrder] = useState<number[]>(() => subjects.map((s) => s.id));
@@ -59,28 +58,6 @@ export function SubjectListPanel({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit dark:bg-gray-800">
-          {(["aktivni", "neaktivni"] as SubjectTab[]).map((tab2) => (
-            <button key={tab2} onClick={() => onTabChange(tab2)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${tab === tab2 ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100" : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"}`}>
-              <span className="flex items-center gap-1.5">
-                <span className={`w-2 h-2 rounded-full ${tab2 === "aktivni" ? "bg-green-400" : "bg-gray-400"}`} />
-                {tab2 === "aktivni" ? t("tabs.active") : t("tabs.inactive")}
-                <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${tab === tab2 ? "bg-primary-100 text-primary-700" : "bg-gray-200 text-gray-500"}`}>
-                  {tab2 === "aktivni" ? subjects.length : inactiveSubjects.length}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-        {onNew && (
-          <Button variant="primary" icon={<Plus size={14} />} onClick={onNew}>
-            {t("page.newSubject")}
-          </Button>
-        )}
-      </div>
-
       {tab === "aktivni" ? (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <SortableContext items={localOrder} strategy={verticalListSortingStrategy}>

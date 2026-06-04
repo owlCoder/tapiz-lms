@@ -204,5 +204,13 @@
     },
     "searchPlaceholder": "Bejegyzések keresése...",
     "noResults": "Nincs a keresésnek megfelelő bejegyzés."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Belső szerverhiba",
+    "subtitle": "Váratlan hiba történt. Próbálja újra, vagy lépjen kapcsolatba az ügyfélszolgálattal.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Vissza",
+    "home": "Főoldal"
   }
 }

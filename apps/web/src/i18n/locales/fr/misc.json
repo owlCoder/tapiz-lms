@@ -204,5 +204,13 @@
     },
     "searchPlaceholder": "Rechercher des publications...",
     "noResults": "Aucune publication ne correspond à la recherche."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Erreur interne du serveur",
+    "subtitle": "Une erreur inattendue est survenue. Veuillez réessayer ou contacter le support.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Retour",
+    "home": "Accueil"
   }
 }

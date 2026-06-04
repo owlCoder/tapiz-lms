@@ -6,7 +6,6 @@ export type SubjectListPanelProps = {
   inactiveSubjects: Subject[];
   tab: SubjectTab;
   selectedSubjectId: number | null;
-  onTabChange: (tab: SubjectTab) => void;
   onSelect: (subject: Subject) => void;
   onEdit?: (subject: Subject) => void;
   onDeactivate?: (subject: Subject) => void;
@@ -16,7 +15,6 @@ export type SubjectListPanelProps = {
   onReorder?: (orderedIds: number[]) => void;
   isFreePlan?: boolean;
   onUpgrade?: () => void;
-  onNew?: () => void;
 };
 
 export type SortableSubjectCardProps = {

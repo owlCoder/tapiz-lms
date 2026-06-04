@@ -43,6 +43,7 @@ export const ChangelogPage = lazyWithNs(() => import("../../pages/public/Changel
 export const NewsPage = lazyWithNs(() => import("../../pages/public/NewsPage"), ["misc"]);
 export const NotFoundPage = lazyWithNs(() => import("../../pages/public/NotFoundPage"), ["misc"]);
 export const ForbiddenPage = lazyWithNs(() => import("../../pages/public/ForbiddenPage"), ["misc"]);
+export const ServerErrorPage = lazyWithNs(() => import("../../pages/public/ServerErrorPage"), ["misc"]);
 
 export const AdminDashboardPage = lazyWithNs(() => import("../../pages/admin/AdminDashboardPage"), ["dashboard", "admin"]);
 export const AdminUniversitiesPage = lazyWithNs(() => import("../../pages/admin/AdminUniversitiesPage"), ["admin"]);

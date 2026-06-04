@@ -9,7 +9,9 @@
     "created": "Tantárgy létrehozva",
     "updated": "Tantárgy frissítve",
     "activated": "Tantárgy aktiválva",
+    "activateError": "Hiba a tantárgy aktiválásakor",
     "deactivated": "Tantárgy deaktiválva",
+    "deactivateError": "Hiba a tantárgy deaktiválásakor",
     "studentEnrolled": "Hallgató felvéve",
     "studentUnenrolled": "Hallgató kijelentkeztetve",
     "bulkUnenrolled": "Sikeresen kijelentkeztetve {{count}} hallgató",
@@ -469,6 +471,12 @@
   },
   "selector": {
     "emptyStudent": "Nincs felvett tantárgya",
-    "emptyAssistant": "Nincs tantárgya"
+    "emptyAssistant": "Nincs tantárgya",
+    "activeLabel": "Aktív tantárgy",
+    "change": "Módosítás",
+    "close": "Bezárás",
+    "pickTitle": "Tantárgy kiválasztása",
+    "searchPlaceholder": "Keresés tantárgy, kód vagy év alapján",
+    "noResults": "Nincs a keresésnek megfelelő tantárgy."
   }
 }

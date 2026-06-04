@@ -129,10 +129,41 @@ fr: {
 
 const initialLang = languageSchema.catch('sr').parse(localStorage.getItem('ev-lang'))
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function mergeWithFallback<T>(fallback: T, current: T): T {
+  if (!isPlainObject(fallback) || !isPlainObject(current)) {
+    return current ?? fallback
+  }
+
+  const merged: Record<string, unknown> = { ...fallback }
+
+  for (const [key, value] of Object.entries(current)) {
+    const fallbackValue = merged[key]
+    merged[key] = isPlainObject(fallbackValue) && isPlainObject(value)
+      ? mergeWithFallback(fallbackValue, value)
+      : value
+  }
+
+  return merged as T
+}
+
 async function loadNamespace(lang: Lang, ns: Namespace) {
   if (i18n.hasResourceBundle(lang, ns)) return
+
+  if (lang !== 'sr') {
+    await loadNamespace('sr', ns)
+  }
+
   const mod = await loaders[lang][ns]()
-  i18n.addResourceBundle(lang, ns, (mod as { default: unknown }).default ?? mod)
+  const currentBundle = (mod as { default: unknown }).default ?? mod
+  const mergedBundle = lang === 'sr'
+    ? currentBundle
+    : mergeWithFallback(i18n.getResourceBundle('sr', ns), currentBundle)
+
+  i18n.addResourceBundle(lang, ns, mergedBundle, true, true)
 }
 
 const ALL_NAMESPACES: Namespace[] = [
@@ -149,8 +180,6 @@ export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NA
 export async function ensureNamespace(ns: Namespace) {
   const lang = i18n.language as Lang
   await loadNamespace(lang, ns)
-  // Also preload fallback lang so keys never show as raw IDs
-  if (lang !== 'sr') await loadNamespace('sr', ns)
 }
 
 i18n.use(initReactI18next).init({

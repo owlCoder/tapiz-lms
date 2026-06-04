@@ -1,12 +1,14 @@
 import { useState, useRef, useEffect } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Table, Pdf, FileUpload, Download, ChevronDown } from "@tapizlabs/ui";
+import { Table, Pdf, FileUpload, Gear, Repeat, History, ChevronDown } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 
 interface ExportDropdownProps {
   onExcelExport: () => void;
   onPdfExport: () => void;
   onBulkImport: () => void;
+  onTransfer: () => void;
+  onHistory: () => void;
   exportingExcel: boolean;
   exportingPdf: boolean;
   bulkImportDisabled: boolean;
@@ -22,7 +24,7 @@ const menuStyle: React.CSSProperties = {
 const itemBase = "w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-colors duration-100 disabled:opacity-40 disabled:cursor-not-allowed border-l-2 border-transparent hover:border-[var(--color-primary-300)] hover:text-[var(--color-txt-1)]";
 
 export function ExportDropdown({
-  onExcelExport, onPdfExport, onBulkImport,
+  onExcelExport, onPdfExport, onBulkImport, onTransfer, onHistory,
   exportingExcel, exportingPdf, bulkImportDisabled,
 }: ExportDropdownProps) {
   const { t } = useNamespace("scoresheet");
@@ -44,11 +46,11 @@ export function ExportDropdown({
         variant="secondary"
         onClick={() => setOpen(o => !o)}
         loading={busy}
-        icon={<Download size={14} />}
+        icon={<Gear size={14} />}
         iconRight={<ChevronDown size={12} />}
         className="w-full sm:w-auto"
       >
-        {busy ? t("common.generating") : t("exportDropdown")}
+        {busy ? t("common.generating") : t("advanced")}
       </Button>
       {open && !busy && (
         <div
@@ -80,6 +82,23 @@ export function ExportDropdown({
           >
             <FileUpload size={14} className="shrink-0" style={{ color: bulkImportDisabled ? "var(--color-txt-4)" : "var(--color-primary-300)" }} />
             {t("bulkImport.openButton")}
+          </button>
+          <div style={{ borderTop: "1px solid var(--color-border)" }} />
+          <button
+            className={itemBase}
+            style={{ color: "var(--color-txt-2)" }}
+            onClick={() => { setOpen(false); onTransfer(); }}
+          >
+            <Repeat size={14} className="text-primary-300 shrink-0" />
+            {t("transferPoints")}
+          </button>
+          <button
+            className={itemBase}
+            style={{ color: "var(--color-txt-2)" }}
+            onClick={() => { setOpen(false); onHistory(); }}
+          >
+            <History size={14} className="text-primary-300 shrink-0" />
+            {t("changeLog")}
           </button>
         </div>
       )}

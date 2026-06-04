@@ -55,7 +55,10 @@
     "attendanceBtn": "Jelenlét",
     "absenceBtn": "Hiányzás",
     "noPresent": "Nincs jelen lévő hallgató",
-    "allPresent": "Minden hallgató jelen van"
+    "allPresent": "Minden hallgató jelen van",
+    "panelTitle": "Jelenlét foglalkozásonként",
+    "panelSubtitle": "Jelenlét megtekintése és rögzítése foglalkozásonként",
+    "selectSession": "— Válasszon foglalkozást —"
   },
   "filters": {
     "allSessions": "Összes foglalkozás",
@@ -178,5 +181,13 @@
       "noActiveQRs": "Nincs aktív QR kód",
       "noActiveQRsHint": "Hozzon létre új kódot"
     }
+  },
+  "sessionTypes": {
+    "Predavanja": "Előadások",
+    "Računarske vežbe": "Számítógépes gyakorlat",
+    "Auditorne vežbe": "Auditóriumi gyakorlat",
+    "Laboratorijske vežbe": "Laboratóriumi gyakorlat",
+    "Konsultacije": "Konzultációk",
+    "all": "Összes"
   }
 }

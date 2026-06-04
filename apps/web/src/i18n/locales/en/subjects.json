@@ -302,7 +302,13 @@
   },
   "selector": {
     "emptyStudent": "You are not enrolled in any subject",
-    "emptyAssistant": "You have no subjects"
+    "emptyAssistant": "You have no subjects",
+    "activeLabel": "Active subject",
+    "change": "Change",
+    "close": "Close",
+    "pickTitle": "Select subject",
+    "searchPlaceholder": "Search subject, code or year",
+    "noResults": "No subjects match the search."
   },
   "list": {
     "emptyActive": "You have no active subjects.",

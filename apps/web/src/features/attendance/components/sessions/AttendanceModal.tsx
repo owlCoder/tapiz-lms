@@ -1,13 +1,13 @@
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
+import { useQuery } from "@tanstack/react-query";
 import { CheckCircle, X } from "@tapizlabs/ui";
-import { Tooltip } from "@tapizlabs/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { attendanceService } from "../../services/attendanceService";
-import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
 import type { Session } from "../../../../shared/models/Session";
+import { qk } from "../../../../shared/queryKeys";
 import { matchesQuery } from "../../../../utils/search";
 import { AttendanceModalSkeleton } from "../../../../shared/components/ui/skeleton/ModalSkeletons";
 import { AttendanceModalHeader } from "./AttendanceModalHeader";
@@ -22,32 +22,17 @@ interface Props {
   onClose: () => void;
 }
 
-export function AttendanceModal({ session, subjectId, enrolledStudents, onClose }: Props) {
+export function AttendanceModal({ session, enrolledStudents, onClose }: Props) {
   const { t } = useTranslation("attendance");
   const [tab, setTab] = useState<AttendanceTab>("svi");
-  const [attendances, setAttendances] = useState<Attendance[]>([]);
-  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [grupaFilter, setGrupaFilter] = useState<number | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      setLoading(true);
-      try {
-        const r = await attendanceService.getAllFlat(subjectId);
-        if (!cancelled) {
-          const filtered = r.data.filter((a) => a.session.id === session.id);
-          setAttendances(filtered);
-        }
-      } catch {
-        if (!cancelled) setAttendances([]);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [session.id, subjectId]);
+  const { data: attendances = [], isLoading: loading } = useQuery({
+    queryKey: qk.attendanceBySession(session.id),
+    queryFn: () => attendanceService.getBySession(session.id).then((r) => r.data),
+    staleTime: 30 * 1000,
+  });
 
   const presentIds = useMemo(() => new Set(attendances.map((a) => a.student.id)), [attendances]);
   const absentStudents = useMemo(
@@ -95,10 +80,9 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
   const handleTabChange = (t: AttendanceTab) => { setTab(t); setSearch(""); setGrupaFilter(null); };
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4"
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="bg-ink-200 border border-border w-full sm:max-w-lg flex flex-col max-h-[80vh]"
-        style={{ animation: "var(--animate-scale-in)" }}>
+      <div className="bg-ink-200 border border-border w-full sm:max-w-lg flex flex-col max-h-[80vh]">
 
         <AttendanceModalHeader session={session} onClose={onClose} />
 
@@ -110,51 +94,45 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
               {/* Summary chips */}
               <div className="flex gap-2 px-5 pt-3 pb-0 shrink-0 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 border border-good/25 bg-good/10 text-good text-xs font-medium px-2.5 py-1">
-                  <CheckCircle size={12} />{presentCount} prisutnih
+                  <CheckCircle size={12} />{t("modal.presentBadge", { count: presentCount })}
                 </span>
                 <span className="inline-flex items-center gap-1.5 border border-warn/25 bg-warn/10 text-warn text-xs font-medium px-2.5 py-1">
-                  <X size={12} />{absentCount} odsutnih
+                  <X size={12} />{t("modal.absentBadge", { count: absentCount })}
                 </span>
               </div>
-
-              {/* Group filter */}
-              {availableGroups.length > 0 && (
-                <div className="flex gap-1.5 px-5 pt-2 pb-0 shrink-0 flex-wrap">
-                  <button
-                    onClick={() => setGrupaFilter(null)}
-                    className={`px-2.5 py-1 text-xs font-medium transition-colors ${grupaFilter === null ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:bg-ink-400 hover:text-txt-2"}`}
-                  >
-                    Sve grupe
-                  </button>
-                  {availableGroups.map(g => (
-                    <button
-                      key={g}
-                      onClick={() => setGrupaFilter(grupaFilter === g ? null : g)}
-                      className={`px-2.5 py-1 text-xs font-medium transition-colors ${grupaFilter === g ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:bg-ink-400 hover:text-txt-2"}`}
-                    >
-                      Grupa {g}
-                    </button>
-                  ))}
-                </div>
-              )}
 
               {/* Tabs */}
               <div className="flex gap-1 px-5 pt-3 pb-0 shrink-0">
                 {tabs.map((tabItem) => (
-                  <Tooltip key={tabItem.id} text={tabItem.tooltip} position="bottom">
-                    <button onClick={() => handleTabChange(tabItem.id)}
-                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${
-                        tab === tabItem.id ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:text-txt-2 hover:bg-ink-400"
-                      }`}>
-                      {tabItem.label}
-                    </button>
-                  </Tooltip>
+                  <button key={tabItem.id} onClick={() => handleTabChange(tabItem.id)}
+                    title={tabItem.tooltip}
+                    className={`px-3 py-1.5 text-xs font-medium transition-colors ${
+                      tab === tabItem.id ? "bg-primary-300/15 text-primary-300" : "text-txt-3 hover:text-txt-2 hover:bg-ink-400"
+                    }`}>
+                    {tabItem.label}
+                  </button>
                 ))}
               </div>
 
+              {/* Group filter */}
+              {availableGroups.length > 0 && (
+                <div className="px-5 pt-2 pb-0 shrink-0">
+                  <select
+                    value={grupaFilter ?? ""}
+                    onChange={(e) => setGrupaFilter(e.target.value === "" ? null : Number(e.target.value))}
+                    className="w-full border border-border-hi bg-ink-400 px-2.5 py-1.5 text-xs text-txt-1 outline-none focus:border-primary-300"
+                  >
+                    <option value="">{t("modal.allGroups")}</option>
+                    {availableGroups.map(g => (
+                      <option key={g} value={g}>{t("modal.group", { number: g })}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               {/* Search */}
               {presentCount + absentCount > 0 && (
-                <div className="px-5 pt-3 pb-0 shrink-0">
+                <div className="px-5 pt-2 pb-0 shrink-0">
                   <SearchInput value={search} onChange={setSearch} placeholder={t("modal.searchPlaceholder")} />
                 </div>
               )}

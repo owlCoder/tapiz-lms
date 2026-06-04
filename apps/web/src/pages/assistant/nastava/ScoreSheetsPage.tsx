@@ -117,28 +117,10 @@ export default function ScoreSheetsPage() {
           icon={<Table size={18} className="text-primary-600 mt-1" />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
-          action={
-            <div className="flex flex-col gap-2 items-end">
-              <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full sm:w-90" />
-              {sheet && (
-                <div className="w-full sm:w-auto flex flex-wrap gap-2 justify-start sm:justify-end">
-                  <SheetActionBar
-                    onExcelExport={actions.handleExcelExport}
-                    onPdfExport={actions.handlePdfExport}
-                    onBulkImport={() => setShowBulkImport(true)}
-                    onTransfer={() => actions.setShowTransfer(true)}
-                    onHistory={() => actions.setShowHistory(true)}
-                    exportingExcel={actions.exportingExcel}
-                    exportingPdf={actions.exportingPdf}
-                    bulkImportDisabled={sheet.isLocked || numberCols.length === 0}
-                  />
-                </div>
-              )}
-            </div>
-          }
+          banner={<InfoBanner text={t("page.info")} />}
         />
 
-        <InfoBanner text={t("page.info")} />
+        <SubjectSelector value={subjectId} onChange={handleSubjectChange} role="assistant" className="w-full" />
 
         {subjectId && (
           <>
@@ -182,7 +164,23 @@ export default function ScoreSheetsPage() {
                 savingCell={savingCell}
                 isLocked={sheet.isLocked}
                 onLockToggle={() => actions.handleLockToggle(sheet.isLocked)}
-                layout={{ activeTab, onTabChange: setActiveTab, hiddenCount }}
+                layout={{
+                  activeTab,
+                  onTabChange: setActiveTab,
+                  hiddenCount,
+                  actionBarSlot: (
+                    <SheetActionBar
+                      onExcelExport={actions.handleExcelExport}
+                      onPdfExport={actions.handlePdfExport}
+                      onBulkImport={() => setShowBulkImport(true)}
+                      onTransfer={() => actions.setShowTransfer(true)}
+                      onHistory={() => actions.setShowHistory(true)}
+                      exportingExcel={actions.exportingExcel}
+                      exportingPdf={actions.exportingPdf}
+                      bulkImportDisabled={sheet.isLocked || numberCols.length === 0}
+                    />
+                  ),
+                }}
                 filter={{
                   filterState,
                   matchCount,

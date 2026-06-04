@@ -27,3 +27,20 @@
   --container-6xl: 72rem;
   --container-7xl: 80rem;
 }
+
+.page-header:has(+ .app-info-banner) {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+:where(div:has(> .page-header):has(+ .app-info-banner)) > .page-header {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.page-header + .app-info-banner,
+:where(div:has(> .page-header)) + .app-info-banner {
+  margin-top: 0.5rem;
+}

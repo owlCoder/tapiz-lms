@@ -204,5 +204,13 @@
     },
     "searchPlaceholder": "Search posts...",
     "noResults": "No posts match your search."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Internal Server Error",
+    "subtitle": "An unexpected error occurred. Please try again or contact support.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Go back",
+    "home": "Home"
   }
 }

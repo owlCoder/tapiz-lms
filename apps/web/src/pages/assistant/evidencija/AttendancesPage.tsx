@@ -11,27 +11,38 @@ import {
   type AttendanceExportScope,
   attendanceService,
 } from "../../../features/attendance";
-import { useSubjectStudents } from "../../../features/subjects";
+import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
+import { usePlan } from "../../../features/plan";
 import Layout from "../../../shared/components/layout/UILayout";
-import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
+import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { PageHeader } from "@tapizlabs/ui";
-import { EmptyState } from "@tapizlabs/ui";
+import { EmptyState, Skeleton } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { usePdfExport } from "../../../features/analytics";
 import { useToast } from "../../../shared/hooks/useToast";
 import type { Attendance } from "../../../shared/models/Attendance";
-import type { Subject } from "../../../shared/models/Subject";
 import { CheckSquare, Pdf, Trash } from "@tapizlabs/ui";
 import { SessionType } from "../../../constants/SessionTypes";
 import { SkeletonTable } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
+
 const PAGE_SIZE = 50;
+const FREE_PLAN_SUBJECT_LIMIT = 2;
+
 export default function AttendancesPage() {
   "use no memo";
   const { t } = useTranslation("attendance");
+  const { isStarter } = usePlan();
+
+  const { data: rawSubjects = [], isLoading: subjectsLoading } = useMySubjects();
+  const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
+
   const [subjectId, setSubjectId] = useState<number | null>(null);
-  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const resolvedId = subjectId ?? subjects[0]?.id ?? null;
+  const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
+
   const [search, setSearch] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<Attendance | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -43,26 +54,31 @@ export default function AttendancesPage() {
   const [filterDate, setFilterDate] = useState<string>("");
   const [filterSessionNumber, setFilterSessionNumber] = useState<number | null>(null);
   const [filterSessionType, setFilterSessionType] = useState<SessionType | null>(null);
-  const { data: pageResult, isLoading } = useAttendances(subjectId, serverPage, PAGE_SIZE);
-  const { data: sessions = [] } = useSessions(subjectId);
-  const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
+
+  const { data: pageResult, isLoading } = useAttendances(resolvedId, serverPage, PAGE_SIZE);
+  const { data: sessions = [] } = useSessions(resolvedId);
+  const { data: enrolledRaw = [] } = useSubjectStudents(resolvedId);
   const enrolledStudents = enrolledRaw.map((ss) => ss.student);
+
   const { handleManualAdd, handleManualAddBulk, handleDeleteById } = useAttendancePageActions({
-    subjectId,
+    subjectId: resolvedId,
     t,
     showToast,
   });
+
   const attendances = useMemo(() => pageResult?.data ?? [], [pageResult]);
   const totalItems = pageResult?.total ?? 0;
   const totalPages = pageResult?.totalPages ?? 1;
-  const handleSubjectIdChange = (newSubjectId: number | null) => {
-    setSubjectId(newSubjectId);
+
+  const handleSelectSubject = (id: number) => {
+    setSubjectId(id);
     setSearch("");
     setFilterDate("");
     setFilterSessionNumber(null);
     setFilterSessionType(null);
     setServerPage(1);
   };
+
   const handlePageChange = (page: number) => {
     setServerPage(page);
     setSearch("");
@@ -70,30 +86,32 @@ export default function AttendancesPage() {
     setFilterSessionNumber(null);
     setFilterSessionType(null);
   };
-  const availableSessionTypes = useMemo(() => new Set(sessions.map((session) => session.sessionType as SessionType)), [sessions]);
+
+  const availableSessionTypes = useMemo(
+    () => new Set(sessions.map((s) => s.sessionType as SessionType)),
+    [sessions],
+  );
+
   const handleDelete = async () => {
     if (!confirmDelete) return;
     setDeleting(true);
-    try {
-      await handleDeleteById(confirmDelete.id);
-    } finally {
-      setDeleting(false);
-      setConfirmDelete(null);
-    }
+    try { await handleDeleteById(confirmDelete.id); }
+    finally { setDeleting(false); setConfirmDelete(null); }
   };
+
   const handleExportConfirm = async (scope: AttendanceExportScope, sessionId: number | null) => {
-    if (!selectedSubject) return;
+    if (!resolvedSubject) return;
     setExporting(true);
     try {
       let records = filtered;
       if (scope === "all") {
-        const r = await attendanceService.getAllFlat(subjectId!);
+        const r = await attendanceService.getAllFlat(resolvedId!);
         records = r.data;
       } else if (scope === "session" && sessionId !== null) {
-        const r = await attendanceService.getAllFlat(subjectId!);
+        const r = await attendanceService.getAllFlat(resolvedId!);
         records = r.data.filter((a) => a.session.id === sessionId);
       }
-      await exportAttendances(records, selectedSubject);
+      await exportAttendances(records, resolvedSubject);
       setShowExportDialog(false);
     } catch {
       showToast(t("toasts.pdfError"), false);
@@ -101,6 +119,7 @@ export default function AttendancesPage() {
       setExporting(false);
     }
   };
+
   const deferredSearch = useDeferredValue(search);
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const filtered = useMemo(() => {
@@ -120,20 +139,18 @@ export default function AttendancesPage() {
       return true;
     });
   }, [attendances, deferredSearch, filterDate, filterSessionNumber, filterSessionType]);
+
   const sessionOptions = useMemo(
-    () => sessions.map((session) => session.sessionNumber).filter((value, index, self) => self.indexOf(value) === index).sort((a, b) => a - b),
+    () => sessions.map(s => s.sessionNumber).filter((v, i, self) => self.indexOf(v) === i).sort((a, b) => a - b),
     [sessions],
   );
+
   const hasActiveFilters = search !== "" || filterDate !== "" || filterSessionNumber !== null || filterSessionType !== null;
-  const clearFilters = () => {
-    setSearch("");
-    setFilterDate("");
-    setFilterSessionNumber(null);
-    setFilterSessionType(null);
-  };
+  const clearFilters = () => { setSearch(""); setFilterDate(""); setFilterSessionNumber(null); setFilterSessionType(null); };
+
   return (
     <Layout wide>
-      {showExportDialog && selectedSubject && (
+      {showExportDialog && resolvedSubject && (
         <ExportAttendancePdfDialog
           sessions={sessions}
           visibleCount={filtered.length}
@@ -155,30 +172,28 @@ export default function AttendancesPage() {
           icon={<Trash size={22} className="text-red-500" />}
         />
       )}
+
       <div className="space-y-5 animate-fade-in-up">
         <PageHeader
           icon={<CheckSquare size={18} className="text-primary-600 mt-1" />}
           title={t("page.title")}
           subtitle={isLoading ? "" : t("page.subtitle", { count: totalItems })}
-          action={
-            <div className="flex items-center gap-2 flex-wrap">
-              <SubjectSelector
-                value={subjectId}
-                onChange={handleSubjectIdChange}
-                onSubjectChange={setSelectedSubject}
-                role="assistant"
-                className="sm:w-90"
-              />
-            </div>
-          }
+          banner={<InfoBanner text={t("page.info")} />}
         />
-        <InfoBanner text={t("page.info")} />
-        {subjectId && isLoading && (
-          <div className="card animate-pulse h-24 flex items-center justify-center">
-            <div className="h-4 bg-gray-200 rounded w-48" />
+
+        {/* Subject tabs */}
+        {subjectsLoading ? (
+          <div className="flex gap-2">
+            {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-40" />)}
           </div>
+        ) : subjects.length === 0 ? (
+          <EmptyState message={t("page.selectSubject")} />
+        ) : (
+          <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
         )}
-        {subjectId && !isLoading && (
+
+        {/* Session attendance panel */}
+        {resolvedId && !isLoading && (
           <SessionAttendancePanel
             sessions={sessions}
             attendances={attendances}
@@ -188,62 +203,65 @@ export default function AttendancesPage() {
             onDeleteRequest={(att) => setConfirmDelete(att)}
           />
         )}
-        {subjectId && !isLoading && (
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-            <div className="flex-1 min-w-0">
-              <AttendanceFilters
-                search={search}
-                onSearchChange={(v) => { setSearch(v); }}
-                filterDate={filterDate}
-                onDateChange={(v) => { setFilterDate(v); }}
-                filterSessionNumber={filterSessionNumber}
-                onSessionNumberChange={(v) => { setFilterSessionNumber(v); }}
-                sessionOptions={sessionOptions}
-                filterSessionType={filterSessionType}
-                onSessionTypeChange={(v) => { setFilterSessionType(v); }}
-                availableSessionTypes={availableSessionTypes}
-                hasActiveFilters={hasActiveFilters}
-                onClearFilters={clearFilters}
-              />
-            </div>
-            {!isLoading && totalItems > 0 && selectedSubject && (
-              <div className="md:mt-0 mt-2">
-                <Button
-                  variant="secondary"
-                  onClick={() => setShowExportDialog(true)}
-                  loading={exporting}
-                  icon={<Pdf size={16} />}
-                  className="w-full md:w-auto"
-                >
-                  {t("exportPdf")}
-                </Button>
-              </div>
-            )}
-          </div>
-        )}
+
+        {/* Table section */}
         {isLoading ? (
           <SkeletonTable rows={8} cols={5} />
-        ) : !subjectId ? (
+        ) : !resolvedId ? (
           <EmptyState message={t("page.selectSubject")} />
-        ) : filtered.length === 0 ? (
-          <EmptyState message={t("page.empty")} />
         ) : (
-          <div key={serverPage} className="animate-fade-in-up">
-            <AttendanceTable
-              attendances={filtered}
-              onDeleteClick={setConfirmDelete}
-              deleting={deleting}
-              page={serverPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-              totalItems={totalItems}
-              pageSize={PAGE_SIZE}
-            />
-          </div>
+          <>
+            {/* Filters + PDF button above table */}
+            <div className="flex flex-col md:flex-row md:items-start gap-3">
+              <div className="flex-1 min-w-0">
+                <AttendanceFilters
+                  search={search}
+                  onSearchChange={(v) => setSearch(v)}
+                  filterDate={filterDate}
+                  onDateChange={(v) => setFilterDate(v)}
+                  filterSessionNumber={filterSessionNumber}
+                  onSessionNumberChange={(v) => setFilterSessionNumber(v)}
+                  sessionOptions={sessionOptions}
+                  filterSessionType={filterSessionType}
+                  onSessionTypeChange={(v) => setFilterSessionType(v)}
+                  availableSessionTypes={availableSessionTypes}
+                  hasActiveFilters={hasActiveFilters}
+                  onClearFilters={clearFilters}
+                />
+              </div>
+              {totalItems > 0 && resolvedSubject && (
+                <div className="shrink-0">
+                  <Button
+                    variant="secondary"
+                    onClick={() => setShowExportDialog(true)}
+                    loading={exporting}
+                    icon={<Pdf size={16} />}
+                  >
+                    {t("exportPdf")}
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            {filtered.length === 0 ? (
+              <EmptyState message={t("page.empty")} />
+            ) : (
+              <div key={serverPage} className="animate-fade-in-up">
+                <AttendanceTable
+                  attendances={filtered}
+                  onDeleteClick={setConfirmDelete}
+                  deleting={deleting}
+                  page={serverPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                  totalItems={totalItems}
+                  pageSize={PAGE_SIZE}
+                />
+              </div>
+            )}
+          </>
         )}
       </div>
     </Layout>
   );
 }
-
-

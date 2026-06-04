@@ -177,17 +177,13 @@ export default function StudentDashboard() {
 
           <section>
             <SectionHeader number={sectionNumber()} title={t("student.sections.subject")} />
-            <SectionBlock icon={<Book size={16} />} title={t("student.blocks.subjectSelection")}>
-              <div className="px-4.5 py-3.5">
-                <SubjectSelector
-                  value={subjectId}
-                  onChange={handleSubjectChange}
-                  onSubjectChange={setSelectedSubject}
-                  role="student"
-                  className="w-full"
-                />
-              </div>
-            </SectionBlock>
+            <SubjectSelector
+              value={subjectId}
+              onChange={handleSubjectChange}
+              onSubjectChange={setSelectedSubject}
+              role="student"
+              className="w-full pt-2"
+            />
           </section>
 
           {loading && <StudentDashboardLoading />}

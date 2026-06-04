@@ -55,7 +55,10 @@
     "attendanceBtn": "Prisustvo",
     "absenceBtn": "Odsustvo",
     "noPresent": "Nema prisutnih studenata",
-    "allPresent": "Svi studenti su prisutni"
+    "allPresent": "Svi studenti su prisutni",
+    "panelTitle": "Prisustvo po terminu",
+    "panelSubtitle": "Pregled i dodavanje prisustva po terminu i tipu",
+    "selectSession": "— Izaberite termin —"
   },
   "filters": {
     "allSessions": "Svi termini",
@@ -178,5 +181,13 @@
       "noActiveQRs": "Nema aktivnih QR kodova",
       "noActiveQRsHint": "Kreirajte novi kod"
     }
+  },
+  "sessionTypes": {
+    "Predavanja": "Predavanja",
+    "Računarske vežbe": "Računarske vežbe",
+    "Auditorne vežbe": "Auditorne vežbe",
+    "Laboratorijske vežbe": "Laboratorijske vežbe",
+    "Konsultacije": "Konsultacije",
+    "all": "Svi"
   }
 }

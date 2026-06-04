@@ -1,150 +1,145 @@
 {
-  "page": {
-    "title": "Pontlapok",
-    "subtitle": "Táblázatos vizuális szerkesztő pontok rögzítéséhez és elemzéséhez",
-    "info": "Táblázatos szerkesztő hallgatói pontok tárgyankénti beviteléhez és nyomon követéséhez. Adjon hozzá oszlopokat, vigyen be cellaértékeket és kövesse a változástörténetet verzió szerint.",
-    "empty": "Nincs lap ehhez a tárgyhoz",
-    "createFirst": "Első lap létrehozása",
-    "transferDone": "Átvitel kész"
+  "step": "{{index}}. lépés / {{total}}",
+  "back": "Vissza",
+  "skip": "Útmutató kihagyása",
+  "welcome": {
+    "description": "A Tapiz egy platform a hallgatói jelenlét nyilvántartásához és elemzéséhez. Ez az útmutató végigvezet az első tárgy alapbeállításain.",
+    "features": {
+      "subjects": "Tárgyak",
+      "subjectsDesc": "Szervezze az oktatást tárgyak szerint",
+      "students": "Hallgatók",
+      "studentsDesc": "Hallgatók és felvétel kezelése",
+      "sessions": "Foglalkozások és jelenlét",
+      "sessionsDesc": "Jelenlét követése foglalkozásonként",
+      "qr": "QR-kód szkennelés",
+      "qrDesc": "Gyors jelenlétnyilvántartás"
+    },
+    "start": "Tapiz útmutató indítása"
   },
-  "history": {
-    "title": "Változástörténet",
-    "subtitle": "Mentett lap-verzió előzmények"
+  "session": {
+    "infoText": "Létrehozzuk az 1. foglalkozást a(z) {{name}} tárgyhoz \"Labor\" típussal. Később a Foglalkozások menüben adhat hozzá további foglalkozásokat.",
+    "rowSubject": "Tárgy",
+    "rowCount": "Foglalkozások száma",
+    "rowType": "Foglalkozás típusa",
+    "rowTypeValue": "Labor",
+    "create": "Foglalkozás létrehozása",
+    "creating": "Létrehozás...",
+    "errorDefault": "Hiba a foglalkozás létrehozásakor."
   },
-  "newSheet": "Új lap",
-  "sheetTab": "Lap",
-  "statsTab": "Statisztikák",
-  "exportExcel": "Exportálás Excelbe",
-  "exportPdf": "Exportálás PDF-be",
-  "transferPoints": "Pontok átvitele",
-  "transferTooltip": "Pontok átvitele egy korábbi lapverzióból az aktuálisba",
-  "historyTooltip": "Az összes korábbi verzió és változás megtekintése",
-  "changeLog": "Változásnapló",
-  "averagePerformance": "Átlagos teljesítmény",
-  "grid": {
-    "scrollLeft": "Görgetés balra",
-    "scrollRight": "Görgetés jobbra",
-    "emptyTitle": "Üres lap",
-    "emptyDesc": "Adjon hozzá oszlopokat és hallgatókat"
+  "subject": {
+    "alreadyExists": "A tárgy már létezik",
+    "alreadyExistsDesc": "{{name}} — folytathat ezzel, vagy létrehozhat újat.",
+    "nameLabel": "Tárgy neve",
+    "namePlaceholder": "pl. Adatbázis-rendszerek",
+    "codeLabel": "Kód",
+    "codePlaceholder": "pl. DB401",
+    "thresholdLabel": "Max. hiányzások",
+    "create": "Tárgy létrehozása",
+    "creating": "Létrehozás...",
+    "continueWith": "Folytatás ezzel: {{name}}",
+    "errorRequired": "Adja meg a tárgy nevét és kódját.",
+    "errorDefault": "Hiba a tárgy létrehozásakor."
   },
-  "versionHistory": {
-    "restoring": "Verzió visszaállítása...",
-    "restoreTitle": "Verzió visszaállítása",
-    "restoreLabel": "Visszaállítás"
+  "steps": {
+    "welcome": {
+      "title": "Bevezetés a Tapizba",
+      "subtitle": "A platform gyors áttekintése és az első lépések."
+    },
+    "subject": {
+      "title": "Tárgy",
+      "subtitle": "A tárgy minden alapja. A hallgatók tárgyakra iratkoznak fel, és a foglalkozások tárgyakon belül jönnek létre."
+    },
+    "students": {
+      "title": "Hallgatók",
+      "subtitle": "Hallgatók és tárgyra való felvételük kezelése."
+    },
+    "session": {
+      "title": "Foglalkozások",
+      "subtitle": "Hozzon létre egy foglalkozást, hogy a hallgatók rögzíthessék jelenlétüket."
+    },
+    "qr": {
+      "title": "QR-kód",
+      "subtitle": "Minden foglalkozáshoz automatikusan generálódik egy QR-kód a gyors jelenlétnyilvántartáshoz."
+    }
   },
-  "pagination": {
-    "prev": "Előző",
-    "next": "Következő"
+  "students": {
+    "step1": "A hallgató a <1>/register</1> oldalon regisztrál a neptunkódjával, szakjával és felvételi évével.",
+    "step2": "Nyissa meg a <1>Tárgyak → {{name}} → Hallgató felvétele</1> menüt, és adja meg a hallgatót kézzel.",
+    "step3": "Az összes fiók megtekintéséhez és kezeléséhez használja a <1>Hallgatók → Áttekintés</1> menüt.",
+    "cardRegTitle": "Hallgatói regisztráció",
+    "cardRegRoute": "/register",
+    "cardEnrollTitle": "Tárgyra való felvétel",
+    "cardEnrollRoute": "Tárgyak → Felvétel",
+    "continue": "Értem, tovább"
   },
-  "toolbar": {
-    "searchPlaceholder": "Táblázat keresése...",
-    "shiftEnterHint": "Shift+Enter az új sor beszúrásához szöveg oszlopokban",
-    "doubleClickHint": "Dupla kattintás a cellára a szerkesztéshez",
-    "transferredPoints": "Átvitt pontok",
-    "saving": "Mentés...",
-    "unhideAll": "Összes megjelenítése ({{count}})",
-    "importStudents": "Hallgatók importálása",
-    "addRow": "Sor",
-    "addCol": "Oszlop"
+  "qr": {
+    "doneTitle": "Beállítás kész",
+    "doneDesc": "Sikeresen létrehozott egy tárgyat, megismerkedett a hallgatói felvétellel, és elkészítette az első foglalkozást. A QR-kód automatikusan generálódott és elérhető a QR-kód oldalon.",
+    "nextTitle": "Következő lépések",
+    "next1": "Nyissa meg a <1>QR-kód</1> oldalt, és ossza meg a kódot a hallgatókkal.",
+    "next2": "Vegye fel a hallgatókat a tárgyra a <1>Tárgyak → Felvétel</1> menün keresztül.",
+    "next3": "Kövesse nyomon a jelenlétet valós időben az <1>Analitika</1> menüben.",
+    "showQr": "QR megtekintése",
+    "close": "Útmutató bezárása"
   },
-  "colMenu": {
-    "rename": "Átnevezés",
-    "edit": "Oszlop szerkesztése",
-    "hide": "Oszlop elrejtése",
-    "delete": "Oszlop törlése"
+  "adminGuide": {
+    "badge": "TAPIZ LMS · SZUPER ADMIN",
+    "title": "Útmutató — Adminisztrátori panel",
+    "intro": "Szuper adminisztrátorként teljes hozzáférése van a rendszer összes moduljához. Az alábbiakban a főbb szakaszok rövid áttekintése látható.",
+    "note": "Megjegyzés",
+    "noteText": "Egy egyetem vagy kar törlése hatással lehet az érintett intézményekhez kapcsolódó oktatók és hallgatók adataira. Törlés előtt mindig ellenőrizzen.",
+    "close": "Bezárás",
+    "sections": {
+      "universities": {
+        "title": "Egyetemek",
+        "desc": "Adjon hozzá egyetemeket, konfigurálja a csomagot (Starter/Pro/Intézmény) és kezelje a licenceket."
+      },
+      "faculties": {
+        "title": "Karok",
+        "desc": "Minden egyetemhez karokat hozhat létre és hozzájuk rendelhet csomagot és licencet."
+      },
+      "assistants": {
+        "title": "Oktatók",
+        "desc": "Tekintse meg az összes regisztrált oktatót, módosítsa csomagjukat és intézményi hovatartozásukat."
+      },
+      "students": {
+        "title": "Hallgatók",
+        "desc": "Hallgatók aktiválása vagy deaktiválása, és karuk megváltoztatása."
+      },
+      "managers": {
+        "title": "Menedzserek",
+        "desc": "Hozzon létre kari menedzser fiókokat és rendelje hozzá őket karokhoz."
+      }
+    }
   },
-  "lock": "Zárolás",
-  "unlock": "Feloldás",
-  "lockedBanner": "A táblázat zárolva van — a szerkesztés nem engedélyezett.",
-  "toasts": {
-    "columnDeleted": "Oszlop törölve.",
-    "columnUpdated": "Oszlop frissítve.",
-    "xlsxCreated": "Excel fájl létrehozva.",
-    "xlsxError": "Ellenőrizze a Tapiz Excel API szolgáltatással való kapcsolatot.",
-    "pdfCreated": "PDF fájl létrehozva.",
-    "pdfError": "Ellenőrizze a Tapiz PDF API szolgáltatással való kapcsolatot.",
-    "locked": "Táblázat zárolva.",
-    "unlocked": "Zárolás feloldva.",
-    "lockError": "Hiba a zárolás során."
-  },
-  "confirm": {
-    "deleteColTitle": "Oszlop törlése",
-    "deleteColDesc": "Ez az akció végleges.",
-    "deleteRowTitle": "Sor törlése",
-    "deleteRowDesc": "A sor és az összes értéke törlésre kerül.",
-    "deleteSheetTitle": "Lap törlése",
-    "deleteSheetDesc": "Az egész lap törlésre kerül. Ez az akció végleges."
-  },
-  "transfer": {
-    "title": "Pontok átvitele",
-    "subtitle": "Pontok másolása egy korábbi tanévből",
-    "done": "Átvitel kész",
-    "transferredCount": "<bold>{{count}}</bold> cellaérték átvéve",
-    "doneBtn": "Kész",
-    "sourceLabel": "Forrástáblázat",
-    "selectSource": "— Válasszon —",
-    "mappingLabel": "Oszlop-leképezés",
-    "noNumericCols": "Nincs numerikus oszlop.",
-    "skipCol": "— Kihagyás —",
-    "btnLoading": "Átvitel...",
-    "btnLabel": "Pontok átvitele",
-    "cancelBtn": "Mégse"
-  },
-  "modal": {
-    "title": "Új lap",
-    "subtitle": "Új lap létrehozása oszlopokkal",
-    "nameLabel": "Lap neve",
-    "namePlaceholder": "pl. Félévi dolgozat 1",
-    "yearLabel": "Tanév",
-    "yearPlaceholder": "pl. 2025-2026",
-    "create": "Létrehozás"
-  },
-  "diff": {
-    "title": "Összehasonlító változásnézet",
-    "subtitle": "Változások a táblázatverziók között",
-    "noChanges": "Nincs különbség",
-    "identicalContent": "Mindkét verzió azonos tartalommal rendelkezik",
-    "badgeCells": "pontváltozás",
-    "badgeRowAdded": "új hallgató",
-    "badgeRowRemoved": "eltávolított hallgató",
-    "badgeCols": "oszlopváltozás",
-    "listViewTitle": "Lista nézet",
-    "tableViewTitle": "Táblázat nézet",
-    "colAdded": "{{name}} oszlop hozzáadva",
-    "colRemoved": "{{name}} oszlop eltávolítva",
-    "rowAdded": "Hozzáadva",
-    "rowRemoved": "Eltávolítva"
-  },
-  "versionTable": {
-    "colName": "Név",
-    "colAuthor": "Szerző",
-    "colCreated": "Létrehozva",
-    "colActions": "Műveletek",
-    "baseLabel": "Alap",
-    "noVersions": "Nincs verzió ezen az oldalon",
-    "compareBase": "Beállítás összehasonlítási alapként",
-    "cancelCompareBase": "Alap kijelölés visszavonása",
-    "compareWith": "Összehasonlítás ezzel a verzióval",
-    "vsCurrentTitle": "Összehasonlítás az aktuális lappal",
-    "restoreTitle": "Visszaállítás",
-    "deleteTitle": "Törlés"
-  },
-  "autoVersion": {
-    "title": "Automatikus verziómentés",
-    "desc": "A verziók automatikusan jönnek létre a táblázat módosítása után (csoportosítási intervallum: 5 perc). Az utolsó 30 verzió megőrzésre kerül."
-  },
-  "colModal": {
-    "addTitle": "Oszlop hozzáadása",
-    "addSubtitle": "Új oszlop létrehozása a táblázatban",
-    "editTitle": "Oszlop szerkesztése",
-    "editSubtitle": "Oszloptípus szerkesztése a táblázatban",
-    "nameLabel": "Név",
-    "namePlaceholder": "pl. Jegy",
-    "typeLabel": "Típus",
-    "maxPointsLabel": "Max. pont (opcionális)",
-    "maxPointsPlaceholder": "pl. 20",
-    "confirmBtn": "Megerősít",
-    "cancelBtn": "Mégsem",
-    "addBtn": "Hozzáad"
+  "fmGuide": {
+    "badge": "TAPIZ LMS · KARI MENEDZSER",
+    "title": "Útmutató — Kari menedzser panel",
+    "intro": "Kari menedzserként Ön kezeli a karon dolgozó oktatókat és hallgatókat. Az alábbiakban a főbb funkciók áttekintése látható.",
+    "note": "Megjegyzés",
+    "noteText": "Az Ön által végrehajtott műveletek kizárólag a kari oktatókra és hallgatókra vonatkoznak. Intézményi szintű változtatásokhoz forduljon a szuper adminisztrátorhoz.",
+    "close": "Bezárás",
+    "sections": {
+      "assistants": {
+        "title": "Oktatók",
+        "desc": "Kezelje az oktatói személyzetet: adjon hozzá új oktatókat, szerkessze az adatokat és aktiválja/deaktiválja a fiókokat."
+      },
+      "students": {
+        "title": "Hallgatók",
+        "desc": "Tekintse meg a kari hallgatókat, szükség szerint aktiválja vagy deaktiválja őket."
+      },
+      "departments": {
+        "title": "Tanszékek és székek",
+        "desc": "Szervezze meg a kar struktúráját — hozzon létre tanszékeket és székeket, amelyekhez oktatókat rendelhet."
+      },
+      "security": {
+        "title": "Fiókbiztonság",
+        "desc": "Fiókja kétfaktoros hitelesítést (TOTP) igényel. Tartsa a helyreállítási kódokat biztonságos helyen."
+      },
+      "settings": {
+        "title": "Beállítások",
+        "desc": "Módosítsa személyes adatait, jelszavát, vagy tekintse meg az aktív munkameneteket a Beállítások szakaszban."
+      }
+    }
   }
 }

@@ -6,28 +6,27 @@ import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { Session } from "../../../shared/models/Session";
 import { Calendar, Info } from "@tapizlabs/ui";
-import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { useSubjectStudents } from "../../../features/subjects";
+import { AssistantSubjectPicker } from "../../../shared/components/shared/AssistantSubjectPicker";
+import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
+import { usePlan } from "../../../features/plan";
 import { qk } from "../../../shared/queryKeys";
-import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { SessionType } from "../../../constants/SessionTypes";
-import { normalise } from "../../../utils/search";
 import { AttendanceModal } from "../../../features/attendance";
 import { TypeFilterBar } from "../../../features/attendance";
 import { SessionsDesktopTable } from "../../../features/attendance";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
+import { ActionMenu, Gear } from "@tapizlabs/ui";
 import { Pdf, Refresh, Trash } from "@tapizlabs/ui";
 import { SessionsMobileCards } from "../../../features/attendance";
 import { useDeleteSession, useSessions } from "../../../features/attendance";
-import { Button } from "@tapizlabs/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics";
-import { Subject } from "../../../shared/models/Subject";
-import { SkeletonTable } from "@tapizlabs/ui";
+import { SkeletonTable, Skeleton } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 
+const FREE_PLAN_SUBJECT_LIMIT = 2;
 const SESSIONS_PER_PAGE = 10;
 
 export default function SessionsPage() {
@@ -37,16 +36,24 @@ export default function SessionsPage() {
   const [typeFilter, setTypeFilter] = useState<SessionType | null>(null);
   const [sessionsPage, setSessionsPage] = useState(1);
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
-  const [pageSearch, setPageSearch] = useState("");
   const { showToast } = useToast();
+  const { isStarter } = usePlan();
 
-  const { data: sessions = [], isLoading, isFetching } = useSessions(subjectId); const { data: enrolledRaw = [] } = useSubjectStudents(subjectId);
+  const { data: rawSubjects = [], isLoading: subjectsLoading } = useMySubjects();
+  const sorted = [...rawSubjects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const subjects = isStarter ? sorted.slice(0, FREE_PLAN_SUBJECT_LIMIT) : sorted;
+
+  const resolvedId = subjectId ?? subjects[0]?.id ?? null;
+  const resolvedSubject = subjects.find(s => s.id === resolvedId) ?? null;
+
+  const { data: sessions = [], isLoading: sessionsLoading, isFetching } = useSessions(resolvedId);
+  const isLoading = subjectsLoading || sessionsLoading;
+
+  const { data: enrolledRaw = [] } = useSubjectStudents(resolvedId);
   const allStudents = enrolledRaw.map((ss) => ss.student);
-  const [subjectName, setSubjectName] = useState<string>("");
 
-  const deleteMutation = useDeleteSession(subjectId);
-
-  const effectiveFilter = subjectId ? typeFilter : null;
+  const deleteMutation = useDeleteSession(resolvedId);
+  const effectiveFilter = resolvedId ? typeFilter : null;
 
   const availableTypes = useMemo(
     () => new Set(sessions.map((s) => s.sessionType as SessionType)),
@@ -54,17 +61,10 @@ export default function SessionsPage() {
   );
 
   const filteredSessions = useMemo(() => {
-    let r = effectiveFilter
+    return effectiveFilter
       ? sessions.filter((s) => s.sessionType === effectiveFilter)
       : sessions;
-    if (pageSearch) {
-      const q = normalise(pageSearch);
-      r = r.filter((s) =>
-        normalise(String(s.sessionNumber)).includes(q) || normalise(s.sessionType).includes(q),
-      );
-    }
-    return r;
-  }, [sessions, effectiveFilter, pageSearch]);
+  }, [sessions, effectiveFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSessions.length / SESSIONS_PER_PAGE));
   const paginatedSessions = filteredSessions.slice(
@@ -72,10 +72,11 @@ export default function SessionsPage() {
     sessionsPage * SESSIONS_PER_PAGE,
   );
 
-  const handleTypeFilter = (t: SessionType | null) => { setTypeFilter(t); setSessionsPage(1); };
-  const handleSearch = (v: string) => { setPageSearch(v); setSessionsPage(1); };
+  const handleTypeFilter = (type: SessionType | null) => { setTypeFilter(type); setSessionsPage(1); };
   const openModal = useCallback((s: Session) => setModalSession(s), []);
   const closeModal = useCallback(() => setModalSession(null), []);
+
+  const handleSelectSubject = (id: number) => { setSubjectId(id); setSessionsPage(1); setTypeFilter(null); };
 
   const handleDeleteConfirm = () => {
     if (!confirmDeleteId) return;
@@ -88,17 +89,15 @@ export default function SessionsPage() {
 
   const subtitle = isLoading
     ? ""
-    : effectiveFilter || pageSearch
+    : effectiveFilter
       ? t("sessions.page.subtitle", { filtered: filteredSessions.length, total: sessions.length })
       : t("sessions.page.subtitleAll", { total: sessions.length });
 
-
   const queryClient = useQueryClient();
-
   const { exportSessions } = usePdfExport();
 
   const handleExportPdf = async () => {
-    if (!subjectId || sessions.length === 0) return;
+    if (!resolvedId || sessions.length === 0) return;
     try {
       await exportSessions(
         sessions.map((s) => ({
@@ -107,7 +106,7 @@ export default function SessionsPage() {
           sessionType: s.sessionType,
           date: s.createdAt,
         })),
-        subjectName,
+        resolvedSubject?.name ?? "",
       );
     } catch {
       showToast(t("sessions.toasts.pdfError"), false);
@@ -116,7 +115,6 @@ export default function SessionsPage() {
 
   return (
     <Layout wide>
-
       {confirmDeleteId && (
         <ConfirmDialog
           title={t("sessions.confirm.deleteTitle")}
@@ -130,10 +128,10 @@ export default function SessionsPage() {
         />
       )}
 
-      {modalSession && subjectId && (
+      {modalSession && resolvedId && (
         <AttendanceModal
           session={modalSession}
-          subjectId={subjectId}
+          subjectId={resolvedId}
           enrolledStudents={allStudents}
           onClose={closeModal}
         />
@@ -144,62 +142,61 @@ export default function SessionsPage() {
           icon={<Calendar size={18} className="text-primary-600 mt-1" />}
           title={t("sessions.page.title")}
           subtitle={subtitle}
-          action={
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <div className="flex gap-2">
-                <Button
-                  variant="secondary"
-                  onClick={handleExportPdf}
-                  disabled={!subjectId || sessions.length === 0}
-                  icon={<Pdf size={15} />}
-                  className="flex-1 sm:flex-initial"
-                >
-                  {t("sessions.page.exportPdf")}
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => queryClient.invalidateQueries({ queryKey: qk.sessions(subjectId!) })}
-                  loading={isFetching}
-                  disabled={!subjectId}
-                  icon={<Refresh size={15} />}
-                  className="flex-1 sm:flex-initial"
-                >
-                  {t("sessions.page.refresh")}
-                </Button>
-              </div>
-              <SubjectSelector
-                value={subjectId}
-                onChange={(id) => { setSubjectId(id); setSessionsPage(1); }}
-                onSubjectChange={(subject: Subject) => setSubjectName(subject.name)}
-                role="assistant"
-                className="w-full sm:w-90"
-              />
-            </div>
-          }
         />
 
         <InfoBanner text={t("sessions.page.info")} />
 
+        {/* Subject tabs + actions in same row */}
+        {subjectsLoading ? (
+          <div className="flex gap-2">
+            {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-40" />)}
+          </div>
+        ) : subjects.length === 0 ? (
+          <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.selectSubject")} />
+        ) : (
+          <AssistantSubjectPicker subjects={subjects} selectedId={resolvedId} onSelect={handleSelectSubject} />
+        )}
+
         {isLoading ? (
           <SkeletonTable rows={5} cols={4} />
-        ) : !subjectId ? (
+        ) : !resolvedId ? (
           <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.selectSubject")} />
         ) : sessions.length === 0 ? (
           <EmptyState icon={<Info size={24} className="text-primary-700" />} message={t("sessions.page.empty")} />
         ) : (
           <>
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <TypeFilterBar active={effectiveFilter} available={availableTypes} onChange={handleTypeFilter} />
-              <div className="w-full shrink-0 lg:ml-auto lg:w-56">
-                <SearchInput value={pageSearch} onChange={handleSearch} placeholder={t("sessions.page.searchPlaceholder")} />
-              </div>
+              <ActionMenu
+                label={t("attendanceTable.colActions")}
+                icon={<Gear size={13} />}
+                buttonVariant="secondary"
+                buttonSize="sm"
+                buttonClassName="h-9 rounded-lg px-4 text-sm whitespace-nowrap"
+                menuStyle={{ minWidth: "13rem" }}
+                items={[
+                  {
+                    key: "pdf",
+                    label: t("sessions.page.exportPdf"),
+                    icon: <Pdf size={14} />,
+                    disabled: !resolvedId || sessions.length === 0,
+                    onSelect: handleExportPdf,
+                  },
+                  {
+                    key: "refresh",
+                    label: t("sessions.page.refresh"),
+                    icon: <Refresh size={14} />,
+                    disabled: !resolvedId,
+                    loading: isFetching,
+                    onSelect: () => resolvedId && queryClient.invalidateQueries({ queryKey: qk.sessions(resolvedId) }),
+                  },
+                ]}
+              />
             </div>
 
             {filteredSessions.length === 0 ? (
               <EmptyState icon={<Info size={24} className="text-primary-700" />}
-                message={pageSearch
-                  ? t("sessions.page.emptySearch", { search: pageSearch })
-                  : t("sessions.page.emptyType", { type: effectiveFilter })}
+                message={t("sessions.page.emptyType", { type: effectiveFilter })}
               />
             ) : (
               <div className="animate-fade-in-up">
@@ -230,5 +227,3 @@ export default function SessionsPage() {
     </Layout>
   );
 }
-
-

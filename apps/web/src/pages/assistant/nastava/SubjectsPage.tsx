@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Book, Info, Plus, X } from "@tapizlabs/ui";
+import { Book, Info, X, Plus } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
-import { Button } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapizlabs/ui";
+import { PageHeader, Button } from "@tapizlabs/ui";
 import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
 import {
@@ -13,6 +12,7 @@ import {
   SubjectListPanel,
   useSubjectsPageController,
 } from "../../../features/subjects";
+import type { SubjectTab } from "../../../features/subjects";
 import { usePlan, UpgradePlanDialog } from "../../../features/plan";
 
 function SubjectsPageLoading() {
@@ -115,13 +115,32 @@ export default function SubjectsPage() {
             )}
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+              <div className="col-span-full flex flex-wrap items-center justify-between gap-2">
+                <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit dark:bg-gray-800">
+                  {(["aktivni", "neaktivni"] as SubjectTab[]).map((t2) => (
+                    <button key={t2} onClick={() => controller.handleSubjectTabChange(t2)}
+                      className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${controller.subjectTab === t2 ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100" : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"}`}>
+                      <span className="flex items-center gap-1.5">
+                        <span className={`w-2 h-2 rounded-full ${t2 === "aktivni" ? "bg-green-400" : "bg-gray-400"}`} />
+                        {t2 === "aktivni" ? controller.t("tabs.active") : controller.t("tabs.inactive")}
+                        <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${controller.subjectTab === t2 ? "bg-primary-100 text-primary-700" : "bg-gray-200 text-gray-500"}`}>
+                          {t2 === "aktivni" ? controller.subjects.length : controller.inactiveSubjects.length}
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <Button variant="primary" icon={<Plus size={14} />} onClick={atSubjectLimit ? () => setShowUpgradeDialog(true) : form.startCreate}>
+                  {controller.t("page.newSubject")}
+                </Button>
+              </div>
+
               <div className="overflow-x-auto">
                 <SubjectListPanel
                   subjects={controller.subjects}
                   inactiveSubjects={controller.inactiveSubjects}
                   tab={controller.subjectTab}
                   selectedSubjectId={controller.selectedSubject?.id ?? null}
-                  onTabChange={controller.handleSubjectTabChange}
                   onSelect={controller.handleSubjectSelect}
                   onEdit={form.startEdit}
                   onDeactivate={controller.setConfirmDeactivate}

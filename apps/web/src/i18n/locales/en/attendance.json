@@ -55,7 +55,10 @@
     "attendanceBtn": "Attendance",
     "absenceBtn": "Absence",
     "noPresent": "No present students",
-    "allPresent": "All students are present"
+    "allPresent": "All students are present",
+    "panelTitle": "Attendance by session",
+    "panelSubtitle": "View and record attendance by session and type",
+    "selectSession": "— Select session —"
   },
   "filters": {
     "allSessions": "All sessions",
@@ -178,5 +181,13 @@
       "noActiveQRs": "No active QR codes",
       "noActiveQRsHint": "Create a new code"
     }
+  },
+  "sessionTypes": {
+    "Predavanja": "Lectures",
+    "Računarske vežbe": "Computer Lab",
+    "Auditorne vežbe": "Auditory Exercises",
+    "Laboratorijske vežbe": "Lab Exercises",
+    "Konsultacije": "Consultations",
+    "all": "All"
   }
 }

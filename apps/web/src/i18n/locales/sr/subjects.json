@@ -303,7 +303,13 @@
   },
   "selector": {
     "emptyStudent": "Niste upisani ni na jedan predmet",
-    "emptyAssistant": "Nemate predmeta"
+    "emptyAssistant": "Nemate predmeta",
+    "activeLabel": "Aktivni predmet",
+    "change": "Promeni",
+    "close": "Zatvori",
+    "pickTitle": "Odabir predmeta",
+    "searchPlaceholder": "Pretražite predmet, šifru ili godinu",
+    "noResults": "Nema predmeta za uneti pojam."
   },
   "list": {
     "emptyActive": "Nemate aktivnih predmeta.",

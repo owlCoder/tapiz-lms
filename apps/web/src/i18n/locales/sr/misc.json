@@ -204,5 +204,13 @@
     },
     "searchPlaceholder": "Pretraga vesti...",
     "noResults": "Nema rezultata za ovu pretragu."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Greška na serveru",
+    "subtitle": "Došlo je do neočekivane greške. Pokušajte ponovo ili kontaktirajte podršku.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Nazad",
+    "home": "Početna"
   }
 }

@@ -26,6 +26,7 @@ import {
   FMStudentsPage,
   FMStudyProgramsPage,
   ForbiddenPage,
+  ServerErrorPage,
   ForgotPasswordPage,
   FormsPage,
   GradesPage,
@@ -159,6 +160,7 @@ export function AppRoutes() {
       <Route path="/faculty-manager/audit" element={protectedElement("faculty_manager", <FMAuditPage />)} />
 
       <Route path="/403" element={<ForbiddenPage />} />
+      <Route path="/500" element={<ServerErrorPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

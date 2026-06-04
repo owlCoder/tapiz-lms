@@ -71,7 +71,7 @@ export default function KnowledgePage() {
 
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
-                <div className="flex w-fit gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+                <div className="grid w-full grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 sm:inline-grid sm:w-fit sm:grid-cols-4 dark:bg-gray-800">
                   {TABS.map(tab => {
                     const active = activeTab === tab.id;
                     return (
@@ -79,14 +79,14 @@ export default function KnowledgePage() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
+                        className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-center text-sm font-medium transition-all sm:justify-start ${
                           active
                             ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
                             : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
                         }`}
                       >
                         {tab.icon}
-                        {tab.label}
+                        <span className="min-w-0 whitespace-normal break-words">{tab.label}</span>
                       </button>
                     );
                   })}
@@ -114,5 +114,4 @@ export default function KnowledgePage() {
     </Layout>
   );
 }
-
 

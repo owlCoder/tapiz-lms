@@ -1,9 +1,10 @@
 import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
 import { useMySubjects, useEnrolledSubjects } from "../../../../features/subjects";
 import { usePlan } from "../../../../features/plan";
 import { Subject } from "../../../../shared/models/Subject";
 import { Skeleton } from "../skeleton/Skeleton";
+import { SubjectPicker } from "../../shared/SubjectPicker";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 
@@ -16,7 +17,7 @@ interface SubjectSelectorProps {
 }
 
 export function SubjectSelector({ value, onChange, onSubjectChange, role, className = "" }: SubjectSelectorProps) {
-  const { t } = useTranslation("subjects");
+  const { t } = useNamespace("subjects");
   const { isStarter } = usePlan();
   const assistantQ = useMySubjects();
   const studentQ   = useEnrolledSubjects();
@@ -44,21 +45,15 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
   }
 
   return (
-    <select
-      className={`input-field min-w-0 max-w-full text-sm ${className}`}
-      value={value ?? ""}
-      onChange={(e) => {
-        const id = parseInt(e.target.value);
+    <SubjectPicker
+      subjects={subjects}
+      selectedId={value}
+      className={className}
+      onSelect={(id) => {
         onChange(id);
         const found = subjects.find((s) => s.id === id);
         if (found) onSubjectChange?.(found);
       }}
-    >
-      {subjects.map((s) => (
-        <option key={s.id} value={s.id}>
-          {s.name}{s.academicYear ? `` : ""} {s.academicYear}
-        </option>
-      ))}
-    </select>
+    />
   );
 }

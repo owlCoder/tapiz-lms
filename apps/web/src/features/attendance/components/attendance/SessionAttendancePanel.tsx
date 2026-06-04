@@ -4,6 +4,7 @@ import type { Session } from "../../../../shared/models/Session";
 import type { Attendance } from "../../../../shared/models/Attendance";
 import type { Student } from "../../../../shared/models/Student";
 import { Tab } from "../../../../types/SessionAttendanceTabs";
+import { useTranslation } from "react-i18next";
 import { Calendar } from "@tapizlabs/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { SessionSelector } from "./session_panel/SessionSelector";
@@ -29,6 +30,7 @@ export function SessionAttendancePanel({
   onAddBulk,
   onDeleteRequest,
 }: SessionAttendancePanelProps) {
+  const { t } = useTranslation("attendance");
   const [selectedSessionId, setSelectedSessionId] = useState<number | "">("");
   const [activeTab, setActiveTab] = useState<Tab>("prisutni");
   const [search, setSearch] = useState("");
@@ -128,15 +130,15 @@ export function SessionAttendancePanel({
   const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
 
   return (
-    <div className="card p-5 space-y-4">
+    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-5 space-y-4">
       {/* Header */}
-      <div className="flex items-center gap-3 mb-5">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50/3">
-          <Calendar size={18} className="text-primary-600" />
+      <div className="flex items-center gap-3">
+        <div className="flex items-center justify-center w-9 h-9 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+          <Calendar size={16} className="text-primary-300" />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">Prisustvo po terminu</h3>
-          <p className="text-xs text-primary-600 mt-0.5">Pregled i dodavanje prisustva po terminu i tipu</p>
+          <h3 className="text-sm font-semibold text-txt-1">{t("panel.panelTitle", { defaultValue: "Prisustvo po terminu" })}</h3>
+          <p className="text-xs text-primary-300 mt-0.5">{t("panel.panelSubtitle", { defaultValue: "Pregled i dodavanje prisustva po terminu i tipu" })}</p>
         </div>
       </div>
 
@@ -148,7 +150,7 @@ export function SessionAttendancePanel({
           onSelect={handleSessionChange}
         />
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Pretraga</label>
+          <label className="block text-xs font-medium text-txt-3 mb-1">{t("filters.searchPlaceholder", { defaultValue: "Pretraga" })}</label>
           <SearchInput value={search} onChange={handleSearchChange} />
         </div>
       </div>

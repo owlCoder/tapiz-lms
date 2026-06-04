@@ -55,7 +55,10 @@
     "attendanceBtn": "Присуство",
     "absenceBtn": "Одсуство",
     "noPresent": "Нема присутних студената",
-    "allPresent": "Сви студенти су присутни"
+    "allPresent": "Сви студенти су присутни",
+    "panelTitle": "Присуство по термину",
+    "panelSubtitle": "Преглед и додавање присуства по термину и типу",
+    "selectSession": "— Изаберите термин —"
   },
   "filters": {
     "allSessions": "Сви термини",
@@ -178,5 +181,13 @@
       "noActiveQRs": "Нема активних QR кодова",
       "noActiveQRsHint": "Креирајте нови код"
     }
+  },
+  "sessionTypes": {
+    "Predavanja": "Предавања",
+    "Računarske vežbe": "Рачунарске вежбе",
+    "Auditorne vežbe": "Аудиторне вежбе",
+    "Laboratorijske vežbe": "Лабораторијске вежбе",
+    "Konsultacije": "Консултације",
+    "all": "Сви"
   }
 }
