@@ -153,9 +153,6 @@ export default function Layout({
         <Suspense fallback={null}>
           {isSuperAdmin && <AdminGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
           {isFacultyManager && <FMGuide open={showOnboarding} onClose={() => setShowOnboarding(false)} />}
-          {needsInstitutionSetup && (
-            <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => {}} />
-          )}
         </Suspense>
 
         {/* Main content */}
@@ -179,6 +176,12 @@ export default function Layout({
           {children}
         </div>
       </main>
+
+      <Suspense fallback={null}>
+        {needsInstitutionSetup && (
+          <InstitutionSetupDialog isAssistant={isAssistant} onDone={() => {}} />
+        )}
+      </Suspense>
 
       <CommandPalette navItems={navItems} />
 
