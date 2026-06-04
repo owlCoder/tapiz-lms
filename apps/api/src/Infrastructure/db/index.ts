@@ -9,7 +9,7 @@ export const pool = new Pool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   ssl: process.env.DB_SSL === "true"
-    ? { rejectUnauthorized: true, ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA } : {}) }
+    ? { rejectUnauthorized: process.env.DB_SSL_CA ? true : false, ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA.replace(/\\n/g, "\n") } : {}) }
     : false,
   // Vercel serverless: keep max=1 (Aiven free tier, 20 total connections).
   // Docker/long-running: set DB_POOL_MAX=10 (or higher) via env.
