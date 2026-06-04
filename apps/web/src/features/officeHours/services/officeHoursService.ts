@@ -37,6 +37,18 @@ export const officeHoursService = {
   listSlots: (upcoming = true) =>
     apiClient.get<SlotDto[]>("/office-hours/slots", { params: { upcoming: String(upcoming) } }),
 
+  updateSlot: (
+    slotId: number,
+    data: {
+      subjectId?: number | null;
+      startsAt: string;
+      endsAt: string;
+      location?: string;
+      maxBookings?: number;
+      notes?: string;
+    },
+  ) => apiClient.patch<SlotDto>(`/office-hours/slots/${slotId}`, data),
+
   deleteSlot: (slotId: number) =>
     apiClient.delete<{ message: string }>(`/office-hours/slots/${slotId}`),
 

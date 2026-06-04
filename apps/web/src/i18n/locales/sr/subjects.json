@@ -374,9 +374,19 @@
     },
     "capacity": "{{booked}} / {{total}} rezervisano",
     "full": "Popunjeno",
+    "actions": "Akcije",
+    "edit": "Izmeni",
     "delete": "Obriši",
+    "deleteTitle": "Obriši termin",
+    "deleteDesc": "Da li ste sigurni da želite da obrišete ovaj termin? Sve rezervacije će biti otkazane.",
+    "deleteSuccess": "Termin je uspešno obrisan.",
+    "deleteError": "Greška pri brisanju termina.",
+    "createSuccess": "Termin je uspešno kreiran.",
+    "updateSuccess": "Termin je uspešno izmenjen.",
     "book": "Rezerviši",
     "cancelBooking": "Otkaži rezervaciju",
+    "viewAttendees": "Ko dolazi",
+    "noAttendees": "Nema rezervacija za ovaj termin.",
     "form": {
       "title": "Kreiranje termina konsultacija",
       "subtitle": "Izaberite predmet, vreme i dodatne detalje",
@@ -395,7 +405,9 @@
       "dateRequired": "Početak i kraj termina su obavezni.",
       "endAfterStart": "Kraj termina mora biti nakon početka.",
       "startInFuture": "Početak termina mora biti u budućnosti.",
-      "createError": "Greška pri kreiranju termina konsultacija."
+      "createError": "Greška pri kreiranju termina konsultacija.",
+      "editTitle": "Izmena termina konsultacija",
+      "updateError": "Greška pri izmeni termina konsultacija."
     }
   },
   "studentsPage": {

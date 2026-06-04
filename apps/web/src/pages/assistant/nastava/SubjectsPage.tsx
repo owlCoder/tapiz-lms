@@ -78,11 +78,6 @@ export default function SubjectsPage() {
               title={t("page.title")}
               subtitle={t("page.subtitle", { count: controller.subjects.length })}
               icon={<Book size={18} className="mt-1 shrink-0 text-primary-600" />}
-              action={
-                atSubjectLimit
-                  ? <Button variant="ghost" onClick={() => setShowUpgradeDialog(true)} icon={<Plus size={14} />}>{t("page.newSubject")}</Button>
-                  : <Button variant="primary" onClick={form.startCreate} icon={<Plus size={14} />}>{t("page.newSubject")}</Button>
-              }
             />
 
             <InfoBanner text={t("page.info")} />

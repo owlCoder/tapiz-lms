@@ -104,6 +104,9 @@
     "errorUpdate": "Nem sikerült frissíteni a feladatot.",
     "errorEdit": "Nem sikerült szerkeszteni a feladatot.",
     "errorDelete": "Nem sikerült törölni a feladatot.",
+    "info": "Kövesse nyomon feladatait, jegyzeteit és teendőit egy helyen.",
+    "deleteTitle": "Feladat törlése",
+    "deleteDesc": "Biztosan törölni szeretné a(z) \"{{content}}\" feladatot?",
     "save": "Mentés",
     "cancel": "Mégse"
   },

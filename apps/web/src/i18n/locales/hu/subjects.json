@@ -347,9 +347,19 @@
     },
     "capacity": "{{booked}} / {{total}} foglalva",
     "full": "Betelt",
+    "actions": "Műveletek",
+    "edit": "Szerkesztés",
     "delete": "Törlés",
+    "deleteTitle": "Időpont törlése",
+    "deleteDesc": "Biztosan törölni szeretné ezt az időpontot? Minden foglalás törlődik.",
+    "deleteSuccess": "Az időpont sikeresen törölve.",
+    "deleteError": "Nem sikerült törölni az időpontot.",
+    "createSuccess": "Az időpont sikeresen létrehozva.",
+    "updateSuccess": "Az időpont sikeresen módosítva.",
     "book": "Foglalás",
     "cancelBooking": "Foglalás lemondása",
+    "viewAttendees": "Ki jön",
+    "noAttendees": "Nincs foglalás erre az időpontra.",
     "form": {
       "title": "Konzultációs időpont létrehozása",
       "subtitle": "Válasszon tantárgyat, időt és opcionális részleteket",
@@ -368,7 +378,9 @@
       "dateRequired": "A kezdési és befejezési idő kötelező.",
       "endAfterStart": "A befejezésnek a kezdés után kell lennie.",
       "startInFuture": "A kezdési időpontnak a jövőben kell lennie.",
-      "createError": "Nem sikerült létrehozni a konzultációs időpontot."
+      "createError": "Nem sikerült létrehozni a konzultációs időpontot.",
+      "editTitle": "Konzultációs időpont szerkesztése",
+      "updateError": "Nem sikerült módosítani a konzultációs időpontot."
     }
   },
   "studentsPage": {

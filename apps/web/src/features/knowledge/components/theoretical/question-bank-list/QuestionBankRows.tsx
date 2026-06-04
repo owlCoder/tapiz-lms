@@ -50,10 +50,11 @@ export function QuestionBankRows({
   return (
     <>
       <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
-        {banks.map((bank) => (
+        {banks.map((bank, index) => (
           <QuestionBankRow
             key={bank.id}
             bank={bank}
+            index={(page - 1) * pageSize + index + 1}
             isRenaming={renamingBankId === bank.id}
             renameValue={renameValue}
             renaming={renaming}

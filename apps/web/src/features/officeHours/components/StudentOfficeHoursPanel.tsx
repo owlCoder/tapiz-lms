@@ -29,10 +29,11 @@ export function StudentOfficeHoursPanel({ subjectId }: StudentOfficeHoursPanelPr
     <div className="space-y-3">
       <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{t("officeHours.title")}</div>
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-        {slots.map((slot) => (
+        {slots.map((slot, index) => (
           <SlotCard
             key={slot.id}
             slot={slot}
+            index={index + 1}
             role="student"
             isBooked={bookedSlotIds.has(slot.id)}
             onBook={() => book({ slotId: slot.id })}

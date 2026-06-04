@@ -74,10 +74,11 @@ export function PracticalActivityList({ subjectId }: PracticalActivityListProps)
         <PracticalActivitiesEmptyState />
       ) : (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {manager.activities.map((activity) => (
+          {manager.activities.map((activity, index) => (
             <PracticalActivityRow
               key={activity.id}
               activity={activity}
+              index={index + 1}
               isEditLoading={manager.loadingEditId === activity.id}
               onOpen={() => manager.setSelectedId(activity.id)}
               onEdit={() => void manager.openEdit(activity.id)}

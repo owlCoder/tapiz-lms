@@ -178,12 +178,14 @@ export function QuestionBankList({ subjectId }: Props) {
         )}
       </div>
 
-      <QuestionBankImportSection
-        subjectId={subjectId}
-        onImported={(bankId) => {
-          openBank(bankId, false);
-        }}
-      />
+      {!showCreate && (
+        <QuestionBankImportSection
+          subjectId={subjectId}
+          onImported={(bankId) => {
+            openBank(bankId, false);
+          }}
+        />
+      )}
 
       {showCreate && (
         <QuestionBankCreatePanel

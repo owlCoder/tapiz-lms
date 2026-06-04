@@ -369,9 +369,19 @@
     },
     "capacity": "{{booked}} / {{total}} réservé(s)",
     "full": "Complet",
+    "actions": "Actions",
+    "edit": "Modifier",
     "delete": "Supprimer",
+    "deleteTitle": "Supprimer le créneau",
+    "deleteDesc": "Êtes-vous sûr de vouloir supprimer ce créneau ? Toutes les réservations seront annulées.",
+    "deleteSuccess": "Créneau supprimé avec succès.",
+    "deleteError": "Échec de la suppression du créneau.",
+    "createSuccess": "Créneau créé avec succès.",
+    "updateSuccess": "Créneau modifié avec succès.",
     "book": "Réserver",
     "cancelBooking": "Annuler la réservation",
+    "viewAttendees": "Qui vient",
+    "noAttendees": "Aucune réservation pour ce créneau.",
     "form": {
       "title": "Créer un créneau de consultation",
       "subtitle": "Choisissez une matière, l'heure et des détails facultatifs",
@@ -390,7 +400,9 @@
       "dateRequired": "L'heure de début et de fin est obligatoire.",
       "endAfterStart": "L'heure de fin doit être après le début.",
       "startInFuture": "L'heure de début doit être dans le futur.",
-      "createError": "Échec de la création du créneau de consultation."
+      "createError": "Échec de la création du créneau de consultation.",
+      "editTitle": "Modifier le créneau de consultation",
+      "updateError": "Échec de la modification du créneau de consultation."
     }
   },
   "studentsPage": {

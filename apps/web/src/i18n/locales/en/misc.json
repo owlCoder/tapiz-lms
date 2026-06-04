@@ -179,6 +179,9 @@
     "errorUpdate": "Failed to update task.",
     "errorEdit": "Failed to edit task.",
     "errorDelete": "Failed to delete task.",
+    "info": "Track your tasks, notes and assignments in one place.",
+    "deleteTitle": "Delete task",
+    "deleteDesc": "Are you sure you want to delete the task \"{{content}}\"?",
     "save": "Save",
     "cancel": "Cancel"
   },

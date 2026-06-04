@@ -65,11 +65,12 @@ export function QuizList({ subjectId }: Props) {
         </div>
       ) : (
         <>
-          <div className="space-y-2">
-            {manager.quizzes.map((quiz) => (
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+            {manager.quizzes.map((quiz, index) => (
               <QuizListItem
                 key={quiz.id}
                 quiz={quiz}
+                index={(manager.page - 1) * manager.PAGE_SIZE + index + 1}
                 t={t}
                 loadingEdit={manager.loadingEditId === quiz.id}
                 loadingDuplicate={manager.loadingDupId === quiz.id}

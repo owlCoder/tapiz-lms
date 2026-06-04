@@ -19,6 +19,7 @@ export type ActivityFormMode = "create" | "edit";
 
 export interface PracticalActivityRowProps {
   activity: PracticalActivitySummaryDto;
+  index: number;
   isEditLoading: boolean;
   onOpen: () => void;
   onEdit: () => void;

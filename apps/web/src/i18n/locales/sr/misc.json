@@ -179,6 +179,9 @@
     "errorUpdate": "Greška pri ažuriranju zadatka.",
     "errorEdit": "Greška pri izmeni zadatka.",
     "errorDelete": "Greška pri brisanju zadatka.",
+    "info": "Pratite svoje obaveze, beleške i zadatke na jednom mestu.",
+    "deleteTitle": "Obriši zadatak",
+    "deleteDesc": "Da li ste sigurni da želite da obrišete zadatak \"{{content}}\"?",
     "save": "Sačuvaj",
     "cancel": "Odustani"
   },

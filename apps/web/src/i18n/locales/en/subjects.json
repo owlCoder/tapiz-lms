@@ -371,9 +371,19 @@
     },
     "capacity": "{{booked}} / {{total}} booked",
     "full": "Full",
+    "actions": "Actions",
+    "edit": "Edit",
     "delete": "Delete",
+    "deleteTitle": "Delete slot",
+    "deleteDesc": "Are you sure you want to delete this slot? All bookings will be cancelled.",
+    "deleteSuccess": "Slot deleted successfully.",
+    "deleteError": "Failed to delete slot.",
+    "createSuccess": "Slot created successfully.",
+    "updateSuccess": "Slot updated successfully.",
     "book": "Book",
     "cancelBooking": "Cancel booking",
+    "viewAttendees": "Who's coming",
+    "noAttendees": "No bookings for this slot.",
     "form": {
       "title": "Create consultation slot",
       "subtitle": "Choose a subject, time and optional details",
@@ -392,7 +402,9 @@
       "dateRequired": "Start and end time are required.",
       "endAfterStart": "End time must be after start time.",
       "startInFuture": "Start time must be in the future.",
-      "createError": "Failed to create consultation slot."
+      "createError": "Failed to create consultation slot.",
+      "editTitle": "Edit consultation slot",
+      "updateError": "Failed to update consultation slot."
     }
   },
   "studentsPage": {

@@ -9,21 +9,22 @@ import { FormError } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface CreateSlotFormProps {
-  onDone: () => void;
+  onDone: (ok: boolean) => void;
 }
 
-const inputCls = "w-full border border-border bg-ink-400 px-2.5 py-1.5 text-[13px] text-txt-1 outline-none focus:border-primary-300";
+const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3";
+const inputCls = "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300";
 
 export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
   const { t } = useTranslation("subjects");
   const { data: subjects = [] } = useMySubjects();
   const [subjectId,    setSubjectId]    = useState("");
-  const [startsAt,    setStartsAt]    = useState("");
-  const [endsAt,      setEndsAt]      = useState("");
-  const [location,    setLocation]    = useState("");
-  const [maxBookings, setMaxBookings] = useState(1);
-  const [notes,       setNotes]       = useState("");
-  const [error,       setError]       = useState<string | null>(null);
+  const [startsAt,     setStartsAt]     = useState("");
+  const [endsAt,       setEndsAt]       = useState("");
+  const [location,     setLocation]     = useState("");
+  const [maxBookings,  setMaxBookings]  = useState(1);
+  const [notes,        setNotes]        = useState("");
+  const [error,        setError]        = useState<string | null>(null);
 
   const { mutate, isPending } = useCreateSlot();
 
@@ -44,79 +45,79 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
         notes,
       },
       {
-        onSuccess: onDone,
+        onSuccess: () => onDone(true),
         onError: (err) => {
-          if (axios.isAxiosError(err)) {
-            setError(err.response?.data?.message ?? t("officeHours.form.createError"));
-            return;
-          }
-          setError(t("officeHours.form.createError"));
+          setError(axios.isAxiosError(err)
+            ? (err.response?.data?.message ?? t("officeHours.form.createError"))
+            : t("officeHours.form.createError"));
         },
       },
     );
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/15 bg-primary-300/8">
-          <Icon.OfficeHours size={14} className="text-primary-300" />
+    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/15 bg-primary-300/8">
+            <Icon.OfficeHours size={14} className="text-primary-300" />
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-txt-1">{t("officeHours.form.title")}</p>
+            <p className="text-[10px] uppercase tracking-[.12em] text-txt-4">{t("officeHours.form.subtitle")}</p>
+          </div>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-txt-1">{t("officeHours.form.title")}</p>
-          <p className="text-[10px] uppercase tracking-[.12em] text-txt-4">{t("officeHours.form.subtitle")}</p>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {subjects.length > 0 && (
+            <div className="sm:col-span-1">
+              <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
+              <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls}>
+                <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
+                {subjects.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <div>
+            <label className={labelCls}>{t("officeHours.form.startsAtLabel")}</label>
+            <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} required />
+          </div>
+          <div>
+            <label className={labelCls}>{t("officeHours.form.endsAtLabel")}</label>
+            <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className={inputCls} required />
+          </div>
         </div>
-      </div>
-      {subjects.length > 0 && (
-        <div>
-          <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.subjectLabel")}</label>
-          <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls}>
-            <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
-            {subjects.map((subject) => (
-              <option key={subject.id} value={subject.id}>{subject.name}</option>
-            ))}
-          </select>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label className={labelCls}>{t("officeHours.form.locationLabel")}</label>
+            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("officeHours.form.locationPlaceholder")} className={inputCls} maxLength={200} />
+          </div>
+          <div>
+            <label className={labelCls}>{t("officeHours.form.maxBookingsLabel")}</label>
+            <input type="number" value={maxBookings} onChange={(e) => setMaxBookings(Number(e.target.value))} min={1} max={100} className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>{t("officeHours.form.notesLabel")}</label>
+            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={1} className={inputCls} maxLength={1000} />
+          </div>
         </div>
-      )}
-      <div className="grid grid-cols-1 gap-3 xl:grid-cols-4">
-        <div>
-          <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.startsAtLabel")}</label>
-          <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} required />
+
+        <FormError message={error} />
+
+        <div className="flex items-center gap-2 border-t border-t-border pt-1">
+          <Button type="submit" size="sm" icon={<Icon.Check size={13} />} loading={isPending}>
+            {isPending ? t("officeHours.form.saving") : t("officeHours.form.save")}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={() => onDone(false)}>
+            {t("officeHours.form.cancel")}
+          </Button>
         </div>
-        <div>
-          <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.endsAtLabel")}</label>
-          <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className={inputCls} required />
-        </div>
-        <div>
-          <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.locationLabel")}</label>
-          <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("officeHours.form.locationPlaceholder")} className={inputCls} maxLength={200} />
-        </div>
-        <div>
-          <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.maxBookingsLabel")}</label>
-          <input
-            type="number"
-            value={maxBookings}
-            onChange={(e) => setMaxBookings(Number(e.target.value))}
-            min={1}
-            max={100}
-            className={inputCls}
-          />
-        </div>
-      </div>
-      <div>
-        <label className="mb-1 block text-xs font-medium text-txt-2">{t("officeHours.form.notesLabel")}</label>
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputCls} maxLength={1000} />
-      </div>
-      <FormError message={error} />
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <Button type="submit" size="sm" icon={<Icon.Check size={13} />} loading={isPending} className="w-full sm:w-auto">
-          {isPending ? t("officeHours.form.saving") : t("officeHours.form.save")}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={onDone} className="w-full sm:w-auto">
-          {t("officeHours.form.cancel")}
-        </Button>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }
-

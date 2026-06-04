@@ -6,6 +6,7 @@ import { formatDate } from "./utils";
 
 export function PracticalActivityRow({
   activity,
+  index,
   isEditLoading,
   onOpen,
   onEdit,
@@ -17,7 +18,9 @@ export function PracticalActivityRow({
     <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
-          <Icon.FileUpload size={15} className="text-primary-300" />
+          <span className="font-mono text-xs font-semibold text-primary-300">
+            A{String(index).padStart(2, "0")}
+          </span>
         </div>
 
         <div className="min-w-0 flex-1">

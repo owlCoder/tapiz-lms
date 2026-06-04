@@ -104,6 +104,9 @@
     "errorUpdate": "Échec de la mise à jour de la tâche.",
     "errorEdit": "Échec de la modification de la tâche.",
     "errorDelete": "Échec de la suppression de la tâche.",
+    "info": "Suivez vos tâches, notes et devoirs en un seul endroit.",
+    "deleteTitle": "Supprimer la tâche",
+    "deleteDesc": "Êtes-vous sûr de vouloir supprimer la tâche \"{{content}}\" ?",
     "save": "Enregistrer",
     "cancel": "Annuler"
   },

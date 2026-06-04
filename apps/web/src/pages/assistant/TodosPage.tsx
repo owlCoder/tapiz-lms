@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapizlabs/ui";
+import { PageHeader, InfoBanner } from "@tapizlabs/ui";
 import { CheckSquare } from "@tapizlabs/ui";
 import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
 import { useToast } from "../../shared/hooks/useToast";
@@ -61,6 +61,7 @@ export default function TodosPage() {
           }
         />
 
+        <InfoBanner text={t("todos.info")} />
         <TodoAddForm onCreate={handleCreate} />
 
         {isLoading ? (

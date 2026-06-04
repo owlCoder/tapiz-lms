@@ -16,6 +16,7 @@ export type SubjectListPanelProps = {
   onReorder?: (orderedIds: number[]) => void;
   isFreePlan?: boolean;
   onUpgrade?: () => void;
+  onNew?: () => void;
 };
 
 export type SortableSubjectCardProps = {

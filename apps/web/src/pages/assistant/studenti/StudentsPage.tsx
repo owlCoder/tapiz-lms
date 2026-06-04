@@ -96,27 +96,6 @@ export default function StudentsPage() {
                   ? t("studentsPage.subtitleSearch", { count: total, search })
                   : t("studentsPage.subtitleAll", { count: total })
               }
-              action={
-                <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
-                  <Button
-                    variant="primary"
-                    onClick={() => actions.setAddStudentOpen(true)}
-                    icon={<UserPlus size={15} />}
-                    className="flex-1 sm:flex-initial"
-                  >
-                    {t("studentsPage.newStudent")}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
-                    loading={isFetching}
-                    icon={<Refresh size={15} />}
-                    className="flex-1 sm:flex-initial"
-                  >
-                    {t("studentsPage.refresh")}
-                  </Button>
-                </div>
-              }
             />
 
             <InfoBanner text={tab === "active" ? t("studentsPage.info") : t("studentsPage.pendingInfo")} />
@@ -127,7 +106,26 @@ export default function StudentsPage() {
                 onCancel={() => actions.setAddStudentOpen(false)}
               />
             )}
-            <StudentsPageTabs tab={tab} pendingCount={pendingRows.length} onChange={setTab} />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <StudentsPageTabs tab={tab} pendingCount={pendingRows.length} onChange={setTab} />
+              <div className="flex gap-2">
+                <Button
+                  variant="primary"
+                  onClick={() => actions.setAddStudentOpen(true)}
+                  icon={<UserPlus size={15} />}
+                >
+                  {t("studentsPage.newStudent")}
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
+                  loading={isFetching}
+                  icon={<Refresh size={15} />}
+                >
+                  {t("studentsPage.refresh")}
+                </Button>
+              </div>
+            </div>
 
             {tab === "active" && (
               <SearchInput

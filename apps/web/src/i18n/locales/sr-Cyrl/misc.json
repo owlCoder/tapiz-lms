@@ -179,8 +179,11 @@
     "errorUpdate": "Грешка при ажурирању задатка.",
     "errorEdit": "Грешка при измени задатка.",
     "errorDelete": "Грешка при брисању задатка.",
+    "info": "Пратите своје обавезе, белешке и задатке на једном месту.",
     "save": "Сачувај",
-    "cancel": "Одустани"
+    "cancel": "Одустани",
+    "deleteTitle": "Обриши задатак",
+    "deleteDesc": "Da li ste sigurni da zelite da obrisete zadatak \"{{content}}\"?"
   },
   "news": {
     "metaTitle": "Вести",
