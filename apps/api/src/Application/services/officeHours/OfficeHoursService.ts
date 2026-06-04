@@ -1,20 +1,14 @@
-import type { OfficeHoursRepository, SlotDto, BookingDto } from "../../../Infrastructure/repositories/officeHours/OfficeHoursRepository";
+import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
+import type { IOfficeHoursRepository, OfficeHoursSlotUpdate } from "../../../Domain/repositories/officeHours/IOfficeHoursRepository";
 import { Err } from "../../../shared/result";
 import type { Result } from "../../../shared/result";
 
 export class OfficeHoursService {
-  constructor(private readonly repo: OfficeHoursRepository) {}
+  constructor(private readonly repo: IOfficeHoursRepository) {}
 
   createSlot(
     assistantId: number,
-    data: {
-      subjectId?: number | null;
-      startsAt: Date;
-      endsAt: Date;
-      location?: string;
-      maxBookings?: number;
-      notes?: string;
-    },
+    data: Omit<OfficeHoursSlotUpdate, "assistantId">,
   ): Promise<Result<SlotDto>> {
     return this.repo.createSlot({ assistantId, ...data });
   }
@@ -37,14 +31,7 @@ export class OfficeHoursService {
   updateSlot(
     assistantId: number,
     id: number,
-    data: {
-      subjectId?: number | null;
-      startsAt: Date;
-      endsAt: Date;
-      location?: string;
-      maxBookings?: number;
-      notes?: string;
-    },
+    data: OfficeHoursSlotUpdate,
   ): Promise<Result<SlotDto>> {
     return this.repo.updateSlot(id, assistantId, data);
   }

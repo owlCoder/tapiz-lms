@@ -4,33 +4,10 @@ import { activityLogs, assistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
+import type { ActivityAction, ActivityEntity, ActivityLogDto, LogEntryInput } from "../../../Domain/dto/activityLog/ActivityLogDto";
+import type { IActivityLogRepository } from "../../../Domain/repositories/activityLog/IActivityLogRepository";
 
-export type ActivityEntity = "post" | "material" | "quiz" | "form" | "session" | "scoresheet" | "practical";
-export type ActivityAction  = "created" | "updated" | "deleted" | "published" | "unpublished" | "locked" | "graded" | "submitted";
-
-export interface ActivityLogDto {
-  id: number;
-  assistantId: number | null;
-  facultyId: number | null;
-  subjectId: number | null;
-  entity: ActivityEntity;
-  action: ActivityAction;
-  entityId: number | null;
-  entityTitle: string;
-  createdAt: Date;
-}
-
-export interface LogEntryInput {
-  assistantId?: number | null;
-  facultyId?: number | null;
-  subjectId?: number | null;
-  entity: ActivityEntity;
-  action: ActivityAction;
-  entityId?: number | null;
-  entityTitle?: string;
-}
-
-export class ActivityLogRepository {
+export class ActivityLogRepository implements IActivityLogRepository {
   constructor(private readonly db: Db) {}
 
   async log(entry: LogEntryInput): Promise<void> {

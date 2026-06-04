@@ -10,7 +10,7 @@ import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMate
 import type { IMaterialBaseService } from "../../../Domain/services/material/IMaterialBaseService";
 import type { IMaterialAttachmentService } from "../../../Domain/services/material/IMaterialAttachmentService";
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
-import type { ActivityLogService } from "../activityLog/ActivityLogService";
+import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 import { isVisibleNow } from "../../../shared/visibility";
 
 export class MaterialService implements IMaterialService {
@@ -18,7 +18,7 @@ export class MaterialService implements IMaterialService {
     private readonly base: IMaterialBaseService,
     private readonly attachment: IMaterialAttachmentService,
     private readonly notificationSvc?: INotificationBaseService,
-    private readonly activityLog?: ActivityLogService,
+    private readonly activityLog?: IActivityLogService,
   ) {}
 
   getBySubject(subjectId: number, page: number, limit: number, visibleOnly = false): Promise<Result<MaterialPage>> {

@@ -31,7 +31,11 @@ import { QuestionTagRepository }          from "../repositories/knowledge/Questi
 import { QuizReadRepository }             from "../repositories/knowledge/QuizReadRepository";
 import { QuizWriteRepository }            from "../repositories/knowledge/QuizWriteRepository";
 import { QuizAttemptRepository }          from "../repositories/knowledge/QuizAttemptRepository";
+import { QuizAttemptLifecycleRepository } from "../repositories/knowledge/QuizAttemptLifecycleRepository";
+import { QuizAttemptQueryRepository }     from "../repositories/knowledge/QuizAttemptQueryRepository";
 import { PracticalActivityRepository }    from "../repositories/knowledge/PracticalActivityRepository";
+import { ActivityAttachmentRepository }   from "../repositories/knowledge/ActivityAttachmentRepository";
+import { ActivitySubmissionRepository }   from "../repositories/knowledge/ActivitySubmissionRepository";
 import { SuperAdminRepository }           from "../repositories/SuperAdminRepository";
 import { FacultyManagerRepository }       from "../repositories/FacultyManagerRepository";
 import { LoginCandidateRepository }       from "../repositories/auth/LoginCandidateRepository";
@@ -50,6 +54,10 @@ import { ActivityLogRepository }        from "../repositories/activityLog/Activi
 import { withRepositoryDbLogger } from "../db/loggedDb";
 import type { ILogger } from "../../Domain/ports/ILogger";
 import { getAppLogger } from "../logging/appLogger";
+import type { IActivityLogRepository } from "../../Domain/repositories/activityLog/IActivityLogRepository";
+import type { IOfficeHoursRepository } from "../../Domain/repositories/officeHours/IOfficeHoursRepository";
+import type { IDraftRepository } from "../../Domain/repositories/draft/IDraftRepository";
+import type { IFacultyAnalyticsRepository } from "../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 
 export interface AppRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -96,14 +104,20 @@ export interface AppRepositories {
   todoRepo:               TodoRepository;
   newsRepo:               NewsRepository;
   auditRepo:              AuditRepository;
-  draftRepo:              DraftRepository;
-  officeHoursRepo:        OfficeHoursRepository;
-  facultyAnalyticsRepo:   FacultyAnalyticsRepository;
-  activityLogRepo:        ActivityLogRepository;
+  draftRepo:              IDraftRepository;
+  officeHoursRepo:        IOfficeHoursRepository;
+  facultyAnalyticsRepo:   IFacultyAnalyticsRepository;
+  activityLogRepo:        IActivityLogRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
   const repoDb = (name: string): Db => withRepositoryDbLogger(db, name, logger);
+  const quizAttemptDb = repoDb("QuizAttemptRepository");
+  const practicalDb = repoDb("PracticalActivityRepository");
+  const activityAttachmentRepo = new ActivityAttachmentRepository(practicalDb, logger);
+  const activitySubmissionRepo = new ActivitySubmissionRepository(practicalDb, logger);
+  const quizAttemptLifecycleRepo = new QuizAttemptLifecycleRepository(quizAttemptDb, logger);
+  const quizAttemptQueryRepo = new QuizAttemptQueryRepository(quizAttemptDb, logger);
 
   return {
     attendanceQueryRepo:    new AttendanceQueryService(repoDb("AttendanceQueryService")),
@@ -137,8 +151,8 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     questionTagRepo:        new QuestionTagRepository(repoDb("QuestionTagRepository"), logger),
     quizReadRepo:           new QuizReadRepository(repoDb("QuizReadRepository"), logger),
     quizWriteRepo:          new QuizWriteRepository(repoDb("QuizWriteRepository"), logger),
-    quizAttemptRepo:        new QuizAttemptRepository(repoDb("QuizAttemptRepository"), logger),
-    practicalRepo:          new PracticalActivityRepository(repoDb("PracticalActivityRepository"), logger),
+    quizAttemptRepo:        new QuizAttemptRepository(quizAttemptLifecycleRepo, quizAttemptQueryRepo),
+    practicalRepo:          new PracticalActivityRepository(practicalDb, logger, activityAttachmentRepo, activitySubmissionRepo),
     superAdminRepo:         new SuperAdminRepository(repoDb("SuperAdminRepository")),
     facultyManagerRepo:     new FacultyManagerRepository(repoDb("FacultyManagerRepository")),
     loginCandidateRepo:     new LoginCandidateRepository(repoDb("LoginCandidateRepository")),

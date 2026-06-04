@@ -14,17 +14,16 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToActivity } from "./practicalActivityRowMappers";
-import { ActivityAttachmentRepository } from "./ActivityAttachmentRepository";
-import { ActivitySubmissionRepository } from "./ActivitySubmissionRepository";
+import type { IActivityAttachmentRepository } from "../../../Domain/repositories/knowledge/practical/IActivityAttachmentRepository";
+import type { IActivitySubmissionRepository } from "../../../Domain/repositories/knowledge/practical/IActivitySubmissionRepository";
 
 export class PracticalActivityRepository implements IPracticalActivityRepository {
-  private readonly attachmentRepo: ActivityAttachmentRepository;
-  private readonly submissionRepo: ActivitySubmissionRepository;
-
-  constructor(private readonly db: Db, private readonly logger: ILogger) {
-    this.attachmentRepo = new ActivityAttachmentRepository(db, logger);
-    this.submissionRepo = new ActivitySubmissionRepository(db, logger);
-  }
+  constructor(
+    private readonly db: Db,
+    private readonly logger: ILogger,
+    private readonly attachmentRepo: IActivityAttachmentRepository,
+    private readonly submissionRepo: IActivitySubmissionRepository,
+  ) {}
 
   // ── Activity CRUD ────────────────────────────────────────────────────────────
 

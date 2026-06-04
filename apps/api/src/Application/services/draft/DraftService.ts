@@ -1,8 +1,9 @@
-import type { DraftRepository, DraftContent, DraftDto } from "../../../Infrastructure/repositories/draft/DraftRepository";
+import type { DraftContent, DraftDto } from "../../../Domain/dto/draft/DraftDto";
+import type { IDraftRepository } from "../../../Domain/repositories/draft/IDraftRepository";
 import type { Result } from "../../../shared/result";
 
 export class DraftService {
-  constructor(private readonly draftRepo: DraftRepository) {}
+  constructor(private readonly draftRepo: IDraftRepository) {}
 
   save(
     assistantId: number,

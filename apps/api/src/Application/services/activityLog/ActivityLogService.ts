@@ -1,9 +1,11 @@
-import type { ActivityLogRepository, ActivityLogDto, LogEntryInput } from "../../../Infrastructure/repositories/activityLog/ActivityLogRepository";
+import type { ActivityLogDto, LogEntryInput } from "../../../Domain/dto/activityLog/ActivityLogDto";
+import type { IActivityLogRepository } from "../../../Domain/repositories/activityLog/IActivityLogRepository";
+import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 import type { Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 
-export class ActivityLogService {
-  constructor(private readonly repo: ActivityLogRepository) {}
+export class ActivityLogService implements IActivityLogService {
+  constructor(private readonly repo: IActivityLogRepository) {}
 
   log(entry: LogEntryInput): Promise<void> {
     return this.repo.log(entry);
