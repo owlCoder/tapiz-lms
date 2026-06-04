@@ -34,6 +34,21 @@ export class OfficeHoursService {
     return this.repo.findSlotsBySubject(subjectId);
   }
 
+  updateSlot(
+    assistantId: number,
+    id: number,
+    data: {
+      subjectId?: number | null;
+      startsAt: Date;
+      endsAt: Date;
+      location?: string;
+      maxBookings?: number;
+      notes?: string;
+    },
+  ): Promise<Result<SlotDto>> {
+    return this.repo.updateSlot(id, assistantId, data);
+  }
+
   deleteSlot(assistantId: number, id: number): Promise<Result<boolean>> {
     return this.repo.deleteSlot(id, assistantId);
   }

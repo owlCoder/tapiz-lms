@@ -5,6 +5,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import {
   createSlotBodySchema,
+  updateSlotBodySchema,
   slotIdParamSchema,
   subjectIdParamSchema,
   bookSlotBodySchema,
@@ -40,6 +41,21 @@ export function createOfficeHoursRouter(service: OfficeHoursService): Hono {
   r.get("/slots/:slotId/bookings", authenticate, authorize("assistant"), async (c) => {
     const { slotId } = parseParams(c, slotIdParamSchema);
     const result = await service.getSlotBookings(c.get("user").sub, slotId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.patch("/slots/:slotId", authenticate, authorize("assistant"), async (c) => {
+    const { slotId } = parseParams(c, slotIdParamSchema);
+    const body = await parseBody(c, updateSlotBodySchema);
+    const result = await service.updateSlot(c.get("user").sub, slotId, {
+      subjectId: body.subjectId,
+      startsAt: new Date(body.startsAt),
+      endsAt: new Date(body.endsAt),
+      location: body.location,
+      maxBookings: body.maxBookings,
+      notes: body.notes,
+    });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
