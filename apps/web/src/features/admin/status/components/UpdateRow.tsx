@@ -1,6 +1,6 @@
-﻿import { useState } from "react";
-import { Check, Info, Trash } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { useState } from "react";
+import { Check, Info, Trash } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { adminInputClass as iS } from "../../components/adminFormStyles";
 import { LANG_LABELS } from "../constants";
 import type { IncidentUpdate, Langs } from "../types";
@@ -51,7 +51,7 @@ export function UpdateRow({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 font-mono text-[9px] leading-tight mb-0.5 text-txt-3">
             <span>{time}</span>
-            <span className="text-txt-4">·</span>
+            <span className="text-txt-4">�</span>
             <span>{date}</span>
           </div>
           <p className="text-[12px] leading-snug cursor-pointer select-none text-txt-1" onClick={() => setExpanded((o) => !o)}>
@@ -85,7 +85,7 @@ export function UpdateRow({
                     translations[k] ? (
                       <div key={k} className="flex gap-2 items-start">
                         <span className="font-mono text-[9px] tracking-widest uppercase shrink-0 pt-0.5 w-8 text-txt-4">
-                          {k === "sr-Cyrl" ? "СР" : k.toUpperCase()}
+                          {k === "sr-Cyrl" ? "??" : k.toUpperCase()}
                         </span>
                         <span className="text-[11px] leading-snug text-txt-2">
                           {translations[k]}
@@ -123,3 +123,5 @@ export function UpdateRow({
     </div>
   );
 }
+
+

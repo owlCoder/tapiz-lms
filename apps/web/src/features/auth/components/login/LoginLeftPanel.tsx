@@ -1,4 +1,4 @@
-import { LogoMark } from "../../../../shared/components/icons";
+import { LogoMark } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 declare const __APP_VERSION__: string;
@@ -143,3 +143,4 @@ export default function LoginLeftPanel() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import { ChevronDown } from "../../../../shared/components/icons";
+import { ChevronDown } from "@tapiz/ui";
 import type { Subject } from "../../../../shared/models/Subject";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -39,3 +39,4 @@ export function SubjectPicker({ label, value, onChange, subjects, exclude, color
     </div>
   );
 }
+

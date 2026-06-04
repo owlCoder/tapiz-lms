@@ -1,7 +1,7 @@
 // Line chart showing a single student's cumulative attendance rate over time.
 import { Line } from "react-chartjs-2";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
-import { Info } from "../../../../shared/components/icons";
+import { Info } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { StudentProgressPoint } from "../../utils/studentProgressSeries";
 
@@ -72,3 +72,4 @@ export function StudentRateTrendChart({ points }: Props) {
     />
   );
 }
+

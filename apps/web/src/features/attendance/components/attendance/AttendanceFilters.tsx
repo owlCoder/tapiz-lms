@@ -1,7 +1,7 @@
 // Filter bar for the attendances list: search, date, session-number, and session-type selectors.
 import { useTranslation } from "react-i18next";
-import { Search, X } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Search, X } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { TypeFilterBar } from "../sessions/TypeFilterBar";
 import type { SessionType } from "../../../../constants/SessionTypes";
 

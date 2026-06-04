@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Info } from "../../../../shared/components/icons";
+import { Info } from "@tapiz/ui";
 import { ExternalIcon } from "./AppInfoIcons";
 import { StatusDot } from "./StatusDot";
 import type { AppInfoHeaderProps } from "./types";
@@ -27,3 +27,4 @@ export function AppInfoHeader({ allOk, anyDown, overallConfig, overallStatus, st
     </div>
   );
 }
+

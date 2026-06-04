@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Check, X } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { Edit, Plus } from "../../../shared/components/icons";
+import { Check, X } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { Edit, Plus } from "@tapiz/ui";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
 import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";
@@ -144,3 +144,4 @@ export function SubjectForm({
     </div>
   );
 }
+

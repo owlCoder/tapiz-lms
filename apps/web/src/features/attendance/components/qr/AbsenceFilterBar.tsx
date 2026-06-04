@@ -1,9 +1,9 @@
 // Filter strip: zero/low/all pills with icons, search input, CSV export button.
 import { useTranslation } from "react-i18next";
-import { Download, Alert, Users, UserMinus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Download, Alert, Users, UserMinus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
-import { Tooltip } from "../../../../shared/components/ui/Tooltip";
+import { Tooltip } from "@tapiz/ui";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
 
 interface Props {
@@ -68,3 +68,4 @@ export function AbsenceFilterBar({
     </div>
   );
 }
+

@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { adminService } from "../../services/adminService";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Trash, Image } from "../../../../shared/components/icons";
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
+import { Button } from "@tapiz/ui";
+import { Trash, Image } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
 
 interface Props {
   facultyId: number;
@@ -180,3 +180,4 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
     </td>
   );
 }
+

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
-import { UserMinus, X } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { UserMinus, X } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { adminInputClass as inputClassName } from "../../../admin";
 import type { FMAssistantRow } from "./types";
 
@@ -168,3 +168,4 @@ export function FMChairAssistantsPanel({
     </section>
   );
 }
+

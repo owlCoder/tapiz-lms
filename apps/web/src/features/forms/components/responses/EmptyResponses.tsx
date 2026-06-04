@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import * as Icon from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 interface EmptyResponsesProps {
   onCopyLink: () => void;
@@ -21,3 +21,4 @@ export function EmptyResponses({ onCopyLink }: EmptyResponsesProps) {
     </div>
   );
 }
+

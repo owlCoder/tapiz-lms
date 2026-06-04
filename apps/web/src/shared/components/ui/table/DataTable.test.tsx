@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { DataTable } from "./DataTable";
-import type { Column } from "./types";
+import { DataTable, type Column } from "@tapiz/ui";
 
 interface Person {
   id: string;

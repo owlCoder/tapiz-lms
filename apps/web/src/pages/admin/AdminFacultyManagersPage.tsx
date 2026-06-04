@@ -2,10 +2,10 @@ import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { Plus, UserCog } from "../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Plus, UserCog } from "@tapiz/ui";
 import {
   adminService,
   AdminSearchInput,
@@ -227,3 +227,4 @@ export default function AdminFacultyManagersPage() {
     </Layout>
   );
 }
+

@@ -3,7 +3,7 @@ import { Bar } from "react-chartjs-2";
 import { pct } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
-import { BarChart } from "../../../../shared/components/icons";
+import { BarChart } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
@@ -59,3 +59,4 @@ export function DistributionChart({ matrix }: { matrix: AttendanceMatrix }) {
     />
   );
 }
+

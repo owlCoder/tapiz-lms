@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 
 export function MaterialsEmptyState() {
   const { t } = useTranslation("subjects");
@@ -11,3 +11,4 @@ export function MaterialsEmptyState() {
     </div>
   );
 }
+

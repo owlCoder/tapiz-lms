@@ -4,10 +4,10 @@ import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "../../services/scoreSheetService";
 import { subjectService } from "../../../../features/subjects";
-import { X, Check, ArrowRight, Repeat } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
-import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
+import { X, Check, ArrowRight, Repeat } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
+import { BaseModal } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface SheetOption {
@@ -173,4 +173,5 @@ export function TransferWizard({ sheet, onClose, onDone }: {
     </BaseModal>
   );
 }
+
 

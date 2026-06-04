@@ -1,4 +1,4 @@
-import { CheckCircle } from "../../../../shared/components/icons";
+import { CheckCircle } from "@tapiz/ui";
 
 interface PresentRowProps {
   id: number;
@@ -27,3 +27,4 @@ export function PresentStudentRow({ firstName, lastName, smer, indexNumber, enro
     </>
   );
 }
+

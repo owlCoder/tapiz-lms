@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { RefreshCw } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { RefreshCw } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import type { UpdateActionButtonProps } from "./types";
 
 export function UpdateActionButton({ status, onStartCheck }: UpdateActionButtonProps) {
@@ -19,3 +19,4 @@ export function UpdateActionButton({ status, onStartCheck }: UpdateActionButtonP
     </Button>
   );
 }
+

@@ -1,8 +1,8 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { Bell, CheckCircle, X } from "@tapiz/ui";
 import { useNotifications } from "../../../../features/dashboard";
-import { Bell, CheckCircle, X } from "../../icons";
 
 function formatTime(iso: string) {
   const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -199,4 +199,3 @@ export function NotificationBell({ className = "" }: { className?: string }) {
     </>
   );
 }
-

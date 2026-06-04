@@ -1,14 +1,9 @@
-import { useSetAtom } from "jotai";
-import { useCallback } from "react";
-import { toastAtom } from "../../store/toast";
+import { useToast as useTapizToast } from "@tapiz/ui";
 
 export function useToast(durationMs = 5000) {
-  const setToast = useSetAtom(toastAtom);
+  const toast = useTapizToast();
 
-  const showToast = useCallback((message: string, ok: boolean) => {
-    setToast({ message, ok, durationMs });
-    setTimeout(() => setToast(null), durationMs);
-  }, [setToast, durationMs]);
-
-  return { showToast };
+  return {
+    showToast: (message: string, ok: boolean) => toast.showToast(message, ok, durationMs),
+  };
 }

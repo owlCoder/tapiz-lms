@@ -1,6 +1,6 @@
 // KPI strip: no-shows count, % of enrolled, total sessions scoped to filter.
 import { useTranslation } from "react-i18next";
-import { Users, Alert, CheckCircle } from "../../../../shared/components/icons";
+import { Users, Alert, CheckCircle } from "@tapiz/ui";
 
 interface Props {
   totalEnrolled: number;
@@ -60,3 +60,4 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
     </div>
   );
 }
+

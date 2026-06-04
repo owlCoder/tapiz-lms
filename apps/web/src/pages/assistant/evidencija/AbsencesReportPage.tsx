@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { PageHeader } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
 import { AbsencePanel } from "../../../features/attendance";
-import { UserMinus } from "../../../shared/components/icons";
+import { UserMinus } from "@tapiz/ui";
 import type { Subject } from "../../../shared/models/Subject";
 
 export default function AbsencesReportPage() {
@@ -46,4 +46,6 @@ export default function AbsencesReportPage() {
     </Layout>
   );
 }
+
+
 

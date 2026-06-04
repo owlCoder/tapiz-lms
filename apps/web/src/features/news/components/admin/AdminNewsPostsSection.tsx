@@ -1,4 +1,4 @@
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import type { NewsPost } from "../../models";
 import { NewsPostCard } from "./NewsPostCard";
 import { NewsStateMessage } from "../public";
@@ -75,3 +75,4 @@ export function AdminNewsPostsSection({
     </div>
   );
 }
+

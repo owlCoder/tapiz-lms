@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Repeat, History } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Tooltip } from "../../../../shared/components/ui/Tooltip";
+import { Repeat, History } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { Tooltip } from "@tapiz/ui";
 import { ExportDropdown } from "./ExportDropdown";
 
 interface SheetActionBarProps {
@@ -47,3 +47,4 @@ export function SheetActionBar({ onExcelExport, onPdfExport, onBulkImport, onTra
     </div>
   );
 }
+

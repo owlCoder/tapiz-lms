@@ -1,5 +1,5 @@
-import { ActionMenu } from "../../../../../shared/components/ui/actions/ActionMenu";
-import { BarChart, Copy, Edit, Trash } from "../../../../../shared/components/icons";
+import { ActionMenu } from "@tapiz/ui";
+import { BarChart, Copy, Edit, Trash } from "@tapiz/ui";
 import type { QuizSummaryDto } from "../../../models/Quiz";
 
 const QUIZ_STATUS_CLASSES: Record<QuizSummaryDto["status"], string> = {
@@ -104,3 +104,4 @@ export function QuizListItem({
     </div>
   );
 }
+

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../shared/queryKeys";
-import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 import { quizService } from "../../services/knowledgeService";
 import {
   QuestionStatsEmptyState,
@@ -46,3 +46,4 @@ export function QuizQuestionStats({ quizId }: QuizQuestionStatsProps) {
     </div>
   );
 }
+

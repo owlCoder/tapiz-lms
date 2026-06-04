@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import * as Icon from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
 import { PostCard } from "../post-card";
@@ -93,3 +93,4 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
     </div>
   );
 }
+

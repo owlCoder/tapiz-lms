@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Trash, Edit, Check, X } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Trash, Edit, Check, X } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import type { TodoSummaryDto } from "../models/TodoDto";
 
 interface Props {
@@ -122,3 +122,4 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: Props) {
     </div>
   );
 }
+

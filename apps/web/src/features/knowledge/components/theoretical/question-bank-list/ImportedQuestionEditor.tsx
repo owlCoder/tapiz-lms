@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Plus, Trash } from "../../../../../shared/components/icons";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Plus, Trash } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { ImportedOptionRow } from "./ImportedOptionRow";
 import type { ImportedQuestionEditorProps, QuestionType } from "./types";
 import { ensureValidOptions, getTagsCsv, parseTagsCsv } from "./utils";
@@ -79,3 +79,4 @@ export function ImportedQuestionEditor({ question, index, onChange, onDelete }: 
     </div>
   );
 }
+

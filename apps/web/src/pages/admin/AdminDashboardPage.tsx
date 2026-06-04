@@ -5,10 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 import { adminService } from "../../features/admin";
 import { MaintenanceCard, AdminDrawer } from "../../features/dashboard";
-import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "../../shared/components/icons";
+import { University as UniversityIcon, Faculty, Layers, Grid, Users, UserCheck, CheckSquare } from "@tapiz/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { AdminKpiCard } from "../../features/admin/components";
@@ -172,5 +172,7 @@ export default function AdminDashboardPage() {
     </Layout>
   );
 }
+
+
 
 

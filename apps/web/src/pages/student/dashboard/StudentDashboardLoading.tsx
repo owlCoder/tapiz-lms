@@ -1,5 +1,4 @@
-import { SkeletonKpiCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
-import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton, SkeletonKpiCard } from "@tapiz/ui";
 
 export function StudentDashboardLoading() {
   return (
@@ -10,7 +9,9 @@ export function StudentDashboardLoading() {
         <Skeleton className="h-7 w-28" />
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[0, 1, 2, 3].map((i) => <SkeletonKpiCard key={i} delay={i * 60} />)}
+        {[0, 1, 2, 3].map((i) => (
+          <SkeletonKpiCard key={i} delay={i * 60} />
+        ))}
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="flex flex-col items-center gap-6 border border-border bg-ink-200 px-6 py-8 sm:flex-row">

@@ -4,8 +4,8 @@ import type { AttendanceStats } from "../../../../shared/models/AttendanceStats"
 import { pct } from "../../../../utils/math";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
-import { SectionTitle } from "../../../../shared/components/shared/SectionTitle";
-import { Icons } from "../../../../shared/components/icons";
+import { SectionTitle } from "@tapiz/ui";
+import { Icons } from "@tapiz/ui";
 
 
 interface Props {
@@ -69,3 +69,4 @@ export function PerformerTable({ stats, absenceThreshold }: Props) {
     </div>
   );
 }
+

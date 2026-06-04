@@ -1,4 +1,4 @@
-import { Compare } from "../../../../shared/components/icons";
+import { Compare } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface DirectComparisonProps {
@@ -120,3 +120,4 @@ export function DirectComparison({
     </div>
   );
 }
+

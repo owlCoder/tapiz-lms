@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation, Trans } from "react-i18next";
-import { CheckCircle, QrCode, Users, Activity, X } from "../../../../shared/components/icons";
+import { CheckCircle, QrCode, Users, Activity, X } from "@tapiz/ui";
 
 export function QrStep({ onFinish }: { onFinish: () => void }) {
   const navigate = useNavigate();
@@ -49,3 +49,4 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
     </div>
   );
 }
+

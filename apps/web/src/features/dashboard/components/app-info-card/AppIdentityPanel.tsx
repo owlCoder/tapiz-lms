@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { LogoMark } from "../../../../shared/components/icons";
+import { LogoMark } from "@tapiz/ui";
 import { ArrowIcon } from "./AppInfoIcons";
 import type { AppIdentityPanelProps } from "./types";
 
@@ -60,3 +60,4 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
     </div>
   );
 }
+

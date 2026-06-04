@@ -1,4 +1,4 @@
-import { Grid, Table } from "../../../../shared/components/icons";
+import { Grid, Table } from "@tapiz/ui";
 import { Badge } from "./DiffBadge";
 
 interface VersionDiffToolbarProps {
@@ -62,3 +62,4 @@ export function VersionDiffToolbar({
     </div>
   );
 }
+

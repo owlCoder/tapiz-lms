@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PostForm } from "../post-form";
 import { PostAttachmentList } from "../PostAttachmentList";
-import { ActionMenu } from "../../../../shared/components/ui/actions/ActionMenu";
-import * as Icon from "../../../../shared/components/icons";
+import { ActionMenu } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import { postService } from "../../services/postService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { PostDetailDto } from "../../models/PostDetailDto";
@@ -147,3 +147,4 @@ export function AssistantPostRow({
     </div>
   );
 }
+

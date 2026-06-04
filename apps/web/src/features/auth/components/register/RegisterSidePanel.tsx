@@ -1,6 +1,6 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, LogoMark } from "../../../../shared/components/icons";
+import { Check, LogoMark } from "@tapiz/ui";
 
 interface RegisterSidePanelProps {
   step: number;
@@ -28,7 +28,7 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
         <LogoMark size={50} className="bg-primary-900 text-white" />
         <div>
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">Tapiz LMS</div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">RELEASE · v{appVersion}</div>
+          <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">RELEASE � v{appVersion}</div>
         </div>
       </div>
 
@@ -101,3 +101,5 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
     </div>
   );
 }
+
+

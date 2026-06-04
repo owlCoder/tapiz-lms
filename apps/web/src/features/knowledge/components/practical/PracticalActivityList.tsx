@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import { PracticalActivityDetail } from "./PracticalActivityDetail";
 import {
   PracticalActivitiesEmptyState,
@@ -89,3 +89,4 @@ export function PracticalActivityList({ subjectId }: PracticalActivityListProps)
     </div>
   );
 }
+

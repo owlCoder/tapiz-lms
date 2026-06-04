@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
 import { quizService } from "../../../services/knowledgeService";
-import { Skeleton } from "../../../../../shared/components/ui/skeleton/Skeleton";
-import { Check, CheckSquare, X } from "../../../../../shared/components/icons";
+import { Skeleton } from "@tapiz/ui";
+import { Check, CheckSquare, X } from "@tapiz/ui";
 
 interface AttemptAnswerPanelProps {
   attemptId: number;
@@ -85,3 +85,4 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
     </div>
   );
 }
+

@@ -2,14 +2,14 @@
 import { useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useAuth } from "../../../features/auth";
-import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 import { PasswordChangeForm } from "./PasswordChangeForm";
 import { ProfileCard } from "./SettingsProfileCard";
 import { TwoFactorRow } from "./TwoFactorRow";
 import { useProfile } from "../hooks/useProfile";
 import { useFacultyManagerProfile, useAdminProfile } from "../hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
-import { Ban, ChevronRight, Edit, LockIcon, QrCode, Shield } from "../../../shared/components/icons";
+import { Ban, ChevronRight, Edit, LockIcon, QrCode, Shield } from "@tapiz/ui";
 import { SRow } from "./shared/SRow";
 import { SettingsCard } from "./shared/SettingsCard";
 import { DeactivationForm } from "./DeactivationForm";
@@ -186,3 +186,4 @@ export function AccountSection() {
     </div>
   );
 }
+

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
-import { CheckSquare } from "../../shared/components/icons";
+import { PageHeader } from "@tapiz/ui";
+import { CheckSquare } from "@tapiz/ui";
 import { useTodos, useTodoMutations, TodoList, TodoAddForm } from "../../features/todos";
 import { useToast } from "../../shared/hooks/useToast";
 
@@ -84,3 +84,4 @@ export default function TodosPage() {
     </Layout>
   );
 }
+

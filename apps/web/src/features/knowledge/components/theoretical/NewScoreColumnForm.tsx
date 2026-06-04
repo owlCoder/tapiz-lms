@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { scoreSheetService } from "../../../../features/scoresheet";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import * as Icon from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 const INPUT_STYLE = { background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" };
 
@@ -77,4 +77,5 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
     </div>
   );
 }
+
 

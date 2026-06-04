@@ -1,4 +1,4 @@
-import { Skeleton } from "../../../../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 
 export function QuizQuestionStatsSkeleton() {
   return (
@@ -9,3 +9,4 @@ export function QuizQuestionStatsSkeleton() {
     </div>
   );
 }
+

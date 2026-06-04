@@ -1,9 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { X } from "@tapiz/ui";
 import { Section } from "../../../../types/SettingsDialog";
 import { NAV_SECTION_IDS, NAV_ICONS } from "../../../../config/settingsConstants";
-import { X } from "../../icons";
 import { AboutSection } from "../../../../features/settings";
 import { AccountSection } from "../../../../features/settings";
 import { MobileNav } from "../../../../features/settings";
@@ -60,4 +60,3 @@ export function SettingsDialog({ onClose }: SettingsDialogProps) {
     document.body
   );
 }
-

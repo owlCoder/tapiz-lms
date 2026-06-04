@@ -1,7 +1,7 @@
 import React from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Link } from "react-router-dom";
-import { LogoMark } from "../../../shared/components/icons";
+import { LogoMark } from "@tapiz/ui";
 
 declare const __APP_VERSION__: string;
 
@@ -91,3 +91,4 @@ export function AboutSection() {
     </div>
   );
 }
+

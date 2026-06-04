@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../shared/components/icons";
+import { ConfirmDialog } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import type { QuizAttemptInProgressProps } from "./types";
 import { AttemptTopBar } from "./AttemptTopBar";
 import { AttemptQuestionNav } from "./AttemptQuestionNav";
@@ -73,3 +73,4 @@ export function AttemptInProgressView({
     </div>
   );
 }
+

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
-import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
+import * as Icon from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { BaseModal } from "@tapiz/ui";
 import { PostFormAttachmentsSection } from "../post-form/PostFormAttachmentsSection";
 import { PostFormFields } from "../post-form/PostFormFields";
 import { PostPublishToggle } from "../post-form/PostPublishToggle";
@@ -65,4 +65,5 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
     </BaseModal>
   );
 }
+
 

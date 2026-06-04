@@ -1,4 +1,4 @@
-import { CheckCircle, RefreshCw } from "../../../../shared/components/icons";
+import { CheckCircle, RefreshCw } from "@tapiz/ui";
 import type { UpdateStatusIconProps } from "./types";
 
 export function UpdateStatusIcon({ status, isSuccess }: UpdateStatusIconProps) {
@@ -16,3 +16,4 @@ export function UpdateStatusIcon({ status, isSuccess }: UpdateStatusIconProps) {
     </div>
   );
 }
+

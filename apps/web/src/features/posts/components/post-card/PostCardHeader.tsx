@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import type { PostSummaryDto } from "../../models/PostSummaryDto";
 import { timeAgo } from "./utils";
 
@@ -50,3 +50,4 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
     </div>
   );
 }
+

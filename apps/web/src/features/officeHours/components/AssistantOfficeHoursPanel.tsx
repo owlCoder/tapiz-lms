@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { useAssistantSlots, useDeleteSlot } from "../hooks/useOfficeHours";
 import { SlotCard } from "./SlotCard";
 import { CreateSlotForm } from "./CreateSlotForm";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import * as Icon from "../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 type Tab = "upcoming" | "past";
 
@@ -81,3 +81,5 @@ export function AssistantOfficeHoursPanel() {
     </div>
   );
 }
+
+

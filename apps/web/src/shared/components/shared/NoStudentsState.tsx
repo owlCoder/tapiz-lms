@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-import { Users } from "../icons";
+import { Users } from "@tapiz/ui";
 
 interface Props {
   message?: string;

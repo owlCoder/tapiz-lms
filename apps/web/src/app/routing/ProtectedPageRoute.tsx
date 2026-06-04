@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ErrorBoundary } from "../../shared/components/ui/feedback/ErrorBoundary";
+import { ErrorBoundary } from "@tapiz/ui";
 import { ProtectedRoute } from "../../features/auth";
 
 interface ProtectedPageRouteProps {

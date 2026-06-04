@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import type { Subject } from "../../../shared/models/Subject";
 import { useBrowsableSubjects, useEnrolledSubjects, useSelfEnroll, useSelfUnenroll } from "../hooks/useSubjectQueries";
 import { usePlan } from "../../plan/hooks/usePlan";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { ArrowRight, Plus, UserPlus, Check } from "../../../shared/components/icons";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { Button } from "@tapiz/ui";
+import { ArrowRight, Plus, UserPlus, Check } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 
@@ -154,3 +154,5 @@ function SubjectEnrollCard({ subject, enrolled, loading, delay, disableEnroll, o
     </div>
   );
 }
+
+

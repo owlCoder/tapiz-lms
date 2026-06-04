@@ -1,4 +1,4 @@
-import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 
 function ActivityDaySkeleton({ rows }: { rows: number }) {
   return (
@@ -27,3 +27,4 @@ export function ActivityTimelineSkeleton() {
     </div>
   );
 }
+

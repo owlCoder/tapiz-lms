@@ -1,4 +1,4 @@
-﻿import { CheckCircle } from "../../../../shared/components/icons";
+import { CheckCircle } from "@tapiz/ui";
 
 interface RegisterSuccessViewProps {
   t: (key: string) => string;
@@ -23,3 +23,4 @@ export function RegisterSuccessView({ t }: RegisterSuccessViewProps) {
     </div>
   );
 }
+

@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRef, useEffect, useState } from "react";
 import { authService } from "../../../services/authService";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
-import { X, Alert, Ban } from "../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { X, Alert, Ban } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";
 
@@ -93,3 +93,4 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
     </div>
   );
 }
+

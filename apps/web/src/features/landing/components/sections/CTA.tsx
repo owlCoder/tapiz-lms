@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
+import { ArrowRight } from "@tapiz/ui";
 import { useAuth } from "../../../../features/auth";
-import { ArrowRight } from "../icons/LandingIcons";
 
 export function CTA() {
   const { t } = useNamespace('landing');
@@ -41,4 +41,3 @@ export function CTA() {
     </section>
   );
 }
-

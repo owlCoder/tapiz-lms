@@ -1,4 +1,4 @@
-import { CheckCircle } from "../../../shared/components/icons";
+import { CheckCircle } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface SendNotificationSuccessProps {
@@ -18,4 +18,5 @@ export function SendNotificationSuccess({ sent }: SendNotificationSuccessProps) 
     </div>
   );
 }
+
 

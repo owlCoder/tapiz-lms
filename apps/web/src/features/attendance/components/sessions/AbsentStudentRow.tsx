@@ -1,4 +1,4 @@
-import { X } from "../../../../shared/components/icons";
+import { X } from "@tapiz/ui";
 
 interface AbsentRowProps {
   firstName: string;
@@ -22,3 +22,4 @@ export function AbsentStudentRow({ firstName, lastName, smer, indexNumber, enrol
     </>
   );
 }
+

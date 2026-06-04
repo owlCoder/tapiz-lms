@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Book, Info, Plus, X } from "../../../shared/components/icons";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { Book, Info, Plus, X } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { InfoBanner } from "@tapiz/ui";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { SkeletonSubjectCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
+import { SkeletonPageHeader } from "@tapiz/ui";
 import {
   SubjectDetailPanel,
   SubjectForm,
@@ -173,3 +173,5 @@ export default function SubjectsPage() {
     </Layout>
   );
 }
+
+

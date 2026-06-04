@@ -1,4 +1,4 @@
-import * as Icon from "../../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 
 interface DetailModalHeaderProps {
   title: string;
@@ -43,3 +43,4 @@ export function DetailModalHeader({
     </div>
   );
 }
+

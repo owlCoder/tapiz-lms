@@ -14,18 +14,18 @@ import {
 import { useSubjectStudents } from "../../../features/subjects";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { PageHeader } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { usePdfExport } from "../../../features/analytics";
 import { useToast } from "../../../shared/hooks/useToast";
 import type { Attendance } from "../../../shared/models/Attendance";
 import type { Subject } from "../../../shared/models/Subject";
-import { CheckSquare, Pdf, Trash } from "../../../shared/components/icons";
+import { CheckSquare, Pdf, Trash } from "@tapiz/ui";
 import { SessionType } from "../../../constants/SessionTypes";
-import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { SkeletonTable } from "@tapiz/ui";
+import { InfoBanner } from "@tapiz/ui";
 const PAGE_SIZE = 50;
 export default function AttendancesPage() {
   "use no memo";
@@ -245,3 +245,5 @@ export default function AttendancesPage() {
     </Layout>
   );
 }
+
+

@@ -16,19 +16,24 @@ vi.mock("../../../shared/components/layout/UILayout", () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
-vi.mock("../../../shared/components/shared/PageHeader", () => ({
-  PageHeader: ({ title, subtitle, action }: { title: string; subtitle: string; action?: React.ReactNode }) => (
-    <div>
-      <h1>{title}</h1>
-      <p>{subtitle}</p>
-      {action}
-    </div>
-  ),
-}));
-
-vi.mock("../../../shared/components/shared/InfoBanner", () => ({
-  InfoBanner: ({ text }: { text: string }) => <div>{text}</div>,
-}));
+vi.mock("@tapiz/ui", async () => {
+  const actual = await vi.importActual<typeof import("@tapiz/ui")>("@tapiz/ui");
+  return {
+    ...actual,
+    PageHeader: ({ title, subtitle, action }: { title: string; subtitle: string; action?: React.ReactNode }) => (
+      <div>
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
+        {action}
+      </div>
+    ),
+    InfoBanner: ({ text }: { text: string }) => <div>{text}</div>,
+    User: () => <span>user-icon</span>,
+    Book: () => <span>book-icon</span>,
+    Search: () => <span>search-icon</span>,
+    X: () => <span>x-icon</span>,
+  };
+});
 
 vi.mock("../../../shared/components/layout/avatar/UserInitialsAvatar", () => ({
   UserInitialsAvatar: () => <div>avatar</div>,
@@ -38,12 +43,6 @@ vi.mock("../../../shared/components/ui/skeleton/StudentsTrendSkeleton", () => ({
   SkeletonStudentsTrendPage: () => <div>loading</div>,
 }));
 
-vi.mock("../../../shared/components/icons", () => ({
-  User: () => <span>user-icon</span>,
-  Book: () => <span>book-icon</span>,
-  Search: () => <span>search-icon</span>,
-  X: () => <span>x-icon</span>,
-}));
 
 vi.mock("../../../features/students", () => ({
   useStudents: () => ({
@@ -133,3 +132,5 @@ describe("StudentTrendPage", () => {
     expect(screen.getByText("card:Databases")).toBeInTheDocument();
   });
 });
+
+

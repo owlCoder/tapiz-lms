@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FileText } from "../../../../../shared/components/icons";
+import { FileText } from "@tapiz/ui";
 import type { NavbarItem, NavbarTranslationFn } from "../types";
 
 type MobileDrawerProps = {
@@ -76,3 +76,4 @@ export function MobileDrawer({ dashboardHref, isAuthenticated, isLoading, naviga
     </>
   );
 }
+

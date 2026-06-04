@@ -1,5 +1,5 @@
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { materialService } from "../../services/materialService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";
@@ -53,3 +53,4 @@ export function MaterialCard({ material }: MaterialCardProps) {
     </div>
   );
 }
+

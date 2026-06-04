@@ -1,6 +1,6 @@
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { Checkbox } from "../../../../../shared/components/ui/forms/Checkbox";
-import { Check, Refresh, X } from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Checkbox } from "@tapiz/ui";
+import { Check, Refresh, X } from "@tapiz/ui";
 import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuizFormState } from "./types";
 
@@ -202,3 +202,4 @@ export function QuizQuestionSelectionSection({
     </div>
   );
 }
+

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { PostEditor } from "../../../../posts/components/PostEditor";
-import * as Icon from "../../../../../shared/components/icons";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import * as Icon from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { ACTIVITY_TYPES } from "./constants";
 import type { ActivityFormMode, ActivityFormState } from "./types";
 
@@ -147,3 +147,4 @@ export function PracticalActivityForm({
     </div>
   );
 }
+

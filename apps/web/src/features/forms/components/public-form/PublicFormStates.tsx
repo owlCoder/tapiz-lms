@@ -1,5 +1,5 @@
-import { Alert, Check, Clock } from "../../../../shared/components/icons";
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { Alert, Check, Clock } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
 import { formatPublicFormDateTime } from "./utils";
 import type { PublicFormStatus } from "./types";
 
@@ -66,3 +66,4 @@ export function PublicFormUnavailable({ title, message, variant = "error", openA
     </div>
   );
 }
+

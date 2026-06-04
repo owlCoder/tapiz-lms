@@ -4,9 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "../../shared/components/icons";
-import { FormError } from "../../shared/components/ui/feedback/FormError";
-import { Button } from "../../shared/components/ui/forms/Button";
+import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { LoginLeftPanel, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
 
@@ -169,3 +169,4 @@ export default function ResetPasswordPage() {
     </div>
   );
 }
+

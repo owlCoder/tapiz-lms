@@ -1,11 +1,11 @@
-﻿import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Field } from "../../components/Field";
 import { adminInputClass as iS } from "../../components/adminFormStyles";
 import { adminService } from "../../services/adminService";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Check, X } from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Check, X } from "@tapiz/ui";
 import type { Severity } from "../types";
 
 interface NewIncidentFormProps {
@@ -78,3 +78,4 @@ export function NewIncidentForm({ onClose }: NewIncidentFormProps) {
     </div>
   );
 }
+

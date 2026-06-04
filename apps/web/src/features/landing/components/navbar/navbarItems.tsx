@@ -1,4 +1,4 @@
-import { CreditCard, HelpCircle, NavAnalytics, NavQrAttendance, NavScoresheet, NavSecurity } from "../../../../shared/components/icons";
+import { CreditCard, HelpCircle, NavAnalytics, NavQrAttendance, NavScoresheet, NavSecurity } from "@tapiz/ui";
 import type { NavbarItem, NavbarTranslationFn } from "./types";
 
 const PRODUCT_ICONS = [<NavQrAttendance />, <NavScoresheet />, <NavAnalytics />, <NavSecurity />];
@@ -19,3 +19,4 @@ export function createNavigationItems(t: NavbarTranslationFn): NavbarItem[] {
     { label: t("navbar.docs"), href: "https://owlcoder.github.io/tapiz-docs/", icon: <HelpCircle />, external: true },
   ];
 }
+

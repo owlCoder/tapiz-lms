@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Trash, Compare } from "../../../../shared/components/icons";
+import { Trash, Compare } from "@tapiz/ui";
 import type { SheetVersionSummary } from "../../../../shared/models/SheetVersion";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -117,3 +117,4 @@ export function VersionMobileCards({
     </div>
   );
 }
+

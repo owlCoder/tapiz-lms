@@ -1,4 +1,4 @@
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
+import { FormError } from "@tapiz/ui";
 import { PostFormActions } from "./PostFormActions";
 import { PostFormAttachmentsSection } from "./PostFormAttachmentsSection";
 import { PostFormFields } from "./PostFormFields";
@@ -93,3 +93,4 @@ export function PostForm({
     </div>
   );
 }
+

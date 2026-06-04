@@ -1,7 +1,7 @@
 import type { ChangeEvent, RefObject } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import * as Icon from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { ALLOWED_ACCEPT, MATERIAL_LABEL_CLASSNAME } from "./constants";
 import { PendingFileList } from "./PendingFileList";
@@ -72,3 +72,4 @@ export function MaterialFormAttachmentsSection({
     </div>
   );
 }
+

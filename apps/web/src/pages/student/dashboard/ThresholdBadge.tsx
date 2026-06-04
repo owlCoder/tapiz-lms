@@ -1,6 +1,6 @@
 import React from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Alert, Check } from "../../../shared/components/icons";
+import { Alert, Check } from "@tapiz/ui";
 
 interface Props { meetsRequirement: boolean; remainingAbsences: number; }
 
@@ -16,3 +16,4 @@ export const ThresholdBadge = React.memo(function ThresholdBadge({ meetsRequirem
     </span>
   );
 });
+

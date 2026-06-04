@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from "../../../../../i18n/useNamespace";
-import { LogoMark } from "../../../../../shared/components/icons";
+import { LogoMark } from "@tapiz/ui";
 
 export function FooterBrand() {
   const { t } = useNamespace("landing");
@@ -21,3 +21,4 @@ export function FooterBrand() {
     </div>
   );
 }
+

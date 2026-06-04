@@ -1,4 +1,4 @@
-import { Alert, Check, Info } from "../../../../../shared/components/icons";
+import { Alert, Check, Info } from "@tapiz/ui";
 import type { SessionType } from "../../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import type { AtRiskStudent } from "./types";
@@ -90,3 +90,4 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
     </div>
   );
 }
+

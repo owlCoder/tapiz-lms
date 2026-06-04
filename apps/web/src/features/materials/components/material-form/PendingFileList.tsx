@@ -1,4 +1,4 @@
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { formatKilobytes } from "./utils";
 
 interface PendingFileListProps {
@@ -34,4 +34,5 @@ export function PendingFileList({ files, onRemove }: PendingFileListProps) {
     </div>
   );
 }
+
 

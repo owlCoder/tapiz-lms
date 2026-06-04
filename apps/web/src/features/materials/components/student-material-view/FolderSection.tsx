@@ -1,5 +1,5 @@
 import { useState } from "react";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { MaterialCard } from "./MaterialCard";
 import type { FolderSectionProps } from "./types";
 
@@ -36,3 +36,4 @@ export function FolderSection({ folder, materials }: FolderSectionProps) {
     </div>
   );
 }
+

@@ -12,7 +12,7 @@ import type { Subject } from "../../shared/models/Subject";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useStudentMe } from "../../features/students";
 import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload } from "../../shared/components/icons";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload } from "@tapiz/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
@@ -267,4 +267,5 @@ export default function StudentDashboard() {
     </Layout>
   );
 }
+
 

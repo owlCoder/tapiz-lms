@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { History } from "../../../shared/components/icons";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { History } from "@tapiz/ui";
+import { PageHeader } from "@tapiz/ui";
 
 export function ChangelogIntro() {
   const { t } = useTranslation("misc");
@@ -17,3 +17,4 @@ export function ChangelogIntro() {
     </>
   );
 }
+

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Book, Alert, CheckCircle, Info } from "../../../../shared/components/icons";
+import { Book, Alert, CheckCircle, Info } from "@tapiz/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../../features/attendance";
 import { useSessions } from "../../../../features/attendance";
 import {
@@ -200,4 +200,5 @@ export function SubjectDataFetcher({ subject, student }: SubjectDataFetcherProps
 
   return <SubjectAttendanceCard subject={subject} stats={stats} matrix={matrix} student={student} sessions={sessions as Session[]} />;
 }
+
 

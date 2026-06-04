@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { DataTable, type Column } from "../../../../../shared/components/ui/table";
+import { DataTable, type Column } from "@tapiz/ui";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { DiscriminationBadge } from "./DiscriminationBadge";
 import { ProgressBar } from "./ProgressBar";
@@ -100,3 +100,4 @@ export function QuestionStatsTable({ questions }: QuestionStatsTableProps) {
     />
   );
 }
+

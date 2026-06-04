@@ -1,9 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState } from "react";
 import { currentAcademicYear } from "../../../../utils/scoreSheet";
-import { X, Plus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
+import { X, Plus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { BaseModal } from "@tapiz/ui";
 
 export function NewSheetModal({ onClose, onCreate }: {
   onClose: () => void; onCreate: (name: string, year: string) => void;
@@ -41,3 +41,4 @@ export function NewSheetModal({ onClose, onCreate }: {
     </BaseModal>
   );
 }
+

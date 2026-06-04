@@ -1,6 +1,6 @@
-import { ArrowRight, Ban } from "../../../../../shared/components/icons";
-import { FormError } from "../../../../../shared/components/ui/feedback/FormError";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { ArrowRight, Ban } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 
 type RollingQRActionsProps = {
   error: string | null;
@@ -54,3 +54,4 @@ export function RollingQRActions({
     </>
   );
 }
+

@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { X, Check } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { X, Check } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { Field } from "../Field";
 import { adminInputClass as iS } from "../adminFormStyles";
 
@@ -34,3 +34,4 @@ export function UniversityEditFormCell({ form, onChange, onSave, onCancel, isPen
     </td>
   );
 }
+

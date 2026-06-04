@@ -1,13 +1,14 @@
 import { useState, useMemo } from "react";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
-import { SkeletonPageHeader, SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { Skeleton } from "../../../shared/components/ui/skeleton/Skeleton";
+import { SkeletonKnowledgeList } from "../../../shared/components/ui/skeleton/page-skeletons";
+import { SkeletonPageHeader } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
 import { SectionHeader } from "../../../features/dashboard";
-import * as Icon from "../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { useMySubjects } from "../../../features/subjects";
 import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge";
 import { PracticalActivityList } from "../../../features/knowledge";
@@ -113,3 +114,5 @@ export default function KnowledgePage() {
     </Layout>
   );
 }
+
+

@@ -1,7 +1,7 @@
 // Wrapper section that shows the formula input when a formula column is selected.
 import { Column } from "../../../../shared/models/Column";
 import { FormulaBuilder } from "./FormulaBuilder";
-import { Info, Check } from "../../../../shared/components/icons";
+import { Info, Check } from "@tapiz/ui";
 
 interface FormulaSectionProps {
   numCols: Column[];
@@ -46,3 +46,4 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
     </div>
   );
 }
+

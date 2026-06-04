@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { X, Check } from "../../../../shared/components/icons";
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { X, Check } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import { Field } from "../Field";
 import { adminInputClass as iS } from "../adminFormStyles";
@@ -63,3 +63,4 @@ export function ManagerCreateForm({ form, onChange, universities, faculties, onS
     </div>
   );
 }
+

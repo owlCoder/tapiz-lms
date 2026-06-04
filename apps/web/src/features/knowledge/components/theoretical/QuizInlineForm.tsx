@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Check, CheckSquare, X } from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Check, CheckSquare, X } from "@tapiz/ui";
 import {
   QuizGeneralSection,
   QuizQuestionSelectionSection,
@@ -96,3 +96,4 @@ export function QuizInlineForm({
     </div>
   );
 }
+

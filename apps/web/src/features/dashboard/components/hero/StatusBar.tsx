@@ -1,4 +1,4 @@
-import { Gear } from "../../../../shared/components/icons";
+import { Gear } from "@tapiz/ui";
 import { useHealthReadyQuery } from "../../hooks/useHealthReadyQuery";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -57,4 +57,5 @@ export function StatusBar({ onAdminOpen }: StatusBarProps) {
     </div>
   );
 }
+
 

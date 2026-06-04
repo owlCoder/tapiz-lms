@@ -1,9 +1,9 @@
 // Presentational preview table for bulk grade import rows (ok vs error styled distinctly).
 import { useMemo } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Check, Alert } from "../../../shared/components/icons";
-import { DataTable } from "../../../shared/components/ui/table";
-import type { Column } from "../../../shared/components/ui/table";
+import { Check, Alert } from "@tapiz/ui";
+import { DataTable } from "@tapiz/ui";
+import type { Column } from "@tapiz/ui";
 import type { BulkGradeImportPreviewRow } from "../models/bulkGradeImport.types";
 
 interface BulkGradeImportPreviewTableProps {
@@ -69,3 +69,4 @@ export function BulkGradeImportPreviewTable({ rows }: BulkGradeImportPreviewTabl
     />
   );
 }
+

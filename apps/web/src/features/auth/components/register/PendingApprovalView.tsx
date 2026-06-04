@@ -1,4 +1,4 @@
-import { Clock } from "../../../../shared/components/icons";
+import { Clock } from "@tapiz/ui";
 import { Link } from "react-router-dom";
 
 interface PendingApprovalViewProps {
@@ -29,3 +29,4 @@ export function PendingApprovalView({ t }: PendingApprovalViewProps) {
     </div>
   );
 }
+

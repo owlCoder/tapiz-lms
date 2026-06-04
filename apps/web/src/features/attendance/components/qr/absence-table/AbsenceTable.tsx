@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { DataTable, type Column } from "../../../../../shared/components/ui/table";
+import { DataTable, type Column } from "@tapiz/ui";
 import { NoStudentsState } from "../../../../../shared/components/shared/NoStudentsState";
 import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import { AttendanceBar } from "./AttendanceBar";
@@ -103,3 +103,4 @@ export function AbsenceTable({ students, totalItems, totalSessions, page, totalP
     />
   );
 }
+

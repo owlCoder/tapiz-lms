@@ -1,4 +1,4 @@
-import { Alert } from "../../../../shared/components/icons";
+import { Alert } from "@tapiz/ui";
 import type { FormQuestion } from "../../models";
 import type { PublicFormAnswer } from "./types";
 
@@ -85,3 +85,4 @@ export function PublicFormQuestionField({
     </div>
   );
 }
+

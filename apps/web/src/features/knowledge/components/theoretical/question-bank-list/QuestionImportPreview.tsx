@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus } from "../../../../../shared/components/icons";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Plus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { Pagination } from "../../../../../shared/components/shared/Pagination";
 import { ImportedQuestionEditor } from "./ImportedQuestionEditor";
 import type { QuestionImportPreviewProps } from "./types";
@@ -73,3 +73,4 @@ export function QuestionImportPreview({
     </div>
   );
 }
+

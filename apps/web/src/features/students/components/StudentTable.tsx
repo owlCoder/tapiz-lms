@@ -1,14 +1,14 @@
 // Table of registered students with edit and password-reset actions.
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Edit, Refresh } from "../../../shared/components/icons";
+import { Edit, Refresh } from "@tapiz/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { Student } from "../../../shared/models/Student";
 import { StatusBadge } from "../../../shared/components/ui/feedback/StatusBadge";
-import { Spinner } from "../../../shared/components/ui/feedback/Spinner";
-import { DataTable } from "../../../shared/components/ui/table";
-import type { Column } from "../../../shared/components/ui/table";
+import { Spinner } from "@tapiz/ui";
+import { DataTable } from "@tapiz/ui";
+import type { Column } from "@tapiz/ui";
 
 interface Props {
   students: Student[];
@@ -186,3 +186,4 @@ export const StudentTable = memo(function StudentTable({
     />
   );
 });
+

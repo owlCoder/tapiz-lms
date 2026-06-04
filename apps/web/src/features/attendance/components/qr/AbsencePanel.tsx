@@ -5,11 +5,11 @@ import { useAbsences } from "../../hooks/useAbsences";
 import { AbsenceStatsBar } from "./AbsenceStatsBar";
 import { AbsenceFilterBar } from "./AbsenceFilterBar";
 import { AbsenceTable } from "./absence-table";
-import { EmptyState } from "../../../../shared/components/shared/EmptyState";
-import { SkeletonTable } from "../../../../shared/components/ui/skeleton/TableSkeletons";
+import { EmptyState } from "@tapiz/ui";
+import { SkeletonTable } from "@tapiz/ui";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
 import type { Subject } from "../../../../shared/models/Subject";
-import { UserMinus } from "../../../../shared/components/icons";
+import { UserMinus } from "@tapiz/ui";
 
 const PAGE_SIZE = 15;
 
@@ -120,3 +120,5 @@ export function AbsencePanel({ subject }: Props) {
     </div>
   );
 }
+
+

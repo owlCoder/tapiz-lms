@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { X, Check } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { X, Check } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import { Field } from "../../../admin/components/Field";
 import { adminInputClass as iS } from "../../../admin/components/adminFormStyles";
@@ -70,3 +70,4 @@ export function FMAssistantCreateForm({ form, onChange, onSave, onCancel, isPend
     </div>
   );
 }
+

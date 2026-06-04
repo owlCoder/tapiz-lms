@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { Download } from "../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Download } from "@tapiz/ui";
 import { generateIcsCalendar } from "../utils/ics";
 import { downloadIcsFile } from "../utils/downloadIcs";
 import { minimalSessionToExport } from "../utils/sessionToExport";
@@ -39,3 +39,4 @@ export function ExportCalendarButton({ sessions, filename, label }: ExportCalend
     </Button>
   );
 }
+

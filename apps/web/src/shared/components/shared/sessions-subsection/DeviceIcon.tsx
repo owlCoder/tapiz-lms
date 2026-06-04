@@ -1,4 +1,4 @@
-import { Monitor, Smartphone, Tablet } from "../../icons";
+import { Monitor, Smartphone, Tablet } from "@tapiz/ui";
 import type { DeviceType } from "./types";
 
 type DeviceIconProps = {

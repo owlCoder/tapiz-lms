@@ -1,12 +1,9 @@
-import { useNamespace } from '../../../i18n/useNamespace';
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useState } from "react";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Button, FormIcon, Plus, SkeletonCard, SkeletonPageHeader } from "@tapiz/ui";
 import { Form } from "../models/Form";
 import { FormCard } from "./FormCard";
 import { DeleteFormDialog } from "./DeleteFormDialog";
-import { FormIcon, Plus } from "../../../shared/components/icons";
-import { SkeletonCard } from "../../../shared/components/ui/skeleton/CardSkeletons";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
 
 interface FormListProps {
   forms: Form[];
@@ -19,8 +16,17 @@ interface FormListProps {
   onDeleteForm: (id: number) => Promise<void>;
 }
 
-export function FormList({ forms, loading, currentUserId, onNewForm, onEditForm, onViewResponses, onToggleActive, onDeleteForm }: FormListProps) {
-  const { t } = useNamespace('forms');
+export function FormList({
+  forms,
+  loading,
+  currentUserId,
+  onNewForm,
+  onEditForm,
+  onViewResponses,
+  onToggleActive,
+  onDeleteForm,
+}: FormListProps) {
+  const { t } = useNamespace("forms");
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteFormId, setDeleteFormId] = useState<number | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -38,8 +44,10 @@ export function FormList({ forms, loading, currentUserId, onNewForm, onEditForm,
     return (
       <div className="space-y-5">
         <SkeletonPageHeader />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} className="py-6" />)}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {[0, 1, 2, 3].map((i) => (
+            <SkeletonCard key={i} className="py-6" />
+          ))}
         </div>
       </div>
     );
@@ -48,31 +56,42 @@ export function FormList({ forms, loading, currentUserId, onNewForm, onEditForm,
   return (
     <div className="space-y-5">
       {forms.length === 0 ? (
-        <div className="card text-center py-16">
-          <div className="mb-3 opacity-30 flex justify-center">
+        <div className="card py-16 text-center">
+          <div className="mb-3 flex justify-center opacity-30">
             <FormIcon size={44} />
           </div>
           <p className="text-sm font-medium">{t("empty")}</p>
-          <p className="text-xs mt-1 mb-4">{t("emptyHint")}</p>
+          <p className="mb-4 mt-1 text-xs">{t("emptyHint")}</p>
           <Button variant="primary" icon={<Plus size={14} />} onClick={onNewForm}>
             {t("createForm")}
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {forms.map((form) => (
             <FormCard
-              key={form.id} form={form} isOwner={form.assistantId === currentUserId}
-              onEdit={() => onEditForm(form)} onResponses={() => onViewResponses(form)}
+              key={form.id}
+              form={form}
+              isOwner={form.assistantId === currentUserId}
+              onEdit={() => onEditForm(form)}
+              onResponses={() => onViewResponses(form)}
               onToggleActive={() => onToggleActive(form)}
-              onDelete={() => { setDeleteFormId(form.id); setDeleteDialogOpen(true); }}
+              onDelete={() => {
+                setDeleteFormId(form.id);
+                setDeleteDialogOpen(true);
+              }}
             />
           ))}
         </div>
       )}
       <DeleteFormDialog
-        open={deleteDialogOpen} loading={deleting} onConfirm={handleDelete}
-        onCancel={() => { setDeleteDialogOpen(false); setDeleteFormId(null); }}
+        open={deleteDialogOpen}
+        loading={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => {
+          setDeleteDialogOpen(false);
+          setDeleteFormId(null);
+        }}
       />
     </div>
   );

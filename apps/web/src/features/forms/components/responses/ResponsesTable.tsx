@@ -1,10 +1,10 @@
 // Sortable table of form responses with per-row detail/edit/delete actions.
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { FormResponse } from "../../models/FormResponse";
-import { DataTable } from "../../../../shared/components/ui/table";
-import type { Column } from "../../../../shared/components/ui/table";
+import { DataTable } from "@tapiz/ui";
+import type { Column } from "@tapiz/ui";
 
 interface ResponsesTableProps {
   responses: FormResponse[];
@@ -225,3 +225,4 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
       />
   );
 }
+

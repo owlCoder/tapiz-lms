@@ -1,8 +1,8 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { Table, X, Plus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { Table, X, Plus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
 
 interface SheetListProps {
   sheets: SheetSummary[];
@@ -47,3 +47,4 @@ export function SheetList({ sheets, activeSheetId, onSelectSheet, onDeleteSheet,
     </div>
   );
 }
+

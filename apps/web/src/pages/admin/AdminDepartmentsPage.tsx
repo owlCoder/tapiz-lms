@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Grid, Plus, Ban, RefreshCw } from "../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Grid, Plus, Ban, RefreshCw } from "@tapiz/ui";
 import { adminService, InfoBanner, NameForm, DepartmentCard, ChairCard, type Department, type Chair } from "../../features/admin";
 
 interface University { id: number; name: string; shortName: string; }
@@ -257,3 +257,5 @@ export default function AdminDepartmentsPage() {
     </Layout>
   );
 }
+
+

@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Edit, Refresh, Trash, UserCheck, UserMinus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Edit, Refresh, Trash, UserCheck, UserMinus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { ManagerEditFormCell } from "./ManagerEditFormCell";
 import { EMPTY_EDIT } from "./managerFormDefaults";
@@ -100,3 +100,4 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
     </>
   );
 }
+

@@ -1,4 +1,4 @@
-import { ChevronRight } from "../../../../shared/components/icons";
+import { ChevronRight } from "@tapiz/ui";
 
 export function SRow({
   icon,
@@ -74,3 +74,4 @@ export function SRow({
     </button>
   );
 }
+

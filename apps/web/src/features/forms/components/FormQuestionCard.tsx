@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
-import * as Icon from "../../../shared/components/icons";
-import { Checkbox } from "../../../shared/components/ui/forms/Checkbox";
+import * as Icon from "@tapiz/ui";
+import { Checkbox } from "@tapiz/ui";
 import { FormQuestion } from "../models/FormQuestion";
 import { QuestionType } from "../../../types/question";
 
@@ -91,3 +91,4 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
     </div>
   );
 }
+

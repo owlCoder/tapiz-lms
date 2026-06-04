@@ -1,9 +1,9 @@
 // Step 3: Show and copy one-time recovery codes.
 import { useState } from "react";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check } from "../../../../shared/components/icons";
-import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Check } from "@tapiz/ui";
+import { InfoBanner } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 
 interface Props {
   recoveryCodes: string[];
@@ -46,3 +46,5 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
     </div>
   );
 }
+
+

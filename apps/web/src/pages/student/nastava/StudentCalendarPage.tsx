@@ -2,15 +2,15 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import { Calendar } from "../../../shared/components/icons";
+import { EmptyState } from "@tapiz/ui";
+import { Calendar } from "@tapiz/ui";
 import { SessionCalendar, ExportCalendarButton } from "../../../features/calendar";
 import type { MinimalSession } from "../../../features/calendar";
 import { useMyAttendance } from "../../../features/attendance";
 import type { MyAttendance } from "../../../shared/models/Attendance";
-import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
+import { SkeletonTable } from "@tapiz/ui";
 
 export default function StudentCalendarPage() {
   const { t } = useTranslation("calendar");
@@ -70,4 +70,6 @@ export default function StudentCalendarPage() {
     </Layout>
   );
 }
+
+
 

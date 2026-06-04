@@ -1,4 +1,4 @@
-import { ChevronDown } from "../../../../shared/components/icons";
+import { ChevronDown } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
@@ -49,3 +49,4 @@ export function SessionPicker({
     </div>
   );
 }
+

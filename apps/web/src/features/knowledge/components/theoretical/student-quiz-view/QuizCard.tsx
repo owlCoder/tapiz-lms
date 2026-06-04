@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { CheckSquare, ChevronDown, ChevronRight } from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { CheckSquare, ChevronDown, ChevronRight } from "@tapiz/ui";
 import type { QuizSummaryDto } from "../../../models/Quiz";
 import { QuizAttemptHistory } from "./QuizAttemptHistory";
 
@@ -75,3 +75,4 @@ export function StudentQuizViewEmpty() {
     </div>
   );
 }
+

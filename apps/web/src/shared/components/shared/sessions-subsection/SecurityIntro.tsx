@@ -1,4 +1,4 @@
-import { Shield } from "../../icons";
+import { Shield } from "@tapiz/ui";
 import type { TranslationFn } from "./types";
 
 type SecurityIntroProps = {

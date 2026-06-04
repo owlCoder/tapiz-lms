@@ -1,9 +1,9 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from "react";
 
-import { Check, ArrowLeft, Shield } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
+import { Check, ArrowLeft, Shield } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
 
 type TwoFaMode = "otp" | "recovery";
 
@@ -166,3 +166,4 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
     </div>
   );
 }
+

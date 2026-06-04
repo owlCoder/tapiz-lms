@@ -2,9 +2,9 @@ import { useNamespace } from "../../../../../i18n/useNamespace";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { Session } from "../../../../../shared/models/Session";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Users, Trash } from "../../../../../shared/components/icons";
+import { Users, Trash } from "@tapiz/ui";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 import { TypeBadge } from "../TypeBadge";
 
 interface TableProps {
@@ -67,3 +67,4 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
     </div>
   );
 }
+

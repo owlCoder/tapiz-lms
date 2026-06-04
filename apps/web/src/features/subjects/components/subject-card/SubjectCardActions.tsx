@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CheckCircle, Edit, EyeOff } from "../../../../shared/components/icons";
+import { CheckCircle, Edit, EyeOff } from "@tapiz/ui";
 import { AbsenceThresholdBadge } from "./AbsenceThresholdBadge";
 import { SelfEnrollmentToggle } from "./SelfEnrollmentToggle";
 import { SubjectActionButton } from "./SubjectActionButton";
@@ -36,3 +36,4 @@ export function SubjectCardActions({
     </div>
   );
 }
+

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
+import { FormError } from "@tapiz/ui";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import {
   DrawnQuestionsList,
@@ -67,3 +67,4 @@ export function ExamDrawView({ subjectId }: ExamDrawViewProps) {
     </div>
   );
 }
+

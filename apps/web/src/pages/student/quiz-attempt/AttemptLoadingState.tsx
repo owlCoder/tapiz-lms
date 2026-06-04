@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Spinner } from "../../../shared/components/ui/feedback/Spinner";
+import { Spinner } from "@tapiz/ui";
 
 export function AttemptLoadingState() {
   const { t } = useTranslation("knowledge");
@@ -13,3 +13,4 @@ export function AttemptLoadingState() {
     </div>
   );
 }
+

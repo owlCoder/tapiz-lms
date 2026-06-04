@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Book } from "../../../../shared/components/icons";
+import { Book } from "@tapiz/ui";
 import { authService } from "../../../../services/authService";
 import { type RegisterForm } from "../../../../utils/register";
 import { SelectWrapper } from "./FieldWrapper";
@@ -118,3 +118,4 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
     </div>
   );
 }
+

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { DataTable, type Column } from "../../../shared/components/ui/table";
+import { DataTable, type Column } from "@tapiz/ui";
 import type { AuditLogEntry } from "../models/auditModels";
 import { AuditActionBadge } from "./AuditActionBadge";
 
@@ -77,3 +77,4 @@ export function AuditLogTable({ entries, isLoading }: Props) {
     />
   );
 }
+

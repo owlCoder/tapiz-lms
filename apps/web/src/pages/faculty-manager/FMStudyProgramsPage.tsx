@@ -2,11 +2,11 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Book, Plus, Check, X, Ban, CheckCircle } from "../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Book, Plus, Check, X, Ban, CheckCircle } from "@tapiz/ui";
 import { facultyManagerService, type StudyProgram } from "../../features/facultyManager";
 import { Field } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
@@ -169,4 +169,5 @@ export default function FMStudyProgramsPage() {
     </Layout>
   );
 }
+
 

@@ -1,5 +1,5 @@
-import { Bell, X } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Bell, X } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface SendNotificationFooterProps {
@@ -38,4 +38,5 @@ export function SendNotificationFooter({
     </div>
   );
 }
+
 

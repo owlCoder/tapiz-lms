@@ -1,4 +1,4 @@
-import { UserCheck, Users, Shield } from "../../../../../shared/components/icons";
+import { UserCheck, Users, Shield } from "@tapiz/ui";
 import { MockupAssistant } from "./MockupAssistant";
 import { MockupSecurity } from "./MockupSecurity";
 import { MockupStudent } from "./MockupStudent";
@@ -23,3 +23,4 @@ export const TAB_META = [
     mockup: <MockupSecurity />,
   },
 ] as const;
+

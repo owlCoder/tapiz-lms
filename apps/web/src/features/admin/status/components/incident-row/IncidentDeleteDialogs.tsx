@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "../../../../../shared/components/ui/modals/ConfirmDialog";
+import { ConfirmDialog } from "@tapiz/ui";
 import type { IncidentDeleteDialogsProps } from "./types";
 
 export function IncidentDeleteDialogs({
@@ -41,3 +41,4 @@ export function IncidentDeleteDialogs({
 
   return null;
 }
+

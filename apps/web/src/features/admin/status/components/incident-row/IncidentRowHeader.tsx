@@ -1,4 +1,4 @@
-import { ChevronDown } from "../../../../../shared/components/icons";
+import { ChevronDown } from "@tapiz/ui";
 import { SEV_COLOR, STA_COLOR } from "../../constants";
 import { localizedText } from "../../utils";
 import { StatusBadge } from "../StatusBadge";
@@ -32,3 +32,4 @@ export function IncidentRowHeader({ incident, language, open, onToggle }: Incide
     </div>
   );
 }
+

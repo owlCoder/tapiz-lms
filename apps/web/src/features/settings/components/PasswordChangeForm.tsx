@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { authService } from "../../../services/authService";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
-import { X, Check, LockIcon } from "../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { X, Check, LockIcon } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { passwordChangeSchema, type PasswordChangeFields } from "../schemas/settingsSchemas";
 
@@ -92,3 +92,4 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
     </div>
   );
 }
+

@@ -3,9 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "../../shared/components/icons";
-import { FormError } from "../../shared/components/ui/feedback/FormError";
-import { Button } from "../../shared/components/ui/forms/Button";
+import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { LoginLeftPanel, TapizCaptcha, forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
 import { useState } from "react";
 
@@ -112,3 +112,4 @@ export default function ForgotPasswordPage() {
     </div>
   );
 }
+

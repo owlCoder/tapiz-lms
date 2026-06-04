@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useMaintenance } from "../../features/dashboard";
-import { LogoMark } from "../../shared/components/icons";
+import { LogoMark } from "@tapiz/ui";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -92,3 +92,4 @@ export default function MaintenancePage() {
     </div>
   );
 }
+

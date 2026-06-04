@@ -1,5 +1,5 @@
 import type { Section } from "../types/SettingsDialog";
-import { User, RefreshCw, Info } from "../shared/components/icons";
+import { User, RefreshCw, Info } from "@tapiz/ui";
 
 export const NAV_SECTION_IDS: Section[] = ["account", "update", "about"];
 
@@ -8,3 +8,4 @@ export const NAV_ICONS: Record<Section, React.ReactNode> = {
   update:  <RefreshCw />,
   about:   <Info />,
 };
+

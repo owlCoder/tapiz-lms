@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import * as Icon from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 interface FormResponsesHeaderActionsProps {
   onCopyLink: () => void;
@@ -48,3 +48,4 @@ export function FormResponsesHeaderActions({ onCopyLink, onCopyResultsLink, onTo
     </div>
   );
 }
+

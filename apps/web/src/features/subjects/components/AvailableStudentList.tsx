@@ -2,11 +2,11 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
-import { UserPlus, UserCheck } from "../../../shared/components/icons";
+import { UserPlus, UserCheck } from "@tapiz/ui";
 import { Student } from "../../../shared/models/Student";
 import { smerStyle } from "../../../config/smerConfig";
 import { SkeletonRows } from "../../../shared/components/ui/skeleton/SkeletonLoaderRows";
-import { Spinner } from "../../../shared/components/ui/feedback/Spinner";
+import { Spinner } from "@tapiz/ui";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
 import { matchesQuery } from "../../../utils/search";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
@@ -129,3 +129,4 @@ export function AvailableStudentList({
     </div>
   );
 }
+

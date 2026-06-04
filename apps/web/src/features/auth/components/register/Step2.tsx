@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 
-import { Eye, EyeOff, LockIcon } from "../../../../shared/components/icons";
+import { Eye, EyeOff, LockIcon } from "@tapiz/ui";
 import { type RegisterForm, passwordStrength } from "../../../../utils/register";
 
 export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfirm }: {
@@ -47,4 +47,5 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
     </div>
   );
 }
+
 

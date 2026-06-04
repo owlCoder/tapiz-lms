@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import * as Icon from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import type { MaterialAttachmentDto } from "../models/MaterialAttachmentDto";
 
 function formatSize(bytes: number): string {
@@ -58,3 +58,4 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
     </div>
   );
 }
+

@@ -1,5 +1,5 @@
 // Skeleton layout for the form responses panel while data loads.
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 
 export function ResponsesLoadingSkeleton() {
   return (
@@ -21,3 +21,4 @@ export function ResponsesLoadingSkeleton() {
     </div>
   );
 }
+

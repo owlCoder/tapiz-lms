@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { Grid, Plus } from "../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Grid, Plus } from "@tapiz/ui";
 import { InfoBanner, NameForm } from "../../features/admin";
 import {
   FMChairAssistantsPanel,
@@ -206,3 +206,4 @@ export default function FMDepartmentsPage() {
     </Layout>
   );
 }
+

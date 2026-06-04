@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
+import { ConfirmDialog } from "@tapiz/ui";
 import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
-import * as Icon from "../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { MaterialForm } from "./material-form";
 import {
   FolderGroup,
@@ -82,3 +82,4 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
     </div>
   );
 }
+

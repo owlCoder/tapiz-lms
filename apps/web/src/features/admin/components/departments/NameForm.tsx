@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { X, Check } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { X, Check } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { Field } from "../Field";
 import { adminInputClass as iS } from "../adminFormStyles";
 
@@ -34,3 +34,4 @@ export function NameForm({ title, form, onChange, onSave, onCancel, isPending, b
     </div>
   );
 }
+

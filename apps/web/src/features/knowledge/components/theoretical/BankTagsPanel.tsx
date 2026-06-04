@@ -5,9 +5,9 @@ import { bankService } from "../../services/knowledgeService";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { QuestionTagDto } from "../../models/QuestionBank";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import styles from "./BankTagsPanel.module.css";
 
 interface Props { bankId: number; }
@@ -161,3 +161,4 @@ export function BankTagsPanel({ bankId }: Props) {
     </div>
   );
 }
+

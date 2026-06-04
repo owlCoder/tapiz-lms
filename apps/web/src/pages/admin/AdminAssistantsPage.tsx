@@ -2,11 +2,11 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { ConfirmDialog } from "../../shared/components/ui/modals/ConfirmDialog";
-import { Users, UserCheck, UserMinus } from "../../shared/components/icons";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Users, UserCheck, UserMinus } from "@tapiz/ui";
 import { adminService } from "../../features/admin";
 import { AdminSearchInput } from "../../features/admin";
 import { FilterBar } from "../../features/admin";
@@ -147,5 +147,6 @@ export default function AdminAssistantsPage() {
     </Layout>
   );
 }
+
 
 

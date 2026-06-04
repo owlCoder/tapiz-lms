@@ -1,4 +1,4 @@
-import { Checkbox } from "../../../../../shared/components/ui/forms/Checkbox";
+import { Checkbox } from "@tapiz/ui";
 import type { QuizFormState } from "./types";
 
 interface QuizGeneralSectionProps {

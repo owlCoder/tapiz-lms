@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
+import { BaseModal } from "@tapiz/ui";
 import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
-import * as Icon from "../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { qk } from "../../../shared/queryKeys";
 import { postService } from "../services/postService";
 import { useToast } from "../../../shared/hooks/useToast";
@@ -89,3 +89,4 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
     </>
   );
 }
+

@@ -2,10 +2,10 @@
 import { useMemo, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { PageHeader } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
 import { Session } from "../../../shared/models/Session";
-import { Calendar, Info } from "../../../shared/components/icons";
+import { Calendar, Info } from "@tapiz/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { useSubjectStudents } from "../../../features/subjects";
 import { qk } from "../../../shared/queryKeys";
@@ -16,17 +16,17 @@ import { AttendanceModal } from "../../../features/attendance";
 import { TypeFilterBar } from "../../../features/attendance";
 import { SessionsDesktopTable } from "../../../features/attendance";
 import { Pagination } from "../../../shared/components/shared/Pagination";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
+import { ConfirmDialog } from "@tapiz/ui";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Pdf, Refresh, Trash } from "../../../shared/components/icons";
+import { Pdf, Refresh, Trash } from "@tapiz/ui";
 import { SessionsMobileCards } from "../../../features/attendance";
 import { useDeleteSession, useSessions } from "../../../features/attendance";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePdfExport } from "../../../features/analytics";
 import { Subject } from "../../../shared/models/Subject";
-import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { SkeletonTable } from "@tapiz/ui";
+import { InfoBanner } from "@tapiz/ui";
 
 const SESSIONS_PER_PAGE = 10;
 
@@ -230,3 +230,5 @@ export default function SessionsPage() {
     </Layout>
   );
 }
+
+

@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Info } from "../../../../shared/components/icons";
+import { Eye, EyeOff, Info } from "@tapiz/ui";
 import type { AddStudentForm } from "./types";
 
 interface IdentityFieldsSectionProps {
@@ -100,3 +100,4 @@ export function IdentityFieldsSection({
     </div>
   );
 }
+

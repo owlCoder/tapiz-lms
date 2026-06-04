@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
@@ -94,4 +94,5 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
     </div>
   );
 }
+
 

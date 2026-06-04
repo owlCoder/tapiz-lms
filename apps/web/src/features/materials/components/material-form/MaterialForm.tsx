@@ -1,4 +1,4 @@
-import { FormError } from "../../../../shared/components/ui/feedback/FormError";
+import { FormError } from "@tapiz/ui";
 import { MaterialFormActions } from "./MaterialFormActions";
 import { MaterialFormAttachmentsSection } from "./MaterialFormAttachmentsSection";
 import { MaterialFormFields } from "./MaterialFormFields";
@@ -88,3 +88,4 @@ export function MaterialForm({
     </div>
   );
 }
+

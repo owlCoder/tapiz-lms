@@ -12,12 +12,12 @@ import { FormResponsesView } from "../../../features/forms";
 import { formService } from "../../../features/forms";
 import { Form } from "../../../features/forms";
 import { useToast } from "../../../shared/hooks/useToast";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { FormIcon, Plus, X, ArrowLeft } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { PageHeader } from "@tapiz/ui";
+import { FormIcon, Plus, X, ArrowLeft } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { FormList } from "../../../features/forms";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { SkeletonPageHeader } from "@tapiz/ui";
+import { InfoBanner } from "@tapiz/ui";
 
 type View = "list" | "edit" | "responses";
 
@@ -180,3 +180,5 @@ export default function FormsPage() {
     </Layout>
   );
 }
+
+

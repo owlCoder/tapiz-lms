@@ -1,4 +1,4 @@
-import { LogoMark } from "../../icons";
+import { LogoMark } from "@tapiz/ui";
 
 interface DesktopSidebarBrandProps {
   collapsed: boolean;

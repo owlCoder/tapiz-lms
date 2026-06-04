@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, SectionIcons } from "../shared/components/icons";
+import { Icons, SectionIcons } from "@tapiz/ui";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [
@@ -133,3 +133,4 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
 
   ];
 }
+

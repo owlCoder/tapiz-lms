@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { UserCheck, UserMinus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { UserCheck, UserMinus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 
 export interface FMStudentRow {
@@ -58,3 +58,4 @@ export function FMStudentTableRow({ s, onToggleActive }: Props) {
     </>
   );
 }
+

@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../hooks/useAuth";
-import { Check, Layers, ChevronDown } from "../../../shared/components/icons";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Check, Layers, ChevronDown } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 
 export const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
 
@@ -163,3 +163,4 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
     document.body
   );
 }
+

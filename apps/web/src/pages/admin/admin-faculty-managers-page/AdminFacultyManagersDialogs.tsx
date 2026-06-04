@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { Refresh, Trash, UserCheck, UserMinus } from "../../../shared/components/icons";
+import { BaseModal } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { Refresh, Trash, UserCheck, UserMinus } from "@tapiz/ui";
 import type { FacultyManager } from "../../../features/admin";
 
 type ResetResult = {
@@ -119,3 +119,4 @@ export function AdminFacultyManagersDialogs({
     </>
   );
 }
+

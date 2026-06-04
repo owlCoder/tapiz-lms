@@ -1,9 +1,9 @@
-import { User, CheckCircle } from "../../../../shared/components/icons";
+import { User, CheckCircle } from "@tapiz/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 import type { Student } from "../../../../shared/models/Student";
 import { UserInitialsAvatar } from "../../../../shared/components/layout/avatar/UserInitialsAvatar";
-import { SkeletonTable } from "../../../../shared/components/ui/skeleton/TableSkeletons";
+import { SkeletonTable } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export interface StudentPickerProps {

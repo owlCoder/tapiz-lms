@@ -1,4 +1,4 @@
-import * as Icon from "../../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import type { Question } from "./types";
 import { isUrl } from "./utils";
 
@@ -56,3 +56,4 @@ export function ReadOnlyAnswerField({ question, answer }: ReadOnlyAnswerFieldPro
     </div>
   );
 }
+

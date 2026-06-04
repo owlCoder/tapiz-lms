@@ -1,7 +1,7 @@
 // Bar chart marking, per held session, whether the student was present (1) or absent (0).
 import { Bar } from "react-chartjs-2";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
-import { Info } from "../../../../shared/components/icons";
+import { Info } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import type { StudentProgressPoint } from "../../utils/studentProgressSeries";
 
@@ -76,3 +76,4 @@ export function StudentSessionBarChart({ points }: Props) {
     />
   );
 }
+

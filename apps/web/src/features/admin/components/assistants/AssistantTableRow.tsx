@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Users, UserCheck, UserMinus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Users, UserCheck, UserMinus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { InstitutionFormCell } from "./InstitutionFormCell";
 
@@ -112,3 +112,4 @@ export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, un
     </>
   );
 }
+

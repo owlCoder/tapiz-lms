@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { AppRoutes, MaintenanceGate, PageSkeleton } from "./app/routing";
 import { DevEnvironmentBadge } from "./app/DevEnvironmentBadge";
-import { ErrorBoundary } from "./shared/components/ui/feedback/ErrorBoundary";
+import { ErrorBoundary } from "@tapiz/ui";
 import { LanguagePickerModal } from "./shared/components/ui/LanguagePickerModal";
 
 export default function App() {

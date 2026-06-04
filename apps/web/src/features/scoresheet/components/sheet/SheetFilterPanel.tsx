@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, Intersect, Plus, Refresh } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Check, Intersect, Plus, Refresh } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import type { Column } from "../../../../shared/models/Column";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 
@@ -291,3 +291,4 @@ export function SheetFilterPanel({
     </section>
   );
 }
+

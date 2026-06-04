@@ -1,14 +1,7 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
+import { ArrowRight, Check } from "@tapiz/ui";
 import { PLAN_BASES } from "../../../plan/models/planData";
-
-function CheckIcon({ color }: { color: string }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
 
 export function PricingSection() {
   const { t } = useNamespace('landing');
@@ -102,7 +95,12 @@ export function PricingSection() {
                 <ul className="flex flex-col gap-2.5 mb-8 flex-1">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-2.5 text-sm" style={{ color: "var(--color-txt-2)" }}>
-                      <span className="shrink-0"><CheckIcon color={plan.highlighted ? "var(--color-primary-300)" : plan.accent} /></span>
+                      <span
+                        className="shrink-0"
+                        style={{ color: plan.highlighted ? "var(--color-primary-300)" : plan.accent }}
+                      >
+                        <Check size={14} />
+                      </span>
                       {f}
                     </li>
                   ))}
@@ -137,9 +135,7 @@ export function PricingSection() {
                   }}
                 >
                   {plan.cta}
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-                  </svg>
+                  <ArrowRight size={13} />
                 </Link>
               </div>
             </div>

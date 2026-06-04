@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 
 interface PostsEmptyStateProps {
   isAssistant: boolean;
@@ -16,4 +16,5 @@ export function PostsEmptyState({ isAssistant }: PostsEmptyStateProps) {
     </div>
   );
 }
+
 

@@ -7,7 +7,7 @@ import { AuthProvider } from "../../contexts/AuthContext";
 import { ThemeProvider } from "../../contexts/ThemeContext";
 import { LanguageProvider } from "../../contexts/LanguageContext";
 import { MaintenanceProvider } from "../../contexts/MaintenanceContext";
-import { ToastProvider } from "../../shared/components/ui/feedback/ToastProvider";
+import { ToastProvider } from "@tapiz/ui";
 import { queryClient } from "./queryClient";
 
 interface AppProvidersProps {

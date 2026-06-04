@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { TodoSummaryDto } from "../models/TodoDto";
 import { TodoItem } from "./TodoItem";
-import { CheckSquare } from "../../../shared/components/icons";
+import { CheckSquare } from "@tapiz/ui";
 
 interface Props {
   todos: TodoSummaryDto[];
@@ -54,3 +54,4 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
     </div>
   );
 }
+

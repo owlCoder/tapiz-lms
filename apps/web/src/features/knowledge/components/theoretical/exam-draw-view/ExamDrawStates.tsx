@@ -1,5 +1,5 @@
-import { GraduationCap } from "../../../../../shared/components/icons";
-import { Skeleton } from "../../../../../shared/components/ui/skeleton/Skeleton";
+import { GraduationCap } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
 
 interface EmptyStateProps {
   message: string;
@@ -23,3 +23,4 @@ export function ExamDrawEmptyState({ message }: EmptyStateProps) {
     </div>
   );
 }
+

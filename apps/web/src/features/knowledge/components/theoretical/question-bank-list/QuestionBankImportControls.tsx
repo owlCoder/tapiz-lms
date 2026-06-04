@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { FileUpload, X } from "../../../../../shared/components/icons";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { FileUpload, X } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import type { QuestionBankImportControlsProps } from "./types";
 
 export function QuestionBankImportControls({
@@ -58,3 +58,4 @@ export function QuestionBankImportControls({
     </div>
   );
 }
+

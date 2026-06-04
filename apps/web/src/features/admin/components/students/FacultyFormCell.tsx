@@ -1,7 +1,7 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
-import { X, Check } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { InfoBanner } from "@tapiz/ui";
+import { X, Check } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { Field } from "../Field";
 import { adminInputClass as iS } from "../adminFormStyles";
 
@@ -48,3 +48,5 @@ export function FacultyFormCell({ universities, faculties, univId, facId, onUniv
     </td>
   );
 }
+
+

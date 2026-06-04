@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { ActionMenu } from "../../../../../shared/components/ui/actions/ActionMenu";
-import * as Icon from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { ActionMenu } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
 interface Props {
@@ -145,3 +145,4 @@ export function QuestionBankRow({
     </div>
   );
 }
+

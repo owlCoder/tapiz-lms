@@ -3,11 +3,11 @@ import { useState } from "react";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { validateFormula } from "../../../../../utils/scoreSheet";
 import { Column } from "../../../../../shared/models/Column";
-import { Check, X, Edit } from "../../../../../shared/components/icons";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Check, X, Edit } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector } from "./ColumnTypeSelector";
-import { BaseModal } from "../../../../../shared/components/ui/modals/BaseModal";
+import { BaseModal } from "@tapiz/ui";
 
 interface EditColumnModalProps {
   col: Column;

@@ -1,18 +1,18 @@
 // Komparacija između dva predmeta — prisustvo, at-risk studenti, trendovi.
 import { useState, useMemo } from "react";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { PageHeader } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
-import { Compare, BarChart, Alert, Info, Activity } from "../../../shared/components/icons";
+import { Compare, BarChart, Alert, Info, Activity } from "@tapiz/ui";
 import { calcAvgAttendance, calcAtRiskCount } from "../../../utils/comparisonHelpers";
 import { SubjectPicker, SubjectSummaryCard, TrendCompareChart, DistCompareChart, AtRiskList, DirectComparison } from "../../../features/analytics";
 import type { Subject } from "../../../shared/models/Subject";
 import { SkeletonSubjectComparationPage } from "../../../shared/components/ui/skeleton/SubjectCompareSkeleton";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 
 export default function SubjectComparisonPage() {
   const { t } = useNamespace('analytics');
@@ -232,3 +232,5 @@ export default function SubjectComparisonPage() {
     </Layout>
   );
 }
+
+

@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useSubjectSlots, useMyBookings, useBookSlot, useCancelBooking } from "../hooks/useOfficeHours";
 import { SlotCard } from "./SlotCard";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import * as Icon from "../../../shared/components/icons";
+import { EmptyState } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 interface StudentOfficeHoursPanelProps {
   subjectId: number;
@@ -43,3 +43,5 @@ export function StudentOfficeHoursPanel({ subjectId }: StudentOfficeHoursPanelPr
     </div>
   );
 }
+
+

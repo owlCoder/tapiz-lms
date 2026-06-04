@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { Check, Plus, X } from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Check, Plus, X } from "@tapiz/ui";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuestionFormState, QuestionType } from "./types";
 
@@ -222,3 +222,4 @@ export function QuestionTagsSection({ bankTags, selectedTagIds, onToggleTag }: Q
     </div>
   );
 }
+

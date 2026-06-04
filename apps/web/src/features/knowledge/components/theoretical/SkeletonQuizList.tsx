@@ -1,5 +1,5 @@
 import React from "react";
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 
 export const SkeletonQuizList = React.memo(function SkeletonQuizList() {
   return (
@@ -29,3 +29,4 @@ export const SkeletonQuizList = React.memo(function SkeletonQuizList() {
     </div>
   );
 });
+

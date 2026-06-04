@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
-import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { Button } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
-import { Plus, Trash } from "../../../../shared/components/icons";
+import { Plus, Trash } from "@tapiz/ui";
 import { BankTagsPanel } from "./BankTagsPanel";
 import {
   QuestionCard,
@@ -161,3 +161,4 @@ export function QuestionBankDetail({ bankId, bankName, subjectId, autoOpenForm =
     </div>
   );
 }
+

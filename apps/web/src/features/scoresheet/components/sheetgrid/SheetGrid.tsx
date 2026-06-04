@@ -8,7 +8,7 @@ import { SheetGridFooter } from "./SheetGridFooter";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Table } from "../../../../shared/components/icons";
+import { Table } from "@tapiz/ui";
 
 const ROW_HEIGHT = 41;
 const OVERSCAN = 10;
@@ -220,3 +220,4 @@ export function SheetGrid({  sheet,
     </>
   );
 }
+

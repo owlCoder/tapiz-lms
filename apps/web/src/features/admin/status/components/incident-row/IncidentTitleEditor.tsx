@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Check } from "../../../../../shared/components/icons";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Check } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { adminInputClass as inputClass } from "../../../components/adminFormStyles";
 import { TranslationFields } from "../TranslationFields";
 import type { IncidentTitleEditorProps } from "./types";
@@ -54,3 +54,4 @@ export function IncidentTitleEditor({
     </div>
   );
 }
+

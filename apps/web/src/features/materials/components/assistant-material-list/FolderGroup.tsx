@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { MaterialRow } from "./MaterialRow";
 import type { FolderGroupProps } from "./types";
 
@@ -70,3 +70,4 @@ export function FolderGroup({
     </div>
   );
 }
+

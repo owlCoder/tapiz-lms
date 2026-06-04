@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { History } from "../../shared/components/icons";
+import { History } from "@tapiz/ui";
 import { AuditLogTable, AuditActionFilter, auditService } from "../../features/audit";
 import type { AuditPageResult } from "../../features/audit";
 
@@ -45,3 +45,4 @@ export default function FMAuditPage() {
     </Layout>
   );
 }
+

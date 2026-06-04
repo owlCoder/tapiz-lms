@@ -1,6 +1,6 @@
-import { Trash } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { DataTable, type Column } from "../../../../shared/components/ui/table";
+import { Trash } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { DataTable, type Column } from "@tapiz/ui";
 import type { FMDepartment } from "./types";
 
 interface FMDepartmentsTableProps {
@@ -102,3 +102,4 @@ export function FMDepartmentsTable({
     />
   );
 }
+

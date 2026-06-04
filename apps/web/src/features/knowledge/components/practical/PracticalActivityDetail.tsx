@@ -3,11 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "../../services/knowledgeService";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { Button } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
 import { PostEditor } from "../../../posts/components/PostEditor";
-import { Skeleton } from "../../../../shared/components/ui/skeleton/Skeleton";
-import * as Icon from "../../../../shared/components/icons";
+import { Skeleton } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import { PracticalActivityDetailSkeleton, SubmissionRow, formatBytes, formatDate, isJsonContent } from "./practical-activity-detail";
 
 interface PracticalActivityDetailProps {
@@ -220,3 +220,4 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
     </div>
   );
 }
+

@@ -3,7 +3,7 @@ import { useRef, useEffect } from "react";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { Info } from "../../../../shared/components/icons";
+import { Info } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 Chart.register(...registerables);
@@ -86,3 +86,4 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
     <canvas ref={canvasRef} className="w-full h-full" />
   </div>;
 }
+

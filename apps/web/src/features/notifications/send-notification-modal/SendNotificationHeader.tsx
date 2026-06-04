@@ -1,4 +1,4 @@
-import { Bell, X } from "../../../shared/components/icons";
+import { Bell, X } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface SendNotificationHeaderProps {
@@ -40,4 +40,5 @@ export function SendNotificationHeader({
     </div>
   );
 }
+
 

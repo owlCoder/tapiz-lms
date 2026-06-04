@@ -1,4 +1,4 @@
-import { Clock } from "../../icons";
+import { Clock } from "@tapiz/ui";
 import type { ReactNode } from "react";
 
 type SessionMetricCellProps = {

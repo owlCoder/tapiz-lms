@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import QRCode from "qrcode-generator";
-import { Check, Shield, X, ArrowRight } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Check, Shield, X, ArrowRight } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 
 interface Props {
   otpauthUrl: string;
@@ -83,3 +83,4 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
     </div>
   );
 }
+

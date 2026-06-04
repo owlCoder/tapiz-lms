@@ -1,17 +1,17 @@
 import { useState, useMemo } from "react";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { PageHeader } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { KpiCard } from "../../../features/analytics";
 import { useSessions } from "../../../features/attendance";
 import { useAttendanceMatrix } from "../../../features/attendance";
-import { Compare, Info } from "../../../shared/components/icons";
+import { Compare, Info } from "@tapiz/ui";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
-import { Tooltip } from "../../../shared/components/ui/Tooltip";
+import { Tooltip } from "@tapiz/ui";
 import { SessionPicker } from "../../../features/analytics";
 import { ComparisonResultSkeleton } from "../../../features/analytics";
 import { ComparisonStudentRow } from "../../../features/analytics";
@@ -236,4 +236,6 @@ export default function SessionComparisonPage() {
     </Layout>
   );
 }
+
+
 

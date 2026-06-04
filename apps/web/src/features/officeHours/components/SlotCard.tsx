@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { SlotDto } from "../services/officeHoursService";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 
 interface SlotCardProps {
   slot:      SlotDto;
@@ -64,3 +64,4 @@ export function SlotCard({ slot, role, isBooked, onBook, onCancel, onDelete }: S
     </div>
   );
 }
+

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Check, Trash } from "../../../../../shared/components/icons";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Check, Trash } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import type { IncidentActionsProps } from "./types";
 
 export function IncidentActions({ status, resolving, onResolve, onDelete }: IncidentActionsProps) {
@@ -19,3 +19,4 @@ export function IncidentActions({ status, resolving, onResolve, onDelete }: Inci
     </div>
   );
 }
+

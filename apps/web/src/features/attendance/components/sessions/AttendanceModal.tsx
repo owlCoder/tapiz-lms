@@ -1,8 +1,8 @@
 import { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import { CheckCircle, X } from "../../../../shared/components/icons";
-import { Tooltip } from "../../../../shared/components/ui/Tooltip";
+import { CheckCircle, X } from "@tapiz/ui";
+import { Tooltip } from "@tapiz/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { attendanceService } from "../../services/attendanceService";
 import type { Attendance } from "../../../../shared/models/Attendance";
@@ -175,3 +175,4 @@ export function AttendanceModal({ session, subjectId, enrolledStudents, onClose 
     document.body
   );
 }
+

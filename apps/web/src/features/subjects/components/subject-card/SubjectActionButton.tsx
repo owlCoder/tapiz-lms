@@ -1,4 +1,4 @@
-import { Tooltip } from "../../../../shared/components/ui/Tooltip";
+import { Tooltip } from "@tapiz/ui";
 import type { SubjectActionButtonProps } from "./types";
 
 export function SubjectActionButton({ tooltip, hoverClass, onClick, children }: SubjectActionButtonProps) {
@@ -14,3 +14,4 @@ export function SubjectActionButton({ tooltip, hoverClass, onClick, children }: 
     </Tooltip>
   );
 }
+

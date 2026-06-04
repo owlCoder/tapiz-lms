@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { materialService } from "../services/materialService";
 import { useToast } from "../../../shared/hooks/useToast";
-import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import * as Icon from "../../../shared/components/icons";
+import { BaseModal } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 interface Props {
   materialId: number;
@@ -157,3 +157,4 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
     </BaseModal>
   );
 }
+

@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Book, UserCheck, UserMinus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Book, UserCheck, UserMinus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { FacultyFormCell } from "./FacultyFormCell";
 
@@ -99,3 +99,4 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
     </>
   );
 }
+

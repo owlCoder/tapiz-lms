@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import type { AtRiskStudent } from "../../../../shared/types/StatsRow";
-import { Alert } from "../../../../shared/components/icons";
+import { Alert } from "@tapiz/ui";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -134,3 +134,4 @@ export function AtRiskCard({
     </div>
   );
 }
+

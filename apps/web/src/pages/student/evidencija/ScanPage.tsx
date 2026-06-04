@@ -4,10 +4,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { attendanceService } from "../../../features/attendance";
 import Layout from "../../../shared/components/layout/UILayout";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { Check, X, Scan, ArrowLeft, QrCode } from "../../../shared/components/icons";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { Button } from "@tapiz/ui";
+import { Check, X, Scan, ArrowLeft, QrCode } from "@tapiz/ui";
+import { PageHeader } from "@tapiz/ui";
+import { InfoBanner } from "@tapiz/ui";
 import { qrScanPayloadSchema } from "./scanSchema";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
@@ -188,4 +188,6 @@ export default function ScanPage() {
     </Layout>
   );
 }
+
+
 

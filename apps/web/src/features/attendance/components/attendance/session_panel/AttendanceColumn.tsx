@@ -1,6 +1,6 @@
 // Reusable column showing either present or absent students with pagination.
 import { useTranslation } from "react-i18next";
-import { UserCheck, UserMinus } from "../../../../../shared/components/icons";
+import { UserCheck, UserMinus } from "@tapiz/ui";
 import { NoStudentsState } from "../../../../../shared/components/shared/NoStudentsState";
 import { AllPresentState } from "../../../../../shared/components/shared/AllPresentState";
 import { PresentStudentItem } from "./PresentStudentItem";
@@ -111,3 +111,4 @@ export function AttendanceColumn({
     </div>
   );
 }
+

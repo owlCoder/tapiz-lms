@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "../../../services/authService";
-import { X } from "../../../shared/components/icons";
+import { X } from "@tapiz/ui";
 
 // jsQR je lightweight lib za dekodovanje QR iz canvas-a
 // Ako nije instaliran, fallback na manual URL unos nije potreban — koristimo dinamicki import
@@ -170,3 +170,4 @@ export function QrScannerModal({ onClose }: Props) {
     document.body
   );
 }
+

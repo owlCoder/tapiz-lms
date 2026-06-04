@@ -1,6 +1,6 @@
 // Pagination strip for the version history list.
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight } from "../../../../shared/components/icons";
+import { ChevronLeft, ChevronRight } from "@tapiz/ui";
 
 interface Props {
   page: number;
@@ -44,3 +44,4 @@ export function VersionPagination({ page, totalPages, totalCount, pageSize, onPr
     </div>
   );
 }
+

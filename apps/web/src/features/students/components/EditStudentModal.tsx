@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 import { Student } from "../../../shared/models/Student";
-import { Edit, X, Check } from "../../../shared/components/icons";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
+import { Edit, X, Check } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
 
 interface Props {
   student: Student;
@@ -213,3 +213,4 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
     document.body,
   );
 }
+

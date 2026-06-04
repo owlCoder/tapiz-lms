@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { EditStudentModal } from "../../../../features/students";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { BaseModal } from "../../../../shared/components/ui/modals/BaseModal";
-import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
-import { Refresh, UserCheck } from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { BaseModal } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Refresh, UserCheck } from "@tapiz/ui";
 import type { Student } from "../../../../shared/models/Student";
 import type { FMStudentRow } from "../../../../features/facultyManager";
 
@@ -109,3 +109,4 @@ export function StudentsPageDialogs({
     </>
   );
 }
+

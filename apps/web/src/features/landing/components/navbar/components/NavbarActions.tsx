@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Menu, Moon, Sun, X } from "../../../../../shared/components/icons";
+import { Menu, Moon, Sun, X } from "@tapiz/ui";
 import { LanguageSwitcher } from "../../../../../shared/components/ui/LanguageSwitcher";
 import type { Theme } from "../../../../../contexts/ThemeContext.types";
 import type { NavbarTranslationFn } from "../types";
@@ -68,3 +68,4 @@ export function NavbarActions({
     </div>
   );
 }
+

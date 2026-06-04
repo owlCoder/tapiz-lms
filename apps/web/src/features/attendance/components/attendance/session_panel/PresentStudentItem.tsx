@@ -2,8 +2,8 @@
 import { useTranslation } from "react-i18next";
 import { Attendance } from "../../../../../shared/models/Attendance";
 import { Student } from "../../../../../shared/models/Student";
-import { X } from "../../../../../shared/components/icons";
-import { Spinner } from "../../../../../shared/components/ui/feedback/Spinner";
+import { X } from "@tapiz/ui";
+import { Spinner } from "@tapiz/ui";
 
 interface PresentStudentItemProps {
   student: Student;
@@ -36,3 +36,4 @@ export function PresentStudentItem({ student, attendance, onDelete, isLoading }:
     </div>
   );
 }
+

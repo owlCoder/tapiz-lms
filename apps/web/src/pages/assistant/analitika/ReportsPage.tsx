@@ -1,11 +1,11 @@
 // Assistant page for periodic attendance reports across all subjects.
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { ReportsTab } from "../../../features/analytics";
-import { FileText } from "../../../shared/components/icons";
+import { FileText } from "@tapiz/ui";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 
 export default function ReportsPage() {
   const { t } = useNamespace('analytics');
@@ -28,4 +28,6 @@ export default function ReportsPage() {
     </Layout>
   );
 }
+
+
 

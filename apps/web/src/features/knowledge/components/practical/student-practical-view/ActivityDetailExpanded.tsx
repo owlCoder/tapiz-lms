@@ -3,11 +3,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
 import { practicalService } from "../../../services/knowledgeService";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../../../../shared/components/ui/modals/ConfirmDialog";
-import { Skeleton } from "../../../../../shared/components/ui/skeleton/Skeleton";
+import { Button } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Skeleton } from "@tapiz/ui";
 import { PostEditor } from "../../../../posts/components/PostEditor";
-import * as Icon from "../../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { formatBytes, isJsonContent } from "./utils";
 
 interface ActivityDetailExpandedProps {
@@ -196,3 +196,4 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
     </div>
   );
 }
+

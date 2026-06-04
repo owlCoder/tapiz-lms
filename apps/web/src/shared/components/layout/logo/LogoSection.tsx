@@ -1,6 +1,6 @@
 // App logo — Grid Brutalism variant
 import { Link } from "react-router-dom";
-import { LogoMark } from "../../icons";
+import { LogoMark } from "@tapiz/ui";
 
 declare const __APP_VERSION__: string;
 

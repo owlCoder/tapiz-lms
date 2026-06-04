@@ -1,4 +1,4 @@
-import * as Icon from "../../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 
 interface DetailModalFooterProps {
   editing: boolean;
@@ -67,3 +67,4 @@ export function DetailModalFooter({
     </div>
   );
 }
+

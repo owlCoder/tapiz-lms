@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { X, Check } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { X, Check } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { Field } from "../../../admin/components/Field";
 import { adminInputClass as iS } from "../../../admin/components/adminFormStyles";
 import { type FMAssistantEditForm, type FMDeptOption, type FMChairOption } from "./fmAssistantFormTypes";
@@ -63,3 +63,4 @@ export function FMAssistantEditFormCell({ form, onChange, onSave, onCancel, isPe
     </td>
   );
 }
+

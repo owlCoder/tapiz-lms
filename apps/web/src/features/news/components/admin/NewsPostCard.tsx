@@ -1,5 +1,5 @@
-﻿import { Button } from "../../../../shared/components/ui/forms/Button";
-import * as Icon from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import type { NewsPost } from "../../models";
 
 interface NewsPostCardProps {
@@ -39,3 +39,4 @@ export function NewsPostCard({ post, onEdit, onTogglePublish, onDelete, t }: New
     </article>
   );
 }
+

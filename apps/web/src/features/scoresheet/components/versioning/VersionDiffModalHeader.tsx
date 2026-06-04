@@ -1,4 +1,4 @@
-import { Compare, X } from "../../../../shared/components/icons";
+import { Compare, X } from "@tapiz/ui";
 
 interface VersionDiffModalHeaderProps {
   title: string;
@@ -27,3 +27,4 @@ export function VersionDiffModalHeader({ title, subtitle, onClose }: VersionDiff
     </div>
   );
 }
+

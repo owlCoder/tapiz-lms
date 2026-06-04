@@ -1,5 +1,5 @@
-import { RadioButton } from "../../../../../shared/components/ui/forms/RadioButton";
-import { Plus } from "../../../../../shared/components/icons";
+import { RadioButton } from "@tapiz/ui";
+import { Plus } from "@tapiz/ui";
 import { NewScoreColumnForm } from "../NewScoreColumnForm";
 import type { QuizFormState, ScoreColumnOption } from "./types";
 
@@ -91,3 +91,4 @@ export function QuizScoreColumnSection({
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import { Trash } from "../../../../../shared/components/icons";
+import { Trash } from "@tapiz/ui";
 import type { ImportedOptionRowProps } from "./types";
 import { ensureValidOptions } from "./utils";
 
@@ -46,3 +46,4 @@ export function ImportedOptionRow({ option, optionIndex, question, onQuestionCha
     </div>
   );
 }
+

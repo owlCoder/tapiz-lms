@@ -1,9 +1,9 @@
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "../../shared/components/ui/forms/Button";
-import { FileText, Plus } from "../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { FileText, Plus } from "@tapiz/ui";
 import { useNamespace } from "../../i18n/useNamespace";
 import { useToast } from "../../shared/hooks/useToast";
 import { AdminNewsPostsSection, NewsComposer } from "../../features/news/components";
@@ -72,4 +72,5 @@ export default function AdminNewsPage() {
     </Layout>
   );
 }
+
 

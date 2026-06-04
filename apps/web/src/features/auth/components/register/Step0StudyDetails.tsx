@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Calendar, Hash } from "../../../../shared/components/icons";
+import { Calendar, Hash } from "@tapiz/ui";
 import { YEARS, type RegisterForm } from "../../../../utils/register";
 import { FieldWrapper, SelectWrapper } from "./FieldWrapper";
 
@@ -44,3 +44,4 @@ export function Step0StudyDetails({ form, set }: { form: RegisterForm; set: (k: 
     </div>
   );
 }
+

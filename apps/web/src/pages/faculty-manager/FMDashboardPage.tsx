@@ -5,10 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
-import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
+import { Skeleton } from "@tapiz/ui";
 import { facultyManagerService, FacultyKpiDashboard } from "../../features/facultyManager";
 import { ActivityTimelinePanel } from "../../features/activityLog";
-import { Users, Grid, UserCheck, Book } from "../../shared/components/icons";
+import { Users, Grid, UserCheck, Book } from "@tapiz/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
@@ -202,3 +202,5 @@ export default function FMDashboardPage() {
     </Layout>
   );
 }
+
+

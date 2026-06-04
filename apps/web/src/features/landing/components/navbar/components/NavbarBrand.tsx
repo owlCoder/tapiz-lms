@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LogoMark } from "../../../../../shared/components/icons";
+import { LogoMark } from "@tapiz/ui";
 
 export function NavbarBrand() {
   return (
@@ -9,3 +9,4 @@ export function NavbarBrand() {
     </Link>
   );
 }
+

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import { Trash } from "../../../shared/components/icons";
+import { ConfirmDialog } from "@tapiz/ui";
+import { Trash } from "@tapiz/ui";
 import type { DeleteTarget } from "./types";
 
 interface Props {
@@ -28,3 +28,4 @@ export function FMDepartmentsDeleteDialog({ deleteTarget, loading, onConfirm, on
     />
   );
 }
+

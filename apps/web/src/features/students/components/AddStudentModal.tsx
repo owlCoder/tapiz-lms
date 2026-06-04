@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { UserPlus, X, Check } from "../../../shared/components/icons";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
+import { Button } from "@tapiz/ui";
+import { UserPlus, X, Check } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
 import {
   AcademicFieldsSection,
   IdentityFieldsSection,
@@ -65,3 +65,4 @@ export function AddStudentModal({ saving, onSave, onCancel }: AddStudentModalPro
     </div>
   );
 }
+

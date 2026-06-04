@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { AttemptQuestionDto } from "../../../features/knowledge";
-import * as Icon from "../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 
 interface AttemptQuestionBodyProps {
   question: AttemptQuestionDto;
@@ -81,4 +81,5 @@ export function AttemptQuestionBody({
     </div>
   );
 }
+
 

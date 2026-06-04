@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ChevronDown, FileText } from "../../../../../shared/components/icons";
+import { ChevronDown, FileText } from "@tapiz/ui";
 import type { NavbarItem, NavbarTranslationFn } from "../types";
 
 type ProductDropdownProps = {
@@ -99,3 +99,4 @@ export function DesktopNav({ productItems, navigationItems, productOpen, t, drop
     </nav>
   );
 }
+

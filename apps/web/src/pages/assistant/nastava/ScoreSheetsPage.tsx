@@ -1,25 +1,25 @@
 // Assistant page for building and editing score sheets with columns, formulas, and versioning.
 import React, { useState, useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Table, Plus, History } from "../../../shared/components/icons";
+import { Table, Plus, History } from "@tapiz/ui";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SheetActionBar } from "../../../features/scoresheet";
 import { BulkGradeImportDialog } from "../../../features/grades";
 import { SheetContent } from "../../../features/scoresheet";
 import { SheetList } from "../../../features/scoresheet";
 import { SheetModalsRenderer } from "../../../features/scoresheet";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../../features/scoresheet";
 import { useCellSaveQueue, useColumnDragDrop, useSheetFilter } from "../../../features/scoresheet";
 import { useSheetActions } from "../../../features/scoresheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
+import { BaseModal } from "@tapiz/ui";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
 import { VersionHistoryContent } from "../../../features/scoresheet";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 
 export default function ScoreSheetsPage() {
   const { t } = useTranslation("scoresheet");
@@ -240,3 +240,5 @@ export default function ScoreSheetsPage() {
     </Layout>
   );
 }
+
+

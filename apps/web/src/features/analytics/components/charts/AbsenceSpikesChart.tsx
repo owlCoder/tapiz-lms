@@ -4,7 +4,7 @@ import { resolveTotalStudents } from "../../../../utils/math";
 import { getCssVar } from "../../../../utils/theme";
 import { Chart, registerables } from "chart.js";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
-import { BarChart } from "../../../../shared/components/icons";
+import { BarChart } from "@tapiz/ui";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -107,3 +107,4 @@ export function AbsenceSpikesChart({ stats, thresholdPercent = 30 }: Props) {
 
   return <canvas ref={canvasRef} height={250} className="w-full" />;
 }
+

@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { X } from "../../../shared/components/icons";
+import { X } from "@tapiz/ui";
 import { usePlanData } from "../models/planData";
 import type { PlanDef } from "../models/planData";
 
@@ -121,3 +121,4 @@ export function UpgradePlanDialog({ onClose }: Props) {
     document.body,
   );
 }
+

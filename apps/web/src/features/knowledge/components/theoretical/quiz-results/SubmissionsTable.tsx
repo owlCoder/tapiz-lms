@@ -1,4 +1,4 @@
-import { ChevronRight, FileText } from "../../../../../shared/components/icons";
+import { ChevronRight, FileText } from "@tapiz/ui";
 import { AttemptAnswerPanel } from "./AttemptAnswerPanel";
 import { formatAttemptDate, formatScorePercent } from "./utils";
 import type { StudentGroup } from "./types";
@@ -187,3 +187,4 @@ export function SubmissionsTable({
     </div>
   );
 }
+

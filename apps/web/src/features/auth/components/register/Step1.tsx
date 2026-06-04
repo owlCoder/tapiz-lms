@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 
-import { Info, Mail, User } from "../../../../shared/components/icons";
+import { Info, Mail, User } from "@tapiz/ui";
 import { type RegisterForm } from "../../../../utils/register";
 import { FieldWrapper } from "./FieldWrapper";
 
@@ -44,3 +44,4 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
     </div>
   );
 }
+

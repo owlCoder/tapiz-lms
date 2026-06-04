@@ -1,6 +1,6 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Alert, Check } from "../../../shared/components/icons";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
+import { Alert, Check } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
 import { TypeBadge } from "../../../features/attendance";
 import type { SessionType } from "../../../constants/SessionTypes";
 import { SectionHeader } from "./SectionHeader";
@@ -83,3 +83,5 @@ export function StudentAttendanceByTypeSection({
     </section>
   );
 }
+
+

@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { Section } from "../../../../types/SettingsDialog";
-import { Gear } from "../../../../shared/components/icons";
+import { Gear } from "@tapiz/ui";
 
 interface DesktopNavProps {
   section: Section;
@@ -45,3 +45,4 @@ export function DesktopNav({ section, setSection, nav }: DesktopNavProps) {
     </div>
   );
 }
+

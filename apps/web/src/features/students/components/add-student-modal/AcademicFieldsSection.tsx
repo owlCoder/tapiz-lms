@@ -1,4 +1,4 @@
-import { ChevronDown } from "../../../../shared/components/icons";
+import { ChevronDown } from "@tapiz/ui";
 import { YEARS } from "../../../../utils/register";
 import type { AddStudentForm } from "./types";
 
@@ -72,3 +72,4 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
     </div>
   );
 }
+

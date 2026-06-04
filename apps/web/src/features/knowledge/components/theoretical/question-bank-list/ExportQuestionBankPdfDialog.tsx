@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { Pdf, X, Download } from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Pdf, X, Download } from "@tapiz/ui";
 import type { QuestionDetailDto } from "../../../models/QuestionBank";
 
 interface Props {
@@ -169,3 +169,4 @@ export function ExportQuestionBankPdfDialog({ bankName, questions, loading, onCo
     document.body,
   );
 }
+

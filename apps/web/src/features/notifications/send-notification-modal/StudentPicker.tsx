@@ -1,4 +1,4 @@
-import { Check, Search } from "../../../shared/components/icons";
+import { Check, Search } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
 
@@ -78,4 +78,5 @@ export function StudentPicker({
     </div>
   );
 }
+
 

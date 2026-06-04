@@ -1,5 +1,5 @@
-import { Alert, Check, Clock, LogoMark } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Alert, Check, Clock, LogoMark } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import type { Form } from "../../models";
 import { PublicFormQuestionField } from "./PublicFormQuestionField";
 import type { PublicFormAnswers, PublicFormErrors } from "./types";
@@ -91,3 +91,4 @@ export function PublicFormContent({
     </div>
   );
 }
+

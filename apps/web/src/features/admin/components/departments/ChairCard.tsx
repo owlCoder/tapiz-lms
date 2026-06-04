@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Edit, Ban, RefreshCw } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Edit, Ban, RefreshCw } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 
 export interface Chair { id: number; name: string; shortName: string | null; isActive?: boolean; }
 
@@ -34,3 +34,4 @@ export function ChairCard({ ch, onEdit, onArchive }: Props) {
     </div>
   );
 }
+

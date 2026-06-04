@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
 import { useToast } from "../../../../../shared/hooks/useToast";
 import { bankService } from "../../../services/knowledgeService";
-import * as Icon from "../../../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { QuestionBankImportControls } from "./QuestionBankImportControls";
 import { QuestionImportPreview } from "./QuestionImportPreview";
 import type { ImportedQuestionDraft, QuestionBankImportSectionProps } from "./types";
@@ -136,3 +136,4 @@ export function QuestionBankImportSection({ subjectId, onImported }: QuestionBan
     </div>
   );
 }
+

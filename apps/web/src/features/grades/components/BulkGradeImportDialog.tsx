@@ -4,9 +4,9 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { FileUpload, Check, Alert, LockIcon, X } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { BaseModal } from "../../../shared/components/ui/modals/BaseModal";
+import { FileUpload, Check, Alert, LockIcon, X } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { BaseModal } from "@tapiz/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
 import { BulkGradeImportPreviewTable } from "./BulkGradeImportPreviewTable";
 
@@ -186,3 +186,4 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
     </BaseModal>
   );
 }
+

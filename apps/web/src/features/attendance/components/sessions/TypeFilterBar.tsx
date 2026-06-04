@@ -1,4 +1,4 @@
-import { UserCheck, Clock } from "../../../../shared/components/icons";
+import { UserCheck, Clock } from "@tapiz/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 
 interface TypeFilterProps {
@@ -44,3 +44,4 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
     </div>
   );
 }
+

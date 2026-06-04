@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { EmptyState } from "../../../../shared/components/shared/EmptyState";
+import { EmptyState } from "@tapiz/ui";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { Info, BarChart } from "../../../../shared/components/icons";
+import { Info, BarChart } from "@tapiz/ui";
 
 export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
   const { t } = useTranslation("dashboard");
@@ -130,3 +130,5 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
     </div>
   );
 }
+
+

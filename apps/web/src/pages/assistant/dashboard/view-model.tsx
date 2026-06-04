@@ -1,4 +1,4 @@
-import { Calendar, FileText, QrCode } from "../../../shared/components/icons";
+import { Calendar, FileText, QrCode } from "@tapiz/ui";
 import type { QuickLink } from "./types";
 
 interface QuickLinkLabels {
@@ -92,3 +92,4 @@ export function buildHeroPills({
     },
   ];
 }
+

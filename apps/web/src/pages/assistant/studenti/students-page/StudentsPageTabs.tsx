@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Clock, UserCheck } from "../../../../shared/components/icons";
+import { Clock, UserCheck } from "@tapiz/ui";
 
 interface Props {
   tab: "active" | "pending";
@@ -34,3 +34,4 @@ export function StudentsPageTabs({ tab, pendingCount, onChange }: Props) {
     </div>
   );
 }
+

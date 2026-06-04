@@ -1,4 +1,4 @@
-import { ChevronDown } from "../../../../shared/components/icons";
+import { ChevronDown } from "@tapiz/ui";
 
 export function FieldWrapper({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -18,3 +18,4 @@ export function SelectWrapper({ icon, children }: { icon: React.ReactNode; child
     </div>
   );
 }
+

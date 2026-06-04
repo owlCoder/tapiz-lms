@@ -3,10 +3,10 @@ import { useMemo, useRef, useState } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Table, BarChart } from "../../../../shared/components/icons";
+import { Table, BarChart } from "@tapiz/ui";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
-import { InfoBanner } from "../../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 import { SheetLockedBanner } from "./SheetLockedBanner";
 import { SheetFilterPanel } from "./SheetFilterPanel";
@@ -184,3 +184,5 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
     </>
   );
 }
+
+

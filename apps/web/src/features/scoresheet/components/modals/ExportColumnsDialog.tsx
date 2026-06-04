@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { Pdf, X, Download } from "../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Pdf, X, Download } from "@tapiz/ui";
 import { Column } from "../../../../shared/models/Column";
 
 interface ExportColumnsDialogProps {
@@ -133,3 +133,4 @@ export function ExportColumnsDialog({ columns, loading, onConfirm, onCancel }: E
     document.body,
   );
 }
+

@@ -1,5 +1,5 @@
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { Edit, Trash } from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Edit, Trash } from "@tapiz/ui";
 import { QuestionTagSelector } from "../QuestionTagSelector";
 import type { QuestionWithTags } from "./types";
 
@@ -79,3 +79,4 @@ export function QuestionCard({
     </div>
   );
 }
+

@@ -2,7 +2,7 @@
 import { useCallback, useState, ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Trash } from "../../../shared/components/icons"; 
+import { Trash } from "@tapiz/ui"; 
 import { Column } from "../../../shared/models/Column";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../shared/models/SheetSummary";

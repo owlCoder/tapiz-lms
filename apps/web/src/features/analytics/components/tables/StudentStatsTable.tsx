@@ -11,8 +11,8 @@ import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { DataTable } from "../../../../shared/components/ui/table";
-import type { Column } from "../../../../shared/components/ui/table";
+import { DataTable } from "@tapiz/ui";
+import type { Column } from "@tapiz/ui";
 
 const PAGE_SIZE = 20;
 
@@ -214,4 +214,5 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
     </>
   );
 }
+
 

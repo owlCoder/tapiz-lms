@@ -9,8 +9,8 @@ import {
 } from "@dnd-kit/sortable";
 import { Subject } from "../../../shared/models/Subject";
 import { SubjectCard } from "./SubjectCard";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import { Info } from "../../../shared/components/icons";
+import { EmptyState } from "@tapiz/ui";
+import { Info } from "@tapiz/ui";
 import { SortableSubjectCard } from "./SortableSubjectCard";
 import type { SubjectListPanelProps } from "./SubjectListPanel.types";
 import type { SubjectTab } from "../types";
@@ -134,3 +134,5 @@ export function SubjectListPanel({
     </div>
   );
 }
+
+

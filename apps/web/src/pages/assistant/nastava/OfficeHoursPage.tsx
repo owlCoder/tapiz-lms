@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { PageHeader } from "@tapiz/ui";
+import { InfoBanner } from "@tapiz/ui";
 import { AssistantOfficeHoursPanel } from "../../../features/officeHours";
-import * as Icon from "../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 
 export default function OfficeHoursPage() {
   const { t } = useTranslation("subjects");
@@ -26,3 +26,5 @@ export default function OfficeHoursPage() {
     </Layout>
   );
 }
+
+

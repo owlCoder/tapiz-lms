@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Edit, UserCheck, UserMinus } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Edit, UserCheck, UserMinus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 import { FMAssistantEditFormCell } from "./FMAssistantEditFormCell";
 import type { FMAssistantEditForm, FMChairOption, FMDeptOption } from "./fmAssistantFormTypes";
@@ -79,3 +79,4 @@ export function FMAssistantTableRow({ a, isEditOpen, editForm, onEditFormChange,
     </>
   );
 }
+

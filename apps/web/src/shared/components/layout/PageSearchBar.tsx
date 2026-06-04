@@ -1,7 +1,7 @@
 import { useSetAtom } from "jotai";
+import { Search } from "@tapiz/ui";
 import { commandPaletteOpenAtom } from "../../../store/command-palette";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Search } from "../icons";
 
 export function PageSearchBar() {
   const { t } = useNamespace("common");

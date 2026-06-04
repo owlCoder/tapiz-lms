@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../shared/components/ui/forms/Button";
-import { ConfirmDialog } from "../../../../shared/components/ui/modals/ConfirmDialog";
+import { Button } from "@tapiz/ui";
+import { ConfirmDialog } from "@tapiz/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { CheckSquare, ChevronLeft, Plus, Trash } from "../../../../shared/components/icons";
+import { CheckSquare, ChevronLeft, Plus, Trash } from "@tapiz/ui";
 import { QuizResults } from "./QuizResults";
 import { SkeletonQuizList } from "./SkeletonQuizList";
 import { QuizInlineForm } from "./QuizInlineForm";
@@ -99,3 +99,4 @@ export function QuizList({ subjectId }: Props) {
     </div>
   );
 }
+

@@ -1,5 +1,5 @@
 import { Section } from "../../../../types/SettingsDialog";
-import { X } from "../../../../shared/components/icons";
+import { X } from "@tapiz/ui";
 
 interface MobileNavProps {
   section: Section;
@@ -63,3 +63,4 @@ export function MobileNav({ section, setSection, onClose, nav }: MobileNavProps)
     </div>
   );
 }
+

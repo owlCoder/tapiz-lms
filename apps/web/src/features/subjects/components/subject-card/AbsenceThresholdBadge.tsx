@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "../../../../shared/components/ui/Tooltip";
+import { Tooltip } from "@tapiz/ui";
 
 export function AbsenceThresholdBadge({ threshold }: { threshold: number }) {
   const { t } = useTranslation("subjects");
@@ -12,3 +12,4 @@ export function AbsenceThresholdBadge({ threshold }: { threshold: number }) {
     </Tooltip>
   );
 }
+

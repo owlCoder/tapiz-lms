@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { Check, CheckSquare, X } from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Check, CheckSquare, X } from "@tapiz/ui";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuestionFormState } from "./types";
 import {
@@ -98,3 +98,4 @@ export function QuestionInlineForm({
     </div>
   );
 }
+

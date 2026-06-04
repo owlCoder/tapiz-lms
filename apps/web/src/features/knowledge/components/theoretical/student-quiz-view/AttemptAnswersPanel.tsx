@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Check, X } from "../../../../../shared/components/icons";
+import { Check, X } from "@tapiz/ui";
 import type { AttemptResultDto } from "../../../models/Quiz";
 
 interface AttemptAnswersPanelProps {
@@ -59,3 +59,4 @@ export function AttemptAnswersPanel({ attempt }: AttemptAnswersPanelProps) {
     </div>
   );
 }
+

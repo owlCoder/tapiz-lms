@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import { X, Layers, Book, Users, ActivityMenu, Clipboard } from "../../../shared/components/icons";
+import { X, Layers, Book, Users, ActivityMenu, Clipboard } from "@tapiz/ui";
 
 interface Props { open: boolean; onClose: () => void; }
 
@@ -64,3 +64,4 @@ export function AdminGuide({ open, onClose }: Props) {
     document.body
   );
 }
+

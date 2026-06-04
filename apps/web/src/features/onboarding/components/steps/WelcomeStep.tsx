@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Book, Users, Calendar, QrCode, ChevronRight } from "../../../../shared/components/icons";
+import { Book, Users, Calendar, QrCode, ChevronRight } from "@tapiz/ui";
 
 export function WelcomeStep({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation("onboarding");
@@ -38,3 +38,4 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
     </div>
   );
 }
+

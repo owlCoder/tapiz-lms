@@ -2,15 +2,15 @@
 import { useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { useStudentFilterOptions, useStudents } from "../../../features/students";
 import { useMySubjects, useSubjectStudents } from "../../../features/subjects";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { User, Book, Search, X } from "../../../shared/components/icons";
+import { User, Book, Search, X } from "@tapiz/ui";
 import { StudentPicker, SubjectDataFetcher, StudentProgressSection } from "../../../features/analytics";
 import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { SkeletonStudentsTrendPage } from "../../../shared/components/ui/skeleton/StudentsTrendSkeleton";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 
 const PAGE_SIZE = 5;
 
@@ -261,3 +261,5 @@ export default function StudentTrendPage() {
     </Layout>
   );
 }
+
+

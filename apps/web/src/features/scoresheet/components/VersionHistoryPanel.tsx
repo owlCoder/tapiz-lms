@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
-import { History } from "../../../shared/components/icons";
+import { History } from "@tapiz/ui";
 import { sheetVersionService } from "../services/scoresheetVersionService";
 import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
@@ -206,3 +206,4 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
     </div>
   );
 }
+

@@ -1,13 +1,13 @@
 // Desktop table for the sessions page.
 import { useNamespace } from "../../../../../i18n/useNamespace";
-import { DataTable, type Column } from "../../../../../shared/components/ui/table";
+import { DataTable, type Column } from "@tapiz/ui";
 import type { Session } from "../../../../../shared/models/Session";
 import { SessionType } from "../../../../../constants/SessionTypes";
 import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
 import { TypeBadge } from "../TypeBadge";
-import { Users, Trash } from "../../../../../shared/components/icons";
+import { Users, Trash } from "@tapiz/ui";
 import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
-import { Button } from "../../../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 
 interface TableProps {
   sessions: Session[];
@@ -99,3 +99,4 @@ export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }:
     </div>
   );
 }
+

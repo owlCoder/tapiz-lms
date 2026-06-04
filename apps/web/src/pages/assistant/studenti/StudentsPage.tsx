@@ -2,14 +2,14 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import Layout from "../../../shared/components/layout/UILayout";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { InfoBanner } from "@tapiz/ui";
+import { PageHeader } from "@tapiz/ui";
 import { SearchInput } from "../../../shared/components/shared/SearchInput";
-import { EmptyState } from "../../../shared/components/shared/EmptyState";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { SkeletonPageHeader } from "../../../shared/components/ui/skeleton/page-skeletons";
-import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
-import { Refresh, Users, UserPlus } from "../../../shared/components/icons";
+import { EmptyState } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
+import { SkeletonPageHeader } from "@tapiz/ui";
+import { SkeletonTable } from "@tapiz/ui";
+import { Refresh, Users, UserPlus } from "@tapiz/ui";
 import { qk } from "../../../shared/queryKeys";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { AddStudentModal, useStudents, usePendingStudents, StudentTable } from "../../../features/students";
@@ -171,3 +171,5 @@ export default function StudentsPage() {
     </Layout>
   );
 }
+
+

@@ -1,5 +1,5 @@
 import { useTranslation, Trans } from "react-i18next";
-import { ChevronRight } from "../../../../shared/components/icons";
+import { ChevronRight } from "@tapiz/ui";
 
 export function StudentsStep({ subjectName, onNext }: { subjectName: string; onNext: () => void }) {
   const { t } = useTranslation("onboarding");
@@ -38,3 +38,4 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
     </div>
   );
 }
+

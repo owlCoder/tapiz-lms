@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { MaterialForm } from "../material-form";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { MaterialPublicLinkDialog } from "../MaterialPublicLinkDialog";
-import { ActionMenu } from "../../../../shared/components/ui/actions/ActionMenu";
-import * as Icon from "../../../../shared/components/icons";
+import { ActionMenu } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 import { materialService } from "../../services/materialService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { MaterialDetailDto } from "../../models/MaterialDetailDto";
@@ -163,3 +163,4 @@ export function MaterialRow({
     </div>
   );
 }
+

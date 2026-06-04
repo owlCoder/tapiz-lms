@@ -7,7 +7,7 @@ import { DetailModal } from "../../features/forms";
 import { ResponsesTable } from "../../features/forms";
 import { ResponsesStats } from "../../features/forms";
 import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
-import { LogoMark, Table, BarChart } from "../../shared/components/icons";
+import { LogoMark, Table, BarChart } from "@tapiz/ui";
 
 export default function PublicFormResultsPage() {
   const { t } = useTranslation("forms");
@@ -105,4 +105,5 @@ export default function PublicFormResultsPage() {
     </div>
   );
 }
+
 

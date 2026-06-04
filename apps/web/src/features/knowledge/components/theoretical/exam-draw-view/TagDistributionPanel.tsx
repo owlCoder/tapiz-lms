@@ -1,5 +1,5 @@
-import { Button } from "../../../../../shared/components/ui/forms/Button";
-import { Refresh, X } from "../../../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { Refresh, X } from "@tapiz/ui";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 
 interface TagDistributionPanelProps {
@@ -70,3 +70,4 @@ export function TagDistributionPanel({
     </div>
   );
 }
+

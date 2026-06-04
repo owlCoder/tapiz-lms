@@ -1,7 +1,7 @@
 // Confirmation dialog for permanently deleting a form.
 import { useTranslation } from "react-i18next";
-import { ConfirmDialog } from "../../../shared/components/ui/modals/ConfirmDialog";
-import * as Icon from "../../../shared/components/icons";
+import { ConfirmDialog } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 interface DeleteFormDialogProps {
   open: boolean;
@@ -34,3 +34,4 @@ export function DeleteFormDialog({ open, loading, onConfirm, onCancel }: DeleteF
     />
   );
 }
+

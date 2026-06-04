@@ -1,6 +1,6 @@
 // Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Search, X, Eye, UserPlus, Plus, Info, LockIcon, Intersect, ChevronDown, ChevronUp } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Search, X, Eye, UserPlus, Plus, Info, LockIcon, Intersect, ChevronDown, ChevronUp } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface SheetToolbarProps {
@@ -131,3 +131,4 @@ export function SheetToolbar({
     </div>
   );
 }
+

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus } from "../../../shared/components/icons";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Plus } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 
 interface Props {
   onCreate: (content: string) => void;
@@ -44,3 +44,4 @@ export function TodoAddForm({ onCreate }: Props) {
     </div>
   );
 }
+

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Bell } from "../../../../shared/components/icons";
+import { Bell } from "@tapiz/ui";
 import type { QuickLink } from "../types";
 
 interface QuickActionsSectionProps {
@@ -63,3 +63,4 @@ export function QuickActionsSection({
     </div>
   );
 }
+

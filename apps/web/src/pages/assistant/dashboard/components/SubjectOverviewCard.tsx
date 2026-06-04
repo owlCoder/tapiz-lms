@@ -1,7 +1,7 @@
-import { EmptyState } from "../../../../shared/components/shared/EmptyState";
+import { EmptyState } from "@tapiz/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SubjectRow } from "../../../../features/dashboard";
-import { Info, Table } from "../../../../shared/components/icons";
+import { Info, Table } from "@tapiz/ui";
 import type { SubjectReport } from "../../../../shared/models/SubjectReport";
 
 interface SubjectOverviewCardProps {
@@ -88,4 +88,6 @@ export function SubjectOverviewCard({
     </div>
   );
 }
+
+
 

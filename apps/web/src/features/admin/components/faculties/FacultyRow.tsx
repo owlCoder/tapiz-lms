@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Edit, Trash, Gear, Image } from "../../../../shared/components/icons";
-import { Button } from "../../../../shared/components/ui/forms/Button";
+import { Edit, Trash, Gear, Image } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { PlanBadge } from "../PlanBadge";
 import { FacultyEditFormCell } from "./FacultyEditFormCell";
 import { FacultyLicenseFormCell } from "./FacultyLicenseFormCell";
@@ -108,3 +108,4 @@ export function FacultyRow({ f, activeRow, nameForm, onNameFormChange, licForm, 
     </>
   );
 }
+

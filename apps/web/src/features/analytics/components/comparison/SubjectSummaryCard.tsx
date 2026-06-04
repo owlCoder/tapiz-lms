@@ -1,4 +1,4 @@
-import { Users, Calendar, Alert } from "../../../../shared/components/icons";
+import { Users, Calendar, Alert } from "@tapiz/ui";
 import { resolveEnrolled, calcAvgAttendance, calcAtRiskCount } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import type { Subject } from "../../../../shared/models/Subject";
@@ -84,3 +84,4 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
     </div>
   );
 }
+

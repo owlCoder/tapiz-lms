@@ -1,4 +1,4 @@
-import { Spinner } from "../../../../../shared/components/ui/feedback/Spinner";
+import { Spinner } from "@tapiz/ui";
 
 type QRImagePanelProps = {
   qrDataUrl: string;
@@ -24,3 +24,4 @@ export function QRImagePanel({ qrDataUrl, rotating, wrapperRef }: QRImagePanelPr
     </div>
   );
 }
+

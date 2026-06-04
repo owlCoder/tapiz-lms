@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Tooltip } from "../../../../shared/components/ui/Tooltip";
+import { Tooltip } from "@tapiz/ui";
 import type { Subject } from "../../../../shared/models/Subject";
 
 export function SelfEnrollmentToggle({
@@ -34,3 +34,4 @@ export function SelfEnrollmentToggle({
     </Tooltip>
   );
 }
+

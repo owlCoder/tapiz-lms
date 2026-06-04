@@ -1,4 +1,4 @@
-﻿import { SkeletonBanner } from "../../shared/components/ui/skeleton/CardSkeletons";
+import { SkeletonBanner } from "@tapiz/ui";
 
 export function PageSkeleton() {
   return (

@@ -1,7 +1,7 @@
 import type { SessionType } from "../../../../../constants/SessionTypes";
-import { Info } from "../../../../../shared/components/icons";
-import { SectionTitle } from "../../../../../shared/components/shared/SectionTitle";
-import { EmptyState } from "../../../../../shared/components/shared/EmptyState";
+import { Info } from "@tapiz/ui";
+import { SectionTitle } from "@tapiz/ui";
+import { EmptyState } from "@tapiz/ui";
 import type { SubjectReport } from "../../../../../shared/models/SubjectReport";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { TrendChart } from "./TrendChart";
@@ -104,3 +104,5 @@ export function OverviewTab({
     </div>
   );
 }
+
+

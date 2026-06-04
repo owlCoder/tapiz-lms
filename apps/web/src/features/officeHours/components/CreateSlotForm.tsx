@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useCreateSlot } from "../hooks/useOfficeHours";
 import { localDatetimeToIso } from "../../../utils/date";
 import { useMySubjects } from "../../subjects";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
-import * as Icon from "../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import * as Icon from "@tapiz/ui";
 
 interface CreateSlotFormProps {
   onDone: () => void;
@@ -119,3 +119,4 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
     </form>
   );
 }
+

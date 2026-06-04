@@ -2,9 +2,9 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { Button } from "../../../shared/components/ui/forms/Button";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
-import { X, Check, User } from "../../../shared/components/icons";
+import { Button } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { X, Check, User } from "@tapiz/ui";
 import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../hooks/useProfileQueries";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { profileStudentSchema, profileAssistantSchema, type ProfileStudentFields, type ProfileAssistantFields } from "../schemas/settingsSchemas";
@@ -122,4 +122,5 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
     </div>
   );
 }
+
 

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import * as Icon from "../../../shared/components/icons";
+import * as Icon from "@tapiz/ui";
 import { Form } from "../models/Form";
-import { Tooltip } from "../../../shared/components/ui/Tooltip";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Tooltip } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 
 function formatDt(iso: string, locale: string): string {
   return new Date(iso).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
@@ -127,3 +127,4 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
     </div>
   );
 }
+

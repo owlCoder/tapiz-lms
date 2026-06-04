@@ -4,18 +4,18 @@ import { PlanGate } from "../../../features/plan/PlanGate";
 import { resolveTotalStudents } from "../../../utils/math";
 import Layout from "../../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { PageHeader } from "../../../shared/components/shared/PageHeader";
+import { PageHeader } from "@tapiz/ui";
 import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, type AnalyticsTab } from "../../../features/analytics";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 import { Subject } from "../../../shared/models/Subject";
 import { useAttendanceStats, useAttendanceMatrix, useSessions, TypeFilterBar } from "../../../features/attendance";
-import { BarChart, Download, Eye, Table, Printer, Trophy } from "../../../shared/components/icons";
+import { BarChart, Download, Eye, Table, Printer, Trophy } from "@tapiz/ui";
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
-import { SkeletonTable } from "../../../shared/components/ui/skeleton/TableSkeletons";
+import { SkeletonTable } from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { InfoBanner } from "../../../shared/components/shared/InfoBanner";
+import { InfoBanner } from "@tapiz/ui";
 
 export default function AnalyticsPage() {
   const { t } = useNamespace('analytics');
@@ -217,3 +217,5 @@ export default function AnalyticsPage() {
     </Layout>
   );
 }
+
+

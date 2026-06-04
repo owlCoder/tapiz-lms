@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Mail, Edit, Book, Trophy, Calendar, BarChart, Clipboard, CheckCircle,
-} from "../../../shared/components/icons";
+} from "@tapiz/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 type CaptchaIcon = {
@@ -110,3 +110,4 @@ export function TapizCaptcha({ onVerified }: Props) {
     </div>
   );
 }
+

@@ -4,10 +4,10 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { authService } from "../../../services/authService";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
-import { FormError } from "../../../shared/components/ui/feedback/FormError";
-import { FingerprintIcon, TwoFAIcon, Gear } from "../../../shared/components/icons";
+import { FormError } from "@tapiz/ui";
+import { FingerprintIcon, TwoFAIcon, Gear } from "@tapiz/ui";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
-import { Button } from "../../../shared/components/ui/forms/Button";
+import { Button } from "@tapiz/ui";
 
 type View = "row" | "totp-setup";
 
@@ -178,3 +178,4 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
     </>
   );
 }
+

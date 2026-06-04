@@ -6,9 +6,9 @@ import { Link } from "react-router-dom";
 import { authService } from "../../services/authService";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step1Institution, Step0StudyDetails, Step1, Step2 } from "../../features/auth";
-import { Check, ArrowLeft, ArrowRight, LogoMark } from "../../shared/components/icons";
-import { FormError } from "../../shared/components/ui/feedback/FormError";
-import { Button } from "../../shared/components/ui/forms/Button";
+import { Check, ArrowLeft, ArrowRight, LogoMark } from "@tapiz/ui";
+import { FormError } from "@tapiz/ui";
+import { Button } from "@tapiz/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
@@ -236,3 +236,4 @@ export default function RegisterPage() {
     </>
   );
 }
+
