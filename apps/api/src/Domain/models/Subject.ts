@@ -10,6 +10,7 @@ export class Subject {
   academicYear!: string;
   sortOrder!: number;
   absenceThreshold!: number;
+  sessionTypeLimits!: Record<string, number>;
   isActive!: boolean;
   allowSelfEnrollment!: boolean;
   smer!: string;

@@ -30,6 +30,7 @@ function rowToSubject(row: typeof subjects.$inferSelect, assistant?: AssistantSa
   s.academicYear        = row.academicYear;
   s.sortOrder           = row.sortOrder;
   s.absenceThreshold    = row.absenceThreshold;
+  s.sessionTypeLimits   = (row.sessionTypeLimits as Record<string, number>) ?? {};
   s.isActive            = row.isActive;
   s.allowSelfEnrollment = row.allowSelfEnrollment;
   s.smer                = row.smer;
@@ -104,6 +105,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
         academicYear: data.academicYear ?? "",
         sortOrder: data.sortOrder ?? 0,
         absenceThreshold: data.absenceThreshold ?? 5,
+        sessionTypeLimits: data.sessionTypeLimits ?? {},
         isActive: data.isActive ?? true,
         allowSelfEnrollment: data.allowSelfEnrollment ?? false,
         smer: data.smer ?? "PR",
@@ -123,7 +125,9 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
       const [row] = await this.db.update(subjects).set({
         name: subject.name, code: subject.code,
         academicYear: subject.academicYear, sortOrder: subject.sortOrder,
-        absenceThreshold: subject.absenceThreshold, isActive: subject.isActive,
+        absenceThreshold: subject.absenceThreshold,
+        sessionTypeLimits: subject.sessionTypeLimits,
+        isActive: subject.isActive,
         allowSelfEnrollment: subject.allowSelfEnrollment,
         // smer intentionally excluded — immutable after creation
       }).where(eq(subjects.id, subject.id)).returning();
