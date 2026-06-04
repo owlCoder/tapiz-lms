@@ -59,6 +59,25 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
     }
   }
 
+  async findBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> {
+    try {
+      const rows = await this.db
+        .select({ attendance: attendances, student: STUDENT_SAFE_COLS, session: sessions })
+        .from(attendances)
+        .innerJoin(students, eq(attendances.student_id, students.id))
+        .innerJoin(sessions, eq(attendances.session_id, sessions.id))
+        .innerJoin(subjects, eq(sessions.subject_id, subjects.id))
+        .where(and(
+          eq(sessions.id, sessionId),
+          eq(subjects.assistant_id, assistantId),
+        ))
+        .orderBy(desc(attendances.recordedAt));
+      return Ok(rows.map(r => buildAttendance(r.attendance, r.student, r.session)));
+    } catch {
+      return Err("Greška pri učitavanju prisustva za termin", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findAllBySubject(subjectId: number, limit = 2000): Promise<Result<Attendance[]>> {
     try {
       const rows = await this.db

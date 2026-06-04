@@ -247,4 +247,8 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     return this.attendanceBaseRepo.deleteById(attendanceId);
   }
 
+  async getBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>> {
+    return this.attendanceBaseRepo.findBySession(sessionId, assistantId);
+  }
+
 }

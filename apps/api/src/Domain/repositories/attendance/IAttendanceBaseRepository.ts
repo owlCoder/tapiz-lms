@@ -6,6 +6,7 @@ import { Student } from "../../models/Student";
 export interface IAttendanceBaseRepository {
   findByStudentAndSubject(studentId: number, subjectId: number): Promise<Result<Attendance[]>>;
   findAllBySubject(subjectId: number): Promise<Result<Attendance[]>>;
+  findBySession(sessionId: number, assistantId: number): Promise<Result<Attendance[]>>;
   findAllBySubjectPaged(subjectId: number, page: number, limit: number): Promise<Result<{ rows: Attendance[]; total: number }>>;
   findByStudentAndSession(studentId: number, sessionId: number): Promise<Result<Attendance | null>>;
   findById(id: number): Promise<Result<Attendance | null>>;
