@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, integer, timestamp, uniqueIndex,
+  pgTable, serial, integer, timestamp, uniqueIndex, index,
 } from "drizzle-orm/pg-core";
 import { students } from "./auth.schema";
 import { sessions } from "./subject.schema";
@@ -11,6 +11,7 @@ export const attendances = pgTable("attendances", {
   recordedAt:  timestamp("recordedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   uniqueIndex("attendances_student_session_unique").on(t.student_id, t.session_id),
+  index("idx_attendances_session_stats").on(t.session_id, t.student_id, t.recordedAt),
 ]);
 
 export type AttendanceRow = typeof attendances.$inferSelect;

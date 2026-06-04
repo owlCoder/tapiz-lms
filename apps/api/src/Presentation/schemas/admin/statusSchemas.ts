@@ -22,6 +22,7 @@ export const createIncidentBodySchema = z.object({
   status: incidentStatusSchema.optional(),
   updates: z.array(z.object({ message: z.string().trim().min(1) })).optional(),
 });
+export type CreateIncidentBody = z.infer<typeof createIncidentBodySchema>;
 
 export const updateIncidentBodySchema = z.object({
   title: z.string().trim().min(1).optional(),
@@ -30,12 +31,15 @@ export const updateIncidentBodySchema = z.object({
   resolvedAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), { message: "resolvedAt mora biti validan datum" }).nullable().optional(),
   translations: z.record(z.string(), z.string()).optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
+export type UpdateIncidentBody = z.infer<typeof updateIncidentBodySchema>;
 
 export const createIncidentUpdateBodySchema = z.object({
   message: z.string().trim().min(1),
 });
+export type CreateIncidentUpdateBody = z.infer<typeof createIncidentUpdateBodySchema>;
 
 export const updateIncidentUpdateBodySchema = z.object({
   message: z.string().trim().min(1).optional(),
   translations: z.record(z.string(), z.string()).optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Body ne sme biti prazan" });
+export type UpdateIncidentUpdateBody = z.infer<typeof updateIncidentUpdateBodySchema>;

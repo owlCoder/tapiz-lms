@@ -1,7 +1,4 @@
 import { Hono } from "hono";
-import { db } from "../../../Infrastructure/db/index";
-import { uptime_checks } from "../../../Infrastructure/db/schema/status.schema";
-import { sql } from "drizzle-orm";
 import { authenticate, authorize } from "../../middleware/auth";
 import { parseQuery } from "../../middleware/validate";
 import {
@@ -14,6 +11,7 @@ import {
   probeDb,
   pickTranslation,
   fetchIncidents,
+  fetchUptimeChecksSince,
   recordUptimeCheck,
 } from "../../../Application/services/status/StatusService";
 import { createAdminIncidentRouter } from "../admin/adminIncidentRoutes";
@@ -167,10 +165,7 @@ export function createStatusRouter(): Hono {
     const { days } = parseQuery(c, uptimeQuerySchema);
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
-    const rows = await db
-      .select()
-      .from(uptime_checks)
-      .where(sql`${uptime_checks.checked_at} >= ${since}`);
+    const rows = await fetchUptimeChecksSince(since);
 
     const byService = new Map<string, Map<string, { total: number; up: number; sumMs: number }>>();
     for (const row of rows) {

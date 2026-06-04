@@ -35,6 +35,7 @@ export const sessions = pgTable("sessions", {
   index("idx_sessions_qr_token").on(t.qrToken),
   index("idx_sessions_subject_number").on(t.subject_id, t.sessionNumber),
   index("idx_sessions_active_expires").on(t.subject_id, t.isActive, t.qrExpiresAt),
+  uniqueIndex("sessions_subject_number_type_unique").on(t.sessionNumber, t.sessionType, t.subject_id),
 ]);
 
 export const studentSubjects = pgTable("student_subjects", {
@@ -54,9 +55,7 @@ export const subjectAssistants = pgTable("subject_assistants", {
   subject_id:   integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   assignedAt:   timestamp("assignedAt", { withTimezone: true }).notNull().defaultNow(),
-}, (t) => [
-  index("idx_subject_assistants_lookup").on(t.subject_id, t.assistant_id),
-]);
+});
 
 export type SubjectRow          = typeof subjects.$inferSelect;
 export type SessionRow          = typeof sessions.$inferSelect;

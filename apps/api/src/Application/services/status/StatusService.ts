@@ -13,6 +13,32 @@ export type ProbeResult = {
 
 export type IncidentRow = typeof incidents.$inferSelect;
 export type IncidentUpdateRow = typeof incident_updates.$inferSelect;
+type IncidentSeverity = "minor" | "major" | "critical";
+type IncidentStatus = "investigating" | "identified" | "monitoring" | "resolved";
+
+type CreateIncidentInput = {
+  title: string;
+  severity?: IncidentSeverity;
+  status?: IncidentStatus;
+  updates?: { message: string }[];
+};
+
+type UpdateIncidentInput = {
+  title?: string;
+  severity?: IncidentSeverity;
+  status?: IncidentStatus;
+  resolvedAt?: string | null;
+  translations?: Record<string, string>;
+};
+
+type CreateIncidentUpdateInput = {
+  message: string;
+};
+
+type UpdateIncidentUpdateInput = {
+  message?: string;
+  translations?: Record<string, string>;
+};
 
 const FALLBACK_LANG = "sr";
 
@@ -68,6 +94,62 @@ export async function fetchIncidents(): Promise<{
     : [];
 
   return { incidentRows, updateRows };
+}
+
+export async function fetchUptimeChecksSince(since: Date): Promise<(typeof uptime_checks.$inferSelect)[]> {
+  return db
+    .select()
+    .from(uptime_checks)
+    .where(sql`${uptime_checks.checked_at} >= ${since}`);
+}
+
+export async function createIncident(body: CreateIncidentInput): Promise<number> {
+  const [inc] = await db.insert(incidents).values({
+    title:    body.title.trim(),
+    severity: (body.severity ?? "minor") as "minor" | "major" | "critical",
+    status:   (body.status ?? "investigating") as "investigating" | "identified" | "monitoring" | "resolved",
+  }).returning({ id: incidents.id });
+
+  if (body.updates?.length) {
+    await db.insert(incident_updates).values(
+      body.updates.map((update) => ({ incident_id: inc.id, message: update.message.trim() })),
+    );
+  }
+
+  return inc.id;
+}
+
+export async function updateIncident(id: number, body: UpdateIncidentInput): Promise<void> {
+  await db.update(incidents).set({
+    ...(body.title        !== undefined && { title: body.title }),
+    ...(body.severity     !== undefined && { severity: body.severity as "minor" | "major" | "critical" }),
+    ...(body.status       !== undefined && { status: body.status as "investigating" | "identified" | "monitoring" | "resolved" }),
+    ...(body.resolvedAt   !== undefined && { resolved_at: body.resolvedAt ? new Date(body.resolvedAt) : null }),
+    ...(body.translations !== undefined && { translations: body.translations }),
+  }).where(sql`${incidents.id} = ${id}`);
+}
+
+export async function deleteIncident(id: number): Promise<void> {
+  await db.delete(incidents).where(sql`${incidents.id} = ${id}`);
+}
+
+export async function createIncidentUpdate(incidentId: number, body: CreateIncidentUpdateInput): Promise<number> {
+  const [update] = await db.insert(incident_updates).values({
+    incident_id: incidentId,
+    message:     body.message.trim(),
+  }).returning({ id: incident_updates.id });
+  return update.id;
+}
+
+export async function updateIncidentUpdate(id: number, body: UpdateIncidentUpdateInput): Promise<void> {
+  await db.update(incident_updates).set({
+    ...(body.message      !== undefined && { message: body.message }),
+    ...(body.translations !== undefined && { translations: body.translations }),
+  }).where(sql`${incident_updates.id} = ${id}`);
+}
+
+export async function deleteIncidentUpdate(id: number): Promise<void> {
+  await db.delete(incident_updates).where(sql`${incident_updates.id} = ${id}`);
 }
 
 export async function recordUptimeCheck(

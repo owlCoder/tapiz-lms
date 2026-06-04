@@ -137,7 +137,7 @@ CREATE TABLE subjects (
   smer                  VARCHAR(10)   NOT NULL DEFAULT 'PR',
   "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   assistant_id          INTEGER       NOT NULL REFERENCES assistants(id),
-  UNIQUE (name, code, "academicYear")
+  UNIQUE (name, code, academic_year)
 );
 
 -- ── subject_assistants ───────────────────────────────────────

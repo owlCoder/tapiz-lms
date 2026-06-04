@@ -10,6 +10,17 @@ import { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
 import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
 import { token } from "../../utils/tokenGen";
 
+function buildTextArraySql(values: string[]) {
+  return sql`ARRAY[${sql.join(values.map((value) => sql`${value}`), sql`, `)}]::text[]`;
+}
+
+function buildJsonbKeyRemovalSql(keys: string[]) {
+  return keys.reduce(
+    (expr, key) => sql`${expr} - ${key}`,
+    sql`${formResponses.answers}`,
+  );
+}
+
 export class FormBaseRepository implements IFormBaseRepository {
   constructor(private readonly db: Db) {}
 
@@ -138,16 +149,15 @@ export class FormBaseRepository implements IFormBaseRepository {
     const removedIds = [...existingIds].filter(id => !newIds.has(id));
 
     if (removedIds.length > 0) {
-      const removedSet = new Set(removedIds.map(String));
-      const responses = await tx.select().from(formResponses).where(eq(formResponses.formId, formId));
-      const toUpdate = responses.filter(r =>
-        Object.keys(r.answers as Record<string, unknown>).some(k => removedSet.has(k))
-      );
-      await Promise.all(toUpdate.map(resp => {
-        const answers = { ...(resp.answers as Record<string, unknown>) };
-        for (const key of removedSet) delete answers[key];
-        return tx.update(formResponses).set({ answers }).where(eq(formResponses.id, resp.id));
-      }));
+      const removedKeys = removedIds.map(String);
+      await tx.update(formResponses)
+        .set({
+          answers: buildJsonbKeyRemovalSql(removedKeys) as unknown as typeof formResponses.$inferInsert.answers,
+        })
+        .where(and(
+          eq(formResponses.formId, formId),
+          sql`${formResponses.answers} ?| ${buildTextArraySql(removedKeys)}`,
+        ));
       await tx.delete(formQuestions).where(inArray(formQuestions.id, removedIds));
     }
 

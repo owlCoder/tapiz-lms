@@ -60,7 +60,6 @@ export const quizzes = pgTable("quizzes", {
   createdAt:        timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:        timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
-  index("idx_quizzes_subject").on(t.subject_id),
   index("idx_quizzes_opens_closes").on(t.subject_id, t.opensAt, t.closesAt),
 ]);
 
@@ -86,7 +85,6 @@ export const quizAttempts = pgTable("quiz_attempts", {
   maxScore:      doublePrecision("maxScore"),
   draftAnswers:  jsonb("draftAnswers").default({}),
 }, (t) => [
-  index("idx_quiz_attempts_quiz_student").on(t.quiz_id, t.student_id),
   index("idx_quiz_attempts_student").on(t.student_id),
   uniqueIndex("uq_quiz_attempt_active").on(t.quiz_id, t.student_id).where(sql`${t.submittedAt} IS NULL`),
 ]);
