@@ -1,0 +1,33 @@
+import { QuizService } from "../../../Application/services/knowledge/QuizService";
+import { QuizCrudService } from "../../../Application/services/knowledge/QuizCrudService";
+import { QuizAttemptService } from "../../../Application/services/knowledge/QuizAttemptService";
+import { QuizAnalyticsService } from "../../../Application/services/knowledge/QuizAnalyticsService";
+import { QuestionBankService } from "../../../Application/services/knowledge/QuestionBankService";
+import { QuestionTagService } from "../../../Application/services/knowledge/QuestionTagService";
+import { PracticalActivityBaseService } from "../../../Application/services/knowledge/PracticalActivityBaseService";
+import { SubmissionGradingService } from "../../../Application/services/knowledge/SubmissionGradingService";
+import { HttpFileStorageService } from "../../storage/HttpFileStorageService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { AppRepositories } from "../repositories";
+import type { AppServices } from "../services";
+
+export function buildKnowledgeServices(
+  r: AppRepositories,
+  logger: ILogger,
+  storageService: HttpFileStorageService,
+  activityLogService: AppServices["activityLogService"],
+): Pick<
+  AppServices,
+  "quizService" | "bankService" | "practicalService" | "submissionService" | "questionTagService"
+> {
+  const bankService = new QuestionBankService(r.questionBankRepo, r.questionBankRepo, r.questionRepo);
+  const quizCrudService = new QuizCrudService(r.quizReadRepo, r.quizWriteRepo);
+  const quizAttemptService = new QuizAttemptService(r.quizReadRepo, r.quizAttemptRepo, r.columnRepo, r.rowRepo, r.cellRepo);
+  const quizAnalyticsSvc = new QuizAnalyticsService(r.quizReadRepo, r.quizAttemptRepo);
+  const quizService = new QuizService(quizCrudService, quizAttemptService, quizAnalyticsSvc, activityLogService);
+  const practicalService = new PracticalActivityBaseService(r.practicalRepo, storageService, logger);
+  const submissionService = new SubmissionGradingService(r.practicalRepo, storageService, logger);
+  const questionTagService = new QuestionTagService(r.questionBankRepo, r.questionTagRepo, r.questionRepo);
+
+  return { quizService, bankService, practicalService, submissionService, questionTagService };
+}

@@ -1,0 +1,58 @@
+import { TokenService } from "../../../Application/services/auth/token/TokenService";
+import { TwoFactorService } from "../../../Application/services/auth/twofa/TwoFactorService";
+import { TotpSetupService } from "../../../Application/services/auth/twofa/TotpSetupService";
+import { StudentAccountService } from "../../../Application/services/auth/account/StudentAccountService";
+import { AssistantAccountService } from "../../../Application/services/auth/account/AssistantAccountService";
+import { LoginService } from "../../../Application/services/auth/LoginService";
+import { TokenBuilderService } from "../../../Application/services/auth/TokenBuilderService";
+import { AdminAuthService } from "../../../Application/services/auth/AdminAuthService";
+import { AuthService } from "../../../Application/services/auth/AuthService";
+import { PlanService } from "../../../Application/services/plan/PlanService";
+import { HttpEmailService } from "../../email/HttpEmailService";
+import type { ILogger } from "../../../Domain/ports/ILogger";
+import type { AppRepositories } from "../repositories";
+import type { AppServices } from "../services";
+
+export function buildAuthServices(
+  r: AppRepositories,
+  logger: ILogger,
+  emailService: HttpEmailService,
+): Pick<AppServices, "authService" | "twoFactorService"> {
+  const planService = new PlanService(r.universityRepo, r.facultyRepo);
+  const tokenService = new TokenService();
+  const totpSetupService = new TotpSetupService(r.studentRepo, r.assistantRepo);
+  const twoFactorService = new TwoFactorService(
+    r.studentRepo,
+    r.assistantRepo,
+    emailService,
+    logger,
+    totpSetupService,
+    r.superAdminRepo,
+    r.facultyManagerRepo,
+  );
+  const studentAccountSvc = new StudentAccountService(r.studentRepo, emailService, r.studyProgramRepo);
+  const assistantAccountSvc = new AssistantAccountService(r.assistantRepo, emailService);
+  const tokenBuilder = new TokenBuilderService(tokenService, planService, r.universityRepo, r.facultyRepo);
+  const loginService = new LoginService(
+    r.studentRepo,
+    r.assistantRepo,
+    twoFactorService,
+    tokenBuilder,
+    r.superAdminRepo,
+    r.facultyManagerRepo,
+    logger,
+    r.loginCandidateRepo,
+  );
+  const adminAuthService = new AdminAuthService(
+    twoFactorService,
+    r.superAdminRepo,
+    r.facultyManagerRepo,
+    r.facultyRepo,
+    r.universityRepo,
+    tokenService,
+    planService,
+  );
+  const authService = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService);
+
+  return { authService, twoFactorService };
+}
