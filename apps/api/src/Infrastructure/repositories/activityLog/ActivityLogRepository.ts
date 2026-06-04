@@ -3,6 +3,7 @@ import type { Db } from "../../db/index";
 import { activityLogs, assistants } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import type { PageQuery, PageResult } from "../../../shared/pagination";
 
 export type ActivityEntity = "post" | "material" | "quiz" | "form" | "session" | "scoresheet" | "practical";
 export type ActivityAction  = "created" | "updated" | "deleted" | "published" | "unpublished" | "locked" | "graded" | "submitted";
@@ -48,34 +49,61 @@ export class ActivityLogRepository {
     }
   }
 
-  async getByAssistant(assistantId: number, days = 7): Promise<Result<ActivityLogDto[]>> {
+  async getByAssistant(assistantId: number, days = 7, query: PageQuery): Promise<Result<PageResult<ActivityLogDto>>> {
     try {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      const offset = (query.page - 1) * query.limit;
+      const totalRows = await this.db
+        .select({ count: activityLogs.id })
+        .from(activityLogs)
+        .where(and(eq(activityLogs.assistantId, assistantId), gte(activityLogs.createdAt, since)));
+      const total = totalRows.length;
       const rows = await this.db
         .select()
         .from(activityLogs)
         .where(and(eq(activityLogs.assistantId, assistantId), gte(activityLogs.createdAt, since)))
         .orderBy(desc(activityLogs.createdAt))
-        .limit(100);
-      return Ok(rows.map(rowToDto));
+        .limit(query.limit)
+        .offset(offset);
+      return Ok({
+        data: rows.map(rowToDto),
+        total,
+        page: query.page,
+        limit: query.limit,
+        totalPages: Math.max(1, Math.ceil(total / query.limit)),
+      });
     } catch {
       return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 
-  async getByFaculty(facultyId: number, days = 7): Promise<Result<ActivityLogDto[]>> {
+  async getByFaculty(facultyId: number, days = 7, query: PageQuery): Promise<Result<PageResult<ActivityLogDto>>> {
     try {
       const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      const offset = (query.page - 1) * query.limit;
       // activity_logs.faculty_id is never populated at write time; join through assistants instead.
       // Inner join naturally excludes logs whose assistantId was set to null (deleted assistants).
+      const totalRows = await this.db
+        .select({ logId: activityLogs.id })
+        .from(activityLogs)
+        .innerJoin(assistants, eq(activityLogs.assistantId, assistants.id))
+        .where(and(eq(assistants.facultyId, facultyId), gte(activityLogs.createdAt, since)));
+      const total = totalRows.length;
       const rows = await this.db
         .select({ log: activityLogs })
         .from(activityLogs)
         .innerJoin(assistants, eq(activityLogs.assistantId, assistants.id))
         .where(and(eq(assistants.facultyId, facultyId), gte(activityLogs.createdAt, since)))
         .orderBy(desc(activityLogs.createdAt))
-        .limit(200);
-      return Ok(rows.map((r) => rowToDto(r.log)));
+        .limit(query.limit)
+        .offset(offset);
+      return Ok({
+        data: rows.map((r) => rowToDto(r.log)),
+        total,
+        page: query.page,
+        limit: query.limit,
+        totalPages: Math.max(1, Math.ceil(total / query.limit)),
+      });
     } catch {
       return Err("Greška pri učitavanju aktivnosti", StatusByCode[ErrorCode.INTERNAL]);
     }
