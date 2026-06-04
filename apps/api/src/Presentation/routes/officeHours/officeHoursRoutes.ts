@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { OfficeHoursService } from "../../../Application/services/officeHours/OfficeHoursService";
+import type { IOfficeHoursService } from "../../../Domain/services/officeHours/IOfficeHoursService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
@@ -12,7 +12,7 @@ import {
   upcomingQuerySchema,
 } from "../../schemas/officeHoursSchemas";
 
-export function createOfficeHoursRouter(service: OfficeHoursService): Hono {
+export function createOfficeHoursRouter(service: IOfficeHoursService): Hono {
   const r = new Hono();
 
   // ── Assistant routes ──────────────────────────────────────────────────────────

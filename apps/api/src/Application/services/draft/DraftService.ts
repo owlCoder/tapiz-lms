@@ -1,8 +1,9 @@
 import type { DraftContent, DraftDto } from "../../../Domain/dto/draft/DraftDto";
 import type { IDraftRepository } from "../../../Domain/repositories/draft/IDraftRepository";
+import type { IDraftService } from "../../../Domain/services/draft/IDraftService";
 import type { Result } from "../../../shared/result";
 
-export class DraftService {
+export class DraftService implements IDraftService {
   constructor(private readonly draftRepo: IDraftRepository) {}
 
   save(

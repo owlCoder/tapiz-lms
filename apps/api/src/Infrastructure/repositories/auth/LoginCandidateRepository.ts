@@ -4,7 +4,8 @@ import { Assistant } from "../../../Domain/models/Assistant";
 import { Student } from "../../../Domain/models/Student";
 import type { FacultyManager } from "../../../Domain/models/FacultyManager";
 import type { SuperAdmin } from "../../../Domain/models/SuperAdmin";
-import type { LoginCandidates } from "../../../Application/services/auth/login/strategies/types";
+import type { LoginCandidates } from "../../../Domain/dto/auth/LoginCandidates";
+import type { ILoginCandidateRepository } from "../../../Domain/repositories/auth/ILoginCandidateRepository";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 
@@ -25,7 +26,7 @@ type UnionRow = {
   facultyId: number | null;
 };
 
-export class LoginCandidateRepository {
+export class LoginCandidateRepository implements ILoginCandidateRepository {
   constructor(private readonly db: Db) {}
 
   async findCandidatesByEmail(email: string): Promise<Result<LoginCandidates>> {

@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { DraftService } from "../../../Application/services/draft/DraftService";
+import type { IDraftService } from "../../../Domain/services/draft/IDraftService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseQuery } from "../../middleware/validate";
@@ -12,7 +12,7 @@ function isValidEntityType(v: string): v is EntityType {
   return (VALID_ENTITY_TYPES as readonly string[]).includes(v);
 }
 
-export function createDraftRouter(draftService: DraftService): Hono {
+export function createDraftRouter(draftService: IDraftService): Hono {
   const r = new Hono();
 
   // List all drafts for the authenticated assistant

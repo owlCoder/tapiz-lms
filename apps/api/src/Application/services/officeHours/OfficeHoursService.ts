@@ -1,9 +1,10 @@
 import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
 import type { IOfficeHoursRepository, OfficeHoursSlotUpdate } from "../../../Domain/repositories/officeHours/IOfficeHoursRepository";
+import type { IOfficeHoursService } from "../../../Domain/services/officeHours/IOfficeHoursService";
 import { Err } from "../../../shared/result";
 import type { Result } from "../../../shared/result";
 
-export class OfficeHoursService {
+export class OfficeHoursService implements IOfficeHoursService {
   constructor(private readonly repo: IOfficeHoursRepository) {}
 
   createSlot(
