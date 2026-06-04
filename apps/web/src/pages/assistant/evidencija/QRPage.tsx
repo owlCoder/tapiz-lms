@@ -1,5 +1,5 @@
 // Assistant page that generates and displays a session check-in QR code.
-import { useState, useCallback, useMemo, useEffect } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { env } from "../../../lib/env";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -32,13 +32,9 @@ export default function QRPage() {
     [rawSubjects],
   );
 
-  const { data: activeQRs = [], isLoading: loadingActive } = useActiveSessions(subjectId);
+  const effectiveSubjectId = subjectId ?? subjects[0]?.id ?? null;
 
-  useEffect(() => {
-    if (!subjectId && subjects.length > 0) {
-      setSubjectId(subjects[0].id);
-    }
-  }, [subjectId, subjects]);
+  const { data: activeQRs = [], isLoading: loadingActive } = useActiveSessions(effectiveSubjectId);
 
   // Stable sort by sessionId to prevent reordering on re-renders
   const sortedActiveQRs = useMemo(() => {
@@ -46,18 +42,18 @@ export default function QRPage() {
   }, [activeQRs]);
 
   const handleGenerate = async () => {
-    if (!subjectId || !sessionNumber) return;
+    if (!effectiveSubjectId || !sessionNumber) return;
     const num = parseInt(sessionNumber);
     if (isNaN(num) || num < 1) { setError(t("qr.page.errInvalidNumber")); return; }
     setLoading(true); setError(null);
     try {
-      const res = await sessionService.generate(subjectId, num, sessionType);
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => {
+      const res = await sessionService.generate(effectiveSubjectId, num, sessionType);
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) => {
         const filtered = prev.filter((q) => q.sessionNumber !== num || q.sessionType !== sessionType);
         return [...filtered, res.data];
       });
-      qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
-      qc.invalidateQueries({ queryKey: qk.sessionsActive(subjectId) });
+      qc.invalidateQueries({ queryKey: qk.sessions(effectiveSubjectId) });
+      qc.invalidateQueries({ queryKey: qk.sessionsActive(effectiveSubjectId) });
     } catch (e: unknown) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
       setError(err.response?.data?.message ?? t("qr.page.errGenerate"));
@@ -66,24 +62,24 @@ export default function QRPage() {
 
   const handleRotated = useCallback(
     (next: QRGenerateResponse) => {
-      if (!subjectId) return;
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) => [
+      if (!effectiveSubjectId) return;
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) => [
         ...prev.filter((q) => q.sessionId !== next.sessionId),
         next,
       ]);
     },
-    [qc, subjectId],
+    [qc, effectiveSubjectId],
   );
 
   const handleInvalidated = useCallback(
     (sessionId: number) => {
-      if (!subjectId) return;
-      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(subjectId), (prev = []) =>
+      if (!effectiveSubjectId) return;
+      qc.setQueryData<QRGenerateResponse[]>(qk.sessionsActive(effectiveSubjectId), (prev = []) =>
         prev.filter((q) => q.sessionId !== sessionId),
       );
-      qc.invalidateQueries({ queryKey: qk.sessions(subjectId) });
+      qc.invalidateQueries({ queryKey: qk.sessions(effectiveSubjectId) });
     },
-    [qc, subjectId],
+    [qc, effectiveSubjectId],
   );
 
   return (
@@ -142,7 +138,7 @@ export default function QRPage() {
               />
             </div>
             <div>
-              <Button variant="primary" fullWidth onClick={handleGenerate} disabled={!subjectId} loading={loading} icon={<QrCode size={15} />} size="lg">
+              <Button variant="primary" fullWidth onClick={handleGenerate} disabled={!effectiveSubjectId} loading={loading} icon={<QrCode size={15} />} size="lg">
                 {loading ? t("qr.page.creating") : t("qr.page.createBtn")}
               </Button>
             </div>
@@ -151,7 +147,7 @@ export default function QRPage() {
           <FormError message={error ?? ""} />
         </div>
 
-        {subjectId && loadingActive && (
+        {effectiveSubjectId && loadingActive && (
           <div className="space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
             <Skeleton className="h-3 w-36" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -175,7 +171,7 @@ export default function QRPage() {
                 <RollingQRCard
                   key={q.sessionId}
                   initial={q}
-                  subjectId={subjectId!}
+                  subjectId={effectiveSubjectId!}
                   sessionType={q.sessionType as SessionType}
                   onRotated={handleRotated}
                   onInvalidated={handleInvalidated}
@@ -185,7 +181,7 @@ export default function QRPage() {
           </div>
         )}
 
-        {subjectId && !loadingActive && sortedActiveQRs.length === 0 && (
+        {effectiveSubjectId && !loadingActive && sortedActiveQRs.length === 0 && (
           <div className="card text-center py-8">
             <QrCode size={40} className="mx-auto mb-3 text-primary-700 opacity-70" />
             <p className="text-sm">{t("qr.page.noActiveQRs")}</p>

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
@@ -41,13 +41,14 @@ export default function SessionComparisonPage() {
   const { data: sessions = [] } = useSessions(subjectId);
   const { data: matrix, isLoading } = useAttendanceMatrix(subjectId);
 
-  useEffect(() => {
+  const handleSubjectChange = (id: number | null) => {
+    setSubjectId(id);
     setSessionA(null);
     setSessionB(null);
     setActiveGroup("both");
     setSearch("");
     setPage(1);
-  }, [subjectId]);
+  };
 
   const bothSelected = sessionA !== null && sessionB !== null;
 
@@ -116,7 +117,7 @@ export default function SessionComparisonPage() {
 
         <SubjectSelector
           value={subjectId}
-          onChange={setSubjectId}
+          onChange={handleSubjectChange}
           role="assistant"
           className="w-full"
         />
