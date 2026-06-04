@@ -26,6 +26,35 @@
     <meta name="twitter:description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
     <meta name="twitter:image" content="/og-image.png" />
 
+    <style>
+      html {
+        background: #06080c;
+        color: #f1f4f9;
+      }
+
+      body,
+      #root {
+        min-height: 100vh;
+        margin: 0;
+        background: #06080c;
+        color: #f1f4f9;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("ev-theme");
+          if (theme !== "light") {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (_) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
     <!-- Icons -->
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

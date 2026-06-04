@@ -24,8 +24,7 @@ export function AppProviders({ children }: AppProvidersProps) {
               <LanguageProvider>
                 <AuthProvider>
                   <MaintenanceProvider>
-                    {children}
-                    <ToastProvider />
+                    <ToastProvider>{children}</ToastProvider>
                   </MaintenanceProvider>
                 </AuthProvider>
               </LanguageProvider>
