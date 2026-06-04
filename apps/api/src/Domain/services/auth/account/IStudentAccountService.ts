@@ -7,6 +7,7 @@ import { StudentProfileDto } from "../../../dto/common/StudentProfileDto";
 export interface IStudentAccountService {
   register(dto: RegisterStudentDto): Promise<Result<void>>;
   resetPassword(studentId: number): Promise<Result<{ temporaryPassword: string }>>;
+  resetPasswordByFaculty(studentId: number, actorFacultyId: number): Promise<Result<{ temporaryPassword: string }>>;
   changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>>;
   getProfile(studentId: number): Promise<Result<StudentProfileDto>>;
   updateProfile(studentId: number, dto: UpdateStudentProfileDto): Promise<Result<void>>;
