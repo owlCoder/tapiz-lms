@@ -1,6 +1,5 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { assistants, facultyManagers, students, superAdmins } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { Student } from "../../../Domain/models/Student";
 import type { FacultyManager } from "../../../Domain/models/FacultyManager";
@@ -31,84 +30,53 @@ export class LoginCandidateRepository {
 
   async findCandidatesByEmail(email: string): Promise<Result<LoginCandidates>> {
     try {
+      // Single UNION ALL query across all 4 user tables.
+      // Column names are hardcoded sql.raw() identifiers — only email is a user parameter.
+      // assistants/students use camelCase columns; super_admins/faculty_managers use snake_case.
       const result = await this.db.execute<UnionRow>(sql`
-        SELECT
-          'super_admin'                          AS role,
-          ${superAdmins.id}                      AS id,
-          ${superAdmins.email}                   AS email,
-          ${superAdmins.passwordHash}            AS "passwordHash",
-          ${superAdmins.firstName}               AS "firstName",
-          ${superAdmins.lastName}                AS "lastName",
-          ${superAdmins.isActive}                AS "isActive",
-          ${superAdmins.twoFactorEnabled}        AS "twoFactorEnabled",
-          ${superAdmins.twoFactorMethod}         AS "twoFactorMethod",
-          ${superAdmins.totpSecret}              AS "totpSecret",
-          ${superAdmins.totpRecoveryCodes}       AS "totpRecoveryCodes",
-          NULL::boolean                          AS "isApproved",
-          ${superAdmins.createdAt}               AS "createdAt",
-          NULL::int                              AS "facultyId"
-        FROM ${superAdmins}
-        WHERE ${superAdmins.email} = ${email}
+        SELECT ${sql.raw("'super_admin'")} AS role, id, email,
+          ${sql.raw('password_hash')} AS "passwordHash",
+          ${sql.raw('first_name')}    AS "firstName",
+          ${sql.raw('last_name')}     AS "lastName",
+          ${sql.raw('is_active')}     AS "isActive",
+          ${sql.raw('two_factor_enabled')} AS "twoFactorEnabled",
+          ${sql.raw('two_factor_method')}  AS "twoFactorMethod",
+          ${sql.raw('totp_secret')}        AS "totpSecret",
+          ${sql.raw('totp_recovery_codes')} AS "totpRecoveryCodes",
+          NULL::boolean AS "isApproved",
+          ${sql.raw('created_at')} AS "createdAt",
+          NULL::int AS "facultyId"
+        FROM ${sql.raw('super_admins')} WHERE email = ${email}
 
         UNION ALL
 
-        SELECT
-          'faculty_manager',
-          ${facultyManagers.id},
-          ${facultyManagers.email},
-          ${facultyManagers.passwordHash},
-          ${facultyManagers.firstName},
-          ${facultyManagers.lastName},
-          ${facultyManagers.isActive},
-          ${facultyManagers.twoFactorEnabled},
-          ${facultyManagers.twoFactorMethod},
-          ${facultyManagers.totpSecret},
-          ${facultyManagers.totpRecoveryCodes},
-          NULL::boolean,
-          ${facultyManagers.createdAt},
-          ${facultyManagers.facultyId}
-        FROM ${facultyManagers}
-        WHERE ${facultyManagers.email} = ${email}
+        SELECT ${sql.raw("'faculty_manager'")}, id, email,
+          ${sql.raw('password_hash')}, ${sql.raw('first_name')}, ${sql.raw('last_name')},
+          ${sql.raw('is_active')}, ${sql.raw('two_factor_enabled')},
+          ${sql.raw('two_factor_method')}, ${sql.raw('totp_secret')},
+          ${sql.raw('totp_recovery_codes')},
+          NULL::boolean, ${sql.raw('created_at')}, ${sql.raw('faculty_id')}
+        FROM ${sql.raw('faculty_managers')} WHERE email = ${email}
 
         UNION ALL
 
-        SELECT
-          'assistant',
-          ${assistants.id},
-          ${assistants.email},
-          ${assistants.passwordHash},
-          ${assistants.firstName},
-          ${assistants.lastName},
-          ${assistants.isActive},
-          ${assistants.twoFactorEnabled},
-          ${assistants.twoFactorMethod},
-          ${assistants.totpSecret},
-          ${assistants.totpRecoveryCodes},
-          NULL::boolean,
-          ${assistants.createdAt},
-          NULL::int
-        FROM ${assistants}
-        WHERE ${assistants.email} = ${email}
+        SELECT ${sql.raw("'assistant'")}, id, email,
+          ${sql.raw('"passwordHash"')}, ${sql.raw('"firstName"')}, ${sql.raw('"lastName"')},
+          ${sql.raw('"isActive"')}, ${sql.raw('"twoFactorEnabled"')},
+          ${sql.raw('"twoFactorMethod"')}, ${sql.raw('"totpSecret"')},
+          ${sql.raw('"totpRecoveryCodes"')},
+          NULL::boolean, ${sql.raw('"createdAt"')}, NULL::int
+        FROM ${sql.raw('assistants')} WHERE email = ${email}
 
         UNION ALL
 
-        SELECT
-          'student',
-          ${students.id},
-          ${students.email},
-          ${students.passwordHash},
-          ${students.firstName},
-          ${students.lastName},
-          ${students.isActive},
-          ${students.twoFactorEnabled},
-          ${students.twoFactorMethod},
-          ${students.totpSecret},
-          ${students.totpRecoveryCodes},
-          ${students.isApproved},
-          ${students.createdAt},
-          NULL::int
-        FROM ${students}
-        WHERE ${students.email} = ${email}
+        SELECT ${sql.raw("'student'")}, id, email,
+          ${sql.raw('"passwordHash"')}, ${sql.raw('"firstName"')}, ${sql.raw('"lastName"')},
+          ${sql.raw('"isActive"')}, ${sql.raw('"twoFactorEnabled"')},
+          ${sql.raw('"twoFactorMethod"')}, ${sql.raw('"totpSecret"')},
+          ${sql.raw('"totpRecoveryCodes"')},
+          ${sql.raw('"isApproved"')}, ${sql.raw('"createdAt"')}, NULL::int
+        FROM ${sql.raw('students')} WHERE email = ${email}
       `);
       const rows = result.rows as UnionRow[];
 

@@ -2,11 +2,14 @@ import { z } from "zod";
 
 const id = z.coerce.number().int().positive();
 
+const sessionTypeLimitsSchema = z.record(z.string(), z.number().int().min(0)).optional();
+
 export const createSubjectSchema = z.object({
   name: z.string().min(1).max(100),
   code: z.string().min(1).max(20),
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
+  sessionTypeLimits: sessionTypeLimitsSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
 });
@@ -16,6 +19,7 @@ export const updateSubjectSchema = z.object({
   code: z.string().min(1).max(20).optional(),
   academicYear: z.string().optional(),
   absenceThreshold: z.number().int().min(0).optional(),
+  sessionTypeLimits: sessionTypeLimitsSchema,
   smer: z.string().optional(),
   allowSelfEnrollment: z.boolean().optional(),
 });

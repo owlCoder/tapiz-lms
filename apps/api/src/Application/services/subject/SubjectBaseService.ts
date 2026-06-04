@@ -84,6 +84,7 @@ export class SubjectBaseService implements ISubjectBaseService {
       code,
       academicYear,
       absenceThreshold: dto.absenceThreshold ?? 30,
+      sessionTypeLimits: dto.sessionTypeLimits ?? {},
       sortOrder: nextOrder,
       smer,
       assistant: assistantResult.value,
@@ -123,6 +124,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     subject.code = newCode;
     subject.academicYear = newYear;
     if (dto.absenceThreshold !== undefined) subject.absenceThreshold = dto.absenceThreshold;
+    if (dto.sessionTypeLimits !== undefined) subject.sessionTypeLimits = dto.sessionTypeLimits;
     if (dto.allowSelfEnrollment !== undefined) subject.allowSelfEnrollment = dto.allowSelfEnrollment;
     const updateResult = await this.subjectRepo.update(subject);
     if (updateResult.ok) await invalidatePattern("subjects:*");

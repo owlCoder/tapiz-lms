@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, boolean, timestamp,
+  pgTable, serial, varchar, integer, boolean, timestamp, jsonb,
   index, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { assistants, students } from "./auth.schema";
@@ -11,6 +11,7 @@ export const subjects = pgTable("subjects", {
   academicYear:         varchar("academic_year", { length: 9 }).notNull().default(""),
   sortOrder:            integer("sort_order").notNull().default(0),
   absenceThreshold:     integer("absenceThreshold").notNull().default(5),
+  sessionTypeLimits:    jsonb("sessionTypeLimits").notNull().default({}),
   isActive:             boolean("isActive").notNull().default(true),
   allowSelfEnrollment:  boolean("allowSelfEnrollment").notNull().default(false),
   smer:                 varchar("smer", { length: 10 }).notNull(),

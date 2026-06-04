@@ -3,6 +3,7 @@ export interface CreateSubjectDto {
   code: string;
   academicYear?: string;
   absenceThreshold?: number;
+  sessionTypeLimits?: Record<string, number>;
   allowSelfEnrollment?: boolean;
   smer?: string;
 }
