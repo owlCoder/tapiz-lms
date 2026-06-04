@@ -91,14 +91,20 @@ export class QuizAttemptQueryRepository {
     try {
       const rows = await this.db
         .select({
-          attemptId: quizAttempts.id, studentId: quizAttempts.student_id,
-          score: quizAttempts.score, maxScore: quizAttempts.maxScore,
-          submittedAt: quizAttempts.submittedAt, startedAt: quizAttempts.startedAt,
-          firstName: students.firstName, lastName: students.lastName,
-          indexNumber: students.indexNumber, smer: students.smer, enrollmentYear: students.enrollmentYear,
+          attemptId:      quizAttempts.id,
+          studentId:      quizAttempts.student_id,
+          score:          quizAttempts.score,
+          maxScore:       quizAttempts.maxScore,
+          submittedAt:    quizAttempts.submittedAt,
+          startedAt:      quizAttempts.startedAt,
+          firstName:      students.firstName,
+          lastName:       students.lastName,
+          indexNumber:    students.indexNumber,
+          smer:           students.smer,
+          enrollmentYear: students.enrollmentYear,
         })
-        .from(quizAttempts)
-        .innerJoin(students, eq(students.id, quizAttempts.student_id))
+        .from(students)
+        .innerJoin(quizAttempts, eq(quizAttempts.student_id, students.id))
         .where(eq(quizAttempts.quiz_id, quizId))
         .orderBy(desc(quizAttempts.startedAt));
 
