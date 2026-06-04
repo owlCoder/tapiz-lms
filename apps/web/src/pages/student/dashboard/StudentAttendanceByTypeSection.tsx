@@ -13,7 +13,6 @@ interface StudentAttendanceByTypeSectionProps {
   perTypeDataList: PerTypeData[];
   resolvedTab: SessionType | null;
   activeData: PerTypeData | null;
-  absenceThreshold: number;
   onTabChange: (type: SessionType) => void;
   sectionNumber: () => string;
 }
@@ -24,7 +23,6 @@ export function StudentAttendanceByTypeSection({
   perTypeDataList,
   resolvedTab,
   activeData,
-  absenceThreshold,
   onTabChange,
   sectionNumber,
 }: StudentAttendanceByTypeSectionProps) {
@@ -74,7 +72,6 @@ export function StudentAttendanceByTypeSection({
               <SessionTypePanel
                 key={activeData.type}
                 data={activeData}
-                absenceThreshold={absenceThreshold}
               />
             )}
           </div>

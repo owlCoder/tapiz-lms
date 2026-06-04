@@ -8,14 +8,13 @@ import type { PerTypeData } from "./types";
 
 interface Props {
   data: PerTypeData;
-  absenceThreshold: number;
 }
 
-export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceThreshold }: Props) {
+export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) {
   const { t } = useNamespace("dashboard");
   const {
     attendances, totalSessions, attended, pct, missing,
-    remainingAbsences, meetsRequirement, streak, doughnutData,
+    absenceThreshold, remainingAbsences, meetsRequirement, streak, doughnutData,
   } = data;
 
   const dotEntries = useMemo(() =>
@@ -38,7 +37,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceTh
         {statCards.map((k, i) => (
           <div
             key={k.label}
-            className="border border-border bg-ink-200 py-5 text-center transition-colors hover:border-border-hi hover:bg-ink-300 animate-[var(--animate-count-up)]"
+            className="border border-border bg-ink-200 py-5 text-center transition-colors hover:border-border-hi hover:bg-ink-300 animate-count-up"
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
@@ -84,7 +83,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data, absenceTh
           </div>
         </div>
 
-        <div className="flex flex-col border border-border bg-ink-200 animate-fade-in-up [animation-delay:100ms]">
+        <div className="flex flex-col border border-border bg-ink-200 animate-fade-in-up animate-delay-100">
           <div className="border-b border-border px-4 py-2.5">
             <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.presentAbsent")}</span>
           </div>

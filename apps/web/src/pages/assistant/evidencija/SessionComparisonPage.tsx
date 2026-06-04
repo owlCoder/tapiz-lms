@@ -1,10 +1,11 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useTranslation } from "react-i18next";
 import Layout from "../../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
-import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
+import { useMySubjects } from "../../../features/subjects";
+import { Skeleton } from "@tapizlabs/ui";
 import { KpiCard } from "../../../features/analytics";
 import { useSessions } from "../../../features/attendance";
 import { useAttendanceMatrix } from "../../../features/attendance";
@@ -34,6 +35,16 @@ export default function SessionComparisonPage() {
   const [sessionB, setSessionB] = useState<number | null>(null);
   const [activeGroup, setActiveGroup] = useState<CompareGroup>("both");
   const [search, setSearch] = useState("");
+
+  const { data: rawSubjects = [], isLoading: loadingSubjects } = useMySubjects();
+  const subjects = useMemo(
+    () => [...rawSubjects].filter((s) => s.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    [rawSubjects],
+  );
+
+  useEffect(() => {
+    if (!subjectId && subjects.length > 0) setSubjectId(subjects[0].id);
+  }, [subjectId, subjects]);
 
   const { data: sessions = [] } = useSessions(subjectId);
   const { data: matrix, isLoading } = useAttendanceMatrix(subjectId);
@@ -115,11 +126,19 @@ export default function SessionComparisonPage() {
           <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
             <div className="sm:flex-4 min-w-0">
               <label className="block text-xs font-semibold text-gray-500 mb-1.5">{t("session.comparisonPage.subjectLabel")}</label>
-              <SubjectSelector
-                role="assistant"
-                value={subjectId}
-                onChange={(id) => { setSubjectId(id); setSessionA(null); setSessionB(null); }}
-              />
+              {loadingSubjects ? (
+                <Skeleton className="h-11 w-full" />
+              ) : (
+                <select
+                  className="input-field w-full"
+                  value={subjectId ?? ""}
+                  onChange={(e) => { setSubjectId(Number(e.target.value)); setSessionA(null); setSessionB(null); }}
+                >
+                  {subjects.map((s) => (
+                    <option key={s.id} value={s.id}>{s.name} {s.academicYear}</option>
+                  ))}
+                </select>
+              )}
             </div>
 
             <div className="hidden sm:block w-px self-stretch bg-gray-100 my-0.5" />

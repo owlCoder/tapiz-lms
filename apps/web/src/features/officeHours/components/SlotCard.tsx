@@ -2,8 +2,11 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { SlotDto } from "../services/officeHoursService";
 import { useSlotBookings } from "../hooks/useOfficeHours";
-import { ActionMenu, Button } from "@tapizlabs/ui";
+import { ActionMenu, BaseModal, Button, Skeleton } from "@tapizlabs/ui";
+import { Pagination } from "../../../shared/components/shared/Pagination";
 import * as Icon from "@tapizlabs/ui";
+
+const PAGE_SIZE = 5;
 
 interface SlotCardProps {
   slot:      SlotDto;
@@ -18,10 +21,14 @@ interface SlotCardProps {
 
 export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel, onDelete }: SlotCardProps) {
   const { t, i18n } = useTranslation("subjects");
-  const [showBookings, setShowBookings] = useState(false);
+  const [showBookingsModal, setShowBookingsModal] = useState(false);
+  const [page, setPage] = useState(1);
   const { data: bookings = [], isLoading: loadingBookings } = useSlotBookings(
-    role === "assistant" && showBookings ? slot.id : 0,
+    role === "assistant" && showBookingsModal ? slot.id : 0,
   );
+  const confirmedBookings = bookings.filter((booking) => booking.status === "confirmed");
+  const totalPages = Math.max(1, Math.ceil(confirmedBookings.length / PAGE_SIZE));
+  const pagedBookings = confirmedBookings.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const isFull = slot.bookingCount >= slot.maxBookings;
   const fillPct = slot.maxBookings > 0 ? Math.round((slot.bookingCount / slot.maxBookings) * 100) : 0;
@@ -37,6 +44,15 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
     });
 
   const endTime = new Date(slot.endsAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  const formatStudentLabel = (booking: typeof confirmedBookings[number]) => {
+    if (booking.smer && booking.indexNumber && booking.enrollmentYear) {
+      return `${booking.smer} ${booking.indexNumber}/${booking.enrollmentYear}`;
+    }
+    if (booking.smer && booking.indexNumber) {
+      return `${booking.smer} ${booking.indexNumber}`;
+    }
+    return `#${booking.studentId}`;
+  };
 
   const progressColor = isFull
     ? "bg-warn"
@@ -45,106 +61,179 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
       : "bg-good";
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+    <>
+      <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
           <span className="font-mono text-xs font-semibold text-primary-300">
             K{String(index).padStart(2, "0")}
           </span>
         </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
-          <p className="text-sm font-semibold text-txt-1">
-            {formatTime(slot.startsAt)} — {endTime}
-          </p>
+          <div className="min-w-0 flex-1 space-y-3">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-txt-1">
+                  {formatTime(slot.startsAt)} — {endTime}
+                </p>
 
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs text-txt-4">
-              <span className={isFull ? "text-warn" : ""}>
-                {t("officeHours.capacity", { booked: slot.bookingCount, total: slot.maxBookings })}
-                {isFull ? ` · ${t("officeHours.full")}` : ""}
-              </span>
-              <span>{fillPct}%</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-500">
-              <div
-                className={`h-full rounded-full transition-all ${progressColor}`}
-                style={{ width: `${fillPct}%` }}
-              />
-            </div>
-          </div>
+                {(slot.location || slot.notes) && (
+                  <div className="mt-2 flex flex-wrap gap-2 text-xs text-txt-4">
+                    {slot.location && (
+                      <span className="inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
+                        <Icon.OfficeHours size={11} className="shrink-0 text-primary-300" />
+                        <span>{slot.location}</span>
+                      </span>
+                    )}
+                    {slot.notes && (
+                      <span className="inline-flex items-center gap-1 border border-border-hi bg-ink-200 px-2 py-1">
+                        <Icon.Info size={11} className="shrink-0 text-primary-300" />
+                        <span>{slot.notes}</span>
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
 
-          {(slot.location || slot.notes) && (
-            <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-txt-4">
-              {slot.location && <span>{slot.location}</span>}
-              {slot.notes && <span>{slot.notes}</span>}
-            </div>
-          )}
+              <div className="flex shrink-0 items-center gap-2 self-start">
+                {role === "assistant" && (
+                  <span className={`inline-flex items-center gap-1 border px-2 py-1 text-[11px] font-mono ${
+                    isFull
+                      ? "border-warn/50 bg-warn/10 text-warn"
+                      : "border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] text-primary-300"
+                  }`}>
+                    <Icon.Users size={11} className="shrink-0" />
+                    {slot.bookingCount}/{slot.maxBookings}
+                  </span>
+                )}
 
-          {role === "assistant" && (
-            <button
-              onClick={() => setShowBookings((v) => !v)}
-              className="flex items-center gap-1 text-xs text-primary-300 hover:text-primary-200 transition-colors"
-            >
-              <Icon.Users size={12} />
-              {t("officeHours.viewAttendees")}
-              {showBookings ? <Icon.ChevronUp size={11} /> : <Icon.ChevronDown size={11} />}
-            </button>
-          )}
-
-          {showBookings && (
-            <div className="mt-1 space-y-1 border-t border-border pt-2">
-              {loadingBookings && (
-                <p className="text-xs text-txt-4">{t("officeHours.loading")}</p>
-              )}
-              {!loadingBookings && bookings.length === 0 && (
-                <p className="text-xs text-txt-4">{t("officeHours.noAttendees")}</p>
-              )}
-              {bookings.filter((b) => b.status === "confirmed").map((b) => (
-                <div key={b.id} className="flex items-center gap-2 text-xs text-txt-2">
-                  <Icon.User size={11} className="text-txt-4" />
-                  <span>#{b.studentId}</span>
-                  {b.note && <span className="text-txt-4">· {b.note}</span>}
+                <div className="flex shrink-0 items-center">
+                  {role === "assistant" && (
+                    <ActionMenu
+                      label={t("officeHours.actions")}
+                      icon={<Icon.Edit size={12} />}
+                      buttonClassName="inline-flex items-center"
+                      items={[
+                        {
+                          key: "attendees",
+                          label: t("officeHours.viewAttendees"),
+                          icon: <Icon.Users size={14} />,
+                          onSelect: () => { setPage(1); setShowBookingsModal(true); },
+                        },
+                        ...(onEdit ? [{
+                          key: "edit",
+                          label: t("officeHours.edit"),
+                          icon: <Icon.Edit size={14} />,
+                          onSelect: onEdit,
+                        }] : []),
+                        ...(onDelete ? [{
+                          key: "delete",
+                          label: t("officeHours.delete"),
+                          icon: <Icon.Trash size={14} />,
+                          danger: true,
+                          onSelect: onDelete,
+                        }] : []),
+                      ]}
+                    />
+                  )}
+                  {role === "student" && !isBooked && !isFull && onBook && (
+                    <Button type="button" size="xs" onClick={onBook} className="inline-flex items-center">
+                      {t("officeHours.book")}
+                    </Button>
+                  )}
+                  {role === "student" && isBooked && onCancel && (
+                    <Button type="button" variant="ghost" size="xs" onClick={onCancel} className="inline-flex items-center">
+                      {t("officeHours.cancelBooking")}
+                    </Button>
+                  )}
                 </div>
-              ))}
+              </div>
             </div>
-          )}
-        </div>
 
-        <div className="flex shrink-0 gap-2 sm:self-start">
-          {role === "assistant" && (onEdit || onDelete) && (
-            <ActionMenu
-              label={t("officeHours.actions")}
-              icon={<Icon.Edit size={12} />}
-              items={[
-                ...(onEdit ? [{
-                  key: "edit",
-                  label: t("officeHours.edit"),
-                  icon: <Icon.Edit size={14} />,
-                  onSelect: onEdit,
-                }] : []),
-                ...(onDelete ? [{
-                  key: "delete",
-                  label: t("officeHours.delete"),
-                  icon: <Icon.Trash size={14} />,
-                  danger: true,
-                  onSelect: onDelete,
-                }] : []),
-              ]}
-            />
-          )}
-          {role === "student" && !isBooked && !isFull && onBook && (
-            <Button type="button" size="xs" onClick={onBook}>
-              {t("officeHours.book")}
-            </Button>
-          )}
-          {role === "student" && isBooked && onCancel && (
-            <Button type="button" variant="ghost" size="xs" onClick={onCancel}>
-              {t("officeHours.cancelBooking")}
-            </Button>
-          )}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between gap-3 text-xs text-txt-4">
+                <span className={isFull ? "text-warn" : ""}>
+                  {t("officeHours.capacity", { booked: slot.bookingCount, total: slot.maxBookings })}
+                  {isFull ? ` · ${t("officeHours.full")}` : ""}
+                </span>
+                <span className="shrink-0">{fillPct}%</span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-500">
+                <div
+                  className={`h-full rounded-full transition-all ${progressColor}`}
+                  style={{ width: `${fillPct}%` }}
+                />
+              </div>
+            </div>
         </div>
       </div>
-    </div>
+      </div>
+
+      {role === "assistant" && (
+        <BaseModal
+          isOpen={showBookingsModal}
+          onClose={() => setShowBookingsModal(false)}
+          title={t("officeHours.attendeesTitle")}
+          subtitle={t("officeHours.attendeesSubtitle", { count: confirmedBookings.length })}
+          icon={<Icon.Users size={18} />}
+          xShown
+          size="md"
+        >
+          <div className="space-y-3">
+            {loadingBookings ? (
+              <div className="space-y-2">
+                {Array.from({ length: 3 }).map((_, i) => (
+                  <div key={i} className="border border-border-hi bg-ink-300 px-3 py-2.5 space-y-2">
+                    <Skeleton className="h-4 w-32" />
+                    <Skeleton className="h-3 w-48" />
+                  </div>
+                ))}
+              </div>
+            ) : confirmedBookings.length === 0 ? (
+              <p className="text-sm text-txt-4">{t("officeHours.noAttendees")}</p>
+            ) : (
+              <>
+                <div className="space-y-2">
+                  {pagedBookings.map((booking, bookingIndex) => (
+                    <div key={booking.id} className="border border-border-hi bg-ink-300 px-3 py-2.5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-txt-1">
+                            {formatStudentLabel(booking)}
+                          </p>
+                          <p className="mt-0.5 text-xs text-txt-4">
+                            {t("officeHours.attendeeLabel", { index: (page - 1) * PAGE_SIZE + bookingIndex + 1 })}
+                            {" · "}
+                            {new Date(booking.bookedAt).toLocaleString(locale, {
+                              day: "2-digit",
+                              month: "2-digit",
+                              year: "numeric",
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}
+                          </p>
+                        </div>
+                        <span className="shrink-0 border border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] px-2 py-1 text-[10px] font-mono uppercase tracking-[0.12em] text-primary-300">
+                          {formatStudentLabel(booking)}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {totalPages > 1 && (
+                  <Pagination
+                    page={page}
+                    totalPages={totalPages}
+                    totalItems={confirmedBookings.length}
+                    pageSize={PAGE_SIZE}
+                    onChange={setPage}
+                  />
+                )}
+              </>
+            )}
+          </div>
+        </BaseModal>
+      )}
+    </>
   );
 }

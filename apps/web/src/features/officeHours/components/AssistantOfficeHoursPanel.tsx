@@ -6,7 +6,7 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { SlotCard } from "./SlotCard";
 import { CreateSlotForm } from "./CreateSlotForm";
 import { EditSlotForm } from "./EditSlotForm";
-import { Button, ConfirmDialog, EmptyState } from "@tapizlabs/ui";
+import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 type Tab = "upcoming" | "past";
@@ -102,7 +102,23 @@ export function AssistantOfficeHoursPanel() {
         </Button>
       </div>
 
-      {isLoading && <div className="text-sm text-txt-3">{t("officeHours.loading")}</div>}
+      {isLoading && (
+        <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-4 space-y-3">
+              <div className="flex items-start gap-3">
+                <Skeleton className="h-9 w-9 shrink-0" />
+                <div className="flex-1 space-y-2">
+                  <Skeleton className="h-4 w-48" />
+                  <Skeleton className="h-3 w-32" />
+                </div>
+                <Skeleton className="h-6 w-16 shrink-0" />
+              </div>
+              <Skeleton className="h-1.5 w-full" />
+            </div>
+          ))}
+        </div>
+      )}
 
       {!isLoading && slots.length === 0 && !showForm && !editSlot && (
         <EmptyState icon={<Icon.OfficeHours size={22} />} message={t(`officeHours.empty.${tab}`)} />

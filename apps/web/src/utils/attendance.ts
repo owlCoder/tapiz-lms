@@ -33,6 +33,7 @@ export function buildChartData(
   attendances: MyAttendance[],
   totalSessions: number,
   p700: string,
+  labels?: [string, string],
 ) {
   const attended = attendances.length;
   const missing = totalSessions - attended;
@@ -40,7 +41,7 @@ export function buildChartData(
   const absentColor = getCssVar("--color-ink-500");
 
   const doughnut = {
-    labels: ["Prisutan", "Izostao"],
+    labels: labels ?? ["Prisutan", "Izostao"],
     datasets: [
       {
         data: [attended, missing],

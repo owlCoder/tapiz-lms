@@ -393,6 +393,11 @@
     "cancelBooking": "Откажи резервацију",
     "viewAttendees": "Ко долази",
     "noAttendees": "Нема резервација за овај термин.",
+    "attendeesTitle": "Пријављени студенти",
+    "attendeesSubtitle_one": "{{count}} потврђена пријава за овај термин",
+    "attendeesSubtitle_few": "{{count}} потврђене пријаве за овај термин",
+    "attendeesSubtitle_other": "{{count}} потврђених пријава за овај термин",
+    "attendeeLabel": "Пријава {{index}}",
     "form": {
       "title": "Креирање термина консултација",
       "subtitle": "Изаберите предмет, време и додатне детаље",

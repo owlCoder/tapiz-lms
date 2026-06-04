@@ -21,18 +21,17 @@ export default function AbsencesReportPage() {
           title={t("absences.title")}
           subtitle={t("absences.subtitle")}
           icon={<UserMinus size={22} className="text-primary-600 mt-0.5" />}
-          action={
-            <SubjectSelector
-              value={subjectId}
-              onChange={setSubjectId}
-              onSubjectChange={setSubject}
-              role="assistant"
-              className="sm:w-90"
-            />
-          }
         />
 
         <InfoBanner text={t("absences.info")} />
+
+        <SubjectSelector
+          value={subjectId}
+          onChange={setSubjectId}
+          onSubjectChange={setSubject}
+          role="assistant"
+          className="w-full"
+        />
 
         {!subject ? (
           <EmptyState

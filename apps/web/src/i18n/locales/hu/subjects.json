@@ -362,6 +362,10 @@
     "cancelBooking": "Foglalás lemondása",
     "viewAttendees": "Ki jön",
     "noAttendees": "Nincs foglalás erre az időpontra.",
+    "attendeesTitle": "Jelentkezett hallgatók",
+    "attendeesSubtitle_one": "{{count}} megerősített foglalás erre az időpontra",
+    "attendeesSubtitle_other": "{{count}} megerősített foglalás erre az időpontra",
+    "attendeeLabel": "{{index}}. foglalás",
     "form": {
       "title": "Konzultációs időpont létrehozása",
       "subtitle": "Válasszon tantárgyat, időt és opcionális részleteket",

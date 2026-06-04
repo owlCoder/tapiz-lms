@@ -71,25 +71,27 @@ export default function KnowledgePage() {
 
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
-                <div className="grid w-full grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 sm:inline-grid sm:w-fit sm:grid-cols-4 dark:bg-gray-800">
-                  {TABS.map(tab => {
-                    const active = activeTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-center text-sm font-medium transition-all sm:justify-start ${
-                          active
-                            ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
-                            : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-                        }`}
-                      >
-                        {tab.icon}
-                        <span className="min-w-0 whitespace-normal break-words">{tab.label}</span>
-                      </button>
-                    );
-                  })}
+                <div className="max-w-full overflow-x-auto">
+                  <div className="flex w-fit min-w-full flex-wrap gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+                    {TABS.map(tab => {
+                      const active = activeTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveTab(tab.id)}
+                          className={`flex min-h-10.5 min-w-42.5 flex-1 items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all sm:flex-none ${
+                            active
+                              ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
+                              : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                          }`}
+                        >
+                          <span className="shrink-0">{tab.icon}</span>
+                          <span className="min-w-0 text-left leading-snug">{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="space-y-3">
@@ -114,4 +116,3 @@ export default function KnowledgePage() {
     </Layout>
   );
 }
-

@@ -393,6 +393,11 @@
     "cancelBooking": "Otkaži rezervaciju",
     "viewAttendees": "Ko dolazi",
     "noAttendees": "Nema rezervacija za ovaj termin.",
+    "attendeesTitle": "Prijavljeni studenti",
+    "attendeesSubtitle_one": "{{count}} potvrđena prijava za ovaj termin",
+    "attendeesSubtitle_few": "{{count}} potvrđene prijave za ovaj termin",
+    "attendeesSubtitle_other": "{{count}} potvrđenih prijava za ovaj termin",
+    "attendeeLabel": "Prijava {{index}}",
     "form": {
       "title": "Kreiranje termina konsultacija",
       "subtitle": "Izaberite predmet, vreme i dodatne detalje",

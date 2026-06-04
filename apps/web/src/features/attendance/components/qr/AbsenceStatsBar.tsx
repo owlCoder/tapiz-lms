@@ -13,50 +13,69 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
   const { t } = useTranslation("attendance");
   const pct = totalEnrolled > 0 ? Math.round((noShowCount / totalEnrolled) * 100) : 0;
   const safe = totalEnrolled - noShowCount;
+  const cards = [
+    {
+      key: "enrolled",
+      label: t("absences.kpiEnrolled"),
+      value: totalEnrolled,
+      sub: undefined,
+      color: "text-primary-700",
+      icon: <Users size={16} />,
+      iconClass: "text-primary-300",
+    },
+    {
+      key: "filtered",
+      label: filterLabel,
+      value: noShowCount,
+      sub: `${pct}${t("absences.kpiOfEnrolled")}`,
+      color: "text-warn",
+      icon: <Alert size={16} />,
+      iconClass: "text-warn",
+    },
+    {
+      key: "regular",
+      label: t("absences.kpiRegular"),
+      value: safe,
+      sub: `${totalEnrolled > 0 ? 100 - pct : 0}${t("absences.kpiOfEnrolled")}`,
+      color: "text-signal-400",
+      icon: <CheckCircle size={16} />,
+      iconClass: "text-signal-400",
+    },
+    {
+      key: "sessions",
+      label: t("absences.kpiSessions"),
+      value: totalSessions,
+      sub: undefined,
+      color: "text-sky-600",
+      icon: <span className="font-(--font-mono) text-sm">#</span>,
+      iconClass: "text-primary-300",
+    },
+  ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 border border-border bg-border gap-px">
-      <div className="bg-ink-200 p-4 flex items-center gap-3">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-txt-3">
-          <Users size={16} />
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {cards.map((card, index) => (
+        <div
+          key={card.key}
+          className="card card-hover flex items-start gap-4 py-5 [animation:var(--animate-count-up)]"
+          style={{ animationDelay: `${index * 80}ms` }}
+        >
+          <div className={`grid h-10 w-10 shrink-0 place-items-center border border-border-hi bg-ink-300 ${card.iconClass}`}>
+            {card.icon}
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-txt-4">
+              {card.label}
+            </p>
+            <p className={`mt-2 text-3xl font-bold ${card.color}`}>
+              {card.value}
+            </p>
+            {card.sub ? (
+              <p className="mt-1 text-xs text-txt-4">{card.sub}</p>
+            ) : null}
+          </div>
         </div>
-        <div>
-          <div className="kicker text-txt-4">{t("absences.kpiEnrolled")}</div>
-          <div className="font-(--font-mono) text-xl text-txt-1">{totalEnrolled}</div>
-        </div>
-      </div>
-
-      <div className="bg-ink-200 p-4 flex items-center gap-3">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-warn">
-          <Alert size={16} />
-        </div>
-        <div>
-          <div className="kicker text-txt-4">{filterLabel}</div>
-          <div className="font-(--font-mono) text-xl text-warn">{noShowCount}</div>
-          <div className="font-(--font-mono) text-[10px] text-txt-4">{pct}{t("absences.kpiOfEnrolled")}</div>
-        </div>
-      </div>
-
-      <div className="bg-ink-200 p-4 flex items-center gap-3">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-signal-400">
-          <CheckCircle size={16} />
-        </div>
-        <div>
-          <div className="kicker text-txt-4">{t("absences.kpiRegular")}</div>
-          <div className="font-(--font-mono) text-xl text-signal-400">{safe}</div>
-          <div className="font-(--font-mono) text-[10px] text-txt-4">{totalEnrolled > 0 ? 100 - pct : 0}{t("absences.kpiOfEnrolled")}</div>
-        </div>
-      </div>
-
-      <div className="bg-ink-200 p-4 flex items-center gap-3">
-        <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
-          <span className="font-(--font-mono) text-sm">#</span>
-        </div>
-        <div>
-          <div className="kicker text-txt-4">{t("absences.kpiSessions")}</div>
-          <div className="font-(--font-mono) text-xl text-txt-1">{totalSessions}</div>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }

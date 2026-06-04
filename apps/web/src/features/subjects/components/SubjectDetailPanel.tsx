@@ -82,8 +82,7 @@ export function SubjectDetailPanel({
   if (subjectTab === "neaktivni") {
     if (!selectedSubject) {
       return (
-        <div className="hidden md:block space-y-3 sm:space-y-4">
-          <GhostTabs />
+        <div className="hidden md:block self-start">
           <EmptyState icon={<Info size={28} className="text-gray-700" />} message={tr("detailPanel.selectInactive")} />
         </div>
       );
@@ -105,8 +104,7 @@ export function SubjectDetailPanel({
 
   if (!selectedSubject) {
     return (
-      <div className="hidden md:block space-y-3 sm:space-y-4">
-        <GhostTabs />
+      <div className="hidden md:block self-start">
         <EmptyState icon={<Info size={28} className="text-gray-700" />} message={tr("detailPanel.selectSubject")} />
       </div>
     );

@@ -69,7 +69,6 @@ export default function StudentDashboard() {
     return map;
   }, [allSessions]);
 
-  const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
   const p700 = useMemo(() => getPrimaryColor(700), []);
 
   const perTypeDataList = useMemo<PerTypeData[]>(
@@ -83,11 +82,15 @@ export default function StudentDashboard() {
             attended,
             pct,
             missing,
+            absenceThreshold,
             remainingAbsences,
             meetsRequirement,
             streak,
           } = computeStats(attendances, totalSessions, selectedSubject, type);
-          const { doughnut: doughnutData } = buildChartData(attendances, totalSessions, p700);
+          const { doughnut: doughnutData } = buildChartData(attendances, totalSessions, p700, [
+            t("student.kpi.present"),
+            t("student.kpi.absent"),
+          ]);
 
           return {
             type,
@@ -96,13 +99,14 @@ export default function StudentDashboard() {
             attended,
             pct,
             missing,
+            absenceThreshold,
             remainingAbsences,
             meetsRequirement,
             streak,
             doughnutData,
           };
         }),
-    [allAttendances, availableSessionTypes, totalSessionsByType, selectedSubject, p700],
+    [allAttendances, availableSessionTypes, totalSessionsByType, selectedSubject, p700, t],
   );
 
   const overallAttendancePct = useMemo(() => {
@@ -249,7 +253,6 @@ export default function StudentDashboard() {
             perTypeDataList={perTypeDataList}
             resolvedTab={resolvedTab}
             activeData={activeData}
-            absenceThreshold={absenceThreshold}
             onTabChange={setActiveTab}
             sectionNumber={sectionNumber}
           />

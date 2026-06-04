@@ -100,7 +100,7 @@
     "new": "НОВО",
     "beta": "БЕТА",
     "operational": "ОПЕРАТИВАН",
-    "version": "в{{version}} · јавна",
+    "version": "v{{version}} · јавна",
     "build": "TAPIZ LMS · ВЕРЗИЈА {{version}}",
     "copyright": "© {{year}} TAPIZ LABS · СВА ПРАВА ЗАДРЖАНА",
     "clearSearch": "Обриши претрагу",

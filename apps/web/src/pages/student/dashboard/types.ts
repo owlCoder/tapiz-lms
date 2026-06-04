@@ -9,6 +9,7 @@ export interface PerTypeData {
   attended: number;
   pct: number;
   missing: number;
+  absenceThreshold: number;
   remainingAbsences: number;
   meetsRequirement: boolean;
   streak: number;

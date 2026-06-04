@@ -390,6 +390,10 @@
     "cancelBooking": "Annuler la réservation",
     "viewAttendees": "Qui vient",
     "noAttendees": "Aucune réservation pour ce créneau.",
+    "attendeesTitle": "Étudiants inscrits",
+    "attendeesSubtitle_one": "{{count}} réservation confirmée pour ce créneau",
+    "attendeesSubtitle_other": "{{count}} réservations confirmées pour ce créneau",
+    "attendeeLabel": "Réservation {{index}}",
     "form": {
       "title": "Créer un créneau de consultation",
       "subtitle": "Choisissez une matière, l'heure et des détails facultatifs",

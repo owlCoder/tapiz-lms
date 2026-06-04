@@ -1,12 +1,11 @@
 // Assistant page that generates and displays a session check-in QR code.
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import { env } from "../../../lib/env";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { useActiveSessions } from "../../../features/attendance";
 import { qk } from "../../../shared/queryKeys";
 import Layout from "../../../shared/components/layout/UILayout";
-import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { PageHeader } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { sessionService } from "../../../features/attendance";
@@ -17,6 +16,7 @@ import { FormError } from "@tapizlabs/ui";
 import { RollingQRCard } from "../../../features/attendance";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
 import { InfoBanner } from "@tapizlabs/ui";
+import { useMySubjects } from "../../../features/subjects";
 
 export default function QRPage() {
   const { t } = useTranslation("attendance");
@@ -26,8 +26,19 @@ export default function QRPage() {
   const [sessionType, setSessionType]     = useState<SessionType>("Računarske vežbe");
   const [loading, setLoading]             = useState(false);
   const [error, setError]                 = useState<string | null>(null);
+  const { data: rawSubjects = [], isLoading: loadingSubjects } = useMySubjects();
+  const subjects = useMemo(
+    () => [...rawSubjects].filter((subject) => subject.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    [rawSubjects],
+  );
 
   const { data: activeQRs = [], isLoading: loadingActive } = useActiveSessions(subjectId);
+
+  useEffect(() => {
+    if (!subjectId && subjects.length > 0) {
+      setSubjectId(subjects[0].id);
+    }
+  }, [subjectId, subjects]);
 
   // Stable sort by sessionId to prevent reordering on re-renders
   const sortedActiveQRs = useMemo(() => {
@@ -90,7 +101,24 @@ export default function QRPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div>
               <p className="text-sm mb-1">{t("qr.page.subjectLabel")}</p>
-              <SubjectSelector value={subjectId} onChange={setSubjectId} role="assistant" className="w-full" />
+              {loadingSubjects ? (
+                <Skeleton className="h-11 w-full" />
+              ) : (
+                <select
+                  className="input-field w-full"
+                  value={subjectId ?? ""}
+                  onChange={(e) => setSubjectId(e.target.value ? Number(e.target.value) : null)}
+                >
+                  <option value="" disabled>
+                    {t("qr.page.subjectLabel")}
+                  </option>
+                  {subjects.map((subject) => (
+                    <option key={subject.id} value={subject.id}>
+                      {subject.name} {subject.academicYear}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
             <div>
               <p className="text-sm mb-1">{t("qr.page.typeLabel")}</p>

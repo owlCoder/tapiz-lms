@@ -131,30 +131,19 @@ export default function AnalyticsPage() {
           icon={<BarChart size={18} className="text-primary-600 mt-1" />}
           title={t("page.title")}
           subtitle={t("page.subtitle")}
-          action={
-            <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
-              <SubjectSelector
-                value={subjectId}
-                onChange={setSubjectId}
-                onSubjectChange={setSelectedSubject}
-                role="assistant"
-                className="sm:w-90"
-              />
-              {statsRaw && selectedSubject && (
-                <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-2">
-                  <Button variant="secondary" onClick={() => handleExportPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={exporting} icon={<Download size={14} />} className="whitespace-nowrap">
-                    {exporting ? t("common.generating") : t("common.exportPdf")}
-                  </Button>
-                  <Button variant="secondary" onClick={() => handlePrintPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={printing} icon={<Printer size={14} />} className="whitespace-nowrap">
-                    {printing ? t("common.preparing") : t("common.print")}
-                  </Button>
-                </div>
-              )}
-            </div>
-          }
         />
 
         <InfoBanner text={t("page.info")} />
+
+        <div className="w-full">
+          <SubjectSelector
+            value={subjectId}
+            onChange={setSubjectId}
+            onSubjectChange={setSelectedSubject}
+            role="assistant"
+            className="w-full"
+          />
+        </div>
 
         {!subjectId && (
           <div className="text-center text-gray-400 py-16 card">
@@ -167,9 +156,20 @@ export default function AnalyticsPage() {
 
         {subjectId && !loading && stats && (
           <>
-            {availableSessionTypes.size > 1 && (
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <TypeFilterBar active={sessionTypeFilter} available={availableSessionTypes} onChange={setSessionTypeFilter} />
-            )}
+
+              {statsRaw && selectedSubject ? (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:w-auto">
+                  <Button variant="secondary" onClick={() => handleExportPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={exporting} icon={<Download size={14} />} className="whitespace-nowrap">
+                    {exporting ? t("common.generating") : t("common.exportPdf")}
+                  </Button>
+                  <Button variant="secondary" onClick={() => handlePrintPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={printing} icon={<Printer size={14} />} className="whitespace-nowrap">
+                    {printing ? t("common.preparing") : t("common.print")}
+                  </Button>
+                </div>
+              ) : null}
+            </div>
 
             <AnalyticsKpiRow stats={stats} matrix={matrix} stableEnrolledCount={stableEnrolledCount} absenceThreshold={absenceThreshold} />
 

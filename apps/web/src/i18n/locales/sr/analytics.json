@@ -162,6 +162,7 @@
     "allTypes": "Svi vidovi",
     "collapseAll": "Skupi sve",
     "expandAll": "Proširi sve",
+    "atRiskAlert": "{{count}} studenata je na ivici praga ili prekoračilo dozvoljeni broj izostanaka!",
     "atRiskAlert_one": "{{count}} student je na ivici praga ili prekoračio dozvoljeni broj izostanaka!",
     "atRiskAlert_other": "{{count}} studenata je na ivici praga ili prekoračilo dozvoljeni broj izostanaka!",
     "atRiskSub": "Predmeti sa rizičnim studentima su automatski prikazani ispod.",

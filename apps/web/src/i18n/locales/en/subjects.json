@@ -390,6 +390,10 @@
     "cancelBooking": "Cancel booking",
     "viewAttendees": "Who's coming",
     "noAttendees": "No bookings for this slot.",
+    "attendeesTitle": "Registered students",
+    "attendeesSubtitle_one": "{{count}} confirmed booking for this slot",
+    "attendeesSubtitle_other": "{{count}} confirmed bookings for this slot",
+    "attendeeLabel": "Booking {{index}}",
     "form": {
       "title": "Create consultation slot",
       "subtitle": "Choose a subject, time and optional details",

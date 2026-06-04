@@ -22,6 +22,9 @@ export interface BookingDto {
   note:        string;
   bookedAt:    string;
   cancelledAt: string | null;
+  smer:        string | null;
+  indexNumber: number | null;
+  enrollmentYear: number | null;
 }
 
 export const officeHoursService = {

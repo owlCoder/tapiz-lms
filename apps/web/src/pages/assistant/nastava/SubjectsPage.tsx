@@ -135,7 +135,7 @@ export default function SubjectsPage() {
                 </Button>
               </div>
 
-              <div className="overflow-x-auto">
+              <div>
                 <SubjectListPanel
                   subjects={controller.subjects}
                   inactiveSubjects={controller.inactiveSubjects}
