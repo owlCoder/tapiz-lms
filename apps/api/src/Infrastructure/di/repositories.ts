@@ -58,6 +58,7 @@ import type { IActivityLogRepository } from "../../Domain/repositories/activityL
 import type { IOfficeHoursRepository } from "../../Domain/repositories/officeHours/IOfficeHoursRepository";
 import type { IDraftRepository } from "../../Domain/repositories/draft/IDraftRepository";
 import type { IFacultyAnalyticsRepository } from "../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
+import type { ILoginCandidateRepository } from "../../Domain/repositories/auth/ILoginCandidateRepository";
 
 export interface AppRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -95,7 +96,7 @@ export interface AppRepositories {
   practicalRepo:          PracticalActivityRepository;
   superAdminRepo:         SuperAdminRepository;
   facultyManagerRepo:     FacultyManagerRepository;
-  loginCandidateRepo:     LoginCandidateRepository;
+  loginCandidateRepo:     ILoginCandidateRepository;
   universityRepo:         UniversityRepository;
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;

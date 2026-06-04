@@ -7,8 +7,8 @@ import type { ILoginService } from "../../../Domain/services/auth/ILoginService"
 import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
+import type { ILoginCandidateRepository } from "../../../Domain/repositories/auth/ILoginCandidateRepository";
 import type { ILogger } from "../../../Domain/ports/ILogger";
-import type { LoginCandidateRepository } from "../../../Infrastructure/repositories/auth/LoginCandidateRepository";
 import { TokenBuilderService } from "./TokenBuilderService";
 import { AssistantLoginStrategy } from "./login/strategies/AssistantLoginStrategy";
 import { FacultyManagerLoginStrategy } from "./login/strategies/FacultyManagerLoginStrategy";
@@ -28,7 +28,7 @@ export class LoginService implements ILoginService {
     private readonly superAdminRepo: ISuperAdminRepository,
     private readonly facultyManagerRepo: IFacultyManagerRepository,
     private readonly logger: ILogger,
-    private readonly loginCandidateRepo: LoginCandidateRepository,
+    private readonly loginCandidateRepo: ILoginCandidateRepository,
   ) {
     const superAdminStrategy = new SuperAdminLoginStrategy(
       this.superAdminRepo,

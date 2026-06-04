@@ -3,7 +3,7 @@ import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
-import type { FacultyAnalyticsService } from "../../../Application/services/analytics/FacultyAnalyticsService";
+import type { IFacultyAnalyticsService } from "../../../Domain/services/analytics/IFacultyAnalyticsService";
 import { createFmDepartmentRouter } from "./fmDepartmentRoutes";
 import { createFmAssistantRouter } from "./fmAssistantRoutes";
 import { createFmStudentRouter } from "./fmStudentRoutes";
@@ -12,7 +12,7 @@ import { createFmStudyProgramRouter } from "./fmStudyProgramRoutes";
 export function createFacultyManagerRouter(
   fmService: IFacultyManagerService,
   auditService?: IAuditService,
-  facultyAnalyticsService?: FacultyAnalyticsService,
+  facultyAnalyticsService?: IFacultyAnalyticsService,
 ): Hono {
   const r = new Hono();
 
