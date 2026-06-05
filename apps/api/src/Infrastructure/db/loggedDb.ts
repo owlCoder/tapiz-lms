@@ -25,8 +25,12 @@ function wrapAny<T>(value: T, repoName: string, logger: ILogger): T {
       return (...args: unknown[]) => {
         try {
           const result = Reflect.apply(raw, target, args);
-          if (result && typeof (result as Promise<unknown>).then === "function") {
-            return (result as Promise<unknown>).catch((err) => {
+          // Only genuine Promises are unwrapped for error logging. Drizzle query
+          // builders are thenable (PromiseLike) but NOT instanceof Promise; treating
+          // them as promises here would consume the builder and break chaining
+          // (e.g. `.from(...).where(...)` -> "where is not a function").
+          if (result instanceof Promise) {
+            return result.catch((err) => {
               logger.error(`[${repoName}] DB operation failed`, err);
               throw err;
             });
