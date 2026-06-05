@@ -152,8 +152,9 @@ export class DocumentService implements IDocumentService {
       footerConfig: dto.footerConfig,
     };
 
-    // Content/title changes require a valid edit lease (race protection). Config-only changes may pass through.
-    const touchesLeasedContent = dto.content !== undefined || dto.title !== undefined;
+    // Rich document content changes require a valid edit lease (race protection). Metadata-only
+    // updates such as title/header/footer may pass through without a held editor session.
+    const touchesLeasedContent = dto.content !== undefined;
     if (touchesLeasedContent) {
       if (!dto.editingSessionId) {
         return Err("Nedostaje sesija uređivanja", StatusByCode[ErrorCode.CONFLICT]);
