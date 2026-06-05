@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, count, inArray, sql } from "drizzle-orm";
+import { eq, asc, desc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { quizzes, quizQuestions, questions, questionOptions } from "../../db/schema";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
@@ -151,14 +151,20 @@ export class QuizReadRepository implements IQuizReadRepository {
     }
   }
 
+  // Access = the assistant is assigned to the quiz's subject (owner or co-assistant), so
+  // co-assistants can read results/analytics and edit shared quizzes just like the owner.
   async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db
-        .select({ id: quizzes.id })
-        .from(quizzes)
-        .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)))
-        .limit(1);
-      return Ok(rows.length > 0);
+      const rows = await this.db.execute(sql`
+        SELECT 1 FROM quizzes q
+        WHERE q.id = ${id}
+          AND (
+            EXISTS (SELECT 1 FROM subjects s WHERE s.id = q.subject_id AND s.assistant_id = ${assistantId})
+            OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = q.subject_id AND sa.assistant_id = ${assistantId})
+          )
+        LIMIT 1
+      `);
+      return Ok(rows.rows.length > 0);
     } catch (err) {
       this.logger.error("[QuizReadRepository.isOwner]", err);
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
