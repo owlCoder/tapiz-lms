@@ -1,4 +1,4 @@
-import { eq, and, asc, desc, count, inArray } from "drizzle-orm";
+import { eq, and, asc, desc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { practicalActivities, activityAttachments, activitySubmissions } from "../../db/schema";
 import { PracticalActivity } from "../../../Domain/models/PracticalActivity";
@@ -135,11 +135,20 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
     }
   }
 
+  // Access = the assistant is assigned to the activity's subject (owner or co-assistant), so
+  // co-assistants can grade submissions and edit shared activities just like the owner.
   async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db.select({ id: practicalActivities.id }).from(practicalActivities)
-        .where(and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId))).limit(1);
-      return Ok(rows.length > 0);
+      const rows = await this.db.execute(sql`
+        SELECT 1 FROM practical_activities pa
+        WHERE pa.id = ${id}
+          AND (
+            EXISTS (SELECT 1 FROM subjects s WHERE s.id = pa.subject_id AND s.assistant_id = ${assistantId})
+            OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = pa.subject_id AND sa.assistant_id = ${assistantId})
+          )
+        LIMIT 1
+      `);
+      return Ok(rows.rows.length > 0);
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.isOwner]", err);
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);

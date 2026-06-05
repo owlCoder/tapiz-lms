@@ -28,8 +28,8 @@ export const createAssistantSchema = z.object({
   lastName: z.string().min(1).max(50),
   email: z.string().email(),
   password: z.string().min(8),
-  departmentId: z.number().int().optional(),
-  chairId: z.number().int().optional(),
+  departmentId: z.number().int().nullable().optional(),
+  chairId: z.number().int().nullable().optional(),
 });
 
 export const updateAssistantSchema = z.object({

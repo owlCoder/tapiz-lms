@@ -131,14 +131,22 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
     }
   }
 
+  // Access = the assistant is assigned to the bank's subject (owner or co-assistant).
+  // Co-assistants must work on shared banks just like the subject owner; only private
+  // resources (todos) stay per-assistant. The bank's own assistant_id (creator) is always
+  // covered because the creator is assigned to the subject.
   async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db
-        .select({ id: questionBanks.id })
-        .from(questionBanks)
-        .where(and(eq(questionBanks.id, id), eq(questionBanks.assistant_id, assistantId)))
-        .limit(1);
-      return Ok(rows.length > 0);
+      const rows = await this.db.execute(sql`
+        SELECT 1 FROM question_banks qb
+        WHERE qb.id = ${id}
+          AND (
+            EXISTS (SELECT 1 FROM subjects s WHERE s.id = qb.subject_id AND s.assistant_id = ${assistantId})
+            OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = qb.subject_id AND sa.assistant_id = ${assistantId})
+          )
+        LIMIT 1
+      `);
+      return Ok(rows.rows.length > 0);
     } catch (err) {
       this.logger.error("[QuestionBankRepository.isOwner]", err);
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
