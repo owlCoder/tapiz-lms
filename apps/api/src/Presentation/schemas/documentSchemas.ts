@@ -20,9 +20,14 @@ const headerConfig = z.object({
   academicYear:   z.string().max(20).optional(),
 }).strict();
 
+const footerAlign = z.enum(["left", "center", "right"]);
+
 const footerConfig = z.object({
-  customText:     z.string().max(300).optional(),
-  showPageNumber: z.boolean().optional(),
+  customText:       z.string().max(300).optional(),
+  customTextAlign:  footerAlign.optional(),
+  showPageNumber:   z.boolean().optional(),
+  pageNumberAlign:  footerAlign.optional(),
+  pageNumberFormat: z.enum(["plain", "withTotal", "withLabel"]).optional(),
 }).strict();
 
 const permission = z.enum(["view", "edit"]);
