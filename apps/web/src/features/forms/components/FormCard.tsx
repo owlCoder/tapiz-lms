@@ -12,6 +12,8 @@ function formatDt(iso: string, locale: string): string {
 interface FormCardProps {
   form: Form;
   isOwner: boolean;
+  canEdit: boolean;
+  canToggleActive: boolean;
   onEdit: () => void;
   onResponses: () => void;
   onToggleActive: () => void;
@@ -19,7 +21,7 @@ interface FormCardProps {
   onShare: () => void;
 }
 
-export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, onDelete, onShare }: FormCardProps) {
+export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onResponses, onToggleActive, onDelete, onShare }: FormCardProps) {
   const { t, i18n } = useTranslation("forms");
   const [deleting, setDeleting] = useState(false);
 
@@ -110,17 +112,18 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
             {t("card.btnResponses")}
           </Button>
         </Tooltip>
-        <Tooltip text={t("card.tooltipEdit")}>
-          <Button variant="secondary" size="xs" icon={<Icon.Edit size={12} />} onClick={onEdit}>
+        <Tooltip text={canEdit ? t("card.tooltipEdit") : t("card.tooltipEditDisabled")}>
+          <Button variant="secondary" size="xs" icon={<Icon.Edit size={12} />} onClick={onEdit} disabled={!canEdit}>
             {t("card.btnEdit")}
           </Button>
         </Tooltip>
-        <Tooltip text={form.isActive ? t("card.tooltipDeactivate") : t("card.tooltipActivate")}>
+        <Tooltip text={canToggleActive ? (form.isActive ? t("card.tooltipDeactivate") : t("card.tooltipActivate")) : t("card.tooltipDeactivateDisabled")}>
           <Button
             variant={form.isActive ? "outline-secondary" : "success"}
             size="xs"
             icon={form.isActive ? <Icon.EyeOff size={12} /> : <Icon.Eye size={12} />}
             onClick={onToggleActive}
+            disabled={!canToggleActive}
           >
             {form.isActive ? t("card.btnDeactivate") : t("card.btnActivate")}
           </Button>
@@ -143,4 +146,3 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
     </div>
   );
 }
-

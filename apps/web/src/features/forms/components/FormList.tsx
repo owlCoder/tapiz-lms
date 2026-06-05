@@ -75,6 +75,8 @@ export function FormList({
               key={form.id}
               form={form}
               isOwner={form.permission === "owner"}
+              canEdit={form.permission !== "view"}
+              canToggleActive={form.permission !== "view"}
               onEdit={() => onEditForm(form)}
               onResponses={() => onViewResponses(form)}
               onToggleActive={() => onToggleActive(form)}

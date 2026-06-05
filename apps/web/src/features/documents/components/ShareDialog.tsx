@@ -42,7 +42,13 @@ export function ShareDialog({ open, subjectId, ownerAssistantId, onClose, onShar
   };
 
   return (
-    <BaseModal isOpen={open} onClose={onClose} title={t("share.title")} subtitle={t("share.subtitle")}>
+    <BaseModal
+      isOpen={open}
+      onClose={onClose}
+      title={t("share.title")}
+      subtitle={t("share.subtitle")}
+      icon={<Icon.Users size={18} />}
+    >
       <div className="flex flex-col gap-3 p-1">
         <label className="text-xs font-medium" style={{ color: "var(--color-txt-3)" }}>{t("share.member")}</label>
         <Select value={assistantId ?? ""} onChange={(e) => setAssistantId(Number(e.target.value) || null)}>
@@ -59,7 +65,7 @@ export function ShareDialog({ open, subjectId, ownerAssistantId, onClose, onShar
         </Select>
 
         <div className="flex justify-end gap-2 mt-2">
-          <Button variant="ghost" size="sm" icon={<Icon.X size={14} />} onClick={onClose}>{t("actions.cancel")}</Button>
+          <Button variant="secondary" size="sm" icon={<Icon.X size={14} />} onClick={onClose}>{t("actions.cancel")}</Button>
           <Button
             variant="primary"
             size="sm"

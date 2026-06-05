@@ -3,7 +3,7 @@ import { ensureFreshToken } from "../../../services/apiClient";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig } from "../models/DocumentConfig";
 
-const PDF_API = env.VITE_PDF_API_URL;
+const API_URL = env.VITE_API_URL;
 
 interface DocumentPdfPayload {
   title: string;
@@ -12,14 +12,10 @@ interface DocumentPdfPayload {
   footer?: FooterConfig;
 }
 
-/**
- * Generates the document PDF by calling tapiz-pdf-api directly with the user's JWT (decision 10),
- * bypassing rest-api. pdf-api verifies the token with the shared JWT_SECRET. Triggers a download.
- */
+/** Generates the document PDF via rest-api so auth stays centralized in one service. */
 export async function downloadDocumentPdf(payload: DocumentPdfPayload): Promise<void> {
-  // Proactively refresh the JWT (same mechanism as apiClient) so a near-expiry token doesn't 401.
   const token = await ensureFreshToken();
-  const response = await fetch(`${PDF_API}/api/pdf/document`, {
+  const response = await fetch(`${API_URL}/documents/export/pdf`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
