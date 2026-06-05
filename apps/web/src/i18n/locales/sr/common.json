@@ -43,7 +43,8 @@
       "students": "studenti",
       "analytics": "analitika",
       "forms": "forme"
-    }
+    },
+    "documents": "Dokumenti"
   },
   "roles": {
     "student": "Student",

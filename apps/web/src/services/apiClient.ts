@@ -108,4 +108,14 @@ apiClient.interceptors.response.use(
   },
 );
 
+/**
+ * Returns a valid (proactively refreshed when near expiry) token for callers that bypass
+ * `apiClient` — e.g. direct `fetch` to tapiz-pdf-api with the user's JWT. Falls back to the stored
+ * token if refresh is not needed or fails. Reuses the same in-flight refresh as the interceptor.
+ */
+export async function ensureFreshToken(): Promise<string | null> {
+  const fresh = await tryRefreshToken();
+  return fresh ?? localStorage.getItem("token");
+}
+
 export default apiClient;

@@ -1,0 +1,11 @@
+export { DocumentsWorkspace } from "./DocumentsWorkspace";
+export { DocumentEditor } from "./DocumentEditor";
+export { DocumentEditorTiptap } from "./DocumentEditorTiptap";
+export { DocumentToolbar } from "./DocumentToolbar";
+export { DocumentTree } from "./DocumentTree";
+export type { DocumentTreeActions } from "./DocumentTree";
+export { DocumentsTabs } from "./DocumentsTabs";
+export type { DocumentsTab } from "./DocumentsTabs";
+export { ShareDialog } from "./ShareDialog";
+export { SaveStatusIndicator } from "./SaveStatusIndicator";
+export { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";

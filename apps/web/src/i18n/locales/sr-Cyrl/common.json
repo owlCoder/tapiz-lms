@@ -43,7 +43,8 @@
       "students": "студенти",
       "analytics": "аналитика",
       "forms": "форме"
-    }
+    },
+    "documents": "Документи"
   },
   "roles": {
     "student": "Студент",
