@@ -25,9 +25,9 @@ function ToolbarButton({ active, disabled, onClick, title, children, wide = fals
       disabled={disabled}
       className={`${wide ? "min-w-[46px]" : "w-7"} ${label ? "h-auto min-h-7 px-1 py-0.5 flex-col gap-0.5" : "h-7"} flex items-center justify-center text-xs font-medium rounded-sm transition-colors`}
       style={{
-        color: disabled ? "rgba(148,163,184,.35)" : active ? "var(--color-primary-300)" : "var(--color-txt-2)",
-        background: active ? "rgba(69, 211, 255, 0.08)" : "transparent",
-        border: active ? "1px solid rgba(69, 211, 255, 0.18)" : "1px solid transparent",
+        color: disabled ? "var(--color-txt-4)" : active ? "var(--color-primary-300)" : "var(--color-txt-2)",
+        background: active ? "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" : "transparent",
+        border: active ? "1px solid color-mix(in srgb, var(--color-primary-300) 24%, transparent)" : "1px solid transparent",
       }}
     >
       {children}
@@ -251,8 +251,8 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
     <div
       className="flex flex-wrap items-stretch gap-0 overflow-x-auto px-1 py-1"
       style={{
-        borderBottom: "1px solid rgba(255,255,255,0.07)",
-        background: "linear-gradient(180deg, #171f2b 0%, #1b2431 100%)",
+        borderBottom: "1px solid var(--color-border)",
+        background: "var(--color-ink-200)",
       }}
     >
       {mode === "home" && (

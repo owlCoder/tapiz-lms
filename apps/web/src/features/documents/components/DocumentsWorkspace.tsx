@@ -22,32 +22,35 @@ function setsEqual<T>(left: Set<T>, right: Set<T>) {
   return true;
 }
 
+// Workspace tree glyphs mirror the @tapizlabs/ui lucide style (24-grid, fill none,
+// currentColor strokes) so they inherit the surrounding themed text color.
 function SubjectFolderIcon({ open = false }: { open?: boolean }) {
   return (
-    <svg width="17" height="15" viewBox="0 0 17 15" aria-hidden="true">
-      <path d="M1.25 3.2H6.4l1.1-1.45h3.1c.93 0 1.65.2 2.15.63.5.43.75 1.04.75 1.8v6.35c0 .64-.2 1.15-.6 1.52-.4.38-.96.56-1.67.56H2.78c-.72 0-1.28-.18-1.68-.56A1.98 1.98 0 0 1 .5 10.53V4.58c0-.47.14-.83.43-1.08.28-.2.72-.3 1.32-.3Z" fill={open ? "#bcd8f5" : "#9fc2ea"} />
-      <path d="M1.4 4.35h14.15c.28 0 .42.13.42.38l-.91 6.4c-.07.45-.31.8-.72 1.03-.4.24-.9.35-1.47.35H2.76c-.6 0-1.07-.11-1.41-.35-.34-.23-.51-.58-.51-1.02V4.8c0-.3.06-.45.19-.45Z" fill={open ? "#dcecff" : "#cfe3fb"} stroke="#7ea7d4" strokeWidth=".55" />
-      <path d="M2.05 5.15h11.85" stroke="rgba(255,255,255,.8)" strokeWidth=".55" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {open ? (
+        <path d="M4 20h13.6a2 2 0 0 0 1.9-1.4L22 11H8.5a2 2 0 0 0-1.9 1.4L4 20V6a2 2 0 0 1 2-2h4l2 2.5h6a2 2 0 0 1 2 2v1.5" />
+      ) : (
+        <path d="M4 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4Z" />
+      )}
     </svg>
   );
 }
 
 function AddDocumentIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
-      <path d="M3 1.25h5.45l2.55 2.5v7.55c0 .95-.45 1.45-1.35 1.45H3c-.9 0-1.35-.5-1.35-1.45V2.7c0-.97.45-1.45 1.35-1.45Z" fill="#f7fbff" stroke="#8eb2d8" strokeWidth=".65" />
-      <path d="M8.45 1.25v2.1c0 .4.2.6.58.6h2.02" fill="#dbeafe" stroke="#8eb2d8" strokeWidth=".65" />
-      <path d="M6.35 6.2v3.15M4.78 7.78h3.15" stroke="#2f74c0" strokeWidth=".85" strokeLinecap="round" />
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9Z" />
+      <path d="M14 3v5a1 1 0 0 0 1 1h5" />
+      <path d="M12 12v5M9.5 14.5h5" />
     </svg>
   );
 }
 
 function AddFolderIcon() {
   return (
-    <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">
-      <path d="M1.25 3.1h5.05l1.1-1.35h2.95c.9 0 1.55.18 2 .62.45.43.67 1.02.67 1.75v6.15c0 .62-.2 1.1-.58 1.45-.39.35-.92.53-1.59.53H2.6c-.67 0-1.2-.18-1.58-.53-.38-.35-.57-.83-.57-1.45V4.5c0-.45.14-.8.42-1.04.28-.24.64-.36 1.08-.36Z" fill="#9fc2ea" />
-      <path d="M1.3 4.2h13.35c.26 0 .39.12.39.36l-.86 6.18c-.05.43-.28.76-.67.99-.39.22-.86.34-1.39.34H2.96c-.58 0-1.03-.11-1.35-.34-.33-.23-.49-.55-.49-.97V4.63c0-.29.06-.43.18-.43Z" fill="#dcecff" stroke="#7ea7d4" strokeWidth=".55" />
-      <path d="M8.4 6.15v2.65M7.08 7.48h2.64" stroke="#2f74c0" strokeWidth=".8" strokeLinecap="round" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4Z" />
+      <path d="M12 11v5M9.5 13.5h5" />
     </svg>
   );
 }
@@ -137,7 +140,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       <span style={{ color: "var(--color-txt-4)" }}>
                         {expandedYears.has(year) ? <Icon.ChevronDown size={14} /> : <Icon.ChevronRight size={14} />}
                       </span>
-                      <span className="shrink-0">
+                      <span className="shrink-0" style={{ color: "var(--color-primary-300)" }}>
                         <SubjectFolderIcon open={expandedYears.has(year)} />
                       </span>
                       <span className="text-[11px] uppercase tracking-[0.18em]" style={{ color: "var(--color-txt-4)" }}>
@@ -166,7 +169,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                         <span className="mt-0.5 shrink-0" style={{ color: "var(--color-txt-4)" }}>
                           {isExpanded ? <Icon.ChevronDown size={15} /> : <Icon.ChevronRight size={15} />}
                         </span>
-                        <span className="mt-0.5 shrink-0">
+                        <span className="mt-0.5 shrink-0" style={{ color: "var(--color-primary-300)" }}>
                           <SubjectFolderIcon open={isExpanded} />
                         </span>
 
@@ -182,6 +185,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               title={t("actions.newDocument")}
                               onClick={() => wm.createDocument(subject.id, null)}
                               className="opacity-80 transition-opacity hover:opacity-100"
+                              style={{ color: "var(--color-txt-4)" }}
                             >
                               <AddDocumentIcon />
                             </button>
@@ -190,6 +194,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               title={t("actions.newFolder")}
                               onClick={() => wm.createFolder(subject.id, null)}
                               className="opacity-80 transition-opacity hover:opacity-100"
+                              style={{ color: "var(--color-txt-4)" }}
                             >
                               <AddFolderIcon />
                             </button>

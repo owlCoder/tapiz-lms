@@ -30,33 +30,37 @@ interface Props {
   actions: DocumentTreeActions;
 }
 
+// Tree icons follow the @tapizlabs/ui lucide-style set: 24-grid viewBox, fill none,
+// currentColor strokes, so they inherit the surrounding button's themed text color.
 function FinderFolderIcon({ open = false }: { open?: boolean }) {
   return (
-    <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">
-      <path d="M1.25 3.1h5.05l1.1-1.35h2.95c.9 0 1.55.18 2 .62.45.43.67 1.02.67 1.75v6.15c0 .62-.2 1.1-.58 1.45-.39.35-.92.53-1.59.53H2.6c-.67 0-1.2-.18-1.58-.53-.38-.35-.57-.83-.57-1.45V4.5c0-.45.14-.8.42-1.04.28-.24.64-.36 1.08-.36Z" fill={open ? "#bcd8f5" : "#9fc2ea"} />
-      <path d="M1.3 4.2h13.35c.26 0 .39.12.39.36l-.86 6.18c-.05.43-.28.76-.67.99-.39.22-.86.34-1.39.34H2.96c-.58 0-1.03-.11-1.35-.34-.33-.23-.49-.55-.49-.97V4.63c0-.29.06-.43.18-.43Z" fill={open ? "#dcecff" : "#cfe3fb"} stroke="#7ea7d4" strokeWidth=".55" />
-      <path d="M1.95 5.05h11.2" stroke="rgba(255,255,255,.75)" strokeWidth=".55" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {open ? (
+        <path d="M4 20h13.6a2 2 0 0 0 1.9-1.4L22 11H8.5a2 2 0 0 0-1.9 1.4L4 20V6a2 2 0 0 1 2-2h4l2 2.5h6a2 2 0 0 1 2 2v1.5" />
+      ) : (
+        <path d="M4 20a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4Z" />
+      )}
     </svg>
   );
 }
 
 function AddDocumentIcon() {
   return (
-    <svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true">
-      <path d="M3 1.25h5.45l2.55 2.5v7.55c0 .95-.45 1.45-1.35 1.45H3c-.9 0-1.35-.5-1.35-1.45V2.7c0-.97.45-1.45 1.35-1.45Z" fill="#f7fbff" stroke="#8eb2d8" strokeWidth=".65" />
-      <path d="M8.45 1.25v2.1c0 .4.2.6.58.6h2.02" fill="#dbeafe" stroke="#8eb2d8" strokeWidth=".65" />
-      <path d="M6.35 6.2v3.15M4.78 7.78h3.15" stroke="#2f74c0" strokeWidth=".85" strokeLinecap="round" />
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9Z" />
+      <path d="M14 3v5a1 1 0 0 0 1 1h5" />
+      <path d="M12 12v5M9.5 14.5h5" />
     </svg>
   );
 }
 
 function ShareNodesIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-      <circle cx="3" cy="7" r="1.35" fill="none" stroke="currentColor" strokeWidth="1.15" />
-      <circle cx="10.6" cy="3.1" r="1.35" fill="none" stroke="currentColor" strokeWidth="1.15" />
-      <circle cx="10.6" cy="10.9" r="1.35" fill="none" stroke="currentColor" strokeWidth="1.15" />
-      <path d="M4.1 6.3 9.45 3.8M4.1 7.7l5.35 2.5" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinecap="round" />
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="5" cy="12" r="2.2" />
+      <circle cx="18" cy="5.5" r="2.2" />
+      <circle cx="18" cy="18.5" r="2.2" />
+      <path d="M7 11 16 6.5M7 13l9 4.5" />
     </svg>
   );
 }
@@ -82,8 +86,8 @@ function DocumentRow({ doc, selected, ownerActions, actions }: {
       className="flex items-center gap-2 px-2 py-1.5 cursor-pointer rounded-sm transition-colors"
       draggable={ownerActions}
       style={{
-        background: selected ? "color-mix(in srgb, #b8d8fb 12%, transparent)" : "transparent",
-        boxShadow: selected ? "inset 2px 0 0 #8eb2d8" : "none",
+        background: selected ? "color-mix(in srgb, var(--color-primary-300) 12%, transparent)" : "transparent",
+        boxShadow: selected ? "inset 2px 0 0 var(--color-primary-300)" : "none",
       }}
       onDragStart={(event) => {
         if (!ownerActions) return;
@@ -237,7 +241,7 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions }: Prop
           style={{
             marginLeft: `${depth * 14}px`,
             background: dropTarget === `folder:${folder.id}`
-              ? "color-mix(in srgb, #b8d8fb 14%, transparent)"
+              ? "color-mix(in srgb, var(--color-primary-300) 14%, transparent)"
               : "transparent",
           }}
           draggable={ownerActions}
@@ -297,12 +301,12 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions }: Prop
             onClick={() => toggleFolder(folder.id)}
             className="flex flex-1 items-center gap-2 min-w-0 text-left"
           >
-            <FinderFolderIcon open={isExpanded} />
+            <span style={{ color: "var(--color-primary-300)" }}><FinderFolderIcon open={isExpanded} /></span>
             <span className="flex-1 text-sm font-medium truncate" style={{ color: "var(--color-txt-2)" }}>{folder.name}</span>
           </button>
           <div className="flex items-center gap-1 opacity-80" onClick={(e) => e.stopPropagation()}>
             {ownerActions && actions.onCreateDocumentInFolder && (
-              <button type="button" title={t("actions.newDocument")} onClick={() => actions.onCreateDocumentInFolder!(folder)}>
+              <button type="button" title={t("actions.newDocument")} onClick={() => actions.onCreateDocumentInFolder!(folder)} style={{ color: "var(--color-txt-4)" }}>
                 <AddDocumentIcon />
               </button>
             )}
@@ -360,7 +364,7 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions }: Prop
       <div
         className="pl-6 rounded-sm"
         style={{
-          background: dropTarget === "root" ? "color-mix(in srgb, #b8d8fb 10%, transparent)" : "transparent",
+          background: dropTarget === "root" ? "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" : "transparent",
         }}
         onDragOver={(event) => {
           if (!ownerActions) return;
