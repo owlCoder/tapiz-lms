@@ -18,6 +18,7 @@ export const PLAN_LIMITS: Record<PlanType, PlanLimits> = {
       "qr_attendance", "score_sheets", "pdf_export", "two_fa",
       "analytics", "quizzes", "practical_activities", "forms",
       "absence_reports", "csv_export", "notifications", "posts", "materials",
+      "documents",
     ],
   },
   institution: {
@@ -29,7 +30,8 @@ export const PLAN_LIMITS: Record<PlanType, PlanLimits> = {
 export type FeatureKey =
   | "qr_attendance" | "score_sheets" | "pdf_export" | "two_fa"
   | "analytics" | "quizzes" | "practical_activities" | "forms"
-  | "absence_reports" | "csv_export" | "notifications" | "posts" | "materials";
+  | "absence_reports" | "csv_export" | "notifications" | "posts" | "materials"
+  | "documents";
 
 export interface JwtPayload {
   sub: number;

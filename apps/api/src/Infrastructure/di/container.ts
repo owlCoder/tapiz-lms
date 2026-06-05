@@ -33,6 +33,8 @@ import { createAuditRouter }          from "../../Presentation/routes/audit/audi
 import { createDraftRouter }          from "../../Presentation/routes/draft/draftRoutes";
 import { createOfficeHoursRouter }    from "../../Presentation/routes/officeHours/officeHoursRoutes";
 import { createActivityLogRouter }    from "../../Presentation/routes/activityLog/activityLogRoutes";
+import { createDocumentRouter }       from "../../Presentation/routes/documents/documentRoutes";
+import { createDocumentFolderRouter } from "../../Presentation/routes/documents/documentFolderRoutes";
 
 export interface AppRouters {
   auth:              Hono;
@@ -62,6 +64,8 @@ export interface AppRouters {
   draft:          Hono;
   officeHours:    Hono;
   activityLog:    Hono;
+  documents:      Hono;
+  documentFolders: Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
@@ -101,6 +105,8 @@ export function buildContainer(db: Db): AppRouters {
     draft:          createDraftRouter(services.draftService),
     officeHours:    createOfficeHoursRouter(services.officeHoursService),
     activityLog:    createActivityLogRouter(services.activityLogService),
+    documents:      createDocumentRouter(services.documentService),
+    documentFolders: createDocumentFolderRouter(services.documentFolderService),
   };
 }
 

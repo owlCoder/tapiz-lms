@@ -1,0 +1,59 @@
+import type { TiptapDoc } from "./TiptapContent";
+import type { HeaderConfig, FooterConfig } from "./DocumentConfig";
+import type { DocumentPermission } from "./DocumentPermission";
+
+export interface CreateDocumentDto {
+  title: string;
+  subjectId: number;
+  folderId?: number | null;
+}
+
+export interface UpdateDocumentDto {
+  title?: string;
+  /** Raw, unsafe Tiptap content; the service whitelists it via the sanitizer before persisting. */
+  content?: unknown;
+  headerConfig?: HeaderConfig;
+  footerConfig?: FooterConfig;
+  /** Required to authorize a content/title write against the active edit lease. */
+  editingSessionId?: string;
+}
+
+export interface MoveDocumentDto {
+  subjectId: number;
+  folderId?: number | null;
+  sortOrder?: number;
+}
+
+export interface DuplicateDocumentDto {
+  title?: string;
+}
+
+/** Document as exposed by the API, including the caller's effective permission. */
+export interface DocumentDto {
+  id: number;
+  title: string;
+  subjectId: number;
+  folderId: number | null;
+  ownerAssistantId: number;
+  content: TiptapDoc;
+  headerConfig: HeaderConfig;
+  footerConfig: FooterConfig;
+  sortOrder: number;
+  permission: DocumentPermission;
+  editingByAssistantId: number | null;
+  editingExpiresAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/** Lightweight document node used inside the subject tree. */
+export interface DocumentNodeDto {
+  id: number;
+  title: string;
+  folderId: number | null;
+  ownerAssistantId: number;
+  sortOrder: number;
+  permission: DocumentPermission;
+  sharedByAssistantId: number | null;
+  updatedAt: Date;
+}

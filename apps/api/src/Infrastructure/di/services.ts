@@ -41,6 +41,9 @@ import { buildAcademicServices } from "./services/buildAcademicServices";
 import { buildContentServices } from "./services/buildContentServices";
 import { buildKnowledgeServices } from "./services/buildKnowledgeServices";
 import { buildAdminServices } from "./services/buildAdminServices";
+import { buildDocumentServices } from "./services/buildDocumentServices";
+import type { IDocumentService } from "../../Domain/services/documents/IDocumentService";
+import type { IDocumentFolderService } from "../../Domain/services/documents/IDocumentFolderService";
 
 export interface AppServices {
   logger:                  ILogger;
@@ -76,6 +79,8 @@ export interface AppServices {
   officeHoursService:      IOfficeHoursService;
   facultyAnalyticsService: IFacultyAnalyticsService;
   activityLogService:      IActivityLogService;
+  documentService:         IDocumentService;
+  documentFolderService:   IDocumentFolderService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
@@ -93,6 +98,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const content = buildContentServices(r, logger, storageService);
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService);
   const admin = buildAdminServices(r, logger);
+  const documents = buildDocumentServices(r);
 
   return {
     logger,
@@ -102,5 +108,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...content,
     ...knowledge,
     ...admin,
+    ...documents,
   };
 }

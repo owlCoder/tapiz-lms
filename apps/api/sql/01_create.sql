@@ -121,7 +121,9 @@ CREATE TABLE assistants (
   "universityId"        INTEGER                REFERENCES universities(id),
   "facultyId"           INTEGER                REFERENCES faculties(id),
   "departmentId"        INTEGER                REFERENCES departments(id) ON DELETE SET NULL,
-  "chairId"             INTEGER                REFERENCES chairs(id) ON DELETE SET NULL
+  "chairId"             INTEGER                REFERENCES chairs(id) ON DELETE SET NULL,
+  -- "Shared with me" badge sync across devices (documents feature)
+  last_shared_seen_at   TIMESTAMPTZ            DEFAULT NULL
 );
 
 -- ── subjects ─────────────────────────────────────────────────
@@ -699,4 +701,46 @@ CREATE TABLE activity_logs (
   entity_id    INTEGER               NULL,
   entity_title VARCHAR(300)          NOT NULL DEFAULT '',
   created_at   TIMESTAMPTZ           NOT NULL DEFAULT NOW()
+);
+
+-- ── documents feature ─────────────────────────────────────────
+-- Subject root + at most one folder level; documents stored as Tiptap JSON.
+CREATE TABLE document_folders (
+  id           SERIAL       PRIMARY KEY,
+  subject_id   INTEGER      NOT NULL REFERENCES subjects(id)         ON DELETE CASCADE,
+  parent_id    INTEGER      NULL     REFERENCES document_folders(id) ON DELETE CASCADE,
+  name         VARCHAR(200) NOT NULL,
+  assistant_id INTEGER      NOT NULL REFERENCES assistants(id)       ON DELETE CASCADE,
+  sort_order   INTEGER      NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE documents (
+  id                      SERIAL       PRIMARY KEY,
+  title                   VARCHAR(300) NOT NULL,
+  subject_id              INTEGER      NOT NULL REFERENCES subjects(id)         ON DELETE CASCADE,
+  folder_id               INTEGER      NULL     REFERENCES document_folders(id) ON DELETE SET NULL,
+  owner_assistant_id      INTEGER      NOT NULL REFERENCES assistants(id)       ON DELETE CASCADE,
+  content                 JSONB        NOT NULL DEFAULT '{"type":"doc","content":[]}'::jsonb,
+  header_config           JSONB        NOT NULL DEFAULT '{}'::jsonb,
+  footer_config           JSONB        NOT NULL DEFAULT '{}'::jsonb,
+  sort_order              INTEGER      NOT NULL DEFAULT 0,
+  editing_session_id      UUID         NULL,
+  editing_by_assistant_id INTEGER      NULL     REFERENCES assistants(id)       ON DELETE SET NULL,
+  editing_expires_at      TIMESTAMPTZ  NULL,
+  created_at              TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at              TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- Exactly one of (document_id, folder_id) is set; folder share inherits to its documents.
+CREATE TABLE document_shares (
+  id           SERIAL      PRIMARY KEY,
+  document_id  INTEGER     NULL REFERENCES documents(id)        ON DELETE CASCADE,
+  folder_id    INTEGER     NULL REFERENCES document_folders(id) ON DELETE CASCADE,
+  assistant_id INTEGER     NOT NULL REFERENCES assistants(id)   ON DELETE CASCADE,
+  permission   VARCHAR(8)  NOT NULL,
+  shared_by    INTEGER     NOT NULL REFERENCES assistants(id)   ON DELETE CASCADE,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT document_shares_target_check CHECK ((document_id IS NOT NULL) <> (folder_id IS NOT NULL))
 );

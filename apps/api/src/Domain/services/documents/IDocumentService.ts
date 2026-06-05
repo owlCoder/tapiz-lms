@@ -1,0 +1,29 @@
+import type { Result } from "../../../shared/result";
+import type { DocumentTreeDto } from "../../dto/documents/DocumentTreeDto";
+import type {
+  CreateDocumentDto, UpdateDocumentDto, MoveDocumentDto, DuplicateDocumentDto, DocumentDto,
+} from "../../dto/documents/DocumentDto";
+import type {
+  AcquireDocumentLeaseDto, RefreshDocumentLeaseDto, ReleaseDocumentLeaseDto, DocumentLeaseDto,
+} from "../../dto/documents/DocumentLeaseDto";
+import type { ShareDocumentDto, SharedUnseenCountDto } from "../../dto/documents/DocumentShareDto";
+
+export interface IDocumentService {
+  getTree(subjectId: number, assistantId: number): Promise<Result<DocumentTreeDto>>;
+  getById(id: number, assistantId: number): Promise<Result<DocumentDto>>;
+  create(assistantId: number, dto: CreateDocumentDto): Promise<Result<DocumentDto>>;
+  update(id: number, assistantId: number, dto: UpdateDocumentDto): Promise<Result<DocumentDto>>;
+  delete(id: number, assistantId: number): Promise<Result<void>>;
+  duplicate(id: number, assistantId: number, dto: DuplicateDocumentDto): Promise<Result<DocumentDto>>;
+  move(id: number, assistantId: number, dto: MoveDocumentDto): Promise<Result<DocumentDto>>;
+
+  acquireLease(id: number, assistantId: number, dto: AcquireDocumentLeaseDto): Promise<Result<DocumentLeaseDto>>;
+  refreshLease(id: number, assistantId: number, dto: RefreshDocumentLeaseDto): Promise<Result<DocumentLeaseDto>>;
+  releaseLease(id: number, assistantId: number, dto: ReleaseDocumentLeaseDto): Promise<Result<void>>;
+
+  share(documentId: number, ownerId: number, dto: ShareDocumentDto): Promise<Result<void>>;
+  unshare(documentId: number, ownerId: number, targetAssistantId: number): Promise<Result<void>>;
+
+  countUnseenShares(assistantId: number): Promise<Result<SharedUnseenCountDto>>;
+  markSharesSeen(assistantId: number): Promise<Result<void>>;
+}

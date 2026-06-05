@@ -13,6 +13,9 @@ import { buildAcademicRepositories } from "./repositories/buildAcademicRepositor
 import { buildKnowledgeRepositories } from "./repositories/buildKnowledgeRepositories";
 import { buildInstitutionRepositories } from "./repositories/buildInstitutionRepositories";
 import { buildContentRepositories } from "./repositories/buildContentRepositories";
+import { buildDocumentRepositories } from "./repositories/buildDocumentRepositories";
+import { DocumentRepository } from "../repositories/documents/DocumentRepository";
+import { DocumentFolderRepository } from "../repositories/documents/DocumentFolderRepository";
 import { AttendanceQueryService } from "../repositories/report/AttendanceQueryService";
 import { AssistantRepository } from "../repositories/assistant/AssistantRepository";
 import { NotificationBaseRepository } from "../repositories/notification/NotificationBaseRepository";
@@ -106,6 +109,8 @@ export interface AppRepositories {
   officeHoursRepo:        IOfficeHoursRepository;
   facultyAnalyticsRepo:   IFacultyAnalyticsRepository;
   activityLogRepo:        IActivityLogRepository;
+  documentRepo:           DocumentRepository;
+  documentFolderRepo:     DocumentFolderRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -118,5 +123,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildKnowledgeRepositories(repoDb, logger),
     ...buildInstitutionRepositories(repoDb, logger),
     ...buildContentRepositories(repoDb, logger),
+    ...buildDocumentRepositories(repoDb),
   };
 }
