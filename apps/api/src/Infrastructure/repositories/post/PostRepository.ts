@@ -210,14 +210,20 @@ export class PostRepository implements IPostRepository {
     }
   }
 
+  // Access = the assistant is assigned to the post's subject (owner or co-assistant), so
+  // co-assistants can edit/delete shared posts just like the subject owner.
   async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db
-        .select({ id: posts.id })
-        .from(posts)
-        .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)))
-        .limit(1);
-      return Ok(rows.length > 0);
+      const rows = await this.db.execute(sql`
+        SELECT 1 FROM posts p
+        WHERE p.id = ${id}
+          AND (
+            EXISTS (SELECT 1 FROM subjects s WHERE s.id = p.subject_id AND s.assistant_id = ${assistantId})
+            OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = p.subject_id AND sa.assistant_id = ${assistantId})
+          )
+        LIMIT 1
+      `);
+      return Ok(rows.rows.length > 0);
     } catch {
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }

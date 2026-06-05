@@ -260,14 +260,20 @@ export class MaterialRepository implements IMaterialRepository {
     }
   }
 
+  // Access = the assistant is assigned to the material's subject (owner or co-assistant), so
+  // co-assistants can edit/delete/schedule shared materials just like the subject owner.
   async isOwner(id: number, assistantId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db
-        .select({ id: materials.id })
-        .from(materials)
-        .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)))
-        .limit(1);
-      return Ok(rows.length > 0);
+      const rows = await this.db.execute(sql`
+        SELECT 1 FROM materials m
+        WHERE m.id = ${id}
+          AND (
+            EXISTS (SELECT 1 FROM subjects s WHERE s.id = m.subject_id AND s.assistant_id = ${assistantId})
+            OR EXISTS (SELECT 1 FROM subject_assistants sa WHERE sa.subject_id = m.subject_id AND sa.assistant_id = ${assistantId})
+          )
+        LIMIT 1
+      `);
+      return Ok(rows.rows.length > 0);
     } catch {
       return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
     }
