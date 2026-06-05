@@ -284,3 +284,20 @@ CREATE INDEX IF NOT EXISTS idx_al_created           ON activity_logs (created_at
 -- ── content_drafts ────────────────────────────────────────────
 -- Purge cron (DELETE WHERE expires_at < NOW())
 CREATE INDEX IF NOT EXISTS idx_drafts_expires_at ON content_drafts (expires_at);
+
+-- ── documents feature ─────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_document_folders_subject   ON document_folders (subject_id);
+CREATE INDEX IF NOT EXISTS idx_document_folders_parent    ON document_folders (parent_id);
+CREATE INDEX IF NOT EXISTS idx_document_folders_assistant ON document_folders (assistant_id);
+
+CREATE INDEX IF NOT EXISTS idx_documents_subject         ON documents (subject_id);
+CREATE INDEX IF NOT EXISTS idx_documents_folder          ON documents (folder_id);
+CREATE INDEX IF NOT EXISTS idx_documents_owner           ON documents (owner_assistant_id);
+-- Lease expiry sweeps
+CREATE INDEX IF NOT EXISTS idx_documents_editing_expires ON documents (editing_expires_at);
+
+-- One share row per (document, assistant) and per (folder, assistant)
+CREATE UNIQUE INDEX IF NOT EXISTS document_shares_document_assistant_unique ON document_shares (document_id, assistant_id);
+CREATE UNIQUE INDEX IF NOT EXISTS document_shares_folder_assistant_unique   ON document_shares (folder_id, assistant_id);
+-- "Shared with me" lookup
+CREATE INDEX IF NOT EXISTS idx_document_shares_assistant ON document_shares (assistant_id);

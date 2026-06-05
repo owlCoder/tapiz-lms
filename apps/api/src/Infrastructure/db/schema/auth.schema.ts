@@ -19,6 +19,7 @@ export const assistants = pgTable("assistants", {
   facultyId:         integer("facultyId"),
   departmentId:      integer("departmentId"),
   chairId:           integer("chairId"),
+  lastSharedSeenAt:  timestamp("last_shared_seen_at", { withTimezone: true }),
 });
 
 export const students = pgTable("students", {

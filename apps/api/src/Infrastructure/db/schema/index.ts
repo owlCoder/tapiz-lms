@@ -15,3 +15,4 @@ export * from "./audit.schema";
 export * from "./draft.schema";
 export * from "./officeHours.schema";
 export * from "./activityLog.schema";
+export * from "./document.schema";
