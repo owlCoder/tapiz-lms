@@ -8,6 +8,7 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Result, Ok, Err } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
+import { getAppLogger } from "../../logging/appLogger";
 
 function rowToAssistant(row: typeof assistants.$inferSelect): Assistant {
   return Object.assign(new Assistant(), row);
@@ -20,7 +21,8 @@ export class AssistantRepository implements IAssistantRepository {
     try {
       const rows = await this.db.select().from(assistants).where(eq(assistants.email, email)).limit(1);
       return Ok(rows[0] ? rowToAssistant(rows[0]) : null);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[AssistantRepository.findByEmail]", err);
       return Err("Greška pri pretrazi asistenata", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -43,7 +45,8 @@ export class AssistantRepository implements IAssistantRepository {
       const rows = await this.db.select().from(assistants).where(eq(assistants.id, id)).limit(1);
       if (!rows[0]) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       return Ok(rowToAssistant(rows[0]));
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[AssistantRepository.findById]", err);
       return Err("Greška pri učitavanju asistenta", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
@@ -74,7 +77,8 @@ export class AssistantRepository implements IAssistantRepository {
     try {
       await this.db.update(assistants).set({ lastLoginAt }).where(eq(assistants.id, id));
       return Ok(undefined);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[AssistantRepository.updateLastLogin]", err);
       return Err("Greška pri ažuriranju poslednje prijave", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

@@ -8,6 +8,7 @@ import type { LoginCandidates } from "../../../Domain/dto/auth/LoginCandidates";
 import type { ILoginCandidateRepository } from "../../../Domain/repositories/auth/ILoginCandidateRepository";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { getAppLogger } from "../../logging/appLogger";
 
 type UnionRow = {
   role: string;
@@ -134,7 +135,8 @@ export class LoginCandidateRepository implements ILoginCandidateRepository {
       }
 
       return Ok(candidates);
-    } catch {
+    } catch (err) {
+      getAppLogger().error("[LoginCandidateRepository.findCandidatesByEmail]", err);
       return Err("Greška pri pretrazi korisnika", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
