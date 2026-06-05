@@ -36,7 +36,11 @@
     "errorTitle": "Le titre est obligatoire",
     "errorQuestion": "Chaque question doit avoir un texte",
     "errorOptions": "Une question avec options doit avoir au moins une option.",
-    "errorToken": "Cet identifiant public est déjà utilisé. Veuillez en choisir un autre."
+    "errorToken": "Cet identifiant public est déjà utilisé. Veuillez en choisir un autre.",
+    "subjectLabel": "Matière",
+    "subjectNone": "— aucune matière —",
+    "subjectHint": "Choisissez une matière pour partager le formulaire avec ses assistants.",
+    "subjectLockedHint": "La matière ne peut pas être modifiée après la création."
   },
   "card": {
     "active": "Actif",
@@ -160,5 +164,26 @@
     "noResponses": "Aucune réponse pour l'instant.",
     "tabTable": "Tableau",
     "tabStats": "Statistiques"
+  },
+  "share": {
+    "title": "Partager le formulaire",
+    "subtitle": "Partagez ce formulaire avec les assistants de la matière",
+    "member": "Assistant",
+    "choose": "— sélectionner —",
+    "permission": "Permission",
+    "view": "Lecture",
+    "edit": "Édition",
+    "confirm": "Partager",
+    "cancel": "Fermer",
+    "remove": "Retirer",
+    "removed": "Partage retiré",
+    "sharedWith": "Partagé avec",
+    "success": "Formulaire partagé",
+    "error": "Échec du partage",
+    "noSubject": "Ce formulaire n’est pas lié à une matière et ne peut pas être partagé. Attribuez une matière lors de la création.",
+    "btn": "Partager",
+    "tooltip": "Partager le formulaire avec les assistants de la matière",
+    "badgeView": "Lecture",
+    "badgeEdit": "Édition"
   }
 }

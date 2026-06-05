@@ -16,9 +16,10 @@ interface FormCardProps {
   onResponses: () => void;
   onToggleActive: () => void;
   onDelete: () => void;
+  onShare: () => void;
 }
 
-export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, onDelete }: FormCardProps) {
+export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, onDelete, onShare }: FormCardProps) {
   const { t, i18n } = useTranslation("forms");
   const [deleting, setDeleting] = useState(false);
 
@@ -56,6 +57,14 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
             >
               {form.isActive ? t("card.active") : t("card.inactive")}
             </span>
+            {!isOwner && (
+              <span
+                className="text-[10px] font-semibold px-2 py-0.5 shrink-0"
+                style={{ background: "rgba(94,231,255,0.08)", color: "var(--color-primary-300)", border: "1px solid rgba(94,231,255,0.2)" }}
+              >
+                {form.permission === "edit" ? t("share.badgeEdit") : t("share.badgeView")}
+              </span>
+            )}
           </div>
           {form.description && (
             <p className="text-xs mt-0.5 truncate" style={{ color: "var(--color-txt-4)" }}>
@@ -116,6 +125,13 @@ export function FormCard({ form, isOwner, onEdit, onResponses, onToggleActive, o
             {form.isActive ? t("card.btnDeactivate") : t("card.btnActivate")}
           </Button>
         </Tooltip>
+        {isOwner && (
+          <Tooltip text={t("share.tooltip")}>
+            <Button variant="secondary" size="xs" icon={<Icon.Users size={12} />} onClick={onShare}>
+              {t("share.btn")}
+            </Button>
+          </Tooltip>
+        )}
         {isOwner && (
           <Tooltip text={t("card.tooltipDelete")}>
             <Button variant="danger" size="xs" icon={<Icon.Trash size={12} />} onClick={handleDelete} loading={deleting}>

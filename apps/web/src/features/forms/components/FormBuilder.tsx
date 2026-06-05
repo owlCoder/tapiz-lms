@@ -8,6 +8,7 @@ import { FormQuestionCard } from "./FormQuestionCard";
 import { Check, Edit, Plus, X } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
+import { useMySubjects } from "../../subjects";
 
 interface Props {
   initialForm?: Form;
@@ -15,6 +16,7 @@ interface Props {
     title: string;
     description?: string;
     publicToken?: string;
+    subjectId?: number | null;
     openAt?: string | null;
     closeAt?: string | null;
     questions: FormQuestion[];
@@ -24,8 +26,10 @@ interface Props {
 
 export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   const { t } = useTranslation("forms");
+  const { data: subjects = [] } = useMySubjects();
   const [title, setTitle] = useState(initialForm?.title ?? "");
   const [description, setDescription] = useState(initialForm?.description ?? "");
+  const [subjectId, setSubjectId] = useState<number | null>(initialForm?.subjectId ?? null);
   const [publicToken] = useState(initialForm?.publicToken ?? "");
   const [openAt, setOpenAt] = useState(isoToLocalDatetimeInput(initialForm?.openAt));
   const [closeAt, setCloseAt] = useState(isoToLocalDatetimeInput(initialForm?.closeAt));
@@ -75,6 +79,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         title: title.trim(),
         description: description.trim() || undefined,
         publicToken: publicToken.trim() || undefined,
+        subjectId,
         openAt: localDatetimeToIso(openAt),
         closeAt: localDatetimeToIso(closeAt),
         questions: questions.map((q, idx) => ({ ...q, position: idx })),
@@ -115,6 +120,23 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
           <label className="label">{t("builder.descLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
           <textarea className="input-field resize-none" rows={2} placeholder={t("builder.descPlaceholder")}
             value={description} onChange={(e) => setDescription(e.target.value)} />
+        </div>
+        <div>
+          <label className="label">{t("builder.subjectLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
+          <select
+            className="input-field"
+            value={subjectId ?? ""}
+            disabled={!!initialForm}
+            onChange={(e) => setSubjectId(Number(e.target.value) || null)}
+          >
+            <option value="">{t("builder.subjectNone")}</option>
+            {subjects.map((s) => (
+              <option key={s.id} value={s.id}>{s.name}</option>
+            ))}
+          </select>
+          <p className="text-[11px] text-gray-400 mt-1">
+            {initialForm ? t("builder.subjectLockedHint") : t("builder.subjectHint")}
+          </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div>

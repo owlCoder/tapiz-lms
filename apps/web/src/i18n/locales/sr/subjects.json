@@ -375,8 +375,8 @@
     },
     "emptyStudent": "Nema dostupnih termina konsultacija za ovaj predmet.",
     "tab": {
-      "upcoming": "Predstojeci",
-      "past": "Prosli"
+      "upcoming": "Predstojeći",
+      "past": "Prošli"
     },
     "capacity": "{{booked}} / {{total}} rezervisano",
     "full": "Popunjeno",

@@ -1,5 +1,5 @@
-// API calls for form CRUD, responses, and public form access.
-import { Form } from "../models/Form";
+// API calls for form CRUD, responses, sharing, and public form access.
+import { Form, FormShare, FormSharePermission } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
 import { FormResponsesData } from "../models/FormResponsesData";
 import { FormResponseStatsDto } from "../models/FormResponseStats";
@@ -14,6 +14,7 @@ export const formService = {
     title: string;
     description?: string;
     publicToken?: string;
+    subjectId?: number | null;
     openAt?: string | null;
     closeAt?: string | null;
     questions: FormQuestion[]
@@ -53,4 +54,13 @@ export const formService = {
 
   getPublicResults: (token: string) =>
     apiClient.get<{ stats: FormResponseStatsDto; data: FormResponsesData | null }>(`/forms/public/${token}/results`),
+
+  // --- sharing (owner only) ---
+  listShares: (id: number) => apiClient.get<FormShare[]>(`/forms/${id}/shares`),
+
+  share: (id: number, assistantId: number, permission: FormSharePermission) =>
+    apiClient.post<{ message: string }>(`/forms/${id}/shares`, { assistantId, permission }),
+
+  unshare: (id: number, assistantId: number) =>
+    apiClient.delete<{ message: string }>(`/forms/${id}/shares/${assistantId}`),
 };

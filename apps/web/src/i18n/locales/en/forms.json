@@ -36,7 +36,11 @@
     "errorTitle": "Title is required",
     "errorQuestion": "Every question must have text",
     "errorOptions": "A question using options must have at least one option.",
-    "errorToken": "This public identifier is already taken. Please choose another."
+    "errorToken": "This public identifier is already taken. Please choose another.",
+    "subjectLabel": "Subject",
+    "subjectNone": "— no subject —",
+    "subjectHint": "Pick a subject so you can share the form with its assistants.",
+    "subjectLockedHint": "The subject cannot be changed after creation."
   },
   "card": {
     "active": "Active",
@@ -160,5 +164,26 @@
     "noResponses": "No responses yet.",
     "tabTable": "Table",
     "tabStats": "Statistics"
+  },
+  "share": {
+    "title": "Share form",
+    "subtitle": "Share this form with the subject’s assistants",
+    "member": "Assistant",
+    "choose": "— select —",
+    "permission": "Permission",
+    "view": "View",
+    "edit": "Edit",
+    "confirm": "Share",
+    "cancel": "Close",
+    "remove": "Remove",
+    "removed": "Share removed",
+    "sharedWith": "Shared with",
+    "success": "Form shared",
+    "error": "Sharing failed",
+    "noSubject": "This form is not tied to a subject and cannot be shared. Assign a subject when creating it.",
+    "btn": "Share",
+    "tooltip": "Share form with the subject’s assistants",
+    "badgeView": "View",
+    "badgeEdit": "Edit"
   }
 }

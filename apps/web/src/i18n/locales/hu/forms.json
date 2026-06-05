@@ -36,7 +36,11 @@
     "errorTitle": "A cím megadása kötelező",
     "errorQuestion": "Minden kérdésnek kell szöveg",
     "errorOptions": "Az opciókat használó kérdésnek legalább egy opcióval kell rendelkeznie.",
-    "errorToken": "Ez a nyilvános azonosító már foglalt. Kérjük válasszon másikat."
+    "errorToken": "Ez a nyilvános azonosító már foglalt. Kérjük válasszon másikat.",
+    "subjectLabel": "Tárgy",
+    "subjectNone": "— nincs tárgy —",
+    "subjectHint": "Válassz tárgyat, hogy megoszthasd az űrlapot az oktatóival.",
+    "subjectLockedHint": "A tárgy a létrehozás után nem módosítható."
   },
   "card": {
     "active": "Aktív",
@@ -160,5 +164,26 @@
     "noResponses": "Még nincs válasz.",
     "tabTable": "Táblázat",
     "tabStats": "Statisztika"
+  },
+  "share": {
+    "title": "Űrlap megosztása",
+    "subtitle": "Oszd meg az űrlapot a tárgy oktatóival",
+    "member": "Oktató",
+    "choose": "— válassz —",
+    "permission": "Jogosultság",
+    "view": "Megtekintés",
+    "edit": "Szerkesztés",
+    "confirm": "Megosztás",
+    "cancel": "Bezárás",
+    "remove": "Eltávolítás",
+    "removed": "Megosztás eltávolítva",
+    "sharedWith": "Megosztva vele",
+    "success": "Űrlap megosztva",
+    "error": "A megosztás sikertelen",
+    "noSubject": "Az űrlap nincs tárgyhoz kötve, ezért nem osztható meg. Rendelj hozzá tárgyat a létrehozáskor.",
+    "btn": "Megosztás",
+    "tooltip": "Űrlap megosztása a tárgy oktatóival",
+    "badgeView": "Megtekintés",
+    "badgeEdit": "Szerkesztés"
   }
 }

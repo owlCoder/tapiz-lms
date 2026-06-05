@@ -4,6 +4,7 @@ import { Button, FormIcon, Plus, SkeletonCard, SkeletonPageHeader } from "@tapiz
 import { Form } from "../models/Form";
 import { FormCard } from "./FormCard";
 import { DeleteFormDialog } from "./DeleteFormDialog";
+import { FormShareDialog } from "./FormShareDialog";
 
 interface FormListProps {
   forms: Form[];
@@ -30,6 +31,7 @@ export function FormList({
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteFormId, setDeleteFormId] = useState<number | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [shareForm, setShareForm] = useState<Form | null>(null);
 
   const handleDelete = async () => {
     if (!deleteFormId) return;
@@ -72,10 +74,11 @@ export function FormList({
             <FormCard
               key={form.id}
               form={form}
-              isOwner={form.assistantId === currentUserId}
+              isOwner={form.permission === "owner"}
               onEdit={() => onEditForm(form)}
               onResponses={() => onViewResponses(form)}
               onToggleActive={() => onToggleActive(form)}
+              onShare={() => setShareForm(form)}
               onDelete={() => {
                 setDeleteFormId(form.id);
                 setDeleteDialogOpen(true);
@@ -93,6 +96,15 @@ export function FormList({
           setDeleteFormId(null);
         }}
       />
+      {shareForm && (
+        <FormShareDialog
+          open={shareForm !== null}
+          formId={shareForm.id}
+          subjectId={shareForm.subjectId}
+          ownerAssistantId={currentUserId}
+          onClose={() => setShareForm(null)}
+        />
+      )}
     </div>
   );
 }

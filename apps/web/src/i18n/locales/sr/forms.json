@@ -36,7 +36,12 @@
     "errorTitle": "Naslov je obavezan",
     "errorQuestion": "Svako pitanje mora imati tekst",
     "errorOptions": "Pitanje koje koristi opcije mora imati bar jednu opciju.",
-    "errorToken": "Ovaj javni identifikator je već zauzet. Izaberite drugi."
+    "errorToken": "Ovaj javni identifikator je već zauzet. Izaberite drugi.",
+    "subjectLabel": "Predmet",
+    "subjectNone": "— bez predmeta —",
+    "subjectHint": "Izaberite predmet da biste mogli da podelite formu sa njegovim asistentima.",
+    "subjectLockedHint": "Predmet se ne može menjati nakon kreiranja.",
+    "subjectLabelShort": "Predmet"
   },
   "card": {
     "active": "Aktivna",
@@ -161,5 +166,26 @@
     "noResponses": "Nema odgovora.",
     "tabTable": "Tabela",
     "tabStats": "Statistika"
+  },
+  "share": {
+    "title": "Deljenje forme",
+    "subtitle": "Podelite formu sa asistentima predmeta",
+    "member": "Asistent",
+    "choose": "— izaberite —",
+    "permission": "Dozvola",
+    "view": "Pregled",
+    "edit": "Izmena",
+    "confirm": "Podeli",
+    "cancel": "Zatvori",
+    "remove": "Ukloni",
+    "removed": "Deljenje uklonjeno",
+    "sharedWith": "Podeljeno sa",
+    "success": "Forma podeljena",
+    "error": "Greška pri deljenju",
+    "noSubject": "Forma nije vezana za predmet pa se ne može deliti. Dodelite predmet pri kreiranju.",
+    "btn": "Podeli",
+    "tooltip": "Podeli formu sa asistentima predmeta",
+    "badgeView": "Pregled",
+    "badgeEdit": "Izmena"
   }
 }
