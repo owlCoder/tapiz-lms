@@ -56,7 +56,7 @@ export function buildAcademicServices(
     emailService,
   );
   const formService = new FormService(
-    new FormBaseService(r.formBaseRepo),
+    new FormBaseService(r.formBaseRepo, r.subjectAssistantRepo),
     new FormResponseService(r.formResponseRepo, r.formPublicRepo, r.formBaseRepo),
     new FormPublicService(r.formPublicRepo),
   );

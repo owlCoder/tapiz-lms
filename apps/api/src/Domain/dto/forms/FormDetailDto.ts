@@ -1,4 +1,5 @@
 import { FormQuestionDto } from "./FormQuestionDto";
+import { FormPermission } from "./FormPermission";
 
 export interface FormDetailDto {
     id: number;
@@ -12,5 +13,7 @@ export interface FormDetailDto {
     closeAt: Date | null;
     createdAt: Date;
     updatedAt: Date;
+    subjectId: number | null;
+    permission: FormPermission;
     questions: FormQuestionDto[];
 }

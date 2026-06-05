@@ -296,8 +296,19 @@ CREATE TABLE forms (
   "openAt"      TIMESTAMPTZ,
   "closeAt"     TIMESTAMPTZ,
   assistant_id  INTEGER       NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  subject_id    INTEGER       NULL REFERENCES subjects(id) ON DELETE CASCADE,
   "createdAt"   TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   "updatedAt"   TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+-- ── form_shares ──────────────────────────────────────────────
+CREATE TABLE form_shares (
+  id           SERIAL      PRIMARY KEY,
+  form_id      INTEGER     NOT NULL REFERENCES forms(id)      ON DELETE CASCADE,
+  assistant_id INTEGER     NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  permission   VARCHAR(8)  NOT NULL,
+  shared_by    INTEGER     NOT NULL REFERENCES assistants(id) ON DELETE CASCADE,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- ── form_questions ───────────────────────────────────────────
