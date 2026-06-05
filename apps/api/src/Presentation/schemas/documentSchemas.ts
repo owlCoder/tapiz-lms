@@ -76,6 +76,14 @@ export const shareDocumentSchema = z.object({
 });
 export const shareFolderSchema = shareDocumentSchema;
 
+// --- PDF export ---
+export const exportDocumentPdfSchema = z.object({
+  title: z.string().min(1).max(300),
+  content: tiptapDoc,
+  header: headerConfig.optional(),
+  footer: footerConfig.optional(),
+});
+
 // --- folders ---
 export const createFolderSchema = z.object({
   name:      z.string().min(1).max(200),
