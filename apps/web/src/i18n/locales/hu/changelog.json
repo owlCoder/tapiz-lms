@@ -1,4 +1,11 @@
 {
+  "v26_6_3_documents_rich_editor": "A dokumentumok mostantól teljes, Word-szerű szerkesztővel rendelkeznek: betűtípus és -méret, szövegszín és kiemelés, alsó/felső index, igazítás, behúzás és kis-/nagybetű módosítás (NAGYBETŰS, kisbetűs, Szavankénti, Mondatkezdő) — mindez hűen átkerül a PDF-exportba.",
+  "v26_6_3_documents_pages": "A dokumentum mostantól valódi A4 oldalakként jelenik meg — minden oldal kitölti a nézetet, és a következő görgetéskor finoman tűnik fel, akárcsak a Wordben.",
+  "v26_6_3_documents_live_header_footer": "A fejléc és lábléc (egyetem, kar, tantárgy, tanév, lábléc szövege és oldalszám) mostantól élőben látható a szerkesztő minden oldalán, nem csak az exportált PDF-ben.",
+  "v26_6_3_documents_table_picker": "Táblázat beszúrásakor mostantól egy vizuális rácsból választhatja ki a pontos sor- és oszlopszámot a hozzáadás előtt.",
+  "v26_6_3_documents_white_page": "A dokumentum felülete mostantól tiszta fehér oldal, éles fekete táblázatszegélyekkel, a nyomtatott PDF-hez igazodva.",
+  "v26_6_3_documents_nav": "A Dokumentumok mostantól felső szintű elem a navigációs menüben a gyorsabb elérésért.",
+  "v26_6_3_documents_lease_refresh": "Javítottuk a téves „a dokumentumot egy másik eszközön szerkesztik“ üzenetet, amely a saját dokumentum frissítése után jelenhetett meg.",
   "v26_6_2_scoresheet_filter_redesign": "A ponttábla szűrése újratervezve — inline panel, toolbar kapcsoló, jobb reszponzivitás, érthetőbb AND/OR feltételek és finomabb animációk",
   "v26_6_2_form_panel_consistency": "Az űrlapok vizuálisan egységesebbek lettek az egész alkalmazásban — közös felső primary szegély, következetesebb felépítés és jobb elhelyezés az info bannerek alatt",
   "v26_6_2_knowledge_action_menus": "A kérdésbankok, kvízek, gyakorlati ellenőrzések, anyagok és bejegyzések most egységesebb action dropdown menüt használnak a zsúfolt ikonok helyett",

@@ -1,4 +1,11 @@
 {
+  "v26_6_3_documents_rich_editor": "Dokumenti sada imaju potpun editor nalik Word-u: izbor i veličina fonta, boja slova i isticanje, indeks/eksponent, poravnanje, uvlačenje i promena veličine slova (VELIKA, mala, Svaka Reč, Prvo slovo) — sve se verno prenosi u PDF.",
+  "v26_6_3_documents_pages": "Dokument se sada prikazuje kao prave A4 strane — svaka strana popunjava prikaz, a sledeća se glatko pojavljuje dok skrolujete, kao u Word-u.",
+  "v26_6_3_documents_live_header_footer": "Zaglavlje i podnožje (univerzitet, fakultet, predmet, akademska godina, tekst podnožja i broj strane) sada su vidljivi uživo na svakoj strani u editoru, a ne tek u izvezenom PDF-u.",
+  "v26_6_3_documents_table_picker": "Pri ubacivanju tabele sada birate tačan broj redova i kolona iz vizuelne mreže pre nego što se doda.",
+  "v26_6_3_documents_white_page": "Površina dokumenta je sada čista bela strana sa jasnim crnim ivicama tabele, kao na štampanom PDF-u.",
+  "v26_6_3_documents_nav": "Dokumenti su sada stavka najvišeg nivoa u meniju za bržu navigaciju.",
+  "v26_6_3_documents_lease_refresh": "Ispravljena je lažna poruka „dokument se uređuje na drugom uređaju“ koja se mogla pojaviti nakon osvežavanja sopstvenog dokumenta.",
   "v26_6_2_scoresheet_filter_redesign": "Filter tabele bodova je redizajniran — inline panel, toolbar toggle, bolja responsivnost, jasniji AND/OR uslovi i uglađenije animacije",
   "v26_6_2_form_panel_consistency": "Forme su vizuelno ujednačene kroz sistem — zajednički top primary border, dosledniji raspored i bolja integracija ispod info bannera",
   "v26_6_2_knowledge_action_menus": "Banke pitanja, kvizovi, praktične provere, materijali i objave sada koriste dosledniji action dropdown obrazac umesto prenatrpanih ikonica",

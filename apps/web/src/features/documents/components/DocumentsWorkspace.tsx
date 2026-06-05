@@ -7,10 +7,19 @@ import { DocumentsTabs } from "./DocumentsTabs";
 import { DocumentTree } from "./DocumentTree";
 import { DocumentEditor } from "./DocumentEditor";
 import { ShareDialog } from "./ShareDialog";
+import { DocumentDeleteDialog, DocumentNameDialog } from "./DocumentActionDialogs";
 import { useDocumentsWorkspaceManager } from "./useDocumentsWorkspaceManager";
 
 interface Props {
   subjects: Subject[];
+}
+
+function setsEqual<T>(left: Set<T>, right: Set<T>) {
+  if (left.size !== right.size) return false;
+  for (const value of left) {
+    if (!right.has(value)) return false;
+  }
+  return true;
 }
 
 function SubjectFolderIcon({ open = false }: { open?: boolean }) {
@@ -65,15 +74,16 @@ export function DocumentsWorkspace({ subjects }: Props) {
 
   useEffect(() => {
     setExpandedSubjects((prev) => {
-      if (subjectIds.length === 0) return new Set();
-      return new Set([...prev].filter((id) => subjectIds.includes(id)));
+      const next = subjectIds.length === 0 ? new Set<number>() : new Set([...prev].filter((id) => subjectIds.includes(id)));
+      return setsEqual(prev, next) ? prev : next;
     });
   }, [subjectIds]);
 
   useEffect(() => {
     setExpandedYears((prev) => {
       const validYears = new Set(sectionsByYear.map(({ year }) => year));
-      return new Set([...prev].filter((year) => validYears.has(year)));
+      const next = new Set([...prev].filter((year) => validYears.has(year)));
+      return setsEqual(prev, next) ? prev : next;
     });
   }, [sectionsByYear]);
 
@@ -110,12 +120,6 @@ export function DocumentsWorkspace({ subjects }: Props) {
             boxShadow: "0 18px 40px rgba(0,0,0,0.18)",
           }}
         >
-          <div className="px-4 pt-4 pb-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
-            <div className="text-[11px] uppercase tracking-[0.24em]" style={{ color: "var(--color-primary-300)" }}>
-              {t("workspace.subjectsLabel")}
-            </div>
-          </div>
-
           <div className="flex-1 min-h-0 overflow-y-auto px-2 py-3">
             {wm.isLoading && wm.sections.length === 0 ? (
               <p className="text-xs px-2 py-4" style={{ color: "var(--color-txt-4)" }}>{t("loading")}</p>
@@ -157,11 +161,6 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       type="button"
                       onClick={() => toggleSubject(subject.id)}
                       className="w-full px-2 py-2 text-left transition-colors"
-                      style={{
-                        background: isExpanded
-                          ? "color-mix(in srgb, #b8d8fb 10%, transparent)"
-                          : "transparent",
-                      }}
                     >
                       <div className="flex items-start gap-2">
                         <span className="mt-0.5 shrink-0" style={{ color: "var(--color-txt-4)" }}>
@@ -189,7 +188,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                             <button
                               type="button"
                               title={t("actions.newFolder")}
-                              onClick={() => wm.createFolder(subject.id)}
+                              onClick={() => wm.createFolder(subject.id, null)}
                               className="opacity-80 transition-opacity hover:opacity-100"
                             >
                               <AddFolderIcon />
@@ -251,6 +250,20 @@ export function DocumentsWorkspace({ subjects }: Props) {
             onShare={wm.submitShare}
           />
         )}
+
+        <DocumentNameDialog
+          state={wm.nameDialog}
+          busy={wm.dialogBusy}
+          onCancel={wm.closeNameDialog}
+          onSubmit={wm.submitNameDialog}
+        />
+
+        <DocumentDeleteDialog
+          state={wm.confirmDialog}
+          busy={wm.dialogBusy}
+          onCancel={wm.closeConfirmDialog}
+          onConfirm={wm.submitConfirmDialog}
+        />
       </div>
     </div>
   );

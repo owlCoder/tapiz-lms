@@ -1,4 +1,11 @@
 {
+  "v26_6_3_documents_rich_editor": "Les documents disposent désormais d'un éditeur complet façon Word : police et taille, couleur du texte et surlignage, indice/exposant, alignement, retrait et changement de casse (MAJUSCULES, minuscules, Titre, Phrase) — le tout fidèlement repris dans l'export PDF.",
+  "v26_6_3_documents_pages": "Le document s'affiche désormais en véritables pages A4 — chaque page remplit la vue et la suivante apparaît en douceur au défilement, comme dans Word.",
+  "v26_6_3_documents_live_header_footer": "L'en-tête et le pied de page (université, faculté, matière, année universitaire, texte de pied de page et numéro de page) sont désormais visibles en direct sur chaque page de l'éditeur, et non plus seulement dans le PDF exporté.",
+  "v26_6_3_documents_table_picker": "L'insertion d'un tableau permet désormais de choisir le nombre exact de lignes et de colonnes dans une grille visuelle avant l'ajout.",
+  "v26_6_3_documents_white_page": "La surface du document est désormais une page blanche nette avec des bordures de tableau noires précises, identique au PDF imprimé.",
+  "v26_6_3_documents_nav": "Les documents sont désormais un élément de premier niveau dans le menu de navigation pour un accès plus rapide.",
+  "v26_6_3_documents_lease_refresh": "Correction d'un faux message « document en cours d'édition sur un autre appareil » qui pouvait apparaître après l'actualisation de votre propre document.",
   "v26_6_2_scoresheet_filter_redesign": "Le filtrage des tableaux de points a été repensé — panneau inline, bouton dans la barre d'outils, meilleure réactivité, conditions ET/OU plus claires et animations plus fluides",
   "v26_6_2_form_panel_consistency": "Les formulaires sont désormais visuellement harmonisés dans l'application — bordure primaire en haut, structure plus cohérente et meilleur placement sous les bannières d'information",
   "v26_6_2_knowledge_action_menus": "Les banques de questions, quiz, évaluations pratiques, documents et publications utilisent maintenant un menu d'actions commun plus clair au lieu d'icônes surchargées",

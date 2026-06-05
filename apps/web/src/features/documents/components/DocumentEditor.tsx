@@ -1,23 +1,34 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Input } from "@tapizlabs/ui";
-import * as Icon from "@tapizlabs/ui";
-import { useToast } from "../../../shared/hooks/useToast";
+import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
 import { useDocumentLease } from "../hooks/useDocumentLease";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
-import { downloadDocumentPdf } from "../services";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { EMPTY_DOC } from "../models/DocumentContent";
 import { DocumentEditorTiptap } from "./DocumentEditorTiptap";
 import { SaveStatusIndicator } from "./SaveStatusIndicator";
 import { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";
+import { DocumentToolbar } from "./DocumentToolbar";
+import { useToast } from "../../../shared/hooks/useToast";
+import { APP_VERSION } from "../../dashboard/components/app-info-card/constants";
 
 interface Props {
   documentId: number;
 }
 
-type EditorTab = "document" | "pdf";
+type RibbonTab = "home" | "insert" | "layout" | "references" | "review" | "header" | "footer" | "help";
+const RIBBON_TABS: RibbonTab[] = ["home", "insert", "layout", "references", "review", "header", "footer", "help"];
+const DISABLED_TABS: RibbonTab[] = ["layout", "references", "review"];
+
+function SaveGlyph() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+      <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h5.8l2.7 2.7V11.5A1.5 1.5 0 0 1 10.5 13h-7A1.5 1.5 0 0 1 2 11.5v-9Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M4 1.8h4v3H4v-3Zm.2 8h5.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 /** Container: loads a document, manages the edit lease + autosave, and exposes title/PDF actions. */
 export function DocumentEditor({ documentId }: Props) {
@@ -30,13 +41,12 @@ export function DocumentEditor({ documentId }: Props) {
   const editable = canEdit;
 
   const draftRef = useRef<DocumentDraft>({
-    title: "", content: EMPTY_DOC, headerConfig: {}, footerConfig: {},
+    content: EMPTY_DOC, headerConfig: {}, footerConfig: {},
   });
-  const [title, setTitle] = useState("");
   const [headerConfig, setHeaderConfig] = useState<DocumentDraft["headerConfig"]>({});
   const [footerConfig, setFooterConfig] = useState<DocumentDraft["footerConfig"]>({});
-  const [activeTab, setActiveTab] = useState<EditorTab>("document");
-  const [downloading, setDownloading] = useState(false);
+  const [activeTab, setActiveTab] = useState<RibbonTab>("home");
+  const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
 
   const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable);
 
@@ -49,12 +59,10 @@ export function DocumentEditor({ documentId }: Props) {
   useEffect(() => {
     if (!doc) return;
     draftRef.current = {
-      title: doc.title,
       content: doc.content ?? EMPTY_DOC,
       headerConfig: doc.headerConfig ?? {},
       footerConfig: doc.footerConfig ?? {},
     };
-    setTitle(doc.title);
     setHeaderConfig(doc.headerConfig ?? {});
     setFooterConfig(doc.footerConfig ?? {});
   }, [doc]);
@@ -65,36 +73,24 @@ export function DocumentEditor({ documentId }: Props) {
     markDirty();
   }, [markDirty]);
 
-  const onTitleChange = useCallback((value: string) => {
-    setTitle(value);
-    draftRef.current = { ...draftRef.current, title: value };
-    markDirty();
-  }, [markDirty]);
-
   const onConfigChange = useCallback((next: Pick<DocumentDraft, "headerConfig" | "footerConfig">) => {
     setHeaderConfig(next.headerConfig);
     setFooterConfig(next.footerConfig);
     draftRef.current = { ...draftRef.current, ...next };
     markDirty();
   }, [markDirty]);
+  
+  const onEditorReady = useCallback((editor: Editor | null) => {
+    setEditorInstance(editor);
+  }, []);
 
-  const onDownloadPdf = useCallback(async () => {
-    if (!doc) return;
-    setDownloading(true);
-    try {
-      await flush();
-      await downloadDocumentPdf({
-        title: draftRef.current.title || doc.title,
-        content: draftRef.current.content,
-        header: draftRef.current.headerConfig,
-        footer: draftRef.current.footerConfig,
-      });
-    } catch {
-      showToast(t("pdf.error"), false);
-    } finally {
-      setDownloading(false);
-    }
-  }, [doc, flush, showToast, t]);
+  const onImageClick = useCallback(() => {
+    showToast(t("editor.imageComingSoon"), false);
+  }, [showToast, t]);
+
+  const onManualSave = useCallback(() => {
+    void flush();
+  }, [flush]);
 
   const readOnlyNotice = useMemo(() => {
     if (!doc) return null;
@@ -109,69 +105,171 @@ export function DocumentEditor({ documentId }: Props) {
   if (!doc) return <div className="p-6 text-sm" style={{ color: "var(--color-txt-3)" }}>{t("notFound")}</div>;
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 gap-3">
-      <div className="flex items-center gap-3 flex-wrap">
-        <Input
-          value={title}
-          onChange={(e) => onTitleChange(e.target.value)}
-          disabled={!editorEditable}
-          placeholder={t("titlePlaceholder")}
-          className="flex-1 min-w-48 font-semibold"
-        />
-        <SaveStatusIndicator status={status} leaseState={leaseState} />
-        <Button variant="secondary" size="sm" icon={<Icon.Download size={14} />} loading={downloading} onClick={onDownloadPdf}>
-          {t("pdf.download")}
-        </Button>
-      </div>
-
-      {readOnlyNotice && (
-        <div className="text-xs px-3 py-2" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", color: "var(--color-txt-3)" }}>
-          {readOnlyNotice}
-        </div>
-      )}
-
-      <div className="flex items-center gap-2">
-        {([
-          ["document", t("workspace.editorTab")],
-          ["pdf", t("workspace.pdfTab")],
-        ] as const).map(([key, label]) => {
-          const isActive = activeTab === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setActiveTab(key)}
-              className="px-4 py-2 text-sm font-medium transition-colors"
-              style={{
-                color: isActive ? "#f8fafc" : "var(--color-txt-3)",
-                background: isActive ? "color-mix(in srgb, #0b1220 72%, var(--color-ink-100))" : "transparent",
-                border: `1px solid ${isActive ? "color-mix(in srgb, var(--color-border-hi) 70%, transparent)" : "var(--color-border)"}`,
-                boxShadow: isActive ? "inset 0 0 0 1px rgba(255,255,255,0.03)" : "none",
-              }}
+    <div
+      className="flex flex-col flex-1 min-h-0 overflow-hidden"
+      style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+    >
+      <div style={{ background: "linear-gradient(180deg, var(--color-ink-300) 0%, #121922 100%)", borderBottom: "1px solid var(--color-border)" }}>
+        <div className="flex items-center gap-4 px-4 py-2.5" style={{ color: "#f8fafc" }}>
+          <div className="flex items-center gap-3 min-w-0">
+            <span
+              className="flex h-6 w-6 items-center justify-center rounded-sm text-[11px] font-bold"
+              style={{ background: "var(--color-primary-300)", color: "#08111c" }}
             >
-              {label}
-            </button>
-          );
-        })}
+              W
+            </span>
+            <div
+              className="flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-medium"
+              style={{ background: "rgba(69, 211, 255, 0.08)", color: "var(--color-txt-2)", border: "1px solid rgba(69, 211, 255, 0.14)" }}
+            >
+              <span>{t("workspace.autosave")}</span>
+              <span
+                className="inline-flex h-4 w-8 items-center rounded-full px-0.5"
+                style={{ background: "rgba(255,255,255,0.12)" }}
+              >
+                <span className="ml-auto h-3 w-3 rounded-full" style={{ background: "var(--color-primary-300)" }} />
+              </span>
+            </div>
+            <button type="button" onClick={onManualSave} className="text-sm opacity-80" title={t("actions.saveNow")} style={{ color: "var(--color-txt-2)" }}><SaveGlyph /></button>
+            <button type="button" onClick={() => editorInstance?.chain().focus().undo().run()} className="text-sm opacity-80" title={t("editor.undo")} style={{ color: "var(--color-txt-2)" }}>↶</button>
+            <button type="button" onClick={() => editorInstance?.chain().focus().redo().run()} className="text-sm opacity-80" title={t("editor.redo")} style={{ color: "var(--color-txt-2)" }}>↷</button>
+          </div>
+          <div className="min-w-0 flex-1 text-center">
+            <div className="min-w-0 text-sm truncate" style={{ color: "var(--color-txt-1)" }}>{doc.title} - Word</div>
+          </div>
+          <div className="shrink-0 text-xs font-semibold flex items-center gap-3">
+            <SaveStatusIndicator status={status} leaseState={leaseState} />
+          </div>
+        </div>
+        <div className="flex items-end gap-5 px-4 pt-1" style={{ color: "var(--color-txt-2)" }}>
+          {RIBBON_TABS.map((tab) => {
+            const isActive = activeTab === tab;
+            const disabled = DISABLED_TABS.includes(tab);
+            return (
+              <button
+                key={tab}
+                type="button"
+                disabled={disabled}
+                onClick={() => !disabled && setActiveTab(tab)}
+                className="pb-2 text-sm font-medium capitalize"
+                style={{
+                  color: disabled ? "var(--color-txt-4)" : isActive ? "var(--color-txt-1)" : "var(--color-txt-3)",
+                  borderBottom: isActive ? "3px solid var(--color-primary-300)" : "3px solid transparent",
+                }}
+              >
+                {tab === "header" ? t("pdf.header") : tab === "footer" ? t("pdf.footer") : t(`ribbon.${tab}`)}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {activeTab === "pdf" ? (
-        <DocumentPdfConfigPanel
-          header={headerConfig}
-          footer={footerConfig}
-          editable={editorEditable}
-          onChange={onConfigChange}
-        />
-      ) : (
-        <DocumentEditorTiptap
-          key={documentId}
-          content={doc.content ?? EMPTY_DOC}
-          editable={editorEditable}
-          header={headerConfig}
-          footer={footerConfig}
-          onChange={onContentChange}
-        />
-      )}
+      <div className="flex-1 min-h-0">
+        {readOnlyNotice && (
+          <div className="mx-5 mt-4 text-xs px-3 py-2 rounded-sm" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)", color: "var(--color-txt-3)" }}>
+            {readOnlyNotice}
+          </div>
+        )}
+
+        <div className="flex-1 min-h-0">
+          {activeTab === "home" || activeTab === "insert" ? (
+            <div className="flex flex-col flex-1 min-h-0">
+              {editorEditable && editorInstance && (
+                <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} />
+              )}
+              <DocumentEditorTiptap
+                key={documentId}
+                content={doc.content ?? EMPTY_DOC}
+                editable={editorEditable}
+                header={headerConfig}
+                footer={footerConfig}
+                onChange={onContentChange}
+                onReady={onEditorReady}
+              />
+            </div>
+          ) : activeTab === "header" || activeTab === "footer" ? (
+            <DocumentPdfConfigPanel
+              section={activeTab}
+              header={headerConfig}
+              footer={footerConfig}
+              editable={editorEditable}
+              onChange={onConfigChange}
+            />
+          ) : activeTab === "help" ? (
+            <HelpPanel t={t} />
+          ) : (
+            <FuturePanel title={tabTitle(activeTab, t)} description={t("ribbon.comingSoon")} />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function tabTitle(tab: RibbonTab, t: (key: string) => string) {
+  if (tab === "header") return t("pdf.header");
+  if (tab === "footer") return t("pdf.footer");
+  return t(`ribbon.${tab}`);
+}
+
+function FuturePanel({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="flex h-full items-center justify-center p-6" style={{ background: "var(--color-ink-200)" }}>
+      <div className="max-w-md rounded-md border px-6 py-6 text-center" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}>
+        <div className="mb-2 text-lg font-semibold" style={{ color: "var(--color-txt-1)" }}>{title}</div>
+        <div className="text-sm" style={{ color: "var(--color-txt-3)" }}>{description}</div>
+      </div>
+    </div>
+  );
+}
+
+function HelpPanel({ t }: { t: (key: string, options?: Record<string, unknown>) => string }) {
+  return (
+    <div className="flex h-full items-center justify-center p-6" style={{ background: "var(--color-ink-200)" }}>
+      <div className="w-full max-w-2xl rounded-md border p-0 overflow-hidden" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}>
+        <div className="px-6 py-5 text-center border-b" style={{ borderColor: "var(--color-border)" }}>
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-sm font-bold text-3xl" style={{ background: "var(--color-primary-300)", color: "#08111c" }}>W</div>
+          <div className="text-3xl font-bold" style={{ color: "var(--color-txt-1)" }}>{t("help.appName")}</div>
+          <div className="mx-auto mt-3 max-w-xl text-base leading-8" style={{ color: "var(--color-txt-3)" }}>
+            {t("help.description")}
+          </div>
+          <span className="mt-4 inline-flex px-3 py-1 text-xs font-mono font-bold tracking-[0.18em] border" style={{ borderColor: "var(--color-border-hi)", color: "var(--color-primary-300)", background: "var(--color-ink-200)" }}>
+            {t("help.release", { version: "1.0.2", core: APP_VERSION })}
+          </span>
+        </div>
+
+        <div className="px-6 py-5">
+          <InfoRow label={t("help.versionLabel")} value="v1.0.2" />
+          <InfoRow label={t("help.environmentLabel")} value={t("help.environmentValue")} />
+          <InfoRow label={t("help.platformLabel")} value={t("help.platformValue")} />
+          <InfoRow label={t("help.authorLabel")} value="Tapiz Labs" />
+          <InfoRow label={t("help.updatedLabel")} value={t("help.updatedValue")} />
+
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            <div className="rounded-sm border p-4" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-200)" }}>
+              <div className="mb-1 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.aboutTitle")}</div>
+              <div className="text-xs leading-6" style={{ color: "var(--color-txt-3)" }}>
+                {t("help.aboutBody")}
+              </div>
+            </div>
+            <div className="rounded-sm border p-4" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-200)" }}>
+              <div className="mb-1 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.releaseTitle")}</div>
+              <div className="text-xs leading-6" style={{ color: "var(--color-txt-3)" }}>
+                {t("help.releaseBody")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between py-3 border-b" style={{ borderColor: "var(--color-border)" }}>
+      <span className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{label}</span>
+      <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{value}</span>
     </div>
   );
 }

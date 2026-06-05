@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BaseModal, Button, Select } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import { useSubjectAssistants } from "../../subjects";
 import { useToast } from "../../../shared/hooks/useToast";
 import type { SharePermission } from "../models/DocumentDto";
@@ -58,8 +59,15 @@ export function ShareDialog({ open, subjectId, ownerAssistantId, onClose, onShar
         </Select>
 
         <div className="flex justify-end gap-2 mt-2">
-          <Button variant="ghost" size="sm" onClick={onClose}>{t("actions.cancel")}</Button>
-          <Button variant="primary" size="sm" loading={busy} disabled={assistantId == null} onClick={submit}>
+          <Button variant="ghost" size="sm" icon={<Icon.X size={14} />} onClick={onClose}>{t("actions.cancel")}</Button>
+          <Button
+            variant="primary"
+            size="sm"
+            icon={<Icon.Users size={14} />}
+            loading={busy}
+            disabled={assistantId == null}
+            onClick={submit}
+          >
             {t("share.confirm")}
           </Button>
         </div>

@@ -22,7 +22,6 @@ function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: stri
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({
-        title: draft.title,
         content: draft.content,
         headerConfig: draft.headerConfig,
         footerConfig: draft.footerConfig,
@@ -35,7 +34,6 @@ function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: stri
 export type SaveStatus = "saved" | "saving" | "dirty" | "conflict";
 
 export interface DocumentDraft {
-  title: string;
   content: TiptapDoc;
   headerConfig: HeaderConfig;
   footerConfig: FooterConfig;
@@ -81,7 +79,6 @@ export function useDocumentAutosave(
     setStatus("saving");
     try {
       await documentService.update(documentId, {
-        title: draft.title,
         content: draft.content,
         headerConfig: draft.headerConfig,
         footerConfig: draft.footerConfig,

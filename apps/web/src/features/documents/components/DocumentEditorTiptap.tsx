@@ -13,13 +13,11 @@ import { TextAlign } from "@tiptap/extension-text-align";
 import { useEffect, useRef } from "react";
 import { Indent } from "./editor/indentExtension";
 import "./editor/documentSheet.css";
-import { useTranslation } from "react-i18next";
-import { useToast } from "../../../shared/hooks/useToast";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig } from "../models/DocumentConfig";
-import { DocumentToolbar } from "./DocumentToolbar";
 import { usePageCount } from "../hooks/usePageCount";
 import { DocumentPageFrame } from "./editor/DocumentPageFrame";
+import type { Editor } from "@tiptap/react";
 
 // A4 geometry in CSS px (96 dpi: 1mm = 3.7795px). Content height = page height minus top+bottom margins.
 const MM = 3.779528;
@@ -33,6 +31,7 @@ interface Props {
   header: HeaderConfig;
   footer: FooterConfig;
   onChange: (doc: TiptapDoc) => void;
+  onReady?: (editor: Editor | null) => void;
 }
 
 /**
@@ -42,10 +41,7 @@ interface Props {
  * (image surfaces a "Coming soon" toast). Every styling option here is whitelisted by the
  * server sanitizer and rendered by the PDF generator so the export stays WYSIWYG.
  */
-export function DocumentEditorTiptap({ content, editable, header, footer, onChange }: Props) {
-  const { t } = useTranslation("documents");
-  const { showToast } = useToast();
-
+export function DocumentEditorTiptap({ content, editable, header, footer, onChange, onReady }: Props) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -85,15 +81,17 @@ export function DocumentEditorTiptap({ content, editable, header, footer, onChan
     const current = JSON.stringify(editor.getJSON());
     if (incoming !== current) editor.commands.setContent(content as Content);
   }, [content, editor]);
-
-  const onImageClick = () => showToast(t("editor.imageComingSoon"), false);
+  
+  useEffect(() => {
+    onReady?.(editor ?? null);
+    return () => onReady?.(null);
+  }, [editor, onReady]);
 
   return (
     <div
       className="flex flex-col flex-1 min-h-0"
       style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
     >
-      {editable && editor && <DocumentToolbar editor={editor} onImageClick={onImageClick} />}
       {/* Scroll area uses the app surface; content flows over stacked white A4 pages (Word feel). */}
       <div className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-y-auto flex justify-center py-6 px-4"
         style={{ background: "var(--color-ink-200)" }}>

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoBanner, PageHeader, SkeletonPageHeader } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -10,11 +10,20 @@ import { DocumentsWorkspace } from "../../../features/documents";
 export default function DocumentsPage() {
   const { t } = useTranslation("documents");
   const { data: rawSubjects = [], isLoading } = useMySubjects();
+  const [desktopOnly, setDesktopOnly] = useState(false);
   const subjects = rawSubjects
     .filter((s) => s.isActive !== false)
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
   const hasSubjects = useMemo(() => subjects.length > 0, [subjects]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1279px)");
+    const update = () => setDesktopOnly(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
     <Layout wide>
@@ -39,9 +48,31 @@ export default function DocumentsPage() {
             </div>
           ) : null}
 
-          {!isLoading && hasSubjects && (
+          {!isLoading && hasSubjects && !desktopOnly && (
             <div className="flex-1 min-h-0 flex">
               <DocumentsWorkspace subjects={subjects} />
+            </div>
+          )}
+
+          {!isLoading && hasSubjects && desktopOnly && (
+            <div className="flex-1 min-h-[28rem] flex items-center justify-center">
+              <div
+                className="w-full max-w-lg rounded-md border px-6 py-8 text-center"
+                style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-300)" }}
+              >
+                <div
+                  className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-sm border"
+                  style={{ borderColor: "var(--color-border)", color: "var(--color-primary-300)", background: "var(--color-ink-200)" }}
+                >
+                  <Icon.Monitor size={24} />
+                </div>
+                <div className="text-xl font-semibold" style={{ color: "var(--color-txt-1)" }}>
+                  {t("desktopOnly.title")}
+                </div>
+                <p className="mt-3 text-sm leading-7" style={{ color: "var(--color-txt-3)" }}>
+                  {t("desktopOnly.description")}
+                </p>
+              </div>
             </div>
           )}
         </div>

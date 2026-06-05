@@ -1,5 +1,19 @@
 [
   {
+    "version": "26.6.3",
+    "date": "2026-06-05",
+    "tag": "release",
+    "changes": [
+      { "type": "new",      "key": "v26_6_3_documents_rich_editor" },
+      { "type": "new",      "key": "v26_6_3_documents_pages" },
+      { "type": "new",      "key": "v26_6_3_documents_live_header_footer" },
+      { "type": "new",      "key": "v26_6_3_documents_table_picker" },
+      { "type": "improved", "key": "v26_6_3_documents_white_page" },
+      { "type": "improved", "key": "v26_6_3_documents_nav" },
+      { "type": "fix",      "key": "v26_6_3_documents_lease_refresh" }
+    ]
+  },
+  {
     "version": "26.6.2",
     "date": "2026-06-02",
     "tag": "release",

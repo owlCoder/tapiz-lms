@@ -7,5 +7,6 @@ export type { DocumentTreeActions } from "./DocumentTree";
 export { DocumentsTabs } from "./DocumentsTabs";
 export type { DocumentsTab } from "./DocumentsTabs";
 export { ShareDialog } from "./ShareDialog";
+export { DocumentNameDialog, DocumentDeleteDialog } from "./DocumentActionDialogs";
 export { SaveStatusIndicator } from "./SaveStatusIndicator";
 export { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";

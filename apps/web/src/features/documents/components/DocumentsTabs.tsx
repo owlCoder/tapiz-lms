@@ -19,7 +19,7 @@ export function DocumentsTabs({ active, sharedBadge, onChange }: Props) {
       <button
         type="button"
         onClick={() => onChange(key)}
-        className="flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-all"
+        className="flex items-center gap-2 px-5 py-2 text-sm font-medium transition-all"
         style={{
           color: isActive ? "#f8fafc" : "var(--color-txt-3)",
           background: isActive ? "#0b0f16" : "transparent",
@@ -41,7 +41,7 @@ export function DocumentsTabs({ active, sharedBadge, onChange }: Props) {
 
   return (
     <div
-      className="inline-flex items-center gap-1 p-1.5"
+      className="inline-flex items-center gap-1 p-1"
       style={{ background: "#151a22", border: "1px solid rgba(255,255,255,0.05)" }}
     >
       {tab("mine", t("tabs.mine"), <Icon.FileText size={14} />)}

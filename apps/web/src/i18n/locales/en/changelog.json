@@ -1,4 +1,11 @@
 {
+  "v26_6_3_documents_rich_editor": "Documents now have a full Word-like editor: font family and size, text color and highlight, subscript/superscript, alignment, indentation, and case transforms (UPPERCASE, lowercase, Title, Sentence) — all faithfully carried into the PDF export.",
+  "v26_6_3_documents_pages": "The document is now shown as real A4 pages — each page fills the view and the next one appears smoothly as you scroll, just like in Word.",
+  "v26_6_3_documents_live_header_footer": "Header and footer (university, faculty, subject, academic year, footer text and page number) are now visible live on every page in the editor, not just in the exported PDF.",
+  "v26_6_3_documents_table_picker": "Inserting a table now lets you pick the exact number of rows and columns from a visual grid before it is added.",
+  "v26_6_3_documents_white_page": "The document surface is now a clean white page with crisp black table borders, matching the printed PDF.",
+  "v26_6_3_documents_nav": "Documents is now a top-level item in the navigation menu for quicker access.",
+  "v26_6_3_documents_lease_refresh": "Fixed a false \"document is being edited on another device\" message that could appear after refreshing your own document.",
   "v26_6_2_scoresheet_filter_redesign": "Scoresheet filtering has been redesigned — inline panel, toolbar toggle, better responsiveness, clearer AND/OR conditions, and smoother animations",
   "v26_6_2_form_panel_consistency": "Forms are now visually aligned across the app — shared top primary border, more consistent structure, and better placement below info banners",
   "v26_6_2_knowledge_action_menus": "Question banks, quizzes, practical checks, materials, and posts now use a cleaner shared action dropdown instead of crowded icon clusters",

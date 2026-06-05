@@ -12,8 +12,8 @@
   --doc-page-w: 210mm;
   --doc-page-h: 297mm;
   --doc-margin-x: 18mm;
-  --doc-margin-top: 30mm;    /* header band height */
-  --doc-margin-bottom: 22mm; /* footer band height */
+  --doc-margin-top: 36mm;    /* header band height */
+  --doc-margin-bottom: 26mm; /* footer band height */
   --doc-viewport-pad: 28px;
   /* Frames are contiguous (gap 0) so the single editor column stays geometrically aligned with the
      page frames across boundaries; the white footer+header bands form the visual page break. */
@@ -28,13 +28,14 @@
 }
 
 .tapiz-doc-scroll-shell {
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   scroll-padding-top: var(--doc-viewport-pad);
   scroll-padding-bottom: var(--doc-viewport-pad);
   align-items: flex-start;
   height: calc(var(--doc-page-h) + (var(--doc-viewport-pad) * 2));
   max-height: calc(var(--doc-page-h) + (var(--doc-viewport-pad) * 2));
   overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
 }
 
 /* Stack of visual page frames behind the text. */
@@ -84,12 +85,13 @@
 .tapiz-doc-page-header {
   top: 0;
   height: var(--doc-margin-top);
-  padding-top: 12mm;
+  padding-top: 10mm;
+  padding-bottom: 5mm;
   font-size: 11px;
   line-height: 1.35;
   color: #374151; /* gray-700 */
-  border-bottom: 0.3pt solid transparent;
-  background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(248,250,252,0.96) 100%);
+  border-bottom: 1px solid #cbd5e1;
+  background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(248,250,252,0.98) 100%);
 }
 .tapiz-doc-page-header-title { font-weight: 700; color: #111827; }
 
@@ -100,9 +102,11 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
-  padding-bottom: 10mm;
+  padding-top: 5mm;
+  padding-bottom: 8mm;
   font-size: 10px;
   color: #6b7280; /* gray-500 */
+  border-top: 1px solid #cbd5e1;
   background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(248,250,252,1) 100%);
 }
 .tapiz-doc-page-footer-text { flex: 1; }
@@ -137,6 +141,8 @@
   line-height: 1.5;
   color: #111827;
   caret-color: #111827;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .tapiz-doc-flow .ProseMirror > * + * { margin-top: 0.6em; }
