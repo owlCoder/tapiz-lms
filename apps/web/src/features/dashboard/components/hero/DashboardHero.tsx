@@ -64,7 +64,7 @@ export function DashboardHero({
           <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
           <span>{dayName} - {dateStr} - {pad(now.getHours())}:{pad(now.getMinutes())}</span>
         </div>
-        <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight">
+        <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
           {greeting(now.getHours())},{" "}
           <span className="relative isolate inline-block px-0.5 text-primary-300">
             {firstName}
@@ -126,7 +126,7 @@ export function DashboardHero({
           </div>
         ) : (
           pillData.slice(0, 1).map(({ label: lbl, value, cls }) => (
-            <div key={0} className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 ${cls}`}>
+            <div key={0} className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 text-txt-1 ${cls}`}>
               <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{lbl}</div>
               <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
             </div>
@@ -135,7 +135,7 @@ export function DashboardHero({
         {pillData.slice(1).map(({ label: lbl, value, cls }, index) => (
           <div
             key={index + 1}
-            className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 last:border-r-0 ${cls}`}
+            className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 text-txt-1 last:border-r-0 ${cls}`}
           >
             <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{lbl}</div>
             <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>

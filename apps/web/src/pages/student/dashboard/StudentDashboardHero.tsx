@@ -54,7 +54,7 @@ export function StudentDashboardHero({
           <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
           <span>{dayName} - {dateStr} - {timeStr}</span>
         </div>
-        <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight">
+        <h1 className="font-display text-[clamp(32px,5vw,56px)] font-semibold leading-[1.02] tracking-tight text-txt-1">
           {greeting},{" "}
           <span className="relative isolate inline-block px-0.5 text-primary-300">
             {firstName}
