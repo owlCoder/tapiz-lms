@@ -28,6 +28,8 @@
   box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
   border: 1px solid #d9e2ec;
   overflow: hidden;
+  /* `zoom` (not transform) so the scaled page reflows and the scroll container reserves space. */
+  zoom: var(--doc-zoom, 1);
 }
 
 .tapiz-doc-sheet-accent {
@@ -41,7 +43,8 @@
 .tapiz-doc-sheet-footer {
   position: relative;
   z-index: 2;
-  background: #ffffff;
+  background: #ffffff !important;
+  color: #111827;
   padding-inline: var(--doc-margin-x);
 }
 
@@ -64,16 +67,15 @@
 }
 
 .tapiz-doc-sheet-body-scroll {
-  height: var(--doc-body-h);
+  height: var(--doc-page-h);
   overflow-y: auto;
   overflow-x: hidden;
-  background:
-    linear-gradient(180deg, rgba(248, 250, 252, 0.9) 0%, rgba(255,255,255,1) 12%, rgba(255,255,255,1) 88%, rgba(248, 250, 252, 0.9) 100%);
+  background: #ffffff;
   scrollbar-gutter: stable;
 }
 
 .tapiz-doc-flow {
-  min-height: 100%;
+  min-height: var(--doc-body-h);
   padding: 14mm var(--doc-margin-x) 12mm;
   color: #111827;
 }

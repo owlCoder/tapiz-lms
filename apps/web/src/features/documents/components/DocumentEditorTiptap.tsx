@@ -42,6 +42,7 @@ interface Props {
  */
 export function DocumentEditorTiptap({ content, editable, header, footer, onChange, onReady }: Props) {
   const { t } = useTranslation("documents");
+  const [zoom, setZoom] = useState(1);
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -89,30 +90,78 @@ export function DocumentEditorTiptap({ content, editable, header, footer, onChan
 
   return (
     <div
-      className="flex flex-col flex-1 min-h-0"
+      className="relative flex flex-col flex-1 min-h-0"
       style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
     >
       <div
-        className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-hidden px-4 py-5"
+        className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-auto px-4 py-5"
         style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 96%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
       >
         <SinglePageSheet
           editor={editor}
           header={header}
           footer={footer}
+          zoom={zoom}
           headerLabel={t("pdf.header")}
           pageOfLabel={t("editor.pageOf", { n: "__n__", total: "__total__" })}
           stampLabel={t("pdf.stamp")}
         />
       </div>
+      <ZoomControl zoom={zoom} onZoom={setZoom} />
     </div>
   );
 }
 
-function SinglePageSheet({ editor, header, footer, headerLabel, pageOfLabel, stampLabel }: {
+const ZOOM_MIN = 0.5;
+const ZOOM_MAX = 2;
+const ZOOM_STEP = 0.1;
+
+function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => void }) {
+  const { t } = useTranslation("documents");
+  const clamp = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
+  return (
+    <div
+      className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-full px-1.5 py-1 shadow-md"
+      style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
+    >
+      <button
+        type="button"
+        title={t("editor.zoomOut")}
+        onClick={() => onZoom(clamp(zoom - ZOOM_STEP))}
+        disabled={zoom <= ZOOM_MIN}
+        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none disabled:opacity-40"
+        style={{ color: "var(--color-txt-2)" }}
+      >
+        −
+      </button>
+      <button
+        type="button"
+        title={t("editor.zoomReset")}
+        onClick={() => onZoom(1)}
+        className="min-w-11 text-center text-xs font-medium tabular-nums"
+        style={{ color: "var(--color-txt-2)" }}
+      >
+        {Math.round(zoom * 100)}%
+      </button>
+      <button
+        type="button"
+        title={t("editor.zoomIn")}
+        onClick={() => onZoom(clamp(zoom + ZOOM_STEP))}
+        disabled={zoom >= ZOOM_MAX}
+        className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none disabled:opacity-40"
+        style={{ color: "var(--color-txt-2)" }}
+      >
+        +
+      </button>
+    </div>
+  );
+}
+
+function SinglePageSheet({ editor, header, footer, zoom, headerLabel, pageOfLabel, stampLabel }: {
   editor: ReturnType<typeof useEditor>;
   header: HeaderConfig;
   footer: FooterConfig;
+  zoom: number;
   headerLabel: string;
   pageOfLabel: string;
   stampLabel: string;
@@ -158,39 +207,43 @@ function SinglePageSheet({ editor, header, footer, headerLabel, pageOfLabel, sta
     .filter((line): line is string => !!line && line.trim().length > 0);
 
   return (
-    <div className="tapiz-doc-sheet-shell">
+    <div className="tapiz-doc-sheet-shell" style={{ "--doc-zoom": zoom } as React.CSSProperties}>
       <div className="tapiz-doc-sheet">
         <div className="tapiz-doc-sheet-accent" />
 
-        <header className="tapiz-doc-sheet-header">
-          {headerLines.length > 0 ? (
-            <div className="tapiz-doc-sheet-header-lines">
-              {headerLines.map((line, index) => (
-                <div key={`${line}-${index}`} className={index === 0 ? "tapiz-doc-sheet-header-title" : undefined}>
-                  {line}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="tapiz-doc-sheet-muted">{headerLabel}</div>
-          )}
-        </header>
-
+        {/* Header, content and footer all live inside the single scroll viewport, so the header
+            scrolls away with the text instead of staying pinned. The PDF export renders the real
+            per-page header/footer server-side. Plain <div>s (not <header>/<footer>) so the global
+            `header { background: ink }` theme rule cannot tint these white paper bands. */}
         <div ref={viewportRef} className="tapiz-doc-sheet-body-scroll">
+          <div className="tapiz-doc-sheet-header">
+            {headerLines.length > 0 ? (
+              <div className="tapiz-doc-sheet-header-lines">
+                {headerLines.map((line, index) => (
+                  <div key={`${line}-${index}`} className={index === 0 ? "tapiz-doc-sheet-header-title" : undefined}>
+                    {line}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="tapiz-doc-sheet-muted">{headerLabel}</div>
+            )}
+          </div>
+
           <div ref={measureRef} className="tapiz-doc-flow">
             <EditorContent editor={editor} />
           </div>
-        </div>
 
-        <footer className="tapiz-doc-sheet-footer">
-          <span className="tapiz-doc-sheet-footer-text">{footer.customText?.trim() || " "}</span>
-          {footer.showPageNumber && (
-            <span className="tapiz-doc-sheet-footer-num">
-              {pageOfLabel.replace("__n__", String(currentPage)).replace("__total__", String(pageCount))}
-            </span>
-          )}
-          <span className="tapiz-doc-sheet-stamp">{stampLabel}</span>
-        </footer>
+          <div className="tapiz-doc-sheet-footer">
+            <span className="tapiz-doc-sheet-footer-text">{footer.customText?.trim() || " "}</span>
+            {footer.showPageNumber && (
+              <span className="tapiz-doc-sheet-footer-num">
+                {pageOfLabel.replace("__n__", String(currentPage)).replace("__total__", String(pageCount))}
+              </span>
+            )}
+            <span className="tapiz-doc-sheet-stamp">{stampLabel}</span>
+          </div>
+        </div>
       </div>
     </div>
   );

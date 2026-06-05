@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 const MAX = 8;
 
 interface Props {
+  /** Viewport coordinates (px) of the top-left where the grid should appear. */
+  anchor: { top: number; left: number };
   onPick: (rows: number, cols: number) => void;
   onClose: () => void;
 }
@@ -11,15 +14,16 @@ interface Props {
 /**
  * Word/Docs-style hover grid for choosing table dimensions before insert. Hovering a cell previews
  * the rows × cols selection; clicking confirms. Up to 8×8 from the grid (covers the common cases).
+ * Rendered in a portal so the ribbon's horizontal scroll container cannot clip it.
  */
-export function TableInsertPicker({ onPick, onClose }: Props) {
+export function TableInsertPicker({ anchor, onPick, onClose }: Props) {
   const { t } = useTranslation("documents");
   const [hover, setHover] = useState<{ r: number; c: number }>({ r: 1, c: 1 });
 
-  return (
+  return createPortal(
     <div
-      className="absolute z-50 mt-1 p-2 rounded shadow-lg"
-      style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
+      className="fixed z-50 p-2 rounded shadow-lg"
+      style={{ top: anchor.top, left: anchor.left, background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}
       onMouseLeave={onClose}
     >
       <div className="grid gap-0.5" style={{ gridTemplateColumns: `repeat(${MAX}, 16px)` }}>
@@ -45,6 +49,7 @@ export function TableInsertPicker({ onPick, onClose }: Props) {
       <p className="mt-1.5 text-xs text-center" style={{ color: "var(--color-txt-3)" }}>
         {t("editor.tableSize", { rows: hover.r, cols: hover.c })}
       </p>
-    </div>
+    </div>,
+    document.body,
   );
 }

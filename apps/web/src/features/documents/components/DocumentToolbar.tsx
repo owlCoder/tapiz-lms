@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
@@ -177,6 +177,14 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
   const { t } = useTranslation("documents");
   const { showToast } = useToast();
   const [tablePickerOpen, setTablePickerOpen] = useState(false);
+  const tableBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [tableAnchor, setTableAnchor] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+
+  const openTablePicker = () => {
+    const rect = tableBtnRef.current?.getBoundingClientRect();
+    if (rect) setTableAnchor({ top: rect.bottom + 4, left: rect.left });
+    setTablePickerOpen((o) => !o);
+  };
 
   // Tiptap mutates state outside React; subscribe so active states (bold, alignment…) stay live.
   const [, force] = useReducer((n: number) => n + 1, 0);
@@ -308,9 +316,10 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
           <RibbonGroup label={t("editor.table")}>
             <div className="relative flex h-full items-center">
               <button
+                ref={tableBtnRef}
                 type="button"
                 title={t("editor.table")}
-                onClick={() => setTablePickerOpen((o) => !o)}
+                onClick={openTablePicker}
                 className="flex h-13 w-12 flex-col items-center justify-center gap-1 rounded-sm border"
                 style={{ color: "var(--color-txt-1)", borderColor: "var(--color-border)", background: tablePickerOpen ? "var(--color-ink-400)" : "var(--color-ink-300)" }}
               >
@@ -319,6 +328,7 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
               </button>
               {tablePickerOpen && (
                 <TableInsertPicker
+                  anchor={tableAnchor}
                   onClose={() => setTablePickerOpen(false)}
                   onPick={(rows, cols) => {
                     editor.chain().focus().insertTable({ rows, cols, withHeaderRow: true }).run();
