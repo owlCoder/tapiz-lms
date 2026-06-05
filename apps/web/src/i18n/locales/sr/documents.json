@@ -171,7 +171,9 @@
     "aboutTitle": "O Tapiz Docs",
     "aboutBody": "Tapiz Docs je ugrađeni podsistem za uređivanje dokumenata u okviru Tapiz LMS platforme, sa fokusom na brz rad, jasnu strukturu i izvoz spreman za štampu.",
     "releaseTitle": "Aktuelni paket",
-    "releaseBody": "Ova verzija donosi ribbon radni tok, sekcije za zaglavlje i podnožje, uređivanje sa lease zaštitom i automatsko čuvanje izmena."
+    "releaseBody": "Ova verzija donosi ribbon radni tok, sekcije za zaglavlje i podnožje, uređivanje sa lease zaštitom i automatsko čuvanje izmena.",
+    "docsBadge": "Docs",
+    "detailsTitle": "Detalji"
   },
   "share": {
     "title": "Podeli dokument",

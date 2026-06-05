@@ -171,7 +171,9 @@
     "aboutTitle": "À propos de Tapiz Docs",
     "aboutBody": "Tapiz Docs est le sous-système intégré d'édition de documents de Tapiz LMS, pensé pour un travail rapide, une structure claire et un export prêt à imprimer.",
     "releaseTitle": "Package actuel",
-    "releaseBody": "Cette version apporte un flux de travail en ruban, des sections dédiées pour l'en-tête et le pied de page, une édition protégée par bail et un enregistrement automatique."
+    "releaseBody": "Cette version apporte un flux de travail en ruban, des sections dédiées pour l'en-tête et le pied de page, une édition protégée par bail et un enregistrement automatique.",
+    "docsBadge": "Docs",
+    "detailsTitle": "Détails"
   },
   "share": {
     "title": "Partager le document",

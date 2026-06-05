@@ -171,7 +171,9 @@
     "aboutTitle": "A Tapiz Docs névjegye",
     "aboutBody": "A Tapiz Docs a Tapiz LMS beépített dokumentumszerkesztő alrendszere, amely a gyors munkára, az átlátható szerkezetre és a nyomtatásra kész exportra összpontosít.",
     "releaseTitle": "Aktuális csomag",
-    "releaseBody": "Ez a kiadás szalagos munkafolyamatot, külön fejléc- és láblécszekciókat, bérletvédelemmel ellátott szerkesztést és automatikus mentést hoz."
+    "releaseBody": "Ez a kiadás szalagos munkafolyamatot, külön fejléc- és láblécszekciókat, bérletvédelemmel ellátott szerkesztést és automatikus mentést hoz.",
+    "docsBadge": "Docs",
+    "detailsTitle": "Részletek"
   },
   "share": {
     "title": "Dokumentum megosztása",

@@ -171,7 +171,9 @@
     "aboutTitle": "About Tapiz Docs",
     "aboutBody": "Tapiz Docs is the built-in document editing subsystem inside Tapiz LMS, focused on fast work, clear structure and print-ready export.",
     "releaseTitle": "Current package",
-    "releaseBody": "This release introduces a ribbon workflow, dedicated header and footer sections, lease-protected editing and automatic saving."
+    "releaseBody": "This release introduces a ribbon workflow, dedicated header and footer sections, lease-protected editing and automatic saving.",
+    "docsBadge": "Docs",
+    "detailsTitle": "Details"
   },
   "share": {
     "title": "Share document",

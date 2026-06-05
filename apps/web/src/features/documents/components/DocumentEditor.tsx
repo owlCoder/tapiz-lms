@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LogoMark } from "@tapizlabs/ui";
 import type { Editor } from "@tiptap/react";
 import { useDocument } from "../hooks/useDocument";
 import { useDocumentLease } from "../hooks/useDocumentLease";
@@ -117,11 +118,9 @@ export function DocumentEditor({ documentId }: Props) {
       >
         <div className="flex items-center gap-2.5 px-3 py-1.5" style={{ color: "var(--color-txt-1)" }}>
           <div className="flex items-center gap-2 min-w-0">
-            <span
-              className="flex h-6 w-6 items-center justify-center rounded-sm text-[11px] font-bold"
-              style={{ background: "var(--color-primary-300)", color: "var(--color-ink-100)" }}
-            >
-              W
+            <span className="flex items-center gap-1.5" title={t("help.appName")}>
+              <LogoMark size={20} />
+              <span className="hidden text-[11px] font-semibold tracking-tight sm:inline" style={{ color: "var(--color-txt-2)" }}>{t("help.docsBadge")}</span>
             </span>
             <div
               className="flex items-center gap-2 rounded-full px-2 py-0.5 text-[11px] font-medium"
@@ -236,38 +235,68 @@ function FuturePanel({ title, description }: { title: string; description: strin
 
 function HelpPanel({ t }: { t: (key: string, options?: Record<string, unknown>) => string }) {
   return (
-    <div className="flex h-full items-center justify-center p-6" style={{ background: "var(--color-ink-200)" }}>
-      <div className="w-full max-w-2xl rounded-md border p-0 overflow-hidden" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}>
-        <div className="px-6 py-5 text-center border-b" style={{ borderColor: "var(--color-border)" }}>
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-sm font-bold text-3xl" style={{ background: "var(--color-primary-300)", color: "var(--color-ink-100)" }}>W</div>
-          <div className="text-3xl font-bold" style={{ color: "var(--color-txt-1)" }}>{t("help.appName")}</div>
-          <div className="mx-auto mt-3 max-w-xl text-base leading-8" style={{ color: "var(--color-txt-3)" }}>
-            {t("help.description")}
+    <div className="h-full overflow-auto px-6 py-8" style={{ background: "var(--color-ink-200)" }}>
+      <div className="mx-auto w-full max-w-5xl">
+        {/* Hero */}
+        <div
+          className="relative overflow-hidden rounded-md border px-8 py-8"
+          style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}
+        >
+          <div
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full"
+            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-primary-300) 18%, transparent) 0%, transparent 70%)" }}
+          />
+          <div className="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+            <div
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border"
+              style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-200)" }}
+            >
+              <LogoMark size={36} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 className="text-2xl font-bold" style={{ color: "var(--color-txt-1)" }}>{t("help.appName")}</h2>
+                <span
+                  className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-[0.18em]"
+                  style={{ border: "1px solid var(--color-primary-500)", color: "var(--color-primary-300)" }}
+                >
+                  {t("help.docsBadge")}
+                </span>
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-7" style={{ color: "var(--color-txt-3)" }}>
+                {t("help.description")}
+              </p>
+              <span
+                className="mt-3 inline-flex px-3 py-1 text-xs font-mono font-bold tracking-[0.18em] border"
+                style={{ borderColor: "var(--color-border-hi)", color: "var(--color-primary-300)", background: "var(--color-ink-200)" }}
+              >
+                {t("help.release", { version: "1.0.2", core: APP_VERSION })}
+              </span>
+            </div>
           </div>
-          <span className="mt-4 inline-flex px-3 py-1 text-xs font-mono font-bold tracking-[0.18em] border" style={{ borderColor: "var(--color-border-hi)", color: "var(--color-primary-300)", background: "var(--color-ink-200)" }}>
-            {t("help.release", { version: "1.0.2", core: APP_VERSION })}
-          </span>
         </div>
 
-        <div className="px-6 py-5">
-          <InfoRow label={t("help.versionLabel")} value="v1.0.2" />
-          <InfoRow label={t("help.environmentLabel")} value={t("help.environmentValue")} />
-          <InfoRow label={t("help.platformLabel")} value={t("help.platformValue")} />
-          <InfoRow label={t("help.authorLabel")} value="Tapiz Labs" />
-          <InfoRow label={t("help.updatedLabel")} value={t("help.updatedValue")} />
-
-          <div className="mt-5 grid gap-3 md:grid-cols-2">
-            <div className="rounded-sm border p-4" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-200)" }}>
-              <div className="mb-1 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.aboutTitle")}</div>
-              <div className="text-xs leading-6" style={{ color: "var(--color-txt-3)" }}>
-                {t("help.aboutBody")}
-              </div>
+        {/* Details + narrative */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+          <div className="rounded-md border p-5" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}>
+            <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-txt-4)" }}>
+              {t("help.detailsTitle")}
             </div>
-            <div className="rounded-sm border p-4" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-200)" }}>
-              <div className="mb-1 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.releaseTitle")}</div>
-              <div className="text-xs leading-6" style={{ color: "var(--color-txt-3)" }}>
-                {t("help.releaseBody")}
-              </div>
+            <InfoRow label={t("help.versionLabel")} value="v1.0.2" />
+            <InfoRow label={t("help.environmentLabel")} value={t("help.environmentValue")} />
+            <InfoRow label={t("help.platformLabel")} value={t("help.platformValue")} />
+            <InfoRow label={t("help.authorLabel")} value="Tapiz Labs" />
+            <InfoRow label={t("help.updatedLabel")} value={t("help.updatedValue")} last />
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <div className="rounded-md border p-5" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}>
+              <div className="mb-1.5 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.aboutTitle")}</div>
+              <div className="text-sm leading-7" style={{ color: "var(--color-txt-3)" }}>{t("help.aboutBody")}</div>
+            </div>
+            <div className="rounded-md border p-5" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}>
+              <div className="mb-1.5 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.releaseTitle")}</div>
+              <div className="text-sm leading-7" style={{ color: "var(--color-txt-3)" }}>{t("help.releaseBody")}</div>
             </div>
           </div>
         </div>
@@ -276,9 +305,12 @@ function HelpPanel({ t }: { t: (key: string, options?: Record<string, unknown>) 
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function InfoRow({ label, value, last = false }: { label: string; value: string; last?: boolean }) {
   return (
-    <div className="flex items-center justify-between py-3 border-b" style={{ borderColor: "var(--color-border)" }}>
+    <div
+      className="flex items-center justify-between py-3"
+      style={{ borderBottom: last ? "none" : "1px solid var(--color-border)" }}
+    >
       <span className="text-xs font-mono" style={{ color: "var(--color-txt-4)" }}>{label}</span>
       <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{value}</span>
     </div>
