@@ -2,6 +2,7 @@
   "page": {
     "title": "Documents",
     "subtitle": "Créez et modifiez des documents liés à vos matières et exportez-les en PDF.",
+    "info": "Les documents sont organisés par matière. À gauche, vous parcourez les matières, dossiers et fichiers, et à droite, vous modifiez le contenu ou les paramètres PDF.",
     "noSubjects": "Vous n'avez aucune matière active."
   },
   "tabs": {
@@ -15,6 +16,13 @@
   "loading": "Chargement...",
   "notFound": "Document introuvable.",
   "titlePlaceholder": "Titre du document",
+  "workspace": {
+    "subjectsLabel": "Matières et documents",
+    "emptySubject": "Il n'y a pas encore de documents pour cette matière.",
+    "editorTab": "Document",
+    "pdfTab": "Paramètres PDF",
+    "ungroupedYear": "Sans année universitaire"
+  },
   "actions": {
     "newDocument": "Nouveau document",
     "newFolder": "Nouveau dossier",

@@ -2,6 +2,7 @@
   "page": {
     "title": "Documents",
     "subtitle": "Create and edit documents tied to your subjects and export them to PDF.",
+    "info": "Documents are organized by subject. On the left you browse subjects, folders, and files, and on the right you edit content or PDF settings.",
     "noSubjects": "You have no active subjects."
   },
   "tabs": {
@@ -15,6 +16,13 @@
   "loading": "Loading...",
   "notFound": "Document not found.",
   "titlePlaceholder": "Document title",
+  "workspace": {
+    "subjectsLabel": "Subjects and documents",
+    "emptySubject": "There are no documents for this subject yet.",
+    "editorTab": "Document",
+    "pdfTab": "PDF settings",
+    "ungroupedYear": "No academic year"
+  },
   "actions": {
     "newDocument": "New document",
     "newFolder": "New folder",

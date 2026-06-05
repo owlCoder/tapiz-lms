@@ -92,6 +92,7 @@
   },
   "responses": {
     "subtitle": "Válaszok · {{count}} bejegyzés",
+    "actions": "Műveletek",
     "toastUpdated": "Válasz módosítva",
     "toastDeleted": "Válasz törölve",
     "toastDeleteError": "Hiba a válasz törlésekor",

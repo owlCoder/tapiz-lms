@@ -95,7 +95,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, onChan
     >
       {editable && editor && <DocumentToolbar editor={editor} onImageClick={onImageClick} />}
       {/* Scroll area uses the app surface; content flows over stacked white A4 pages (Word feel). */}
-      <div className="flex-1 min-h-0 overflow-y-auto flex justify-center py-6 px-4"
+      <div className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-y-auto flex justify-center py-6 px-4"
         style={{ background: "var(--color-ink-200)" }}>
         <PagedSheet editor={editor} header={header} footer={footer} />
       </div>

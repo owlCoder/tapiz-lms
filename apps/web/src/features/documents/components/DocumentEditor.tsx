@@ -17,6 +17,8 @@ interface Props {
   documentId: number;
 }
 
+type EditorTab = "document" | "pdf";
+
 /** Container: loads a document, manages the edit lease + autosave, and exposes title/PDF actions. */
 export function DocumentEditor({ documentId }: Props) {
   const { t } = useTranslation("documents");
@@ -33,7 +35,7 @@ export function DocumentEditor({ documentId }: Props) {
   const [title, setTitle] = useState("");
   const [headerConfig, setHeaderConfig] = useState<DocumentDraft["headerConfig"]>({});
   const [footerConfig, setFooterConfig] = useState<DocumentDraft["footerConfig"]>({});
-  const [showConfig, setShowConfig] = useState(false);
+  const [activeTab, setActiveTab] = useState<EditorTab>("document");
   const [downloading, setDownloading] = useState(false);
 
   const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable);
@@ -117,8 +119,6 @@ export function DocumentEditor({ documentId }: Props) {
           className="flex-1 min-w-48 font-semibold"
         />
         <SaveStatusIndicator status={status} leaseState={leaseState} />
-        <Button variant="ghost" size="sm" icon={<Icon.Gear size={14} />} onClick={() => setShowConfig((v) => !v)}
-          title={t("pdf.configTitle")}>{t("pdf.config")}</Button>
         <Button variant="secondary" size="sm" icon={<Icon.Download size={14} />} loading={downloading} onClick={onDownloadPdf}>
           {t("pdf.download")}
         </Button>
@@ -130,23 +130,48 @@ export function DocumentEditor({ documentId }: Props) {
         </div>
       )}
 
-      {showConfig && (
+      <div className="flex items-center gap-2">
+        {([
+          ["document", t("workspace.editorTab")],
+          ["pdf", t("workspace.pdfTab")],
+        ] as const).map(([key, label]) => {
+          const isActive = activeTab === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setActiveTab(key)}
+              className="px-4 py-2 text-sm font-medium transition-colors"
+              style={{
+                color: isActive ? "#f8fafc" : "var(--color-txt-3)",
+                background: isActive ? "color-mix(in srgb, #0b1220 72%, var(--color-ink-100))" : "transparent",
+                border: `1px solid ${isActive ? "color-mix(in srgb, var(--color-border-hi) 70%, transparent)" : "var(--color-border)"}`,
+                boxShadow: isActive ? "inset 0 0 0 1px rgba(255,255,255,0.03)" : "none",
+              }}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
+      {activeTab === "pdf" ? (
         <DocumentPdfConfigPanel
           header={headerConfig}
           footer={footerConfig}
           editable={editorEditable}
           onChange={onConfigChange}
         />
+      ) : (
+        <DocumentEditorTiptap
+          key={documentId}
+          content={doc.content ?? EMPTY_DOC}
+          editable={editorEditable}
+          header={headerConfig}
+          footer={footerConfig}
+          onChange={onContentChange}
+        />
       )}
-
-      <DocumentEditorTiptap
-        key={documentId}
-        content={doc.content ?? EMPTY_DOC}
-        editable={editorEditable}
-        header={headerConfig}
-        footer={footerConfig}
-        onChange={onContentChange}
-      />
     </div>
   );
 }

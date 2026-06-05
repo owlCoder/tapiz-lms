@@ -2,6 +2,7 @@
   "page": {
     "title": "Dokumenti",
     "subtitle": "Pravite i uređujte dokumente vezane za predmete i izvozite ih u PDF.",
+    "info": "Dokumenti su organizovani po predmetima. Levo birate predmet, folder i dokument, a desno uređujete sadržaj ili PDF podešavanja.",
     "noSubjects": "Nemate aktivnih predmeta."
   },
   "tabs": {
@@ -15,6 +16,13 @@
   "loading": "Učitavanje...",
   "notFound": "Dokument nije pronađen.",
   "titlePlaceholder": "Naslov dokumenta",
+  "workspace": {
+    "subjectsLabel": "Predmeti i dokumenti",
+    "emptySubject": "Još nema dokumenata za ovaj predmet.",
+    "editorTab": "Dokument",
+    "pdfTab": "PDF podešavanja",
+    "ungroupedYear": "Bez akademske godine"
+  },
   "actions": {
     "newDocument": "Novi dokument",
     "newFolder": "Novi folder",

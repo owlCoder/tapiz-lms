@@ -92,6 +92,7 @@
   },
   "responses": {
     "subtitle": "Réponses · {{count}} entrées",
+    "actions": "Actions",
     "toastUpdated": "Réponse modifiée",
     "toastDeleted": "Réponse supprimée",
     "toastDeleteError": "Erreur lors de la suppression de la réponse",

@@ -1,9 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader, Skeleton, SkeletonPageHeader } from "@tapizlabs/ui";
+import { InfoBanner, PageHeader, SkeletonPageHeader } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import Layout from "../../../shared/components/layout/UILayout";
-import { AssistantSubjectTabs } from "../../../shared/components/shared/AssistantSubjectTabs";
 import { useMySubjects } from "../../../features/subjects";
 import { PlanGate } from "../../../features/plan/PlanGate";
 import { DocumentsWorkspace } from "../../../features/documents";
@@ -15,10 +14,7 @@ export default function DocumentsPage() {
     .filter((s) => s.isActive !== false)
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
-  const defaultId = useMemo(() => subjects[0]?.id ?? null, [subjects]);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const resolvedId = selectedId ?? defaultId;
-  const selected = subjects.find((s) => s.id === resolvedId) ?? null;
+  const hasSubjects = useMemo(() => subjects.length > 0, [subjects]);
 
   return (
     <Layout wide>
@@ -34,22 +30,18 @@ export default function DocumentsPage() {
             />
           )}
 
-          {isLoading ? (
-            <div className="flex gap-2">
-              {[1, 2, 3].map((i) => <Skeleton key={i} className="h-14 w-40" />)}
-            </div>
-          ) : subjects.length === 0 ? (
+          {!isLoading && <InfoBanner text={t("page.info")} />}
+
+          {!isLoading && !hasSubjects ? (
             <div className="py-12 text-center" style={{ border: "1px dashed var(--color-border-hi)" }}>
               <Icon.FileText size={28} style={{ color: "var(--color-txt-4)", margin: "0 auto 8px" }} />
               <p className="text-sm" style={{ color: "var(--color-txt-3)" }}>{t("page.noSubjects")}</p>
             </div>
-          ) : (
-            <AssistantSubjectTabs subjects={subjects} selectedId={resolvedId} onSelect={setSelectedId} />
-          )}
+          ) : null}
 
-          {!isLoading && selected && (
+          {!isLoading && hasSubjects && (
             <div className="flex-1 min-h-0 flex">
-              <DocumentsWorkspace key={selected.id} subjectId={selected.id} />
+              <DocumentsWorkspace subjects={subjects} />
             </div>
           )}
         </div>

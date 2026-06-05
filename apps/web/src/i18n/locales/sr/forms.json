@@ -93,6 +93,7 @@
   },
   "responses": {
     "subtitle": "Odgovori · {{count}} unosa",
+    "actions": "Акције",
     "toastUpdated": "Odgovor izmenjen",
     "toastDeleted": "Odgovor obrisan",
     "toastDeleteError": "Greška pri brisanju odgovora",

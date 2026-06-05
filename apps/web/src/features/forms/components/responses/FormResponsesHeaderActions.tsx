@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Button } from "@tapizlabs/ui";
+import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface FormResponsesHeaderActionsProps {
@@ -8,44 +8,78 @@ interface FormResponsesHeaderActionsProps {
   onToggleResultsPublic: () => void;
   onExportExcel: () => void;
   onExportPdf: () => void;
-  onBack: () => void;
   hasResponses: boolean;
   isResultsPublic: boolean;
   exportingExcel: boolean;
   exportingPdf: boolean;
 }
 
-export function FormResponsesHeaderActions({ onCopyLink, onCopyResultsLink, onToggleResultsPublic, onExportExcel, onExportPdf, onBack, hasResponses, isResultsPublic, exportingExcel, exportingPdf }: FormResponsesHeaderActionsProps) {
+export function FormResponsesHeaderActions({
+  onCopyLink,
+  onCopyResultsLink,
+  onToggleResultsPublic,
+  onExportExcel,
+  onExportPdf,
+  hasResponses,
+  isResultsPublic,
+  exportingExcel,
+  exportingPdf,
+}: FormResponsesHeaderActionsProps) {
   const { t } = useNamespace('forms');
+
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button variant="secondary" icon={<Icon.ChevronLeft size={14} />} onClick={onBack}>
-        {t("back")}
-      </Button>
-      <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
-        {t("copyLink")}
-      </Button>
-      {isResultsPublic ? (
-        <>
-          <Button variant="secondary" icon={<Icon.ExternalLink size={14} />} onClick={onCopyResultsLink}>
-            {t("publicResults.copyLink")}
-          </Button>
-          <Button variant="danger" icon={<Icon.EyeOff size={14} />} onClick={onToggleResultsPublic}>
-            {t("publicResults.unshare")}
-          </Button>
-        </>
-      ) : (
-        <Button variant="secondary" icon={<Icon.ExternalLink size={14} />} onClick={onToggleResultsPublic} disabled={!hasResponses}>
-          {t("publicResults.shareResults")}
-        </Button>
-      )}
-      <Button variant="secondary" icon={<Icon.Table size={14} />} onClick={onExportExcel} loading={exportingExcel} disabled={!hasResponses}>
-        {t("exportExcel")}
-      </Button>
-      <Button variant="secondary" icon={<Icon.Download size={14} />} onClick={onExportPdf} loading={exportingPdf} disabled={!hasResponses}>
-        {t("exportPdf")}
-      </Button>
-    </div>
+    <ActionMenu
+      label={t("responses.actions")}
+      icon={<Icon.Gear size={13} />}
+      buttonVariant="secondary"
+      buttonSize="sm"
+      buttonClassName="h-10 rounded-lg px-4 text-sm whitespace-nowrap"
+      menuStyle={{ minWidth: "15rem" }}
+      items={[
+        {
+          key: "copy-link",
+          label: t("copyLink"),
+          icon: <Icon.Copy size={14} />,
+          onSelect: onCopyLink,
+        },
+        ...(isResultsPublic
+          ? [{
+              key: "copy-results-link",
+              label: t("publicResults.copyLink"),
+              icon: <Icon.ExternalLink size={14} />,
+              onSelect: onCopyResultsLink,
+            }, {
+              key: "unshare-results",
+              label: t("publicResults.unshare"),
+              icon: <Icon.EyeOff size={14} />,
+              danger: true,
+              onSelect: onToggleResultsPublic,
+            }]
+          : [{
+              key: "share-results",
+              label: t("publicResults.shareResults"),
+              icon: <Icon.ExternalLink size={14} />,
+              disabled: !hasResponses,
+              onSelect: onToggleResultsPublic,
+            }]),
+        {
+          key: "export-excel",
+          label: t("exportExcel"),
+          icon: <Icon.Table size={14} />,
+          disabled: !hasResponses,
+          loading: exportingExcel,
+          onSelect: onExportExcel,
+        },
+        {
+          key: "export-pdf",
+          label: t("exportPdf"),
+          icon: <Icon.Download size={14} />,
+          disabled: !hasResponses,
+          loading: exportingPdf,
+          onSelect: onExportPdf,
+        },
+      ]}
+    />
   );
 }
 

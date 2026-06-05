@@ -1,14 +1,14 @@
 // Full responses panel with stats, table, and export actions.
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@tapizlabs/ui";
+import { Button, PageHeader } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
 import { formService } from "../services/formService";
 import { useAuth } from "../../../features/auth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Table, BarChart } from "@tapizlabs/ui";
+import { Table, BarChart, ArrowLeft } from "@tapizlabs/ui";
 import { DetailModal } from "./responses/DetailModal";
 import { EmptyResponses } from "./responses/EmptyResponses";
 import { ErrorState } from "./responses/ErrorState";
@@ -142,32 +142,37 @@ export function FormResponsesView({ form, onBack }: Props) {
         <PageHeader
           title={form.title}
           subtitle={t("responses.subtitle", { count: data?.responses.length ?? "..." })}
-          action={
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+            {(["tabela", "statistika"] as const).map(tab => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+              >
+                {tab === "tabela" ? <><Table size={13} />{t("publicResults.tabTable")}</> : <><BarChart size={13} />{t("publicResults.tabStats")}</>}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" icon={<ArrowLeft size={14} />} onClick={onBack}>
+              {t("back")}
+            </Button>
             <FormResponsesHeaderActions
               onCopyLink={copyLink}
               onCopyResultsLink={copyResultsLink}
               onToggleResultsPublic={() => void handleToggleResultsPublic()}
               onExportExcel={handleExportExcel}
               onExportPdf={handleExportPdf}
-              onBack={onBack}
               hasResponses={!!data && data.responses.length > 0}
               isResultsPublic={isResultsPublic}
               exportingExcel={exportingExcel}
               exportingPdf={exportingPdf}
             />
-          }
-        />
-
-        <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
-          {(["tabela", "statistika"] as const).map(tab => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
-            >
-              {tab === "tabela" ? <><Table size={13} />{t("publicResults.tabTable")}</> : <><BarChart size={13} />{t("publicResults.tabStats")}</>}
-            </button>
-          ))}
+          </div>
         </div>
 
         {activeTab === "tabela" && (

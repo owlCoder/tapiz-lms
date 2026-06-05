@@ -92,6 +92,7 @@
   },
   "responses": {
     "subtitle": "Responses · {{count}} entries",
+    "actions": "Actions",
     "toastUpdated": "Response updated",
     "toastDeleted": "Response deleted",
     "toastDeleteError": "Error deleting response",

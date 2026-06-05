@@ -2,6 +2,7 @@
   "page": {
     "title": "Dokumentumok",
     "subtitle": "Hozzon létre és szerkesszen a tárgyaihoz kapcsolódó dokumentumokat, és exportálja PDF-be.",
+    "info": "A dokumentumok tantárgyak szerint vannak rendezve. Bal oldalon a tantárgyakat, mappákat és fájlokat böngészi, jobb oldalon pedig a tartalmat vagy a PDF-beállításokat szerkeszti.",
     "noSubjects": "Nincs aktív tárgya."
   },
   "tabs": {
@@ -15,6 +16,13 @@
   "loading": "Betöltés...",
   "notFound": "A dokumentum nem található.",
   "titlePlaceholder": "Dokumentum címe",
+  "workspace": {
+    "subjectsLabel": "Tárgyak és dokumentumok",
+    "emptySubject": "Ehhez a tárgyhoz még nincsenek dokumentumok.",
+    "editorTab": "Dokumentum",
+    "pdfTab": "PDF beállítások",
+    "ungroupedYear": "Nincs tanév"
+  },
   "actions": {
     "newDocument": "Új dokumentum",
     "newFolder": "Új mappa",

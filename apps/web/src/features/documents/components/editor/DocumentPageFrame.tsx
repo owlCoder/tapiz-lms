@@ -20,6 +20,7 @@ export function DocumentPageFrame({ pageNumber, pageCount, header, footer }: Pro
 
   return (
     <div className="tapiz-doc-page">
+      <div className="tapiz-doc-page-accent" />
       <div className="tapiz-doc-page-header">
         {headerLines.map((line, i) => (
           <div key={i} className={i === 0 ? "tapiz-doc-page-header-title" : undefined}>{line}</div>
