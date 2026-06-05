@@ -6,9 +6,15 @@ import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 
 interface JwtClaims {
   exp: number;
+  role?: string;
 }
 
 const REFRESH_THRESHOLD_SECONDS = 30 * 60;
+
+// Backend `/auth/refresh` only issues new tokens for these roles; faculty_manager and
+// super_admin get a 403. Attempting refresh for them would fail and wipe a still-valid
+// token, kicking the user to /login mid-session — so skip refresh for unsupported roles.
+const REFRESHABLE_ROLES = new Set(["assistant", "student"]);
 
 let refreshInFlight: Promise<string | null> | null = null;
 
@@ -23,10 +29,12 @@ async function tryRefreshToken(): Promise<string | null> {
   if (!token) return null;
 
   try {
-    const { exp } = jwtDecode<JwtClaims>(token);
+    const { exp, role } = jwtDecode<JwtClaims>(token);
     const secondsLeft = exp - Date.now() / 1000;
 
     if (secondsLeft <= 0) return null;
+    // Unsupported roles can't refresh; keep using the token until it actually expires.
+    if (role && !REFRESHABLE_ROLES.has(role)) return token;
     if (secondsLeft > REFRESH_THRESHOLD_SECONDS) return token;
   } catch {
     return null;
