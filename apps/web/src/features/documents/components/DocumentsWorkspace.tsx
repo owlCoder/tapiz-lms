@@ -116,7 +116,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
 
       <div className="flex flex-1 min-h-0 gap-5">
         <aside
-          className="w-[23rem] shrink-0 flex flex-col min-h-0 overflow-hidden"
+          className="w-92 shrink-0 flex flex-col min-h-0 overflow-hidden"
           style={{
             border: "1px solid var(--color-border-hi)",
             background: "linear-gradient(180deg, var(--color-ink-300) 0%, var(--color-ink-200) 100%)",

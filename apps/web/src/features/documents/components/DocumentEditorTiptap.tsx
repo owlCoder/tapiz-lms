@@ -24,6 +24,9 @@ const PAGE_MARGIN_TOP_MM = 30;
 const PAGE_MARGIN_BOTTOM_MM = 22;
 const PAGE_CONTENT_PX = (297 - PAGE_MARGIN_TOP_MM - PAGE_MARGIN_BOTTOM_MM) * MM;
 
+const alignClass = (align: "left" | "center" | "right") =>
+  align === "center" ? "tapiz-doc-footer-center" : align === "right" ? "tapiz-doc-footer-right" : "tapiz-doc-footer-left";
+
 interface Props {
   content: TiptapDoc;
   editable: boolean;
@@ -103,8 +106,13 @@ export function DocumentEditorTiptap({ content, editable, header, footer, onChan
           footer={footer}
           zoom={zoom}
           headerLabel={t("pdf.header")}
-          pageOfLabel={t("editor.pageOf", { n: "__n__", total: "__total__" })}
-          stampLabel={t("pdf.stamp")}
+          markLabel={t("pdf.generatedMark")}
+          formatPage={(n, total) => {
+            const fmt = footer.pageNumberFormat ?? "withTotal";
+            if (fmt === "plain") return String(n);
+            if (fmt === "withLabel") return t("editor.pageOf", { n, total });
+            return t("editor.pageOfShort", { n, total });
+          }}
         />
       </div>
       <ZoomControl zoom={zoom} onZoom={setZoom} />
@@ -157,14 +165,14 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
   );
 }
 
-function SinglePageSheet({ editor, header, footer, zoom, headerLabel, pageOfLabel, stampLabel }: {
+function SinglePageSheet({ editor, header, footer, zoom, headerLabel, markLabel, formatPage }: {
   editor: ReturnType<typeof useEditor>;
   header: HeaderConfig;
   footer: FooterConfig;
   zoom: number;
   headerLabel: string;
-  pageOfLabel: string;
-  stampLabel: string;
+  markLabel: string;
+  formatPage: (currentPage: number, pageCount: number) => string;
 }) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<HTMLDivElement | null>(null);
@@ -228,6 +236,7 @@ function SinglePageSheet({ editor, header, footer, zoom, headerLabel, pageOfLabe
             ) : (
               <div className="tapiz-doc-sheet-muted">{headerLabel}</div>
             )}
+            <span className="tapiz-doc-sheet-header-mark">{markLabel}</span>
           </div>
 
           <div ref={measureRef} className="tapiz-doc-flow">
@@ -235,13 +244,16 @@ function SinglePageSheet({ editor, header, footer, zoom, headerLabel, pageOfLabe
           </div>
 
           <div className="tapiz-doc-sheet-footer">
-            <span className="tapiz-doc-sheet-footer-text">{footer.customText?.trim() || " "}</span>
-            {footer.showPageNumber && (
-              <span className="tapiz-doc-sheet-footer-num">
-                {pageOfLabel.replace("__n__", String(currentPage)).replace("__total__", String(pageCount))}
+            {footer.customText?.trim() && (
+              <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.customTextAlign ?? "left")}`}>
+                {footer.customText.trim()}
               </span>
             )}
-            <span className="tapiz-doc-sheet-stamp">{stampLabel}</span>
+            {footer.showPageNumber && (
+              <span className={`tapiz-doc-sheet-footer-item ${alignClass(footer.pageNumberAlign ?? "right")}`}>
+                {formatPage(currentPage, pageCount)}
+              </span>
+            )}
           </div>
         </div>
       </div>
