@@ -23,7 +23,7 @@ function ToolbarButton({ active, disabled, onClick, title, children, wide = fals
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className={`${wide ? "min-w-[54px]" : "w-8"} ${label ? "h-auto min-h-8 px-2 py-1.5 flex-col gap-1" : "h-8"} flex items-center justify-center text-xs font-medium rounded-sm transition-colors`}
+      className={`${wide ? "min-w-[46px]" : "w-7"} ${label ? "h-auto min-h-7 px-1 py-0.5 flex-col gap-0.5" : "h-7"} flex items-center justify-center text-xs font-medium rounded-sm transition-colors`}
       style={{
         color: disabled ? "rgba(148,163,184,.35)" : active ? "var(--color-primary-300)" : "var(--color-txt-2)",
         background: active ? "rgba(69, 211, 255, 0.08)" : "transparent",
@@ -37,21 +37,21 @@ function ToolbarButton({ active, disabled, onClick, title, children, wide = fals
 }
 
 function GroupDivider() {
-  return <div className="w-px self-stretch" style={{ background: "rgba(255,255,255,0.09)" }} />;
+  return <div className="w-px self-stretch" style={{ background: "var(--color-border)" }} />;
 }
 
 function RibbonGroup({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <div
-      className={`flex min-h-[104px] min-w-[120px] flex-col justify-between px-3 py-2 ${className}`}
+      className={`flex min-h-[74px] min-w-[108px] flex-col justify-between px-2 py-1 ${className}`}
       style={{
-        borderRight: "1px solid rgba(255,255,255,0.09)",
+        borderRight: "1px solid var(--color-border)",
       }}
     >
-      <div className="flex flex-wrap items-start gap-1">
+      <div className="flex flex-wrap items-start gap-0.5">
         {children}
       </div>
-      <div className="pt-1 text-[9px] text-center font-medium uppercase tracking-[0.1em]" style={{ color: "#97a2b6" }}>
+      <div className="pt-0.5 text-[7px] text-center font-medium uppercase tracking-[0.08em]" style={{ color: "var(--color-txt-4)" }}>
         {label}
       </div>
     </div>
@@ -107,14 +107,14 @@ function ClipboardActionButton({
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-xs transition-colors"
+      className="flex items-center gap-1 rounded-sm px-1 py-0.5 text-xs transition-colors"
       style={{
         color: disabled ? "rgba(148,163,184,.35)" : "var(--color-txt-2)",
         background: "transparent",
       }}
     >
-      <span className="inline-flex h-5 w-5 items-center justify-center">{children}</span>
-      <span className="text-[11px] leading-none">{label}</span>
+      <span className="inline-flex h-4 w-4 items-center justify-center">{children}</span>
+      <span className="text-[10px] leading-none">{label}</span>
     </button>
   );
 }
@@ -133,7 +133,7 @@ function ToolbarSelect<T extends string>({ value, title, onChange, options, widt
       title={title}
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
-      className="h-8 rounded-sm px-2 text-xs outline-none"
+      className="h-7 rounded-sm px-2 text-xs outline-none"
       style={{
         width,
         color: "var(--color-txt-1)",
@@ -142,7 +142,7 @@ function ToolbarSelect<T extends string>({ value, title, onChange, options, widt
       }}
     >
       {options.map((o) => (
-        <option key={o.value} value={o.value} style={{ background: "#151b24" }}>{o.label}</option>
+        <option key={o.value} value={o.value}>{o.label}</option>
       ))}
     </select>
   );
@@ -154,7 +154,7 @@ function ColorControl({ title, value, glyph, onPick }: {
   return (
     <label
       title={title}
-      className="flex h-8 w-8 cursor-pointer flex-col items-center justify-center rounded-sm"
+      className="flex h-7 w-7 cursor-pointer flex-col items-center justify-center rounded-sm"
       style={{ color: "var(--color-txt-2)" }}
     >
       <span className="text-xs leading-none">{glyph}</span>
@@ -169,12 +169,12 @@ function ColorControl({ title, value, glyph, onPick }: {
   );
 }
 
-function PasteButton() {
+function PasteButton({ label }: { label: string }) {
   return (
     <button
       type="button"
       disabled
-      className="flex h-[64px] w-[56px] flex-col items-center justify-center rounded-sm border"
+      className="flex h-[50px] w-[46px] flex-col items-center justify-center rounded-sm border"
       style={{
         color: "var(--color-txt-1)",
         borderColor: "var(--color-border)",
@@ -182,7 +182,7 @@ function PasteButton() {
       }}
     >
       <Icon.Clipboard size={18} style={{ color: "var(--color-primary-300)" }} />
-      <span className="mt-1 text-[10px] leading-none">Paste</span>
+      <span className="mt-1 text-[9px] leading-none">{label}</span>
     </button>
   );
 }
@@ -249,18 +249,18 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
 
   return (
     <div
-      className="flex flex-wrap items-stretch gap-0 overflow-x-auto px-2 py-2"
+      className="flex flex-wrap items-stretch gap-0 overflow-x-auto px-1 py-1"
       style={{
-        borderBottom: "1px solid var(--color-border)",
-        background: "linear-gradient(180deg, var(--color-ink-300) 0%, var(--color-ink-200) 100%)",
+        borderBottom: "1px solid rgba(255,255,255,0.07)",
+        background: "linear-gradient(180deg, #171f2b 0%, #1b2431 100%)",
       }}
     >
       {mode === "home" && (
         <>
-      <RibbonGroup label={t("editor.groupClipboard")} className="min-w-[220px] flex-1">
-        <div className="flex items-start gap-3">
-          <PasteButton />
-          <div className="grid flex-1 grid-cols-1 gap-1 pt-0.5">
+      <RibbonGroup label={t("editor.groupClipboard")} className="min-w-[168px] flex-[0.82]">
+        <div className="flex items-start gap-1.5">
+          <PasteButton label={t("editor.paste")} />
+          <div className="grid flex-1 grid-cols-1 gap-0.5 pt-0.5">
             <ClipboardActionButton title={t("editor.cut")} label={t("editor.cut")} onClick={() => { void cutSelection(); }}>
               <CutIcon />
             </ClipboardActionButton>
@@ -274,19 +274,19 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
         </div>
       </RibbonGroup>
 
-      <RibbonGroup label={t("editor.groupFont")} className="min-w-[520px] flex-[2.4]">
-        <div className="flex flex-wrap items-center gap-1 w-full">
+      <RibbonGroup label={t("editor.groupFont")} className="min-w-[420px] flex-[2.5]">
+        <div className="flex flex-wrap items-center gap-0.5 w-full">
           <ToolbarSelect
             title={t("editor.fontFamily")}
             value={currentFontFamily || "DejaVu Sans"}
-            width={154}
+            width={156}
             onChange={(v) => editor.chain().focus().setFontFamily(v).run()}
             options={FONT_FAMILIES.map((f) => ({ value: f, label: f }))}
           />
           <ToolbarSelect
             title={t("editor.fontSize")}
             value={currentFontSize.replace("px", "") || "15"}
-            width={84}
+            width={88}
             onChange={(v) => editor.chain().focus().setFontSize(`${v}px`).run()}
             options={FONT_SIZES.map((s) => ({ value: String(s), label: String(s) }))}
           />
@@ -303,10 +303,8 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
           <ToolbarButton active={editor.isActive("bold")} title={t("editor.bold")} onClick={() => editor.chain().focus().toggleBold().run()}><span className="font-bold">B</span></ToolbarButton>
           <ToolbarButton active={editor.isActive("italic")} title={t("editor.italic")} onClick={() => editor.chain().focus().toggleItalic().run()}><span className="italic">I</span></ToolbarButton>
           <ToolbarButton active={editor.isActive("underline")} title={t("editor.underline")} onClick={() => editor.chain().focus().toggleUnderline().run()}><span className="underline">U</span></ToolbarButton>
-          <GroupDivider />
           <ColorControl title={t("editor.textColor")} glyph="A" value={currentColor} onPick={(hex) => editor.chain().focus().setColor(hex).run()} />
           <ColorControl title={t("editor.highlight")} glyph="▌" value={currentHighlight} onPick={(hex) => editor.chain().focus().toggleHighlight({ color: hex }).run()} />
-          <GroupDivider />
           <ToolbarButton title={t("editor.caseTransform")} onClick={() => applyCaseTransform(editor, "upper")}>Aa</ToolbarButton>
         </div>
       </RibbonGroup>
@@ -315,8 +313,8 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
 
       {mode === "insert" && (
         <>
-      <RibbonGroup label={t("editor.groupParagraph")} className="min-w-[280px] flex-[2]">
-        <div className="flex items-center gap-1">
+      <RibbonGroup label={t("editor.groupParagraph")} className="min-w-[236px] flex-[1.7]">
+        <div className="flex items-center gap-0.5">
           <ToolbarButton active={editor.isActive("bulletList")} title={t("editor.bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}><Glyph>•≡</Glyph></ToolbarButton>
           <ToolbarButton active={editor.isActive("orderedList")} title={t("editor.orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}><Glyph>1≡</Glyph></ToolbarButton>
           <ToolbarButton active={editor.isActive("blockquote")} title={t("editor.blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()}><Glyph>"</Glyph></ToolbarButton>
@@ -326,15 +324,15 @@ export function DocumentToolbar({ editor, onImageClick, mode }: Props) {
           <ToolbarButton active={editor.isActive({ textAlign: "right" })} title={t("editor.alignRight")} onClick={() => editor.chain().focus().setTextAlign("right").run()}><Glyph>≡</Glyph></ToolbarButton>
           <ToolbarButton active={editor.isActive({ textAlign: "justify" })} title={t("editor.alignJustify")} onClick={() => editor.chain().focus().setTextAlign("justify").run()}><Glyph>▤</Glyph></ToolbarButton>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <ToolbarButton title={t("editor.outdent")} onClick={() => editor.chain().focus().outdent().run()}><Glyph>⇤</Glyph></ToolbarButton>
           <ToolbarButton title={t("editor.indent")} onClick={() => editor.chain().focus().indent().run()}><Glyph>⇥</Glyph></ToolbarButton>
           <ToolbarButton title={t("editor.horizontalRule")} onClick={() => editor.chain().focus().setHorizontalRule().run()}><Glyph>―</Glyph></ToolbarButton>
         </div>
       </RibbonGroup>
 
-      <RibbonGroup label={t("editor.groupInsert")} className="min-w-[220px] flex-1">
-        <div className="flex items-center gap-1">
+      <RibbonGroup label={t("editor.groupInsert")} className="min-w-[172px] flex-[0.88]">
+        <div className="flex items-center gap-0.5">
           <div className="relative">
             <ToolbarButton active={tablePickerOpen} title={t("editor.table")} onClick={() => setTablePickerOpen((o) => !o)}><Glyph>⊞</Glyph></ToolbarButton>
             {tablePickerOpen && (

@@ -1,184 +1,182 @@
-/*
- * Discrete A4 "Word page" layout for the Documents editor. The app is dark-themed, but a document
- * should look like the printed page (and match the PDF export), so pages are white with dark text.
- *
- * Structure: a stack of full-height A4 page frames (.tapiz-doc-page) is rendered behind a single
- * continuous editor column (.tapiz-doc-flow). Each frame draws its own header/footer band as opaque
- * white strips, which also mask the flowing text at page boundaries so the break reads cleanly.
- * Base ProseMirror block styling lives here because Tailwind's preflight strips list markers/headings.
- */
-
 :root {
   --doc-page-w: 210mm;
   --doc-page-h: 297mm;
   --doc-margin-x: 18mm;
-  --doc-margin-top: 36mm;    /* header band height */
-  --doc-margin-bottom: 26mm; /* footer band height */
-  --doc-viewport-pad: 28px;
-  /* Frames are contiguous (gap 0) so the single editor column stays geometrically aligned with the
-     page frames across boundaries; the white footer+header bands form the visual page break. */
-  --doc-page-gap: 0px;
-}
-
-.tapiz-doc-pages {
-  position: relative;
-  width: 100%;
-  max-width: var(--doc-page-w);
-  padding-block: var(--doc-viewport-pad);
+  --doc-header-h: 32mm;
+  --doc-footer-h: 24mm;
+  --doc-body-h: calc(var(--doc-page-h) - var(--doc-header-h) - var(--doc-footer-h));
 }
 
 .tapiz-doc-scroll-shell {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: var(--doc-viewport-pad);
-  scroll-padding-bottom: var(--doc-viewport-pad);
-  align-items: flex-start;
-  height: calc(var(--doc-page-h) + (var(--doc-viewport-pad) * 2));
-  max-height: calc(var(--doc-page-h) + (var(--doc-viewport-pad) * 2));
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable both-edges;
-}
-
-/* Stack of visual page frames behind the text. */
-.tapiz-doc-frames {
   display: flex;
-  flex-direction: column;
-  gap: var(--doc-page-gap);
+  justify-content: center;
+  align-items: flex-start;
 }
 
-.tapiz-doc-page {
-  position: relative;
+.tapiz-doc-sheet-shell {
   width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.tapiz-doc-sheet {
+  position: relative;
+  width: min(100%, var(--doc-page-w));
   height: var(--doc-page-h);
   background: #ffffff;
-  color: #111827; /* gray-900, matches PDF body color */
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  border-radius: 2px;
+  color: #111827;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
+  border: 1px solid #d9e2ec;
   overflow: hidden;
-  animation: tapiz-page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
-.tapiz-doc-page-accent {
+.tapiz-doc-sheet-accent {
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
   background: linear-gradient(180deg, #22d3ee 0%, #0891b2 100%);
-  z-index: 3;
 }
 
-/* Page boundary line between contiguous pages (a soft groove like Word's page edge). */
-.tapiz-doc-page + .tapiz-doc-page {
-  border-top: 1px solid #cbd5e1; /* slate-300 */
-  box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.18), 0 2px 12px rgba(0, 0, 0, 0.35);
-}
-
-/* Opaque header/footer bands — these also mask flowing text at the top/bottom of each page. */
-.tapiz-doc-page-header,
-.tapiz-doc-page-footer {
-  position: absolute;
-  left: var(--doc-margin-x);
-  right: var(--doc-margin-x);
-  background: #ffffff;
+.tapiz-doc-sheet-header,
+.tapiz-doc-sheet-footer {
+  position: relative;
   z-index: 2;
+  background: #ffffff;
+  padding-inline: var(--doc-margin-x);
 }
-.tapiz-doc-page-header {
-  top: 0;
-  height: var(--doc-margin-top);
+
+.tapiz-doc-sheet-header {
+  min-height: var(--doc-header-h);
   padding-top: 10mm;
   padding-bottom: 5mm;
+  border-bottom: 1px solid #d6dee8;
+}
+
+.tapiz-doc-sheet-header-lines {
   font-size: 11px;
   line-height: 1.35;
-  color: #374151; /* gray-700 */
-  border-bottom: 1px solid #cbd5e1;
-  background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(248,250,252,0.98) 100%);
-}
-.tapiz-doc-page-header-title { font-weight: 700; color: #111827; }
-
-.tapiz-doc-page-footer {
-  bottom: 0;
-  height: var(--doc-margin-bottom);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 5mm;
-  padding-bottom: 8mm;
-  font-size: 10px;
-  color: #6b7280; /* gray-500 */
-  border-top: 1px solid #cbd5e1;
-  background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(248,250,252,1) 100%);
-}
-.tapiz-doc-page-footer-text { flex: 1; }
-.tapiz-doc-page-footer-num { white-space: nowrap; }
-.tapiz-doc-page-stamp { white-space: nowrap; font-style: italic; color: #9ca3af; }
-
-@keyframes tapiz-page-in {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  color: #374151;
 }
 
-/*
- * Editor text column, overlaid on the page frames. Left/right insets match the page side margins;
- * the top inset matches the header band; bottom padding leaves room for the last page's footer.
- */
+.tapiz-doc-sheet-header-title {
+  font-weight: 700;
+  color: #111827;
+}
+
+.tapiz-doc-sheet-body-scroll {
+  height: var(--doc-body-h);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.9) 0%, rgba(255,255,255,1) 12%, rgba(255,255,255,1) 88%, rgba(248, 250, 252, 0.9) 100%);
+  scrollbar-gutter: stable;
+}
+
 .tapiz-doc-flow {
-  position: absolute;
-  top: 0;
-  left: var(--doc-margin-x);
-  right: var(--doc-margin-x);
-  padding-top: var(--doc-margin-top);
-  padding-bottom: var(--doc-margin-bottom);
-  z-index: 1;
+  min-height: 100%;
+  padding: 14mm var(--doc-margin-x) 12mm;
   color: #111827;
 }
 
 .tapiz-doc-flow .ProseMirror {
   outline: none;
-  min-height: calc(var(--doc-page-h) - var(--doc-margin-top) - var(--doc-margin-bottom));
+  min-height: calc(var(--doc-body-h) - 26mm);
   font-family: "DejaVu Sans", Arial, sans-serif;
   font-size: 15px;
-  line-height: 1.5;
-  color: #111827;
+  line-height: 1.52;
+  color: #111827 !important;
   caret-color: #111827;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
-.tapiz-doc-flow .ProseMirror > * + * { margin-top: 0.6em; }
-.tapiz-doc-flow .ProseMirror p,
-.tapiz-doc-flow .ProseMirror li,
-.tapiz-doc-flow .ProseMirror div,
-.tapiz-doc-flow .ProseMirror span {
+.tapiz-doc-flow .ProseMirror * {
   color: inherit;
 }
 
-.tapiz-doc-flow .ProseMirror h1 { font-size: 1.9em; font-weight: 700; line-height: 1.2; }
-.tapiz-doc-flow .ProseMirror h2 { font-size: 1.5em; font-weight: 700; line-height: 1.25; }
-.tapiz-doc-flow .ProseMirror h3 { font-size: 1.2em; font-weight: 700; line-height: 1.3; }
+.tapiz-doc-flow .ProseMirror > * + * {
+  margin-top: 0.58em;
+}
+
+.tapiz-doc-flow .ProseMirror h1 {
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.tapiz-doc-flow .ProseMirror h2 {
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tapiz-doc-flow .ProseMirror h3 {
+  font-size: 1.28em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tapiz-doc-flow .ProseMirror h4 {
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.tapiz-doc-flow .ProseMirror h5 {
+  font-size: 1.04em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tapiz-doc-flow .ProseMirror h6 {
+  font-size: 0.96em;
+  font-weight: 700;
+  line-height: 1.3;
+}
 
 .tapiz-doc-flow .ProseMirror ul,
-.tapiz-doc-flow .ProseMirror ol { padding-left: 1.6em; }
-.tapiz-doc-flow .ProseMirror ul { list-style: disc; }
-.tapiz-doc-flow .ProseMirror ol { list-style: decimal; }
-.tapiz-doc-flow .ProseMirror li { margin: 0.15em 0; }
-.tapiz-doc-flow .ProseMirror li > p { margin: 0; }
+.tapiz-doc-flow .ProseMirror ol {
+  padding-left: 1.6em;
+}
+
+.tapiz-doc-flow .ProseMirror ul {
+  list-style: disc;
+}
+
+.tapiz-doc-flow .ProseMirror ol {
+  list-style: decimal;
+}
+
+.tapiz-doc-flow .ProseMirror li {
+  margin: 0.14em 0;
+}
+
+.tapiz-doc-flow .ProseMirror li > p {
+  margin: 0;
+}
 
 .tapiz-doc-flow .ProseMirror blockquote {
-  border-left: 3px solid var(--color-primary-400, #0891b2);
+  border-left: 3px solid #0ea5c9;
   padding-left: 1em;
-  color: #374151; /* gray-700 */
+  color: #475569;
   font-style: italic;
 }
 
 .tapiz-doc-flow .ProseMirror hr {
   border: none;
-  border-top: 1px solid #d1d5db; /* gray-300 */
+  border-top: 1px solid #d1d5db;
   margin: 1em 0;
 }
 
-.tapiz-doc-flow .ProseMirror sub { vertical-align: sub; font-size: 0.75em; }
-.tapiz-doc-flow .ProseMirror sup { vertical-align: super; font-size: 0.75em; }
+.tapiz-doc-flow .ProseMirror sub {
+  vertical-align: sub;
+  font-size: 0.75em;
+}
+
+.tapiz-doc-flow .ProseMirror sup {
+  vertical-align: super;
+  font-size: 0.75em;
+}
 
 .tapiz-doc-flow .ProseMirror table {
   border-collapse: collapse;
@@ -186,28 +184,62 @@
   margin: 0.5em 0;
   table-layout: fixed;
 }
+
 .tapiz-doc-flow .ProseMirror th,
 .tapiz-doc-flow .ProseMirror td {
-  /* Force light cells; without this the dark app theme bleeds through and cells render black. */
-  border: 1px solid #111827; /* gray-900 — visible black grid (Word feel) */
-  background: #ffffff;
-  color: #111827;
+  border: 1px solid #111827;
+  background: #ffffff !important;
+  color: #111827 !important;
   padding: 4px 8px;
   vertical-align: top;
 }
+
 .tapiz-doc-flow .ProseMirror th {
-  background: #f3f4f6; /* gray-100 */
+  background: #f3f4f6 !important;
   font-weight: 600;
   text-align: left;
 }
+
 .tapiz-doc-flow .ProseMirror .selectedCell::after {
   background: rgba(14, 165, 201, 0.12);
 }
 
 .tapiz-doc-flow .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
-  color: #9ca3af; /* gray-400 */
+  color: #9ca3af;
   pointer-events: none;
   height: 0;
   float: left;
+}
+
+.tapiz-doc-sheet-footer {
+  min-height: var(--doc-footer-h);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: end;
+  gap: 10px;
+  padding-top: 5mm;
+  padding-bottom: 8mm;
+  border-top: 1px solid #d6dee8;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.tapiz-doc-sheet-footer-text {
+  min-width: 0;
+}
+
+.tapiz-doc-sheet-footer-num,
+.tapiz-doc-sheet-stamp {
+  white-space: nowrap;
+}
+
+.tapiz-doc-sheet-stamp {
+  font-style: italic;
+  color: #94a3b8;
+}
+
+.tapiz-doc-sheet-muted {
+  color: #94a3b8;
+  font-size: 11px;
 }

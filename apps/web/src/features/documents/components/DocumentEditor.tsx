@@ -107,11 +107,16 @@ export function DocumentEditor({ documentId }: Props) {
   return (
     <div
       className="flex flex-col flex-1 min-h-0 overflow-hidden"
-      style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+      style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)", boxShadow: "0 18px 40px rgba(15, 23, 42, 0.16)" }}
     >
-      <div style={{ background: "linear-gradient(180deg, var(--color-ink-300) 0%, #121922 100%)", borderBottom: "1px solid var(--color-border)" }}>
-        <div className="flex items-center gap-4 px-4 py-2.5" style={{ color: "#f8fafc" }}>
-          <div className="flex items-center gap-3 min-w-0">
+      <div
+        style={{
+          background: "linear-gradient(180deg, #121923 0%, #171f2b 100%)",
+          borderBottom: "1px solid rgba(255,255,255,0.07)",
+        }}
+      >
+        <div className="flex items-center gap-2.5 px-3 py-1.5" style={{ color: "var(--color-txt-1)" }}>
+          <div className="flex items-center gap-2 min-w-0">
             <span
               className="flex h-6 w-6 items-center justify-center rounded-sm text-[11px] font-bold"
               style={{ background: "var(--color-primary-300)", color: "#08111c" }}
@@ -119,8 +124,8 @@ export function DocumentEditor({ documentId }: Props) {
               W
             </span>
             <div
-              className="flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-medium"
-              style={{ background: "rgba(69, 211, 255, 0.08)", color: "var(--color-txt-2)", border: "1px solid rgba(69, 211, 255, 0.14)" }}
+              className="flex items-center gap-2 rounded-full px-2 py-0.5 text-[11px] font-medium"
+              style={{ background: "rgba(69, 211, 255, 0.1)", color: "#d7dee8", border: "1px solid rgba(69, 211, 255, 0.18)" }}
             >
               <span>{t("workspace.autosave")}</span>
               <span
@@ -130,18 +135,18 @@ export function DocumentEditor({ documentId }: Props) {
                 <span className="ml-auto h-3 w-3 rounded-full" style={{ background: "var(--color-primary-300)" }} />
               </span>
             </div>
-            <button type="button" onClick={onManualSave} className="text-sm opacity-80" title={t("actions.saveNow")} style={{ color: "var(--color-txt-2)" }}><SaveGlyph /></button>
-            <button type="button" onClick={() => editorInstance?.chain().focus().undo().run()} className="text-sm opacity-80" title={t("editor.undo")} style={{ color: "var(--color-txt-2)" }}>↶</button>
-            <button type="button" onClick={() => editorInstance?.chain().focus().redo().run()} className="text-sm opacity-80" title={t("editor.redo")} style={{ color: "var(--color-txt-2)" }}>↷</button>
+            <button type="button" onClick={onManualSave} className="text-sm opacity-80 transition-opacity hover:opacity-100" title={t("actions.saveNow")} style={{ color: "#c7d0dc" }}><SaveGlyph /></button>
+            <button type="button" onClick={() => editorInstance?.chain().focus().undo().run()} className="text-sm opacity-80 transition-opacity hover:opacity-100" title={t("editor.undo")} style={{ color: "#c7d0dc" }}>↶</button>
+            <button type="button" onClick={() => editorInstance?.chain().focus().redo().run()} className="text-sm opacity-80 transition-opacity hover:opacity-100" title={t("editor.redo")} style={{ color: "#c7d0dc" }}>↷</button>
           </div>
           <div className="min-w-0 flex-1 text-center">
-            <div className="min-w-0 text-sm truncate" style={{ color: "var(--color-txt-1)" }}>{doc.title} - Word</div>
+            <div className="min-w-0 text-sm truncate" style={{ color: "#f8fafc" }}>{doc.title} - Word</div>
           </div>
           <div className="shrink-0 text-xs font-semibold flex items-center gap-3">
             <SaveStatusIndicator status={status} leaseState={leaseState} />
           </div>
         </div>
-        <div className="flex items-end gap-5 px-4 pt-1" style={{ color: "var(--color-txt-2)" }}>
+        <div className="flex items-end gap-4 px-3 pt-0.5" style={{ color: "#b6c2d2" }}>
           {RIBBON_TABS.map((tab) => {
             const isActive = activeTab === tab;
             const disabled = DISABLED_TABS.includes(tab);
@@ -151,9 +156,11 @@ export function DocumentEditor({ documentId }: Props) {
                 type="button"
                 disabled={disabled}
                 onClick={() => !disabled && setActiveTab(tab)}
-                className="pb-2 text-sm font-medium capitalize"
+                className="pb-1.5 text-sm font-medium capitalize transition-opacity"
                 style={{
-                  color: disabled ? "var(--color-txt-4)" : isActive ? "var(--color-txt-1)" : "var(--color-txt-3)",
+                  // TODO: remove reduced-opacity disabled styling once these tabs are implemented in v2.
+                  color: disabled ? "#8b97a8" : isActive ? "#f8fafc" : "#b6c2d2",
+                  opacity: disabled ? 0.46 : 1,
                   borderBottom: isActive ? "3px solid var(--color-primary-300)" : "3px solid transparent",
                 }}
               >

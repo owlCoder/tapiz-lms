@@ -1,4 +1,5 @@
 import { useEditor, EditorContent, type Content } from "@tiptap/react";
+import { useTranslation } from "react-i18next";
 import StarterKit from "@tiptap/starter-kit";
 import { Underline } from "@tiptap/extension-underline";
 import { Table } from "@tiptap/extension-table";
@@ -10,19 +11,17 @@ import { Highlight } from "@tiptap/extension-highlight";
 import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
 import { TextAlign } from "@tiptap/extension-text-align";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Indent } from "./editor/indentExtension";
 import "./editor/documentSheet.css";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig } from "../models/DocumentConfig";
-import { usePageCount } from "../hooks/usePageCount";
-import { DocumentPageFrame } from "./editor/DocumentPageFrame";
 import type { Editor } from "@tiptap/react";
 
 // A4 geometry in CSS px (96 dpi: 1mm = 3.7795px). Content height = page height minus top+bottom margins.
 const MM = 3.779528;
-const PAGE_MARGIN_TOP_MM = 30;    // leaves room for the header band
-const PAGE_MARGIN_BOTTOM_MM = 22; // leaves room for the footer band
+const PAGE_MARGIN_TOP_MM = 30;
+const PAGE_MARGIN_BOTTOM_MM = 22;
 const PAGE_CONTENT_PX = (297 - PAGE_MARGIN_TOP_MM - PAGE_MARGIN_BOTTOM_MM) * MM;
 
 interface Props {
@@ -42,6 +41,7 @@ interface Props {
  * server sanitizer and rendered by the PDF generator so the export stays WYSIWYG.
  */
 export function DocumentEditorTiptap({ content, editable, header, footer, onChange, onReady }: Props) {
+  const { t } = useTranslation("documents");
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -92,40 +92,105 @@ export function DocumentEditorTiptap({ content, editable, header, footer, onChan
       className="flex flex-col flex-1 min-h-0"
       style={{ border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
     >
-      {/* Scroll area uses the app surface; content flows over stacked white A4 pages (Word feel). */}
-      <div className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-y-auto flex justify-center py-6 px-4"
-        style={{ background: "var(--color-ink-200)" }}>
-        <PagedSheet editor={editor} header={header} footer={footer} />
+      <div
+        className="tapiz-doc-scroll-shell flex-1 min-h-0 overflow-hidden px-4 py-5"
+        style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--color-ink-200) 96%, transparent) 0%, color-mix(in srgb, var(--color-ink-100) 98%, transparent) 100%)" }}
+      >
+        <SinglePageSheet
+          editor={editor}
+          header={header}
+          footer={footer}
+          headerLabel={t("pdf.header")}
+          pageOfLabel={t("editor.pageOf", { n: "__n__", total: "__total__" })}
+          stampLabel={t("pdf.stamp")}
+        />
       </div>
     </div>
   );
 }
 
-/**
- * Renders the document as a vertical stack of discrete A4 pages — each with its own header/footer
- * band — and flows the single editor column over them. As the content grows past a page's printable
- * area, another page frame appears (smooth transition). One editor instance is kept for content
- * integrity; the page frames are a visual layer beneath the text, not real content splits.
- */
-function PagedSheet({ editor, header, footer }: {
-  editor: ReturnType<typeof useEditor>; header: HeaderConfig; footer: FooterConfig;
+function SinglePageSheet({ editor, header, footer, headerLabel, pageOfLabel, stampLabel }: {
+  editor: ReturnType<typeof useEditor>;
+  header: HeaderConfig;
+  footer: FooterConfig;
+  headerLabel: string;
+  pageOfLabel: string;
+  stampLabel: string;
 }) {
+  const viewportRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<HTMLDivElement | null>(null);
-  const { pages } = usePageCount(measureRef, PAGE_CONTENT_PX);
+  const [pageCount, setPageCount] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    if (!editor) return;
+    const viewport = viewportRef.current;
+    const contentEl = measureRef.current?.querySelector(".ProseMirror") as HTMLElement | null;
+    if (!viewport || !contentEl) return;
+
+    const updatePages = () => {
+      const total = Math.max(1, Math.ceil(contentEl.scrollHeight / PAGE_CONTENT_PX) || 1);
+      setPageCount(total);
+      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / PAGE_CONTENT_PX) + 1));
+      setCurrentPage(nextPage);
+    };
+
+    updatePages();
+    const onScroll = () => {
+      const total = Math.max(1, Math.ceil(contentEl.scrollHeight / PAGE_CONTENT_PX) || 1);
+      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / PAGE_CONTENT_PX) + 1));
+      setCurrentPage((prev) => (prev === nextPage ? prev : nextPage));
+    };
+
+    const ro = new ResizeObserver(updatePages);
+    ro.observe(contentEl);
+    viewport.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      ro.disconnect();
+      viewport.removeEventListener("scroll", onScroll);
+    };
+  }, [editor]);
 
   if (!editor) return null;
 
+  const headerLines = [header.universityName, header.facultyName, header.subjectName, header.academicYear]
+    .filter((line): line is string => !!line && line.trim().length > 0);
+
   return (
-    <div className="tapiz-doc-pages">
-      {/* Visual page frames (one A4 each) stacked behind the editor text. */}
-      <div className="tapiz-doc-frames" aria-hidden>
-        {Array.from({ length: pages }).map((_, i) => (
-          <DocumentPageFrame key={i} pageNumber={i + 1} pageCount={pages} header={header} footer={footer} />
-        ))}
-      </div>
-      {/* The single editor column, positioned over the frames' printable area. */}
-      <div ref={measureRef} className="tapiz-doc-flow">
-        <EditorContent editor={editor} />
+    <div className="tapiz-doc-sheet-shell">
+      <div className="tapiz-doc-sheet">
+        <div className="tapiz-doc-sheet-accent" />
+
+        <header className="tapiz-doc-sheet-header">
+          {headerLines.length > 0 ? (
+            <div className="tapiz-doc-sheet-header-lines">
+              {headerLines.map((line, index) => (
+                <div key={`${line}-${index}`} className={index === 0 ? "tapiz-doc-sheet-header-title" : undefined}>
+                  {line}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="tapiz-doc-sheet-muted">{headerLabel}</div>
+          )}
+        </header>
+
+        <div ref={viewportRef} className="tapiz-doc-sheet-body-scroll">
+          <div ref={measureRef} className="tapiz-doc-flow">
+            <EditorContent editor={editor} />
+          </div>
+        </div>
+
+        <footer className="tapiz-doc-sheet-footer">
+          <span className="tapiz-doc-sheet-footer-text">{footer.customText?.trim() || " "}</span>
+          {footer.showPageNumber && (
+            <span className="tapiz-doc-sheet-footer-num">
+              {pageOfLabel.replace("__n__", String(currentPage)).replace("__total__", String(pageCount))}
+            </span>
+          )}
+          <span className="tapiz-doc-sheet-stamp">{stampLabel}</span>
+        </footer>
       </div>
     </div>
   );
