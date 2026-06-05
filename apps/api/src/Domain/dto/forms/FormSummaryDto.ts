@@ -1,3 +1,5 @@
+import { FormPermission } from "./FormPermission";
+
 export interface FormSummaryDto {
   id: number;
   assistantId: number;
@@ -10,4 +12,6 @@ export interface FormSummaryDto {
   closeAt: Date | null;
   createdAt: Date;
   responses: number;
+  subjectId: number | null;
+  permission: FormPermission;
 }

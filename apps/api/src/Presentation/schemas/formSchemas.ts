@@ -17,6 +17,7 @@ const questionSchema = z.object({
 export const createFormSchema = z.object({
   title: z.string().min(1).max(200),
   description: z.string().optional(),
+  subjectId: z.number().int().positive().nullable().optional(),
   questions: z.array(questionSchema).optional(),
   openAt: isoDateTime.nullable().optional(),
   closeAt: isoDateTime.nullable().optional(),
@@ -46,6 +47,15 @@ export const formIdParamSchema = z.object({
 
 export const responseIdParamSchema = z.object({
   responseId: id,
+});
+
+export const shareFormSchema = z.object({
+  assistantId: z.number().int().positive(),
+  permission: z.enum(["view", "edit"]),
+});
+
+export const shareAssistantParamSchema = z.object({
+  assistantId: id,
 });
 
 export const tokenParamSchema = z.object({

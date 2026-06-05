@@ -1,6 +1,8 @@
 import {
-  pgTable, serial, varchar, integer, boolean, text, json, jsonb, timestamp, index,
+  pgTable, serial, varchar, integer, boolean, text, json, jsonb, timestamp, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { subjects } from "./subject.schema";
+import { assistants } from "./auth.schema";
 
 export const forms = pgTable("forms", {
   id:           serial("id").primaryKey(),
@@ -12,11 +14,25 @@ export const forms = pgTable("forms", {
   openAt:       timestamp("openAt", { withTimezone: true }),
   closeAt:      timestamp("closeAt", { withTimezone: true }),
   assistantId:  integer("assistant_id").notNull(),
+  subject_id:   integer("subject_id").references(() => subjects.id, { onDelete: "cascade" }),
   createdAt:    timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:    timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index("idx_forms_assistant").on(t.assistantId),
+  index("idx_forms_subject").on(t.subject_id),
   index("idx_forms_created_at").on(t.createdAt),
+]);
+
+export const formShares = pgTable("form_shares", {
+  id:           serial("id").primaryKey(),
+  form_id:      integer("form_id").notNull().references(() => forms.id, { onDelete: "cascade" }),
+  assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  permission:   varchar("permission", { length: 8 }).notNull(),
+  shared_by:    integer("shared_by").notNull().references(() => assistants.id, { onDelete: "cascade" }),
+  createdAt:    timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("form_shares_form_assistant_unique").on(t.form_id, t.assistant_id),
+  index("idx_form_shares_assistant").on(t.assistant_id),
 ]);
 
 export const formQuestions = pgTable("form_questions", {
@@ -46,3 +62,4 @@ export const formResponses = pgTable("form_responses", {
 export type FormRow         = typeof forms.$inferSelect;
 export type FormQuestionRow = typeof formQuestions.$inferSelect;
 export type FormResponseRow = typeof formResponses.$inferSelect;
+export type FormShareRow    = typeof formShares.$inferSelect;

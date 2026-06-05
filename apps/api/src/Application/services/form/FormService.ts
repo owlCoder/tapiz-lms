@@ -9,6 +9,7 @@ import type { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto"
 import type { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import type { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
 import type { UpdateFormDto } from "../../../Domain/dto/forms/UpdateFormDto";
+import type { FormShareDto, ShareFormDto } from "../../../Domain/dto/forms/FormShareDto";
 import type { FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
 
 export class FormService implements IFormService {
@@ -23,6 +24,10 @@ export class FormService implements IFormService {
   findByIdForAssistant(formId: number, assistantId: number): Promise<Result<FormDetailDto | null>> { return this.base.findByIdForAssistant(formId, assistantId); }
   update(formId: number, assistantId: number, dto: UpdateFormDto): Promise<Result<void>> { return this.base.update(formId, assistantId, dto); }
   delete(formId: number, assistantId: number): Promise<Result<boolean>> { return this.base.delete(formId, assistantId); }
+
+  listShares(formId: number, ownerId: number): Promise<Result<FormShareDto[]>> { return this.base.listShares(formId, ownerId); }
+  share(formId: number, ownerId: number, dto: ShareFormDto): Promise<Result<void>> { return this.base.share(formId, ownerId, dto); }
+  unshare(formId: number, ownerId: number, targetAssistantId: number): Promise<Result<void>> { return this.base.unshare(formId, ownerId, targetAssistantId); }
 
   getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> { return this.response.getResponses(formId, assistantId); }
   getResponseStats(formId: number, assistantId: number): Promise<Result<FormResponseStatsDto | null>> { return this.response.getResponseStats(formId, assistantId); }

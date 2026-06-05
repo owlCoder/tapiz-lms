@@ -169,10 +169,17 @@ CREATE INDEX IF NOT EXISTS idx_sheet_versions_sheet
 -- FormBaseService lists forms by assistant
 CREATE INDEX IF NOT EXISTS idx_forms_assistant
   ON forms (assistant_id);
+-- listForAssistant joins shares by the form's subject for co-assistant visibility
+CREATE INDEX IF NOT EXISTS idx_forms_subject
+  ON forms (subject_id);
 -- listAll() orders by createdAt DESC — covering index avoids filesort
 CREATE INDEX IF NOT EXISTS idx_forms_created_at
   ON forms ("createdAt" DESC);
 -- (publicToken UNIQUE constraint already creates an index)
+
+-- ── form_shares ──────────────────────────────────────────────
+CREATE UNIQUE INDEX IF NOT EXISTS form_shares_form_assistant_unique ON form_shares (form_id, assistant_id);
+CREATE INDEX IF NOT EXISTS idx_form_shares_assistant ON form_shares (assistant_id);
 
 -- ── form_questions ───────────────────────────────────────────
 -- Form detail queries load questions by form_id

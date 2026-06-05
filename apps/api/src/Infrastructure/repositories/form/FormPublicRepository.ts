@@ -27,6 +27,7 @@ export class FormPublicRepository implements IFormPublicRepository {
         id: form.id, assistantId: form.assistantId!, title: form.title, description: form.description,
         publicToken: form.publicToken, isActive: form.isActive, isResultsPublic: form.isResultsPublic,
         openAt: form.openAt, closeAt: form.closeAt, createdAt: form.createdAt, updatedAt: form.updatedAt,
+        subjectId: form.subject_id, permission: "view",
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
           options: (q.options as unknown[]) ?? [], position: q.position,

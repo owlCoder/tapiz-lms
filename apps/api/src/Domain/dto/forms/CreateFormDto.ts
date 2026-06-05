@@ -4,6 +4,7 @@ export interface CreateFormDto {
   title: string;
   description?: string;
   slug?: string;
+  subjectId?: number | null;
   openAt?: string | null;
   closeAt?: string | null;
   questions?: {

@@ -7,6 +7,7 @@ import { parseBody, parseParams } from "../../middleware/validate";
 import {
   createFormSchema, formIdParamSchema, responseIdParamSchema, submitResponseSchema,
   tokenParamSchema, updateFormSchema, updateResponseSchema,
+  shareFormSchema, shareAssistantParamSchema,
 } from "../../schemas/formSchemas";
 
 export function createFormRouter(formService: IFormService): Hono {
@@ -107,6 +108,30 @@ export function createFormRouter(formService: IFormService): Hono {
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
     return c.json({ message: "Odgovor obrisan" });
+  });
+
+  // --- shares (owner only) ---
+  r.get("/:id/shares", authenticate, authorize("assistant"), async (c) => {
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await svc.listShares(id, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/:id/shares", authenticate, authorize("assistant"), async (c) => {
+    const { id } = parseParams(c, formIdParamSchema);
+    const body = await parseBody(c, shareFormSchema);
+    const result = await svc.share(id, c.get("user").sub, body);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Forma podeljena" }, 201);
+  });
+
+  r.delete("/:id/shares/:assistantId", authenticate, authorize("assistant"), async (c) => {
+    const { id } = parseParams(c, formIdParamSchema);
+    const { assistantId } = parseParams(c, shareAssistantParamSchema);
+    const result = await svc.unshare(id, c.get("user").sub, assistantId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Deljenje uklonjeno" });
   });
 
   return r;

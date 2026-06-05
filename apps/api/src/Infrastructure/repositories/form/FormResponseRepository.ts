@@ -1,6 +1,6 @@
-import { eq, and, asc, desc } from "drizzle-orm";
+import { eq, and, asc, desc, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { forms, formQuestions, formResponses } from "../../db/schema";
+import { forms, formQuestions, formResponses, formShares } from "../../db/schema";
 import { Result, Ok, Err } from "../../../shared/result";
 import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
 import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
@@ -48,13 +48,21 @@ export class FormResponseRepository implements IFormResponseRepository {
     }
   }
 
+  // Owner or an assistant with an `edit` share on the response's form may manage responses.
+  private editAccess(assistantId: number) {
+    return or(
+      eq(forms.assistantId, assistantId),
+      sql`EXISTS (SELECT 1 FROM ${formShares} fs WHERE fs.form_id = ${forms.id} AND fs.assistant_id = ${assistantId} AND fs.permission = 'edit')`,
+    );
+  }
+
   async deleteResponse(responseId: number, assistantId: number): Promise<Result<boolean>> {
     try {
       const rows = await this.db
         .select({ responseId: formResponses.id })
         .from(formResponses)
         .innerJoin(forms, eq(formResponses.formId, forms.id))
-        .where(and(eq(formResponses.id, responseId), eq(forms.assistantId, assistantId)))
+        .where(and(eq(formResponses.id, responseId), this.editAccess(assistantId)))
         .limit(1);
       if (!rows[0]) return Ok(false);
       await this.db.delete(formResponses).where(eq(formResponses.id, responseId));
@@ -70,7 +78,7 @@ export class FormResponseRepository implements IFormResponseRepository {
         .select({ responseId: formResponses.id })
         .from(formResponses)
         .innerJoin(forms, eq(formResponses.formId, forms.id))
-        .where(and(eq(formResponses.id, responseId), eq(forms.assistantId, assistantId)))
+        .where(and(eq(formResponses.id, responseId), this.editAccess(assistantId)))
         .limit(1);
       if (!rows[0]) return Ok(false);
       await this.db.update(formResponses).set({ answers }).where(eq(formResponses.id, responseId));
