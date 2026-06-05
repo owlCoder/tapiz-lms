@@ -157,7 +157,7 @@
     "preview": "Preview"
   },
   "help": {
-    "appName": "Tapiz Docs",
+    "appName": "Tapiz",
     "description": "Document editor for subject forms, decisions and teaching materials with built-in autosave and PDF export.",
     "release": "v{{version}} · RELEASE · core {{core}}",
     "versionLabel": "Version",

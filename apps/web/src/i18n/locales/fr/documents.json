@@ -157,7 +157,7 @@
     "preview": "Aperçu"
   },
   "help": {
-    "appName": "Tapiz Docs",
+    "appName": "Tapiz",
     "description": "Éditeur de documents pour les formulaires, décisions et supports de cours avec sauvegarde automatique intégrée et export PDF.",
     "release": "v{{version}} · RELEASE · core {{core}}",
     "versionLabel": "Version",

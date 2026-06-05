@@ -157,7 +157,7 @@
     "preview": "Előnézet"
   },
   "help": {
-    "appName": "Tapiz Docs",
+    "appName": "Tapiz",
     "description": "Dokumentszerkesztő tantárgyi űrlapokhoz, döntésekhez és oktatási anyagokhoz beépített automatikus mentéssel és PDF exporttal.",
     "release": "v{{version}} · RELEASE · core {{core}}",
     "versionLabel": "Verzió",

@@ -157,7 +157,7 @@
     "preview": "Pregled"
   },
   "help": {
-    "appName": "Tapiz Docs",
+    "appName": "Tapiz",
     "description": "Dokument editor za predmetne obrasce, odluke i materijale sa ugrađenim autosave radom i PDF izvozom.",
     "release": "v{{version}} · RELEASE · core {{core}}",
     "versionLabel": "Verzija",
