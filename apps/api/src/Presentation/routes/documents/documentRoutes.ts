@@ -10,6 +10,7 @@ import {
   documentIdParamSchema,
   documentShareParamSchema,
   duplicateDocumentSchema,
+  exportDocumentPdfSchema,
   moveDocumentSchema,
   refreshLeaseSchema,
   releaseLeaseSchema,
@@ -86,6 +87,38 @@ export function createDocumentRouter(documentService: IDocumentService): Hono {
     const result = await documentService.move(id, c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
+  });
+
+  r.post("/export/pdf", async (c) => {
+    const body = await parseBody(c, exportDocumentPdfSchema);
+    const pdfServiceUrl = process.env.PDF_SERVICE_URL;
+    if (!pdfServiceUrl) return c.json({ error: "PDF servis nije konfigurisan" }, 503);
+
+    const upstream = await fetch(`${pdfServiceUrl.replace(/\/$/, "")}/api/pdf/document`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).catch(() => null);
+
+    if (!upstream) return c.json({ error: "PDF servis nije dostupan" }, 503);
+    if (!upstream.ok) {
+      const details = await upstream.text().catch(() => "");
+      return new Response(JSON.stringify({ error: details || "Greška pri generisanju PDF dokumenta" }), {
+        status: upstream.status,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const pdf = await upstream.arrayBuffer();
+    const contentDisposition = upstream.headers.get("content-disposition")
+      ?? `attachment; filename="${body.title}.pdf"`;
+
+    return new Response(pdf, {
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": contentDisposition,
+      },
+    });
   });
 
   // --- lease ---
