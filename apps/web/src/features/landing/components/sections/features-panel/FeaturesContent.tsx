@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { FeatureCard } from "./FeatureCard";
 import type { LandingFeatureTab } from "./types";
 
@@ -8,12 +9,12 @@ type FeaturesContentProps = {
 
 export function FeaturesContent({ tab, active }: FeaturesContentProps) {
   return (
-    <div key={active} className="grid grid-cols-1 border border-t-0 border-border lg:grid-cols-2" style={{ animation: "fadeUp 0.3s ease both" }}>
-      <div className="flex flex-col justify-between border-border p-8 lg:border-r">
+    <div key={active} className="grid grid-cols-1 overflow-hidden border border-t-0 border-[color:var(--landing-border-strong)] bg-[color:var(--landing-surface-raised)] lg:grid-cols-2" style={{ animation: "landingFadeUp 0.3s ease both", "--landing-accent": tab.accent } as CSSProperties}>
+      <div className="flex flex-col justify-between border-[color:var(--landing-border)] p-6 lg:border-r lg:p-8">
         <div>
-          <h3 className="mb-3 font-display text-2xl font-bold tracking-tight text-txt-1">{tab.headline}</h3>
-          <p className="mb-8 text-sm leading-relaxed text-txt-3">{tab.sub}</p>
-          <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2">
+          <h3 className="mb-3 font-display text-2xl font-black tracking-tight text-[color:var(--landing-text)]">{tab.headline}</h3>
+          <p className="mb-8 text-sm leading-relaxed text-[color:var(--landing-muted)]">{tab.sub}</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {tab.features.map((feature) => (
               <FeatureCard key={`${tab.id}-${feature.label}`} feature={feature} />
             ))}
@@ -21,15 +22,8 @@ export function FeaturesContent({ tab, active }: FeaturesContentProps) {
         </div>
       </div>
 
-      <div className="relative min-h-[420px] overflow-hidden bg-ink-300">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{ background: `radial-gradient(ellipse at 70% 20%, ${tab.accent}10 0%, transparent 60%)` }}
-        />
-        <div className="absolute right-4 top-4 h-6 w-6 opacity-70" style={{ background: tab.accent }} />
-        <div className="absolute bottom-4 left-4 h-4 w-4 opacity-40" style={{ background: tab.accent }} />
-        <div className="absolute bottom-8 right-8 h-3 w-3 opacity-50" style={{ border: `1px solid ${tab.accent}` }} />
-        <div className="absolute inset-6 overflow-hidden border border-border bg-ink-200 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
+      <div className="relative min-h-[420px] overflow-hidden bg-[color:var(--landing-surface)]">
+        <div className="absolute inset-4 overflow-hidden border border-[color:var(--landing-border-strong)] bg-[color:var(--landing-surface-raised)] sm:inset-6">
           {tab.mockup}
         </div>
       </div>

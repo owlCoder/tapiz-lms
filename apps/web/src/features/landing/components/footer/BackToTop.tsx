@@ -32,7 +32,7 @@ export function BackToTop() {
         justifyContent: "center",
         background: hovered ? "var(--color-primary-300)" : "var(--color-ink-300)",
         border: `1px solid ${hovered ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-        color: hovered ? "#000" : "var(--color-txt-2)",
+        color: hovered ? "var(--color-ink-000)" : "var(--color-txt-2)",
         cursor: "pointer",
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0) scale(1)" : "translateY(16px) scale(0.85)",

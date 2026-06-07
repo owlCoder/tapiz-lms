@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button, CheckCircle, Clock, Copy, Eye, EyeOff, Info } from "@tapizlabs/ui";
+import { Button, CheckCircle, Clock, Eye, EyeOff, Info } from "@tapizlabs/ui";
 import { adminInputClass as inputClass } from "../../admin";
 import { licenseService, useCurrentLicense } from "..";
 import { LicenseIcon } from "./LicenseIcon";
+import { SecretRow } from "./SecretRow";
 
 function formatDate(value?: string | null) {
   if (!value) return "—";
@@ -159,49 +160,6 @@ export function LicenseKeyPanel() {
           </div>
         </form>
       </div>
-    </div>
-  );
-}
-
-interface SecretRowProps {
-  label: string;
-  value: string;
-  shown: boolean;
-  copied: boolean;
-  onToggle: () => void;
-  onCopy: () => void;
-  maskValue: (value: string) => string;
-  copyLabel: string;
-  copiedLabel: string;
-  footer?: React.ReactNode;
-}
-
-function SecretRow({ label, value, shown, copied, onToggle, onCopy, maskValue, copyLabel, copiedLabel, footer }: SecretRowProps) {
-  return (
-    <div className="min-w-0 space-y-1.5 border border-border bg-ink-300 px-4 py-3">
-      <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4">{label}</div>
-      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="min-w-0 flex-1 border border-border bg-ink-200 px-3 py-2 font-mono text-[11px] text-txt-2 overflow-hidden text-ellipsis whitespace-nowrap">
-          {shown ? value : maskValue(value)}
-        </div>
-        <button
-          type="button"
-          onClick={onToggle}
-          className="inline-flex h-9 w-full items-center justify-center border border-border bg-ink-200 text-txt-3 transition-colors hover:text-txt-1 hover:border-primary-300 sm:w-9 sm:shrink-0"
-          aria-label={shown ? "Hide value" : "Show value"}
-        >
-          {shown ? <EyeOff size={15} /> : <Eye size={15} />}
-        </button>
-        <button
-          type="button"
-          onClick={onCopy}
-          className="inline-flex h-9 w-full items-center justify-center gap-1.5 border border-border bg-ink-200 px-3 font-mono text-[10px] uppercase tracking-[.08em] text-txt-3 transition-colors hover:text-txt-1 hover:border-primary-300 sm:w-auto sm:shrink-0"
-        >
-          <Copy size={13} />
-          {copied ? copiedLabel : copyLabel}
-        </button>
-      </div>
-      {footer ? <div className="pt-2 border-t border-border/70">{footer}</div> : null}
     </div>
   );
 }

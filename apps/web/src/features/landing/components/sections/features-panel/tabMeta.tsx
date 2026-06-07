@@ -6,19 +6,19 @@ import { MockupStudent } from "./MockupStudent";
 export const TAB_META = [
   {
     id: "asistent",
-    accent: "#378ADD",
+    accent: "var(--color-primary-400)",
     icon: <UserCheck size={14} />,
     mockup: <MockupAssistant />,
   },
   {
     id: "student",
-    accent: "#1D9E75",
+    accent: "var(--color-good)",
     icon: <Users size={14} />,
     mockup: <MockupStudent />,
   },
   {
     id: "bezbednost",
-    accent: "#534AB7",
+    accent: "var(--color-primary-700)",
     icon: <Shield size={14} />,
     mockup: <MockupSecurity />,
   },

@@ -26,10 +26,10 @@
     "newsroom": "Newsroom"
   },
   "hero": {
-    "badge": "NEW",
-    "subtitle": "Analytics and sheets · advanced statistics",
-    "headline": "Digital Academic Records",
-    "description": "QR attendance, score sheets, absences, calendar and analytics in one workspace for assistants and students.",
+    "badge": "ENTERPRISE READY",
+    "subtitle": "Campus operations · QR attendance · live analytics",
+    "headline": "Institutional operating system for teaching",
+    "description": "Tapiz brings attendance, scoring, course materials, quizzes and analytics into one secure workspace for assistants, students and faculty teams.",
     "goToDashboard": "Go to dashboard",
     "createAccount": "Create account",
     "haveAccount": "Sign in",
@@ -42,15 +42,15 @@
     "metrics": [
       {
         "value": "<2s",
-        "label": "QR scans"
+        "label": "attendance per student"
       },
       {
-        "value": "99.9%",
-        "label": "stable uptime"
+        "value": "500+",
+        "label": "users per session"
       },
       {
         "value": "EU",
-        "label": "data processing"
+        "label": "secure processing"
       }
     ],
     "mockup": {
@@ -90,13 +90,22 @@
         "Marko Petrović checked in for lab work",
         "Scoresheet updated automatically",
         "New quiz ready for group SI-2"
-      ]
+      ],
+      "systemHealth": "service stability",
+      "commandCenter": "command center",
+      "workspace": "Teaching operations overview",
+      "live": "Live"
+    },
+    "trustPoints": {
+      "operations": "One workspace for teaching",
+      "security": "2FA, audit log and rolling QR",
+      "rollout": "Ready for faculty rollout"
     }
   },
   "features": {
     "kicker": "// features",
-    "headline": "Everything you need, in one place.",
-    "description": "Tapiz covers the complete academic cycle — from tracking to analysis.",
+    "headline": "A platform that covers the whole teaching workflow.",
+    "description": "From the first QR scan to the final report, Tapiz removes manual work and gives teams clear control over every course.",
     "tabs": {
       "assistants": "Assistants",
       "students": "Students",
@@ -199,8 +208,8 @@
   },
   "bento": {
     "kicker": "// how it works",
-    "headline": "Digitize records with one click.",
-    "description": "Stop collecting papers and entering data manually. Tapiz automates attendance and score tracking — from assistant to dean's office.",
+    "headline": "Less administration. More visibility.",
+    "description": "Tapiz turns everyday academic processes into a clear, measurable and secure workflow: attendance, points, quizzes, absences and analytics work together.",
     "attendance": {
       "label": "ATTENDANCE TRACKING",
       "title": "Attendance tracking",
@@ -249,8 +258,8 @@
   },
   "pricing": {
     "badge": "PRICING",
-    "headline": "Plans. No surprises.",
-    "description": "Starter covers essential needs at no cost, Pro brings advanced tools for faculties, and Campus provides full platform access at the institution level.",
+    "headline": "Plans that scale with the institution.",
+    "description": "Start with one course, expand to a team, then introduce Tapiz as a central system for the whole faculty without changing the workflow.",
     "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
     "plans": {
       "starter": {
@@ -303,8 +312,8 @@
   },
   "modules": {
     "kicker": "// modules",
-    "headline": "Two modules worth calling out on their own.",
-    "description": "Tapiz now goes beyond attendance and score sheets. Forms and Docs extend the platform into structured data collection and collaborative teaching content.",
+    "headline": "Extend the platform across the institution.",
+    "description": "Forms and Docs turn Tapiz from a record system into an operating layer for data collection, documentation and institutional knowledge.",
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Build forms, collect responses, publish results.",
@@ -330,13 +339,13 @@
   },
   "cta": {
     "kicker": "// just one click away",
-    "headline": "Ready for digital records?",
-    "description": "Join institutions that want modern attendance, grading and teaching workflows in one system."
+    "headline": "Turn teaching into a controlled digital workflow.",
+    "description": "Launch Tapiz for a course, team or whole institution and replace fragmented records with one professional system."
   },
   "whyTapiz": {
     "kicker": "// comparison",
-    "headline": "Why Tapiz?",
-    "description": "Tapiz does things other systems don't — or do halfway.",
+    "headline": "Why institutions choose Tapiz?",
+    "description": "Tapiz is built for real academic operations: fast in class, clear for students, controlled for assistants and ready for faculty-level management.",
     "columns": {
       "tapiz": "Tapiz",
       "old": "Old methods",

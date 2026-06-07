@@ -26,10 +26,10 @@
     "newsroom": "Hírek"
   },
   "hero": {
-    "badge": "ÚJ",
-    "subtitle": "Analitika és lapok · fejlett statisztikák",
-    "headline": "Digitális oktatási nyilvántartások",
-    "description": "QR jelenlét, pontozólapok, hiányzások, naptár és analitika egy munkaterületen oktatók és hallgatók számára.",
+    "badge": "ENTERPRISE KÉSZ",
+    "subtitle": "Campus műveletek · QR jelenlét · élő analitika",
+    "headline": "Intézményi operációs rendszer az oktatáshoz",
+    "description": "A Tapiz egy biztonságos munkatérben egyesíti a jelenlétet, pontozást, tananyagokat, kvízeket és analitikát az asszisztensek, hallgatók és kari csapatok számára.",
     "goToDashboard": "Ugrás az irányítópultra",
     "createAccount": "Fiók létrehozása",
     "haveAccount": "Bejelentkezés",
@@ -41,16 +41,16 @@
     },
     "metrics": [
       {
-        "value": "<2 mp",
-        "label": "QR-beolvasás"
+        "value": "<2s",
+        "label": "jelenlét hallgatónként"
       },
       {
-        "value": "99,9%",
-        "label": "stabil működés"
+        "value": "500+",
+        "label": "felhasználó alkalmanként"
       },
       {
         "value": "EU",
-        "label": "adatkezelés"
+        "label": "biztonságos feldolgozás"
       }
     ],
     "mockup": {
@@ -90,13 +90,22 @@
         "Marko Petrović jelenléte rögzítve a gyakorlaton",
         "Ponttáblázat automatikusan frissítve",
         "Új kvíz készen áll az SI-2 csoportnak"
-      ]
+      ],
+      "systemHealth": "szolgáltatás stabilitása",
+      "commandCenter": "irányítóközpont",
+      "workspace": "Oktatási műveletek áttekintése",
+      "live": "Élő"
+    },
+    "trustPoints": {
+      "operations": "Egy munkatér az oktatáshoz",
+      "security": "2FA, audit napló és gördülő QR",
+      "rollout": "Kari bevezetésre kész"
     }
   },
   "features": {
     "kicker": "// funkciók",
-    "headline": "Minden, amire szüksége van, egy helyen.",
-    "description": "A Tapiz lefedi a teljes oktatási ciklust — a nyomon követéstől az elemzésig.",
+    "headline": "Platform a teljes oktatási folyamathoz.",
+    "description": "Az első QR-beolvasástól a záró jelentésig a Tapiz csökkenti a kézi munkát, és egyértelmű kontrollt ad minden tantárgy felett.",
     "tabs": {
       "assistants": "Oktatók",
       "students": "Hallgatók",
@@ -199,8 +208,8 @@
   },
   "bento": {
     "kicker": "// hogyan működik",
-    "headline": "Digitalizálja a nyilvántartásokat egy kattintással.",
-    "description": "Hagyja abba a papírok gyűjtését és az adatok kézi bevitelét. A Tapiz automatizálja a jelenléti és pontszámkövetést — az oktatótól a dékáni hivatalig.",
+    "headline": "Kevesebb adminisztráció. Több átláthatóság.",
+    "description": "A Tapiz a napi akadémiai folyamatokat tiszta, mérhető és biztonságos munkafolyamattá alakítja: jelenlét, pontok, kvízek, hiányzások és analitika együtt működnek.",
     "attendance": {
       "label": "JELENLÉTKÖVETÉS",
       "title": "Jelenlétkövetés",
@@ -249,8 +258,8 @@
   },
   "pricing": {
     "badge": "ÁRAZÁS",
-    "headline": "Csomagok. Meglepetések nélkül.",
-    "description": "A Starter díjmentesen fedezi az alapvető igényeket, a Pro fejlett eszközöket kínál a karok számára, míg a Campus teljes platform-hozzáférést biztosít az egész intézmény szintjén.",
+    "headline": "Csomagok, amelyek az intézménnyel skálázódnak.",
+    "description": "Induljon egy tantárggyal, bővítse csapatra, majd vezesse be a Tapizt központi rendszerként az egész karon a munkafolyamat megváltoztatása nélkül.",
     "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
     "plans": {
       "starter": {
@@ -303,8 +312,8 @@
   },
   "modules": {
     "kicker": "// modulok",
-    "headline": "Két modul külön figyelmet érdemel.",
-    "description": "A Tapiz már túlmutat a jelenléten és a pontozólapokon. A Forms és a Docs strukturált adatgyűjtéssel és közös oktatási tartalommal bővíti a platformot.",
+    "headline": "Terjessze ki a platformot az egész intézményre.",
+    "description": "A Forms és a Docs a Tapizt nyilvántartásból operációs réteggé alakítja adatgyűjtéshez, dokumentációhoz és intézményi tudáshoz.",
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Készítsen űrlapokat, gyűjtsön válaszokat, tegye közzé az eredményeket.",
@@ -330,13 +339,13 @@
   },
   "cta": {
     "kicker": "// csak egy kattintás választja el",
-    "headline": "Készen áll a digitális nyilvántartásokra?",
-    "description": "Csatlakozzon azokhoz az intézményekhez, amelyek modern jelenléti, pontozási és oktatási munkafolyamatokat akarnak egyetlen rendszerben."
+    "headline": "Alakítsa az oktatást kontrollált digitális folyamattá.",
+    "description": "Indítsa el a Tapizt tantárgyhoz, csapathoz vagy teljes intézményhez, és cserélje le a széttagolt nyilvántartásokat egy professzionális rendszerre."
   },
   "whyTapiz": {
     "kicker": "// összehasonlítás",
-    "headline": "Miért a Tapiz?",
-    "description": "A Tapiz olyan dolgokat tesz, amit más rendszerek nem — vagy csak félúton.",
+    "headline": "Miért választják az intézmények a Tapizt?",
+    "description": "A Tapiz valós akadémiai működésre készült: gyors órán, átlátható a hallgatóknak, kontrollált az asszisztenseknek és kari szintre kész.",
     "columns": {
       "tapiz": "Tapiz",
       "old": "Régi módszerek",

@@ -9,14 +9,14 @@ export function Features() {
   const tab = tabs[active] ?? tabs[0];
 
   return (
-    <section id="features" className="bg-ink-100 px-4 py-12 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-14">
-          <div className="kicker mb-3 text-primary-300">{t("features.kicker")}</div>
-          <h2 className="max-w-lg font-display text-[clamp(1.8rem,4vw,3rem)] font-bold leading-tight tracking-[-0.03em] text-txt-1">
+    <section id="features" className="landing-section px-4 py-16 sm:px-6 sm:py-24">
+      <div className="landing-container">
+        <div className="mb-14 max-w-3xl">
+          <div className="landing-eyebrow mb-3">{t("features.kicker")}</div>
+          <h2 className="landing-headline max-w-3xl text-[clamp(2rem,4.2vw,3.6rem)]">
             {t("features.headline")}
           </h2>
-          <p className="mt-3 max-w-md text-sm text-txt-3">{t("features.description")}</p>
+          <p className="landing-copy mt-4 max-w-2xl text-base">{t("features.description")}</p>
         </div>
 
         <FeaturesTabBar tabs={tabs} active={active} onChange={setActive} />

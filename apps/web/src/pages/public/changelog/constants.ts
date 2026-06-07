@@ -8,7 +8,7 @@ export const TYPE_COLORS: Record<string, BadgePaletteItem> = {
 
 export const TAG_COLORS: Record<string, BadgePaletteItem> = {
   release: { color: "var(--color-primary-300)", bg: "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" },
-  beta: { color: "#BA7517", bg: "rgba(186,117,23,0.12)" },
+  stable: { color: "#1D9E75", bg: "rgba(29,158,117,0.12)" },
   hotfix: { color: "#D4537E", bg: "rgba(212,83,126,0.12)" },
 };
 

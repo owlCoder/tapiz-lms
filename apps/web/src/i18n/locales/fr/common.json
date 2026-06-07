@@ -101,7 +101,7 @@
     "backTo": "← Retour",
     "understand": "Compris",
     "new": "NOUVEAU",
-    "beta": "BÊTA",
+    "beta": "STABLE",
     "operational": "OPÉRATIONNEL",
     "version": "v{{version}} · public",
     "build": "TAPIZ LMS · BUILD {{version}}",

@@ -5,28 +5,15 @@ import { useQuery } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
 import { useAuth } from "../../features/auth";
 import { SectionHeader } from "../../features/dashboard";
-import { Skeleton } from "@tapizlabs/ui";
+import { Book, Grid, Skeleton, UserCheck, Users } from "@tapizlabs/ui";
 import { facultyManagerService, FacultyKpiDashboard } from "../../features/facultyManager";
-import { ActivityTimelinePanel } from "../../features/activityLog";
-import { Users, Grid, UserCheck, Book } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
+import { FMDashboardKpiCard } from "./FMDashboardKpiCard";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
-function KpiCard({ label, value, sub, icon }: { label: string; value: string; sub?: string; icon: React.ReactNode }) {
-  return (
-    <div className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
-      <div className="flex items-center gap-2 mb-0.5">
-        <span className="text-primary-300">{icon}</span>
-        <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
-      </div>
-      <div className="font-display font-bold text-[28px] leading-none text-txt-1">{value}</div>
-      {sub && <div className="font-mono text-[10px] text-txt-4">{sub}</div>}
-    </div>
-  );
-}
 
 export default function FMDashboardPage() {
   const { t } = useTranslation("dashboard");
@@ -143,9 +130,9 @@ export default function FMDashboardPage() {
                 </>
               ) : (
                 <>
-                  <KpiCard label={t("fm.kpi.assistants")} value={String(assistants.length)} sub={t("fm.kpi.teachingStaff")} icon={<Users size={14} />} />
-                  <KpiCard label={t("fm.kpi.students")} value={String(students.length)} sub={t("fm.kpi.enrolledStudents")} icon={<UserCheck size={14} />} />
-                  <KpiCard label={t("fm.kpi.departments")} value={String(departments.length)} sub={t("fm.kpi.orgUnits")} icon={<Grid size={14} />} />
+                  <FMDashboardKpiCard label={t("fm.kpi.assistants")} value={String(assistants.length)} sub={t("fm.kpi.teachingStaff")} icon={<Users size={14} />} />
+                  <FMDashboardKpiCard label={t("fm.kpi.students")} value={String(students.length)} sub={t("fm.kpi.enrolledStudents")} icon={<UserCheck size={14} />} />
+                  <FMDashboardKpiCard label={t("fm.kpi.departments")} value={String(departments.length)} sub={t("fm.kpi.orgUnits")} icon={<Grid size={14} />} />
                 </>
               )}
             </div>

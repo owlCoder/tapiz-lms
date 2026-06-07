@@ -145,7 +145,7 @@
     },
     "tags": {
       "release": "RELEASE",
-      "beta": "BETA",
+      "beta": "STABLE",
       "hotfix": "HOTFIX"
     },
     "empty": "Changelog unavailable.",

@@ -26,10 +26,10 @@
     "newsroom": "Actualités"
   },
   "hero": {
-    "badge": "NOUVEAU",
-    "subtitle": "Analytique et feuilles · statistiques avancées",
-    "headline": "Dossiers académiques numériques",
-    "description": "Présence QR, feuilles de notes, absences, calendrier et analytique dans un seul espace de travail pour les assistants et les étudiants.",
+    "badge": "PRÊT ENTREPRISE",
+    "subtitle": "Opérations campus · présence QR · analytique en direct",
+    "headline": "Système opérationnel institutionnel pour l’enseignement",
+    "description": "Tapiz réunit présence, notation, supports de cours, quiz et analytique dans un espace de travail sécurisé pour assistants, étudiants et équipes facultaires.",
     "goToDashboard": "Aller au tableau de bord",
     "createAccount": "Créer un compte",
     "haveAccount": "Se connecter",
@@ -42,15 +42,15 @@
     "metrics": [
       {
         "value": "<2s",
-        "label": "scan QR"
+        "label": "présence par étudiant"
       },
       {
-        "value": "99,9%",
-        "label": "service stable"
+        "value": "500+",
+        "label": "utilisateurs par séance"
       },
       {
         "value": "UE",
-        "label": "traitement des données"
+        "label": "traitement sécurisé"
       }
     ],
     "mockup": {
@@ -90,13 +90,22 @@
         "Marko Petrović enregistré en travaux pratiques",
         "Feuille de points mise à jour automatiquement",
         "Nouveau quiz prêt pour le groupe SI-2"
-      ]
+      ],
+      "systemHealth": "stabilité du service",
+      "commandCenter": "centre de contrôle",
+      "workspace": "Vue des opérations pédagogiques",
+      "live": "En direct"
+    },
+    "trustPoints": {
+      "operations": "Un espace pour l’enseignement",
+      "security": "2FA, journal d’audit et QR rotatif",
+      "rollout": "Prêt pour un déploiement facultaire"
     }
   },
   "features": {
     "kicker": "// fonctionnalités",
-    "headline": "Tout ce dont vous avez besoin, en un seul endroit.",
-    "description": "Tapiz couvre l'ensemble du cycle académique — du suivi à l'analyse.",
+    "headline": "Une plateforme pour tout le flux pédagogique.",
+    "description": "Du premier scan QR au rapport final, Tapiz réduit le travail manuel et donne aux équipes un contrôle clair sur chaque cours.",
     "tabs": {
       "assistants": "Assistants",
       "students": "Étudiants",
@@ -199,8 +208,8 @@
   },
   "bento": {
     "kicker": "// comment ça marche",
-    "headline": "Numérisez les relevés en un clic.",
-    "description": "Arrêtez de collecter des papiers et de saisir des données manuellement. Tapiz automatise le suivi des présences et des notes — de l'assistant au doyen.",
+    "headline": "Moins d’administration. Plus de visibilité.",
+    "description": "Tapiz transforme les processus académiques quotidiens en flux clair, mesurable et sécurisé : présence, points, quiz, absences et analytique fonctionnent ensemble.",
     "attendance": {
       "label": "SUIVI DES PRÉSENCES",
       "title": "Suivi des présences",
@@ -249,8 +258,8 @@
   },
   "pricing": {
     "badge": "TARIFS",
-    "headline": "Forfaits. Aucune surprise.",
-    "description": "Starter couvre les besoins essentiels sans frais, Pro apporte des outils avancés pour les facultés, tandis que Campus offre un accès complet à la plateforme à l’échelle de toute l’institution.",
+    "headline": "Des plans qui évoluent avec l’institution.",
+    "description": "Commencez avec un cours, étendez à une équipe, puis introduisez Tapiz comme système central pour toute la faculté sans changer le flux de travail.",
     "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
     "plans": {
       "starter": {
@@ -303,8 +312,8 @@
   },
   "modules": {
     "kicker": "// modules",
-    "headline": "Deux modules méritent d'être mis en avant.",
-    "description": "Tapiz va désormais au-delà des présences et des feuilles de notes. Forms et Docs étendent la plateforme vers la collecte structurée de données et le contenu pédagogique collaboratif.",
+    "headline": "Étendez la plateforme à toute l’institution.",
+    "description": "Forms et Docs font de Tapiz une couche opérationnelle pour la collecte de données, la documentation et la connaissance institutionnelle.",
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Créez des formulaires, collectez les réponses, publiez les résultats.",
@@ -330,13 +339,13 @@
   },
   "cta": {
     "kicker": "// à un clic près",
-    "headline": "Prêt pour les relevés numériques ?",
-    "description": "Rejoignez les établissements qui veulent un suivi moderne des présences, des notes et des flux pédagogiques dans un seul système."
+    "headline": "Transformez l’enseignement en flux numérique contrôlé.",
+    "description": "Lancez Tapiz pour un cours, une équipe ou toute l’institution et remplacez les registres fragmentés par un système professionnel."
   },
   "whyTapiz": {
     "kicker": "// comparaison",
-    "headline": "Pourquoi Tapiz ?",
-    "description": "Tapiz fait ce que les autres systèmes ne font pas — ou ne font qu'à moitié.",
+    "headline": "Pourquoi les institutions choisissent Tapiz ?",
+    "description": "Tapiz est conçu pour les opérations académiques réelles : rapide en cours, clair pour les étudiants, contrôlé pour les assistants et prêt pour la gestion facultaire.",
     "columns": {
       "tapiz": "Tapiz",
       "old": "Anciennes méthodes",

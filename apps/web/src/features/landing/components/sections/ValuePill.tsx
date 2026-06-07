@@ -1,3 +1,5 @@
+import { Check, X } from "@tapizlabs/ui";
+
 export type CompareValue = boolean | "partial";
 
 export type ValuePillLabels = {
@@ -9,10 +11,8 @@ export type ValuePillLabels = {
 export function ValuePill({ value, labels }: { value: CompareValue; labels: ValuePillLabels }) {
   if (value === true) {
     return (
-      <span
-        className="inline-flex min-w-11 items-center justify-center border px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-[.18em]"
-        style={{ color: "#7FF2C5", borderColor: "rgba(127, 242, 197, 0.35)", background: "rgba(29, 158, 117, 0.14)" }}
-      >
+      <span className="landing-value-yes inline-flex min-w-20 items-center justify-center gap-1 border px-2.5 py-1 text-[10px] font-black uppercase tracking-[.14em]">
+        <Check size={12} />
         {labels.yesShort}
       </span>
     );
@@ -20,20 +20,16 @@ export function ValuePill({ value, labels }: { value: CompareValue; labels: Valu
 
   if (value === "partial") {
     return (
-      <span
-        className="inline-flex min-w-11 items-center justify-center border px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-[.18em]"
-        style={{ color: "#FFD27B", borderColor: "rgba(255, 210, 123, 0.28)", background: "rgba(186, 117, 23, 0.14)" }}
-      >
+      <span className="landing-value-partial inline-flex min-w-20 items-center justify-center gap-1 border px-2.5 py-1 text-[10px] font-black uppercase tracking-[.14em]">
+        <span className="h-1.5 w-1.5 bg-current" />
         {labels.partialShort}
       </span>
     );
   }
 
   return (
-    <span
-      className="inline-flex min-w-11 items-center justify-center border px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-[.18em]"
-      style={{ color: "var(--color-txt-4)", borderColor: "var(--color-border)", background: "rgba(255,255,255,0.02)" }}
-    >
+    <span className="landing-value-no inline-flex min-w-20 items-center justify-center gap-1 border px-2.5 py-1 text-[10px] font-black uppercase tracking-[.14em]">
+      <X size={12} />
       {labels.noShort}
     </span>
   );

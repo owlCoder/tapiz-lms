@@ -31,7 +31,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="landing-nav fixed left-0 right-0 top-0 z-50 bg-white opacity-95 backdrop-blur-4xl transition-all duration-300">
+      <header className="landing-nav fixed left-0 right-0 top-0 z-50 opacity-95 backdrop-blur-4xl transition-all duration-300">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
           <NavbarBrand />
           <DesktopNav

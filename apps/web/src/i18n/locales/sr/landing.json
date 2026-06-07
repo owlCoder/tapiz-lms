@@ -26,10 +26,10 @@
     "newsroom": "Vesti"
   },
   "hero": {
-    "badge": "NOVO",
-    "subtitle": "Analitika i tabele · napredne statistike",
-    "headline": "Digitalna akademska evidencija",
-    "description": "QR prisustvo, bodovne tabele, izostanci, kalendar i analitika u jednom radnom prostoru za asistente i studente.",
+    "badge": "ENTERPRISE READY",
+    "subtitle": "Campus operacije · QR evidencija · analitika uživo",
+    "headline": "Institucionalni operativni sistem za nastavu",
+    "description": "Tapiz objedinjuje prisustvo, bodovanje, nastavne materijale, kvizove i analitiku u jedan siguran radni prostor za asistente, studente i fakultetske timove.",
     "goToDashboard": "Prelazak na dashboard",
     "createAccount": "Kreirajte nalog",
     "haveAccount": "Imam nalog",
@@ -42,15 +42,15 @@
     "metrics": [
       {
         "value": "<2s",
-        "label": "QR skeniranje"
+        "label": "evidencija po studentu"
       },
       {
-        "value": "99.9%",
-        "label": "stabilan rad"
+        "value": "500+",
+        "label": "korisnika po terminu"
       },
       {
         "value": "EU",
-        "label": "obrada podataka"
+        "label": "bezbedna obrada"
       }
     ],
     "mockup": {
@@ -90,13 +90,22 @@
         "Marko Petrović evidentiran na vežbama",
         "Bodovna tabela automatski ažurirana",
         "Novi kviz spreman za grupu SI-2"
-      ]
+      ],
+      "systemHealth": "stabilnost servisa",
+      "commandCenter": "operativni centar",
+      "workspace": "Pregled nastavnih tokova",
+      "live": "Uživo"
+    },
+    "trustPoints": {
+      "operations": "Jedan workspace za nastavu",
+      "security": "2FA, audit log i rolling QR",
+      "rollout": "Spremno za fakultetsko uvođenje"
     }
   },
   "features": {
     "kicker": "// funkcionalnosti",
-    "headline": "Sve što vam treba, na jednom mestu.",
-    "description": "Tapiz pokriva kompletan akademski ciklus — od evidencije do analize.",
+    "headline": "Platforma koja pokriva ceo nastavni tok.",
+    "description": "Od prvog skeniranja QR koda do završnog izveštaja — Tapiz uklanja ručni rad i daje timovima jasnu kontrolu nad svakim predmetom.",
     "tabs": {
       "assistants": "Asistenti",
       "students": "Studenti",
@@ -199,8 +208,8 @@
   },
   "bento": {
     "kicker": "// kako radi",
-    "headline": "Digitalizujte evidenciju jednim klikom.",
-    "description": "Prestanite da skupljate papire i unosite podatke ručno. Tapiz automatizuje evidenciju prisustva i bodova — od asistenta do dekanata.",
+    "headline": "Manje administracije. Više vidljivosti.",
+    "description": "Tapiz pretvara svakodnevne akademske procese u jasan, merljiv i bezbedan tok rada: evidencija, bodovi, kvizovi, izostanci i analitika rade zajedno.",
     "attendance": {
       "label": "EVIDENCIJA PRISUSTVA",
       "title": "Evidencija prisustva",
@@ -249,8 +258,8 @@
   },
   "pricing": {
     "badge": "CENOVNIK",
-    "headline": "Planovi. Bez iznenađenja.",
-    "description": "Starter pokriva osnovne potrebe bez naknade, Pro donosi napredne alate za fakultete, a Campus obezbeđuje pun pristup platformi na nivou cele institucije.",
+    "headline": "Planovi koji skaliraju sa institucijom.",
+    "description": "Počnite sa jednim predmetom, proširite na tim, pa uvedite Tapiz kao centralni sistem za ceo fakultet bez promene radnog toka.",
     "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
     "plans": {
       "starter": {
@@ -303,8 +312,8 @@
   },
   "modules": {
     "kicker": "// moduli",
-    "headline": "Dva modula zaslužuju poseban fokus.",
-    "description": "Tapiz sada ide dalje od evidencije i bodovnih tabela. Forms i Docs proširuju platformu na strukturirano prikupljanje podataka i zajednički rad na nastavnom sadržaju.",
+    "headline": "Proširite platformu preko cele institucije.",
+    "description": "Forms i Docs pretvaraju Tapiz iz evidencije u operativni sloj za prikupljanje podataka, dokumentaciju i institucionalno znanje.",
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Pravite forme, skupljajte odgovore, objavite rezultate.",
@@ -330,13 +339,13 @@
   },
   "cta": {
     "kicker": "// deli vas samo jedan klik",
-    "headline": "Spremni za digitalnu evidenciju?",
-    "description": "Pridružite se ustanovama koje žele modernu evidenciju prisustva, bodovanja i nastavnih tokova u jednom sistemu."
+    "headline": "Pretvorite nastavu u kontrolisan digitalni tok.",
+    "description": "Pokrenite Tapiz za predmet, tim ili celu instituciju i zamenite fragmentisane evidencije jednim profesionalnim sistemom."
   },
   "whyTapiz": {
     "kicker": "// poređenje",
-    "headline": "Zašto baš Tapiz?",
-    "description": "Tapiz radi stvari koje drugi sistemi ne rade — ili rade polovično.",
+    "headline": "Zašto institucije biraju Tapiz?",
+    "description": "Tapiz je napravljen za realne akademske procese: brz na času, jasan za studente, kontrolisan za asistente i spreman za upravljanje na nivou fakulteta.",
     "columns": {
       "tapiz": "Tapiz",
       "old": "Stare metode",

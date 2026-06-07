@@ -4,49 +4,44 @@ import { useAuth } from "../../../../features/auth";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { DashboardMockup } from "./DashboardMockup";
 
+const TRUST_POINTS = ["hero.trustPoints.operations", "hero.trustPoints.security", "hero.trustPoints.rollout"] as const;
+const FEATURE_TRACK = ["hero.chips.qr", "hero.chips.scoresheets", "hero.chips.security", "hero.chips.analytics"] as const;
+
 export function Hero() {
   const { t } = useNamespace("landing");
   const { user, isAuthenticated, isLoading } = useAuth();
   const metrics = t("hero.metrics", { returnObjects: true }) as Array<{ value: string; label: string }>;
-  const headlineWords = t("hero.headline").split(" ");
+  const tickerItems = [...FEATURE_TRACK, ...FEATURE_TRACK];
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden px-4 pb-16 pt-28 sm:px-6 md:px-8">
-      <div className="absolute inset-0 bg-ink-000" />
-      <div className="absolute inset-0 bg-grid opacity-70" style={{ backgroundImage: "linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
-      <div className="absolute left-1/2 top-12 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-primary-300/8 blur-3xl" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
-
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[0.94fr_1.06fr]">
-        <div className="flex max-w-2xl flex-col items-start text-left">
-          <div className="beam-card relative mb-6 inline-flex max-w-full items-center gap-2 overflow-hidden rounded-full border border-primary-300/25 bg-primary-300/8 px-2 py-1.5 animate-fade-up sm:px-3.5">
-            <span className="rounded-full bg-signal-400/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-signal-400">
-              {t("hero.badge")}
-            </span>
-            <span className="truncate text-[11px] text-txt-3">{t("hero.subtitle")}</span>
+    <section className="landing-section landing-grid-bg px-4 pb-16 pt-28 sm:px-6 md:px-8 lg:pb-24 lg:pt-32">
+      <div className="relative z-10 landing-container grid items-center gap-12 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] xl:gap-16">
+        <div className="max-w-3xl">
+          <div className="landing-eyebrow landing-animate-slide mb-6">
+            <span>{t("hero.badge")}</span>
+            <span className="hidden text-[color:var(--landing-muted)] sm:inline">/ {t("hero.subtitle")}</span>
           </div>
 
-          <h1 className="mb-5 text-[clamp(2.6rem,7vw,6.2rem)] font-black leading-[0.94] tracking-[-0.06em] text-txt-1 animate-fade-up [animation-delay:80ms]">
-            {headlineWords[0]}<br />
-            <span className="shimmer-text">{headlineWords.slice(1).join(" ")}</span>
+          <h1 className="landing-headline landing-animate-up max-w-4xl text-[clamp(2.65rem,6vw,6.3rem)] [animation-delay:80ms]">
+            {t("hero.headline")}
           </h1>
 
-          <p className="mb-8 max-w-xl text-base leading-8 text-txt-3 animate-fade-up [animation-delay:160ms] md:text-lg">
+          <p className="landing-copy landing-animate-up mt-6 max-w-2xl text-base md:text-lg [animation-delay:160ms]">
             {t("hero.description")}
           </p>
 
-          <div className="mb-8 flex flex-wrap gap-2.5 animate-fade-up [animation-delay:240ms]">
+          <div className="landing-animate-up mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row [animation-delay:220ms]">
             {!isLoading && (
               isAuthenticated ? (
-                <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary gap-2 text-sm">
-                  {t("hero.goToDashboard")} <ArrowRight size={14} />
+                <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="landing-btn-primary sm:justify-start">
+                  {t("hero.goToDashboard")} <ArrowRight size={15} />
                 </Link>
               ) : (
                 <>
-                  <Link to="/register" className="btn-primary gap-2 text-sm">
-                    {t("hero.createAccount")} <ArrowRight size={14} />
+                  <Link to="/register" className="landing-btn-primary sm:justify-start">
+                    {t("hero.createAccount")} <ArrowRight size={15} />
                   </Link>
-                  <Link to="/login" className="btn-secondary gap-2 text-sm">
+                  <Link to="/login" className="landing-btn-secondary sm:justify-start">
                     {t("hero.haveAccount")}
                   </Link>
                 </>
@@ -54,31 +49,40 @@ export function Hero() {
             )}
           </div>
 
-          <div className="grid w-full max-w-xl grid-cols-3 overflow-hidden rounded-3xl border border-border bg-ink-200/60 backdrop-blur animate-fade-up [animation-delay:300ms]">
+          <div className="brutal-panel landing-stat-grid landing-animate-up mt-8 grid w-full max-w-2xl grid-cols-1 sm:grid-cols-3 [animation-delay:280ms]">
             {metrics.map((metric) => (
-              <div key={metric.label} className="border-r border-border px-4 py-3 last:border-r-0">
-                <div className="font-display text-xl font-black text-txt-1">{metric.value}</div>
-                <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-txt-4">{metric.label}</div>
+              <div key={metric.label} className="px-5 py-4">
+                <div className="font-display text-3xl font-black tracking-[-0.05em] text-[color:var(--landing-text)]">{metric.value}</div>
+                <div className="mt-1 text-[10px] font-black uppercase tracking-[0.18em] text-[color:var(--landing-subtle)]">{metric.label}</div>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-4 animate-fade-up [animation-delay:360ms]">
-            {[t("hero.chips.qr"), t("hero.chips.scoresheets"), t("hero.chips.security"), t("hero.chips.analytics")].map((chip) => (
-              <span key={chip} className="flex items-center gap-1.5 text-[11px] text-txt-4">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                  <path d="M2 6l3 3 5-5" stroke="var(--color-primary-300)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <div className="landing-animate-up mt-5 grid gap-2 sm:grid-cols-3 [animation-delay:340ms]">
+            {TRUST_POINTS.map((key) => (
+              <span key={key} className="landing-token-chip flex items-center gap-2 px-3 py-2 text-[11px] font-bold">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" className="shrink-0 text-[color:var(--landing-accent)]">
+                  <path d="M2.25 6.55l2.7 2.7 5.8-6.05" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                {chip}
+                {t(key)}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="relative animate-fade-up [animation-delay:220ms] lg:perspective-dramatic">
-          <div className="absolute -inset-8 rounded-[3rem] bg-primary-300/10 blur-3xl" />
-          <div className="relative animate-float lg:rotate-[-1.5deg]">
-            <DashboardMockup />
+        <div className="relative min-w-0 landing-animate-up [animation-delay:220ms]">
+          <DashboardMockup />
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto mt-14 max-w-7xl overflow-hidden px-0 sm:px-0">
+        <div className="landing-ticker">
+          <div className="landing-ticker-track">
+            {tickerItems.map((key, index) => (
+              <span key={`${key}-${index}`} className="landing-ticker-item px-6 py-3 text-[11px] font-black uppercase tracking-[0.22em]">
+                {t(key)}
+              </span>
+            ))}
           </div>
         </div>
       </div>

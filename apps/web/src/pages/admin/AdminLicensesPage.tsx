@@ -4,9 +4,10 @@ import { ActionMenu, ArrowRight, Ban, Button, CalendarMonth, CheckCircle, Copy, 
 import Layout from "../../shared/components/layout/UILayout";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
-import { useLicenses, type IssueLicensePayload, type LicenseDto } from "../../features/license";
+import { useLicenses, type IssueLicensePayload } from "../../features/license";
 import type { PlanType } from "../../features/plan";
 import { LicenseIcon } from "../../features/license/components/LicenseIcon";
+import { AdminLicenseStatusBadge } from "./AdminLicenseStatusBadge";
 
 function formatDate(value?: string | null) {
   if (!value) return "—";
@@ -14,20 +15,6 @@ function formatDate(value?: string | null) {
   return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
 }
 
-function StatusBadge({ status }: { status: LicenseDto["status"] }) {
-  const { t } = useTranslation("admin");
-  const tone = status === "active"
-    ? "border-good/40 bg-good/10 text-good"
-    : status === "revoked"
-      ? "border-danger/40 bg-danger/10 text-danger"
-      : "border-border text-txt-3";
-
-  return (
-    <span className={`inline-flex items-center px-2 py-1 font-mono text-[9px] uppercase tracking-[.12em] border ${tone}`}>
-      {t(`licenses.statuses.${status}`, { defaultValue: status })}
-    </span>
-  );
-}
 
 export default function AdminLicensesPage() {
   const { t } = useTranslation("admin");
@@ -139,7 +126,7 @@ export default function AdminLicensesPage() {
                 <tr key={l.id} className="border-b border-border last:border-b-0">
                   <td className="px-3 py-3 font-mono text-xs text-txt-1">{l.key}</td>
                   <td className="px-3 py-3 font-mono text-xs uppercase text-txt-2">{t(`shared.plans.${l.plan}`)}{l.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}</td>
-                  <td className="px-3 py-3"><StatusBadge status={l.status} /></td>
+                  <td className="px-3 py-3"><AdminLicenseStatusBadge status={l.status} /></td>
                   <td className="px-3 py-3 font-mono text-xs text-txt-3">{l.issuedToEmail ?? "—"}</td>
                   <td className="px-3 py-3 font-mono text-xs text-txt-3">{l.boundType ? `${t(`licenses.binding.${l.boundType}`)} #${l.boundId}` : "—"}</td>
                   <td className="px-3 py-3 font-mono text-xs text-txt-3">{formatDate(l.expiresAt)}</td>
