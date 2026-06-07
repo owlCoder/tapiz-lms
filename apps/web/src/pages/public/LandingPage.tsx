@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useNamespace } from "../../i18n/useNamespace";
@@ -6,20 +7,21 @@ import { useTheme } from "../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../shared/components/ui/LanguageSwitcher";
 import { usePlanData } from "../../features/plan/models/planData";
 import {
+  Accordion,
+  Badge,
   BarChart,
   BarList,
-  Badge,
   Book,
   Button,
   CalendarWeek,
   Check,
   CheckCircle,
   Cluster,
+  ComparisonTable,
   Container,
   CTASection,
   DataTable,
   DonutMetric,
-  FAQSection,
   FeatureCard,
   FeatureGrid,
   FileText,
@@ -36,13 +38,15 @@ import {
   SectionCard,
   Stack,
   StatsBand,
-  Sun,
   Surface,
+  Sun,
   TestimonialCard,
   Users,
 } from "@tapizlabs/ui";
 
 const TRUST_POINTS = ["hero.trustPoints.operations", "hero.trustPoints.security", "hero.trustPoints.rollout"] as const;
+
+type FAQItem = { question: string; answer: string };
 
 function DashboardPreview() {
   const { t } = useNamespace("landing");
@@ -127,10 +131,10 @@ function LandingHeader() {
   const dashboardHref = user?.role === "assistant" ? "/assistant" : "/dashboard";
 
   return (
-    <header className="tapiz-landing-nav sticky top-0 z-40 border-b border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-000)_92%,transparent)] backdrop-blur-xl">
+    <header className="tapiz-landing-nav sticky top-0 z-40 border-b border-[color-mix(in_srgb,var(--color-border)_75%,transparent)] bg-[color-mix(in_srgb,var(--color-ink-000)_82%,transparent)] backdrop-blur-2xl">
       <Container size="lg" className="flex min-h-18 items-center justify-between gap-4 py-2">
         <Link to="/" className="flex min-w-0 items-center gap-3 no-underline">
-          <img src="/icon.svg" alt="Tapiz" className="h-11 w-11 border-2 border-[var(--color-border-hi)] shadow-[5px_5px_0_var(--color-txt-1)]" />
+          <img src="/icon.svg" alt="Tapiz" className="h-12 w-12 shrink-0" />
           <span className="min-w-0">
             <span className="block text-lg font-black tracking-[-0.04em] text-[var(--color-txt-1)]">Tapiz LMS</span>
             <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-txt-3)]">Learning Management System</span>
@@ -139,8 +143,8 @@ function LandingHeader() {
 
         <nav className="hidden items-center gap-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-txt-3)] lg:flex">
           <a className="hover:text-[var(--color-primary-300)]" href="#platforma">{t("navbar.product")}</a>
-          <a className="hover:text-[var(--color-primary-300)]" href="#moduli">{t("navbar.docs")}</a>
-          <a className="hover:text-[var(--color-primary-300)]" href="#pricing">{t("navbar.pricing")}</a>
+          <a className="hover:text-[var(--color-primary-300)]" href="#prednosti">{t("features.kicker").replace("// ", "")}</a>
+          <a className="hover:text-[var(--color-primary-300)]" href="#paketi">{t("navbar.pricing")}</a>
           <a className="hover:text-[var(--color-primary-300)]" href="#faq">{t("navbar.faq")}</a>
         </nav>
 
@@ -150,7 +154,7 @@ function LandingHeader() {
             type="button"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
-            className="grid h-9 w-9 place-items-center border border-[var(--color-border)] bg-[var(--color-ink-100)] text-[var(--color-txt-2)] transition hover:border-[var(--color-border-hi)] hover:text-[var(--color-txt-1)]"
+            className="grid h-10 w-10 place-items-center border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-100)_88%,transparent)] text-[var(--color-txt-2)] transition hover:border-[var(--color-border-hi)] hover:text-[var(--color-txt-1)]"
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
@@ -177,14 +181,208 @@ function LandingHeader() {
   );
 }
 
+function ModuleSpotlight() {
+  const { t } = useNamespace("landing");
+  const formsPoints = t("modules.forms.points", { returnObjects: true }) as string[];
+  const docsPoints = t("modules.docs.points", { returnObjects: true }) as string[];
+  const analyticsPoints = [
+    t("features.assistants.analytics.body"),
+    t("whyTapiz.rows.2.note"),
+    t("hero.mockup.attendanceTrend"),
+  ];
+
+  const cards = [
+    {
+      icon: <Book size={20} />,
+      eyebrow: t("modules.forms.badge"),
+      title: t("modules.forms.title"),
+      description: t("modules.forms.description"),
+      points: formsPoints,
+      accent: "from-[color-mix(in_srgb,var(--color-primary-300)_16%,transparent)]",
+    },
+    {
+      icon: <FileText size={20} />,
+      eyebrow: t("modules.docs.badge"),
+      title: t("modules.docs.title"),
+      description: t("modules.docs.description"),
+      points: docsPoints,
+      accent: "from-[color-mix(in_srgb,var(--color-signal-400)_12%,transparent)]",
+    },
+    {
+      icon: <BarChart size={20} />,
+      eyebrow: t("navbar.features.analytics"),
+      title: t("features.assistants.analytics.title"),
+      description: t("features.assistants.analytics.body"),
+      points: analyticsPoints,
+      accent: "from-[color-mix(in_srgb,var(--color-primary-500)_12%,transparent)]",
+    },
+  ];
+
+  return (
+    <section id="prednosti">
+      <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
+        <div className="mb-8 max-w-3xl">
+          <div className="kicker">{t("modules.kicker")}</div>
+          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.05em] text-[var(--color-txt-1)] md:text-5xl">
+            {t("modules.headline")}
+          </h2>
+          <p className="mt-4 text-base leading-7 text-[var(--color-txt-2)]">
+            {t("modules.description")}
+          </p>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-3">
+          {cards.map((card) => (
+            <SectionCard
+              key={card.title}
+              eyebrow={card.eyebrow}
+              title={card.title}
+              description={card.description}
+              className={`overflow-hidden border-[var(--color-border-hi)] bg-[linear-gradient(180deg,transparent,transparent),radial-gradient(circle_at_top_left,var(--color-ink-100),transparent_58%)]`}
+            >
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center border border-[var(--color-border-hi)] bg-[color-mix(in_srgb,var(--color-primary-300)_8%,var(--color-ink-100))] text-[var(--color-primary-300)]">
+                {card.icon}
+              </div>
+              <Stack gap="sm">
+                {card.points.map((point) => (
+                  <div key={point} className="flex items-start gap-2 text-sm leading-6 text-[var(--color-txt-2)]">
+                    <Check size={14} className="mt-1 shrink-0 text-[var(--color-primary-300)]" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </Stack>
+            </SectionCard>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function InteractiveFAQ({ items }: { items: FAQItem[] }) {
+  const { t } = useNamespace("landing");
+  const [openIds, setOpenIds] = useState<string[]>(["faq-0"]);
+  return (
+    <section id="faq">
+      <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
+        <div className="mb-6 max-w-2xl">
+          <div className="kicker">{t("faq.badge")}</div>
+          <h2 className="mt-2 text-4xl font-semibold tracking-[-0.05em] text-[var(--color-txt-1)]">{t("faq.headline")}</h2>
+          <p className="mt-3 text-[var(--color-txt-2)]">{t("faq.description")}</p>
+        </div>
+        <Accordion
+          items={items.map((item, index) => ({ id: `faq-${index}`, title: item.question, content: item.answer }))}
+          openIds={openIds}
+          onToggle={(id) => setOpenIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [id]))}
+        />
+      </Container>
+    </section>
+  );
+}
+
+function LandingFooter() {
+  const { t } = useNamespace("landing");
+  const year = new Date().getFullYear();
+  const footerLinks = [
+    {
+      title: t("footer.columns.product"),
+      links: [
+        { label: t("footer.links.features"), href: "#platforma" },
+        { label: t("footer.links.pricing"), href: "#paketi" },
+        { label: t("footer.links.faq"), href: "#faq" },
+      ],
+    },
+    {
+      title: t("footer.columns.access"),
+      links: [
+        { label: t("footer.links.login"), href: "/login" },
+        { label: t("footer.links.register"), href: "/register" },
+        { label: t("footer.links.forgotPassword"), href: "/forgot-password" },
+      ],
+    },
+    {
+      title: t("footer.columns.system"),
+      links: [
+        { label: t("footer.links.statusPage"), href: "/status" },
+        { label: t("footer.links.changelog"), href: "/changelog" },
+      ],
+    },
+  ];
+
+  return (
+    <footer className="border-t border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-100)_88%,transparent)]">
+      <Container size="lg" className="py-12">
+        <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <SectionCard
+            eyebrow={t("footer.status")}
+            title="Tapiz LMS"
+            description={t("footer.tagline")}
+            className="border-[var(--color-border-hi)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-primary-300)_10%,transparent),transparent_60%)]"
+          >
+            <div className="flex items-start gap-4">
+              <img src="/icon.svg" alt="Tapiz" className="h-12 w-12 shrink-0" />
+              <div>
+                <div className="text-lg font-black tracking-[-0.04em] text-[var(--color-txt-1)]">Tapiz LMS</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-txt-3)]">Learning Management System</div>
+              </div>
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <Surface padding="sm" variant="muted">
+                <div className="kicker">{t("navbar.features.qrAttendance")}</div>
+                <div className="mt-2 text-sm text-[var(--color-txt-2)]">&lt;2s · rolling QR</div>
+              </Surface>
+              <Surface padding="sm" variant="muted">
+                <div className="kicker">{t("modules.docs.badge")}</div>
+                <div className="mt-2 text-sm text-[var(--color-txt-2)]">{t("modules.docs.title")}</div>
+              </Surface>
+              <Surface padding="sm" variant="muted">
+                <div className="kicker">{t("navbar.features.analytics")}</div>
+                <div className="mt-2 text-sm text-[var(--color-txt-2)]">{t("features.assistants.analytics.title")}</div>
+              </Surface>
+            </div>
+          </SectionCard>
+
+          <div className="grid gap-5 sm:grid-cols-3">
+            {footerLinks.map((column) => (
+              <div key={column.title}>
+                <div className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-txt-3)]">{column.title}</div>
+                <div className="space-y-2">
+                  {column.links.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      className="block text-sm text-[var(--color-txt-2)] transition hover:text-[var(--color-primary-300)]"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-[var(--color-border)] pt-5 text-sm text-[var(--color-txt-3)] md:flex-row md:items-center md:justify-between">
+          <span>© {year} Tapiz LMS</span>
+          <Cluster gap="md">
+            <span>{t("footer.privacy")}</span>
+            <span>{t("footer.terms")}</span>
+          </Cluster>
+        </div>
+      </Container>
+    </footer>
+  );
+}
+
 export default function LandingPage() {
   const { t } = useNamespace("landing");
   const { user, isAuthenticated, isLoading } = useAuth();
   const plans = usePlanData();
   const metrics = t("hero.metrics", { returnObjects: true }) as Array<{ value: string; label: string }>;
-  const faqItems = t("faq.items", { returnObjects: true }) as Array<{ question: string; answer: string }>;
+  const faqItems = t("faq.items", { returnObjects: true }) as FAQItem[];
   const moduleFormsPoints = t("modules.forms.points", { returnObjects: true }) as string[];
   const moduleDocsPoints = t("modules.docs.points", { returnObjects: true }) as string[];
+  const whyRows = t("whyTapiz.rows", { returnObjects: true }) as Array<{ label: string; note: string }>;
   const dashboardHref = user?.role === "assistant" ? "/assistant" : "/dashboard";
 
   const primaryHref = isAuthenticated ? dashboardHref : "/register";
@@ -192,10 +390,7 @@ export default function LandingPage() {
 
   return (
     <>
-      <SEOHead
-        description={t("hero.description")}
-        canonical="/"
-      />
+      <SEOHead description={t("hero.description")} canonical="/" />
 
       <MarketingShell className="tapiz-landing-shell selection:bg-[var(--color-primary-300)] selection:text-[var(--color-ink-000)]">
         <LandingHeader />
@@ -255,9 +450,9 @@ export default function LandingPage() {
           </Container>
         </section>
 
-        <section id="moduli">
+        <section>
           <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
-            <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
               <SectionCard
                 eyebrow={t("modules.kicker")}
                 title={t("modules.headline")}
@@ -268,6 +463,7 @@ export default function LandingPage() {
                   <Surface variant="muted" padding="md"><Book size={18} /> {t("modules.forms.title")}</Surface>
                   <Surface variant="muted" padding="md"><QrCode size={18} /> {t("navbar.features.qrAttendanceDesc")}</Surface>
                   <Surface variant="muted" padding="md"><FileText size={18} /> {t("modules.docs.title")}</Surface>
+                  <Surface variant="muted" padding="md"><BarChart size={18} /> {t("features.assistants.analytics.title")}</Surface>
                 </Stack>
               </SectionCard>
 
@@ -287,28 +483,30 @@ export default function LandingPage() {
             { name: t("features.tabs.assistants") },
             { name: t("features.tabs.students") },
             { name: t("navbar.features.qrAttendance") },
-            { name: t("navbar.features.scoresheets") },
+            { name: t("modules.forms.title") },
+            { name: t("modules.docs.title") },
             { name: t("navbar.features.analytics") },
-            { name: t("navbar.features.security") },
           ]}
         />
 
-        <Container size="lg" className="py-[var(--tapiz-space-section-y)]">
+        <ModuleSpotlight />
+
+        <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
           <div className="grid gap-5 lg:grid-cols-2">
             <SectionCard eyebrow={t("modules.forms.badge")} title={t("modules.forms.title")} description={t("modules.forms.description")}>
               <Stack gap="sm">
-                {moduleFormsPoints.map((point) => <div key={point} className="flex gap-2 text-sm text-[var(--color-txt-2)]"><Check size={15} /> {point}</div>)}
+                {moduleFormsPoints.map((point) => <div key={point} className="flex gap-2 text-sm text-[var(--color-txt-2)]"><Check size={15} className="text-[var(--color-primary-300)]" /> {point}</div>)}
               </Stack>
             </SectionCard>
             <SectionCard eyebrow={t("modules.docs.badge")} title={t("modules.docs.title")} description={t("modules.docs.description")}>
               <Stack gap="sm">
-                {moduleDocsPoints.map((point) => <div key={point} className="flex gap-2 text-sm text-[var(--color-txt-2)]"><Check size={15} /> {point}</div>)}
+                {moduleDocsPoints.map((point) => <div key={point} className="flex gap-2 text-sm text-[var(--color-txt-2)]"><Check size={15} className="text-[var(--color-primary-300)]" /> {point}</div>)}
               </Stack>
             </SectionCard>
           </div>
         </Container>
 
-        <section id="pricing">
+        <section id="paketi">
           <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
             <div className="mb-8 max-w-2xl">
               <div className="kicker">{t("pricing.badge")}</div>
@@ -317,20 +515,47 @@ export default function LandingPage() {
             </div>
             <div className="grid gap-5 lg:grid-cols-3">
               {plans.map((plan) => (
-                <PricingCard
+                <div
                   key={plan.type}
-                  highlighted={plan.highlighted}
-                  name={plan.name}
-                  price={plan.period ? `${plan.price}` : plan.price}
-                  description={plan.desc}
-                  features={plan.features}
-                  cta={<Button variant={plan.highlighted ? "brutal" : "secondary"} fullWidth onClick={() => { window.location.href = plan.ctaLink; }}>{plan.cta}</Button>}
-                />
+                  className={`rounded-[inherit] ${plan.highlighted ? "bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-primary-300)_8%,transparent),transparent_38%)]" : ""}`}
+                >
+                  <PricingCard
+                    highlighted={plan.highlighted}
+                    name={plan.name}
+                    price={plan.period ? `${plan.price}` : plan.price}
+                    description={plan.desc}
+                    features={plan.features}
+                    cta={<Button variant={plan.highlighted ? "brutal" : "secondary"} fullWidth onClick={() => { window.location.href = plan.ctaLink; }}>{plan.cta}</Button>}
+                  />
+                </div>
               ))}
             </div>
             <p className="mt-6 text-center text-sm text-[var(--color-txt-3)]">{t("pricing.footer")}</p>
           </Container>
         </section>
+
+        <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
+          <div className="mb-6 max-w-2xl">
+            <div className="kicker">{t("whyTapiz.kicker")}</div>
+            <h2 className="mt-2 text-4xl font-semibold tracking-[-0.05em] text-[var(--color-txt-1)]">{t("whyTapiz.headline")}</h2>
+            <p className="mt-3 text-[var(--color-txt-2)]">{t("whyTapiz.description")}</p>
+          </div>
+          <ComparisonTable
+            rows={whyRows.map((row, index) => ({
+              feature: (
+                <div>
+                  <div className="font-semibold text-[var(--color-txt-1)]">{row.label}</div>
+                  <div className="mt-1 text-xs text-[var(--color-txt-3)]">{row.note}</div>
+                </div>
+              ),
+              included: <span className="font-semibold text-[var(--color-primary-300)]">{index < 5 ? t("whyTapiz.legend.yes") : t("whyTapiz.legend.partial")}</span>,
+              alternative: <span>{index < 2 ? t("whyTapiz.legend.no") : t("whyTapiz.legend.partial")}</span>,
+            }))}
+            featureHeader={t("whyTapiz.meta.capability")}
+            includedHeader={t("whyTapiz.columns.tapiz")}
+            alternativeHeader={t("whyTapiz.columns.old")}
+          />
+        </Container>
 
         <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
           <div className="grid gap-5 lg:grid-cols-3">
@@ -340,11 +565,7 @@ export default function LandingPage() {
           </div>
         </Container>
 
-        <section id="faq">
-          <Container size="lg" className="pb-[var(--tapiz-space-section-y)]">
-            <FAQSection title={t("faq.headline")} description={t("faq.description")} items={faqItems} />
-          </Container>
-        </section>
+        <InteractiveFAQ items={faqItems} />
 
         <CTASection
           eyebrow={t("cta.kicker")}
@@ -358,16 +579,7 @@ export default function LandingPage() {
           }
         />
 
-        <footer className="border-t border-[var(--color-border)] py-8">
-          <Container size="lg" className="flex flex-col gap-3 text-sm text-[var(--color-txt-3)] md:flex-row md:items-center md:justify-between">
-            <span>© {new Date().getFullYear()} Tapiz LMS · {t("footer.tagline")}</span>
-            <Cluster gap="md">
-              <a className="hover:text-[var(--color-primary-300)]" href="/status">{t("footer.links.statusPage")}</a>
-              <a className="hover:text-[var(--color-primary-300)]" href="/changelog">{t("footer.links.changelog")}</a>
-              <a className="hover:text-[var(--color-primary-300)]" href="/login">{t("navbar.login")}</a>
-            </Cluster>
-          </Container>
-        </footer>
+        <LandingFooter />
       </MarketingShell>
     </>
   );

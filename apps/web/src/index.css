@@ -62,13 +62,13 @@
   --tapiz-accent-hover: var(--color-primary-400);
   --tapiz-accent-soft: color-mix(in srgb, var(--color-primary-300) 13%, transparent);
   --tapiz-accent-contrast: var(--color-ink-000);
-  --chart-grid-color: rgba(100, 116, 139, 0.24);
-  --chart-axis-color: rgba(71, 85, 105, 0.74);
+  --chart-grid-color: rgba(100, 116, 139, 0.16);
+  --chart-axis-color: rgba(71, 85, 105, 0.56);
 }
 
 html.dark {
-  --chart-grid-color: rgba(148, 163, 184, 0.16);
-  --chart-axis-color: rgba(148, 163, 184, 0.72);
+  --chart-grid-color: rgba(148, 163, 184, 0.12);
+  --chart-axis-color: rgba(148, 163, 184, 0.62);
 }
 
 /* Softer information banners. The previous border was too bright in dark mode and too weak in light mode. */
@@ -167,4 +167,188 @@ html:not(.dark) aside [class*="DesktopSidebarBrand"] {
 html.dark {
   --tapiz-shadow-brutal: 4px 4px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
   --tapiz-shadow-brutal-lg: 8px 8px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
+}
+
+/* Additional UI polish after landing refresh */
+.tapiz-landing-shell {
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-primary-300) 14%, transparent), transparent 30rem),
+    radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--color-signal-400) 10%, transparent), transparent 28rem),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ink-100) 38%, transparent), transparent 14rem),
+    var(--color-ink-000);
+}
+
+html:not(.dark) .tapiz-landing-shell {
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-primary-300) 12%, white), transparent 28rem),
+    radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--color-signal-400) 8%, white), transparent 24rem),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-primary-300) 4%, white), white 14rem),
+    white;
+}
+
+.tapiz-landing-nav {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+.tapiz-landing-shell .kicker {
+  color: var(--color-primary-300);
+}
+
+.tapiz-landing-shell table th {
+  color: var(--color-txt-1);
+}
+
+.tapiz-landing-shell table td {
+  vertical-align: top;
+}
+
+.tapiz-landing-shell .tapiz-button,
+.tapiz-landing-shell .btn-primary {
+  box-shadow: var(--tapiz-shadow-brutal);
+}
+
+.skeleton,
+[aria-hidden="true"].skeleton {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) aside [class*="DesktopSidebarBrand"] .kicker,
+html:not(.dark) aside [class*="DesktopSidebarBrand"] [class*="text-txt-1"] {
+  color: var(--color-txt-1) !important;
+}
+
+/* Legacy utility compatibility layer
+   A lot of older screens still used Tailwind gray/white/primary utilities directly.
+   This maps the most common legacy utility classes back to Tapiz tokens so the whole app
+   stays consistent while the source components are gradually migrated. */
+html.dark .bg-white,
+html.dark .bg-gray-50,
+html.dark .bg-gray-100,
+html.dark [class*="bg-white/"],
+html.dark [class*="bg-gray-50"],
+html.dark [class*="bg-gray-100"] {
+  background-color: var(--color-ink-100) !important;
+}
+
+html.dark .bg-gray-200,
+html.dark .bg-gray-300,
+html.dark [class*="bg-gray-200"],
+html.dark [class*="bg-gray-300"] {
+  background-color: var(--color-ink-200) !important;
+}
+
+html.dark .border-white,
+html.dark .border-gray-50,
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark [class*="border-white"],
+html.dark [class*="border-gray-100"],
+html.dark [class*="border-gray-200"],
+html.dark [class*="border-gray-300"] {
+  border-color: var(--color-border) !important;
+}
+
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-gray-700,
+html.dark [class*="text-gray-900"],
+html.dark [class*="text-gray-800"],
+html.dark [class*="text-gray-700"] {
+  color: var(--color-txt-1) !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-500,
+html.dark [class*="text-gray-600"],
+html.dark [class*="text-gray-500"] {
+  color: var(--color-txt-2) !important;
+}
+
+html.dark .text-gray-400,
+html.dark .text-gray-300,
+html.dark [class*="text-gray-400"],
+html.dark [class*="text-gray-300"] {
+  color: var(--color-txt-3) !important;
+}
+
+html.dark .bg-primary-50,
+html.dark .bg-primary-100,
+html.dark [class*="bg-primary-50"],
+html.dark [class*="bg-primary-100"] {
+  background-color: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-100)) !important;
+}
+
+html.dark .border-primary-100,
+html.dark .border-primary-200,
+html.dark [class*="border-primary-100"],
+html.dark [class*="border-primary-200"] {
+  border-color: color-mix(in srgb, var(--color-primary-300) 28%, var(--color-border)) !important;
+}
+
+html.dark .text-primary-700,
+html.dark .text-primary-600,
+html.dark .text-primary-500,
+html.dark [class*="text-primary-700"],
+html.dark [class*="text-primary-600"],
+html.dark [class*="text-primary-500"] {
+  color: var(--color-primary-300) !important;
+}
+
+html:not(.dark) .bg-primary-50,
+html:not(.dark) [class*="bg-primary-50"] {
+  background-color: color-mix(in srgb, var(--color-primary-300) 8%, white) !important;
+}
+
+html:not(.dark) .bg-primary-100,
+html:not(.dark) [class*="bg-primary-100"] {
+  background-color: color-mix(in srgb, var(--color-primary-300) 14%, white) !important;
+}
+
+html:not(.dark) .border-primary-100,
+html:not(.dark) .border-primary-200,
+html:not(.dark) [class*="border-primary-100"],
+html:not(.dark) [class*="border-primary-200"] {
+  border-color: color-mix(in srgb, var(--color-primary-300) 28%, var(--color-border)) !important;
+}
+
+/* Standard tab styling for older custom tabs. */
+:is(.bg-gray-100, .dark\:bg-gray-800) > button {
+  border-radius: 0.5rem;
+}
+
+html.dark :is(.bg-gray-100, .dark\:bg-gray-800) > button[class*="shadow-sm"] {
+  background: var(--color-ink-200) !important;
+  color: var(--color-txt-1) !important;
+}
+
+/* Older white cards/rows inside data-heavy modules should feel like Tapiz surfaces in dark mode. */
+html.dark :is(.card, .modal-panel, .drawer-panel) .bg-white,
+html.dark :is(table, [role="table"]) .bg-white,
+html.dark :is(.overflow-x-auto, .overflow-y-auto) .bg-white {
+  background-color: var(--color-ink-100) !important;
+}
+
+/* Softer app-wide skeletons regardless of local implementation. */
+.animate-pulse :is(.bg-gray-100, .bg-gray-200, .bg-primary-50, .bg-primary-100),
+:is(.bg-gray-100, .bg-gray-200, .bg-primary-50, .bg-primary-100).animate-pulse {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--color-txt-3) 10%, var(--color-ink-100)) 25%,
+    color-mix(in srgb, var(--color-primary-300) 12%, var(--color-ink-200)) 50%,
+    color-mix(in srgb, var(--color-txt-3) 10%, var(--color-ink-100)) 75%) !important;
+  background-size: 800px 100% !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Inputs and select controls from older screens should keep the token surface. */
+html.dark input.bg-white,
+html.dark select.bg-white,
+html.dark textarea.bg-white,
+html.dark input[class*="bg-white"],
+html.dark select[class*="bg-white"],
+html.dark textarea[class*="bg-white"] {
+  background-color: var(--color-ink-100) !important;
+  color: var(--color-txt-1) !important;
+  border-color: var(--color-border) !important;
 }
