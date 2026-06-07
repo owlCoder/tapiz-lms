@@ -1,6 +1,7 @@
 import {
   pgTable, serial, integer, boolean, text, timestamp, varchar,
 } from "drizzle-orm/pg-core";
+import { licenses } from "./license.schema";
 
 export const universities = pgTable("universities", {
   id:               serial("id").primaryKey(),
@@ -12,6 +13,7 @@ export const universities = pgTable("universities", {
   website:          text("website"),
   plan:             text("plan").notNull().default("starter"),
   licenseActive:    boolean("license_active").default(false),
+  licenseId:        integer("license_id").references(() => licenses.id, { onDelete: "set null" }),
   licenseExpiresAt: timestamp("license_expires_at", { withTimezone: true }),
   licenseUpdatedAt: timestamp("license_updated_at", { withTimezone: true }),
   isActive:         boolean("is_active").default(true),
@@ -28,6 +30,7 @@ export const faculties = pgTable("faculties", {
   website:          text("website"),
   plan:             text("plan").notNull().default("starter"),
   licenseActive:    boolean("license_active").default(false),
+  licenseId:        integer("license_id").references(() => licenses.id, { onDelete: "set null" }),
   licenseExpiresAt: timestamp("license_expires_at", { withTimezone: true }),
   licenseUpdatedAt: timestamp("license_updated_at", { withTimezone: true }),
   isActive:         boolean("is_active").default(true),

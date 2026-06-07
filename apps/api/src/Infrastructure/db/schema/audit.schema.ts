@@ -24,6 +24,16 @@ export const auditActionEnum = pgEnum("audit_action", [
   "assistant_deactivated",
   "assistant_institution_changed",
   "assistant_plan_changed",
+  // Licenses
+  "license_issued",
+  "license_activated",
+  "license_revoked",
+  "license_deactivated",
+  "license_reactivated",
+  "license_extended",
+  "license_upgraded",
+  "license_expired",
+  "license_sent",
   // Score sheets
   "sheet_created",
   "sheet_deleted",

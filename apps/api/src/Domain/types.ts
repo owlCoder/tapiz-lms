@@ -1,37 +1,8 @@
+import type { PlanType } from "./plan/planCatalog";
 export type UserRole = "student" | "assistant" | "faculty_manager" | "super_admin";
 
-export type PlanType = "starter" | "pro" | "institution";
-
-export interface PlanLimits {
-  maxSubjects: number;
-  features: string[];
-}
-
-export const PLAN_LIMITS: Record<PlanType, PlanLimits> = {
-  starter: {
-    maxSubjects: 2,
-    features: ["qr_attendance", "score_sheets", "pdf_export", "two_fa"],
-  },
-  pro: {
-    maxSubjects: Infinity,
-    features: [
-      "qr_attendance", "score_sheets", "pdf_export", "two_fa",
-      "analytics", "quizzes", "practical_activities", "forms",
-      "absence_reports", "csv_export", "notifications", "posts", "materials",
-      "documents",
-    ],
-  },
-  institution: {
-    maxSubjects: Infinity,
-    features: ["*"],
-  },
-};
-
-export type FeatureKey =
-  | "qr_attendance" | "score_sheets" | "pdf_export" | "two_fa"
-  | "analytics" | "quizzes" | "practical_activities" | "forms"
-  | "absence_reports" | "csv_export" | "notifications" | "posts" | "materials"
-  | "documents";
+export type { FeatureKey, PlanLimits, PlanType } from "./plan/planCatalog";
+export { FEATURE_KEYS, PLAN_LIMITS, PLAN_RANK, PLAN_TYPES, hasPlanFeature, isPlanType, isUnlimitedSubjectPlan } from "./plan/planCatalog";
 
 export interface JwtPayload {
   sub: number;

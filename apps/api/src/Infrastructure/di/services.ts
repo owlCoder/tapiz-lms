@@ -44,6 +44,9 @@ import { buildAdminServices } from "./services/buildAdminServices";
 import { buildDocumentServices } from "./services/buildDocumentServices";
 import type { IDocumentService } from "../../Domain/services/documents/IDocumentService";
 import type { IDocumentFolderService } from "../../Domain/services/documents/IDocumentFolderService";
+import type { ILicenseService } from "../../Domain/services/license/ILicenseService";
+import { LicenseService } from "../../Application/services/license/LicenseService";
+import { LicenseMailClient } from "../../Application/services/license/LicenseMailClient";
 
 export interface AppServices {
   logger:                  ILogger;
@@ -81,6 +84,7 @@ export interface AppServices {
   activityLogService:      IActivityLogService;
   documentService:         IDocumentService;
   documentFolderService:   IDocumentFolderService;
+  licenseService:          ILicenseService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
@@ -99,6 +103,11 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService);
   const admin = buildAdminServices(r, logger);
   const documents = buildDocumentServices(r);
+  const licenseMailClient = new LicenseMailClient({
+    baseUrl: process.env.MAIL_SERVICE_URL ?? "",
+    secret: process.env.MAIL_SERVICE_SECRET ?? "",
+  });
+  const licenseService = new LicenseService(r.licenseRepo, r.facultyRepo, r.universityRepo, licenseMailClient, content.auditService);
 
   return {
     logger,
@@ -109,5 +118,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...knowledge,
     ...admin,
     ...documents,
+    licenseService,
   };
 }

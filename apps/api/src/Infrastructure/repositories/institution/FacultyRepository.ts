@@ -18,6 +18,7 @@ function rowToFaculty(row: typeof faculties.$inferSelect): Faculty {
     website: row.website,
     plan: row.plan as Faculty["plan"],
     licenseActive: row.licenseActive,
+    licenseId: row.licenseId ?? null,
     licenseExpiresAt: row.licenseExpiresAt,
     licenseUpdatedAt: row.licenseUpdatedAt,
     isActive: row.isActive,

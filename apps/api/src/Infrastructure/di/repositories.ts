@@ -59,6 +59,7 @@ import { StudyProgramRepository } from "../repositories/institution/StudyProgram
 import { TodoRepository } from "../repositories/todo/TodoRepository";
 import { NewsRepository } from "../repositories/news/NewsRepository";
 import { AuditRepository } from "../repositories/audit/AuditRepository";
+import { LicenseRepository } from "../repositories/license/LicenseRepository";
 
 export interface AppRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -111,6 +112,7 @@ export interface AppRepositories {
   activityLogRepo:        IActivityLogRepository;
   documentRepo:           DocumentRepository;
   documentFolderRepo:     DocumentFolderRepository;
+  licenseRepo:            LicenseRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -124,5 +126,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildInstitutionRepositories(repoDb, logger),
     ...buildContentRepositories(repoDb, logger),
     ...buildDocumentRepositories(repoDb),
+    licenseRepo: new LicenseRepository(repoDb("LicenseRepository"), logger),
   };
 }

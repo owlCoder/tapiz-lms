@@ -14,19 +14,6 @@ export function createFormRouter(formService: IFormService): Hono {
   const r = new Hono();
   const svc = formService;
 
-  r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.listForAssistant(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.post("/", authenticate, authorize("assistant"), requireFeature("forms"), async (c) => {
-    const body = await parseBody(c, createFormSchema);
-    const result = await svc.create(c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
-
   // Public routes before authenticated /:id routes
   r.get("/public/:token", async (c) => {
     const { token } = parseParams(c, tokenParamSchema);
@@ -56,7 +43,22 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json({ message: "Odgovor je sačuvan" }, 201);
   });
 
-  r.get("/:id", authenticate, authorize("assistant"), async (c) => {
+  r.use("*", authenticate, authorize("assistant"), requireFeature("forms"));
+
+  r.get("/", async (c) => {
+    const result = await svc.listForAssistant(c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/", async (c) => {
+    const body = await parseBody(c, createFormSchema);
+    const result = await svc.create(c.get("user").sub, body);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value, 201);
+  });
+
+  r.get("/:id", async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.findByIdForAssistant(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -64,7 +66,7 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json(result.value);
   });
 
-  r.put("/:id", authenticate, authorize("assistant"), async (c) => {
+  r.put("/:id", async (c) => {
     const body = await parseBody(c, updateFormSchema);
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.update(id, c.get("user").sub, body);
@@ -72,28 +74,28 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json({ message: "Forma ažurirana" });
   });
 
-  r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
+  r.delete("/:id", async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.delete(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Forma obrisana" });
   });
 
-  r.get("/:id/responses", authenticate, authorize("assistant"), async (c) => {
+  r.get("/:id/responses", async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.getResponses(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
-  r.get("/:id/response-stats", authenticate, authorize("assistant"), async (c) => {
+  r.get("/:id/response-stats", async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.getResponseStats(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
-  r.put("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
+  r.put("/:id/responses/:responseId", async (c) => {
     const body = await parseBody(c, updateResponseSchema);
     const { responseId } = parseParams(c, responseIdParamSchema);
     const result = await svc.updateResponse(responseId, c.get("user").sub, body.answers);
@@ -102,7 +104,7 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json({ message: "Odgovor ažuriran" });
   });
 
-  r.delete("/:id/responses/:responseId", authenticate, authorize("assistant"), async (c) => {
+  r.delete("/:id/responses/:responseId", async (c) => {
     const { responseId } = parseParams(c, responseIdParamSchema);
     const result = await svc.deleteResponse(responseId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -111,14 +113,14 @@ export function createFormRouter(formService: IFormService): Hono {
   });
 
   // --- shares (owner only) ---
-  r.get("/:id/shares", authenticate, authorize("assistant"), async (c) => {
+  r.get("/:id/shares", async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.listShares(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
 
-  r.post("/:id/shares", authenticate, authorize("assistant"), async (c) => {
+  r.post("/:id/shares", async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
     const body = await parseBody(c, shareFormSchema);
     const result = await svc.share(id, c.get("user").sub, body);
@@ -126,7 +128,7 @@ export function createFormRouter(formService: IFormService): Hono {
     return c.json({ message: "Forma podeljena" }, 201);
   });
 
-  r.delete("/:id/shares/:assistantId", authenticate, authorize("assistant"), async (c) => {
+  r.delete("/:id/shares/:assistantId", async (c) => {
     const { id } = parseParams(c, formIdParamSchema);
     const { assistantId } = parseParams(c, shareAssistantParamSchema);
     const result = await svc.unshare(id, c.get("user").sub, assistantId);

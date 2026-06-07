@@ -10,6 +10,7 @@ export interface Faculty {
   website: string | null;
   plan: PlanType;
   licenseActive: boolean | null;
+  licenseId?: number | null;
   licenseExpiresAt: Date | null;
   licenseUpdatedAt: Date | null;
   isActive: boolean | null;

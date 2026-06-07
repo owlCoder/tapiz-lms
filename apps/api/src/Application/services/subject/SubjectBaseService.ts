@@ -9,7 +9,7 @@ import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISu
 import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
 import { getCurrentAcademicYear } from "../../../Domain/utils/academicYear";
-import { PLAN_LIMITS, type PlanType } from "../../../Domain/types";
+import { isUnlimitedSubjectPlan, PLAN_LIMITS, type PlanType } from "../../../Domain/types";
 
 const SUBJECT_TTL = 60;
 
@@ -73,7 +73,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     const allSubjects = allResult.ok ? allResult.value : [];
     const activeCount = allSubjects.filter((s) => s.isActive).length;
     const maxSubjects = PLAN_LIMITS[plan].maxSubjects;
-    if (activeCount >= maxSubjects)
+    if (!isUnlimitedSubjectPlan(plan) && activeCount >= maxSubjects)
       return Err(`Dostigli ste maksimalan broj aktivnih predmeta (${maxSubjects}) za vaš plan. Nadogradite plan za više predmeta.`, StatusByCode[ErrorCode.FORBIDDEN]);
 
     const nextOrder = allSubjects.length;
@@ -173,7 +173,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
     const activeCount = allResult.ok ? allResult.value.filter((s) => s.isActive).length : 0;
     const maxSubjects = PLAN_LIMITS[plan].maxSubjects;
-    if (activeCount >= maxSubjects)
+    if (!isUnlimitedSubjectPlan(plan) && activeCount >= maxSubjects)
       return Err(`Dostigli ste maksimalan broj aktivnih predmeta (${maxSubjects}) za vaš plan. Nadogradite plan za više predmeta.`, StatusByCode[ErrorCode.FORBIDDEN]);
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
