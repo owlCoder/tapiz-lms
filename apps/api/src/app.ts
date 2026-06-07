@@ -31,6 +31,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/public/materials", routers.publicMaterial);
   app.route("/knowledge", routers.knowledge);
   app.route("/institutions", routers.institution);
+  app.route("/admin/licenses", routers.adminLicenses);
   app.route("/admin", routers.admin);
   app.route("/faculty-manager", routers.facultyManager);
   app.route("/versions", routers.versionHistory);
@@ -45,6 +46,8 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/activity-log", routers.activityLog);
   app.route("/documents", routers.documents);
   app.route("/document-folders", routers.documentFolders);
+  app.route("/plans", routers.plans);
+  app.route("/licenses", routers.licenses);
 
   app.get("/openapi.json", (c) => {
     const reqUrl = new URL(c.req.url);

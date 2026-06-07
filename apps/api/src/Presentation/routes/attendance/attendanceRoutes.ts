@@ -2,6 +2,7 @@ import { timingSafeEqual } from "crypto";
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { requireFeature } from "../../middleware/planGuard";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { IAttendanceService } from "../../../Domain/services/attendance/IAttendanceService";
 import {
@@ -63,7 +64,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   });
 
   // GET /stats?subjectId=N
-  r.get("/stats", authenticate, authorize("assistant"), async (c) => {
+  r.get("/stats", authenticate, authorize("assistant"), requireFeature("analytics"), async (c) => {
     const { subjectId } = parseQuery(c, subjectIdQuerySchema);
     const result = await attendanceService.getStatsBySubject(subjectId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -71,7 +72,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   });
 
   // GET /student-stats?subjectId=N&page=1&limit=20&search=&sortKey=index&sortDir=asc&absenceThreshold=5
-  r.get("/student-stats", authenticate, authorize("assistant"), async (c) => {
+  r.get("/student-stats", authenticate, authorize("assistant"), requireFeature("analytics"), async (c) => {
     const query = parseQuery(c, attendanceStudentStatsQuerySchema);
     const result = await attendanceService.getStudentStatsPaged(
       query.subjectId,
@@ -87,7 +88,7 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
   });
 
   // GET /matrix?subjectId=N
-  r.get("/matrix", authenticate, authorize("assistant"), async (c) => {
+  r.get("/matrix", authenticate, authorize("assistant"), requireFeature("analytics"), async (c) => {
     const { subjectId } = parseQuery(c, subjectIdQuerySchema);
     const result = await attendanceService.getMatrixBySubject(subjectId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

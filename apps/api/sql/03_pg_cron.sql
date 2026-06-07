@@ -94,3 +94,10 @@ SELECT cron.schedule(
       HAVING MAX("createdAt") < NOW() - INTERVAL '30 days'
     )$$
 );
+
+-- License expiry cron entry (requires pg_cron in production) runs hourly.
+-- The API endpoint is also exposed as POST /api/admin/licenses/expire-due for GitHub Actions/Vercel cron.
+-- SELECT cron.schedule('tapiz-license-expire-hourly', '0 * * * *', $$
+--   UPDATE licenses SET status='expired', updated_at=now()
+--   WHERE status='active' AND expires_at IS NOT NULL AND expires_at <= now();
+-- $$);

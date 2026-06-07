@@ -35,6 +35,9 @@ import { createOfficeHoursRouter }    from "../../Presentation/routes/officeHour
 import { createActivityLogRouter }    from "../../Presentation/routes/activityLog/activityLogRoutes";
 import { createDocumentRouter }       from "../../Presentation/routes/documents/documentRoutes";
 import { createDocumentFolderRouter } from "../../Presentation/routes/documents/documentFolderRoutes";
+import { createPlanRouter }          from "../../Presentation/routes/plan/planRoutes";
+import { createAdminLicenseRouter }  from "../../Presentation/routes/admin/adminLicenseRoutes";
+import { createLicenseRouter }       from "../../Presentation/routes/license/licenseRoutes";
 
 export interface AppRouters {
   auth:              Hono;
@@ -66,6 +69,9 @@ export interface AppRouters {
   activityLog:    Hono;
   documents:      Hono;
   documentFolders: Hono;
+  plans:           Hono;
+  adminLicenses:   Hono;
+  licenses:        Hono;
 }
 
 export function buildContainer(db: Db): AppRouters {
@@ -107,6 +113,9 @@ export function buildContainer(db: Db): AppRouters {
     activityLog:    createActivityLogRouter(services.activityLogService),
     documents:      createDocumentRouter(services.documentService),
     documentFolders: createDocumentFolderRouter(services.documentFolderService),
+    plans:           createPlanRouter(),
+    adminLicenses:   createAdminLicenseRouter(services.licenseService),
+    licenses:        createLicenseRouter(services.licenseService),
   };
 }
 

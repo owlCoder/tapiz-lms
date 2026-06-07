@@ -35,7 +35,7 @@ async function probeServices(urls: ReturnType<typeof resolveServiceUrls>) {
   const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe] = await Promise.all([
     probeDb(),
     STORAGE_URL ? probeHttp(STORAGE_URL + "/health", 3000) : null,
-    MAIL_URL    ? probeHttp(MAIL_URL    + "/health", 3000) : null,
+    MAIL_URL    ? probeHttp(MAIL_URL    + "/api/mail/health", 3000) : null,
     PDF_URL     ? probeHttp(PDF_URL     + "/health", 3000) : null,
     EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health", 3000) : null,
   ]);

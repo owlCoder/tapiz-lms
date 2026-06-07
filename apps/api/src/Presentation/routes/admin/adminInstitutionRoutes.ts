@@ -12,8 +12,6 @@ import {
   departmentIdParamSchema,
   entityIdParamSchema,
   facultyIdParamSchema,
-  setFacultyLicenseBodySchema,
-  setUniversityLicenseBodySchema,
   updateChairBodySchema,
   updateDepartmentBodySchema,
   updateFacultyBodySchema,
@@ -57,16 +55,8 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
   });
 
   r.patch("/universities/:id/license", async (c) => {
-    const { id } = parseParams(c, entityIdParamSchema);
-    const body = await parseBody(c, setUniversityLicenseBodySchema);
-    const result = await svc.setUniversityLicense(
-      id,
-      body.plan,
-      body.licenseActive,
-      body.licenseExpiresAt ? new Date(body.licenseExpiresAt) : null,
-    );
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+    void parseParams(c, entityIdParamSchema);
+    return c.json({ message: "Ručno postavljanje plana je ukinuto. Koristite /api/admin/licenses." }, 410);
   });
 
   r.delete("/universities/:id", async (c) => {
@@ -111,16 +101,8 @@ export function createAdminInstitutionRouter(svc: IInstitutionService, auditServ
   });
 
   r.patch("/faculties/:id/license", async (c) => {
-    const { id } = parseParams(c, entityIdParamSchema);
-    const body = await parseBody(c, setFacultyLicenseBodySchema);
-    const result = await svc.setFacultyLicense(
-      id,
-      body.plan,
-      body.licenseActive,
-      body.licenseExpiresAt ? new Date(body.licenseExpiresAt) : null,
-    );
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+    void parseParams(c, entityIdParamSchema);
+    return c.json({ message: "Ručno postavljanje plana je ukinuto. Koristite /api/admin/licenses." }, 410);
   });
 
   r.delete("/faculties/:id", async (c) => {
