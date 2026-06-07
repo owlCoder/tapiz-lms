@@ -1,4 +1,9 @@
 {
+  "v26_6_7_license_center": "Les super-administrateurs disposent désormais d'un centre de licences dédié pour émettre, copier, envoyer par e-mail, révoquer, réactiver, prolonger et mettre à niveau les clés de licence des institutions.",
+  "v26_6_7_license_activation": "Les gestionnaires de faculté peuvent désormais activer une clé de licence institutionnelle depuis leur page Licence et voir immédiatement le plan actif, le statut, le badge d'essai et la date d'expiration.",
+  "v26_6_7_plan_catalog": "Les fonctionnalités des plans proviennent désormais du catalogue serveur, ce qui garde les permissions backend et les libellés frontend alignés pour Starter, Pro et Institution.",
+  "v26_6_7_license_email": "Les clés de licence peuvent être envoyées par e-mail via le service mail avec un modèle Tapiz de marque et un appel à l'action clair.",
+  "v26_6_7_db_bootstrap": "La création d'une nouvelle base de données inclut désormais les tables de licences, les index et la tâche planifiée d'expiration dans les fichiers SQL de base.",
   "v26_6_3_documents_rich_editor": "Les documents disposent désormais d'un éditeur complet façon Word : police et taille, couleur du texte et surlignage, indice/exposant, alignement, retrait et changement de casse (MAJUSCULES, minuscules, Titre, Phrase) — le tout fidèlement repris dans l'export PDF.",
   "v26_6_3_documents_pages": "Le document s'affiche désormais en véritables pages A4 — chaque page remplit la vue et la suivante apparaît en douceur au défilement, comme dans Word.",
   "v26_6_3_documents_live_header_footer": "L'en-tête et le pied de page (université, faculté, matière, année universitaire, texte de pied de page et numéro de page) sont désormais visibles en direct sur chaque page de l'éditeur, et non plus seulement dans le PDF exporté.",

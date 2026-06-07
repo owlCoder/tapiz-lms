@@ -1,4 +1,9 @@
 {
+  "v26_6_7_license_center": "A szuperadminok külön Licencközpontot kaptak, ahol intézményi licenckulcsokat adhatnak ki, másolhatnak, e-mailben elküldhetnek, visszavonhatnak, újraaktiválhatnak, meghosszabbíthatnak és frissíthetnek.",
+  "v26_6_7_license_activation": "A kari menedzserek mostantól a saját Licenc oldalukon aktiválhatják az intézményi licenckulcsot, és azonnal láthatják az aktív csomagot, állapotot, próba jelvényt és lejárati dátumot.",
+  "v26_6_7_plan_catalog": "A csomagfunkciók mostantól a szerver katalógusából érkeznek, így a backend jogosultságok és a frontend feliratok szinkronban maradnak a Starter, Pro és Institution csomagoknál.",
+  "v26_6_7_license_email": "A licenckulcsok e-mailben is elküldhetők a levelező szolgáltatáson keresztül, márkázott Tapiz sablonnal és egyértelmű cselekvésre ösztönzéssel.",
+  "v26_6_7_db_bootstrap": "Az új adatbázis indítása most már az alap SQL fájlokban tartalmazza a licenctáblákat, indexeket és az ütemezett lejárati feladatot.",
   "v26_6_3_documents_rich_editor": "A dokumentumok mostantól teljes, Word-szerű szerkesztővel rendelkeznek: betűtípus és -méret, szövegszín és kiemelés, alsó/felső index, igazítás, behúzás és kis-/nagybetű módosítás (NAGYBETŰS, kisbetűs, Szavankénti, Mondatkezdő) — mindez hűen átkerül a PDF-exportba.",
   "v26_6_3_documents_pages": "A dokumentum mostantól valódi A4 oldalakként jelenik meg — minden oldal kitölti a nézetet, és a következő görgetéskor finoman tűnik fel, akárcsak a Wordben.",
   "v26_6_3_documents_live_header_footer": "A fejléc és lábléc (egyetem, kar, tantárgy, tanév, lábléc szövege és oldalszám) mostantól élőben látható a szerkesztő minden oldalán, nem csak az exportált PDF-ben.",

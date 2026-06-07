@@ -1,4 +1,9 @@
 {
+  "v26_6_7_license_center": "Super-admins now have a dedicated License Center for issuing, copying, emailing, revoking, reactivating, extending, and upgrading institution license keys.",
+  "v26_6_7_license_activation": "Faculty managers can now activate an institution license key from their own License page and immediately see the active plan, status, trial badge, and expiry date.",
+  "v26_6_7_plan_catalog": "Plan features now come from the server catalog, keeping backend permissions and frontend labels aligned across Starter, Pro, and Institution.",
+  "v26_6_7_license_email": "License keys can be sent by email through the mail service with a branded Tapiz template and a clear call to action.",
+  "v26_6_7_db_bootstrap": "Fresh database setup now includes the license tables, indexes, and scheduled expiry job in the base SQL files.",
   "v26_6_3_documents_rich_editor": "Documents now have a full Word-like editor: font family and size, text color and highlight, subscript/superscript, alignment, indentation, and case transforms (UPPERCASE, lowercase, Title, Sentence) — all faithfully carried into the PDF export.",
   "v26_6_3_documents_pages": "The document is now shown as real A4 pages — each page fills the view and the next one appears smoothly as you scroll, just like in Word.",
   "v26_6_3_documents_live_header_footer": "Header and footer (university, faculty, subject, academic year, footer text and page number) are now visible live on every page in the editor, not just in the exported PDF.",

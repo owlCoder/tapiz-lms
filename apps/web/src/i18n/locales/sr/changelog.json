@@ -1,4 +1,9 @@
 {
+  "v26_6_7_license_center": "Super-admini sada imaju poseban centar za licence za izdavanje, kopiranje, slanje mejlom, poništavanje, reaktivaciju, produženje i upgrade licencnih ključeva institucija.",
+  "v26_6_7_license_activation": "Faculty manager sada može da aktivira licencni ključ institucije sa svoje stranice Licenca i odmah vidi aktivni plan, status, trial oznaku i datum isteka.",
+  "v26_6_7_plan_catalog": "Funkcije planova sada dolaze iz serverskog kataloga, pa su backend dozvole i frontend oznake usklađene za Starter, Pro i Institution.",
+  "v26_6_7_license_email": "Licencni ključevi se mogu slati mejlom kroz mail servis, uz Tapiz brendirani template i jasan poziv na unos ključa.",
+  "v26_6_7_db_bootstrap": "Podešavanje nove baze sada u osnovnim SQL fajlovima uključuje tabele za licence, indekse i zakazani posao za isticanje licenci.",
   "v26_6_3_documents_rich_editor": "Dokumenti sada imaju potpun editor nalik Word-u: izbor i veličina fonta, boja slova i isticanje, indeks/eksponent, poravnanje, uvlačenje i promena veličine slova (VELIKA, mala, Svaka Reč, Prvo slovo) — sve se verno prenosi u PDF.",
   "v26_6_3_documents_pages": "Dokument se sada prikazuje kao prave A4 strane — svaka strana popunjava prikaz, a sledeća se glatko pojavljuje dok skrolujete, kao u Word-u.",
   "v26_6_3_documents_live_header_footer": "Zaglavlje i podnožje (univerzitet, fakultet, predmet, akademska godina, tekst podnožja i broj strane) sada su vidljivi uživo na svakoj strani u editoru, a ne tek u izvezenom PDF-u.",
