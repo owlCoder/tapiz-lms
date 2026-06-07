@@ -5,7 +5,8 @@ import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowle
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
 import type { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import type { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
-import type { QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { AttemptQuestionDto, QuizAttemptStartDto, QuizSubmitDto, AttemptResultDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
+import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { scoreSubmission, toAttemptResultDto, shuffle } from "./quizScoringHelper";
@@ -35,12 +36,41 @@ export class QuizAttemptService implements IQuizAttemptService {
     }).catch(() => null);
   }
 
-  private async _cachedQuestions(quizId: number) {
+  private async _cachedQuestions(quizId: number): Promise<QuestionDetailDto[] | null> {
     return cacheWithFallback({
       key: quizQuestionsKey(quizId),
       ttlSeconds: QUIZ_CACHE_TTL,
       fetch: () => this.quizReadRepo.findQuizQuestionsWithOptions(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; }),
     }).catch(() => null);
+  }
+
+
+  private _buildAttemptQuestions(
+    questions: QuestionDetailDto[],
+    questionOrder: number[],
+    optionOrders: Record<number, number[]>,
+  ): AttemptQuestionDto[] {
+    const questionById = new Map(questions.map((question) => [question.id, question]));
+
+    return questionOrder.flatMap((questionId) => {
+      const question = questionById.get(questionId);
+      if (!question) return [];
+
+      const optionOrder = optionOrders[questionId] ?? [];
+      const options = optionOrder.length > 0
+        ? optionOrder
+            .map((optionId) => question.options.find((option) => option.id === optionId))
+            .filter((option): option is QuestionDetailDto["options"][number] => Boolean(option))
+        : question.options;
+
+      return [{
+        id: question.id,
+        text: question.text,
+        type: question.type,
+        points: question.points,
+        options: options.map((option) => ({ id: option.id, text: option.text, position: option.position })),
+      }];
+    });
   }
 
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
@@ -66,24 +96,34 @@ export class QuizAttemptService implements IQuizAttemptService {
     ]);
     if (!activeResult.ok) return activeResult;
 
-    // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
-    if (activeResult.value) {
-      const active = activeResult.value;
-      const questionsResult = await this.quizAttemptRepo.findAttemptQuestions(active.id);
-      if (!questionsResult.ok) return questionsResult;
-      const expiresAt = quiz.durationMinutes ? new Date(active.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
-      return Ok({ attemptId: active.id, quizId, title: quiz.title, durationMinutes: quiz.durationMinutes, questions: questionsResult.value, startedAt: active.startedAt, expiresAt, draftAnswers: active.draftAnswers ?? {} });
-    }
-
-    if (!countResult.ok) return countResult;
-    if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
-
     let questions = await this._cachedQuestions(quizId);
     if (!questions) {
       const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
       if (!r.ok) return r;
       questions = r.value;
     }
+
+    // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
+    // Build student-safe DTO from cached quiz questions instead of issuing another DB read.
+    if (activeResult.value) {
+      const active = activeResult.value;
+      const questionOrder = (active.questionOrder as number[]) ?? [];
+      const optionOrders = (active.optionOrders as Record<number, number[]>) ?? {};
+      const expiresAt = quiz.durationMinutes ? new Date(active.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
+      return Ok({
+        attemptId: active.id,
+        quizId,
+        title: quiz.title,
+        durationMinutes: quiz.durationMinutes,
+        questions: this._buildAttemptQuestions(questions, questionOrder, optionOrders),
+        startedAt: active.startedAt,
+        expiresAt,
+        draftAnswers: active.draftAnswers ?? {},
+      });
+    }
+
+    if (!countResult.ok) return countResult;
+    if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
 
     // If drawCount is set, randomly sample that many questions from the pool per attempt.
     const pool = quiz.drawCount && quiz.drawCount < questions.length
@@ -111,12 +151,20 @@ export class QuizAttemptService implements IQuizAttemptService {
       attempt = createResult.value;
     }
 
-    const questionsResult = await this.quizAttemptRepo.findAttemptQuestions(attempt.id);
-    if (!questionsResult.ok) return questionsResult;
-
+    const finalQuestionOrder = (attempt.questionOrder as number[]) ?? questionOrder;
+    const finalOptionOrders = (attempt.optionOrders as Record<number, number[]>) ?? optionOrders;
     const expiresAt = quiz.durationMinutes ? new Date(attempt.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
 
-    return Ok({ attemptId: attempt.id, quizId, title: quiz.title, durationMinutes: quiz.durationMinutes, questions: questionsResult.value, startedAt: attempt.startedAt, expiresAt, draftAnswers: attempt.draftAnswers ?? {} });
+    return Ok({
+      attemptId: attempt.id,
+      quizId,
+      title: quiz.title,
+      durationMinutes: quiz.durationMinutes,
+      questions: this._buildAttemptQuestions(questions, finalQuestionOrder, finalOptionOrders),
+      startedAt: attempt.startedAt,
+      expiresAt,
+      draftAnswers: attempt.draftAnswers ?? {},
+    });
   }
 
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
