@@ -34,6 +34,8 @@ import {
   KnowledgePage,
   DocumentsPage,
   LandingPage,
+  PrivacyPolicyPage,
+  TermsOfServicePage,
   LoginPage,
   MaterialsPage,
   OfficeHoursPage,
@@ -75,6 +77,8 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      <Route path="/terms-of-service" element={<TermsOfServicePage />} />
       <Route path="/home" element={<HomeRedirect />} />
       <Route
         path="/login"

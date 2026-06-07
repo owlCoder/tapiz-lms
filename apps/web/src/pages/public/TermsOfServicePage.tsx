@@ -1,0 +1,16 @@
+import { useNamespace } from "../../i18n/useNamespace";
+import { LegalPageScaffold, type LegalSection } from "./LegalPageScaffold";
+
+export default function TermsOfServicePage() {
+  const { t } = useNamespace("landing");
+  const sections = t("footer.termsSections", { returnObjects: true }) as LegalSection[];
+
+  return (
+    <LegalPageScaffold
+      canonical="/terms-of-service"
+      title={t("footer.termsTitle")}
+      intro={t("footer.tagline")}
+      sections={sections}
+    />
+  );
+}
