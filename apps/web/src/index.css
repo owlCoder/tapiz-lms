@@ -44,3 +44,127 @@
 :where(div:has(> .page-header)) + .app-info-banner {
   margin-top: 0.5rem;
 }
+
+/* Tapiz UI framework polish overrides
+   Keep the local app theme as the source of truth while consuming @tapizlabs/ui. */
+:root {
+  --tapiz-bg-page: var(--color-ink-000);
+  --tapiz-bg-canvas: var(--color-ink-000);
+  --tapiz-bg-surface: var(--color-ink-100);
+  --tapiz-bg-surface-raised: var(--color-ink-200);
+  --tapiz-bg-surface-muted: var(--color-ink-100);
+  --tapiz-border-subtle: color-mix(in srgb, var(--color-border) 72%, transparent);
+  --tapiz-border-strong: var(--color-border-hi);
+  --tapiz-text-primary: var(--color-txt-1);
+  --tapiz-text-secondary: var(--color-txt-2);
+  --tapiz-text-muted: var(--color-txt-3);
+  --tapiz-accent: var(--color-primary-300);
+  --tapiz-accent-hover: var(--color-primary-400);
+  --tapiz-accent-soft: color-mix(in srgb, var(--color-primary-300) 13%, transparent);
+  --tapiz-accent-contrast: var(--color-ink-000);
+  --chart-grid-color: rgba(100, 116, 139, 0.24);
+  --chart-axis-color: rgba(71, 85, 105, 0.74);
+}
+
+html.dark {
+  --chart-grid-color: rgba(148, 163, 184, 0.16);
+  --chart-axis-color: rgba(148, 163, 184, 0.72);
+}
+
+/* Softer information banners. The previous border was too bright in dark mode and too weak in light mode. */
+.app-info-banner,
+[class*="InfoBanner"],
+:where(.tapiz-info-banner) {
+  border-color: color-mix(in srgb, var(--color-primary-300) 42%, var(--color-border)) !important;
+  background: color-mix(in srgb, var(--color-primary-300) 7%, var(--color-ink-100)) !important;
+  color: var(--color-primary-300) !important;
+}
+
+html:not(.dark) .app-info-banner,
+html:not(.dark) [class*="InfoBanner"],
+html:not(.dark) :where(.tapiz-info-banner) {
+  border-color: color-mix(in srgb, var(--color-primary-600, #0f7f98) 36%, var(--color-border-hi)) !important;
+  background: color-mix(in srgb, var(--color-primary-300) 10%, white) !important;
+  color: var(--color-primary-700, #075c70) !important;
+}
+
+/* Restore the recognizable Tapiz signal shadow on primary actions. */
+.btn-primary,
+button.btn-primary,
+a.btn-primary {
+  box-shadow: 4px 4px 0 var(--color-signal-400);
+}
+
+.btn-primary:hover,
+button.btn-primary:hover,
+a.btn-primary:hover {
+  box-shadow: 6px 6px 0 var(--color-signal-400);
+}
+
+/* Make scrollbars fit the brutal/enterprise UI instead of the browser default. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary-300) 72%, var(--color-txt-3)) var(--color-ink-100);
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-ink-100);
+  border-left: 1px solid var(--color-border);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary-300) 70%, var(--color-txt-3));
+  border: 3px solid var(--color-ink-100);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-300);
+}
+
+/* Landing readability fixes for both themes. */
+.tapiz-landing-shell {
+  background:
+    radial-gradient(circle at 16% 0%, color-mix(in srgb, var(--color-primary-300) 16%, transparent), transparent 32rem),
+    radial-gradient(circle at 86% 4%, color-mix(in srgb, var(--color-signal-400) 10%, transparent), transparent 28rem),
+    var(--color-ink-000);
+  color: var(--color-txt-1);
+}
+
+.tapiz-landing-shell :is(h1, h2, h3, h4, .tapiz-heading) {
+  color: var(--color-txt-1) !important;
+}
+
+.tapiz-landing-shell p,
+.tapiz-landing-shell .tapiz-description {
+  color: var(--color-txt-2);
+}
+
+.tapiz-landing-nav a {
+  color: inherit;
+}
+
+.tapiz-landing-shell .tapiz-hero,
+.tapiz-landing-shell [class*="hero"] {
+  color: var(--color-txt-1);
+}
+
+/* Sidebar brand title should stay readable on light theme. */
+html:not(.dark) aside .font-display,
+html:not(.dark) aside [class*="DesktopSidebarBrand"] {
+  color: var(--color-txt-1);
+}
+
+:root {
+  --tapiz-shadow-brutal: 4px 4px 0 var(--color-signal-400);
+  --tapiz-shadow-brutal-lg: 8px 8px 0 var(--color-signal-400);
+}
+
+html.dark {
+  --tapiz-shadow-brutal: 4px 4px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
+  --tapiz-shadow-brutal-lg: 8px 8px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
+}

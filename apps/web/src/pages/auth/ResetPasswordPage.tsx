@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { authService } from "../../services/authService";
-import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Alert } from "@tapizlabs/ui";
+import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Info } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
@@ -67,7 +67,7 @@ export default function ResetPasswordPage() {
           ) : noToken ? (
             <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-100 mb-4">
-                <Alert size={28} className="text-red-500" />
+                <Info size={28} className="text-red-500" />
               </div>
               <h2 className="text-xl font-bold text-gray-900">{t("resetPassword.invalidLink.title")}</h2>
               <p className="text-gray-400 text-sm mt-2">

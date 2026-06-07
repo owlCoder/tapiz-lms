@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Alert, CheckCircle } from "@tapizlabs/ui";
+import { X, Shield, Clock, Ban, Check, Database, Activity, HardDrive, Cpu, Server, Info, CheckCircle } from "@tapizlabs/ui";
 import { useMaintenance } from "../../hooks/useMaintenance";
 import { useHealthQuery } from "../../hooks/useHealthQuery";
 import { useQueryClient } from "@tanstack/react-query";
@@ -60,7 +60,7 @@ function DrawerSystemStatus() {
           <div className={`flex items-center gap-2.5 px-3 py-2.5 border-l-[3px] ${ok && !isError ? "border-good bg-[rgba(77,214,163,.10)] border-r border-t border-b border-r-border border-t-border border-b-border" : "border-warn bg-[rgba(255,122,77,.10)] border-r border-t border-b border-r-border border-t-border border-b-border"}`}>
             {ok && !isError
               ? <CheckCircle size={13} className="text-good shrink-0" />
-              : <Alert size={13} className="text-warn shrink-0" />}
+              : <Info size={13} className="text-warn shrink-0" />}
             <span className={`font-mono text-[11px] font-semibold ${ok && !isError ? "text-good" : "text-warn"}`}>
               {isError || !health ? "Server nije dostupan" : ok ? "Svi sistemi rade ispravno" : "Prisutni problemi"}
             </span>

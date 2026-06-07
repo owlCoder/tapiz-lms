@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Alert, Check } from "@tapizlabs/ui";
+import { Info, Check } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { TypeBadge } from "../../../features/attendance";
 import type { SessionType } from "../../../constants/SessionTypes";
@@ -60,7 +60,7 @@ export function StudentAttendanceByTypeSection({
                   <TypeBadge type={d.type} />
                   <span className="ml-auto shrink-0 font-mono text-[10px] text-txt-4">{d.attended}/{d.totalSessions}</span>
                   {hasWarning
-                    ? <Alert size={11} className="shrink-0 text-warn" />
+                    ? <Info size={11} className="shrink-0 text-warn" />
                     : <Check size={11} className="shrink-0 text-good" />
                   }
                 </button>

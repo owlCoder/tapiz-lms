@@ -1,4 +1,4 @@
-import { Alert, Check, Info } from "@tapizlabs/ui";
+import { Check, Info } from "@tapizlabs/ui";
 import type { SessionType } from "../../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import type { AtRiskStudent } from "./types";
@@ -76,7 +76,7 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-600">
-                        <Alert size={10} />
+                        <Info size={10} />
                         {t("reportCard.remaining", { count: remaining })}
                       </span>
                     )}

@@ -21,7 +21,7 @@ export function AttemptErrorState({ error, onBack }: AttemptErrorStateProps) {
         {isAttemptsExceeded ? (
           <Icon.CheckSquare size={28} className="mx-auto text-[var(--color-primary-300)]" />
         ) : (
-          <Icon.Alert size={28} className="mx-auto text-[var(--color-warn)]" />
+          <Icon.Info size={28} className="mx-auto text-[var(--color-warn)]" />
         )}
         <p className="text-sm font-semibold text-[var(--color-txt-1)]">
           {isAttemptsExceeded ? t("attempt.attemptsExceeded") : t("attempt.errorTitle")}

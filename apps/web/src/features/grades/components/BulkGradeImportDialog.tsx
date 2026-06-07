@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { FileUpload, Check, Alert, LockIcon, X } from "@tapizlabs/ui";
+import { FileUpload, Check, Info, LockIcon, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { BaseModal } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
@@ -132,7 +132,7 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
                 {t("bulkImport.summary.ok", { count: previewResult.okCount })}
               </span>
               <span className="inline-flex items-center gap-1 text-warn">
-                <Alert size={12} />
+                <Info size={12} />
                 {t("bulkImport.summary.errors", { count: previewResult.errorCount })}
               </span>
             </div>
@@ -155,7 +155,7 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
               <ul className="space-y-0.5">
                 {commitResult.errors.map((err) => (
                   <li key={err.studentIdentifier} className="inline-flex items-center gap-1 text-warn">
-                    <Alert size={12} />
+                    <Info size={12} />
                     <span className="font-mono">{err.studentIdentifier}</span>: {err.error}
                   </li>
                 ))}

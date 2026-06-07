@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 
-export type LandingFeatureCard = {
+export type LandingFeatureItem = {
   label: string;
   title: string;
   body: string;
   accent: string;
 };
+
+export type LandingFeatureCard = LandingFeatureItem;
 
 export type LandingFeatureTab = {
   id: string;

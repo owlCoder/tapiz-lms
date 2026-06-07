@@ -1,7 +1,7 @@
 // Presentational preview table for bulk grade import rows (ok vs error styled distinctly).
 import { useMemo } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Check, Alert } from "@tapizlabs/ui";
+import { Check, Info } from "@tapizlabs/ui";
 import { DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 import type { BulkGradeImportPreviewRow } from "../models/bulkGradeImport.types";
@@ -26,7 +26,7 @@ export function BulkGradeImportPreviewTable({ rows }: BulkGradeImportPreviewTabl
             </span>
           ) : (
             <span className="inline-flex items-center justify-center text-[var(--color-warn)]" title={t("bulkImport.status.error")}>
-              <Alert size={14} />
+              <Info size={14} />
             </span>
           ),
       },

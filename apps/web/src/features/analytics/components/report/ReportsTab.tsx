@@ -5,7 +5,7 @@ import { SubjectReportCard } from "../report/SubjectReportCard";
 import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "../../../../services/reportService";
-import { Alert, CalendarWeek, CalendarMonth, Repeat, FileText } from "@tapizlabs/ui";
+import { Info, CalendarWeek, CalendarMonth, Repeat, FileText } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -159,7 +159,7 @@ export function ReportsTab() {
 
       {totalAtRisk > 0 && (
         <div className="flex items-start gap-3 px-4 py-3.5 bg-primary-100 border border-primary-700 rounded-2xl">
-          <Alert size={18} className="shrink-0 mt-0.5 text-primary-600" />
+          <Info size={18} className="shrink-0 mt-0.5 text-primary-600" />
           <div>
             <p className="text-sm font-semibold text-primary-800">
               {t("reports.atRiskAlert", { count: totalAtRisk })}

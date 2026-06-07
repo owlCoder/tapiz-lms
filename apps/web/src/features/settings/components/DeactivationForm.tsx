@@ -5,7 +5,7 @@ import { useRef, useEffect, useState } from "react";
 import { authService } from "../../../services/authService";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
-import { X, Alert, Ban } from "@tapizlabs/ui";
+import { X, Info, Ban } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";
 
@@ -85,7 +85,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack}>
             {t("common.cancel")}
           </Button>
-          <Button variant="danger" fullWidth loading={isSubmitting} icon={<Alert size={14} />} onClick={handleSubmit(onValid)}>
+          <Button variant="danger" fullWidth loading={isSubmitting} icon={<Info size={14} />} onClick={handleSubmit(onValid)}>
             {t("deactivation.confirm")}
           </Button>
         </div>

@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";
 import { Link } from "react-router-dom";
-import { Alert, Mail, Eye, EyeOff, ArrowRight, LockIcon, QrCode } from "@tapizlabs/ui";
+import { Info, Mail, Eye, EyeOff, ArrowRight, LockIcon, QrCode } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
@@ -77,7 +77,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
         <div role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
           {env.VITE_DEV_ENV === "true" && (
             <div className="login-dev-banner mb-4 flex items-start gap-2.5 px-4 py-3 bg-primary-50 border border-primary-200 rounded-xl text-sm text-primary-800">
-              <div className="pt-0.5 shrink-0"><Alert size={15} className="text-primary-500" /></div>
+              <div className="pt-0.5 shrink-0"><Info size={15} className="text-primary-500" /></div>
               <div>
                 <p className="font-semibold">{t("login.devEnv", "Test environment")}</p>
                 <p className="text-primary-700 text-xs mt-0.5">

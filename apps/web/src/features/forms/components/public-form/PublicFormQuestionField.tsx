@@ -1,4 +1,4 @@
-import { Alert } from "@tapizlabs/ui";
+import { Info } from "@tapizlabs/ui";
 import type { FormQuestion } from "../../models";
 import type { PublicFormAnswer } from "./types";
 
@@ -79,7 +79,7 @@ export function PublicFormQuestionField({
 
       {error && (
         <p className="flex items-center gap-1 text-xs text-red-500">
-          <Alert size={11} /> {error}
+          <Info size={11} /> {error}
         </p>
       )}
     </div>

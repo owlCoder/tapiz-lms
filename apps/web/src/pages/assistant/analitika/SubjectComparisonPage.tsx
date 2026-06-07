@@ -5,7 +5,7 @@ import { PageHeader } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../features/attendance";
 import { useMySubjects } from "../../../features/subjects";
-import { Compare, BarChart, Alert, Info, Activity } from "@tapizlabs/ui";
+import { Compare, BarChart, Info, Activity } from "@tapizlabs/ui";
 import { calcAvgAttendance, calcAtRiskCount } from "../../../utils/comparisonHelpers";
 import { SubjectPicker, SubjectSummaryCard, TrendCompareChart, DistCompareChart, AtRiskList, DirectComparison } from "../../../features/analytics";
 import type { Subject } from "../../../shared/models/Subject";
@@ -115,7 +115,7 @@ export default function SubjectComparisonPage() {
           <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
             <div className="flex items-center gap-2 mb-3">
               <div className="flex h-8 w-8 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
-                <Alert size={16} />
+                <Info size={16} />
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-txt-1">{subjectA.name}</h3>
@@ -127,7 +127,7 @@ export default function SubjectComparisonPage() {
           <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
             <div className="flex items-center gap-2 mb-3">
               <div className="flex h-8 w-8 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
-                <Alert size={16} />
+                <Info size={16} />
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-txt-1">{subjectB.name}</h3>

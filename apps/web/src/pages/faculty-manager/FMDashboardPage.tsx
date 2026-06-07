@@ -11,6 +11,7 @@ import { AppInfoCard } from "../../features/dashboard";
 import { StatusBar } from "../../features/dashboard";
 import { PlanStatusCard } from "../../features/plan/PlanStatusCard";
 import { FMDashboardKpiCard } from "./FMDashboardKpiCard";
+import { ActivityTimelinePanel } from "../../features/activityLog";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 

@@ -1,4 +1,4 @@
-import { Alert, Check, Clock, LogoMark } from "@tapizlabs/ui";
+import { Info, Check, Clock, LogoMark } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import type { Form } from "../../models";
 import { PublicFormQuestionField } from "./PublicFormQuestionField";
@@ -76,7 +76,7 @@ export function PublicFormContent({
 
         {submitError && (
           <div className="flex items-start gap-2.5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
-            <Alert size={14} className="mt-0.5 shrink-0" /> {submitError}
+            <Info size={14} className="mt-0.5 shrink-0" /> {submitError}
           </div>
         )}
 

@@ -4,7 +4,7 @@ import { DistributionChart } from "./charts/DistributionChart";
 import { CumulativeAttendanceChart } from "./charts/CumulativeAttendanceChart";
 import { AbsenceSpikesChart } from "./charts/AbsenceSpikesChart";
 import type { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";
-import { Alert, Compare, Grid, History } from "@tapizlabs/ui";
+import { Info, Compare, Grid, History } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 
 interface Props {
@@ -67,7 +67,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
         <div className="card">
           <div className="flex items-center gap-3 mb-5">
             <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
-              <Alert size={16} />
+              <Info size={16} />
             </div>
             <div>
               <h3 className="text-base font-semibold text-gray-900">{t("charts.absenceSpikes.title")}</h3>

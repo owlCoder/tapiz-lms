@@ -15,7 +15,15 @@ export function getPrimary(shade: number): string {
 
 /** Read an arbitrary CSS custom property by its full name. */
 export function getCssVar(name: string, fallback = "#6d28d9"): string {
-  return (
-    getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
-  );
+  const styles = getComputedStyle(document.documentElement);
+
+  if (name === "--color-border") {
+    return styles.getPropertyValue("--chart-grid-color").trim() || "rgba(148, 163, 184, 0.18)";
+  }
+
+  if (name === "--color-border-hi" || name === "--color-txt-3") {
+    return styles.getPropertyValue("--chart-axis-color").trim() || styles.getPropertyValue(name).trim() || fallback;
+  }
+
+  return styles.getPropertyValue(name).trim() || fallback;
 }

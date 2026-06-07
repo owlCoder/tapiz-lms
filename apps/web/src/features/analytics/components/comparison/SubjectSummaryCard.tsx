@@ -1,4 +1,4 @@
-import { Users, Calendar, Alert } from "@tapizlabs/ui";
+import { Users, Calendar, Info } from "@tapizlabs/ui";
 import { resolveEnrolled, calcAvgAttendance, calcAtRiskCount } from "../../../../utils/comparisonHelpers";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import type { Subject } from "../../../../shared/models/Subject";
@@ -77,7 +77,7 @@ export function SubjectSummaryCard({ subject, stats, colorTheme }: SubjectSummar
 
         <div className="mt-3 flex justify-between items-center">
           <div className="flex items-center gap-1">
-            <Alert size={12} className={atRisk > 0 ? "text-red-500" : "text-txt-4"} />
+            <Info size={12} className={atRisk > 0 ? "text-red-500" : "text-txt-4"} />
             <p className="mt-0.5 text-[10px] text-txt-4">{t("compare.atRiskStudents")}</p>
           </div>
           <p className={`text-sm font-bold ${atRisk > 0 ? "text-red-500" : "text-txt-3"}`}>{atRisk}</p>

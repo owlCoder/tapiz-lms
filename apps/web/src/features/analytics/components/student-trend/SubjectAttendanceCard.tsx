@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Book, Alert, CheckCircle, Info } from "@tapizlabs/ui";
+import { Book, CheckCircle, Info } from "@tapizlabs/ui";
 import { useAttendanceStats, useAttendanceMatrix } from "../../../../features/attendance";
 import { useSessions } from "../../../../features/attendance";
 import {
@@ -146,7 +146,7 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
         <div>
           {atRisk ? (
             <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
-              <Alert size={10} /> {t("subjectAttendance.atRisk", { absences: overallAbsences, threshold: subject.absenceThreshold })}
+              <Info size={10} /> {t("subjectAttendance.atRisk", { absences: overallAbsences, threshold: subject.absenceThreshold })}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">

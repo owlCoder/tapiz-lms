@@ -1,6 +1,6 @@
 // Filter strip: zero/low/all pills with a wider search input.
 import { useTranslation } from "react-i18next";
-import { Alert, Users, UserMinus } from "@tapizlabs/ui";
+import { Info, Users, UserMinus } from "@tapizlabs/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
 import { Tooltip } from "@tapizlabs/ui";
 import type { AbsenceFilter } from "../../../../shared/models/Absence";
@@ -19,7 +19,7 @@ export function AbsenceFilterBar({
   const { t } = useTranslation("attendance");
   const FILTER_OPTIONS: { id: AbsenceFilter; label: string; icon: React.ReactNode; tooltip: string }[] = [
     { id: "zero", label: t("absences.filterZero"), icon: <UserMinus size={13} />, tooltip: t("absences.filterZeroTooltip") },
-    { id: "low",  label: t("absences.filterLow"),  icon: <Alert size={13} />,     tooltip: t("absences.filterLowTooltip") },
+    { id: "low",  label: t("absences.filterLow"),  icon: <Info size={13} />,     tooltip: t("absences.filterLowTooltip") },
     { id: "all",  label: t("absences.filterAll"),  icon: <Users size={13} />,     tooltip: "" },
   ];
   return (

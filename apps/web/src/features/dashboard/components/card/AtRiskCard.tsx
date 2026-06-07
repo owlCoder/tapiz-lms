@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import type { AtRiskStudent } from "../../../../shared/types/StatsRow";
-import { Alert } from "@tapizlabs/ui";
+import { Info } from "@tapizlabs/ui";
 import { AllPresentState } from "../../../../shared/components/shared/AllPresentState";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { useNamespace } from "../../../../i18n/useNamespace";
@@ -40,7 +40,7 @@ export function AtRiskCard({
       <div className="flex items-center justify-between gap-3 border-b border-border px-4.5 py-3.5">
         <div className="flex items-center gap-[10px]">
           <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
-            <Alert size={16} />
+            <Info size={16} />
           </div>
           <div>
             <div className="font-display text-sm font-semibold text-txt-1">

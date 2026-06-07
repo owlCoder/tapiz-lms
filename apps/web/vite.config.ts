@@ -6,6 +6,14 @@ import { readFileSync } from "fs";
 const { version } = JSON.parse(readFileSync("./package.json", "utf-8"));
 
 export default defineConfig({
+  resolve: {
+    dedupe: ["react", "react-dom", "@tiptap/core", "@tiptap/pm"],
+  },
+  server: {
+    fs: {
+      allow: [".."],
+    },
+  },
   define: {
     __APP_VERSION__: JSON.stringify(version),
   },
