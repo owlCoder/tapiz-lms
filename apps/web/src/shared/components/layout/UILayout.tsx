@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 // Main app shell — sidebar on desktop, drawer on mobile.
-import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef } from "react";
+import { ReactNode, Suspense, lazy, useState, useEffect, useRef } from "react";
 import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -42,7 +42,6 @@ export default function Layout({
   const [showSettings, setShowSettings] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => localStorage.getItem("sidebar-collapsed") === "true"
@@ -68,23 +67,11 @@ export default function Layout({
     navigate("/login");
   };
 
-  const handleScroll = useCallback(() => {
-    setShowScrollTop(window.scrollY > 300);
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
-
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
     window.scrollTo({ top: 0 });
   }, [location.pathname]);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -139,7 +126,7 @@ export default function Layout({
         </Suspense>
 
         {/* Main content */}
-        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
+        <main ref={mainRef} data-back-to-top-scroll-root className="flex-1 min-w-0 overflow-y-auto">
           <div className={`${wide ? "max-w-screen-2xl" : "max-w-5xl"} mx-auto w-full px-6`}>
             <PageSearchBar />
             <div
@@ -153,7 +140,7 @@ export default function Layout({
       </div>
 
       {/* Mobile main content */}
-      <main className="sm:hidden flex-1 pb-24">
+      <main data-back-to-top-scroll-root className="sm:hidden flex-1 pb-24">
         <PageSearchBar />
         <div key={location.pathname} className="px-4 pt-4 animate-fade-in-up [animation-delay:60ms]">
           {children}
@@ -168,17 +155,6 @@ export default function Layout({
 
       <CommandPalette navItems={navItems} />
 
-      {showScrollTop && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 p-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 hover:text-gray-900 transition-all z-50 focus:outline-none focus:ring-2 focus:ring-gray-300 border border-gray-200"
-          aria-label={t("common.backToTop")}
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-          </svg>
-        </button>
-      )}
     </div>
   );
 }

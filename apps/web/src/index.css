@@ -382,36 +382,6 @@ html {
   opacity: 1;
 }
 
-.tapiz-back-to-top {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 45;
-  display: grid;
-  height: 3rem;
-  width: 3rem;
-  place-items: center;
-  border: 1px solid var(--color-border-hi);
-  background: color-mix(in srgb, var(--color-ink-100) 82%, transparent);
-  color: var(--color-txt-1);
-  box-shadow: var(--tapiz-shadow-brutal);
-  opacity: 0;
-  transform: translateY(0.75rem);
-  pointer-events: none;
-  transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
-  backdrop-filter: blur(12px);
-}
-
-.tapiz-back-to-top.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.tapiz-back-to-top:hover {
-  border-color: var(--color-primary-300);
-}
-
 .tapiz-step-card,
 .tapiz-faq-item {
   transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
@@ -420,4 +390,183 @@ html {
 .tapiz-step-card:hover {
   transform: translateY(-2px);
   border-color: var(--color-border-hi);
+}
+
+/* Landing page full rework: responsive, token-based and theme-safe. */
+.tapiz-landing-shell {
+  --tapiz-space-section-y: clamp(3rem, 7vw, 6rem);
+  background:
+    radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--color-primary-300) 16%, transparent), transparent 32rem),
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--color-signal-400) 11%, transparent), transparent 30rem),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ink-100) 42%, transparent), transparent 18rem),
+    var(--color-ink-000);
+  color: var(--color-txt-1);
+}
+
+html:not(.dark) .tapiz-landing-shell {
+  background:
+    radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--color-primary-300) 14%, white), transparent 30rem),
+    radial-gradient(circle at 94% 3%, color-mix(in srgb, var(--color-signal-400) 9%, white), transparent 26rem),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-primary-300) 5%, white), white 17rem),
+    white;
+}
+
+.tapiz-landing-nav {
+  box-shadow: 0 10px 30px color-mix(in srgb, black 10%, transparent);
+}
+
+.tapiz-landing-shell :is(h1, h2, h3, h4, .tapiz-heading) {
+  color: var(--color-txt-1) !important;
+}
+
+.tapiz-landing-shell :is(p, .tapiz-description) {
+  color: var(--color-txt-2);
+}
+
+.tapiz-landing-shell .kicker {
+  color: var(--color-primary-300);
+}
+
+.tapiz-landing-hero {
+  position: relative;
+}
+
+.tapiz-landing-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(36rem, 72vh);
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-border) 34%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-border) 34%, transparent) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: linear-gradient(180deg, black, transparent 76%);
+  opacity: 0.45;
+}
+
+.tapiz-landing-stat {
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-ink-100) 86%, transparent);
+  padding: 0.9rem 1rem;
+  backdrop-filter: blur(14px);
+}
+
+.tapiz-landing-stat strong,
+.tapiz-landing-stat span {
+  display: block;
+}
+
+.tapiz-landing-stat strong {
+  color: var(--color-txt-1);
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.tapiz-landing-stat span {
+  margin-top: 0.25rem;
+  color: var(--color-txt-3);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.tapiz-feature-tile,
+.tapiz-benefit-card,
+.tapiz-step-card {
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.tapiz-feature-tile:hover,
+.tapiz-benefit-card:hover,
+.tapiz-step-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-hi) !important;
+}
+
+.tapiz-feature-tile.is-primary {
+  border-color: var(--color-border-hi) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary-300) 12%, transparent), transparent 58%);
+  box-shadow: var(--tapiz-shadow-brutal);
+}
+
+.tapiz-feature-icon {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-hi);
+  background: color-mix(in srgb, var(--color-primary-300) 9%, var(--color-ink-100));
+  color: var(--color-primary-300);
+}
+
+.tapiz-workflow-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .tapiz-workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .tapiz-workflow-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tapiz-plan-highlight {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-300) 9%, transparent), transparent 40%);
+}
+
+.tapiz-landing-shell table th {
+  color: var(--color-txt-1);
+}
+
+.tapiz-landing-shell table td {
+  vertical-align: top;
+}
+
+/* Global back-to-top control shared by public and protected pages. */
+.tapiz-back-to-top {
+  position: fixed;
+  right: max(0.85rem, env(safe-area-inset-right));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  height: 2.25rem;
+  width: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--color-border-hi);
+  background: color-mix(in srgb, var(--color-ink-100) 88%, transparent);
+  color: var(--color-txt-1);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--color-primary-300) 42%, var(--color-border-hi));
+  opacity: 0;
+  transform: translateY(0.65rem) scale(0.92);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  backdrop-filter: blur(12px);
+}
+
+.tapiz-back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.tapiz-back-to-top:hover {
+  border-color: var(--color-primary-300);
+  color: var(--color-primary-300);
+  background: var(--color-ink-100);
+}
+
+@media (min-width: 640px) {
+  .tapiz-back-to-top {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
 }
