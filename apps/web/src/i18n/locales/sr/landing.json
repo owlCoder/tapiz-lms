@@ -22,7 +22,8 @@
       "analyticsDesc": "Trendovi i napredak u realnom vremenu",
       "security": "Bezbednost",
       "securityDesc": "2FA, TOTP, audit log"
-    }
+    },
+    "newsroom": "Vesti"
   },
   "hero": {
     "badge": "NOVO",
@@ -37,6 +38,59 @@
       "scoresheets": "Bodovne tabele",
       "security": "2FA sigurnost",
       "analytics": "Analitika"
+    },
+    "metrics": [
+      {
+        "value": "<2s",
+        "label": "QR skeniranje"
+      },
+      {
+        "value": "99.9%",
+        "label": "stabilan rad"
+      },
+      {
+        "value": "EU",
+        "label": "obrada podataka"
+      }
+    ],
+    "mockup": {
+      "days": [
+        "P",
+        "U",
+        "S",
+        "Č",
+        "P",
+        "S",
+        "N"
+      ],
+      "nav": [
+        "Studenti",
+        "Predmeti",
+        "Analitika"
+      ],
+      "stats": [
+        {
+          "label": "Prisustvo",
+          "value": "92%"
+        },
+        {
+          "label": "Studenti",
+          "value": "234"
+        },
+        {
+          "label": "Poeni",
+          "value": "1.284"
+        }
+      ],
+      "attendanceTrend": "Prisustvo ove nedelje",
+      "qrSession": "QR sesija",
+      "scanReady": "Spremno za skeniranje",
+      "activity": "Aktivnost uživo",
+      "activities": [
+        "Marko Petrović evidentiran na vežbama",
+        "Bodovna tabela automatski ažurirana",
+        "Novi kviz spreman za grupu SI-2"
+      ]
     }
   },
   "features": {
@@ -277,7 +331,7 @@
   "cta": {
     "kicker": "// deli vas samo jedan klik",
     "headline": "Spremni za digitalnu evidenciju?",
-      "description": "Pridružite se ustanovama koje žele modernu evidenciju prisustva, bodovanja i nastavnih tokova u jednom sistemu."
+    "description": "Pridružite se ustanovama koje žele modernu evidenciju prisustva, bodovanja i nastavnih tokova u jednom sistemu."
   },
   "whyTapiz": {
     "kicker": "// poređenje",
@@ -432,7 +486,7 @@
       },
       {
         "title": "4. Dostupnost usluge",
-        "text": "Tapiz Labs nastoji da obezbedi dostupnost sistema 24/7, ali ne garantuje neprekidnu dostupnost tokom beta faze."
+        "text": "Tapiz Labs nastoji da obezbedi dostupnost sistema 24/7. Planirana održavanja i privremeni prekidi najavljuju se kroz status stranicu i obaveštenja u aplikaciji."
       },
       {
         "title": "5. Intelektualna svojina",
@@ -447,5 +501,8 @@
         "text": "Zadržavamo pravo izmene ovih uslova. Korisnici će biti obavešteni o značajnim izmenama putem aplikacije."
       }
     ]
+  },
+  "common": {
+    "available": "Dostupno"
   }
 }

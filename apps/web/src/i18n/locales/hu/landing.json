@@ -22,7 +22,8 @@
       "analyticsDesc": "Valós idejű trendek és előrehaladás",
       "security": "Biztonság",
       "securityDesc": "2FA, TOTP, auditnapló"
-    }
+    },
+    "newsroom": "Hírek"
   },
   "hero": {
     "badge": "ÚJ",
@@ -37,6 +38,59 @@
       "scoresheets": "Pontozólapok",
       "security": "2FA biztonság",
       "analytics": "Analitika"
+    },
+    "metrics": [
+      {
+        "value": "<2 mp",
+        "label": "QR-beolvasás"
+      },
+      {
+        "value": "99,9%",
+        "label": "stabil működés"
+      },
+      {
+        "value": "EU",
+        "label": "adatkezelés"
+      }
+    ],
+    "mockup": {
+      "days": [
+        "H",
+        "K",
+        "Sze",
+        "Cs",
+        "P",
+        "Szo",
+        "V"
+      ],
+      "nav": [
+        "Hallgatók",
+        "Tárgyak",
+        "Analitika"
+      ],
+      "stats": [
+        {
+          "label": "Jelenlét",
+          "value": "92%"
+        },
+        {
+          "label": "Hallgatók",
+          "value": "234"
+        },
+        {
+          "label": "Pontok",
+          "value": "1 284"
+        }
+      ],
+      "attendanceTrend": "Heti jelenlét",
+      "qrSession": "QR-munkamenet",
+      "scanReady": "Beolvasásra kész",
+      "activity": "Élő aktivitás",
+      "activities": [
+        "Marko Petrović jelenléte rögzítve a gyakorlaton",
+        "Ponttáblázat automatikusan frissítve",
+        "Új kvíz készen áll az SI-2 csoportnak"
+      ]
     }
   },
   "features": {
@@ -184,13 +238,19 @@
       "label": "JELENLÉT · 30 NAP",
       "title": "Jelenléti analitika",
       "description": "Átláthatóbb. Jelenléti trendek, pontszámeloszlások és minden hallgató előrehaladása — azonnal.",
-      "weeks": ["1. hét", "2. hét", "3. hét", "4. hét", "5. hét"]
+      "weeks": [
+        "1. hét",
+        "2. hét",
+        "3. hét",
+        "4. hét",
+        "5. hét"
+      ]
     }
   },
   "pricing": {
     "badge": "ÁRAZÁS",
     "headline": "Csomagok. Meglepetések nélkül.",
-      "description": "A Starter díjmentesen fedezi az alapvető igényeket, a Pro fejlett eszközöket kínál a karok számára, míg a Campus teljes platform-hozzáférést biztosít az egész intézmény szintjén.",
+    "description": "A Starter díjmentesen fedezi az alapvető igényeket, a Pro fejlett eszközöket kínál a karok számára, míg a Campus teljes platform-hozzáférést biztosít az egész intézmény szintjén.",
     "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
     "plans": {
       "starter": {
@@ -209,8 +269,8 @@
       },
       "pro": {
         "name": "Pro",
-          "price": "39 EUR",
-          "period": "havonta vagy 300 EUR évente",
+        "price": "39 EUR",
+        "period": "havonta vagy 300 EUR évente",
         "badge": "LEGNÉPSZERŰBB",
         "description": "Központi oktatási munkatér aktív oktatók és tanárok számára.",
         "features": [
@@ -235,8 +295,8 @@
           "Alkalom- és tantárgy-összehasonlítás",
           "Tapiz Forms tanszéki és csapatszintű használatra",
           "Tapiz Docs munkatér intézményi anyagokhoz",
-            "CSV export és hiányzási jelentések"
-          ],
+          "CSV export és hiányzási jelentések"
+        ],
         "cta": "Kapcsolatfelvétel"
       }
     }
@@ -271,7 +331,7 @@
   "cta": {
     "kicker": "// csak egy kattintás választja el",
     "headline": "Készen áll a digitális nyilvántartásokra?",
-      "description": "Csatlakozzon azokhoz az intézményekhez, amelyek modern jelenléti, pontozási és oktatási munkafolyamatokat akarnak egyetlen rendszerben."
+    "description": "Csatlakozzon azokhoz az intézményekhez, amelyek modern jelenléti, pontozási és oktatási munkafolyamatokat akarnak egyetlen rendszerben."
   },
   "whyTapiz": {
     "kicker": "// összehasonlítás",
@@ -329,7 +389,7 @@
     "items": [
       {
         "question": "Ingyenes a Tapiz?",
-          "answer": "A Starter ingyenes. A Pro ára 39 EUR havonta vagy 300 EUR évente, míg a Campus csomag ára a karokkal és egyetemekkel közvetlenül, a bevezetés mérete alapján kerül meghatározásra."
+        "answer": "A Starter ingyenes. A Pro ára 39 EUR havonta vagy 300 EUR évente, míg a Campus csomag ára a karokkal és egyetemekkel közvetlenül, a bevezetés mérete alapján kerül meghatározásra."
       },
       {
         "question": "Hogyan működik a QR jelenléti szkennelés?",
@@ -426,7 +486,7 @@
       },
       {
         "title": "4. Szolgáltatás elérhetősége",
-        "text": "A Tapiz Labs törekszik a 24/7-es rendelkezésre állásra, de a béta fázis alatt nem garantálja a megszakítás nélküli elérhetőséget."
+        "text": "A Tapiz Labs törekszik a 24/7-es rendelkezésre állás biztosítására. A tervezett karbantartásokat és az ideiglenes megszakításokat az állapotoldalon és az alkalmazáson belüli értesítésekben jelezzük."
       },
       {
         "title": "5. Szellemi tulajdon",
@@ -441,5 +501,8 @@
         "text": "Fenntartjuk a jogot jelen feltételek módosítására. A felhasználókat az alkalmazáson keresztül értesítjük a jelentős változásokról."
       }
     ]
+  },
+  "common": {
+    "available": "Elérhető"
   }
 }

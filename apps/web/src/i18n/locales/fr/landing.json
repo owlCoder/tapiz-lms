@@ -22,7 +22,8 @@
       "analyticsDesc": "Tendances et progrès en temps réel",
       "security": "Sécurité",
       "securityDesc": "2FA, TOTP, journal d'audit"
-    }
+    },
+    "newsroom": "Actualités"
   },
   "hero": {
     "badge": "NOUVEAU",
@@ -37,6 +38,59 @@
       "scoresheets": "Feuilles de notes",
       "security": "Sécurité 2FA",
       "analytics": "Analytique"
+    },
+    "metrics": [
+      {
+        "value": "<2s",
+        "label": "scan QR"
+      },
+      {
+        "value": "99,9%",
+        "label": "service stable"
+      },
+      {
+        "value": "UE",
+        "label": "traitement des données"
+      }
+    ],
+    "mockup": {
+      "days": [
+        "L",
+        "M",
+        "M",
+        "J",
+        "V",
+        "S",
+        "D"
+      ],
+      "nav": [
+        "Étudiants",
+        "Cours",
+        "Analytique"
+      ],
+      "stats": [
+        {
+          "label": "Présence",
+          "value": "92%"
+        },
+        {
+          "label": "Étudiants",
+          "value": "234"
+        },
+        {
+          "label": "Points",
+          "value": "1 284"
+        }
+      ],
+      "attendanceTrend": "Présence cette semaine",
+      "qrSession": "Session QR",
+      "scanReady": "Prêt à scanner",
+      "activity": "Activité en direct",
+      "activities": [
+        "Marko Petrović enregistré en travaux pratiques",
+        "Feuille de points mise à jour automatiquement",
+        "Nouveau quiz prêt pour le groupe SI-2"
+      ]
     }
   },
   "features": {
@@ -184,13 +238,19 @@
       "label": "PRÉSENCE · 30 JOURS",
       "title": "Analytique de présence",
       "description": "Plus visible. Tendances de présence, distributions de notes et progrès de chaque étudiant — instantanément.",
-      "weeks": ["S1", "S2", "S3", "S4", "S5"]
+      "weeks": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
     }
   },
   "pricing": {
     "badge": "TARIFS",
     "headline": "Forfaits. Aucune surprise.",
-      "description": "Starter couvre les besoins essentiels sans frais, Pro apporte des outils avancés pour les facultés, tandis que Campus offre un accès complet à la plateforme à l’échelle de toute l’institution.",
+    "description": "Starter couvre les besoins essentiels sans frais, Pro apporte des outils avancés pour les facultés, tandis que Campus offre un accès complet à la plateforme à l’échelle de toute l’institution.",
     "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
     "plans": {
       "starter": {
@@ -209,8 +269,8 @@
       },
       "pro": {
         "name": "Pro",
-          "price": "39 EUR",
-          "period": "par mois ou 300 EUR par an",
+        "price": "39 EUR",
+        "period": "par mois ou 300 EUR par an",
         "badge": "LE PLUS POPULAIRE",
         "description": "Espace de travail pédagogique central pour les assistants et enseignants actifs.",
         "features": [
@@ -235,8 +295,8 @@
           "Comparaison de séances et de matières",
           "Tapiz Forms à l'échelle des départements et des équipes",
           "Espace Tapiz Docs pour les documents institutionnels",
-            "Export CSV et rapports d'absence"
-          ],
+          "Export CSV et rapports d'absence"
+        ],
         "cta": "Nous contacter"
       }
     }
@@ -271,7 +331,7 @@
   "cta": {
     "kicker": "// à un clic près",
     "headline": "Prêt pour les relevés numériques ?",
-      "description": "Rejoignez les établissements qui veulent un suivi moderne des présences, des notes et des flux pédagogiques dans un seul système."
+    "description": "Rejoignez les établissements qui veulent un suivi moderne des présences, des notes et des flux pédagogiques dans un seul système."
   },
   "whyTapiz": {
     "kicker": "// comparaison",
@@ -329,7 +389,7 @@
     "items": [
       {
         "question": "Tapiz est-il gratuit ?",
-          "answer": "Starter est gratuit. Pro coûte 39 EUR par mois ou 300 EUR par an, tandis que Campus est défini directement avec les facultés et les universités selon l'ampleur du déploiement."
+        "answer": "Starter est gratuit. Pro coûte 39 EUR par mois ou 300 EUR par an, tandis que Campus est défini directement avec les facultés et les universités selon l'ampleur du déploiement."
       },
       {
         "question": "Comment fonctionne le scan QR de présence ?",
@@ -426,7 +486,7 @@
       },
       {
         "title": "4. Disponibilité du service",
-        "text": "Tapiz Labs s'efforce d'assurer une disponibilité 24h/24 et 7j/7 du système, mais ne garantit pas une disponibilité ininterrompue pendant la phase bêta."
+        "text": "Tapiz Labs s’efforce d’assurer une disponibilité 24h/24 et 7j/7. Les maintenances planifiées et les interruptions temporaires sont annoncées via la page de statut et les notifications dans l’application."
       },
       {
         "title": "5. Propriété intellectuelle",
@@ -441,5 +501,8 @@
         "text": "Nous nous réservons le droit de modifier ces conditions. Les utilisateurs seront informés des changements importants via l'application."
       }
     ]
+  },
+  "common": {
+    "available": "Disponible"
   }
 }

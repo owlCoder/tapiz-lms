@@ -22,7 +22,8 @@
       "analyticsDesc": "Real-time trends and progress",
       "security": "Security",
       "securityDesc": "2FA, TOTP, audit log"
-    }
+    },
+    "newsroom": "Newsroom"
   },
   "hero": {
     "badge": "NEW",
@@ -37,6 +38,59 @@
       "scoresheets": "Score Sheets",
       "security": "2FA Security",
       "analytics": "Analytics"
+    },
+    "metrics": [
+      {
+        "value": "<2s",
+        "label": "QR scans"
+      },
+      {
+        "value": "99.9%",
+        "label": "stable uptime"
+      },
+      {
+        "value": "EU",
+        "label": "data processing"
+      }
+    ],
+    "mockup": {
+      "days": [
+        "M",
+        "T",
+        "W",
+        "T",
+        "F",
+        "S",
+        "S"
+      ],
+      "nav": [
+        "Students",
+        "Courses",
+        "Analytics"
+      ],
+      "stats": [
+        {
+          "label": "Attendance",
+          "value": "92%"
+        },
+        {
+          "label": "Students",
+          "value": "234"
+        },
+        {
+          "label": "Points",
+          "value": "1,284"
+        }
+      ],
+      "attendanceTrend": "Attendance this week",
+      "qrSession": "QR session",
+      "scanReady": "Ready to scan",
+      "activity": "Live activity",
+      "activities": [
+        "Marko Petrović checked in for lab work",
+        "Scoresheet updated automatically",
+        "New quiz ready for group SI-2"
+      ]
     }
   },
   "features": {
@@ -277,7 +331,7 @@
   "cta": {
     "kicker": "// just one click away",
     "headline": "Ready for digital records?",
-      "description": "Join institutions that want modern attendance, grading and teaching workflows in one system."
+    "description": "Join institutions that want modern attendance, grading and teaching workflows in one system."
   },
   "whyTapiz": {
     "kicker": "// comparison",
@@ -432,7 +486,7 @@
       },
       {
         "title": "4. Service availability",
-        "text": "Tapiz Labs strives to ensure 24/7 system availability, but does not guarantee uninterrupted availability during the beta phase."
+        "text": "Tapiz Labs strives to provide 24/7 system availability. Planned maintenance and temporary interruptions are announced through the status page and in-app notifications."
       },
       {
         "title": "5. Intellectual property",
@@ -447,5 +501,8 @@
         "text": "We reserve the right to modify these terms. Users will be notified of significant changes through the app."
       }
     ]
+  },
+  "common": {
+    "available": "Available"
   }
 }

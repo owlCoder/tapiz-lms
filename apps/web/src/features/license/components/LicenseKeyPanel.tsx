@@ -47,20 +47,20 @@ export function LicenseKeyPanel() {
   };
 
   return (
-    <div className="border border-border border-t-2 border-t-primary-300 bg-ink-200 animate-fade-in-up">
-      <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-3">
-        <div className="flex items-start gap-3">
+    <div className="min-w-0 border border-border border-t-2 border-t-primary-300 bg-ink-200 animate-fade-in-up">
+      <div className="flex flex-col gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex min-w-0 items-start gap-3">
           <div className="mt-0.5 shrink-0 border border-primary-300/30 bg-primary-300/10 p-2">
             <LicenseIcon size={16} />
           </div>
-          <div>
-            <div className="font-display text-lg font-semibold text-txt-1">{t("fm.license.panelTitle")}</div>
-            <div className="font-mono text-[11px] text-txt-3 mt-1">{t("fm.license.panelSubtitle")}</div>
+          <div className="min-w-0">
+            <div className="font-display text-base font-semibold text-txt-1 sm:text-lg">{t("fm.license.panelTitle")}</div>
+            <div className="mt-1 font-mono text-[11px] leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
           </div>
         </div>
         {snapshot?.isTrial && <span className="font-mono text-[9px] uppercase tracking-[.14em] text-signal-400 border border-signal-400/40 px-2 py-1">{t("licenses.labels.trial")}</span>}
       </div>
-      <div className="p-5 grid gap-4 xl:grid-cols-3">
+      <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
         <div className="border border-border bg-ink-300 px-4 py-3">
           <div>
             <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
@@ -129,7 +129,7 @@ export function LicenseKeyPanel() {
         </div>
 
         <form
-          className="space-y-2 border border-border bg-ink-300 px-4 py-4"
+          className="min-w-0 space-y-2 border border-border bg-ink-300 px-4 py-4 md:col-span-2 xl:col-span-1"
           onSubmit={(e) => { e.preventDefault(); activate.mutate(); }}
         >
           <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4">{t("fm.license.fields.key")}</div>
@@ -178,16 +178,16 @@ interface SecretRowProps {
 
 function SecretRow({ label, value, shown, copied, onToggle, onCopy, maskValue, copyLabel, copiedLabel, footer }: SecretRowProps) {
   return (
-    <div className="space-y-1.5 border border-border bg-ink-300 px-4 py-3">
+    <div className="min-w-0 space-y-1.5 border border-border bg-ink-300 px-4 py-3">
       <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4">{label}</div>
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1 border border-border bg-ink-200 px-3 py-2 font-mono text-[11px] text-txt-2 overflow-hidden text-ellipsis whitespace-nowrap">
           {shown ? value : maskValue(value)}
         </div>
         <button
           type="button"
           onClick={onToggle}
-          className="inline-flex h-9 w-9 items-center justify-center border border-border bg-ink-200 text-txt-3 transition-colors hover:text-txt-1 hover:border-primary-300"
+          className="inline-flex h-9 w-full items-center justify-center border border-border bg-ink-200 text-txt-3 transition-colors hover:text-txt-1 hover:border-primary-300 sm:w-9 sm:shrink-0"
           aria-label={shown ? "Hide value" : "Show value"}
         >
           {shown ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -195,7 +195,7 @@ function SecretRow({ label, value, shown, copied, onToggle, onCopy, maskValue, c
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex h-9 items-center gap-1.5 border border-border bg-ink-200 px-3 font-mono text-[10px] uppercase tracking-[.08em] text-txt-3 transition-colors hover:text-txt-1 hover:border-primary-300"
+          className="inline-flex h-9 w-full items-center justify-center gap-1.5 border border-border bg-ink-200 px-3 font-mono text-[10px] uppercase tracking-[.08em] text-txt-3 transition-colors hover:text-txt-1 hover:border-primary-300 sm:w-auto sm:shrink-0"
         >
           <Copy size={13} />
           {copied ? copiedLabel : copyLabel}

@@ -1,144 +1,103 @@
-// components/landing/DashboardMockup.tsx
 import { LogoMark } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function DashboardMockup() {
-  const bars = [38, 55, 47, 68, 72, 65, 80];
-  const days = ["P", "U", "S", "C", "P", "S", "N"];
+  const { t } = useNamespace("landing");
+  const bars = [42, 58, 49, 71, 76, 69, 86];
+  const days = t("hero.mockup.days", { returnObjects: true }) as string[];
+  const navItems = t("hero.mockup.nav", { returnObjects: true }) as string[];
+  const stats = t("hero.mockup.stats", { returnObjects: true }) as Array<{ label: string; value: string }>;
+  const activities = t("hero.mockup.activities", { returnObjects: true }) as string[];
 
   return (
-    <div className="w-full rounded-2xl bg-[var(--color-ink-200)] border border-[var(--color-border)] overflow-hidden shadow-lg ring-1 ring-[var(--color-border)]">
-      {/* Titlebar */}
-      <div className="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-ink-100)]">
-        {["#FF5F57", "#FFBD2E", "#28C840"].map((c, i) => (
-          <span key={i} className="w-2.5 h-2.5 rounded-full opacity-70" style={{ background: c }} />
+    <div className="relative w-full overflow-hidden rounded-[2rem] border border-border bg-ink-200 shadow-2xl ring-1 ring-white/5">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_0%,color-mix(in_srgb,var(--color-primary-300)_18%,transparent),transparent_36%),radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.08),transparent_28%)]" />
+
+      <div className="relative flex items-center gap-1.5 border-b border-border bg-ink-100/90 px-4 py-3 backdrop-blur">
+        {["#FF5F57", "#FFBD2E", "#28C840"].map((color) => (
+          <span key={color} className="h-2.5 w-2.5 rounded-full opacity-80" style={{ background: color }} />
         ))}
-        <span className="flex-1 text-center text-[10px] text-[var(--color-txt-3)] tracking-wide">Tapiz Labs</span>
+        <span className="flex-1 text-center font-mono text-[10px] tracking-[0.24em] text-txt-4">tapiz.app</span>
       </div>
 
-      {/* Top nav strip */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-ink-100)]">
-        <div className="flex items-center gap-1.5">
-          <LogoMark size={20} />
-          <span className="text-[11px] font-bold text-[var(--color-txt-1)]">Tapiz</span>
+      <div className="relative flex items-center justify-between border-b border-border bg-ink-100/70 px-4 py-3">
+        <div className="flex items-center gap-2">
+          <LogoMark size={22} className="bg-primary-900" />
+          <span className="font-display text-sm font-bold text-txt-1">Tapiz</span>
         </div>
-        <div className="flex gap-3">
-          {["Studenti", "Predmeti", "Analitika"].map((l, i) => (
-            <span
-              key={i}
-              className={`text-[9px] ${
-                i === 0 
-                  ? "text-[var(--color-primary-300)] font-semibold" 
-                  : "text-[var(--color-txt-3)]"
-              }`}
-            >
-              {l}
+        <div className="hidden items-center gap-4 sm:flex">
+          {navItems.map((item, index) => (
+            <span key={item} className={`text-[10px] ${index === 0 ? "font-semibold text-primary-300" : "text-txt-4"}`}>
+              {item}
             </span>
           ))}
         </div>
-        <div className="w-5.5 h-5.5 rounded-full bg-[var(--color-primary-300)]/20 flex items-center justify-center">
-          <span className="text-[8px] text-[var(--color-primary-300)] font-bold">JD</span>
+        <div className="flex h-7 w-7 items-center justify-center rounded-full border border-primary-300/30 bg-primary-300/15 text-[10px] font-bold text-primary-300">
+          JD
         </div>
       </div>
 
-      {/* Body */}
-      <div className="p-4 flex flex-col gap-3 bg-[var(--color-ink-200)]">
-        {/* Stat row */}
+      <div className="relative grid gap-3 p-3 sm:p-4">
         <div className="grid grid-cols-3 gap-2">
-          {[
-            { label: "Prisustvo", value: "92%", color: "var(--color-good)" },
-            { label: "Studenti", value: "234", color: "var(--color-primary-300)" },
-            { label: "Poeni", value: "1,284", color: "var(--color-signal-400)" },
-          ].map((s, i) => (
-            <div 
-              key={i} 
-              className="p-2 rounded-lg bg-[var(--color-ink-100)] border border-[var(--color-border)] hover:border-[var(--color-primary-300)] transition-colors duration-200"
-            >
-              <div className="text-[7px] text-[var(--color-txt-3)] uppercase tracking-wider mb-0.5">{s.label}</div>
-              <div className="text-base font-extrabold tracking-tight" style={{ color: s.color }}>
-                {s.value}
+          {stats.map((stat, index) => (
+            <div key={stat.label} className="rounded-2xl border border-border bg-ink-100/80 p-3 shadow-sm">
+              <div className="mb-1 font-mono text-[8px] uppercase tracking-[0.18em] text-txt-4">{stat.label}</div>
+              <div className={index === 0 ? "text-xl font-black text-good" : index === 1 ? "text-xl font-black text-primary-300" : "text-xl font-black text-signal-400"}>
+                {stat.value}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Two column: chart + QR */}
-        <div className="grid grid-cols-[1fr_0.8fr] gap-2">
-          <div className="p-2.5 rounded-lg bg-[var(--color-ink-100)] border border-[var(--color-border)]">
-            <div className="text-[7px] text-[var(--color-txt-3)] uppercase tracking-wider mb-2">Prisustvo — ova nedelja</div>
-            <div className="flex items-end gap-1.5" style={{ height: "50px" }}>
-              {bars.map((h, i) => (
-                <div key={i} className="flex-1 flex flex-col items-center gap-0.5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_0.78fr]">
+          <div className="rounded-2xl border border-border bg-ink-100/80 p-3">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-txt-4">{t("hero.mockup.attendanceTrend")}</span>
+              <span className="rounded-full bg-good/10 px-2 py-0.5 text-[9px] font-bold text-good">+12%</span>
+            </div>
+            <div className="flex h-20 items-end gap-2">
+              {bars.map((height, index) => (
+                <div key={`${days[index]}-${height}`} className="flex flex-1 flex-col items-center gap-1">
                   <div
-                    className="w-full rounded-sm transition-all duration-300"
-                    style={{
-                      height: `${h * 0.5}px`,
-                      background: i === 6
-                        ? `linear-gradient(to top, var(--color-primary-900), var(--color-primary-300))`
-                        : `var(--color-primary-300)`,
-                      opacity: i === 6 ? 1 : 0.3,
-                    }}
+                    className="w-full rounded-t-lg bg-primary-300/35 transition-all duration-300"
+                    style={{ height: `${height}%`, opacity: index === bars.length - 1 ? 1 : 0.42 }}
                   />
-                  <span className="text-[6px] text-[var(--color-txt-4)]">{days[i]}</span>
+                  <span className="text-[8px] text-txt-4">{days[index]}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="p-2.5 rounded-lg bg-[var(--color-primary-300)]/5 border border-[var(--color-primary-300)]/20 flex flex-col items-center justify-center gap-1.5">
-            <div className="text-[7px] text-[var(--color-txt-3)] uppercase tracking-wider">QR sesija</div>
-            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
-              <rect x="3" y="3" width="14" height="14" rx="2.5" stroke="var(--color-primary-300)" strokeWidth="1.5" fill="none" />
-              <rect x="6" y="6" width="5" height="5" rx="1" fill="var(--color-primary-300)" />
-              <rect x="27" y="3" width="14" height="14" rx="2.5" stroke="var(--color-primary-300)" strokeWidth="1.5" fill="none" />
-              <rect x="30" y="6" width="5" height="5" rx="1" fill="var(--color-primary-300)" />
-              <rect x="3" y="27" width="14" height="14" rx="2.5" stroke="var(--color-primary-300)" strokeWidth="1.5" fill="none" />
-              <rect x="6" y="30" width="5" height="5" rx="1" fill="var(--color-primary-300)" />
-              <rect x="21" y="21" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-              <rect x="28" y="21" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-              <rect x="35" y="21" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-              <rect x="21" y="28" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-              <rect x="35" y="28" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-              <rect x="21" y="35" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-              <rect x="28" y="35" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-              <rect x="35" y="35" width="5" height="5" rx="1" fill="var(--color-primary-300)/50" />
-            </svg>
-            <div className="text-[7px] text-[var(--color-primary-300)] px-2 py-0.5 bg-[var(--color-primary-300)]/10 rounded-full flex items-center gap-1">
-              <span className="w-1 h-1 rounded-full bg-[var(--color-good)] inline-block animate-pulse" />
-              Aktivan · 28s
+          <div className="scanline-card relative overflow-hidden rounded-2xl border border-primary-300/30 bg-primary-300/8 p-3">
+            <div className="mb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-txt-4">{t("hero.mockup.qrSession")}</div>
+            <div className="mx-auto grid h-24 w-24 grid-cols-5 gap-1 rounded-2xl border border-primary-300/20 bg-ink-000 p-2">
+              {Array.from({ length: 25 }).map((_, index) => (
+                <span
+                  key={index}
+                  className={(index % 3 === 0 || [0, 1, 5, 6, 18, 19, 23, 24].includes(index)) ? "rounded-sm bg-primary-300" : "rounded-sm bg-primary-300/15"}
+                />
+              ))}
+            </div>
+            <div className="mt-3 flex items-center justify-between text-[10px] text-txt-4">
+              <span>{t("hero.mockup.scanReady")}</span>
+              <span className="text-primary-300">00:28</span>
             </div>
           </div>
         </div>
 
-        {/* Student list mini */}
-        <div className="rounded-lg bg-[var(--color-ink-100)] border border-[var(--color-border)] overflow-hidden">
-          <div className="flex justify-between px-2.5 py-1.5 border-b border-[var(--color-border)]">
-            <span className="text-[7px] text-[var(--color-txt-3)] uppercase tracking-wider">Poslednje aktivnosti</span>
-            <span className="text-[7px] text-[var(--color-primary-300)] cursor-pointer hover:text-[var(--color-primary-400)] transition-colors">Vidi sve ?</span>
+        <div className="rounded-2xl border border-border bg-ink-100/80 p-3">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-txt-4">{t("hero.mockup.activity")}</span>
+            <span className="h-2 w-2 rounded-full bg-good" />
           </div>
-          {[
-            { name: "Ana Popovic", action: "Prisustvo potvrdeno", time: "2m", ok: true },
-            { name: "Marko Jovic", action: "Bod dodat · UVIT", time: "5m", ok: true },
-            { name: "Nina Stanic", action: "Izostanak evidentiran", time: "12m", ok: false },
-          ].map((r, i) => (
-            <div key={i} className={`flex items-center gap-2 px-2.5 py-1.5 ${i < 2 ? "border-b border-[var(--color-border)]" : ""}`}>
-              <div
-                className="w-4.5 h-4.5 rounded-full shrink-0 flex items-center justify-center text-[6px] font-bold"
-                style={{
-                  background: r.ok 
-                    ? "var(--color-good)/15" 
-                    : "var(--color-warn)/15",
-                  color: r.ok ? "var(--color-good)" : "var(--color-warn)",
-                }}
-              >
-                {r.name.split(" ").map((n) => n[0]).join("")}
+          <div className="grid gap-2">
+            {activities.map((item) => (
+              <div key={item} className="flex items-center gap-2 text-[11px] text-txt-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary-300" />
+                {item}
               </div>
-              <div className="flex-1">
-                <div className="text-[8px] font-semibold text-[var(--color-txt-1)]">{r.name}</div>
-                <div className="text-[7px] text-[var(--color-txt-3)]">{r.action}</div>
-              </div>
-              <span className="text-[7px] text-[var(--color-txt-4)]">{r.time}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </div>

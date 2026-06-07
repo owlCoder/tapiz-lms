@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { LockIcon } from "@tapizlabs/ui";
 import type { NavItem } from "../../../../../types/NavItem";
 import { usePlan } from "../../../../../features/plan";
+import { MobileNavIcon } from "./MobileNavIcon";
 
 interface MobileDrawerBottomBarProps {
   primaryItems: NavItem[];
@@ -38,14 +38,12 @@ export function MobileDrawerBottomBar({
                     : "text-gray-700 hover:text-primary-500"
               }`}
             >
-              <span className="relative flex items-center justify-center [&_svg]:h-7 [&_svg]:w-7">
-                {item.icon}
-                {locked && (
-                  <span className="absolute -right-1 -top-0.5 text-current">
-                    <LockIcon size={10} />
-                  </span>
-                )}
-              </span>
+              <MobileNavIcon
+                icon={item.icon}
+                locked={locked}
+                sizeClassName="h-7 w-7 [&_svg]:h-7 [&_svg]:w-7"
+                active={active}
+              />
               <span className="text-[11px] font-medium">{item.label}</span>
             </Link>
           );

@@ -1,4 +1,4 @@
-import type { PlanType } from "../../plan";
+import type { PlanType } from "../../plan/models/planConfig";
 
 export type LicenseStatus = "unused" | "active" | "revoked" | "expired" | "deactivated";
 export type LicenseBoundType = "faculty" | "university";

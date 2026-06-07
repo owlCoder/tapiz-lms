@@ -46,7 +46,7 @@ export default function AdminLicensesPage() {
 
   return (
     <Layout wide>
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <PageHeader
           icon={<LicenseIcon size={18} />}
           title={t("licenses.title")}
@@ -55,9 +55,9 @@ export default function AdminLicensesPage() {
 
         <InfoBanner text={t("licenses.info")} />
 
-        <section className="border border-border border-t-2 border-t-primary-300 bg-ink-200 p-5 space-y-4 animate-fade-in-up">
+        <section className="min-w-0 border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4 sm:p-5 space-y-4 animate-fade-in-up">
           <SectionHeader num="+" title={t("licenses.issueSection")} />
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[minmax(0,1.1fr)_180px_minmax(0,1fr)_minmax(0,1fr)] gap-4">
+          <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.1fr)_180px_minmax(0,1fr)_minmax(0,1fr)]">
             <Field label={t("licenses.form.plan")}>
               <select value={form.plan} onChange={(e) => setPlan(e.target.value as PlanType)} className={inputClass}>
                 <option value="starter">{t("shared.plans.starter")}</option>
@@ -94,7 +94,7 @@ export default function AdminLicensesPage() {
               />
             </Field>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-4">
               <label className="font-mono text-[10px] text-txt-3 flex items-center gap-2">
                 <input type="checkbox" checked={!!form.isTrial} onChange={(e) => setForm((f) => ({ ...f, isTrial: e.target.checked, trialDays: e.target.checked ? 7 : f.trialDays }))} />
@@ -105,7 +105,7 @@ export default function AdminLicensesPage() {
                 {t("licenses.form.sendEmail")}
               </label>
             </div>
-            <Button variant="primary" icon={<LicenseIcon size={14} />} onClick={issue} loading={licenses.issue.isPending}>
+            <Button variant="primary" icon={<LicenseIcon size={14} />} onClick={issue} loading={licenses.issue.isPending} className="w-full sm:w-auto">
               {t("licenses.actions.issue")}
             </Button>
           </div>
@@ -113,7 +113,7 @@ export default function AdminLicensesPage() {
 
         <section>
           <SectionHeader num="01" title={t("licenses.listSection")} />
-          <div className="mt-4 mb-4">
+          <div className="mt-4 mb-4 max-w-full sm:max-w-[380px]">
             <AdminSearchInput
               value={search}
               onChange={setSearch}
@@ -121,8 +121,8 @@ export default function AdminLicensesPage() {
               width={380}
             />
           </div>
-          <div className="border border-border bg-ink-200 overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <div className="max-w-full overflow-x-auto border border-border bg-ink-200">
+          <table className="min-w-[760px] w-full text-left border-collapse">
             <thead className="bg-ink-300 border-b border-border">
               <tr>{[
                 t("licenses.columns.key"),
