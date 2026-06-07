@@ -8,7 +8,7 @@
     <title>Tapiz LMS | Tapiz Labs</title>
     <meta name="title" content="Tapiz LMS | Tapiz Labs" />
     <meta name="description" content="Tapiz LMS — sistem za upravljanje evidencijom studenata, predmetima i prisustvom na nastavi." />
-    <meta name="theme-color" content="#1e40af" />
+    <meta name="theme-color" content="#06080c" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph -->
@@ -32,12 +32,24 @@
         color: #f1f4f9;
       }
 
+      html:not(.dark) {
+        background: #f5f7fb;
+        color: #0b1019;
+      }
+
       body,
       #root {
         min-height: 100vh;
         margin: 0;
-        background: #06080c;
-        color: #f1f4f9;
+        background: inherit;
+        color: inherit;
+      }
+
+      #root:empty::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: inherit;
       }
     </style>
     <script>
