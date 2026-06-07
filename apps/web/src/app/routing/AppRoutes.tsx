@@ -11,6 +11,7 @@ import {
   AdminFacultiesPage,
   AdminFacultyManagersPage,
   AdminNewsPage,
+  AdminLicensesPage,
   AdminAuditPage,
   AdminStatusPage,
   AdminStudentsPage,
@@ -61,6 +62,7 @@ import {
   SubjectsPage,
   TodosPage,
   FMAuditPage,
+  FMLicensePage,
 } from "./pages";
 
 function protectedElement(requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager", element: ReactNode) {
@@ -153,6 +155,7 @@ export function AppRoutes() {
       <Route path="/super-admin/status" element={protectedElement("super_admin", <AdminStatusPage />)} />
       <Route path="/super-admin/news" element={protectedElement("super_admin", <AdminNewsPage />)} />
       <Route path="/super-admin/audit" element={protectedElement("super_admin", <AdminAuditPage />)} />
+      <Route path="/super-admin/licenses" element={protectedElement("super_admin", <AdminLicensesPage />)} />
 
       <Route path="/faculty-manager" element={protectedElement("faculty_manager", <FMDashboardPage />)} />
       <Route path="/faculty-manager/assistants" element={protectedElement("faculty_manager", <FMAssistantsPage />)} />
@@ -160,6 +163,7 @@ export function AppRoutes() {
       <Route path="/faculty-manager/departments" element={protectedElement("faculty_manager", <FMDepartmentsPage />)} />
       <Route path="/faculty-manager/study-programs" element={protectedElement("faculty_manager", <FMStudyProgramsPage />)} />
       <Route path="/faculty-manager/audit" element={protectedElement("faculty_manager", <FMAuditPage />)} />
+      <Route path="/faculty-manager/license" element={protectedElement("faculty_manager", <FMLicensePage />)} />
 
       <Route path="/403" element={<ForbiddenPage />} />
       <Route path="/500" element={<ServerErrorPage />} />

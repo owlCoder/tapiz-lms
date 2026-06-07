@@ -296,8 +296,9 @@
     "planLabel": "Plan",
     "featuresLabel": "Uključene funkcije",
     "upgradeBtn": "Nadogradite plan",
-    "expiry": "Istek: po završetku beta faze",
+    "expiry": "Istek: godišnja licenca",
     "expiryDate": "Ističe",
+    "graceUntil": "Grace do",
     "starter": {
       "price": "Besplatno",
       "period": "",
@@ -313,8 +314,8 @@
       "cta": "Počni odmah"
     },
     "pro": {
-      "price": "Besplatno",
-      "period": "tokom beta faze",
+      "price": "0,00",
+      "period": "Godišnja licenca",
       "badge": "NAJPOPULARNIJI",
       "desc": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
       "features": [
@@ -323,7 +324,6 @@
         "Upravljanje studentima i grupama",
         "CSV + PDF izvoz",
         "Kvizovi i provera znanja",
-        "Izveštaji o izostancima",
         "Prioritetna podrška"
       ],
       "cta": "Kreirajte Pro nalog"

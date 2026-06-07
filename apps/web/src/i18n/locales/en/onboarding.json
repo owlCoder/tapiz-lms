@@ -92,7 +92,7 @@
     "sections": {
       "universities": {
         "title": "Universities",
-        "desc": "Add universities, configure plan (Starter/Pro/Institution) and manage licenses."
+        "desc": "Add universities, configure plan (Starter/Pro/Campus) and manage licenses."
       },
       "faculties": {
         "title": "Faculties",

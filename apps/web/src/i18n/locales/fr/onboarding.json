@@ -92,7 +92,7 @@
     "sections": {
       "universities": {
         "title": "Universités",
-        "desc": "Ajoutez des universités, configurez le plan (Starter/Pro/Institution) et gérez les licences."
+        "desc": "Ajoutez des universités, configurez le plan (Starter/Pro/Campus) et gérez les licences."
       },
       "faculties": {
         "title": "Facultés",

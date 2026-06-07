@@ -196,7 +196,7 @@
   "pricing": {
     "badge": "PRICING",
     "headline": "Plans. No surprises.",
-    "description": "Tapiz is free during the beta phase. All plans include security, support and regular updates.",
+    "description": "Starter stays free, Pro is priced for real faculty budgets, and Campus unlocks the full platform.",
     "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
     "plans": {
       "starter": {
@@ -215,41 +215,69 @@
       },
       "pro": {
         "name": "Pro",
-        "price": "Free",
-        "period": "during beta",
+        "price": "39 EUR",
+        "period": "per month or 300 EUR yearly",
         "badge": "MOST POPULAR",
-        "description": "Full access to all features for active assistants and teachers.",
+        "description": "Core teaching workspace for active assistants and teachers.",
         "features": [
           "Unlimited subjects",
-          "Advanced analytics and trends",
+          "Teaching posts and materials",
           "Student and group management",
-          "CSV + PDF export",
           "Quizzes and knowledge checks",
-          "Absence reports",
+          "Practical activities",
+          "Notifications",
+          "PDF export",
           "Priority support"
         ],
         "cta": "Create Pro account"
       },
       "institution": {
-        "name": "Institution",
+        "name": "Campus",
         "price": "Custom pricing",
         "description": "For faculties and universities that want centralized management.",
         "features": [
           "Everything in Pro",
-          "Multi-user admin panel",
-          "SSO integration",
-          "Custom onboarding",
-          "SLA uptime guarantee",
-          "Dedicated account manager"
+          "Full analytics suite and advanced reports",
+          "Session comparison and subject comparison",
+          "Tapiz Forms across departments and teams",
+          "Tapiz Docs workspace for institutional materials",
+          "CSV export and absence reports"
         ],
         "cta": "Contact us"
       }
     }
   },
+  "modules": {
+    "kicker": "// modules",
+    "headline": "Two modules worth calling out on their own.",
+    "description": "Tapiz now goes beyond attendance and score sheets. Forms and Docs extend the platform into structured data collection and collaborative teaching content.",
+    "forms": {
+      "badge": "TAPIZ FORMS",
+      "title": "Build forms, collect responses, publish results.",
+      "description": "Create surveys, evaluations and internal workflows without leaving the LMS.",
+      "points": [
+        "Institution-grade form builder for surveys and workflows",
+        "Public response links and optional public results pages",
+        "Sharing, response review and export inside one workspace"
+      ],
+      "cta": "Start with Forms"
+    },
+    "docs": {
+      "badge": "TAPIZ DOCS",
+      "title": "Organize course documentation in one live workspace.",
+      "description": "Keep materials, notes and structured documents together with the rest of the teaching flow.",
+      "points": [
+        "Shared document tree for subjects, departments and teaching teams",
+        "Rich editing flow for handouts, notes and internal guides",
+        "Faster access to institutional knowledge without scattered files"
+      ],
+      "cta": "Start with Docs"
+    }
+  },
   "cta": {
     "kicker": "// just one click away",
     "headline": "Ready for digital records?",
-    "description": "Join hundreds of users who have digitized their attendance and score tracking. Free during the beta phase."
+      "description": "Join institutions that want modern attendance, grading and teaching workflows in one system."
   },
   "whyTapiz": {
     "kicker": "// comparison",
@@ -264,6 +292,14 @@
       "yes": "Yes",
       "partial": "Partial",
       "no": "No"
+    },
+    "meta": {
+      "capability": "Capability",
+      "edge": "Edge",
+      "matchScore": "Match score",
+      "yesShort": "Yes",
+      "partialShort": "Part",
+      "noShort": "No"
     },
     "rows": [
       {
@@ -299,7 +335,7 @@
     "items": [
       {
         "question": "Is Tapiz free?",
-        "answer": "Yes, Tapiz is completely free during the beta phase. The Starter plan remains free after that. The Pro plan will have a nominal fee for institutions, but students and assistants on the Starter plan will never pay."
+        "answer": "Starter is free. Pro is 39 EUR per month or 300 EUR per year, while Campus is arranged directly with faculties and universities based on rollout scope."
       },
       {
         "question": "How does QR attendance scanning work?",

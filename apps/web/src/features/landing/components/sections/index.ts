@@ -4,4 +4,5 @@ export { CTA } from "./CTA";
 export { FAQ } from "./FAQ";
 export { Features } from "./Features";
 export { PricingSection } from "./PricingSection";
+export { ProductModulesSection } from "./ProductModulesSection";
 export { WhyTapiz } from "./WhyTapiz";

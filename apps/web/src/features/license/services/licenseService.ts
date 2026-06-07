@@ -1,0 +1,27 @@
+import apiClient from "../../../services/apiClient";
+import type { EffectiveLicenseSnapshot, IssueLicensePayload, LicenseActionResult, LicenseDto, LicenseStatus } from "../models/licenseModels";
+import type { PlanType } from "../../plan";
+
+export const licenseService = {
+  list: (params?: { status?: LicenseStatus; plan?: PlanType; isTrial?: boolean; search?: string }) =>
+    apiClient.get<LicenseDto[]>("/admin/licenses", { params }).then((r) => r.data),
+  issue: (payload: IssueLicensePayload) =>
+    apiClient.post<LicenseActionResult>("/admin/licenses", payload).then((r) => r.data),
+  send: (id: number, to?: string | null) =>
+    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/send`, { to: to ?? null }).then((r) => r.data),
+  revoke: (id: number, reason?: string | null) =>
+    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/revoke`, { reason: reason ?? null }).then((r) => r.data),
+  deactivate: (id: number) =>
+    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/deactivate`, {}).then((r) => r.data),
+  reactivate: (id: number) =>
+    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/reactivate`, {}).then((r) => r.data),
+  extend: (id: number, payload: { expiresAt?: string | null; addDays?: number | null }) =>
+    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/extend`, payload).then((r) => r.data),
+  upgrade: (id: number, payload: IssueLicensePayload) =>
+    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/upgrade`, payload).then((r) => r.data),
+  activateAsAdmin: (payload: { key: string; boundType: "faculty" | "university"; boundId: number }) =>
+    apiClient.post<LicenseActionResult>("/admin/licenses/activate", payload).then((r) => r.data),
+  current: () => apiClient.get<EffectiveLicenseSnapshot>("/licenses/current").then((r) => r.data),
+  activateForFaculty: (key: string) =>
+    apiClient.post<LicenseActionResult>("/licenses/activate", { key }).then((r) => r.data),
+};

@@ -1,7 +1,7 @@
-import { BentoSection, CTA, FAQ, Features, PricingSection, WhyTapiz } from "./sections";
+import { BentoSection, CTA, FAQ, Features, PricingSection, ProductModulesSection, WhyTapiz } from "./sections";
 import { FadeIn } from "./FadeIn";
 
-const SECTIONS = [BentoSection, Features, WhyTapiz, PricingSection, FAQ];
+const SECTIONS = [BentoSection, Features, ProductModulesSection, WhyTapiz, PricingSection, FAQ];
 
 export function LandingSectionsStack() {
   return (

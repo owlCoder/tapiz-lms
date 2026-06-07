@@ -296,8 +296,9 @@
     "planLabel": "Plan",
     "featuresLabel": "Included features",
     "upgradeBtn": "Upgrade plan",
-    "expiry": "Expires: after beta phase",
+    "expiry": "Expires: annual license",
     "expiryDate": "Expires",
+    "graceUntil": "Grace until",
     "starter": {
       "price": "Free",
       "period": "",
@@ -313,8 +314,8 @@
       "cta": "Get started"
     },
     "pro": {
-      "price": "Free",
-      "period": "during beta",
+      "price": "0.00",
+      "period": "Annual license",
       "badge": "MOST POPULAR",
       "desc": "Full access to all features for active assistants and teachers.",
       "features": [
@@ -323,7 +324,6 @@
         "Student and group management",
         "CSV + PDF export",
         "Quizzes and knowledge assessment",
-        "Absence reports",
         "Priority support"
       ],
       "cta": "Create Pro account"

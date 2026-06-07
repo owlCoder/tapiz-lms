@@ -1,18 +1,11 @@
 import { Link } from "react-router-dom";
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { ArrowRight, Check } from "@tapizlabs/ui";
-import { PLAN_BASES } from "../../../plan/models/planData";
+import { usePlanData } from "../../../plan/models/planData";
 
 export function PricingSection() {
   const { t } = useNamespace('landing');
-
-  const translatedPlans = PLAN_BASES.map((plan) => {
-    const key = plan.type as "starter" | "pro" | "institution";
-    const pt = t(`pricing.plans.${key}`, { returnObjects: true }) as {
-      name: string; price: string; period?: string; badge?: string; description: string; features: string[]; cta: string;
-    };
-    return { ...plan, name: pt.name, price: pt.price, period: pt.period, badge: pt.badge, desc: pt.description, features: pt.features, cta: pt.cta };
-  });
+  const translatedPlans = usePlanData();
 
   return (
     <section id="pricing" style={{ background: "var(--color-ink-100)" }} className="pb-20 px-4 sm:px-6">

@@ -190,7 +190,7 @@
   "pricing": {
     "badge": "TARIFS",
     "headline": "Forfaits. Aucune surprise.",
-    "description": "Tapiz est gratuit pendant la phase bêta. Tous les forfaits incluent la sécurité, le support et les mises à jour régulières.",
+      "description": "Starter reste gratuit, Pro a un tarif réaliste pour les budgets des facultés, et Campus débloque toute la plateforme.",
     "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
     "plans": {
       "starter": {
@@ -209,41 +209,69 @@
       },
       "pro": {
         "name": "Pro",
-        "price": "Gratuit",
-        "period": "pendant la bêta",
+          "price": "39 EUR",
+          "period": "par mois ou 300 EUR par an",
         "badge": "LE PLUS POPULAIRE",
-        "description": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
+        "description": "Espace de travail pédagogique central pour les assistants et enseignants actifs.",
         "features": [
           "Matières illimitées",
-          "Analyses avancées et tendances",
+          "Publications et supports pédagogiques",
           "Gestion des étudiants et des groupes",
-          "Export CSV + PDF",
           "Quiz et évaluations des connaissances",
-          "Rapports d'absence",
+          "Activités pratiques",
+          "Notifications",
+          "Export PDF",
           "Support prioritaire"
         ],
         "cta": "Créer un compte Pro"
       },
       "institution": {
-        "name": "Institution",
+        "name": "Campus",
         "price": "Sur devis",
         "description": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
         "features": [
           "Tout du forfait Pro",
-          "Panel admin multi-utilisateurs",
-          "Intégration SSO",
-          "Onboarding personnalisé",
-          "Garantie de disponibilité SLA",
-          "Gestionnaire de compte dédié"
-        ],
+          "Suite analytique complète et rapports avancés",
+          "Comparaison de séances et de matières",
+          "Tapiz Forms à l'échelle des départements et des équipes",
+          "Espace Tapiz Docs pour les documents institutionnels",
+            "Export CSV et rapports d'absence"
+          ],
         "cta": "Nous contacter"
       }
+    }
+  },
+  "modules": {
+    "kicker": "// modules",
+    "headline": "Deux modules méritent d'être mis en avant.",
+    "description": "Tapiz va désormais au-delà des présences et des feuilles de notes. Forms et Docs étendent la plateforme vers la collecte structurée de données et le contenu pédagogique collaboratif.",
+    "forms": {
+      "badge": "TAPIZ FORMS",
+      "title": "Créez des formulaires, collectez les réponses, publiez les résultats.",
+      "description": "Construisez des enquêtes, des évaluations et des workflows internes sans quitter le LMS.",
+      "points": [
+        "Créateur avancé de formulaires pour enquêtes, évaluations et workflows",
+        "Liens publics de réponse et pages de résultats optionnelles",
+        "Partage, revue des réponses et export dans un seul espace"
+      ],
+      "cta": "Découvrir Forms"
+    },
+    "docs": {
+      "badge": "TAPIZ DOCS",
+      "title": "Organisez la documentation pédagogique dans un espace vivant.",
+      "description": "Gardez les supports, notes et documents structurés avec le reste du flux d'enseignement.",
+      "points": [
+        "Arborescence partagée par matière, département et équipe pédagogique",
+        "Édition enrichie pour supports, notes et guides internes",
+        "Accès plus rapide au savoir institutionnel sans fichiers dispersés"
+      ],
+      "cta": "Découvrir Docs"
     }
   },
   "cta": {
     "kicker": "// à un clic près",
     "headline": "Prêt pour les relevés numériques ?",
-    "description": "Rejoignez des centaines d'utilisateurs qui ont numérisé leur suivi des présences et des notes. Gratuit pendant la phase bêta."
+      "description": "Rejoignez les établissements qui veulent un suivi moderne des présences, des notes et des flux pédagogiques dans un seul système."
   },
   "whyTapiz": {
     "kicker": "// comparaison",
@@ -258,6 +286,14 @@
       "yes": "Oui",
       "partial": "Partiel",
       "no": "Non"
+    },
+    "meta": {
+      "capability": "Capacité",
+      "edge": "Avantage",
+      "matchScore": "Score",
+      "yesShort": "Oui",
+      "partialShort": "Part",
+      "noShort": "Non"
     },
     "rows": [
       {
@@ -293,7 +329,7 @@
     "items": [
       {
         "question": "Tapiz est-il gratuit ?",
-        "answer": "Oui, Tapiz est entièrement gratuit pendant la phase bêta. Le forfait Starter reste gratuit par la suite. Le forfait Pro aura des frais nominaux pour les institutions, mais les étudiants et les assistants utilisant le forfait Starter ne paieront jamais."
+          "answer": "Starter est gratuit. Pro coûte 39 EUR par mois ou 300 EUR par an, tandis que Campus est défini directement avec les facultés et les universités selon l'ampleur du déploiement."
       },
       {
         "question": "Comment fonctionne le scan QR de présence ?",

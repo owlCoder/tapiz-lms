@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "audit:locales": "node scripts/audit-locales.mjs",
-    "audit:cycles": "madge --extensions ts,tsx --circular src"
+    "audit:cycles": "madge --extensions ts,tsx --circular src",
+    "audit:plan-catalog": "node scripts/audit-plan-catalog.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

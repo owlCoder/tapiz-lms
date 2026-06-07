@@ -196,7 +196,7 @@
   "pricing": {
     "badge": "CENOVNIK",
     "headline": "Planovi. Bez iznenađenja.",
-    "description": "Tapiz je besplatan tokom beta faze. Svi planovi uključuju sigurnost, podršku i redovne nadogradnje.",
+    "description": "Starter ostaje besplatan, Pro ima realnu cenu za fakultetske budžete, a Campus otključava celu platformu.",
     "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
     "plans": {
       "starter": {
@@ -215,41 +215,69 @@
       },
       "pro": {
         "name": "Pro",
-        "price": "Besplatno",
-        "period": "tokom beta faze",
+        "price": "39 EUR",
+        "period": "mesečno ili 300 EUR godišnje",
         "badge": "NAJPOPULARNIJI",
-        "description": "Pun pristup svim funkcionalnostima za aktivne asistente i nastavnike.",
+        "description": "Osnovni nastavni radni prostor za aktivne asistente i nastavnike.",
         "features": [
           "Neograničen broj predmeta",
-          "Napredna analitika i trendovi",
+          "Nastavne objave i materijali",
           "Upravljanje studentima i grupama",
-          "CSV + PDF izvoz",
           "Kvizovi i provera znanja",
-          "Izveštaji o izostancima",
+          "Praktične aktivnosti",
+          "Obaveštenja",
+          "PDF izvoz",
           "Prioritetna podrška"
         ],
         "cta": "Kreirajte Pro nalog"
       },
       "institution": {
-        "name": "Institucija",
+        "name": "Campus",
         "price": "Po dogovoru",
         "description": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
         "features": [
           "Sve iz Pro plana",
-          "Višekorisnički admin panel",
-          "SSO integracija",
-          "Prilagođen onboarding",
-          "SLA garancija dostupnosti",
-          "Dedicirani account manager"
+          "Kompletna analitika i napredni izveštaji",
+          "Session compare i poređenje predmeta",
+          "Tapiz Forms kroz departmane i timove",
+          "Tapiz Docs radni prostor za institucionalne materijale",
+          "CSV izvoz i izveštaji o izostancima"
         ],
         "cta": "Kontaktirajte nas"
       }
     }
   },
+  "modules": {
+    "kicker": "// moduli",
+    "headline": "Dva modula zaslužuju poseban fokus.",
+    "description": "Tapiz sada ide dalje od evidencije i bodovnih tabela. Forms i Docs proširuju platformu na strukturirano prikupljanje podataka i zajednički rad na nastavnom sadržaju.",
+    "forms": {
+      "badge": "TAPIZ FORMS",
+      "title": "Pravite forme, skupljajte odgovore, objavite rezultate.",
+      "description": "Kreirajte ankete, evaluacije i interne tokove rada bez izlaska iz LMS-a.",
+      "points": [
+        "Napredni builder za ankete, evaluacije i interne procese",
+        "Javni linkovi za odgovore i opciono javne stranice rezultata",
+        "Deljenje, pregled odgovora i izvoz u istom radnom prostoru"
+      ],
+      "cta": "Pokreni Forms"
+    },
+    "docs": {
+      "badge": "TAPIZ DOCS",
+      "title": "Organizujte nastavnu dokumentaciju u jednom živom prostoru.",
+      "description": "Držite materijale, beleške i strukturirane dokumente zajedno sa ostatkom nastavnog toka.",
+      "points": [
+        "Zajedničko stablo dokumenata po predmetima, departmanima i timovima",
+        "Rich editing za skripte, beleške i interne vodiče",
+        "Brži pristup institucionalnom znanju bez rasutih fajlova"
+      ],
+      "cta": "Pokreni Docs"
+    }
+  },
   "cta": {
     "kicker": "// deli vas samo jedan klik",
     "headline": "Spremni za digitalnu evidenciju?",
-    "description": "Pridružite se stotinama korisnika koji su digitalizovali evidenciju prisustva i bodova. Besplatno tokom beta faze."
+      "description": "Pridružite se ustanovama koje žele modernu evidenciju prisustva, bodovanja i nastavnih tokova u jednom sistemu."
   },
   "whyTapiz": {
     "kicker": "// poređenje",
@@ -264,6 +292,14 @@
       "yes": "Da",
       "partial": "Delimično",
       "no": "Ne"
+    },
+    "meta": {
+      "capability": "Mogućnost",
+      "edge": "Prednost",
+      "matchScore": "Rezultat",
+      "yesShort": "Da",
+      "partialShort": "Del",
+      "noShort": "Ne"
     },
     "rows": [
       {
@@ -299,7 +335,7 @@
     "items": [
       {
         "question": "Da li je Tapiz besplatan?",
-        "answer": "Da, Tapiz je potpuno besplatan tokom beta faze. Starter plan ostaje besplatan i nakon toga. Pro plan će imati simboličnu naknadu za institucije, ali studenti i asistenti na Starter planu nikada neće platiti."
+        "answer": "Starter plan je besplatan. Pro plan košta 39 EUR mesečno ili 300 EUR godišnje, dok se Campus plan ugovara direktno sa fakultetima i univerzitetima prema obimu uvođenja."
       },
       {
         "question": "Kako funkcioniše QR skeniranje prisustva?",

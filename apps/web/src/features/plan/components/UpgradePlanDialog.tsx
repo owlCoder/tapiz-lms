@@ -121,4 +121,3 @@ export function UpgradePlanDialog({ onClose }: Props) {
     document.body,
   );
 }
-

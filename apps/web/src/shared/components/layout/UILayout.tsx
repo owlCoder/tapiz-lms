@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace';
 // Main app shell — sidebar on desktop, drawer on mobile.
-import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef } from "react";
 import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -13,7 +13,6 @@ import { Analytics } from "@vercel/analytics/react";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { PageSearchBar } from "./PageSearchBar";
 import { getStudentNav, getAssistantNav, getSuperAdminNav, getFacultyManagerNav } from "../../../config/navConfig";
-import { usePlan } from "../../../features/plan";
 import type { NavEntry } from "../../../types/NavItem";
 
 const AdminGuide = lazy(() =>
@@ -34,7 +33,6 @@ export default function Layout({
   wide?: boolean;
 }) {
   const { user, logout } = useAuth();
-  const { hasFeature } = usePlan();
   const { t } = useNamespace('common');
   const navigate = useNavigate();
   const location = useLocation();
@@ -56,22 +54,7 @@ export default function Layout({
     user?.role === "assistant" ? getAssistantNav(t) :
     getStudentNav(t);
 
-  const navItems = useMemo((): NavEntry[] => {
-    if (user?.role !== "assistant" && user?.role !== "student") return rawNavItems;
-    return rawNavItems.flatMap((entry): NavEntry[] => {
-      if (entry.kind === "item") {
-        if (entry.item.requiredFeature && !hasFeature(entry.item.requiredFeature)) return [];
-        return [entry];
-      }
-      if (entry.group.requiredFeature && !hasFeature(entry.group.requiredFeature)) return [];
-      const filteredItems = entry.group.items.filter(
-        (item) => !item.requiredFeature || hasFeature(item.requiredFeature),
-      );
-      if (filteredItems.length === 0) return [];
-      return [{ kind: "group", group: { ...entry.group, items: filteredItems } }];
-    });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.role, user?.plan, t]);
+  const navItems = rawNavItems;
   const isStudent = user?.role === "student";
   const isSuperAdmin = user?.role === "super_admin";
   const isFacultyManager = user?.role === "faculty_manager";

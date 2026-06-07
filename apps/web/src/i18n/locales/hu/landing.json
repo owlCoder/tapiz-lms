@@ -190,7 +190,7 @@
   "pricing": {
     "badge": "ÁRAZÁS",
     "headline": "Csomagok. Meglepetések nélkül.",
-    "description": "A Tapiz ingyenes a béta fázis alatt. Minden csomag tartalmazza a biztonságot, támogatást és a rendszeres frissítéseket.",
+      "description": "A Starter továbbra is ingyenes, a Pro valós árazást kap kari költségvetéshez, a Campus pedig a teljes platformot nyitja meg.",
     "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
     "plans": {
       "starter": {
@@ -209,41 +209,69 @@
       },
       "pro": {
         "name": "Pro",
-        "price": "Ingyenes",
-        "period": "béta alatt",
+          "price": "39 EUR",
+          "period": "havonta vagy 300 EUR évente",
         "badge": "LEGNÉPSZERŰBB",
-        "description": "Teljes hozzáférés az összes funkcióhoz aktív oktatók és tanárok számára.",
+        "description": "Központi oktatási munkatér aktív oktatók és tanárok számára.",
         "features": [
           "Korlátlan tárgy",
-          "Haladó elemzések és trendek",
+          "Oktatási bejegyzések és anyagok",
           "Hallgatói és csoportkezelés",
-          "CSV + PDF export",
           "Kvízek és tudásellenőrzések",
-          "Távolmaradási jelentések",
+          "Gyakorlati aktivitások",
+          "Értesítések",
+          "PDF export",
           "Prioritásos támogatás"
         ],
         "cta": "Pro fiók létrehozása"
       },
       "institution": {
-        "name": "Intézmény",
+        "name": "Campus",
         "price": "Egyedi árazás",
         "description": "Karoknak és egyetemeknek, amelyek központosított kezelést szeretnének.",
         "features": [
           "Minden a Pro csomagban",
-          "Többfelhasználós admin panel",
-          "SSO integráció",
-          "Egyedi bevezetés",
-          "SLA rendelkezésre állási garancia",
-          "Dedikált fiókkezelő"
-        ],
+          "Teljes analitikai csomag és haladó jelentések",
+          "Alkalom- és tantárgy-összehasonlítás",
+          "Tapiz Forms tanszéki és csapatszintű használatra",
+          "Tapiz Docs munkatér intézményi anyagokhoz",
+            "CSV export és hiányzási jelentések"
+          ],
         "cta": "Kapcsolatfelvétel"
       }
+    }
+  },
+  "modules": {
+    "kicker": "// modulok",
+    "headline": "Két modul külön figyelmet érdemel.",
+    "description": "A Tapiz már túlmutat a jelenléten és a pontozólapokon. A Forms és a Docs strukturált adatgyűjtéssel és közös oktatási tartalommal bővíti a platformot.",
+    "forms": {
+      "badge": "TAPIZ FORMS",
+      "title": "Készítsen űrlapokat, gyűjtsön válaszokat, tegye közzé az eredményeket.",
+      "description": "Hozzon létre kérdőíveket, értékeléseket és belső folyamatokat anélkül, hogy kilépne az LMS-ből.",
+      "points": [
+        "Haladó űrlapkészítő felmérésekhez, értékelésekhez és belső folyamatokhoz",
+        "Nyilvános válaszlinkek és opcionális nyilvános eredményoldalak",
+        "Megosztás, válaszáttekintés és export egyetlen munkatérben"
+      ],
+      "cta": "Forms kipróbálása"
+    },
+    "docs": {
+      "badge": "TAPIZ DOCS",
+      "title": "Rendezze a kurzusdokumentációt egy élő munkatérben.",
+      "description": "Tartsa együtt az anyagokat, jegyzeteket és strukturált dokumentumokat az oktatási folyamattal.",
+      "points": [
+        "Megosztott dokumentumfa tantárgyak, tanszékek és oktatói csapatok szerint",
+        "Gazdag szerkesztés jegyzetekhez, segédanyagokhoz és belső útmutatókhoz",
+        "Gyorsabb hozzáférés az intézményi tudáshoz szétszórt fájlok nélkül"
+      ],
+      "cta": "Docs kipróbálása"
     }
   },
   "cta": {
     "kicker": "// csak egy kattintás választja el",
     "headline": "Készen áll a digitális nyilvántartásokra?",
-    "description": "Csatlakozzon több száz felhasználóhoz, akik digitalizálták jelenléti és pontszámkövetésüket. Ingyenes a béta fázis alatt."
+      "description": "Csatlakozzon azokhoz az intézményekhez, amelyek modern jelenléti, pontozási és oktatási munkafolyamatokat akarnak egyetlen rendszerben."
   },
   "whyTapiz": {
     "kicker": "// összehasonlítás",
@@ -258,6 +286,14 @@
       "yes": "Igen",
       "partial": "Részleges",
       "no": "Nem"
+    },
+    "meta": {
+      "capability": "Képesség",
+      "edge": "Előny",
+      "matchScore": "Eredmény",
+      "yesShort": "Igen",
+      "partialShort": "Rész",
+      "noShort": "Nem"
     },
     "rows": [
       {
@@ -293,7 +329,7 @@
     "items": [
       {
         "question": "Ingyenes a Tapiz?",
-        "answer": "Igen, a Tapiz teljesen ingyenes a béta fázis alatt. A Starter terv ezt követően is ingyenes marad. A Pro terv névleges díjas lesz az intézmények számára, de a hallgatók és a Starter tervet használó oktatók soha nem fognak fizetni."
+          "answer": "A Starter ingyenes. A Pro ára 39 EUR havonta vagy 300 EUR évente, míg a Campus csomag ára a karokkal és egyetemekkel közvetlenül, a bevezetés mérete alapján kerül meghatározásra."
       },
       {
         "question": "Hogyan működik a QR jelenléti szkennelés?",

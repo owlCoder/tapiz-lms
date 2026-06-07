@@ -17,6 +17,7 @@ import { ComparisonStudentRow } from "../../../features/analytics";
 import { AttendanceMatrixRow } from "../../../shared/models/AttendanceStats";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { Pagination } from "../../../shared/components/shared/Pagination";
+import { PlanGate } from "../../../features/plan";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 const PAGE_SIZE = 12;
@@ -106,6 +107,7 @@ export default function SessionComparisonPage() {
 
   return (
     <Layout wide>
+      <PlanGate feature="analytics">
       <div className="space-y-4">
         <PageHeader
           icon={<Compare size={18} className="text-primary-600 mt-0.5" />}
@@ -260,6 +262,7 @@ export default function SessionComparisonPage() {
           </div>
         )}
       </div>
+      </PlanGate>
     </Layout>
   );
 }

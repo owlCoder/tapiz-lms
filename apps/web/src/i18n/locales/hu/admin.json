@@ -31,7 +31,7 @@
     "plans": {
       "starter": "Starter",
       "pro": "Pro",
-      "institution": "Intézmény"
+      "institution": "Campus"
     },
     "filters": {
       "label": "Szűrők:",
@@ -237,6 +237,60 @@
       "resetPasswordClose": "Bezárás"
     }
   },
+  "licenses": {
+    "title": "Licencek",
+    "subtitle": "Digitális licenckulcsok kiadása, küldése és kezelése · {{count}} bejegyzés",
+    "info": "Kezelje egy helyről a licencek kiadását, kézbesítését és teljes életciklusát. A csomagok aktív licencekből származnak, nem kézzel állítódnak.",
+    "issueSection": "ÚJ LICENC",
+    "listSection": "LICENCLISTA",
+    "searchPlaceholder": "Szűrés státusz, csomag, e-mail vagy kulcs alapján...",
+    "empty": "Nincs licenc",
+    "columns": {
+      "key": "KULCS",
+      "plan": "CSOMAG",
+      "status": "STÁTUSZ",
+      "recipient": "CÍMZETT",
+      "binding": "HOZZÁRENDELÉS",
+      "expires": "LEJÁRAT",
+      "actions": "MŰVELETEK"
+    },
+    "form": {
+      "plan": "Csomag",
+      "durationDays": "Időtartam (nap)",
+      "trialDays": "Próbaidő (nap)",
+      "email": "Címzett e-mail-címe",
+      "emailPlaceholder": "cimzett@intezmeny.edu",
+      "discountNote": "Kedvezmény / megjegyzés",
+      "discountPlaceholder": "pl. partner-50, demo, upgrade",
+      "isTrial": "Próbalicenc",
+      "sendEmail": "Küldés e-mailben"
+    },
+    "actions": {
+      "issue": "Kiadás",
+      "copy": "Másolás",
+      "send": "Küldés",
+      "deactivate": "Deaktiválás",
+      "reactivate": "Újraaktiválás",
+      "revoke": "Visszavonás",
+      "extend30": "+30n",
+      "upgrade": "Frissítés"
+    },
+    "labels": {
+      "trial": "próba"
+    },
+    "statuses": {
+      "unused": "Felhasznalatlan",
+      "active": "Aktiv",
+      "revoked": "Visszavont",
+      "expired": "Lejart",
+      "deactivated": "Deaktivalt",
+      "none": "Nincs licenc"
+    },
+    "binding": {
+      "faculty": "Kar",
+      "university": "Egyetem"
+    }
+  },
   "fm": {
     "assistantForm": {
       "sectionTitle": "ÚJ ASSZISZTENS",
@@ -306,6 +360,25 @@
         "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni.",
         "approveLabel": "Jóváhagyás"
       }
+    },
+    "license": {
+      "title": "Licenc",
+      "subtitle": "Tekintse át a kar jelenlegi csomagját, és szükség esetén aktiváljon új licenckulcsot.",
+      "info": "A kari csomag az aktív licencből származik. Egy érvényes kulcs megadása azonnal frissíti a tényleges csomagot.",
+      "panelTitle": "Jelenlegi licenc",
+      "panelSubtitle": "A csomag és a hozzáférés az aktív licenckulcsból származik.",
+      "fields": {
+        "plan": "Csomag",
+        "status": "Státusz",
+        "expires": "Lejárat",
+        "graceUntil": "Türelmi idő vége",
+        "currentKey": "Jelenlegi licenckulcs",
+        "activationId": "Aktivációs ID",
+        "key": "Licenckulcs megadása"
+      },
+      "activate": "Licenc aktiválása",
+      "activateError": "A licenc aktiválása nem sikerült.",
+      "activateSuccess": "A licenc sikeresen aktiválva."
     },
     "departments": {
       "info": "Kezelje a tanszékeket és székeket — hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",

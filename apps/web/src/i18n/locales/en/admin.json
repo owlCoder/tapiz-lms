@@ -31,7 +31,7 @@
     "plans": {
       "starter": "Starter",
       "pro": "Pro",
-      "institution": "Institution"
+      "institution": "Campus"
     },
     "filters": {
       "label": "Filters:",
@@ -237,6 +237,60 @@
       "resetPasswordClose": "Close"
     }
   },
+  "licenses": {
+    "title": "Licenses",
+    "subtitle": "Issue, deliver and manage digital license keys · {{count}} record(s)",
+    "info": "Manage license issuance, delivery and lifecycle in one place. Plans are derived from active licenses, not toggled manually.",
+    "issueSection": "NEW LICENSE",
+    "listSection": "LICENSE LIST",
+    "searchPlaceholder": "Filter by status, plan, email or key...",
+    "empty": "No licenses",
+    "columns": {
+      "key": "KEY",
+      "plan": "PLAN",
+      "status": "STATUS",
+      "recipient": "RECIPIENT",
+      "binding": "BINDING",
+      "expires": "EXPIRES",
+      "actions": "ACTIONS"
+    },
+    "form": {
+      "plan": "Plan",
+      "durationDays": "Duration (days)",
+      "trialDays": "Trial duration (days)",
+      "email": "Recipient email",
+      "emailPlaceholder": "recipient@institution.edu",
+      "discountNote": "Discount / note",
+      "discountPlaceholder": "e.g. partner-50, demo, upgrade",
+      "isTrial": "Trial license",
+      "sendEmail": "Send by email"
+    },
+    "actions": {
+      "issue": "Issue",
+      "copy": "Copy",
+      "send": "Send",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "revoke": "Revoke",
+      "extend30": "+30d",
+      "upgrade": "Upgrade"
+    },
+    "labels": {
+      "trial": "trial"
+    },
+    "statuses": {
+      "unused": "Unused",
+      "active": "Active",
+      "revoked": "Revoked",
+      "expired": "Expired",
+      "deactivated": "Deactivated",
+      "none": "No license"
+    },
+    "binding": {
+      "faculty": "Faculty",
+      "university": "University"
+    }
+  },
   "fm": {
     "assistantForm": {
       "sectionTitle": "NEW ASSISTANT",
@@ -306,6 +360,25 @@
         "approveDesc": "The student will be able to sign in after approval.",
         "approveLabel": "Approve"
       }
+    },
+    "license": {
+      "title": "License",
+      "subtitle": "Review the current faculty plan and activate a new license key when needed.",
+      "info": "The faculty plan is derived from the active license. Entering a valid key immediately refreshes the effective plan.",
+      "panelTitle": "Current license",
+      "panelSubtitle": "Plan and access are derived from the active license key.",
+      "fields": {
+        "plan": "Plan",
+        "status": "Status",
+        "expires": "Expires",
+        "graceUntil": "Grace until",
+        "currentKey": "Current license key",
+        "activationId": "Activation ID",
+        "key": "Enter license key"
+      },
+      "activate": "Activate license",
+      "activateError": "License activation failed.",
+      "activateSuccess": "License activated successfully."
     },
     "departments": {
       "info": "Manage departments and chairs — create, view and delete organizational units of the faculty.",

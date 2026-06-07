@@ -92,7 +92,7 @@
     "sections": {
       "universities": {
         "title": "Egyetemek",
-        "desc": "Adjon hozzá egyetemeket, konfigurálja a csomagot (Starter/Pro/Intézmény) és kezelje a licenceket."
+        "desc": "Adjon hozzá egyetemeket, konfigurálja a csomagot (Starter/Pro/Campus) és kezelje a licenceket."
       },
       "faculties": {
         "title": "Karok",

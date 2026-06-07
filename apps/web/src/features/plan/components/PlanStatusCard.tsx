@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePlan } from "../hooks/usePlan";
 import { PLAN_ACCENTS } from "../models/planConfig";
+import { usePlanData } from "../models/planData";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { UpgradePlanDialog } from "./UpgradePlanDialog";
 
@@ -13,19 +14,35 @@ function CheckIcon({ color }: { color: string }) {
   );
 }
 
+function ClockIcon({ className }: { className?: string }) {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
+
 export function PlanStatusCard() {
   const { t } = useTranslation("dashboard");
-  const { plan, isPro, isStarter } = usePlan();
+  const { plan, isStarter, licenseSnapshot } = usePlan();
   const { user } = useAuth();
   const [showUpgradeDialog, setShowUpgradeDialog] = useState(false);
+  const planDefs = usePlanData();
   const accent = PLAN_ACCENTS[plan] ?? "var(--color-primary-300)";
-  const planExpiresAt = user?.planExpiresAt ? new Date(user.planExpiresAt) : null;
+  const resolvedExpiry = licenseSnapshot?.licenseExpiresAt ?? user?.planExpiresAt ?? null;
+  const planExpiresAt = resolvedExpiry ? new Date(resolvedExpiry) : null;
   const hasPlanExpiry = !!(planExpiresAt && !Number.isNaN(planExpiresAt.getTime()));
+  const graceUntil = licenseSnapshot?.graceUntil ? new Date(licenseSnapshot.graceUntil) : null;
+  const hasGraceUntil = !!(graceUntil && !Number.isNaN(graceUntil.getTime()));
 
-  const price    = t(`plan.${plan}.price`);
-  const period   = t(`plan.${plan}.period`);
-  const desc     = t(`plan.${plan}.desc`);
-  const features = t(`plan.${plan}.features`, { returnObjects: true }) as string[];
+  const activePlan = planDefs.find((entry) => entry.type === plan);
+  const canSeePrice = user?.role === "faculty_manager" || user?.role === "super_admin";
+  const planName = activePlan?.name ?? plan;
+  const price = activePlan?.price ?? "";
+  const period = activePlan?.period;
+  const desc = activePlan?.desc ?? "";
+  const features = activePlan?.features ?? [];
 
   return (
     <>
@@ -45,7 +62,7 @@ export function PlanStatusCard() {
               border: `1px solid color-mix(in srgb, ${accent} 30%, transparent)`,
             }}
           >
-            {t(`plan.${plan}.badge`)}
+            {planName}
           </div>
           <div className="font-display text-sm font-semibold text-txt-1">{t("plan.statusTitle")}</div>
         </div>
@@ -61,9 +78,14 @@ export function PlanStatusCard() {
         <div className="px-5 py-4 border-b sm:border-b-0 sm:border-r border-border flex flex-col gap-3">
           <div>
             <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-4 mb-1">{t("plan.planLabel")}</div>
-            <div className="font-display text-[22px] font-bold leading-none text-txt-1">{price}</div>
-            {period && (
-              <div className="font-mono text-[10px] text-txt-4 mt-1">{period}</div>
+            <div className="font-display text-[22px] font-bold leading-none text-txt-1">{planName}</div>
+            {canSeePrice && (
+              <div className="mt-2">
+                <div className="font-mono text-[12px] text-txt-2">{price}</div>
+                {period && (
+                  <div className="font-mono text-[10px] text-txt-4 mt-1">{period}</div>
+                )}
+              </div>
             )}
           </div>
           <p className="font-mono text-[11px] text-txt-3 leading-relaxed">{desc}</p>
@@ -78,12 +100,20 @@ export function PlanStatusCard() {
               </svg>
             </button>
           )}
-          {isPro && (
-            <div className="font-mono text-[9.5px] tracking-[.12em] text-txt-4 flex items-center gap-1.5">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-signal-400">
-                <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-              </svg>
-              {hasPlanExpiry ? `${t("plan.expiryDate", "Istek")}: ${planExpiresAt?.toLocaleDateString()}` : t("plan.expiry")}
+          {!isStarter && (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-[.08em] text-txt-2">
+                <ClockIcon className="shrink-0 text-signal-400" />
+                <span>
+                  {hasPlanExpiry ? `${t("plan.expiryDate", "Istek")}: ${planExpiresAt?.toLocaleDateString()}` : t("plan.expiry")}
+                </span>
+              </div>
+              {hasGraceUntil && (
+                <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-[.08em] text-primary-300">
+                  <ClockIcon className="shrink-0" />
+                  <span>{t("plan.graceUntil", "Grace until")}: {graceUntil?.toLocaleDateString()}</span>
+                </div>
+              )}
             </div>
           )}
         </div>

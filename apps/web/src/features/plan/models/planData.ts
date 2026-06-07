@@ -35,20 +35,32 @@ const PLAN_META: Record<PlanType, PlanMeta> = Object.fromEntries(
 ) as Record<PlanType, PlanMeta>;
 
 export function usePlanData(): PlanDef[] {
-  const { t } = useTranslation("dashboard");
+  const { t } = useTranslation("landing");
 
-  return (["starter", "pro", "institution"] as PlanType[]).map((type) => ({
-    type,
-    name:      PLAN_LABELS[type],
-    price:     t(`plan.${type}.price`),
-    period:    t(`plan.${type}.period`) || undefined,
-    badge:     t(`plan.${type}.badge`) || undefined,
-    badgeColor: PLAN_META[type].badgeColor,
-    accent:    PLAN_ACCENTS[type],
-    desc:      t(`plan.${type}.desc`),
-    features:  t(`plan.${type}.features`, { returnObjects: true }) as string[],
-    cta:       t(`plan.${type}.cta`),
-    ctaLink:   PLAN_META[type].ctaLink,
-    highlighted: PLAN_META[type].highlighted,
-  }));
+  return (["starter", "pro", "institution"] as PlanType[]).map((type) => {
+    const pricing = t(`pricing.plans.${type}`, { returnObjects: true }) as {
+      name?: string;
+      price?: string;
+      period?: string;
+      badge?: string;
+      description?: string;
+      features?: string[];
+      cta?: string;
+    };
+
+    return {
+      type,
+      name: pricing.name ?? PLAN_LABELS[type],
+      price: pricing.price ?? "",
+      period: pricing.period || undefined,
+      badge: pricing.badge || undefined,
+      badgeColor: PLAN_META[type].badgeColor,
+      accent: PLAN_ACCENTS[type],
+      desc: pricing.description ?? "",
+      features: pricing.features ?? [],
+      cta: pricing.cta ?? "",
+      ctaLink: PLAN_META[type].ctaLink,
+      highlighted: PLAN_META[type].highlighted,
+    };
+  });
 }

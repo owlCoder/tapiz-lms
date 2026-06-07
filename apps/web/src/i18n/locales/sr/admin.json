@@ -31,7 +31,7 @@
     "plans": {
       "starter": "Starter",
       "pro": "Pro",
-      "institution": "Institucija"
+      "institution": "Campus"
     },
     "filters": {
       "label": "Filteri:",
@@ -237,6 +237,60 @@
       "resetPasswordClose": "Zatvori"
     }
   },
+  "licenses": {
+    "title": "Licence",
+    "subtitle": "Izdavanje, slanje i upravljanje digitalnim licencnim ključevima · {{count}} zapisa",
+    "info": "Upravljajte izdavanjem, slanjem i životnim ciklusom licenci na jednom mestu. Plan se izvodi iz aktivne licence, ne menja se ručno.",
+    "issueSection": "NOVA LICENCA",
+    "listSection": "LISTA LICENCI",
+    "searchPlaceholder": "Filtriraj po statusu, planu, e-mail-u ili ključu...",
+    "empty": "Nema licenci",
+    "columns": {
+      "key": "KLJUČ",
+      "plan": "PLAN",
+      "status": "STATUS",
+      "recipient": "PRIMALAC",
+      "binding": "VEZIVANJE",
+      "expires": "ISTEK",
+      "actions": "AKCIJE"
+    },
+    "form": {
+      "plan": "Plan",
+      "durationDays": "Trajanje (dani)",
+      "trialDays": "Trajanje trial-a (dani)",
+      "email": "E-mail primaoca",
+      "emailPlaceholder": "primalac@institucija.edu",
+      "discountNote": "Popust / napomena",
+      "discountPlaceholder": "npr. partner-50, demo, upgrade",
+      "isTrial": "Trial licenca",
+      "sendEmail": "Pošalji mejlom"
+    },
+    "actions": {
+      "issue": "Izdaj",
+      "copy": "Kopiraj",
+      "send": "Pošalji",
+      "deactivate": "Deaktiviraj",
+      "reactivate": "Reaktiviraj",
+      "revoke": "Poništi",
+      "extend30": "+30d",
+      "upgrade": "Upgrade"
+    },
+    "labels": {
+      "trial": "trial"
+    },
+    "statuses": {
+      "unused": "Neiskorišćena",
+      "active": "Aktivna",
+      "revoked": "Poništena",
+      "expired": "Istekla",
+      "deactivated": "Deaktivirana",
+      "none": "Nema licence"
+    },
+    "binding": {
+      "faculty": "Fakultet",
+      "university": "Univerzitet"
+    }
+  },
   "fm": {
     "assistantForm": {
       "sectionTitle": "NOVI ASISTENT",
@@ -306,6 +360,26 @@
         "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja.",
         "approveLabel": "Odobri"
       }
+    },
+    "license": {
+      "title": "Licenca",
+      "subtitle": "Pregledajte trenutni plan fakulteta i aktivirajte novi licencni ključ kada je potrebno.",
+      "info": "Plan fakulteta se izvodi iz aktivne licence. Unos važećeg ključa odmah osvežava efektivni plan.",
+      "panelTitle": "Trenutna licenca",
+      "panelSubtitle": "Plan i pristup se izvode iz aktivnog licencnog ključa.",
+      "fields": {
+        "plan": "Plan",
+        "status": "Status",
+        "expires": "Istek",
+        "graceUntil": "Grace do",
+        "currentKey": "Trenutni licencni ključ",
+        "activationId": "ID aktivacije",
+        "key": "Unesi licencni ključ"
+      },
+      "activate": "Aktiviraj licencu",
+      "activateError": "Aktivacija licence nije uspela.",
+      "activateSuccess": "Licenca je uspešno aktivirana.",
+      "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen u toku primene licence na Vaš nalog ili ustanovu. Activation ID priložite po potrebi korisničkoj podršci."
     },
     "departments": {
       "info": "Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",

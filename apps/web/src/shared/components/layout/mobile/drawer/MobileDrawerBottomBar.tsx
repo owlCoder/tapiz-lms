@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import { LockIcon } from "@tapizlabs/ui";
 import type { NavItem } from "../../../../../types/NavItem";
+import { usePlan } from "../../../../../features/plan";
 
 interface MobileDrawerBottomBarProps {
   primaryItems: NavItem[];
@@ -16,11 +18,13 @@ export function MobileDrawerBottomBar({
   onClose,
   onMoreOpen,
 }: MobileDrawerBottomBarProps) {
+  const { hasFeature } = usePlan();
   return (
     <div className="mobile-nav-bar fixed bottom-0 left-0 right-0 z-40 border-t shadow-lg backdrop-blur-lg sm:hidden pb-safe">
       <div className="flex items-center justify-around px-2 py-2">
         {primaryItems.map((item) => {
           const active = pathname === item.to;
+          const locked = !!(item.requiredFeature && !hasFeature(item.requiredFeature));
           return (
             <Link
               key={item.to}
@@ -29,10 +33,19 @@ export function MobileDrawerBottomBar({
               className={`flex flex-col items-center gap-1 rounded-lg px-2 py-1 transition-all ${
                 active
                   ? "text-primary-600 drop-shadow-sm"
-                  : "text-gray-700 hover:text-primary-500"
+                  : locked
+                    ? "text-gray-500 opacity-70 hover:text-gray-600"
+                    : "text-gray-700 hover:text-primary-500"
               }`}
             >
-              <span className="flex items-center justify-center [&_svg]:h-7 [&_svg]:w-7">{item.icon}</span>
+              <span className="relative flex items-center justify-center [&_svg]:h-7 [&_svg]:w-7">
+                {item.icon}
+                {locked && (
+                  <span className="absolute -right-1 -top-0.5 text-current">
+                    <LockIcon size={10} />
+                  </span>
+                )}
+              </span>
               <span className="text-[11px] font-medium">{item.label}</span>
             </Link>
           );

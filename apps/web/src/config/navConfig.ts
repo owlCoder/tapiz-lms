@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
 import { Icons, SectionIcons } from "@tapizlabs/ui";
+import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [
@@ -36,6 +37,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.status"),       to: "/super-admin/status",       icon: Icons.zap } },
     { kind: "item", item: { label: t("nav.news", { defaultValue: "News" }), to: "/super-admin/news", icon: Icons.fileText } },
     { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
+    { kind: "item", item: { label: t("nav.licenses", { defaultValue: "Licence" }), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) } },
     {
       kind: "group",
       group: {
@@ -57,6 +59,7 @@ export function getFacultyManagerNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.students"),      to: "/faculty-manager/students",      icon: Icons.userCheck } },
     { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
     { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
+    { kind: "item", item: { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) } },
     { kind: "item", item: { label: t("nav.audit"),         to: "/faculty-manager/audit",         icon: Icons.history } },
   ];
 }
@@ -72,7 +75,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         key: "studenti", label: t("nav.students"), icon: SectionIcons.studenti,
         items: [
           { label: t("nav.students"),  to: "/assistant/students",       icon: Icons.users },
-          { label: t("nav.activity"),  to: "/assistant/students/trend", icon: Icons.activity },
+          { label: t("nav.activity"),  to: "/assistant/students/trend", icon: Icons.activity, requiredFeature: "analytics" },
         ],
       },
     },
@@ -99,9 +102,9 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
         key: "evidencija", label: t("nav.attendance"), icon: SectionIcons.evidencija,
         items: [
           { label: t("nav.attendances"), to: "/assistant/attendances",      icon: Icons.checkSquare },
-          { label: t("nav.absences"),    to: "/assistant/absences",         icon: Icons.userMinus },
+          { label: t("nav.absences"),    to: "/assistant/absences",         icon: Icons.userMinus, requiredFeature: "absence_reports" },
           { label: t("nav.calendar"),    to: "/assistant/calendar",         icon: Icons.calendarAlt },
-          { label: t("nav.compare"),     to: "/assistant/sessions/compare", icon: Icons.intersect },
+          { label: t("nav.compare"),     to: "/assistant/sessions/compare", icon: Icons.intersect, requiredFeature: "analytics" },
           { label: t("nav.qrCode"),      to: "/assistant/qr",               icon: Icons.qrCode },
         ],
       },
@@ -110,7 +113,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
     {
       kind: "group",
       group: {
-        key: "analitika", label: t("nav.analytics"), icon: SectionIcons.analitika,
+        key: "analitika", label: t("nav.analytics"), icon: Icons.barChart,
         requiredFeature: "analytics",
         items: [
           { label: t("nav.analytics"),   to: "/assistant/analytics",         icon: Icons.barChart },
@@ -125,4 +128,3 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
 
   ];
 }
-

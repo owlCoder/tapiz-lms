@@ -92,7 +92,7 @@
     "sections": {
       "universities": {
         "title": "Univerziteti",
-        "desc": "Dodajte univerzitete, podesite plan (Starter/Pro/Institucija) i upravljajte licencama."
+        "desc": "Dodajte univerzitete, podesite plan (Starter/Pro/Campus) i upravljajte licencama."
       },
       "faculties": {
         "title": "Fakulteti",

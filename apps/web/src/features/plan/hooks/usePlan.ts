@@ -1,12 +1,31 @@
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../auth/hooks/useAuth";
-import { PLAN_FEATURES, type FeatureKey, type PlanType } from "../models/planConfig";
+import { FALLBACK_PLAN_CATALOG, type FeatureKey, type PlanType } from "../models/planConfig";
+import { usePlanCatalog } from "./usePlanCatalog";
+import { licenseService } from "../../license/services/licenseService";
+import type { EffectiveLicenseSnapshot } from "../../license/models/licenseModels";
 
 export function usePlan() {
   const { user } = useAuth();
-  const plan: PlanType = user?.plan ?? "starter";
+  const { data: catalog, isLoading: isCatalogLoading, isError: isCatalogError } = usePlanCatalog();
+  const canResolveLicensePlan = Boolean(
+    user
+      && user.role !== "super_admin"
+      && (user.facultyId || user.universityId),
+  );
+  const { data: licenseSnapshot } = useQuery({
+    queryKey: ["license", "current"],
+    queryFn: (): Promise<EffectiveLicenseSnapshot> => licenseService.current(),
+    enabled: canResolveLicensePlan,
+    staleTime: 60_000,
+    retry: 1,
+  });
+
+  const plan: PlanType = licenseSnapshot?.plan ?? user?.plan ?? "starter";
+  const activeCatalog = catalog ?? FALLBACK_PLAN_CATALOG;
 
   const hasFeature = (feature: FeatureKey): boolean => {
-    const features = PLAN_FEATURES[plan];
+    const features = activeCatalog.limits[plan]?.features ?? FALLBACK_PLAN_CATALOG.limits.starter.features;
     return features.includes("*") || features.includes(feature);
   };
 
@@ -16,5 +35,9 @@ export function usePlan() {
     isPro: plan === "pro" || plan === "institution",
     isStarter: plan === "starter",
     isInstitution: plan === "institution",
+    licenseSnapshot,
+    catalog: activeCatalog,
+    isCatalogLoading,
+    isCatalogError,
   };
 }

@@ -296,8 +296,9 @@
     "planLabel": "Forfait",
     "featuresLabel": "Fonctionnalités incluses",
     "upgradeBtn": "Améliorer le forfait",
-    "expiry": "Expiration : après la phase bêta",
+    "expiry": "Expire : licence annuelle",
     "expiryDate": "Expire le",
+    "graceUntil": "Grace jusqu'au",
     "starter": {
       "price": "Gratuit",
       "period": "",
@@ -313,8 +314,8 @@
       "cta": "Commencer"
     },
     "pro": {
-      "price": "Gratuit",
-      "period": "pendant la bêta",
+      "price": "0,00",
+      "period": "Licence annuelle",
       "badge": "LE PLUS POPULAIRE",
       "desc": "Accès complet à toutes les fonctionnalités pour les assistants et enseignants actifs.",
       "features": [
@@ -323,7 +324,6 @@
         "Gestion des étudiants et des groupes",
         "Export CSV + PDF",
         "Quiz et évaluation des connaissances",
-        "Rapports d'absence",
         "Support prioritaire"
       ],
       "cta": "Créer un compte Pro"

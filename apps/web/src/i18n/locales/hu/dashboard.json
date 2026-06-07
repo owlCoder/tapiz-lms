@@ -296,8 +296,9 @@
     "planLabel": "Csomag",
     "featuresLabel": "Tartalmazza",
     "upgradeBtn": "Csomag frissítése",
-    "expiry": "Lejárat: béta fázis után",
+    "expiry": "Lejárat: éves licenc",
     "expiryDate": "Lejárat",
+    "graceUntil": "Grace eddig",
     "starter": {
       "price": "Ingyenes",
       "period": "",
@@ -313,8 +314,8 @@
       "cta": "Kezdés"
     },
     "pro": {
-      "price": "Ingyenes",
-      "period": "béta alatt",
+      "price": "0,00",
+      "period": "Éves licenc",
       "badge": "LEGNÉPSZERŰBB",
       "desc": "Teljes hozzáférés az összes funkcióhoz aktív oktatók és tanárok számára.",
       "features": [
@@ -323,7 +324,6 @@
         "Hallgatói és csoportkezelés",
         "CSV + PDF exportálás",
         "Kvízek és tudásfelmérés",
-        "Távolmaradási jelentések",
         "Prioritásos támogatás"
       ],
       "cta": "Pro fiók létrehozása"

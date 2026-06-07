@@ -31,7 +31,7 @@
     "plans": {
       "starter": "Starter",
       "pro": "Pro",
-      "institution": "Institution"
+      "institution": "Campus"
     },
     "filters": {
       "label": "Filtres :",
@@ -237,6 +237,60 @@
       "resetPasswordClose": "Fermer"
     }
   },
+  "licenses": {
+    "title": "Licences",
+    "subtitle": "Émettre, envoyer et gérer les clés de licence numériques · {{count}} enregistrement(s)",
+    "info": "Gérez l'émission, l'envoi et le cycle de vie des licences depuis un seul endroit. Les plans sont dérivés des licences actives, sans modification manuelle.",
+    "issueSection": "NOUVELLE LICENCE",
+    "listSection": "LISTE DES LICENCES",
+    "searchPlaceholder": "Filtrer par statut, plan, e-mail ou clé...",
+    "empty": "Aucune licence",
+    "columns": {
+      "key": "CLÉ",
+      "plan": "PLAN",
+      "status": "STATUT",
+      "recipient": "DESTINATAIRE",
+      "binding": "LIAISON",
+      "expires": "EXPIRATION",
+      "actions": "ACTIONS"
+    },
+    "form": {
+      "plan": "Plan",
+      "durationDays": "Durée (jours)",
+      "trialDays": "Durée d'essai (jours)",
+      "email": "E-mail du destinataire",
+      "emailPlaceholder": "destinataire@institution.edu",
+      "discountNote": "Remise / note",
+      "discountPlaceholder": "ex. partner-50, demo, upgrade",
+      "isTrial": "Licence d'essai",
+      "sendEmail": "Envoyer par e-mail"
+    },
+    "actions": {
+      "issue": "Émettre",
+      "copy": "Copier",
+      "send": "Envoyer",
+      "deactivate": "Désactiver",
+      "reactivate": "Réactiver",
+      "revoke": "Révoquer",
+      "extend30": "+30j",
+      "upgrade": "Mettre à niveau"
+    },
+    "labels": {
+      "trial": "essai"
+    },
+    "statuses": {
+      "unused": "Non utilisee",
+      "active": "Active",
+      "revoked": "Revoquee",
+      "expired": "Expiree",
+      "deactivated": "Desactivee",
+      "none": "Aucune licence"
+    },
+    "binding": {
+      "faculty": "Faculté",
+      "university": "Université"
+    }
+  },
   "fm": {
     "assistantForm": {
       "sectionTitle": "NOUVEL ASSISTANT",
@@ -306,6 +360,25 @@
         "approveDesc": "L'étudiant pourra se connecter après l'approbation.",
         "approveLabel": "Approuver"
       }
+    },
+    "license": {
+      "title": "Licence",
+      "subtitle": "Consultez le plan actuel de la faculté et activez une nouvelle clé de licence si nécessaire.",
+      "info": "Le plan de la faculté est dérivé de la licence active. La saisie d'une clé valide actualise immédiatement le plan effectif.",
+      "panelTitle": "Licence actuelle",
+      "panelSubtitle": "Le plan et l'accès sont dérivés de la clé de licence active.",
+      "fields": {
+        "plan": "Plan",
+        "status": "Statut",
+        "expires": "Expiration",
+        "graceUntil": "Grâce jusqu'au",
+        "currentKey": "Clé de licence actuelle",
+        "activationId": "ID d'activation",
+        "key": "Saisir la clé de licence"
+      },
+      "activate": "Activer la licence",
+      "activateError": "Échec de l'activation de la licence.",
+      "activateSuccess": "Licence activée avec succès."
     },
     "departments": {
       "info": "Gérez les départements et les chaires — créez, consultez et supprimez les unités organisationnelles de la faculté.",
