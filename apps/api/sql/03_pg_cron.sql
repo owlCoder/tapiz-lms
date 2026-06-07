@@ -95,9 +95,12 @@ SELECT cron.schedule(
     )$$
 );
 
--- License expiry cron entry (requires pg_cron in production) runs hourly.
+-- 9. License expiry cron entry runs hourly.
 -- The API endpoint is also exposed as POST /api/admin/licenses/expire-due for GitHub Actions/Vercel cron.
--- SELECT cron.schedule('tapiz-license-expire-hourly', '0 * * * *', $$
---   UPDATE licenses SET status='expired', updated_at=now()
---   WHERE status='active' AND expires_at IS NOT NULL AND expires_at <= now();
--- $$);
+SELECT cron.schedule('tapiz-license-expire-hourly', '0 * * * *', $$
+  UPDATE licenses
+     SET status = 'expired', updated_at = NOW()
+   WHERE status = 'active'
+     AND expires_at IS NOT NULL
+     AND expires_at <= NOW();
+$$);

@@ -21,6 +21,12 @@ CREATE INDEX IF NOT EXISTS idx_study_programs_faculty_active
   ON study_programs (faculty_id, is_active)
   WHERE is_active = TRUE;
 
+
+-- ── licenses ─────────────────────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_licenses_status_plan ON licenses (status, plan);
+CREATE INDEX IF NOT EXISTS idx_licenses_bound       ON licenses (bound_type, bound_id);
+CREATE INDEX IF NOT EXISTS idx_licenses_expires     ON licenses (expires_at);
+
 -- ── departments ──────────────────────────────────────────────
 -- getDepartmentsByFaculty
 CREATE INDEX IF NOT EXISTS idx_departments_faculty

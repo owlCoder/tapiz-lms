@@ -16,6 +16,7 @@ CREATE TABLE universities (
   license_active      BOOLEAN                  DEFAULT FALSE,
   license_expires_at  TIMESTAMPTZ,
   license_updated_at  TIMESTAMPTZ,
+  license_id          INTEGER,
   is_active           BOOLEAN                  DEFAULT TRUE,
   created_at          TIMESTAMPTZ              DEFAULT NOW()
 );
@@ -33,6 +34,7 @@ CREATE TABLE faculties (
   license_active      BOOLEAN                  DEFAULT FALSE,
   license_expires_at  TIMESTAMPTZ,
   license_updated_at  TIMESTAMPTZ,
+  license_id          INTEGER,
   is_active           BOOLEAN                  DEFAULT TRUE,
   logo_url            TEXT,
   created_at          TIMESTAMPTZ              DEFAULT NOW()
@@ -85,6 +87,40 @@ CREATE TABLE super_admins (
   is_active             BOOLEAN                DEFAULT TRUE,
   created_at            TIMESTAMPTZ            DEFAULT NOW()
 );
+
+
+-- ── licenses ─────────────────────────────────────────────────
+CREATE TABLE licenses (
+  id                    SERIAL        PRIMARY KEY,
+  key                   VARCHAR(32)   NOT NULL UNIQUE,
+  plan                  VARCHAR(32)   NOT NULL CHECK (plan IN ('starter','pro','institution')),
+  status                VARCHAR(24)   NOT NULL DEFAULT 'unused' CHECK (status IN ('unused','active','revoked','expired','deactivated')),
+  max_subjects          INTEGER,
+  bound_type            VARCHAR(24)   CHECK (bound_type IN ('faculty','university')),
+  bound_id              INTEGER,
+  issued_to_email       TEXT,
+  notes                 TEXT,
+  discount_note         TEXT,
+  is_trial              BOOLEAN       NOT NULL DEFAULT FALSE,
+  trial_days            INTEGER,
+  issued_by             INTEGER       REFERENCES super_admins(id) ON DELETE SET NULL,
+  issued_at             TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  activated_at          TIMESTAMPTZ,
+  expires_at            TIMESTAMPTZ,
+  revoked_at            TIMESTAMPTZ,
+  revoked_reason        TEXT,
+  supersedes_license_id INTEGER       REFERENCES licenses(id) ON DELETE SET NULL,
+  created_at            TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+  updated_at            TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE universities
+  ADD CONSTRAINT universities_license_id_fkey
+  FOREIGN KEY (license_id) REFERENCES licenses(id) ON DELETE SET NULL;
+
+ALTER TABLE faculties
+  ADD CONSTRAINT faculties_license_id_fkey
+  FOREIGN KEY (license_id) REFERENCES licenses(id) ON DELETE SET NULL;
 
 -- ── faculty_managers ─────────────────────────────────────────
 CREATE TABLE faculty_managers (
@@ -632,6 +668,8 @@ CREATE TYPE audit_action AS ENUM (
   'quiz_created', 'quiz_deleted', 'quiz_published',
   'assistant_created', 'department_created', 'department_archived', 'chair_created', 'chair_archived',
   'faculty_created', 'faculty_deleted', 'university_created', 'university_deleted',
+  'license_issued', 'license_activated', 'license_revoked', 'license_deactivated',
+  'license_reactivated', 'license_extended', 'license_upgraded', 'license_expired', 'license_sent',
   'manager_created', 'manager_deleted'
 );
 
