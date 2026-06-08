@@ -16,7 +16,6 @@ import {
   FileText,
   FormIcon,
   Globe,
-  GraduationCap,
   HelpCircle,
   Layers,
   LockIcon,
@@ -80,6 +79,9 @@ function isExternalLink(href: string) {
   return href.startsWith("http") || href.startsWith("mailto:");
 }
 
+function titleCaseFirst(value: string) {
+  return value ? `${value.charAt(0).toLocaleUpperCase()}${value.slice(1)}` : value;
+}
 
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
@@ -130,7 +132,7 @@ function LandingHeader() {
   const [open, setOpen] = useState(false);
   const navItems: NavItem[] = [
     { label: t("navbar.product"), href: "#product", icon: <Layers size={16} /> },
-    { label: t("navbar.features"), href: "#features", icon: <CheckSquare size={16} /> },
+    { label: t("navbar.features", { defaultValue: titleCaseFirst(t("features.kicker").replace(/^\/\/\s*/, "")) }), href: "#features", icon: <CheckSquare size={16} /> },
     { label: t("navbar.docs"), href: "#modules", icon: <Book size={16} /> },
     { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard size={16} /> },
     { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle size={16} /> },
@@ -499,43 +501,6 @@ function ComparisonSection({ rows }: { rows: WhyRow[] }) {
   );
 }
 
-function SecuritySection() {
-  const { t } = useNamespace("landing");
-  const items = [
-    { icon: <Shield size={18} />, title: t("features.security.twofa.title"), body: t("features.security.twofa.body") },
-    { icon: <QrCode size={18} />, title: t("features.security.qr.title"), body: t("features.security.qr.body") },
-    { icon: <Database size={18} />, title: t("features.security.audit.title"), body: t("features.security.audit.body") },
-    { icon: <Users size={18} />, title: t("features.security.privacy.title"), body: t("features.security.privacy.body") },
-  ];
-
-  return (
-    <section className="lp-section lp-security-section">
-      <div className="lp-container lp-security-grid">
-        <article className="lp-security-hero">
-          <Eyebrow>{t("features.security.active")}</Eyebrow>
-          <h2>{t("features.security.headline")}</h2>
-          <p>{t("features.security.description")}</p>
-          <div className="lp-security-meta">
-            <span><Globe size={16} />EU</span>
-            <span><Server size={16} />TLS 1.3</span>
-            <span><GraduationCap size={16} />{t("hero.trustPoints.rollout")}</span>
-          </div>
-        </article>
-        <div className="lp-security-cards">
-          {items.map((item) => (
-            <article key={item.title} className="lp-security-card">
-              <span>{item.icon}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function OperationsSection() {
   const { t } = useNamespace("landing");
@@ -597,55 +562,6 @@ function IntegrationsSection() {
   );
 }
 
-
-
-function LiveWorkspaceSection() {
-  const { t } = useNamespace("landing");
-  const modes = t("workspace.modes", { returnObjects: true }) as Array<{
-    label: string;
-    title: string;
-    body: string;
-    stat: string;
-    signal: string;
-    points: string[];
-  }>;
-  const icons = [<Shield size={18} />, <UserCheck size={18} />, <GraduationCap size={18} />];
-  const [active, setActive] = useState(1);
-  const mode = modes[active] ?? modes[0];
-
-  return (
-    <section className="lp-section lp-live-section">
-      <div className="lp-container lp-live-layout">
-        <SectionHeader eyebrow={t("workspace.eyebrow")} title={t("workspace.title")} description={t("workspace.description")} />
-        <div className="lp-live-board">
-          <div className="lp-live-tabs" role="tablist" aria-label={t("workspace.ariaLabel")}>
-            {modes.map((item, index) => (
-              <button key={item.label} type="button" className={active === index ? "is-active" : ""} onClick={() => setActive(index)}>
-                <span>{icons[index]}</span>
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <div className="lp-live-preview">
-            <div className="lp-live-preview-head">
-              <span>{mode.signal}</span>
-              <b>{t("workspace.live")}</b>
-            </div>
-            <div className="lp-live-preview-main">
-              <small>{t("workspace.panelLabel", { role: mode.label })}</small>
-              <h3>{mode.title}</h3>
-              <p>{mode.body}</p>
-              <strong>{mode.stat}</strong>
-            </div>
-            <div className="lp-live-checks">
-              {mode.points.map((point) => <span key={point}><Check size={14} />{point}</span>)}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 
 
@@ -824,6 +740,7 @@ function FAQSection({ items }: { items: FAQItem[] }) {
   );
 }
 
+
 function CTASection() {
   const { t } = useNamespace("landing");
   const authTarget = useAuthTarget();
@@ -831,26 +748,18 @@ function CTASection() {
 
   return (
     <section className="lp-cta-section lp-cta-scale-section">
-      <div className="lp-container lp-cta-scale-grid">
-        <div className="lp-cta-scale-rail" aria-hidden="true">
-          {pillars.map((pillar, index) => (
-            <span key={pillar} className={index === pillars.length - 1 ? "is-active" : ""}>
-              <Server size={18} />
-              {pillar}
-            </span>
-          ))}
-        </div>
+      <div className="lp-container">
         <article className="lp-cta-stage lp-cta-scale-stage">
           <div className="lp-cta-stage-icon"><Server size={20} /></div>
           <Eyebrow>{t("ctaScale.eyebrow")}</Eyebrow>
           <h2>{t("ctaScale.title")}</h2>
           <p>{t("ctaScale.description")}</p>
+          <div className="lp-cta-scale-points">
+            {pillars.map((pillar) => <span key={pillar}><Check size={14} />{pillar}</span>)}
+          </div>
           <div className="lp-cta-actions">
             <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
             <LandingButton href={authTarget.secondaryHref} variant="secondary">{authTarget.secondaryLabel}</LandingButton>
-          </div>
-          <div className="lp-cta-scale-points">
-            {pillars.slice(1).map((pillar) => <span key={pillar}><Check size={14} />{pillar}</span>)}
           </div>
         </article>
       </div>
@@ -954,8 +863,6 @@ export default function LandingPage() {
         <AudienceSection />
         <ModulesSection />
         <ComparisonSection rows={whyRows} />
-        <SecuritySection />
-        <LiveWorkspaceSection />
         <AttendanceControlSection />
         <AnalyticsDrilldownSection />
         <AutomationRulesSection />

@@ -40,8 +40,8 @@
         "label": "users per session"
       },
       {
-        "value": "EU",
-        "label": "secure processing"
+        "value": "2FA",
+        "label": "account protection"
       }
     ],
     "mockup": {
@@ -308,7 +308,7 @@
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Build forms, collect responses, publish results.",
-      "description": "Create surveys, evaluations and internal workflows without leaving the LMS.",
+      "description": "Create surveys, evaluations and internal workflows without switching between multiple separate environments.",
       "points": [
         "Institution-grade form builder for surveys and workflows",
         "Public response links and optional public results pages",
@@ -318,7 +318,7 @@
     },
     "docs": {
       "badge": "TAPIZ DOCS",
-      "title": "Organize course documentation in one live workspace.",
+      "title": "Organize documentation in one workspace.",
       "description": "Keep materials, notes and structured documents together with the rest of the teaching flow.",
       "points": [
         "Shared document tree for subjects, departments and teaching teams",
@@ -769,15 +769,15 @@
     ]
   },
   "ctaScale": {
-    "eyebrow": "Scale mode",
+    "eyebrow": "Scale plan",
     "title": "Ready for departments, teams and campuses.",
-    "description": "Tapiz is built for institutions that need a stable teaching workspace: clear roles, secure authentication, reliable exports and gradual rollout without interrupting classes.",
+    "description": "Tapiz gives institutions a stable teaching workspace with clear roles, secure authentication, reliable exports and controlled rollout across teams.",
     "pillars": [
-      "Pilot start",
-      "Enterprise demo",
-      "Assistant flow",
+      "Pilot launch",
+      "Institution demo",
+      "Assistant workflow",
       "Data room",
-      "Scale mode"
+      "Scale plan"
     ]
   }
 }

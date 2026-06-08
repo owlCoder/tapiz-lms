@@ -4630,3 +4630,93 @@ html.tapiz-theme-silent .lp-page .lp-theme-toggle,
 html.tapiz-theme-silent .lp-page .lp-theme-toggle * {
   transition: opacity .22s ease, transform .22s ease, color .18s ease, background-color .18s ease !important;
 }
+
+/* Landing v5 review polish. */
+html.tapiz-theme-silent *,
+html.tapiz-theme-silent *::before,
+html.tapiz-theme-silent *::after {
+  transition: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+
+html.tapiz-theme-silent .lp-theme-toggle,
+html.tapiz-theme-silent .lp-theme-toggle *,
+html.tapiz-theme-silent .lp-theme-toggle *::before,
+html.tapiz-theme-silent .lp-theme-toggle *::after {
+  transition: opacity .22s ease, transform .22s ease, color .18s ease !important;
+  animation-duration: initial !important;
+}
+
+.lp-page {
+  background:
+    radial-gradient(circle at 15% 6%, color-mix(in srgb, var(--lp-accent) 12%, transparent), transparent 28rem),
+    radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--lp-signal) 10%, transparent), transparent 26rem),
+    var(--lp-bg);
+}
+
+html:not(.dark) .lp-page {
+  background:
+    radial-gradient(circle at 14% 4%, color-mix(in srgb, var(--lp-accent) 13%, transparent), transparent 27rem),
+    radial-gradient(circle at 90% 4%, color-mix(in srgb, var(--lp-signal) 10%, transparent), transparent 25rem),
+    #f8fbfd;
+}
+
+.lp-section,
+.lp-product-section,
+.lp-workflow-section,
+.lp-ops-section,
+.lp-integrations-section,
+.lp-audience-section,
+.lp-modules-section,
+.lp-comparison-section,
+.lp-attendance-section,
+.lp-analytics-lab-section,
+.lp-automation-section,
+.lp-pricing-section,
+.lp-faq-section,
+.lp-cta-section {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+}
+
+.lp-page .lp-btn.lp-btn-primary,
+.lp-page .lp-btn.lp-btn-primary span,
+.lp-page .lp-btn.lp-btn-primary svg {
+  color: #ffffff !important;
+}
+
+.lp-theme-toggle:hover,
+.lp-theme-toggle:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  color: var(--lp-text);
+  outline: none;
+}
+
+.lp-theme-toggle:hover .lp-theme-track,
+.lp-theme-toggle:focus-visible .lp-theme-track {
+  border-color: var(--lp-accent-border);
+  background: color-mix(in srgb, var(--lp-accent) 11%, transparent);
+}
+
+.lp-cta-scale-section {
+  padding: clamp(5.2rem, 8vw, 7.4rem) 0;
+}
+
+.lp-cta-scale-stage {
+  max-width: 64rem;
+  margin-inline: auto;
+  box-shadow: var(--lp-shadow);
+}
+
+.lp-cta-scale-stage .lp-cta-actions {
+  margin-top: 1.55rem;
+  margin-bottom: 0;
+}
+
+.lp-cta-scale-points {
+  margin-top: 1.55rem;
+  margin-bottom: 0;
+}

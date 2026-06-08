@@ -40,8 +40,8 @@
         "label": "felhasználó alkalmanként"
       },
       {
-        "value": "EU",
-        "label": "biztonságos feldolgozás"
+        "value": "2FA",
+        "label": "fiókvédelem"
       }
     ],
     "mockup": {
@@ -308,7 +308,7 @@
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Készítsen űrlapokat, gyűjtsön válaszokat, tegye közzé az eredményeket.",
-      "description": "Hozzon létre kérdőíveket, értékeléseket és belső folyamatokat anélkül, hogy kilépne az LMS-ből.",
+      "description": "Hozzon létre kérdőíveket, értékeléseket és belső folyamatokat anélkül, hogy több külön környezet között kellene váltania.",
       "points": [
         "Haladó űrlapkészítő felmérésekhez, értékelésekhez és belső folyamatokhoz",
         "Nyilvános válaszlinkek és opcionális nyilvános eredményoldalak",
@@ -318,7 +318,7 @@
     },
     "docs": {
       "badge": "TAPIZ DOCS",
-      "title": "Rendezze a kurzusdokumentációt egy élő munkatérben.",
+      "title": "Rendezze a dokumentációt egy munkatérbe.",
       "description": "Tartsa együtt az anyagokat, jegyzeteket és strukturált dokumentumokat az oktatási folyamattal.",
       "points": [
         "Megosztott dokumentumfa tantárgyak, tanszékek és oktatói csapatok szerint",
@@ -769,15 +769,15 @@
     ]
   },
   "ctaScale": {
-    "eyebrow": "Scale mode",
+    "eyebrow": "Skálázási terv",
     "title": "Készen áll szakokra, csapatokra és campusokra.",
-    "description": "A Tapiz olyan intézményeknek készült, amelyek stabil oktatási munkateret akarnak: tiszta szerepkörök, biztonságos hitelesítés, megbízható exportok és fokozatos bevezetés az órák megszakítása nélkül.",
+    "description": "A Tapiz stabil oktatási munkateret ad az intézményeknek: egyértelmű szerepkörökkel, biztonságos hitelesítéssel, megbízható exportokkal és kontrollált csapatközi bevezetéssel.",
     "pillars": [
-      "Pilot start",
-      "Enterprise demo",
-      "Asszisztens flow",
-      "Data room",
-      "Scale mode"
+      "Pilot indítás",
+      "Intézményi demó",
+      "Asszisztensi folyamat",
+      "Adatszoba",
+      "Skálázási terv"
     ]
   }
 }

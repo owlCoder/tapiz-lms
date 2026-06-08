@@ -40,8 +40,8 @@
         "label": "korisnika po terminu"
       },
       {
-        "value": "EU",
-        "label": "bezbedna obrada"
+        "value": "2FA",
+        "label": "zaštita naloga"
       }
     ],
     "mockup": {
@@ -308,7 +308,7 @@
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Pravite forme, skupljajte odgovore, objavite rezultate.",
-      "description": "Kreirajte ankete, evaluacije i interne tokove rada bez izlaska iz LMS-a.",
+      "description": "Kreirajte ankete, evaluacije i interne tokove rada bez prelaska u više različitih okruženja.",
       "points": [
         "Napredni builder za ankete, evaluacije i interne procese",
         "Javni linkovi za odgovore i opciono javne stranice rezultata",
@@ -318,7 +318,7 @@
     },
     "docs": {
       "badge": "TAPIZ DOCS",
-      "title": "Organizujte nastavnu dokumentaciju u jednom živom prostoru.",
+      "title": "Organizujte dokumentaciju u jednom prostoru.",
       "description": "Držite materijale, beleške i strukturirane dokumente zajedno sa ostatkom nastavnog toka.",
       "points": [
         "Zajedničko stablo dokumenata po predmetima, departmanima i timovima",
@@ -769,15 +769,15 @@
     ]
   },
   "ctaScale": {
-    "eyebrow": "Scale mode",
+    "eyebrow": "Plan skaliranja",
     "title": "Spremno za smerove, timove i kampuse.",
-    "description": "Tapiz je napravljen za institucije koje žele stabilan nastavni workspace: jasne uloge, sigurnu autentikaciju, pouzdane izvoze i postepeno širenje bez prekida nastave.",
+    "description": "Tapiz daje instituciji stabilan nastavni workspace sa jasnim ulogama, sigurnom autentikacijom, pouzdanim izvozima i kontrolisanim širenjem kroz timove.",
     "pillars": [
-      "Pilot start",
-      "Enterprise demo",
-      "Asistent flow",
-      "Data room",
-      "Scale mode"
+      "Pilot početak",
+      "Institucionalni demo",
+      "Tok asistenta",
+      "Prostor podataka",
+      "Plan skaliranja"
     ]
   }
 }

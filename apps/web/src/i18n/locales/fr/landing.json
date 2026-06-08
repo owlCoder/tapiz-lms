@@ -40,8 +40,8 @@
         "label": "utilisateurs par séance"
       },
       {
-        "value": "UE",
-        "label": "traitement sécurisé"
+        "value": "2FA",
+        "label": "protection du compte"
       }
     ],
     "mockup": {
@@ -308,7 +308,7 @@
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Créez des formulaires, collectez les réponses, publiez les résultats.",
-      "description": "Construisez des enquêtes, des évaluations et des workflows internes sans quitter le LMS.",
+      "description": "Créez des enquêtes, des évaluations et des workflows internes sans passer d’un environnement à l’autre.",
       "points": [
         "Créateur avancé de formulaires pour enquêtes, évaluations et workflows",
         "Liens publics de réponse et pages de résultats optionnelles",
@@ -318,7 +318,7 @@
     },
     "docs": {
       "badge": "TAPIZ DOCS",
-      "title": "Organisez la documentation pédagogique dans un espace vivant.",
+      "title": "Organisez la documentation dans un seul espace.",
       "description": "Gardez les supports, notes et documents structurés avec le reste du flux d'enseignement.",
       "points": [
         "Arborescence partagée par matière, département et équipe pédagogique",
@@ -769,15 +769,15 @@
     ]
   },
   "ctaScale": {
-    "eyebrow": "Scale mode",
-    "title": "Prêt pour les départements, équipes et campus.",
-    "description": "Tapiz est conçu pour les institutions qui veulent un espace pédagogique stable : rôles clairs, authentification sécurisée, exports fiables et déploiement progressif sans interrompre les cours.",
+    "eyebrow": "Plan de déploiement",
+    "title": "Prêt pour les départements, les équipes et les campus.",
+    "description": "Tapiz offre aux institutions un espace pédagogique stable avec des rôles clairs, une authentification sécurisée, des exports fiables et un déploiement maîtrisé entre les équipes.",
     "pillars": [
-      "Pilot start",
-      "Enterprise demo",
+      "Lancement pilote",
+      "Démo institution",
       "Flux assistant",
-      "Data room",
-      "Scale mode"
+      "Salle de données",
+      "Plan de déploiement"
     ]
   }
 }
