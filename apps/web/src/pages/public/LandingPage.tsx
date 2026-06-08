@@ -80,6 +80,7 @@ function isExternalLink(href: string) {
   return href.startsWith("http") || href.startsWith("mailto:");
 }
 
+
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link to="/" className="lp-brand" aria-label="Tapiz LMS">
@@ -129,7 +130,7 @@ function LandingHeader() {
   const [open, setOpen] = useState(false);
   const navItems: NavItem[] = [
     { label: t("navbar.product"), href: "#product", icon: <Layers size={16} /> },
-    { label: t("features.kicker").replace(/^\/\/\s*/, ""), href: "#features", icon: <CheckSquare size={16} /> },
+    { label: t("navbar.features"), href: "#features", icon: <CheckSquare size={16} /> },
     { label: t("navbar.docs"), href: "#modules", icon: <Book size={16} /> },
     { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard size={16} /> },
     { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle size={16} /> },
@@ -275,7 +276,7 @@ function HeroSection() {
         <div className="lp-hero-copy">
           <div className="lp-hero-badge"><span />{t("hero.badge")}</div>
           <Eyebrow>{t("hero.subtitle")}</Eyebrow>
-          <h1>Campus koji sam vodi evidenciju.</h1>
+          <h1>{t("hero.headline")}</h1>
           <p>{t("hero.description")}</p>
           <div className="lp-hero-actions">
             <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
@@ -332,19 +333,12 @@ function ProductSection() {
 
 function WorkflowSection() {
   const { t } = useNamespace("landing");
-  const steps = [
-    { title: "Termin se otvara", body: "Asistent pokreće čas, bira predmet, grupu i tip aktivnosti." },
-    { title: "QR signal kreće", body: "Kod je vezan za termin, vreme i korisnika, bez statičnih linkova." },
-    { title: "Student potvrđuje prisustvo", body: "Skeniranje traje sekunde, a sistem odmah proverava validnost." },
-    { title: "Bodovi se ažuriraju", body: "Bodovne tabele i formule ostaju usklađene sa nastavnim tokom." },
-    { title: "Analitika prikazuje trend", body: "Predmet, grupa i pojedinačni student imaju jasnu sliku u realnom vremenu." },
-    { title: "Audit čuva trag", body: "Svaka promena ostaje vidljiva za pouzdanu administraciju." },
-  ];
+  const steps = t("workflow.steps", { returnObjects: true }) as Array<{ title: string; body: string }>;
 
   return (
     <section id="features" className="lp-section lp-workflow-section">
       <div className="lp-container">
-        <SectionHeader eyebrow={t("bento.kicker")} title="Kako Tapiz radi u realnom nastavnom danu" description={t("bento.description")} align="center" />
+        <SectionHeader eyebrow={t("workflow.eyebrow")} title={t("workflow.title")} description={t("workflow.description")} align="center" />
         <div className="lp-workflow-matrix">
           {steps.map((step, index) => (
             <article key={step.title} className="lp-workflow-card">
@@ -360,6 +354,8 @@ function WorkflowSection() {
     </section>
   );
 }
+
+
 
 function AudienceSection() {
   const { t } = useNamespace("landing");
@@ -390,6 +386,7 @@ function AudienceSection() {
   return (
     <section className="lp-section lp-audience-section">
       <div className="lp-container">
+        <SectionHeader eyebrow={t("audience.eyebrow")} title={t("audience.title")} description={t("audience.description")} align="center" />
         <div className="lp-audience-grid">
           {groups.map((group, index) => (
             <article key={group.label} className={`lp-audience-card is-${index}`}>
@@ -460,9 +457,9 @@ function ModulesSection() {
 function ComparisonValue({ value }: { value: "yes" | "partial" | "no" | "fast" }) {
   const { t } = useNamespace("landing");
   const labels = {
-    yes: `✓ ${t("whyTapiz.legend.yes")}`,
-    partial: `~ ${t("whyTapiz.legend.partial")}`,
-    no: `× ${t("whyTapiz.legend.no")}`,
+    yes: t("whyTapiz.legend.yes"),
+    partial: t("whyTapiz.legend.partial"),
+    no: t("whyTapiz.legend.no"),
     fast: "2 min",
   };
   return <span className={`lp-cmp-value is-${value}`}>{labels[value]}</span>;
@@ -541,21 +538,18 @@ function SecuritySection() {
 }
 
 function OperationsSection() {
-  const cards = [
-    { icon: <Calendar size={20} />, title: "Plan termina", body: "Predmeti, grupe i raspored su povezani pre nego što čas počne." },
-    { icon: <QrCode size={20} />, title: "Prisutnost", body: "Rolling QR sprečava deljenje linkova i lažno evidentiranje." },
-    { icon: <Table size={20} />, title: "Bodovanje", body: "Poeni, pragovi i formule ostaju u istom radnom prostoru." },
-    { icon: <BarChart size={20} />, title: "Trendovi", body: "Asistent vidi odstupanja dok još može da reaguje." },
-  ];
+  const { t } = useNamespace("landing");
+  const cards = t("operations.cards", { returnObjects: true }) as Array<{ title: string; body: string }>;
+  const icons = [<Calendar size={20} />, <QrCode size={20} />, <Table size={20} />, <BarChart size={20} />];
 
   return (
     <section className="lp-section lp-ops-section">
       <div className="lp-container lp-ops-layout">
-        <SectionHeader eyebrow="Operativni sloj" title="Jedna tabla umesto pet nepovezanih alata" description="Tapiz uklanja ručni rad iz svakodnevnih nastavnih procesa: evidencija, bodovi, materijali i izveštaji rade kao jedan sistem." />
+        <SectionHeader eyebrow={t("operations.eyebrow")} title={t("operations.title")} description={t("operations.description")} />
         <div className="lp-ops-grid">
-          {cards.map((card) => (
+          {cards.map((card, index) => (
             <article key={card.title} className="lp-ops-card">
-              <span>{card.icon}</span>
+              <span>{icons[index]}</span>
               <h3>{card.title}</h3>
               <p>{card.body}</p>
             </article>
@@ -566,151 +560,68 @@ function OperationsSection() {
   );
 }
 
-function DataFlowSection() {
-  const nodes = ["Skeniranje", "Validacija", "Bodovi", "Analitika", "Izvoz"];
 
-  return (
-    <section className="lp-section lp-dataflow-section">
-      <div className="lp-container">
-        <SectionHeader eyebrow="Tok podataka" title="Od učionice do izveštaja bez ručnog prepisivanja" description="Svaki događaj ulazi u čist, proverljiv tok podataka koji može da se koristi za administraciju, nastavu i analitiku." align="center" />
-        <div className="lp-dataflow-board">
-          {nodes.map((node, index) => (
-            <article key={node}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{node}</strong>
-              {index < nodes.length - 1 && <i aria-hidden="true" />}
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RolesMatrixSection() {
-  const roles = [
-    { icon: <Shield size={20} />, role: "Admin", text: "Pode da prati instituciju, dozvole, bezbednost i opterećenje timova." },
-    { icon: <UserCheck size={20} />, role: "Asistent", text: "Vidi svoje predmete, termine, studente, bodovne tabele i izvoz." },
-    { icon: <GraduationCap size={20} />, role: "Student", text: "Ima jasan pregled prisustva, bodova, kvizova i materijala." },
-  ];
-
-  return (
-    <section className="lp-section lp-roles-section">
-      <div className="lp-container">
-        <SectionHeader eyebrow="Uloge i dozvole" title="Svako vidi tačno ono što treba" description="Bez preširokih pristupa i bez skrivenih akcija — Tapiz odvaja odgovornosti po ulozi, predmetu i grupi." align="center" />
-        <div className="lp-roles-grid">
-          {roles.map((role) => (
-            <article key={role.role}>
-              <span>{role.icon}</span>
-              <h3>{role.role}</h3>
-              <p>{role.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function IntegrationsSection() {
-  const integrations = [
-    { icon: <Globe size={18} />, title: "SSO / SAML", body: "Prijava preko institucionalnog identiteta." },
-    { icon: <FileText size={18} />, title: "PDF izveštaji", body: "Izvoz za arhivu, nastavu i administraciju." },
-    { icon: <Database size={18} />, title: "CSV / Excel", body: "Podaci ostaju prenosivi i čitljivi." },
-    { icon: <Server size={18} />, title: "API ready", body: "Spremno za povezivanje sa internim servisima." },
-  ];
+  const { t } = useNamespace("landing");
+  const integrations = t("integrations.cards", { returnObjects: true }) as Array<{ title: string; body: string }>;
+  const icons = [<Globe size={18} />, <FileText size={18} />, <Database size={18} />, <Server size={18} />, <Book size={18} />, <LockIcon size={18} />];
 
   return (
     <section className="lp-section lp-integrations-section">
-      <div className="lp-container lp-integrations-layout">
-        <div className="lp-integrations-panel">
-          <span>API</span>
-          <strong>Tapiz se uklapa u postojeći fakultetski ekosistem.</strong>
-          <p>Ne moraš menjati sve odjednom — Tapiz može krenuti kao prisustvo i bodovanje, pa rasti ka punom LMS sloju.</p>
-        </div>
-        <div className="lp-integrations-list">
-          {integrations.map((item) => (
-            <article key={item.title}>
-              <span>{item.icon}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RolloutSection() {
-  const phases = [
-    { day: "01", title: "Pilot predmet", body: "Podesi se jedan predmet, grupa i tim asistenata." },
-    { day: "07", title: "Prva analitika", body: "Pregled prisustva, bodova i problema u toku nastave." },
-    { day: "14", title: "Širenje", body: "Dodaju se smerovi, dodatni predmeti i izvozi za administraciju." },
-  ];
-
-  return (
-    <section className="lp-section lp-rollout-section">
       <div className="lp-container">
-        <SectionHeader eyebrow="Uvođenje" title="Može da krene malo, ali je spremno za instituciju" description="Landing mora jasno da pokaže da Tapiz nije samo demo alat, već sistem koji može da raste kroz fakultetske timove." align="center" />
-        <div className="lp-rollout-grid">
-          {phases.map((phase) => (
-            <article key={phase.day}>
-              <span>DAN {phase.day}</span>
-              <h3>{phase.title}</h3>
-              <p>{phase.body}</p>
-            </article>
-          ))}
+        <SectionHeader eyebrow={t("integrations.eyebrow")} title={t("integrations.title")} description={t("integrations.description")} align="center" />
+        <div className="lp-integrations-layout">
+          <div className="lp-integrations-panel">
+            <span>{t("integrations.panel.badge")}</span>
+            <strong>{t("integrations.panel.title")}</strong>
+            <p>{t("integrations.panel.body")}</p>
+            <div className="lp-integrations-actions">
+              <LandingButton href="https://owlcoder.github.io/tapiz-docs/" variant="secondary">{t("integrations.apiDocsCta")}</LandingButton>
+            </div>
+          </div>
+          <div className="lp-integrations-list">
+            {integrations.map((item, index) => (
+              <article key={item.title}>
+                <span>{icons[index]}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+
 
 function LiveWorkspaceSection() {
-  const modes = [
-    {
-      label: "Admin",
-      icon: <Shield size={18} />,
-      title: "Kontrolni centar za celu instituciju",
-      body: "Pregled kampusa, smerova, timova i rizičnih trendova bez traženja po tabelama.",
-      stat: "12 smerova",
-      signal: "Globalni audit aktivan",
-      points: ["Dozvole po ulozi", "SLA i status servisa", "Izvoz za upravu"],
-    },
-    {
-      label: "Asistent",
-      icon: <UserCheck size={18} />,
-      title: "Radni prostor za nastavni dan",
-      body: "Termin, QR, bodovna tabela, materijali i studenti su u jednom fokusu.",
-      stat: "234 studenta",
-      signal: "3 termina uživo",
-      points: ["Evidencija za sekunde", "Bodovi bez prepisivanja", "Student trend po predmetu"],
-    },
-    {
-      label: "Student",
-      icon: <GraduationCap size={18} />,
-      title: "Jasan lični pregled napretka",
-      body: "Student vidi samo svoje prisustvo, bodove, rokove i materijale — bez administrativnog šuma.",
-      stat: "92% prisustvo",
-      signal: "Sledeći termin 12:30",
-      points: ["QR skeniranje", "Rezultati i pragovi", "Kalendar obaveza"],
-    },
-  ];
+  const { t } = useNamespace("landing");
+  const modes = t("workspace.modes", { returnObjects: true }) as Array<{
+    label: string;
+    title: string;
+    body: string;
+    stat: string;
+    signal: string;
+    points: string[];
+  }>;
+  const icons = [<Shield size={18} />, <UserCheck size={18} />, <GraduationCap size={18} />];
   const [active, setActive] = useState(1);
-  const mode = modes[active];
+  const mode = modes[active] ?? modes[0];
 
   return (
     <section className="lp-section lp-live-section">
       <div className="lp-container lp-live-layout">
-        <SectionHeader eyebrow="Interaktivni workspace" title="Jedan landing, tri potpuno različita pogleda" description="Klikni kroz uloge i vidi kako isti sistem menja fokus: admin kontroliše, asistent radi, student prati." />
+        <SectionHeader eyebrow={t("workspace.eyebrow")} title={t("workspace.title")} description={t("workspace.description")} />
         <div className="lp-live-board">
-          <div className="lp-live-tabs" role="tablist" aria-label="Tapiz workspace preview">
+          <div className="lp-live-tabs" role="tablist" aria-label={t("workspace.ariaLabel")}>
             {modes.map((item, index) => (
               <button key={item.label} type="button" className={active === index ? "is-active" : ""} onClick={() => setActive(index)}>
-                <span>{item.icon}</span>
+                <span>{icons[index]}</span>
                 {item.label}
               </button>
             ))}
@@ -718,10 +629,10 @@ function LiveWorkspaceSection() {
           <div className="lp-live-preview">
             <div className="lp-live-preview-head">
               <span>{mode.signal}</span>
-              <b>LIVE</b>
+              <b>{t("workspace.live")}</b>
             </div>
             <div className="lp-live-preview-main">
-              <small>{mode.label} panel</small>
+              <small>{t("workspace.panelLabel", { role: mode.label })}</small>
               <h3>{mode.title}</h3>
               <p>{mode.body}</p>
               <strong>{mode.stat}</strong>
@@ -736,19 +647,19 @@ function LiveWorkspaceSection() {
   );
 }
 
+
+
 function AttendanceControlSection() {
-  const sessions = [
-    { name: "SI-21 · Vežbe", status: "U toku", present: "41/50", rate: 82, note: "QR otvoren još 18s" },
-    { name: "IT-13 · Predavanje", status: "Čeka potvrdu", present: "63/71", rate: 89, note: "2 duplikata blokirana" },
-    { name: "EL-04 · Lab", status: "Zatvoreno", present: "28/32", rate: 88, note: "PDF izveštaj spreman" },
-  ];
+  const { t } = useNamespace("landing");
+  const sessions = t("attendanceControl.sessions", { returnObjects: true }) as Array<{ name: string; status: string; present: string; rate: number; note: string }>;
   const [active, setActive] = useState(0);
-  const session = sessions[active];
+  const session = sessions[active] ?? sessions[0];
+  const actions = t("attendanceControl.actions", { returnObjects: true }) as string[];
 
   return (
     <section className="lp-section lp-attendance-section">
       <div className="lp-container">
-        <SectionHeader eyebrow="QR kontrola" title="Prisustvo koje se vidi dok se dešava" description="Sekcija simulira izbor aktivnog termina: menja procenat, status i akcije koje asistent ima u toku časa." align="center" />
+        <SectionHeader eyebrow={t("attendanceControl.eyebrow")} title={t("attendanceControl.title")} description={t("attendanceControl.description")} align="center" />
         <div className="lp-attendance-grid">
           <div className="lp-attendance-list">
             {sessions.map((item, index) => (
@@ -759,17 +670,17 @@ function AttendanceControlSection() {
             ))}
           </div>
           <article className="lp-attendance-console">
-            <div className="lp-console-qr"><QrCode size={54} /><span>ROLLING QR</span></div>
+            <div className="lp-console-qr"><QrCode size={54} /><span>{t("attendanceControl.qrLabel")}</span></div>
             <div className="lp-console-meter">
-              <div><strong>{session.present}</strong><span>evidentirano</span></div>
-              <div><strong>{session.rate}%</strong><span>prisustvo</span></div>
+              <div><strong>{session.present}</strong><span>{t("attendanceControl.recordedLabel")}</span></div>
+              <div><strong>{session.rate}%</strong><span>{t("attendanceControl.attendanceLabel")}</span></div>
             </div>
             <div className="lp-progress-track"><i style={{ width: `${session.rate}%` }} /></div>
             <p>{session.note}</p>
             <div className="lp-console-actions">
-              <span><Shield size={15} /> anti-proxy check</span>
-              <span><Activity size={15} /> audit log</span>
-              <span><FileText size={15} /> export</span>
+              <span><Shield size={15} /> {actions[0]}</span>
+              <span><Activity size={15} /> {actions[1]}</span>
+              <span><FileText size={15} /> {actions[2]}</span>
             </div>
           </article>
         </div>
@@ -778,20 +689,19 @@ function AttendanceControlSection() {
   );
 }
 
+
+
 function AnalyticsDrilldownSection() {
-  const panels = [
-    { label: "Prisustvo", value: "92%", title: "Pad u grupi SI-2", bars: [42, 58, 71, 64, 82, 76, 92], insight: "Sreda ima najveći rizik izostanaka." },
-    { label: "Bodovi", value: "1.284", title: "Auto-formule ažurne", bars: [30, 44, 52, 68, 61, 77, 88], insight: "3 studenta su ispod praga za izlazak." },
-    { label: "Kvizovi", value: "18", title: "Aktivni rokovi", bars: [20, 62, 48, 72, 86, 54, 91], insight: "Najviše pokušaja je završeno u poslednjih 12h." },
-  ];
+  const { t } = useNamespace("landing");
+  const panels = t("analyticsLab.panels", { returnObjects: true }) as Array<{ label: string; value: string; title: string; bars: number[]; insight: string }>;
   const [active, setActive] = useState(0);
-  const panel = panels[active];
+  const panel = panels[active] ?? panels[0];
 
   return (
     <section className="lp-section lp-analytics-lab-section">
       <div className="lp-container lp-analytics-layout">
         <div className="lp-analytics-copy">
-          <SectionHeader eyebrow="Analytics lab" title="Dashboard koji ne izgleda kao tabela iz devedesetih" description="Klikom menjaš fokus analitike: prisustvo, bodovi ili kvizovi. Cilj je da landing odmah pokaže živ sistem, ne statičnu sliku." />
+          <SectionHeader eyebrow={t("analyticsLab.eyebrow")} title={t("analyticsLab.title")} description={t("analyticsLab.description")} />
           <div className="lp-analytics-switcher">
             {panels.map((item, index) => (
               <button key={item.label} type="button" className={active === index ? "is-active" : ""} onClick={() => setActive(index)}>
@@ -807,7 +717,7 @@ function AnalyticsDrilldownSection() {
             {panel.bars.map((height, index) => <i key={`${panel.label}-${index}`} style={{ height: `${height}%` }} />)}
           </div>
           <div className="lp-analytics-insight">
-            <small>INSIGHT</small>
+            <small>{t("analyticsLab.insightLabel")}</small>
             <p>{panel.insight}</p>
           </div>
         </article>
@@ -816,13 +726,12 @@ function AnalyticsDrilldownSection() {
   );
 }
 
+
+
 function AutomationRulesSection() {
-  const rules = [
-    { id: "qr", icon: <QrCode size={18} />, title: "Zatvori QR posle termina", body: "Sistem automatski prekida validaciju kada termin istekne." },
-    { id: "risk", icon: <BarChart size={18} />, title: "Označi rizične studente", body: "Ako student padne ispod praga, pojavljuje se u dashboardu." },
-    { id: "export", icon: <FileText size={18} />, title: "Pošalji nedeljni izvoz", body: "PDF/CSV odlazi administraciji bez ručnog klika." },
-    { id: "audit", icon: <Database size={18} />, title: "Zaključaj audit trag", body: "Svaka izmena bodova ili prisustva dobija potpis i vreme." },
-  ];
+  const { t } = useNamespace("landing");
+  const rules = t("automation.rules", { returnObjects: true }) as Array<{ id: string; title: string; body: string }>;
+  const icons = [<QrCode size={18} />, <BarChart size={18} />, <FileText size={18} />, <Database size={18} />];
   const [enabled, setEnabled] = useState(["qr", "risk", "audit"]);
   const toggleRule = (id: string) => {
     setEnabled((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
@@ -831,22 +740,22 @@ function AutomationRulesSection() {
   return (
     <section className="lp-section lp-automation-section">
       <div className="lp-container">
-        <SectionHeader eyebrow="Automatizacije" title="Interaktivna pravila za manje ručnog rada" description="Klikni pravila da vidiš kako landing može da demonstrira automatizaciju bez komplikovanog demoa." align="center" />
+        <SectionHeader eyebrow={t("automation.eyebrow")} title={t("automation.title")} description={t("automation.description")} align="center" />
         <div className="lp-automation-grid">
           <article className="lp-automation-meter">
-            <small>Aktivne automatizacije</small>
+            <small>{t("automation.activeLabel")}</small>
             <strong>{enabled.length}/{rules.length}</strong>
-            <p>{enabled.length >= 3 ? "Sistem je spreman za produkcioni tok rada." : "Dodaj još pravila za potpun operativni sloj."}</p>
+            <p>{enabled.length >= 3 ? t("automation.statusReady") : t("automation.statusPartial")}</p>
             <div className="lp-automation-stack">
               {rules.map((rule) => <span key={rule.id} className={enabled.includes(rule.id) ? "is-on" : ""} />)}
             </div>
           </article>
           <div className="lp-rule-list">
-            {rules.map((rule) => (
+            {rules.map((rule, index) => (
               <button key={rule.id} type="button" className={enabled.includes(rule.id) ? "is-on" : ""} onClick={() => toggleRule(rule.id)}>
-                <span>{rule.icon}</span>
+                <span>{icons[index]}</span>
                 <div><strong>{rule.title}</strong><p>{rule.body}</p></div>
-                <i>{enabled.includes(rule.id) ? "ON" : "OFF"}</i>
+                <i>{enabled.includes(rule.id) ? t("automation.on") : t("automation.off")}</i>
               </button>
             ))}
           </div>
@@ -856,41 +765,7 @@ function AutomationRulesSection() {
   );
 }
 
-function MigrationPlannerSection() {
-  const phases = [
-    { label: "Pilot", title: "Jedan predmet, jedan tim", body: "Kreće se od prisustva i bodova bez menjanja celog fakultetskog sistema.", checklist: ["Predmet", "Grupe", "Asistenti"] },
-    { label: "Skaliranje", title: "Više smerova i pravila", body: "Dodaju se izvozi, uloge, audit i analitika po departmanu.", checklist: ["Dozvole", "Izveštaji", "Trendovi"] },
-    { label: "Institucija", title: "Pun operativni sloj", body: "Tapiz postaje standardizovan workspace za nastavu i administraciju.", checklist: ["SSO", "SLA", "Integracije"] },
-  ];
-  const [active, setActive] = useState(0);
-  const phase = phases[active];
 
-  return (
-    <section className="lp-section lp-migration-section">
-      <div className="lp-container lp-migration-layout">
-        <SectionHeader eyebrow="Plan uvođenja" title="Od pilot projekta do institucionalnog sistema" description="Ova sekcija je interaktivni rollout planer. Menja poruku i checklistu po fazi uvođenja." />
-        <div className="lp-migration-panel">
-          <div className="lp-migration-steps">
-            {phases.map((item, index) => (
-              <button key={item.label} type="button" className={active === index ? "is-active" : ""} onClick={() => setActive(index)}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <article className="lp-migration-card">
-            <small>Faza {String(active + 1).padStart(2, "0")}</small>
-            <h3>{phase.title}</h3>
-            <p>{phase.body}</p>
-            <div>
-              {phase.checklist.map((item) => <span key={item}><Check size={14} />{item}</span>)}
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function PricingSection() {
   const { t } = useNamespace("landing");
@@ -952,75 +827,38 @@ function FAQSection({ items }: { items: FAQItem[] }) {
 function CTASection() {
   const { t } = useNamespace("landing");
   const authTarget = useAuthTarget();
-  const variants = [
-    {
-      label: "Pilot start",
-      icon: <QrCode size={18} />,
-      title: "Pokreni Tapiz na jednom predmetu.",
-      body: "Najbrži CTA za fakultete koji žele da testiraju prisustvo i bodovanje bez velikog procesa nabavke.",
-      note: "Pilot može da krene sa jednim asistentom i jednom grupom.",
-    },
-    {
-      label: "Enterprise demo",
-      icon: <Shield size={18} />,
-      title: "Prikaži Tapiz upravi kao ozbiljan sistem.",
-      body: "Fokus je na bezbednosti, audit tragu, ulogama, SLA i jasnoj operativnoj vrednosti.",
-      note: "Najbolje za prezentaciju dekanatu ili IT službi.",
-    },
-    {
-      label: "Asistent flow",
-      icon: <UserCheck size={18} />,
-      title: "Smanji posao asistentima već ove nedelje.",
-      body: "CTA naglašava realan radni dan: termini, QR, bodovi, materijali i izvoz u jednom toku.",
-      note: "Direktno pogađa bol ručnog evidentiranja.",
-    },
-    {
-      label: "Data room",
-      icon: <Database size={18} />,
-      title: "Pretvori nastavu u proverljive podatke.",
-      body: "Najbolje za publiku kojoj su bitni izveštaji, Excel/PDF export, audit log i analitika po predmetu.",
-      note: "Naglašava transparentnost i kontrolu.",
-    },
-    {
-      label: "Scale mode",
-      icon: <Server size={18} />,
-      title: "Spremno za više smerova, timova i kampusa.",
-      body: "CTA za institucije koje razmišljaju dugoročno: uloge, integracije, SSO i stabilan rollout.",
-      note: "Pozicionira Tapiz kao framework za nastavu.",
-    },
-  ];
-  const [active, setActive] = useState(0);
-  const variant = variants[active];
+  const pillars = t("ctaScale.pillars", { returnObjects: true }) as string[];
 
   return (
-    <section className="lp-cta-section lp-cta-variant-section">
-      <div className="lp-container">
-        <SectionHeader eyebrow={t("cta.kicker").replace(/^\/\/\s*/, "")} title="Izaberi CTA ugao za različitu publiku" description="Pet varijacija iste završne sekcije — klikom menjaš poruku, fokus i vizuelni ritam, bez diranja footera." align="center" />
-        <div className="lp-cta-variant-grid">
-          <div className="lp-cta-selector" role="tablist" aria-label="CTA varijacije">
-            {variants.map((item, index) => (
-              <button key={item.label} type="button" className={active === index ? "is-active" : ""} onClick={() => setActive(index)}>
-                <span>{item.icon}</span>
-                <b>{item.label}</b>
-              </button>
-            ))}
-          </div>
-          <article className="lp-cta-stage">
-            <div className="lp-cta-stage-icon">{variant.icon}</div>
-            <Eyebrow>{variant.label}</Eyebrow>
-            <h2>{variant.title}</h2>
-            <p>{variant.body}</p>
-            <div className="lp-cta-actions">
-              <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
-              <LandingButton href={authTarget.secondaryHref} variant="secondary">{authTarget.secondaryLabel}</LandingButton>
-            </div>
-            <small>{variant.note}</small>
-          </article>
+    <section className="lp-cta-section lp-cta-scale-section">
+      <div className="lp-container lp-cta-scale-grid">
+        <div className="lp-cta-scale-rail" aria-hidden="true">
+          {pillars.map((pillar, index) => (
+            <span key={pillar} className={index === pillars.length - 1 ? "is-active" : ""}>
+              <Server size={18} />
+              {pillar}
+            </span>
+          ))}
         </div>
+        <article className="lp-cta-stage lp-cta-scale-stage">
+          <div className="lp-cta-stage-icon"><Server size={20} /></div>
+          <Eyebrow>{t("ctaScale.eyebrow")}</Eyebrow>
+          <h2>{t("ctaScale.title")}</h2>
+          <p>{t("ctaScale.description")}</p>
+          <div className="lp-cta-actions">
+            <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
+            <LandingButton href={authTarget.secondaryHref} variant="secondary">{authTarget.secondaryLabel}</LandingButton>
+          </div>
+          <div className="lp-cta-scale-points">
+            {pillars.slice(1).map((pillar) => <span key={pillar}><Check size={14} />{pillar}</span>)}
+          </div>
+        </article>
       </div>
     </section>
   );
 }
+
+
 
 function FooterLink({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
   const content = (
@@ -1112,10 +950,7 @@ export default function LandingPage() {
         <ProductSection />
         <OperationsSection />
         <WorkflowSection />
-        <DataFlowSection />
-        <RolesMatrixSection />
         <IntegrationsSection />
-        <RolloutSection />
         <AudienceSection />
         <ModulesSection />
         <ComparisonSection rows={whyRows} />
@@ -1124,7 +959,6 @@ export default function LandingPage() {
         <AttendanceControlSection />
         <AnalyticsDrilldownSection />
         <AutomationRulesSection />
-        <MigrationPlannerSection />
         <PricingSection />
         <FAQSection items={faqItems} />
         <CTASection />

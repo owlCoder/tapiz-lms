@@ -13,22 +13,13 @@
       "product": "PRODUIT",
       "navigation": "NAVIGATION"
     },
-    "features": {
-      "qrAttendance": "Présence par QR",
-      "qrAttendanceDesc": "Suivez la présence en 2 secondes, code évolutif",
-      "scoresheets": "Feuilles de notes",
-      "scoresheetsDesc": "Notation automatique, export CSV/PDF",
-      "analytics": "Analytique",
-      "analyticsDesc": "Tendances et progrès en temps réel",
-      "security": "Sécurité",
-      "securityDesc": "2FA, TOTP, journal d'audit"
-    },
+    "features": "Fonctionnalités",
     "newsroom": "Actualités"
   },
   "hero": {
     "badge": "PRÊT ENTREPRISE",
     "subtitle": "Opérations campus · présence QR · analytique en direct",
-    "headline": "Système opérationnel institutionnel pour l’enseignement",
+    "headline": "Un campus qui tient ses registres tout seul.",
     "description": "Tapiz réunit présence, notation, supports de cours, quiz et analytique dans un espace de travail sécurisé pour assistants, étudiants et équipes facultaires.",
     "goToDashboard": "Aller au tableau de bord",
     "createAccount": "Créer un compte",
@@ -513,5 +504,280 @@
   },
   "common": {
     "available": "Disponible"
+  },
+  "workflow": {
+    "eyebrow": "Fonctionnement",
+    "title": "Moins d’administration. Plus de visibilité.",
+    "description": "Tapiz relie la journée d’enseignement dans un flux clair : séances, présence, notes, supports et rapports restent dans un seul système.",
+    "steps": [
+      {
+        "title": "La séance s’ouvre",
+        "body": "L’assistant choisit le cours, le groupe et le type d’activité avant le début."
+      },
+      {
+        "title": "Le signal QR démarre",
+        "body": "Le code est limité dans le temps et lié à la séance et à l’utilisateur."
+      },
+      {
+        "title": "L’étudiant confirme sa présence",
+        "body": "Le scan prend quelques secondes et le système valide immédiatement l’action."
+      },
+      {
+        "title": "Les notes se mettent à jour",
+        "body": "Les tableaux de points et les formules restent alignés avec le déroulé pédagogique."
+      },
+      {
+        "title": "L’analytique affiche la tendance",
+        "body": "Le cours, le groupe et l’étudiant disposent d’une vue actualisée en temps réel."
+      },
+      {
+        "title": "L’audit conserve la trace",
+        "body": "Chaque modification reste visible pour une administration fiable."
+      }
+    ]
+  },
+  "operations": {
+    "eyebrow": "Couche opérationnelle",
+    "title": "Un LMS au lieu de cinq outils déconnectés",
+    "description": "Tapiz retire le travail manuel des opérations pédagogiques quotidiennes : présence, notes, supports et rapports fonctionnent comme un seul système.",
+    "cards": [
+      {
+        "title": "Plan des séances",
+        "body": "Cours, groupes et planning sont connectés avant le début du cours."
+      },
+      {
+        "title": "Présence",
+        "body": "Le QR évolutif limite le partage de liens et les fausses validations."
+      },
+      {
+        "title": "Notation",
+        "body": "Points, seuils et formules restent dans le même espace de travail."
+      },
+      {
+        "title": "Tendances",
+        "body": "L’assistant voit les écarts pendant qu’il est encore possible d’agir."
+      }
+    ]
+  },
+  "integrations": {
+    "eyebrow": "Intégrations",
+    "title": "Tapiz s’intègre à l’écosystème existant de la faculté.",
+    "description": "Commencez par la présence et les notes, puis connectez identité, documentation, exports et services internes via une couche API stable.",
+    "panel": {
+      "badge": "API",
+      "title": "Ouvert aux flux institutionnels.",
+      "body": "Tapiz peut fonctionner à côté des systèmes existants, avec des limites de données claires, une authentification sécurisée et des points d’intégration documentés."
+    },
+    "apiDocsCta": "Ouvrir la documentation API",
+    "cards": [
+      {
+        "title": "SSO / SAML",
+        "body": "Connexion via l’identité institutionnelle."
+      },
+      {
+        "title": "Rapports PDF",
+        "body": "Exports pour l’archive, l’enseignement et l’administration."
+      },
+      {
+        "title": "CSV / Excel",
+        "body": "Les données restent portables et lisibles."
+      },
+      {
+        "title": "API ready",
+        "body": "Prêt à se connecter aux services internes."
+      },
+      {
+        "title": "Tapiz Docs",
+        "body": "Supports de cours et guides restent dans le même écosystème."
+      },
+      {
+        "title": "Accès sécurisé",
+        "body": "Rôles, permissions et audit accompagnent chaque intégration."
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Rôles",
+    "title": "Trois vues du même flux pédagogique.",
+    "description": "Administration, assistants et étudiants travaillent dans le même système, avec uniquement les informations nécessaires à chaque rôle."
+  },
+  "workspace": {
+    "eyebrow": "Workspace interactif",
+    "title": "Un système pour l’administration, les assistants et les étudiants.",
+    "description": "La vue s’adapte au rôle sans modifier le flux de données : l’institution contrôle, les assistants opèrent, les étudiants suivent leur progression.",
+    "ariaLabel": "Aperçu du workspace Tapiz",
+    "live": "Live",
+    "panelLabel": "Panneau {{role}}",
+    "modes": [
+      {
+        "label": "Admin",
+        "title": "Centre de contrôle institutionnel",
+        "body": "Suivez campus, départements, équipes et tendances à risque sans chercher dans des tableurs.",
+        "stat": "12 départements",
+        "signal": "Audit global actif",
+        "points": [
+          "Permissions par rôle",
+          "SLA et statut service",
+          "Export direction"
+        ]
+      },
+      {
+        "label": "Assistant",
+        "title": "Espace de travail de la journée",
+        "body": "Séance, QR, tableau de points, supports et étudiants restent dans le même focus.",
+        "stat": "234 étudiants",
+        "signal": "3 séances en direct",
+        "points": [
+          "Présence en secondes",
+          "Notes sans ressaisie",
+          "Tendance par cours"
+        ]
+      },
+      {
+        "label": "Étudiant",
+        "title": "Vue claire de la progression personnelle",
+        "body": "L’étudiant voit uniquement sa présence, ses notes, échéances et supports, sans bruit administratif.",
+        "stat": "92% présence",
+        "signal": "Prochaine séance 12:30",
+        "points": [
+          "Scan QR",
+          "Résultats et seuils",
+          "Calendrier"
+        ]
+      }
+    ]
+  },
+  "attendanceControl": {
+    "eyebrow": "Contrôle QR",
+    "title": "La présence visible au moment où elle se produit.",
+    "description": "La séance active affiche le taux de présence, le statut QR et les contrôles de sécurité pendant le cours.",
+    "qrLabel": "QR évolutif",
+    "recordedLabel": "enregistrés",
+    "attendanceLabel": "présence",
+    "actions": [
+      "contrôle anti-proxy",
+      "journal d’audit",
+      "export"
+    ],
+    "sessions": [
+      {
+        "name": "SI-21 · TD",
+        "status": "En cours",
+        "present": "41/50",
+        "rate": 82,
+        "note": "QR ouvert encore 18s"
+      },
+      {
+        "name": "IT-13 · Cours",
+        "status": "En attente",
+        "present": "63/71",
+        "rate": 89,
+        "note": "2 doublons bloqués"
+      },
+      {
+        "name": "EL-04 · Lab",
+        "status": "Fermé",
+        "present": "28/32",
+        "rate": 88,
+        "note": "Rapport PDF prêt"
+      }
+    ]
+  },
+  "analyticsLab": {
+    "eyebrow": "Analytique",
+    "title": "Une vue qui montre où agir.",
+    "description": "Passez de la présence aux notes ou aux quiz et suivez les tendances clés par cours, groupe ou étudiant.",
+    "insightLabel": "Insight",
+    "panels": [
+      {
+        "label": "Présence",
+        "value": "92%",
+        "title": "Baisse dans le groupe SI-2",
+        "bars": [
+          42,
+          58,
+          71,
+          64,
+          82,
+          76,
+          92
+        ],
+        "insight": "Le mercredi présente le plus grand risque d’absence."
+      },
+      {
+        "label": "Notes",
+        "value": "1 284",
+        "title": "Formules à jour",
+        "bars": [
+          30,
+          44,
+          52,
+          68,
+          61,
+          77,
+          88
+        ],
+        "insight": "3 étudiants sont sous le seuil d’éligibilité."
+      },
+      {
+        "label": "Quiz",
+        "value": "18",
+        "title": "Échéances actives",
+        "bars": [
+          20,
+          62,
+          48,
+          72,
+          86,
+          54,
+          91
+        ],
+        "insight": "La plupart des tentatives ont été terminées dans les 12 dernières heures."
+      }
+    ]
+  },
+  "automation": {
+    "eyebrow": "Automatisations",
+    "title": "Des règles qui réduisent le travail manuel.",
+    "description": "Activez ou désactivez les règles opérationnelles et montrez comment Tapiz protège le flux pédagogique sans administration supplémentaire.",
+    "activeLabel": "Automatisations actives",
+    "statusReady": "Le système est prêt pour un flux de production.",
+    "statusPartial": "Ajoutez des règles pour une couche opérationnelle complète.",
+    "on": "ON",
+    "off": "OFF",
+    "rules": [
+      {
+        "id": "qr",
+        "title": "Fermer le QR après la séance",
+        "body": "Le système arrête automatiquement la validation à la fin de la séance."
+      },
+      {
+        "id": "risk",
+        "title": "Marquer les étudiants à risque",
+        "body": "Un étudiant sous le seuil apparaît dans le tableau de bord."
+      },
+      {
+        "id": "export",
+        "title": "Envoyer l’export hebdomadaire",
+        "body": "Le PDF/CSV part vers l’administration sans clic manuel."
+      },
+      {
+        "id": "audit",
+        "title": "Verrouiller la trace d’audit",
+        "body": "Chaque changement de note ou de présence reçoit une signature et un horodatage."
+      }
+    ]
+  },
+  "ctaScale": {
+    "eyebrow": "Scale mode",
+    "title": "Prêt pour les départements, équipes et campus.",
+    "description": "Tapiz est conçu pour les institutions qui veulent un espace pédagogique stable : rôles clairs, authentification sécurisée, exports fiables et déploiement progressif sans interrompre les cours.",
+    "pillars": [
+      "Pilot start",
+      "Enterprise demo",
+      "Flux assistant",
+      "Data room",
+      "Scale mode"
+    ]
   }
 }

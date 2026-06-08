@@ -13,22 +13,13 @@
       "product": "PROIZVOD",
       "navigation": "NAVIGACIJA"
     },
-    "features": {
-      "qrAttendance": "QR Prisustvo",
-      "qrAttendanceDesc": "Evidencija za 2 sekunde, rolling kod",
-      "scoresheets": "Bodovne tabele",
-      "scoresheetsDesc": "Auto-scoring, CSV/PDF export",
-      "analytics": "Analitika",
-      "analyticsDesc": "Trendovi i napredak u realnom vremenu",
-      "security": "Bezbednost",
-      "securityDesc": "2FA, TOTP, audit log"
-    },
+    "features": "Funkcionalnosti",
     "newsroom": "Vesti"
   },
   "hero": {
     "badge": "ENTERPRISE READY",
     "subtitle": "Campus operacije · QR evidencija · analitika uživo",
-    "headline": "Institucionalni operativni sistem za nastavu",
+    "headline": "Campus koji sam vodi evidenciju.",
     "description": "Tapiz objedinjuje prisustvo, bodovanje, nastavne materijale, kvizove i analitiku u jedan siguran radni prostor za asistente, studente i fakultetske timove.",
     "goToDashboard": "Prelazak na dashboard",
     "createAccount": "Kreirajte nalog",
@@ -513,5 +504,280 @@
   },
   "common": {
     "available": "Dostupno"
+  },
+  "workflow": {
+    "eyebrow": "Kako radi",
+    "title": "Manje administracije. Više vidljivosti.",
+    "description": "Tapiz povezuje nastavni dan u jasan tok: termin, prisustvo, bodovi, materijali i izveštaji ostaju u jednom sistemu.",
+    "steps": [
+      {
+        "title": "Termin se otvara",
+        "body": "Asistent bira predmet, grupu i tip aktivnosti pre početka časa."
+      },
+      {
+        "title": "QR signal kreće",
+        "body": "Kod je vremenski ograničen i vezan za termin i korisnika."
+      },
+      {
+        "title": "Student potvrđuje prisustvo",
+        "body": "Skeniranje traje nekoliko sekundi, a sistem odmah proverava validnost."
+      },
+      {
+        "title": "Bodovi se ažuriraju",
+        "body": "Bodovne tabele i formule ostaju usklađene sa nastavnim tokom."
+      },
+      {
+        "title": "Analitika prikazuje trend",
+        "body": "Predmet, grupa i student imaju pregled koji se osvežava u realnom vremenu."
+      },
+      {
+        "title": "Audit čuva trag",
+        "body": "Svaka promena ostaje vidljiva za pouzdanu administraciju."
+      }
+    ]
+  },
+  "operations": {
+    "eyebrow": "Operativni sloj",
+    "title": "Jedan LMS umesto pet nepovezanih alata",
+    "description": "Tapiz uklanja ručni rad iz svakodnevnih nastavnih procesa: evidencija, bodovi, materijali i izveštaji rade kao jedan sistem.",
+    "cards": [
+      {
+        "title": "Plan termina",
+        "body": "Predmeti, grupe i raspored su povezani pre nego što čas počne."
+      },
+      {
+        "title": "Prisutnost",
+        "body": "Rolling QR sprečava deljenje linkova i lažno evidentiranje."
+      },
+      {
+        "title": "Bodovanje",
+        "body": "Poeni, pragovi i formule ostaju u istom radnom prostoru."
+      },
+      {
+        "title": "Trendovi",
+        "body": "Asistent vidi odstupanja dok još može da reaguje."
+      }
+    ]
+  },
+  "integrations": {
+    "eyebrow": "Integracije",
+    "title": "Tapiz se uklapa u postojeći fakultetski ekosistem.",
+    "description": "Počni od prisustva i bodovanja, a zatim poveži identitet, dokumentaciju, izvoz i interne servise kroz stabilan API sloj.",
+    "panel": {
+      "badge": "API",
+      "title": "Otvoren za institucionalne tokove.",
+      "body": "Tapiz može da radi pored postojećih sistema, uz jasne granice podataka, sigurnu autentikaciju i dokumentovane integracione tačke."
+    },
+    "apiDocsCta": "Otvori API dokumentaciju",
+    "cards": [
+      {
+        "title": "SSO / SAML",
+        "body": "Prijava preko institucionalnog identiteta."
+      },
+      {
+        "title": "PDF izveštaji",
+        "body": "Izvoz za arhivu, nastavu i administraciju."
+      },
+      {
+        "title": "CSV / Excel",
+        "body": "Podaci ostaju prenosivi i čitljivi."
+      },
+      {
+        "title": "API ready",
+        "body": "Spremno za povezivanje sa internim servisima."
+      },
+      {
+        "title": "Tapiz Docs",
+        "body": "Nastavni materijali i vodiči ostaju u istom ekosistemu."
+      },
+      {
+        "title": "Siguran pristup",
+        "body": "Uloge, dozvole i audit prate svaku integraciju."
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Uloge",
+    "title": "Tri pogleda na isti nastavni tok.",
+    "description": "Administracija, asistenti i studenti rade u istom sistemu, ali svako vidi samo ono što mu je potrebno."
+  },
+  "workspace": {
+    "eyebrow": "Interaktivni workspace",
+    "title": "Jedan sistem za administraciju, asistente i studente.",
+    "description": "Pregled se prilagođava ulozi bez menjanja osnovnog toka podataka: institucija kontroliše, asistent radi, student prati napredak.",
+    "ariaLabel": "Pregled Tapiz radnog prostora",
+    "live": "Uživo",
+    "panelLabel": "{{role}} panel",
+    "modes": [
+      {
+        "label": "Admin",
+        "title": "Kontrolni centar za celu instituciju",
+        "body": "Pregled kampusa, smerova, timova i rizičnih trendova bez traženja po tabelama.",
+        "stat": "12 smerova",
+        "signal": "Globalni audit aktivan",
+        "points": [
+          "Dozvole po ulozi",
+          "SLA i status servisa",
+          "Izvoz za upravu"
+        ]
+      },
+      {
+        "label": "Asistent",
+        "title": "Radni prostor za nastavni dan",
+        "body": "Termin, QR, bodovna tabela, materijali i studenti su u jednom fokusu.",
+        "stat": "234 studenta",
+        "signal": "3 termina uživo",
+        "points": [
+          "Evidencija za sekunde",
+          "Bodovi bez prepisivanja",
+          "Trend po predmetu"
+        ]
+      },
+      {
+        "label": "Student",
+        "title": "Jasan lični pregled napretka",
+        "body": "Student vidi samo svoje prisustvo, bodove, rokove i materijale — bez administrativnog šuma.",
+        "stat": "92% prisustvo",
+        "signal": "Sledeći termin 12:30",
+        "points": [
+          "QR skeniranje",
+          "Rezultati i pragovi",
+          "Kalendar obaveza"
+        ]
+      }
+    ]
+  },
+  "attendanceControl": {
+    "eyebrow": "QR kontrola",
+    "title": "Prisustvo koje se vidi dok se dešava.",
+    "description": "Aktivan termin prikazuje procenat prisutnih, status QR koda i bezbednosne provere u toku časa.",
+    "qrLabel": "Rolling QR",
+    "recordedLabel": "evidentirano",
+    "attendanceLabel": "prisustvo",
+    "actions": [
+      "anti-proxy check",
+      "audit log",
+      "export"
+    ],
+    "sessions": [
+      {
+        "name": "SI-21 · Vežbe",
+        "status": "U toku",
+        "present": "41/50",
+        "rate": 82,
+        "note": "QR otvoren još 18s"
+      },
+      {
+        "name": "IT-13 · Predavanje",
+        "status": "Čeka potvrdu",
+        "present": "63/71",
+        "rate": 89,
+        "note": "2 duplikata blokirana"
+      },
+      {
+        "name": "EL-04 · Lab",
+        "status": "Zatvoreno",
+        "present": "28/32",
+        "rate": 88,
+        "note": "PDF izveštaj spreman"
+      }
+    ]
+  },
+  "analyticsLab": {
+    "eyebrow": "Analitika",
+    "title": "Pregled koji odmah pokazuje gde treba reagovati.",
+    "description": "Promeni fokus između prisustva, bodova i kvizova i prati ključne trendove po predmetu, grupi ili studentu.",
+    "insightLabel": "Uvid",
+    "panels": [
+      {
+        "label": "Prisustvo",
+        "value": "92%",
+        "title": "Pad u grupi SI-2",
+        "bars": [
+          42,
+          58,
+          71,
+          64,
+          82,
+          76,
+          92
+        ],
+        "insight": "Sreda ima najveći rizik izostanaka."
+      },
+      {
+        "label": "Bodovi",
+        "value": "1.284",
+        "title": "Auto-formule ažurne",
+        "bars": [
+          30,
+          44,
+          52,
+          68,
+          61,
+          77,
+          88
+        ],
+        "insight": "3 studenta su ispod praga za izlazak."
+      },
+      {
+        "label": "Kvizovi",
+        "value": "18",
+        "title": "Aktivni rokovi",
+        "bars": [
+          20,
+          62,
+          48,
+          72,
+          86,
+          54,
+          91
+        ],
+        "insight": "Najviše pokušaja je završeno u poslednjih 12h."
+      }
+    ]
+  },
+  "automation": {
+    "eyebrow": "Automatizacije",
+    "title": "Pravila koja smanjuju ručni rad.",
+    "description": "Uključi ili isključi operativna pravila i prikaži kako Tapiz čuva tok nastave bez dodatnog administriranja.",
+    "activeLabel": "Aktivne automatizacije",
+    "statusReady": "Sistem je spreman za produkcioni tok rada.",
+    "statusPartial": "Dodaj još pravila za potpun operativni sloj.",
+    "on": "ON",
+    "off": "OFF",
+    "rules": [
+      {
+        "id": "qr",
+        "title": "Zatvori QR posle termina",
+        "body": "Sistem automatski prekida validaciju kada termin istekne."
+      },
+      {
+        "id": "risk",
+        "title": "Označi rizične studente",
+        "body": "Ako student padne ispod praga, pojavljuje se u dashboardu."
+      },
+      {
+        "id": "export",
+        "title": "Pošalji nedeljni izvoz",
+        "body": "PDF/CSV odlazi administraciji bez ručnog klika."
+      },
+      {
+        "id": "audit",
+        "title": "Zaključaj audit trag",
+        "body": "Svaka izmena bodova ili prisustva dobija potpis i vreme."
+      }
+    ]
+  },
+  "ctaScale": {
+    "eyebrow": "Scale mode",
+    "title": "Spremno za smerove, timove i kampuse.",
+    "description": "Tapiz je napravljen za institucije koje žele stabilan nastavni workspace: jasne uloge, sigurnu autentikaciju, pouzdane izvoze i postepeno širenje bez prekida nastave.",
+    "pillars": [
+      "Pilot start",
+      "Enterprise demo",
+      "Asistent flow",
+      "Data room",
+      "Scale mode"
+    ]
   }
 }

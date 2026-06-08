@@ -13,22 +13,13 @@
       "product": "PRODUCT",
       "navigation": "NAVIGATION"
     },
-    "features": {
-      "qrAttendance": "QR Attendance",
-      "qrAttendanceDesc": "Track attendance in 2 seconds, rolling code",
-      "scoresheets": "Score Sheets",
-      "scoresheetsDesc": "Auto-scoring, CSV/PDF export",
-      "analytics": "Analytics",
-      "analyticsDesc": "Real-time trends and progress",
-      "security": "Security",
-      "securityDesc": "2FA, TOTP, audit log"
-    },
+    "features": "Features",
     "newsroom": "Newsroom"
   },
   "hero": {
     "badge": "ENTERPRISE READY",
     "subtitle": "Campus operations · QR attendance · live analytics",
-    "headline": "Institutional operating system for teaching",
+    "headline": "A campus that runs its own records.",
     "description": "Tapiz brings attendance, scoring, course materials, quizzes and analytics into one secure workspace for assistants, students and faculty teams.",
     "goToDashboard": "Go to dashboard",
     "createAccount": "Create account",
@@ -513,5 +504,280 @@
   },
   "common": {
     "available": "Available"
+  },
+  "workflow": {
+    "eyebrow": "How it works",
+    "title": "Less administration. More visibility.",
+    "description": "Tapiz connects the teaching day into one clear flow: schedule, attendance, scores, materials and reports stay in one system.",
+    "steps": [
+      {
+        "title": "The session opens",
+        "body": "The assistant chooses the course, group and activity type before class starts."
+      },
+      {
+        "title": "The QR signal starts",
+        "body": "The code is time-limited and tied to the session and user."
+      },
+      {
+        "title": "The student confirms attendance",
+        "body": "Scanning takes a few seconds while the system validates the action immediately."
+      },
+      {
+        "title": "Scores update",
+        "body": "Score tables and formulas remain aligned with the teaching flow."
+      },
+      {
+        "title": "Analytics show the trend",
+        "body": "Course, group and student views update in real time."
+      },
+      {
+        "title": "Audit keeps the trail",
+        "body": "Every change remains visible for reliable administration."
+      }
+    ]
+  },
+  "operations": {
+    "eyebrow": "Operational layer",
+    "title": "One LMS instead of five disconnected tools",
+    "description": "Tapiz removes manual work from everyday teaching operations: attendance, scores, materials and reports work as one system.",
+    "cards": [
+      {
+        "title": "Session plan",
+        "body": "Courses, groups and schedules are connected before class starts."
+      },
+      {
+        "title": "Attendance",
+        "body": "Rolling QR prevents link sharing and false check-ins."
+      },
+      {
+        "title": "Scoring",
+        "body": "Points, thresholds and formulas stay in the same workspace."
+      },
+      {
+        "title": "Trends",
+        "body": "Assistants see deviations while there is still time to react."
+      }
+    ]
+  },
+  "integrations": {
+    "eyebrow": "Integrations",
+    "title": "Tapiz fits into the existing faculty ecosystem.",
+    "description": "Start with attendance and scoring, then connect identity, documentation, exports and internal services through a stable API layer.",
+    "panel": {
+      "badge": "API",
+      "title": "Open for institutional workflows.",
+      "body": "Tapiz can run alongside existing systems with clear data boundaries, secure authentication and documented integration points."
+    },
+    "apiDocsCta": "Open API documentation",
+    "cards": [
+      {
+        "title": "SSO / SAML",
+        "body": "Sign in through the institutional identity provider."
+      },
+      {
+        "title": "PDF reports",
+        "body": "Exports for archives, teaching and administration."
+      },
+      {
+        "title": "CSV / Excel",
+        "body": "Data stays portable and readable."
+      },
+      {
+        "title": "API ready",
+        "body": "Ready to connect with internal services."
+      },
+      {
+        "title": "Tapiz Docs",
+        "body": "Teaching materials and guides stay inside the same ecosystem."
+      },
+      {
+        "title": "Secure access",
+        "body": "Roles, permissions and audit follow every integration."
+      }
+    ]
+  },
+  "audience": {
+    "eyebrow": "Roles",
+    "title": "Three views of the same teaching flow.",
+    "description": "Administration, assistants and students work in the same system, while each role sees only what it needs."
+  },
+  "workspace": {
+    "eyebrow": "Interactive workspace",
+    "title": "One system for administration, assistants and students.",
+    "description": "The view adapts to each role without changing the underlying data flow: the institution controls, assistants operate, students track progress.",
+    "ariaLabel": "Tapiz workspace preview",
+    "live": "Live",
+    "panelLabel": "{{role}} panel",
+    "modes": [
+      {
+        "label": "Admin",
+        "title": "Control center for the whole institution",
+        "body": "Monitor campuses, departments, teams and risk trends without searching through spreadsheets.",
+        "stat": "12 departments",
+        "signal": "Global audit active",
+        "points": [
+          "Role permissions",
+          "SLA and service status",
+          "Management export"
+        ]
+      },
+      {
+        "label": "Assistant",
+        "title": "Workspace for the teaching day",
+        "body": "Session, QR, score table, materials and students stay in one focus.",
+        "stat": "234 students",
+        "signal": "3 live sessions",
+        "points": [
+          "Attendance in seconds",
+          "Scores without retyping",
+          "Course trend"
+        ]
+      },
+      {
+        "label": "Student",
+        "title": "Clear personal progress overview",
+        "body": "Students see only their attendance, scores, deadlines and materials without administrative noise.",
+        "stat": "92% attendance",
+        "signal": "Next session 12:30",
+        "points": [
+          "QR scan",
+          "Results and thresholds",
+          "Obligation calendar"
+        ]
+      }
+    ]
+  },
+  "attendanceControl": {
+    "eyebrow": "QR control",
+    "title": "Attendance visible as it happens.",
+    "description": "The active session shows attendance rate, QR status and security checks during class.",
+    "qrLabel": "Rolling QR",
+    "recordedLabel": "recorded",
+    "attendanceLabel": "attendance",
+    "actions": [
+      "anti-proxy check",
+      "audit log",
+      "export"
+    ],
+    "sessions": [
+      {
+        "name": "CS-21 · Practice",
+        "status": "In progress",
+        "present": "41/50",
+        "rate": 82,
+        "note": "QR open for 18s more"
+      },
+      {
+        "name": "IT-13 · Lecture",
+        "status": "Awaiting confirmation",
+        "present": "63/71",
+        "rate": 89,
+        "note": "2 duplicates blocked"
+      },
+      {
+        "name": "EE-04 · Lab",
+        "status": "Closed",
+        "present": "28/32",
+        "rate": 88,
+        "note": "PDF report ready"
+      }
+    ]
+  },
+  "analyticsLab": {
+    "eyebrow": "Analytics",
+    "title": "A view that shows where to react.",
+    "description": "Switch between attendance, scores and quizzes to track key trends by course, group or student.",
+    "insightLabel": "Insight",
+    "panels": [
+      {
+        "label": "Attendance",
+        "value": "92%",
+        "title": "Drop in group CS-2",
+        "bars": [
+          42,
+          58,
+          71,
+          64,
+          82,
+          76,
+          92
+        ],
+        "insight": "Wednesday has the highest absence risk."
+      },
+      {
+        "label": "Scores",
+        "value": "1,284",
+        "title": "Auto-formulas up to date",
+        "bars": [
+          30,
+          44,
+          52,
+          68,
+          61,
+          77,
+          88
+        ],
+        "insight": "3 students are below the eligibility threshold."
+      },
+      {
+        "label": "Quizzes",
+        "value": "18",
+        "title": "Active deadlines",
+        "bars": [
+          20,
+          62,
+          48,
+          72,
+          86,
+          54,
+          91
+        ],
+        "insight": "Most attempts were completed in the last 12h."
+      }
+    ]
+  },
+  "automation": {
+    "eyebrow": "Automations",
+    "title": "Rules that reduce manual work.",
+    "description": "Enable or disable operational rules and show how Tapiz protects the teaching flow without extra administration.",
+    "activeLabel": "Active automations",
+    "statusReady": "The system is ready for a production workflow.",
+    "statusPartial": "Add more rules for a complete operational layer.",
+    "on": "ON",
+    "off": "OFF",
+    "rules": [
+      {
+        "id": "qr",
+        "title": "Close QR after session",
+        "body": "The system stops validation automatically when the session ends."
+      },
+      {
+        "id": "risk",
+        "title": "Mark at-risk students",
+        "body": "If a student drops below threshold, they appear in the dashboard."
+      },
+      {
+        "id": "export",
+        "title": "Send weekly export",
+        "body": "PDF/CSV goes to administration without a manual click."
+      },
+      {
+        "id": "audit",
+        "title": "Lock audit trail",
+        "body": "Every score or attendance change gets a signature and timestamp."
+      }
+    ]
+  },
+  "ctaScale": {
+    "eyebrow": "Scale mode",
+    "title": "Ready for departments, teams and campuses.",
+    "description": "Tapiz is built for institutions that need a stable teaching workspace: clear roles, secure authentication, reliable exports and gradual rollout without interrupting classes.",
+    "pillars": [
+      "Pilot start",
+      "Enterprise demo",
+      "Assistant flow",
+      "Data room",
+      "Scale mode"
+    ]
   }
 }
