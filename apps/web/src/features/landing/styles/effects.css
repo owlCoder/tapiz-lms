@@ -3779,3 +3779,626 @@ html:not(.dark) .lp-page {
   .lp-cta-copy,
   .lp-cta-panel { padding: 1.35rem; }
 }
+
+/* Landing v3: silent page theme swap, interactive sections and 5 CTA variations. */
+html.tapiz-theme-silent .lp-page,
+html.tapiz-theme-silent .lp-page * {
+  transition: none !important;
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+html.tapiz-theme-silent .lp-page .lp-theme-toggle,
+html.tapiz-theme-silent .lp-page .lp-theme-toggle *,
+html.tapiz-theme-silent .lp-page .lp-theme-sun,
+html.tapiz-theme-silent .lp-page .lp-theme-moon {
+  transition: opacity .22s ease, transform .22s ease, color .18s ease !important;
+}
+
+.lp-live-section,
+.lp-attendance-section,
+.lp-analytics-lab-section,
+.lp-automation-section,
+.lp-migration-section {
+  position: relative;
+  border-top: 1px solid var(--lp-border);
+}
+
+.lp-live-section::before,
+.lp-attendance-section::before,
+.lp-analytics-lab-section::before,
+.lp-automation-section::before,
+.lp-migration-section::before,
+.lp-cta-variant-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 12%, color-mix(in srgb, var(--lp-accent) 8%, transparent), transparent 22rem),
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--lp-signal) 7%, transparent), transparent 20rem);
+  opacity: .9;
+}
+
+.lp-live-layout,
+.lp-analytics-layout,
+.lp-migration-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.lp-live-board,
+.lp-attendance-grid,
+.lp-analytics-card,
+.lp-automation-grid,
+.lp-migration-panel,
+.lp-cta-variant-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-live-board {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  min-height: 31rem;
+  border: 1px solid var(--lp-border-up);
+  background:
+    linear-gradient(135deg, var(--lp-accent-soft), transparent 42%),
+    var(--lp-surface);
+  box-shadow: var(--lp-shadow);
+}
+
+.lp-live-tabs {
+  display: grid;
+  align-content: stretch;
+  gap: 1px;
+  padding: 1px;
+  border-right: 1px solid var(--lp-border);
+  background: var(--lp-border);
+}
+
+.lp-live-tabs button,
+.lp-attendance-list button,
+.lp-analytics-switcher button,
+.lp-rule-list button,
+.lp-migration-steps button,
+.lp-cta-selector button {
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--lp-muted);
+  background: color-mix(in srgb, var(--lp-surface) 88%, transparent);
+}
+
+.lp-live-tabs button {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.lp-live-tabs button span,
+.lp-cta-selector button span {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--lp-accent);
+  border: 1px solid var(--lp-accent-border);
+  background: var(--lp-accent-soft);
+}
+
+.lp-live-tabs button.is-active,
+.lp-live-tabs button:hover,
+.lp-attendance-list button.is-active,
+.lp-attendance-list button:hover,
+.lp-analytics-switcher button.is-active,
+.lp-analytics-switcher button:hover,
+.lp-migration-steps button.is-active,
+.lp-migration-steps button:hover,
+.lp-cta-selector button.is-active,
+.lp-cta-selector button:hover {
+  color: var(--lp-text);
+  background: color-mix(in srgb, var(--lp-accent) 11%, var(--lp-surface-up));
+}
+
+.lp-live-preview {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100%;
+}
+
+.lp-live-preview-head,
+.lp-analytics-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--lp-border);
+  color: var(--lp-soft);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 950;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.lp-live-preview-head b {
+  color: var(--lp-good);
+  border: 1px solid color-mix(in srgb, var(--lp-good) 38%, transparent);
+  background: color-mix(in srgb, var(--lp-good) 10%, transparent);
+  padding: .28rem .55rem;
+}
+
+.lp-live-preview-main {
+  display: grid;
+  align-content: center;
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+}
+
+.lp-live-preview-main small,
+.lp-analytics-insight small,
+.lp-automation-meter small,
+.lp-migration-card small {
+  color: var(--lp-accent);
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  font-weight: 950;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.lp-live-preview-main h3,
+.lp-migration-card h3,
+.lp-cta-stage h2 {
+  margin: .75rem 0 1rem;
+  color: var(--lp-text);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.lp-live-preview-main p,
+.lp-analytics-insight p,
+.lp-migration-card p,
+.lp-cta-stage p {
+  margin: 0;
+  color: var(--lp-muted);
+  line-height: 1.72;
+}
+
+.lp-live-preview-main strong {
+  margin-top: 1.5rem;
+  color: var(--lp-accent);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: .9;
+  letter-spacing: -.06em;
+}
+
+.lp-live-checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  border-top: 1px solid var(--lp-border);
+  background: var(--lp-border);
+}
+
+.lp-live-checks span,
+.lp-console-actions span,
+.lp-migration-card div span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--lp-muted);
+  background: color-mix(in srgb, var(--lp-bg) 38%, transparent);
+  font-size: .82rem;
+  font-weight: 780;
+}
+
+.lp-live-checks span { padding: .95rem; }
+.lp-live-checks svg,
+.lp-console-actions svg,
+.lp-migration-card div svg { color: var(--lp-accent); }
+
+.lp-attendance-grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, .78fr) minmax(0, 1.22fr);
+  gap: 1rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+.lp-attendance-list,
+.lp-rule-list,
+.lp-migration-steps,
+.lp-cta-selector {
+  display: grid;
+  gap: .75rem;
+}
+
+.lp-attendance-list button {
+  display: grid;
+  gap: .35rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--lp-border);
+}
+
+.lp-attendance-list button span,
+.lp-rule-list strong,
+.lp-migration-steps button,
+.lp-cta-selector b {
+  color: inherit;
+  font-weight: 900;
+}
+
+.lp-attendance-list button b {
+  color: var(--lp-soft);
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.lp-attendance-console,
+.lp-analytics-card,
+.lp-automation-meter,
+.lp-migration-card,
+.lp-cta-stage {
+  border: 1px solid var(--lp-border-up);
+  background:
+    linear-gradient(145deg, var(--lp-accent-soft), transparent 42%),
+    var(--lp-surface);
+  box-shadow: var(--lp-shadow);
+}
+
+.lp-attendance-console {
+  padding: clamp(1.3rem, 3vw, 2rem);
+}
+
+.lp-console-qr {
+  display: grid;
+  place-items: center;
+  gap: .7rem;
+  min-height: 13rem;
+  margin-bottom: 1rem;
+  color: var(--lp-accent);
+  border: 1px solid var(--lp-accent-border);
+  background:
+    linear-gradient(color-mix(in srgb, var(--lp-border) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--lp-border) 42%, transparent) 1px, transparent 1px),
+    color-mix(in srgb, var(--lp-bg) 42%, transparent);
+  background-size: 1.25rem 1.25rem;
+}
+
+.lp-console-qr span,
+.lp-console-actions span {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 950;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.lp-console-meter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 1rem;
+  background: var(--lp-border);
+  border: 1px solid var(--lp-border);
+}
+
+.lp-console-meter div {
+  padding: 1rem;
+  background: color-mix(in srgb, var(--lp-bg) 38%, transparent);
+}
+
+.lp-console-meter strong {
+  display: block;
+  color: var(--lp-text);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: .95;
+  letter-spacing: -.05em;
+}
+
+.lp-console-meter span,
+.lp-attendance-console p {
+  color: var(--lp-muted);
+  font-size: .86rem;
+}
+
+.lp-progress-track {
+  height: .55rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--lp-muted) 15%, transparent);
+}
+
+.lp-progress-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--lp-accent), var(--lp-signal));
+}
+
+.lp-console-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.lp-console-actions span {
+  padding: .55rem .7rem;
+  border: 1px solid var(--lp-border);
+}
+
+.lp-analytics-layout { align-items: stretch; }
+.lp-analytics-copy { display: grid; align-content: center; }
+
+.lp-analytics-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 2rem;
+}
+
+.lp-analytics-switcher button {
+  display: grid;
+  gap: .45rem;
+  padding: 1rem;
+  border: 1px solid var(--lp-border);
+}
+
+.lp-analytics-switcher button span {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 950;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.lp-analytics-switcher strong {
+  color: var(--lp-text);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.lp-analytics-card {
+  min-height: 28rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.lp-analytics-card-head { justify-content: flex-start; }
+.lp-analytics-card-head svg { color: var(--lp-accent); }
+
+.lp-analytics-bars {
+  display: flex;
+  align-items: end;
+  gap: .7rem;
+  min-height: 18rem;
+  padding: 2rem;
+}
+
+.lp-analytics-bars i {
+  flex: 1;
+  min-width: 1rem;
+  background: linear-gradient(180deg, var(--lp-accent), color-mix(in srgb, var(--lp-accent) 36%, transparent));
+  box-shadow: 0 0 32px var(--lp-card-glow);
+}
+
+.lp-analytics-insight {
+  margin: 0 1.25rem 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--lp-border);
+  background: color-mix(in srgb, var(--lp-bg) 42%, transparent);
+}
+
+.lp-automation-grid {
+  display: grid;
+  grid-template-columns: minmax(18rem, .7fr) minmax(0, 1.3fr);
+  gap: 1rem;
+  max-width: 66rem;
+  margin: 0 auto;
+}
+
+.lp-automation-meter {
+  display: grid;
+  align-content: center;
+  min-height: 24rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+}
+
+.lp-automation-meter strong {
+  display: block;
+  margin: .8rem 0 1rem;
+  color: var(--lp-text);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9vw, 7rem);
+  line-height: .88;
+  letter-spacing: -.07em;
+}
+
+.lp-automation-meter p {
+  color: var(--lp-muted);
+  line-height: 1.7;
+}
+
+.lp-automation-stack {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .55rem;
+  margin-top: 1.2rem;
+}
+
+.lp-automation-stack span {
+  height: .7rem;
+  border: 1px solid var(--lp-border-up);
+  background: color-mix(in srgb, var(--lp-muted) 18%, transparent);
+}
+
+.lp-automation-stack span.is-on { background: var(--lp-accent); border-color: var(--lp-accent); }
+
+.lp-rule-list button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 1px solid var(--lp-border);
+}
+
+.lp-rule-list button > span {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--lp-accent);
+  border: 1px solid var(--lp-accent-border);
+  background: var(--lp-accent-soft);
+}
+
+.lp-rule-list p { margin: .35rem 0 0; color: var(--lp-muted); line-height: 1.55; }
+.lp-rule-list i {
+  color: var(--lp-soft);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-style: normal;
+  font-weight: 950;
+  letter-spacing: .12em;
+}
+.lp-rule-list button.is-on i { color: var(--lp-accent); }
+
+.lp-migration-panel {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  border: 1px solid var(--lp-border-up);
+  background: var(--lp-surface);
+}
+
+.lp-migration-steps {
+  gap: 1px;
+  padding: 1px;
+  background: var(--lp-border);
+}
+
+.lp-migration-steps button {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: 1.2rem;
+}
+
+.lp-migration-steps span {
+  color: var(--lp-accent);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 950;
+}
+
+.lp-migration-card {
+  min-height: 28rem;
+  box-shadow: none;
+  border: 0;
+  padding: clamp(1.7rem, 5vw, 3.2rem);
+}
+
+.lp-migration-card div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.5rem;
+}
+
+.lp-migration-card div span {
+  padding: .62rem .75rem;
+  border: 1px solid var(--lp-border);
+}
+
+.lp-cta-variant-section {
+  background:
+    radial-gradient(circle at 70% 12%, color-mix(in srgb, var(--lp-accent) 14%, transparent), transparent 26rem),
+    linear-gradient(180deg, var(--lp-bg-alt), var(--lp-bg));
+}
+
+.lp-cta-variant-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, .55fr) minmax(0, 1.45fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.lp-cta-selector button {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .95rem;
+  border: 1px solid var(--lp-border);
+}
+
+.lp-cta-stage {
+  min-height: 31rem;
+  padding: clamp(1.8rem, 5vw, 4rem);
+}
+
+.lp-cta-stage-icon {
+  display: grid;
+  place-items: center;
+  width: 3.3rem;
+  height: 3.3rem;
+  margin-bottom: 1.1rem;
+  color: var(--lp-accent);
+  border: 1px solid var(--lp-accent-border);
+  background: var(--lp-accent-soft);
+}
+
+.lp-cta-stage h2 {
+  max-width: 13ch;
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
+}
+
+.lp-cta-stage p { max-width: 42rem; font-size: 1.05rem; }
+.lp-cta-stage .lp-cta-actions { justify-content: flex-start; margin: 2rem 0 1rem; }
+.lp-cta-stage small { color: var(--lp-soft); line-height: 1.6; }
+
+@media (max-width: 1120px) {
+  .lp-live-layout,
+  .lp-analytics-layout,
+  .lp-migration-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 940px) {
+  .lp-live-board,
+  .lp-attendance-grid,
+  .lp-automation-grid,
+  .lp-migration-panel,
+  .lp-cta-variant-grid { grid-template-columns: 1fr; }
+  .lp-live-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid var(--lp-border); }
+  .lp-migration-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .lp-live-tabs,
+  .lp-analytics-switcher,
+  .lp-live-checks,
+  .lp-console-meter,
+  .lp-migration-steps { grid-template-columns: 1fr; }
+  .lp-rule-list button { grid-template-columns: 1fr; }
+  .lp-analytics-bars { min-height: 14rem; padding: 1.2rem; gap: .45rem; }
+  .lp-cta-stage .lp-cta-actions { flex-direction: column; align-items: stretch; }
+}
