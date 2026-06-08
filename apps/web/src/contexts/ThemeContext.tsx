@@ -24,14 +24,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setThemeState((current) => {
       if (current === t) return current;
 
-      const root = document.documentElement;
-      root.classList.add("theme-transitioning");
       applyThemeClass(t);
       localStorage.setItem("ev-theme", t);
-
-      window.setTimeout(() => {
-        root.classList.remove("theme-transitioning");
-      }, 520);
 
       return t;
     });
