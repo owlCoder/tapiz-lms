@@ -4720,3 +4720,166 @@ html:not(.dark) .lp-page {
   margin-top: 1.55rem;
   margin-bottom: 0;
 }
+
+/* Landing v6 spacing, CTA and footer polish. */
+.lp-page {
+  background:
+    radial-gradient(circle at 14% 4%, color-mix(in srgb, var(--lp-accent) 10%, transparent), transparent 26rem),
+    radial-gradient(circle at 90% 6%, color-mix(in srgb, var(--lp-signal) 8%, transparent), transparent 24rem),
+    var(--lp-bg) !important;
+}
+
+html:not(.dark) .lp-page {
+  background:
+    radial-gradient(circle at 14% 4%, color-mix(in srgb, var(--lp-accent) 10%, transparent), transparent 26rem),
+    radial-gradient(circle at 90% 6%, color-mix(in srgb, var(--lp-signal) 8%, transparent), transparent 24rem),
+    #f8fbfd !important;
+}
+
+.lp-hero {
+  padding-bottom: clamp(2.8rem, 5vw, 4.6rem) !important;
+}
+
+.lp-section,
+.lp-product-section,
+.lp-workflow-section,
+.lp-ops-section,
+.lp-integrations-section,
+.lp-modules-section,
+.lp-comparison-section,
+.lp-attendance-section,
+.lp-analytics-lab-section,
+.lp-automation-section,
+.lp-pricing-section,
+.lp-faq-section {
+  padding-block: clamp(3.15rem, 5.4vw, 5.2rem) !important;
+  margin-block: 0 !important;
+}
+
+.lp-section-head,
+.lp-integrations-section .lp-section-head,
+.lp-live-section .lp-section-head,
+.lp-automation-section .lp-section-head,
+.lp-cta-scale-section .lp-section-head {
+  margin-bottom: clamp(1.45rem, 3vw, 2.35rem) !important;
+}
+
+.lp-module-grid,
+.lp-feature-grid,
+.lp-ops-grid,
+.lp-workflow-matrix,
+.lp-integrations-layout,
+.lp-comparison-table,
+.lp-attendance-grid,
+.lp-pricing-grid,
+.lp-faq-layout,
+.lp-automation-grid,
+.lp-analytics-layout {
+  margin-top: 0 !important;
+}
+
+.lp-page :where(.lp-section, .lp-product-section, .lp-workflow-section, .lp-ops-section, .lp-integrations-section, .lp-modules-section, .lp-comparison-section, .lp-attendance-section, .lp-analytics-lab-section, .lp-automation-section, .lp-pricing-section, .lp-faq-section, .lp-cta-section) {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+}
+
+.lp-cta-scale-section {
+  padding: clamp(3.4rem, 6vw, 5.7rem) 0 clamp(4rem, 7vw, 6.4rem) !important;
+}
+
+.lp-cta-scale-section .lp-container {
+  width: min(100% - calc(var(--lp-pad) * 2), 1320px) !important;
+}
+
+.lp-cta-scale-stage {
+  max-width: min(100%, 78rem) !important;
+  min-height: auto !important;
+  padding: clamp(2rem, 4.8vw, 4.4rem) !important;
+}
+
+.lp-cta-scale-stage h2 {
+  max-width: 14ch !important;
+}
+
+.lp-cta-scale-stage p {
+  max-width: 52rem !important;
+}
+
+.lp-cta-scale-points {
+  margin-top: 1.25rem !important;
+}
+
+.lp-cta-scale-stage .lp-cta-actions {
+  margin-top: 1.35rem !important;
+  justify-content: flex-start !important;
+}
+
+.lp-page .lp-btn.lp-btn-primary,
+.lp-page .lp-btn.lp-btn-primary:visited,
+.lp-page .lp-btn.lp-btn-primary:hover,
+.lp-page .lp-btn.lp-btn-primary span,
+.lp-page .lp-btn.lp-btn-primary svg,
+.lp-page .lp-nav-primary.lp-btn-primary,
+.lp-page .lp-nav-primary.lp-btn-primary span,
+.lp-page .lp-nav-primary.lp-btn-primary svg,
+.lp-page .lp-price-card.is-highlighted .lp-btn-primary,
+.lp-page .lp-price-card.is-highlighted .lp-btn-primary span,
+.lp-page .lp-price-card.is-highlighted .lp-btn-primary svg {
+  color: #ffffff !important;
+}
+
+.lp-theme-toggle:hover,
+.lp-theme-toggle:focus-visible,
+.lp-theme-toggle:hover .lp-theme-track,
+.lp-theme-toggle:focus-visible .lp-theme-track {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.lp-theme-toggle:hover,
+.lp-theme-toggle:focus-visible {
+  border-color: transparent !important;
+}
+
+.lp-theme-toggle:hover .lp-theme-track,
+.lp-theme-toggle:focus-visible .lp-theme-track,
+.lp-theme-track {
+  border-color: var(--lp-accent-border) !important;
+}
+
+.tapiz-back-to-top {
+  width: 2.35rem !important;
+  height: 2.35rem !important;
+  right: 1.15rem !important;
+  bottom: 1.15rem !important;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--lp-accent) 34%, var(--lp-border-up)) !important;
+}
+
+.tapiz-back-to-top svg {
+  width: 0.85rem !important;
+  height: 0.85rem !important;
+  transform: rotate(-90deg) !important;
+}
+
+@media (max-width: 760px) {
+  .lp-section,
+  .lp-product-section,
+  .lp-workflow-section,
+  .lp-ops-section,
+  .lp-integrations-section,
+  .lp-modules-section,
+  .lp-comparison-section,
+  .lp-attendance-section,
+  .lp-analytics-lab-section,
+  .lp-automation-section,
+  .lp-pricing-section,
+  .lp-faq-section {
+    padding-block: clamp(2.65rem, 10vw, 3.8rem) !important;
+  }
+
+  .lp-cta-scale-stage .lp-cta-actions {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+}

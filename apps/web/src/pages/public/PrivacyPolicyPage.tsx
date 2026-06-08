@@ -9,8 +9,10 @@ export default function PrivacyPolicyPage() {
     <LegalPageScaffold
       canonical="/privacy-policy"
       title={t("footer.privacyTitle")}
-      intro={t("footer.tagline")}
+      intro={t("footer.legalIntro")}
       sections={sections}
+      lastUpdated={t("footer.lastUpdated")}
+      backLabel={t("footer.backToLanding")}
     />
   );
 }

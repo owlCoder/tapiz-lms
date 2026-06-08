@@ -440,67 +440,106 @@
     "privacyTitle": "Politique de confidentialité",
     "termsTitle": "Conditions d'utilisation",
     "legalPrefix": "TAPIZ LMS · MENTIONS LÉGALES",
-    "lastUpdated": "Dernière mise à jour : 1er janvier 2026.",
+    "lastUpdated": "Dernière mise à jour : 8 juin 2026.",
     "privacySections": [
       {
-        "title": "1. Quelles données nous collectons",
-        "text": "Nous collectons uniquement les données nécessaires au fonctionnement du système : nom, prénom, adresse e-mail académique, numéro d'étudiant et données de présence et de notes."
+        "title": "1. Introduction et champ d’application",
+        "text": "Cette Politique de confidentialité explique comment Tapiz Labs traite les données lorsque vous utilisez Tapiz LMS, notamment le site public, l’application, les panneaux d’administration, la présence par QR, les feuilles de notes, Tapiz Forms, Tapiz Docs et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nTapiz LMS est conçu pour les établissements d’enseignement. Dans la plupart des déploiements, l’établissement définit la finalité du traitement académique, tandis que Tapiz Labs fournit la plateforme technique, la sécurité, l’hébergement, l’assistance et les fonctionnalités nécessaires au déroulement de l’enseignement."
       },
       {
-        "title": "2. Comment nous utilisons les données",
-        "text": "Les données sont utilisées pour le suivi des présences, la notation et l'analyse au sein de votre institution. Nous ne vendons, ne partageons ni n'utilisons les données à des fins marketing."
+        "title": "2. Données traitées",
+        "text": "Nous traitons les données nécessaires au fonctionnement fiable du service : nom, adresse email académique ou professionnelle, rôle, département, groupe, cours, identifiant étudiant ou institutionnel, séances, présence, notes, résultats d’activités, commentaires de l’équipe pédagogique et données d’organisation interne.\n\nNous traitons également des données techniques telles que l’heure de connexion, l’adresse IP, le type de navigateur, les événements d’audit, les tentatives d’authentification, les préférences de langue et de thème, ainsi que les journaux nécessaires à la sécurité, à la stabilité et au diagnostic."
       },
       {
-        "title": "3. Sécurité des données",
-        "text": "Toutes les données sont chiffrées (TLS 1.3) en transit et AES-256 au repos. L'accès est limité aux utilisateurs autorisés de l'institution."
+        "title": "3. Finalités du traitement",
+        "text": "Les données servent au suivi de présence, à la notation, à la gestion des cours, à la publication de supports, à l’organisation des groupes et séances, à l’analyse de progression, aux exports de rapports, aux contrôles de sécurité et à l’administration des comptes. Tapiz n’utilise pas les données académiques pour la publicité, le profilage marketing ou la vente à des tiers.\n\nLes tableaux de bord sont visibles uniquement par les utilisateurs autorisés. Un étudiant voit ses propres données, un assistant voit les groupes qu’il gère et un administrateur peut disposer d’une vue plus large selon les permissions attribuées."
       },
       {
-        "title": "4. Conservation et suppression des données",
-        "text": "Les données sont conservées tant que le compte est actif. Sur demande, les données peuvent être supprimées dans les 30 jours."
+        "title": "4. Base juridique et rôles",
+        "text": "Le traitement peut reposer sur un contrat avec l’établissement, l’intérêt légitime d’exploiter une plateforme sûre et fiable, les obligations légales applicables ou le consentement lorsque la loi ou l’établissement l’exige. La base exacte dépend du pays, du type d’établissement et des règles internes.\n\nLorsque Tapiz est utilisé pour l’enseignement, l’établissement est généralement responsable du traitement et Tapiz Labs agit comme sous-traitant. Pour l’assistance, la sécurité de la plateforme, les communications de service et le site public, Tapiz Labs peut agir comme responsable de traitement indépendant."
       },
       {
-        "title": "5. Cookies",
-        "text": "Nous utilisons uniquement les cookies techniques nécessaires au fonctionnement de l'application. Nous n'utilisons pas de cookies de suivi tiers."
+        "title": "5. Partage et sous-traitants",
+        "text": "Nous ne vendons pas les données. Elles ne sont partagées que pour fournir le service, suivre les instructions de l’établissement, assurer l’assistance, l’hébergement, la sécurité, les notifications de service, les sauvegardes ou respecter une obligation légale. L’accès est limité aux personnes et systèmes qui en ont besoin.\n\nLorsque nous utilisons des sous-traitants pour l’infrastructure, le monitoring, l’envoi d’emails ou le stockage, nous choisissons des prestataires offrant des garanties techniques et organisationnelles appropriées."
       },
       {
-        "title": "6. Vos droits",
-        "text": "Vous avez le droit d'accéder, de rectifier et de supprimer vos données. Pour toute demande, contactez l'administrateur de votre institution."
+        "title": "6. Sécurité et contrôle d’accès",
+        "text": "Tapiz applique des mesures techniques et organisationnelles : chiffrement en transit, contrôle d’accès par rôle, authentification à deux facteurs, journaux d’audit, privilèges administratifs limités, sauvegardes et supervision des flux critiques.\n\nAucun système n’est totalement exempt de risque. Nous améliorons régulièrement les contrôles, surveillons les signaux d’incident, limitons l’accès aux données et encourageons les établissements à utiliser des mots de passe forts, la 2FA et des procédures claires de gestion des rôles."
       },
       {
-        "title": "7. Modifications de la politique",
-        "text": "Vous serez informé de toute modification de la politique de confidentialité via le système de notification intégré à l'application."
+        "title": "7. Conservation, archivage et suppression",
+        "text": "Les données sont conservées aussi longtemps que nécessaire pour fournir le service, exécuter les obligations contractuelles, maintenir les dossiers académiques, effectuer des contrôles de sécurité, résoudre des litiges et respecter les obligations légales.\n\nSur demande de l’établissement ou selon les paramètres du compte, les données peuvent être supprimées, anonymisées ou exportées. Les sauvegardes peuvent conserver des données pendant une période limitée uniquement pour la reprise, la continuité et la sécurité."
+      },
+      {
+        "title": "8. Cookies et stockage local",
+        "text": "Nous utilisons des cookies et du stockage local nécessaires à la connexion, à la session, à la prévention des abus, aux préférences de langue et de thème et au fonctionnement de base de l’application. Ces mécanismes ne servent pas à vendre des données ni à diffuser de la publicité de tiers.\n\nSi des outils analytiques ou marketing supplémentaires sont ajoutés, ils seront clairement identifiés et utilisés uniquement conformément au droit applicable et aux paramètres de consentement requis."
+      },
+      {
+        "title": "9. Droits des utilisateurs",
+        "text": "Selon la loi applicable, vous pouvez disposer de droits d’accès, de rectification, de suppression, de limitation, de portabilité, d’opposition et de retrait du consentement. Pour les données académiques, le premier contact est généralement l’administrateur de votre établissement.\n\nLorsque la demande concerne des données contrôlées par l’établissement, Tapiz Labs fournit une assistance technique raisonnable. Lorsque la demande concerne des données contrôlées par Tapiz Labs, nous la traitons dans un délai raisonnable conformément au droit applicable."
+      },
+      {
+        "title": "10. Transferts internationaux et conformité",
+        "text": "Selon l’infrastructure et le contrat, les données peuvent être traitées dans différentes juridictions. Lorsqu’un transfert a lieu hors de votre pays ou région, nous appliquons des garanties contractuelles, techniques et organisationnelles appropriées.\n\nTapiz est conçu autour de la minimisation des données, de la limitation des finalités, de l’accès contrôlé et de la traçabilité. Les établissements ayant des exigences de résidence des données, DPA, SLA ou sécurité supplémentaire peuvent les définir par contrat."
+      },
+      {
+        "title": "11. Modifications et contact",
+        "text": "Cette politique peut être mise à jour lors de l’ajout de fonctionnalités, d’un changement de traitement, d’une évolution réglementaire ou d’une amélioration des procédures de sécurité. Les changements importants seront annoncés dans l’application, par email ou sur le site.\n\nPour toute question relative à la confidentialité, à la sécurité ou aux demandes de données, contactez l’administrateur de votre établissement ou le canal d’assistance officiel de Tapiz Labs."
       }
     ],
     "termsSections": [
       {
         "title": "1. Acceptation des conditions",
-        "text": "En utilisant la plateforme Tapiz, vous acceptez ces conditions d'utilisation. Si vous n'êtes pas d'accord, veuillez ne pas utiliser la plateforme."
+        "text": "En utilisant Tapiz LMS, en créant un compte, en vous connectant ou en accédant aux fonctionnalités via un établissement, vous acceptez ces Conditions d’utilisation. Si vous ne les acceptez pas, vous ne devez pas utiliser la plateforme.\n\nCes conditions s’appliquent au site public, à l’application, aux panneaux d’administration, à la présence QR, aux feuilles de notes, aux rapports, à Tapiz Forms, à Tapiz Docs et aux services associés."
       },
       {
-        "title": "2. Utilisation du compte",
-        "text": "Chaque utilisateur est responsable de la sécurité de son compte. Le partage d'identifiants ou la création de comptes multiples est interdit."
+        "title": "2. Rôles et responsabilités",
+        "text": "Tapiz prend en charge plusieurs rôles : étudiants, assistants, enseignants et administrateurs. Chaque rôle dispose de permissions différentes et l’utilisateur doit respecter le cadre d’autorisation qui lui est attribué.\n\nL’établissement est responsable de l’attribution correcte des rôles, de la vérification de l’identité, de l’exactitude des données académiques saisies et des décisions internes prises à partir du système."
       },
       {
-        "title": "3. Intégrité académique",
-        "text": "Le système est conçu pour un enregistrement précis. Toute tentative de manipulation des relevés de présence ou de notes est interdite et peut avoir des conséquences académiques."
+        "title": "3. Comptes, authentification et sécurité",
+        "text": "L’utilisateur est responsable de la protection de ses identifiants, de l’utilisation d’un mot de passe fort et de l’activation des mesures de sécurité disponibles. Le partage de compte ou l’accès par un tiers n’est pas autorisé.\n\nTapiz peut restreindre temporairement l’accès en cas de soupçon d’abus, d’accès non autorisé, de contournement, de risque de sécurité ou de violation des présentes conditions."
       },
       {
-        "title": "4. Disponibilité du service",
-        "text": "Tapiz Labs s’efforce d’assurer une disponibilité 24h/24 et 7j/7. Les maintenances planifiées et les interruptions temporaires sont annoncées via la page de statut et les notifications dans l’application."
+        "title": "4. Utilisation autorisée",
+        "text": "La plateforme peut être utilisée à des fins éducatives, administratives et institutionnelles licites : présence, notation, communication pédagogique, organisation des supports, exports de rapports et analyses.\n\nIl est interdit d’attaquer les systèmes, d’extraire des données sans autorisation, de perturber les utilisateurs, d’introduire du code malveillant, de contourner les permissions, d’usurper une identité ou de compromettre l’intégrité des dossiers académiques."
       },
       {
-        "title": "5. Propriété intellectuelle",
-        "text": "Tous les logiciels, le design et le contenu de la plateforme sont la propriété de Tapiz Labs. La copie, la distribution ou la modification sans consentement est interdite."
+        "title": "5. Intégrité académique",
+        "text": "Tapiz vise à soutenir des enregistrements exacts et vérifiables. Les fausses présences, le partage de QR codes, la manipulation de notes, la saisie non autorisée de résultats ou les modifications non autorisées sont interdites.\n\nLes conséquences disciplinaires relèvent de l’établissement. Tapiz Labs peut fournir des journaux techniques pour vérifier un événement, analyser la sécurité ou résoudre un incident."
       },
       {
-        "title": "6. Limitation de responsabilité",
-        "text": "Tapiz Labs n'est pas responsable des dommages directs ou indirects découlant de l'utilisation ou de l'incapacité à utiliser la plateforme."
+        "title": "6. Contenu des utilisateurs et établissements",
+        "text": "Les utilisateurs et établissements conservent leurs droits sur les supports, documents, formulaires, réponses, commentaires et autres données ajoutés à la plateforme. Tapiz Labs n’en devient pas propriétaire.\n\nVous accordez à Tapiz Labs un droit limité de traiter ce contenu uniquement pour fournir le service, l’afficher dans l’application, générer des rapports, maintenir les sauvegardes, fournir l’assistance et assurer la maintenance technique."
       },
       {
-        "title": "7. Modifications des conditions",
-        "text": "Nous nous réservons le droit de modifier ces conditions. Les utilisateurs seront informés des changements importants via l'application."
+        "title": "7. Disponibilité et maintenance",
+        "text": "Tapiz Labs vise une plateforme stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter le service.\n\nLes maintenances planifiées sont annoncées à l’avance lorsque cela est possible. Les engagements SLA distincts ne s’appliquent que lorsqu’ils sont convenus avec un établissement."
+      },
+      {
+        "title": "8. Abonnements, plans et paiement",
+        "text": "Certaines fonctionnalités peuvent dépendre de plans payants ou de contrats institutionnels. Les plans, limites, prix, périodes d’essai et règles d’annulation sont indiqués dans l’application, l’offre commerciale ou le contrat.\n\nEn cas de non-paiement, Tapiz Labs peut limiter l’accès aux fonctionnalités payantes, suspendre le renouvellement ou placer l’espace de travail en lecture seule jusqu’à régularisation."
+      },
+      {
+        "title": "9. Intégrations et services tiers",
+        "text": "Tapiz peut prendre en charge SSO, SAML, API, exports PDF/CSV/Excel et connexions aux systèmes institutionnels. L’utilisation dépend des paramètres de l’établissement et des règles des tiers.\n\nTapiz Labs n’est pas responsable de la disponibilité, de la sécurité ou des changements des services tiers non contrôlés, mais s’efforce de maintenir des intégrations stables et documentées."
+      },
+      {
+        "title": "10. Propriété intellectuelle",
+        "text": "Le logiciel, le design, l’interface, l’identité visuelle, la documentation, les logos et les solutions techniques de Tapiz appartiennent à Tapiz Labs ou à ses concédants. La copie, la rétro-ingénierie, la revente ou la création d’un produit concurrent à partir d’un accès non autorisé est interdite.\n\nCes conditions accordent un droit limité, révocable et non transférable d’utiliser la plateforme selon votre rôle, votre plan et le contrat institutionnel."
+      },
+      {
+        "title": "11. Limitation de responsabilité",
+        "text": "Tapiz est une plateforme technique de gestion de l’enseignement. L’établissement reste responsable des décisions académiques, des règles internes, de l’interprétation finale des notes, des décisions de présence et de la communication avec les étudiants.\n\nDans la mesure permise par la loi, Tapiz Labs n’est pas responsable des dommages indirects, pertes de profit, pertes de données dues à une mauvaise utilisation, décisions institutionnelles ou événements hors de son contrôle raisonnable."
+      },
+      {
+        "title": "12. Modifications, résiliation et contact",
+        "text": "Tapiz Labs peut mettre à jour ces conditions lorsque le produit évolue, que de nouvelles fonctionnalités sont ajoutées, que la réglementation change ou que les procédures de sécurité sont améliorées.\n\nUn utilisateur ou établissement peut cesser d’utiliser la plateforme selon le plan, le contrat et les règles d’export. Pour toute question, contactez le canal officiel d’assistance de Tapiz Labs."
       }
-    ]
+    ],
+    "legalIntro": "Ces documents expliquent comment Tapiz LMS traite les données, comment la plateforme peut être utilisée et quelles obligations s’appliquent aux utilisateurs, aux équipes pédagogiques et aux établissements.",
+    "backToLanding": "Retour au landing",
+    "copyright": "© 2026 Tapiz LMS by Tapiz Labs | Tous droits réservés."
   },
   "common": {
     "available": "Disponible"

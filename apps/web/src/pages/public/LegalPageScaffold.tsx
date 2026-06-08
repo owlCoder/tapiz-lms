@@ -6,16 +6,30 @@ import { LanguageSwitcher } from "../../shared/components/ui/LanguageSwitcher";
 
 export type LegalSection = { title: string; text: string };
 
+function LegalParagraphs({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\n\s*\n/).filter(Boolean).map((paragraph) => (
+        <p key={paragraph} className="text-sm leading-7 text-[var(--color-txt-2)]">{paragraph}</p>
+      ))}
+    </>
+  );
+}
+
 export function LegalPageScaffold({
   canonical,
   title,
   intro,
   sections,
+  lastUpdated,
+  backLabel,
 }: {
   canonical: string;
   title: string;
   intro: string;
   sections: LegalSection[];
+  lastUpdated: string;
+  backLabel: string;
 }) {
   const { theme, setTheme } = useTheme();
 
@@ -51,17 +65,18 @@ export function LegalPageScaffold({
             <div className="max-w-3xl">
               <div className="kicker">// legal</div>
               <h1 className="mt-3 text-4xl font-semibold tracking-[-0.05em] text-[var(--color-txt-1)] md:text-5xl">{title}</h1>
-              <p className="mt-4 text-base leading-7 text-[var(--color-txt-2)]">{intro}</p>
+              <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--color-txt-2)]">{intro}</p>
+              <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-[var(--color-txt-3)]">{lastUpdated}</p>
             </div>
             <Button variant="secondary" onClick={() => { window.location.href = "/"; }}>
-              Nazad na landing
+              {backLabel}
             </Button>
           </div>
 
-          <div className="grid gap-5">
+          <div className="grid gap-5 pb-12">
             {sections.map((section) => (
               <SectionCard key={section.title} title={section.title} className="border-[var(--color-border)]">
-                <p className="text-sm leading-7 text-[var(--color-txt-2)]">{section.text}</p>
+                <div className="grid gap-3"><LegalParagraphs text={section.text} /></div>
               </SectionCard>
             ))}
           </div>

@@ -421,3 +421,17 @@ html {
   transform: translateY(-2px);
   border-color: var(--color-border-hi);
 }
+
+/* Landing v6 shared control sizing. */
+.tapiz-back-to-top {
+  width: 2.35rem !important;
+  height: 2.35rem !important;
+  right: 1.15rem !important;
+  bottom: 1.15rem !important;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--color-primary-300) 34%, var(--color-border-hi)) !important;
+}
+
+.tapiz-back-to-top svg {
+  width: 0.85rem !important;
+  height: 0.85rem !important;
+}

@@ -78,13 +78,13 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
           {env.VITE_DEV_ENV === "true" && (
             <div className="login-dev-banner mb-4 flex items-start gap-2.5 px-4 py-3 bg-primary-50 border border-primary-200 rounded-xl text-sm text-primary-800">
               <div className="pt-0.5 shrink-0"><Info size={15} className="text-primary-500" /></div>
-              <div>
+              <div className='text-primary-500'>
                 <p className="font-semibold">{t("login.devEnv", "Test environment")}</p>
                 <p className="text-primary-700 text-xs mt-0.5">
                   {t("login.devEnvDesc", "This is a development version. Data is not real.")}
                 </p>
                 <p className="text-primary-700 text-xs mt-2">
-                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href={env.VITE_PROD_URL ?? "https://tapiz.rs"}>Tapiz LMS</a>.
+                  {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href={env.VITE_PROD_URL ?? "https://tapiz.site"}>Tapiz LMS</a>.
                 </p>
                 <br />
                 <h3 className="font-medium">{t("login.testAccounts", "Test accounts")}</h3>

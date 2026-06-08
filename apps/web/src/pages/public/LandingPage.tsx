@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   Activity,
@@ -29,7 +29,6 @@ import {
   Sun,
   Table,
   UserCheck,
-  Users,
   X,
 } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
@@ -359,53 +358,6 @@ function WorkflowSection() {
 
 
 
-function AudienceSection() {
-  const { t } = useNamespace("landing");
-  const groups = [
-    {
-      label: t("features.tabs.assistants"),
-      icon: <UserCheck size={19} />,
-      title: t("features.assistants.headline"),
-      description: t("features.assistants.description"),
-      items: [t("features.assistants.qr.title"), t("features.assistants.scores.title"), t("features.assistants.analytics.title")],
-    },
-    {
-      label: t("features.tabs.students"),
-      icon: <Users size={19} />,
-      title: t("features.students.headline"),
-      description: t("features.students.description"),
-      items: [t("features.students.qr.title"), t("features.students.results.title"), t("features.students.calendar.title")],
-    },
-    {
-      label: t("features.tabs.security"),
-      icon: <Shield size={19} />,
-      title: t("features.security.headline"),
-      description: t("features.security.description"),
-      items: [t("features.security.twofa.title"), t("features.security.qr.title"), t("features.security.audit.title")],
-    },
-  ];
-
-  return (
-    <section className="lp-section lp-audience-section">
-      <div className="lp-container">
-        <SectionHeader eyebrow={t("audience.eyebrow")} title={t("audience.title")} description={t("audience.description")} align="center" />
-        <div className="lp-audience-grid">
-          {groups.map((group, index) => (
-            <article key={group.label} className={`lp-audience-card is-${index}`}>
-              <div className="lp-feature-icon">{group.icon}</div>
-              <small>{group.label}</small>
-              <h3>{group.title}</h3>
-              <p>{group.description}</p>
-              <ul>
-                {group.items.map((item) => <li key={item}><Check size={14} />{item}</li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function ModulesSection() {
   const { t } = useNamespace("landing");
@@ -784,8 +736,6 @@ function FooterLink({ href, icon, children }: { href: string; icon: ReactNode; c
 
 function LandingFooter() {
   const { t } = useNamespace("landing");
-  const year = useMemo(() => new Date().getFullYear(), []);
-
   return (
     <footer className="lp-footer">
       <div className="lp-container lp-footer-grid">
@@ -816,7 +766,7 @@ function LandingFooter() {
         </nav>
       </div>
       <div className="lp-container lp-footer-bottom">
-        <span>© {year} Tapiz LMS</span>
+        <span>{t("footer.copyright")}</span>
         <span>{t("footer.status")}</span>
       </div>
     </footer>
@@ -840,7 +790,7 @@ function BackToTopButton() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={`tapiz-back-to-top ${visible ? "is-visible" : ""}`}
     >
-      <ArrowRight size={16} />
+      <ArrowRight size={14} />
     </button>
   );
 }
@@ -860,7 +810,6 @@ export default function LandingPage() {
         <OperationsSection />
         <WorkflowSection />
         <IntegrationsSection />
-        <AudienceSection />
         <ModulesSection />
         <ComparisonSection rows={whyRows} />
         <AttendanceControlSection />

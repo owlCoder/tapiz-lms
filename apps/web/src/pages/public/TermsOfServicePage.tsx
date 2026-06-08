@@ -9,8 +9,10 @@ export default function TermsOfServicePage() {
     <LegalPageScaffold
       canonical="/terms-of-service"
       title={t("footer.termsTitle")}
-      intro={t("footer.tagline")}
+      intro={t("footer.legalIntro")}
       sections={sections}
+      lastUpdated={t("footer.lastUpdated")}
+      backLabel={t("footer.backToLanding")}
     />
   );
 }

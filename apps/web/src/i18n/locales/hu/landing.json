@@ -440,67 +440,106 @@
     "privacyTitle": "Adatvédelmi irányelvek",
     "termsTitle": "Felhasználási feltételek",
     "legalPrefix": "TAPIZ LMS · JOGI INFORMÁCIÓK",
-    "lastUpdated": "Utolsó frissítés: 2026. január 1.",
+    "lastUpdated": "Utolsó frissítés: 2026. június 8.",
     "privacySections": [
       {
-        "title": "1. Milyen adatokat gyűjtünk",
-        "text": "Csak a rendszer működéséhez szükséges adatokat gyűjtjük: keresztnév, vezetéknév, akadémiai e-mail, hallgatói azonosító szám, valamint jelenléti és pontszámadatok."
+        "title": "1. Bevezetés és hatály",
+        "text": "Ez az Adatvédelmi irányelv bemutatja, hogyan kezeli a Tapiz Labs az adatokat a Tapiz LMS használata során, beleértve a nyilvános oldalt, az alkalmazást, az adminisztrációs felületeket, a QR-alapú jelenlétet, a ponttáblákat, a Tapiz Forms, a Tapiz Docs és a kapcsolódó szolgáltatásokat.\n\nA Tapiz LMS oktatási intézmények számára készült. A legtöbb esetben az intézmény határozza meg az akadémiai adatkezelés célját, a Tapiz Labs pedig a technikai platformot, biztonságot, tárhelyet, támogatást és működési funkciókat biztosítja."
       },
       {
-        "title": "2. Hogyan használjuk fel az adatokat",
-        "text": "Az adatokat a jelenlétkövetéshez, pontozáshoz és elemzéshez használjuk az Ön intézményén belül. Nem adjuk el, nem osztjuk meg és nem használjuk fel marketing célokra."
+        "title": "2. Kezelt adatok",
+        "text": "A szolgáltatás működéséhez szükséges adatokat kezeljük: név, intézményi vagy munkahelyi email, szerepkör, szak, csoport, tantárgy, hallgatói azonosító vagy más intézményi azonosító, órák, jelenlét, pontszámok, tevékenységi eredmények, oktatói megjegyzések és intézményi munkaszervezési adatok.\n\nTechnikai adatokat is kezelünk, például bejelentkezési időt, IP-címet, böngészőtípust, auditnapló-eseményeket, hitelesítési kísérleteket, nyelvi és téma-beállításokat, valamint biztonsághoz és hibakereséshez szükséges diagnosztikai naplókat."
       },
       {
-        "title": "3. Adatbiztonság",
-        "text": "Minden adat titkosított: átvitel során TLS 1.3, tároláskor AES-256. A hozzáférés kizárólag az arra jogosult intézményi felhasználókra korlátozódik."
+        "title": "3. Az adatkezelés céljai",
+        "text": "Az adatokat jelenlétvezetésre, pontozásra, tantárgykezelésre, tananyagok közzétételére, csoportok és alkalmak szervezésére, előrehaladási elemzésekre, riportexportokra, biztonsági ellenőrzésekre és fiókadminisztrációra használjuk. A Tapiz nem használ akadémiai adatokat reklámra, marketingprofilozásra vagy értékesítésre.\n\nAz elemzések csak jogosult felhasználóknak láthatók. A hallgató a saját adatait látja, az asszisztens az általa kezelt csoportokat, az intézményi adminisztrátor pedig a jogosultságának megfelelő szélesebb képet."
       },
       {
-        "title": "4. Adatmegőrzés és törlés",
-        "text": "Az adatok megőrzése a fiók aktív állapotáig tart. Kérésre az adatok 30 napon belül törölhetők."
+        "title": "4. Jogalap és szerepek",
+        "text": "Az adatkezelés alapja lehet az intézménnyel kötött szerződés, a biztonságos és megbízható platform működtetéséhez fűződő jogos érdek, jogi kötelezettség vagy hozzájárulás, ha azt jogszabály vagy intézményi szabály megköveteli.\n\nAz oktatási folyamatban az intézmény általában adatkezelő, a Tapiz Labs pedig adatfeldolgozó. Támogatás, platformbiztonság, szolgáltatási kommunikáció és a nyilvános weboldal esetében a Tapiz Labs önálló adatkezelőként járhat el."
       },
       {
-        "title": "5. Sütik (cookie-k)",
-        "text": "Csak az alkalmazás működéséhez szükséges technikai sütiket használunk. Nem használunk harmadik fél általi követő sütiket."
+        "title": "5. Megosztás és alvállalkozók",
+        "text": "Az adatokat nem értékesítjük. Adatmegosztás csak a szolgáltatás nyújtásához, intézményi utasítás teljesítéséhez, támogatáshoz, tárhelyhez, biztonsághoz, szolgáltatási értesítésekhez, biztonsági mentéshez vagy jogi kötelezettséghez szükséges mértékben történik.\n\nInfrastruktúra, monitoring, emailküldés vagy tárolás esetén olyan alvállalkozókat választunk, amelyek megfelelő technikai és szervezési védelmet biztosítanak, és adatokat kizárólag engedélyezett célból kezelnek."
       },
       {
-        "title": "6. Az Ön jogai",
-        "text": "Önnek joga van hozzáférni, helyesbíteni és törölni az adatait. Kéréseivel forduljon intézménye adminisztrátorához."
+        "title": "6. Biztonság és hozzáférés",
+        "text": "A Tapiz technikai és szervezési védelmi intézkedéseket alkalmaz: titkosítás átvitel közben, szerepköralapú hozzáférés, kétfaktoros hitelesítés, auditnapló, korlátozott adminjogok, biztonsági mentések és kritikus szolgáltatási folyamatok felügyelete.\n\nEgyetlen rendszer sem kockázatmentes. Folyamatosan fejlesztjük a kontrollokat, figyeljük az incidensjeleket, korlátozzuk az adathozzáférést, és javasoljuk az intézményeknek az erős jelszavak, a 2FA és a tiszta szerepkörkezelési folyamatok használatát."
       },
       {
-        "title": "7. Irányelvek változása",
-        "text": "Minden adatvédelmi irányelv változásról értesítjük az alkalmazáson belüli értesítő rendszeren keresztül."
+        "title": "7. Megőrzés, archiválás és törlés",
+        "text": "Az adatokat addig őrizzük meg, ameddig szükséges a szolgáltatáshoz, szerződéses kötelezettségekhez, akadémiai nyilvántartásokhoz, biztonsági ellenőrzésekhez, viták rendezéséhez és jogi kötelezettségekhez.\n\nIntézményi kérésre vagy fiókbeállítás szerint az adatok törölhetők, anonimizálhatók vagy exportálhatók. A biztonsági mentések korlátozott ideig tartalmazhatnak adatokat, kizárólag helyreállítási, folytonossági és biztonsági célból."
+      },
+      {
+        "title": "8. Sütik és helyi tárhely",
+        "text": "Olyan sütiket és helyi tárhelyet használunk, amelyek szükségesek a bejelentkezéshez, munkamenethez, visszaélés-megelőzéshez, nyelvi és téma-beállításokhoz, valamint az alkalmazás alapműködéséhez. Ezeket nem használjuk adateladásra vagy harmadik féltől származó hirdetésekre.\n\nHa később további analitikai vagy marketingeszközök jelennek meg, azokat egyértelműen jelezzük, és csak a vonatkozó jogszabályoknak és hozzájárulási beállításoknak megfelelően használjuk."
+      },
+      {
+        "title": "9. Felhasználói jogok",
+        "text": "A vonatkozó jogtól függően joga lehet hozzáféréshez, helyesbítéshez, törléshez, korlátozáshoz, adathordozhatósághoz, tiltakozáshoz és hozzájárulás visszavonásához. Akadémiai adatok esetén az első kapcsolattartó általában az intézményi adminisztrátor.\n\nHa a kérés intézmény által kezelt adatra vonatkozik, a Tapiz Labs ésszerű technikai segítséget nyújt az intézménynek. Ha a kérés Tapiz Labs által kezelt adatra vonatkozik, ésszerű határidőn belül, a jogszabályok szerint kezeljük."
+      },
+      {
+        "title": "10. Nemzetközi adattovábbítás és megfelelés",
+        "text": "Az infrastruktúrától és az intézményi szerződéstől függően adatok több joghatóságban is kezelhetők. Országon vagy régión kívüli adattovábbítás esetén megfelelő szerződéses, technikai és szervezési garanciákat alkalmazunk.\n\nA Tapiz adatminimalizálásra, célhoz kötöttségre, ellenőrzött hozzáférésre és auditálhatóságra épül. Egyedi adatrezidencia, DPA, SLA vagy biztonsági igények külön szerződésben rögzíthetők."
+      },
+      {
+        "title": "11. Változások és kapcsolat",
+        "text": "Az irányelvet frissíthetjük új funkciók, adatkezelési változások, jogszabályi megfelelés vagy biztonsági eljárások fejlesztése miatt. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nAdatvédelmi, biztonsági vagy adatkérési ügyekben forduljon intézménye adminisztrátorához vagy a Tapiz Labs hivatalos támogatási csatornájához."
       }
     ],
     "termsSections": [
       {
-        "title": "1. A feltételek elfogadása",
-        "text": "A Tapiz platform használatával Ön elfogadja jelen felhasználási feltételeket. Ha nem ért egyet, kérjük, ne használja a platformot."
+        "title": "1. Feltételek elfogadása",
+        "text": "A Tapiz LMS használatával, fiók létrehozásával, bejelentkezéssel vagy intézményi hozzáféréssel elfogadja ezeket a Felhasználási feltételeket. Ha nem fogadja el őket, ne használja a platformot.\n\nA feltételek a nyilvános weboldalra, alkalmazásra, adminisztrációs felületekre, QR-jelenlétre, ponttáblákra, riportokra, Tapiz Forms, Tapiz Docs és kapcsolódó szolgáltatásokra vonatkoznak."
       },
       {
-        "title": "2. Fiókhasználat",
-        "text": "Minden felhasználó felelős fiókja biztonságáért. A hitelesítő adatok megosztása vagy több fiók létrehozása tilos."
+        "title": "2. Szerepkörök és felelősségek",
+        "text": "A Tapiz több szerepkört támogat, például hallgatókat, asszisztenseket, oktatókat és intézményi adminisztrátorokat. Minden szerepkör eltérő jogosultságokkal rendelkezik, és a felhasználó csak a számára kijelölt keretek között használhatja a platformot.\n\nAz intézmény felelős a szerepkörök megfelelő kiosztásáért, az identitás ellenőrzéséért, a bevitt akadémiai adatok pontosságáért és a rendszerből származó adatok alapján hozott belső döntésekért."
       },
       {
-        "title": "3. Tudományos integritás",
-        "text": "A rendszer a pontos nyilvántartás érdekében készült. A jelenléti vagy pontszámadatok manipulálására irányuló bármely kísérlet tilos, és tudományos következményekkel járhat."
+        "title": "3. Fiókok, hitelesítés és biztonság",
+        "text": "A felhasználó felelős a belépési adatok védelméért, erős jelszó használatáért és a rendelkezésre álló biztonsági intézkedések aktiválásáért. Fiók megosztása, hozzáférés kölcsönadása vagy harmadik személy beléptetése nem megengedett.\n\nA Tapiz ideiglenesen korlátozhatja a hozzáférést visszaélés, jogosulatlan hozzáférés, megkerülési kísérlet, biztonsági kockázat vagy feltételszegés gyanúja esetén."
       },
       {
-        "title": "4. Szolgáltatás elérhetősége",
-        "text": "A Tapiz Labs törekszik a 24/7-es rendelkezésre állás biztosítására. A tervezett karbantartásokat és az ideiglenes megszakításokat az állapotoldalon és az alkalmazáson belüli értesítésekben jelezzük."
+        "title": "4. Megengedett használat",
+        "text": "A platform jogszerű oktatási, adminisztratív és intézményi célokra használható: jelenlét, pontozás, oktatási kommunikáció, anyagok kezelése, riportexport és analitika.\n\nTilos rendszertámadás, jogosulatlan adatkinyerés, más felhasználók zavarása, rosszindulatú kód bevitele, jogosultságok megkerülése, személyazonosság hamisítása vagy az akadémiai nyilvántartás integritásának veszélyeztetése."
       },
       {
-        "title": "5. Szellemi tulajdon",
-        "text": "A szoftver, a design és a platform tartalma a Tapiz Labs tulajdona. Másolás, terjesztés vagy módosítás engedély nélkül tilos."
+        "title": "5. Akadémiai integritás",
+        "text": "A Tapiz pontos és ellenőrizhető nyilvántartások támogatására készült. Hamis jelenlét, QR-kód megosztása, pontszám manipulálása, jogosulatlan eredménybevitel vagy adatmódosítás tilos.\n\nAz akadémiai szabályszegés következményeit az intézmény határozza meg saját szabályzata szerint. A Tapiz Labs technikai naplókat adhat át az intézménynek eseményellenőrzéshez, biztonsági elemzéshez vagy incidenskezeléshez."
       },
       {
-        "title": "6. Felelősség korlátozása",
-        "text": "A Tapiz Labs nem vállal felelősséget a közvetlen vagy közvetett károkért, amelyek a platform használatából vagy használatának képtelenségéből erednek."
+        "title": "6. Felhasználói és intézményi tartalom",
+        "text": "A felhasználók és intézmények megtartják jogaikat a tananyagok, dokumentumok, űrlapok, válaszok, megjegyzések és más feltöltött adatok felett. A Tapiz Labs nem szerzi meg ezek tulajdonjogát.\n\nA Tapiz Labs korlátozott jogot kap arra, hogy ezt a tartalmat kizárólag a szolgáltatás nyújtásához, alkalmazásbeli megjelenítéshez, riportokhoz, mentésekhez, támogatáshoz és technikai karbantartáshoz kezelje."
       },
       {
-        "title": "7. A feltételek módosítása",
-        "text": "Fenntartjuk a jogot jelen feltételek módosítására. A felhasználókat az alkalmazáson keresztül értesítjük a jelentős változásokról."
+        "title": "7. Elérhetőség és karbantartás",
+        "text": "A Tapiz Labs stabil, gyors és elérhető platformra törekszik. Tervezett karbantartás, átmeneti leállás, hálózati hiba, harmadik fél függősége vagy más esemény azonban befolyásolhatja az elérhetőséget.\n\nA tervezett karbantartást lehetőség szerint előre jelezzük. Külön SLA-vállalások csak intézményi megállapodás esetén érvényesek."
+      },
+      {
+        "title": "8. Előfizetések, csomagok és fizetés",
+        "text": "Bizonyos funkciók csak fizetős csomagban vagy intézményi szerződésben érhetők el. A csomagok, limitek, árak, próbaidőszakok és lemondási szabályok az alkalmazásban, ajánlatban vagy szerződésben szerepelnek.\n\nNem teljesített fizetés esetén a Tapiz Labs korlátozhatja a fizetős funkciókat, felfüggesztheti a megújítást vagy olvasási módba helyezheti a munkaterületet."
+      },
+      {
+        "title": "9. Integrációk és harmadik felek",
+        "text": "A Tapiz támogathat SSO, SAML, API, PDF/CSV/Excel export és intézményi rendszerekkel való kapcsolatokat. Az integrációk használata függhet az intézményi beállításoktól és harmadik felek szabályaitól.\n\nA Tapiz Labs nem felel az általa nem kontrollált harmadik fél szolgáltatásainak elérhetőségéért, biztonságáért vagy változásaiért, de törekszik a stabil és jól dokumentált integrációkra."
+      },
+      {
+        "title": "10. Szellemi tulajdon",
+        "text": "A Tapiz szoftvere, dizájnja, felülete, márkaelemei, dokumentációja, logói és technikai megoldásai a Tapiz Labs vagy licencadói tulajdonát képezik. Másolás, visszafejtés, továbbértékesítés vagy versengő termék létrehozása jogosulatlan hozzáférés alapján tilos.\n\nA feltételek korlátozott, visszavonható és át nem ruházható használati jogot adnak a szerepkör, csomag és intézményi megállapodás szerint."
+      },
+      {
+        "title": "11. Felelősség korlátozása",
+        "text": "A Tapiz technikai platform az oktatási folyamatokhoz. Az intézmény felel az akadémiai döntésekért, szabályzatok pontosságáért, pontszámok végső értelmezéséért, jelenléti döntésekért és hallgatói kommunikációért.\n\nA jog által megengedett mértékben a Tapiz Labs nem felel közvetett károkért, elmaradt haszonért, helytelen használatból eredő adatvesztésért, intézményi döntésekért vagy ésszerű kontrollján kívüli eseményekért."
+      },
+      {
+        "title": "12. Változások, megszüntetés és kapcsolat",
+        "text": "A Tapiz Labs frissítheti a feltételeket termékváltozás, új funkció, jogszabályváltozás vagy biztonsági eljárás fejlesztése miatt. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nFelhasználó vagy intézmény a csomag, szerződés és adatexport szabályai szerint megszüntetheti a használatot. Kérdés esetén forduljon a Tapiz Labs hivatalos támogatási csatornájához."
       }
-    ]
+    ],
+    "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz LMS az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra, oktatói csapatokra és intézményekre.",
+    "backToLanding": "Vissza a landingre",
+    "copyright": "© 2026 Tapiz LMS by Tapiz Labs | Minden jog fenntartva."
   },
   "common": {
     "available": "Elérhető"
