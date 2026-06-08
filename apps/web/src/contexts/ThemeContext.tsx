@@ -6,7 +6,7 @@ import { themeSchema, type Theme } from "./ThemeContext.types";
 function applyThemeClass(t: Theme) {
   const root = document.documentElement;
   if (t === "dark") root.classList.add("dark");
-  else              root.classList.remove("dark");
+  else root.classList.remove("dark");
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -21,29 +21,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const setTheme = useCallback((t: Theme) => {
-    // Step 1: instantly freeze all CSS transitions so there's zero flash
-    const noTransition = document.createElement("style");
-    noTransition.id = "__theme-freeze__";
-    noTransition.textContent =
-      `*, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }`;
-    document.head.appendChild(noTransition);
+    setThemeState((current) => {
+      if (current === t) return current;
 
-    // Step 2: apply class synchronously — same tick, before React re-renders
-    applyThemeClass(t);
+      const root = document.documentElement;
+      root.classList.add("theme-transitioning");
+      applyThemeClass(t);
+      localStorage.setItem("ev-theme", t);
 
-    // Step 3: update React state and storage
-    setThemeState(t);
-    localStorage.setItem("ev-theme", t);
+      window.setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+      }, 520);
 
-    // Step 4: wait two frames (ensures browser has committed the new colors),
-    // then remove the freeze so transitions work normally again
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.getElementById("__theme-freeze__")?.remove();
-      });
+      return t;
     });
   }, []);
 
