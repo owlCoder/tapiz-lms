@@ -10,7 +10,7 @@ import type {
 export interface IQuizAttemptRepository {
   countAttempts(quizId: number, studentId: number): Promise<Result<number>>;
   findActiveAttempt(quizId: number, studentId: number): Promise<Result<QuizAttempt | null>>;
-  autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>>;
+  autoSubmitExpiredAttempt(attemptId: number): Promise<Result<void>>;
   createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>, durationMinutes?: number | null): Promise<Result<QuizAttempt>>;
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;

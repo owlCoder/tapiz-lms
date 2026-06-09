@@ -1,6 +1,6 @@
 import { eq, and, asc, isNull, inArray, count, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { quizAttempts, attemptAnswers, questions, questionOptions, quizzes } from "../../db/schema";
+import { quizAttempts, attemptAnswers, questions, questionOptions } from "../../db/schema";
 import { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -98,35 +98,19 @@ export class QuizAttemptLifecycleRepository {
     }
   }
 
-  async autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
+  // Auto-submit a single attempt the caller has already determined is expired.
+  // The caller (startAttempt) computes expiry in-memory from cached quiz.durationMinutes +
+  // active.startedAt, so no pre-SELECT is needed here — this keeps the start hot path lean
+  // (avoids an unconditional candidate scan on every quiz open).
+  async autoSubmitExpiredAttempt(attemptId: number): Promise<Result<void>> {
     try {
+      // Skip if a real submission is already buffered in Valkey (pending flush). Overwriting it
+      // with score=0 would permanently lose the student's real score.
+      const buffered = await getValkeyClient().exists(pendingSubmitKey(attemptId)).catch(() => 0);
+      if (buffered === 1) return Ok(undefined);
+
       const now = new Date();
-      // Find expired, unsubmitted attempt IDs first so we can exclude any that are already
-      // sitting in the Valkey write-buffer (real score pending flush). Overwriting a buffered
-      // submission with score=0 would permanently lose the student's real score.
-      const candidateRows = await this.db.execute(sql`
-        SELECT qa.id
-        FROM ${quizAttempts} AS qa
-        JOIN ${quizzes} AS qz ON qz.id = qa.quiz_id
-        WHERE
-          qa.quiz_id = ${quizId}
-          AND qa.student_id = ${studentId}
-          AND qa."submittedAt" IS NULL
-          AND qz."durationMinutes" IS NOT NULL
-          AND qa."startedAt" + qz."durationMinutes" * interval '1 minute' <= ${now}
-      `);
-
-      const candidates = (candidateRows.rows as Array<{ id: number }>).map(r => Number(r.id));
-      if (candidates.length === 0) return Ok(undefined);
-
-      // Filter out any attempt that has a pending buffer submission in Valkey.
-      const valkey = getValkeyClient();
-      const pendingChecks = await Promise.all(
-        candidates.map(id => valkey.exists(pendingSubmitKey(id)).catch(() => 0)),
-      );
-      const toUpdate = candidates.filter((_, i) => pendingChecks[i] === 0);
-      if (toUpdate.length === 0) return Ok(undefined);
-
+      // WHERE submittedAt IS NULL = idempotency guard (concurrent auto-submit / flush is safe).
       await this.db.execute(sql`
         UPDATE ${quizAttempts} AS qa
         SET
@@ -137,13 +121,12 @@ export class QuizAttemptLifecycleRepository {
             FROM jsonb_array_elements_text(qa."questionOrder") AS elem
             JOIN ${questions} q ON q.id = elem::int
           )
-        WHERE
-          qa.id = ANY(${toUpdate}::int[])
+        WHERE qa.id = ${attemptId}
           AND qa."submittedAt" IS NULL
       `);
       return Ok(undefined);
     } catch (err) {
-      this.logger.error("[QuizAttemptLifecycleRepository.autoSubmitExpiredAttempts]", err);
+      this.logger.error("[QuizAttemptLifecycleRepository.autoSubmitExpiredAttempt]", err);
       return Err("Greška pri automatskoj predaji", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
