@@ -4,8 +4,7 @@ import { localVersionStorage } from "../../utils/scoresheetVersions";
 import { SheetFull } from "../../shared/models/SheetFull";
 import { SheetVersionSummary, SheetVersion } from "../../shared/models/SheetVersion";
 import apiClient from "../../client/apiClient";
-
-const MAX_VERSIONS = 30;
+import { getTapizSdkConfig } from "../../config/sdkConfig";
 
 export const sheetVersionService = {
 
@@ -23,7 +22,7 @@ export const sheetVersionService = {
   list: async (sheetId: number): Promise<SheetVersionSummary[]> => {
     try {
       const res = await apiClient.get<SheetVersionSummary[]>('/versions', { params: { sheetId } });
-      return res.data.slice(0, MAX_VERSIONS);
+      return res.data.slice(0, getTapizSdkConfig().scoreSheets.maxVersions);
     } catch {
       return localVersionStorage.list(sheetId);
     }

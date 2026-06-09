@@ -1,9 +1,12 @@
 // LocalStorage-backed version snapshot storage for score sheets.
 // Versions are created automatically; manual save/delete is not exposed.
 import { z } from "zod";
+import { getTapizSdkConfig } from "../config/sdkConfig";
 
-const LS_KEY = (sheetId: number) => `sheet_versions_${sheetId}`;
-const MAX_VERSIONS = 30;
+const storageKey = (sheetId: number) => {
+  const { localVersionStorageKeyPrefix } = getTapizSdkConfig().scoreSheets;
+  return `${localVersionStorageKeyPrefix}_${sheetId}`;
+};
 const cache = new Map<number, LocalVersion[]>();
 
 const localVersionSchema = z.object({
@@ -31,7 +34,7 @@ export const localVersionStorage = {
     const cached = cache.get(sheetId);
     if (cached) return cached;
     try {
-      const parsed = localVersionsSchema.parse(JSON.parse(localStorage.getItem(LS_KEY(sheetId)) ?? "[]")) as LocalVersion[];
+      const parsed = localVersionsSchema.parse(JSON.parse(localStorage.getItem(storageKey(sheetId)) ?? "[]")) as LocalVersion[];
       cache.set(sheetId, parsed);
       return parsed;
     } catch {
@@ -47,14 +50,15 @@ export const localVersionStorage = {
       sheetId,
       label,
       createdAt: new Date().toISOString(),
-      createdByName: "Auto",
+      createdByName: getTapizSdkConfig().scoreSheets.autoVersionCreatedByName,
       snapshot,
     };
-    // Keep newest MAX_VERSIONS, drop oldest first
-    const updated = [newVersion, ...existing].slice(0, MAX_VERSIONS);
+    // Keep newest configured versions, drop oldest first.
+    const { maxVersions } = getTapizSdkConfig().scoreSheets;
+    const updated = [newVersion, ...existing].slice(0, maxVersions);
     cache.set(sheetId, updated);
     try {
-      localStorage.setItem(LS_KEY(sheetId), JSON.stringify(updated));
+      localStorage.setItem(storageKey(sheetId), JSON.stringify(updated));
     } catch {
       // Ignore quota errors; in-memory cache keeps current session usable.
     }
@@ -90,7 +94,7 @@ export const localVersionStorage = {
     const updated = localVersionStorage.getAll(sheetId).filter(x => x.id !== versionId);
     cache.set(sheetId, updated);
     try {
-      localStorage.setItem(LS_KEY(sheetId), JSON.stringify(updated));
+      localStorage.setItem(storageKey(sheetId), JSON.stringify(updated));
     } catch {
       // Ignore quota errors; in-memory cache keeps current session usable.
     }

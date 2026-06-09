@@ -1,3 +1,5 @@
+import { configureTapizSdkConfig, TapizSdkConfigOverrides } from "./sdkConfig";
+
 export interface TapizSdkEnv {
   VITE_API_URL: string;
   VITE_EXCEL_API_URL: string;
@@ -22,8 +24,19 @@ function resolveEnvValue(key: keyof TapizSdkEnv): string | undefined {
   return configuredEnv[key] ?? readImportMetaEnv()[key];
 }
 
-export function configureTapizSdk(env: Partial<TapizSdkEnv>): void {
-  configuredEnv = { ...configuredEnv, ...env };
+export interface ConfigureTapizSdkOptions {
+  env?: Partial<TapizSdkEnv>;
+  config?: TapizSdkConfigOverrides;
+}
+
+export function configureTapizSdk(options: Partial<TapizSdkEnv> | ConfigureTapizSdkOptions): void {
+  if ("env" in options || "config" in options) {
+    configuredEnv = { ...configuredEnv, ...(options.env ?? {}) };
+    if (options.config) configureTapizSdkConfig(options.config);
+    return;
+  }
+
+  configuredEnv = { ...configuredEnv, ...options };
 }
 
 export function getTapizSdkEnv(): TapizSdkEnv {

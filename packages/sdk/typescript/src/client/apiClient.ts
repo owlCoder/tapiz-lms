@@ -2,6 +2,7 @@
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import { env } from "../config/env";
+import { getTapizSdkConfig } from "../config/sdkConfig";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 
 interface JwtClaims {
@@ -9,23 +10,24 @@ interface JwtClaims {
   role?: string;
 }
 
-const REFRESH_THRESHOLD_SECONDS = 30 * 60;
-
-// Backend `/auth/refresh` only issues new tokens for these roles; faculty_manager and
-// super_admin get a 403. Attempting refresh for them would fail and wipe a still-valid
-// token, kicking the user to /login mid-session — so skip refresh for unsupported roles.
-const REFRESHABLE_ROLES = new Set(["assistant", "student"]);
-
 let refreshInFlight: Promise<string | null> | null = null;
 
-const AUTH_ENDPOINTS = ["/auth/login", "/auth/refresh", "/auth/register", "/auth/verify-2fa", "/auth/admin/totp/init", "/auth/admin/totp/confirm"] as const;
-const SAFE_401_ENDPOINTS = ["/auth/2fa/totp/confirm"] as const;
-
 const isAuthEndpoint = (url?: string) =>
-  AUTH_ENDPOINTS.some((e) => url?.includes(e));
+  getTapizSdkConfig().auth.authEndpoints.some((endpoint) => url?.includes(endpoint));
+
+const getStoredToken = () => localStorage.getItem(getTapizSdkConfig().auth.tokenStorageKey);
+
+const removeStoredAuthState = () => {
+  const { tokenStorageKey, userStorageKey, facultyLogoUrlStorageKey, authUpdatedEventName } = getTapizSdkConfig().auth;
+  localStorage.removeItem(tokenStorageKey);
+  localStorage.removeItem(userStorageKey);
+  localStorage.removeItem(facultyLogoUrlStorageKey);
+  window.dispatchEvent(new Event(authUpdatedEventName));
+};
 
 async function tryRefreshToken(): Promise<string | null> {
-  const token = localStorage.getItem("token");
+  const config = getTapizSdkConfig().auth;
+  const token = localStorage.getItem(config.tokenStorageKey);
   if (!token) return null;
 
   try {
@@ -34,8 +36,8 @@ async function tryRefreshToken(): Promise<string | null> {
 
     if (secondsLeft <= 0) return null;
     // Unsupported roles can't refresh; keep using the token until it actually expires.
-    if (role && !REFRESHABLE_ROLES.has(role)) return token;
-    if (secondsLeft > REFRESH_THRESHOLD_SECONDS) return token;
+    if (role && !config.refreshableRoles.includes(role)) return token;
+    if (secondsLeft > config.refreshThresholdSeconds) return token;
   } catch {
     return null;
   }
@@ -45,35 +47,32 @@ async function tryRefreshToken(): Promise<string | null> {
       .post<{ token: string; role: string; firstName: string; lastName: string; facultyLogoUrl?: string | null }>(
         `${env.VITE_API_URL}/auth/refresh`,
         {},
-        { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } },
+        { headers: { Authorization: `Bearer ${localStorage.getItem(config.tokenStorageKey)}` } },
       )
       .then((res) => {
         const newToken = res.data.token;
-        localStorage.setItem("token", newToken);
+        localStorage.setItem(config.tokenStorageKey, newToken);
         if (res.data.facultyLogoUrl != null) {
-          localStorage.setItem("facultyLogoUrl", res.data.facultyLogoUrl);
+          localStorage.setItem(config.facultyLogoUrlStorageKey, res.data.facultyLogoUrl);
         }
-        const stored = localStorage.getItem("user");
+        const stored = localStorage.getItem(config.userStorageKey);
         if (stored) {
           try {
             const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));
             if (parsedUser.success) {
-              localStorage.setItem("user", JSON.stringify({ ...parsedUser.data, token: newToken }));
+              localStorage.setItem(config.userStorageKey, JSON.stringify({ ...parsedUser.data, token: newToken }));
             } else {
-              localStorage.removeItem("user");
+              localStorage.removeItem(config.userStorageKey);
             }
           } catch {
-            localStorage.removeItem("user");
+            localStorage.removeItem(config.userStorageKey);
           }
         }
-        window.dispatchEvent(new Event("auth-updated"));
+        window.dispatchEvent(new Event(config.authUpdatedEventName));
         return newToken;
       })
       .catch(() => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        localStorage.removeItem("facultyLogoUrl");
-        window.dispatchEvent(new Event("auth-updated"));
+        removeStoredAuthState();
         return null;
       })
       .finally(() => {
@@ -91,7 +90,7 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use(async (config) => {
   if (isAuthEndpoint(config.url)) {
-    const token = localStorage.getItem("token");
+    const token = getStoredToken();
     if (token) config.headers.Authorization = `Bearer ${token}`;
     return config;
   }
@@ -105,12 +104,9 @@ apiClient.interceptors.response.use(
   (res) => res,
   (err) => {
     const url = err.config?.url;
-    const isSafe = SAFE_401_ENDPOINTS.some((safe) => url?.includes(safe));
+    const isSafe = getTapizSdkConfig().auth.safe401Endpoints.some((safeEndpoint) => url?.includes(safeEndpoint));
     if (err.response?.status === 401 && !isAuthEndpoint(url) && !isSafe) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      localStorage.removeItem("facultyLogoUrl");
-      window.dispatchEvent(new Event("auth-updated"));
+      removeStoredAuthState();
     }
     return Promise.reject(err);
   },
@@ -123,7 +119,7 @@ apiClient.interceptors.response.use(
  */
 export async function ensureFreshToken(): Promise<string | null> {
   const fresh = await tryRefreshToken();
-  return fresh ?? localStorage.getItem("token");
+  return fresh ?? getStoredToken();
 }
 
 export default apiClient;
