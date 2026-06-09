@@ -97,7 +97,9 @@
     "pdfError": "Proverite vezu sa Tapiz PDF API servisom.",
     "locked": "Tabela zaključana.",
     "unlocked": "Tabela otključana.",
-    "lockError": "Greška pri zaključavanju tabele."
+    "lockError": "Greška pri zaključavanju tabele.",
+    "lockedAction": "Tabela je zaključana. Otključajte je da biste pravili izmene.",
+    "actionFailed": "Akcija nije uspela. Pokušajte ponovo."
   },
   "confirm": {
     "deleteColTitle": "Brisanje kolone",

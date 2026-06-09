@@ -5,10 +5,14 @@ import { applyFormulas } from "../../../utils/scoreSheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { qk } from "../../../shared/queryKeys";
+import { useToast } from "../../../shared/hooks/useToast";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { useAutoVersion } from "./useAutoVersion";
 
 export function useCellSaveQueue(activeSheetId: number | null) {
   const qc = useQueryClient();
+  const { showToast } = useToast();
+  const { t } = useNamespace("scoresheet");
   const [savingCell, setSavingCell] = useState(false);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
   const { scheduleVersion } = useAutoVersion(activeSheetId);
@@ -42,12 +46,18 @@ export function useCellSaveQueue(activeSheetId: number | null) {
         setSavingCell(true);
         try {
           await scoreSheetService.setCell(rowId, colId, value);
+        } catch (err) {
+          // The optimistic edit above is now wrong (save was rejected, e.g. sheet locked).
+          // Surface the reason and refetch so the grid reverts to the server's truth.
+          const status = (err as { status?: number } | null)?.status;
+          showToast(status === 423 ? t("toasts.lockedAction") : t("toasts.actionFailed"), false);
+          qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
         } finally {
           setSavingCell(false);
         }
       });
     },
-    [qc, activeSheetId, scheduleVersion],
+    [qc, activeSheetId, scheduleVersion, showToast, t],
   );
 
   return { savingCell, handleCellSave };
@@ -58,6 +68,8 @@ export function useColumnDragDrop(
   activeSheetId: number | null,
 ) {
   const qc = useQueryClient();
+  const { showToast } = useToast();
+  const { t } = useNamespace("scoresheet");
   const [dragColId, setDragColId] = useState<number | null>(null);
   const [dragOverColId, setDragOverColId] = useState<number | null>(null);
 
@@ -85,12 +97,14 @@ export function useColumnDragDrop(
 
       try {
         await scoreSheetService.reorderColumns(sheet.id, withPos.map((c) => c.id));
-      } catch {
-        // Roll back to the state before the optimistic update.
+      } catch (err) {
+        // Roll back to the state before the optimistic update, and tell the user why.
         if (previous) qc.setQueryData(qk.sheet(activeSheetId!), previous);
+        const status = (err as { status?: number } | null)?.status;
+        showToast(status === 423 ? t("toasts.lockedAction") : t("toasts.actionFailed"), false);
       }
     },
-    [qc, sheet, dragColId, activeSheetId],
+    [qc, sheet, dragColId, activeSheetId, showToast, t],
   );
 
   return { dragColId, dragOverColId, setDragColId, setDragOverColId, handleColDrop };

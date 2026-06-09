@@ -97,7 +97,9 @@
     "pdfError": "Check connection to Tapiz PDF API service.",
     "locked": "Sheet locked.",
     "unlocked": "Sheet unlocked.",
-    "lockError": "Error locking sheet."
+    "lockError": "Error locking sheet.",
+    "lockedAction": "Sheet is locked. Unlock it to make changes.",
+    "actionFailed": "Action failed. Please try again."
   },
   "confirm": {
     "deleteColTitle": "Delete column",

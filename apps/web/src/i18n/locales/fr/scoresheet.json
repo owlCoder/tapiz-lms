@@ -97,7 +97,9 @@
     "pdfError": "Vérifiez la connexion au service Tapiz PDF API.",
     "locked": "Feuille verrouillée.",
     "unlocked": "Feuille déverrouillée.",
-    "lockError": "Erreur lors du verrouillage."
+    "lockError": "Erreur lors du verrouillage.",
+    "lockedAction": "La feuille est verrouillée. Déverrouillez-la pour la modifier.",
+    "actionFailed": "Échec de l’action. Veuillez réessayer."
   },
   "confirm": {
     "deleteColTitle": "Supprimer la colonne",

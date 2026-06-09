@@ -97,7 +97,9 @@
     "pdfError": "Ellenőrizze a Tapiz PDF API szolgáltatással való kapcsolatot.",
     "locked": "Táblázat zárolva.",
     "unlocked": "Zárolás feloldva.",
-    "lockError": "Hiba a zárolás során."
+    "lockError": "Hiba a zárolás során.",
+    "lockedAction": "A táblázat zárolva van. Oldja fel a módosításhoz.",
+    "actionFailed": "A művelet sikertelen. Próbálja újra."
   },
   "confirm": {
     "deleteColTitle": "Oszlop törlése",

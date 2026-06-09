@@ -34,6 +34,13 @@ export function useSheetActions(
   const { showToast } = useToast();
   const { t } = useNamespace("scoresheet");
 
+  // Surfaces mutation failures the user would otherwise never see. A 423 means the sheet is
+  // locked; anything else is a generic failure. Returns nothing — callers just `catch(reportError)`.
+  const reportError = useCallback((err: unknown) => {
+    const status = (err as { status?: number } | null)?.status;
+    showToast(status === 423 ? t("toasts.lockedAction") : t("toasts.actionFailed"), false);
+  }, [showToast, t]);
+
   const [confirm, setConfirm]           = useState<Confirm | null>(null);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
@@ -44,16 +51,20 @@ export function useSheetActions(
   const [showHistory, setShowHistory]   = useState(false);
 
   const handleRenameCol = useCallback(async (id: number, name: string) => {
-    await scoreSheetService.updateColumn(id, { name });
-    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
-      p ? { ...p, columns: p.columns.map((c) => c.id === id ? { ...c, name } : c) } : p);
-  }, [qc, activeSheetId]);
+    try {
+      await scoreSheetService.updateColumn(id, { name });
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
+        p ? { ...p, columns: p.columns.map((c) => c.id === id ? { ...c, name } : c) } : p);
+    } catch (err) { reportError(err); }
+  }, [qc, activeSheetId, reportError]);
 
   const handleToggleHide = useCallback(async (id: number, isHidden: boolean) => {
-    await scoreSheetService.updateColumn(id, { isHidden });
-    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
-      p ? { ...p, columns: p.columns.map((c) => c.id === id ? { ...c, isHidden } : c) } : p);
-  }, [qc, activeSheetId]);
+    try {
+      await scoreSheetService.updateColumn(id, { isHidden });
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
+        p ? { ...p, columns: p.columns.map((c) => c.id === id ? { ...c, isHidden } : c) } : p);
+    } catch (err) { reportError(err); }
+  }, [qc, activeSheetId, reportError]);
 
   const handleDeleteCol = useCallback((id: number) => {
     setConfirm({
@@ -62,13 +73,15 @@ export function useSheetActions(
       danger: true,
       onConfirm: async () => {
         setConfirm(null);
-        await scoreSheetService.deleteColumn(id);
-        qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
-          p ? { ...p, columns: p.columns.filter((c) => c.id !== id) } : p);
-        showToast(t("toasts.columnDeleted"), true);
+        try {
+          await scoreSheetService.deleteColumn(id);
+          qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
+            p ? { ...p, columns: p.columns.filter((c) => c.id !== id) } : p);
+          showToast(t("toasts.columnDeleted"), true);
+        } catch (err) { reportError(err); }
       },
     });
-  }, [t, qc, activeSheetId, showToast]);
+  }, [t, qc, activeSheetId, showToast, reportError]);
 
   const handleDeleteRow = useCallback((id: number) => {
     setConfirm({
@@ -76,44 +89,55 @@ export function useSheetActions(
       icon: <Trash size={18} className="text-red-600" />, danger: true,
       onConfirm: async () => {
         setConfirm(null);
-        await scoreSheetService.deleteRow(id);
-        qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
-          p ? { ...p, rows: p.rows.filter((r) => r.id !== id) } : p);
+        try {
+          await scoreSheetService.deleteRow(id);
+          qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
+            p ? { ...p, rows: p.rows.filter((r) => r.id !== id) } : p);
+        } catch (err) { reportError(err); }
       },
     });
-  }, [t, qc, activeSheetId]);
+  }, [t, qc, activeSheetId, reportError]);
 
   const handleEditCol = useCallback(async (
     colId: number,
     updates: { name: string; type: string; maxPoints: number | null; formula: string | null },
   ) => {
-    await scoreSheetService.updateColumn(colId, { name: updates.name, maxPoints: updates.maxPoints, formula: updates.formula });
-    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (prev) => {
-      if (!prev) return prev;
-      const cols = prev.columns.map((c) => c.id === colId ? { ...c, ...updates, type: updates.type as Column["type"] } : c);
-      return { ...prev, columns: cols, rows: prev.rows.map((r) => ({ ...r, computedCells: applyFormulas({ ...r.computedCells }, cols) })) };
-    });
-    setEditingCol(null);
-    showToast(t("toasts.columnUpdated"), true);
-  }, [qc, activeSheetId, showToast, t]);
+    try {
+      await scoreSheetService.updateColumn(colId, { name: updates.name, maxPoints: updates.maxPoints, formula: updates.formula });
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (prev) => {
+        if (!prev) return prev;
+        const cols = prev.columns.map((c) => c.id === colId ? { ...c, ...updates, type: updates.type as Column["type"] } : c);
+        return { ...prev, columns: cols, rows: prev.rows.map((r) => ({ ...r, computedCells: applyFormulas({ ...r.computedCells }, cols) })) };
+      });
+      setEditingCol(null);
+      showToast(t("toasts.columnUpdated"), true);
+    } catch (err) { reportError(err); }
+  }, [qc, activeSheetId, showToast, t, reportError]);
 
   const handleAddColumn = useCallback(async (name: string, type: string, maxPoints: number | null, formula: string | null) => {
     if (!activeSheetId) return;
     setShowAddCol(false);
-    const res = await scoreSheetService.addColumn(activeSheetId, name, type, maxPoints, formula);
-    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (prev) => {
-      if (!prev) return prev;
-      const cols = [...prev.columns, res.data];
-      return { ...prev, columns: cols, rows: prev.rows.map((r) => ({ ...r, computedCells: applyFormulas({ ...r.computedCells }, cols) })) };
-    });
-  }, [qc, activeSheetId]);
+    try {
+      const res = await scoreSheetService.addColumn(activeSheetId, name, type, maxPoints, formula);
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (prev) => {
+        if (!prev) return prev;
+        const cols = [...prev.columns, res.data];
+        return { ...prev, columns: cols, rows: prev.rows.map((r) => ({ ...r, computedCells: applyFormulas({ ...r.computedCells }, cols) })) };
+      });
+      // Safety net: reconcile with server truth so the new column always appears even if the
+      // optimistic merge above missed (e.g. cache was empty / a concurrent edit landed).
+      qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
+    } catch (err) { reportError(err); }
+  }, [qc, activeSheetId, reportError]);
 
   const handleUnhideAll = useCallback(async () => {
     if (!sheet) return;
-    await Promise.all(sheet.columns.filter((c) => c.isHidden).map((c) => scoreSheetService.updateColumn(c.id, { isHidden: false })));
-    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
-      p ? { ...p, columns: p.columns.map((c) => ({ ...c, isHidden: false })) } : p);
-  }, [qc, sheet, activeSheetId]);
+    try {
+      await Promise.all(sheet.columns.filter((c) => c.isHidden).map((c) => scoreSheetService.updateColumn(c.id, { isHidden: false })));
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
+        p ? { ...p, columns: p.columns.map((c) => ({ ...c, isHidden: false })) } : p);
+    } catch (err) { reportError(err); }
+  }, [qc, sheet, activeSheetId, reportError]);
 
   const handleImportStudents = useCallback(async () => {
     if (!activeSheetId) return;
@@ -126,10 +150,12 @@ export function useSheetActions(
 
   const handleAddRow = useCallback(async () => {
     if (!activeSheetId) return;
-    const res = await scoreSheetService.addRow(activeSheetId);
-    qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (p) =>
-      p ? { ...p, rows: [...p.rows, { ...res.data, computedCells: {} }] } : p);
-  }, [qc, activeSheetId]);
+    try {
+      const res = await scoreSheetService.addRow(activeSheetId);
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (p) =>
+        p ? { ...p, rows: [...p.rows, { ...res.data, computedCells: {} }] } : p);
+    } catch (err) { reportError(err); }
+  }, [qc, activeSheetId, reportError]);
 
   const handleDeleteSheet = useCallback((sheetId: number) => {
     setConfirm({
