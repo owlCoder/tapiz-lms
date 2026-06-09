@@ -32,6 +32,8 @@ interface SheetModalsRendererProps {
   onTransferDone: () => void;
   confirm: { title: string; description: ReactNode; onConfirm: () => void, icon?: ReactNode, danger?: boolean } | null;
   onConfirmCancel: () => void;
+  confirmLabel: string;
+  cancelLabel: string;
   sheet: SheetFull | null;
   sheets: SheetSummary[];
   showExportDialog: boolean;
@@ -55,6 +57,8 @@ export function SheetModalsRenderer({
   onTransferDone,
   confirm,
   onConfirmCancel,
+  confirmLabel,
+  cancelLabel,
   sheet,
   sheets,
   showExportDialog,
@@ -68,6 +72,8 @@ export function SheetModalsRenderer({
         <ConfirmDialog
           title={confirm.title}
           description={confirm.description}
+          confirmLabel={confirmLabel}
+          cancelLabel={cancelLabel}
           onConfirm={confirm.onConfirm}
           onCancel={onConfirmCancel}
           icon={confirm.icon}

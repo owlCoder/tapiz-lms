@@ -23,6 +23,7 @@ import { InfoBanner } from "@tapizlabs/ui";
 
 export default function ScoreSheetsPage() {
   const { t } = useTranslation("scoresheet");
+  const { t: tCommon } = useTranslation("common");
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [activeSheetId, setActiveSheetId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<"grid" | "stats">("grid");
@@ -104,6 +105,8 @@ export default function ScoreSheetsPage() {
         }}
         confirm={actions.confirm}
         onConfirmCancel={() => actions.setConfirm(null)}
+        confirmLabel={tCommon("common.delete")}
+        cancelLabel={tCommon("common.cancel")}
         sheet={sheet}
         sheets={sheets}
         showExportDialog={actions.showExportDialog}
