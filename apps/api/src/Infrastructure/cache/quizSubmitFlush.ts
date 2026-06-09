@@ -223,6 +223,9 @@ async function writeScoreCellsForColumn(
   if (scores.length === 0) return { written: 0, rowsResolved: 0 };
   const db = getDbOrThrow();
   const studentIds = scores.map(s => s.studentId);
+  // Build a real ARRAY[...]::int[] literal. Passing a JS array straight into `= ANY(${arr}::int[])`
+  // makes Drizzle expand it to a tuple ($1,$2,...) which Postgres can't cast to int[].
+  const studentIdArray = sql`ARRAY[${sql.join(studentIds.map(id => sql`${id}`), sql`, `)}]::int[]`;
 
   // INSERT ... SELECT from students, skipping any that already have a row on this sheet.
   await db.execute(sql`
@@ -233,7 +236,7 @@ async function writeScoreCellsForColumn(
            COALESCE((SELECT MAX(position) FROM score_rows WHERE sheet_id = ${sheetId}), -1)
              + ROW_NUMBER() OVER (ORDER BY s.id)
     FROM students s
-    WHERE s.id = ANY(${studentIds}::int[])
+    WHERE s.id = ANY(${studentIdArray})
       AND NOT EXISTS (
         SELECT 1 FROM score_rows r
         WHERE r.sheet_id = ${sheetId} AND r."studentId" = s.id
@@ -244,7 +247,7 @@ async function writeScoreCellsForColumn(
     SELECT id AS row_id, "studentId" AS student_id
     FROM score_rows
     WHERE sheet_id = ${sheetId}
-      AND "studentId" = ANY(${studentIds}::int[])
+      AND "studentId" = ANY(${studentIdArray})
   `);
 
   const rowMap = new Map<number, number>();
