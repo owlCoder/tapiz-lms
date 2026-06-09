@@ -194,7 +194,13 @@
     "permission": "Nivo pristupa",
     "confirm": "Podeli",
     "success": "Uspešno podeljeno.",
-    "error": "Greška pri deljenju."
+    "error": "Greška pri deljenju.",
+    "sharedWith": "Podeljeno sa",
+    "removeAccess": "Ukloni pristup",
+    "removeSuccess": "Pristup uklonjen.",
+    "removeError": "Greška pri uklanjanju pristupa.",
+    "noShares": "Niko nema pristup.",
+    "newShare": "Dodaj korisnika"
   },
   "prompts": {
     "documentName": "Naziv dokumenta:",

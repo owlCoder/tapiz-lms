@@ -259,6 +259,13 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
       : folderService.share(shareTarget.id, assistantId, permission).then(() => invalidate(shareTarget.subjectId));
   };
 
+  const submitUnshare = (assistantId: number) => {
+    if (!shareTarget) return Promise.resolve();
+    return shareTarget.kind === "document"
+      ? documentService.unshare(shareTarget.id, assistantId).then(() => invalidate(shareTarget.subjectId))
+      : folderService.unshare(shareTarget.id, assistantId).then(() => invalidate(shareTarget.subjectId));
+  };
+
   return {
     tab, setTab,
     selectedId, setSelectedId,
@@ -269,6 +276,6 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
     nameDialog, confirmDialog, dialogBusy,
     closeNameDialog, closeConfirmDialog,
     submitNameDialog, submitConfirmDialog,
-    shareTarget, setShareTarget, submitShare,
+    shareTarget, setShareTarget, submitShare, submitUnshare,
   };
 }

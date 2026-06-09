@@ -73,15 +73,22 @@ export function useColumnDragDrop(
       reordered.splice(to, 0, m);
       const withPos = reordered.map((c, i) => ({ ...c, position: i }));
 
+      // Cancel any in-flight refetch so it doesn't overwrite the optimistic update.
+      await qc.cancelQueries({ queryKey: qk.sheet(activeSheetId!) });
+      const previous = qc.getQueryData<SheetFull>(qk.sheet(activeSheetId!));
+
       qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
         p ? { ...p, columns: withPos } : p,
       );
-      await scoreSheetService.reorderColumns(
-        sheet.id,
-        withPos.map((c) => c.id),
-      );
       setDragColId(null);
       setDragOverColId(null);
+
+      try {
+        await scoreSheetService.reorderColumns(sheet.id, withPos.map((c) => c.id));
+      } catch {
+        // Roll back to the state before the optimistic update.
+        if (previous) qc.setQueryData(qk.sheet(activeSheetId!), previous);
+      }
     },
     [qc, sheet, dragColId, activeSheetId],
   );

@@ -19,7 +19,7 @@ export function Hero() {
         <div className="max-w-3xl">
           <div className="landing-eyebrow landing-animate-slide mb-6">
             <span>{t("hero.badge")}</span>
-            <span className="hidden text-[color:var(--landing-muted)] sm:inline">/ {t("hero.subtitle")}</span>
+            <span className="hidden text-(--landing-muted) sm:inline">/ {t("hero.subtitle")}</span>
           </div>
 
           <h1 className="landing-headline landing-animate-up max-w-4xl text-[clamp(2.65rem,6vw,6.3rem)] [animation-delay:80ms]">
@@ -52,8 +52,8 @@ export function Hero() {
           <div className="brutal-panel landing-stat-grid landing-animate-up mt-8 grid w-full max-w-2xl grid-cols-1 sm:grid-cols-3 [animation-delay:280ms]">
             {metrics.map((metric) => (
               <div key={metric.label} className="px-5 py-4">
-                <div className="font-display text-3xl font-black tracking-[-0.05em] text-[color:var(--landing-text)]">{metric.value}</div>
-                <div className="mt-1 text-[10px] font-black uppercase tracking-[0.18em] text-[color:var(--landing-subtle)]">{metric.label}</div>
+                <div className="font-display text-3xl font-black tracking-tighter text-(--landing-text)">{metric.value}</div>
+                <div className="mt-1 text-[10px] font-black uppercase tracking-[0.18em] text-(--landing-subtle)">{metric.label}</div>
               </div>
             ))}
           </div>
@@ -61,7 +61,7 @@ export function Hero() {
           <div className="landing-animate-up mt-5 grid gap-2 sm:grid-cols-3 [animation-delay:340ms]">
             {TRUST_POINTS.map((key) => (
               <span key={key} className="landing-token-chip flex items-center gap-2 px-3 py-2 text-[11px] font-bold">
-                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" className="shrink-0 text-[color:var(--landing-accent)]">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" className="shrink-0 text-(--landing-accent)">
                   <path d="M2.25 6.55l2.7 2.7 5.8-6.05" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {t(key)}

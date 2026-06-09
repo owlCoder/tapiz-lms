@@ -249,10 +249,12 @@ export function DocumentsWorkspace({ subjects }: Props) {
         {wm.shareTarget && (
           <ShareDialog
             open
+            documentId={wm.shareTarget.kind === "document" ? wm.shareTarget.id : undefined}
             subjectId={wm.shareTarget.subjectId}
             ownerAssistantId={wm.shareTarget.ownerAssistantId}
             onClose={() => wm.setShareTarget(null)}
             onShare={wm.submitShare}
+            onUnshare={wm.submitUnshare}
           />
         )}
 

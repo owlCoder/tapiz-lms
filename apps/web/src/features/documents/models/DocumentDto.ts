@@ -56,3 +56,11 @@ export interface MoveDocumentDto {
 export interface DuplicateDocumentDto {
   title?: string;
 }
+
+export interface DocumentShareListItem {
+  assistantId: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  permission: SharePermission;
+}

@@ -194,7 +194,13 @@
     "permission": "Niveau d'accès",
     "confirm": "Partager",
     "success": "Partagé avec succès.",
-    "error": "Échec du partage."
+    "error": "Échec du partage.",
+    "sharedWith": "Partagé avec",
+    "removeAccess": "Retirer l'accès",
+    "removeSuccess": "Accès retiré.",
+    "removeError": "Échec de la suppression de l'accès.",
+    "noShares": "Personne n'a accès.",
+    "newShare": "Ajouter un utilisateur"
   },
   "prompts": {
     "documentName": "Nom du document :",

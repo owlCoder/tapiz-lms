@@ -67,12 +67,12 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
     <div className="space-y-6">
       <div>
         <div className="mb-1 flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-[var(--color-txt-1)]">{activity.title}</h3>
-          <span className="border border-[var(--color-border-hi)] bg-[var(--color-ink-400)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-txt-3)]">
+          <h3 className="text-sm font-semibold text-txt-1">{activity.title}</h3>
+          <span className="border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
             {activity.activityType}
           </span>
         </div>
-        <div className="flex flex-wrap gap-4 text-xs text-[var(--color-txt-4)]">
+        <div className="flex flex-wrap gap-4 text-xs text-txt-4">
           <span>
             {t("practical.visibleFrom")} {formatDate(activity.visibleFrom)}
           </span>
@@ -90,13 +90,13 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
               <PostEditor content={activity.description} onChange={() => {}} readOnly />
             </div>
           ) : (
-            <p className="mt-2 whitespace-pre-wrap text-sm text-[var(--color-txt-2)]">{activity.description}</p>
+            <p className="mt-2 whitespace-pre-wrap text-sm text-txt-2">{activity.description}</p>
           ))}
       </div>
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-semibold text-[var(--color-txt-3)]">
+          <p className="text-xs font-semibold text-txt-3">
             {t("practical.taskFiles", { count: activity.attachments.length })}
           </p>
           <div>
@@ -123,7 +123,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
         </div>
 
         {activity.attachments.length === 0 ? (
-          <p className="border border-dashed border-[var(--color-border-hi)] py-3 text-center text-xs text-[var(--color-txt-4)]">
+          <p className="border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
             {t("practical.noAttachments")}
           </p>
         ) : (
@@ -131,11 +131,11 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="flex items-center justify-between border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-3 py-2"
+                className="flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
               >
                 <div>
-                  <p className="text-xs font-medium text-[var(--color-txt-1)]">{attachment.fileName}</p>
-                  <p className="text-[10px] text-[var(--color-txt-4)]">{formatBytes(attachment.size)}</p>
+                  <p className="text-xs font-medium text-txt-1">{attachment.fileName}</p>
+                  <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
                 </div>
                 <div className="flex gap-1.5">
                   <Button
@@ -161,7 +161,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
       </div>
 
       <div>
-        <p className="mb-2 text-xs font-semibold text-[var(--color-txt-3)]">
+        <p className="mb-2 text-xs font-semibold text-txt-3">
           {t("practical.submissions", { count: submissions.length })}
         </p>
         {subsLoading ? (
@@ -169,7 +169,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
             {[0, 1, 2].map((index) => (
               <div
                 key={index}
-                className="border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-4 py-3"
+                className="border border-border-hi bg-ink-300 px-4 py-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="space-y-1.5">
@@ -182,7 +182,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
             ))}
           </div>
         ) : submissions.length === 0 ? (
-          <p className="border border-dashed border-[var(--color-border-hi)] py-4 text-center text-xs text-[var(--color-txt-4)]">
+          <p className="border border-dashed border-border-hi py-4 text-center text-xs text-txt-4">
             {t("practical.noSubmissions")}
           </p>
         ) : (

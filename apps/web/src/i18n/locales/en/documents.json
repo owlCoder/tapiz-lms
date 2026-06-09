@@ -194,7 +194,13 @@
     "permission": "Access level",
     "confirm": "Share",
     "success": "Shared successfully.",
-    "error": "Failed to share."
+    "error": "Failed to share.",
+    "sharedWith": "Shared with",
+    "removeAccess": "Remove access",
+    "removeSuccess": "Access removed.",
+    "removeError": "Failed to remove access.",
+    "noShares": "No one has access yet.",
+    "newShare": "Add user"
   },
   "prompts": {
     "documentName": "Document name:",

@@ -194,7 +194,13 @@
     "permission": "Hozzáférési szint",
     "confirm": "Megosztás",
     "success": "Sikeresen megosztva.",
-    "error": "A megosztás sikertelen."
+    "error": "A megosztás sikertelen.",
+    "sharedWith": "Megosztva ezzel",
+    "removeAccess": "Hozzáférés eltávolítása",
+    "removeSuccess": "Hozzáférés eltávolítva.",
+    "removeError": "Nem sikerült eltávolítani a hozzáférést.",
+    "noShares": "Még senki sem fér hozzá.",
+    "newShare": "Felhasználó hozzáadása"
   },
   "prompts": {
     "documentName": "Dokumentum neve:",
