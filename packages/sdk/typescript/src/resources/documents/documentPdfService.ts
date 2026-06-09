@@ -14,7 +14,9 @@ interface DocumentPdfPayload {
 export async function downloadDocumentPdf(payload: DocumentPdfPayload): Promise<void> {
   const token = await ensureFreshToken();
   const { baseUrls, downloads } = getTapizSdkConfig();
-  const response = await fetch(`${baseUrls.restApi}/documents/export/pdf`, {
+  // Calls the PDF service directly with the user's JWT (rest-api/pdf-api "decision 10").
+  // The pdf-api `document` route is gated by requireAssistant, so the token is required.
+  const response = await fetch(`${baseUrls.pdfApi.replace(/\/$/, "")}/api/pdf/document`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

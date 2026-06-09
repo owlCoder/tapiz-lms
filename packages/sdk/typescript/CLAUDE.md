@@ -39,5 +39,5 @@ npm run test
 
 ## Publishing
 
-Current version: `0.1.1`. Bump with `npm version patch|minor|major` before publishing.
+Current version: `0.1.2`. Bump with `npm version patch|minor|major` before publishing.
 After publishing, update `@tapizlabs/sdk` version in `tapiz-reactjs-ui/package.json` and run `npm install`.
