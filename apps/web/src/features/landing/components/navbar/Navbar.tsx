@@ -1,71 +1,101 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useNamespace } from "../../../../i18n/useNamespace";
-import { useAuth } from "../../../../features/auth";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Book, CheckSquare, CreditCard, HelpCircle, Layers, Menu, Moon, Sun, X } from "@tapizlabs/ui";
+import { useAuth } from "../../../auth";
 import { useTheme } from "../../../../shared/hooks/useTheme";
-import { DesktopNav, MobileDrawer, NavbarActions, NavbarBrand } from "./components";
-import { createNavigationItems, createProductItems } from "./navbarItems";
+import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
+import { useNamespace } from "../../../../i18n/useNamespace";
+import { Brand } from "../primitives/Brand";
+import { LandingButton } from "../primitives/LandingButton";
+import { titleCaseFirst } from "../primitives/landingUtils";
+import { useAuthTarget } from "../../hooks/useAuthTarget";
+
+type NavItem = { label: string; href: string; icon: React.ReactNode };
 
 export function Navbar() {
   const { t } = useNamespace("landing");
-  const { user, isAuthenticated, isLoading } = useAuth();
   const { theme, setTheme } = useTheme();
-  const [productOpen, setProductOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const productItems = useMemo(() => createProductItems(t), [t]);
-  const navigationItems = useMemo(() => createNavigationItems(t), [t]);
-  const dashboardHref = user?.role === "assistant" ? "/assistant" : "/dashboard";
+  const { isAuthenticated } = useAuth();
+  const authTarget = useAuthTarget();
+  const [open, setOpen] = useState(false);
+
+  const navItems: NavItem[] = [
+    { label: t("navbar.product"), href: "#product", icon: <Layers size={16} /> },
+    { label: t("navbar.features", { defaultValue: titleCaseFirst(t("features.kicker").replace(/^\/\/\s*/, "")) }), href: "#features", icon: <CheckSquare size={16} /> },
+    { label: t("navbar.docs"), href: "#modules", icon: <Book size={16} /> },
+    { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard size={16} /> },
+    { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle size={16} /> },
+  ];
 
   useEffect(() => {
-    const handlePointerDown = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setProductOpen(false);
-    };
-    document.addEventListener("mousedown", handlePointerDown);
-    return () => document.removeEventListener("mousedown", handlePointerDown);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
-  }, [mobileOpen]);
+  }, [open]);
+
+  const handleThemeToggle = () => {
+    const root = document.documentElement;
+    root.classList.add("tapiz-theme-silent");
+    setTheme(theme === "dark" ? "light" : "dark");
+    window.setTimeout(() => root.classList.remove("tapiz-theme-silent"), 180);
+  };
 
   return (
-    <>
-      <header className="landing-nav fixed left-0 right-0 top-0 z-50 opacity-95 backdrop-blur-4xl transition-all duration-300">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <NavbarBrand />
-          <DesktopNav
-            productItems={productItems}
-            navigationItems={navigationItems}
-            productOpen={productOpen}
-            t={t}
-            dropdownRef={dropdownRef}
-            onProductOpenChange={setProductOpen}
-          />
-          <NavbarActions
-            dashboardHref={dashboardHref}
-            isAuthenticated={isAuthenticated}
-            isLoading={isLoading}
-            mobileOpen={mobileOpen}
-            theme={theme}
-            t={t}
-            onMobileToggle={() => setMobileOpen((open) => !open)}
-            onThemeChange={setTheme}
-          />
-        </div>
-      </header>
+    <header className="lp-header">
+      <div className="lp-container lp-nav-shell">
+        <Brand />
 
-      <MobileDrawer
-        dashboardHref={dashboardHref}
-        isAuthenticated={isAuthenticated}
-        isLoading={isLoading}
-        navigationItems={navigationItems}
-        open={mobileOpen}
-        productItems={productItems}
-        t={t}
-        onClose={() => setMobileOpen(false)}
-      />
-    </>
+        <nav className="lp-nav-links" aria-label="Landing navigation">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href}>
+              <span aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="lp-nav-actions">
+          <div className="lp-lang"><LanguageSwitcher variant="full" /></div>
+          <button
+            type="button"
+            className={`lp-theme-toggle is-${theme}`}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            onClick={handleThemeToggle}
+          >
+            <span className="lp-theme-track" aria-hidden="true">
+              <span className="lp-theme-thumb">
+                <Sun size={13} className="lp-theme-sun" />
+                <Moon size={13} className="lp-theme-moon" />
+              </span>
+            </span>
+          </button>
+          {!isAuthenticated && <Link to="/login" className="lp-login-link">{t("navbar.login")}</Link>}
+          <LandingButton href={authTarget.primaryHref} className="lp-nav-primary">{authTarget.primaryLabel}</LandingButton>
+          <button type="button" className="lp-mobile-menu" aria-label={t("navbar.menu")} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="lp-mobile-drawer" role="dialog" aria-label={t("navbar.menu")}>
+          <div className="lp-mobile-drawer-head">
+            <Brand />
+            <button type="button" className="lp-icon-button" aria-label="Close menu" onClick={() => setOpen(false)}><X size={18} /></button>
+          </div>
+          <nav aria-label="Mobile landing navigation">
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                <span aria-hidden="true">{item.icon}</span>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+          <div className="lp-mobile-drawer-actions">
+            {!isAuthenticated && <LandingButton href="/login" variant="secondary">{t("navbar.login")}</LandingButton>}
+            <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
-

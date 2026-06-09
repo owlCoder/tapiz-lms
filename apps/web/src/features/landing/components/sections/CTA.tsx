@@ -1,34 +1,30 @@
-import { Link } from "react-router-dom";
+import { Check, Server } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { ArrowRight } from "@tapizlabs/ui";
-import { useAuth } from "../../../../features/auth";
+import { Eyebrow } from "../primitives/Eyebrow";
+import { LandingButton } from "../primitives/LandingButton";
+import { useAuthTarget } from "../../hooks/useAuthTarget";
 
 export function CTA() {
   const { t } = useNamespace("landing");
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const authTarget = useAuthTarget();
+  const pillars = t("ctaScale.pillars", { returnObjects: true }) as string[];
 
   return (
-    <section className="landing-section landing-grid-bg w-full px-6 py-24 sm:py-32">
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-8 text-center">
-        <div className="landing-eyebrow">{t("cta.kicker")}</div>
-        <h2 className="landing-headline text-[clamp(2.2rem,5vw,4.4rem)]">
-          {t("cta.headline")}
-        </h2>
-        <p className="landing-copy max-w-2xl text-base">
-          {t("cta.description")}
-        </p>
-        {!isLoading && (
-          isAuthenticated ? (
-            <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary">
-              {t("hero.goToDashboard")} <ArrowRight />
-            </Link>
-          ) : (
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link to="/register" className="btn-primary">{t("hero.createAccount")} <ArrowRight /></Link>
-              <Link to="/login" className="btn-secondary">{t("hero.haveAccount")}</Link>
-            </div>
-          )
-        )}
+    <section className="lp-cta-section lp-cta-scale-section">
+      <div className="lp-container">
+        <article className="lp-cta-stage lp-cta-scale-stage">
+          <div className="lp-cta-stage-icon"><Server size={20} /></div>
+          <Eyebrow>{t("ctaScale.eyebrow")}</Eyebrow>
+          <h2>{t("ctaScale.title")}</h2>
+          <p>{t("ctaScale.description")}</p>
+          <div className="lp-cta-scale-points">
+            {pillars.map((pillar) => <span key={pillar}><Check size={14} />{pillar}</span>)}
+          </div>
+          <div className="lp-cta-actions">
+            <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
+            <LandingButton href={authTarget.secondaryHref} variant="secondary">{authTarget.secondaryLabel}</LandingButton>
+          </div>
+        </article>
       </div>
     </section>
   );

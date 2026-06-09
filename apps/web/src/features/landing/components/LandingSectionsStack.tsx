@@ -1,16 +1,32 @@
-import { BentoSection, CTA, FAQ, Features, PricingSection, ProductModulesSection, WhyTapiz } from "./sections";
-import { FadeIn } from "./FadeIn";
-
-const SECTIONS = [BentoSection, Features, ProductModulesSection, WhyTapiz, PricingSection, FAQ];
+import {
+  AnalyticsDrilldownSection,
+  AttendanceControlSection,
+  AutomationRulesSection,
+  ComparisonSection,
+  CTA,
+  FAQ,
+  IntegrationsSection,
+  ModulesSection,
+  OperationsSection,
+  PricingSection,
+  ProductSection,
+  WorkflowSection,
+} from "./sections";
 
 export function LandingSectionsStack() {
   return (
     <>
-      {SECTIONS.map((SectionComponent) => (
-        <FadeIn key={SectionComponent.name} delay={0}>
-          <SectionComponent />
-        </FadeIn>
-      ))}
+      <ProductSection />
+      <OperationsSection />
+      <WorkflowSection />
+      <IntegrationsSection />
+      <ModulesSection />
+      <ComparisonSection />
+      <AttendanceControlSection />
+      <AnalyticsDrilldownSection />
+      <AutomationRulesSection />
+      <PricingSection />
+      <FAQ />
       <CTA />
     </>
   );
