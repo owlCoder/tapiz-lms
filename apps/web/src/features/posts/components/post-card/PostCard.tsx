@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useToast } from "../../../../shared/hooks/useToast";
-import { postService } from "@tapizlabs/sdk/resources/posts/postService";
+import { postService } from "@tapizlabs/sdk/posts";
 import { PostCardContent } from "./PostCardContent";
 import { PostCardFooter } from "./PostCardFooter";
 import { PostCardHeader } from "./PostCardHeader";

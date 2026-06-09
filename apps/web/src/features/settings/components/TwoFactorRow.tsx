@@ -1,7 +1,7 @@
 // Row for 2FA settings: toggle email OTP or set up TOTP authenticator app.
 import { useState, useEffect } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { authService } from "@tapizlabs/sdk/resources/auth/authService";
+import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
 import { FormError } from "@tapizlabs/ui";

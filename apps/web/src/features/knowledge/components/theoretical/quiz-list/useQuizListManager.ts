@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
-import { bankService, quizService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
+import { bankService, quizService } from "@tapizlabs/sdk/knowledge";
 import { isoToLocalDatetimeInput } from "../../../../../utils/date";
 import type { QuizDetailDto, QuizSummaryDto } from "../../../models/Quiz";
 import type { FormMode, QuizFormState } from "../quiz-inline-form";

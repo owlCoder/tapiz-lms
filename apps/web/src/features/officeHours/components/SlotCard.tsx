@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { SlotDto } from "@tapizlabs/sdk/resources/officeHours/officeHoursService";
+import type { SlotDto } from "@tapizlabs/sdk/office-hours";
 import { useSlotBookings } from "../hooks/useOfficeHours";
 import { ActionMenu, BaseModal, Button, Skeleton } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";

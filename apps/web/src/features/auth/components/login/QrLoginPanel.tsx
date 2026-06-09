@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode-generator";
-import { authService } from "@tapizlabs/sdk/resources/auth/authService";
+import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";

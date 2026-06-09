@@ -11,4 +11,4 @@ export {
   useBookSlot,
   useCancelBooking,
 } from "./hooks/useOfficeHours";
-export type { SlotDto, BookingDto } from "@tapizlabs/sdk/resources/officeHours/officeHoursService";
+export type { SlotDto, BookingDto } from "@tapizlabs/sdk/office-hours";

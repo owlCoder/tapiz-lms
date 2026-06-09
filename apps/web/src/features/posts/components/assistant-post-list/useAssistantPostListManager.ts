@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { postService } from "@tapizlabs/sdk/resources/posts/postService";
+import { postService } from "@tapizlabs/sdk/posts";
 import { PAGE_SIZE } from "./utils";
 
 interface UseAssistantPostListManagerParams {

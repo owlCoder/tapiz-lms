@@ -1,6 +1,6 @@
 // React Query hooks for subject data and enroll/activate mutations.
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
-import { SubjectAssistant, subjectService } from "@tapizlabs/sdk/resources/subjects/subjectService";
+import { SubjectAssistant, subjectService } from "@tapizlabs/sdk/subjects";
 import { qk } from "../../../shared/queryKeys";
 import type { Subject } from "../../../shared/models/Subject";
 import { AvailableStudentFilters } from "../../../shared/types/studentFilters";

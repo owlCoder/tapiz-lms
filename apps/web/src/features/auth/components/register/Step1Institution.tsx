@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Book } from "@tapizlabs/ui";
-import { authService } from "@tapizlabs/sdk/resources/auth/authService";
+import { authService } from "@tapizlabs/sdk/auth";
 import { type RegisterForm } from "../../../../utils/register";
 import { SelectWrapper } from "./FieldWrapper";
 

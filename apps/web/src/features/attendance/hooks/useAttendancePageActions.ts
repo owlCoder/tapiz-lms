@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import { qk } from "../../../shared/queryKeys";
-import { attendanceService } from "@tapizlabs/sdk/resources/attendance/attendanceService";
+import { attendanceService } from "@tapizlabs/sdk/attendance";
 
 interface UseAttendancePageActionsParams {
   subjectId: number | null;

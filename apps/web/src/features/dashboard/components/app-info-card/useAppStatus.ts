@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { statusService, type StatusData } from "@tapizlabs/sdk/resources/dashboard/statusService";
+import { statusService, type StatusData } from "@tapizlabs/sdk/dashboard";
 
 export function useAppStatus() {
   const [status, setStatus] = useState<StatusData | null>(null);

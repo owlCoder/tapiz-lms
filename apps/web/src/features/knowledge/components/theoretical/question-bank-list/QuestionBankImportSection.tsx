@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { qk } from "../../../../../shared/queryKeys";
 import { useToast } from "../../../../../shared/hooks/useToast";
-import { bankService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
+import { bankService } from "@tapizlabs/sdk/knowledge";
 import * as Icon from "@tapizlabs/ui";
 import { QuestionBankImportControls } from "./QuestionBankImportControls";
 import { QuestionImportPreview } from "./QuestionImportPreview";

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
-import { documentService } from "@tapizlabs/sdk/resources/documents/documentService";
+import { documentService } from "@tapizlabs/sdk/documents";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig } from "../models/DocumentConfig";
 

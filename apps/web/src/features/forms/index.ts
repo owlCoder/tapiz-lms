@@ -3,4 +3,4 @@ export { DeleteFormDialog, FormBuilder, FormCard, FormList, FormQuestionCard, Fo
 export type { Question, DetailModalProps, PublicFormAnswer, PublicFormAnswers, PublicFormErrors, PublicFormStatus } from "./components";
 export { exportFormResponsesExcel, exportFormResponsesPdf, useForms, usePublicFormPage, usePublicFormStats } from "./hooks";
 export type { Form, FormQuestion, FormResponse, FormResponsesData, FormQuestionStatOption, FormQuestionStat, FormResponseStatsDto } from "./models";
-export { formService } from "@tapizlabs/sdk/resources/forms/formService";
+export { formService } from "@tapizlabs/sdk/forms";

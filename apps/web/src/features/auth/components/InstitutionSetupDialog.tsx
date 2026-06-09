@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
-import { authService } from "@tapizlabs/sdk/resources/auth/authService";
+import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../hooks/useAuth";
 import { Check, Layers, ChevronDown } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";

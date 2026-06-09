@@ -3,7 +3,7 @@ import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { authService } from "@tapizlabs/sdk/resources/auth/authService";
+import { authService } from "@tapizlabs/sdk/auth";
 import { STEPS, defaultForm, validateStep, generateEmail, type RegisterForm } from "../../utils/register";
 import { Step1Institution, Step0StudyDetails, Step1, Step2 } from "../../features/auth";
 import { Check, ArrowLeft, ArrowRight, LogoMark } from "@tapizlabs/ui";

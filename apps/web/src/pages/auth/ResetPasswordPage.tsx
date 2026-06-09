@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { authService } from "@tapizlabs/sdk/resources/auth/authService";
+import { authService } from "@tapizlabs/sdk/auth";
 import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Info } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";

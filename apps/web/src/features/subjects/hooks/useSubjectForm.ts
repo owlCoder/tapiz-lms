@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { subjectService } from "@tapizlabs/sdk/resources/subjects/subjectService";
+import { subjectService } from "@tapizlabs/sdk/subjects";
 import { Subject } from "../../../shared/models/Subject";
 import { getCurrentAcademicYear } from "../../../utils/academicYear";
 

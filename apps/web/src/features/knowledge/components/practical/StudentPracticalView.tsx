@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { practicalService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
+import { practicalService } from "@tapizlabs/sdk/knowledge";
 import * as Icon from "@tapizlabs/ui";
 import {
   ActivityDetailExpanded,

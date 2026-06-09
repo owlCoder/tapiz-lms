@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { scoreSheetService } from "@tapizlabs/sdk/resources/scoresheet/scoreSheetService";
+import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { subjectService } from "../../../../features/subjects";
 import { X, Check, ArrowRight, Repeat } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";

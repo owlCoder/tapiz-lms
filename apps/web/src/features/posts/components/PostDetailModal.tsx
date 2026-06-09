@@ -5,7 +5,7 @@ import { PostEditor } from "./PostEditor";
 import { PostAttachmentList } from "./PostAttachmentList";
 import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
-import { postService } from "@tapizlabs/sdk/resources/posts/postService";
+import { postService } from "@tapizlabs/sdk/posts";
 import { useToast } from "../../../shared/hooks/useToast";
 
 interface PostDetailModalProps {

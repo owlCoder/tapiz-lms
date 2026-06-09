@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { licenseService } from "@tapizlabs/sdk/resources/license/licenseService";
+import { licenseService } from "@tapizlabs/sdk/license";
 import type { IssueLicensePayload } from "../models/licenseModels";
 
 export function useLicenses() {

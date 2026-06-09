@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { adminService } from "@tapizlabs/sdk/resources/admin/adminService";
+import { adminService } from "@tapizlabs/sdk/admin";
 import { Button } from "@tapizlabs/ui";
 import { Trash, Image } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";

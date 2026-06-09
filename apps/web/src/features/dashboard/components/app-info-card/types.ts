@@ -1,4 +1,4 @@
-import type { StatusData } from "@tapizlabs/sdk/resources/dashboard/statusService";
+import type { StatusData } from "@tapizlabs/sdk/dashboard";
 
 export type ServiceStatus = "operational" | "degraded" | "outage";
 

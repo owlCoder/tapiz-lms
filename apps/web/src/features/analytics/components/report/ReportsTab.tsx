@@ -4,7 +4,7 @@ import { Button } from "@tapizlabs/ui";
 import { SubjectReportCard } from "../report/SubjectReportCard";
 import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
-import { reportService } from "@tapizlabs/sdk/resources/reports/reportService";
+import { reportService } from "@tapizlabs/sdk/reports";
 import { Info, CalendarWeek, CalendarMonth, Repeat, FileText } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";

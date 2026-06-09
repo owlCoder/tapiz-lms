@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { ActivityLogDto } from "@tapizlabs/sdk/resources/activityLog/activityLogService";
+import type { ActivityLogDto } from "@tapizlabs/sdk/activity-log";
 import { ActivityTimelineSkeleton } from "./ActivityTimelineSkeleton";
 
 interface ActivityTimelineProps {

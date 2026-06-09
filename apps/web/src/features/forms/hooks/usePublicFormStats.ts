@@ -1,7 +1,7 @@
 import { useEffect, useReducer } from "react";
 import type { FormResponseStatsDto } from "../models/FormResponseStats";
 import type { FormResponsesData } from "../models/FormResponsesData";
-import { formService } from "@tapizlabs/sdk/resources/forms/formService";
+import { formService } from "@tapizlabs/sdk/forms";
 
 type State =
   | { status: "loading" }

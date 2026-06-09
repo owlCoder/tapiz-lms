@@ -3,4 +3,4 @@ export { INSTITUTION_SETUP_KEY, InstitutionSetupDialog, ProtectedRoute, TapizCap
 export { AuthContext, useAuth } from "./hooks";
 export type { LoginFields, ForgotPasswordFields, ResetPasswordFields } from "./models";
 export { loginSchema, forgotPasswordSchema, resetPasswordSchema } from "./schemas";
-export { authService } from "@tapizlabs/sdk/resources/auth/authService";
+export { authService } from "@tapizlabs/sdk/auth";

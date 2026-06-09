@@ -3,7 +3,7 @@ import type { ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { postService } from "@tapizlabs/sdk/resources/posts/postService";
+import { postService } from "@tapizlabs/sdk/posts";
 import { ALLOWED_MIME_TYPES } from "../post-form/constants";
 import type { PostAttachmentDto } from "../../models/PostAttachmentDto";
 import type { PostEditorModalManager, PostEditorModalProps } from "./types";

@@ -5,7 +5,7 @@ import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../../shared/queryKeys";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
-import { postService } from "@tapizlabs/sdk/resources/posts/postService";
+import { postService } from "@tapizlabs/sdk/posts";
 import { PostAttachmentList } from "../PostAttachmentList";
 import { PostEditor } from "../PostEditor";
 import { PREVIEW_LIMIT } from "./constants";

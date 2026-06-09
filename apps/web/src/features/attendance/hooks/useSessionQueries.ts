@@ -1,6 +1,6 @@
 // React Query hooks for session and active-session data.
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { sessionService } from "@tapizlabs/sdk/resources/attendance/sessionService";
+import { sessionService } from "@tapizlabs/sdk/attendance";
 import { qk } from "../../../shared/queryKeys";
 import { Session } from "../../../shared/models/Session";
 

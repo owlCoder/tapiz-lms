@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { materialService } from "@tapizlabs/sdk/resources/materials/materialService";
+import { materialService } from "@tapizlabs/sdk/materials";
 import { useToast } from "../../../shared/hooks/useToast";
 import { BaseModal } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
