@@ -3,6 +3,7 @@ import type { Db } from "../db/index";
 import { buildRepositories } from "./repositories";
 import { buildServices } from "./services";
 import { configureAttendanceBuffer, startAttendanceFlushWorker } from "../cache/attendanceBuffer";
+import { configureQuizSubmitBuffer, startQuizSubmitFlushWorker } from "../cache/quizSubmitFlush";
 import { createLogger } from "../logging/logger";
 import { setAppLogger } from "../logging/appLogger";
 import { setValkeyLogger } from "../cache/valkeyClient";
@@ -82,6 +83,13 @@ export function buildContainer(db: Db): AppRouters {
   const repos    = buildRepositories(db, logger);
   const services = buildServices(repos, logger);
   configureAttendanceBuffer({ db, logger: services.logger });
+  configureQuizSubmitBuffer({
+    db,
+    logger:         services.logger,
+    scoreColumnRepo: repos.columnRepo,
+    scoreRowRepo:    repos.rowRepo,
+    scoreCellRepo:   repos.cellRepo,
+  });
 
   return {
     auth:            createAuthRouter(services.authService, services.twoFactorService),
@@ -121,4 +129,5 @@ export function buildContainer(db: Db): AppRouters {
 
 export function startWorkers(): void {
   startAttendanceFlushWorker();
+  startQuizSubmitFlushWorker();
 }

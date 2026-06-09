@@ -7,10 +7,8 @@ import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledg
 import type { QuizSummaryDto, QuizDetailDto, CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
 import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizCrudService";
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
-import { cacheKey } from "../../../shared/cacheKey";
-
-const quizDetailKey = (id: number) => cacheKey("quiz", id, "detail");
-const quizQuestionsKey = (id: number) => cacheKey("quiz", id, "questions");
+import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
 
 export class QuizCrudService implements IQuizCrudService {
   constructor(
@@ -45,6 +43,9 @@ export class QuizCrudService implements IQuizCrudService {
     if (result.ok) {
       invalidate(quizDetailKey(quizId)).catch(() => {});
       invalidate(quizQuestionsKey(quizId)).catch(() => {});
+      // Best-effort warm-up: if the quiz is now open, populate both cache keys so the
+      // first burst of students hitting startAttempt all see Valkey hits (0 DB).
+      this._warmCacheIfOpen(quizId).catch(() => {});
     }
     return result;
   }
@@ -56,5 +57,23 @@ export class QuizCrudService implements IQuizCrudService {
     invalidate(quizDetailKey(quizId)).catch(() => {});
     invalidate(quizQuestionsKey(quizId)).catch(() => {});
     return Ok(undefined);
+  }
+
+  // Fetches quiz+questions from DB and writes both Valkey keys if the quiz is open.
+  // Called fire-and-forget after updateQuiz — Valkey down is non-fatal.
+  private async _warmCacheIfOpen(quizId: number): Promise<void> {
+    const [detailResult, questionsResult] = await Promise.all([
+      this.quizReadRepo.findById(quizId),
+      this.quizReadRepo.findQuizQuestionsWithOptions(quizId),
+    ]);
+    if (!detailResult.ok || !detailResult.value) return;
+    if (!questionsResult.ok) return;
+    if (detailResult.value.status !== "open") return;
+
+    const valkey = getValkeyClient();
+    await Promise.all([
+      valkey.setex(quizDetailKey(quizId),    QUIZ_CACHE_TTL_S, JSON.stringify(detailResult.value)),
+      valkey.setex(quizQuestionsKey(quizId), QUIZ_CACHE_TTL_S, JSON.stringify(questionsResult.value)),
+    ]);
   }
 }

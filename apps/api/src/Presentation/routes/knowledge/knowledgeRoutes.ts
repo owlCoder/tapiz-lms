@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "crypto";
 import { Hono } from "hono";
 import type { IQuizService } from "../../../Domain/services/knowledge/IQuizService";
 import type { IQuestionBankService } from "../../../Domain/services/knowledge/IQuestionBankService";
@@ -13,6 +14,7 @@ import { parseParams } from "../../middleware/validate";
 import { parseBody } from "../../middleware/validate";
 import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../../schemas/knowledge/quizSchemas";
 import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema, bulkSetQuestionTagsBodySchema, updateTagBodySchema } from "../../schemas/knowledge/bankSchemas";
+import { flushQuizSubmissions } from "../../../Infrastructure/cache/quizSubmitFlush";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,
@@ -26,6 +28,19 @@ export function createKnowledgeRouter(
   r.route("/quizzes",   createQuizRouter(quizService));
   r.route("/banks",     createBankRouter(bankService, tagService));
   r.route("/practical", createPracticalRouter(practicalService, submissionService));
+
+  // POST /flush — protected external cron endpoint; requires CRON_SECRET bearer token.
+  // Separate from /attendance/flush: different cron frequency (1 min vs 1h).
+  r.post("/flush", async (c) => {
+    const secret = process.env.CRON_SECRET;
+    const provided = Buffer.from(c.req.header("authorization") ?? "");
+    const expected = Buffer.from(`Bearer ${secret ?? ""}`);
+    if (!secret || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+    const result = await flushQuizSubmissions();
+    return c.json(result);
+  });
 
   // Attempt routes sit at /knowledge/attempts (not under /quizzes)
   r.patch("/attempts/:attemptId/draft", authenticate, authorize("student"), async (c) => {

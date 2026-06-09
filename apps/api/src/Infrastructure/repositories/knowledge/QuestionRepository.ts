@@ -14,7 +14,8 @@ import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
 import { invalidate } from "../../cache/cacheHelper";
-import { cacheKey } from "../../../shared/cacheKey";
+import { quizDetailKey, quizQuestionsKey } from "../../cache/quizCacheKeys";
+
 
 function groupById<T>(items: T[], keyFn: (item: T) => number): Map<number, T[]> {
   const map = new Map<number, T[]>();
@@ -51,8 +52,8 @@ export class QuestionRepository implements IQuestionRepository {
   private async _invalidateQuizCaches(quizIds: number[]): Promise<void> {
     if (quizIds.length === 0) return;
     await Promise.all(quizIds.flatMap((quizId) => [
-      invalidate(cacheKey("quiz", quizId, "detail")),
-      invalidate(cacheKey("quiz", quizId, "questions")),
+      invalidate(quizDetailKey(quizId)),
+      invalidate(quizQuestionsKey(quizId)),
     ]));
   }
 

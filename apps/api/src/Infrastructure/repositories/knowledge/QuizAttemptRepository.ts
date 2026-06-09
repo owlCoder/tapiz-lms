@@ -14,7 +14,7 @@ interface IQuizAttemptLifecycleRepository {
   countAttempts(quizId: number, studentId: number): Promise<Result<number>>;
   findActiveAttempt(quizId: number, studentId: number): Promise<Result<QuizAttempt | null>>;
   autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>>;
-  createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>): Promise<Result<QuizAttempt>>;
+  createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>, durationMinutes?: number | null): Promise<Result<QuizAttempt>>;
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;
   saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>>;
@@ -51,8 +51,8 @@ export class QuizAttemptRepository implements IQuizAttemptRepository {
   autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
     return this.lifecycle.autoSubmitExpiredAttempts(quizId, studentId);
   }
-  createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>): Promise<Result<QuizAttempt>> {
-    return this.lifecycle.createAttempt(quizId, studentId, questionOrder, optionOrders);
+  createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>, durationMinutes?: number | null): Promise<Result<QuizAttempt>> {
+    return this.lifecycle.createAttempt(quizId, studentId, questionOrder, optionOrders, durationMinutes);
   }
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>> {
     return this.lifecycle.findAttempt(attemptId);
