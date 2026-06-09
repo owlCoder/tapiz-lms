@@ -5,7 +5,7 @@ import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { MaterialPublicLinkDialog } from "../MaterialPublicLinkDialog";
 import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import { materialService } from "../../services/materialService";
+import { materialService } from "@tapizlabs/sdk/resources/materials/materialService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { MaterialDetailDto } from "../../models/MaterialDetailDto";
 import type { MaterialRowProps } from "./types";

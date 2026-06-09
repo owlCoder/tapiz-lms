@@ -88,7 +88,7 @@ export default function QRPage() {
         <PageHeader
           icon={<QrCode size={18} className="text-primary-600 mt-1" />}
           title={t("qr.page.title")}
-          subtitle={t("qr.page.subtitle", { minutes: parseInt(env.VITE_QR_EXPIRY ?? "300") / 60 })}
+          subtitle={t("qr.page.subtitle", { minutes: parseInt(env.qrExpirySeconds ?? "300") / 60 })}
         />
 
         <InfoBanner text={t("qr.page.info")} />

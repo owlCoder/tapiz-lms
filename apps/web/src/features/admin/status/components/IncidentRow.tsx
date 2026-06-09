@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { adminService } from "../../services/adminService";
+import { adminService } from "@tapizlabs/sdk/resources/admin/adminService";
 import { useLanguage } from "../../../../shared/hooks/useLanguage";
 import type { Langs } from "../types";
 import {

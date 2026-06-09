@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button, PageHeader } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
-import { formService } from "../services/formService";
+import { formService } from "@tapizlabs/sdk/resources/forms/formService";
 import { useAuth } from "../../../features/auth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";

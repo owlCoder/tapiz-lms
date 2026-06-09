@@ -5,7 +5,7 @@ import { useNamespace } from "../../../i18n/useNamespace";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetVersionSummary } from "../../../shared/models/SheetVersion";
 import { History } from "@tapizlabs/ui";
-import { sheetVersionService } from "../services/scoresheetVersionService";
+import { sheetVersionService } from "@tapizlabs/sdk/resources/scoresheet/scoresheetVersionService";
 import { SkeletonVersionList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import { VersionMobileCards } from "./versioning/VersionMobileCards";
 import { VersionTable } from "./versioning/VersionTable";

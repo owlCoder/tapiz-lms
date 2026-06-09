@@ -3,5 +3,7 @@ export { StatsPanel, VersionHistoryContent, AddColumnModal, ColumnTypeSelector, 
 export type { ColumnType, SheetContentProps } from "./components";
 export { useAutoVersion, useSheetActions, useSheets, useSheet, useStudentScoreSubjects, useStudentSheetView, useCellSaveQueue, useColumnDragDrop, useSheetFilter } from "./hooks";
 export type { StudentSubjectWithSheets, StudentSheetView } from "./hooks";
-export { excelService, scoreSheetService, sheetVersionService } from "./services";
-export type { ExcelExportPayload } from "./services";
+export { excelService } from "@tapizlabs/sdk/resources/scoresheet/excelService";
+export { scoreSheetService } from "@tapizlabs/sdk/resources/scoresheet/scoreSheetService";
+export { sheetVersionService } from "@tapizlabs/sdk/resources/scoresheet/scoresheetVersionService";
+export type { ExcelExportPayload } from "@tapizlabs/sdk/resources/scoresheet/excelService";

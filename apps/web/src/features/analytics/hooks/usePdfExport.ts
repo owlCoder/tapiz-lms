@@ -6,7 +6,7 @@ import { Subject } from "../../../shared/models/Subject";
 import { SessionExportRow } from "../../../shared/models/SessionExportRow";
 import { env } from "../../../lib/env";
 
-const PDF_API = env.VITE_PDF_API_URL;
+const PDF_API = env.pdfApiUrl;
 
 async function callPdfApiBlob(endpoint: string, payload: unknown): Promise<Blob> {
   const response = await fetch(`${PDF_API}/api/pdf/${endpoint}`, {

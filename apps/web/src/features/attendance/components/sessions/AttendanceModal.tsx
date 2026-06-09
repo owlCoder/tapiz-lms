@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle, X } from "@tapizlabs/ui";
 import { SearchInput } from "../../../../shared/components/shared/SearchInput";
-import { attendanceService } from "../../services/attendanceService";
+import { attendanceService } from "@tapizlabs/sdk/resources/attendance/attendanceService";
 import type { Student } from "../../../../shared/models/Student";
 import type { Session } from "../../../../shared/models/Session";
 import { qk } from "../../../../shared/queryKeys";

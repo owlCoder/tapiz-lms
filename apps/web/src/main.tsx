@@ -1,3 +1,4 @@
+import "./lib/tapizSdk";
 import "./lib/env";
 import "@tapizlabs/ui/fonts";
 import { StrictMode } from "react";

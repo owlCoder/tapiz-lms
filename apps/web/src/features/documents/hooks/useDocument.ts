@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { documentService } from "../services";
+import { documentService } from "@tapizlabs/sdk/resources/documents/documentService";
 import type { DocumentDto } from "../models/DocumentDto";
 
 export const documentKey = (id: number) => ["documents", "detail", id] as const;

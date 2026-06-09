@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useUpdateSlot } from "../hooks/useOfficeHours";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
 import { useMySubjects } from "../../subjects";
-import type { SlotDto } from "../services/officeHoursService";
+import type { SlotDto } from "@tapizlabs/sdk/resources/officeHours/officeHoursService";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";

@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { officeHoursService } from "../services/officeHoursService";
+import { officeHoursService } from "@tapizlabs/sdk/resources/officeHours/officeHoursService";
 
 export const ohKeys = {
   slots:      (upcoming?: boolean) => ["office-hours", "slots", upcoming] as const,

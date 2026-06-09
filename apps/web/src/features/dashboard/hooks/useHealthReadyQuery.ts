@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import apiClient from "../../../services/apiClient";
+import apiClient from "@tapizlabs/sdk/client/apiClient";
 import type { HealthReadyData } from "../models";
 import { qk } from "../../../shared/queryKeys";
 

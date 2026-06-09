@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Navbar } from "../../features/landing/components";
 import { NewsCard, NewsDetail, NewsListSkeleton, NewsStateMessage } from "../../features/news/components";
 import type { NewsPost, NewsPostType } from "../../features/news/models";
-import { newsService } from "../../features/news/services";
+import { newsService } from "@tapizlabs/sdk/resources/news/newsService";
 import { NEWS_LOCALE_MAP, extractFirstImage } from "../../features/news/utils";
 import { useNamespace } from "../../i18n/useNamespace";
 import { FileText, Search as SearchIcon } from "@tapizlabs/ui";

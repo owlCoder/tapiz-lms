@@ -57,7 +57,8 @@
     "react-i18next": "^17.0.8",
     "react-router-dom": "^7.17.0",
     "zod": "^4.4.3",
-    "@tiptap/extension-underline": "3.25.0"
+    "@tiptap/extension-underline": "3.25.0",
+    "@tapizlabs/sdk": "file:../tapiz-sdk"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.3",

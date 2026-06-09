@@ -1,7 +1,7 @@
 import { env } from "../lib/env";
 
 export function DevEnvironmentBadge() {
-  if (env.VITE_DEV_ENV !== "true") {
+  if (env.devEnv !== "true") {
     return null;
   }
 

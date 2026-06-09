@@ -95,7 +95,7 @@ export default function PublicMaterialPage() {
                       </div>
                       {att.downloadUrl ? (
                         <a
-                          href={`${env.VITE_API_URL}/public/materials/${token}/attachments/${att.id}/download`}
+                          href={`${env.restApiUrl}/public/materials/${token}/attachments/${att.id}/download`}
                           className={styles.downloadBtn}
                         >
                           Preuzmi

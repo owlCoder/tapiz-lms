@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
-import { documentService } from "../services";
-
+import { documentService } from "@tapizlabs/sdk/resources/documents/documentService";
 const REFRESH_INTERVAL_MS = 45 * 1000; // comfortably within the server's 2-min lease
 
 export type LeaseState = "idle" | "acquiring" | "held" | "denied" | "lost" | "error";
@@ -22,7 +21,7 @@ function releaseBeacon(id: number, sessionId: string): void {
   // Best-effort: keepalive so it survives navigation; the server still expires the lease anyway.
   const token = localStorage.getItem("token");
   try {
-    void fetch(`${env.VITE_API_URL}/documents/${id}/lease`, {
+    void fetch(`${env.restApiUrl}/documents/${id}/lease`, {
       method: "DELETE",
       keepalive: true,
       headers: {

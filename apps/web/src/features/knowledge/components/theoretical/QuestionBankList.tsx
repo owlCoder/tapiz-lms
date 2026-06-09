@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { bankService } from "../../services/knowledgeService";
+import { bankService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
@@ -107,7 +107,7 @@ export function QuestionBankList({ subjectId }: Props) {
     setExportingScores(true);
     try {
       const rows: BankAttemptExportRowDto[] = (await bankService.getAttemptsExport(bankId)).data;
-      const response = await fetch(`${env.VITE_PDF_API_URL}/api/pdf/quiz-scores`, {
+      const response = await fetch(`${env.pdfApiUrl}/api/pdf/quiz-scores`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

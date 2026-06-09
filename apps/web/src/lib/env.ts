@@ -1,19 +1,28 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  VITE_API_URL: z.url(),
-  VITE_EXCEL_API_URL: z.url(),
-  VITE_PDF_API_URL: z.url(),
-  VITE_PROD_URL: z.url().optional(),
-  VITE_DEV_ENV: z.string().optional(),
-  VITE_QR_EXPIRY: z.string().optional(),
+  VITE_TAPIZ_REST_API_URL: z.url(),
+  VITE_TAPIZ_EXCEL_API_URL: z.url(),
+  VITE_TAPIZ_PDF_API_URL: z.url(),
+  VITE_TAPIZ_PROD_URL: z.url().optional(),
+  VITE_TAPIZ_DEV_ENV: z.string().optional(),
+  VITE_TAPIZ_QR_EXPIRY_SECONDS: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(import.meta.env);
 
 if (!parsed.success) {
-  const missing = parsed.error.issues.map(i => i.path.join(".")).join(", ");
-  throw new Error(`[env] Missing or invalid env variables: ${missing}`);
+  const invalidKeys = parsed.error.issues.map(issue => issue.path.join(".")).join(", ");
+  throw new Error(`[env] Missing or invalid env variables: ${invalidKeys}`);
 }
 
-export const env = parsed.data;
+const raw = parsed.data;
+
+export const env = {
+  restApiUrl: raw.VITE_TAPIZ_REST_API_URL,
+  excelApiUrl: raw.VITE_TAPIZ_EXCEL_API_URL,
+  pdfApiUrl: raw.VITE_TAPIZ_PDF_API_URL,
+  prodUrl: raw.VITE_TAPIZ_PROD_URL,
+  devEnv: raw.VITE_TAPIZ_DEV_ENV,
+  qrExpirySeconds: raw.VITE_TAPIZ_QR_EXPIRY_SECONDS,
+} as const;

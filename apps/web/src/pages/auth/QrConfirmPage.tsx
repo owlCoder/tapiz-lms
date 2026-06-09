@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { authService } from "../../services/authService";
+import { authService } from "@tapizlabs/sdk/resources/auth/authService";
 import { useNamespace } from "../../i18n/useNamespace";
 
 export default function QrConfirmPage() {

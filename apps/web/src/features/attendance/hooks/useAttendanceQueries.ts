@@ -1,6 +1,6 @@
 // React Query hooks for attendance records and statistics.
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import { attendanceService } from "../services/attendanceService";
+import { attendanceService } from "@tapizlabs/sdk/resources/attendance/attendanceService";
 import { qk } from "../../../shared/queryKeys";
 import type { SortKey, SortDir } from "../../../shared/types/StatsRow";
 

@@ -2,4 +2,4 @@
 export { TodoAddForm, TodoItem, TodoList } from "./components";
 export { useTodos, useTodoMutations } from "./hooks";
 export type { TodoSummaryDto, CreateTodoDto, UpdateTodoDto } from "./models";
-export { todoService } from "./services";
+export { todoService } from "@tapizlabs/sdk/resources/todos/todoService";

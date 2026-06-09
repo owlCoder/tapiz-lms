@@ -1,6 +1,6 @@
 // React Query hooks for weekly and monthly attendance reports.
 import { useQuery } from "@tanstack/react-query";
-import { reportService } from "../../../services/reportService";
+import { reportService } from "@tapizlabs/sdk/resources/reports/reportService";
 import { qk } from "../../../shared/queryKeys";
 
 export function useWeeklyReport() {

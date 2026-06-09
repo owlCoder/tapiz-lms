@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
-import { bankService } from "../../../services/knowledgeService";
+import { bankService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
 import type { QuestionDetailDto } from "../../../models/QuestionBank";
 import {
   createEmptyQuestionForm,

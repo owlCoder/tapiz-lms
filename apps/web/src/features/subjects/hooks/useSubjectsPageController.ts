@@ -7,7 +7,7 @@ import type { Subject } from "../../../shared/models/Subject";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
-import { subjectService } from "../services";
+import { subjectService } from "@tapizlabs/sdk/resources/subjects/subjectService";
 import type { AvailableFilters, PanelTab, SubjectTab } from "../types";
 import { useSubjectForm } from "./useSubjectForm";
 import {

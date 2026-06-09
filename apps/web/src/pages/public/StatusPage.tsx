@@ -20,7 +20,7 @@ export default function StatusPage() {
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
 
   useEffect(() => {
-    const base = env.VITE_API_URL;
+    const base = env.restApiUrl;
     fetch(`${base}/status?lang=${language}`)
       .then(r => { if (!r.ok) throw new Error(); return r.json() as Promise<StatusData>; })
       .then(d  => { setData(d); setLoading(false); })

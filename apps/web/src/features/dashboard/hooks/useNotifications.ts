@@ -7,7 +7,7 @@ import {
   NOTIF_LIMIT,
 } from "./useNotificationQueries";
 import { qk } from "../../../shared/queryKeys";
-import { notificationService } from "../../../services/notificationService";
+import { notificationService } from "@tapizlabs/sdk/resources/notifications/notificationService";
 import { AppNotification } from "../../../models/notifications/AppNotification";
 import { useAuth } from "../../auth/hooks/useAuth";
 import type { PageResult } from "../../../types/pagination";

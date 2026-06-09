@@ -159,7 +159,7 @@ export function useQuizAttemptManager({
       const record = answersToRecord(currentAttempt, answersRef.current);
       const token = localStorage.getItem("token");
       // keepalive lets the browser finish the request during navigation/unload.
-      void fetch(`${env.VITE_API_URL}/knowledge/attempts/${currentAttempt.attemptId}/draft`, {
+      void fetch(`${env.restApiUrl}/knowledge/attempts/${currentAttempt.attemptId}/draft`, {
         method: "PATCH",
         keepalive: true,
         headers: {

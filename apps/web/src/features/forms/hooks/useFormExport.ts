@@ -2,8 +2,8 @@
 import { FormResponsesData } from "../models/FormResponsesData";
 import { env } from "../../../lib/env";
 
-const PDF_API = env.VITE_PDF_API_URL;
-const EXCEL_API = env.VITE_EXCEL_API_URL;
+const PDF_API = env.pdfApiUrl;
+const EXCEL_API = env.excelApiUrl;
 
 interface FormExportPayload {
   formTitle: string;

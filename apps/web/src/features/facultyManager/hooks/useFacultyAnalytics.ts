@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { facultyAnalyticsService } from "../services/facultyAnalyticsService";
+import { facultyAnalyticsService } from "@tapizlabs/sdk/resources/facultyManager/facultyAnalyticsService";
 
 export function useFacultyKpi(days = 30) {
   return useQuery({

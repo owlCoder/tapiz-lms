@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, ReactNode } from "react";
 import { Ctx } from "../features/dashboard";
 import { env } from "../lib/env";
 
-const API_BASE = env.VITE_API_URL;
+const API_BASE = env.restApiUrl;
 const POLL_INTERVAL_MS = 10_000;
 
 interface StatusResponse {

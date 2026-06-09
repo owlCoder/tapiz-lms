@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { planService } from "../services/planService";
+import { planService } from "@tapizlabs/sdk/resources/plan/planService";
 
 export function usePlanCatalog() {
   return useQuery({

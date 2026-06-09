@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
-import { practicalService } from "../../../services/knowledgeService";
+import { practicalService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
 import { localDatetimeToIso } from "../../../../../utils/date";
 import type { PracticalActivitySummaryDto } from "../../../models/PracticalActivity";
 import type { ActivityFormMode, ActivityFormState } from "./types";

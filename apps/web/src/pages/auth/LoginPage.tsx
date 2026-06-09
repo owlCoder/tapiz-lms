@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { authService } from "../../services/authService";
+import { authService } from "@tapizlabs/sdk/resources/auth/authService";
 import { useAuth } from "../../features/auth";
 import { LogoMark } from "@tapizlabs/ui";
 import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../../features/auth";

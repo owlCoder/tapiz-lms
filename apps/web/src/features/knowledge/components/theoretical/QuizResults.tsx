@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { BarChart, FileText } from "@tapizlabs/ui";
-import { quizService } from "../../services/knowledgeService";
+import { quizService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
 import { QuizQuestionStats } from "./QuizQuestionStats";
 import {
   DistributionChart,

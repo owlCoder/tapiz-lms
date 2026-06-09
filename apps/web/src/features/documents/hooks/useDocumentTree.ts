@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { documentService, folderService } from "../services";
+import { documentService } from "@tapizlabs/sdk/resources/documents/documentService";
+import { folderService } from "@tapizlabs/sdk/resources/documents/folderService";
 import type { DocumentTreeDto } from "../models/DocumentTreeDto";
 import type {
   CreateDocumentDto, MoveDocumentDto, DuplicateDocumentDto, SharePermission,

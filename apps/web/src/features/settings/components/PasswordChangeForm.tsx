@@ -2,7 +2,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { authService } from "../../../services/authService";
+import { authService } from "@tapizlabs/sdk/resources/auth/authService";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { X, Check, LockIcon } from "@tapizlabs/ui";

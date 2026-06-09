@@ -3,4 +3,5 @@ export { AttendanceFilters, ExportAttendancePdfDialog, RadialProgress, SessionAt
 export type { AttendanceStudent, AllRow } from "./components";
 export type { AttendanceExportScope } from "./components/attendance/ExportAttendancePdfDialog";
 export { useAbsences, useAttendances, useAttendancesFlat, useAttendanceStats, useAttendanceMatrix, useMyAttendance, useStudentStatsPaged, useSessions, useStudentSessions, useDeleteSession, useActiveSessions, useAttendancePageActions } from "./hooks";
-export { attendanceService, sessionService } from "./services";
+export { attendanceService } from "@tapizlabs/sdk/resources/attendance/attendanceService";
+export { sessionService } from "@tapizlabs/sdk/resources/attendance/sessionService";

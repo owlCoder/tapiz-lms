@@ -1,6 +1,6 @@
 import { memo, useRef, useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { sessionService } from "../../../services/sessionService";
+import { sessionService } from "@tapizlabs/sdk/resources/attendance/sessionService";
 import { QRImagePanel } from "./QRImagePanel";
 import { RollingQRActions } from "./RollingQRActions";
 import { RollingQRHeader } from "./RollingQRHeader";

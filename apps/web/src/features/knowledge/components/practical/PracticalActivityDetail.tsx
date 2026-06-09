@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { practicalService } from "../../services/knowledgeService";
+import { practicalService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { PostEditor } from "../../../posts/components/PostEditor";

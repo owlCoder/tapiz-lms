@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { documentService } from "../services";
+import { documentService } from "@tapizlabs/sdk/resources/documents/documentService";
 import type { SharedUnseenCountDto } from "../models/DocumentLeaseDto";
 
 const SHARED_UNSEEN_KEY = ["documents", "shared", "unseen-count"] as const;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
-import { documentService } from "../services";
+import { documentService } from "@tapizlabs/sdk/resources/documents/documentService";
 import type { TiptapDoc } from "../models/DocumentContent";
 import type { HeaderConfig, FooterConfig } from "../models/DocumentConfig";
 
@@ -14,7 +14,7 @@ const AUTOSAVE_INTERVAL_MS = 30 * 1000;
 function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: string): void {
   const token = localStorage.getItem("token");
   try {
-    void fetch(`${env.VITE_API_URL}/documents/${documentId}`, {
+    void fetch(`${env.restApiUrl}/documents/${documentId}`, {
       method: "PATCH",
       keepalive: true,
       headers: {

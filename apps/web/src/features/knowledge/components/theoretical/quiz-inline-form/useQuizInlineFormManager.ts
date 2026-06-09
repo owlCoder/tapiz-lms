@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../../shared/queryKeys";
-import { scoreSheetService } from "../../../../scoresheet/services/scoreSheetService";
-import { bankService, quizService } from "../../../services/knowledgeService";
+import { scoreSheetService } from "@tapizlabs/sdk/resources/scoresheet/scoreSheetService";
+import { bankService, quizService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
 import { localDatetimeToIso } from "../../../../../utils/date";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { ScoreColumnOption, QuizInlineFormProps } from "./types";

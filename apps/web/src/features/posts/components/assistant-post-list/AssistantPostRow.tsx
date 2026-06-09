@@ -4,7 +4,7 @@ import { PostForm } from "../post-form";
 import { PostAttachmentList } from "../PostAttachmentList";
 import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
-import { postService } from "../../services/postService";
+import { postService } from "@tapizlabs/sdk/resources/posts/postService";
 import { useToast } from "../../../../shared/hooks/useToast";
 import type { PostDetailDto } from "../../models/PostDetailDto";
 import type { AssistantPostRowProps } from "./types";

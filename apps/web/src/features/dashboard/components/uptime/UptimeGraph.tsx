@@ -111,7 +111,7 @@ export function UptimeGraph() {
   const [services, setServices] = useState<UptimeService[] | null>(null);
 
   useEffect(() => {
-    fetch(`${env.VITE_API_URL}/status/uptime?days=${DAYS}`)
+    fetch(`${env.restApiUrl}/status/uptime?days=${DAYS}`)
       .then(r => r.ok ? r.json() as Promise<{ services: UptimeService[] }> : Promise.reject())
       .then(d => setServices(d.services.map(svc => ({ ...svc, days: padDays(svc.days, DAYS) }))))
       .catch(() => setServices([]));

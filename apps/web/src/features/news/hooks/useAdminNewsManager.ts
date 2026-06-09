@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { NewsPost, NewsPostType } from "../models";
-import { newsService } from "../services";
+import { newsService } from "@tapizlabs/sdk/resources/news/newsService";
 import {
   compressImageToDataUrl,
   hydrateEditorMarkdown,

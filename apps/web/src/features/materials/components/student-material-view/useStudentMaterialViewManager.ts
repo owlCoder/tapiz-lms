@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
-import { materialService } from "../../services/materialService";
+import { materialService } from "@tapizlabs/sdk/resources/materials/materialService";
 import { groupByFolder, sortFolders } from "./utils";
 
 interface UseStudentMaterialViewManagerParams {

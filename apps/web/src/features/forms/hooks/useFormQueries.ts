@@ -1,6 +1,6 @@
 // React Query hooks for forms, responses, and sharing.
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { formService } from "../services/formService";
+import { formService } from "@tapizlabs/sdk/resources/forms/formService";
 import { qk } from "../../../shared/queryKeys";
 import type { FormSharePermission } from "../models/Form";
 

@@ -2,7 +2,7 @@ import { useNamespace } from '../../i18n/useNamespace';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
-import { authService } from "../../services/authService";
+import { authService } from "@tapizlabs/sdk/resources/auth/authService";
 import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";

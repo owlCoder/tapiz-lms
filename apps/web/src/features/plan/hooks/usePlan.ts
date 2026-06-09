@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { FALLBACK_PLAN_CATALOG, type FeatureKey, type PlanType } from "../models/planConfig";
 import { usePlanCatalog } from "./usePlanCatalog";
-import { licenseService } from "../../license/services/licenseService";
+import { licenseService } from "@tapizlabs/sdk/resources/license/licenseService";
 import type { EffectiveLicenseSnapshot } from "../../license/models/licenseModels";
 
 export function usePlan() {

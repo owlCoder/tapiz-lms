@@ -1,7 +1,7 @@
 // React Query hooks for assistant, student, and faculty manager profile data.
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import apiClient from "../../../services/apiClient";
-import { authService } from "../../../services/authService";
+import apiClient from "@tapizlabs/sdk/client/apiClient";
+import { authService } from "@tapizlabs/sdk/resources/auth/authService";
 import { qk } from "../../../shared/queryKeys";
 
 export function useAssistantProfile(enabled = true) {

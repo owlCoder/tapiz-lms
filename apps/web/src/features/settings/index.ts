@@ -3,4 +3,4 @@ export { AboutSection, AccountSection, DeactivationForm, PasswordChangeForm, Pro
 export { useProfile, useAssistantProfile, useStudentProfile, useFacultyManagerProfile, useAdminProfile, useUpdateStudentProfile, useUpdateAssistantProfile } from "./hooks";
 export type { PasswordChangeFields, ProfileStudentFields, ProfileAssistantFields, DeactivationFields } from "./models";
 export { passwordChangeSchema, profileStudentSchema, profileAssistantSchema, deactivationSchema } from "./schemas";
-export { authService } from "./services";
+export { authService } from "@tapizlabs/sdk/resources/auth/authService";

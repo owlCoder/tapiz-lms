@@ -6,14 +6,14 @@ import { Trash } from "@tapizlabs/ui";
 import { Column } from "../../../shared/models/Column";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../shared/models/SheetSummary";
-import { scoreSheetService } from "../services/scoreSheetService";
-import { excelService } from "../services/excelService";
+import { scoreSheetService } from "@tapizlabs/sdk/resources/scoresheet/scoreSheetService";
+import { excelService } from "@tapizlabs/sdk/resources/scoresheet/excelService";
 import { applyFormulas, exportScoreSheetPdf } from "../../../utils/scoreSheet";
 import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
 import { env } from "../../../lib/env";
 
-const PDF_API = env.VITE_PDF_API_URL;
+const PDF_API = env.pdfApiUrl;
 
 interface Confirm {
   title: string;

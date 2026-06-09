@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { activityLogService } from "../services/activityLogService";
+import { activityLogService } from "@tapizlabs/sdk/resources/activityLog/activityLogService";
 
 export function useMyActivity(days = 7, page = 1, limit = 5) {
   return useQuery({

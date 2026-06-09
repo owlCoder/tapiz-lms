@@ -3,5 +3,5 @@ export { AppInfoCard, SectionHeader, Sparkline, SubjectRow, AdminDrawer, Mainten
 export type { HealthData, HealthReadyData } from "./models";
 export { useHealthQuery, useHealthReadyQuery, Ctx, useMaintenance, NOTIF_PAGE, NOTIF_LIMIT, useNotifications, useUnreadCount } from "./hooks";
 export type { MaintenanceCtx } from "./hooks";
-export { statusService } from "./services";
-export type { ServiceRow, StatusData } from "./services";
+export { statusService } from "@tapizlabs/sdk/resources/dashboard/statusService";
+export type { ServiceRow, StatusData } from "@tapizlabs/sdk/resources/dashboard/statusService";

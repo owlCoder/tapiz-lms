@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAssistantSlots, useDeleteSlot } from "../hooks/useOfficeHours";
-import type { SlotDto } from "../services/officeHoursService";
+import type { SlotDto } from "@tapizlabs/sdk/resources/officeHours/officeHoursService";
 import { useToast } from "../../../shared/hooks/useToast";
 import { SlotCard } from "./SlotCard";
 import { CreateSlotForm } from "./CreateSlotForm";

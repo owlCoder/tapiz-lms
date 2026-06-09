@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Form } from "../models";
-import { formService } from "../services";
+import { formService } from "@tapizlabs/sdk/resources/forms/formService";
 import type { PublicFormAnswers, PublicFormErrors } from "../components/public-form";
 import { getPublicFormStatus, isValidPublicForm } from "../components/public-form";
 

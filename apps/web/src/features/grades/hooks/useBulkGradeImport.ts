@@ -5,7 +5,7 @@ import type { AxiosError } from "axios";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { useToast } from "../../../shared/hooks/useToast";
 import { qk } from "../../../shared/queryKeys";
-import { bulkGradeImportService } from "../services/bulkGradeImportService";
+import { bulkGradeImportService } from "@tapizlabs/sdk/resources/grades/bulkGradeImportService";
 import { selectCommitRows } from "../models/bulkGradeImport.helpers";
 import type {
   BulkGradeImportCommitRequest,

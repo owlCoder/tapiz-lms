@@ -13,7 +13,7 @@ import { QuickActionsSection, SubjectOverviewCard } from "./dashboard/components
 import { useAssistantDashboardData } from "./dashboard/hooks";
 import { DASHBOARD_PAGE_SIZE, DASH_PLACEHOLDER } from "./dashboard/constants";
 import { buildHeroPills, buildKpiSparks, buildQuickLinks } from "./dashboard/view-model";
-import apiClient from "../../services/apiClient";
+import apiClient from "@tapizlabs/sdk/client/apiClient";
 import { latinToCyrillic } from "../../utils/latinToCyrillic";
 
 function pad(n: number) {

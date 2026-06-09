@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Field } from "../../components/Field";
 import { adminInputClass as iS } from "../../components/adminFormStyles";
-import { adminService } from "../../services/adminService";
+import { adminService } from "@tapizlabs/sdk/resources/admin/adminService";
 import { Button } from "@tapizlabs/ui";
 import { Check, X } from "@tapizlabs/ui";
 import type { Severity } from "../types";

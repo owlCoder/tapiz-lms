@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { bankService } from "../../../services/knowledgeService";
+import { bankService } from "@tapizlabs/sdk/resources/knowledge/knowledgeService";
 import { env } from "../../../../../lib/env";
 import type { QuestionDetailDto } from "../../../models/QuestionBank";
 
@@ -92,7 +92,7 @@ export function useQuestionBankExports({ showToast }: UseQuestionBankExportsPara
 
     try {
       const selectedQuestions = pdfDialogBank.questions.filter((question) => selectedIds.includes(question.id));
-      const response = await fetch(`${env.VITE_PDF_API_URL}/api/pdf/question-bank`, {
+      const response = await fetch(`${env.pdfApiUrl}/api/pdf/question-bank`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

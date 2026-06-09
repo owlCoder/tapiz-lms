@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { todoService } from "../services/todoService";
+import { todoService } from "@tapizlabs/sdk/resources/todos/todoService";
 import type { TodoSummaryDto } from "../models/TodoDto";
 
 const TODO_QK = ["todos"] as const;
