@@ -111,21 +111,16 @@ export function createQuizRouter(quizService: IQuizService): Hono {
   });
 
   // POST /knowledge/quizzes/:quizId/sync-grades
-  // Explicitly re-syncs this quiz's submitted scores into the score sheet and RETURNS a
-  // diagnostic explaining exactly what happened (or why nothing was written).
+  // Manually re-sync this quiz's submitted scores into the score sheet (drain buffer + backfill).
+  // Useful when an assistant wants grades in the sheet immediately without waiting for the cron.
   r.post("/:quizId/sync-grades", authenticate, authorize("assistant"), async (c) => {
     const { quizId } = parseParams(c, quizIdParamSchema);
     // Ownership: getResults returns FORBIDDEN for non-owners; reuse it as the guard.
     const owner = await quizService.getResults(quizId, c.get("user").sub);
     if (!owner.ok) return sendError(c, owner.error, owner.statusCode);
-    try {
-      await drainBufferBeforeRead();
-      const diag = await backfillScoreCellsForQuiz(quizId);
-      return c.json(diag);
-    } catch (err) {
-      // Surface the real error here (debug endpoint) instead of a generic 500.
-      return c.json({ error: err instanceof Error ? err.message : String(err) }, 500);
-    }
+    await drainBufferBeforeRead();
+    const { written } = await backfillScoreCellsForQuiz(quizId);
+    return c.json({ written });
   });
 
   // GET /knowledge/quizzes/:quizId/question-stats
