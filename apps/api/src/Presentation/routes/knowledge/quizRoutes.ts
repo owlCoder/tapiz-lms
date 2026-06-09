@@ -10,6 +10,7 @@ import {
   updateQuizBodySchema,
 } from "../../schemas/knowledge/quizSchemas";
 import { pageQuerySchema, subjectIdParamSchema } from "../../schemas/knowledge/bankSchemas";
+import { flushQuizSubmissions, backfillScoreCellsForQuiz } from "../../../Infrastructure/cache/quizSubmitFlush";
 
 export function createQuizRouter(quizService: IQuizService): Hono {
   const r = new Hono();
@@ -89,17 +90,30 @@ export function createQuizRouter(quizService: IQuizService): Hono {
     return c.json({ message: "Kviz obrisan" });
   });
 
+  // Drain the quiz-submit buffer on demand so the assistant sees just-submitted results without
+  // waiting for the periodic cron. Global + lock-guarded (no-op if a flush is already running),
+  // and best-effort: a flush failure must not block viewing results — the cron is the safety net.
+  const drainBufferBeforeRead = async () => {
+    try { await flushQuizSubmissions(true); } catch { /* cron will catch up */ }
+  };
+
   // GET /knowledge/quizzes/:quizId/results
   r.get("/:quizId/results", authenticate, authorize("assistant"), async (c) => {
     const { quizId } = parseParams(c, quizIdParamSchema);
+    await drainBufferBeforeRead();
     const result = await quizService.getResults(quizId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
+    // Ownership is enforced by getResults above. Now reconcile the score sheet from submitted
+    // attempts so grades land even for submissions that flushed before the score-cell write was
+    // correct, or students added to the sheet later. Idempotent, best-effort.
+    try { await backfillScoreCellsForQuiz(quizId); } catch { /* non-fatal */ }
     return c.json(result.value);
   });
 
   // GET /knowledge/quizzes/:quizId/question-stats
   r.get("/:quizId/question-stats", authenticate, authorize("assistant"), async (c) => {
     const { quizId } = parseParams(c, quizIdParamSchema);
+    await drainBufferBeforeRead();
     const result = await quizService.getQuestionStats(quizId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);

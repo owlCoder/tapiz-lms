@@ -49,11 +49,27 @@ export function configureQuizSubmitBuffer(deps: QuizSubmitFlushDeps): void {
 const flushLockKey = () => cacheKey("quiz", "submit", "flush", "lock");
 const FLUSH_LOCK_TTL_S = 60;
 
-export async function flushQuizSubmissions(): Promise<{ flushed: number; skipped: number }> {
+// waitForInFlight: when another flush already holds the lock, wait briefly for it to finish
+// instead of returning immediately. Used by on-demand callers (assistant opening results) that
+// must read fresh data right after — otherwise they could read a half-written flush. Background
+// triggers (cron/worker) pass false so they never block.
+export async function flushQuizSubmissions(
+  waitForInFlight = false,
+): Promise<{ flushed: number; skipped: number }> {
   const valkey = getValkeyClient();
 
   const lockAcquired = await valkey.set(flushLockKey(), "1", "EX", FLUSH_LOCK_TTL_S, "NX");
-  if (!lockAcquired) return { flushed: 0, skipped: 0 };
+  if (!lockAcquired) {
+    if (!waitForInFlight) return { flushed: 0, skipped: 0 };
+    // Poll up to ~3s for the in-flight flush to release the lock, then return so the caller
+    // reads after it has committed. If it outlives the wait, the read is at worst slightly stale.
+    for (let i = 0; i < 30; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      const held = await valkey.exists(flushLockKey()).catch(() => 1);
+      if (held === 0) break;
+    }
+    return { flushed: 0, skipped: 0 };
+  }
 
   try {
     return await _doFlush(valkey);
@@ -174,41 +190,126 @@ async function _flushScoreCells(entries: PendingSubmission[]): Promise<void> {
   }
 
   for (const [columnId, group] of byColumn) {
-    try {
-      const colMeta = colMap.get(columnId);
-      if (!colMeta) continue;
-      const { sheetId } = colMeta;
-
-      const studentIds = group.map(e => e.studentId);
-
-      // Fetch all matching score_rows in one query
-      const rowsResult = await db.execute(sql`
-        SELECT id AS row_id, "studentId" AS student_id
-        FROM score_rows
-        WHERE sheet_id = ${sheetId}
-          AND "studentId" = ANY(${studentIds}::int[])
-      `);
-
-      const rowMap = new Map<number, number>();
-      for (const r of rowsResult.rows as Array<{ row_id: number; student_id: number }>) {
-        rowMap.set(Number(r.student_id), Number(r.row_id));
-      }
-
-      // Bulk upsert score cells for all students in this column group
-      const cells = group
-        .map(e => ({ rowId: rowMap.get(e.studentId), columnId, score: e.score }))
-        .filter((c): c is { rowId: number; columnId: number; score: number } => c.rowId !== undefined);
-
-      if (cells.length === 0) continue;
-
-      await flushScoreCellRepo.upsertCells(
-        cells.map(c => ({ rowId: c.rowId, columnId: c.columnId, value: String(c.score) }))
-      );
-    } catch (err) {
-      // Score cell errors are non-fatal — grades can be synced later. Log and continue.
-      logger().error(`[QuizSubmitBuffer._flushScoreCells] columnId=${columnId}`, err);
+    const colMeta = colMap.get(columnId);
+    if (!colMeta) {
+      // The quiz points at a scoreColumnId that no longer exists (deleted column) or whose
+      // sheet row is missing. Nothing to write — log so this isn't a silent black hole.
+      logger().warn(`[QuizSubmitBuffer._flushScoreCells] columnId=${columnId} has no column/sheet; skipping ${group.length} score(s)`);
+      continue;
     }
+    await writeScoreCellsForColumn(
+      colMeta.sheetId,
+      columnId,
+      group.map(e => ({ studentId: e.studentId, score: e.score })),
+    ).catch(err => logger().error(`[QuizSubmitBuffer._flushScoreCells] columnId=${columnId}`, err));
   }
+
+  // Diagnostic: surface submissions that can never reach a sheet because the quiz has no
+  // scoreColumnId set. This is the most likely cause of "in quiz results but not in the sheet".
+  const withoutColumn = entries.filter(e => e.scoreColumnId === null).length;
+  if (withoutColumn > 0)
+    logger().warn(`[QuizSubmitBuffer._flushScoreCells] ${withoutColumn} submission(s) have no scoreColumnId — quiz not linked to a sheet column`);
+}
+
+// Ensures a score_rows row exists for each student, then bulk-upserts their scores into one
+// column. Shared by the live flush and the on-demand backfill. Auto-creates missing rows so a
+// student who submitted but was never imported into the sheet still gets their grade.
+async function writeScoreCellsForColumn(
+  sheetId: number,
+  columnId: number,
+  scores: Array<{ studentId: number; score: number }>,
+): Promise<void> {
+  if (!flushScoreCellRepo || scores.length === 0) return;
+  const db = getDbOrThrow();
+  const studentIds = scores.map(s => s.studentId);
+
+  // INSERT ... SELECT from students, skipping any that already have a row on this sheet.
+  await db.execute(sql`
+    INSERT INTO score_rows (sheet_id, "studentId", "studentName", "indexNumber", position)
+    SELECT ${sheetId}, s.id,
+           s."firstName" || ' ' || s."lastName",
+           s."indexNumber"::text,
+           COALESCE((SELECT MAX(position) FROM score_rows WHERE sheet_id = ${sheetId}), -1)
+             + ROW_NUMBER() OVER (ORDER BY s.id)
+    FROM students s
+    WHERE s.id = ANY(${studentIds}::int[])
+      AND NOT EXISTS (
+        SELECT 1 FROM score_rows r
+        WHERE r.sheet_id = ${sheetId} AND r."studentId" = s.id
+      )
+  `);
+
+  const rowsResult = await db.execute(sql`
+    SELECT id AS row_id, "studentId" AS student_id
+    FROM score_rows
+    WHERE sheet_id = ${sheetId}
+      AND "studentId" = ANY(${studentIds}::int[])
+  `);
+
+  const rowMap = new Map<number, number>();
+  for (const r of rowsResult.rows as Array<{ row_id: number; student_id: number }>) {
+    rowMap.set(Number(r.student_id), Number(r.row_id));
+  }
+
+  const cells = scores
+    .map(s => ({ rowId: rowMap.get(s.studentId), columnId, score: s.score }))
+    .filter((c): c is { rowId: number; columnId: number; score: number } => c.rowId !== undefined);
+
+  const missing = scores.length - cells.length;
+  if (missing > 0)
+    logger().warn(`[QuizSubmitBuffer.writeScoreCellsForColumn] columnId=${columnId} sheetId=${sheetId}: ${missing} score(s) had no resolvable student row`);
+
+  if (cells.length === 0) return;
+
+  const upsertResult = await flushScoreCellRepo.upsertCells(
+    cells.map(c => ({ rowId: c.rowId, columnId: c.columnId, value: String(c.score) })),
+  );
+  if (!upsertResult.ok)
+    logger().error(`[QuizSubmitBuffer.writeScoreCellsForColumn] upsertCells failed columnId=${columnId} sheetId=${sheetId}: ${upsertResult.error}`);
+}
+
+// On-demand backfill: re-syncs score cells for ONE quiz directly from its already-submitted DB
+// attempts (not the buffer). Use to recover submissions that flushed before the score-cell write
+// was correct, or students added to the sheet after submitting. Idempotent.
+export async function backfillScoreCellsForQuiz(quizId: number): Promise<{ written: number }> {
+  const db = getDbOrThrow();
+
+  // The quiz's linked score column (if any).
+  const quizRows = await db.execute(sql`
+    SELECT "scoreColumnId" AS column_id FROM quizzes WHERE id = ${quizId}
+  `);
+  const columnId = (quizRows.rows[0] as { column_id: number | null } | undefined)?.column_id ?? null;
+  if (columnId === null) {
+    logger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} has no scoreColumnId — nothing to sync`);
+    return { written: 0 };
+  }
+
+  // Resolve the column's sheet.
+  const colRows = await db
+    .select({ sheetId: scoreColumns.sheet_id })
+    .from(scoreColumns)
+    .where(eq(scoreColumns.id, columnId))
+    .limit(1);
+  const sheetId = colRows[0]?.sheetId;
+  if (!sheetId) {
+    logger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} columnId=${columnId} has no sheet`);
+    return { written: 0 };
+  }
+
+  // All submitted attempts for the quiz (latest score per student via the highest submittedAt).
+  const subRows = await db.execute(sql`
+    SELECT DISTINCT ON (student_id) student_id, score
+    FROM quiz_attempts
+    WHERE quiz_id = ${quizId} AND "submittedAt" IS NOT NULL
+    ORDER BY student_id, "submittedAt" DESC
+  `);
+  const scores = (subRows.rows as Array<{ student_id: number; score: number | null }>)
+    .map(r => ({ studentId: Number(r.student_id), score: Number(r.score ?? 0) }));
+  if (scores.length === 0) return { written: 0 };
+
+  await writeScoreCellsForColumn(sheetId, columnId, scores);
+  logger().info(`[QuizSubmitBuffer.backfill] quizId=${quizId} sheetId=${sheetId} columnId=${columnId} synced ${scores.length} score(s)`);
+  return { written: scores.length };
 }
 
 let flushTimer: ReturnType<typeof setInterval> | null = null;
