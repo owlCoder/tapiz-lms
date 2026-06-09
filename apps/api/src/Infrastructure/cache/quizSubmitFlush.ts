@@ -218,8 +218,9 @@ async function writeScoreCellsForColumn(
   sheetId: number,
   columnId: number,
   scores: Array<{ studentId: number; score: number }>,
-): Promise<void> {
-  if (!flushScoreCellRepo || scores.length === 0) return;
+): Promise<{ written: number; rowsResolved: number; reason?: string }> {
+  if (!flushScoreCellRepo) return { written: 0, rowsResolved: 0, reason: "flush not configured (scoreCellRepo missing)" };
+  if (scores.length === 0) return { written: 0, rowsResolved: 0 };
   const db = getDbOrThrow();
   const studentIds = scores.map(s => s.studentId);
 
@@ -259,29 +260,49 @@ async function writeScoreCellsForColumn(
   if (missing > 0)
     logger().warn(`[QuizSubmitBuffer.writeScoreCellsForColumn] columnId=${columnId} sheetId=${sheetId}: ${missing} score(s) had no resolvable student row`);
 
-  if (cells.length === 0) return;
+  if (cells.length === 0)
+    return { written: 0, rowsResolved: 0, reason: "no student rows resolved/created on the sheet" };
 
   const upsertResult = await flushScoreCellRepo.upsertCells(
     cells.map(c => ({ rowId: c.rowId, columnId: c.columnId, value: String(c.score) })),
   );
-  if (!upsertResult.ok)
+  if (!upsertResult.ok) {
     logger().error(`[QuizSubmitBuffer.writeScoreCellsForColumn] upsertCells failed columnId=${columnId} sheetId=${sheetId}: ${upsertResult.error}`);
+    return { written: 0, rowsResolved: cells.length, reason: `upsertCells failed: ${upsertResult.error}` };
+  }
+  return { written: cells.length, rowsResolved: cells.length };
+}
+
+export interface BackfillResult {
+  written: number;
+  quizId: number;
+  columnId: number | null;
+  sheetId: number | null;
+  submittedAttempts: number;
+  rowsResolved: number;
+  reason?: string;
 }
 
 // On-demand backfill: re-syncs score cells for ONE quiz directly from its already-submitted DB
 // attempts (not the buffer). Use to recover submissions that flushed before the score-cell write
-// was correct, or students added to the sheet after submitting. Idempotent.
-export async function backfillScoreCellsForQuiz(quizId: number): Promise<{ written: number }> {
+// was correct, or students added to the sheet after submitting. Idempotent. Returns a diagnostic
+// object so callers can see exactly why nothing was written.
+export async function backfillScoreCellsForQuiz(quizId: number): Promise<BackfillResult> {
   const db = getDbOrThrow();
+  const base: BackfillResult = {
+    written: 0, quizId, columnId: null, sheetId: null, submittedAttempts: 0, rowsResolved: 0,
+  };
 
   // The quiz's linked score column (if any).
   const quizRows = await db.execute(sql`
     SELECT "scoreColumnId" AS column_id FROM quizzes WHERE id = ${quizId}
   `);
   const columnId = (quizRows.rows[0] as { column_id: number | null } | undefined)?.column_id ?? null;
+  base.columnId = columnId;
   if (columnId === null) {
-    logger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} has no scoreColumnId — nothing to sync`);
-    return { written: 0 };
+    base.reason = "quiz has no scoreColumnId (not linked to a sheet column)";
+    logger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} ${base.reason}`);
+    return base;
   }
 
   // Resolve the column's sheet.
@@ -290,10 +311,12 @@ export async function backfillScoreCellsForQuiz(quizId: number): Promise<{ writt
     .from(scoreColumns)
     .where(eq(scoreColumns.id, columnId))
     .limit(1);
-  const sheetId = colRows[0]?.sheetId;
+  const sheetId = colRows[0]?.sheetId ?? null;
+  base.sheetId = sheetId;
   if (!sheetId) {
-    logger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} columnId=${columnId} has no sheet`);
-    return { written: 0 };
+    base.reason = `scoreColumnId=${columnId} does not exist (deleted column?)`;
+    logger().warn(`[QuizSubmitBuffer.backfill] quizId=${quizId} ${base.reason}`);
+    return base;
   }
 
   // All submitted attempts for the quiz (latest score per student via the highest submittedAt).
@@ -305,11 +328,18 @@ export async function backfillScoreCellsForQuiz(quizId: number): Promise<{ writt
   `);
   const scores = (subRows.rows as Array<{ student_id: number; score: number | null }>)
     .map(r => ({ studentId: Number(r.student_id), score: Number(r.score ?? 0) }));
-  if (scores.length === 0) return { written: 0 };
+  base.submittedAttempts = scores.length;
+  if (scores.length === 0) {
+    base.reason = "no submitted attempts in DB for this quiz";
+    return base;
+  }
 
-  await writeScoreCellsForColumn(sheetId, columnId, scores);
-  logger().info(`[QuizSubmitBuffer.backfill] quizId=${quizId} sheetId=${sheetId} columnId=${columnId} synced ${scores.length} score(s)`);
-  return { written: scores.length };
+  const result = await writeScoreCellsForColumn(sheetId, columnId, scores);
+  base.written = result.written;
+  base.rowsResolved = result.rowsResolved;
+  if (result.written === 0) base.reason = result.reason;
+  logger().info(`[QuizSubmitBuffer.backfill] quizId=${quizId} sheetId=${sheetId} columnId=${columnId} attempts=${scores.length} written=${result.written}`);
+  return base;
 }
 
 let flushTimer: ReturnType<typeof setInterval> | null = null;

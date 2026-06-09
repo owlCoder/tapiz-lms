@@ -110,6 +110,19 @@ export function createQuizRouter(quizService: IQuizService): Hono {
     return c.json(result.value);
   });
 
+  // POST /knowledge/quizzes/:quizId/sync-grades
+  // Explicitly re-syncs this quiz's submitted scores into the score sheet and RETURNS a
+  // diagnostic explaining exactly what happened (or why nothing was written).
+  r.post("/:quizId/sync-grades", authenticate, authorize("assistant"), async (c) => {
+    const { quizId } = parseParams(c, quizIdParamSchema);
+    // Ownership: getResults returns FORBIDDEN for non-owners; reuse it as the guard.
+    const owner = await quizService.getResults(quizId, c.get("user").sub);
+    if (!owner.ok) return sendError(c, owner.error, owner.statusCode);
+    await drainBufferBeforeRead();
+    const diag = await backfillScoreCellsForQuiz(quizId);
+    return c.json(diag);
+  });
+
   // GET /knowledge/quizzes/:quizId/question-stats
   r.get("/:quizId/question-stats", authenticate, authorize("assistant"), async (c) => {
     const { quizId } = parseParams(c, quizIdParamSchema);
