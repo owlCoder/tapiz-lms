@@ -1,6 +1,7 @@
 import apiClient from "../../client/apiClient";
 import type {
   DocumentDto, CreateDocumentDto, UpdateDocumentDto, MoveDocumentDto, DuplicateDocumentDto, SharePermission,
+  DocumentShareListItem,
 } from "../../contracts/documents/models/DocumentDto";
 import type { DocumentTreeDto } from "../../contracts/documents/models/DocumentTreeDto";
 import type { DocumentLeaseDto, SharedUnseenCountDto } from "../../contracts/documents/models/DocumentLeaseDto";
@@ -38,6 +39,9 @@ export const documentService = {
     apiClient.delete(`/documents/${id}/lease`, { data: { sessionId } }),
 
   // --- shares ---
+  getShares: (id: number) =>
+    apiClient.get<DocumentShareListItem[]>(`/documents/${id}/shares`),
+
   share: (id: number, assistantId: number, permission: SharePermission) =>
     apiClient.post(`/documents/${id}/shares`, { assistantId, permission }),
 
