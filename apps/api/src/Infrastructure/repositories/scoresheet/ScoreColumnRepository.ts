@@ -41,7 +41,7 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
     if (orderedIds.length === 0) return Ok(undefined);
     try {
       const caseExpr = sql`CASE ${sql.join(
-        orderedIds.map((id, i) => sql`WHEN ${scoreColumns.id} = ${id} THEN ${i}`),
+        orderedIds.map((id, i) => sql`WHEN ${scoreColumns.id} = ${id} THEN ${i}::int`),
         sql` `,
       )} END`;
       await this.db.update(scoreColumns)
