@@ -33,15 +33,15 @@ export function Hero() {
           <div className="landing-animate-up mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row [animation-delay:220ms]">
             {!isLoading && (
               isAuthenticated ? (
-                <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="landing-btn-primary sm:justify-start">
+                <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary sm:justify-start">
                   {t("hero.goToDashboard")} <ArrowRight size={15} />
                 </Link>
               ) : (
                 <>
-                  <Link to="/register" className="landing-btn-primary sm:justify-start">
+                  <Link to="/register" className="btn-primary sm:justify-start">
                     {t("hero.createAccount")} <ArrowRight size={15} />
                   </Link>
-                  <Link to="/login" className="landing-btn-secondary sm:justify-start">
+                  <Link to="/login" className="btn-secondary sm:justify-start">
                     {t("hero.haveAccount")}
                   </Link>
                 </>

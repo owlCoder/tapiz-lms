@@ -54,7 +54,7 @@ export function PricingSection() {
                   ))}
                 </ul>
 
-                <Link to={plan.ctaLink} className={plan.highlighted ? "landing-btn-primary mt-auto" : "landing-btn-secondary mt-auto"}>
+                <Link to={plan.ctaLink} className={plan.highlighted ? "btn-primary mt-auto" : "btn-secondary mt-auto"}>
                   {plan.cta}
                   <ArrowRight size={13} />
                 </Link>

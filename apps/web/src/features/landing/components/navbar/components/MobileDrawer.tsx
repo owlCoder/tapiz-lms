@@ -57,17 +57,17 @@ export function MobileDrawer({ dashboardHref, isAuthenticated, isLoading, naviga
 
           {!isLoading && !isAuthenticated && (
             <div className="flex flex-col gap-2 pb-2 pt-1">
-              <Link to="/login" onClick={onClose} className="landing-btn-secondary w-full">
+              <Link to="/login" onClick={onClose} className="btn-secondary w-full">
                 {t("navbar.login")}
               </Link>
-              <Link to="/register" onClick={onClose} className="landing-btn-primary w-full">
+              <Link to="/register" onClick={onClose} className="btn-primary w-full">
                 {t("navbar.register")}
               </Link>
             </div>
           )}
 
           {!isLoading && isAuthenticated && (
-            <Link to={dashboardHref} onClick={onClose} className="landing-btn-primary mb-2 mt-1 w-full">
+            <Link to={dashboardHref} onClick={onClose} className="btn-primary mb-2 mt-1 w-full">
               {t("navbar.dashboard")}
             </Link>
           )}

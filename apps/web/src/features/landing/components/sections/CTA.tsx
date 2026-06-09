@@ -19,13 +19,13 @@ export function CTA() {
         </p>
         {!isLoading && (
           isAuthenticated ? (
-            <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="landing-btn-primary">
+            <Link to={user?.role === "assistant" ? "/assistant" : "/dashboard"} className="btn-primary">
               {t("hero.goToDashboard")} <ArrowRight />
             </Link>
           ) : (
             <div className="flex flex-wrap justify-center gap-3">
-              <Link to="/register" className="landing-btn-primary">{t("hero.createAccount")} <ArrowRight /></Link>
-              <Link to="/login" className="landing-btn-secondary">{t("hero.haveAccount")}</Link>
+              <Link to="/register" className="btn-primary">{t("hero.createAccount")} <ArrowRight /></Link>
+              <Link to="/login" className="btn-secondary">{t("hero.haveAccount")}</Link>
             </div>
           )
         )}

@@ -165,7 +165,7 @@ export function DesktopSidebarFooter({
         <button
           onClick={onToggleCollapse}
           title={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-          className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-1 hover:text-primary-300"
+          className="flex cursor-pointer border-none bg-transparent p-1.5 text-txt-3 hover:text-primary-300"
         >
           <span className="inline-flex h-4 w-4 items-center justify-center">
             <svg
