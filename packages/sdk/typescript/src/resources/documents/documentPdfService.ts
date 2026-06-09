@@ -1,4 +1,3 @@
-import { ensureFreshToken } from "../../client/apiClient";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import { TapizApiError } from "../../errors/TapizApiError";
 import type { HeaderConfig, FooterConfig } from "../../contracts/documents/models/DocumentConfig";
@@ -12,16 +11,10 @@ interface DocumentPdfPayload {
 }
 
 export async function downloadDocumentPdf(payload: DocumentPdfPayload): Promise<void> {
-  const token = await ensureFreshToken();
   const { baseUrls, downloads } = getTapizSdkConfig();
-  // Calls the PDF service directly with the user's JWT (rest-api/pdf-api "decision 10").
-  // The pdf-api `document` route is gated by requireAssistant, so the token is required.
   const response = await fetch(`${baseUrls.pdfApi.replace(/\/$/, "")}/api/pdf/document`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
 
