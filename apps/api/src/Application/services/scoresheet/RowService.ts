@@ -5,6 +5,8 @@ import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
 import { IRowService } from "../../../Domain/services/scoresheet/IRowService";
+import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { cacheKey } from "../../../shared/cacheKey";
 
 export class RowService implements IRowService {
   constructor(
@@ -24,10 +26,15 @@ export class RowService implements IRowService {
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
     if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
-    return this.rowRepo.addRow({
+    const result = await this.rowRepo.addRow({
       sheet, studentId, studentName, indexNumber,
       position: sheet.rows.length,
     });
+    // A row belongs to one student — bust just that student's cached sheet view so the new
+    // row shows up before the TTL lapses.
+    if (result.ok && studentId !== null)
+      invalidate(cacheKey("sheet", sheetId, "student", studentId)).catch(() => {});
+    return result;
   }
 
   async deleteRow(assistantId: number, rowId: number): Promise<Result<void>> {
@@ -38,7 +45,11 @@ export class RowService implements IRowService {
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
     const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
     if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
-    return this.rowRepo.deleteRow(rowId);
+    const { sheet, studentId } = rowResult.value;
+    const result = await this.rowRepo.deleteRow(rowId);
+    if (result.ok && studentId !== null)
+      invalidate(cacheKey("sheet", sheet.id, "student", studentId)).catch(() => {});
+    return result;
   }
 
   // used internally by transferPoints

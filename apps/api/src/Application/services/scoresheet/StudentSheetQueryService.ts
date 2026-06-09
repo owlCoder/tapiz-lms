@@ -6,12 +6,15 @@ import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoreshe
 import { IStudentSheetQueryRepository } from "../../../Domain/repositories/scoresheet/shared/IStudentSheetQueryRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IStudentSheetQueryService } from "../../../Domain/services/scoresheet/IStudentSheetQueryService";
-import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
+import { getOrSet, invalidate, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
 import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { cacheKey } from "../../../shared/cacheKey";
 
-const SHEET_TTL = 30; // seconds
+// 5 min: the per-student view is cheap to rebuild and is explicitly invalidated on every
+// cell write (per student) and structural change (whole sheet), so a longer TTL is safe and
+// cuts cold-cache DB load under bursty student access.
+const SHEET_TTL = 5 * 60; // seconds
 
 export class StudentSheetQueryService implements IStudentSheetQueryService {
   constructor(
@@ -44,6 +47,14 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   /** Called by CellService after a cell write to bust this student's cached view. */
   async invalidateSheetCache(studentId: number, sheetId: number): Promise<void> {
     await invalidate(cacheKey("sheet", sheetId, "student", studentId));
+  }
+
+  /**
+   * Bust every student's cached view of a sheet after a structural change (column/row add or
+   * delete). Cold/admin path only — uses SCAN (O(N) over keys), so never call on a hot path.
+   */
+  async invalidateSheetCacheForAll(sheetId: number): Promise<void> {
+    await invalidatePattern(cacheKey("sheet", sheetId, "student", "*"));
   }
 
   // ── private helpers ──────────────────────────────────────────────────────────

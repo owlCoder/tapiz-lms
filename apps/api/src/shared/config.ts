@@ -12,7 +12,10 @@ function getIntEnv(name: string, fallback: number, min = 1): number {
 
 export const JWT_SECRET = getRequiredEnv("JWT_SECRET");
 export const JWT_EXPIRY = process.env.JWT_EXPIRY ?? "8h";
-export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 12, 10));
+// 10 rounds (OWASP minimum) keeps bcryptjs ~4x faster than 12. bcryptjs is synchronous and
+// blocks the event loop, so under a login burst (e.g. exam start) lower cost avoids stalling
+// all other requests. Existing $2a$12$ hashes stay valid — the cost is encoded per-hash.
+export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 10, 10));
 export const CLIENT_URL = process.env.CLIENT_URL ?? "";
 export const QR_EXPIRY_SEC = getIntEnv("QR_EXPIRY_SECONDS", 300, 1);
 export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NODE_ENV ?? "dev"}`;
