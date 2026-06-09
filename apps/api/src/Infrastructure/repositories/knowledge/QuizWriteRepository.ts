@@ -8,7 +8,7 @@ import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { Ok, Err, type Result } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { invalidate } from "../../cache/cacheHelper";
-import { quizQuestionsKey } from "./QuizReadRepository";
+import { quizDetailKey, quizQuestionsKey } from "../../cache/quizCacheKeys";
 
 function rowToQuiz(row: typeof quizzes.$inferSelect): Quiz {
   return Object.assign(new Quiz(), row);
@@ -85,6 +85,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
         }
         await invalidate(quizQuestionsKey(id));
       }
+      invalidate(quizDetailKey(id)).catch(() => {});
 
       return Ok(rowToQuiz(row));
     } catch (err) {
@@ -98,7 +99,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
       const result = await this.db
         .delete(quizzes)
         .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)));
-      await invalidate(quizQuestionsKey(id));
+      await Promise.all([invalidate(quizQuestionsKey(id)), invalidate(quizDetailKey(id))]);
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
       this.logger.error("[QuizWriteRepository.delete]", err);

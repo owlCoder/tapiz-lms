@@ -9,29 +9,60 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToAttempt } from "./quizAttemptHelpers";
 import { getValkeyClient } from "../../cache/valkeyClient";
 import { cacheKey } from "../../../shared/cacheKey";
+import {
+  readBufferedSubmission,
+  getBufferedAttemptCount,
+} from "../../cache/quizSubmitBuffer";
 
 // Attempt questions are fixed at creation time — safe to cache until submit/expire.
 const ATTEMPT_QUESTIONS_TTL_S = 24 * 3600;
 // Draft TTL: max quiz duration (4h) + 1h buffer so late submissions still find the draft.
 const DRAFT_TTL_S = 5 * 3600;
+// Meta TTL is set dynamically per attempt: durationMinutes + 2h, or 24h for open-ended quizzes.
+const ATTEMPT_META_TTL_DEFAULT_S = 24 * 3600;
 
 const attemptQuestionsKey = (attemptId: number) => cacheKey("attempt", attemptId, "questions");
 // studentId is part of the key so that one student cannot overwrite another student's draft.
 const attemptDraftKey     = (attemptId: number, studentId: number) => cacheKey("attempt", attemptId, "draft", studentId);
+const attemptMetaKey      = (attemptId: number) => cacheKey("attempt", attemptId, "meta");
+
+interface AttemptMeta {
+  studentId:     number;
+  quizId:        number;
+  questionOrder: number[];
+  optionOrders:  Record<number, number[]>;
+  startedAt:     string; // ISO
+}
+
+function metaToAttempt(meta: AttemptMeta, attemptId: number): QuizAttempt {
+  const a = new QuizAttempt();
+  a.id            = attemptId;
+  a.student_id    = meta.studentId;
+  a.quiz_id       = meta.quizId;
+  a.questionOrder = meta.questionOrder;
+  a.optionOrders  = meta.optionOrders;
+  a.startedAt     = new Date(meta.startedAt);
+  a.submittedAt   = null;
+  a.score         = null;
+  a.maxScore      = null;
+  a.draftAnswers  = {};
+  return a;
+}
 
 export class QuizAttemptLifecycleRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
 
   async countAttempts(quizId: number, studentId: number): Promise<Result<number>> {
     try {
-      const [{ total }] = await this.db
-        .select({ total: count() })
-        .from(quizAttempts)
-        .where(and(
-          eq(quizAttempts.quiz_id, quizId),
-          eq(quizAttempts.student_id, studentId),
-        ));
-      return Ok(total);
+      // Run DB count and Valkey buffered count in parallel — no added latency.
+      const [dbCountResult, bufferedCount] = await Promise.all([
+        this.db
+          .select({ total: count() })
+          .from(quizAttempts)
+          .where(and(eq(quizAttempts.quiz_id, quizId), eq(quizAttempts.student_id, studentId))),
+        getBufferedAttemptCount(quizId, studentId),
+      ]);
+      return Ok(dbCountResult[0].total + bufferedCount);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.countAttempts]", err);
       return Err("Greška pri brojanju pokušaja", StatusByCode[ErrorCode.INTERNAL]);
@@ -50,7 +81,15 @@ export class QuizAttemptLifecycleRepository {
         ))
         .limit(1);
       if (!rows[0]) return Ok(null);
-      return Ok(rowToAttempt(rows[0]));
+      const attempt = rowToAttempt(rows[0]);
+
+      // A buffered (pending) submission means the attempt is logically submitted even though
+      // submittedAt is still NULL in DB (flush hasn't run yet). Treat it as not active so
+      // the student cannot resume a submitted attempt.
+      const pending = await readBufferedSubmission(attempt.id);
+      if (pending) return Ok(null);
+
+      return Ok(attempt);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findActiveAttempt]", err);
       return Err("Greška pri pretraži aktivnog pokušaja", StatusByCode[ErrorCode.INTERNAL]);
@@ -91,6 +130,7 @@ export class QuizAttemptLifecycleRepository {
   async createAttempt(
     quizId: number, studentId: number,
     questionOrder: number[], optionOrders: Record<number, number[]>,
+    durationMinutes?: number | null,
   ): Promise<Result<QuizAttempt>> {
     try {
       const [row] = await this.db
@@ -102,6 +142,20 @@ export class QuizAttemptLifecycleRepository {
           optionOrders:  optionOrders  as unknown as typeof quizAttempts.$inferInsert["optionOrders"],
         })
         .returning();
+
+      // Best-effort meta-cache warm-up. Enables 0-DB on submitAttempt hot path.
+      const ttlSeconds = durationMinutes
+        ? durationMinutes * 60 + 2 * 3600
+        : ATTEMPT_META_TTL_DEFAULT_S;
+      const meta: AttemptMeta = {
+        studentId,
+        quizId,
+        questionOrder,
+        optionOrders,
+        startedAt: row.startedAt.toISOString(),
+      };
+      getValkeyClient().setex(attemptMetaKey(row.id), ttlSeconds, JSON.stringify(meta)).catch(() => {});
+
       return Ok(rowToAttempt(row));
     } catch (err: unknown) {
       const isDuplicateKey = (e: unknown): boolean => {
@@ -119,18 +173,50 @@ export class QuizAttemptLifecycleRepository {
   }
 
   async findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>> {
+    const valkey = getValkeyClient();
+
+    // 1. Try meta-cache — avoids DB read on the submit hot-path when the attempt was recently
+    //    created on the same or another warm instance.
+    try {
+      const raw = await valkey.get(attemptMetaKey(attemptId));
+      if (raw !== null) {
+        const meta = JSON.parse(raw) as AttemptMeta;
+        const attempt = metaToAttempt(meta, attemptId);
+
+        // Overlay draft (existing logic) and pending submission in parallel.
+        const [draftRaw, pending] = await Promise.all([
+          valkey.get(attemptDraftKey(attemptId, meta.studentId)).catch(() => null),
+          readBufferedSubmission(attemptId),
+        ]);
+        if (draftRaw) attempt.draftAnswers = JSON.parse(draftRaw) as Record<number, number[]>;
+        if (pending) {
+          attempt.submittedAt = new Date(pending.submittedAt);
+          attempt.score       = pending.score;
+          attempt.maxScore    = pending.maxScore;
+        }
+        return Ok(attempt);
+      }
+    } catch { /* Valkey unavailable — fall through to DB */ }
+
+    // 2. DB fallback
     try {
       const rows = await this.db.select().from(quizAttempts).where(eq(quizAttempts.id, attemptId)).limit(1);
       if (!rows[0]) return Ok(null);
       const attempt = rowToAttempt(rows[0]);
 
-      // Overlay in-Valkey draft — may be fresher than the DB column.
+      // Overlay pending submission even on DB path (Valkey may still be available).
       try {
-        const raw = await getValkeyClient().get(attemptDraftKey(attemptId, attempt.student_id));
-        if (raw !== null) {
-          attempt.draftAnswers = JSON.parse(raw) as Record<number, number[]>;
+        const [draftRaw, pending] = await Promise.all([
+          valkey.get(attemptDraftKey(attemptId, attempt.student_id)).catch(() => null),
+          readBufferedSubmission(attemptId),
+        ]);
+        if (draftRaw !== null) attempt.draftAnswers = JSON.parse(draftRaw) as Record<number, number[]>;
+        if (pending) {
+          attempt.submittedAt = new Date(pending.submittedAt);
+          attempt.score       = pending.score;
+          attempt.maxScore    = pending.maxScore;
         }
-      } catch { /* non-fatal — DB value is used as-is */ }
+      } catch { /* non-fatal */ }
 
       return Ok(attempt);
     } catch (err) {
@@ -260,6 +346,7 @@ export class QuizAttemptLifecycleRepository {
       getValkeyClient().del(
         attemptQuestionsKey(attemptId),
         attemptDraftKey(attemptId, studentId),
+        attemptMetaKey(attemptId),
       ).catch(() => {});
 
       return Ok(undefined);

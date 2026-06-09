@@ -11,13 +11,9 @@ import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import { scoreSubmission, toAttemptResultDto, shuffle } from "./quizScoringHelper";
 import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
-import { cacheKey } from "../../../shared/cacheKey";
-
-// Quiz detail and questions are identical for every student taking the same quiz.
-// Cache them for 60s to absorb burst when 500 students hit start simultaneously.
-const QUIZ_CACHE_TTL = 60;
-const quizDetailKey = (quizId: number) => cacheKey("quiz", quizId, "detail");
-const quizQuestionsKey = (quizId: number) => cacheKey("quiz", quizId, "questions");
+import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
+import { bufferSubmission } from "../../../Infrastructure/cache/quizSubmitBuffer";
+import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 
 export class QuizAttemptService implements IQuizAttemptService {
   constructor(
@@ -31,7 +27,7 @@ export class QuizAttemptService implements IQuizAttemptService {
   private async _cachedQuiz(quizId: number): Promise<QuizDetailDto | null> {
     return cacheWithFallback({
       key: quizDetailKey(quizId),
-      ttlSeconds: QUIZ_CACHE_TTL,
+      ttlSeconds: QUIZ_CACHE_TTL_S,
       fetch: () => this.quizReadRepo.findById(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value!; }),
     }).catch(() => null);
   }
@@ -39,7 +35,7 @@ export class QuizAttemptService implements IQuizAttemptService {
   private async _cachedQuestions(quizId: number): Promise<QuestionDetailDto[] | null> {
     return cacheWithFallback({
       key: quizQuestionsKey(quizId),
-      ttlSeconds: QUIZ_CACHE_TTL,
+      ttlSeconds: QUIZ_CACHE_TTL_S,
       fetch: () => this.quizReadRepo.findQuizQuestionsWithOptions(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; }),
     }).catch(() => null);
   }
@@ -135,7 +131,7 @@ export class QuizAttemptService implements IQuizAttemptService {
       optionOrders[q.id] = quiz.shuffleOptions ? shuffle(q.options.map(o => o.id)) : q.options.map(o => o.id);
     }
 
-    const createResult = await this.quizAttemptRepo.createAttempt(quizId, studentId, questionOrder, optionOrders);
+    const createResult = await this.quizAttemptRepo.createAttempt(quizId, studentId, questionOrder, optionOrders, quiz.durationMinutes);
     let attempt: QuizAttempt;
     if (!createResult.ok) {
       // Concurrent start (double-tap, React strict mode) — another request won the insert race.
@@ -201,21 +197,50 @@ export class QuizAttemptService implements IQuizAttemptService {
     const drawnQuestions = questions.filter(q => drawnIds.has(q.id));
     const { totalScore, maxScore, answers } = scoreSubmission(drawnQuestions, dto, penaltyFactor);
 
-    // Fetch score column in parallel with submit — only used if assistant linked a column.
-    const [submitResult, colResult] = await Promise.all([
-      this.quizAttemptRepo.submitAttempt(attemptId, studentId, totalScore, maxScore, answers),
-      quiz.scoreColumnId ? this.scoreColumnRepo.findColumnById(quiz.scoreColumnId) : Promise.resolve(null),
-    ]);
-    if (!submitResult.ok) return submitResult;
+    const submittedAt = new Date();
 
-    if (quiz.scoreColumnId && colResult?.ok && colResult.value?.sheet) {
-      const rowResult = await this.scoreRowRepo.findRowByStudentAndSheet(studentId, colResult.value.sheet.id);
-      if (rowResult.ok && rowResult.value) {
-        await this.scoreCellRepo.upsertCell(rowResult.value.id, quiz.scoreColumnId, String(totalScore));
+    // Counter TTL: keep until quiz closes + 24h grace, or 72h if no closesAt.
+    const counterTtlSeconds = quiz.closesAt
+      ? Math.max(72 * 3600, Math.ceil((new Date(quiz.closesAt).getTime() - Date.now()) / 1000) + 24 * 3600)
+      : 72 * 3600;
+
+    try {
+      const bufferResult = await bufferSubmission(
+        {
+          attemptId, studentId,
+          quizId:       attempt.quiz_id,
+          score:        totalScore,
+          maxScore,
+          answers,
+          scoreColumnId: quiz.scoreColumnId ?? null,
+          submittedAt:  submittedAt.toISOString(),
+        },
+        counterTtlSeconds,
+      );
+
+      // "already_pending" = network retry of the same submit — return same score, no error.
+      // "already_committed" = flush already wrote to DB — read from DB for accurate result.
+      if (bufferResult === "already_committed") {
+        return this.getAttemptResult(attemptId, studentId);
       }
+      // "ok" or "already_pending": score is in buffer (or already buffered), return immediately.
+      return Ok(toAttemptResultDto(attemptId, totalScore, maxScore, submittedAt));
+    } catch {
+      // Valkey down — synchronous DB fallback so the submission is never lost.
+      getAppLogger().warn("[QuizAttemptService.submitAttempt] Valkey unavailable, falling back to sync DB submit");
+      const [submitResult, colResult] = await Promise.all([
+        this.quizAttemptRepo.submitAttempt(attemptId, studentId, totalScore, maxScore, answers),
+        quiz.scoreColumnId ? this.scoreColumnRepo.findColumnById(quiz.scoreColumnId) : Promise.resolve(null),
+      ]);
+      if (!submitResult.ok) return submitResult;
+      if (quiz.scoreColumnId && colResult?.ok && colResult.value?.sheet) {
+        const rowResult = await this.scoreRowRepo.findRowByStudentAndSheet(studentId, colResult.value.sheet.id);
+        if (rowResult.ok && rowResult.value) {
+          await this.scoreCellRepo.upsertCell(rowResult.value.id, quiz.scoreColumnId, String(totalScore));
+        }
+      }
+      return Ok(toAttemptResultDto(attemptId, totalScore, maxScore, submittedAt));
     }
-
-    return Ok(toAttemptResultDto(attemptId, totalScore, maxScore, new Date()));
   }
 
   async getAttemptResult(attemptId: number, studentId: number): Promise<Result<AttemptResultDto>> {

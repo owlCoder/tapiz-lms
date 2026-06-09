@@ -12,9 +12,7 @@ import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { getOrSet } from "../../cache/cacheHelper";
-
-const QUIZ_QUESTIONS_TTL = 24 * 60 * 60; // 24h fallback; invalidated on write
-export function quizQuestionsKey(quizId: number): string { return `quiz:questions:${quizId}`; }
+import { QUIZ_CACHE_TTL_S, quizQuestionsKey } from "../../cache/quizCacheKeys";
 
 function getQuizStatus(opensAt: Date | null, closesAt: Date | null): "draft" | "open" | "closed" {
   const now = new Date();
@@ -175,7 +173,7 @@ export class QuizReadRepository implements IQuizReadRepository {
     try {
       const data = await getOrSet(
         quizQuestionsKey(quizId),
-        QUIZ_QUESTIONS_TTL,
+        QUIZ_CACHE_TTL_S,
         () => this._fetchQuizQuestionsWithOptions(quizId),
       );
       return Ok(data);

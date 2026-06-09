@@ -1,0 +1,16 @@
+name: Quiz Submit Flush
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  flush-production:
+    name: Flush Production
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST /knowledge/flush
+        run: |
+          curl -sf -X POST https://api.tapiz.site/api/knowledge/flush \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET_PROD }}"
