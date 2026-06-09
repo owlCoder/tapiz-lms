@@ -36,7 +36,7 @@ async function probeServices(urls: ReturnType<typeof resolveServiceUrls>) {
     probeDb(),
     STORAGE_URL ? probeHttp(STORAGE_URL + "/health", 3000) : null,
     MAIL_URL    ? probeHttp(MAIL_URL    + "/api/mail/health", 3000) : null,
-    PDF_URL     ? probeHttp(PDF_URL     + "/health", 3000) : null,
+    PDF_URL     ? probeHttp(PDF_URL     + "/api/health", 3000) : null,
     EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health", 3000) : null,
   ]);
   return { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe };
