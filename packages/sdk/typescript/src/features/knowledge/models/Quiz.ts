@@ -1,0 +1,111 @@
+import type { QuestionOptionDto } from "./QuestionBank";
+
+export type QuizStatus = "draft" | "open" | "closed";
+export type ShowResultsAfter = "submission" | "closing";
+
+export interface QuizSummaryDto {
+  id: number;
+  title: string;
+  subject_id: number;
+  opensAt: string | null;
+  closesAt: string | null;
+  durationMinutes: number | null;
+  maxAttempts: number;
+  showResultsAfter: ShowResultsAfter;
+  showDetailedResults: boolean;
+  status: QuizStatus;
+  questionCount: number;
+  drawCount: number | null;
+  createdAt: string;
+}
+
+export interface QuizDetailDto extends QuizSummaryDto {
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+  scoreColumnId: number | null;
+  penaltyPercent: number | null;
+  questionIds: number[];
+  updatedAt: string;
+}
+
+export interface AttemptQuestionDto {
+  id: number;
+  text: string;
+  type: "single" | "multiple" | "truefalse";
+  points: number;
+  options: QuestionOptionDto[];
+}
+
+export interface QuizAttemptStartDto {
+  attemptId: number;
+  quizId: number;
+  title: string;
+  durationMinutes: number | null;
+  questions: AttemptQuestionDto[];
+  startedAt: string;
+  expiresAt: string | null;
+  draftAnswers: Record<number, number[]>;
+}
+
+export interface AttemptAnswerResultDto {
+  questionId: number;
+  questionText: string;
+  selectedOptions: number[];
+  isCorrect: boolean;
+  points: number;
+  earnedPoints: number;
+  explanation: string | null;
+}
+
+export interface AttemptResultDto {
+  attemptId: number;
+  score: number;
+  maxScore: number;
+  percentage: number;
+  submittedAt: string;
+  answers?: AttemptAnswerResultDto[];
+}
+
+export interface StudentAttemptRowDto {
+  attemptId: number;
+  studentId: number;
+  studentName: string;
+  indexNumber: string;
+  smer: string;
+  enrollmentYear: number;
+  score: number | null;
+  maxScore: number | null;
+  submittedAt: string | null;
+  startedAt: string;
+}
+
+export interface QuizResultsSummaryDto {
+  quizId: number;
+  title: string;
+  totalSubmissions: number;
+  avgScore: number | null;
+  maxPossible: number;
+  distribution: { range: string; count: number }[];
+  submissions: StudentAttemptRowDto[];
+}
+
+export type DiscriminationLabel = "good" | "fair" | "poor";
+
+export interface QuestionStatEntry {
+  questionId: number;
+  questionText: string;
+  totalAnswers: number;
+  correctCount: number;
+  incorrectCount: number;
+  correctPercentage: number;
+  difficulty: "easy" | "medium" | "hard";
+  discrimination: number | null;
+  discriminationLabel: DiscriminationLabel | null;
+  suspectFlag: boolean;
+}
+
+export interface QuizQuestionStatsDto {
+  quizId: number;
+  totalAttempts: number;
+  questions: QuestionStatEntry[];
+}
