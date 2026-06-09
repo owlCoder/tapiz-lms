@@ -12,6 +12,8 @@ import { cacheKey } from "../../../shared/cacheKey";
 import {
   readBufferedSubmission,
   getBufferedAttemptCount,
+  isSubmissionCommitted,
+  pendingSubmitKey,
 } from "../../cache/quizSubmitBuffer";
 
 // Attempt questions are fixed at creation time — safe to cache until submit/expire.
@@ -99,8 +101,32 @@ export class QuizAttemptLifecycleRepository {
   async autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
     try {
       const now = new Date();
-      // Only auto-submit attempts where durationMinutes is set AND the time has actually expired.
-      // Quizzes without a duration are never auto-submitted here.
+      // Find expired, unsubmitted attempt IDs first so we can exclude any that are already
+      // sitting in the Valkey write-buffer (real score pending flush). Overwriting a buffered
+      // submission with score=0 would permanently lose the student's real score.
+      const candidateRows = await this.db.execute(sql`
+        SELECT qa.id
+        FROM ${quizAttempts} AS qa
+        JOIN ${quizzes} AS qz ON qz.id = qa.quiz_id
+        WHERE
+          qa.quiz_id = ${quizId}
+          AND qa.student_id = ${studentId}
+          AND qa."submittedAt" IS NULL
+          AND qz."durationMinutes" IS NOT NULL
+          AND qa."startedAt" + qz."durationMinutes" * interval '1 minute' <= ${now}
+      `);
+
+      const candidates = (candidateRows.rows as Array<{ id: number }>).map(r => Number(r.id));
+      if (candidates.length === 0) return Ok(undefined);
+
+      // Filter out any attempt that has a pending buffer submission in Valkey.
+      const valkey = getValkeyClient();
+      const pendingChecks = await Promise.all(
+        candidates.map(id => valkey.exists(pendingSubmitKey(id)).catch(() => 0)),
+      );
+      const toUpdate = candidates.filter((_, i) => pendingChecks[i] === 0);
+      if (toUpdate.length === 0) return Ok(undefined);
+
       await this.db.execute(sql`
         UPDATE ${quizAttempts} AS qa
         SET
@@ -111,14 +137,9 @@ export class QuizAttemptLifecycleRepository {
             FROM jsonb_array_elements_text(qa."questionOrder") AS elem
             JOIN ${questions} q ON q.id = elem::int
           )
-        FROM ${quizzes} AS qz
         WHERE
-          qa.quiz_id = ${quizId}
-          AND qa.student_id = ${studentId}
+          qa.id = ANY(${toUpdate}::int[])
           AND qa."submittedAt" IS NULL
-          AND qa.quiz_id = qz.id
-          AND qz."durationMinutes" IS NOT NULL
-          AND qa."startedAt" + qz."durationMinutes" * interval '1 minute' <= ${now}
       `);
       return Ok(undefined);
     } catch (err) {
@@ -177,24 +198,40 @@ export class QuizAttemptLifecycleRepository {
 
     // 1. Try meta-cache — avoids DB read on the submit hot-path when the attempt was recently
     //    created on the same or another warm instance.
+    //    Exception: if the attempt has been committed (flush ran, pending key gone, committed
+    //    key set), the meta cache has no score/submittedAt — fall through to DB so callers
+    //    always see the real persisted result.
     try {
       const raw = await valkey.get(attemptMetaKey(attemptId));
       if (raw !== null) {
         const meta = JSON.parse(raw) as AttemptMeta;
-        const attempt = metaToAttempt(meta, attemptId);
 
-        // Overlay draft (existing logic) and pending submission in parallel.
+        // Overlay draft and pending submission in parallel.
         const [draftRaw, pending] = await Promise.all([
           valkey.get(attemptDraftKey(attemptId, meta.studentId)).catch(() => null),
           readBufferedSubmission(attemptId),
         ]);
-        if (draftRaw) attempt.draftAnswers = JSON.parse(draftRaw) as Record<number, number[]>;
+
         if (pending) {
+          // Attempt is buffered but not yet flushed — build from meta + overlay.
+          const attempt = metaToAttempt(meta, attemptId);
+          if (draftRaw) attempt.draftAnswers = JSON.parse(draftRaw) as Record<number, number[]>;
           attempt.submittedAt = new Date(pending.submittedAt);
           attempt.score       = pending.score;
           attempt.maxScore    = pending.maxScore;
+          return Ok(attempt);
         }
-        return Ok(attempt);
+
+        // No pending key. Check if the attempt is already committed (flush has run).
+        // If committed, the real score lives only in DB — skip meta cache and fall through.
+        const committed = await isSubmissionCommitted(attemptId);
+        if (!committed) {
+          // Attempt is still active (not yet submitted).
+          const attempt = metaToAttempt(meta, attemptId);
+          if (draftRaw) attempt.draftAnswers = JSON.parse(draftRaw) as Record<number, number[]>;
+          return Ok(attempt);
+        }
+        // committed=true → fall through to DB below
       }
     } catch { /* Valkey unavailable — fall through to DB */ }
 

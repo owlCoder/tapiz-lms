@@ -91,17 +91,4 @@ export async function getBufferedAttemptCount(quizId: number, studentId: number)
   }
 }
 
-// Kept for the DB-fallback path: check if attempt is buffered without parsing full payload.
-export async function hasPendingOrCommitted(attemptId: number): Promise<boolean> {
-  try {
-    const results = await getValkeyClient().mget(
-      pendingSubmitKey(attemptId),
-      committedSubmitKey(attemptId),
-    );
-    return results[0] !== null || results[1] !== null;
-  } catch {
-    return false;
-  }
-}
-
 export { COMMITTED_TTL_S };
