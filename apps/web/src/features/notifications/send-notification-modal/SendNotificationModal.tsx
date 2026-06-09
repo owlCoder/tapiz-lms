@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { FormError } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { MessageField } from "./MessageField";
 import { RecipientModeSelector } from "./RecipientModeSelector";
@@ -69,9 +70,7 @@ export function SendNotificationModal({
 
               <MessageField message={manager.message} onChange={manager.setMessage} />
 
-              {manager.sendError && (
-                <p className="text-xs text-[var(--color-warn)]">{t("modal.sendError")}</p>
-              )}
+              <FormError message={manager.sendError ? t("modal.sendError") : null} />
             </>
           )}
         </div>

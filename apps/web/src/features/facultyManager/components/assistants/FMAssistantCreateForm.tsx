@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { X, Check } from "@tapizlabs/ui";
+import { X, Check, FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { SectionHeader } from "../../../dashboard/components/SectionHeader";
 import { Field } from "../../../admin/components/Field";
@@ -62,7 +62,7 @@ export function FMAssistantCreateForm({ form, onChange, onSave, onCancel, isPend
           </select>
         </Field>
       </div>
-      {isError && <p className="text-warn text-xs font-mono">{t("fm.assistantForm.createError")}</p>}
+      <FormError message={isError ? t("fm.assistantForm.createError") : null} />
       <div className="flex gap-2 justify-end">
         <Button variant="secondary" size="xs" icon={<X size={12} />} onClick={onCancel}>{t("fm.assistantForm.cancel")}</Button>
         <Button variant="primary" size="xs" icon={<Check size={12} />} onClick={onSave} loading={isPending}>{t("fm.assistantForm.create")}</Button>
