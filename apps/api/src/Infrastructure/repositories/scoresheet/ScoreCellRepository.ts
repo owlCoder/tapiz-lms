@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreCells } from "../../db/schema";
 import { IScoreCellRepository } from "../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -29,7 +30,9 @@ export class ScoreCellRepository implements IScoreCellRepository {
         .values(cells.map(c => ({ row_id: c.rowId, column_id: c.columnId, value: c.value })))
         .onConflictDoUpdate({
           target: [scoreCells.row_id, scoreCells.column_id],
-          set: { value: scoreCells.value },
+          // Must reference the incoming row (excluded.value), NOT scoreCells.value — the latter
+          // is the existing value, which would make conflicting upserts a no-op (stale cell).
+          set: { value: sql`excluded.value` },
         });
       return Ok(undefined);
     } catch {
