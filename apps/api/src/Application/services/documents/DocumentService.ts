@@ -10,7 +10,7 @@ import type {
 import type {
   AcquireDocumentLeaseDto, RefreshDocumentLeaseDto, ReleaseDocumentLeaseDto, DocumentLeaseDto,
 } from "../../../Domain/dto/documents/DocumentLeaseDto";
-import type { ShareDocumentDto, SharedUnseenCountDto } from "../../../Domain/dto/documents/DocumentShareDto";
+import type { ShareDocumentDto, SharedUnseenCountDto, DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
 import type { DocumentPermission, SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import { Ok, Err, isErr, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
@@ -253,6 +253,15 @@ export class DocumentService implements IDocumentService {
   async releaseLease(id: number, _assistantId: number, dto: ReleaseDocumentLeaseDto): Promise<Result<void>> {
     // Best-effort: only clears the lease if this session still holds it.
     return this.repo.releaseLeaseBestEffort(id, dto.sessionId);
+  }
+
+  async getShares(documentId: number, requesterId: number): Promise<Result<DocumentShareListItem[]>> {
+    const doc = await this.repo.findById(documentId);
+    if (isErr(doc)) return doc;
+    if (!doc.value) return Err("Dokument nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (doc.value.owner_assistant_id !== requesterId)
+      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    return this.repo.listDocumentShares(documentId);
   }
 
   async share(documentId: number, ownerId: number, dto: ShareDocumentDto): Promise<Result<void>> {
