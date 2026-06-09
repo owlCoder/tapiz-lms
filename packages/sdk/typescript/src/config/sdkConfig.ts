@@ -1,31 +1,61 @@
-export interface TapizSdkAuthConfig {
-  refreshThresholdSeconds: number;
-  refreshableRoles: readonly string[];
-  authEndpoints: readonly string[];
-  safe401Endpoints: readonly string[];
-  tokenStorageKey: string;
-  userStorageKey: string;
-  facultyLogoUrlStorageKey: string;
-  authUpdatedEventName: string;
-}
-
-export interface TapizSdkScoreSheetConfig {
-  maxVersions: number;
-  localVersionStorageKeyPrefix: string;
-  autoVersionCreatedByName: string;
-}
-
 export interface TapizSdkConfig {
-  auth: TapizSdkAuthConfig;
-  scoreSheets: TapizSdkScoreSheetConfig;
+  baseUrls: {
+    restApi: string;
+    excelApi: string;
+    pdfApi: string;
+    prodUrl?: string;
+  };
+  runtime?: {
+    devEnv?: string;
+    qrExpirySeconds?: string;
+  };
+  auth?: {
+    refreshThresholdSeconds?: number;
+    refreshableRoles?: readonly string[];
+    authEndpoints?: readonly string[];
+    safe401Endpoints?: readonly string[];
+    tokenStorageKey?: string;
+    userStorageKey?: string;
+    facultyLogoUrlStorageKey?: string;
+    authUpdatedEventName?: string;
+  };
+  scoreSheets?: {
+    maxVersions?: number;
+    localVersionStorageKeyPrefix?: string;
+    autoVersionCreatedByName?: string;
+  };
 }
 
-export interface TapizSdkConfigOverrides {
-  auth?: Partial<TapizSdkAuthConfig>;
-  scoreSheets?: Partial<TapizSdkScoreSheetConfig>;
-}
+type ResolvedTapizSdkConfig = {
+  baseUrls: {
+    restApi: string;
+    excelApi: string;
+    pdfApi: string;
+    prodUrl?: string;
+  };
+  runtime: {
+    devEnv?: string;
+    qrExpirySeconds?: string;
+  };
+  auth: {
+    refreshThresholdSeconds: number;
+    refreshableRoles: readonly string[];
+    authEndpoints: readonly string[];
+    safe401Endpoints: readonly string[];
+    tokenStorageKey: string;
+    userStorageKey: string;
+    facultyLogoUrlStorageKey: string;
+    authUpdatedEventName: string;
+  };
+  scoreSheets: {
+    maxVersions: number;
+    localVersionStorageKeyPrefix: string;
+    autoVersionCreatedByName: string;
+  };
+};
 
-const DEFAULT_SDK_CONFIG: TapizSdkConfig = {
+const defaultSdkConfig = {
+  runtime: {},
   auth: {
     refreshThresholdSeconds: 30 * 60,
     refreshableRoles: ["assistant", "student"],
@@ -48,38 +78,61 @@ const DEFAULT_SDK_CONFIG: TapizSdkConfig = {
     localVersionStorageKeyPrefix: "sheet_versions",
     autoVersionCreatedByName: "Auto",
   },
-};
+} satisfies Omit<ResolvedTapizSdkConfig, "baseUrls">;
 
-let configuredSdkConfig: TapizSdkConfigOverrides = {};
+let configuredSdkConfig: TapizSdkConfig | null = null;
 
-function mergeSdkConfig(config: TapizSdkConfigOverrides): TapizSdkConfig {
-  return {
-    auth: {
-      ...DEFAULT_SDK_CONFIG.auth,
-      ...config.auth,
-    },
-    scoreSheets: {
-      ...DEFAULT_SDK_CONFIG.scoreSheets,
-      ...config.scoreSheets,
-    },
-  };
+function assertBaseUrl(name: keyof TapizSdkConfig["baseUrls"], value: string | undefined): string {
+  if (!value) {
+    throw new Error(`[tapiz-sdk] Missing required SDK base URL: baseUrls.${name}. Call configureTapizSdk(...) before using API services.`);
+  }
+  return value;
 }
 
-export function configureTapizSdkConfig(config: TapizSdkConfigOverrides): void {
+export function configureTapizSdk(config: TapizSdkConfig): void {
   configuredSdkConfig = {
-    ...configuredSdkConfig,
+    ...(configuredSdkConfig ?? {}),
     ...config,
+    baseUrls: {
+      ...(configuredSdkConfig?.baseUrls ?? {}),
+      ...config.baseUrls,
+    },
+    runtime: {
+      ...(configuredSdkConfig?.runtime ?? {}),
+      ...config.runtime,
+    },
     auth: {
-      ...configuredSdkConfig.auth,
+      ...(configuredSdkConfig?.auth ?? {}),
       ...config.auth,
     },
     scoreSheets: {
-      ...configuredSdkConfig.scoreSheets,
+      ...(configuredSdkConfig?.scoreSheets ?? {}),
       ...config.scoreSheets,
     },
   };
 }
 
-export function getTapizSdkConfig(): TapizSdkConfig {
-  return mergeSdkConfig(configuredSdkConfig);
+export function getTapizSdkConfig(): ResolvedTapizSdkConfig {
+  const baseUrls = configuredSdkConfig?.baseUrls;
+
+  return {
+    baseUrls: {
+      restApi: assertBaseUrl("restApi", baseUrls?.restApi),
+      excelApi: assertBaseUrl("excelApi", baseUrls?.excelApi),
+      pdfApi: assertBaseUrl("pdfApi", baseUrls?.pdfApi),
+      prodUrl: baseUrls?.prodUrl,
+    },
+    runtime: {
+      ...defaultSdkConfig.runtime,
+      ...configuredSdkConfig?.runtime,
+    },
+    auth: {
+      ...defaultSdkConfig.auth,
+      ...configuredSdkConfig?.auth,
+    },
+    scoreSheets: {
+      ...defaultSdkConfig.scoreSheets,
+      ...configuredSdkConfig?.scoreSheets,
+    },
+  };
 }

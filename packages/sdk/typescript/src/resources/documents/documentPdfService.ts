@@ -1,9 +1,8 @@
-import { env } from "../../config/env";
 import { ensureFreshToken } from "../../client/apiClient";
+import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type { TiptapDoc } from "../../contracts/documents/models/DocumentContent";
 import type { HeaderConfig, FooterConfig } from "../../contracts/documents/models/DocumentConfig";
 
-const API_URL = env.VITE_API_URL;
 
 interface DocumentPdfPayload {
   title: string;
@@ -15,7 +14,7 @@ interface DocumentPdfPayload {
 /** Generates the document PDF via rest-api so auth stays centralized in one service. */
 export async function downloadDocumentPdf(payload: DocumentPdfPayload): Promise<void> {
   const token = await ensureFreshToken();
-  const response = await fetch(`${API_URL}/documents/export/pdf`, {
+  const response = await fetch(`${getTapizSdkConfig().baseUrls.restApi}/documents/export/pdf`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -1,7 +1,6 @@
 // Axios instance with auth-token injection and proactive JWT refresh interceptors.
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
-import { env } from "../config/env";
 import { getTapizSdkConfig } from "../config/sdkConfig";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 
@@ -45,7 +44,7 @@ async function tryRefreshToken(): Promise<string | null> {
   if (!refreshInFlight) {
     refreshInFlight = axios
       .post<{ token: string; role: string; firstName: string; lastName: string; facultyLogoUrl?: string | null }>(
-        `${env.VITE_API_URL}/auth/refresh`,
+        `${getTapizSdkConfig().baseUrls.restApi}/auth/refresh`,
         {},
         { headers: { Authorization: `Bearer ${localStorage.getItem(config.tokenStorageKey)}` } },
       )
@@ -84,11 +83,11 @@ async function tryRefreshToken(): Promise<string | null> {
 }
 
 const apiClient = axios.create({
-  baseURL: env.VITE_API_URL,
   headers: { "Content-Type": "application/json" },
 });
 
 apiClient.interceptors.request.use(async (config) => {
+  config.baseURL = config.baseURL ?? getTapizSdkConfig().baseUrls.restApi;
   if (isAuthEndpoint(config.url)) {
     const token = getStoredToken();
     if (token) config.headers.Authorization = `Bearer ${token}`;

@@ -1,7 +1,7 @@
 import { Column } from "../../shared/models/Column";
-import { env } from "../../config/env";
+import { getTapizSdkConfig } from "../../config/sdkConfig";
 
-const EXCEL_API = () => env.VITE_EXCEL_API_URL;
+const EXCEL_API = () => getTapizSdkConfig().baseUrls.excelApi;
 
 export interface ExcelExportPayload {
   sheetName: string;
