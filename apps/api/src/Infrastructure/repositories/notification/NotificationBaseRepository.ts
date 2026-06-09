@@ -117,27 +117,24 @@ export class NotificationBaseRepository implements INotificationBaseRepository {
 
   async markAllRead(studentId: number): Promise<Result<void>> {
     try {
-      // Find all visible notification ids not yet read by this student, then insert reads
-      const visible = visibleToStudent(studentId);
-      const unread = await this.db
-        .select({ id: notifications.id })
-        .from(notifications)
-        .leftJoin(studentSubjects, enrollmentJoin(studentId))
-        .leftJoin(
-          notificationReads,
-          and(
-            eq(notificationReads.notification_id, notifications.id),
-            eq(notificationReads.student_id, studentId),
-          ),
-        )
-        .where(and(visible, isNull(notificationReads.readAt)));
-
-      if (unread.length === 0) return Ok(undefined);
-
-      await this.db
-        .insert(notificationReads)
-        .values(unread.map((r) => ({ notification_id: r.id, student_id: studentId })))
-        .onConflictDoNothing();
+      // Single INSERT ... SELECT: mark every visible-unread notification read in one round-trip.
+      // Avoids pulling all unread ids into the app (unbounded SELECT) then a second bulk INSERT.
+      // DISTINCT guards against the broadcast LEFT JOIN producing duplicate notification ids.
+      await this.db.execute(sql`
+        INSERT INTO notification_reads (notification_id, student_id)
+        SELECT DISTINCT n.id, ${studentId}
+        FROM notifications n
+        LEFT JOIN student_subjects ss
+          ON ss.subject_id = n.subject_id AND ss.student_id = ${studentId}
+        LEFT JOIN notification_reads nr
+          ON nr.notification_id = n.id AND nr.student_id = ${studentId}
+        WHERE nr."readAt" IS NULL
+          AND (
+            n.target_student_id = ${studentId}
+            OR (n.target_student_id IS NULL AND ss.student_id IS NOT NULL)
+          )
+        ON CONFLICT DO NOTHING
+      `);
       return Ok(undefined);
     } catch {
       return Err("Greška pri ažuriranju notifikacija", StatusByCode[ErrorCode.INTERNAL]);
