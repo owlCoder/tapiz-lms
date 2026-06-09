@@ -1,6 +1,6 @@
 import { eq, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { scoreColumns, scoreSheets, subjects } from "../../db/schema";
+import { scoreColumns, scoreSheets, subjects, quizzes, practicalActivities } from "../../db/schema";
 import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { Subject } from "../../../Domain/models/Subject";
@@ -55,7 +55,14 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
 
   async deleteColumn(colId: number): Promise<Result<void>> {
     try {
-      await this.db.delete(scoreColumns).where(eq(scoreColumns.id, colId));
+      // quizzes/practical_activities reference scoreColumnId WITHOUT a FK, so deleting the
+      // column would leave them pointing at a non-existent column. Clear those pointers in the
+      // same transaction so they don't dangle (their grades' cells cascade-delete regardless).
+      await this.db.transaction(async (tx) => {
+        await tx.update(quizzes).set({ scoreColumnId: null }).where(eq(quizzes.scoreColumnId, colId));
+        await tx.update(practicalActivities).set({ scoreColumnId: null }).where(eq(practicalActivities.scoreColumnId, colId));
+        await tx.delete(scoreColumns).where(eq(scoreColumns.id, colId));
+      });
       return Ok(undefined);
     } catch {
       return Err("Greška pri brisanju kolone", StatusByCode[ErrorCode.INTERNAL]);
