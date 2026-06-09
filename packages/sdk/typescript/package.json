@@ -2,8 +2,8 @@
   "name": "@tapizlabs/sdk",
   "version": "0.1.0",
   "type": "module",
-  "private": true,
-  "description": "Tapiz TypeScript SDK with explicit API resources, contracts, and HTTP client configuration.",
+  "private": false,
+  "description": "Framework-agnostic TypeScript SDK for Tapiz APIs.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -11,42 +11,152 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./client/*": {
-      "types": "./dist/client/*.d.ts",
-      "import": "./dist/client/*.js"
+    "./config": {
+      "types": "./dist/config/sdkConfig.d.ts",
+      "import": "./dist/config/sdkConfig.js"
     },
-    "./config/*": {
-      "types": "./dist/config/*.d.ts",
-      "import": "./dist/config/*.js"
+    "./client": {
+      "types": "./dist/client/apiClient.d.ts",
+      "import": "./dist/client/apiClient.js"
     },
-    "./resources/*": {
-      "types": "./dist/resources/*.d.ts",
-      "import": "./dist/resources/*.js"
+    "./errors": {
+      "types": "./dist/errors/TapizApiError.d.ts",
+      "import": "./dist/errors/TapizApiError.js"
     },
-    "./contracts/*": {
-      "types": "./dist/contracts/*.d.ts",
-      "import": "./dist/contracts/*.js"
+    "./contracts": {
+      "types": "./dist/contracts/index.d.ts",
+      "import": "./dist/contracts/index.js"
     },
-    "./models/*": {
-      "types": "./dist/models/*.d.ts",
-      "import": "./dist/models/*.js"
+    "./resources": {
+      "types": "./dist/resources/index.d.ts",
+      "import": "./dist/resources/index.js"
     },
-    "./shared/*": {
-      "types": "./dist/shared/*.d.ts",
-      "import": "./dist/shared/*.js"
+    "./activity-log": {
+      "types": "./dist/resources/activity-log/index.d.ts",
+      "import": "./dist/resources/activity-log/index.js"
     },
-    "./types/*": {
-      "types": "./dist/types/*.d.ts",
-      "import": "./dist/types/*.js"
-    }
+    "./admin": {
+      "types": "./dist/resources/admin/index.d.ts",
+      "import": "./dist/resources/admin/index.js"
+    },
+    "./analytics": {
+      "types": "./dist/resources/analytics/index.d.ts",
+      "import": "./dist/resources/analytics/index.js"
+    },
+    "./attendance": {
+      "types": "./dist/resources/attendance/index.d.ts",
+      "import": "./dist/resources/attendance/index.js"
+    },
+    "./audit": {
+      "types": "./dist/resources/audit/index.d.ts",
+      "import": "./dist/resources/audit/index.js"
+    },
+    "./auth": {
+      "types": "./dist/resources/auth/index.d.ts",
+      "import": "./dist/resources/auth/index.js"
+    },
+    "./dashboard": {
+      "types": "./dist/resources/dashboard/index.d.ts",
+      "import": "./dist/resources/dashboard/index.js"
+    },
+    "./documents": {
+      "types": "./dist/resources/documents/index.d.ts",
+      "import": "./dist/resources/documents/index.js"
+    },
+    "./drafts": {
+      "types": "./dist/resources/drafts/index.d.ts",
+      "import": "./dist/resources/drafts/index.js"
+    },
+    "./faculty-manager": {
+      "types": "./dist/resources/faculty-manager/index.d.ts",
+      "import": "./dist/resources/faculty-manager/index.js"
+    },
+    "./forms": {
+      "types": "./dist/resources/forms/index.d.ts",
+      "import": "./dist/resources/forms/index.js"
+    },
+    "./grades": {
+      "types": "./dist/resources/grades/index.d.ts",
+      "import": "./dist/resources/grades/index.js"
+    },
+    "./knowledge": {
+      "types": "./dist/resources/knowledge/index.d.ts",
+      "import": "./dist/resources/knowledge/index.js"
+    },
+    "./license": {
+      "types": "./dist/resources/license/index.d.ts",
+      "import": "./dist/resources/license/index.js"
+    },
+    "./materials": {
+      "types": "./dist/resources/materials/index.d.ts",
+      "import": "./dist/resources/materials/index.js"
+    },
+    "./news": {
+      "types": "./dist/resources/news/index.d.ts",
+      "import": "./dist/resources/news/index.js"
+    },
+    "./notifications": {
+      "types": "./dist/resources/notifications/index.d.ts",
+      "import": "./dist/resources/notifications/index.js"
+    },
+    "./office-hours": {
+      "types": "./dist/resources/office-hours/index.d.ts",
+      "import": "./dist/resources/office-hours/index.js"
+    },
+    "./plan": {
+      "types": "./dist/resources/plan/index.d.ts",
+      "import": "./dist/resources/plan/index.js"
+    },
+    "./posts": {
+      "types": "./dist/resources/posts/index.d.ts",
+      "import": "./dist/resources/posts/index.js"
+    },
+    "./reports": {
+      "types": "./dist/resources/reports/index.d.ts",
+      "import": "./dist/resources/reports/index.js"
+    },
+    "./score-sheets": {
+      "types": "./dist/resources/score-sheets/index.d.ts",
+      "import": "./dist/resources/score-sheets/index.js"
+    },
+    "./settings": {
+      "types": "./dist/resources/settings/index.d.ts",
+      "import": "./dist/resources/settings/index.js"
+    },
+    "./students": {
+      "types": "./dist/resources/students/index.d.ts",
+      "import": "./dist/resources/students/index.js"
+    },
+    "./subjects": {
+      "types": "./dist/resources/subjects/index.d.ts",
+      "import": "./dist/resources/subjects/index.js"
+    },
+    "./todos": {
+      "types": "./dist/resources/todos/index.d.ts",
+      "import": "./dist/resources/todos/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "package.json"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test",
+    "clean": "node scripts/clean.mjs",
+    "dev:watch": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "pack:check": "npm pack --dry-run",
+    "prepack": "npm run build",
+    "release:patch": "npm version patch",
+    "release:minor": "npm version minor",
+    "release:major": "npm version major",
+    "publish:public": "npm publish --access public"
   },
   "dependencies": {
     "axios": "^1.17.0",
@@ -54,6 +164,29 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "^4.0.15"
+  },
+  "license": "MIT",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/owlCoder/tapiz-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/owlCoder/tapiz-sdk/issues"
+  },
+  "homepage": "https://github.com/owlCoder/tapiz-sdk#readme",
+  "keywords": [
+    "tapiz",
+    "sdk",
+    "typescript",
+    "api-client",
+    "frontend",
+    "react",
+    "angular"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

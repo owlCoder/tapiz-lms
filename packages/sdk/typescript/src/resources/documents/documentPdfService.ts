@@ -1,8 +1,8 @@
 import { ensureFreshToken } from "../../client/apiClient";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
-import type { TiptapDoc } from "../../contracts/documents/models/DocumentContent";
+import { TapizApiError } from "../../errors/TapizApiError";
 import type { HeaderConfig, FooterConfig } from "../../contracts/documents/models/DocumentConfig";
-
+import type { TiptapDoc } from "../../contracts/documents/models/DocumentContent";
 
 interface DocumentPdfPayload {
   title: string;
@@ -11,10 +11,10 @@ interface DocumentPdfPayload {
   footer?: FooterConfig;
 }
 
-/** Generates the document PDF via rest-api so auth stays centralized in one service. */
 export async function downloadDocumentPdf(payload: DocumentPdfPayload): Promise<void> {
   const token = await ensureFreshToken();
-  const response = await fetch(`${getTapizSdkConfig().baseUrls.restApi}/documents/export/pdf`, {
+  const { baseUrls, downloads } = getTapizSdkConfig();
+  const response = await fetch(`${baseUrls.restApi}/documents/export/pdf`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -22,15 +22,14 @@ export async function downloadDocumentPdf(payload: DocumentPdfPayload): Promise<
     },
     body: JSON.stringify(payload),
   });
+
   if (!response.ok) {
-    const err = await response.json().catch(() => ({}));
-    throw new Error((err as { error?: string }).error ?? `HTTP ${response.status}`);
+    const details = await response.json().catch(() => undefined);
+    const message = details && typeof details === "object" && typeof (details as { error?: unknown }).error === "string"
+      ? (details as { error: string }).error
+      : `Tapiz document PDF export failed with status ${response.status}`;
+    throw new TapizApiError({ message, status: response.status, details });
   }
-  const blob = await response.blob();
-  const objectUrl = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = objectUrl;
-  a.download = `${payload.title || "dokument"}.pdf`;
-  a.click();
-  URL.revokeObjectURL(objectUrl);
+
+  await downloads.downloadBlob(await response.blob(), `${payload.title || "dokument"}.pdf`);
 }

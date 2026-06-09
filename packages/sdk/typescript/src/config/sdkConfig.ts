@@ -1,3 +1,9 @@
+import {
+  createBrowserDownloadAdapter,
+  createBrowserEventAdapter,
+  createBrowserStorageAdapter,
+} from "../adapters/defaultAdapters";
+
 export interface TapizSdkConfig {
   baseUrls: {
     restApi: string;
@@ -24,9 +30,20 @@ export interface TapizSdkConfig {
     localVersionStorageKeyPrefix?: string;
     autoVersionCreatedByName?: string;
   };
+  storage?: {
+    getItem(key: string): string | null;
+    setItem(key: string, value: string): void;
+    removeItem(key: string): void;
+  };
+  events?: {
+    dispatch(eventName: string): void;
+  };
+  downloads?: {
+    downloadBlob(blob: Blob, filename: string): void;
+  };
 }
 
-type ResolvedTapizSdkConfig = {
+export type ResolvedTapizSdkConfig = {
   baseUrls: {
     restApi: string;
     excelApi: string;
@@ -52,6 +69,9 @@ type ResolvedTapizSdkConfig = {
     localVersionStorageKeyPrefix: string;
     autoVersionCreatedByName: string;
   };
+  storage: NonNullable<TapizSdkConfig["storage"]>;
+  events: NonNullable<TapizSdkConfig["events"]>;
+  downloads: NonNullable<TapizSdkConfig["downloads"]>;
 };
 
 const defaultSdkConfig = {
@@ -78,13 +98,16 @@ const defaultSdkConfig = {
     localVersionStorageKeyPrefix: "sheet_versions",
     autoVersionCreatedByName: "Auto",
   },
+  storage: createBrowserStorageAdapter(),
+  events: createBrowserEventAdapter(),
+  downloads: createBrowserDownloadAdapter(),
 } satisfies Omit<ResolvedTapizSdkConfig, "baseUrls">;
 
 let configuredSdkConfig: TapizSdkConfig | null = null;
 
 function assertBaseUrl(name: keyof TapizSdkConfig["baseUrls"], value: string | undefined): string {
   if (!value) {
-    throw new Error(`[tapiz-sdk] Missing required SDK base URL: baseUrls.${name}. Call configureTapizSdk(...) before using API services.`);
+    throw new Error(`[tapiz-sdk] Missing required SDK base URL: baseUrls.${name}. Call configureTapizSdk(...) or createTapizSdk(...) before using API services.`);
   }
   return value;
 }
@@ -109,6 +132,9 @@ export function configureTapizSdk(config: TapizSdkConfig): void {
       ...(configuredSdkConfig?.scoreSheets ?? {}),
       ...config.scoreSheets,
     },
+    storage: config.storage ?? configuredSdkConfig?.storage,
+    events: config.events ?? configuredSdkConfig?.events,
+    downloads: config.downloads ?? configuredSdkConfig?.downloads,
   };
 }
 
@@ -134,5 +160,12 @@ export function getTapizSdkConfig(): ResolvedTapizSdkConfig {
       ...defaultSdkConfig.scoreSheets,
       ...configuredSdkConfig?.scoreSheets,
     },
+    storage: configuredSdkConfig?.storage ?? defaultSdkConfig.storage,
+    events: configuredSdkConfig?.events ?? defaultSdkConfig.events,
+    downloads: configuredSdkConfig?.downloads ?? defaultSdkConfig.downloads,
   };
+}
+
+export function resetTapizSdkConfigForTests(): void {
+  configuredSdkConfig = null;
 }

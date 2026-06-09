@@ -34,7 +34,7 @@ export const localVersionStorage = {
     const cached = cache.get(sheetId);
     if (cached) return cached;
     try {
-      const parsed = localVersionsSchema.parse(JSON.parse(localStorage.getItem(storageKey(sheetId)) ?? "[]")) as LocalVersion[];
+      const parsed = localVersionsSchema.parse(JSON.parse(getTapizSdkConfig().storage.getItem(storageKey(sheetId)) ?? "[]")) as LocalVersion[];
       cache.set(sheetId, parsed);
       return parsed;
     } catch {
@@ -58,7 +58,7 @@ export const localVersionStorage = {
     const updated = [newVersion, ...existing].slice(0, maxVersions);
     cache.set(sheetId, updated);
     try {
-      localStorage.setItem(storageKey(sheetId), JSON.stringify(updated));
+      getTapizSdkConfig().storage.setItem(storageKey(sheetId), JSON.stringify(updated));
     } catch {
       // Ignore quota errors; in-memory cache keeps current session usable.
     }
@@ -94,7 +94,7 @@ export const localVersionStorage = {
     const updated = localVersionStorage.getAll(sheetId).filter(x => x.id !== versionId);
     cache.set(sheetId, updated);
     try {
-      localStorage.setItem(storageKey(sheetId), JSON.stringify(updated));
+      getTapizSdkConfig().storage.setItem(storageKey(sheetId), JSON.stringify(updated));
     } catch {
       // Ignore quota errors; in-memory cache keeps current session usable.
     }

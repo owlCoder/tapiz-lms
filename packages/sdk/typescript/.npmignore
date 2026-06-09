@@ -1,0 +1,12 @@
+# Source and local-only files are excluded from the published package.
+src/
+test/
+scripts/
+node_modules/
+.git/
+.github/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+package-lock.json

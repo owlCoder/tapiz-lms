@@ -12,7 +12,7 @@ export interface SubjectAssistant {
   isOwner: boolean;
 }
 
-interface AssistantSearchResult {
+export interface AssistantSearchResult {
   id: number;
   firstName: string;
   lastName: string;

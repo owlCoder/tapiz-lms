@@ -1,7 +1,7 @@
-// Axios instance with auth-token injection and proactive JWT refresh interceptors.
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import { getTapizSdkConfig } from "../config/sdkConfig";
+import { toTapizApiError } from "../errors/TapizApiError";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 
 interface JwtClaims {
@@ -14,19 +14,22 @@ let refreshInFlight: Promise<string | null> | null = null;
 const isAuthEndpoint = (url?: string) =>
   getTapizSdkConfig().auth.authEndpoints.some((endpoint) => url?.includes(endpoint));
 
-const getStoredToken = () => localStorage.getItem(getTapizSdkConfig().auth.tokenStorageKey);
+const getStoredToken = () => {
+  const { storage, auth } = getTapizSdkConfig();
+  return storage.getItem(auth.tokenStorageKey);
+};
 
 const removeStoredAuthState = () => {
-  const { tokenStorageKey, userStorageKey, facultyLogoUrlStorageKey, authUpdatedEventName } = getTapizSdkConfig().auth;
-  localStorage.removeItem(tokenStorageKey);
-  localStorage.removeItem(userStorageKey);
-  localStorage.removeItem(facultyLogoUrlStorageKey);
-  window.dispatchEvent(new Event(authUpdatedEventName));
+  const { storage, events, auth } = getTapizSdkConfig();
+  storage.removeItem(auth.tokenStorageKey);
+  storage.removeItem(auth.userStorageKey);
+  storage.removeItem(auth.facultyLogoUrlStorageKey);
+  events.dispatch(auth.authUpdatedEventName);
 };
 
 async function tryRefreshToken(): Promise<string | null> {
-  const config = getTapizSdkConfig().auth;
-  const token = localStorage.getItem(config.tokenStorageKey);
+  const { storage, events, auth, baseUrls } = getTapizSdkConfig();
+  const token = storage.getItem(auth.tokenStorageKey);
   if (!token) return null;
 
   try {
@@ -34,9 +37,8 @@ async function tryRefreshToken(): Promise<string | null> {
     const secondsLeft = exp - Date.now() / 1000;
 
     if (secondsLeft <= 0) return null;
-    // Unsupported roles can't refresh; keep using the token until it actually expires.
-    if (role && !config.refreshableRoles.includes(role)) return token;
-    if (secondsLeft > config.refreshThresholdSeconds) return token;
+    if (role && !auth.refreshableRoles.includes(role)) return token;
+    if (secondsLeft > auth.refreshThresholdSeconds) return token;
   } catch {
     return null;
   }
@@ -44,30 +46,30 @@ async function tryRefreshToken(): Promise<string | null> {
   if (!refreshInFlight) {
     refreshInFlight = axios
       .post<{ token: string; role: string; firstName: string; lastName: string; facultyLogoUrl?: string | null }>(
-        `${getTapizSdkConfig().baseUrls.restApi}/auth/refresh`,
+        `${baseUrls.restApi}/auth/refresh`,
         {},
-        { headers: { Authorization: `Bearer ${localStorage.getItem(config.tokenStorageKey)}` } },
+        { headers: { Authorization: `Bearer ${storage.getItem(auth.tokenStorageKey)}` } },
       )
       .then((res) => {
         const newToken = res.data.token;
-        localStorage.setItem(config.tokenStorageKey, newToken);
+        storage.setItem(auth.tokenStorageKey, newToken);
         if (res.data.facultyLogoUrl != null) {
-          localStorage.setItem(config.facultyLogoUrlStorageKey, res.data.facultyLogoUrl);
+          storage.setItem(auth.facultyLogoUrlStorageKey, res.data.facultyLogoUrl);
         }
-        const stored = localStorage.getItem(config.userStorageKey);
+        const stored = storage.getItem(auth.userStorageKey);
         if (stored) {
           try {
             const parsedUser = storedAuthUserSchema.safeParse(JSON.parse(stored));
             if (parsedUser.success) {
-              localStorage.setItem(config.userStorageKey, JSON.stringify({ ...parsedUser.data, token: newToken }));
+              storage.setItem(auth.userStorageKey, JSON.stringify({ ...parsedUser.data, token: newToken }));
             } else {
-              localStorage.removeItem(config.userStorageKey);
+              storage.removeItem(auth.userStorageKey);
             }
           } catch {
-            localStorage.removeItem(config.userStorageKey);
+            storage.removeItem(auth.userStorageKey);
           }
         }
-        window.dispatchEvent(new Event(config.authUpdatedEventName));
+        events.dispatch(auth.authUpdatedEventName);
         return newToken;
       })
       .catch(() => {
@@ -107,15 +109,10 @@ apiClient.interceptors.response.use(
     if (err.response?.status === 401 && !isAuthEndpoint(url) && !isSafe) {
       removeStoredAuthState();
     }
-    return Promise.reject(err);
+    return Promise.reject(toTapizApiError(err));
   },
 );
 
-/**
- * Returns a valid (proactively refreshed when near expiry) token for callers that bypass
- * `apiClient` — e.g. direct `fetch` to tapiz-pdf-api with the user's JWT. Falls back to the stored
- * token if refresh is not needed or fails. Reuses the same in-flight refresh as the interceptor.
- */
 export async function ensureFreshToken(): Promise<string | null> {
   const fresh = await tryRefreshToken();
   return fresh ?? getStoredToken();
