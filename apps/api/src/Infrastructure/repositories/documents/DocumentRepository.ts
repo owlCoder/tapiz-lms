@@ -1,10 +1,11 @@
 import { and, eq, isNull, or, lt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { documents, documentFolders, documentShares } from "../../db/schema";
+import { documents, documentFolders, documentShares, assistants } from "../../db/schema";
 import { Document } from "../../../Domain/models/Document";
 import type { IDocumentRepository, LeaseRow } from "../../../Domain/repositories/document/IDocumentRepository";
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
+import type { DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
 import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
 import type { HeaderConfig, FooterConfig } from "../../../Domain/dto/documents/DocumentConfig";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -340,6 +341,25 @@ export class DocumentRepository implements IDocumentRepository {
       return Ok(row ? (row.permission as SharePermission) : null);
     } catch {
       return Err("Greška pri proveri deljenja", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
+  async listDocumentShares(documentId: number): Promise<Result<DocumentShareListItem[]>> {
+    try {
+      const rows = await this.db
+        .select({
+          assistantId: assistants.id,
+          firstName:   assistants.firstName,
+          lastName:    assistants.lastName,
+          email:       assistants.email,
+          permission:  documentShares.permission,
+        })
+        .from(documentShares)
+        .innerJoin(assistants, eq(assistants.id, documentShares.assistant_id))
+        .where(eq(documentShares.document_id, documentId));
+      return Ok(rows.map((r) => ({ ...r, permission: r.permission as SharePermission })));
+    } catch {
+      return Err("Greška pri učitavanju deljenja", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
 

@@ -147,6 +147,13 @@ export function createDocumentRouter(documentService: IDocumentService): Hono {
   });
 
   // --- shares ---
+  r.get("/:id/shares", async (c) => {
+    const { id } = parseParams(c, documentIdParamSchema);
+    const result = await documentService.getShares(id, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.post("/:id/shares", async (c) => {
     const { id } = parseParams(c, documentIdParamSchema);
     const body = await parseBody(c, shareDocumentSchema);

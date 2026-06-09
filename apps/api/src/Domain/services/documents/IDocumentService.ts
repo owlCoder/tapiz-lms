@@ -6,7 +6,7 @@ import type {
 import type {
   AcquireDocumentLeaseDto, RefreshDocumentLeaseDto, ReleaseDocumentLeaseDto, DocumentLeaseDto,
 } from "../../dto/documents/DocumentLeaseDto";
-import type { ShareDocumentDto, SharedUnseenCountDto } from "../../dto/documents/DocumentShareDto";
+import type { ShareDocumentDto, SharedUnseenCountDto, DocumentShareListItem } from "../../dto/documents/DocumentShareDto";
 
 export interface IDocumentService {
   getTree(subjectId: number, assistantId: number): Promise<Result<DocumentTreeDto>>;
@@ -21,6 +21,7 @@ export interface IDocumentService {
   refreshLease(id: number, assistantId: number, dto: RefreshDocumentLeaseDto): Promise<Result<DocumentLeaseDto>>;
   releaseLease(id: number, assistantId: number, dto: ReleaseDocumentLeaseDto): Promise<Result<void>>;
 
+  getShares(documentId: number, requesterId: number): Promise<Result<DocumentShareListItem[]>>;
   share(documentId: number, ownerId: number, dto: ShareDocumentDto): Promise<Result<void>>;
   unshare(documentId: number, ownerId: number, targetAssistantId: number): Promise<Result<void>>;
 

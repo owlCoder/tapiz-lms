@@ -2,6 +2,7 @@ import type { Result } from "../../../shared/result";
 import type { Document } from "../../models/Document";
 import type { DocumentTreeDto } from "../../dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../dto/documents/DocumentPermission";
+import type { DocumentShareListItem } from "../../dto/documents/DocumentShareDto";
 
 /** Result of a lease mutation: row when the caller owns the lease, null when contended. */
 export interface LeaseRow {
@@ -52,6 +53,7 @@ export interface IDocumentRepository {
   /** Effective share permission granted to an assistant via the document's folder share. */
   findFolderShareForDocument(folderId: number, assistantId: number): Promise<Result<SharePermission | null>>;
 
+  listDocumentShares(documentId: number): Promise<Result<DocumentShareListItem[]>>;
   upsertDocumentShare(documentId: number, assistantId: number, permission: SharePermission, sharedBy: number): Promise<Result<void>>;
   removeDocumentShare(documentId: number, assistantId: number): Promise<Result<void>>;
 

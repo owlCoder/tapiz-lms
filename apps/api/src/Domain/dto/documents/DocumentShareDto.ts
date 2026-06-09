@@ -14,3 +14,11 @@ export interface ShareFolderDto {
 export interface SharedUnseenCountDto {
   count: number;
 }
+
+export interface DocumentShareListItem {
+  assistantId: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  permission: SharePermission;
+}
