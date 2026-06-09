@@ -118,9 +118,14 @@ export function createQuizRouter(quizService: IQuizService): Hono {
     // Ownership: getResults returns FORBIDDEN for non-owners; reuse it as the guard.
     const owner = await quizService.getResults(quizId, c.get("user").sub);
     if (!owner.ok) return sendError(c, owner.error, owner.statusCode);
-    await drainBufferBeforeRead();
-    const diag = await backfillScoreCellsForQuiz(quizId);
-    return c.json(diag);
+    try {
+      await drainBufferBeforeRead();
+      const diag = await backfillScoreCellsForQuiz(quizId);
+      return c.json(diag);
+    } catch (err) {
+      // Surface the real error here (debug endpoint) instead of a generic 500.
+      return c.json({ error: err instanceof Error ? err.message : String(err) }, 500);
+    }
   });
 
   // GET /knowledge/quizzes/:quizId/question-stats
