@@ -4,7 +4,7 @@ import type {
   BulkGradeImportCommitRequest,
   BulkGradeImportCommitResult,
   BulkGradeImportPreviewResult,
-} from "../models/bulkGradeImport.types";
+} from "../../features/grades/models/bulkGradeImport.types";
 
 export const bulkGradeImportService = {
   previewBulkGrades: (file: File, sheetId: number, columnId: number) => {
