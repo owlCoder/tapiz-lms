@@ -13,7 +13,7 @@ import type { ILogger } from "../../../Domain/ports/ILogger";
 interface IQuizAttemptLifecycleRepository {
   countAttempts(quizId: number, studentId: number): Promise<Result<number>>;
   findActiveAttempt(quizId: number, studentId: number): Promise<Result<QuizAttempt | null>>;
-  autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>>;
+  autoSubmitExpiredAttempt(attemptId: number): Promise<Result<void>>;
   createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>, durationMinutes?: number | null): Promise<Result<QuizAttempt>>;
   findAttempt(attemptId: number): Promise<Result<QuizAttempt | null>>;
   findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>>;
@@ -48,8 +48,8 @@ export class QuizAttemptRepository implements IQuizAttemptRepository {
   findActiveAttempt(quizId: number, studentId: number): Promise<Result<QuizAttempt | null>> {
     return this.lifecycle.findActiveAttempt(quizId, studentId);
   }
-  autoSubmitExpiredAttempts(quizId: number, studentId: number): Promise<Result<void>> {
-    return this.lifecycle.autoSubmitExpiredAttempts(quizId, studentId);
+  autoSubmitExpiredAttempt(attemptId: number): Promise<Result<void>> {
+    return this.lifecycle.autoSubmitExpiredAttempt(attemptId);
   }
   createAttempt(quizId: number, studentId: number, questionOrder: number[], optionOrders: Record<number, number[]>, durationMinutes?: number | null): Promise<Result<QuizAttempt>> {
     return this.lifecycle.createAttempt(quizId, studentId, questionOrder, optionOrders, durationMinutes);

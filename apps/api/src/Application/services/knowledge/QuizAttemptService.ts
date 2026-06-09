@@ -82,15 +82,25 @@ export class QuizAttemptService implements IQuizAttemptService {
     }
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    // Expiration cleanup must happen before active-attempt lookup to avoid
-    // returning an already-expired attempt on the first click.
-    const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempts(quizId, studentId);
-    if (!expireResult.ok) return expireResult;
+    // Count + active lookup in parallel. Expiry is decided in-memory from the active attempt's
+    // startedAt + cached quiz.durationMinutes — no unconditional pre-SELECT on the hot path.
     const [countResult, activeResult] = await Promise.all([
       this.quizAttemptRepo.countAttempts(quizId, studentId),
       this.quizAttemptRepo.findActiveAttempt(quizId, studentId),
     ]);
     if (!activeResult.ok) return activeResult;
+
+    // If the active attempt has run past its duration, auto-submit it (score 0) and treat it as
+    // no-longer-active so the student gets a fresh attempt instead of resuming an expired one.
+    let active = activeResult.value;
+    if (active && quiz.durationMinutes) {
+      const expiresAtMs = active.startedAt.getTime() + quiz.durationMinutes * 60_000;
+      if (Date.now() >= expiresAtMs) {
+        const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempt(active.id);
+        if (!expireResult.ok) return expireResult;
+        active = null;
+      }
+    }
 
     let questions = await this._cachedQuestions(quizId);
     if (!questions) {
@@ -101,8 +111,7 @@ export class QuizAttemptService implements IQuizAttemptService {
 
     // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
     // Build student-safe DTO from cached quiz questions instead of issuing another DB read.
-    if (activeResult.value) {
-      const active = activeResult.value;
+    if (active) {
       const questionOrder = (active.questionOrder as number[]) ?? [];
       const optionOrders = (active.optionOrders as Record<number, number[]>) ?? {};
       const expiresAt = quiz.durationMinutes ? new Date(active.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
@@ -137,8 +146,8 @@ export class QuizAttemptService implements IQuizAttemptService {
       // Concurrent start (double-tap, React strict mode) — another request won the insert race.
       // Recover by resuming the attempt that was just created.
       if (createResult.statusCode === 409) {
-        const active = await this.quizAttemptRepo.findActiveAttempt(quizId, studentId);
-        if (active.ok && active.value) { attempt = active.value; }
+        const raced = await this.quizAttemptRepo.findActiveAttempt(quizId, studentId);
+        if (raced.ok && raced.value) { attempt = raced.value; }
         else return createResult;
       } else {
         return createResult;
