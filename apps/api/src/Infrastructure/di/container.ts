@@ -85,10 +85,8 @@ export function buildContainer(db: Db): AppRouters {
   configureAttendanceBuffer({ db, logger: services.logger });
   configureQuizSubmitBuffer({
     db,
-    logger:         services.logger,
-    scoreColumnRepo: repos.columnRepo,
-    scoreRowRepo:    repos.rowRepo,
-    scoreCellRepo:   repos.cellRepo,
+    logger:       services.logger,
+    scoreCellRepo: repos.cellRepo,
   });
 
   return {

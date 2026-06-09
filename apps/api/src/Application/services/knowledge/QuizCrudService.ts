@@ -61,14 +61,15 @@ export class QuizCrudService implements IQuizCrudService {
 
   // Fetches quiz+questions from DB and writes both Valkey keys if the quiz is open.
   // Called fire-and-forget after updateQuiz — Valkey down is non-fatal.
+  // Questions are fetched only after confirming the quiz is open, avoiding a wasted join
+  // when the quiz is in draft/closed/archived state.
   private async _warmCacheIfOpen(quizId: number): Promise<void> {
-    const [detailResult, questionsResult] = await Promise.all([
-      this.quizReadRepo.findById(quizId),
-      this.quizReadRepo.findQuizQuestionsWithOptions(quizId),
-    ]);
+    const detailResult = await this.quizReadRepo.findById(quizId);
     if (!detailResult.ok || !detailResult.value) return;
-    if (!questionsResult.ok) return;
     if (detailResult.value.status !== "open") return;
+
+    const questionsResult = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
+    if (!questionsResult.ok) return;
 
     const valkey = getValkeyClient();
     await Promise.all([

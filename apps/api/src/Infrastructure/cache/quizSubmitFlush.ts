@@ -1,17 +1,19 @@
-import { sql } from "drizzle-orm";
+import { sql, inArray, eq } from "drizzle-orm";
 import type Redis from "ioredis";
 import { getValkeyClient } from "./valkeyClient";
 import type { Db } from "../db/index";
 import type { ILogger } from "../../Domain/ports/ILogger";
 import { getAppLogger } from "../logging/appLogger";
 import { QUIZ_SUBMIT_FLUSH_INTERVAL_MS } from "../../shared/config";
-import type { ScoreColumnRepository } from "../repositories/scoresheet/ScoreColumnRepository";
-import type { ScoreRowRepository } from "../repositories/scoresheet/ScoreRowRepository";
 import type { ScoreCellRepository } from "../repositories/scoresheet/ScoreCellRepository";
+import { scoreColumns, scoreSheets } from "../db/schema";
+import { ScoreColumn } from "../../Domain/models/ScoreColumn";
+import { ScoreSheet } from "../../Domain/models/ScoreSheet";
 import {
   pendingSubmitKey,
   committedSubmitKey,
   pendingSubmitsSetKey,
+  attemptCounterKey,
   COMMITTED_TTL_S,
   type PendingSubmission,
 } from "./quizSubmitBuffer";
@@ -19,8 +21,6 @@ import { cacheKey } from "../../shared/cacheKey";
 
 let flushDb: Db | null = null;
 let flushLogger: ILogger | null = null;
-let flushScoreColumnRepo: ScoreColumnRepository | null = null;
-let flushScoreRowRepo: ScoreRowRepository | null = null;
 let flushScoreCellRepo: ScoreCellRepository | null = null;
 
 function logger(): ILogger {
@@ -35,16 +35,12 @@ function getDbOrThrow(): Db {
 export interface QuizSubmitFlushDeps {
   db: Db;
   logger: ILogger;
-  scoreColumnRepo: ScoreColumnRepository;
-  scoreRowRepo: ScoreRowRepository;
   scoreCellRepo: ScoreCellRepository;
 }
 
 export function configureQuizSubmitBuffer(deps: QuizSubmitFlushDeps): void {
   flushDb = deps.db;
   flushLogger = deps.logger;
-  flushScoreColumnRepo = deps.scoreColumnRepo;
-  flushScoreRowRepo = deps.scoreRowRepo;
   flushScoreCellRepo = deps.scoreCellRepo;
 }
 
@@ -129,12 +125,17 @@ async function _doFlush(valkey: Redis): Promise<{ flushed: number; skipped: numb
 
   // Step D: Valkey cleanup — only after DB confirmed.
   // Read-then-confirm: pending keys stay until this point so a crashed flush can re-run safely.
+  // SREM only the keys we fetched (not DEL the whole set) so concurrent SADDs during this
+  // flush window are not orphaned. Also delete the attempt counter so countAttempts doesn't
+  // double-count the now-committed DB row.
   const pipeline = valkey.pipeline();
+  const pendingKeys = entries.map(e => pendingSubmitKey(e.attemptId));
+  pipeline.srem(pendingSubmitsSetKey(), ...pendingKeys);
   for (const entry of entries) {
     pipeline.del(pendingSubmitKey(entry.attemptId));
+    pipeline.del(attemptCounterKey(entry.quizId, entry.studentId));
     pipeline.set(committedSubmitKey(entry.attemptId), "1", "EX", COMMITTED_TTL_S);
   }
-  pipeline.del(pendingSubmitsSetKey());
   await pipeline.exec();
 
   const flushed = entries.length;
@@ -143,7 +144,7 @@ async function _doFlush(valkey: Redis): Promise<{ flushed: number; skipped: numb
 }
 
 async function _flushScoreCells(entries: PendingSubmission[]): Promise<void> {
-  if (!flushScoreColumnRepo || !flushScoreRowRepo || !flushScoreCellRepo) return;
+  if (!flushScoreCellRepo) return;
 
   // Group entries by scoreColumnId (skip nulls)
   const byColumn = new Map<number, PendingSubmission[]>();
@@ -155,17 +156,32 @@ async function _flushScoreCells(entries: PendingSubmission[]): Promise<void> {
   }
   if (byColumn.size === 0) return;
 
+  // Batch-fetch all needed columns in one query instead of N sequential round-trips.
+  const columnIds = [...byColumn.keys()];
+  const db = getDbOrThrow();
+  const colRows = await db
+    .select({ col: scoreColumns, sheet: scoreSheets })
+    .from(scoreColumns)
+    .leftJoin(scoreSheets, eq(scoreColumns.sheet_id, scoreSheets.id))
+    .where(inArray(scoreColumns.id, columnIds));
+
+  const colMap = new Map<number, { column: ScoreColumn; sheetId: number }>();
+  for (const r of colRows) {
+    if (!r.sheet) continue;
+    const col = Object.assign(new ScoreColumn(), r.col);
+    col.sheet = Object.assign(new ScoreSheet(), r.sheet);
+    colMap.set(r.col.id, { column: col, sheetId: r.sheet.id });
+  }
+
   for (const [columnId, group] of byColumn) {
     try {
-      // Fetch column (includes sheet) — 1 DB read per unique columnId
-      const colResult = await flushScoreColumnRepo.findColumnById(columnId);
-      if (!colResult.ok || !colResult.value?.sheet) continue;
-      const sheetId = colResult.value.sheet.id;
+      const colMeta = colMap.get(columnId);
+      if (!colMeta) continue;
+      const { sheetId } = colMeta;
 
       const studentIds = group.map(e => e.studentId);
 
-      // Fetch all matching rows in one query using inArray
-      const db = getDbOrThrow();
+      // Fetch all matching score_rows in one query
       const rowsResult = await db.execute(sql`
         SELECT id AS row_id, "studentId" AS student_id
         FROM score_rows
