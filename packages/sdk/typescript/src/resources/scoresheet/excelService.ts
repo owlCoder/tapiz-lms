@@ -1,5 +1,5 @@
 import { Column } from "../../shared/models/Column";
-import { env } from "../../lib/env";
+import { env } from "../../config/env";
 
 const EXCEL_API = () => env.VITE_EXCEL_API_URL;
 

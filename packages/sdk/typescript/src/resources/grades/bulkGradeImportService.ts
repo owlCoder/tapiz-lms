@@ -1,10 +1,10 @@
 // API calls for the bulk grade import preview/commit flow (assistant only).
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 import type {
   BulkGradeImportCommitRequest,
   BulkGradeImportCommitResult,
   BulkGradeImportPreviewResult,
-} from "../../features/grades/models/bulkGradeImport.types";
+} from "../../contracts/grades/models/bulkGradeImport.types";
 
 export const bulkGradeImportService = {
   previewBulkGrades: (file: File, sheetId: number, columnId: number) => {

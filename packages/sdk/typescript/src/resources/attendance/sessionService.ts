@@ -1,5 +1,5 @@
 // API calls for session creation and active-session polling.
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 import type { Session } from "../../shared/models/Session";
 import type { QRGenerateResponse } from "../../shared/models/QRGenerateResponse";
 

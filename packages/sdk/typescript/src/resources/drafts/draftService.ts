@@ -1,4 +1,4 @@
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 
 export interface DraftContent {
   title?: string;

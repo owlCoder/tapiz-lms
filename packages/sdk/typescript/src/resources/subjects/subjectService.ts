@@ -1,4 +1,4 @@
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 import type { Subject } from "../../shared/models/Subject";
 import { StudentSubject } from "../../shared/models/StudentSubject";
 import { Student } from "../../shared/models/Student";

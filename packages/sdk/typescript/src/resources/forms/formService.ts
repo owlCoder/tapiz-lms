@@ -1,9 +1,9 @@
 // API calls for form CRUD, responses, sharing, and public form access.
-import { Form, FormShare, FormSharePermission } from "../../features/forms/models/Form";
-import { FormQuestion } from "../../features/forms/models/FormQuestion";
-import { FormResponsesData } from "../../features/forms/models/FormResponsesData";
-import { FormResponseStatsDto } from "../../features/forms/models/FormResponseStats";
-import apiClient from "../../services/apiClient";
+import { Form, FormShare, FormSharePermission } from "../../contracts/forms/models/Form";
+import { FormQuestion } from "../../contracts/forms/models/FormQuestion";
+import { FormResponsesData } from "../../contracts/forms/models/FormResponsesData";
+import { FormResponseStatsDto } from "../../contracts/forms/models/FormResponseStats";
+import apiClient from "../../client/apiClient";
 
 export const formService = {
   list: () => apiClient.get<Form[]>("/forms"),

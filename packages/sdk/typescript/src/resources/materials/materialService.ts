@@ -1,7 +1,7 @@
-import apiClient from "../../services/apiClient";
-import type { MaterialSummaryDto } from "../../features/materials/models/MaterialSummaryDto";
-import type { MaterialDetailDto } from "../../features/materials/models/MaterialDetailDto";
-import type { MaterialAttachmentDto } from "../../features/materials/models/MaterialAttachmentDto";
+import apiClient from "../../client/apiClient";
+import type { MaterialSummaryDto } from "../../contracts/materials/models/MaterialSummaryDto";
+import type { MaterialDetailDto } from "../../contracts/materials/models/MaterialDetailDto";
+import type { MaterialAttachmentDto } from "../../contracts/materials/models/MaterialAttachmentDto";
 
 export interface MaterialPage {
   data: MaterialSummaryDto[];

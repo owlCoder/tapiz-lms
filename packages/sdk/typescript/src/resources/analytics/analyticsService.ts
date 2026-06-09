@@ -1,2 +1,2 @@
-export { reportService as analyticsService } from "../../services/reportService";
-export { reportService } from "../../services/reportService";
+export { reportService as analyticsService } from "../reports/reportService";
+export { reportService } from "../reports/reportService";

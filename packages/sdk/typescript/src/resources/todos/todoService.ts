@@ -1,5 +1,5 @@
-import apiClient from "../../services/apiClient";
-import type { TodoSummaryDto, CreateTodoDto, UpdateTodoDto } from "../../features/todos/models/TodoDto";
+import apiClient from "../../client/apiClient";
+import type { TodoSummaryDto, CreateTodoDto, UpdateTodoDto } from "../../contracts/todos/models/TodoDto";
 
 export const todoService = {
   list: () =>

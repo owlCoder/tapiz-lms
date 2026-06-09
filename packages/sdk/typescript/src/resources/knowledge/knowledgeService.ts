@@ -1,13 +1,13 @@
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 import type { PageResult } from "../../shared/types/pagination";
-import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto, BankDeleteSummaryDto, BankAttemptExportRowDto } from "../../features/knowledge/models/QuestionBank";
+import type { QuestionBankSummaryDto, QuestionBankDetailDto, QuestionDetailDto, QuestionDrawDto, QuestionTagDto, BankDeleteSummaryDto, BankAttemptExportRowDto } from "../../contracts/knowledge/models/QuestionBank";
 import type {
   QuizSummaryDto, QuizDetailDto, QuizAttemptStartDto, AttemptResultDto, QuizResultsSummaryDto, QuizQuestionStatsDto,
-} from "../../features/knowledge/models/Quiz";
+} from "../../contracts/knowledge/models/Quiz";
 import type {
   PracticalActivitySummaryDto, PracticalActivityDetailDto,
   MySubmissionDto, SubmissionDto, ActivityAttachmentDto, SubmissionFileDto,
-} from "../../features/knowledge/models/PracticalActivity";
+} from "../../contracts/knowledge/models/PracticalActivity";
 
 // ── Question Banks ─────────────────────────────────────────────────────────────
 export const bankService = {

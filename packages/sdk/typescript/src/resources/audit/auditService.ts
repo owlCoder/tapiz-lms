@@ -1,5 +1,5 @@
-import apiClient from "../../services/apiClient";
-import type { AuditPageResult } from "../../features/audit/models/auditModels";
+import apiClient from "../../client/apiClient";
+import type { AuditPageResult } from "../../contracts/audit/models/auditModels";
 
 const BASE = "/audit";
 

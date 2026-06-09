@@ -1,5 +1,5 @@
 import { UserRole } from "../../types/UserRole";
-import type { PlanType } from "../../features/plan/planConfig";
+import type { PlanType } from "../../contracts/plan/planConfig";
 
 export interface AuthUser {
   token: string;

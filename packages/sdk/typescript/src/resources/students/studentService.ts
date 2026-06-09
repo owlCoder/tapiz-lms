@@ -1,7 +1,7 @@
 // API calls for student CRUD operations.
 import { Student } from "../../shared/models/Student";
 import type { StudentFilterOptions } from "../../shared/types/studentFilterOptions";
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 import type { PageResult } from "../../types/pagination";
 import { RegisterDto } from "../../models/auth/RegisterDto";
 

@@ -1,6 +1,6 @@
-import apiClient from "../../services/apiClient";
-import type { EffectiveLicenseSnapshot, IssueLicensePayload, LicenseActionResult, LicenseDto, LicenseStatus } from "../../features/license/models/licenseModels";
-import type { PlanType } from "../../features/plan/models/planConfig";
+import apiClient from "../../client/apiClient";
+import type { EffectiveLicenseSnapshot, IssueLicensePayload, LicenseActionResult, LicenseDto, LicenseStatus } from "../../contracts/license/models/licenseModels";
+import type { PlanType } from "../../contracts/plan/models/planConfig";
 
 export const licenseService = {
   list: (params?: { status?: LicenseStatus; plan?: PlanType; isTrial?: boolean; search?: string }) =>

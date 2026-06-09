@@ -1,7 +1,7 @@
-import { env } from "../../lib/env";
-import { ensureFreshToken } from "../../services/apiClient";
-import type { TiptapDoc } from "../../features/documents/models/DocumentContent";
-import type { HeaderConfig, FooterConfig } from "../../features/documents/models/DocumentConfig";
+import { env } from "../../config/env";
+import { ensureFreshToken } from "../../client/apiClient";
+import type { TiptapDoc } from "../../contracts/documents/models/DocumentContent";
+import type { HeaderConfig, FooterConfig } from "../../contracts/documents/models/DocumentConfig";
 
 const API_URL = env.VITE_API_URL;
 

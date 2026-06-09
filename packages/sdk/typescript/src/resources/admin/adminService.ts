@@ -1,4 +1,4 @@
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 
 const BASE = "/admin";
 const INST = "/institutions";

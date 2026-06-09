@@ -1,8 +1,8 @@
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 import type {
   FolderNodeDto, CreateFolderDto, UpdateFolderDto, MoveFolderDto,
-} from "../../features/documents/models/DocumentFolderDto";
-import type { SharePermission } from "../../features/documents/models/DocumentDto";
+} from "../../contracts/documents/models/DocumentFolderDto";
+import type { SharePermission } from "../../contracts/documents/models/DocumentDto";
 
 export const folderService = {
   create: (dto: CreateFolderDto) =>

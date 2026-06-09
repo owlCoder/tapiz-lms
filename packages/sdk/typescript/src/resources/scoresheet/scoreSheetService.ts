@@ -3,7 +3,7 @@ import { Column } from "../../shared/models/Column";
 import { SheetFull } from "../../shared/models/SheetFull";
 import { SheetRow } from "../../shared/models/SheetRow";
 import { SheetSummary } from "../../shared/models/SheetSummary";
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 
 export const scoreSheetService = {
   list: (subjectId: number) =>

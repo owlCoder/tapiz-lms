@@ -1,9 +1,9 @@
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 import type {
   DocumentDto, CreateDocumentDto, UpdateDocumentDto, MoveDocumentDto, DuplicateDocumentDto, SharePermission,
-} from "../../features/documents/models/DocumentDto";
-import type { DocumentTreeDto } from "../../features/documents/models/DocumentTreeDto";
-import type { DocumentLeaseDto, SharedUnseenCountDto } from "../../features/documents/models/DocumentLeaseDto";
+} from "../../contracts/documents/models/DocumentDto";
+import type { DocumentTreeDto } from "../../contracts/documents/models/DocumentTreeDto";
+import type { DocumentLeaseDto, SharedUnseenCountDto } from "../../contracts/documents/models/DocumentLeaseDto";
 
 export const documentService = {
   tree: (subjectId: number) =>

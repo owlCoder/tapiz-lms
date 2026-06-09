@@ -1,5 +1,5 @@
-import apiClient from "../../services/apiClient";
-import type { PostSummaryDto } from "../../features/posts/models/PostSummaryDto";
+import apiClient from "../../client/apiClient";
+import type { PostSummaryDto } from "../../contracts/posts/models/PostSummaryDto";
 
 export interface PostPage {
   data: PostSummaryDto[];
@@ -7,8 +7,8 @@ export interface PostPage {
   totalPages: number;
   page: number;
 }
-import type { PostDetailDto } from "../../features/posts/models/PostDetailDto";
-import type { PostAttachmentDto } from "../../features/posts/models/PostAttachmentDto";
+import type { PostDetailDto } from "../../contracts/posts/models/PostDetailDto";
+import type { PostAttachmentDto } from "../../contracts/posts/models/PostAttachmentDto";
 
 export const postService = {
   listBySubject: (subjectId: number, page = 1, limit = 10) =>

@@ -1,5 +1,5 @@
-import apiClient from "../../services/apiClient";
-import type { NewsPost, NewsPostType } from "../../features/news/models";
+import apiClient from "../../client/apiClient";
+import type { NewsPost, NewsPostType } from "../../contracts/news/models/NewsPost";
 
 type NewsPayload = {
   title: string;

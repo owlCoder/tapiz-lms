@@ -1,4 +1,4 @@
-import { env } from "../../lib/env";
+import { env } from "../../config/env";
 
 type ServiceStatus = "operational" | "degraded" | "outage";
 

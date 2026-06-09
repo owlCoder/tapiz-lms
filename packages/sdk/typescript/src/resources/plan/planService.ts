@@ -1,6 +1,6 @@
-import apiClient from "../../services/apiClient";
-import { FALLBACK_PLAN_CATALOG, type PlanCatalog } from "../../features/plan/models/planConfig";
-import { PLAN_BASES } from "../../features/plan/models/planData";
+import apiClient from "../../client/apiClient";
+import { FALLBACK_PLAN_CATALOG, type PlanCatalog } from "../../contracts/plan/models/planConfig";
+import { PLAN_BASES } from "../../contracts/plan/models/planData";
 
 export const planService = {
   getPlanCatalog: async (): Promise<PlanCatalog> =>

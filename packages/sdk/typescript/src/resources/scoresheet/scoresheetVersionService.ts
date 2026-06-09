@@ -3,7 +3,7 @@
 import { localVersionStorage } from "../../utils/scoresheetVersions";
 import { SheetFull } from "../../shared/models/SheetFull";
 import { SheetVersionSummary, SheetVersion } from "../../shared/models/SheetVersion";
-import apiClient from "../../services/apiClient";
+import apiClient from "../../client/apiClient";
 
 const MAX_VERSIONS = 30;
 
