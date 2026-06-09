@@ -1,4 +1,4 @@
-import { eq, desc, asc, sql } from "drizzle-orm";
+import { eq, desc, asc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { scoreSheets, scoreColumns, scoreRows, scoreCells, subjects } from "../../db/schema";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
@@ -15,25 +15,33 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
 
   async listBySubject(subjectId: number, limit = 50): Promise<Result<ScoreSheet[]>> {
     try {
-      const rows = await this.db
-        .select({ sheet: scoreSheets, col: scoreColumns })
+      // Limit SHEETS, not joined rows. The old query joined columns then applied LIMIT to the
+      // flattened sheet×column rows, so sheets with many columns got their columns truncated
+      // (e.g. a quiz's linked column missing from the picker).
+      const sheetRows = await this.db
+        .select()
         .from(scoreSheets)
-        .leftJoin(scoreColumns, eq(scoreColumns.sheet_id, scoreSheets.id))
         .where(eq(scoreSheets.subject_id, subjectId))
-        .orderBy(desc(scoreSheets.id), asc(scoreColumns.position))
+        .orderBy(desc(scoreSheets.id))
         .limit(limit);
 
       const sheetMap = new Map<number, ScoreSheet>();
-      for (const r of rows) {
-        if (!sheetMap.has(r.sheet.id)) {
-          const s = Object.assign(new ScoreSheet(), r.sheet);
-          s.columns = [];
-          sheetMap.set(r.sheet.id, s);
-        }
-        if (r.col) {
-          sheetMap.get(r.sheet.id)?.columns.push(Object.assign(new ScoreColumn(), r.col));
-        }
+      for (const r of sheetRows) {
+        const s = Object.assign(new ScoreSheet(), r);
+        s.columns = [];
+        sheetMap.set(r.id, s);
       }
+      if (sheetMap.size === 0) return Ok([]);
+
+      const cols = await this.db
+        .select()
+        .from(scoreColumns)
+        .where(inArray(scoreColumns.sheet_id, Array.from(sheetMap.keys())))
+        .orderBy(asc(scoreColumns.position));
+      for (const c of cols) {
+        sheetMap.get(c.sheet_id)?.columns.push(Object.assign(new ScoreColumn(), c));
+      }
+
       return Ok(Array.from(sheetMap.values()));
     } catch {
       return Err("Greška pri učitavanju tabela", StatusByCode[ErrorCode.INTERNAL]);
