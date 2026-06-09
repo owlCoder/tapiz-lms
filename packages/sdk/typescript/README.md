@@ -1,36 +1,30 @@
 # @tapizlabs/sdk
 
-Internal Tapiz frontend SDK. Contains typed API services extracted from `tapiz-reactjs-ui`.
+Typed frontend SDK for Tapiz API communication.
 
-## Install locally
+## Structure
 
-```bash
-cd ../tapiz-sdk
-npm install
-npm run build
-
-cd ../tapiz-reactjs-ui
-npm install
+```txt
+src/
+  lib/          SDK runtime configuration
+  services/     shared HTTP clients and cross-cutting services
+  resources/    domain API resources used by apps
+  features/     domain contracts/models/schemas still shared with the app
+  models/       global models
+  shared/       shared DTOs/types
+  types/        global utility types
 ```
 
-`tapiz-reactjs-ui` currently references this package via:
-
-```json
-"@tapizlabs/sdk": "file:../tapiz-sdk"
-```
-
-## Configure in React app
-
-The React app calls `configureTapizSdk(...)` from `src/lib/tapizSdk.ts`.
+## Usage from React UI
 
 ```ts
+import { subjectService } from "@tapizlabs/sdk/resources/subjects/subjectService";
 import { configureTapizSdk } from "@tapizlabs/sdk";
-
-configureTapizSdk({
-  VITE_API_URL: import.meta.env.VITE_API_URL,
-  VITE_EXCEL_API_URL: import.meta.env.VITE_EXCEL_API_URL,
-  VITE_PDF_API_URL: import.meta.env.VITE_PDF_API_URL,
-});
 ```
 
-The package is separate during development, but after Vite builds `tapiz-reactjs-ui`, SDK code is bundled into the same frontend output.
+Build:
+
+```bash
+npm install
+npm run build
+```

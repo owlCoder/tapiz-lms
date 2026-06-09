@@ -1,0 +1,63 @@
+// API calls for score sheet CRUD, cell editing, and column reordering.
+import { Column } from "../../shared/models/Column";
+import { SheetFull } from "../../shared/models/SheetFull";
+import { SheetRow } from "../../shared/models/SheetRow";
+import { SheetSummary } from "../../shared/models/SheetSummary";
+import apiClient from "../../services/apiClient";
+
+export const scoreSheetService = {
+  list: (subjectId: number) =>
+    apiClient.get<SheetSummary[]>(`/score-sheets?subjectId=${subjectId}`),
+
+  get: (sheetId: number) =>
+    apiClient.get<SheetFull>(`/score-sheets/${sheetId}`),
+
+  create: (subjectId: number, name: string, academicYear: string) =>
+    apiClient.post<SheetSummary>("/score-sheets", { subjectId, name, academicYear }),
+
+  rename: (sheetId: number, name: string) =>
+    apiClient.patch(`/score-sheets/${sheetId}/rename`, { name }),
+
+  delete: (sheetId: number) =>
+    apiClient.delete(`/score-sheets/${sheetId}`),
+
+  addColumn: (sheetId: number, name: string, type: string, maxPoints?: number | null, formula?: string | null) =>
+    apiClient.post<Column>(`/score-sheets/${sheetId}/columns`, { name, type, maxPoints, formula }),
+
+  updateColumn: (colId: number, updates: Partial<Pick<Column, "name" | "maxPoints" | "formula" | "isHidden">>) =>
+    apiClient.patch(`/score-sheets/columns/${colId}`, updates),
+
+  reorderColumns: (sheetId: number, orderedIds: number[]) =>
+    apiClient.post(`/score-sheets/${sheetId}/columns/reorder`, { orderedIds }),
+
+  deleteColumn: (colId: number) =>
+    apiClient.delete(`/score-sheets/columns/${colId}`),
+
+  addRow: (sheetId: number, studentName?: string, indexNumber?: string, studentId?: number) =>
+    apiClient.post<SheetRow>(`/score-sheets/${sheetId}/rows`, {
+      studentName: studentName ?? null,
+      indexNumber: indexNumber ?? null,
+      studentId: studentId ?? null,
+    }),
+
+  deleteRow: (rowId: number) =>
+    apiClient.delete(`/score-sheets/rows/${rowId}`),
+
+  setCell: (rowId: number, columnId: number, value: string) =>
+    apiClient.put("/score-sheets/cells", { rowId, columnId, value }),
+
+  importStudents: (sheetId: number) =>
+    apiClient.post<{ added: number }>(`/score-sheets/${sheetId}/import-students`, {}),
+
+  transfer: (sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[]) =>
+    apiClient.post<{ transferred: number }>("/score-sheets/transfer", { sourceSheetId, targetSheetId, columnMapping }),
+
+  restoreSnapshot: (sheetId: number, snapshot: import("../../shared/models/SheetFull").SheetFull) =>
+    apiClient.post(`/score-sheets/${sheetId}/restore-snapshot`, { snapshot }),
+
+  lock: (sheetId: number) =>
+    apiClient.patch(`/score-sheets/${sheetId}/lock`, {}),
+
+  unlock: (sheetId: number) =>
+    apiClient.patch(`/score-sheets/${sheetId}/unlock`, {}),
+};
