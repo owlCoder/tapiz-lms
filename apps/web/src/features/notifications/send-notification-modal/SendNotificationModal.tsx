@@ -24,11 +24,11 @@ export function SendNotificationModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-300 flex items-center justify-center bg-[rgba(5,6,8,0.55)] px-4 backdrop-blur-[8px]"
+      className="fixed inset-0 z-300 flex items-center justify-center bg-[rgba(5,6,8,0.55)] px-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[calc(100vh-64px)] w-full max-w-lg flex-col border border-[var(--color-border-hi)] border-t-2 border-t-[var(--color-primary-300)] bg-[var(--color-ink-200)] [animation:var(--animate-scale-in)]"
+        className="relative flex max-h-[calc(100vh-64px)] w-full max-w-lg flex-col border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 animate-scale-in"
         onClick={(event) => event.stopPropagation()}
       >
         <SendNotificationHeader

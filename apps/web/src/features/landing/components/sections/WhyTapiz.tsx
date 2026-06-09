@@ -12,19 +12,19 @@ const ROW_VALUES: [CompareValue, CompareValue, CompareValue][] = [
 
 const COLUMN_STYLES = [
   {
-    header: "bg-[color:var(--landing-text)] text-[color:var(--landing-bg)]",
+    header: "bg-(--landing-text) text-(--landing-bg)",
     cell: "landing-compare-highlight",
-    border: "border-[color:var(--landing-border-strong)]",
+    border: "border-(--landing-border-strong)",
   },
   {
-    header: "bg-[color:var(--landing-surface-strong)] text-[color:var(--landing-muted)]",
-    cell: "bg-[color:var(--landing-surface-raised)]",
-    border: "border-[color:var(--landing-border)]",
+    header: "bg-(--landing-surface-strong) text-(--landing-muted)",
+    cell: "bg-(--landing-surface-raised)",
+    border: "border-(--landing-border)",
   },
   {
-    header: "bg-[color:var(--landing-surface-strong)] text-[color:var(--landing-muted)]",
-    cell: "bg-[color:var(--landing-surface-raised)]",
-    border: "border-[color:var(--landing-border)]",
+    header: "bg-(--landing-surface-strong) text-(--landing-muted)",
+    cell: "bg-(--landing-surface-raised)",
+    border: "border-(--landing-border)",
   },
 ] as const;
 
@@ -61,10 +61,10 @@ export function WhyTapiz() {
           </div>
 
           <div className="landing-compare-table overflow-hidden">
-            <div className="grid grid-cols-3 border-b border-[color:var(--landing-border-strong)] bg-[color:var(--landing-surface-strong)]">
+            <div className="grid grid-cols-3 border-b border-(--landing-border-strong) bg-(--landing-surface-strong)">
               {columns.map((label, index) => (
-                <div key={label} className="border-r border-[color:var(--landing-border)] px-3 py-3 text-center last:border-r-0">
-                  <div className={index === 0 ? "text-[9px] font-black uppercase tracking-[.2em] text-[color:var(--landing-accent)]" : "text-[9px] font-black uppercase tracking-[.2em] text-[color:var(--landing-muted)]"}>
+                <div key={label} className="border-r border-(--landing-border) px-3 py-3 text-center last:border-r-0">
+                  <div className={index === 0 ? "text-[9px] font-black uppercase tracking-[.2em] text-(--landing-accent)" : "text-[9px] font-black uppercase tracking-[.2em] text-(--landing-muted)"}>
                     {label}
                   </div>
                 </div>
@@ -72,9 +72,9 @@ export function WhyTapiz() {
             </div>
             <div className="grid grid-cols-3">
               {scores.map((score, index) => (
-                <div key={score + index} className={index === 0 ? "landing-compare-highlight border-r border-[color:var(--landing-border)] px-3 py-5 text-center last:border-r-0" : "border-r border-[color:var(--landing-border)] bg-[color:var(--landing-surface-raised)] px-3 py-5 text-center last:border-r-0"}>
-                  <div className="font-display text-3xl font-black tracking-[-0.05em] text-[color:var(--landing-text)]">{score}</div>
-                  <div className="mt-1 text-[10px] font-black uppercase tracking-[.16em] text-[color:var(--landing-subtle)]">
+                <div key={score + index} className={index === 0 ? "landing-compare-highlight border-r border-(--landing-border) px-3 py-5 text-center last:border-r-0" : "border-r border-(--landing-border) bg-(--landing-surface-raised) px-3 py-5 text-center last:border-r-0"}>
+                  <div className="font-display text-3xl font-black tracking-tighter text-(--landing-text)">{score}</div>
+                  <div className="mt-1 text-[10px] font-black uppercase tracking-[.16em] text-(--landing-subtle)">
                     {meta.matchScore}
                   </div>
                 </div>
@@ -84,15 +84,15 @@ export function WhyTapiz() {
         </div>
 
         <div className="landing-compare-table overflow-hidden">
-          <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,.92fr)_128px_128px_128px] border-b border-[color:var(--landing-border-strong)] lg:grid">
-            <div className="px-6 py-4 text-[10px] font-black uppercase tracking-[.22em] text-[color:var(--landing-subtle)]">
+          <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,.92fr)_128px_128px_128px] border-b border-(--landing-border-strong) lg:grid">
+            <div className="px-6 py-4 text-[10px] font-black uppercase tracking-[.22em] text-(--landing-subtle)">
               {meta.capability}
             </div>
-            <div className="px-5 py-4 text-[10px] font-black uppercase tracking-[.22em] text-[color:var(--landing-subtle)]">
+            <div className="px-5 py-4 text-[10px] font-black uppercase tracking-[.22em] text-(--landing-subtle)">
               {meta.edge}
             </div>
             {columns.map((label, index) => (
-              <div key={label} className={`border-l border-[color:var(--landing-border)] px-3 py-4 text-center text-[10px] font-black uppercase tracking-[.22em] ${COLUMN_STYLES[index].header}`}>
+              <div key={label} className={`border-l border-(--landing-border) px-3 py-4 text-center text-[10px] font-black uppercase tracking-[.22em] ${COLUMN_STYLES[index].header}`}>
                 {label}
               </div>
             ))}
@@ -102,11 +102,11 @@ export function WhyTapiz() {
             {rows.map((row, rowIndex) => {
               const values = ROW_VALUES[rowIndex] ?? [true, false, false];
               return (
-                <div key={row.label} className="landing-compare-row grid grid-cols-[minmax(0,1.2fr)_minmax(0,.92fr)_128px_128px_128px] border-t border-[color:var(--landing-border)] first:border-t-0">
+                <div key={row.label} className="landing-compare-row grid grid-cols-[minmax(0,1.2fr)_minmax(0,.92fr)_128px_128px_128px] border-t border-(--landing-border) first:border-t-0">
                   <div className="px-6 py-5">
-                    <div className="text-[15px] font-extrabold text-[color:var(--landing-text)]">{row.label}</div>
+                    <div className="text-[15px] font-extrabold text-(--landing-text)">{row.label}</div>
                   </div>
-                  <div className="px-5 py-5 text-sm leading-6 text-[color:var(--landing-muted)]">
+                  <div className="px-5 py-5 text-sm leading-6 text-(--landing-muted)">
                     {row.note}
                   </div>
                   {values.map((value, index) => (
@@ -119,17 +119,17 @@ export function WhyTapiz() {
             })}
           </div>
 
-          <div className="space-y-3 bg-[color:var(--landing-surface)] p-3 lg:hidden">
+          <div className="space-y-3 bg-(--landing-surface) p-3 lg:hidden">
             {rows.map((row, rowIndex) => {
               const values = ROW_VALUES[rowIndex] ?? [true, false, false];
               return (
                 <div key={row.label} className="brutal-panel p-4">
-                  <div className="text-sm font-extrabold text-[color:var(--landing-text)]">{row.label}</div>
-                  <div className="mt-1 text-[12px] leading-5 text-[color:var(--landing-muted)]">{row.note}</div>
+                  <div className="text-sm font-extrabold text-(--landing-text)">{row.label}</div>
+                  <div className="mt-1 text-[12px] leading-5 text-(--landing-muted)">{row.note}</div>
                   <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
                     {columns.map((label, index) => (
                       <div key={`${row.label}-${label}`} className={`border px-3 py-3 text-center ${COLUMN_STYLES[index].border} ${COLUMN_STYLES[index].cell}`}>
-                        <div className={index === 0 ? "mb-2 text-[9px] font-black uppercase tracking-[.16em] text-[color:var(--landing-accent)]" : "mb-2 text-[9px] font-black uppercase tracking-[.16em] text-[color:var(--landing-muted)]"}>
+                        <div className={index === 0 ? "mb-2 text-[9px] font-black uppercase tracking-[.16em] text-(--landing-accent)" : "mb-2 text-[9px] font-black uppercase tracking-[.16em] text-(--landing-muted)"}>
                           {label}
                         </div>
                         <ValuePill value={values[index]} labels={meta} />
@@ -142,17 +142,17 @@ export function WhyTapiz() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-[11px] font-black uppercase tracking-[.16em] text-[color:var(--landing-muted)]">
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-[11px] font-black uppercase tracking-[.16em] text-(--landing-muted)">
           <span className="landing-token-chip inline-flex items-center gap-2 px-3 py-1.5">
-            <span className="h-2 w-2 bg-[color:var(--color-good)]" />
+            <span className="h-2 w-2 bg-good" />
             {t("whyTapiz.legend.yes")}
           </span>
           <span className="landing-token-chip inline-flex items-center gap-2 px-3 py-1.5">
-            <span className="h-2 w-2 bg-[color:var(--color-warn)]" />
+            <span className="h-2 w-2 bg-warn" />
             {t("whyTapiz.legend.partial")}
           </span>
           <span className="landing-token-chip inline-flex items-center gap-2 px-3 py-1.5">
-            <span className="h-2 w-2 bg-[color:var(--landing-subtle)]" />
+            <span className="h-2 w-2 bg-(--landing-subtle)" />
             {t("whyTapiz.legend.no")}
           </span>
         </div>
