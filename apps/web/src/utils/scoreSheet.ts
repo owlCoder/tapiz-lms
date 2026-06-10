@@ -51,6 +51,28 @@ export function sortRows(
   });
 }
 
+/** Fraction of maxPoints used as the implicit pass threshold when none is set explicitly. */
+export const DEFAULT_PASS_RATIO = 0.51;
+
+type ThresholdCol = { maxPoints: number | null; passThreshold?: number | null };
+
+/**
+ * Absolute points required to pass a column. Returns the explicit passThreshold when set,
+ * otherwise 51% of maxPoints when maxPoints is defined, or null when neither is known.
+ */
+export function effectivePassThreshold(col: ThresholdCol): number | null {
+  if (col.passThreshold != null) return col.passThreshold;
+  if (col.maxPoints != null) return Math.round(col.maxPoints * DEFAULT_PASS_RATIO * 100) / 100;
+  return null;
+}
+
+/** Whether a numeric value passes the column's threshold. null when no threshold can be derived. */
+export function isPassing(value: number, col: ThresholdCol): boolean | null {
+  const threshold = effectivePassThreshold(col);
+  if (threshold == null || isNaN(value)) return null;
+  return value >= threshold;
+}
+
 export function currentAcademicYear(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -217,6 +239,7 @@ export async function exportScoreSheetPdf(
         name: c.name,
         type: c.type,
         maxPoints: c.maxPoints ?? null,
+        passThreshold: effectivePassThreshold(c),
         isHidden: false,
       })),
 

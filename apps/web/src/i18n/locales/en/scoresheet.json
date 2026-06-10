@@ -183,6 +183,9 @@
     "typeLabel": "Type",
     "maxPointsLabel": "Max points (optional)",
     "maxPointsPlaceholder": "e.g. 20",
+    "passThresholdLabel": "Pass threshold (optional)",
+    "passThresholdPlaceholder": "e.g. 11",
+    "passThresholdHint": "If empty, 51% of max points is used ({{value}}).",
     "confirmBtn": "Confirm",
     "cancelBtn": "Cancel",
     "addBtn": "Add"

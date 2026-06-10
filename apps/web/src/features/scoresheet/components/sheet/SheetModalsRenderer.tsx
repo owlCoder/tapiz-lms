@@ -14,6 +14,7 @@ type ColumnUpdates = {
   name: string;
   type: string;
   maxPoints: number | null;
+  passThreshold: number | null;
   formula: string | null;
 };
 
@@ -23,7 +24,7 @@ interface SheetModalsRendererProps {
   onCreateSheet: (name: string, year: string) => void;
   showAddCol: boolean;
   onCloseAddCol: () => void;
-  onAddColumn: (name: string, type: string, maxPoints: number | null, formula: string | null) => void;
+  onAddColumn: (name: string, type: string, maxPoints: number | null, passThreshold: number | null, formula: string | null) => void;
   editingCol: Column | null;
   onCloseEditCol: () => void;
   onSaveEditCol: (colId: number, updates: ColumnUpdates) => void;

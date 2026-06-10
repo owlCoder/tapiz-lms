@@ -100,10 +100,10 @@ export function useSheetActions(
 
   const handleEditCol = useCallback(async (
     colId: number,
-    updates: { name: string; type: string; maxPoints: number | null; formula: string | null },
+    updates: { name: string; type: string; maxPoints: number | null; passThreshold: number | null; formula: string | null },
   ) => {
     try {
-      await scoreSheetService.updateColumn(colId, { name: updates.name, maxPoints: updates.maxPoints, formula: updates.formula });
+      await scoreSheetService.updateColumn(colId, { name: updates.name, maxPoints: updates.maxPoints, passThreshold: updates.passThreshold, formula: updates.formula });
       qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (prev) => {
         if (!prev) return prev;
         const cols = prev.columns.map((c) => c.id === colId ? { ...c, ...updates, type: updates.type as Column["type"] } : c);
@@ -114,11 +114,11 @@ export function useSheetActions(
     } catch (err) { reportError(err); }
   }, [qc, activeSheetId, showToast, t, reportError]);
 
-  const handleAddColumn = useCallback(async (name: string, type: string, maxPoints: number | null, formula: string | null) => {
+  const handleAddColumn = useCallback(async (name: string, type: string, maxPoints: number | null, passThreshold: number | null, formula: string | null) => {
     if (!activeSheetId) return;
     setShowAddCol(false);
     try {
-      const res = await scoreSheetService.addColumn(activeSheetId, name, type, maxPoints, formula);
+      const res = await scoreSheetService.addColumn(activeSheetId, name, type, maxPoints, passThreshold, formula);
       qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (prev) => {
         if (!prev) return prev;
         const cols = [...prev.columns, res.data];

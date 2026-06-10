@@ -33,7 +33,7 @@ export interface StudentSheetView {
   academicYear: string;
   subjectName: string;
   subjectCode: string;
-  columns: { id: number; name: string; type: string; maxPoints: number | null; position: number }[];
+  columns: { id: number; name: string; type: string; maxPoints: number | null; passThreshold: number | null; position: number }[];
   row: { studentName: string | null; indexNumber: string | null; computedCells: Record<number, string> } | null;
 }
 

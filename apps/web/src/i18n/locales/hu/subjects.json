@@ -149,7 +149,9 @@
     "card": {
       "evidented": "Rögzített pontok",
       "pending": "Bejegyzésre vár",
-      "notEntered": "Az oktató még nem vitte be a pontjaidat ebbe a táblázatba."
+      "notEntered": "Az oktató még nem vitte be a pontjaidat ebbe a táblázatba.",
+      "passed": "Teljesítve",
+      "failed": "Nem teljesítve"
     }
   },
   "materials": {

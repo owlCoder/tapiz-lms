@@ -183,6 +183,9 @@
     "typeLabel": "Тип",
     "maxPointsLabel": "Макс. поена (опционо)",
     "maxPointsPlaceholder": "нпр. 20",
+    "passThresholdLabel": "Праг за пролаз (опционо)",
+    "passThresholdPlaceholder": "нпр. 11",
+    "passThresholdHint": "Ако је празно, користи се 51% макс. поена ({{value}}).",
     "confirmBtn": "Потврди",
     "cancelBtn": "Откажи",
     "addBtn": "Додај"

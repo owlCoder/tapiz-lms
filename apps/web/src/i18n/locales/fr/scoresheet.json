@@ -183,6 +183,9 @@
     "typeLabel": "Type",
     "maxPointsLabel": "Points max (optionnel)",
     "maxPointsPlaceholder": "ex. 20",
+    "passThresholdLabel": "Seuil de réussite (optionnel)",
+    "passThresholdPlaceholder": "ex. 11",
+    "passThresholdHint": "Si vide, 51% des points max est utilisé ({{value}}).",
     "confirmBtn": "Confirmer",
     "cancelBtn": "Annuler",
     "addBtn": "Ajouter"

@@ -183,6 +183,9 @@
     "typeLabel": "Típus",
     "maxPointsLabel": "Max. pont (opcionális)",
     "maxPointsPlaceholder": "pl. 20",
+    "passThresholdLabel": "Ponthatár (opcionális)",
+    "passThresholdPlaceholder": "pl. 11",
+    "passThresholdHint": "Ha üres, a max. pont 51%-a ({{value}}) érvényes.",
     "confirmBtn": "Megerősít",
     "cancelBtn": "Mégsem",
     "addBtn": "Hozzáad"

@@ -149,7 +149,9 @@
     "card": {
       "evidented": "Recorded points",
       "pending": "Awaiting entry",
-      "notEntered": "The assistant hasn't entered your points in this sheet yet."
+      "notEntered": "The assistant hasn't entered your points in this sheet yet.",
+      "passed": "Passed",
+      "failed": "Not passed"
     }
   },
   "materials": {

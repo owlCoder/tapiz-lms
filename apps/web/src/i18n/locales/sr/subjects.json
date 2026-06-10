@@ -149,7 +149,9 @@
     "card": {
       "evidented": "Evidentirani poeni",
       "pending": "Čeka se unos",
-      "notEntered": "Asistent još nije uneo vaše poene u ovu tabelu."
+      "notEntered": "Asistent još nije uneo vaše poene u ovu tabelu.",
+      "passed": "Položeno",
+      "failed": "Nije položeno"
     }
   },
   "materials": {

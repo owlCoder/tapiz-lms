@@ -12,7 +12,7 @@ import { BaseModal } from "@tapizlabs/ui";
 interface AddColumnModalProps {
   sheetColumns: Column[];
   onClose: () => void;
-  onAdd: (name: string, type: string, maxPoints: number | null, formula: string | null) => void;
+  onAdd: (name: string, type: string, maxPoints: number | null, passThreshold: number | null, formula: string | null) => void;
 }
 
 export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalProps) {
@@ -20,6 +20,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
   const [name, setName] = useState("");
   const [type, setType] = useState<ColumnType>("number");
   const [maxPoints, setMaxPoints] = useState("");
+  const [passThreshold, setPassThreshold] = useState("");
   const [formula, setFormula] = useState("");
   const [formulaError, setFormulaError] = useState<string | null>(null);
 
@@ -39,7 +40,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
         return;
       }
     }
-    onAdd(name.trim(), type, maxPoints ? Number(maxPoints) : null, formula.trim() || null);
+    onAdd(name.trim(), type, maxPoints ? Number(maxPoints) : null, passThreshold ? Number(passThreshold) : null, formula.trim() || null);
   };
 
   const isValid = !!name.trim() && (type !== "formula" || (!formulaError && !!formula.trim()));
@@ -69,16 +70,34 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
         </div>
 
         {type === "number" && (
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.maxPointsLabel")}</label>
-            <input
-              type="number"
-              className="input-field"
-              placeholder={t("colModal.maxPointsPlaceholder")}
-              value={maxPoints}
-              onChange={(e) => setMaxPoints(e.target.value)}
-            />
-          </div>
+          <>
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.maxPointsLabel")}</label>
+              <input
+                type="number"
+                className="input-field"
+                placeholder={t("colModal.maxPointsPlaceholder")}
+                value={maxPoints}
+                onChange={(e) => setMaxPoints(e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.passThresholdLabel")}</label>
+              <input
+                type="number"
+                className="input-field"
+                placeholder={t("colModal.passThresholdPlaceholder")}
+                value={passThreshold}
+                onChange={(e) => setPassThreshold(e.target.value)}
+              />
+              {maxPoints && !passThreshold && (
+                <p className="mt-1 text-[11px] text-gray-400">
+                  {t("colModal.passThresholdHint", { value: Math.round(Number(maxPoints) * 0.51 * 100) / 100 })}
+                </p>
+              )}
+            </div>
+          </>
         )}
 
         {type === "formula" && (

@@ -183,6 +183,9 @@
     "typeLabel": "Tip",
     "maxPointsLabel": "Maks. poena (opciono)",
     "maxPointsPlaceholder": "npr. 20",
+    "passThresholdLabel": "Prag za prolaz (opciono)",
+    "passThresholdPlaceholder": "npr. 11",
+    "passThresholdHint": "Ako je prazno, koristi se 51% maks. poena ({{value}}).",
     "confirmBtn": "Potvrdi",
     "cancelBtn": "Otkaži",
     "addBtn": "Dodaj"

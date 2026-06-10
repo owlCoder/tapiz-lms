@@ -7,5 +7,6 @@ export interface Column {
   formula: string | null;
   position: number;
   maxPoints: number | null;
+  passThreshold: number | null;
   isHidden: boolean;
 }

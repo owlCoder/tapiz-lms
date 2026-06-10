@@ -4,6 +4,7 @@ import { useStudentSheetView } from "../../../features/scoresheet";
 import { NumberIcon, TextIcon, FormulaIcon, Table } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 import { ScoreBar } from "./ScoreBar";
+import { effectivePassThreshold } from "../../../utils/scoreSheet";
 
 interface SheetCardProps {
   sheetId: number;
@@ -68,6 +69,13 @@ export function SheetCard({ sheetId }: SheetCardProps) {
             const hasValue = raw !== "" && raw !== "0" || col.type === "text";
             const isNumeric = col.type !== "text" && !isNaN(num);
 
+            const threshold = effectivePassThreshold(col);
+            const passed = isNumeric && raw !== "" && threshold != null ? num >= threshold : null;
+            const valueColor = !hasValue ? "text-gray-300"
+              : passed === true ? "text-primary-700"
+              : passed === false ? "text-red-600"
+              : "text-gray-900";
+
             const ColIcon = col.type === "number" ? NumberIcon :
                 col.type === "text" ? TextIcon :
                 col.type === "formula" ? FormulaIcon : Table;
@@ -78,7 +86,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                   <ColIcon size={14} className="text-gray-400" />
                   <p className="text-[11px] font-medium text-primary-500 truncate">{col.name}</p>
                 </div>
-                <p className={`text-xl font-bold ${hasValue ? "text-gray-900" : "text-gray-300"}`}>
+                <p className={`text-xl font-bold ${valueColor}`}>
                   {isNumeric && raw !== "" && (
                     <>
                       {Number.isInteger(num) ? num : num.toFixed(2)}
@@ -88,8 +96,13 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                   {!isNumeric && raw !== "" && raw}
                   {!isNumeric && raw === "" && "—"}
                 </p>
+                {passed !== null && (
+                  <span className={`mt-1 inline-block text-[10px] font-semibold ${passed ? "text-primary-600" : "text-red-500"}`}>
+                    {passed ? t("grades.card.passed") : t("grades.card.failed")}
+                  </span>
+                )}
                 {isNumeric && col.maxPoints && raw !== "" && (
-                  <ScoreBar value={num} max={col.maxPoints} />
+                  <ScoreBar value={num} max={col.maxPoints} passThreshold={threshold} />
                 )}
               </div>
             );

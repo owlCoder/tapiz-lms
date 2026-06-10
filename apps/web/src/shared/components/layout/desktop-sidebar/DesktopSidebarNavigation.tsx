@@ -18,7 +18,7 @@ export function DesktopSidebarNavigation({
   onToggleGroup,
 }: DesktopSidebarNavigationProps) {
   return (
-    <nav className="flex-1 overflow-y-auto py-1.5">
+    <nav className="min-h-0 flex-1 overflow-y-auto py-1.5">
       {navItems.map((entry) => {
         if (entry.kind === "item") {
           return (

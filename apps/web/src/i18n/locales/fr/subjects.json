@@ -149,7 +149,9 @@
     "card": {
       "evidented": "Points enregistrés",
       "pending": "En attente de saisie",
-      "notEntered": "L'assistant n'a pas encore saisi vos points dans cette feuille."
+      "notEntered": "L'assistant n'a pas encore saisi vos points dans cette feuille.",
+      "passed": "Validé",
+      "failed": "Non validé"
     }
   },
   "materials": {

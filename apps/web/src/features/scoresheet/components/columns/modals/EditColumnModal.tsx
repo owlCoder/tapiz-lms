@@ -13,7 +13,7 @@ interface EditColumnModalProps {
   col: Column;
   sheetColumns: Column[];
   onClose: () => void;
-  onSave: (colId: number, updates: { name: string; type: string; maxPoints: number | null; formula: string | null }) => void;
+  onSave: (colId: number, updates: { name: string; type: string; maxPoints: number | null; passThreshold: number | null; formula: string | null }) => void;
 }
 
 export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColumnModalProps) {
@@ -21,6 +21,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
   const [name, setName] = useState(col.name);
   const [type, setType] = useState(col.type);
   const [maxPoints, setMaxPoints] = useState(col.maxPoints != null ? String(col.maxPoints) : "");
+  const [passThreshold, setPassThreshold] = useState(col.passThreshold != null ? String(col.passThreshold) : "");
   const [formula, setFormula] = useState(col.formula ?? "");
   const [formulaError, setFormulaError] = useState<string | null>(null);
 
@@ -44,6 +45,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
       name: name.trim(),
       type,
       maxPoints: maxPoints ? Number(maxPoints) : null,
+      passThreshold: passThreshold ? Number(passThreshold) : null,
       formula: type === "formula" ? formula.trim() : null,
     });
   };
@@ -74,16 +76,34 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
         </div>
 
         {type === "number" && (
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.maxPointsLabel")}</label>
-            <input
-              type="number"
-              className="input-field"
-              placeholder={t("colModal.maxPointsPlaceholder")}
-              value={maxPoints}
-              onChange={(e) => setMaxPoints(e.target.value)}
-            />
-          </div>
+          <>
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.maxPointsLabel")}</label>
+              <input
+                type="number"
+                className="input-field"
+                placeholder={t("colModal.maxPointsPlaceholder")}
+                value={maxPoints}
+                onChange={(e) => setMaxPoints(e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.passThresholdLabel")}</label>
+              <input
+                type="number"
+                className="input-field"
+                placeholder={t("colModal.passThresholdPlaceholder")}
+                value={passThreshold}
+                onChange={(e) => setPassThreshold(e.target.value)}
+              />
+              {maxPoints && !passThreshold && (
+                <p className="mt-1 text-[11px] text-gray-400">
+                  {t("colModal.passThresholdHint", { value: Math.round(Number(maxPoints) * 0.51 * 100) / 100 })}
+                </p>
+              )}
+            </div>
+          </>
         )}
 
         {type === "formula" && (
