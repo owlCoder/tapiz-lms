@@ -47,7 +47,7 @@ export const scoreSheetService = {
     apiClient.put("/score-sheets/cells", { rowId, columnId, value }),
 
   importStudents: (sheetId: number) =>
-    apiClient.post<{ added: number }>(`/score-sheets/${sheetId}/import-students`, {}),
+    apiClient.post<{ added: number; updated: number }>(`/score-sheets/${sheetId}/import-students`, {}),
 
   updateRow: (rowId: number, data: { studentName?: string | null; indexNumber?: string | null }) =>
     apiClient.patch(`/score-sheets/rows/${rowId}`, data),
