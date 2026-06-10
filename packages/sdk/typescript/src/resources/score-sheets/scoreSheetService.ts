@@ -49,8 +49,11 @@ export const scoreSheetService = {
   importStudents: (sheetId: number) =>
     apiClient.post<{ added: number }>(`/score-sheets/${sheetId}/import-students`, {}),
 
-  transfer: (sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[]) =>
-    apiClient.post<{ transferred: number }>("/score-sheets/transfer", { sourceSheetId, targetSheetId, columnMapping }),
+  updateRow: (rowId: number, data: { studentName?: string | null; indexNumber?: string | null }) =>
+    apiClient.patch(`/score-sheets/rows/${rowId}`, data),
+
+  transfer: (sourceSheetId: number, targetSheetId: number, columnMapping: { sourceColId: number; targetColId: number }[], studentIds?: number[]) =>
+    apiClient.post<{ transferred: number }>("/score-sheets/transfer", { sourceSheetId, targetSheetId, columnMapping, ...(studentIds !== undefined ? { studentIds } : {}) }),
 
   restoreSnapshot: (sheetId: number, snapshot: import("../../shared/models/SheetFull").SheetFull) =>
     apiClient.post(`/score-sheets/${sheetId}/restore-snapshot`, { snapshot }),
