@@ -8,10 +8,14 @@ import { JWT_SECRET } from "../../shared/config";
 // Minimal shape we rely on downstream (c.get("user").sub / .role). A token can carry a valid
 // signature but a malformed payload (e.g. issued by an older schema); validate before trusting it
 // so failures surface as a clean 401 instead of a later "Cannot read property of undefined".
+// `temp: true` marks the short-lived token issued during admin 2FA enrollment. It grants access
+// ONLY to the TOTP setup routes (which check the flag explicitly); it must never be accepted as a
+// full session token, or an admin could skip mandatory TOTP enrollment. Reject it here.
 const jwtPayloadShape = z.object({
   sub: z.number(),
   role: z.enum(["student", "assistant", "faculty_manager", "super_admin"]),
-});
+  temp: z.literal(true).optional(),
+}).refine((p) => p.temp !== true, { message: "temp token not allowed" });
 
 // Extend Hono's context variable map so user is typed throughout the app
 declare module "hono" {
