@@ -9,6 +9,7 @@ export class ScoreColumn {
   formula!: string | null;
   position!: number;
   maxPoints!: number | null;
+  passThreshold!: number | null;
   isHidden!: boolean;
   sheet!: ScoreSheet;
 }

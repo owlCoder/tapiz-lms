@@ -24,6 +24,7 @@ export const restoreSnapshotSchema = z.object({
       name: z.string(),
       type: z.enum(["text", "number", "formula"]),
       maxPoints: z.number().nullable(),
+      passThreshold: z.number().nullable().optional().default(null),
       position: z.number().int(),
       formula: z.string().nullable(),
     })),
@@ -43,12 +44,14 @@ export const addColumnSchema = z.object({
   name: z.string().min(1).max(100),
   type: z.string().min(1),
   maxPoints: z.number().nullable().optional(),
+  passThreshold: z.number().nonnegative().nullable().optional(),
   formula: z.string().nullable().optional(),
 });
 
 export const updateColumnSchema = z.object({
   name: z.string().min(1).max(100).optional(),
   maxPoints: z.number().nullable().optional(),
+  passThreshold: z.number().nonnegative().nullable().optional(),
   formula: z.string().nullable().optional(),
   isHidden: z.boolean().optional(),
 });

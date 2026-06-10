@@ -26,6 +26,9 @@ export const scoreColumns = pgTable("score_columns", {
   formula:   varchar("formula", { length: 500 }),
   position:  integer("position").notNull().default(0),
   maxPoints: doublePrecision("maxPoints"),
+  // Absolute points required to pass this column. Optional — when null, consumers fall back to
+  // 51% of maxPoints (if maxPoints is defined). Only meaningful for numeric/formula columns.
+  passThreshold: doublePrecision("passThreshold"),
   isHidden:  boolean("isHidden").notNull().default(false),
   sheet_id:  integer("sheet_id").notNull().references(() => scoreSheets.id, { onDelete: "cascade" }),
 }, (t) => [

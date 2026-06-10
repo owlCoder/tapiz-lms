@@ -93,7 +93,7 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
     const visibleColumns: SheetColumnView[] = sheet.columns
       .filter((c) => !c.isHidden)
       .map((c) => ({
-        id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints,
+        id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
         position: c.position, formula: c.formula,
       }));
     const computedCells = studentRow
