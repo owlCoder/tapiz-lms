@@ -44,9 +44,10 @@ export class ScoreSheetService implements IScoreSheetService {
 
   addRow(assistantId: number, sheetId: number, studentId: number | null, studentName: string | null, indexNumber: string | null): Promise<Result<ScoreRow>> { return this.row.addRow(assistantId, sheetId, studentId, studentName, indexNumber); }
   deleteRow(assistantId: number, rowId: number): Promise<Result<void>> { return this.row.deleteRow(assistantId, rowId); }
+  updateRowInfo(assistantId: number, rowId: number, studentName: string | null | undefined, indexNumber: string | null | undefined): Promise<Result<void>> { return this.row.updateRowInfo(assistantId, rowId, studentName, indexNumber); }
 
   setCellValue(assistantId: number, rowId: number, columnId: number, value: string): Promise<Result<void>> { return this.cell.setCellValue(assistantId, rowId, columnId, value); }
 
   importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number }>> { return this.enrollment.importStudents(assistantId, sheetId); }
-  transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[]): Promise<Result<ScoreTransferResultDto>> { return this.transfer.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping); }
+  transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[], studentIds?: number[]): Promise<Result<ScoreTransferResultDto>> { return this.transfer.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping, studentIds); }
 }

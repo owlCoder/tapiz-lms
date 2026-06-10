@@ -7,7 +7,7 @@ import { parseBody, parseParams, parseQuery, checkUploadMime, checkUploadSize } 
 import {
   createSheetSchema, renameSheetSchema, restoreSnapshotSchema,
   addColumnSchema, updateColumnSchema, reorderColumnsSchema,
-  setCellSchema, addRowSchema, transferSchema,
+  setCellSchema, addRowSchema, updateRowSchema, transferSchema,
   columnIdParamSchema, rowIdParamSchema, sheetIdParamSchema,
   scoreSheetListQuerySchema, studentSheetIdParamSchema,
   bulkGradeImportContextSchema, bulkGradeCommitSchema,
@@ -44,7 +44,7 @@ export function createScoreSheetRouter(
   // Named routes before wildcard /:id
   r.post("/transfer", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, transferSchema);
-    const result = await svc.transferPoints(c.get("user").sub, body.sourceSheetId, body.targetSheetId, body.columnMapping);
+    const result = await svc.transferPoints(c.get("user").sub, body.sourceSheetId, body.targetSheetId, body.columnMapping, body.studentIds);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
   });
@@ -103,6 +103,14 @@ export function createScoreSheetRouter(
   r.delete("/rows/:rowId", authenticate, authorize("assistant"), async (c) => {
     const { rowId } = parseParams(c, rowIdParamSchema);
     const result = await svc.deleteRow(c.get("user").sub, rowId);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ ok: true });
+  });
+
+  r.patch("/rows/:rowId", authenticate, authorize("assistant"), async (c) => {
+    const { rowId } = parseParams(c, rowIdParamSchema);
+    const body = await parseBody(c, updateRowSchema);
+    const result = await svc.updateRowInfo(c.get("user").sub, rowId, body.studentName, body.indexNumber);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ ok: true });
   });
