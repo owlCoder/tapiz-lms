@@ -23,7 +23,7 @@ export class ColumnService implements IColumnService {
 
   async addColumn(
     assistantId: number, sheetId: number, name: string, type: string,
-    maxPoints: number | null, formula: string | null,
+    maxPoints: number | null, passThreshold: number | null, formula: string | null,
   ): Promise<Result<ScoreColumn>> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
@@ -35,7 +35,7 @@ export class ColumnService implements IColumnService {
     const validTypes: ColumnType[] = ["text", "number", "formula"];
     const columnType: ColumnType = validTypes.includes(type as ColumnType) ? (type as ColumnType) : "number";
     const result = await this.columnRepo.addColumn({
-      name, type: columnType, maxPoints, formula,
+      name, type: columnType, maxPoints, passThreshold, formula,
       position: sheet.columns.length,
       sheet,
     });
@@ -45,7 +45,7 @@ export class ColumnService implements IColumnService {
 
   async updateColumn(
     assistantId: number, colId: number,
-    updates: Partial<{ name: string; maxPoints: number | null; formula: string | null; isHidden: boolean }>,
+    updates: Partial<{ name: string; maxPoints: number | null; passThreshold: number | null; formula: string | null; isHidden: boolean }>,
   ): Promise<Result<void>> {
     const colResult = await this.columnRepo.findColumnById(colId);
     if (!colResult.ok) return colResult;

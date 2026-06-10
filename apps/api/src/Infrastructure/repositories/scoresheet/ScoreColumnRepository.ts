@@ -19,7 +19,8 @@ export class ScoreColumnRepository implements IScoreColumnRepository {
       const [row] = await this.db.insert(scoreColumns).values({
         name: data.name!, type: (data.type ?? "number") as typeof scoreColumns.$inferInsert["type"],
         formula: data.formula ?? null, position: data.position ?? 0,
-        maxPoints: data.maxPoints ?? null, isHidden: data.isHidden ?? false,
+        maxPoints: data.maxPoints ?? null, passThreshold: data.passThreshold ?? null,
+        isHidden: data.isHidden ?? false,
         sheet_id: sheetId,
       }).returning();
       return Ok(Object.assign(new ScoreColumn(), row));

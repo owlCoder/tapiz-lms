@@ -155,7 +155,7 @@ export function createScoreSheetRouter(
   r.post("/:id/columns", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, addColumnSchema);
     const { id } = parseParams(c, sheetIdParamSchema);
-    const result = await svc.addColumn(c.get("user").sub, id, body.name, body.type, body.maxPoints ?? null, body.formula ?? null);
+    const result = await svc.addColumn(c.get("user").sub, id, body.name, body.type, body.maxPoints ?? null, body.passThreshold ?? null, body.formula ?? null);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
   });

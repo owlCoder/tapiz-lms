@@ -289,10 +289,11 @@ CREATE TABLE score_columns (
   name        VARCHAR(100)  NOT NULL,
   type        VARCHAR(20)   NOT NULL DEFAULT 'number',
   formula     VARCHAR(500),
-  position    INTEGER       NOT NULL DEFAULT 0,
-  "maxPoints" DOUBLE PRECISION,
-  "isHidden"  BOOLEAN       NOT NULL DEFAULT FALSE,
-  sheet_id    INTEGER       NOT NULL REFERENCES score_sheets(id) ON DELETE CASCADE
+  position        INTEGER       NOT NULL DEFAULT 0,
+  "maxPoints"     DOUBLE PRECISION,
+  "passThreshold" DOUBLE PRECISION,
+  "isHidden"      BOOLEAN       NOT NULL DEFAULT FALSE,
+  sheet_id        INTEGER       NOT NULL REFERENCES score_sheets(id) ON DELETE CASCADE
 );
 
 -- ── score_rows ───────────────────────────────────────────────

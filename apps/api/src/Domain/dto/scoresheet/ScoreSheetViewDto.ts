@@ -5,6 +5,7 @@ export interface SheetColumnView {
   name: string;
   type: ColumnType;
   maxPoints: number | null;
+  passThreshold: number | null;
   position: number;
   formula: string | null;
 }
