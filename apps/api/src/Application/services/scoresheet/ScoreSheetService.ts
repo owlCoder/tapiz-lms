@@ -48,6 +48,6 @@ export class ScoreSheetService implements IScoreSheetService {
 
   setCellValue(assistantId: number, rowId: number, columnId: number, value: string): Promise<Result<void>> { return this.cell.setCellValue(assistantId, rowId, columnId, value); }
 
-  importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number }>> { return this.enrollment.importStudents(assistantId, sheetId); }
+  importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number; updated: number }>> { return this.enrollment.importStudents(assistantId, sheetId); }
   transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[], studentIds?: number[]): Promise<Result<ScoreTransferResultDto>> { return this.transfer.transferPoints(assistantId, sourceSheetId, targetSheetId, columnMapping, studentIds); }
 }
