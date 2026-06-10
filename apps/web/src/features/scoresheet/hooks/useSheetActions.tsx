@@ -143,7 +143,15 @@ export function useSheetActions(
     if (!activeSheetId) return;
     try {
       const res = await scoreSheetService.importStudents(activeSheetId);
-      showToast(res.data.added === 0 ? "Svi studenti su vec u tabeli." : `Uvezeno ${res.data.added} studenata.`, res.data.added > 0);
+      const { added, updated } = res.data;
+      const msg = added > 0 && updated > 0
+        ? `Uvezeno ${added} studenata, ažurirani podaci za ${updated}.`
+        : added > 0
+          ? `Uvezeno ${added} studenata.`
+          : updated > 0
+            ? `Podaci ažurirani za ${updated} studenata.`
+            : "Svi studenti su već u tabeli.";
+      showToast(msg, added > 0 || updated > 0);
       qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
     } catch { showToast("Greška pri uvozu studenata.", false); }
   }, [qc, activeSheetId, showToast]);
