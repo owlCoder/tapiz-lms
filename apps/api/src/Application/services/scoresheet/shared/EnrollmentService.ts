@@ -14,7 +14,7 @@ export class EnrollmentService implements IEnrollmentService {
     private accessHelper: IAccessHelper,
   ) {}
 
-  async importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number }>> {
+  async importStudents(assistantId: number, sheetId: number): Promise<Result<{ added: number; updated: number }>> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
