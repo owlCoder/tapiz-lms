@@ -1,9 +1,61 @@
 // Renders only the visible subset of sheet rows for performance.
+import { useState } from "react";
 import { Virtualizer } from "@tanstack/react-virtual";
 import { Column } from "../../../../shared/models/Column";
 import { SheetRow } from "../../../../shared/models/SheetRow";
 import { Cell } from "../sheet/SheetCell";
 import { X } from "@tapizlabs/ui";
+
+interface InlineTextCellProps {
+  value: string | null;
+  isReadOnly: boolean;
+  onSave: (v: string | null) => void;
+  placeholder?: string;
+  mono?: boolean;
+}
+
+function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: InlineTextCellProps) {
+  const [editing, setEditing] = useState(false);
+  const [prevValue, setPrevValue] = useState(value);
+  const [draft, setDraft] = useState(value ?? "");
+  if (prevValue !== value) {
+    setPrevValue(value);
+    setDraft(value ?? "");
+  }
+
+  const commit = () => {
+    setEditing(false);
+    const next = draft.trim() === "" ? null : draft.trim();
+    if (next !== value) onSave(next);
+  };
+
+  if (editing) {
+    return (
+      <input
+        autoFocus
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") commit();
+          if (e.key === "Escape") { setDraft(value ?? ""); setEditing(false); }
+        }}
+        className={`w-full px-3 py-2 bg-ink-200 border-2 border-primary-300 outline-none text-txt-1 text-xs${mono ? " font-mono" : ""}`}
+        style={{ minWidth: 80 }}
+      />
+    );
+  }
+
+  return (
+    <div
+      onDoubleClick={() => { if (!isReadOnly) setEditing(true); }}
+      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " font-mono" : ""} ${value ? "text-gray-800" : "text-gray-300 italic"}`}
+      title={isReadOnly ? undefined : "Dvaput kliknite da promenite"}
+    >
+      {value || (placeholder ?? "—")}
+    </div>
+  );
+}
 
 interface SheetVirtualRowsProps {
   rows: SheetRow[];
@@ -12,6 +64,7 @@ interface SheetVirtualRowsProps {
   isReadOnly: boolean;
   onCellSave: (rowId: number, colId: number, value: string) => void;
   onDeleteRow: (rowId: number) => void;
+  onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
 }
 
 export function SheetVirtualRows({
@@ -21,6 +74,7 @@ export function SheetVirtualRows({
   isReadOnly,
   onCellSave,
   onDeleteRow,
+  onRowInfoSave,
 }: SheetVirtualRowsProps) {
   const virtualItems = virtualizer.getVirtualItems();
   const totalHeight = virtualizer.getTotalSize();
@@ -49,21 +103,30 @@ export function SheetVirtualRows({
             ref={virtualizer.measureElement}
             className="group hover:bg-gray-50/60 transition-colors"
           >
-            <td className="border-b border-r border-gray-100 px-3 py-2">
+            <td className="border-b border-r border-gray-100 px-0 py-0">
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
                   <span
                     title={`Poeni preneti iz ${row.transferredFromYear}`}
-                    className="w-2 h-2 rounded-full bg-amber-500 shrink-0"
+                    className="ml-3 w-2 h-2 rounded-full bg-amber-500 shrink-0"
                   />
                 )}
-                <span className="text-xs font-medium text-gray-800 truncate">
-                  {row.studentName || <span className="text-gray-300 italic">—</span>}
-                </span>
+                <InlineTextCell
+                  value={row.studentName}
+                  isReadOnly={isReadOnly}
+                  onSave={(v) => onRowInfoSave(row.id, v, row.indexNumber)}
+                  placeholder="—"
+                />
               </div>
             </td>
-            <td className="border-b border-r border-gray-100 px-3 py-2 text-xs text-gray-500 font-mono">
-              {row.indexNumber || <span className="text-gray-300">—</span>}
+            <td className="border-b border-r border-gray-100 px-0 py-0">
+              <InlineTextCell
+                value={row.indexNumber}
+                isReadOnly={isReadOnly}
+                onSave={(v) => onRowInfoSave(row.id, row.studentName, v)}
+                placeholder="—"
+                mono
+              />
             </td>
             {visibleCols.map(col => (
               <Cell
@@ -98,4 +161,3 @@ export function SheetVirtualRows({
     </tbody>
   );
 }
-

@@ -3,6 +3,6 @@ export { useAutoVersion } from "./useAutoVersion";
 export { useSheetActions } from "./useSheetActions";
 export { useSheets, useSheet, useStudentScoreSubjects, useStudentSheetView } from "./useSheetQueries";
 export type { StudentSubjectWithSheets, StudentSheetView } from "./useSheetQueries";
-export { useCellSaveQueue, useColumnDragDrop } from "./useSpreadsheets";
+export { useCellSaveQueue, useColumnDragDrop, useRowInfoSave } from "./useSpreadsheets";
 export { useSheetFilter } from "./useSheetFilter";
 export type { FilterCondition, FilterLogic, FilterOperator, SheetFilterState } from "./useSheetFilter";

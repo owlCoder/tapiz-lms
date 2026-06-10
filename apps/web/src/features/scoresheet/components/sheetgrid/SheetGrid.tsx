@@ -33,6 +33,7 @@ interface Props {
   onDragOver: (e: React.DragEvent, id: number) => void;
   onDrop: (id: number) => void;
   onDeleteRow: (id: number) => void;
+  onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
   onUnhideAll: () => void;
   onImportStudents: () => void;
   onAddRow: () => void;
@@ -69,6 +70,7 @@ export function SheetGrid({  sheet,
   onDragOver,
   onDrop,
   onDeleteRow,
+  onRowInfoSave,
   onUnhideAll,
   onImportStudents,
   onAddRow,
@@ -205,6 +207,7 @@ export function SheetGrid({  sheet,
                   isReadOnly={isReadOnly}
                   onCellSave={onCellSave}
                   onDeleteRow={onDeleteRow}
+                  onRowInfoSave={onRowInfoSave}
                 />
               </table>
             </div>

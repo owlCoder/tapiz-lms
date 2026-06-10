@@ -30,6 +30,7 @@ interface SheetColumnActions {
 interface SheetRowActions {
   onCellSave: (rowId: number, colId: number, value: string) => void;
   onDeleteRow: (id: number) => void;
+  onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
   onImportStudents: () => void;
   onAddRow: () => void;
 }
@@ -163,6 +164,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
             onEditCol={columnActions.onEditCol} onDragStart={dragHandlers.onDragStart}
             onDragOver={dragHandlers.onDragOver} onDrop={dragHandlers.onDrop}
             onDeleteRow={isReadOnly ? noop : rowActions.onDeleteRow}
+            onRowInfoSave={isReadOnly ? () => {} : rowActions.onRowInfoSave}
             onUnhideAll={columnActions.onUnhideAll}
             onImportStudents={isReadOnly ? noop : rowActions.onImportStudents}
             onAddRow={isReadOnly ? noop : rowActions.onAddRow}

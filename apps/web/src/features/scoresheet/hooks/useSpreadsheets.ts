@@ -63,6 +63,37 @@ export function useCellSaveQueue(activeSheetId: number | null) {
   return { savingCell, handleCellSave };
 }
 
+export function useRowInfoSave(activeSheetId: number | null) {
+  const qc = useQueryClient();
+  const { showToast } = useToast();
+  const { t } = useNamespace("scoresheet");
+
+  const handleRowInfoSave = useCallback(
+    async (rowId: number, studentName: string | null, indexNumber: string | null) => {
+      if (!activeSheetId) return;
+      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          rows: prev.rows.map((r) =>
+            r.id !== rowId ? r : { ...r, studentName, indexNumber },
+          ),
+        };
+      });
+      try {
+        await scoreSheetService.updateRow(rowId, { studentName, indexNumber });
+      } catch (err) {
+        const status = (err as { status?: number } | null)?.status;
+        showToast(status === 423 ? t("toasts.lockedAction") : t("toasts.actionFailed"), false);
+        qc.invalidateQueries({ queryKey: qk.sheet(activeSheetId) });
+      }
+    },
+    [qc, activeSheetId, showToast, t],
+  );
+
+  return { handleRowInfoSave };
+}
+
 export function useColumnDragDrop(
   sheet: SheetFull | null,
   activeSheetId: number | null,
