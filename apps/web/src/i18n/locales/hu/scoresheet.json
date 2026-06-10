@@ -122,7 +122,14 @@
     "skipCol": "— Kihagyás —",
     "btnLoading": "Átvitel...",
     "btnLabel": "Pontok átvitele",
-    "cancelBtn": "Mégse"
+    "cancelBtn": "Mégse",
+    "nextBtn": "Hallgatók kiválasztása",
+    "backBtn": "Vissza",
+    "studentsLabel": "Hallgatók",
+    "alreadyHasPoints": "Van pontja",
+    "selectAll": "Mindet kiválaszt",
+    "deselectAll": "Kijelölés törlése",
+    "noStudents": "Nincs közös hallgató a két lapon."
   },
   "modal": {
     "title": "Új lap",

@@ -122,7 +122,14 @@
     "skipCol": "— Не преноси —",
     "btnLoading": "Пренос...",
     "btnLabel": "Пренос поена",
-    "cancelBtn": "Одустани"
+    "cancelBtn": "Одустани",
+    "nextBtn": "Одабери студенте",
+    "backBtn": "Назад",
+    "studentsLabel": "Студенти",
+    "alreadyHasPoints": "Има поене",
+    "selectAll": "Означи све",
+    "deselectAll": "Поништи све",
+    "noStudents": "Нема студената који постоје у обе табеле."
   },
   "modal": {
     "title": "Нова табела",

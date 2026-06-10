@@ -1,5 +1,5 @@
 // Step-by-step wizard for copying scores from one sheet into another.
-import { useState, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
@@ -8,12 +8,20 @@ import { X, Check, ArrowRight, Repeat } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 import { BaseModal } from "@tapizlabs/ui";
+import { Badge } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface SheetOption {
   sheet: SheetSummary;
   subjectName: string;
   subjectCode: string;
+}
+
+interface StudentPickerRow {
+  studentId: number;
+  studentName: string | null;
+  indexNumber: string | null;
+  hasExistingValue: boolean;
 }
 
 export function TransferWizard({ sheet, onClose, onDone }: {
@@ -26,6 +34,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
   const [loading, setLoading]         = useState(false);
   const [loadingSrc, setLoadingSrc]   = useState(false);
   const [result, setResult]           = useState<{ transferred: number } | null>(null);
+  const [step, setStep]               = useState<"source" | "students">("source");
 
   // All sheets across all subjects the assistant has access to
   const [allOptions, setAllOptions]   = useState<SheetOption[]>([]);
@@ -43,7 +52,6 @@ export function TransferWizard({ sheet, onClose, onDone }: {
               .catch(() => [] as SheetOption[]),
           ),
         );
-        // Flatten and exclude the current target sheet
         const options = lists.flat().filter(o => o.sheet.id !== sheet.id);
         setAllOptions(options);
       } finally {
@@ -54,23 +62,72 @@ export function TransferWizard({ sheet, onClose, onDone }: {
 
   const loadSource = async (id: number) => {
     setLoadingSrc(true);
-    try { const r = await scoreSheetService.get(id); setSourceSheet(r.data); setMapping({}); }
+    setMapping({});
+    setStep("source");
+    try { const r = await scoreSheetService.get(id); setSourceSheet(r.data); }
     finally { setLoadingSrc(false); }
   };
 
   const srcCols = sourceSheet?.columns.filter(c => c.type !== "text") ?? [];
   const tgtCols = sheet.columns.filter(c => c.type !== "text");
 
+  // Active column mapping entries (sourceColId → targetColId, skip if 0/empty)
+  const activeMapping = useMemo(
+    () => Object.entries(mapping).filter(([, t]) => t).map(([s, t]) => ({ sourceColId: Number(s), targetColId: Number(t) })),
+    [mapping],
+  );
+
+  // Build student picker rows: students present in both source and target sheets
+  const studentRows = useMemo<StudentPickerRow[]>(() => {
+    if (!sourceSheet) return [];
+    const tgtByStudent = new Map(sheet.rows.filter(r => r.studentId).map(r => [r.studentId!, r]));
+    const targetColIds = new Set(activeMapping.map(m => m.targetColId));
+    return sourceSheet.rows
+      .filter(r => r.studentId && tgtByStudent.has(r.studentId))
+      .map(r => {
+        const tgtRow = tgtByStudent.get(r.studentId!)!;
+        const hasExistingValue = targetColIds.size > 0
+          ? [...targetColIds].some(cId => {
+              const v = tgtRow.computedCells[cId];
+              return v !== undefined && v !== "" && v !== "0";
+            })
+          : false;
+        return {
+          studentId: r.studentId!,
+          studentName: r.studentName,
+          indexNumber: r.indexNumber,
+          hasExistingValue,
+        };
+      });
+  }, [sourceSheet, sheet.rows, activeMapping]);
+
+  // Selected student IDs state — default: all without existing values selected.
+  // Reset selection whenever studentRows reference changes (source or mapping changed).
+  const [prevStudentRows, setPrevStudentRows] = useState<StudentPickerRow[]>([]);
+  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  if (prevStudentRows !== studentRows) {
+    setPrevStudentRows(studentRows);
+    setSelectedIds(new Set(studentRows.filter(r => !r.hasExistingValue).map(r => r.studentId)));
+  }
+
+  const toggleStudent = (id: number) =>
+    setSelectedIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) { next.delete(id); } else { next.add(id); }
+      return next;
+    });
+
+  const selectAll   = () => setSelectedIds(new Set(studentRows.map(r => r.studentId)));
+  const deselectAll = () => setSelectedIds(new Set());
+
   const handleTransfer = async () => {
-    const cm = Object.entries(mapping).filter(([,t]) => t).map(([s,t]) => ({ sourceColId: Number(s), targetColId: Number(t) }));
-    if (!cm.length) return;
+    if (!activeMapping.length || selectedIds.size === 0) return;
     setLoading(true);
     try {
-      const r = await scoreSheetService.transfer(Number(sourceId), sheet.id, cm);
+      const r = await scoreSheetService.transfer(Number(sourceId), sheet.id, activeMapping, [...selectedIds]);
       setResult(r.data);
     } finally { setLoading(false); }
   };
-
 
   return (
     <BaseModal
@@ -95,6 +152,62 @@ export function TransferWizard({ sheet, onClose, onDone }: {
           <Button variant="primary" className="mt-4" onClick={() => { onDone(); onClose(); }} icon={<Check size={14} />}>
             {t("transfer.doneBtn")}
           </Button>
+        </div>
+      ) : step === "students" ? (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-gray-600">{t("transfer.studentsLabel")} ({selectedIds.size}/{studentRows.length})</p>
+            <div className="flex gap-2">
+              <button onClick={selectAll}   className="text-xs text-primary-600 hover:underline">{t("transfer.selectAll")}</button>
+              <span className="text-gray-300">·</span>
+              <button onClick={deselectAll} className="text-xs text-gray-500 hover:underline">{t("transfer.deselectAll")}</button>
+            </div>
+          </div>
+
+          <div className="max-h-64 overflow-y-auto space-y-1 pr-1">
+            {studentRows.length === 0 ? (
+              <p className="text-xs text-gray-400 py-2">{t("transfer.noStudents")}</p>
+            ) : studentRows.map(r => (
+              <label
+                key={r.studentId}
+                className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 cursor-pointer select-none"
+              >
+                <input
+                  type="checkbox"
+                  checked={selectedIds.has(r.studentId)}
+                  onChange={() => toggleStudent(r.studentId)}
+                  className="accent-primary-600"
+                />
+                <span className="flex-1 text-xs text-gray-800 truncate">
+                  {r.studentName ?? `ID ${r.studentId}`}
+                  {r.indexNumber && <span className="ml-1 text-gray-400">({r.indexNumber})</span>}
+                </span>
+                {r.hasExistingValue && (
+                  <Badge variant="warning">{t("transfer.alreadyHasPoints")}</Badge>
+                )}
+              </label>
+            ))}
+          </div>
+
+          <div className="flex gap-2 pt-2">
+            <Button
+              variant="secondary"
+              onClick={() => setStep("source")}
+              icon={<ArrowRight size={14} className="rotate-180" />}
+            >
+              {t("transfer.backBtn")}
+            </Button>
+            <Button
+              variant="primary"
+              fullWidth
+              onClick={handleTransfer}
+              disabled={selectedIds.size === 0}
+              loading={loading}
+              icon={<Repeat size={14} />}
+            >
+              {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
+            </Button>
+          </div>
         </div>
       ) : (
         <div className="space-y-5">
@@ -157,12 +270,11 @@ export function TransferWizard({ sheet, onClose, onDone }: {
             <Button
               variant="primary"
               fullWidth
-              onClick={handleTransfer}
-              disabled={!sourceId || !Object.values(mapping).filter(Boolean).length}
-              loading={loading}
-              icon={<Repeat size={14} />}
+              onClick={() => setStep("students")}
+              disabled={!sourceId || activeMapping.length === 0}
+              icon={<ArrowRight size={14} />}
             >
-              {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
+              {t("transfer.nextBtn")}
             </Button>
             <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
               {t("transfer.cancelBtn")}
@@ -173,5 +285,3 @@ export function TransferWizard({ sheet, onClose, onDone }: {
     </BaseModal>
   );
 }
-
-

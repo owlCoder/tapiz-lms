@@ -122,7 +122,14 @@
     "skipCol": "— Ignorer —",
     "btnLoading": "Transfert...",
     "btnLabel": "Transférer les points",
-    "cancelBtn": "Annuler"
+    "cancelBtn": "Annuler",
+    "nextBtn": "Choisir les étudiants",
+    "backBtn": "Retour",
+    "studentsLabel": "Étudiants",
+    "alreadyHasPoints": "A des points",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner",
+    "noStudents": "Aucun étudiant commun dans les deux feuilles."
   },
   "modal": {
     "title": "Nouvelle feuille",

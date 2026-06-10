@@ -122,7 +122,14 @@
     "skipCol": "— Skip —",
     "btnLoading": "Transferring...",
     "btnLabel": "Transfer points",
-    "cancelBtn": "Cancel"
+    "cancelBtn": "Cancel",
+    "nextBtn": "Choose students",
+    "backBtn": "Back",
+    "studentsLabel": "Students",
+    "alreadyHasPoints": "Has points",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "noStudents": "No matching students found in both sheets."
   },
   "modal": {
     "title": "New sheet",
