@@ -40,8 +40,15 @@ export default function QrLoginPanel() {
   const tokenRef = useRef<string>("");
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Refs mirror state/expiry so the visibilitychange handler (registered once) never reads stale values.
+  const statusRef = useRef<typeof status>("loading");
+  const expiresAtRef = useRef(0);
   const { login } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
 
   const stopPolling = () => {
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
@@ -50,6 +57,7 @@ export default function QrLoginPanel() {
 
   const startPolling = (token: string, expiresIn: number) => {
     setTimeLeft(expiresIn);
+    expiresAtRef.current = Date.now() + expiresIn * 1000;
     timerRef.current = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 1) { stopPolling(); setStatus("expired"); return 0; }
@@ -103,7 +111,16 @@ export default function QrLoginPanel() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     generate();
     const onVisibility = () => {
-      if (document.visibilityState === "hidden") stopPolling();
+      if (document.visibilityState === "hidden") {
+        stopPolling();
+        return;
+      }
+      // Resume polling for the same token when the tab becomes visible again;
+      // without this the QR looks active but a confirmed scan never logs in.
+      if (statusRef.current !== "ready" || pollRef.current) return;
+      const remaining = Math.floor((expiresAtRef.current - Date.now()) / 1000);
+      if (remaining > 0) startPolling(tokenRef.current, remaining);
+      else setStatus("expired");
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {

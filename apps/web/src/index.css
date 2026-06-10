@@ -8,6 +8,10 @@
 
 @source "./**/*.{ts,tsx}";
 
+/* Theme is toggled via the `dark` class on <html> (see theme.css token swaps),
+   so bind Tailwind's `dark:` variant to that class instead of the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;

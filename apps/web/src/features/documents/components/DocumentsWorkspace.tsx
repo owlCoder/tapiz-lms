@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import type { Subject } from "../../../shared/models/Subject";
@@ -12,14 +12,6 @@ import { useDocumentsWorkspaceManager } from "./useDocumentsWorkspaceManager";
 
 interface Props {
   subjects: Subject[];
-}
-
-function setsEqual<T>(left: Set<T>, right: Set<T>) {
-  if (left.size !== right.size) return false;
-  for (const value of left) {
-    if (!right.has(value)) return false;
-  }
-  return true;
 }
 
 // Workspace tree glyphs mirror the @tapizlabs/ui lucide style (24-grid, fill none,
@@ -63,32 +55,19 @@ export function DocumentsWorkspace({ subjects }: Props) {
   const [expandedSubjects, setExpandedSubjects] = useState<Set<number>>(new Set());
   const [expandedYears, setExpandedYears] = useState<Set<string>>(new Set());
 
-  const subjectIds = useMemo(() => wm.sections.map(({ subject }) => subject.id), [wm.sections]);
+  const sections = wm.sections;
+  // Stale entries for removed subjects/years are harmless: expansion is only
+  // consulted for currently visible entries, so no pruning effect is needed.
   const sectionsByYear = useMemo(() => {
-    const map = new Map<string, typeof wm.sections>();
-    wm.sections.forEach((section) => {
+    const map = new Map<string, typeof sections>();
+    sections.forEach((section) => {
       const year = section.subject.academicYear || t("workspace.ungroupedYear");
       const arr = map.get(year) ?? [];
       arr.push(section);
       map.set(year, arr);
     });
     return Array.from(map.entries()).map(([year, entries]) => ({ year, entries }));
-  }, [t, wm.sections]);
-
-  useEffect(() => {
-    setExpandedSubjects((prev) => {
-      const next = subjectIds.length === 0 ? new Set<number>() : new Set([...prev].filter((id) => subjectIds.includes(id)));
-      return setsEqual(prev, next) ? prev : next;
-    });
-  }, [subjectIds]);
-
-  useEffect(() => {
-    setExpandedYears((prev) => {
-      const validYears = new Set(sectionsByYear.map(({ year }) => year));
-      const next = new Set([...prev].filter((year) => validYears.has(year)));
-      return setsEqual(prev, next) ? prev : next;
-    });
-  }, [sectionsByYear]);
+  }, [t, sections]);
 
   const toggleSubject = (subjectId: number) => {
     setExpandedSubjects((prev) => {

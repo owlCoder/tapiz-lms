@@ -75,9 +75,9 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
     [sections],
   );
 
-  useEffect(() => {
-    if (selectedId != null && !visibleDocumentIds.has(selectedId)) setSelectedId(null);
-  }, [selectedId, visibleDocumentIds]);
+  // Selection is derived instead of pruned in an effect: a document hidden by the
+  // current tab/tree state simply yields no selection.
+  const visibleSelectedId = selectedId != null && visibleDocumentIds.has(selectedId) ? selectedId : null;
 
   const run = async (fn: () => Promise<unknown>, okMsg?: string) => {
     try {
@@ -268,7 +268,7 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
 
   return {
     tab, setTab,
-    selectedId, setSelectedId,
+    selectedId: visibleSelectedId, setSelectedId,
     sections,
     isLoading: treeQueries.some((query) => query.isLoading),
     getActions,

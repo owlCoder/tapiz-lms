@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BaseModal, Button, ConfirmDialog, Input } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -30,10 +30,13 @@ interface ConfirmDialogProps {
 export function DocumentNameDialog({ state, busy = false, onCancel, onSubmit }: NameDialogProps) {
   const { t } = useTranslation("documents");
   const [value, setValue] = useState("");
-
-  useEffect(() => {
+  // Render-phase reset (React's "adjusting state when a prop changes" pattern):
+  // each time the dialog opens with a new state object, seed the input value.
+  const [prevState, setPrevState] = useState<DocumentNameDialogState | null>(null);
+  if (state !== prevState) {
+    setPrevState(state);
     setValue(state?.initialValue ?? "");
-  }, [state]);
+  }
 
   if (!state) return null;
 

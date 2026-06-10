@@ -1,12 +1,29 @@
 // Shared date / time utilities.
+import i18n from "../i18n/config";
 import { Session } from "../shared/models/Session";
+
+// ── Locale ────────────────────────────────────────────────────────────────────
+
+/** App language → BCP-47 locale used for all date/time formatting. */
+const DATE_LOCALES: Record<string, string> = {
+  sr: "sr-Latn-RS",
+  "sr-Cyrl": "sr-Cyrl-RS",
+  en: "en-GB",
+  fr: "fr-FR",
+  hu: "hu-HU",
+};
+
+/** Resolves the formatting locale from the active i18n language. */
+export function dateLocale(): string {
+  return DATE_LOCALES[i18n.language] ?? "sr-Latn-RS";
+}
 
 // ── Formatting ────────────────────────────────────────────────────────────────
 
 /** Full datetime string used in settings / account sections (e.g. "01.05.2025. 14:30"). */
 export const formatDateTime = (iso: string | null): string => {
   if (!iso) return "Nikada";
-  return new Date(iso).toLocaleString("sr-RS", {
+  return new Date(iso).toLocaleString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -17,7 +34,7 @@ export const formatDateTime = (iso: string | null): string => {
 
 /** Short date: "01.05.25" */
 export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("sr-RS", {
+  return new Date(iso).toLocaleDateString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "2-digit",
@@ -26,7 +43,7 @@ export function formatDate(iso: string): string {
 
 /** Long date: "01.05.2025." */
 export function formatDateLong(iso: string): string {
-  return new Date(iso).toLocaleDateString("sr-RS", {
+  return new Date(iso).toLocaleDateString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -35,7 +52,7 @@ export function formatDateLong(iso: string): string {
 
 /** Time only: "14:30" */
 export function formatTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString("sr-RS", {
+  return new Date(iso).toLocaleTimeString(dateLocale(), {
     hour: "2-digit",
     minute: "2-digit",
   });
