@@ -6,12 +6,22 @@ import type { ILicenseService } from "../../../Domain/services/license/ILicenseS
 import type { License, LicenseBoundType, EffectiveLicenseSnapshot } from "../../../Domain/models/License";
 import type { IssueLicenseDto, ActivateLicenseDto, AdminActivateLicenseDto, ExtendLicenseDto, RevokeLicenseDto, LicenseListQueryDto, LicenseActionResultDto, SendLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import { PLAN_RANK, isPlanType } from "../../../Domain/types";
+import type { PlanType } from "../../../Domain/types";
 import { Err, Ok, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import { getLicenseSnapshot, graceUntil, invalidateLicenseSnapshot, setLicenseSnapshot, subtractLicenseGracePeriod } from "../../../Infrastructure/cache/licenseCache";
 import type { LicenseMailClient } from "./LicenseMailClient";
 
 import { isValidLicenseKeyFormat, makeLicenseKey, normalizeLicenseKey } from "../../../Domain/utils/licenseKey";
+
+/** License columns shared by both faculties and universities, written on snapshot sync. */
+type LicenseSnapshotColumns = {
+  plan: PlanType;
+  licenseActive: boolean | null;
+  licenseId: number | null;
+  licenseExpiresAt: Date | null;
+  licenseUpdatedAt: Date;
+};
 
 function addDays(base: Date, days: number): Date {
   return new Date(base.getTime() + days * 24 * 3600 * 1000);
@@ -125,13 +135,15 @@ export class LicenseService implements ILicenseService {
     if (!active.ok) return active as Result<EffectiveLicenseSnapshot>;
     const best = bestLicense(active.value);
     const snap = snapshotFromLicense(best);
-    const data = {
+    // Shared license columns on both faculties and universities; assignable to either repo's
+    // Partial<Omit<…>> update payload without a cast.
+    const data: LicenseSnapshotColumns = {
       plan: snap.plan,
       licenseActive: snap.licenseActive,
       licenseId: snap.licenseId,
       licenseExpiresAt: snap.licenseExpiresAt ? new Date(snap.licenseExpiresAt) : null,
       licenseUpdatedAt: new Date(),
-    } as any;
+    };
     const updated = boundType === "faculty" ? await this.facultyRepo.update(boundId, data) : await this.universityRepo.update(boundId, data);
     if (!updated.ok) return updated as Result<EffectiveLicenseSnapshot>;
     await setLicenseSnapshot(boundType, boundId, snap);
