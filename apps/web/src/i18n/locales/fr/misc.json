@@ -10,7 +10,8 @@
       "noAccess": "Impossible d'accéder à la caméra",
       "starting": "Démarrage de la caméra",
       "retry": "Réessayer",
-      "stopping": "Arrêt"
+      "stopping": "Arrêt",
+      "scanFailed": "Échec du scan. Veuillez réessayer."
     }
   },
   "status": {

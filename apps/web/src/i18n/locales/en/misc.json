@@ -10,7 +10,8 @@
       "noAccess": "Unable to access camera",
       "starting": "Starting camera",
       "retry": "Try again",
-      "stopping": "Stopping"
+      "stopping": "Stopping",
+      "scanFailed": "Scan failed. Please try again."
     }
   },
   "status": {

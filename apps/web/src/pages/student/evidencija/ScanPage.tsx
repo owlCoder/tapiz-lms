@@ -79,7 +79,7 @@ export default function ScanPage() {
           } catch (e: unknown) {
             setScanState("error");
             const axiosErr = e as import("axios").AxiosError<{ message?: string }>;
-            setMessage(axiosErr.response?.data?.message ?? t("scan.camera.noAccess"));
+            setMessage(axiosErr.response?.data?.message ?? t("scan.camera.scanFailed"));
           }
           return;
         }

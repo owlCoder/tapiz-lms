@@ -10,7 +10,8 @@
       "noAccess": "Nem sikerült hozzáférni a kamerához",
       "starting": "Kamera indítása",
       "retry": "Újra próbálkozás",
-      "stopping": "Leállítás"
+      "stopping": "Leállítás",
+      "scanFailed": "A beolvasás nem sikerült. Kérjük, próbálja újra."
     }
   },
   "status": {

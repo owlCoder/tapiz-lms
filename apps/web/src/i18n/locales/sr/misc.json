@@ -10,7 +10,8 @@
       "noAccess": "Nije moguće pristupiti kameri",
       "starting": "Pokretanje kamere",
       "retry": "Pokušajte ponovo",
-      "stopping": "Zaustavljanje"
+      "stopping": "Zaustavljanje",
+      "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
     }
   },
   "status": {
