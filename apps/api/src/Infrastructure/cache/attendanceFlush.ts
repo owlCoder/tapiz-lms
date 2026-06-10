@@ -38,6 +38,26 @@ export function configureAttendanceBuffer(deps: { db: Db; logger: ILogger }): vo
 const flushLockKey = (sessionId: number) => cacheKey("attendance", "flush", "lock", sessionId);
 const FLUSH_LOCK_TTL_S = 30;
 
+// Atomically remove the per-session pending set and unregister the session from the global set,
+// but ONLY if the pending set is now empty. This prevents discarding concurrent scans that arrived
+// after the SMEMBERS snapshot was taken (the race that caused ~60% attendance data loss).
+//   KEYS[1] = sessionPendingSetKey(sessionId)
+//   KEYS[2] = sessionsSetKey()
+//   ARGV[1] = sessionId as string
+const CONDITIONAL_SESSION_CLEANUP_SCRIPT = `
+if redis.call('SCARD', KEYS[1]) == 0 then
+  redis.call('DEL', KEYS[1])
+  redis.call('SREM', KEYS[2], ARGV[1])
+end
+return 1
+`;
+
+async function cleanupSessionIfEmpty(valkey: Redis, sessionId: number): Promise<void> {
+  await valkey
+    .eval(CONDITIONAL_SESSION_CLEANUP_SCRIPT, 2, sessionPendingSetKey(sessionId), sessionsSetKey(), String(sessionId))
+    .catch(() => {});
+}
+
 export async function flushForSession(sessionId: number): Promise<{ flushed: number; skipped: number }> {
   const valkey = getValkeyClient();
 
@@ -59,10 +79,8 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   const keys = await valkey.smembers(psk);
 
   if (keys.length === 0) {
-    await Promise.all([
-      valkey.srem(sessionsSetKey(), String(sessionId)),
-      valkey.del(psk),
-    ]);
+    // Nothing pending — conditionally clean up if empty (atomic, safe against concurrent scans).
+    await cleanupSessionIfEmpty(valkey, sessionId);
     return { flushed: 0, skipped: 0 };
   }
 
@@ -73,7 +91,12 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
     .map((v) => JSON.parse(v));
 
   if (entries.length === 0) {
-    await valkey.srem(sessionsSetKey(), String(sessionId));
+    // All individual keys expired between SMEMBERS and MGET — clean up the set atomically.
+    // SREM each key from psk first (they no longer exist), then conditional session cleanup.
+    const pipeline = valkey.pipeline();
+    pipeline.srem(psk, ...keys);
+    await pipeline.exec().catch(() => {});
+    await cleanupSessionIfEmpty(valkey, sessionId);
     return { flushed: 0, skipped: 0 };
   }
 
@@ -88,15 +111,19 @@ async function _doFlushForSession(sessionId: number, valkey: Redis): Promise<{ f
   const flushed = result.rows.length;
   const skipped = entries.length - flushed;
 
-  // DB insert confirmed — now safe to remove from Valkey.
+  // DB insert confirmed — now safe to remove only the keys we flushed from Valkey.
+  // Use SREM on individual keys (not DEL on the whole set) so any scans that arrived after
+  // our SMEMBERS snapshot are preserved in psk and picked up by the next flush.
   const pipeline = valkey.pipeline();
   for (const entry of entries) {
+    pipeline.srem(psk, pendingKey(entry.sessionId, entry.studentId));
     pipeline.del(pendingKey(entry.sessionId, entry.studentId));
     pipeline.set(dedupKey(entry.sessionId, entry.studentId), "1", "EX", DEDUP_TTL_S);
   }
-  pipeline.del(psk);
-  pipeline.srem(sessionsSetKey(), String(sessionId));
   await pipeline.exec();
+
+  // Conditionally remove the session from the global set — only if psk is now empty.
+  await cleanupSessionIfEmpty(valkey, sessionId);
 
   return { flushed, skipped };
 }
@@ -109,8 +136,62 @@ export async function pendingCountForSession(sessionId: number): Promise<number>
   }
 }
 
+// Scan for pending attendance keys that are orphaned — i.e., the individual pending key still
+// exists (within the 72h TTL window) but is no longer registered in the per-session pending set.
+// This happens when the old flush code deleted the whole per-session set instead of SREMing
+// individual keys. Re-registers orphans so the next flushAll() can pick them up.
+// SCAN is O(N over all Valkey keys) — only called from the external cron / manual flush (cold path).
+async function recoverOrphanedPending(valkey: Redis): Promise<number> {
+  const prefix = cacheKey("attendance", "pending");
+  const pattern = `${prefix}:*`;
+  const keysPrefix = cacheKey("attendance", "pending", "keys");
+  const globalSessKey = sessionsSetKey();
+
+  let cursor = "0";
+  let recovered = 0;
+
+  do {
+    const [nextCursor, foundKeys] = await valkey.scan(cursor, "MATCH", pattern, "COUNT", 200);
+    cursor = nextCursor;
+
+    if (foundKeys.length === 0) continue;
+
+    const pipeline = valkey.pipeline();
+    for (const key of foundKeys) {
+      // Skip the global sessions set itself
+      if (key === globalSessKey) continue;
+      // Skip per-session pending sets (attendance:pending:keys:<sessionId>)
+      if (key.startsWith(`${keysPrefix}:`)) continue;
+
+      // Remaining keys should be attendance:pending:<sessionId>:<studentId>
+      const suffix = key.slice(prefix.length + 1);
+      const parts = suffix.split(":");
+      if (parts.length !== 2) continue;
+      const sessionId = parseInt(parts[0], 10);
+      const studentId = parseInt(parts[1], 10);
+      if (!Number.isFinite(sessionId) || !Number.isFinite(studentId) || sessionId <= 0 || studentId <= 0) continue;
+
+      const psk = sessionPendingSetKey(sessionId);
+      // SADD is idempotent — if the key is already in psk this is a no-op.
+      pipeline.sadd(psk, key);
+      pipeline.sadd(globalSessKey, String(sessionId));
+      recovered++;
+    }
+
+    if (recovered > 0) await pipeline.exec().catch(() => {});
+  } while (cursor !== "0");
+
+  return recovered;
+}
+
 export async function flushAll(): Promise<void> {
   const valkey = getValkeyClient();
+
+  // Recover any orphaned pending keys from the pre-fix era before the normal flush.
+  // This is a one-time cleanup that converges to a no-op once all old orphans have been re-queued.
+  const recovered = await recoverOrphanedPending(valkey).catch(() => 0);
+  if (recovered > 0) logger().info(`AttendanceBuffer orphan recovery: re-queued ${recovered} key(s)`);
+
   let sessionIds: string[];
   try {
     sessionIds = await valkey.smembers(sessionsSetKey());
