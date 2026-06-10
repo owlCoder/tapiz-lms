@@ -17,9 +17,24 @@ export const attendanceService = {
     ),
   getAll: (subjectId: number, page = 1, limit = 50) =>
     apiClient.get<PageResult<Attendance>>(`/attendance/all?subjectId=${subjectId}&page=${page}&limit=${limit}`),
-  getAllFlat: (subjectId: number) =>
-    apiClient.get<PageResult<Attendance>>(`/attendance/all?subjectId=${subjectId}&page=1&limit=5000`)
-      .then(r => ({ ...r, data: r.data.data })),
+  // Fetches every attendance record for a subject by paging through the
+  // /attendance/all endpoint. The endpoint caps `limit` at 100, so we walk
+  // pages until all records are collected instead of requesting them in one shot.
+  getAllFlat: async (subjectId: number) => {
+    const LIMIT = 100;
+    const first = await apiClient.get<PageResult<Attendance>>(
+      `/attendance/all?subjectId=${subjectId}&page=1&limit=${LIMIT}`,
+    );
+    const all = [...first.data.data];
+    const totalPages = first.data.totalPages ?? 1;
+    for (let page = 2; page <= totalPages; page++) {
+      const r = await apiClient.get<PageResult<Attendance>>(
+        `/attendance/all?subjectId=${subjectId}&page=${page}&limit=${LIMIT}`,
+      );
+      all.push(...r.data.data);
+    }
+    return { ...first, data: all };
+  },
   getBySession: (sessionId: number) =>
     apiClient.get<Attendance[]>(`/attendance/by-session/${sessionId}`),
   getStats: (subjectId: number) =>
