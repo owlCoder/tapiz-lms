@@ -16,8 +16,12 @@ import {
   attemptCounterKey,
   COMMITTED_TTL_S,
   type PendingSubmission,
+  bufferSubmission,
+  isSubmissionCommitted,
 } from "./quizSubmitBuffer";
 import { cacheKey } from "../../shared/cacheKey";
+import { scoreSubmission } from "../../Application/services/knowledge/quizScoringHelper";
+import { quizQuestionsKey } from "./quizCacheKeys";
 
 let flushDb: Db | null = null;
 let flushLogger: ILogger | null = null;
@@ -72,10 +76,160 @@ export async function flushQuizSubmissions(
   }
 
   try {
+    await finalizeExpiredAttempts();
     return await _doFlush(valkey);
   } finally {
     await valkey.del(flushLockKey()).catch(() => {});
   }
+}
+
+// Batch size for processing expired attempts per flush cycle.
+const FINALIZE_BATCH_SIZE = 200;
+
+// Draft TTL mirror from QuizAttemptLifecycleRepository — key must match exactly.
+const ATTEMPT_DRAFT_KEY = (attemptId: number, studentId: number) =>
+  cacheKey("attempt", attemptId, "draft", studentId);
+
+// Find attempts whose time limit or quiz closing time has passed but were never submitted
+// (student closed the tab without clicking "Submit"). Score them from their saved draft and
+// buffer the result so the normal _doFlush writes them to DB and score sheets.
+async function finalizeExpiredAttempts(): Promise<void> {
+  const db = getDbOrThrow();
+  const valkey = getValkeyClient();
+
+  // Fetch unsubmitted attempts that have definitively expired, with their quiz metadata.
+  // A quiz is expired if:
+  //   - durationMinutes is set and startedAt + durationMinutes < now, OR
+  //   - closesAt is set and closesAt < now
+  // Batch-limited to avoid blocking the flush for too long.
+  const expiredRows = await db.execute(sql`
+    SELECT
+      qa.id              AS attempt_id,
+      qa.student_id,
+      qa.quiz_id,
+      qa."questionOrder" AS question_order,
+      qa."draftAnswers"  AS draft_answers,
+      q."durationMinutes" AS duration_minutes,
+      q."closesAt"       AS closes_at,
+      q."penaltyPercent" AS penalty_percent,
+      q."scoreColumnId"  AS score_column_id,
+      qa."startedAt"     AS started_at
+    FROM quiz_attempts qa
+    JOIN quizzes q ON q.id = qa.quiz_id
+    WHERE qa."submittedAt" IS NULL
+      AND (
+        (q."durationMinutes" IS NOT NULL AND qa."startedAt" + q."durationMinutes" * interval '1 minute' < now())
+        OR
+        (q."closesAt" IS NOT NULL AND q."closesAt" < now())
+      )
+    LIMIT ${FINALIZE_BATCH_SIZE}
+  `);
+
+  if (expiredRows.rows.length === 0) return;
+
+  type ExpiredRow = {
+    attempt_id: number;
+    student_id: number;
+    quiz_id: number;
+    question_order: number[];
+    draft_answers: Record<number, number[]> | null;
+    duration_minutes: number | null;
+    closes_at: string | null;
+    penalty_percent: number | null;
+    score_column_id: number | null;
+    started_at: string;
+  };
+
+  const rows = expiredRows.rows as ExpiredRow[];
+
+  // Group by quiz_id — fetch quiz questions once per quiz, not per attempt.
+  const quizIds = [...new Set(rows.map(r => r.quiz_id))];
+  const questionsByQuiz = new Map<number, { id: number; type: string; points: number; options: { id: number; is_correct: boolean }[] }[]>();
+
+  await Promise.all(quizIds.map(async (quizId) => {
+    try {
+      // Try Valkey cache first (same TTL/key as the live path).
+      const cached = await valkey.get(quizQuestionsKey(quizId)).catch(() => null);
+      if (cached) {
+        questionsByQuiz.set(quizId, JSON.parse(cached));
+        return;
+      }
+      // Fall back to DB — join questions + options.
+      const qRows = await db.execute(sql`
+        SELECT q.id, q.type, q.points,
+               COALESCE(
+                 json_agg(json_build_object('id', qo.id, 'is_correct', qo."isCorrect") ORDER BY qo.position),
+                 '[]'::json
+               ) AS options
+        FROM quiz_questions qq
+        JOIN questions q ON q.id = qq.question_id
+        LEFT JOIN question_options qo ON qo.question_id = q.id
+        WHERE qq.quiz_id = ${quizId}
+        GROUP BY q.id, q.type, q.points
+      `);
+      questionsByQuiz.set(quizId, qRows.rows as typeof questionsByQuiz extends Map<number, infer V> ? V : never);
+    } catch {
+      // If questions can't be fetched, attempts for this quiz will score 0 (empty answers).
+      questionsByQuiz.set(quizId, []);
+    }
+  }));
+
+  // Score each expired attempt and enqueue it into the submit buffer.
+  const counterTtlSeconds = 72 * 3600;
+  let finalized = 0;
+
+  await Promise.all(rows.map(async (row) => {
+    try {
+      // Skip if a real buffered or committed submission already exists — don't overwrite.
+      if (await isSubmissionCommitted(row.attempt_id)) return;
+      const buffered = await valkey.exists(
+        cacheKey("quiz", "submit", "pending", row.attempt_id),
+      ).catch(() => 0);
+      if (buffered === 1) return;
+
+      const allQuestions = questionsByQuiz.get(row.quiz_id) ?? [];
+      const drawnIds = new Set(row.question_order);
+      const drawnQuestions = allQuestions.filter(q => drawnIds.has(q.id));
+
+      // Build answers from Valkey draft → DB draftAnswers → empty.
+      let draftRecord: Record<number, number[]> = {};
+      const draftRaw = await valkey.get(ATTEMPT_DRAFT_KEY(row.attempt_id, row.student_id)).catch(() => null);
+      if (draftRaw) {
+        try { draftRecord = JSON.parse(draftRaw); } catch { /* ignore */ }
+      } else if (row.draft_answers) {
+        draftRecord = row.draft_answers as Record<number, number[]>;
+      }
+
+      const draftDto = {
+        answers: Object.entries(draftRecord).map(([qId, opts]) => ({
+          questionId: Number(qId),
+          selectedOptions: Array.isArray(opts) ? opts : [],
+        })),
+      };
+
+      const penaltyFactor = row.penalty_percent != null ? row.penalty_percent / 100 : 0;
+      const { totalScore, maxScore, answers } = scoreSubmission(drawnQuestions, draftDto, penaltyFactor);
+
+      await bufferSubmission(
+        {
+          attemptId:    row.attempt_id,
+          studentId:    row.student_id,
+          quizId:       row.quiz_id,
+          score:        totalScore,
+          maxScore,
+          answers,
+          scoreColumnId: row.score_column_id ?? null,
+          submittedAt:  new Date().toISOString(),
+        },
+        counterTtlSeconds,
+      );
+      finalized++;
+    } catch (err) {
+      logger().error(`[QuizSubmitBuffer.finalizeExpiredAttempts] attemptId=${row.attempt_id}`, err);
+    }
+  }));
+
+  if (finalized > 0) logger().info(`[QuizSubmitBuffer.finalizeExpiredAttempts] finalized=${finalized}`);
 }
 
 async function _doFlush(valkey: Redis): Promise<{ flushed: number; skipped: number }> {

@@ -14,6 +14,7 @@ import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallba
 import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
 import { bufferSubmission } from "../../../Infrastructure/cache/quizSubmitBuffer";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
+import { isSubmissionCommitted } from "../../../Infrastructure/cache/quizSubmitBuffer";
 
 export class QuizAttemptService implements IQuizAttemptService {
   constructor(
@@ -82,27 +83,67 @@ export class QuizAttemptService implements IQuizAttemptService {
     }
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    // Count + active lookup in parallel. Expiry is decided in-memory from the active attempt's
-    // startedAt + cached quiz.durationMinutes — no unconditional pre-SELECT on the hot path.
-    const [countResult, activeResult] = await Promise.all([
+    // Count + active lookup + questions in parallel.
+    // Questions are loaded eagerly because we need them if the active attempt is expired
+    // (to score from draft) — the Valkey cache makes this a cheap read in the common case.
+    const [countResult, activeResult, questionsEager] = await Promise.all([
       this.quizAttemptRepo.countAttempts(quizId, studentId),
       this.quizAttemptRepo.findActiveAttempt(quizId, studentId),
+      this._cachedQuestions(quizId),
     ]);
     if (!activeResult.ok) return activeResult;
 
-    // If the active attempt has run past its duration, auto-submit it (score 0) and treat it as
-    // no-longer-active so the student gets a fresh attempt instead of resuming an expired one.
+    // If the active attempt has run past its duration, score it from the student's saved draft
+    // and buffer it — same path as a real submission. Falls back to score-0 only if scoring fails
+    // or the attempt was already committed by a parallel flush.
     let active = activeResult.value;
     if (active && quiz.durationMinutes) {
       const expiresAtMs = active.startedAt.getTime() + quiz.durationMinutes * 60_000;
       if (Date.now() >= expiresAtMs) {
-        const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempt(active.id);
-        if (!expireResult.ok) return expireResult;
+        let scoredFromDraft = false;
+        try {
+          const alreadyDone = await isSubmissionCommitted(active.id);
+          if (!alreadyDone) {
+            const qs = questionsEager ?? [];
+            const drawnIds = new Set(active.questionOrder as number[]);
+            const drawnQuestions = qs.filter(q => drawnIds.has(q.id));
+            const draftRecord = (active.draftAnswers ?? {}) as Record<number, number[]>;
+            const draftDto = {
+              answers: Object.entries(draftRecord).map(([qId, opts]) => ({
+                questionId: Number(qId),
+                selectedOptions: Array.isArray(opts) ? opts : [],
+              })),
+            };
+            const penaltyFactor = quiz.penaltyPercent != null ? quiz.penaltyPercent / 100 : 0;
+            const { totalScore, maxScore, answers } = scoreSubmission(drawnQuestions, draftDto, penaltyFactor);
+            const counterTtlSeconds = 72 * 3600;
+            await bufferSubmission(
+              {
+                attemptId:     active.id,
+                studentId,
+                quizId,
+                score:         totalScore,
+                maxScore,
+                answers,
+                scoreColumnId: quiz.scoreColumnId ?? null,
+                submittedAt:   new Date().toISOString(),
+              },
+              counterTtlSeconds,
+            );
+            scoredFromDraft = true;
+          }
+        } catch {
+          getAppLogger().warn("[QuizAttemptService.startAttempt] draft scoring failed, falling back to score-0");
+        }
+        if (!scoredFromDraft) {
+          const expireResult = await this.quizAttemptRepo.autoSubmitExpiredAttempt(active.id);
+          if (!expireResult.ok) return expireResult;
+        }
         active = null;
       }
     }
 
-    let questions = await this._cachedQuestions(quizId);
+    let questions = questionsEager;
     if (!questions) {
       const r = await this.quizReadRepo.findQuizQuestionsWithOptions(quizId);
       if (!r.ok) return r;
