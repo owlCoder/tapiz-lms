@@ -20,6 +20,7 @@ export class Student {
   createdAt!: Date;
   universityId!: number | null;
   facultyId!: number | null;
+  allowDuplicateIndex!: boolean;
   attendances?: Attendance[];
   studentSubjects?: StudentSubject[];
 }

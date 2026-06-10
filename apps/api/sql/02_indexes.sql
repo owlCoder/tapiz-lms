@@ -87,7 +87,13 @@ CREATE INDEX IF NOT EXISTS idx_students_pending_approval
   ON students ("facultyId", "isApproved")
   WHERE "isApproved" = FALSE;
 
--- (email UNIQUE + smer/indexNumber/enrollmentYear UNIQUE already covered by constraints)
+-- email UNIQUE already covered by a column constraint.
+-- (smer, indexNumber, enrollmentYear) uniqueness is a PARTIAL unique index so that
+-- rows explicitly flagged with allowDuplicateIndex = TRUE are exempt — the rare but
+-- valid case of two students sharing the same index in the same direction/year.
+CREATE UNIQUE INDEX IF NOT EXISTS unique_student_enrollment
+  ON students (smer, "indexNumber", "enrollmentYear")
+  WHERE "allowDuplicateIndex" = FALSE;
 
 -- ── sessions ─────────────────────────────────────────────────
 -- findAllBySubject + report aggregations order by sessionNumber

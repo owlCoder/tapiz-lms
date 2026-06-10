@@ -10,4 +10,6 @@ export interface RegisterStudentDto {
   grupa?: number | null;
   universityId?: number | null;
   facultyId?: number | null;
+  /** Admin override: register this student even though (smer, indexNumber, enrollmentYear) already exists. */
+  allowDuplicateIndex?: boolean;
 }

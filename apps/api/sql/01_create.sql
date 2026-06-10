@@ -208,8 +208,14 @@ CREATE TABLE students (
   -- Institutional affiliation (nullable)
   "universityId"        INTEGER                REFERENCES universities(id),
   "facultyId"           INTEGER                REFERENCES faculties(id),
-  UNIQUE (smer, "indexNumber", "enrollmentYear")
+  -- Admin override: exempts this row from the (smer, indexNumber, enrollmentYear)
+  -- uniqueness guard for the rare but valid case of two students sharing an index.
+  "allowDuplicateIndex" BOOLEAN       NOT NULL DEFAULT FALSE
 );
+
+-- Uniqueness of (smer, indexNumber, enrollmentYear) is enforced by a PARTIAL
+-- unique index (not a table constraint) so flagged duplicates can coexist.
+-- See 02_indexes.sql: unique_student_enrollment.
 
 -- ── sessions ─────────────────────────────────────────────────
 CREATE TABLE sessions (

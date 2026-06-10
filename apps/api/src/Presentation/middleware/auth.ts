@@ -40,6 +40,25 @@ export const authenticate = createMiddleware(async (c, next) => {
   await next();
 });
 
+// Like `authenticate`, but never rejects: if a valid Bearer token is present it sets
+// `user`, otherwise it proceeds anonymously. For endpoints that are public but grant
+// extra capabilities to authenticated privileged callers (e.g. self-registration that
+// also serves admin-created students).
+export const optionalAuthenticate = createMiddleware(async (c, next) => {
+  const header = c.req.header("authorization");
+  if (header?.startsWith("Bearer ")) {
+    try {
+      const decoded = jwt.verify(header.slice(7), JWT_SECRET, { algorithms: ["HS256"] });
+      if (jwtPayloadShape.safeParse(decoded).success) {
+        c.set("user", decoded as unknown as JwtPayload);
+      }
+    } catch {
+      // Ignore — fall through as an anonymous request.
+    }
+  }
+  await next();
+});
+
 export const authorize = (...roles: UserRole[]) =>
   createMiddleware(async (c, next) => {
     const user = c.get("user");

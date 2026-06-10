@@ -25,7 +25,9 @@ export const assistants = pgTable("assistants", {
 export const students = pgTable("students", {
   id:                serial("id").primaryKey(),
   smer:              varchar("smer", { length: 10 }).notNull().default("PR"),
-  indexNumber:       integer("indexNumber").notNull().unique(),
+  // Not unique on its own — uniqueness is the partial index unique_student_enrollment
+  // over (smer, indexNumber, enrollmentYear) WHERE allowDuplicateIndex = FALSE (see SQL).
+  indexNumber:       integer("indexNumber").notNull(),
   enrollmentYear:    integer("enrollmentYear").notNull(),
   lastName:          varchar("lastName", { length: 100 }).notNull(),
   firstName:         varchar("firstName", { length: 100 }).notNull(),
@@ -41,6 +43,10 @@ export const students = pgTable("students", {
   createdAt:         timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   universityId:      integer("universityId"),
   facultyId:         integer("facultyId"),
+  // Explicit admin override: when true, this row is exempt from the
+  // (smer, indexNumber, enrollmentYear) uniqueness guard for the rare but
+  // valid case of two students sharing the same index in the same direction/year.
+  allowDuplicateIndex: boolean("allowDuplicateIndex").notNull().default(false),
 });
 
 export const superAdmins = pgTable("super_admins", {
