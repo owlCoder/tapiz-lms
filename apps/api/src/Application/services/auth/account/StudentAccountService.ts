@@ -25,7 +25,7 @@ export class StudentAccountService implements IStudentAccountService {
   ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
-    const { studyProgramId, smer: smerDirect, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId } = dto;
+    const { studyProgramId, smer: smerDirect, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId, allowDuplicateIndex } = dto;
     const emailLower = email.trim().toLowerCase();
     const isAcademicEmail = ALLOWED_STUDENT_EMAIL_SUFFIXES.some((suffix) => emailLower.endsWith(`.${suffix}`) || emailLower.endsWith(`@${suffix}`));
     if (!isAcademicEmail) {
@@ -57,7 +57,12 @@ export class StudentAccountService implements IStudentAccountService {
     if (!emailResult.ok) return emailResult;
     if (emailResult.value) return Err("Email je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
     if (!indexResult.ok) return indexResult;
-    if (indexResult.value) return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
+    // A matching index is normally a conflict. allowDuplicateIndex is an explicit
+    // admin override for the rare but valid case of two students sharing the same
+    // (smer, indexNumber, enrollmentYear) — it bypasses both this check and the
+    // partial unique index (which excludes allowDuplicateIndex = TRUE rows).
+    if (indexResult.value && !allowDuplicateIndex)
+      return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
 
     if (grupa !== undefined && grupa !== null && (grupa < 1 || grupa > 100))
       return Err("Broj grupe mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
@@ -68,6 +73,7 @@ export class StudentAccountService implements IStudentAccountService {
       grupa: grupa ?? null,
       universityId: universityId ?? null,
       facultyId: facultyId ?? null,
+      allowDuplicateIndex: allowDuplicateIndex ?? false,
     });
     if (!saveResult.ok) return saveResult;
     return Ok(undefined);

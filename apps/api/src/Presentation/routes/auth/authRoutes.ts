@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import type { IAuthService } from "../../../Domain/services/auth/IAuthService";
 import { TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
-import { authenticate, authorize } from "../../middleware/auth";
+import { authenticate, authorize, optionalAuthenticate } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams } from "../../middleware/validate";
 import { z } from "zod";
@@ -18,8 +18,13 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   const r = new Hono();
   const svc = authService;
 
-  r.post("/register", async (c) => {
+  r.post("/register", optionalAuthenticate, async (c) => {
     const body = await parseBody(c, registerStudentSchema);
+    // The duplicate-index override is privileged: honor it only for authenticated
+    // admin-type callers, never for public/self-registration. A student can request
+    // the flag but it is silently ignored.
+    const role = c.get("user")?.role;
+    const isPrivileged = role === "assistant" || role === "faculty_manager" || role === "super_admin";
     const result = await svc.registerStudent({
       studyProgramId: body.studyProgramId,
       smer: body.smer,
@@ -32,6 +37,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
       grupa: body.grupa ?? null,
       universityId: body.universityId ?? null,
       facultyId: body.facultyId ?? null,
+      allowDuplicateIndex: isPrivileged ? body.allowDuplicateIndex : false,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Registracija uspešna" }, 201);

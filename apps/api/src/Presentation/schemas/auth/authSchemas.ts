@@ -24,6 +24,7 @@ export const registerStudentSchema = z.object({
   grupa: z.number().int().nullable().optional(),
   universityId: z.number().int().positive().nullable().optional(),
   facultyId: z.number().int().positive().nullable().optional(),
+  allowDuplicateIndex: z.boolean().optional(),
 }).refine((v) => v.studyProgramId !== undefined || (v.smer !== undefined && v.smer.length > 0), {
   message: "Potrebno je navesti smer ili studyProgramId",
 });
