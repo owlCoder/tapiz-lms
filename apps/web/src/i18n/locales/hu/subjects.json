@@ -151,7 +151,8 @@
       "pending": "Bejegyzésre vár",
       "notEntered": "Az oktató még nem vitte be a pontjaidat ebbe a táblázatba.",
       "passed": "Teljesítve",
-      "failed": "Nem teljesítve"
+      "failed": "Nem teljesítve",
+      "passReq": "Átmenő: ≥{{threshold}}"
     }
   },
   "materials": {
@@ -228,6 +229,7 @@
     "scheduled": "Ütemezett",
     "files_one": "{{count}} fájl",
     "files_other": "{{count}} fájl",
+    "edited": "módosítva: {{date}}",
     "readMore": "Tovább",
     "readLess": "Kevesebb",
     "edit": "Szerkesztés",

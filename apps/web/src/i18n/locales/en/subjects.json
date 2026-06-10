@@ -151,7 +151,8 @@
       "pending": "Awaiting entry",
       "notEntered": "The assistant hasn't entered your points in this sheet yet.",
       "passed": "Passed",
-      "failed": "Not passed"
+      "failed": "Not passed",
+      "passReq": "Pass: ≥{{threshold}}"
     }
   },
   "materials": {
@@ -228,6 +229,7 @@
     "scheduled": "Scheduled",
     "files_one": "{{count}} file",
     "files_other": "{{count}} files",
+    "edited": "edited {{date}}",
     "readMore": "Read more",
     "readLess": "Show less",
     "edit": "Edit",

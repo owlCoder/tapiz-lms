@@ -16,7 +16,8 @@ interface StudentPostCardProps {
 }
 
 export function StudentPostCard({ postId }: StudentPostCardProps) {
-  const { t } = useTranslation("subjects");
+  const { t, i18n } = useTranslation("subjects");
+  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
   const [expanded, setExpanded] = useState(false);
   const { showToast } = useToast();
 
@@ -54,9 +55,9 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-[var(--color-txt-1)]">{post.title}</p>
             <p className="mt-0.5 text-[11px] text-[var(--color-txt-4)]">
-              {new Date(post.createdAt).toLocaleDateString("sr-RS", { dateStyle: "long" })}
+              {new Date(post.createdAt).toLocaleDateString(locale, { dateStyle: "long" })}
               {post.updatedAt !== post.createdAt && (
-                <span> · izmenjeno {new Date(post.updatedAt).toLocaleDateString("sr-RS")}</span>
+                <span> · {t("posts.edited", { date: new Date(post.updatedAt).toLocaleDateString(locale) })}</span>
               )}
             </p>
           </div>

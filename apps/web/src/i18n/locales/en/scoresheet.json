@@ -249,7 +249,7 @@
     "avg": "Avg",
     "max": "Max",
     "min": "Min",
-    "passed": "Passed 50%",
+    "passed": "Passed ≥{{threshold}}",
     "distribution": "Distribution",
     "range0": "0–25%",
     "range1": "25–50%",

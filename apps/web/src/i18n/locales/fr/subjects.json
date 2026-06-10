@@ -151,7 +151,8 @@
       "pending": "En attente de saisie",
       "notEntered": "L'assistant n'a pas encore saisi vos points dans cette feuille.",
       "passed": "Validé",
-      "failed": "Non validé"
+      "failed": "Non validé",
+      "passReq": "Réussite : ≥{{threshold}}"
     }
   },
   "materials": {
@@ -228,6 +229,7 @@
     "scheduled": "Planifié",
     "files_one": "{{count}} fichier",
     "files_other": "{{count}} fichiers",
+    "edited": "modifié le {{date}}",
     "readMore": "Lire plus",
     "readLess": "Réduire",
     "edit": "Modifier",

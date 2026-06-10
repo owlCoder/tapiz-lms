@@ -249,7 +249,7 @@
     "avg": "Átlag",
     "max": "Max",
     "min": "Min",
-    "passed": "Átment 50%",
+    "passed": "Átment ≥{{threshold}}",
     "distribution": "Megoszlás",
     "range0": "0–25%",
     "range1": "25–50%",

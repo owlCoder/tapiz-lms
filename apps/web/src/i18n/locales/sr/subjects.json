@@ -151,7 +151,8 @@
       "pending": "Čeka se unos",
       "notEntered": "Asistent još nije uneo vaše poene u ovu tabelu.",
       "passed": "Položeno",
-      "failed": "Nije položeno"
+      "failed": "Nije položeno",
+      "passReq": "Prolaz: ≥{{threshold}}"
     }
   },
   "materials": {
@@ -228,6 +229,7 @@
     "scheduled": "Zakazano",
     "files_one": "{{count}} fajl",
     "files_other": "{{count}} fajlova",
+    "edited": "izmenjeno {{date}}",
     "readMore": "Čitaj više",
     "readLess": "Prikaži manje",
     "edit": "Izmeni",

@@ -14,7 +14,8 @@ interface PostDetailModalProps {
 }
 
 export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
-  const { t } = useTranslation("subjects");
+  const { t, i18n } = useTranslation("subjects");
+  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
   const { data: post, isLoading } = useQuery({
     queryKey: qk.post(postId ?? 0),
     queryFn: () => postService.get(postId!).then(r => r.data),
@@ -53,9 +54,9 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
         <div className="flex flex-col gap-4">
           {/* Metadata */}
           <div className="flex items-center gap-3 text-xs" style={{ color: "var(--color-txt-4)" }}>
-            <span>{new Date(post.createdAt).toLocaleDateString("sr-RS", { dateStyle: "long" })}</span>
+            <span>{new Date(post.createdAt).toLocaleDateString(locale, { dateStyle: "long" })}</span>
             {post.updatedAt !== post.createdAt && (
-              <span>(izmenjeno {new Date(post.updatedAt).toLocaleDateString("sr-RS")})</span>
+              <span>({t("posts.edited", { date: new Date(post.updatedAt).toLocaleDateString(locale) })})</span>
             )}
             <span
               className="px-2 py-0.5 text-[10px] font-semibold"

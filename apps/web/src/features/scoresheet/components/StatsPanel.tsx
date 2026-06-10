@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { numVal } from "../../../utils/scoreSheet";
+import { numVal, effectivePassThreshold } from "../../../utils/scoreSheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 
 export function StatsPanel({ sheet }: { sheet: SheetFull }) {
@@ -31,9 +31,11 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
         const avg = sum / vals.length;
         const max = Math.max(...vals);
         const min = Math.min(...vals);
+        // Effective pass threshold: explicit passThreshold, else 51% of maxPoints.
+        const passThreshold = effectivePassThreshold(col);
         const pass =
-          col.maxPoints != null
-            ? vals.filter((v) => v >= col.maxPoints! * 0.5).length
+          passThreshold != null
+            ? vals.filter((v) => v >= passThreshold).length
             : null;
         const pct =
           col.maxPoints != null && !isNaN(avg)
@@ -97,7 +99,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                     {pass}/{vals.length}
                   </p>
                   <p className="text-[10px] text-gray-400 uppercase tracking-wide">
-                    {t("stats.passed")}
+                    {t("stats.passed", { threshold: formatNumber(passThreshold!) })}
                   </p>
                 </div>
               )}

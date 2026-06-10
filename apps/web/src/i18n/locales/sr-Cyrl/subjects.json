@@ -151,7 +151,8 @@
       "pending": "Чека се унос",
       "notEntered": "Асистент још није унео ваше поене у ову табелу.",
       "passed": "Положено",
-      "failed": "Није положено"
+      "failed": "Није положено",
+      "passReq": "Пролаз: ≥{{threshold}}"
     }
   },
   "materials": {
@@ -228,6 +229,7 @@
     "scheduled": "Заказано",
     "files_one": "{{count}} фајл",
     "files_other": "{{count}} фајлова",
+    "edited": "измењено {{date}}",
     "readMore": "Читај више",
     "readLess": "Прикажи мање",
     "edit": "Измени",

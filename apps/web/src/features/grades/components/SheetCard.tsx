@@ -101,6 +101,11 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                     {passed ? t("grades.card.passed") : t("grades.card.failed")}
                   </span>
                 )}
+                {threshold != null && (
+                  <p className="mt-0.5 text-[10px] text-gray-400">
+                    {t("grades.card.passReq", { threshold: Number.isInteger(threshold) ? threshold : threshold.toFixed(2) })}
+                  </p>
+                )}
                 {isNumeric && col.maxPoints && raw !== "" && (
                   <ScoreBar value={num} max={col.maxPoints} passThreshold={threshold} />
                 )}
