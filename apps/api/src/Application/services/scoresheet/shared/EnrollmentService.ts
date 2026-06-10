@@ -25,10 +25,13 @@ export class EnrollmentService implements IEnrollmentService {
     const enrolledResult = await this.enrollmentQueryRepo.findEnrolledStudents(sheet.subject.id);
     if (!enrolledResult.ok) return enrolledResult;
 
-    const existingIds = new Set(sheet.rows.map(r => r.studentId).filter((id): id is number => id !== null));
+    const enrolledById = new Map(enrolledResult.value.map(s => [s.id, s]));
+    const existingRows = sheet.rows.filter(r => r.studentId !== null);
+    const existingIds = new Set(existingRows.map(r => r.studentId as number));
     const toAdd = enrolledResult.value.filter(s => !existingIds.has(s.id));
 
-    const results = await Promise.all(
+    // Add missing students
+    const addResults = await Promise.all(
       toAdd.map((s, i) =>
         this.rowRepo.addRow({
           sheet,
@@ -39,9 +42,21 @@ export class EnrollmentService implements IEnrollmentService {
         }),
       ),
     );
-
-    const failed = results.find(r => !r.ok);
+    const failed = addResults.find(r => !r.ok);
     if (failed && !failed.ok) return failed;
+
+    // Sync name/index for rows that are linked to an enrolled student but may have stale data
+    await Promise.all(
+      existingRows
+        .filter(r => enrolledById.has(r.studentId as number))
+        .map(r => {
+          const s = enrolledById.get(r.studentId as number)!;
+          const freshName = `${s.lastName} ${s.firstName}`;
+          const freshIndex = `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`;
+          if (r.studentName === freshName && r.indexNumber === freshIndex) return Promise.resolve();
+          return this.rowRepo.updateRow(r.id, { studentName: freshName, indexNumber: freshIndex });
+        }),
+    );
 
     return Ok({ added: toAdd.length });
   }
