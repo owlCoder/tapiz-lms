@@ -43,10 +43,16 @@
       "announcements": "KÖZLEMÉNYEK",
       "materials": "ANYAGOK",
       "quizzes": "KVIZEK",
-      "practical": "GYAKORLATI TEVÉKENYSÉGEK",
-      "attendanceByType": "JELENLÉT ALKALOM TÍPUS SZERINT",
+      "practical": "GYAK. TEV.",
+      "attendanceByType": "JELENLÉT",
       "about": "AZ ALKALMAZÁSRÓL",
-      "officeHours": "FOGADÓÓRÁK"
+      "officeHours": "FOGADÓÓRÁK",
+      "overview": "TÁRGY ÁTTEKINTÉS"
+    },
+    "bento": {
+      "status": "ÁLLAPOT",
+      "atRisk": "típus veszélyben",
+      "allGood": "minden rendben"
     },
     "blocks": {
       "enrollment": "TÁRGYFELVÉTEL",

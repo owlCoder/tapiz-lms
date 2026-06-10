@@ -43,10 +43,16 @@
       "announcements": "OBJAVE",
       "materials": "MATERIJALI",
       "quizzes": "KVIZOVI",
-      "practical": "PRAKTIČNE AKTIVNOSTI",
-      "attendanceByType": "PRISUSTVO PO TIPU NASTAVE",
+      "practical": "PRAKT. AKTIV.",
+      "attendanceByType": "PRISUSTVO",
       "about": "O APLIKACIJI",
-      "officeHours": "KONSULTACIJE"
+      "officeHours": "KONSULTACIJE",
+      "overview": "PREGLED PREDMETA"
+    },
+    "bento": {
+      "status": "STATUS",
+      "atRisk": "tip(ova) ugroženo",
+      "allGood": "sve u redu"
     },
     "blocks": {
       "enrollment": "UPIS NA PREDMETE",

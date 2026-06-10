@@ -43,10 +43,16 @@
       "announcements": "ANNOUNCEMENTS",
       "materials": "MATERIALS",
       "quizzes": "QUIZZES",
-      "practical": "PRACTICAL ACTIVITIES",
-      "attendanceByType": "ATTENDANCE BY SESSION TYPE",
+      "practical": "PRACTICAL",
+      "attendanceByType": "ATTENDANCE",
       "about": "ABOUT APP",
-      "officeHours": "OFFICE HOURS"
+      "officeHours": "OFFICE HOURS",
+      "overview": "SUBJECT OVERVIEW"
+    },
+    "bento": {
+      "status": "STATUS",
+      "atRisk": "type(s) at risk",
+      "allGood": "all good"
     },
     "blocks": {
       "enrollment": "COURSE ENROLLMENT",

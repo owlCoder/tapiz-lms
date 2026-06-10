@@ -12,7 +12,7 @@ import type { Subject } from "../../shared/models/Subject";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useStudentMe } from "../../features/students";
 import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload } from "@tapizlabs/ui";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
@@ -22,11 +22,13 @@ import { StudentMaterialView } from "../../features/materials/components";
 import { StudentQuizView } from "../../features/knowledge";
 import { StudentPracticalView } from "../../features/knowledge";
 import { SectionHeader } from "./dashboard/SectionHeader";
-import { SectionBlock } from "./dashboard/SectionBlock";
 import { StudentOfficeHoursPanel } from "../../features/officeHours";
 import { StudentDashboardHero } from "./dashboard/StudentDashboardHero";
 import { StudentDashboardLoading } from "./dashboard/StudentDashboardLoading";
-import { StudentAttendanceByTypeSection } from "./dashboard/StudentAttendanceByTypeSection";
+import { DashboardBento } from "./dashboard/DashboardBento";
+import { DashboardTabs } from "./dashboard/DashboardTabs";
+import type { DashboardTab } from "./dashboard/DashboardTabs";
+import { AttendanceByTypePanel } from "./dashboard/AttendanceByTypePanel";
 import type { PerTypeData } from "./dashboard/types";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
@@ -47,6 +49,7 @@ export default function StudentDashboard() {
   const [subjectId, setSubjectId] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [activeTab, setActiveTab] = useState<SessionType | null>(null);
+  const [activeContentTab, setActiveContentTab] = useState<string | null>(null);
   const now = useMemo(() => new Date(), []);
 
   const { data: profile } = useStudentMe();
@@ -149,6 +152,62 @@ export default function StudentDashboard() {
   const hasQuizzes = hasFeature("quizzes");
   const hasPractical = hasFeature("practical_activities");
 
+  // ── Content tabs (replace the old vertical stack of sections) ──────────────
+  type TabDescriptor = { id: string; enabled: boolean; label: string; icon: React.ReactNode; render: () => React.ReactNode };
+  const tabDescriptors: TabDescriptor[] = [
+    {
+      id: "announcements", enabled: hasPosts, icon: <Clipboard size={14} />,
+      label: t("student.sections.announcements"),
+      render: () => <div className="p-4.5"><PostList subjectId={subjectId!} isAssistant={false} /></div>,
+    },
+    {
+      id: "materials", enabled: hasMaterials, icon: <Layers size={14} />,
+      label: t("student.sections.materials"),
+      render: () => <div className="p-4.5"><StudentMaterialView subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "quizzes", enabled: hasQuizzes, icon: <CheckSquare size={14} />,
+      label: t("student.sections.quizzes"),
+      render: () => <div className="p-4.5"><StudentQuizView subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "practical", enabled: hasPractical, icon: <FileUpload size={14} />,
+      label: t("student.sections.practical"),
+      render: () => <div className="p-4.5"><StudentPracticalView subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "officeHours", enabled: true, icon: <Book size={14} />,
+      label: t("student.sections.officeHours"),
+      render: () => <div className="p-4.5"><StudentOfficeHoursPanel subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "attendance", enabled: true, icon: <Calendar size={14} />,
+      label: t("student.sections.attendanceByType"),
+      render: () => (
+        <AttendanceByTypePanel
+          perTypeDataList={perTypeDataList}
+          resolvedTab={resolvedTab}
+          activeData={activeData}
+          onTabChange={setActiveTab}
+        />
+      ),
+    },
+  ];
+
+  const enabledTabs = tabDescriptors.filter((d) => d.enabled);
+  const activeContent =
+    activeContentTab && enabledTabs.some((d) => d.id === activeContentTab)
+      ? activeContentTab
+      : enabledTabs[0]?.id ?? "";
+
+  // Only the active tab's content is rendered, so child queries (posts, materials, …) stay lazy.
+  const tabItems: DashboardTab[] = enabledTabs.map((d) => ({
+    id: d.id,
+    label: d.label,
+    icon: d.icon,
+    content: d.id === activeContent ? d.render() : null,
+  }));
+
   const sectionNumber = makeSectionCounter();
 
   return (
@@ -192,70 +251,25 @@ export default function StudentDashboard() {
 
           {loading && <StudentDashboardLoading />}
 
-          {subjectId && hasPosts && (
+          {subjectId && !loading && (
             <section>
-              <SectionHeader number={sectionNumber()} title={t("student.sections.announcements")} />
-              <SectionBlock icon={<Clipboard size={16} />} title={t("student.blocks.announcements")} delay={80}>
-                <div className="p-4.5">
-                  <PostList subjectId={subjectId} isAssistant={false} />
-                </div>
-              </SectionBlock>
+              <SectionHeader number={sectionNumber()} title={t("student.sections.overview")} />
+              <div className="flex flex-col gap-4">
+                <DashboardBento
+                  subject={selectedSubject}
+                  attendancePct={overallAttendancePct}
+                  perTypeDataList={perTypeDataList}
+                />
+                {tabItems.length > 0 && (
+                  <DashboardTabs
+                    items={tabItems}
+                    activeId={activeContent}
+                    onChange={setActiveContentTab}
+                  />
+                )}
+              </div>
             </section>
           )}
-
-          {subjectId && hasMaterials && (
-            <section>
-              <SectionHeader number={sectionNumber()} title={t("student.sections.materials")} />
-              <SectionBlock icon={<Layers size={16} />} title={t("student.blocks.materials")} delay={100}>
-                <div className="p-4.5">
-                  <StudentMaterialView subjectId={subjectId} />
-                </div>
-              </SectionBlock>
-            </section>
-          )}
-
-          {subjectId && hasQuizzes && (
-            <section>
-              <SectionHeader number={sectionNumber()} title={t("student.sections.quizzes")} />
-              <SectionBlock icon={<CheckSquare size={16} />} title={t("student.blocks.quizzes")} delay={110}>
-                <div className="p-4.5">
-                  <StudentQuizView subjectId={subjectId} />
-                </div>
-              </SectionBlock>
-            </section>
-          )}
-
-          {subjectId && hasPractical && (
-            <section>
-              <SectionHeader number={sectionNumber()} title={t("student.sections.practical")} />
-              <SectionBlock icon={<FileUpload size={16} />} title={t("student.blocks.practical")} delay={120}>
-                <div className="p-4.5">
-                  <StudentPracticalView subjectId={subjectId} />
-                </div>
-              </SectionBlock>
-            </section>
-          )}
-
-          {subjectId && (
-            <section>
-              <SectionHeader number={sectionNumber()} title={t("student.sections.officeHours")} />
-              <SectionBlock icon={<Book size={16} />} title={t("student.blocks.officeHours")} delay={130}>
-                <div className="p-4.5">
-                  <StudentOfficeHoursPanel subjectId={subjectId} />
-                </div>
-              </SectionBlock>
-            </section>
-          )}
-
-          <StudentAttendanceByTypeSection
-            loading={loading}
-            subjectId={subjectId}
-            perTypeDataList={perTypeDataList}
-            resolvedTab={resolvedTab}
-            activeData={activeData}
-            onTabChange={setActiveTab}
-            sectionNumber={sectionNumber}
-          />
 
           <section>
             <SectionHeader number={sectionNumber()} title={t("student.sections.about")} />
@@ -266,5 +280,3 @@ export default function StudentDashboard() {
     </Layout>
   );
 }
-
-
