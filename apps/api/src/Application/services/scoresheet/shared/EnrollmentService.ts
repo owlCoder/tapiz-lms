@@ -46,18 +46,24 @@ export class EnrollmentService implements IEnrollmentService {
     if (failed && !failed.ok) return failed;
 
     // Sync name/index for rows that are linked to an enrolled student but may have stale data
+    const rowsToSync = existingRows.filter(r => {
+      if (!enrolledById.has(r.studentId as number)) return false;
+      const s = enrolledById.get(r.studentId as number)!;
+      const freshName = `${s.lastName} ${s.firstName}`;
+      const freshIndex = `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`;
+      return r.studentName !== freshName || r.indexNumber !== freshIndex;
+    });
+
     await Promise.all(
-      existingRows
-        .filter(r => enrolledById.has(r.studentId as number))
-        .map(r => {
-          const s = enrolledById.get(r.studentId as number)!;
-          const freshName = `${s.lastName} ${s.firstName}`;
-          const freshIndex = `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`;
-          if (r.studentName === freshName && r.indexNumber === freshIndex) return Promise.resolve();
-          return this.rowRepo.updateRow(r.id, { studentName: freshName, indexNumber: freshIndex });
-        }),
+      rowsToSync.map(r => {
+        const s = enrolledById.get(r.studentId as number)!;
+        return this.rowRepo.updateRow(r.id, {
+          studentName: `${s.lastName} ${s.firstName}`,
+          indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
+        });
+      }),
     );
 
-    return Ok({ added: toAdd.length });
+    return Ok({ added: toAdd.length, updated: rowsToSync.length });
   }
 }
