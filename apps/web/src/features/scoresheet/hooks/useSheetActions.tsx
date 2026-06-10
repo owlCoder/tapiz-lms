@@ -156,15 +156,6 @@ export function useSheetActions(
     } catch { showToast("Greška pri uvozu studenata.", false); }
   }, [qc, activeSheetId, showToast]);
 
-  const handleAddRow = useCallback(async () => {
-    if (!activeSheetId) return;
-    try {
-      const res = await scoreSheetService.addRow(activeSheetId);
-      qc.setQueryData<SheetFull>(qk.sheet(activeSheetId), (p) =>
-        p ? { ...p, rows: [...p.rows, { ...res.data, computedCells: {} }] } : p);
-    } catch (err) { reportError(err); }
-  }, [qc, activeSheetId, reportError]);
-
   const handleDeleteSheet = useCallback((sheetId: number) => {
     setConfirm({
       title: t("confirm.deleteSheetTitle"), description: t("confirm.deleteSheetDesc"),
@@ -211,11 +202,11 @@ export function useSheetActions(
     setShowExportDialog(true);
   }, [sheet]);
 
-  const handlePdfExportConfirm = useCallback(async (exportColumns: string[]) => {
+  const handlePdfExportConfirm = useCallback(async (exportColumns: string[], title?: string) => {
     if (!sheet) return;
     setExportingPdf(true);
     try {
-      await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API, exportColumns);
+      await exportScoreSheetPdf({ ...sheet, rows: sheet.rows }, PDF_API, exportColumns, title);
       showToast(t("toasts.pdfCreated"), true);
     } catch { showToast(t("toasts.pdfError"), false); }
     finally {
@@ -258,7 +249,7 @@ export function useSheetActions(
     handleRenameCol, handleToggleHide,
     handleDeleteCol, handleDeleteRow, handleEditCol,
     handleAddColumn, handleUnhideAll, handleImportStudents,
-    handleAddRow, handleDeleteSheet, handleCreateSheet,
+    handleDeleteSheet, handleCreateSheet,
     handleExcelExport, handlePdfExport, handlePdfExportConfirm, handleRefetchSheet, handleLockToggle,
     showExportDialog, setShowExportDialog,
   };

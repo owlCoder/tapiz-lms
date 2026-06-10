@@ -232,7 +232,6 @@ export default function ScoreSheetsPage() {
                   onDeleteRow: actions.handleDeleteRow,
                   onRowInfoSave: handleRowInfoSave,
                   onImportStudents: actions.handleImportStudents,
-                  onAddRow: actions.handleAddRow,
                 }}
                 dragHandlers={{
                   dragOverColId,

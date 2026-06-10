@@ -7,17 +7,19 @@ import { Column } from "../../../../shared/models/Column";
 
 interface ExportColumnsDialogProps {
   columns: Column[];
+  defaultTitle: string;
   loading: boolean;
-  onConfirm: (selectedIds: string[]) => void;
+  onConfirm: (selectedIds: string[], title: string) => void;
   onCancel: () => void;
 }
 
-export function ExportColumnsDialog({ columns, loading, onConfirm, onCancel }: ExportColumnsDialogProps) {
+export function ExportColumnsDialog({ columns, defaultTitle, loading, onConfirm, onCancel }: ExportColumnsDialogProps) {
   const { t } = useNamespace("scoresheet");
 
   const visibleCols = columns.filter((c) => !c.isHidden);
   const allIds = visibleCols.map((c) => String(c.id));
 
+  const [title, setTitle] = useState(defaultTitle);
   const [selected, setSelected] = useState<Set<string>>(new Set(allIds));
 
   const toggle = (id: string) =>
@@ -65,6 +67,21 @@ export function ExportColumnsDialog({ columns, loading, onConfirm, onCancel }: E
           <p className="text-xs" style={{ color: "var(--color-txt-3)" }}>
             {t("exportDialog.description")}
           </p>
+
+          {/* Title input — defaults to sheet name */}
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs font-semibold" style={{ color: "var(--color-txt-2)" }}>
+              {t("exportDialog.titleLabel")}
+            </span>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder={t("exportDialog.titlePlaceholder")}
+              maxLength={200}
+              className="px-3 py-1.5 text-xs rounded border border-border bg-ink-100 text-txt-1 focus:outline-none focus:ring-2 focus:ring-primary-300"
+            />
+          </label>
 
           {/* Select all toggle */}
           <label className="flex items-center gap-2 cursor-pointer select-none pb-1" style={{ borderBottom: "1px solid var(--color-border-hi)" }}>
@@ -121,7 +138,7 @@ export function ExportColumnsDialog({ columns, loading, onConfirm, onCancel }: E
                 icon={<Download size={13} />}
                 loading={loading}
                 disabled={selected.size === 0}
-                onClick={() => onConfirm([...selected])}
+                onClick={() => onConfirm([...selected], title)}
               >
                 {t("exportDialog.confirm")}
               </Button>

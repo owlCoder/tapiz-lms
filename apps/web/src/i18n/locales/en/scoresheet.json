@@ -49,7 +49,6 @@
     "saving": "Saving...",
     "unhideAll": "Show all ({{count}})",
     "importStudents": "Import",
-    "addRow": "Row",
     "addCol": "Column"
   },
   "colMenu": {
@@ -191,6 +190,8 @@
   "exportDialog": {
     "title": "Export to PDF",
     "description": "Select the columns you want to include in the PDF.",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Document title",
     "selectAll": "All columns",
     "confirm": "Export PDF"
   },

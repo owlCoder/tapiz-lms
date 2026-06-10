@@ -38,7 +38,7 @@ interface SheetModalsRendererProps {
   sheets: SheetSummary[];
   showExportDialog: boolean;
   exportingPdf: boolean;
-  onExportConfirm: (selectedIds: string[]) => void;
+  onExportConfirm: (selectedIds: string[], title?: string) => void;
   onExportCancel: () => void;
 }
 
@@ -105,6 +105,7 @@ export function SheetModalsRenderer({
       {showExportDialog && sheet && (
         <ExportColumnsDialog
           columns={sheet.columns}
+          defaultTitle={sheet.name}
           loading={exportingPdf}
           onConfirm={onExportConfirm}
           onCancel={onExportCancel}

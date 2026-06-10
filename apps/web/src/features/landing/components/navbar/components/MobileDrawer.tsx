@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FileText } from "@tapizlabs/ui";
+import { LanguageSwitcher } from "../../../../../shared/components/ui/LanguageSwitcher";
 import type { NavbarItem, NavbarTranslationFn } from "../types";
 
 type MobileDrawerProps = {
@@ -52,6 +53,12 @@ export function MobileDrawer({ dashboardHref, isAuthenticated, isLoading, naviga
             <span className="text-[color:var(--landing-accent)] opacity-80"><FileText size={14} /></span>
             {t("navbar.newsroom")}
           </Link>
+
+          <div className="my-2 border-t border-[color:var(--landing-border)]" />
+          <div className="px-3 py-2 font-mono text-[10px] font-bold tracking-widest text-[color:var(--landing-subtle)]">{t("navbar.sections.language")}</div>
+          <div className="px-1 pb-2">
+            <LanguageSwitcher variant="full" />
+          </div>
 
           <div className="my-2 border-t border-[color:var(--landing-border)]" />
 

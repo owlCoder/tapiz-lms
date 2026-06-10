@@ -49,7 +49,6 @@
     "saving": "Čuvanje...",
     "unhideAll": "Prikaži sve ({{count}})",
     "importStudents": "Uvoz",
-    "addRow": "Red",
     "addCol": "Kolona"
   },
   "colMenu": {
@@ -191,6 +190,8 @@
   "exportDialog": {
     "title": "Izvoz u PDF",
     "description": "Odaberite kolone koje želite da uključite u PDF.",
+    "titleLabel": "Naslov",
+    "titlePlaceholder": "Naslov dokumenta",
     "selectAll": "Sve kolone",
     "confirm": "Izvezi PDF"
   },

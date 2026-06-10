@@ -32,7 +32,6 @@ interface SheetRowActions {
   onDeleteRow: (id: number) => void;
   onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
   onImportStudents: () => void;
-  onAddRow: () => void;
 }
 
 interface SheetDragHandlers {
@@ -167,7 +166,6 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
             onRowInfoSave={isReadOnly ? () => {} : rowActions.onRowInfoSave}
             onUnhideAll={columnActions.onUnhideAll}
             onImportStudents={isReadOnly ? noop : rowActions.onImportStudents}
-            onAddRow={isReadOnly ? noop : rowActions.onAddRow}
             onAddCol={isReadOnly ? noop : columnActions.onAddCol}
             rows={processedRows}
             searchQuery={searchQuery} onSearchChange={setSearchQuery}

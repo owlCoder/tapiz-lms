@@ -36,7 +36,6 @@ interface Props {
   onRowInfoSave: (rowId: number, studentName: string | null, indexNumber: string | null) => void;
   onUnhideAll: () => void;
   onImportStudents: () => void;
-  onAddRow: () => void;
   onAddCol: () => void;
   onLockToggle: () => void;
   onToggleFilter: () => void;
@@ -73,7 +72,6 @@ export function SheetGrid({  sheet,
   onRowInfoSave,
   onUnhideAll,
   onImportStudents,
-  onAddRow,
   onAddCol,
   onLockToggle,
   onToggleFilter,
@@ -140,7 +138,6 @@ export function SheetGrid({  sheet,
         onUnhideAll={onUnhideAll}
         onToggleFilter={onToggleFilter}
         onImportStudents={onImportStudents}
-        onAddRow={onAddRow}
         onAddCol={onAddCol}
         onLockToggle={onLockToggle}
       />

@@ -49,7 +49,6 @@
     "saving": "Mentés...",
     "unhideAll": "Összes megjelenítése ({{count}})",
     "importStudents": "Importálás",
-    "addRow": "Sor",
     "addCol": "Oszlop"
   },
   "colMenu": {
@@ -191,6 +190,8 @@
   "exportDialog": {
     "title": "Exportálás PDF-be",
     "description": "Válassza ki a PDF-be felvenni kívánt oszlopokat.",
+    "titleLabel": "Cím",
+    "titlePlaceholder": "Dokumentum címe",
     "selectAll": "Minden oszlop",
     "confirm": "PDF exportálása"
   },

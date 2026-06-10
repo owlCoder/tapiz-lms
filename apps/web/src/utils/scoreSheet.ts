@@ -173,7 +173,8 @@ export function applyFormulas(
     const colValues = buildColValues();
     formulaCols.forEach(fc => {
       const computed = evalFormula(fc.formula!, colValues);
-      const newVal = computed !== null ? String(computed) : "";
+      // Round to 2 decimals to strip float noise (e.g. 71.21000000000001 -> 71.21).
+      const newVal = computed !== null ? String(Math.round(computed * 100) / 100) : "";
       if (newVal !== result[fc.id]) { result[fc.id] = newVal; changed = true; }
     });
     if (!changed) break;
@@ -198,6 +199,7 @@ export async function exportScoreSheetPdf(
   sheet: ExportSheet,
   PDF_API: string,
   exportColumns?: string[],
+  title?: string,
 ): Promise<void> {
   const visCols = sheet.columns.filter(c => !c.isHidden);
 
@@ -206,6 +208,7 @@ export async function exportScoreSheetPdf(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       name: sheet.name,
+      ...(title && title.trim() ? { title: title.trim() } : {}),
       academicYear: sheet.academicYear,
       ...(exportColumns && exportColumns.length > 0 ? { exportColumns } : {}),
 

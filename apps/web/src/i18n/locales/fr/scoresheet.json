@@ -49,7 +49,6 @@
     "saving": "Enregistrement...",
     "unhideAll": "Tout afficher ({{count}})",
     "importStudents": "Importer",
-    "addRow": "Ligne",
     "addCol": "Colonne"
   },
   "colMenu": {
@@ -191,6 +190,8 @@
   "exportDialog": {
     "title": "Exporter en PDF",
     "description": "Sélectionnez les colonnes à inclure dans le PDF.",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Titre du document",
     "selectAll": "Toutes les colonnes",
     "confirm": "Exporter PDF"
   },
