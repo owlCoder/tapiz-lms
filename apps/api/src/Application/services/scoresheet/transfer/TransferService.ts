@@ -15,7 +15,7 @@ export class TransferService implements ITransferService {
     private accessHelper: IAccessHelper,
   ) {}
 
-  async transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[]): Promise<Result<ScoreTransferResultDto>> {
+  async transferPoints(assistantId: number, sourceSheetId: number, targetSheetId: number, columnMapping: ScoreTransferColumnMappingDto[], studentIds?: number[]): Promise<Result<ScoreTransferResultDto>> {
     const [srcResult, tgtResult] = await Promise.all([
       this.sheetBaseRepo.getSheetFull(sourceSheetId),
       this.sheetBaseRepo.getSheetFull(targetSheetId),
@@ -31,12 +31,14 @@ export class TransferService implements ITransferService {
       return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const tgtRowByStudent = new Map(tgt.rows.filter(r => r.studentId).map(r => [r.studentId, r]));
+    const selectedStudents = studentIds && studentIds.length > 0 ? new Set(studentIds) : null;
 
     const cellsToUpsert: ScoreCellValueDto[] = [];
     const rowIdsToUpdate = new Set<number>();
 
     for (const srcRow of src.rows) {
       if (!srcRow.studentId) continue;
+      if (selectedStudents && !selectedStudents.has(srcRow.studentId)) continue;
       const tgtRow = tgtRowByStudent.get(srcRow.studentId);
       if (!tgtRow) continue;
       for (const { sourceColId, targetColId } of columnMapping) {

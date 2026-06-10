@@ -69,6 +69,11 @@ export const addRowSchema = z.object({
   indexNumber: z.string().nullable().optional(),
 });
 
+export const updateRowSchema = z.object({
+  studentName: z.string().max(200).nullable().optional(),
+  indexNumber: z.string().max(50).nullable().optional(),
+});
+
 export const transferSchema = z.object({
   sourceSheetId: z.number().int().positive(),
   targetSheetId: z.number().int().positive(),
@@ -76,6 +81,7 @@ export const transferSchema = z.object({
     sourceColId: z.number().int().positive(),
     targetColId: z.number().int().positive(),
   })),
+  studentIds: z.array(z.number().int().positive()).optional(),
 });
 
 export const sheetIdParamSchema = z.object({
