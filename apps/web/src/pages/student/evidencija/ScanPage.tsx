@@ -148,7 +148,7 @@ export default function ScanPage() {
                 <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary-400 rounded-bl-lg" />
                 <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary-400 rounded-br-lg" />
                 <div
-                  className="absolute left-0 right-0 h-0.5 bg-primary-400/70 [animation:scan-line_2s_ease-in-out_infinite]"
+                  className="absolute left-0 right-0 h-0.5 bg-primary-400/70 animate-[scan-line_2s_ease-in-out_infinite]"
                 />
               </div>
             </div>
