@@ -52,6 +52,23 @@ export class RowService implements IRowService {
     return result;
   }
 
+  async updateRowInfo(
+    assistantId: number, rowId: number,
+    studentName: string | null | undefined, indexNumber: string | null | undefined,
+  ): Promise<Result<void>> {
+    const rowResult = await this.rowRepo.findRowById(rowId);
+    if (!rowResult.ok) return rowResult;
+    if (!rowResult.value) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
+      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+    const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
+    const patch: Partial<ScoreRow> = {};
+    if (studentName !== undefined) patch.studentName = studentName;
+    if (indexNumber !== undefined) patch.indexNumber = indexNumber;
+    return this.rowRepo.updateRow(rowId, patch);
+  }
+
   // used internally by transferPoints
   async updateRow(rowId: number, data: Partial<ScoreRow>): Promise<Result<void>> {
     return this.rowRepo.updateRow(rowId, data);
