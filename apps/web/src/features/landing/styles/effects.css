@@ -3037,7 +3037,7 @@ html:not(.dark) .lp-page {
   .lp-nav-shell { grid-template-columns: auto auto; justify-content: space-between; }
   .lp-nav-links { display: none; }
   .lp-mobile-menu { display: inline-grid; }
-  .lp-lang, .lp-login-link, .lp-nav-primary { display: none; }
+  .lp-login-link, .lp-nav-primary { display: none; }
   .lp-hero-layout { grid-template-columns: 1fr; }
   .lp-hero-copy { max-width: 54rem; }
   .lp-hero h1 { max-width: 14ch; }
