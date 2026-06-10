@@ -233,7 +233,11 @@
     "goToBanks": "Банке питања",
     "noSubmissions": "Нема предаја.",
     "attemptsCount": "{{count}} покушаја",
-    "answersUnavailable": "Детаљи одговора нису доступни јер су питања обрисана."
+    "answersUnavailable": "Детаљи одговора нису доступни јер су питања обрисана.",
+    "liveLabel": "УЖИВО",
+    "liveJustNow": "управо",
+    "liveSecondsAgo": "пре {{count}}s",
+    "liveMinutesAgo": "пре {{count}} мин"
   },
   "practical": {
     "allActivities": "Све активности",
@@ -311,4 +315,3 @@
     "errorQuizClosed": "Рок за предају квиза је истекао"
   }
 }
-

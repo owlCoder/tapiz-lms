@@ -11,7 +11,7 @@ import { SheetModalsRenderer } from "../../../features/scoresheet";
 import { PageHeader } from "@tapizlabs/ui";
 import { applyFormulas } from "../../../utils/scoreSheet";
 import { useSheets, useSheet } from "../../../features/scoresheet";
-import { useCellSaveQueue, useColumnDragDrop, useSheetFilter } from "../../../features/scoresheet";
+import { useCellSaveQueue, useColumnDragDrop, useSheetFilter, useRowInfoSave } from "../../../features/scoresheet";
 import { useSheetActions } from "../../../features/scoresheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { Button } from "@tapizlabs/ui";
@@ -20,6 +20,11 @@ import { BaseModal } from "@tapizlabs/ui";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
 import { VersionHistoryContent } from "../../../features/scoresheet";
 import { InfoBanner } from "@tapizlabs/ui";
+import { useQuery } from "@tanstack/react-query";
+import { quizService } from "@tapizlabs/sdk/knowledge";
+import { qk } from "../../../shared/queryKeys";
+
+const SHEET_LIVE_REFETCH_MS = 120_000;
 
 export default function ScoreSheetsPage() {
   const { t } = useTranslation("scoresheet");
@@ -30,7 +35,27 @@ export default function ScoreSheetsPage() {
   const [showBulkImport, setShowBulkImport] = useState(false);
 
   const { data: sheets = [], isLoading: loadingSheets } = useSheets(subjectId);
-  const { data: rawSheet, isLoading: loadingSheet } = useSheet(activeSheetId);
+
+  // Lightweight quiz check: first page, limited to 20 items, stale after 2 min.
+  // Used only to decide whether sheet should auto-refresh (open quiz = teacher is live).
+  const { data: quizPage } = useQuery({
+    queryKey: [...qk.quizzes(subjectId ?? 0), 1],
+    queryFn: () => quizService.list(subjectId!, 1, 20).then(r => r.data),
+    enabled: subjectId !== null,
+    staleTime: 2 * 60 * 1000,
+  });
+  const hasOpenQuiz = useMemo(
+    () => (quizPage?.data ?? []).some(q => q.status === "open"),
+    [quizPage],
+  );
+
+  const { savingCell, handleCellSave } = useCellSaveQueue(activeSheetId);
+  const { handleRowInfoSave } = useRowInfoSave(activeSheetId);
+
+  // Auto-refresh the sheet when a quiz is live, but pause while the user is typing/saving
+  // to avoid clobbering optimistic cell edits in progress.
+  const sheetRefetchInterval = hasOpenQuiz && !savingCell ? SHEET_LIVE_REFETCH_MS : false;
+  const { data: rawSheet, isLoading: loadingSheet } = useSheet(activeSheetId, { refetchIntervalMs: sheetRefetchInterval });
 
   const sheet = useMemo<SheetFull | null>(() => {
     if (!rawSheet) return null;
@@ -58,7 +83,6 @@ export default function ScoreSheetsPage() {
     matchCount,
   } = useSheetFilter(sheet?.rows ?? [], numberCols);
 
-  const { savingCell, handleCellSave } = useCellSaveQueue(activeSheetId);
   const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId);
 
   const actions = useSheetActions(activeSheetId, subjectId, sheet, sheets, setActiveSheetId);
@@ -206,6 +230,7 @@ export default function ScoreSheetsPage() {
                 rowActions={{
                   onCellSave: handleCellSave,
                   onDeleteRow: actions.handleDeleteRow,
+                  onRowInfoSave: handleRowInfoSave,
                   onImportStudents: actions.handleImportStudents,
                   onAddRow: actions.handleAddRow,
                 }}

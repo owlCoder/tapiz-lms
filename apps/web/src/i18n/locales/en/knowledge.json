@@ -233,7 +233,11 @@
     "goToBanks": "Question banks",
     "noSubmissions": "No submissions.",
     "attemptsCount": "{{count}} attempts",
-    "answersUnavailable": "Answer details unavailable — questions have been deleted."
+    "answersUnavailable": "Answer details unavailable — questions have been deleted.",
+    "liveLabel": "LIVE",
+    "liveJustNow": "just now",
+    "liveSecondsAgo": "{{count}}s ago",
+    "liveMinutesAgo": "{{count}}m ago"
   },
   "practical": {
     "allActivities": "All activities",
@@ -311,4 +315,3 @@
     "errorQuizClosed": "The quiz submission deadline has passed"
   }
 }
-

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { qk } from "../../../../shared/queryKeys";
 import { BarChart, FileText } from "@tapizlabs/ui";
 import { quizService } from "@tapizlabs/sdk/knowledge";
+import type { QuizStatus } from "../../models/Quiz";
 import { QuizQuestionStats } from "./QuizQuestionStats";
 import {
   DistributionChart,
@@ -12,25 +13,34 @@ import {
   groupByStudent,
 } from "./quiz-results";
 
+const LIVE_REFETCH_INTERVAL_MS = 60_000;
+
 interface QuizResultsProps {
   quizId: number;
   quizTitle: string;
+  quizStatus?: QuizStatus;
 }
 
 type ResultsTab = "submissions" | "question-stats";
 
-export function QuizResults({ quizId, quizTitle }: QuizResultsProps) {
+export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps) {
   const { t } = useTranslation("knowledge");
   const [activeTab, setActiveTab] = useState<ResultsTab>("submissions");
   const [expandedStudentId, setExpandedStudentId] = useState<number | null>(null);
   const [viewAttemptId, setViewAttemptId] = useState<number | null>(null);
+  const isLive = quizStatus === "open";
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, dataUpdatedAt } = useQuery({
     queryKey: qk.quizResults(quizId),
     queryFn: () => quizService.getResults(quizId).then((response) => response.data),
+    refetchInterval: isLive ? LIVE_REFETCH_INTERVAL_MS : false,
   });
 
   const groups = useMemo(() => groupByStudent(data?.submissions ?? []), [data?.submissions]);
+
+  const lastUpdatedLabel = dataUpdatedAt
+    ? new Date(dataUpdatedAt).toLocaleTimeString()
+    : null;
 
   if (isLoading) return <QuizResultsSkeleton />;
   if (!data) return null;
@@ -38,8 +48,21 @@ export function QuizResults({ quizId, quizTitle }: QuizResultsProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-1 text-sm font-semibold text-txt-1">{quizTitle}</h3>
-        <p className="text-xs text-txt-4">{t("quiz.resultsSubtitle")}</p>
+        <div className="flex items-center gap-2">
+          <h3 className="mb-1 text-sm font-semibold text-txt-1">{quizTitle}</h3>
+          {isLive && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              {t("quiz.liveLabel")}
+            </span>
+          )}
+        </div>
+        <p className="text-xs text-txt-4">
+          {t("quiz.resultsSubtitle")}
+          {isLive && lastUpdatedLabel && (
+            <span className="ml-2 text-gray-400">{lastUpdatedLabel}</span>
+          )}
+        </p>
       </div>
 
       <div className="w-fit rounded-xl bg-gray-100 p-1">

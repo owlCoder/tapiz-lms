@@ -12,12 +12,13 @@ export function useSheets(subjectId: number | null) {
   });
 }
 
-export function useSheet(sheetId: number | null) {
+export function useSheet(sheetId: number | null, opts?: { refetchIntervalMs?: number | false }) {
   return useQuery({
     queryKey: qk.sheet(sheetId!),
     queryFn: () => scoreSheetService.get(sheetId!).then((r) => r.data),
     enabled: sheetId !== null,
     staleTime: 30 * 1000,
+    refetchInterval: opts?.refetchIntervalMs ?? false,
   });
 }
 

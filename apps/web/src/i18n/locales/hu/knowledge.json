@@ -233,7 +233,11 @@
     "goToBanks": "Kérdésbankok",
     "noSubmissions": "Nincs beküldés.",
     "attemptsCount": "{{count}} kísérlet",
-    "answersUnavailable": "A válasz részletei nem elérhetők — a kérdések törölve lettek."
+    "answersUnavailable": "A válasz részletei nem elérhetők — a kérdések törölve lettek.",
+    "liveLabel": "ÉLŐ",
+    "liveJustNow": "most",
+    "liveSecondsAgo": "{{count}} mp-cel ezelőtt",
+    "liveMinutesAgo": "{{count}} perccel ezelőtt"
   },
   "practical": {
     "allActivities": "Összes tevékenység",

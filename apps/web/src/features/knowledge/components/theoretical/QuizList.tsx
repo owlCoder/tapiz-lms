@@ -30,7 +30,7 @@ export function QuizList({ subjectId }: Props) {
         >
           {t("quiz.allQuizzes")}
         </Button>
-        {quiz && <QuizResults quizId={manager.viewResultsId} quizTitle={quiz.title} />}
+        {quiz && <QuizResults quizId={manager.viewResultsId} quizTitle={quiz.title} quizStatus={quiz.status} />}
       </div>
     );
   }

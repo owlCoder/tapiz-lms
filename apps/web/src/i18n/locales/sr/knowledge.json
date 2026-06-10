@@ -233,7 +233,11 @@
     "goToBanks": "Banke pitanja",
     "noSubmissions": "Nema predaja.",
     "attemptsCount": "{{count}} pokušaja",
-    "answersUnavailable": "Detalji odgovora nisu dostupni jer su pitanja obrisana."
+    "answersUnavailable": "Detalji odgovora nisu dostupni jer su pitanja obrisana.",
+    "liveLabel": "UŽIVO",
+    "liveJustNow": "upravo",
+    "liveSecondsAgo": "pre {{count}}s",
+    "liveMinutesAgo": "pre {{count}} min"
   },
   "practical": {
     "allActivities": "Sve aktivnosti",
@@ -311,4 +315,3 @@
     "errorQuizClosed": "Rok za predaju kviza je istekao"
   }
 }
-

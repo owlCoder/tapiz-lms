@@ -233,7 +233,11 @@
     "goToBanks": "Banques de questions",
     "noSubmissions": "Aucune soumission.",
     "attemptsCount": "{{count}} tentatives",
-    "answersUnavailable": "Détails des réponses indisponibles — les questions ont été supprimées."
+    "answersUnavailable": "Détails des réponses indisponibles — les questions ont été supprimées.",
+    "liveLabel": "EN DIRECT",
+    "liveJustNow": "à l'instant",
+    "liveSecondsAgo": "il y a {{count}}s",
+    "liveMinutesAgo": "il y a {{count}} min"
   },
   "practical": {
     "allActivities": "Toutes les activités",
