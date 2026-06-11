@@ -1,5 +1,5 @@
 import apiClient from "../../client/apiClient";
-import { FALLBACK_PLAN_CATALOG, type PlanCatalog } from "../../contracts/plan/models/planConfig";
+import { FALLBACK_PLAN_CATALOG, type PlanCatalog, type PlanDefinitionDto, type UpdatePlanDefinitionPayload, type CreatePlanDefinitionPayload } from "../../contracts/plan/models/planConfig";
 import { PLAN_BASES } from "../../contracts/plan/models/planData";
 
 export const planService = {
@@ -13,4 +13,14 @@ export const planService = {
     institution: FALLBACK_PLAN_CATALOG.limits.institution.features,
   }),
   getPlanBases: () => PLAN_BASES,
+
+  // Admin-only methods
+  adminListPlans: async (): Promise<PlanDefinitionDto[]> =>
+    apiClient.get<PlanDefinitionDto[]>("/admin/plans").then((res) => res.data),
+  adminGetPlan: async (id: number): Promise<PlanDefinitionDto> =>
+    apiClient.get<PlanDefinitionDto>(`/admin/plans/${id}`).then((res) => res.data),
+  adminUpdatePlan: async (id: number, payload: UpdatePlanDefinitionPayload): Promise<PlanDefinitionDto> =>
+    apiClient.put<PlanDefinitionDto>(`/admin/plans/${id}`, payload).then((res) => res.data),
+  adminCreatePlan: async (payload: CreatePlanDefinitionPayload): Promise<PlanDefinitionDto> =>
+    apiClient.post<PlanDefinitionDto>("/admin/plans", payload).then((res) => res.data),
 };

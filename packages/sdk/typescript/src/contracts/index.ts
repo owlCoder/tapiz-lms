@@ -27,3 +27,4 @@ export * from "./posts/models/PostSummaryDto";
 export * from "./settings/models/settingsModels";
 export * from "./settings/schemas/settingsSchemas";
 export * from "./todos/models/TodoDto";
+export type { PlanDefinitionDto, UpdatePlanDefinitionPayload, CreatePlanDefinitionPayload } from "./plan/models/planConfig";
