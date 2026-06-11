@@ -14,7 +14,12 @@ import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocumen
 const API_VERSION = process.env.API_VERSION ?? "0.0.0";
 
 export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[0]): void {
-  const routers = buildContainer(db);
+  const { routers, planDefinitionService } = buildContainer(db);
+
+  app.use("*", (c, next) => {
+    c.set("planDefinitionService", planDefinitionService);
+    return next();
+  });
 
   app.route("/auth", routers.auth);
   app.route("/sessions", routers.session);
@@ -32,6 +37,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/knowledge", routers.knowledge);
   app.route("/institutions", routers.institution);
   app.route("/admin/licenses", routers.adminLicenses);
+  app.route("/admin/plans", routers.adminPlans);
   app.route("/admin", routers.admin);
   app.route("/faculty-manager", routers.facultyManager);
   app.route("/versions", routers.versionHistory);

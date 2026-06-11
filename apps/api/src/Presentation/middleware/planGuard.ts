@@ -1,7 +1,14 @@
 import { createMiddleware } from "hono/factory";
 import type { FeatureKey, PlanType } from "../../Domain/types";
-import { hasPlanFeature, PLAN_RANK } from "../../Domain/types";
+import { PLAN_RANK } from "../../Domain/types";
 import { getLicenseSnapshot, snapshotIsUsable, strongestSnapshot } from "../../Infrastructure/cache/licenseCache";
+import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
+
+declare module "hono" {
+  interface ContextVariableMap {
+    planDefinitionService: IPlanDefinitionService;
+  }
+}
 
 function strongestPlan(a: PlanType, b: PlanType): PlanType {
   return PLAN_RANK[a] >= PLAN_RANK[b] ? a : b;
@@ -24,7 +31,12 @@ export const requireFeature = (feature: FeatureKey) =>
       plan = snapshotIsUsable(snapshot) ? strongestPlan(snapshot.plan, "starter") : "starter";
     }
 
-    if (!hasPlanFeature(plan, feature)) {
+    const planDefService = c.get("planDefinitionService");
+    const planDef = await planDefService.getPlanByName(plan);
+    const features: string[] = planDef.ok && planDef.value ? planDef.value.features : [];
+    const hasFeature = features.includes("*") || features.includes(feature);
+
+    if (!hasFeature) {
       return c.json(
         { message: `Ova funkcionalnost nije dostupna na ${plan} planu.` },
         403,
