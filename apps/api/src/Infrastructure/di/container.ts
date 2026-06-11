@@ -38,7 +38,15 @@ import { createDocumentRouter }       from "../../Presentation/routes/documents/
 import { createDocumentFolderRouter } from "../../Presentation/routes/documents/documentFolderRoutes";
 import { createPlanRouter }          from "../../Presentation/routes/plan/planRoutes";
 import { createAdminLicenseRouter }  from "../../Presentation/routes/admin/adminLicenseRoutes";
+import { createAdminPlanRouter }     from "../../Presentation/routes/admin/adminPlanRoutes";
 import { createLicenseRouter }       from "../../Presentation/routes/license/licenseRoutes";
+
+import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
+
+export interface AppContainer {
+  routers: AppRouters;
+  planDefinitionService: IPlanDefinitionService;
+}
 
 export interface AppRouters {
   auth:              Hono;
@@ -72,10 +80,11 @@ export interface AppRouters {
   documentFolders: Hono;
   plans:           Hono;
   adminLicenses:   Hono;
+  adminPlans:      Hono;
   licenses:        Hono;
 }
 
-export function buildContainer(db: Db): AppRouters {
+export function buildContainer(db: Db): AppContainer {
   const logger = createLogger();
   setAppLogger(logger);
   setValkeyLogger(logger);
@@ -89,7 +98,7 @@ export function buildContainer(db: Db): AppRouters {
     scoreCellRepo: repos.cellRepo,
   });
 
-  return {
+  const routers: AppRouters = {
     auth:            createAuthRouter(services.authService, services.twoFactorService),
     attendance:      createAttendanceRouter(services.attendanceService),
     assistant:      createAssistantRouter(services.assistantService),
@@ -119,10 +128,12 @@ export function buildContainer(db: Db): AppRouters {
     activityLog:    createActivityLogRouter(services.activityLogService),
     documents:      createDocumentRouter(services.documentService),
     documentFolders: createDocumentFolderRouter(services.documentFolderService),
-    plans:           createPlanRouter(),
+    plans:           createPlanRouter(services.planDefinitionService),
     adminLicenses:   createAdminLicenseRouter(services.licenseService),
+    adminPlans:      createAdminPlanRouter(services.planDefinitionService),
     licenses:        createLicenseRouter(services.licenseService),
   };
+  return { routers, planDefinitionService: services.planDefinitionService };
 }
 
 export function startWorkers(): void {

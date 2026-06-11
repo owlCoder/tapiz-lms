@@ -800,3 +800,15 @@ CREATE TABLE document_shares (
   created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT document_shares_target_check CHECK ((document_id IS NOT NULL) <> (folder_id IS NOT NULL))
 );
+
+-- ── plan_definitions ─────────────────────────────────────────
+CREATE TABLE plan_definitions (
+  id           SERIAL       PRIMARY KEY,
+  name         VARCHAR(32)  NOT NULL,
+  label        VARCHAR(64)  NOT NULL,
+  features     JSONB        NOT NULL DEFAULT '[]',
+  max_subjects INTEGER,
+  sort_order   INTEGER      NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);

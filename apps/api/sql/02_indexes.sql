@@ -320,3 +320,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS document_shares_document_assistant_unique ON d
 CREATE UNIQUE INDEX IF NOT EXISTS document_shares_folder_assistant_unique   ON document_shares (folder_id, assistant_id);
 -- "Shared with me" lookup
 CREATE INDEX IF NOT EXISTS idx_document_shares_assistant ON document_shares (assistant_id);
+
+-- ── plan_definitions ─────────────────────────────────────────
+CREATE UNIQUE INDEX IF NOT EXISTS plan_definitions_name_unique ON plan_definitions (name);
