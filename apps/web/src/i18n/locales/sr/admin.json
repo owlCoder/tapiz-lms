@@ -112,6 +112,9 @@
       "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
       "deactivateLabel": "Deaktiviraj",
       "activateLabel": "Aktiviraj"
+    },
+    "toasts": {
+      "toggleError": "Greška pri promeni statusa asistenta"
     }
   },
   "faculties": {
@@ -325,6 +328,9 @@
         "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
         "deactivateLabel": "Deaktiviraj",
         "activateLabel": "Aktiviraj"
+      },
+      "toasts": {
+        "toggleError": "Greška pri promeni statusa asistenta"
       }
     },
     "students": {

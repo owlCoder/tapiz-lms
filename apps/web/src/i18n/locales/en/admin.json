@@ -112,6 +112,9 @@
       "activateDesc": "Assistant will be able to sign in again.",
       "deactivateLabel": "Deactivate",
       "activateLabel": "Activate"
+    },
+    "toasts": {
+      "toggleError": "Failed to update assistant status"
     }
   },
   "faculties": {
@@ -325,6 +328,9 @@
         "activateDesc": "Assistant will be able to sign in again.",
         "deactivateLabel": "Deactivate",
         "activateLabel": "Activate"
+      },
+      "toasts": {
+        "toggleError": "Failed to update assistant status"
       }
     },
     "students": {

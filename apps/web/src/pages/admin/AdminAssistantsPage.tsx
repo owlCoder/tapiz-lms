@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "../../shared/hooks/useToast";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
@@ -21,6 +22,7 @@ interface PageResult { data: AssistantRow[]; total: number; page: number; totalP
 export default function AdminAssistantsPage() {
   const { t } = useTranslation("admin");
   const qc = useQueryClient();
+  const { showToast } = useToast();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [filterUnivId, setFilterUnivId] = useState<number | null>(null);
@@ -65,6 +67,7 @@ export default function AdminAssistantsPage() {
   const activateMutation = useMutation({
     mutationFn: ({ id, isActive }: { id: number; isActive: boolean }) => adminService.activateAssistant(id, isActive),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setConfirmToggle(null); },
+    onError: () => showToast(t("assistants.toasts.toggleError"), false),
   });
 
   const instMutation = useMutation({

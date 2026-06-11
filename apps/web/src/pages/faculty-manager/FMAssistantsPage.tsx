@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "../../shared/hooks/useToast";
 import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
@@ -24,6 +25,7 @@ import {
 export default function FMAssistantsPage() {
   const { t } = useTranslation("admin");
   const qc = useQueryClient();
+  const { showToast } = useToast();
   const [showCreate, setShowCreate] = useState(false);
   const [createForm, setCreateForm] = useState(EMPTY_FM_ASSISTANT_CREATE);
   const [editTarget, setEditTarget] = useState<FMAssistantRow | null>(null);
@@ -85,6 +87,7 @@ export default function FMAssistantsPage() {
   const activateMutation = useMutation({
     mutationFn: ({ id, isActive }: { id: number; isActive: boolean }) => facultyManagerService.activateAssistant(id, isActive),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["fm", "assistants"] }); setConfirmToggle(null); },
+    onError: () => showToast(t("fm.assistants.toasts.toggleError"), false),
   });
 
   const openEdit = (a: FMAssistantRow) => {

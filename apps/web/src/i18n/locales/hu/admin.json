@@ -112,6 +112,9 @@
       "activateDesc": "Az oktató ismét be tud majd jelentkezni.",
       "deactivateLabel": "Deaktiválás",
       "activateLabel": "Aktiválás"
+    },
+    "toasts": {
+      "toggleError": "Nem sikerült frissíteni az asszisztens állapotát"
     }
   },
   "faculties": {
@@ -325,6 +328,9 @@
         "activateDesc": "Az asszisztens ismét be tud majd jelentkezni.",
         "deactivateLabel": "Deaktiválás",
         "activateLabel": "Aktiválás"
+      },
+      "toasts": {
+        "toggleError": "Nem sikerült frissíteni az asszisztens állapotát"
       }
     },
     "students": {
