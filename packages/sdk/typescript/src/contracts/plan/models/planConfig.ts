@@ -87,3 +87,27 @@ export const PLAN_ACCENTS: Record<PlanType, string> = {
   pro: "var(--color-primary-300)",
   institution: "#534AB7",
 };
+
+export interface PlanDefinitionDto {
+  id: number;
+  name: string;
+  label: string;
+  features: string[];
+  maxSubjects: number | null;
+  sortOrder: number;
+}
+
+export interface UpdatePlanDefinitionPayload {
+  label?: string;
+  features?: string[];
+  maxSubjects?: number | null;
+  sortOrder?: number;
+}
+
+export interface CreatePlanDefinitionPayload {
+  name: string;
+  label: string;
+  features: string[];
+  maxSubjects?: number | null;
+  sortOrder?: number;
+}
