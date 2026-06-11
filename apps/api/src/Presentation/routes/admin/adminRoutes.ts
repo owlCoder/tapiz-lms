@@ -5,6 +5,7 @@ import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import type { IAdminService } from "../../../Domain/services/admin/IAdminService";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
+import { logRouteAudit } from "../shared/auditRouteHelper";
 import {
   createFacultyManagerSchema, updateFacultyManagerSchema, activateSchema,
   updateInstitutionSchema, updateStudentFacultySchema,
@@ -39,8 +40,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const result = await adminService.createFacultyManager(body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { passwordHash: _, ...safe } = result.value;
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "manager_created", entityType: "faculty_manager", entityId: safe.id });
+    await logRouteAudit(c, auditService, { facultyId: body.facultyId ?? null, action: "manager_created", entityType: "faculty_manager", entityId: safe.id });
     return c.json(safe, 201);
   });
 
@@ -71,8 +71,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const { id } = parseParams(c, idParamSchema);
     const result = await adminService.deleteFacultyManager(id);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: "manager_deleted", entityType: "faculty_manager", entityId: id });
+    await logRouteAudit(c, auditService, { facultyId: null, action: "manager_deleted", entityType: "faculty_manager", entityId: id });
     return c.json({ message: "Menadžer obrisan" });
   });
 
@@ -102,8 +101,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
       chairId: body.chairId ?? null,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "assistant_institution_changed", entityType: "assistant", entityId: id });
+    await logRouteAudit(c, auditService, { facultyId: body.facultyId ?? null, action: "assistant_institution_changed", entityType: "assistant", entityId: id });
     return c.json({ message: "Institucionalna veza ažurirana" });
   });
 
@@ -112,8 +110,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const body = await parseBody(c, activateSchema);
     const result = await adminService.activateAssistant(id, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: body.isActive ? "assistant_activated" : "assistant_deactivated", entityType: "assistant", entityId: id });
+    await logRouteAudit(c, auditService, { facultyId: null, action: body.isActive ? "assistant_activated" : "assistant_deactivated", entityType: "assistant", entityId: id });
     return c.json({ message: "Status asistenta ažuriran" });
   });
 
@@ -134,8 +131,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const body = await parseBody(c, activateSchema);
     const result = await adminService.activateStudent(id, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: null, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
+    await logRouteAudit(c, auditService, { facultyId: null, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
     return c.json({ message: "Status studenta ažuriran" });
   });
 
@@ -144,8 +140,7 @@ export function createAdminRouter(adminService: IAdminService, institutionServic
     const body = await parseBody(c, updateStudentFacultySchema);
     const result = await adminService.updateStudentFaculty(id, body.universityId ?? null, body.facultyId ?? null);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId: body.facultyId ?? null, action: "student_faculty_changed", entityType: "student", entityId: id });
+    await logRouteAudit(c, auditService, { facultyId: body.facultyId ?? null, action: "student_faculty_changed", entityType: "student", entityId: id });
     return c.json({ message: "Fakultet studenta promenjen. Prethodni podaci su obrisani." });
   });
 
