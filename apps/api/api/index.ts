@@ -48,7 +48,8 @@ async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> 
   }
 
   await new Promise<void>((resolve, reject) => {
-    const stream = Readable.fromWeb(webRes.body as any);
+    // DOM ReadableStream vs node:stream/web ReadableStream — structurally identical at runtime.
+    const stream = Readable.fromWeb(webRes.body as unknown as import("node:stream/web").ReadableStream<Uint8Array>);
     stream.on("error", reject);
     res.on("error", reject);
     res.on("finish", resolve);
