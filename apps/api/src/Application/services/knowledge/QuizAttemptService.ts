@@ -9,12 +9,20 @@ import type { AttemptQuestionDto, QuizAttemptStartDto, QuizSubmitDto, AttemptRes
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
-import { scoreSubmission, toAttemptResultDto, shuffle } from "./quizScoringHelper";
+import { toAttemptResultDto, shuffle } from "./quizScoringHelper";
 import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
 import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
 import { bufferSubmission } from "../../../Infrastructure/cache/quizSubmitBuffer";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 import { isSubmissionCommitted } from "../../../Infrastructure/cache/quizSubmitBuffer";
+import {
+  buildCounterTtlSeconds,
+  buildDraftSubmitDto,
+  getAttemptExpiryDate,
+  getAttemptOrder,
+  hasAttemptExpired,
+  scoreAttemptQuestions,
+} from "./quizAttemptHelpers";
 
 export class QuizAttemptService implements IQuizAttemptService {
   constructor(
@@ -24,6 +32,16 @@ export class QuizAttemptService implements IQuizAttemptService {
     private readonly scoreRowRepo: IScoreRowRepository,
     private readonly scoreCellRepo: IScoreCellRepository,
   ) {}
+
+  private async loadQuiz(quizId: number): Promise<Result<QuizDetailDto>> {
+    const cachedQuiz = await this._cachedQuiz(quizId);
+    if (cachedQuiz) return Ok(cachedQuiz);
+
+    const result = await this.quizReadRepo.findById(quizId);
+    if (!result.ok) return result;
+    if (!result.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    return Ok(result.value);
+  }
 
   private async _cachedQuiz(quizId: number): Promise<QuizDetailDto | null> {
     return cacheWithFallback({
@@ -71,16 +89,9 @@ export class QuizAttemptService implements IQuizAttemptService {
   }
 
   async startAttempt(quizId: number, studentId: number): Promise<Result<QuizAttemptStartDto>> {
-    const cachedQuiz = await this._cachedQuiz(quizId);
-
-    // Fall back to DB if Valkey missed — rare (cold start or eviction)
-    let quiz = cachedQuiz;
-    if (!quiz) {
-      const r = await this.quizReadRepo.findById(quizId);
-      if (!r.ok) return r;
-      if (!r.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      quiz = r.value;
-    }
+    const quizResult = await this.loadQuiz(quizId);
+    if (!quizResult.ok) return quizResult;
+    const quiz = quizResult.value;
     if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
 
     // Count + active lookup + questions in parallel.
@@ -97,25 +108,18 @@ export class QuizAttemptService implements IQuizAttemptService {
     // and buffer it — same path as a real submission. Falls back to score-0 only if scoring fails
     // or the attempt was already committed by a parallel flush.
     let active = activeResult.value;
-    if (active && quiz.durationMinutes) {
-      const expiresAtMs = active.startedAt.getTime() + quiz.durationMinutes * 60_000;
-      if (Date.now() >= expiresAtMs) {
+    if (active && hasAttemptExpired(active.startedAt, quiz.durationMinutes)) {
         let scoredFromDraft = false;
         try {
           const alreadyDone = await isSubmissionCommitted(active.id);
           if (!alreadyDone) {
-            const qs = questionsEager ?? [];
-            const drawnIds = new Set(active.questionOrder as number[]);
-            const drawnQuestions = qs.filter(q => drawnIds.has(q.id));
-            const draftRecord = (active.draftAnswers ?? {}) as Record<number, number[]>;
-            const draftDto = {
-              answers: Object.entries(draftRecord).map(([qId, opts]) => ({
-                questionId: Number(qId),
-                selectedOptions: Array.isArray(opts) ? opts : [],
-              })),
-            };
-            const penaltyFactor = quiz.penaltyPercent != null ? quiz.penaltyPercent / 100 : 0;
-            const { totalScore, maxScore, answers } = scoreSubmission(drawnQuestions, draftDto, penaltyFactor);
+            const { questionOrder } = getAttemptOrder(active);
+            const { totalScore, maxScore, answers } = scoreAttemptQuestions(
+              quiz,
+              questionsEager ?? [],
+              questionOrder,
+              buildDraftSubmitDto(active.draftAnswers as Record<number, number[]> | null),
+            );
             const counterTtlSeconds = 72 * 3600;
             await bufferSubmission(
               {
@@ -140,7 +144,6 @@ export class QuizAttemptService implements IQuizAttemptService {
           if (!expireResult.ok) return expireResult;
         }
         active = null;
-      }
     }
 
     let questions = questionsEager;
@@ -153,9 +156,8 @@ export class QuizAttemptService implements IQuizAttemptService {
     // Resume existing active attempt — avoids duplicate key on re-open or double-tap.
     // Build student-safe DTO from cached quiz questions instead of issuing another DB read.
     if (active) {
-      const questionOrder = (active.questionOrder as number[]) ?? [];
-      const optionOrders = (active.optionOrders as Record<number, number[]>) ?? {};
-      const expiresAt = quiz.durationMinutes ? new Date(active.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
+      const { questionOrder, optionOrders } = getAttemptOrder(active);
+      const expiresAt = getAttemptExpiryDate(active.startedAt, quiz.durationMinutes);
       return Ok({
         attemptId: active.id,
         quizId,
@@ -199,7 +201,7 @@ export class QuizAttemptService implements IQuizAttemptService {
 
     const finalQuestionOrder = (attempt.questionOrder as number[]) ?? questionOrder;
     const finalOptionOrders = (attempt.optionOrders as Record<number, number[]>) ?? optionOrders;
-    const expiresAt = quiz.durationMinutes ? new Date(attempt.startedAt.getTime() + quiz.durationMinutes * 60_000) : null;
+    const expiresAt = getAttemptExpiryDate(attempt.startedAt, quiz.durationMinutes);
 
     return Ok({
       attemptId: attempt.id,
@@ -225,34 +227,30 @@ export class QuizAttemptService implements IQuizAttemptService {
     if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
     if (attempt.submittedAt) return Err("Ovaj pokušaj je već predat", StatusByCode[ErrorCode.VALIDATION]);
 
-    const [quiz, questions] = await Promise.all([
-      this._cachedQuiz(attempt.quiz_id),
+    const [quizResult, questions] = await Promise.all([
+      this.loadQuiz(attempt.quiz_id),
       this._cachedQuestions(attempt.quiz_id),
     ]);
-    if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!quizResult.ok) return quizResult;
+    const quiz = quizResult.value;
     if (!questions) return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
 
     const now = new Date();
     if (quiz.closesAt && now > new Date(quiz.closesAt))
       return Err("attempt.errorQuizClosed", StatusByCode[ErrorCode.FORBIDDEN]);
     if (quiz.durationMinutes) {
-      const deadline = new Date(attempt.startedAt.getTime() + quiz.durationMinutes * 60_000);
+      const deadline = getAttemptExpiryDate(attempt.startedAt, quiz.durationMinutes)!;
       if (now > deadline)
         return Err("attempt.errorTimeExpired", StatusByCode[ErrorCode.FORBIDDEN]);
     }
 
-    const penaltyFactor = quiz.penaltyPercent != null ? quiz.penaltyPercent / 100 : 0;
-    // Score only the questions drawn for this specific attempt, not the full pool.
-    const drawnIds = new Set(attempt.questionOrder as number[]);
-    const drawnQuestions = questions.filter(q => drawnIds.has(q.id));
-    const { totalScore, maxScore, answers } = scoreSubmission(drawnQuestions, dto, penaltyFactor);
+    const { questionOrder } = getAttemptOrder(attempt);
+    const { totalScore, maxScore, answers } = scoreAttemptQuestions(quiz, questions, questionOrder, dto);
 
     const submittedAt = new Date();
 
     // Counter TTL: keep until quiz closes + 24h grace, or 72h if no closesAt.
-    const counterTtlSeconds = quiz.closesAt
-      ? Math.max(72 * 3600, Math.ceil((new Date(quiz.closesAt).getTime() - Date.now()) / 1000) + 24 * 3600)
-      : 72 * 3600;
+    const counterTtlSeconds = buildCounterTtlSeconds(quiz.closesAt ?? null);
 
     try {
       const bufferResult = await bufferSubmission(
