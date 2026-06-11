@@ -38,6 +38,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
     { kind: "item", item: { label: t("nav.news", { defaultValue: "News" }), to: "/super-admin/news", icon: Icons.fileText } },
     { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
     { kind: "item", item: { label: t("nav.licenses", { defaultValue: "Licence" }), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) } },
+    { kind: "item", item: { label: t("nav.plans", { defaultValue: "Planovi" }), to: "/super-admin/plans", icon: Icons.grid } },
     {
       kind: "group",
       group: {

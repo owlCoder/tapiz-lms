@@ -513,5 +513,48 @@
     "create": "Létrehozás",
     "searchPlaceholder": "Bejegyzések keresése...",
     "noResults": "Nincs a keresésnek megfelelő bejegyzés."
+  },
+  "plans": {
+    "title": "Csomagok",
+    "subtitle": "Elofizetesi csomagok es funkciok kezelese",
+    "info": "Itt modosithatja a csomag nevet es a benne szereplo funkciokat. A valtozasok azonnal ervenyes lesznek.",
+    "columns": {
+      "name": "NEV",
+      "label": "MEGJELENITES",
+      "features": "FUNKCIOK",
+      "maxSubjects": "MAX TANGY",
+      "actions": "MUVELETEK"
+    },
+    "unlimited": "Korlátlan",
+    "editTitle": "Csomag szerkesztese",
+    "featureSection": "Tartalmazott funkciok",
+    "labelField": "Csomag neve (megjelenítes)",
+    "maxSubjectsField": "Max tantargy (ures = korlátlan)",
+    "save": "Mentes",
+    "cancel": "Megse",
+    "loading": "Betoltes...",
+    "empty": "Nincs csomag",
+    "toastUpdated": "Csomag frissítve.",
+    "toastUpdateError": "Hiba a frissíteskor.",
+    "features": {
+      "qr_attendance": "QR jelenlét",
+      "score_sheets": "Értékelési tablák",
+      "pdf_export": "PDF exportalas",
+      "two_fa": "Kétfaktoros hitelesítes",
+      "materials": "Anyagok",
+      "posts": "Bejegyzesek",
+      "notifications": "Ertesítesek",
+      "analytics": "Analitika",
+      "quizzes": "Kvizek",
+      "practical_activities": "Gyakorlati tevekenysegek",
+      "forms": "Urlapok",
+      "csv_export": "CSV exportalas",
+      "documents": "Dokumentumok",
+      "absence_reports": "Hianzasi jelentesek",
+      "admin_panel": "Admin panel",
+      "sso": "SSO",
+      "sla": "SLA",
+      "all": "Összes (korlátlan)"
+    }
   }
 }

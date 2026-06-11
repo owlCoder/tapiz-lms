@@ -13,6 +13,7 @@ import {
   AdminFacultyManagersPage,
   AdminNewsPage,
   AdminLicensesPage,
+  AdminPlansPage,
   AdminAuditPage,
   AdminStatusPage,
   AdminStudentsPage,
@@ -161,6 +162,7 @@ export function AppRoutes() {
       <Route path="/super-admin/news" element={protectedElement("super_admin", <AdminNewsPage />)} />
       <Route path="/super-admin/audit" element={protectedElement("super_admin", <AdminAuditPage />)} />
       <Route path="/super-admin/licenses" element={protectedElement("super_admin", <AdminLicensesPage />)} />
+      <Route path="/super-admin/plans" element={protectedElement("super_admin", <AdminPlansPage />)} />
 
       <Route path="/faculty-manager" element={protectedElement("faculty_manager", <FMDashboardPage />)} />
       <Route path="/faculty-manager/assistants" element={protectedElement("faculty_manager", <FMAssistantsPage />)} />

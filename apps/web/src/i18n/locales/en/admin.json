@@ -513,5 +513,48 @@
     "create": "Create",
     "searchPlaceholder": "Search posts...",
     "noResults": "No posts match your search."
+  },
+  "plans": {
+    "title": "Plans",
+    "subtitle": "Manage subscription plans and features",
+    "info": "Here you can change a plan label and which features it includes. Changes apply immediately to all users on that plan.",
+    "columns": {
+      "name": "NAME",
+      "label": "DISPLAY LABEL",
+      "features": "FEATURES",
+      "maxSubjects": "MAX SUBJECTS",
+      "actions": "ACTIONS"
+    },
+    "unlimited": "Unlimited",
+    "editTitle": "Edit Plan",
+    "featureSection": "Included Features",
+    "labelField": "Plan label (display)",
+    "maxSubjectsField": "Max subjects (empty = unlimited)",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "empty": "No plans found",
+    "toastUpdated": "Plan updated successfully.",
+    "toastUpdateError": "Failed to update plan.",
+    "features": {
+      "qr_attendance": "QR Attendance",
+      "score_sheets": "Score Sheets",
+      "pdf_export": "PDF Export",
+      "two_fa": "Two-Factor Auth",
+      "materials": "Materials",
+      "posts": "Posts",
+      "notifications": "Notifications",
+      "analytics": "Analytics",
+      "quizzes": "Quizzes",
+      "practical_activities": "Practical Activities",
+      "forms": "Forms",
+      "csv_export": "CSV Export",
+      "documents": "Documents",
+      "absence_reports": "Absence Reports",
+      "admin_panel": "Admin Panel",
+      "sso": "SSO",
+      "sla": "SLA",
+      "all": "All (unlimited)"
+    }
   }
 }

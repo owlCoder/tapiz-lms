@@ -514,5 +514,48 @@
     "create": "Kreiraj",
     "searchPlaceholder": "Pretraga vesti...",
     "noResults": "Nema rezultata za ovu pretragu."
+  },
+  "plans": {
+    "title": "Planovi",
+    "subtitle": "Upravljanje planovima pretplate i feature-ima",
+    "info": "Ovde mozete da menjate naziv plana i koje feature sadrzi. Promene se odmah primenjuju na sve korisnike tog plana.",
+    "columns": {
+      "name": "NAZIV",
+      "label": "NAZIV (PRIKAZ)",
+      "features": "FEATURE-I",
+      "maxSubjects": "MAX PREDMETA",
+      "actions": "AKCIJE"
+    },
+    "unlimited": "Neograniceno",
+    "editTitle": "Izmeni plan",
+    "featureSection": "Ukljuceni feature-i",
+    "labelField": "Naziv plana (prikaz)",
+    "maxSubjectsField": "Max predmeta (prazno = neograniceno)",
+    "save": "Sacuvaj",
+    "cancel": "Odustani",
+    "loading": "Ucitavanje...",
+    "empty": "Nema planova",
+    "toastUpdated": "Plan je uspesno izmenjen.",
+    "toastUpdateError": "Greska pri izmeni plana.",
+    "features": {
+      "qr_attendance": "QR prisustvo",
+      "score_sheets": "Tabele ocena",
+      "pdf_export": "PDF izvoz",
+      "two_fa": "Dvofaktorska autentifikacija",
+      "materials": "Materijali",
+      "posts": "Objave",
+      "notifications": "Notifikacije",
+      "analytics": "Analitika",
+      "quizzes": "Kvizovi",
+      "practical_activities": "Prakticne aktivnosti",
+      "forms": "Forme",
+      "csv_export": "CSV izvoz",
+      "documents": "Dokumenti",
+      "absence_reports": "Izvestaji odsustva",
+      "admin_panel": "Admin panel",
+      "sso": "SSO",
+      "sla": "SLA",
+      "all": "Sve (neograniceno)"
+    }
   }
 }
