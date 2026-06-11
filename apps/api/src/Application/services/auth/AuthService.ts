@@ -58,10 +58,14 @@ export class AuthService implements IAuthService {
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> { return this.assistantAccountService.deactivate(assistantId, password); }
 
   async requestPasswordReset(email: string): Promise<Result<void>> {
-    await Promise.all([
+    // Unknown emails already resolve to Ok inside each service (anti-enumeration);
+    // an Err here is a real infrastructure failure and must not look like success.
+    const [studentResult, assistantResult] = await Promise.all([
       this.studentAccountService.requestPasswordReset(email),
       this.assistantAccountService.requestPasswordReset(email),
     ]);
+    if (!studentResult.ok) return studentResult;
+    if (!assistantResult.ok) return assistantResult;
     return { ok: true, value: undefined };
   }
 
