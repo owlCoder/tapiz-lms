@@ -1,4 +1,7 @@
 {
+  "v26_6_11_plan_definitions": "Planovi pretplate (Starter, Pro, Campus) sada se čuvaju u bazi podataka — super-admin može da menja koje funkcionalnosti svaki plan uključuje i maksimalan broj predmeta bez ijedne izmene koda.",
+  "v26_6_11_plan_admin_ui": "Nova admin stranica za upravljanje planovima — pregled aktivnih planova, inline uređivanje naziva, maks. predmeta i liste funkcionalnosti sa checkbox izborom. Promene se kešu 24h i invaliduju odmah po izmeni.",
+  "v26_6_11_super_admin_nav": "Super-admin navigacija reorganizovana u tematske grupe (Institucije, Korisnici, Pretplata) umesto dugačke flat liste.",
   "v26_6_7_license_center": "Super-admini sada imaju poseban centar za licence za izdavanje, kopiranje, slanje mejlom, poništavanje, reaktivaciju, produženje i upgrade licencnih ključeva institucija.",
   "v26_6_7_license_activation": "Faculty manager sada može da aktivira licencni ključ institucije sa svoje stranice Licenca i odmah vidi aktivni plan, status, trial oznaku i datum isteka.",
   "v26_6_7_plan_catalog": "Funkcije planova sada dolaze iz serverskog kataloga, pa su backend dozvole i frontend oznake usklađene za Starter, Pro i Institution.",

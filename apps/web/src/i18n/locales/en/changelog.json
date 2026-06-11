@@ -1,4 +1,7 @@
 {
+  "v26_6_11_plan_definitions": "Subscription plans (Starter, Pro, Campus) are now stored in the database — a super-admin can change which features each plan includes and the maximum subject count without any code change.",
+  "v26_6_11_plan_admin_ui": "New admin page for managing plans — overview of active plans, inline editing of display name, max subjects, and feature list with a checkbox picker. Changes are cached for 24h and invalidated immediately on save.",
+  "v26_6_11_super_admin_nav": "Super-admin navigation reorganised into themed groups (Institutions, Users, Subscription) instead of a long flat list.",
   "v26_6_7_license_center": "Super-admins now have a dedicated License Center for issuing, copying, emailing, revoking, reactivating, extending, and upgrading institution license keys.",
   "v26_6_7_license_activation": "Faculty managers can now activate an institution license key from their own License page and immediately see the active plan, status, trial badge, and expiry date.",
   "v26_6_7_plan_catalog": "Plan features now come from the server catalog, keeping backend permissions and frontend labels aligned across Starter, Pro, and Institution.",

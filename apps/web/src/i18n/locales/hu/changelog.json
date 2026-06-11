@@ -1,4 +1,7 @@
 {
+  "v26_6_11_plan_definitions": "Az előfizetési csomagok (Starter, Pro, Campus) mostantól adatbázisban tárolódnak — a szuperadmin kódmódosítás nélkül megváltoztathatja, hogy az egyes csomagok milyen funkciókat tartalmazzanak és mekkora a maximális tantárgyszám.",
+  "v26_6_11_plan_admin_ui": "Új adminisztrációs oldal a csomagok kezeléséhez — aktív csomagok áttekintése, megjelenítési név, max. tantárgyszám és funkciólista inline szerkesztése jelölőnégyzetekkel. A módosítások 24 óráig kerülnek gyorsítótárba, és mentéskor azonnal érvénytelenítődnek.",
+  "v26_6_11_super_admin_nav": "A szuperadmin navigáció tematikus csoportokba rendezve (Intézmények, Felhasználók, Előfizetés) a hosszú, egyszerű lista helyett.",
   "v26_6_7_license_center": "A szuperadminok külön Licencközpontot kaptak, ahol intézményi licenckulcsokat adhatnak ki, másolhatnak, e-mailben elküldhetnek, visszavonhatnak, újraaktiválhatnak, meghosszabbíthatnak és frissíthetnek.",
   "v26_6_7_license_activation": "A kari menedzserek mostantól a saját Licenc oldalukon aktiválhatják az intézményi licenckulcsot, és azonnal láthatják az aktív csomagot, állapotot, próba jelvényt és lejárati dátumot.",
   "v26_6_7_plan_catalog": "A csomagfunkciók mostantól a szerver katalógusából érkeznek, így a backend jogosultságok és a frontend feliratok szinkronban maradnak a Starter, Pro és Institution csomagoknál.",

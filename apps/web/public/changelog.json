@@ -1,5 +1,24 @@
 [
   {
+    "version": "26.6.11",
+    "date": "2026-06-11",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_6_11_plan_definitions"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_11_plan_admin_ui"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_11_super_admin_nav"
+      }
+    ]
+  },
+  {
     "version": "26.6.7",
     "date": "2026-06-07",
     "tag": "release",
