@@ -20,6 +20,7 @@ import {
   isSubmissionCommitted,
 } from "./quizSubmitBuffer";
 import { cacheKey } from "../../shared/cacheKey";
+import { markFlushRun } from "./flushHeartbeat";
 import { scoreSubmission } from "../../Application/services/knowledge/quizScoringHelper";
 import { quizQuestionsKey } from "./quizCacheKeys";
 
@@ -77,7 +78,10 @@ export async function flushQuizSubmissions(
 
   try {
     await finalizeExpiredAttempts();
-    return await _doFlush(valkey);
+    const result = await _doFlush(valkey);
+    // Heartbeat: flush completed — monitored via /health to detect a broken cron.
+    await markFlushRun("quiz-submit");
+    return result;
   } finally {
     await valkey.del(flushLockKey()).catch(() => {});
   }

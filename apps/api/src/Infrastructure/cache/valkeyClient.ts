@@ -46,3 +46,16 @@ export function getValkeyClient(): Redis {
   }
   return client;
 }
+
+/**
+ * Graceful shutdown (Docker/long-running mode). No-op if the client was never
+ * created; `disconnect()` for a lazy client that never connected — `quit()`
+ * would first open a connection just to close it.
+ */
+export async function closeValkeyClient(): Promise<void> {
+  if (!client) return;
+  const instance = client;
+  client = null;
+  if (instance.status === "wait" || instance.status === "end") instance.disconnect();
+  else await instance.quit().catch(() => instance.disconnect());
+}

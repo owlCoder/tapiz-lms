@@ -11,6 +11,7 @@ import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subje
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { IEmailService } from "../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
 import { cacheWithFallback } from "../../../Infrastructure/cache/cacheWithFallback";
 import { SessionType } from "../../../Domain/types";
 import { flushForSession } from "../../../Infrastructure/cache/attendanceBuffer";
@@ -54,7 +55,8 @@ export class SessionBaseService implements ISessionBaseService {
     if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     const existingResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
-    if (existingResult.ok && existingResult.value) {
+    if (!existingResult.ok) return existingResult;
+    if (existingResult.value) {
       const oldId = existingResult.value.id;
       await Promise.all([
         flushForSession(oldId).catch((e) => this.logger.error("[Buffer] flush before generateQR", e)),
@@ -69,11 +71,10 @@ export class SessionBaseService implements ISessionBaseService {
     const token = crypto.randomUUID();
     const expiresAt = new Date(Date.now() + QR_EXPIRY_SEC * 1000);
 
-    const refetchResult = await this.sessionRepo.findByNumberSubjectAndType(sessionNumber, subjectId, sessionType);
-    if (!refetchResult.ok) return refetchResult;
-
+    // Reuse the row fetched above — deactivate targets the same (number, subject, type)
+    // predicate, and update() below overwrites every field deactivate touched.
     let session: Session;
-    const existing = refetchResult.value;
+    const existing = existingResult.value;
     if (existing) {
       existing.qrToken = token; existing.qrExpiresAt = expiresAt; existing.isActive = true; existing.sessionType = sessionType;
       const ur = await this.sessionRepo.update(existing);
@@ -198,7 +199,9 @@ export class SessionBaseService implements ISessionBaseService {
     const updateResult = await this.sessionRepo.update(session);
     if (!updateResult.ok) return updateResult;
 
-    this._sendSummaryEmail(assistantId, session).catch(() => {});
+    // waitUntil keeps the Vercel invocation alive so the summary email actually
+    // sends after the response; _sendSummaryEmail handles its own errors.
+    runInBackground("session-summary-email", this._sendSummaryEmail(assistantId, session));
 
     return Ok(undefined);
   }

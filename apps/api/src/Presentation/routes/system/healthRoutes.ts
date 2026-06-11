@@ -5,11 +5,41 @@ import { sql } from "drizzle-orm";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { getAppLogger } from "../../../Infrastructure/logging/appLogger";
 import { getOrSet } from "../../../Infrastructure/cache/cacheHelper";
+import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { getFlushHeartbeats } from "../../../Infrastructure/cache/flushHeartbeat";
 import { cacheKey } from "../../../shared/cacheKey";
 import { authenticate, authorize } from "../../middleware/auth";
 
-const HEALTH_CACHE_TTL = 1800; // 30 min — DB status doesn't change frequently
+// Short TTL: a 30-min cache reported "healthy" long after an outage started.
+// The check is one SELECT 1 + one PING — cheap enough to refresh every 2 min.
+const HEALTH_CACHE_TTL = 120;
 const HEALTH_CACHE_KEY = cacheKey("health", "full");
+
+// Pending attendance/quiz buffers expire after 72h — if no flush ran in the
+// last 6h the external cron is likely broken and must be fixed well before
+// buffered data starts expiring.
+const FLUSH_STALE_THRESHOLD_MS = 6 * 3600 * 1000;
+
+async function checkValkey(): Promise<{ status: string; latencyMs: number | null }> {
+  try {
+    const start = Date.now();
+    await getValkeyClient().ping();
+    return { status: "connected", latencyMs: Date.now() - start };
+  } catch {
+    return { status: "error", latencyMs: null };
+  }
+}
+
+async function flushHealth(): Promise<Record<string, { lastRun: string | null; stale: boolean }>> {
+  const heartbeats = await getFlushHeartbeats();
+  const now = Date.now();
+  const entries = Object.entries(heartbeats).map(([worker, lastRun]) => [
+    worker,
+    // null = no flush since deploy/TTL — unknown rather than provably stale.
+    { lastRun, stale: lastRun !== null && now - Date.parse(lastRun) > FLUSH_STALE_THRESHOLD_MS },
+  ]);
+  return Object.fromEntries(entries);
+}
 
 export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   const router = new Hono();
@@ -60,6 +90,10 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
       };
     });
 
+    // Valkey ping and flush heartbeats are checked live (not cached): they are
+    // cheap, and caching the Valkey status inside Valkey would always say "connected".
+    const [valkey, flush] = await Promise.all([checkValkey(), flushHealth()]);
+
     const healthy = cached.dbStatus === "connected";
     return c.json({
       status: healthy ? "healthy" : "unhealthy",
@@ -74,6 +108,8 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
         latency_ms: cached.dbLatencyMs,
         pool: { total: cached.poolSize, active: cached.activeConnections },
       },
+      cache: { status: valkey.status, latency_ms: valkey.latencyMs },
+      flush,
       memory: {
         rss_mb: Math.round(process.memoryUsage().rss / 1024 / 1024),
         heap_total_mb: Math.round(process.memoryUsage().heapTotal / 1024 / 1024),
@@ -96,15 +132,22 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   router.get("/ready", async (c) => {
     let dbStatus = "disconnected";
     let dbLatencyMs: number | null = null;
-    try {
-      const start = Date.now();
-      await db.execute(sql`SELECT 1`);
-      dbLatencyMs = Date.now() - start;
-      dbStatus = "connected";
-    } catch (err) {
-      dbStatus = "error";
-      logger.error("[Health] DB check failed", err);
-    }
+    const [, valkey] = await Promise.all([
+      (async () => {
+        try {
+          const start = Date.now();
+          await db.execute(sql`SELECT 1`);
+          dbLatencyMs = Date.now() - start;
+          dbStatus = "connected";
+        } catch (err) {
+          dbStatus = "error";
+          logger.error("[Health] DB check failed", err);
+        }
+      })(),
+      checkValkey(),
+    ]);
+    // Readiness is DB-only: with Valkey down the app degrades to DB reads, so
+    // we report cache status without failing the probe.
     const healthy = dbStatus === "connected";
     return c.json({
       status: healthy ? "healthy" : "unhealthy",
@@ -112,6 +155,7 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
       uptime: process.uptime(),
       version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
       database: { status: dbStatus, latency_ms: dbLatencyMs },
+      cache: { status: valkey.status, latency_ms: valkey.latencyMs },
     }, healthy ? 200 : 503);
   });
 

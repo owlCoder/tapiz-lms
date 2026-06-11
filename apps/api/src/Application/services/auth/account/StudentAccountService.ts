@@ -10,6 +10,7 @@ import { IStudentAccountService } from "../../../../Domain/services/auth/account
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import type { IStudyProgramRepository } from "../../../../Domain/repositories/institution/IStudyProgramRepository";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { randomBytes } from "crypto";
 import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
 
@@ -170,7 +171,9 @@ export class StudentAccountService implements IStudentAccountService {
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "student" }));
     const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
-    await this.emailService.sendPasswordResetLink(email, resetLink);
+    // Non-blocking: mail-api can take up to 15s; waitUntil keeps the Vercel
+    // invocation alive after the response so the send still completes.
+    runInBackground("password-reset-email", this.emailService.sendPasswordResetLink(email, resetLink));
     return Ok(undefined);
   }
 
