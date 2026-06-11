@@ -13,6 +13,7 @@ import {
   type PendingAttendance,
 } from "./attendanceScan";
 import { cacheKey } from "../../shared/cacheKey";
+import { withTimeout } from "../../shared/withTimeout";
 import { markFlushRun } from "./flushHeartbeat";
 
 export const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
@@ -229,7 +230,11 @@ export function startAttendanceFlushWorker(): void {
   flushTimer = setInterval(async () => {
     if (flushRunning) return;
     flushRunning = true;
-    try { await flushAll(); } catch (err) { logger().error("AttendanceBuffer error", err); }
+    // Watchdog: a hung flush must not leave flushRunning stuck forever.
+    // Abandoning is safe — per-session flush locks prevent overlap and the
+    // insert is idempotent (ON CONFLICT DO NOTHING), so the next tick retries.
+    try { await withTimeout(flushAll(), 2 * FLUSH_INTERVAL_MS, "AttendanceBuffer flush"); }
+    catch (err) { logger().error("AttendanceBuffer error", err); }
     finally { flushRunning = false; }
   }, FLUSH_INTERVAL_MS);
   if (flushTimer.unref) flushTimer.unref();

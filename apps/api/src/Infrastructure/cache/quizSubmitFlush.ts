@@ -20,6 +20,7 @@ import {
   isSubmissionCommitted,
 } from "./quizSubmitBuffer";
 import { cacheKey } from "../../shared/cacheKey";
+import { withTimeout } from "../../shared/withTimeout";
 import { markFlushRun } from "./flushHeartbeat";
 import { scoreSubmission } from "../../Application/services/knowledge/quizScoringHelper";
 import { quizQuestionsKey } from "./quizCacheKeys";
@@ -513,7 +514,10 @@ export function startQuizSubmitFlushWorker(): void {
   flushTimer = setInterval(async () => {
     if (flushRunning) return;
     flushRunning = true;
-    try { await flushQuizSubmissions(); }
+    // Watchdog: a hung flush must not leave flushRunning stuck forever.
+    // Abandoning is safe — the global flush lock (60s TTL) prevents overlap
+    // and the flush is idempotent, so the next tick simply retries.
+    try { await withTimeout(flushQuizSubmissions(), 2 * QUIZ_SUBMIT_FLUSH_INTERVAL_MS, "QuizSubmitBuffer flush"); }
     catch (err) { logger().error("QuizSubmitBuffer worker error", err); }
     finally { flushRunning = false; }
   }, QUIZ_SUBMIT_FLUSH_INTERVAL_MS);
