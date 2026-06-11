@@ -131,7 +131,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
           >
             <option value="">{t("builder.subjectNone")}</option>
             {subjects.map((s) => (
-              <option key={s.id} value={s.id}>{s.name}</option>
+              <option key={s.id} value={s.id}>{s.academicYear} {s.name}</option>
             ))}
           </select>
           <p className="text-[11px] text-gray-400 mt-1">
