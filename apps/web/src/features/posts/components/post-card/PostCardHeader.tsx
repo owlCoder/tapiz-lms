@@ -2,14 +2,15 @@ import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import type { PostSummaryDto } from "../../models/PostSummaryDto";
 import { timeAgo } from "./utils";
+import { dateLocale } from "../../../../utils/date";
 
 interface PostCardHeaderProps {
   post: PostSummaryDto;
 }
 
 export function PostCardHeader({ post }: PostCardHeaderProps) {
-  const { t, i18n } = useTranslation("subjects");
-  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
+  const { t } = useTranslation("subjects");
+  const locale = dateLocale();
 
   return (
     <div className="flex items-start gap-3">

@@ -24,7 +24,7 @@ interface Props {
 function StudentList({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="border border-gray-100 rounded-xl overflow-hidden">{children}</div>
+      <div className="border border-border rounded-xl overflow-hidden">{children}</div>
       <hr className="border-b border-primary-200/30" />
     </>
   );

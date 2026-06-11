@@ -7,6 +7,7 @@ import * as Icon from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { postService } from "@tapizlabs/sdk/posts";
 import { useToast } from "../../../shared/hooks/useToast";
+import { dateLocale } from "../../../utils/date";
 
 interface PostDetailModalProps {
   postId: number | null;
@@ -14,8 +15,8 @@ interface PostDetailModalProps {
 }
 
 export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
-  const { t, i18n } = useTranslation("subjects");
-  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
+  const { t } = useTranslation("subjects");
+  const locale = dateLocale();
   const { data: post, isLoading } = useQuery({
     queryKey: qk.post(postId ?? 0),
     queryFn: () => postService.get(postId!).then(r => r.data),

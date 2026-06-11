@@ -1,9 +1,10 @@
 import type { StudentAttemptRowDto } from "../../../models/Quiz";
 import type { StudentGroup } from "./types";
+import { dateLocale } from "../../../../../utils/date";
 
 export function formatAttemptDate(value: string | null) {
   if (!value) return "-";
-  return new Date(value).toLocaleString("sr-RS");
+  return new Date(value).toLocaleString(dateLocale());
 }
 
 export function formatScorePercent(score: number | null, maxScore: number | null) {

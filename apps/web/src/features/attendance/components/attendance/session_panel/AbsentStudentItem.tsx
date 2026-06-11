@@ -16,7 +16,7 @@ export function AbsentStudentItem({ student, onAdd, isLoading, disabled }: Absen
   return (
     <div className="flex items-center justify-between py-2.5 px-3">
       <div className="flex flex-col gap-0.5 min-w-0">
-        <span className="text-sm text-gray-700 truncate font-medium">{student.lastName} {student.firstName}</span>
+        <span className="text-sm text-txt-1 truncate font-medium">{student.lastName} {student.firstName}</span>
         <span className="px-1.5 py-0.5 bg-red-50 text-red-700 rounded text-xs font-semibold self-start">
           {student.smer} {student.indexNumber}/{student.enrollmentYear}
         </span>

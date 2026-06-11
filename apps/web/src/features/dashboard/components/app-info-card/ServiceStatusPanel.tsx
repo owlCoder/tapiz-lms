@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { VISIBLE_SERVICES } from "./constants";
 import { StatusDot } from "./StatusDot";
 import type { ServiceStatusPanelProps } from "./types";
+import { dateLocale } from "../../../../utils/date";
 
 export function ServiceStatusPanel({ status, statusConfig, visibleServices }: ServiceStatusPanelProps) {
   const { t } = useTranslation("dashboard");
@@ -48,7 +49,7 @@ export function ServiceStatusPanel({ status, statusConfig, visibleServices }: Se
 
       {status && (
         <div className="mt-4 pt-3 border-t border-border font-mono text-[9.5px] text-txt-4">
-          {t("appInfo.updated")} {new Date(status.updated_at).toLocaleTimeString("sr-Latn-RS", { hour: "2-digit", minute: "2-digit" })}
+          {t("appInfo.updated")} {new Date(status.updated_at).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })}
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dateLocale } from "../../../../../utils/date";
 
 const jsonObjectSchema = z.record(z.string(), z.unknown()).or(z.array(z.unknown()));
 
@@ -18,7 +19,7 @@ export function formatBytes(bytes: number) {
 
 export function formatDate(value: string | null) {
   if (!value) return "—";
-  return new Date(value).toLocaleString("sr-RS", {
+  return new Date(value).toLocaleString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

@@ -1,3 +1,4 @@
+import { dateLocale } from "../../../../../utils/date";
 export function formatScorePercent(score: number, maxScore: number) {
   if (!maxScore) return "-";
   return `${Math.round((score / maxScore) * 100)}%`;
@@ -5,7 +6,7 @@ export function formatScorePercent(score: number, maxScore: number) {
 
 export function formatQuizDate(value: string | Date | null) {
   if (!value) return "-";
-  return new Date(value).toLocaleString("sr-RS", {
+  return new Date(value).toLocaleString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

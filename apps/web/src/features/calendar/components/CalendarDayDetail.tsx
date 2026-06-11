@@ -3,6 +3,7 @@ import { Calendar } from "@tapizlabs/ui";
 import { TypeBadge } from "../../../features/attendance";
 import type { SessionType } from "../../../constants/SessionTypes";
 import type { CalendarDayDetailProps, MinimalSession } from "./types";
+import { dateLocale } from "../../../utils/date";
 
 export function CalendarDayDetail<TSession extends MinimalSession>({
   selectedDate, sessions, attendedSessionIds, showAttendance,
@@ -27,7 +28,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
     <div className="p-4 h-full">
       <div className="mb-3">
         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-          {selectedDate.toLocaleDateString("sr-Latn-RS", { day: "numeric", month: "long", year: "numeric" })}
+          {selectedDate.toLocaleDateString(dateLocale(), { day: "numeric", month: "long", year: "numeric" })}
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -46,7 +47,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
                     {t("shared.sessionNumber", { number: session.sessionNumber })}
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">
-                    {new Date(session.createdAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })}
+                    {new Date(session.createdAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>
                 <TypeBadge type={session.sessionType as SessionType} />

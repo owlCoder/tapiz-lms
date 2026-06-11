@@ -1,3 +1,4 @@
+import { dateLocale } from "../../../../utils/date";
 export const PAGE_SIZE = 3;
 
 export function timeAgo(iso: string): string {
@@ -9,5 +10,5 @@ export function timeAgo(iso: string): string {
   if (hours < 24) return `pre ${hours} h`;
   const days = Math.floor(hours / 24);
   if (days < 7) return `pre ${days} d`;
-  return new Date(iso).toLocaleDateString("sr-RS");
+  return new Date(iso).toLocaleDateString(dateLocale());
 }

@@ -31,10 +31,10 @@ export function SessionsMobileCards({ sessions, deletingId, onOpen, onDelete }: 
               </div>
               <TypeBadge type={s.sessionType as SessionType} />
             </div>
-            <div className="flex items-center justify-between text-xs text-gray-400">
+            <div className="flex items-center justify-between text-xs text-txt-3">
               <span>
                 {t("sessionTable.colExpires")}:{" "}
-                <span className="text-gray-600 font-medium">
+                <span className="text-txt-2 font-medium">
                   {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
                 </span>
               </span>

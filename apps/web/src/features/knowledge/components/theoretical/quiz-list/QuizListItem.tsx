@@ -1,6 +1,7 @@
 import { ActionMenu } from "@tapizlabs/ui";
 import { BarChart, Copy, Edit, Trash } from "@tapizlabs/ui";
 import type { QuizSummaryDto } from "../../../models/Quiz";
+import { dateLocale } from "../../../../../utils/date";
 
 const QUIZ_STATUS_CLASSES: Record<QuizSummaryDto["status"], string> = {
   draft: "border-txt-4/60 bg-txt-4/10 text-txt-4",
@@ -10,7 +11,7 @@ const QUIZ_STATUS_CLASSES: Record<QuizSummaryDto["status"], string> = {
 
 function formatQuizDate(value: string | null) {
   if (!value) return "-";
-  return new Date(value).toLocaleString("sr-RS", {
+  return new Date(value).toLocaleString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

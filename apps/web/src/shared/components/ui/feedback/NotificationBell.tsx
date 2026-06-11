@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Bell, CheckCircle, X } from "@tapizlabs/ui";
 import { useNotifications } from "../../../../features/dashboard";
+import { dateLocale } from "../../../../utils/date";
 
 function formatTime(iso: string) {
   const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -10,7 +11,7 @@ function formatTime(iso: string) {
   if (diff < 60) return `Pre ${diff} min`;
   const h = Math.floor(diff / 60);
   if (h < 24) return `Pre ${h}h`;
-  return new Date(iso).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit" });
+  return new Date(iso).toLocaleDateString(dateLocale(), { day: "2-digit", month: "2-digit" });
 }
 
 export function NotificationBell({ className = "" }: { className?: string }) {

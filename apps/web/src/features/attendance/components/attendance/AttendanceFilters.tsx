@@ -42,7 +42,7 @@ export function AttendanceFilters({
         {/* Search – full width on mobile, fixed width on desktop */}
         <div className="relative w-full sm:w-64">
           <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-            <Search size={14} className="text-gray-400" />
+            <Search size={14} className="text-txt-3" />
           </div>
           <input
             type="text"

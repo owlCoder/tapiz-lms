@@ -53,7 +53,7 @@ export function AttendanceColumn({
   return (
     <div className="space-y-3 bg-primary-50/3 rounded-xl border border-primary-200 px-3 py-2">
       {/* Column header */}
-      <div className="flex items-center justify-between min-h-12 bg-gray-50 border-b border-primary-100 rounded-t-xl -mx-3 -mt-2 px-3 pt-2 pb-2">
+      <div className="flex items-center justify-between min-h-12 bg-ink-100 border-b border-primary-100 rounded-t-xl -mx-3 -mt-2 px-3 pt-2 pb-2">
         <h4 className="flex items-center gap-1.5 text-sm font-medium transition-all">
           {isPresent ? (
             <UserCheck size={16} className="text-green-600 mt-0.5" />
@@ -79,7 +79,7 @@ export function AttendanceColumn({
               if (isPresent) {
                 const attendance = getAttendance(student.id);
                 return (
-                  <div key={student.id} className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow">
+                  <div key={student.id} className="bg-ink-100 border border-border rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow">
                     <PresentStudentItem
                       student={student}
                       attendance={attendance}
@@ -90,7 +90,7 @@ export function AttendanceColumn({
                 );
               }
               return (
-                <div key={student.id} className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow">
+                <div key={student.id} className="bg-ink-100 border border-border rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow">
                   <AbsentStudentItem
                     student={student}
                     onAdd={onAdd}

@@ -182,7 +182,7 @@ export const RollingQRCard = memo(function RollingQRCard({
 
   // -----------------------------------------------------------------------------
   return (
-    <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-2xl">
+    <div className="relative bg-ink-100 rounded-2xl shadow-xl border border-border overflow-hidden transition-all duration-300 hover:shadow-2xl">
       {/* Status ribbon (expired) */}
       {isExpired && (
         <div className="absolute top-0 left-0 right-0 bg-red-600/80 text-white text-xs font-semibold py-1 text-center z-20">

@@ -10,14 +10,15 @@ import { PostAttachmentList } from "../PostAttachmentList";
 import { PostEditor } from "../PostEditor";
 import { PREVIEW_LIMIT } from "./constants";
 import { extractPlainText, parsePostContent } from "./utils";
+import { dateLocale } from "../../../../utils/date";
 
 interface StudentPostCardProps {
   postId: number;
 }
 
 export function StudentPostCard({ postId }: StudentPostCardProps) {
-  const { t, i18n } = useTranslation("subjects");
-  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
+  const { t } = useTranslation("subjects");
+  const locale = dateLocale();
   const [expanded, setExpanded] = useState(false);
   const { showToast } = useToast();
 

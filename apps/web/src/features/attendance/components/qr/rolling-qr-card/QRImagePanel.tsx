@@ -14,7 +14,7 @@ export function QRImagePanel({ qrDataUrl, rotating, wrapperRef }: QRImagePanelPr
           <Spinner size="w-8 h-8" color="text-primary-500" />
         </div>
       )}
-      <div className="relative bg-white p-2 shadow-md">
+      <div className="relative bg-ink-100 p-2 shadow-md">
         <img
           src={qrDataUrl}
           alt="QR kod"

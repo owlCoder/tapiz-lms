@@ -5,6 +5,7 @@ import { useSlotBookings } from "../hooks/useOfficeHours";
 import { ActionMenu, BaseModal, Button, Skeleton } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import * as Icon from "@tapizlabs/ui";
+import { dateLocale } from "../../../utils/date";
 
 const PAGE_SIZE = 5;
 
@@ -20,7 +21,7 @@ interface SlotCardProps {
 }
 
 export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel, onDelete }: SlotCardProps) {
-  const { t, i18n } = useTranslation("subjects");
+  const { t } = useTranslation("subjects");
   const [showBookingsModal, setShowBookingsModal] = useState(false);
   const [page, setPage] = useState(1);
   const { data: bookings = [], isLoading: loadingBookings } = useSlotBookings(
@@ -32,7 +33,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
   const isFull = slot.bookingCount >= slot.maxBookings;
   const fillPct = slot.maxBookings > 0 ? Math.round((slot.bookingCount / slot.maxBookings) * 100) : 0;
-  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
+  const locale = dateLocale();
 
   const formatTime = (iso: string) =>
     new Date(iso).toLocaleString(locale, {

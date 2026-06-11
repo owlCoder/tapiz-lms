@@ -8,6 +8,7 @@ import { SessionType } from "../../../../constants/SessionTypes";
 import { TypeBadge } from "../sessions/TypeBadge";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { DataTable, type Column } from "@tapizlabs/ui";
+import { dateLocale } from "../../../../utils/date";
 
 interface AttendanceTableProps {
   attendances: Attendance[];
@@ -50,10 +51,10 @@ export const AttendanceTable = memo(function AttendanceTable({
       sortAccessor: (a) => `${a.student.lastName} ${a.student.firstName}`,
       cell: (a) => (
         <>
-          <span className="font-medium text-gray-900">
+          <span className="font-medium text-txt-1">
             {a.student.lastName} {a.student.firstName}
           </span>
-          <p className="text-xs text-gray-400 mt-0.5 font-mono">
+          <p className="text-xs text-txt-3 mt-0.5 font-mono">
             <span className="px-1 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">
               {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
             </span>
@@ -85,11 +86,11 @@ export const AttendanceTable = memo(function AttendanceTable({
       sortable: true,
       sortAccessor: (a) => new Date(a.recordedAt),
       cell: (a) => (
-        <span className="text-gray-400 text-xs">
-          {new Date(a.recordedAt).toLocaleDateString("sr-RS", {
+        <span className="text-txt-3 text-xs">
+          {new Date(a.recordedAt).toLocaleDateString(dateLocale(), {
             day: "2-digit", month: "2-digit", year: "numeric",
           })}{" "}
-          {new Date(a.recordedAt).toLocaleTimeString("sr-RS", {
+          {new Date(a.recordedAt).toLocaleTimeString(dateLocale(), {
             hour: "2-digit", minute: "2-digit",
           })}
         </span>
@@ -125,10 +126,10 @@ export const AttendanceTable = memo(function AttendanceTable({
                     <User size={14} className="text-primary-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-sm font-semibold text-txt-1">
                       {a.student.lastName} {a.student.firstName}
                     </p>
-                    <p className="text-xs text-gray-400 font-mono">
+                    <p className="text-xs text-txt-3 font-mono">
                       {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
                     </p>
                   </div>
@@ -140,11 +141,11 @@ export const AttendanceTable = memo(function AttendanceTable({
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary-50 text-primary-700 rounded font-medium">
                   {t("attendanceTable.colSession")}&nbsp;#{a.session.sessionNumber}
                 </span>
-                <span className="text-gray-400">
-                  {new Date(a.recordedAt).toLocaleDateString("sr-RS", {
+                <span className="text-txt-3">
+                  {new Date(a.recordedAt).toLocaleDateString(dateLocale(), {
                     day: "2-digit", month: "2-digit",
                   })}{" "}
-                  {new Date(a.recordedAt).toLocaleTimeString("sr-RS", {
+                  {new Date(a.recordedAt).toLocaleTimeString(dateLocale(), {
                     hour: "2-digit", minute: "2-digit",
                   })}
                 </span>

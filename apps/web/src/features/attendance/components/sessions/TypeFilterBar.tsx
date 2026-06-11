@@ -40,13 +40,13 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
       </select>
 
       {/* Desktop: pill tabs */}
-      <div className="hidden md:flex w-fit gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+      <div className="hidden md:flex w-fit gap-1 rounded-xl bg-ink-100 p-1">
         <button
           onClick={() => onChange(null)}
           className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
             active === null
-              ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
-              : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+              ? "bg-ink-200 text-txt-1 shadow-sm"
+              : "text-txt-2 hover:text-txt-1"
           }`}
         >
           <UserCheck size={14} />
@@ -60,11 +60,11 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
               onClick={() => onChange(isActive ? null : type)}
               className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
                 isActive
-                  ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
-                  : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                  ? "bg-ink-200 text-txt-1 shadow-sm"
+                  : "text-txt-2 hover:text-txt-1"
               }`}
             >
-              <Clock size={14} className={isActive ? "text-gray-900 dark:text-gray-100" : TYPE_ICON_CLS[type]} />
+              <Clock size={14} className={isActive ? "text-txt-1" : TYPE_ICON_CLS[type]} />
               {t(`sessionTypes.${type}`, { defaultValue: type })}
             </button>
           );

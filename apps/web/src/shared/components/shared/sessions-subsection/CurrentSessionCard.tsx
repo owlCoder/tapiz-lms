@@ -3,6 +3,7 @@ import { DeviceIcon } from "./DeviceIcon";
 import { SessionMetricCell } from "./SessionMetricCell";
 import type { SessionInfo, TranslationFn } from "./types";
 import { formatRelativeTime, resolveDeviceLabel } from "./utils";
+import { dateLocale } from "../../../../utils/date";
 
 type CurrentSessionCardProps = {
   session: SessionInfo | null;
@@ -42,13 +43,13 @@ export function CurrentSessionCard({ session, timeRemaining, user, t }: CurrentS
       <div className="grid grid-cols-1 sm:grid-cols-3">
         <SessionMetricCell
           label={t("shared.loginLabel")}
-          footer={session.issuedAt.toLocaleTimeString("sr-Latn", { hour: "2-digit", minute: "2-digit" })}
+          footer={session.issuedAt.toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })}
         >
           {formatRelativeTime(session.issuedAt, t)}
         </SessionMetricCell>
         <SessionMetricCell
           label={t("shared.tokenExpiry")}
-          footer={session.expiresAt.toLocaleDateString("sr-Latn", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+          footer={session.expiresAt.toLocaleDateString(dateLocale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
           expiring={isExpiringSoon}
         >
           {timeRemaining}

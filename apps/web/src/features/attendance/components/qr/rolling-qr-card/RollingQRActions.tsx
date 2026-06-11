@@ -31,7 +31,7 @@ export function RollingQRActions({
         <Button
           onClick={onInvalidate}
           disabled={invalidating || isExpired}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-300 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition-all hover:border-red-400 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-300 bg-ink-100 px-4 py-2.5 text-sm font-medium text-red-600 transition-all hover:border-red-400 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
           loading={invalidating}
           icon={<Ban size={16} />}
         >
@@ -41,7 +41,7 @@ export function RollingQRActions({
         <Button
           onClick={onRotate}
           disabled={rotating || isExpired}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 transition-all hover:border-gray-400 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-ink-100 px-4 py-2.5 text-sm font-medium text-txt-1 transition-all hover:border-border-hi hover:bg-ink-200 disabled:cursor-not-allowed disabled:opacity-40"
           title={rotateTitle}
           loading={rotating}
           icon={<ArrowRight size={16} />}

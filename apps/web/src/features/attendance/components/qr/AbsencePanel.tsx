@@ -58,7 +58,7 @@ export function AbsencePanel({ subject }: Props) {
   if (totalSessions === 0) {
     return (
       <EmptyState
-        icon={<UserMinus size={28} className="text-gray-400" />}
+        icon={<UserMinus size={28} className="text-txt-3" />}
         message={t("absences.noSessions")}
       />
     );

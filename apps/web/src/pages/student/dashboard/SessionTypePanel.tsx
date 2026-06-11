@@ -5,6 +5,7 @@ import { RadialProgress } from "../../../features/attendance";
 import { getCssVar } from "../../../utils/theme";
 import { ThresholdBadge } from "./ThresholdBadge";
 import type { PerTypeData } from "./types";
+import { dateLocale } from "../../../utils/date";
 
 interface Props {
   data: PerTypeData;
@@ -128,9 +129,9 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
                 <div
                   key={e.id}
                   title={
-                    new Date(e.recordedAt).toLocaleDateString("sr-RS", { day: "2-digit", month: "2-digit", year: "numeric" })
+                    new Date(e.recordedAt).toLocaleDateString(dateLocale(), { day: "2-digit", month: "2-digit", year: "numeric" })
                     + " "
-                    + new Date(e.recordedAt).toLocaleTimeString("sr-RS", { hour: "2-digit", minute: "2-digit" })
+                    + new Date(e.recordedAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })
                   }
                   className="w-7 h-7 font-mono text-[11px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
                 >

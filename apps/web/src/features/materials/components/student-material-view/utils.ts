@@ -1,4 +1,5 @@
 import type { MaterialSummaryDto } from "../../models/MaterialSummaryDto";
+import { dateLocale } from "../../../../utils/date";
 
 export function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -9,7 +10,7 @@ export function timeAgo(iso: string): string {
   if (hours < 24) return `pre ${hours} h`;
   const days = Math.floor(hours / 24);
   if (days < 7) return `pre ${days} d`;
-  return new Date(iso).toLocaleDateString("sr-RS");
+  return new Date(iso).toLocaleDateString(dateLocale());
 }
 
 export function groupByFolder(materials: MaterialSummaryDto[]) {

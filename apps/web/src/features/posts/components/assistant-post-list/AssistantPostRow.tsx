@@ -9,6 +9,7 @@ import { useToast } from "../../../../shared/hooks/useToast";
 import type { PostDetailDto } from "../../models/PostDetailDto";
 import type { AssistantPostRowProps } from "./types";
 import { timeAgo } from "./utils";
+import { dateLocale } from "../../../../utils/date";
 
 export function AssistantPostRow({
   post,
@@ -20,11 +21,11 @@ export function AssistantPostRow({
   onDelete,
   onTogglePublish,
 }: AssistantPostRowProps) {
-  const { t, i18n } = useTranslation("subjects");
+  const { t } = useTranslation("subjects");
   const [editPost, setEditPost] = useState<PostDetailDto | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
   const { showToast } = useToast();
-  const locale = i18n.language === "sr" ? "sr-Latn-RS" : i18n.language === "sr-Cyrl" ? "sr-Cyrl-RS" : i18n.language;
+  const locale = dateLocale();
 
   const handleDownload = async (attachmentId: number) => {
     try {

@@ -1,3 +1,4 @@
+import { dateLocale } from "../../../../utils/date";
 export function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
   const min = Math.floor(diff / 60000);
@@ -11,6 +12,6 @@ export function timeAgo(iso: string): string {
   const d = Math.floor(h / 24);
   if (d < 7) return `pre ${d} d`;
 
-  return new Date(iso).toLocaleDateString("sr-RS");
+  return new Date(iso).toLocaleDateString(dateLocale());
 }
 

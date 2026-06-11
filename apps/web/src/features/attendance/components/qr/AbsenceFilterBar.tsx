@@ -24,15 +24,15 @@ export function AbsenceFilterBar({
   ];
   return (
     <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-      <div className="flex flex-wrap gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+      <div className="flex flex-wrap gap-1 rounded-xl bg-ink-100 p-1">
         {FILTER_OPTIONS.map((opt) => (
           <Tooltip key={opt.id} text={opt.tooltip} position="bottom" width="max-w-[220px]">
             <button
               onClick={() => onFilterChange(opt.id)}
               className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all sm:px-4 sm:text-sm ${
                 filter === opt.id
-                  ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
-                  : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                  ? "bg-ink-200 text-txt-1 shadow-sm"
+                  : "text-txt-2 hover:text-txt-1"
               }`}
             >
               {opt.icon}

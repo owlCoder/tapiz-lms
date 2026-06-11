@@ -1814,10 +1814,10 @@ html:not(.dark) .lp-page {
   min-height: 2.4rem;
   padding: .62rem .74rem;
   border-radius: 0;
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  font-weight: 850;
-  letter-spacing: -.02em;
+  font-family: var(--font-display);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -1856,9 +1856,9 @@ html:not(.dark) .lp-page {
   align-items: center;
   min-height: 2.35rem;
   padding-inline: .8rem;
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  font-weight: 850;
+  font-family: var(--font-display);
+  font-size: .8rem;
+  font-weight: 600;
   color: var(--lp-muted);
 }
 
@@ -3151,7 +3151,7 @@ html:not(.dark) .lp-page {
 .lp-nav-links a {
   min-height: 2.75rem;
   padding: .7rem .9rem;
-  font-size: .78rem;
+  font-size: .875rem;
   gap: .58rem;
 }
 
@@ -3168,7 +3168,7 @@ html:not(.dark) .lp-page {
 .lp-login-link,
 .lp-nav-primary {
   min-height: 2.75rem;
-  font-size: .82rem;
+  font-size: .875rem;
 }
 
 .lp-btn-primary {

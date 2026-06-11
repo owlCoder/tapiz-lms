@@ -1,8 +1,9 @@
 import type { Form } from "../../models";
 import type { PublicFormStatus } from "./types";
+import { dateLocale } from "../../../../utils/date";
 
 export function formatPublicFormDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("sr-Latn-RS", {
+  return new Date(iso).toLocaleString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
