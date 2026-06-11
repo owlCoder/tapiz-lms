@@ -100,7 +100,7 @@ export default function AdminLicensesPage() {
 
         <section>
           <SectionHeader num="01" title={t("licenses.listSection")} />
-          <div className="mt-4 mb-4 max-w-full sm:max-w-[380px]">
+          <div className="mt-4 mb-4 max-w-full sm:max-w-95">
             <AdminSearchInput
               value={search}
               onChange={setSearch}
@@ -109,7 +109,7 @@ export default function AdminLicensesPage() {
             />
           </div>
           <div className="max-w-full overflow-x-auto border border-border bg-ink-200">
-          <table className="min-w-[760px] w-full text-left border-collapse">
+          <table className="min-w-190 w-full text-left border-collapse">
             <thead className="bg-ink-300 border-b border-border">
               <tr>{[
                 t("licenses.columns.key"),
