@@ -1,52 +1,25 @@
 import { and, eq, isNull, or, lt, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { documents, documentFolders, documentShares, assistants } from "../../db/schema";
-import { Document } from "../../../Domain/models/Document";
+import type { Document } from "../../../Domain/models/Document";
 import type { IDocumentRepository, LeaseRow } from "../../../Domain/repositories/document/IDocumentRepository";
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import type { DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
-import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
-import type { HeaderConfig, FooterConfig } from "../../../Domain/dto/documents/DocumentConfig";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-
-type DocumentRow = typeof documents.$inferSelect;
+import {
+  buildDocumentTree,
+  buildDocumentUpdates,
+  mapDocumentRow,
+  toLeaseRow,
+} from "./documentRepositoryHelpers";
 
 export class DocumentRepository implements IDocumentRepository {
   constructor(private readonly db: Db) {}
 
-  private map(row: DocumentRow): Document {
-    return Object.assign(new Document(), {
-      id: row.id,
-      title: row.title,
-      subject_id: row.subject_id,
-      folder_id: row.folder_id,
-      owner_assistant_id: row.owner_assistant_id,
-      content: row.content as TiptapDoc,
-      header_config: row.header_config as HeaderConfig,
-      footer_config: row.footer_config as FooterConfig,
-      sort_order: row.sort_order,
-      editing_session_id: row.editing_session_id,
-      editing_by_assistant_id: row.editing_by_assistant_id,
-      editing_expires_at: row.editing_expires_at,
-      createdAt: row.createdAt,
-      updatedAt: row.updatedAt,
-    });
-  }
-
-  private toLeaseRow(row: DocumentRow): LeaseRow {
-    return {
-      editingSessionId: row.editing_session_id!,
-      editingByAssistantId: row.editing_by_assistant_id!,
-      editingExpiresAt: row.editing_expires_at!,
-    };
-  }
-
   async findTreeBySubject(subjectId: number, assistantId: number): Promise<Result<DocumentTreeDto>> {
     try {
-      // Shares are scoped to this subject (joined through documents / document_folders) so the work
-      // does not grow with the assistant's total share count across other subjects.
       const [folderRows, docRows, folderShareRows, docShareRows] = await Promise.all([
         this.db.select().from(documentFolders).where(eq(documentFolders.subject_id, subjectId)),
         this.db.select().from(documents).where(eq(documents.subject_id, subjectId)),
@@ -69,77 +42,7 @@ export class DocumentRepository implements IDocumentRepository {
           .innerJoin(documents, eq(documentShares.document_id, documents.id))
           .where(and(eq(documentShares.assistant_id, assistantId), eq(documents.subject_id, subjectId))),
       ]);
-
-      const sharedFolder = new Map<number, SharePermission>();
-      const sharedDoc = new Map<number, SharePermission>();
-      const sharedByFolder = new Map<number, number>();
-      const sharedByDoc = new Map<number, number>();
-      for (const s of folderShareRows) {
-        if (s.folder_id !== null) {
-          sharedFolder.set(s.folder_id, s.permission as SharePermission);
-          sharedByFolder.set(s.folder_id, s.shared_by);
-        }
-      }
-      for (const s of docShareRows) {
-        if (s.document_id !== null) {
-          sharedDoc.set(s.document_id, s.permission as SharePermission);
-          sharedByDoc.set(s.document_id, s.shared_by);
-        }
-      }
-
-      const tree: DocumentTreeDto = {
-        subjectId,
-        mine: { folders: [], documents: [] },
-        shared: { folders: [], documents: [] },
-      };
-
-      for (const f of folderRows) {
-        if (f.assistant_id === assistantId) {
-          tree.mine.folders.push({
-            id: f.id, name: f.name, parentId: f.parent_id, assistantId: f.assistant_id,
-            sortOrder: f.sort_order, permission: "owner", sharedByAssistantId: null,
-          });
-        } else if (sharedFolder.has(f.id)) {
-          tree.shared.folders.push({
-            id: f.id, name: f.name, parentId: f.parent_id, assistantId: f.assistant_id,
-            sortOrder: f.sort_order,
-            permission: sharedFolder.get(f.id) === "edit" ? "edit" : "view",
-            sharedByAssistantId: sharedByFolder.get(f.id) ?? null,
-          });
-        }
-      }
-
-      for (const d of docRows) {
-        if (d.owner_assistant_id === assistantId) {
-          tree.mine.documents.push({
-            id: d.id, title: d.title, folderId: d.folder_id, ownerAssistantId: d.owner_assistant_id,
-            sortOrder: d.sort_order, permission: "owner", sharedByAssistantId: null, updatedAt: d.updatedAt,
-          });
-          continue;
-        }
-        // Effective shared permission = max(direct document share, folder share). EDIT beats VIEW;
-        // a direct VIEW must not downgrade an EDIT inherited from the folder.
-        const direct = sharedDoc.get(d.id);
-        const viaFolder = d.folder_id !== null ? sharedFolder.get(d.folder_id) : undefined;
-        const perm: SharePermission | undefined =
-          direct === "edit" || viaFolder === "edit" ? "edit"
-            : direct === "view" || viaFolder === "view" ? "view"
-              : undefined;
-        if (perm) {
-          // Attribute the share to whichever source actually grants the effective permission.
-          const fromDirect = direct === perm;
-          tree.shared.documents.push({
-            id: d.id, title: d.title, folderId: d.folder_id, ownerAssistantId: d.owner_assistant_id,
-            sortOrder: d.sort_order,
-            permission: perm,
-            sharedByAssistantId: fromDirect ? (sharedByDoc.get(d.id) ?? null)
-              : (d.folder_id !== null ? sharedByFolder.get(d.folder_id) ?? null : null),
-            updatedAt: d.updatedAt,
-          });
-        }
-      }
-
-      return Ok(tree);
+      return Ok(buildDocumentTree(subjectId, assistantId, folderRows, docRows, folderShareRows, docShareRows));
     } catch {
       return Err("Greška pri učitavanju dokumenata", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -148,7 +51,7 @@ export class DocumentRepository implements IDocumentRepository {
   async findById(id: number): Promise<Result<Document | null>> {
     try {
       const [row] = await this.db.select().from(documents).where(eq(documents.id, id));
-      return Ok(row ? this.map(row) : null);
+      return Ok(row ? mapDocumentRow(row) : null);
     } catch {
       return Err("Greška pri učitavanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -165,7 +68,7 @@ export class DocumentRepository implements IDocumentRepository {
         owner_assistant_id: params.ownerAssistantId,
         sort_order: params.sortOrder,
       }).returning();
-      return Ok(this.map(row));
+      return Ok(mapDocumentRow(row));
     } catch {
       return Err("Greška pri kreiranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -175,14 +78,10 @@ export class DocumentRepository implements IDocumentRepository {
     title: string; content: unknown; headerConfig: unknown; footerConfig: unknown;
   }>): Promise<Result<Document>> {
     try {
-      const updates: Partial<typeof documents.$inferInsert> = { updatedAt: new Date() };
-      if (fields.title !== undefined) updates.title = fields.title;
-      if (fields.content !== undefined) updates.content = fields.content as TiptapDoc;
-      if (fields.headerConfig !== undefined) updates.header_config = fields.headerConfig as HeaderConfig;
-      if (fields.footerConfig !== undefined) updates.footer_config = fields.footerConfig as FooterConfig;
+      const updates = buildDocumentUpdates(fields);
       const [row] = await this.db.update(documents).set(updates).where(eq(documents.id, id)).returning();
       if (!row) return Err("Dokument nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      return Ok(this.map(row));
+      return Ok(mapDocumentRow(row));
     } catch {
       return Err("Greška pri ažuriranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -192,17 +91,13 @@ export class DocumentRepository implements IDocumentRepository {
     title: string; content: unknown; headerConfig: unknown; footerConfig: unknown;
   }>): Promise<Result<Document | null>> {
     try {
-      const updates: Partial<typeof documents.$inferInsert> = { updatedAt: new Date() };
-      if (fields.title !== undefined) updates.title = fields.title;
-      if (fields.content !== undefined) updates.content = fields.content as TiptapDoc;
-      if (fields.headerConfig !== undefined) updates.header_config = fields.headerConfig as HeaderConfig;
-      if (fields.footerConfig !== undefined) updates.footer_config = fields.footerConfig as FooterConfig;
+      const updates = buildDocumentUpdates(fields);
       const [row] = await this.db.update(documents).set(updates).where(and(
         eq(documents.id, id),
         eq(documents.editing_session_id, sessionId),
         sql`${documents.editing_expires_at} > now()`,
       )).returning();
-      return Ok(row ? this.map(row) : null);
+      return Ok(row ? mapDocumentRow(row) : null);
     } catch {
       return Err("Greška pri ažuriranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -231,7 +126,7 @@ export class DocumentRepository implements IDocumentRepository {
         footer_config: source.footer_config,
         sort_order: params.sortOrder,
       }).returning();
-      return Ok(this.map(row));
+      return Ok(mapDocumentRow(row));
     } catch {
       return Err("Greška pri dupliranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -246,7 +141,7 @@ export class DocumentRepository implements IDocumentRepository {
         updatedAt: new Date(),
       }).where(eq(documents.id, id)).returning();
       if (!row) return Err("Dokument nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      return Ok(this.map(row));
+      return Ok(mapDocumentRow(row));
     } catch {
       return Err("Greška pri premeštanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -288,7 +183,7 @@ export class DocumentRepository implements IDocumentRepository {
           eq(documents.editing_by_assistant_id, assistantId),
         ),
       )).returning();
-      return Ok(row ? this.toLeaseRow(row) : null);
+      return Ok(row ? toLeaseRow(row) : null);
     } catch {
       return Err("Greška pri zaključavanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -303,7 +198,7 @@ export class DocumentRepository implements IDocumentRepository {
         eq(documents.editing_session_id, sessionId),
         sql`${documents.editing_expires_at} > now()`,
       )).returning();
-      return Ok(row ? this.toLeaseRow(row) : null);
+      return Ok(row ? toLeaseRow(row) : null);
     } catch {
       return Err("Greška pri produžavanju zaključavanja", StatusByCode[ErrorCode.INTERNAL]);
     }
