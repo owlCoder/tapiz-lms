@@ -13,6 +13,7 @@ import {
   type PendingAttendance,
 } from "./attendanceScan";
 import { cacheKey } from "../../shared/cacheKey";
+import { markFlushRun } from "./flushHeartbeat";
 
 export const FLUSH_INTERVAL_MS = ATTENDANCE_FLUSH_INTERVAL_MS;
 
@@ -198,7 +199,11 @@ export async function flushAll(): Promise<void> {
   } catch {
     return;
   }
-  if (sessionIds.length === 0) return;
+  if (sessionIds.length === 0) {
+    // Nothing pending — still a successful run, so refresh the heartbeat.
+    await markFlushRun("attendance");
+    return;
+  }
 
   const results = await Promise.allSettled(sessionIds.map((id) => flushForSession(parseInt(id))));
 
@@ -211,6 +216,9 @@ export async function flushAll(): Promise<void> {
   if (totalFlushed > 0 || errors > 0) {
     logger().info(`AttendanceBuffer flush: flushed=${totalFlushed} errors=${errors}`);
   }
+  // Heartbeat only on a fully successful run — a failing flush must read as
+  // stale in /health, otherwise the monitoring it exists for has a blind spot.
+  if (errors === 0) await markFlushRun("attendance");
 }
 
 let flushTimer: ReturnType<typeof setInterval> | null = null;

@@ -8,6 +8,7 @@ import { IAssistantRepository } from "../../../../Domain/repositories/assistant/
 import { IAssistantAccountService } from "../../../../Domain/services/auth/account/IAssistantAccountService";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { SALT_ROUNDS, CLIENT_URL } from "../../../../shared/config";
 
 export class AssistantAccountService implements IAssistantAccountService {
@@ -73,7 +74,9 @@ export class AssistantAccountService implements IAssistantAccountService {
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "assistant" }));
     const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
-    await this.emailService.sendPasswordResetLink(email, resetLink);
+    // Non-blocking: mail-api can take up to 15s; waitUntil keeps the Vercel
+    // invocation alive after the response so the send still completes.
+    runInBackground("password-reset-email", this.emailService.sendPasswordResetLink(email, resetLink));
     return Ok(undefined);
   }
 

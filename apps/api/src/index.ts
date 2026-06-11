@@ -3,6 +3,7 @@ import { serve } from "@hono/node-server";
 import { app } from "./app";
 import { pool } from "./Infrastructure/db/index";
 import { stopAttendanceFlushWorker } from "./Infrastructure/cache/attendanceBuffer";
+import { closeValkeyClient } from "./Infrastructure/cache/valkeyClient";
 import { startWorkers } from "./Infrastructure/di/container";
 import { getAppLogger } from "./Infrastructure/logging/appLogger";
 
@@ -16,6 +17,7 @@ serve({ fetch: app.fetch, port: PORT }, () => {});
 async function shutdown() {
   await stopAttendanceFlushWorker().catch((err) => logger.error("Attendance flush worker shutdown failed", err));
   await pool.end().catch((err) => logger.error("DB pool shutdown failed", err));
+  await closeValkeyClient().catch((err) => logger.error("Valkey shutdown failed", err));
 }
 
 process.on("SIGTERM", () => shutdown().then(() => process.exit(0)));
