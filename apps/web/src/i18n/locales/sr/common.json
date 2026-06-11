@@ -46,7 +46,8 @@
       "analytics": "analitika",
       "forms": "forme"
     },
-    "documents": "Dokumenti"
+    "documents": "Dokumenti",
+    "plans": "Planovi"
   },
   "roles": {
     "student": "Student",

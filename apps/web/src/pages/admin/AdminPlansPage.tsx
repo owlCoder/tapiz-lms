@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, BaseModal, PageHeader, FormError } from "@tapizlabs/ui";
+import { Button, BaseModal, PageHeader, FormError, Edit, Grid, Check } from "@tapizlabs/ui";
 import Layout from "../../shared/components/layout/UILayout";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, adminInputClass as inputClass } from "../../features/admin";
+import { Skeleton } from "../../shared/components/ui/skeleton/Skeleton";
 import { usePlanAdmin } from "../../features/plan/hooks/usePlanAdmin";
 import { FALLBACK_PLAN_CATALOG } from "../../features/plan/models/planConfig";
 import type { PlanDefinitionDto, UpdatePlanDefinitionPayload } from "@tapizlabs/sdk/contracts";
@@ -17,12 +18,32 @@ interface EditState {
   maxSubjects: string;
 }
 
-function PlanIcon({ size = 18 }: { size?: number }) {
+const FEATURE_WIDTHS = ["w-12", "w-18", "w-14", "w-16", "w-12"] as const;
+
+function PlanTableSkeleton() {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M3 9h18M9 21V9" />
-    </svg>
+    <div className="mt-4 border border-border bg-ink-200">
+      <div className="bg-ink-300 border-b border-border px-3 py-2 flex gap-6">
+        <Skeleton className="h-3 w-20" />
+        <Skeleton className="h-3 w-24" />
+        <Skeleton className="h-3 w-40" />
+        <Skeleton className="h-3 w-20" />
+        <Skeleton className="h-3 w-16" />
+      </div>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="border-b border-border last:border-b-0 px-3 py-4 flex items-center gap-6">
+          <Skeleton className="h-4 w-20 shrink-0" />
+          <Skeleton className="h-4 w-16 shrink-0" />
+          <div className="flex flex-wrap gap-1 flex-1">
+            {FEATURE_WIDTHS.map((w, j) => (
+              <Skeleton key={j} className={`h-5 ${w}`} />
+            ))}
+          </div>
+          <Skeleton className="h-4 w-20 shrink-0" />
+          <Skeleton className="h-7 w-16 shrink-0 rounded" />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -71,7 +92,7 @@ export default function AdminPlansPage() {
     <Layout wide>
       <div className="min-w-0 space-y-5">
         <PageHeader
-          icon={<PlanIcon size={18} />}
+          icon={<Grid size={18} />}
           title={t("plans.title")}
           subtitle={t("plans.subtitle")}
         />
@@ -80,57 +101,61 @@ export default function AdminPlansPage() {
 
         <section>
           <SectionHeader num="01" title={t("plans.title")} />
-          <div className="mt-4 max-w-full overflow-x-auto border border-border bg-ink-200">
-            <table className="min-w-160 w-full text-left border-collapse">
-              <thead className="bg-ink-300 border-b border-border">
-                <tr>
-                  {[
-                    t("plans.columns.name"),
-                    t("plans.columns.label"),
-                    t("plans.columns.features"),
-                    t("plans.columns.maxSubjects"),
-                    t("plans.columns.actions"),
-                  ].map((h) => (
-                    <th key={h} className="px-3 py-2 font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {plans.isLoading ? (
-                  <tr><td colSpan={5} className="px-3 py-8 text-center font-mono text-xs text-txt-4">{t("plans.loading")}</td></tr>
-                ) : (plans.data ?? []).map((plan) => (
-                  <tr key={plan.id} className="border-b border-border last:border-b-0">
-                    <td className="px-3 py-3 font-mono text-xs text-txt-1 uppercase">{plan.name}</td>
-                    <td className="px-3 py-3 font-mono text-xs text-txt-2">{plan.label}</td>
-                    <td className="px-3 py-3">
-                      <div className="flex flex-wrap gap-1">
-                        {plan.features.includes("*") ? (
-                          <span className="px-1.5 py-0.5 font-mono text-[9px] uppercase bg-signal-400/20 text-signal-400 border border-signal-400/30">
-                            {t("plans.features.all")}
-                          </span>
-                        ) : plan.features.map((f) => (
-                          <span key={f} className="px-1.5 py-0.5 font-mono text-[9px] uppercase bg-ink-300 text-txt-3 border border-border">
-                            {t(`plans.features.${f}`, { defaultValue: f })}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 font-mono text-xs text-txt-3">
-                      {plan.maxSubjects != null ? plan.maxSubjects : t("plans.unlimited")}
-                    </td>
-                    <td className="px-3 py-3">
-                      <Button variant="secondary" size="sm" onClick={() => openEdit(plan)}>
-                        {t("shared.actions.edit")}
-                      </Button>
-                    </td>
+
+          {plans.isLoading ? (
+            <PlanTableSkeleton />
+          ) : (
+            <div className="mt-4 max-w-full overflow-x-auto border border-border bg-ink-200">
+              <table className="min-w-160 w-full text-left border-collapse">
+                <thead className="bg-ink-300 border-b border-border">
+                  <tr>
+                    {[
+                      t("plans.columns.name"),
+                      t("plans.columns.label"),
+                      t("plans.columns.features"),
+                      t("plans.columns.maxSubjects"),
+                      t("plans.columns.actions"),
+                    ].map((h) => (
+                      <th key={h} className="px-3 py-2 font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{h}</th>
+                    ))}
                   </tr>
-                ))}
-                {!plans.isLoading && (plans.data ?? []).length === 0 && (
-                  <tr><td colSpan={5} className="px-3 py-8 text-center font-mono text-xs text-txt-4">{t("plans.empty")}</td></tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {(plans.data ?? []).map((plan) => (
+                    <tr key={plan.id} className="border-b border-border last:border-b-0 hover:bg-ink-300/40 transition-colors">
+                      <td className="px-3 py-3 font-mono text-xs text-txt-1 uppercase whitespace-nowrap">{plan.name}</td>
+                      <td className="px-3 py-3 font-mono text-sm font-medium text-txt-1 whitespace-nowrap">{plan.label}</td>
+                      <td className="px-3 py-3 max-w-xs">
+                        <div className="flex flex-wrap gap-1">
+                          {plan.features.includes("*") ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] uppercase bg-signal-400/15 text-signal-400 border border-signal-400/30">
+                              <Check size={10} />
+                              {t("plans.features.all")}
+                            </span>
+                          ) : plan.features.map((f) => (
+                            <span key={f} className="px-2 py-0.5 rounded font-mono text-[10px] uppercase bg-ink-400/60 text-txt-2 border border-border">
+                              {t(`plans.features.${f}`, { defaultValue: f })}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="px-3 py-3 font-mono text-xs text-txt-3 whitespace-nowrap">
+                        {plan.maxSubjects != null ? plan.maxSubjects : t("plans.unlimited")}
+                      </td>
+                      <td className="px-3 py-3 whitespace-nowrap">
+                        <Button variant="secondary" size="sm" onClick={() => openEdit(plan)} icon={<Edit size={13} />}>
+                          {t("shared.actions.edit")}
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                  {(plans.data ?? []).length === 0 && (
+                    <tr><td colSpan={5} className="px-3 py-8 text-center font-mono text-xs text-txt-4">{t("plans.empty")}</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
 
         {editing && (
@@ -138,10 +163,11 @@ export default function AdminPlansPage() {
             isOpen
             onClose={() => setEditing(null)}
             title={`${t("plans.editTitle")} · ${editing.plan.name}`}
+            icon={<Grid size={16} />}
           >
-            <div className="space-y-4 min-w-80">
+            <div className="space-y-5 w-full sm:min-w-96">
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-1">
+                <label className="block font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-1.5">
                   {t("plans.labelField")}
                 </label>
                 <input
@@ -152,7 +178,7 @@ export default function AdminPlansPage() {
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-1">
+                <label className="block font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-1.5">
                   {t("plans.maxSubjectsField")}
                 </label>
                 <input
@@ -169,24 +195,28 @@ export default function AdminPlansPage() {
                 <div className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-2">
                   {t("plans.featureSection")}
                 </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <label className="flex items-center gap-2 font-mono text-[10px] text-txt-3 cursor-pointer">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-1 gap-x-3 border border-border bg-ink-300/40 rounded p-3">
+                  <label className="flex items-center gap-2 cursor-pointer py-1 px-2 rounded hover:bg-ink-300 transition-colors col-span-full border-b border-border pb-2 mb-1">
                     <input
                       type="checkbox"
                       checked={editing.features.includes("*")}
                       onChange={() => toggleFeature("*")}
+                      className="accent-signal-400"
                     />
-                    {t("plans.features.all")}
+                    <span className="font-mono text-[11px] font-semibold text-signal-400">{t("plans.features.all")}</span>
                   </label>
                   {ALL_FEATURES.map((f) => (
-                    <label key={f} className="flex items-center gap-2 font-mono text-[10px] text-txt-3 cursor-pointer">
+                    <label key={f} className="flex items-center gap-2 cursor-pointer py-1 px-2 rounded hover:bg-ink-300 transition-colors">
                       <input
                         type="checkbox"
                         disabled={editing.features.includes("*")}
                         checked={editing.features.includes("*") || editing.features.includes(f)}
                         onChange={() => toggleFeature(f)}
+                        className="accent-primary-300"
                       />
-                      {t(`plans.features.${f}`, { defaultValue: f })}
+                      <span className="font-mono text-[11px] text-txt-2">
+                        {t(`plans.features.${f}`, { defaultValue: f })}
+                      </span>
                     </label>
                   ))}
                 </div>
@@ -194,11 +224,11 @@ export default function AdminPlansPage() {
 
               {update.isError && <FormError message={t("plans.toastUpdateError")} />}
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-1">
                 <Button variant="secondary" onClick={() => setEditing(null)}>
                   {t("plans.cancel")}
                 </Button>
-                <Button variant="primary" onClick={handleSave} loading={update.isPending}>
+                <Button variant="primary" onClick={handleSave} loading={update.isPending} icon={<Check size={14} />}>
                   {t("plans.save")}
                 </Button>
               </div>

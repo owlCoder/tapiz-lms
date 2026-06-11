@@ -46,7 +46,8 @@
       "analytics": "analitika",
       "forms": "űrlapok"
     },
-    "documents": "Dokumentumok"
+    "documents": "Dokumentumok",
+    "plans": "Csomagok"
   },
   "roles": {
     "student": "Hallgató",

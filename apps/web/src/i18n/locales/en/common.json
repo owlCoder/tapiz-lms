@@ -46,7 +46,8 @@
       "analytics": "analytics",
       "forms": "forms"
     },
-    "documents": "Documents"
+    "documents": "Documents",
+    "plans": "Plans"
   },
   "roles": {
     "student": "Student",

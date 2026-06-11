@@ -46,7 +46,8 @@
       "analytics": "аналитика",
       "forms": "форме"
     },
-    "documents": "Документи"
+    "documents": "Документи",
+    "plans": "Планови"
   },
   "roles": {
     "student": "Студент",

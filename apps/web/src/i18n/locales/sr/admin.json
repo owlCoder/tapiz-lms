@@ -517,26 +517,26 @@
   },
   "plans": {
     "title": "Planovi",
-    "subtitle": "Upravljanje planovima pretplate i feature-ima",
-    "info": "Ovde mozete da menjate naziv plana i koje feature sadrzi. Promene se odmah primenjuju na sve korisnike tog plana.",
+    "subtitle": "Upravljanje planovima pretplate i funkcionalnostima",
+    "info": "Ovde možete da menjate naziv plana i koje funkcionalnosti sadrži. Promene se odmah primenjuju na sve korisnike tog plana.",
     "columns": {
       "name": "NAZIV",
       "label": "NAZIV (PRIKAZ)",
-      "features": "FEATURE-I",
-      "maxSubjects": "MAX PREDMETA",
+      "features": "FUNKCIONALNOSTI",
+      "maxSubjects": "MAKS PREDMETA",
       "actions": "AKCIJE"
     },
-    "unlimited": "Neograniceno",
+    "unlimited": "Neograničeno",
     "editTitle": "Izmeni plan",
-    "featureSection": "Ukljuceni feature-i",
+    "featureSection": "Uključene funkcionalnosti",
     "labelField": "Naziv plana (prikaz)",
-    "maxSubjectsField": "Max predmeta (prazno = neograniceno)",
-    "save": "Sacuvaj",
+    "maxSubjectsField": "Maks predmeta (prazno = neograničeno)",
+    "save": "Sačuvaj",
     "cancel": "Odustani",
-    "loading": "Ucitavanje...",
+    "loading": "Učitavanje...",
     "empty": "Nema planova",
-    "toastUpdated": "Plan je uspesno izmenjen.",
-    "toastUpdateError": "Greska pri izmeni plana.",
+    "toastUpdated": "Plan je uspešno izmenjen.",
+    "toastUpdateError": "Greška pri izmeni plana.",
     "features": {
       "qr_attendance": "QR prisustvo",
       "score_sheets": "Tabele ocena",
@@ -547,15 +547,15 @@
       "notifications": "Notifikacije",
       "analytics": "Analitika",
       "quizzes": "Kvizovi",
-      "practical_activities": "Prakticne aktivnosti",
+      "practical_activities": "Praktične aktivnosti",
       "forms": "Forme",
       "csv_export": "CSV izvoz",
       "documents": "Dokumenti",
-      "absence_reports": "Izvestaji odsustva",
+      "absence_reports": "Izveštaji odsustva",
       "admin_panel": "Admin panel",
       "sso": "SSO",
       "sla": "SLA",
-      "all": "Sve (neograniceno)"
+      "all": "Sve (neograničeno)"
     }
   }
 }

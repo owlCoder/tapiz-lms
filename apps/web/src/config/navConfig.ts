@@ -30,15 +30,18 @@ export function getStudentNav(t: TFunction): NavEntry[] {
 
 export function getSuperAdminNav(t: TFunction): NavEntry[] {
   return [
-    { kind: "item", item: { label: t("nav.home"),         to: "/super-admin",              icon: Icons.home } },
-    { kind: "item", item: { label: t("nav.universities"), to: "/super-admin/universities", icon: Icons.university } },
-    { kind: "item", item: { label: t("nav.faculties"),    to: "/super-admin/faculties",    icon: Icons.clipboard } },
-    { kind: "item", item: { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid } },
-    { kind: "item", item: { label: t("nav.status"),       to: "/super-admin/status",       icon: Icons.zap } },
-    { kind: "item", item: { label: t("nav.news", { defaultValue: "News" }), to: "/super-admin/news", icon: Icons.fileText } },
-    { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
-    { kind: "item", item: { label: t("nav.licenses", { defaultValue: "Licence" }), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) } },
-    { kind: "item", item: { label: t("nav.plans", { defaultValue: "Planovi" }), to: "/super-admin/plans", icon: Icons.grid } },
+    { kind: "item", item: { label: t("nav.home"), to: "/super-admin", icon: Icons.home } },
+    {
+      kind: "group",
+      group: {
+        key: "institucije", label: t("nav.universities"), icon: Icons.university,
+        items: [
+          { label: t("nav.universities"), to: "/super-admin/universities", icon: Icons.university },
+          { label: t("nav.faculties"),    to: "/super-admin/faculties",    icon: Icons.clipboard },
+          { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid },
+        ],
+      },
+    },
     {
       kind: "group",
       group: {
@@ -50,6 +53,19 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
         ],
       },
     },
+    {
+      kind: "group",
+      group: {
+        key: "pretplata", label: t("nav.licenses"), icon: LicenseIcon({ size: 13 }),
+        items: [
+          { label: t("nav.licenses"), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) },
+          { label: t("nav.plans"),    to: "/super-admin/plans",    icon: Icons.grid },
+        ],
+      },
+    },
+    { kind: "item", item: { label: t("nav.news"),  to: "/super-admin/news",  icon: Icons.fileText } },
+    { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
+    { kind: "item", item: { label: t("nav.status"), to: "/super-admin/status", icon: Icons.zap } },
   ];
 }
 
