@@ -49,7 +49,8 @@ export function createInstitutionRouter(institutionService: IInstitutionService,
 
   r.get("/faculties/:facId/study-programs", async (c) => {
     const { facId } = parseParams(c, facultyIdParamSchema);
-    if (!studyProgramRepo) return c.json([]);
+    // Missing repo is a DI/config error, not "no study programs" — fail loudly.
+    if (!studyProgramRepo) return sendError(c, "Study program servis nije konfigurisan", 500);
     const result = await studyProgramRepo.findActiveByFaculty(facId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);

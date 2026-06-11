@@ -116,7 +116,7 @@ export class StudentAccountService implements IStudentAccountService {
 
   async getProfile(studentId: number): Promise<Result<StudentProfileDto>> {
     const result = await this.studentRepo.findByIdFull(studentId);
-    if (!result.ok) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.ok) return result;
     const s = result.value;
     return Ok({ email: s.email, firstName: s.firstName, lastName: s.lastName, grupa: s.grupa, createdAt: s.createdAt });
   }

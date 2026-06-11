@@ -86,16 +86,13 @@ export class AdminService implements IAdminService {
   }
 
   async activateAssistant(id: number, isActive: boolean): Promise<Result<void>> {
-    try {
-      const result = await this.assistantRepo.findById(id);
-      if (!result.ok) return result;
-      const assistant = result.value;
-      assistant.isActive = isActive;
-      await this.assistantRepo.update(assistant);
-      return Ok(undefined);
-    } catch {
-      return Err("Greška pri ažuriranju asistenta", StatusByCode[ErrorCode.INTERNAL]);
-    }
+    const result = await this.assistantRepo.findById(id);
+    if (!result.ok) return result;
+    const assistant = result.value;
+    assistant.isActive = isActive;
+    const updateResult = await this.assistantRepo.update(assistant);
+    if (!updateResult.ok) return updateResult;
+    return Ok(undefined);
   }
 
   // ── Students ────────────────────────────────────────────────────────────────
