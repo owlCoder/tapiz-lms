@@ -3,6 +3,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams } from "../../middleware/validate";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
+import { logRouteAudit } from "../shared/auditRouteHelper";
 import {
   activateSchema, idParamSchema,
 } from "../../schemas/faculty-manager/facultyManagerSchemas";
@@ -42,8 +43,7 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
     const body = await parseBody(c, activateSchema);
     const result = await fmService.activateStudent(id, facultyId, body.isActive);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
+    await logRouteAudit(c, auditService, { facultyId, action: body.isActive ? "student_activated" : "student_deactivated", entityType: "student", entityId: id });
     return c.json({ message: "Status studenta ažuriran" });
   });
 
@@ -53,8 +53,7 @@ export function createFmStudentRouter(fmService: IFacultyManagerService, auditSe
     const { id } = parseParams(c, idParamSchema);
     const result = await fmService.approveStudent(id, facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "student_approved", entityType: "student", entityId: id });
+    await logRouteAudit(c, auditService, { facultyId, action: "student_approved", entityType: "student", entityId: id });
     return c.json({ message: "Nalog studenta je odobren" });
   });
 

@@ -99,8 +99,9 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
     secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
   });
+  const planDefinitionService = new PlanDefinitionService(r.planDefinitionRepo);
   const auth = buildAuthServices(r, logger, emailService);
-  const subject = buildSubjectServices(r);
+  const subject = buildSubjectServices(r, planDefinitionService);
   const academic = buildAcademicServices(r, logger, emailService);
   const content = buildContentServices(r, logger, storageService);
   const knowledge = buildKnowledgeServices(r, logger, storageService, content.activityLogService);
@@ -111,7 +112,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     secret: process.env.MAIL_SERVICE_SECRET ?? "",
   });
   const licenseService = new LicenseService(r.licenseRepo, r.facultyRepo, r.universityRepo, licenseMailClient, content.auditService);
-  const planDefinitionService = new PlanDefinitionService(r.planDefinitionRepo);
 
   return {
     logger,

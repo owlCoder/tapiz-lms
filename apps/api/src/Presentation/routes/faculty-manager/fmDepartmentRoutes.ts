@@ -3,6 +3,7 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseBody, parseParams } from "../../middleware/validate";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
+import { logRouteAudit } from "../shared/auditRouteHelper";
 import {
   createDepartmentSchema, updateDepartmentSchema,
   createChairSchema, updateChairSchema,
@@ -29,8 +30,7 @@ export function createFmDepartmentRouter(fmService: IFacultyManagerService, audi
     const body = await parseBody(c, createDepartmentSchema);
     const result = await fmService.createDepartment(facultyId, body.name, body.shortName);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const user = c.get("user");
-    await auditService?.log({ actorId: user.sub, actorRole: user.role, facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
+    await logRouteAudit(c, auditService, { facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
     return c.json(result.value, 201);
   });
 
