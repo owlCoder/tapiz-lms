@@ -22,10 +22,10 @@ export const UserInitialsAvatar = ({
     hash = (nameKey.charCodeAt(i) + ((hash << 5) - hash)) | 0;
   }
   const useSignal = Math.abs(hash) % 3 === 0;
-  const background = useSignal
-    ? "color-mix(in srgb, var(--color-signal-400) 14%, var(--color-ink-100))"
-    : "color-mix(in srgb, var(--color-primary-300) 14%, var(--color-ink-100))";
-  const textColor = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
+  // Pun akcenat + slova u boji pozadine teme (kao na Tapiz Boards):
+  // svetla tema → bela slova, tamna tema → tamna slova.
+  const background = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
+  const textColor = "var(--color-ink-100)";
 
   return (
     <div
