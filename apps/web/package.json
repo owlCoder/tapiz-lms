@@ -25,7 +25,8 @@
     "@hookform/resolvers": "^5.4.0",
     "@tanstack/react-query": "^5.101.0",
     "@tanstack/react-virtual": "^3.14.2",
-    "@tapizlabs/ui": "0.2.3",
+    "@tapizlabs/sdk": "0.1.10",
+    "@tapizlabs/ui": "^0.2.4",
     "@tiptap/extension-bubble-menu": "3.25.0",
     "@tiptap/extension-color": "3.25.0",
     "@tiptap/extension-floating-menu": "3.25.0",
@@ -40,6 +41,7 @@
     "@tiptap/extension-table-row": "3.25.0",
     "@tiptap/extension-text-align": "3.25.0",
     "@tiptap/extension-text-style": "3.25.0",
+    "@tiptap/extension-underline": "3.25.0",
     "@tiptap/pm": "3.25.0",
     "@tiptap/react": "3.25.0",
     "@tiptap/starter-kit": "3.25.0",
@@ -59,9 +61,7 @@
     "react-hook-form": "^7.78.0",
     "react-i18next": "^17.0.8",
     "react-router-dom": "^7.17.0",
-    "zod": "^4.4.3",
-    "@tiptap/extension-underline": "3.25.0",
-    "@tapizlabs/sdk": "0.1.10"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.3",

@@ -82,13 +82,7 @@ html.dark {
   animation-timing-function: ease;
 }
 
-/* While theme is switching, kill the design-system's per-element transitions
-   (background-color 180ms / color 120ms on html *). Without this, those
-   transitions fire AFTER the view-transition crossfade ends, causing the
-   "half dark half light" lag the user sees. */
-html.theme-switching *:not([class*="animate-"]):not(.sliding-logo):not(.pulse-line) {
-  transition: none !important;
-}
+/* The theme-switching transition guard now ships in @tapizlabs/ui >= 0.2.4 (theme.css). */
 
 /* Softer information banners. The previous border was too bright in dark mode and too weak in light mode. */
 .app-info-banner,
