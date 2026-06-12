@@ -44,8 +44,8 @@ export function formatExpiresIn(date: Date, t: TranslationFn): string {
   const hours = Math.floor(diff / 3600000);
   const days = Math.floor(diff / 86400000);
   if (hours < 1) return t("shared.timeExpiringSoon");
-  if (hours < 24) return t("shared.timeExpiresInHours", { count: hours });
-  return t("shared.timeExpiresInDays", { count: days });
+  if (hours < 24) return `${hours}h`;
+  return `${days}d`;
 }
 
 export function resolveDeviceLabel(device: string, t: TranslationFn) {

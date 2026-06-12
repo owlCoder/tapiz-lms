@@ -101,6 +101,45 @@ html:not(.dark) :where(.tapiz-info-banner) {
   color: var(--color-primary-700, #075c70) !important;
 }
 
+.kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.faculty-logo {
+  opacity: 0.88;
+  filter: contrast(1.1);
+}
+
+html.dark .faculty-logo {
+  opacity: 0.9;
+  filter: invert(1) grayscale(1) contrast(1.2) brightness(1.15);
+}
+
+html:not(.dark) .faculty-logo {
+  opacity: 0.86;
+  filter: grayscale(1) contrast(1.15) brightness(0.9);
+}
+
+/* Toast iz @tapizlabs/ui je blizu ivice; lokalno ga odmičemo radi boljeg app layout-a. */
+.pointer-events-none.fixed.z-9999.flex.justify-center {
+  bottom: 28px !important;
+  left: 16px !important;
+  right: 16px !important;
+  top: auto !important;
+}
+
+@media (min-width: 768px) {
+  .pointer-events-none.fixed.z-9999.flex.justify-center {
+    bottom: auto !important;
+    left: auto !important;
+    right: 32px !important;
+    top: 32px !important;
+    justify-content: flex-end !important;
+  }
+}
+
 /* Restore the recognizable Tapiz signal shadow on primary actions. */
 .btn-primary,
 button.btn-primary,

@@ -10,19 +10,19 @@ type LogoutPanelProps = {
 
 export function LogoutPanel({ logoutState, t, onBack, onLogout }: LogoutPanelProps) {
   return (
-    <div>
+    <div className="border border-border bg-ink-200 p-4">
       <div className="mb-4 flex items-start gap-3">
         <div className="grid h-9 w-9 shrink-0 place-items-center border border-warn/30 bg-warn/10 text-warn">
           <LogOut size={18} />
         </div>
         <div>
-          <div className="mb-0.5 text-[13px] font-semibold text-txt-1">{t("shared.logoutTitle")}</div>
-          <div className="font-mono text-[10px] leading-normal text-txt-3">{t("shared.logoutDesc")}</div>
+          <div className="mb-0.5 font-display text-[13px] font-bold text-txt-1">{t("shared.logoutTitle")}</div>
+          <div className="text-[13px] leading-6 text-txt-3">{t("shared.logoutDesc")}</div>
         </div>
       </div>
 
       {logoutState === "done" ? (
-        <div className="flex items-center gap-2 font-mono text-[11px] text-good">
+        <div className="flex items-center gap-2 text-[13px] font-semibold text-good">
           <CheckCircle size={14} /> {t("shared.logoutInProgress")}
         </div>
       ) : (

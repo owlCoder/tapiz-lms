@@ -49,8 +49,8 @@ export default function FormsPage() {
     setShowInlineBuilder(false);
   };
 
-  // Determine header action button
-  const getHeaderAction = () => {
+  // Determine page action button
+  const getPageAction = () => {
     if (view === "responses") return null; // No action needed in responses view (has its own back)
     if (view === "edit") {
       return (
@@ -84,6 +84,8 @@ export default function FormsPage() {
     );
   }
 
+  const pageAction = loading ? null : getPageAction();
+
   // Main list/edit view
   return (
     <Layout wide>
@@ -96,12 +98,17 @@ export default function FormsPage() {
             icon={<FormIcon size={18} className="text-primary-300 mt-1" />}
             title={t("page.title")}
             subtitle={t("page.subtitle", { count: forms.length })}
-            action={getHeaderAction()}
           />
         )}
 
         {view === "list" && !loading && (
           <InfoBanner text={t("page.info")} />
+        )}
+
+        {pageAction && (
+          <div className="flex justify-end">
+            {pageAction}
+          </div>
         )}
 
         {/* Edit mode (inline, but hides list and builder) */}
@@ -180,5 +187,3 @@ export default function FormsPage() {
     </Layout>
   );
 }
-
-

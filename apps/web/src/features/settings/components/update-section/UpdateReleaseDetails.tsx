@@ -32,7 +32,7 @@ function LatestRelease({ release }: { release: Release }) {
               type={change.type}
               label={t(`misc:changelog.badges.${change.type}`, { defaultValue: change.type.toUpperCase() })}
             />
-            <span className="font-mono text-[10px] leading-normal text-txt-2">
+            <span className="text-sm leading-relaxed text-txt-2">
               {t(`changelog:${change.key}`, { defaultValue: change.key })}
             </span>
           </div>
@@ -59,7 +59,7 @@ export function UpdateReleaseDetails() {
   if (!latest) {
     return (
       <div className="mb-5 border border-border bg-ink-300 px-3.5 py-3 text-left">
-        <span className="font-mono text-[10px] text-txt-4">{ts("updates.releaseUnavailable")}</span>
+        <span className="text-sm text-txt-4">{ts("updates.releaseUnavailable")}</span>
       </div>
     );
   }

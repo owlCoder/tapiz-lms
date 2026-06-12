@@ -12,7 +12,7 @@ export function UpdateStatusCopy({ status, isSuccess }: UpdateStatusCopyProps) {
       <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-txt-1 mb-2">
         {isSuccess ? t("updates.upToDate") : t("updates.checkUpdates")}
       </h2>
-      <p className="mx-auto mb-5 max-w-[360px] font-mono text-[11px] leading-relaxed text-txt-3">
+      <p className="mx-auto mb-5 max-w-[380px] text-sm leading-relaxed text-txt-3">
         {status === "idle" && t("updates.descIdle")}
         {status === "checking" && t("updates.descChecking")}
         {status === "success" && t("updates.descUpToDate")}

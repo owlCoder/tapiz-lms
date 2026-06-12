@@ -69,8 +69,7 @@ export function SRow({
           {label}
         </div>
         <div style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 10,
+          fontSize: 13,
           lineHeight: 1.5,
           color: "var(--color-txt-3)",
         }}>

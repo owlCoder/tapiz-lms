@@ -11,13 +11,12 @@ import { profileStudentSchema, profileAssistantSchema, type ProfileStudentFields
 
 const labelStyle = {
   display: "block",
-  fontFamily: "var(--font-mono)",
-  fontSize: 9,
+  fontSize: 12,
   fontWeight: 600,
-  letterSpacing: "0.15em",
+  letterSpacing: "0.08em",
   textTransform: "uppercase" as const,
   color: "var(--color-txt-4)",
-  marginBottom: 6,
+  marginBottom: 7,
 };
 
 function FieldControl({
@@ -162,7 +161,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
         </div>
         <div>
           <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)", marginBottom: 2 }}>{t("profile.title")}</div>
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>{isAssistant ? t("profile.descAssistant") : t("profile.descStudent")}</div>
+          <div style={{ fontSize: 13, color: "var(--color-txt-3)", lineHeight: 1.55 }}>{isAssistant ? t("profile.descAssistant") : t("profile.descStudent")}</div>
         </div>
       </div>
       {isAssistant
@@ -172,4 +171,3 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
     </div>
   );
 }
-

@@ -11,13 +11,12 @@ import { passwordChangeSchema, type PasswordChangeFields } from "../schemas/sett
 
 const fieldStyle = {
   display: "block",
-  fontFamily: "var(--font-mono)",
-  fontSize: 9,
+  fontSize: 12,
   fontWeight: 600,
-  letterSpacing: "0.15em",
+  letterSpacing: "0.08em",
   textTransform: "uppercase" as const,
   color: "var(--color-txt-4)",
-  marginBottom: 6,
+  marginBottom: 7,
 };
 
 function PasswordField({
@@ -78,7 +77,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
           <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-txt-1)", marginBottom: 2 }}>
             {t("password.title")}
           </div>
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: "var(--color-txt-3)", lineHeight: 1.55 }}>
             {t("password.description")}
           </div>
         </div>

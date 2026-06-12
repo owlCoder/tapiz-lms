@@ -125,7 +125,7 @@ export function AccountSection() {
 
       {}
       <SettingsCard>
-        <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
+        <h3 className="mb-3 font-display text-sm font-bold text-txt-1">
           {t("account.security")}
         </h3>
         <div className="space-y-3">
@@ -161,7 +161,7 @@ export function AccountSection() {
 
       {!isSuperAdmin && !isFacultyManager && (
         <SettingsCard>
-          <h3 className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
+          <h3 className="mb-3 font-display text-sm font-bold text-txt-1">
             {t("account.personalData")}
           </h3>
           <div className="space-y-3">
@@ -186,4 +186,3 @@ export function AccountSection() {
     </div>
   );
 }
-

@@ -2,7 +2,7 @@
 import { useNamespace } from "../../../i18n/useNamespace";
 import { formatDateTime } from "../../../utils/date";
 import { ProfileCardProps } from "../../../types/SettingsDialog";
-import { Mail, Clock, Calendar, Copy, Check, User } from "@tapizlabs/ui";
+import { Mail, Clock, Calendar, Copy, Check } from "@tapizlabs/ui";
 import { useState } from "react";
 
 export function ProfileCard({
@@ -25,75 +25,129 @@ export function ProfileCard({
   };
 
   return (
-    <article className="border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4">
-      <div className="mb-4 flex items-center gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center border border-primary-300 bg-(--color-icon-bg) text-primary-300">
-          <User size={17} />
-        </span>
-        <div className="min-w-0">
-          <h3 className="font-display text-sm font-bold text-txt-1">{t("profileCard.account")}</h3>
-          <p className="mt-0.5 text-xs text-txt-3">{t("profileCard.accountSubtitle", "Osnovni podaci i pristup nalogu.")}</p>
-        </div>
+    <article
+      style={{
+        background: "var(--color-ink-200)",
+        border: "1px solid var(--color-border)",
+        padding: 16,
+      }}
+    >
+      <div className="kicker mb-3" style={{ color: "var(--color-txt-4)" }}>
+        {t("profileCard.account")}
       </div>
-      <div className="flex items-start gap-3 border border-border bg-ink-100 p-3">
+      <div className="flex items-start gap-4">
+        {/* Avatar */}
         <div
-          className="grid size-14 shrink-0 place-items-center border border-primary-300 bg-(--color-icon-bg) font-display text-base font-bold text-primary-300"
+          className="shrink-0 size-12 flex items-center justify-center"
           style={{
-            fontFamily: "var(--font-display)",
+            background: "var(--color-primary-700)",
+            fontFamily: "var(--font-mono)",
+            fontSize: 14,
+            fontWeight: 700,
+            color: "var(--color-ink-000)",
           }}
         >
           {initials}
         </div>
 
+        {/* Info */}
         <div className="min-w-0 flex-1">
-          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <div className="truncate font-display text-base font-bold text-txt-1">{displayName}</div>
-              <div className="mt-1.5 flex min-w-0 items-center gap-2">
-                <Mail size={13} className="shrink-0 text-primary-300" />
-                <span className="truncate font-mono text-[11px] text-txt-3" title={displayEmail}>
-                  {displayEmail}
-                </span>
-                <button
-                  onClick={copyEmail}
-                  className="relative shrink-0 border-0 bg-transparent p-1 text-txt-4 transition-colors hover:text-primary-300"
-                  aria-label={t("profileCard.copyEmail")}
-                >
-                  {copied ? <Check size={13} className="text-signal-400" /> : <Copy size={13} />}
-                  {copied && (
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap border border-border-hi bg-ink-400 px-2 py-1 font-mono text-[9px] text-txt-2">
-                      {t("profileCard.copied")}
-                    </span>
-                  )}
-                </button>
-              </div>
-            </div>
-            <span className="inline-flex shrink-0 items-center border border-primary-300/60 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-primary-300">
+          <div
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 14,
+              fontWeight: 700,
+              color: "var(--color-txt-1)",
+            }}
+          >
+            {displayName}
+          </div>
+
+          <div className="mt-1">
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 9,
+                fontWeight: 600,
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: "var(--color-primary-300)",
+                background: "var(--color-icon-bg)",
+                border: "1px solid var(--color-border-hi)",
+                padding: "2px 8px",
+              }}
+            >
               {roleLabel}
             </span>
           </div>
 
+          <div className="mt-2 flex items-center gap-2">
+            <Mail size={13} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 11,
+                color: "var(--color-txt-2)",
+                minWidth: 0,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+              title={displayEmail}
+            >
+              {displayEmail}
+            </span>
+            <button
+              onClick={copyEmail}
+              className="relative ml-auto shrink-0"
+              style={{
+                padding: 4,
+                color: "var(--color-txt-4)",
+                background: "transparent",
+                border: "none",
+                cursor: "pointer",
+              }}
+              onMouseEnter={e => (e.currentTarget.style.color = "var(--color-primary-300)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "var(--color-txt-4)")}
+              aria-label={t("profileCard.copyEmail")}
+            >
+              {copied ? <Check size={13} style={{ color: "var(--color-signal-400)" }} /> : <Copy size={13} />}
+              {copied && (
+                <span
+                  className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap"
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 9,
+                    background: "var(--color-ink-400)",
+                    border: "1px solid var(--color-border-hi)",
+                    color: "var(--color-txt-2)",
+                    padding: "3px 8px",
+                  }}
+                >
+                  {t("profileCard.copied")}
+                </span>
+              )}
+            </button>
+          </div>
+
           <div
-            className="mt-3 grid gap-2 border-t border-border pt-3 text-xs sm:grid-cols-2"
+            className="mt-3 space-y-1.5 pt-2.5"
+            style={{ borderTop: "1px solid var(--color-border)" }}
           >
             {(isAssistant || showDates) && lastLoginAt !== undefined && (
-              <div className="border border-border bg-ink-200 px-3 py-2">
-                <div className="flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-txt-4">
-                  <Clock size={11} className="text-warn" />
-                  {t("profileCard.lastLogin")}
-                </div>
-                <time className="mt-1 block truncate font-semibold text-txt-1">
+              <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)" }}>
+                <Clock size={11} style={{ color: "var(--color-warn)", flexShrink: 0 }} />
+                {t("profileCard.lastLogin")}{" "}
+                <time style={{ color: "var(--color-txt-1)" }}>
                   {formatDateTime(lastLoginAt)}
                 </time>
               </div>
             )}
             {createdAt && (
-              <div className="border border-border bg-ink-200 px-3 py-2">
-                <div className="flex items-center gap-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-txt-4">
-                  <Calendar size={11} className="text-primary-300" />
-                  {t("profileCard.created")}
-                </div>
-                <time className="mt-1 block truncate font-semibold text-txt-1">
+              <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)" }}>
+                <Calendar size={11} style={{ color: "var(--color-primary-300)", flexShrink: 0 }} />
+                {t("profileCard.created")}{" "}
+                <time style={{ color: "var(--color-txt-1)" }}>
                   {formatDateTime(createdAt)}
                 </time>
               </div>

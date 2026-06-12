@@ -57,7 +57,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
           <div style={{ fontFamily: "var(--font-display)", fontSize: 13, fontWeight: 700, color: "var(--color-warn)", marginBottom: 2 }}>
             {t("deactivation.title")}
           </div>
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--color-txt-3)", lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: "var(--color-txt-3)", lineHeight: 1.55 }}>
             {t("deactivation.description")}
           </div>
         </div>
@@ -65,7 +65,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
 
       <div className="space-y-3">
         <div>
-          <label style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 6 }}>
+          <label style={{ display: "block", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--color-txt-4)", marginBottom: 7 }}>
             {t("deactivation.currentPassword")}
           </label>
           <input
@@ -93,4 +93,3 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
     </div>
   );
 }
-

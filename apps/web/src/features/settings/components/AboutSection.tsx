@@ -15,8 +15,8 @@ interface InfoRowProps {
 function InfoRow({ label, value }: InfoRowProps) {
   return (
     <div className="flex items-center justify-between py-3" style={{ borderBottom: "1px solid var(--color-border, #e5e7eb)" }}>
-      <span className="text-xs font-mono text-gray-500">{label}</span>
-      <span className="text-xs font-semibold text-gray-800">{value}</span>
+      <span className="text-sm font-medium text-gray-500">{label}</span>
+      <span className="text-sm font-semibold text-gray-800">{value}</span>
     </div>
   );
 }
@@ -44,7 +44,7 @@ export function AboutSection() {
         <p className="text-sm text-gray-500 max-w-xs leading-relaxed">
           {t("aboutSection.appDesc")}
         </p>
-        <span className="mt-3 px-2.5 py-0.5 text-[10px] font-mono font-bold tracking-widest text-primary-700 bg-primary-50 border border-primary-200">
+        <span className="mt-3 px-2.5 py-1 text-xs font-bold tracking-[0.12em] text-primary-700 bg-primary-50 border border-primary-200">
           v{VERSION} · RELEASE
         </span>
       </div>
@@ -82,7 +82,7 @@ export function AboutSection() {
       </div>
 
       {/* Legal / footer note */}
-      <p className="text-center text-[11px] text-gray-400 leading-relaxed">
+      <p className="text-center text-xs text-gray-400 leading-relaxed">
         {t("aboutSection.copyright", { year: new Date().getFullYear() })}<br />
         {t("aboutSection.terms") && (
           <Link to="/status" className="underline hover:text-primary-600 transition-colors">{t("aboutSection.terms")}</Link>
@@ -91,4 +91,3 @@ export function AboutSection() {
     </div>
   );
 }
-
