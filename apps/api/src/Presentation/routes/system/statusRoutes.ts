@@ -27,19 +27,21 @@ function resolveServiceUrls() {
     MAIL_URL:    process.env.MAIL_SERVICE_URL    ?? "",
     PDF_URL:     process.env.PDF_SERVICE_URL     ?? "",
     EXCEL_URL:   process.env.EXCEL_SERVICE_URL   ?? "",
+    BOARDS_URL:  process.env.BOARDS_SERVICE_URL  ?? "",
   };
 }
 
 async function probeServices(urls: ReturnType<typeof resolveServiceUrls>) {
-  const { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL } = urls;
-  const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe] = await Promise.all([
+  const { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL, BOARDS_URL } = urls;
+  const [dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe, boardsProbe] = await Promise.all([
     probeDb(),
     STORAGE_URL ? probeHttp(STORAGE_URL + "/health", 3000) : null,
     MAIL_URL    ? probeHttp(MAIL_URL    + "/api/mail/health", 3000) : null,
     PDF_URL     ? probeHttp(PDF_URL     + "/api/health", 3000) : null,
     EXCEL_URL   ? probeHttp(EXCEL_URL   + "/health", 3000) : null,
+    BOARDS_URL  ? probeHttp(BOARDS_URL  + "/api/health", 3000) : null,
   ]);
-  return { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe };
+  return { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe, boardsProbe };
 }
 
 type RawIncident = {
@@ -105,7 +107,7 @@ export function createStatusRouter(): Hono {
     // No snapshot yet — do a full live probe and build + cache the snapshot
     const urls = resolveServiceUrls();
     const probes = await probeServices(urls);
-    const { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe } = probes;
+    const { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe, boardsProbe } = probes;
 
     const ext = (probe: typeof storageProbe) =>
       probe ? { status: probe.status, latency: probe.latency } : { status: "operational" as const, latency: null };
@@ -139,6 +141,7 @@ export function createStatusRouter(): Hono {
         { name: "Tapiz Email Service",   ...ext(mailProbe) },
         { name: "Tapiz PDF Service",     ...ext(pdfProbe) },
         { name: "Tapiz Excel Service",   ...ext(excelProbe) },
+        { name: "Tapiz Boards",          ...ext(boardsProbe) },
       ],
       rawIncidents,
     };
