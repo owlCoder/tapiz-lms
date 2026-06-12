@@ -1,6 +1,6 @@
-import { eq, and, asc, count, inArray, ilike, sql } from "drizzle-orm";
+import { eq, and, asc, count, inArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { questions, questionOptions, questionTagAssignments, questionTags, quizAttempts, quizQuestions } from "../../db/schema";
+import { questions, questionOptions } from "../../db/schema";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
 import type {
   QuestionDetailDto,
@@ -13,49 +13,18 @@ import { Ok, Err, type Result } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
-import { invalidate } from "../../cache/cacheHelper";
-import { quizDetailKey, quizQuestionsKey } from "../../cache/quizCacheKeys";
-
-
-function groupById<T>(items: T[], keyFn: (item: T) => number): Map<number, T[]> {
-  const map = new Map<number, T[]>();
-  for (const item of items) {
-    const key = keyFn(item);
-    const list = map.get(key) ?? [];
-    list.push(item);
-    map.set(key, list);
-  }
-  return map;
-}
+import {
+  buildBulkQuestions,
+  hasStartedAttempts,
+  insertQuestionOptions,
+  invalidateQuizCaches,
+  linkedQuizIds,
+  loadPagedQuestionDetails,
+  loadQuestionTags,
+} from "./questionRepositoryHelpers";
 
 export class QuestionRepository implements IQuestionRepository {
   constructor(private readonly db: Db, private readonly logger: ILogger) {}
-
-  private async _linkedQuizIds(questionId: number): Promise<number[]> {
-    const rows = await this.db
-      .select({ quizId: quizQuestions.quiz_id })
-      .from(quizQuestions)
-      .where(eq(quizQuestions.question_id, questionId));
-    return [...new Set(rows.map((r) => r.quizId))];
-  }
-
-  private async _hasStartedAttempts(questionId: number): Promise<boolean> {
-    const rows = await this.db
-      .select({ id: quizAttempts.id })
-      .from(quizQuestions)
-      .innerJoin(quizAttempts, eq(quizAttempts.quiz_id, quizQuestions.quiz_id))
-      .where(eq(quizQuestions.question_id, questionId))
-      .limit(1);
-    return rows.length > 0;
-  }
-
-  private async _invalidateQuizCaches(quizIds: number[]): Promise<void> {
-    if (quizIds.length === 0) return;
-    await Promise.all(quizIds.flatMap((quizId) => [
-      invalidate(quizDetailKey(quizId)),
-      invalidate(quizQuestionsKey(quizId)),
-    ]));
-  }
 
   async addQuestion(bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
@@ -76,17 +45,7 @@ export class QuestionRepository implements IQuestionRepository {
         })
         .returning();
 
-      const optRows = dto.options.length > 0
-        ? await this.db
-            .insert(questionOptions)
-            .values(dto.options.map((o, i) => ({
-              question_id: qRow.id,
-              text:        o.text,
-              is_correct:  o.is_correct,
-              position:    i,
-            })))
-            .returning()
-        : [];
+      const optRows = await insertQuestionOptions(this.db, qRow.id, dto.options);
 
       return Ok(mapQuestionDetailDto(qRow, optRows));
     } catch (err) {
@@ -98,47 +57,7 @@ export class QuestionRepository implements IQuestionRepository {
   async addQuestionsBulk(bankId: number, inputQuestions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>> {
     if (inputQuestions.length === 0) return Ok([]);
     try {
-      const createdQuestions = await this.db.transaction(async (tx) => {
-        const [{ maxPos }] = await tx
-          .select({ maxPos: count(questions.id) })
-          .from(questions)
-          .where(eq(questions.bank_id, bankId));
-
-        const insertedQuestions = await tx
-          .insert(questions)
-          .values(
-            inputQuestions.map((dto, index) => ({
-              bank_id: bankId,
-              text: dto.text,
-              type: dto.type,
-              points: dto.points,
-              explanation: dto.explanation ?? null,
-              position: maxPos + index,
-            }))
-          )
-          .returning();
-
-        const optionInserts = insertedQuestions.flatMap((questionRow, questionIndex) =>
-          inputQuestions[questionIndex].options.map((option, optionIndex) => ({
-            question_id: questionRow.id,
-            text: option.text,
-            is_correct: option.is_correct,
-            position: optionIndex,
-          }))
-        );
-
-        const insertedOptions = optionInserts.length > 0
-          ? await tx.insert(questionOptions).values(optionInserts).returning()
-          : [];
-
-        const optsByQuestion = groupById(insertedOptions, o => o.question_id);
-
-        return insertedQuestions.map((questionRow) =>
-          mapQuestionDetailDto(questionRow, optsByQuestion.get(questionRow.id) ?? [])
-        );
-      });
-
-      return Ok(createdQuestions);
+      return Ok(await buildBulkQuestions(this.db, bankId, inputQuestions));
     } catch (err) {
       this.logger.error("[QuestionRepository.addQuestionsBulk]", err);
       return Err("Greška pri grupnom dodavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
@@ -147,10 +66,10 @@ export class QuestionRepository implements IQuestionRepository {
 
   async updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
-      if (await this._hasStartedAttempts(questionId)) {
+      if (await hasStartedAttempts(this.db, questionId)) {
         return Err("Pitanje je zaključano jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
       }
-      const linkedQuizIds = await this._linkedQuizIds(questionId);
+      const linkedQuizIdsForQuestion = await linkedQuizIds(this.db, questionId);
 
       const values: Partial<typeof questions.$inferInsert> = {};
       if (dto.text        !== undefined) values.text        = dto.text;
@@ -186,7 +105,7 @@ export class QuestionRepository implements IQuestionRepository {
         .where(eq(questionOptions.question_id, questionId))
         .orderBy(asc(questionOptions.position));
 
-      this._invalidateQuizCaches(linkedQuizIds).catch(() => {});
+      invalidateQuizCaches(linkedQuizIdsForQuestion).catch(() => {});
       return Ok(mapQuestionDetailDto(qRow, optRows));
     } catch (err) {
       this.logger.error("[QuestionRepository.updateQuestion]", err);
@@ -196,14 +115,14 @@ export class QuestionRepository implements IQuestionRepository {
 
   async deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>> {
     try {
-      if (await this._hasStartedAttempts(questionId)) {
+      if (await hasStartedAttempts(this.db, questionId)) {
         return Err("Pitanje je zaključano jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
       }
-      const linkedQuizIds = await this._linkedQuizIds(questionId);
+      const linkedQuizIdsForQuestion = await linkedQuizIds(this.db, questionId);
       const result = await this.db
         .delete(questions)
         .where(and(eq(questions.id, questionId), eq(questions.bank_id, bankId)));
-      this._invalidateQuizCaches(linkedQuizIds).catch(() => {});
+      invalidateQuizCaches(linkedQuizIdsForQuestion).catch(() => {});
       return Ok((result.rowCount ?? 0) > 0);
     } catch (err) {
       this.logger.error("[QuestionRepository.deleteQuestion]", err);
@@ -223,24 +142,7 @@ export class QuestionRepository implements IQuestionRepository {
       if (drawn.length === 0) return Ok([]);
 
       const questionIds = drawn.map((question) => question.id);
-      const tagRows = await this.db
-        .select({
-          questionId: questionTagAssignments.question_id,
-          id: questionTags.id,
-          name: questionTags.name,
-          color: questionTags.color,
-        })
-        .from(questionTagAssignments)
-        .innerJoin(questionTags, eq(questionTagAssignments.tag_id, questionTags.id))
-        .where(inArray(questionTagAssignments.question_id, questionIds))
-        .orderBy(asc(questionTags.name));
-
-      const tagsByQuestion = new Map<number, Array<{ id: number; name: string; color: string }>>();
-      for (const row of tagRows) {
-        const existing = tagsByQuestion.get(row.questionId) ?? [];
-        existing.push({ id: row.id, name: row.name, color: row.color });
-        tagsByQuestion.set(row.questionId, existing);
-      }
+      const tagsByQuestion = await loadQuestionTags(this.db, questionIds);
 
       return Ok(drawn.map(q => ({
         id:     q.id,
@@ -257,54 +159,7 @@ export class QuestionRepository implements IQuestionRepository {
 
   async findQuestionsPaged(bankId: number, query: PageQuery & { search?: string }): Promise<Result<PageResult<QuestionDetailDto>>> {
     try {
-      const searchFilter = query.search
-        ? ilike(questions.text, `%${query.search}%`)
-        : undefined;
-      const where = searchFilter
-        ? and(eq(questions.bank_id, bankId), searchFilter)
-        : eq(questions.bank_id, bankId);
-
-      const [[{ total }], questionRows] = await Promise.all([
-        this.db.select({ total: count(questions.id) }).from(questions).where(where),
-        this.db.select().from(questions).where(where)
-          .orderBy(asc(questions.position))
-          .limit(query.limit)
-          .offset((query.page - 1) * query.limit),
-      ]);
-
-      const questionIds = questionRows.map(q => q.id);
-      const optsByQ = await loadOptionsByQuestion(this.db, questionIds);
-      const tagRows = questionIds.length > 0
-        ? await this.db
-            .select({
-              questionId: questionTagAssignments.question_id,
-              id: questionTags.id,
-              name: questionTags.name,
-              color: questionTags.color,
-            })
-            .from(questionTagAssignments)
-            .innerJoin(questionTags, eq(questionTagAssignments.tag_id, questionTags.id))
-            .where(inArray(questionTagAssignments.question_id, questionIds))
-            .orderBy(asc(questionTags.name))
-        : [];
-      const tagsByQuestion = new Map<number, Array<{ id: number; name: string; color: string }>>();
-      for (const row of tagRows) {
-        const existing = tagsByQuestion.get(row.questionId) ?? [];
-        existing.push({ id: row.id, name: row.name, color: row.color });
-        tagsByQuestion.set(row.questionId, existing);
-      }
-
-      const totalNum = Number(total);
-      return Ok({
-        data: questionRows.map((q) => ({
-          ...mapQuestionDetailDto(q, optsByQ.get(q.id) ?? []),
-          tags: tagsByQuestion.get(q.id) ?? [],
-        })),
-        total: totalNum,
-        page: query.page,
-        limit: query.limit,
-        totalPages: Math.ceil(totalNum / query.limit),
-      });
+      return Ok(await loadPagedQuestionDetails(this.db, bankId, query));
     } catch (err) {
       this.logger.error("[QuestionRepository.findQuestionsPaged]", err);
       return Err("Greška pri učitavanju pitanja", StatusByCode[ErrorCode.INTERNAL]);
