@@ -15,6 +15,7 @@ import { licenseService } from "./license";
 import { materialService } from "./materials";
 import { newsService } from "./news";
 import { notificationService } from "./notifications";
+import { oauthService } from "./oauth";
 import { officeHoursService } from "./office-hours";
 import { planService } from "./plan";
 import { postService } from "./posts";
@@ -42,6 +43,7 @@ export * from "./license";
 export * from "./materials";
 export * from "./news";
 export * from "./notifications";
+export * from "./oauth";
 export * from "./office-hours";
 export * from "./plan";
 export * from "./posts";
@@ -73,6 +75,7 @@ export const resources = {
   materials: materialService,
   news: newsService,
   notifications: notificationService,
+  oauth: oauthService,
   officeHours: officeHoursService,
   plan: planService,
   posts: postService,

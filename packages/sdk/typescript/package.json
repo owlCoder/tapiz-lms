@@ -1,6 +1,6 @@
 {
   "name": "@tapizlabs/sdk",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "type": "module",
   "private": false,
   "description": "Framework-agnostic TypeScript SDK for Tapiz APIs.",
@@ -98,6 +98,10 @@
     "./notifications": {
       "types": "./dist/resources/notifications/index.d.ts",
       "import": "./dist/resources/notifications/index.js"
+    },
+    "./oauth": {
+      "types": "./dist/resources/oauth/index.d.ts",
+      "import": "./dist/resources/oauth/index.js"
     },
     "./office-hours": {
       "types": "./dist/resources/office-hours/index.d.ts",

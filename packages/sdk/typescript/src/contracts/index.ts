@@ -21,6 +21,7 @@ export * from "./materials/models/MaterialAttachmentDto";
 export * from "./materials/models/MaterialDetailDto";
 export * from "./materials/models/MaterialSummaryDto";
 export * from "./news/models/NewsPost";
+export * from "./oauth/models/OAuthDto";
 export * from "./posts/models/PostAttachmentDto";
 export * from "./posts/models/PostDetailDto";
 export * from "./posts/models/PostSummaryDto";
