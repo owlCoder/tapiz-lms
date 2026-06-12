@@ -3,7 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { AxiosError } from "axios";
 import { oauthService } from "@tapizlabs/sdk/oauth";
-import { Button, FormError, LogoMark, Shield, User, Mail, Hash } from "@tapizlabs/ui";
+import { Button, Check, FormError, LogoMark, Mail, Moon, Hash, Shield, Sun, User, X } from "@tapizlabs/ui";
+import { useTheme } from "../../shared/hooks/useTheme";
 import { useNamespace } from "../../i18n/useNamespace";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useAuth } from "../../features/auth";
@@ -25,6 +26,7 @@ const CLIENT_NAMES: Record<string, string> = {
 
 export default function OAuthAuthorizePage() {
   const { t } = useNamespace("auth");
+  const { theme, setTheme } = useTheme();
   const { isAuthenticated, isLoading, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -90,7 +92,14 @@ export default function OAuthAuthorizePage() {
   return (
     <>
       <SEOHead title="Autorizacija" description="Autorizacija pristupa Tapiz LMS nalogu." canonical="/oauth/authorize" noIndex />
-      <div className="min-h-screen flex items-center justify-center bg-ink-100 px-6 py-12">
+      <div className="min-h-screen relative flex items-center justify-center bg-ink-100 px-6 py-12">
+        <button
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          className="absolute top-4 right-4 bg-transparent p-2 text-txt-4 transition-colors duration-150 hover:text-txt-1"
+          aria-label="Toggle theme"
+        >
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
         <div className="w-full max-w-md animate-fade-in-up">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center mb-4">
@@ -132,10 +141,16 @@ export default function OAuthAuthorizePage() {
               )}
               <FormError message={error} />
               <div className="flex gap-3 mt-4">
-                <Button variant="outline-secondary" fullWidth onClick={handleDeny} disabled={submitting}>
+                <Button
+                  variant="outline-secondary"
+                  fullWidth
+                  icon={<X size={15} />}
+                  onClick={handleDeny}
+                  disabled={submitting}
+                >
                   {t("oauth.deny")}
                 </Button>
-                <Button fullWidth onClick={handleApprove} loading={submitting}>
+                <Button fullWidth icon={<Check size={15} />} onClick={handleApprove} loading={submitting}>
                   {t("oauth.allow")}
                 </Button>
               </div>
