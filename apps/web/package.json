@@ -25,7 +25,7 @@
     "@hookform/resolvers": "^5.4.0",
     "@tanstack/react-query": "^5.101.0",
     "@tanstack/react-virtual": "^3.14.2",
-    "@tapizlabs/sdk": "0.1.10",
+    "@tapizlabs/sdk": "0.1.11",
     "@tapizlabs/ui": "^0.2.6",
     "@tiptap/extension-bubble-menu": "3.25.0",
     "@tiptap/extension-color": "3.25.0",

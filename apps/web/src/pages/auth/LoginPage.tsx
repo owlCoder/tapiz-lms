@@ -9,6 +9,7 @@ import { useAuth } from "../../features/auth";
 import { LogoMark } from "@tapizlabs/ui";
 import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
+import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
 import type { UserRole } from "../../types/UserRole";
 
 type View = "login" | "2fa" | "totp-setup";
@@ -53,7 +54,7 @@ export default function LoginPage() {
     localStorage.setItem("token", token);
     login(token, role as UserRole, firstName, lastName, facultyLogoUrl);
     queryClient.clear();
-    navigate(roleHome(role), { replace: true });
+    navigate(consumePostLoginRedirect() ?? roleHome(role), { replace: true });
     return true;
   };
 

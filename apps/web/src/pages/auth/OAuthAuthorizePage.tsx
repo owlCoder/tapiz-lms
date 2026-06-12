@@ -1,0 +1,150 @@
+import { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { z } from "zod";
+import { AxiosError } from "axios";
+import { oauthService } from "@tapizlabs/sdk/oauth";
+import { Button, FormError, LogoMark, Shield, User, Mail, Hash } from "@tapizlabs/ui";
+import { useNamespace } from "../../i18n/useNamespace";
+import { SEOHead } from "../../shared/components/seo/SEOHead";
+import { useAuth } from "../../features/auth";
+import { POST_LOGIN_REDIRECT_KEY } from "../../features/auth/postLoginRedirect";
+
+const authorizeQuerySchema = z.object({
+  client_id:             z.string().min(1).max(100),
+  redirect_uri:          z.string().url().max(500),
+  state:                 z.string().max(500).optional(),
+  scope:                 z.string().max(100).optional(),
+  code_challenge:        z.string().regex(/^[A-Za-z0-9_-]{43,128}$/),
+  code_challenge_method: z.literal("S256"),
+});
+
+/** Poznati first-party klijenti — prikazno ime na consent ekranu. */
+const CLIENT_NAMES: Record<string, string> = {
+  "tapiz-boards": "Tapiz Boards",
+};
+
+export default function OAuthAuthorizePage() {
+  const { t } = useNamespace("auth");
+  const { isAuthenticated, isLoading, user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const params = useMemo(() => {
+    const raw = Object.fromEntries(new URLSearchParams(location.search));
+    const parsed = authorizeQuerySchema.safeParse(raw);
+    return parsed.success ? parsed.data : null;
+  }, [location.search]);
+
+  // Bez sesije: zapamti ceo authorize URL pa vodi na login — posle prijave
+  // login stranica vraća korisnika ovde sa netaknutim OAuth parametrima.
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated && params) {
+      sessionStorage.setItem(POST_LOGIN_REDIRECT_KEY, location.pathname + location.search);
+      navigate("/login", { replace: true });
+    }
+  }, [isLoading, isAuthenticated, params, location, navigate]);
+
+  if (isLoading || (!isAuthenticated && params)) return null;
+
+  const clientName = params ? (CLIENT_NAMES[params.client_id] ?? params.client_id) : "";
+
+  const handleApprove = async () => {
+    if (!params) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const res = await oauthService.approve({
+        client_id:             params.client_id,
+        redirect_uri:          params.redirect_uri,
+        state:                 params.state,
+        scope:                 params.scope,
+        code_challenge:        params.code_challenge,
+        code_challenge_method: params.code_challenge_method,
+      });
+      const target = new URL(params.redirect_uri);
+      target.searchParams.set("code", res.data.code);
+      if (params.state) target.searchParams.set("state", params.state);
+      window.location.replace(target.toString());
+    } catch (err) {
+      setSubmitting(false);
+      if (err instanceof AxiosError && err.response?.data?.error === "access_denied") {
+        setError(t("oauth.errors.accountDeactivated"));
+      } else if (err instanceof AxiosError && err.response?.status === 400) {
+        setError(t("oauth.errors.invalidRequest"));
+      } else {
+        setError(t("oauth.errors.serverError"));
+      }
+    }
+  };
+
+  const handleDeny = () => {
+    if (!params) return;
+    const target = new URL(params.redirect_uri);
+    target.searchParams.set("error", "access_denied");
+    if (params.state) target.searchParams.set("state", params.state);
+    window.location.replace(target.toString());
+  };
+
+  return (
+    <>
+      <SEOHead title="Autorizacija" description="Autorizacija pristupa Tapiz LMS nalogu." canonical="/oauth/authorize" noIndex />
+      <div className="min-h-screen flex items-center justify-center bg-ink-100 px-6 py-12">
+        <div className="w-full max-w-md animate-fade-in-up">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center justify-center mb-4">
+              <LogoMark bgClassName="fill-primary-700/80" size={48} />
+            </div>
+            <h1 className="font-display text-2xl font-semibold text-txt-1">
+              {t("oauth.title", { client: clientName })}
+            </h1>
+            <p className="text-sm text-txt-3 mt-2">{t("oauth.subtitle")}</p>
+          </div>
+
+          {!params ? (
+            <div className="p-5" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
+              <FormError message={t("oauth.errors.invalidRequest")} />
+            </div>
+          ) : (
+            <div className="p-6" style={{ background: "var(--color-ink-200)", border: "1px solid var(--color-border)" }}>
+              <div className="flex items-center gap-2 mb-4">
+                <Shield size={16} className="text-primary-300 shrink-0" />
+                <span className="text-sm font-semibold text-txt-1">
+                  {t("oauth.scopesIntro", { client: clientName })}
+                </span>
+              </div>
+              <ul className="flex flex-col gap-2.5 mb-6">
+                <li className="flex items-center gap-2.5 text-sm text-txt-2">
+                  <User size={15} className="text-txt-4 shrink-0" /> {t("oauth.scopes.name")}
+                </li>
+                <li className="flex items-center gap-2.5 text-sm text-txt-2">
+                  <Mail size={15} className="text-txt-4 shrink-0" /> {t("oauth.scopes.email")}
+                </li>
+                <li className="flex items-center gap-2.5 text-sm text-txt-2">
+                  <Hash size={15} className="text-txt-4 shrink-0" /> {t("oauth.scopes.index")}
+                </li>
+              </ul>
+              {user && (
+                <p className="text-xs text-txt-4 mb-4">
+                  {t("oauth.signedInAs", { name: `${user.firstName} ${user.lastName}` })}
+                </p>
+              )}
+              <FormError message={error} />
+              <div className="flex gap-3 mt-4">
+                <Button variant="outline-secondary" fullWidth onClick={handleDeny} disabled={submitting}>
+                  {t("oauth.deny")}
+                </Button>
+                <Button fullWidth onClick={handleApprove} loading={submitting}>
+                  {t("oauth.allow")}
+                </Button>
+              </div>
+            </div>
+          )}
+
+          <p className="mt-5 text-center text-xs text-txt-4">{t("oauth.note", { client: clientName })}</p>
+        </div>
+      </div>
+    </>
+  );
+}
