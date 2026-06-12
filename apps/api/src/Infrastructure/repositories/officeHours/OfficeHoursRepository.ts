@@ -1,69 +1,37 @@
-import { eq, and, gte, inArray, sql } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { officeHoursSlots, officeHoursBookings, students } from "../../db/schema";
-import { studentSubjects, subjectAssistants } from "../../db/schema";
+import { officeHoursSlots, officeHoursBookings } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
 import type { IOfficeHoursRepository, OfficeHoursSlotInput, OfficeHoursSlotUpdate } from "../../../Domain/repositories/officeHours/IOfficeHoursRepository";
+import {
+  buildOfficeHoursSlotInsert,
+  buildOfficeHoursSlotUpdate,
+  ensureAssistantCanUseSubject,
+  getConfirmedBookingCount,
+  isStudentEnrolledInSubject,
+  loadAssistantSlots,
+  loadBookingsForSlot,
+  loadSubjectSlots,
+  rowToBookingDto,
+  toSlotDto,
+} from "./officeHoursRepositoryHelpers";
 
 export class OfficeHoursRepository implements IOfficeHoursRepository {
   constructor(private readonly db: Db) {}
 
-  private async findConfirmedBookingCounts(slotIds: number[]): Promise<Map<number, number>> {
-    if (slotIds.length === 0) return new Map();
-
-    const rows = await this.db
-      .select({
-        slotId: officeHoursBookings.slotId,
-        bookingCount: sql<number>`count(*)::int`,
-      })
-      .from(officeHoursBookings)
-      .where(
-        and(
-          eq(officeHoursBookings.status, "confirmed"),
-          inArray(officeHoursBookings.slotId, slotIds),
-        ),
-      )
-      .groupBy(officeHoursBookings.slotId);
-
-    return new Map(rows.map((row) => [row.slotId, row.bookingCount]));
-  }
-
-  private async getConfirmedBookingCount(slotId: number): Promise<number> {
-    const counts = await this.findConfirmedBookingCounts([slotId]);
-    return counts.get(slotId) ?? 0;
-  }
-
   async createSlot(data: OfficeHoursSlotInput): Promise<Result<SlotDto>> {
     try {
-      if (data.subjectId != null) {
-        const subjectRows = await this.db
-          .select({ id: subjectAssistants.subject_id })
-          .from(subjectAssistants)
-          .where(and(
-            eq(subjectAssistants.subject_id, data.subjectId),
-            eq(subjectAssistants.assistant_id, data.assistantId),
-          ))
-          .limit(1);
-        if (!subjectRows[0]) {
-          return Err("Nemate dozvolu za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
-        }
+      if (!await ensureAssistantCanUseSubject(this.db, data.subjectId, data.assistantId)) {
+        return Err("Nemate dozvolu za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
       }
 
       const [row] = await this.db
         .insert(officeHoursSlots)
-        .values({
-          assistantId: data.assistantId,
-          subjectId: data.subjectId ?? null,
-          startsAt: data.startsAt,
-          endsAt: data.endsAt,
-          location: data.location ?? "",
-          maxBookings: data.maxBookings ?? 1,
-          notes: data.notes ?? "",
-        })
+        .values(buildOfficeHoursSlotInsert(data))
         .returning();
-      return Ok({ ...row, bookingCount: 0 });
+      return Ok(toSlotDto(row, 0));
     } catch {
       return Err("Greška pri kreiranju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -71,31 +39,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
 
   async findSlotsByAssistant(assistantId: number, upcoming = true): Promise<Result<SlotDto[]>> {
     try {
-      const condition = upcoming
-        ? and(eq(officeHoursSlots.assistantId, assistantId), gte(officeHoursSlots.startsAt, new Date()))
-        : eq(officeHoursSlots.assistantId, assistantId);
-      const rows = await this.db
-        .select({
-          id: officeHoursSlots.id,
-          assistantId: officeHoursSlots.assistantId,
-          subjectId: officeHoursSlots.subjectId,
-          startsAt: officeHoursSlots.startsAt,
-          endsAt: officeHoursSlots.endsAt,
-          location: officeHoursSlots.location,
-          maxBookings: officeHoursSlots.maxBookings,
-          isActive: officeHoursSlots.isActive,
-          notes: officeHoursSlots.notes,
-          createdAt: officeHoursSlots.createdAt,
-        })
-        .from(officeHoursSlots)
-        .where(condition)
-        .orderBy(officeHoursSlots.startsAt);
-
-      const bookingCounts = await this.findConfirmedBookingCounts(rows.map((row) => row.id));
-      return Ok(rows.map((row) => ({
-        ...row,
-        bookingCount: bookingCounts.get(row.id) ?? 0,
-      })));
+      return Ok(await loadAssistantSlots(this.db, assistantId, upcoming));
     } catch {
       return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -103,34 +47,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
 
   async findSlotsBySubject(subjectId: number): Promise<Result<SlotDto[]>> {
     try {
-      const rows = await this.db
-        .select({
-          id: officeHoursSlots.id,
-          assistantId: officeHoursSlots.assistantId,
-          subjectId: officeHoursSlots.subjectId,
-          startsAt: officeHoursSlots.startsAt,
-          endsAt: officeHoursSlots.endsAt,
-          location: officeHoursSlots.location,
-          maxBookings: officeHoursSlots.maxBookings,
-          isActive: officeHoursSlots.isActive,
-          notes: officeHoursSlots.notes,
-          createdAt: officeHoursSlots.createdAt,
-        })
-        .from(officeHoursSlots)
-        .where(
-          and(
-            eq(officeHoursSlots.subjectId, subjectId),
-            gte(officeHoursSlots.startsAt, new Date()),
-            eq(officeHoursSlots.isActive, true),
-          ),
-        )
-        .orderBy(officeHoursSlots.startsAt);
-
-      const bookingCounts = await this.findConfirmedBookingCounts(rows.map((row) => row.id));
-      return Ok(rows.map((row) => ({
-        ...row,
-        bookingCount: bookingCounts.get(row.id) ?? 0,
-      })));
+      return Ok(await loadSubjectSlots(this.db, subjectId));
     } catch {
       return Err("Greška pri učitavanju termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -138,15 +55,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
 
   async isStudentEnrolledInSubject(studentId: number, subjectId: number): Promise<Result<boolean>> {
     try {
-      const rows = await this.db
-        .select({ id: studentSubjects.id })
-        .from(studentSubjects)
-        .where(and(
-          eq(studentSubjects.student_id, studentId),
-          eq(studentSubjects.subject_id, subjectId),
-        ))
-        .limit(1);
-      return Ok(rows.length > 0);
+      return Ok(await isStudentEnrolledInSubject(this.db, studentId, subjectId));
     } catch {
       return Err("Greška pri proveri upisa na predmet", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -160,19 +69,12 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
     try {
       const [row] = await this.db
         .update(officeHoursSlots)
-        .set({
-          subjectId: data.subjectId ?? null,
-          startsAt: data.startsAt,
-          endsAt: data.endsAt,
-          location: data.location ?? "",
-          maxBookings: data.maxBookings ?? 1,
-          notes: data.notes ?? "",
-        })
+        .set(buildOfficeHoursSlotUpdate(data))
         .where(and(eq(officeHoursSlots.id, id), eq(officeHoursSlots.assistantId, assistantId)))
         .returning();
       if (!row) return Err("Termin nije pronađen", 404);
-      const bookingCount = await this.getConfirmedBookingCount(id);
-      return Ok({ ...row, bookingCount });
+      const bookingCount = await getConfirmedBookingCount(this.db, id);
+      return Ok(toSlotDto(row, bookingCount));
     } catch {
       return Err("Greška pri izmeni termina", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -206,7 +108,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
       if (!slotRows[0]) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       const slot = {
         ...slotRows[0],
-        bookingCount: await this.getConfirmedBookingCount(slotId),
+        bookingCount: await getConfirmedBookingCount(this.db, slotId),
       };
       if (!slot.isActive) return Err("Termin nije aktivan", 400);
       if (slot.startsAt < new Date()) return Err("Termin je već prošao", 400);
@@ -274,23 +176,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
       if (!slotRows[0] || slotRows[0].assistantId !== assistantId) {
         return Err("Termin nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
       }
-      const rows = await this.db
-        .select({
-          id: officeHoursBookings.id,
-          slotId: officeHoursBookings.slotId,
-          studentId: officeHoursBookings.studentId,
-          status: officeHoursBookings.status,
-          note: officeHoursBookings.note,
-          bookedAt: officeHoursBookings.bookedAt,
-          cancelledAt: officeHoursBookings.cancelledAt,
-          smer: students.smer,
-          indexNumber: students.indexNumber,
-          enrollmentYear: students.enrollmentYear,
-        })
-        .from(officeHoursBookings)
-        .innerJoin(students, eq(students.id, officeHoursBookings.studentId))
-        .where(eq(officeHoursBookings.slotId, slotId));
-      return Ok(rows.map(rowToBookingDto));
+      return Ok(await loadBookingsForSlot(this.db, slotId));
     } catch {
       return Err("Greška pri učitavanju prijava", StatusByCode[ErrorCode.INTERNAL]);
     }
@@ -312,25 +198,4 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
       return Err("Greška pri učitavanju prijava", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
-}
-
-type BookingRow = typeof officeHoursBookings.$inferSelect & {
-  smer?: string | null;
-  indexNumber?: number | null;
-  enrollmentYear?: number | null;
-};
-
-function rowToBookingDto(row: BookingRow): BookingDto {
-  return {
-    id: row.id,
-    slotId: row.slotId,
-    studentId: row.studentId,
-    status: row.status,
-    note: row.note,
-    bookedAt: row.bookedAt,
-    cancelledAt: row.cancelledAt,
-    smer: row.smer ?? null,
-    indexNumber: row.indexNumber ?? null,
-    enrollmentYear: row.enrollmentYear ?? null,
-  };
 }
