@@ -51,7 +51,7 @@ export function PublicFormContent({
           <div className="px-6 py-5">
             <div className="mb-3 flex items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--color-primary-700),var(--color-primary-500))]">
-                <LogoMark size={32} className="text-white" />
+                <LogoMark size={32} />
               </div>
               <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Tapiz · Forme</p>
             </div>

@@ -49,7 +49,7 @@ export default function PublicMaterialPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <Link to="/" className={styles.logo}>
-          <LogoMark size={22} className="bg-primary-900 text-white light-logo" />
+          <LogoMark size={22} />
           <span className={styles.logoText}>Tapiz LMS</span>
         </Link>
       </header>

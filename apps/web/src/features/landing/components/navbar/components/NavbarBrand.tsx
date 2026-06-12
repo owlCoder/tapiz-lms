@@ -4,7 +4,7 @@ import { LogoMark } from "@tapizlabs/ui";
 export function NavbarBrand() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2.5">
-      <LogoMark size={28} className="light-logo bg-primary-900" />
+      <LogoMark size={28} />
       <span className="font-display text-base font-bold tracking-tight text-txt-1">Tapiz LMS</span>
     </Link>
   );

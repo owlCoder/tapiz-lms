@@ -2,51 +2,6 @@ html {
   scroll-behavior: smooth;
 }
 
-.tapiz-page-skeleton {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--tapiz-accent) 12%, transparent), transparent 28rem),
-    var(--tapiz-bg-page);
-  color: var(--tapiz-text-primary);
-}
-
-.tapiz-page-skeleton-card {
-  display: grid;
-  justify-items: center;
-  gap: 0.55rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--tapiz-border-strong);
-  background: color-mix(in srgb, var(--tapiz-bg-surface) 88%, transparent);
-  box-shadow: var(--tapiz-shadow-brutal);
-}
-
-.tapiz-page-skeleton-mark {
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 2px solid var(--tapiz-accent);
-  box-shadow: inset 0 0 0 0.35rem color-mix(in srgb, var(--tapiz-accent) 12%, transparent);
-  animation: enterprisePulse 1.2s ease-in-out infinite;
-}
-
-.tapiz-page-skeleton-card strong {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: -0.03em;
-}
-
-.tapiz-page-skeleton-card span {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--tapiz-text-muted);
-}
-
-@keyframes enterprisePulse {
-  0%, 100% { opacity: 0.65; transform: scale(0.96); }
-  50% { opacity: 1; transform: scale(1); }
-}
-
 .tapiz-enterprise-landing {
   --enterprise-page-max: 1240px;
   --enterprise-section-y: clamp(4.75rem, 8vw, 8.5rem);
@@ -1776,10 +1731,7 @@ html:not(.dark) .lp-page {
   height: 2.25rem;
   display: grid;
   place-items: center;
-  border: 1px solid var(--lp-accent-border);
-  background: var(--lp-accent-soft);
   color: var(--lp-accent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lp-accent) 8%, transparent);
 }
 
 .lp-brand-name {

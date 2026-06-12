@@ -67,7 +67,7 @@ export default function MaintenancePage() {
             <div className="pulse-line" />
             <div className="sliding-logo">
               <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center">
-                <LogoMark size={40} bgFill="transparent" bgOpacity={0} />
+                <LogoMark size={40} />
               </div>
             </div>
           </div>

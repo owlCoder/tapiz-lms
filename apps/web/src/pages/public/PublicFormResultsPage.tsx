@@ -96,7 +96,7 @@ export default function PublicFormResultsPage() {
             className="flex items-center gap-1.5 px-2.5 py-1 rounded"
             style={{ background: "var(--color-primary-900, #0a4f60)" }}
           >
-            <LogoMark size={14} className="text-white" />
+            <LogoMark size={14} />
             <span className="text-xs font-bold tracking-tight text-white">Tapiz LMS</span>
           </div>
         </div>

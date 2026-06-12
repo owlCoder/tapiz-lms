@@ -24,7 +24,7 @@ export default function LoginLeftPanel() {
 
       {/* Brand */}
       <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
-        <LogoMark size={50} className="bg-primary-900 text-white" />
+        <LogoMark size={50} />
         <div>
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">
             Tapiz LMS

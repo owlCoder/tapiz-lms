@@ -54,7 +54,7 @@ export default function StatusPage() {
         style={{ borderColor: "var(--color-border)", background: "color-mix(in srgb, var(--color-ink-200) 92%, transparent)", backdropFilter: "blur(10px)" }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
-            <LogoMark size={24} className="bg-primary-900 text-white light-logo shrink-0" />
+            <LogoMark size={24} className="shrink-0" />
             <span className="font-display font-bold text-sm truncate text-txt-1">Tapiz LMS</span>
             <span className="text-[10px] font-mono shrink-0 ml-0.5 text-txt-4">{t("status.path")}</span>
           </Link>

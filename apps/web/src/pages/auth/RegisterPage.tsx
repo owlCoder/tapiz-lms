@@ -102,7 +102,7 @@ export default function RegisterPage() {
             className="mb-7 text-center lg:hidden animate-fade-in-down"
           >
             <div className="mx-auto mb-3 grid h-12 w-12 place-items-center font-display">
-              <LogoMark bgClassName="fill-primary-700/80" size={52} />
+              <LogoMark size={52} />
             </div>
 
             <div className="text-base font-display font-bold text-txt-1">

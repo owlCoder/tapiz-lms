@@ -12,7 +12,7 @@ export function DashboardMockup() {
   return (
     <div className="landing-dashboard relative overflow-hidden">
       <div className="landing-dashboard-header flex items-center gap-3 px-4 py-3">
-        <LogoMark size={24} className="bg-[color:var(--landing-accent)]" />
+        <LogoMark size={24} />
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-black uppercase tracking-[0.18em] text-[color:var(--landing-text)]">Tapiz Command</div>
           <div className="truncate font-mono text-[10px] font-semibold text-[color:var(--landing-subtle)]">tapiz.app / campus-ops</div>

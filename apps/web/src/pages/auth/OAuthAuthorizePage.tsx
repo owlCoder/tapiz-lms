@@ -103,7 +103,7 @@ export default function OAuthAuthorizePage() {
         <div className="w-full max-w-md animate-fade-in-up">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center mb-4">
-              <LogoMark bgClassName="fill-primary-700/80" size={48} />
+              <LogoMark size={48} />
             </div>
             <h1 className="font-display text-2xl font-semibold text-txt-1">
               {t("oauth.title", { client: clientName })}

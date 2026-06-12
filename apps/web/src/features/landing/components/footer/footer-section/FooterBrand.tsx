@@ -8,7 +8,7 @@ export function FooterBrand() {
   return (
     <div className="max-w-xs">
       <div className="flex items-center gap-2.5 mb-4">
-        <LogoMark size={28} className="bg-primary-900 light-logo" />
+        <LogoMark size={28} />
         <span className="font-display font-bold text-base tracking-tight text-txt-1">Tapiz LMS</span>
       </div>
       <p className="font-mono text-xs leading-relaxed text-txt-4">{t("footer.tagline")}</p>

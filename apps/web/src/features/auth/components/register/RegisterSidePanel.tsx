@@ -25,7 +25,7 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
   return (
     <div className="relative hidden overflow-hidden border-r border-border bg-ink-200 lg:flex lg:w-[46%] lg:flex-col bg-[linear-gradient(var(--color-border)_1px,transparent_1px),linear-gradient(90deg,var(--color-border)_1px,transparent_1px)] bg-size-[24px_24px]">
       <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
-        <LogoMark size={50} className="bg-primary-900 text-white" />
+        <LogoMark size={50} />
         <div>
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">Tapiz LMS</div>
           <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">RELEASE � v{appVersion}</div>

@@ -3,7 +3,6 @@ import { Route, Routes } from "react-router-dom";
 import { HomeRedirect } from "./HomeRedirect";
 import { ProtectedPageRoute } from "./ProtectedPageRoute";
 import { PublicOnlyRoute } from "./PublicOnlyRoute";
-import { PageSkeleton } from "./PageSkeleton";
 import {
   AbsencesReportPage,
   AdminAssistantsPage,
@@ -79,7 +78,7 @@ function protectedElement(requiredRole: "student" | "assistant" | "super_admin" 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Suspense fallback={<PageSkeleton />}><LandingPage /></Suspense>} />
+      <Route path="/" element={<Suspense fallback={null}><LandingPage /></Suspense>} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/terms-of-service" element={<TermsOfServicePage />} />
       <Route path="/home" element={<HomeRedirect />} />

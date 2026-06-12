@@ -7,7 +7,11 @@ export function Brand({ compact = false }: { compact?: boolean }) {
       <span className="lp-brand-mark" aria-hidden="true">
         <LogoMark size={compact ? 21 : 24} />
       </span>
-      {!compact && <span className="lp-brand-name">Tapiz LMS</span>}
+      {!compact && (
+        <span className="lp-brand-name">
+          Tapiz <span style={{ color: "var(--lp-accent)" }}>LMS</span>
+        </span>
+      )}
     </Link>
   );
 }
