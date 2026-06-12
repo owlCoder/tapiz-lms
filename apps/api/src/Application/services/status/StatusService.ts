@@ -159,11 +159,12 @@ export async function recordUptimeCheck(
     mailProbe: ProbeResult | null;
     pdfProbe: ProbeResult | null;
     excelProbe: ProbeResult | null;
+    boardsProbe: ProbeResult | null;
   },
-  serviceUrls: { STORAGE_URL: string; MAIL_URL: string; PDF_URL: string; EXCEL_URL: string },
+  serviceUrls: { STORAGE_URL: string; MAIL_URL: string; PDF_URL: string; EXCEL_URL: string; BOARDS_URL: string },
 ): Promise<void> {
-  const { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe } = probes;
-  const { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL } = serviceUrls;
+  const { dbProbe, storageProbe, mailProbe, pdfProbe, excelProbe, boardsProbe } = probes;
+  const { STORAGE_URL, MAIL_URL, PDF_URL, EXCEL_URL, BOARDS_URL } = serviceUrls;
   const now = new Date();
 
   const rows = [
@@ -173,6 +174,7 @@ export async function recordUptimeCheck(
     ...(MAIL_URL    ? [{ service_name: "Tapiz Email Service",   status: mailProbe!.ok    ? "up" as const : "down" as const, response_time_ms: mailProbe!.latency    ?? null }] : []),
     ...(PDF_URL     ? [{ service_name: "Tapiz PDF Service",     status: pdfProbe!.ok     ? "up" as const : "down" as const, response_time_ms: pdfProbe!.latency     ?? null }] : []),
     ...(EXCEL_URL   ? [{ service_name: "Tapiz Excel Service",   status: excelProbe!.ok   ? "up" as const : "down" as const, response_time_ms: excelProbe!.latency   ?? null }] : []),
+    ...(BOARDS_URL  ? [{ service_name: "Tapiz Boards",          status: boardsProbe!.ok  ? "up" as const : "down" as const, response_time_ms: boardsProbe!.latency  ?? null }] : []),
   ];
 
   await db.insert(uptime_checks).values(rows.map(r => ({ ...r, checked_at: now })));
