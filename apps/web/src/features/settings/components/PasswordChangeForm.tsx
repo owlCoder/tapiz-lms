@@ -20,6 +20,24 @@ const fieldStyle = {
   marginBottom: 6,
 };
 
+function PasswordField({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-stretch border border-border-hi bg-ink-100 transition-colors focus-within:border-primary-300 focus-within:shadow-[inset_3px_0_0_var(--color-signal-400)]">
+      <span className="grid w-11 shrink-0 place-items-center text-primary-300">
+        <LockIcon size={15} />
+      </span>
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}
+
+const passwordInputClassName =
+  "h-11 w-full border-0 bg-transparent px-3 text-sm text-txt-1 outline-none placeholder:text-txt-4 disabled:opacity-60";
+
 interface PasswordFormProps {
   onBack: () => void;
   isAssistant: boolean;
@@ -48,10 +66,10 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="flex items-center gap-3 mb-5">
+      <div className="mb-5 flex items-center gap-3 border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4">
         <div style={{
           width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0,
-          background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.2)",
+          background: "var(--color-icon-bg)", border: "1px solid var(--color-primary-300)",
           color: "var(--color-primary-300)",
         }}>
           <LockIcon size={18} />
@@ -69,18 +87,24 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       <div className="space-y-3">
         <div>
           <label style={fieldStyle}>{t("password.currentPassword")}</label>
-          <input type="password" className="input-field" style={{ width: "100%" }} placeholder="••••••••" disabled={isSubmitting} {...register("pwCurrent")} />
+          <PasswordField>
+            <input type="password" className={passwordInputClassName} placeholder="••••••••" disabled={isSubmitting} {...register("pwCurrent")} />
+          </PasswordField>
         </div>
         <div>
           <label style={fieldStyle}>{t("password.newPassword")}</label>
-          <input type="password" className="input-field" style={{ width: "100%" }} placeholder={t("password.minChars")} disabled={isSubmitting} {...register("pwNew")} />
+          <PasswordField>
+            <input type="password" className={passwordInputClassName} placeholder={t("password.minChars")} disabled={isSubmitting} {...register("pwNew")} />
+          </PasswordField>
         </div>
         <div>
           <label style={fieldStyle}>{t("password.confirmPassword")}</label>
-          <input type="password" className="input-field" style={{ width: "100%" }} placeholder="••••••••" disabled={isSubmitting} {...register("pwConfirm")} />
+          <PasswordField>
+            <input type="password" className={passwordInputClassName} placeholder="••••••••" disabled={isSubmitting} {...register("pwConfirm")} />
+          </PasswordField>
         </div>
         <FormError message={serverError ?? ""} />
-        <div className="flex gap-2 pt-1">
+        <div className="flex gap-2 border-t border-border pt-3">
           <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => { reset(); onBack(); }}>
             {t("common.cancel")}
           </Button>
@@ -92,4 +116,3 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
     </div>
   );
 }
-

@@ -21,38 +21,47 @@ export function SRow({
     <button
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
+      className="group"
       style={{
         width: "100%",
         display: "flex",
         alignItems: "center",
         gap: 12,
-        padding: "10px 8px",
+        padding: "12px",
         textAlign: "left",
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.4 : 1,
-        background: "transparent",
-        border: "none",
-        borderBottom: "1px solid var(--color-border)",
-        transition: "background 0.12s ease",
+        background: "var(--color-ink-100)",
+        border: "1px solid var(--color-border)",
+        transition: "background 0.12s ease, border-color 0.12s ease, transform 0.12s ease",
       }}
-      onMouseEnter={e => { if (!disabled) (e.currentTarget as HTMLElement).style.background = "var(--color-ink-400)"; }}
-      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+      onMouseEnter={e => {
+        if (!disabled) {
+          (e.currentTarget as HTMLElement).style.background = "var(--color-ink-300)";
+          (e.currentTarget as HTMLElement).style.borderColor = danger ? "rgba(255,122,77,0.45)" : "var(--color-primary-300)";
+        }
+      }}
+      onMouseLeave={e => {
+        (e.currentTarget as HTMLElement).style.background = "var(--color-ink-100)";
+        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
+      }}
     >
       <div style={{
-        width: 34,
-        height: 34,
+        width: 38,
+        height: 38,
         display: "grid",
         placeItems: "center",
         flexShrink: 0,
-        background: danger ? "rgba(255,122,77,0.08)" : "var(--color-ink-400)",
-        border: `1px solid ${danger ? "rgba(255,122,77,0.3)" : "var(--color-border-hi)"}`,
+        background: danger ? "rgba(255,122,77,0.08)" : "var(--color-icon-bg)",
+        border: `1px solid ${danger ? "rgba(255,122,77,0.3)" : "var(--color-primary-300)"}`,
         color: danger ? "var(--color-warn)" : "var(--color-primary-300)",
       }}>
         {icon}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
-          fontSize: 13,
+          fontFamily: "var(--font-display)",
+          fontSize: 14,
           fontWeight: 600,
           color: danger ? "var(--color-warn)" : "var(--color-txt-1)",
           marginBottom: 2,
@@ -74,4 +83,3 @@ export function SRow({
     </button>
   );
 }
-

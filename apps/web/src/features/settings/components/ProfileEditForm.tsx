@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
-import { X, Check, User } from "@tapizlabs/ui";
+import { X, Check, User, Mail, Hash } from "@tapizlabs/ui";
 import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../hooks/useProfileQueries";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { profileStudentSchema, profileAssistantSchema, type ProfileStudentFields, type ProfileAssistantFields } from "../schemas/settingsSchemas";
@@ -19,6 +19,26 @@ const labelStyle = {
   color: "var(--color-txt-4)",
   marginBottom: 6,
 };
+
+function FieldControl({
+  icon,
+  children,
+}: {
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className="flex items-stretch border border-border-hi bg-ink-100 transition-colors focus-within:border-primary-300 focus-within:shadow-[inset_3px_0_0_var(--color-signal-400)]"
+    >
+      <span className="grid w-11 shrink-0 place-items-center text-primary-300">{icon}</span>
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}
+
+const inputClassName =
+  "h-11 w-full border-0 bg-transparent px-3 text-sm text-txt-1 outline-none placeholder:text-txt-4 disabled:opacity-60";
 
 interface Props {
   isAssistant: boolean;
@@ -53,11 +73,26 @@ function AssistantProfileForm({ initialFirstName, initialLastName, initialEmail,
 
   return (
     <div className="space-y-3">
-      <div><label style={labelStyle}>{t("profile.firstName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.firstNamePlaceholder")} disabled={updateAssistant.isPending} {...register("firstName")} /></div>
-      <div><label style={labelStyle}>{t("profile.lastName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.lastNamePlaceholder")} disabled={updateAssistant.isPending} {...register("lastName")} /></div>
-      <div><label style={labelStyle}>{t("profile.email")}</label><input type="email" className="input-field" style={{ width: "100%" }} placeholder={t("profile.emailPlaceholder")} disabled={updateAssistant.isPending} {...register("email")} /></div>
+      <div>
+        <label style={labelStyle}>{t("profile.firstName")}</label>
+        <FieldControl icon={<User size={15} />}>
+          <input className={inputClassName} placeholder={t("profile.firstNamePlaceholder")} disabled={updateAssistant.isPending} {...register("firstName")} />
+        </FieldControl>
+      </div>
+      <div>
+        <label style={labelStyle}>{t("profile.lastName")}</label>
+        <FieldControl icon={<User size={15} />}>
+          <input className={inputClassName} placeholder={t("profile.lastNamePlaceholder")} disabled={updateAssistant.isPending} {...register("lastName")} />
+        </FieldControl>
+      </div>
+      <div>
+        <label style={labelStyle}>{t("profile.email")}</label>
+        <FieldControl icon={<Mail size={15} />}>
+          <input type="email" className={inputClassName} placeholder={t("profile.emailPlaceholder")} disabled={updateAssistant.isPending} {...register("email")} />
+        </FieldControl>
+      </div>
       <FormError message={serverError ?? ""} />
-      <div className="flex gap-2 pt-1">
+      <div className="flex gap-2 border-t border-border pt-3">
         <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack} disabled={updateAssistant.isPending}>{t("common.cancel")}</Button>
         <Button variant="primary" fullWidth loading={updateAssistant.isPending} icon={<Check size={14} />} onClick={handleSubmit(onValid)}>{t("profile.save")}</Button>
       </div>
@@ -89,11 +124,26 @@ function StudentProfileForm({ initialFirstName, initialLastName, initialGrupa, o
 
   return (
     <div className="space-y-3">
-      <div><label style={labelStyle}>{t("profile.firstName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.firstNamePlaceholder")} disabled={updateStudent.isPending} {...register("firstName")} /></div>
-      <div><label style={labelStyle}>{t("profile.lastName")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.lastNamePlaceholder")} disabled={updateStudent.isPending} {...register("lastName")} /></div>
-      <div><label style={labelStyle}>{t("profile.group")}</label><input className="input-field" style={{ width: "100%" }} placeholder={t("profile.groupPlaceholder")} disabled={updateStudent.isPending} {...register("grupa")} /></div>
+      <div>
+        <label style={labelStyle}>{t("profile.firstName")}</label>
+        <FieldControl icon={<User size={15} />}>
+          <input className={inputClassName} placeholder={t("profile.firstNamePlaceholder")} disabled={updateStudent.isPending} {...register("firstName")} />
+        </FieldControl>
+      </div>
+      <div>
+        <label style={labelStyle}>{t("profile.lastName")}</label>
+        <FieldControl icon={<User size={15} />}>
+          <input className={inputClassName} placeholder={t("profile.lastNamePlaceholder")} disabled={updateStudent.isPending} {...register("lastName")} />
+        </FieldControl>
+      </div>
+      <div>
+        <label style={labelStyle}>{t("profile.group")}</label>
+        <FieldControl icon={<Hash size={15} />}>
+          <input className={inputClassName} placeholder={t("profile.groupPlaceholder")} disabled={updateStudent.isPending} {...register("grupa")} />
+        </FieldControl>
+      </div>
       <FormError message={serverError ?? ""} />
-      <div className="flex gap-2 pt-1">
+      <div className="flex gap-2 border-t border-border pt-3">
         <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onBack} disabled={updateStudent.isPending}>{t("common.cancel")}</Button>
         <Button variant="primary" fullWidth loading={updateStudent.isPending} icon={<Check size={14} />} onClick={handleSubmit(onValid)}>{t("profile.save")}</Button>
       </div>
@@ -106,8 +156,8 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="flex items-center gap-3 mb-5">
-        <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0, background: "var(--color-icon-bg)", border: "1px solid var(--color-border-hi)", color: "var(--color-primary-300)" }}>
+      <div className="mb-5 flex items-center gap-3 border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4">
+        <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0, background: "var(--color-icon-bg)", border: "1px solid var(--color-primary-300)", color: "var(--color-primary-300)" }}>
           <User size={18} />
         </div>
         <div>
@@ -122,5 +172,4 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
     </div>
   );
 }
-
 
