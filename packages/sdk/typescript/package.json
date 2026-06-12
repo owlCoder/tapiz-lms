@@ -169,7 +169,7 @@
   },
   "devDependencies": {
     "typescript": "5.9.3",
-    "vitest": "^4.0.15"
+    "vitest": "^4.1.8"
   },
   "license": "MIT",
   "sideEffects": false,
