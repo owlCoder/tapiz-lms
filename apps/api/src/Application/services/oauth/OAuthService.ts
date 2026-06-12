@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { eq } from "drizzle-orm";
 import { db } from "../../../Infrastructure/db/index";
 import { students, assistants, facultyManagers, superAdmins } from "../../../Infrastructure/db/schema/auth.schema";
+import { faculties, universities } from "../../../Infrastructure/db/schema/institution.schema";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { JWT_SECRET } from "../../../shared/config";
 import type { UserRole } from "../../../Domain/types";
@@ -38,6 +39,10 @@ export type OAuthUserInfo = {
   index_program?: string;
   index_number?: number;
   index_year?: number;
+  university_id?: number;
+  faculty_id?: number;
+  university_short_name?: string;
+  faculty_short_name?: string;
 };
 
 export function loadClients(): OAuthClient[] {
@@ -124,18 +129,20 @@ type ProfileRow = {
   firstName: string;
   lastName: string;
   isActive: boolean | null;
+  universityId?: number | null;
+  facultyId?: number | null;
 };
 
 async function fetchProfile(role: UserRole, userId: number): Promise<(ProfileRow & { smer?: string; indexNumber?: number; enrollmentYear?: number }) | null> {
   if (role === "student") {
     const [row] = await db
-      .select({ email: students.email, firstName: students.firstName, lastName: students.lastName, isActive: students.isActive, smer: students.smer, indexNumber: students.indexNumber, enrollmentYear: students.enrollmentYear })
+      .select({ email: students.email, firstName: students.firstName, lastName: students.lastName, isActive: students.isActive, smer: students.smer, indexNumber: students.indexNumber, enrollmentYear: students.enrollmentYear, universityId: students.universityId, facultyId: students.facultyId })
       .from(students).where(eq(students.id, userId)).limit(1);
     return row ?? null;
   }
   if (role === "assistant") {
     const [row] = await db
-      .select({ email: assistants.email, firstName: assistants.firstName, lastName: assistants.lastName, isActive: assistants.isActive })
+      .select({ email: assistants.email, firstName: assistants.firstName, lastName: assistants.lastName, isActive: assistants.isActive, universityId: assistants.universityId, facultyId: assistants.facultyId })
       .from(assistants).where(eq(assistants.id, userId)).limit(1);
     return row ?? null;
   }
@@ -155,6 +162,23 @@ async function fetchProfile(role: UserRole, userId: number): Promise<(ProfileRow
 export async function getUserInfo(role: UserRole, userId: number): Promise<OAuthUserInfo | null> {
   const row = await fetchProfile(role, userId);
   if (!row || row.isActive === false) return null;
+
+  // Pripadnost (kratka imena) — Boards koristi za izolaciju po fakultetu.
+  let universityShort: string | undefined;
+  let facultyShort: string | undefined;
+  if (row.facultyId != null) {
+    const [fac] = await db
+      .select({ shortName: faculties.shortName })
+      .from(faculties).where(eq(faculties.id, row.facultyId)).limit(1);
+    facultyShort = fac?.shortName;
+  }
+  if (row.universityId != null) {
+    const [uni] = await db
+      .select({ shortName: universities.shortName })
+      .from(universities).where(eq(universities.id, row.universityId)).limit(1);
+    universityShort = uni?.shortName;
+  }
+
   return {
     sub:         `${role}:${userId}`,
     email:       row.email,
@@ -164,6 +188,10 @@ export async function getUserInfo(role: UserRole, userId: number): Promise<OAuth
     ...(row.smer           !== undefined && { index_program: row.smer }),
     ...(row.indexNumber    !== undefined && { index_number: row.indexNumber }),
     ...(row.enrollmentYear !== undefined && { index_year: row.enrollmentYear }),
+    ...(row.universityId != null && { university_id: row.universityId }),
+    ...(row.facultyId    != null && { faculty_id: row.facultyId }),
+    ...(universityShort  !== undefined && { university_short_name: universityShort }),
+    ...(facultyShort     !== undefined && { faculty_short_name: facultyShort }),
   };
 }
 
