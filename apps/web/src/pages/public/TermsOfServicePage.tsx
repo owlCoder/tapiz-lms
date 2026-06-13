@@ -13,6 +13,12 @@ export default function TermsOfServicePage() {
       sections={sections}
       lastUpdated={t("footer.lastUpdated")}
       backLabel={t("footer.backToLanding")}
+      labels={{
+        status: t("footer.links.statusPage"),
+        privacy: t("footer.privacy"),
+        terms: t("footer.terms"),
+        changelog: t("footer.links.changelog"),
+      }}
     />
   );
 }
