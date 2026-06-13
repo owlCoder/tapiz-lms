@@ -257,10 +257,6 @@ CREATE INDEX IF NOT EXISTS idx_submission_files_submission ON submission_files (
 -- listByAssistant — primary access pattern
 CREATE INDEX IF NOT EXISTS idx_assistant_todos_assistant ON assistant_todos (assistant_id);
 
--- ── incident_updates ─────────────────────────────────────────
--- getIncidentsFull loads updates ordered by created_at per incident
-CREATE INDEX IF NOT EXISTS idx_incident_updates_incident ON incident_updates (incident_id, created_at);
-
 -- ── question_tags ─────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_question_tags_bank                   ON question_tags (bank_id);
 CREATE INDEX IF NOT EXISTS idx_question_tag_assignments_question    ON question_tag_assignments (question_id);
@@ -271,11 +267,6 @@ CREATE INDEX IF NOT EXISTS idx_material_public_tokens_material ON material_publi
 CREATE INDEX IF NOT EXISTS idx_material_public_tokens_token    ON material_public_tokens (token);
 CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts (is_published, published_at);
 CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts (created_at);
-
--- ── uptime_checks ─────────────────────────────────────────────
--- /uptime agregacija filtrira po checked_at i grupiše po service_name
-CREATE INDEX IF NOT EXISTS idx_uptime_checks_checked_service
-  ON uptime_checks (checked_at DESC, service_name);
 
 -- ── audit_logs ────────────────────────────────────────────────
 -- Faculty-scoped view (faculty_manager / assistant)

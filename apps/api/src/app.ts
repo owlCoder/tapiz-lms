@@ -43,7 +43,6 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/versions", routers.versionHistory);
   app.route("/health", routers.health);
   app.route("/maintenance", routers.maintenance);
-  app.route("/status", routers.status);
   app.route("/oauth", routers.oauth);
   app.route("/todos", routers.todos);
   app.route("/news", routers.news);

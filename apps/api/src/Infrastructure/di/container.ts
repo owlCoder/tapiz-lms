@@ -27,7 +27,6 @@ import { createKnowledgeRouter }      from "../../Presentation/routes/knowledge/
 import { createInstitutionRouter }    from "../../Presentation/routes/institution/institutionRoutes";
 import { createAdminRouter }          from "../../Presentation/routes/admin/adminRoutes";
 import { createFacultyManagerRouter } from "../../Presentation/routes/faculty-manager/facultyManagerRoutes";
-import { createStatusRouter }         from "../../Presentation/routes/system/statusRoutes";
 import { createOAuthRouter }          from "../../Presentation/routes/oauth/oauthRoutes";
 import { createTodoRouter }           from "../../Presentation/routes/todo/todoRoutes";
 import { createNewsRouter }           from "../../Presentation/routes/news/newsRoutes";
@@ -70,7 +69,6 @@ export interface AppRouters {
   institution:    Hono;
   admin:          Hono;
   facultyManager: Hono;
-  status:         Hono;
   oauth:          Hono;
   todos:          Hono;
   news:           Hono;
@@ -121,7 +119,6 @@ export function buildContainer(db: Db): AppContainer {
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
     facultyManager: createFacultyManagerRouter(services.fmService, services.auditService, services.facultyAnalyticsService),
-    status:         createStatusRouter(),
     oauth:          createOAuthRouter(),
     todos:          createTodoRouter(services.todoService),
     news:           createNewsRouter(services.newsService),
