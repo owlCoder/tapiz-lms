@@ -6,15 +6,16 @@ import { Brand } from "../primitives/Brand";
 import { isExternalLink } from "../primitives/landingUtils";
 
 function FooterLink({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
+  const external = isExternalLink(href);
   const content = (
     <>
       <span aria-hidden="true">{icon}</span>
       <span>{children}</span>
-      {!href.startsWith("#") && <ExternalLink size={12} aria-hidden="true" />}
+      {external && <ExternalLink size={12} aria-hidden="true" />}
     </>
   );
 
-  if (href.startsWith("#") || isExternalLink(href)) return <a href={href}>{content}</a>;
+  if (href.startsWith("#") || external) return <a href={href}>{content}</a>;
   return <Link to={href}>{content}</Link>;
 }
 

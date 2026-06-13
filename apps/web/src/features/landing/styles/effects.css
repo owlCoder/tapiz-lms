@@ -1701,7 +1701,7 @@ html:not(.dark) .lp-page {
   position: sticky;
   top: 0;
   z-index: 90;
-  padding-top: .9rem;
+  padding-top: 0;
   pointer-events: none;
 }
 
@@ -2903,8 +2903,10 @@ html:not(.dark) .lp-page {
 
 .lp-footer {
   border-top: 1px solid var(--lp-border);
-  background: color-mix(in srgb, var(--lp-bg-alt) 72%, transparent);
-  padding: 4.5rem 0 1.8rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--lp-bg-alt) 78%, transparent), color-mix(in srgb, var(--lp-bg) 92%, transparent)),
+    radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--lp-accent) 9%, transparent), transparent 24rem);
+  padding: 4.25rem 0 1.5rem;
 }
 .lp-footer-grid {
   display: grid;
@@ -2919,7 +2921,7 @@ html:not(.dark) .lp-page {
 }
 .lp-footer nav { display: grid; align-content: start; gap: .65rem; }
 .lp-footer nav strong {
-  margin-bottom: .4rem;
+  margin-bottom: .35rem;
   color: var(--lp-soft);
   font-family: var(--font-mono);
   font-size: .66rem;
@@ -2934,6 +2936,7 @@ html:not(.dark) .lp-page {
   gap: .55rem;
   color: var(--lp-muted);
   font-size: .9rem;
+  line-height: 1.55;
   transition: color .18s ease, transform .18s ease;
 }
 .lp-footer nav a:hover,
@@ -3012,7 +3015,7 @@ html:not(.dark) .lp-page {
 }
 
 @media (max-width: 760px) {
-  .lp-header { padding-top: .55rem; }
+  .lp-header { padding-top: 0; }
   .lp-nav-shell { min-height: 3.65rem; }
   .lp-brand-mark { width: 2rem; height: 2rem; }
   .lp-hero { padding-top: 4.6rem; }
@@ -3145,7 +3148,9 @@ html:not(.dark) .lp-page {
   width: 1.65rem;
   height: 1.65rem;
   overflow: hidden;
-  border-color: var(--lp-accent-border);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .lp-theme-thumb {
@@ -4649,8 +4654,9 @@ html:not(.dark) .lp-page {
 
 .lp-theme-toggle:hover .lp-theme-track,
 .lp-theme-toggle:focus-visible .lp-theme-track {
-  border-color: var(--lp-accent-border);
-  background: color-mix(in srgb, var(--lp-accent) 11%, transparent);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 
 .lp-cta-scale-section {
@@ -4797,7 +4803,9 @@ html:not(.dark) .lp-page {
 .lp-theme-toggle:hover .lp-theme-track,
 .lp-theme-toggle:focus-visible .lp-theme-track,
 .lp-theme-track {
-  border-color: var(--lp-accent-border) !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .tapiz-back-to-top {
@@ -4835,4 +4843,3 @@ html:not(.dark) .lp-page {
     flex-direction: column !important;
   }
 }
-
