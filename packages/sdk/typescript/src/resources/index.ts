@@ -4,7 +4,6 @@ import { analyticsService } from "./analytics";
 import { attendanceService, sessionService } from "./attendance";
 import { auditService } from "./audit";
 import { authService } from "./auth";
-import { statusService } from "./dashboard";
 import { documentService, downloadDocumentPdf, folderService } from "./documents";
 import { draftService } from "./drafts";
 import { facultyAnalyticsService, facultyManagerService } from "./faculty-manager";
@@ -32,7 +31,6 @@ export * from "./analytics";
 export * from "./attendance";
 export * from "./audit";
 export * from "./auth";
-export * from "./dashboard";
 export * from "./documents";
 export * from "./drafts";
 export * from "./faculty-manager";
@@ -61,7 +59,6 @@ export const resources = {
   sessions: sessionService,
   audit: auditService,
   auth: authService,
-  dashboard: statusService,
   documents: documentService,
   documentPdf: { downloadDocumentPdf },
   folders: folderService,
