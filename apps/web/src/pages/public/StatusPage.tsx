@@ -16,14 +16,14 @@ function ServiceRow({ name, ok, last, labels }: { name: string; ok: boolean; las
       style={{ borderBottom: last ? "none" : "1px solid var(--color-border)" }}
     >
       <div className="flex items-center gap-2.5 flex-1 min-w-0">
-        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: color }} />
+        <span className="h-1.5 w-1.5 shrink-0" style={{ background: color }} />
         <span className="font-mono text-xs sm:text-sm truncate text-txt-2">{name}</span>
       </div>
       <span
         className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold font-mono whitespace-nowrap shrink-0"
         style={{ color, background: `${color}1f`, border: `1px solid ${color}30` }}
       >
-        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: color }} />
+        <span className="h-1.5 w-1.5 shrink-0" style={{ background: color }} />
         {ok ? labels.up : labels.down}
       </span>
     </div>
@@ -53,12 +53,20 @@ export default function StatusPage() {
   const dateLabel = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div className="min-h-screen bg-ink-100">
+    <div className="min-h-screen overflow-x-clip bg-ink-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 opacity-80"
+        style={{
+          background:
+            "radial-gradient(circle at 15% 0%, rgba(56,212,240,0.12), transparent 32rem), linear-gradient(180deg, var(--color-ink-200), var(--color-ink-100) 18rem)",
+        }}
+      />
       <header
         className="border-b sticky top-0 z-10"
         style={{ borderColor: "var(--color-border)", background: "color-mix(in srgb, var(--color-ink-200) 92%, transparent)", backdropFilter: "blur(10px)" }}
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
             <LogoMark size={24} className="shrink-0" />
             <span className="font-display font-bold text-sm truncate text-txt-1">Tapiz LMS</span>
@@ -70,7 +78,7 @@ export default function StatusPage() {
         </div>
       </header>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="mb-8">
           <PageHeader
             icon={<Activity size={18} />}
@@ -86,7 +94,7 @@ export default function StatusPage() {
           <div className="mb-8 px-4 sm:px-5 py-4 relative overflow-hidden" style={{ background: overallBg, border: `1px solid ${overallBorder}` }}>
             <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${overallColor}, transparent)` }} />
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="w-2.5 h-2.5 rounded-full shrink-0 animate-pulse" style={{ background: overallColor }} />
+              <span className="h-2.5 w-2.5 shrink-0 animate-pulse" style={{ background: overallColor }} />
               <span className="font-mono text-[11px] font-bold tracking-widest" style={{ color: overallColor }}>
                 {allOk ? "OPERATIONAL" : "OUTAGE"}
               </span>
