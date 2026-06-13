@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Container, Moon, Sun } from "@tapizlabs/ui";
+import type { ReactNode } from "react";
+import { Activity, Container, FileText, Moon, Server, Shield, Sun } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useTheme } from "../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../shared/components/ui/LanguageSwitcher";
@@ -69,24 +70,41 @@ export function LegalPageScaffold({
         </header>
 
         <Container size="lg" className="py-12">
-          <div className="mb-8 border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-200)_84%,transparent)] p-5 shadow-[8px_8px_0_rgba(56,212,240,0.10)] sm:p-7">
+          <div className="mb-8 grid gap-6 border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-200)_84%,transparent)] p-5 shadow-[8px_8px_0_rgba(56,212,240,0.10)] sm:p-7 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <div className="max-w-3xl">
               <div className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--color-primary-300)]">// legal</div>
-              <h1 className="mt-3 text-4xl font-semibold tracking-[-0.02em] text-[var(--color-txt-1)] md:text-5xl">{title}</h1>
+              <h1 className="mt-3 text-4xl font-black tracking-[-0.015em] text-[var(--color-txt-1)] md:text-5xl">{title}</h1>
               <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--color-txt-2)]">{intro}</p>
               <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-[var(--color-txt-3)]">{lastUpdated}</p>
+              <Link
+                to="/"
+                className="mt-5 inline-flex border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-300)_70%,transparent)] px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-txt-2)] no-underline transition hover:border-[var(--color-primary-300)] hover:text-[var(--color-primary-300)]"
+              >
+                {backLabel}
+              </Link>
             </div>
-            <Link
-              to="/"
-              className="mt-5 inline-flex border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-300)_70%,transparent)] px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-txt-2)] no-underline transition hover:border-[var(--color-primary-300)] hover:text-[var(--color-primary-300)]"
-            >
-              {backLabel}
-            </Link>
+            <aside className="border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-100)_84%,transparent)] p-4">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--color-txt-4)]">Trust center</p>
+              <div className="mt-4 grid gap-2">
+                <TrustLink to="/status" icon={<Server size={14} />} label="Status sistema" />
+                <TrustLink to="/changelog" icon={<Activity size={14} />} label="Istorija izmena" />
+                <TrustLink to="/privacy-policy" icon={<Shield size={14} />} label="Privatnost" />
+                <TrustLink to="/terms-of-service" icon={<FileText size={14} />} label="Uslovi" />
+              </div>
+            </aside>
+          </div>
+
+          <div className="mb-6 grid gap-3 sm:grid-cols-3">
+            {["Minimalni podaci", "Kontrolisan pristup", "Javni status"].map((item) => (
+              <div key={item} className="border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-200)_72%,transparent)] p-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-txt-3)]">
+                {item}
+              </div>
+            ))}
           </div>
 
           <div className="grid gap-5 pb-12">
             {sections.map((section, index) => (
-              <section key={section.title} className="border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-200)_86%,transparent)] p-5 sm:p-6">
+              <section key={section.title} className="border border-[var(--color-border)] border-t-[var(--color-primary-300)] bg-[color-mix(in_srgb,var(--color-ink-200)_86%,transparent)] p-5 sm:p-6">
                 <div className="mb-3 flex items-center gap-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-primary-300)]">
                     {String(index + 1).padStart(2, "0")}
@@ -100,5 +118,17 @@ export function LegalPageScaffold({
         </Container>
       </div>
     </>
+  );
+}
+
+function TrustLink({ to, icon, label }: { to: string; icon: ReactNode; label: string }) {
+  return (
+    <Link
+      to={to}
+      className="flex items-center gap-2 border border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-ink-200)_90%,transparent)] px-3 py-2 text-xs font-semibold text-[var(--color-txt-2)] no-underline transition hover:border-[var(--color-primary-300)] hover:text-[var(--color-primary-300)]"
+    >
+      <span className="text-[var(--color-primary-300)]">{icon}</span>
+      {label}
+    </Link>
   );
 }
