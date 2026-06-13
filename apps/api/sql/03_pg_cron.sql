@@ -7,12 +7,8 @@
 
 CREATE EXTENSION IF NOT EXISTS pg_cron;
 
--- 1. Uptime check records older than 30 days
-SELECT cron.schedule(
-  'cleanup-uptime-checks',
-  '0 1 * * *',
-  $$DELETE FROM uptime_checks WHERE checked_at < NOW() - INTERVAL '30 days'$$
-);
+-- NOTE: cleanup-uptime-checks job je uklonjen — uptime_checks je preseljen
+-- u zaseban status sajt (tapiz-cloud-status, sopstvena baza).
 
 -- 2. Notifications + reads older than 30 days (notification_reads cascade-deleted)
 SELECT cron.schedule(

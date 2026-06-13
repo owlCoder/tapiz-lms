@@ -582,28 +582,8 @@ CREATE TABLE assistant_todos (
   updated_at   TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
--- ── incidents ────────────────────────────────────────────────
-CREATE TYPE incident_severity AS ENUM ('minor', 'major', 'critical');
-CREATE TYPE incident_status   AS ENUM ('investigating', 'identified', 'monitoring', 'resolved');
-
-CREATE TABLE incidents (
-  id           SERIAL             PRIMARY KEY,
-  title        VARCHAR(200)       NOT NULL,
-  translations JSONB,
-  severity     incident_severity  NOT NULL DEFAULT 'minor',
-  status       incident_status    NOT NULL DEFAULT 'investigating',
-  created_at   TIMESTAMPTZ        NOT NULL DEFAULT NOW(),
-  resolved_at  TIMESTAMPTZ
-);
-
--- ── incident_updates ─────────────────────────────────────────
-CREATE TABLE incident_updates (
-  id           SERIAL       PRIMARY KEY,
-  incident_id  INTEGER      NOT NULL REFERENCES incidents(id) ON DELETE CASCADE,
-  message      TEXT         NOT NULL,
-  translations JSONB,
-  created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
-);
+-- NOTE: incidents / incident_updates / uptime_checks su preseljeni u zaseban
+-- status sajt (tapiz-cloud-status, sopstvena baza). Vidi tu app za njihovu šemu.
 
 -- ── question_tags ─────────────────────────────────────────────
 CREATE TABLE question_tags (
@@ -627,15 +607,6 @@ CREATE TABLE material_public_tokens (
   material_id INTEGER     NOT NULL REFERENCES materials(id) ON DELETE CASCADE,
   expires_at  TIMESTAMPTZ NULL,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
--- ── uptime_checks ─────────────────────────────────────────────
-CREATE TABLE uptime_checks (
-  id               SERIAL       PRIMARY KEY,
-  service_name     VARCHAR(100) NOT NULL,
-  status           VARCHAR(20)  NOT NULL,
-  response_time_ms INTEGER,
-  checked_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
 -- -- news_posts -----------------------------------------------
