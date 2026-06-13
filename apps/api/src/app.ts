@@ -41,6 +41,12 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/admin", routers.admin);
   app.route("/faculty-manager", routers.facultyManager);
   app.route("/versions", routers.versionHistory);
+  // Canonical public health alias — GET /api/health returns 200 without auth.
+  // Registered before the health router so it shadows the super_admin-only
+  // root health route; /api/health/live, /api/health/ready stay unchanged.
+  app.get("/health", (c) =>
+    c.json({ status: "ok", service: "tapiz-rest-api", timestamp: new Date().toISOString() }),
+  );
   app.route("/health", routers.health);
   app.route("/maintenance", routers.maintenance);
   app.route("/oauth", routers.oauth);
