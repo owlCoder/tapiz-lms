@@ -28,7 +28,7 @@ export function Footer() {
           <Brand />
           <p>{t("footer.tagline")}</p>
           <div className="lp-footer-socials" aria-label="Tapiz links">
-            <FooterLink href="/status" icon={<Server size={14} />}>{t("footer.status")}</FooterLink>
+            <FooterLink href="https://status.tapiz.site" icon={<Server size={14} />}>{t("footer.status")}</FooterLink>
           </div>
         </div>
         <nav aria-label="Footer product links">

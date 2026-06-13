@@ -1,11 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { Info } from "@tapizlabs/ui";
 import { ExternalIcon } from "./AppInfoIcons";
-import { StatusDot } from "./StatusDot";
 import type { AppInfoHeaderProps } from "./types";
 
-export function AppInfoHeader({ allOk, anyDown, overallConfig, overallStatus, status }: AppInfoHeaderProps) {
+export function AppInfoHeader({ healthy, overallConfig }: AppInfoHeaderProps) {
   const { t } = useTranslation("dashboard");
 
   return (
@@ -16,15 +14,18 @@ export function AppInfoHeader({ allOk, anyDown, overallConfig, overallStatus, st
         </div>
         <span className="font-mono text-[10.5px] tracking-[.16em] uppercase font-semibold text-txt-2">Tapiz LMS</span>
       </div>
-      <Link
-        to="/status"
+      <a
+        href="https://status.tapiz.site"
+        target="_blank"
+        rel="noopener noreferrer"
         className={`flex items-center gap-1.5 font-mono text-[10px] tracking-[.08em] uppercase transition-colors hover:text-primary-300 ${overallConfig.color}`}
       >
-        <StatusDot status={overallStatus} dot={overallConfig.dot} animate />
-        {status ? (allOk ? t("appInfo.allOk") : anyDown ? t("appInfo.incident") : t("appInfo.degraded")) : t("appInfo.statusLabel")}
+        <span
+          className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${overallConfig.dot}${healthy ? " animate-pulse" : ""}`}
+        />
+        {healthy ? t("appInfo.allOk") : t("appInfo.incident")}
         <ExternalIcon />
-      </Link>
+      </a>
     </div>
   );
 }
-

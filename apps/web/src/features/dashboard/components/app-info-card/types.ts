@@ -1,5 +1,3 @@
-import type { StatusData } from "@tapizlabs/sdk/dashboard";
-
 export type ServiceStatus = "operational" | "degraded" | "outage";
 
 export interface StatusConfig {
@@ -10,24 +8,9 @@ export interface StatusConfig {
 
 export type StatusConfigMap = Record<ServiceStatus, StatusConfig>;
 
-export interface StatusDotProps {
-  dot: string;
-  animate?: boolean;
-  status: ServiceStatus;
-}
-
 export interface AppInfoHeaderProps {
-  allOk: boolean;
-  anyDown: boolean;
+  healthy: boolean;
   overallConfig: StatusConfig;
-  overallStatus: ServiceStatus;
-  status: StatusData | null;
-}
-
-export interface ServiceStatusPanelProps {
-  status: StatusData | null;
-  statusConfig: StatusConfigMap;
-  visibleServices: StatusData["services"];
 }
 
 export interface AppIdentityPanelProps {

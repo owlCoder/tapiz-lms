@@ -218,9 +218,6 @@
     "pool": "Pool"
   },
   "appInfo": {
-    "servicesLabel": "Servisi",
-    "updated": "Ažurirano:",
-    "appName": "Tapiz LMS",
     "appDesc": "Evidencija prisustva i bodova za obrazovne institucije.",
     "version": "Verzija",
     "environment": "Okruženje",
@@ -229,10 +226,7 @@
     "statusSystem": "Status sistema",
     "allOk": "Svi sistemi rade",
     "incident": "Incident aktivan",
-    "degraded": "Degradovano",
-    "statusLabel": "Status sistema",
     "svcOperational": "Radi",
-    "svcDegraded": "Degradovano",
     "svcOutage": "Nedostupno"
   },
   "maintenance": {

@@ -1,6 +1,4 @@
+// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
 export { AppIdentityPanel } from "./AppIdentityPanel";
 export { AppInfoHeader } from "./AppInfoHeader";
-export { ServiceStatusPanel } from "./ServiceStatusPanel";
-export { StatusDot } from "./StatusDot";
-export { useAppStatus } from "./useAppStatus";
 export type { ServiceStatus, StatusConfig, StatusConfigMap } from "./types";

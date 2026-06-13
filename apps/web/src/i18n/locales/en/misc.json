@@ -17,38 +17,17 @@
   "status": {
     "label": "// system status",
     "loading": "Loading…",
-    "unavailable": "Status unavailable",
+    "unavailable": "Unavailable",
     "someDown": "One or more services unavailable.",
     "allOk": "All systems operational.",
-    "degraded": "Some systems are degraded.",
     "path": "/status",
-    "noIncidents": "NO INCIDENTS",
-    "activeIncident": "INCIDENT ACTIVE",
-    "updated": "Updated: {{time}}",
+    "operational": "Operational",
+    "app": "Application",
+    "database": "Database",
+    "fullStatusLink": "All Tapiz services status →",
     "sections": {
-      "services": "Services",
-      "activeIncidents": "Active incidents",
-      "history": "Incident history"
-    },
-    "empty": {
-      "noIncidents": "No recorded incidents.",
-      "noServices": "Service data unavailable."
-    },
-    "serviceStatus": {
-      "operational": "Operational",
-      "degraded": "Degraded",
-      "down": "Unavailable"
-    },
-    "incidentStatus": {
-      "investigating": "Investigating",
-      "identified": "Identified",
-      "monitoring": "Monitoring",
-      "resolved": "Resolved"
-    },
-    "uptimeTitle": "Uptime — last 30 days",
-    "uptimeNoData": "No data",
-    "uptimeToday": "Today",
-    "uptimeDaysAgo": "{{count}} days ago"
+      "services": "Services"
+    }
   },
   "attendance": {
     "status": {

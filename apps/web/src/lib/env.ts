@@ -5,6 +5,7 @@ const envSchema = z.object({
   VITE_TAPIZ_EXCEL_API_URL: z.url(),
   VITE_TAPIZ_PDF_API_URL: z.url(),
   VITE_TAPIZ_PROD_URL: z.url().optional(),
+  VITE_TAPIZ_SPECS_URL: z.url().optional(),
   VITE_TAPIZ_DEV_ENV: z.string().optional(),
   VITE_TAPIZ_QR_EXPIRY_SECONDS: z.string().optional(),
 });
@@ -23,6 +24,7 @@ export const env = {
   excelApiUrl: raw.VITE_TAPIZ_EXCEL_API_URL,
   pdfApiUrl: raw.VITE_TAPIZ_PDF_API_URL,
   prodUrl: raw.VITE_TAPIZ_PROD_URL,
+  specsUrl: raw.VITE_TAPIZ_SPECS_URL ?? "https://specs.tapizlabs.com",
   devEnv: raw.VITE_TAPIZ_DEV_ENV,
   qrExpirySeconds: raw.VITE_TAPIZ_QR_EXPIRY_SECONDS,
 } as const;

@@ -17,38 +17,17 @@
   "status": {
     "label": "// statut du système",
     "loading": "Chargement...",
-    "unavailable": "Statut indisponible",
+    "unavailable": "Indisponible",
     "someDown": "Un ou plusieurs services indisponibles.",
     "allOk": "Tous les systèmes sont opérationnels.",
-    "degraded": "Certains systèmes sont dégradés.",
     "path": "/status",
-    "noIncidents": "AUCUN INCIDENT",
-    "activeIncident": "INCIDENT ACTIF",
-    "updated": "Mis à jour : {{time}}",
+    "operational": "Opérationnel",
+    "app": "Application",
+    "database": "Base de données",
+    "fullStatusLink": "Statut de tous les services Tapiz →",
     "sections": {
-      "services": "Services",
-      "activeIncidents": "Incidents actifs",
-      "history": "Historique des incidents"
-    },
-    "empty": {
-      "noIncidents": "Aucun incident enregistré.",
-      "noServices": "Données des services indisponibles."
-    },
-    "serviceStatus": {
-      "operational": "Opérationnel",
-      "degraded": "Dégradé",
-      "down": "Indisponible"
-    },
-    "incidentStatus": {
-      "investigating": "En cours d'investigation",
-      "identified": "Identifié",
-      "monitoring": "Surveillance en cours",
-      "resolved": "Résolu"
-    },
-    "uptimeTitle": "Disponibilité — 30 derniers jours",
-    "uptimeNoData": "Aucune donnée",
-    "uptimeToday": "Aujourd'hui",
-    "uptimeDaysAgo": "Il y a {{count}} jours"
+      "services": "Services"
+    }
   },
   "attendance": {
     "status": {

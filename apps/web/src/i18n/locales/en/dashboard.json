@@ -218,9 +218,6 @@
     "pool": "Pool"
   },
   "appInfo": {
-    "servicesLabel": "Services",
-    "updated": "Updated:",
-    "appName": "Tapiz LMS",
     "appDesc": "Attendance and score tracking\nfor educational institutions.",
     "version": "Version",
     "environment": "Environment",
@@ -229,10 +226,7 @@
     "statusSystem": "System status",
     "allOk": "All systems operational",
     "incident": "Incident active",
-    "degraded": "Degraded",
-    "statusLabel": "System status",
     "svcOperational": "Operational",
-    "svcDegraded": "Degraded",
     "svcOutage": "Unavailable"
   },
   "maintenance": {

@@ -25,7 +25,7 @@ export function useFooterNav(): FooterNavColumn[] {
     {
       heading: t("footer.columns.system"),
       links: [
-        { label: t("footer.links.statusPage"), to: "/status", icon: <FooterIcon d={<><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke="currentColor" strokeWidth="1.8" /></>} /> },
+        { label: t("footer.links.statusPage"), href: "https://status.tapiz.site", icon: <FooterIcon d={<><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke="currentColor" strokeWidth="1.8" /></>} /> },
         { label: t("footer.links.changelog"), to: "/changelog", icon: <FooterIcon d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /> },
       ],
     },

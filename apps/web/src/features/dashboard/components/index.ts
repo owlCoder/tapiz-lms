@@ -8,4 +8,3 @@ export { AtRiskCard } from "./card";
 export { AttendanceChart } from "./charts";
 export { DashboardHero, StatusBar } from "./hero";
 export { DashboardKpiCard } from "./kpi";
-export { UptimeGraph } from "./uptime";

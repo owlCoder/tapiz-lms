@@ -218,9 +218,6 @@
     "pool": "Pool"
   },
   "appInfo": {
-    "servicesLabel": "Services",
-    "updated": "Mis à jour :",
-    "appName": "Tapiz LMS",
     "appDesc": "Suivi des présences et des notes pour les établissements d'enseignement.",
     "version": "Version",
     "environment": "Environnement",
@@ -229,10 +226,7 @@
     "statusSystem": "État du système",
     "allOk": "Tous les systèmes sont opérationnels",
     "incident": "Incident actif",
-    "degraded": "Dégradé",
-    "statusLabel": "État du système",
     "svcOperational": "Opérationnel",
-    "svcDegraded": "Dégradé",
     "svcOutage": "Indisponible"
   },
   "maintenance": {

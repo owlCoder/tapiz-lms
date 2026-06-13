@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useNamespace } from "../../../../../i18n/useNamespace";
 import { LogoMark } from "@tapizlabs/ui";
 
@@ -14,9 +13,14 @@ export function FooterBrand() {
       <p className="font-mono text-xs leading-relaxed text-txt-4">{t("footer.tagline")}</p>
       <div className="flex items-center gap-2 mt-5">
         <span className="w-1.5 h-1.5 rounded-full bg-good animate-pulse" />
-        <Link to="/status" className="text-[10px] font-mono tracking-widest transition-colors text-txt-4 hover:text-primary-300">
+        <a
+          href="https://status.tapiz.site"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[10px] font-mono tracking-widest transition-colors text-txt-4 hover:text-primary-300"
+        >
           {t("footer.status")}
-        </Link>
+        </a>
       </div>
     </div>
   );

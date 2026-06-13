@@ -17,38 +17,17 @@
   "status": {
     "label": "// rendszer állapota",
     "loading": "Betöltés…",
-    "unavailable": "Állapot nem elérhető",
+    "unavailable": "Nem elérhető",
     "someDown": "Egy vagy több szolgáltatás nem elérhető.",
     "allOk": "Minden rendszer működőképes.",
-    "degraded": "Egyes rendszerek leromlott állapotban vannak.",
     "path": "/status",
-    "noIncidents": "NINCSENEK INCIDENSEK",
-    "activeIncident": "AKTÍV INCIDENS",
-    "updated": "Frissítve: {{time}}",
+    "operational": "Működőképes",
+    "app": "Alkalmazás",
+    "database": "Adatbázis",
+    "fullStatusLink": "Az összes Tapiz szolgáltatás állapota →",
     "sections": {
-      "services": "Szolgáltatások",
-      "activeIncidents": "Aktív incidensek",
-      "history": "Incidens előzmények"
-    },
-    "empty": {
-      "noIncidents": "Nincsenek rögzített incidensek.",
-      "noServices": "A szolgáltatásadatok nem elérhetők."
-    },
-    "serviceStatus": {
-      "operational": "Működőképes",
-      "degraded": "Leromlott",
-      "down": "Nem elérhető"
-    },
-    "incidentStatus": {
-      "investigating": "Vizsgálat folyamatban",
-      "identified": "Azonosítva",
-      "monitoring": "Figyelés alatt",
-      "resolved": "Megoldva"
-    },
-    "uptimeTitle": "Üzemidő — az utóbbi 30 nap",
-    "uptimeNoData": "Nincs adat",
-    "uptimeToday": "Ma",
-    "uptimeDaysAgo": "{{count}} napja"
+      "services": "Szolgáltatások"
+    }
   },
   "attendance": {
     "status": {

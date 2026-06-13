@@ -17,38 +17,17 @@
   "status": {
     "label": "// status sistema",
     "loading": "Učitavanje…",
-    "unavailable": "Status nedostupan",
+    "unavailable": "Nedostupno",
     "someDown": "Jedan ili više servisa nedostupno.",
     "allOk": "Svi sistemi rade normalno.",
-    "degraded": "Neki sistemi su degradovani.",
     "path": "/status",
-    "noIncidents": "BEZ INCIDENATA",
-    "activeIncident": "INCIDENT AKTIVAN",
-    "updated": "Ažurirano: {{time}}",
+    "operational": "Radi normalno",
+    "app": "Aplikacija",
+    "database": "Baza podataka",
+    "fullStatusLink": "Status svih Tapiz servisa →",
     "sections": {
-      "services": "Servisi",
-      "activeIncidents": "Aktivni incidenti",
-      "history": "Istorija incidenata"
-    },
-    "empty": {
-      "noIncidents": "Nema zabeleženih incidenata.",
-      "noServices": "Podaci o servisima nisu dostupni."
-    },
-    "serviceStatus": {
-      "operational": "Radi normalno",
-      "degraded": "Degradovano",
-      "down": "Nedostupno"
-    },
-    "incidentStatus": {
-      "investigating": "Istraživanje",
-      "identified": "Identifikovan",
-      "monitoring": "Praćenje",
-      "resolved": "Rešeno"
-    },
-    "uptimeTitle": "Uptime — poslednjih 30 dana",
-    "uptimeNoData": "Nema podataka",
-    "uptimeToday": "Danas",
-    "uptimeDaysAgo": "Pre {{count}} dana"
+      "services": "Servisi"
+    }
   },
   "attendance": {
     "status": {

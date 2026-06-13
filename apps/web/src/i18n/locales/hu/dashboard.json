@@ -218,9 +218,6 @@
     "pool": "Pool"
   },
   "appInfo": {
-    "servicesLabel": "Szolgáltatások",
-    "updated": "Frissítve:",
-    "appName": "Tapiz LMS",
     "appDesc": "Jelenlét és pontszám követés oktatási intézmények számára.",
     "version": "Verzió",
     "environment": "Környezet",
@@ -229,10 +226,7 @@
     "statusSystem": "Rendszer állapot",
     "allOk": "Minden rendszer működik",
     "incident": "Incidens aktív",
-    "degraded": "Korlátozottan működő",
-    "statusLabel": "Rendszer állapot",
     "svcOperational": "Működő",
-    "svcDegraded": "Korlátozottan működő",
     "svcOutage": "Nem elérhető"
   },
   "maintenance": {
