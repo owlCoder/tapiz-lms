@@ -22,6 +22,7 @@ const authorizeQuerySchema = z.object({
 /** Poznati first-party klijenti — prikazno ime na consent ekranu. */
 const CLIENT_NAMES: Record<string, string> = {
   "tapiz-boards": "Tapiz Boards",
+  "tapiz-whiteboard": "Tapiz Whiteboard",
 };
 
 export default function OAuthAuthorizePage() {
