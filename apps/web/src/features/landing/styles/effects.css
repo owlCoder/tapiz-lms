@@ -4822,6 +4822,23 @@ html:not(.dark) .lp-page {
   transform: rotate(-90deg) !important;
 }
 
+.lp-page :where(.lp-hero h1, .lp-section-head h2, .lp-cta-stage h2, .lp-cta-scale-stage h2) {
+  letter-spacing: 0 !important;
+}
+
+.lp-hero h1 {
+  max-width: 12.5ch !important;
+}
+
+.lp-cta-scale-stage h2 {
+  max-width: 16ch !important;
+}
+
+.lp-hero-copy > p,
+.lp-cta-scale-stage p {
+  line-height: 1.68 !important;
+}
+
 @media (max-width: 760px) {
   .lp-section,
   .lp-product-section,
