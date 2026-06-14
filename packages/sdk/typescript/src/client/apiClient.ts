@@ -27,6 +27,27 @@ const removeStoredAuthState = () => {
   events.dispatch(auth.authUpdatedEventName);
 };
 
+/**
+ * End the session only if the token that triggered the failure is STILL the
+ * current stored token.
+ *
+ * - Bad/expired current token → it gets wiped → user is sent to /login and can
+ *   re-authenticate (no "stuck logged-in but every request 401s" state).
+ * - A stale in-flight request (or another tab) carrying an OLD token whose
+ *   401 lands *after* a fresh login replaced the token → skipped, so it can't
+ *   clobber the just-issued token (this was the intermittent "correct
+ *   credentials bounce me back to /login" loop).
+ * - A request with no token at all → never ends the session.
+ */
+const clearAuthStateForToken = (tokenUsed: string | null | undefined) => {
+  if (!tokenUsed) return;
+  if (getStoredToken() !== tokenUsed) return;
+  removeStoredAuthState();
+};
+
+/** Per-request marker holding the token actually attached, read back on 401. */
+type AuthedRequestConfig = { tapizAuthToken?: string };
+
 async function tryRefreshToken(): Promise<string | null> {
   const { storage, events, auth, baseUrls } = getTapizSdkConfig();
   const token = storage.getItem(auth.tokenStorageKey);
@@ -44,11 +65,12 @@ async function tryRefreshToken(): Promise<string | null> {
   }
 
   if (!refreshInFlight) {
+    const tokenUsed = token;
     refreshInFlight = axios
       .post<{ token: string; role: string; firstName: string; lastName: string; facultyLogoUrl?: string | null }>(
         `${baseUrls.restApi}/auth/refresh`,
         {},
-        { headers: { Authorization: `Bearer ${storage.getItem(auth.tokenStorageKey)}` } },
+        { headers: { Authorization: `Bearer ${tokenUsed}` } },
       )
       .then((res) => {
         const newToken = res.data.token;
@@ -73,7 +95,7 @@ async function tryRefreshToken(): Promise<string | null> {
         return newToken;
       })
       .catch(() => {
-        removeStoredAuthState();
+        clearAuthStateForToken(tokenUsed);
         return null;
       })
       .finally(() => {
@@ -92,12 +114,18 @@ apiClient.interceptors.request.use(async (config) => {
   config.baseURL = config.baseURL ?? getTapizSdkConfig().baseUrls.restApi;
   if (isAuthEndpoint(config.url)) {
     const token = getStoredToken();
-    if (token) config.headers.Authorization = `Bearer ${token}`;
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+      (config as AuthedRequestConfig).tapizAuthToken = token;
+    }
     return config;
   }
 
   const freshToken = await tryRefreshToken();
-  if (freshToken) config.headers.Authorization = `Bearer ${freshToken}`;
+  if (freshToken) {
+    config.headers.Authorization = `Bearer ${freshToken}`;
+    (config as AuthedRequestConfig).tapizAuthToken = freshToken;
+  }
   return config;
 });
 
@@ -107,7 +135,7 @@ apiClient.interceptors.response.use(
     const url = err.config?.url;
     const isSafe = getTapizSdkConfig().auth.safe401Endpoints.some((safeEndpoint) => url?.includes(safeEndpoint));
     if (err.response?.status === 401 && !isAuthEndpoint(url) && !isSafe) {
-      removeStoredAuthState();
+      clearAuthStateForToken((err.config as AuthedRequestConfig | undefined)?.tapizAuthToken);
     }
     return Promise.reject(toTapizApiError(err));
   },
