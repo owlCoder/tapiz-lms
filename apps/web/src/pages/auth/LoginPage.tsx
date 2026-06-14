@@ -142,15 +142,15 @@ export default function LoginPage() {
   return (
     <>
     <SEOHead title="Prijava" description="Prijavite se na Tapiz LMS." canonical="/login" noIndex />
-    <div className="min-h-screen flex bg-ink-100">
+    <div className="auth-page">
       <LoginLeftPanel />
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border bg-ink-100">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
         {view === "login" && (
           <div className="lg:hidden mb-8 text-center animate-fade-in-down">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">
               <LogoMark size={50} />
             </div>
-            <p className="text-sm font-semibold text-gray-900">Tapiz LMS</p>
+            <p className="text-sm font-semibold text-txt-1">Tapiz LMS</p>
           </div>
         )}
         <div className="w-full max-w-90 animate-fade-in-up animate-delay-100">

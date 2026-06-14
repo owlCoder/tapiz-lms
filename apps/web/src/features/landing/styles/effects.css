@@ -198,13 +198,16 @@ html:not(.dark) .lp-page {
   transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
 }
 
-.lp-page .btn-primary {
-  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--lp-accent) 70%, transparent);
-}
+.lp-page .btn-primary,
+.lp-page .btn-secondary { box-shadow: none; }
 
-.lp-page .btn-primary:hover,
-.lp-page .btn-secondary:hover,
 .lp-btn:hover { transform: translateY(-2px); }
+
+/* flat at rest; signal bottom + right edge appears on hover */
+.lp-page .btn-primary:hover,
+.lp-page .btn-secondary:hover {
+  box-shadow: 4px 4px 0 0 var(--lp-signal);
+}
 
 .lp-btn {
   display: inline-flex;

@@ -31,23 +31,23 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="auth-page">
       <LoginLeftPanel />
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-ink-100">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
         <div className="w-full max-w-90 animate-fade-in-up [animation-delay:100ms]">
           {success ? (
             <div className="text-center animate-scale-in">
-              <div className="inline-flex items-center justify-center rounded-full mb-4">
-                <CheckCircle size={48} className="text-green-700" />
+              <div className="auth-badge is-good mx-auto mb-4">
+                <CheckCircle size={28} />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">{t("forgotPassword.success.title")}</h2>
-              <p className="text-gray-400 text-sm mt-2 max-w-xs mx-auto">
+              <h2 className="font-display text-xl font-bold text-txt-1">{t("forgotPassword.success.title")}</h2>
+              <p className="text-txt-3 text-sm mt-2 max-w-xs mx-auto">
                 {t("forgotPassword.success.message", { email: getValues("email") })}
               </p>
               <Link
                 to="/login"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800 transition-colors"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-300 hover:text-primary-400 transition-colors"
               >
                 <ArrowLeft size={14} /> {t("common.backToLogin")}
               </Link>
@@ -57,14 +57,14 @@ export default function ForgotPasswordPage() {
               <div className="mb-8">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-primary-700 transition-colors mb-4"
+                  className="inline-flex items-center gap-1 text-sm text-txt-3 hover:text-primary-300 transition-colors mb-4"
                 >
                   <ArrowLeft size={14} /> {t("common.backToLogin")}
                 </Link>
-                <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+                <h1 className="font-display text-3xl font-bold text-txt-1 tracking-tight">
                   {t("forgotPassword.headline")}
                 </h1>
-                <p className="text-gray-400 mt-1 text-sm">
+                <p className="text-txt-3 mt-1.5 text-sm">
                   {t("forgotPassword.description")}
                 </p>
               </div>

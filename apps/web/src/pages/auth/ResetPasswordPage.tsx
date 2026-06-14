@@ -42,40 +42,40 @@ export default function ResetPasswordPage() {
   const noToken = !token;
 
   return (
-    <div className="min-h-screen flex">
+    <div className="auth-page">
       <LoginLeftPanel />
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
 
           {success ? (
             <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-green-100 mb-4">
-                <CheckCircle size={28} className="text-green-600" />
+              <div className="auth-badge is-good mx-auto mb-4">
+                <CheckCircle size={28} />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">{t("resetPassword.success.title")}</h2>
-              <p className="text-gray-400 text-sm mt-2">
+              <h2 className="font-display text-xl font-bold text-txt-1">{t("resetPassword.success.title")}</h2>
+              <p className="text-txt-3 text-sm mt-2">
                 {t("resetPassword.success.message")}
               </p>
               <Link
                 to="/login"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800 transition-colors"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-300 hover:text-primary-400 transition-colors"
               >
                 <ArrowLeft size={14} /> {t("resetPassword.success.goToLogin")}
               </Link>
             </div>
           ) : noToken ? (
             <div className="text-center" style={{ animation: "var(--animate-scale-in)" }}>
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-100 mb-4">
-                <Info size={28} className="text-red-500" />
+              <div className="auth-badge is-warn mx-auto mb-4">
+                <Info size={28} />
               </div>
-              <h2 className="text-xl font-bold text-gray-900">{t("resetPassword.invalidLink.title")}</h2>
-              <p className="text-gray-400 text-sm mt-2">
+              <h2 className="font-display text-xl font-bold text-txt-1">{t("resetPassword.invalidLink.title")}</h2>
+              <p className="text-txt-3 text-sm mt-2">
                 {t("resetPassword.invalidLink.message")}
               </p>
               <Link
                 to="/forgot-password"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800 transition-colors"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-300 hover:text-primary-400 transition-colors"
               >
                 {t("resetPassword.invalidLink.requestNew")} <ArrowRight size={14} />
               </Link>
@@ -83,11 +83,11 @@ export default function ResetPasswordPage() {
           ) : (
             <>
               <div className="mb-8">
-                <Link to="/login" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-primary-700 transition-colors mb-4">
+                <Link to="/login" className="inline-flex items-center gap-1 text-sm text-txt-3 hover:text-primary-300 transition-colors mb-4">
                   <ArrowLeft size={14} /> {t("common.backToLogin")}
                 </Link>
-                <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("resetPassword.headline")}</h1>
-                <p className="text-gray-400 mt-1 text-sm">{t("resetPassword.description")}</p>
+                <h1 className="font-display text-3xl font-bold text-txt-1 tracking-tight">{t("resetPassword.headline")}</h1>
+                <p className="text-txt-3 mt-1.5 text-sm">{t("resetPassword.description")}</p>
               </div>
 
               <div className="space-y-4">
@@ -109,7 +109,7 @@ export default function ResetPasswordPage() {
                     <button
                       type="button"
                       onClick={() => setShowNew((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
                       tabIndex={-1}
                     >
                       {showNew ? <EyeOff /> : <Eye />}
@@ -134,17 +134,17 @@ export default function ResetPasswordPage() {
                     <button
                       type="button"
                       onClick={() => setShowConfirm((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
                       tabIndex={-1}
                     >
                       {showConfirm ? <EyeOff /> : <Eye />}
                     </button>
                   </div>
                   {confirmPassword && newPassword !== confirmPassword && (
-                    <p className="text-xs text-red-500 mt-1">{t("resetPassword.noMatch")}</p>
+                    <p className="text-xs text-warn mt-1">{t("resetPassword.noMatch")}</p>
                   )}
                   {confirmPassword && newPassword === confirmPassword && (
-                    <p className="text-xs text-green-600 mt-1 flex items-center gap-1"><CheckCircle size={12} /> {t("resetPassword.match")}</p>
+                    <p className="text-xs text-good mt-1 flex items-center gap-1"><CheckCircle size={12} /> {t("resetPassword.match")}</p>
                   )}
                 </div>
 

@@ -34,11 +34,11 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
   return (
     <>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("login.welcomeBack", "Welcome back")}</h1>
-        <p className="text-gray-400 mt-1 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
+        <h1 className="font-display text-3xl font-bold text-txt-1 tracking-tight">{t("login.welcomeBack", "Welcome back")}</h1>
+        <p className="text-txt-3 mt-1.5 text-sm">{t("login.enterCredentials", "Enter your login details")}</p>
       </div>
 
-      <div className="login-tablist flex border border-border overflow-hidden mb-6 text-sm font-medium" role="tablist" aria-label={t("login.tabAria", "Login method") }>
+      <div className="login-tablist flex mb-6 text-sm font-medium" role="tablist" aria-label={t("login.tabAria", "Login method") }>
         <button
           type="button"
           role="tab"
@@ -130,7 +130,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 <button
                   type="button"
                   onClick={() => setShowPw((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-4 hover:text-txt-2 transition-colors"
                   tabIndex={-1}
                 >
                   {showPw ? <EyeOff /> : <Eye />}
@@ -155,15 +155,15 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
         </div>
       )}
 
-      <p className="login-fade-link login-fade-link-1 mt-6 text-center text-sm text-gray-400">
+      <p className="login-fade-link login-fade-link-1 mt-6 text-center text-sm text-txt-3">
         {t("login.noAccount", "Don't have an account?")}{" "}
-        <Link to="/register" className="font-semibold text-primary-700 hover:text-primary-800 transition-colors">
+        <Link to="/register" className="font-semibold text-primary-300 hover:text-primary-400 transition-colors">
           {t("login.registerLink", "Sign up")}
         </Link>
       </p>
 
-      <p className="login-fade-link login-fade-link-2 mt-3 text-center text-sm text-gray-400">
-        <Link to="/forgot-password" className="font-medium text-gray-500 hover:text-primary-700 transition-colors">
+      <p className="login-fade-link login-fade-link-2 mt-3 text-center text-sm text-txt-3">
+        <Link to="/forgot-password" className="font-medium text-txt-3 hover:text-primary-300 transition-colors">
           {t("forgotPassword.headline")}
         </Link>
       </p>

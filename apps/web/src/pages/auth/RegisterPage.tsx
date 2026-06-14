@@ -83,11 +83,11 @@ export default function RegisterPage() {
   return (
     <>
     <SEOHead title="Registracija" description="Kreirajte nalog na Tapiz LMS platformi." canonical="/register" noIndex />
-    <div className="flex min-h-screen bg-ink-100">
+    <div className="auth-page">
       <RegisterSidePanel step={step} stepsCount={STEPS.length} appVersion={APP_VERSION} />
 
       {/* -- Right form panel ----------------------------------- */}
-      <div className="flex flex-1 flex-col bg-ink-100 lg:border-l lg:border-border">
+      <div className="flex flex-1 flex-col lg:border-l lg:border-border">
         {/* Progress bar */}
         <div className="h-0.5 shrink-0 bg-ink-400">
           <div

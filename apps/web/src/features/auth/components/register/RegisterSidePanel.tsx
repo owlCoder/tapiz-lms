@@ -23,26 +23,26 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
   ];
 
   return (
-    <div className="relative hidden overflow-hidden border-r border-border bg-ink-200 lg:flex lg:w-[46%] lg:flex-col bg-[linear-gradient(var(--color-border)_1px,transparent_1px),linear-gradient(90deg,var(--color-border)_1px,transparent_1px)] bg-size-[24px_24px]">
+    <div className="auth-aside hidden lg:flex lg:w-[46%] lg:flex-col">
       <div className="relative z-10 flex items-center gap-3 p-10 animate-fade-in-down">
-        <LogoMark size={50} />
+        <LogoMark size={46} />
         <div>
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">Tapiz LMS</div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">RELEASE � v{appVersion}</div>
+          <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">RELEASE · v{appVersion}</div>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col justify-center px-10 pb-6 animate-scale-in animate-delay-100">
         <div className="kicker mb-5 text-primary-300">{t("register.stepIndicator", { current: step + 1, total: stepsCount })}</div>
 
-        <h1 className="mb-3.5 text-5xl font-display font-semibold leading-[1.05] tracking-[-0.04em] text-txt-1">
+        <h1 className="mb-3.5 text-[clamp(2.6rem,4vw,3.4rem)] font-display font-bold leading-[0.98] tracking-[-0.04em] text-txt-1">
           {t("register.headline").split(".")[0]}.<br />
-          <span className="text-primary-300">{t("register.headline").split(".").slice(1).join(".").trim()}</span>
+          <span className="auth-accent">{t("register.headline").split(".").slice(1).join(".").trim()}</span>
         </h1>
 
         <p className="mb-8 max-w-95 text-[13px] leading-[1.6] text-txt-2">{t("register.subheadline", { steps: stepsCount - 1 })}</p>
 
-        <div className="flex max-w-100 flex-col border border-border-hi">
+        <div className="auth-card flex max-w-100 flex-col">
           {Array.from({ length: stepsCount }).map((_, i) => {
             const done = i < step;
             const current = i === step;
@@ -84,19 +84,6 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
         <Link to="/login" className="border-b border-primary-300 pb-px text-[10px] tracking-[0.12em] text-primary-300 no-underline font-mono">
           {t("register.signIn")}
         </Link>
-      </div>
-
-      <div className="pointer-events-none absolute right-7 top-1/2 flex -translate-y-1/2 gap-1">
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="w-0.75 bg-primary-300"
-            style={{
-              height: 80 + i * 20,
-              opacity: 0.12 + i * 0.12,
-            }}
-          />
-        ))}
       </div>
     </div>
   );

@@ -1,49 +1,174 @@
-.login-tablist {
-  background: var(--color-ink-300);
+/* ==========================================================================
+   Auth pages — visual layer aligned with the 2026 landing redesign.
+   Scoped via `.auth-page` so it never leaks into the app shell.
+   ========================================================================== */
+
+.auth-page {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  isolation: isolate;
+  color: var(--color-txt-1);
+  background:
+    radial-gradient(38rem 28rem at 8% -6%, color-mix(in srgb, var(--color-primary-300) 13%, transparent), transparent),
+    radial-gradient(32rem 26rem at 100% 4%, color-mix(in srgb, var(--color-signal-400) 9%, transparent), transparent),
+    var(--color-ink-000);
 }
 
-.login-tab-btn {
-  background: transparent;
+html:not(.dark) .auth-page {
+  background:
+    radial-gradient(38rem 28rem at 8% -6%, color-mix(in srgb, var(--color-primary-300) 13%, transparent), transparent),
+    radial-gradient(32rem 26rem at 100% 4%, color-mix(in srgb, var(--color-signal-400) 10%, transparent), transparent),
+    linear-gradient(180deg, #f7fafc, #eef3f7 60%, #f7fafc);
+}
+
+/* rounded, glassy inputs with an accent focus ring */
+.auth-page .input-field {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-ink-200) 82%, transparent);
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.auth-page .input-field:focus {
+  border-color: var(--color-primary-300);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-300) 22%, transparent);
+}
+
+/* primary/secondary — flat at rest; signal bottom + right edge on hover */
+.auth-page .btn-primary,
+.auth-page .btn-secondary {
+  border-radius: 12px;
+  font-family: var(--font-display);
+  box-shadow: none;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.auth-page .btn-primary:hover,
+.auth-page .btn-secondary:hover {
+  box-shadow: 4px 4px 0 0 var(--color-signal-400);
+}
+
+/* side / brand panel */
+.auth-aside {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--color-border);
+  background:
+    radial-gradient(36rem 30rem at 22% 0%, color-mix(in srgb, var(--color-primary-300) 14%, transparent), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--color-ink-200) 94%, transparent), var(--color-ink-100));
+}
+
+.auth-aside::before,
+.auth-aside::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.auth-aside::before {
+  width: 26rem;
+  height: 26rem;
+  top: -8rem;
+  left: -6rem;
+  opacity: .5;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary-300) 40%, transparent), transparent 65%);
+}
+
+.auth-aside::after {
+  width: 22rem;
+  height: 22rem;
+  bottom: -8rem;
+  right: -7rem;
+  opacity: .4;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-signal-400) 30%, transparent), transparent 65%);
+}
+
+/* gradient accent text */
+.auth-accent {
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* rounded surface card (stat block, step list) */
+.auth-card {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-ink-200) 72%, transparent);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+/* mono pill chip */
+.auth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .72rem;
+  border: 1px solid var(--color-border-hi);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary-300) 8%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
   color: var(--color-txt-3);
 }
 
+/* soft circular icon badge (success / error states) */
+.auth-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary-300) 14%, transparent);
+  color: var(--color-primary-300);
+}
+
+.auth-badge.is-good { background: color-mix(in srgb, var(--color-good) 15%, transparent); color: var(--color-good); }
+.auth-badge.is-warn { background: color-mix(in srgb, var(--color-warn) 15%, transparent); color: var(--color-warn); }
+
+/* --------------------------------------------------------------------------
+   Login method tabs (pill segmented control)
+   -------------------------------------------------------------------------- */
+.login-tablist {
+  gap: .25rem;
+  padding: .25rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-ink-200) 80%, transparent);
+}
+
+.login-tab-btn {
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-txt-3);
+  transition: color .16s ease, background-color .16s ease;
+}
+
+.login-tab-btn:hover { color: var(--color-txt-1); }
+
 .login-tab-btn.is-active {
-  background: var(--color-primary-700);
-  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-300));
+  color: var(--color-ink-000);
 }
 
-.login-dev-banner {
-  animation: var(--animate-scale-in);
-}
+/* --------------------------------------------------------------------------
+   Entrance animations (unchanged helpers)
+   -------------------------------------------------------------------------- */
+.login-dev-banner { animation: var(--animate-scale-in); }
+.login-shake { animation: var(--animate-shake); }
 
-.login-shake {
-  animation: var(--animate-shake);
-}
+.login-fade-step { animation: var(--animate-fade-in-up); }
+.login-fade-step.step-1 { animation-delay: 150ms; }
+.login-fade-step.step-2 { animation-delay: 220ms; }
+.login-fade-step.step-3 { animation-delay: 290ms; }
 
-.login-fade-step {
-  animation: var(--animate-fade-in-up);
-}
-
-.login-fade-step.step-1 {
-  animation-delay: 150ms;
-}
-
-.login-fade-step.step-2 {
-  animation-delay: 220ms;
-}
-
-.login-fade-step.step-3 {
-  animation-delay: 290ms;
-}
-
-.login-fade-link {
-  animation: var(--animate-fade-in);
-}
-
-.login-fade-link.login-fade-link-1 {
-  animation-delay: 400ms;
-}
-
-.login-fade-link.login-fade-link-2 {
-  animation-delay: 460ms;
-}
+.login-fade-link { animation: var(--animate-fade-in); }
+.login-fade-link.login-fade-link-1 { animation-delay: 400ms; }
+.login-fade-link.login-fade-link-2 { animation-delay: 460ms; }
