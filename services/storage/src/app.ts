@@ -7,6 +7,7 @@ import { apiKeyAuth } from "./middleware/authMiddleware";
 import { uploadRouter } from "./routes/uploadRoute";
 import { deleteRouter } from "./routes/deleteRoute";
 import { downloadUrlRouter } from "./routes/downloadUrlRoute";
+import { docsHtml } from "./core/docs";
 
 const app = new Hono();
 
@@ -35,6 +36,11 @@ app.get("/api/storage/health", (c) =>
 app.get("/api/health", (c) =>
   c.json({ status: "ok", ts: new Date().toISOString() }),
 );
+
+// ── Landing ───────────────────────────────────────────────────────────────────
+// Public branded status page at the root (outside the /api/storage/* API-key gate).
+app.get("/",         (c) => c.html(docsHtml));
+app.get("/api/docs", (c) => c.html(docsHtml));
 
 app.onError(errorHandler);
 
