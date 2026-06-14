@@ -61,6 +61,11 @@ export default function LoginPage() {
   const handleLogin = async (email: string, password: string) => {
     setLoading(true);
     setError("");
+    // Drop any stale auth from a previous session before issuing a new token,
+    // so an in-flight refresh/401 from the old token can't clobber this login.
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("facultyLogoUrl");
     try {
       const res = await authService.login(email, password);
 
