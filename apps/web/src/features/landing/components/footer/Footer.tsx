@@ -1,17 +1,18 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Activity, CreditCard, ExternalLink, FileText, HelpCircle, Layers, LockIcon, Mail, Server, Shield, UserCheck } from "@tapizlabs/ui";
+import { CreditCard, ExternalLink, FileText, HelpCircle, History, Layers, LockIcon, Mail, Server, Shield, UserCheck } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
 import { isExternalLink } from "../primitives/landingUtils";
 
 function FooterLink({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
   const external = isExternalLink(href);
+  const pageLink = !href.startsWith("#");
   const content = (
     <>
       <span aria-hidden="true">{icon}</span>
       <span>{children}</span>
-      {external && <ExternalLink size={12} aria-hidden="true" />}
+      {pageLink && <ExternalLink size={12} aria-hidden="true" />}
     </>
   );
 
@@ -28,9 +29,6 @@ export function Footer() {
         <div className="lp-footer-brand">
           <Brand />
           <p>{t("footer.tagline")}</p>
-          <div className="lp-footer-socials" aria-label="Tapiz links">
-            <FooterLink href="https://status.tapiz.site" icon={<Server size={14} />}>{t("footer.status")}</FooterLink>
-          </div>
         </div>
         <nav aria-label="Footer product links">
           <strong>{t("footer.columns.product")}</strong>
@@ -46,14 +44,14 @@ export function Footer() {
         </nav>
         <nav aria-label="Footer system links">
           <strong>{t("footer.columns.system")}</strong>
-          <FooterLink href="/changelog" icon={<Activity size={14} />}>{t("footer.links.changelog")}</FooterLink>
+          <FooterLink href="/status" icon={<Server size={14} />}>{t("footer.links.statusPage")}</FooterLink>
+          <FooterLink href="/changelog" icon={<History size={14} />}>{t("footer.links.changelog")}</FooterLink>
           <FooterLink href="/privacy-policy" icon={<Shield size={14} />}>{t("footer.privacy")}</FooterLink>
           <FooterLink href="/terms-of-service" icon={<FileText size={14} />}>{t("footer.terms")}</FooterLink>
         </nav>
       </div>
       <div className="lp-container lp-footer-bottom">
         <span>{t("footer.copyright")}</span>
-        <span>{t("footer.status")}</span>
       </div>
     </footer>
   );

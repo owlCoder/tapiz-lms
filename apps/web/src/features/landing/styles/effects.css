@@ -2918,9 +2918,7 @@ html:not(.dark) .lp-page {
   gap: clamp(1.4rem, 3vw, 2.4rem);
 }
 .lp-footer-brand {
-  border: 1px solid var(--lp-border);
-  background: color-mix(in srgb, var(--lp-surface) 58%, transparent);
-  padding: 1rem;
+  padding: 0;
 }
 .lp-footer-brand p {
   max-width: 21rem;
