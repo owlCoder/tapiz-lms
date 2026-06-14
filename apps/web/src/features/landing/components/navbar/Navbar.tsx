@@ -78,10 +78,6 @@ export function Navbar() {
 
       {open && (
         <div className="lp-mobile-drawer" role="dialog" aria-label={t("navbar.menu")}>
-          <div className="lp-mobile-drawer-head">
-            <Brand />
-            <button type="button" className="lp-icon-button" aria-label="Close menu" onClick={() => setOpen(false)}><X size={18} /></button>
-          </div>
           <nav aria-label="Mobile landing navigation">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
