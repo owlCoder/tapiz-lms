@@ -113,13 +113,13 @@ export function SubjectDetailPanel({
   return (
     <div className="space-y-3 sm:space-y-4">
       {/* Tab switcher */}
-      <div className="flex gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-ink-100)] p-1 w-full sm:w-fit">
+      <div className="flex gap-1 rounded-xl border border-border bg-ink-100 p-1 w-full sm:w-fit">
         {(["studenti", "asistenti"] as PanelTab[]).map((t) => (
           <button
             key={t}
             onClick={() => onPanelTabChange(t)}
             className={`flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-              panelTab === t ? "bg-[var(--color-ink-200)] text-[var(--color-txt-1)] shadow-sm" : "text-[var(--color-txt-3)] hover:text-[var(--color-txt-2)]"
+              panelTab === t ? "bg-ink-200 text-txt-1 shadow-sm" : "text-txt-3 hover:text-txt-2"
             }`}
           >
             {t === "studenti" ? <Users size={14} /> : <UserCheck size={14} />}

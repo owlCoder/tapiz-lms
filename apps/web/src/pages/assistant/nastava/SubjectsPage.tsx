@@ -119,11 +119,11 @@ export default function SubjectsPage() {
                 <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit">
                   {(["aktivni", "neaktivni"] as SubjectTab[]).map((t2) => (
                     <button key={t2} onClick={() => controller.handleSubjectTabChange(t2)}
-                      className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${controller.subjectTab === t2 ? "bg-[var(--color-ink-100)] text-[var(--color-txt-1)] shadow-sm" : "text-[var(--color-txt-3)] hover:text-[var(--color-txt-2)]"}`}>
+                      className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${controller.subjectTab === t2 ? "bg-ink-100 text-txt-1 shadow-sm" : "text-txt-3 hover:text-txt-2"}`}>
                       <span className="flex items-center gap-1.5">
                         <span className={`w-2 h-2 rounded-full ${t2 === "aktivni" ? "bg-green-400" : "bg-gray-400"}`} />
                         {t2 === "aktivni" ? controller.t("tabs.active") : controller.t("tabs.inactive")}
-                        <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${controller.subjectTab === t2 ? "bg-[color-mix(in_srgb,var(--color-primary-300)_16%,var(--color-ink-100))] text-[var(--color-primary-300)]" : "bg-[var(--color-ink-200)] text-[var(--color-txt-3)]"}`}>
+                        <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${controller.subjectTab === t2 ? "bg-[color-mix(in_srgb,var(--color-primary-300)_16%,var(--color-ink-100))] text-primary-300" : "bg-ink-200 text-txt-3"}`}>
                           {t2 === "aktivni" ? controller.subjects.length : controller.inactiveSubjects.length}
                         </span>
                       </span>
