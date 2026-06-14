@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
-import { Book, CheckSquare, CreditCard, HelpCircle, LandingNavbarShell, Layers } from "@tapizlabs/ui";
+import { ArrowRight, Book, CheckSquare, CreditCard, HelpCircle, LandingNavbarShell, Layers } from "@tapizlabs/ui";
 import { useAuth } from "../../../auth";
 import { useTheme } from "../../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
@@ -39,7 +39,7 @@ export function Navbar() {
       closeMenuLabel="Close menu"
       desktopActions={(
         <Fragment>
-          {!isAuthenticated ? <Link to="/login" className="lp-login-link">{t("navbar.login")}</Link> : null}
+          {!isAuthenticated ? <Link to="/login" className="lp-login-link gap-2">{t("navbar.login")}<ArrowRight size={15} /></Link> : null}
           <LandingButton href={authTarget.primaryHref} className="lp-nav-primary">{authTarget.primaryLabel}</LandingButton>
         </Fragment>
       )}
