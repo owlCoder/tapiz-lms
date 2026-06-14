@@ -1,0 +1,35 @@
+import ExcelJS from "exceljs";
+import type { ColumnDef, RowDef } from "../schemas/scoresheet.schema";
+import type { ColStats } from "../services/scoresheet.service";
+import { buildDashboardSheet } from "./scoresheet/dashboardSheet";
+import { buildMainSheet } from "./scoresheet/mainSheet";
+import { buildStatisticsSheet } from "./scoresheet/statisticsSheet";
+
+export async function generateScoresheetExcel(
+  sheetName: string | undefined,
+  subjectName: string | undefined,
+  academicYear: string | undefined,
+  visibleCols: ColumnDef[],
+  statistics: Record<string, ColStats>,
+  rows: RowDef[],
+): Promise<ArrayBuffer> {
+  const workbook = new ExcelJS.Workbook();
+  workbook.creator = "Tapiz";
+  workbook.created = new Date();
+
+  const mainWs = workbook.addWorksheet(sheetName ?? "Tabela poena", {
+    views: [{ state: "frozen", ySplit: 4, xSplit: 3 }],
+  });
+  const statsWs = workbook.addWorksheet("Statistike", {
+    views: [{ state: "frozen", ySplit: 1, xSplit: 1 }],
+  });
+  const dashWs = workbook.addWorksheet("Pregled", {
+    views: [{ state: "frozen", ySplit: 1, xSplit: 1 }],
+  });
+
+  buildMainSheet(mainWs, visibleCols, statistics, rows, subjectName, academicYear);
+  buildStatisticsSheet(statsWs, visibleCols, statistics, rows, subjectName, academicYear);
+  buildDashboardSheet(dashWs, visibleCols, statistics, rows, subjectName, academicYear);
+
+  return workbook.xlsx.writeBuffer();
+}

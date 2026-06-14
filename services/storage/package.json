@@ -1,0 +1,25 @@
+{
+  "name": "tapiz-storage-service",
+  "version": "1.0.0",
+  "description": "Tapiz storage service — Hono + TypeScript + Google Drive",
+  "scripts": {
+    "dev":       "nodemon --exec ts-node --project tsconfig.json src/index.ts",
+    "start":     "node dist/src/index.js",
+    "build":     "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.2",
+    "dotenv":            "^17.4.2",
+    "hono":              "^4.12.18"
+  },
+  "devDependencies": {
+    "@types/node": "^25.8.0",
+    "nodemon":     "^3.1.14",
+    "ts-node":     "^10.9.2",
+    "typescript":  "^5.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
