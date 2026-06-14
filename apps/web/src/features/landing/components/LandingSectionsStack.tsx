@@ -1,11 +1,7 @@
 import {
-  AnalyticsDrilldownSection,
-  AttendanceControlSection,
-  AutomationRulesSection,
   ComparisonSection,
   CTA,
   FAQ,
-  IntegrationsSection,
   ModulesSection,
   OperationsSection,
   PricingSection,
@@ -16,15 +12,11 @@ import {
 export function LandingSectionsStack() {
   return (
     <>
-      <ProductSection />
       <OperationsSection />
+      <ProductSection />
       <WorkflowSection />
-      <IntegrationsSection />
       <ModulesSection />
       <ComparisonSection />
-      <AttendanceControlSection />
-      <AnalyticsDrilldownSection />
-      <AutomationRulesSection />
       <PricingSection />
       <FAQ />
       <CTA />

@@ -1,58 +1,63 @@
-import { BarChart, Check, CheckCircle, QrCode, Shield, Table, UserCheck } from "@tapizlabs/ui";
+import type { CSSProperties } from "react";
+import { Check, CheckCircle, QrCode, Shield } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { LandingButton } from "../primitives/LandingButton";
-import { Eyebrow } from "../primitives/Eyebrow";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
 
-type Metric = { value: string; label: string; description?: string };
+type Metric = { value: string; label: string };
+type Stat = { label: string; value: string };
 
-function HeroSignalBoard() {
+const CHART_BARS = [38, 54, 47, 66, 58, 82, 92];
+
+function HeroWindow() {
   const { t } = useNamespace("landing");
-  const stats = t("hero.mockup.stats", { returnObjects: true }) as Metric[];
+  const stats = t("hero.mockup.stats", { returnObjects: true }) as Stat[];
   const activities = t("hero.mockup.activities", { returnObjects: true }) as string[];
 
   return (
-    <div className="lp-signal-board" aria-label="Tapiz live campus signal preview">
-      <div className="lp-signal-shell">
-        <div className="lp-signal-topline">
-          <span>{t("hero.mockup.commandCenter")}</span>
-          <b>{t("hero.mockup.live")}</b>
+    <div className="lp-hero-visual">
+      <div className="lp-hero-window" aria-label={t("hero.mockup.workspace")}>
+        <div className="lp-hw-bar">
+          <span className="lp-hw-dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="lp-hw-title">{t("hero.mockup.workspace")}</span>
+          <span className="lp-hw-live">{t("hero.mockup.live")}</span>
         </div>
 
-        <div className="lp-signal-map" aria-hidden="true">
-          <span className="lp-signal-ring is-one" />
-          <span className="lp-signal-ring is-two" />
-          <span className="lp-signal-ring is-three" />
-          <div className="lp-signal-core">
-            <QrCode size={38} />
-            <strong>QR</strong>
-            <small>30s</small>
+        <div className="lp-hw-body">
+          <div className="lp-hw-kpis">
+            {stats.map((stat) => (
+              <div key={stat.label} className="lp-hw-kpi">
+                <small>{stat.label}</small>
+                <strong>{stat.value}</strong>
+              </div>
+            ))}
           </div>
-          <div className="lp-signal-node is-a"><UserCheck size={18} /><span>{stats[0]?.value ?? "92%"}</span></div>
-          <div className="lp-signal-node is-b"><Table size={18} /><span>{stats[2]?.value ?? "1.284"}</span></div>
-          <div className="lp-signal-node is-c"><Shield size={18} /><span>2FA</span></div>
-          <div className="lp-signal-node is-d"><BarChart size={18} /><span>LIVE</span></div>
-        </div>
 
-        <div className="lp-signal-rail">
-          {activities.slice(0, 3).map((activity, index) => (
-            <div key={activity}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <p>{activity}</p>
-              <CheckCircle size={14} />
+          <div className="lp-hw-panel">
+            <div className="lp-hw-panel-head">
+              <span>{t("hero.mockup.attendanceTrend")}</span>
+              <span>{t("hero.mockup.qrSession")}</span>
             </div>
-          ))}
+            <div className="lp-hw-chart" aria-hidden="true">
+              {CHART_BARS.map((height, index) => (
+                <i key={index} style={{ height: `${height}%`, animationDelay: `${index * 70}ms` } as CSSProperties} />
+              ))}
+            </div>
+          </div>
+
+          <div className="lp-hw-feed">
+            {activities.slice(0, 3).map((activity) => (
+              <div key={activity} className="lp-hw-feed-row">
+                <CheckCircle size={14} />
+                <span>{activity}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="lp-signal-sidecard is-left">
-        <small>{t("hero.mockup.scanReady")}</small>
-        <strong>{t("features.security.qr.title")}</strong>
-      </div>
-      <div className="lp-signal-sidecard is-right">
-        <small>{t("features.assistants.analytics.label")}</small>
-        <strong>{t("features.assistants.analytics.title")}</strong>
-      </div>
+      <div className="lp-hero-chip is-tl"><QrCode size={15} />{t("hero.chips.qr")}</div>
+      <div className="lp-hero-chip is-br"><Shield size={15} />{t("hero.chips.security")}</div>
     </div>
   );
 }
@@ -65,20 +70,22 @@ export function Hero() {
 
   return (
     <section className="lp-hero">
-      <div className="lp-hero-grid" aria-hidden="true" />
-      <div className="lp-orb lp-orb-a" aria-hidden="true" />
-      <div className="lp-orb lp-orb-b" aria-hidden="true" />
+      <div className="lp-hero-bg" aria-hidden="true">
+        <span className="lp-orb lp-orb-a" />
+        <span className="lp-orb lp-orb-b" />
+      </div>
 
-      <div className="lp-container lp-hero-layout">
+      <div className="lp-container lp-hero-inner">
         <div className="lp-hero-copy">
-          <div className="lp-hero-badge"><span />{t("hero.badge")}</div>
-          <Eyebrow>{t("hero.subtitle")}</Eyebrow>
+          <span className="lp-hero-badge"><span aria-hidden="true" />{t("hero.badge")}</span>
           <h1>{t("hero.headline")}</h1>
           <p>{t("hero.description")}</p>
+
           <div className="lp-hero-actions">
             <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
-            <LandingButton href="#product" variant="secondary">{t("navbar.sections.product")}</LandingButton>
+            <LandingButton href="#product" variant="secondary">{t("navbar.product")}</LandingButton>
           </div>
+
           <div className="lp-hero-stats">
             {metrics.map((metric) => (
               <div key={metric.label}>
@@ -87,11 +94,13 @@ export function Hero() {
               </div>
             ))}
           </div>
-          <div className="lp-trust-strip">
+
+          <div className="lp-hero-trust">
             {trustPoints.map((point) => <span key={point}><Check size={13} />{point}</span>)}
           </div>
         </div>
-        <HeroSignalBoard />
+
+        <HeroWindow />
       </div>
     </section>
   );

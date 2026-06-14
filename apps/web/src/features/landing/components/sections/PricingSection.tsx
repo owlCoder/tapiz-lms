@@ -10,7 +10,6 @@ export function PricingSection() {
 
   return (
     <section id="pricing" className="lp-section lp-pricing-section">
-      <div className="lp-section-number" aria-hidden="true">03</div>
       <div className="lp-container">
         <SectionHeader eyebrow={t("pricing.badge")} title={t("pricing.headline")} description={t("pricing.description")} align="center" />
         <div className="lp-pricing-grid">

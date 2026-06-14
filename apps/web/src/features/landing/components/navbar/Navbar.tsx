@@ -90,6 +90,7 @@ export function Navbar() {
               </a>
             ))}
           </nav>
+          <div className="lp-mobile-drawer-lang"><LanguageSwitcher variant="full" /></div>
           <div className="lp-mobile-drawer-actions">
             {!isAuthenticated && <LandingButton href="/login" variant="secondary">{t("navbar.login")}</LandingButton>}
             <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>

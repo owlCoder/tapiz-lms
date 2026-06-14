@@ -1,15 +1,8 @@
-export { AnalyticsDrilldownSection } from "./AnalyticsDrilldownSection";
-export { AttendanceControlSection } from "./AttendanceControlSection";
-export { AutomationRulesSection } from "./AutomationRulesSection";
-export { BentoSection } from "./BentoSection";
 export { ComparisonSection } from "./ComparisonSection";
 export { CTA } from "./CTA";
 export { FAQ } from "./FAQ";
-export { Features } from "./Features";
-export { IntegrationsSection } from "./IntegrationsSection";
 export { ModulesSection } from "./ModulesSection";
 export { OperationsSection } from "./OperationsSection";
 export { PricingSection } from "./PricingSection";
-export { ProductModulesSection } from "./ProductModulesSection";
 export { ProductSection } from "./ProductSection";
 export { WorkflowSection } from "./WorkflowSection";

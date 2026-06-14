@@ -32,7 +32,6 @@ export function ModulesSection() {
 
   return (
     <section id="modules" className="lp-section lp-modules-section">
-      <div className="lp-section-number" aria-hidden="true">02</div>
       <div className="lp-container">
         <SectionHeader eyebrow={t("modules.kicker")} title={t("modules.headline")} description={t("modules.description")} align="center" />
         <div className="lp-module-grid">

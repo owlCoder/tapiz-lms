@@ -8,7 +8,7 @@ export default function LandingPage() {
   return (
     <>
       <SEOHead description={t("hero.description")} canonical="/" />
-      <main className="tapiz-enterprise-landing lp-page">
+      <main className="lp-page">
         <Navbar />
         <Hero />
         <LandingSectionsStack />

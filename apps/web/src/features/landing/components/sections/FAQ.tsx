@@ -12,7 +12,6 @@ export function FAQ() {
 
   return (
     <section id="faq" className="lp-section lp-faq-section">
-      <div className="lp-section-number" aria-hidden="true">04</div>
       <div className="lp-container lp-faq-layout">
         <SectionHeader eyebrow={t("faq.badge")} title={t("faq.headline")} description={t("faq.description")} />
         <div className="lp-faq-list">
