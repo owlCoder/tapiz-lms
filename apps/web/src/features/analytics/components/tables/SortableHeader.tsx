@@ -19,7 +19,7 @@ export function SortableHeader({
 }) {
   return (
     <th
-      className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider cursor-pointer select-none hover:text-gray-600"
+      className="text-left px-4 py-3 text-xs font-semibold text-txt-3 uppercase tracking-wider cursor-pointer select-none hover:text-txt-2"
       onClick={() => onToggle(columnKey)}
     >
       {children} {sortKey === columnKey ? (sortDir === "desc" ? "↓" : "↑") : ""}

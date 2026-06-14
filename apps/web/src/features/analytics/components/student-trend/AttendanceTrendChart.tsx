@@ -23,11 +23,11 @@ export function AttendanceTrendChart({ buckets, barColor, activeType }: Props) {
   return (
     <div>
       <div className="flex items-center gap-1 mb-2">
-        <p className="text-xs text-gray-600">
+        <p className="text-xs text-txt-2">
           {t("subjectAttendance.trendLabel", { type: activeType ? t("subjectAttendance.trendType", { type: activeType }) : "" })}
         </p>
         <div className="relative group">
-          <Info size={12} className="text-gray-400 cursor-help" />
+          <Info size={12} className="text-txt-3 cursor-help" />
           <div className="absolute bottom-full left-0 mb-1 w-52 p-1.5 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10" style={{ background: "var(--color-ink-400)", color: "var(--color-txt-1)", border: "1px solid var(--color-border-hi)" }}>
             {activeType
               ? t("subjectAttendance.trendTooltipType", { type: activeType })

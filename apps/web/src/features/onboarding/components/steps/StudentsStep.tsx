@@ -14,7 +14,7 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
             <div className="w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
               {i + 1}
             </div>
-            <p className="text-sm text-gray-700 leading-relaxed">
+            <p className="text-sm text-txt-1 leading-relaxed">
               <Trans i18nKey={`students.${key}`} ns="onboarding" values={{ name: subjectName }} components={[<strong />]} />
             </p>
           </div>
@@ -23,12 +23,12 @@ export function StudentsStep({ subjectName, onNext }: { subjectName: string; onN
 
       <div className="grid grid-cols-2 gap-3">
         <div className="p-3 rounded-xl bg-primary-50 border border-primary-100">
-          <p className="text-xs font-semibold text-gray-700 mb-0.5">{t("students.cardRegTitle")}</p>
-          <p className="text-[10px] text-gray-500 font-mono">{t("students.cardRegRoute")}</p>
+          <p className="text-xs font-semibold text-txt-1 mb-0.5">{t("students.cardRegTitle")}</p>
+          <p className="text-[10px] text-txt-2 font-mono">{t("students.cardRegRoute")}</p>
         </div>
         <div className="p-3 rounded-xl bg-primary-50 border border-primary-100">
-          <p className="text-xs font-semibold text-gray-700 mb-0.5">{t("students.cardEnrollTitle")}</p>
-          <p className="text-[10px] text-gray-500">{t("students.cardEnrollRoute")}</p>
+          <p className="text-xs font-semibold text-txt-1 mb-0.5">{t("students.cardEnrollTitle")}</p>
+          <p className="text-[10px] text-txt-2">{t("students.cardEnrollRoute")}</p>
         </div>
       </div>
 

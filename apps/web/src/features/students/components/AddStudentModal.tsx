@@ -20,7 +20,7 @@ export function AddStudentModal({ saving, onSave, onCancel }: AddStudentModalPro
           <UserPlus size={18} className="text-primary-600" />
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">{t("students.add.title")}</h3>
+          <h3 className="text-base font-semibold text-txt-1">{t("students.add.title")}</h3>
           <p className="mt-0.5 text-xs text-primary-600">{t("students.add.subtitle")}</p>
         </div>
       </div>

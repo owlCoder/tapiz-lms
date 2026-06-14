@@ -19,12 +19,12 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
 
       <div className="grid grid-cols-2 gap-3">
         {features.map(({ icon: Icon, label, desc }) => (
-          <div key={label} className="p-3 rounded-xl bg-gray-50 border border-gray-100">
+          <div key={label} className="p-3 rounded-xl bg-ink-100 border border-border">
             <div className="flex items-center gap-2 mb-1">
               <Icon size={14} className="text-primary-600 shrink-0" />
-              <p className="text-xs font-semibold text-gray-800">{label}</p>
+              <p className="text-xs font-semibold text-txt-1">{label}</p>
             </div>
-            <p className="text-[10px] text-gray-500 leading-snug">{desc}</p>
+            <p className="text-[10px] text-txt-2 leading-snug">{desc}</p>
           </div>
         ))}
       </div>

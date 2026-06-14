@@ -67,12 +67,12 @@ export default function TotpSetupWizard({
             <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
               i < stepIndex ? "bg-primary-500 text-white"
               : i === stepIndex ? "bg-primary-100 text-primary-700 ring-2 ring-primary-400"
-              : "bg-gray-100 text-gray-400"
+              : "bg-ink-100 text-txt-3"
             }`}>
               {i < stepIndex ? <Check size={12} /> : i + 1}
             </div>
-            <span className={`text-xs font-medium hidden sm:block ${i === stepIndex ? "text-gray-800" : "text-gray-400"}`}>{s.label}</span>
-            {i < STEPS.length - 1 && <div className="h-px flex-1 bg-gray-200 hidden sm:block" />}
+            <span className={`text-xs font-medium hidden sm:block ${i === stepIndex ? "text-txt-1" : "text-txt-3"}`}>{s.label}</span>
+            {i < STEPS.length - 1 && <div className="h-px flex-1 bg-ink-200 hidden sm:block" />}
           </div>
         ))}
       </div>

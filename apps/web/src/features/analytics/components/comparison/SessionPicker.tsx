@@ -17,7 +17,7 @@ export function SessionPicker({
   value,
   onChange,
   excludeId,
-  colorClass = "text-gray-500",
+  colorClass = "text-txt-2",
   className = "min-w-0",
 }: Props) {
   const { t } = useNamespace('analytics');

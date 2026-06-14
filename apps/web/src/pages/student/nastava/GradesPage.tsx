@@ -49,7 +49,7 @@ export default function GradesPage() {
                   <Skeleton className="h-4 w-36" />
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {[0, 1, 2].map((j) => (
-                      <div key={j} className="bg-gray-50 rounded-xl p-3 space-y-2">
+                      <div key={j} className="bg-ink-100 rounded-xl p-3 space-y-2">
                         <Skeleton className="h-3 w-20" />
                         <Skeleton className="h-6 w-12" />
                       </div>

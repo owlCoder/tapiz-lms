@@ -26,7 +26,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <Compare size={16} />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">{t("charts.trend.title")}</h3>
+              <h3 className="text-base font-semibold text-txt-1">{t("charts.trend.title")}</h3>
               <p className="text-xs text-primary-600 mt-0.5">{t("charts.trend.subtitle")}</p>
             </div>
           </div>
@@ -40,7 +40,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <Grid size={16} />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">{t("charts.distribution.title")}</h3>
+              <h3 className="text-base font-semibold text-txt-1">{t("charts.distribution.title")}</h3>
               <p className="text-xs text-primary-600 mt-0.5">{t("charts.distribution.subtitle", { threshold: absenceThreshold })}</p>
             </div>
           </div>
@@ -56,7 +56,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <History size={16} />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">{t("charts.cumulative.title")}</h3>
+              <h3 className="text-base font-semibold text-txt-1">{t("charts.cumulative.title")}</h3>
               <p className="text-xs text-primary-600 mt-0.5">{t("charts.cumulative.subtitle")}</p>
             </div>
           </div>
@@ -70,7 +70,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
               <Info size={16} />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-gray-900">{t("charts.absenceSpikes.title")}</h3>
+              <h3 className="text-base font-semibold text-txt-1">{t("charts.absenceSpikes.title")}</h3>
               <p className="text-xs text-primary-600 mt-0.5">{t("charts.absenceSpikes.subtitle")}</p>
             </div>
           </div>

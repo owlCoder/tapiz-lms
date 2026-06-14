@@ -93,19 +93,19 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
                 {t("share.sharedWith")}
               </label>
               {loadingShares ? (
-                <div className="text-xs text-gray-400 py-2">{t("loading")}</div>
+                <div className="text-xs text-txt-3 py-2">{t("loading")}</div>
               ) : !shares || shares.length === 0 ? (
-                <div className="text-xs text-gray-400 py-2">{t("share.noShares")}</div>
+                <div className="text-xs text-txt-3 py-2">{t("share.noShares")}</div>
               ) : (
                 <ul className="flex flex-col gap-1">
                   {shares.map((s) => (
                     <li
                       key={s.assistantId}
-                      className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-gray-50 border border-gray-100"
+                      className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-ink-100 border border-border"
                     >
                       <div className="flex flex-col min-w-0">
                         <span className="text-xs font-medium truncate">{s.firstName} {s.lastName}</span>
-                        <span className="text-[10px] text-gray-400 truncate">{s.email} · {t(`permission.${s.permission}`)}</span>
+                        <span className="text-[10px] text-txt-3 truncate">{s.email} · {t(`permission.${s.permission}`)}</span>
                       </div>
                       <button
                         type="button"
@@ -121,7 +121,7 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
                 </ul>
               )}
             </div>
-            <hr className="border-gray-100" />
+            <hr className="border-border" />
           </>
         )}
 

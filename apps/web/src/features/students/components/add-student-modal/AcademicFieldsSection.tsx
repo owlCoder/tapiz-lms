@@ -48,7 +48,7 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
               <option key={year}>{year}</option>
             ))}
           </select>
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-txt-3">
             <ChevronDown size={14} />
           </span>
         </div>
@@ -57,7 +57,7 @@ export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFields
       <div>
         <label className="label">
           {t("students.add.groupLabel")}{" "}
-          <span className="text-[10px] font-normal text-gray-400">{t("students.add.groupOptional")}</span>
+          <span className="text-[10px] font-normal text-txt-3">{t("students.add.groupOptional")}</span>
         </label>
         <input
           className="input-field w-full"

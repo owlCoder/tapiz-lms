@@ -23,33 +23,33 @@ export function StudentStatsRowDesktop({
     : "#dc2626";
 
   const rowBg = index % 2 === 0
-    ? "bg-white"
-    : "bg-gray-50/60";
+    ? "bg-ink-100"
+    : "bg-ink-100/60";
 
   return (
     <tr
-      className={`${rowBg} hover:bg-gray-50/80 transition-all duration-150`}
+      className={`${rowBg} hover:bg-ink-100/80 transition-all duration-150`}
       style={{
         animation: "var(--animate-slide-in-right)",
         animationDelay: `${animationDelay}ms`,
       }}
     >
-      <td className="px-4 py-3 text-gray-400 text-xs">
+      <td className="px-4 py-3 text-txt-3 text-xs">
         {index + 1}
       </td>
 
-      <td className="px-4 py-3 font-medium text-gray-900">
+      <td className="px-4 py-3 font-medium text-txt-1">
         {student.lastName} {student.firstName}
       </td>
 
-      <td className="px-4 py-3 font-mono text-gray-500 text-xs">
+      <td className="px-4 py-3 font-mono text-txt-2 text-xs">
         <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold">
           {student.smer} {student.indexNumber}/{student.enrollmentYear}
         </span>
       </td>
 
       <td className="px-4 py-3">
-        <span className="text-xs text-gray-500 font-mono">
+        <span className="text-xs text-txt-2 font-mono">
           {student.count}/{totalSessions}
         </span>
       </td>

@@ -44,8 +44,8 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
           { label: t("session.rowType"), value: t("session.rowTypeValue") },
         ].map(({ label, value }) => (
           <div key={label} className="flex justify-between items-center px-4 py-3 border-b-0">
-            <span className="text-xs text-gray-600">{label}</span>
-            <span className="text-xs font-semibold text-gray-800">{value}</span>
+            <span className="text-xs text-txt-2">{label}</span>
+            <span className="text-xs font-semibold text-txt-1">{value}</span>
           </div>
         ))}
       </div>

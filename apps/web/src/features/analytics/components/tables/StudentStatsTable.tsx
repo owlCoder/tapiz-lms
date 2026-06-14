@@ -86,14 +86,14 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         header: "#",
         cell: (row) => {
           const idx = pagedRows.indexOf(row);
-          return <span className="text-gray-400 text-xs">{(page - 1) * PAGE_SIZE + idx + 1}</span>;
+          return <span className="text-txt-3 text-xs">{(page - 1) * PAGE_SIZE + idx + 1}</span>;
         },
       },
       {
         id: "student",
         header: t("table.student"),
         sortable: true,
-        cell: (row) => <span className="font-medium text-gray-900">{row.lastName} {row.firstName}</span>,
+        cell: (row) => <span className="font-medium text-txt-1">{row.lastName} {row.firstName}</span>,
       },
       {
         id: "index",
@@ -110,7 +110,7 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
         header: t("table.attendance"),
         sortable: true,
         cell: (row) => (
-          <span className="text-xs text-gray-500 font-mono">{row.count}/{totalSessions}</span>
+          <span className="text-xs text-txt-2 font-mono">{row.count}/{totalSessions}</span>
         ),
       },
       {
@@ -178,30 +178,30 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
             const ok = row.status === "Ispunio";
             const warn = row.status === "Rizik";
             const ratioColor = ok ? "var(--color-primary-700)" : warn ? "#d97706" : "#dc2626";
-            const cardBg = idx % 2 === 0 ? "bg-white" : "bg-gray-50";
+            const cardBg = idx % 2 === 0 ? "bg-ink-100" : "bg-ink-100";
             return (
-              <div className={`${cardBg} border-b border-gray-200 p-4 space-y-3 hover:bg-gray-50/70 transition-all`}>
+              <div className={`${cardBg} border-b border-border p-4 space-y-3 hover:bg-ink-100/70 transition-all`}>
                 <div className="flex items-start justify-between">
                   <div>
                     <span className="px-1.5 py-0.5 bg-primary-50 text-primary-700 rounded text-xs -ml-1 font-semibold">
                       {row.smer} {row.indexNumber}/{row.enrollmentYear}
                     </span>
-                    <div className="font-medium text-gray-900 mt-1">
+                    <div className="font-medium text-txt-1 mt-1">
                       {row.lastName} {row.firstName}
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
                   <div>
-                    <div className="text-gray-400">Prisustva</div>
-                    <div className="font-mono text-gray-600">{row.count}/{totalSessions}</div>
+                    <div className="text-txt-3">Prisustva</div>
+                    <div className="font-mono text-txt-2">{row.count}/{totalSessions}</div>
                   </div>
                   <div>
-                    <div className="text-gray-400">Procenat</div>
+                    <div className="text-txt-3">Procenat</div>
                     <div className="font-semibold font-mono" style={{ color: ratioColor }}>{row.ratio}%</div>
                   </div>
                   <div>
-                    <div className="text-gray-400">Status</div>
+                    <div className="text-txt-3">Status</div>
                     <StatusBadge status={row.status} />
                   </div>
                 </div>

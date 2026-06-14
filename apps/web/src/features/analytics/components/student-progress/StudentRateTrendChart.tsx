@@ -15,8 +15,8 @@ export function StudentRateTrendChart({ points }: Props) {
   if (points.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-center">
-        <Info size={28} className="text-gray-500 mb-2" />
-        <p className="text-sm text-gray-400 mt-0.5">{t("studentProgress.rateTrend.noData")}</p>
+        <Info size={28} className="text-txt-2 mb-2" />
+        <p className="text-sm text-txt-3 mt-0.5">{t("studentProgress.rateTrend.noData")}</p>
       </div>
     );
   }

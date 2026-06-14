@@ -172,7 +172,7 @@ export default function ScoreSheetsPage() {
 
             {/* Empty state when no sheets exist (already handled) */}
             {!loadingSheets && !loadingSheet && !sheet && sheets.length === 0 && (
-              <div className="text-center text-gray-400 py-12 card">
+              <div className="text-center text-txt-3 py-12 card">
                 <Table size={36} className="mx-auto mb-3 opacity-30" />
                 <p className="text-sm mb-3">{t("page.empty")}</p>
                 <Button variant="primary" onClick={() => actions.setShowNewSheet(true)} icon={<Plus size={14} />}>

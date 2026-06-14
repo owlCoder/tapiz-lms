@@ -37,7 +37,7 @@ export function PublicFormContent({
   onSubmit,
 }: PublicFormContentProps) {
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-10">
+    <div className="min-h-screen bg-ink-100 px-4 py-10">
       <div className="mx-auto max-w-xl space-y-4">
         {form.closeAt && (
           <div className="flex items-center gap-2.5 rounded-xl border border-primary-700 bg-primary-100 px-4 py-3 text-sm text-primary-700">
@@ -46,17 +46,17 @@ export function PublicFormContent({
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-border bg-ink-100 shadow-sm">
           <div className="h-2 bg-[linear-gradient(90deg,var(--color-primary-700),var(--color-primary-500))]" />
           <div className="px-6 py-5">
             <div className="mb-3 flex items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--color-primary-700),var(--color-primary-500))]">
                 <LogoMark size={32} />
               </div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Tapiz · Forme</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-txt-3">Tapiz · Forme</p>
             </div>
-            <h1 className="text-xl font-bold text-gray-900">{form.title}</h1>
-            {form.description && <p className="mt-1.5 text-sm leading-relaxed text-gray-500">{form.description}</p>}
+            <h1 className="text-xl font-bold text-txt-1">{form.title}</h1>
+            {form.description && <p className="mt-1.5 text-sm leading-relaxed text-txt-2">{form.description}</p>}
           </div>
         </div>
 

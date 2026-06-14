@@ -145,12 +145,12 @@ export function FormResponsesView({ form, onBack }: Props) {
         />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+          <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit">
             {(["tabela", "statistika"] as const).map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-ink-100 text-txt-1 shadow-sm" : "text-txt-2 hover:text-txt-1"}`}
               >
                 {tab === "tabela" ? <><Table size={13} />{t("publicResults.tabTable")}</> : <><BarChart size={13} />{t("publicResults.tabStats")}</>}
               </button>

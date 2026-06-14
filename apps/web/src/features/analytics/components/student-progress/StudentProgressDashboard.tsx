@@ -35,7 +35,7 @@ function Panel({ icon, title, subtitle, children }: PanelProps) {
           {icon}
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+          <h3 className="text-base font-semibold text-txt-1">{title}</h3>
           <p className="text-xs text-primary-600 mt-0.5">{subtitle}</p>
         </div>
       </div>

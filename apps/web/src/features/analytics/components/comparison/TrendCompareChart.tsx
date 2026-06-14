@@ -23,8 +23,8 @@ export function TrendCompareChart({ statsA, statsB, nameA, nameB }: TrendCompare
   if (!hasData) {
     return (
       <div className="flex flex-col items-center justify-center text-center py-12">
-        <BarChartIcon size={28} className="text-gray-400 mb-2" />
-        <p className="text-xs text-gray-400 mt-0.5">{t("charts.trendCompare.noData")}</p>
+        <BarChartIcon size={28} className="text-txt-3 mb-2" />
+        <p className="text-xs text-txt-3 mt-0.5">{t("charts.trendCompare.noData")}</p>
       </div>
     );
   }

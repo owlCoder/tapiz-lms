@@ -59,10 +59,10 @@ export function TapizCaptcha({ onVerified }: Props) {
 
   return (
     <div
-      className="rounded-xl border border-gray-200 bg-gray-50 p-4"
+      className="rounded-xl border border-border bg-ink-100 p-4"
       style={{ animation: "var(--animate-fade-in-up)", animationDelay: "260ms" }}
     >
-      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+      <p className="text-xs font-semibold text-txt-2 uppercase tracking-wider mb-1">
         {t("captcha.title")}
       </p>
       {verified ? (
@@ -72,7 +72,7 @@ export function TapizCaptcha({ onVerified }: Props) {
         </div>
       ) : (
         <>
-          <p className="text-sm text-gray-700 mb-3">
+          <p className="text-sm text-txt-1 mb-3">
             {t("captcha.prompt")}{" "}
             <span className="font-bold text-primary-700">{t(`captcha.icons.${challenge.target.id}`)}</span>
           </p>
@@ -91,7 +91,7 @@ export function TapizCaptcha({ onVerified }: Props) {
                   className={`flex flex-col items-center justify-center gap-1 rounded-lg border-2 p-3 transition-all duration-150 cursor-pointer
                     ${isWrong
                       ? "border-red-400 bg-red-50 text-red-500"
-                      : "border-gray-200 bg-white text-gray-600 hover:border-primary-400 hover:bg-primary-50 hover:text-primary-700"
+                      : "border-border bg-ink-100 text-txt-2 hover:border-primary-400 hover:bg-primary-50 hover:text-primary-700"
                     }`}
                 >
                   <div className="text-current">{icon.icon}</div>
@@ -102,7 +102,7 @@ export function TapizCaptcha({ onVerified }: Props) {
               );
             })}
           </div>
-          <p className="text-[11px] text-gray-400 mt-2">
+          <p className="text-[11px] text-txt-3 mt-2">
             {t("captcha.footer")}
           </p>
         </>

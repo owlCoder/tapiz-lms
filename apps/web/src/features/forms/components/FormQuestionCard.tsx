@@ -35,12 +35,12 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
       <div className="flex items-start gap-3">
         <div className="flex flex-col items-center gap-1 pt-1 shrink-0">
           <button onClick={() => onMove(-1)} disabled={index === 0}
-            className="text-gray-300 hover:text-gray-500 disabled:opacity-20 transition-colors" title={t("question.moveUp")}>
+            className="text-txt-3 hover:text-txt-2 disabled:opacity-20 transition-colors" title={t("question.moveUp")}>
             <Icon.ChevronUp size={14} />
           </button>
-          <span className="text-xs text-gray-300 font-mono">{index + 1}</span>
+          <span className="text-xs text-txt-3 font-mono">{index + 1}</span>
           <button onClick={() => onMove(1)} disabled={index === total - 1}
-            className="text-gray-300 hover:text-gray-500 disabled:opacity-20 transition-colors" title={t("question.moveDown")}>
+            className="text-txt-3 hover:text-txt-2 disabled:opacity-20 transition-colors" title={t("question.moveDown")}>
             <Icon.ChevronDown size={14} />
           </button>
         </div>
@@ -63,13 +63,13 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
 
           {needsOptions(question.type) && (
             <div className="pl-1 space-y-2">
-              <p className="text-xs font-medium text-gray-500">{t("question.options")}</p>
+              <p className="text-xs font-medium text-txt-2">{t("question.options")}</p>
               {(question.options ?? []).map((opt, oIdx) => (
                 <div key={oIdx} className="flex gap-2">
                   <input className="input-field flex-1 text-sm py-1.5"
                     placeholder={t("question.optionPlaceholder", { index: oIdx + 1 })}
                     value={opt} onChange={(e) => onUpdateOption(oIdx, e.target.value)} />
-                  <button onClick={() => onRemoveOption(oIdx)} className="text-gray-300 hover:text-red-400 transition-colors">
+                  <button onClick={() => onRemoveOption(oIdx)} className="text-txt-3 hover:text-red-400 transition-colors">
                     <Icon.X size={14} />
                   </button>
                 </div>
@@ -84,7 +84,7 @@ export function FormQuestionCard({ question, index, total, onUpdate, onRemove, o
             onChange={(e) => onUpdate({ required: e.target.checked })} size="sm" />
         </div>
 
-        <button onClick={onRemove} className="text-gray-300 hover:text-red-400 transition-colors shrink-0 mt-1" title={t("question.remove")}>
+        <button onClick={onRemove} className="text-txt-3 hover:text-red-400 transition-colors shrink-0 mt-1" title={t("question.remove")}>
           <Icon.Trash size={15} />
         </button>
       </div>

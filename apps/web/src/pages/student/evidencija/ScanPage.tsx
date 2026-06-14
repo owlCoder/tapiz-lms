@@ -108,7 +108,7 @@ export default function ScanPage() {
         <InfoBanner text={t("scan.page.info")} />
 
         <div
-          className="md:max-w-sm md:mx-auto relative aspect-square overflow-hidden rounded-2xl bg-white shadow-lg animate-scale-in [animation-delay:80ms] dark:bg-gray-900"
+          className="md:max-w-sm md:mx-auto relative aspect-square overflow-hidden rounded-2xl bg-ink-100 shadow-lg animate-scale-in [animation-delay:80ms]"
         >
           <video ref={videoRef} className="w-full h-full object-cover" playsInline muted />
           <canvas ref={canvasRef} className="hidden" />
@@ -120,7 +120,7 @@ export default function ScanPage() {
                   <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <Check size={32} className="text-white" />
                   </div>
-                  <p className="font-semibold text-base text-gray-900 dark:text-gray-100">{message}</p>
+                  <p className="font-semibold text-base text-txt-1">{message}</p>
                 </div>
               )}
               {scanState === "error" && (
@@ -128,13 +128,13 @@ export default function ScanPage() {
                   <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
                     <X size={32} className="text-white" />
                   </div>
-                  <p className="font-semibold text-base text-gray-900 dark:text-gray-100">{message}</p>
+                  <p className="font-semibold text-base text-txt-1">{message}</p>
                 </div>
               )}
               {scanState === "idle" && (
                 <div className="text-center animate-fade-in">
                   <Scan size={48} className="mx-auto mb-2 text-primary-500" />
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{t("scan.camera.inactive")}</p>
+                  <p className="text-sm text-txt-2">{t("scan.camera.inactive")}</p>
                 </div>
               )}
             </div>

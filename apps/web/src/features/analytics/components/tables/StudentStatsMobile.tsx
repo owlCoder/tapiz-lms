@@ -22,12 +22,12 @@ export function StudentStatsMobile({
           : "#dc2626";
 
         const cardBg =
-          index % 2 === 0 ? "bg-white" : "bg-gray-50";
+          index % 2 === 0 ? "bg-ink-100" : "bg-ink-100";
 
         return (
           <div
             key={index}
-            className={`${cardBg} border-b border-gray-200 p-4 space-y-3 hover:bg-gray-50/70 transition-all`}
+            className={`${cardBg} border-b border-border p-4 space-y-3 hover:bg-ink-100/70 transition-all`}
           >
             <div className="flex items-start justify-between">
               <div>
@@ -35,7 +35,7 @@ export function StudentStatsMobile({
                   {student.smer} {student.indexNumber}/{student.enrollmentYear}
                 </span>
 
-                <div className="font-medium text-gray-900 mt-1">
+                <div className="font-medium text-txt-1 mt-1">
                   {student.lastName} {student.firstName}
                 </div>
               </div>
@@ -43,14 +43,14 @@ export function StudentStatsMobile({
 
             <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
               <div>
-                <div className="text-gray-400">Prisustva</div>
-                <div className="font-mono text-gray-600">
+                <div className="text-txt-3">Prisustva</div>
+                <div className="font-mono text-txt-2">
                   {student.count}/{totalSessions}
                 </div>
               </div>
 
               <div>
-                <div className="text-gray-400">Procenat</div>
+                <div className="text-txt-3">Procenat</div>
                 <div
                   className="font-semibold font-mono"
                   style={{ color: ratioColor }}
@@ -60,7 +60,7 @@ export function StudentStatsMobile({
               </div>
 
               <div>
-                <div className="text-gray-400">Status</div>
+                <div className="text-txt-3">Status</div>
                 <StatusBadge status={student.status} />
               </div>
             </div>

@@ -48,7 +48,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
       style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(5px)" }}
     >
       <div
-        className="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl"
+        className="bg-ink-100 w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl"
         style={{ animation: "var(--animate-scale-in)" }}
       >
         <StepStrip current={stepIndex} />
@@ -62,8 +62,8 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
               <p className="text-[11px] font-semibold uppercase tracking-widest text-primary-500 mb-0.5">
                 {t("step", { index: stepIndex + 1, total: totalSteps })}
               </p>
-              <h3 className="text-base font-semibold text-gray-900 leading-tight">{t(`steps.${step.id}.title`)}</h3>
-              <p className="text-xs text-gray-500 mt-0.5 leading-snug">{t(`steps.${step.id}.subtitle`)}</p>
+              <h3 className="text-base font-semibold text-txt-1 leading-tight">{t(`steps.${step.id}.title`)}</h3>
+              <p className="text-xs text-txt-2 mt-0.5 leading-snug">{t(`steps.${step.id}.subtitle`)}</p>
             </div>
           </div>
         </div>
@@ -100,13 +100,13 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
           {step.id === "qr" && <QrStep onFinish={finish} />}
         </div>
 
-        <div className="px-6 pb-5 pt-3 flex items-center justify-between border-t border-gray-100 mt-2">
+        <div className="px-6 pb-5 pt-3 flex items-center justify-between border-t border-border mt-2">
           <ProgressBar current={stepIndex} total={totalSteps} />
           <div className="flex items-center gap-3 ml-4 shrink-0">
             {!isFirst && !isLast && (
               <button
                 onClick={() => setStepIndex((i) => i - 1)}
-                className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+                className="flex items-center gap-1 text-xs text-txt-3 hover:text-txt-2 transition-colors"
               >
                 <ChevronLeft size={13} /> {t("back")}
               </button>
@@ -114,7 +114,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
             {isFirst && (
               <button
                 onClick={finish}
-                className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
+                className="text-xs text-txt-3 hover:text-txt-2 transition-colors"
               >
                 {t("skip")}
               </button>

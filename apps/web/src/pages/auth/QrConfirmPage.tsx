@@ -26,11 +26,11 @@ export default function QrConfirmPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--color-ink-100)" }}>
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-lg border border-border p-8 flex flex-col items-center gap-5 text-center">
+      <div className="w-full max-w-sm bg-ink-100 rounded-2xl shadow-lg border border-border p-8 flex flex-col items-center gap-5 text-center">
         {status === "confirming" && (
           <>
             <div className="w-12 h-12 rounded-full border-4 border-primary-200 border-t-primary-700 animate-spin" />
-            <p className="text-gray-600 font-medium">{t("login.qr.confirming")}</p>
+            <p className="text-txt-2 font-medium">{t("login.qr.confirming")}</p>
           </>
         )}
         {status === "success" && (
@@ -39,10 +39,10 @@ export default function QrConfirmPage() {
               <path d="M5 13l4 4L19 7" />
             </svg>
             <div>
-              <p className="text-lg font-bold text-gray-900">{t("login.qr.success")}</p>
-              <p className="text-sm text-gray-500 mt-1">{message}</p>
+              <p className="text-lg font-bold text-txt-1">{t("login.qr.success")}</p>
+              <p className="text-sm text-txt-2 mt-1">{message}</p>
             </div>
-            <p className="text-xs text-gray-400">{t("login.qr.openOnPhone")}</p>
+            <p className="text-xs text-txt-3">{t("login.qr.openOnPhone")}</p>
           </>
         )}
         {status === "error" && (
@@ -51,8 +51,8 @@ export default function QrConfirmPage() {
               <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
             </svg>
             <div>
-              <p className="text-lg font-bold text-gray-900">{t("login.errors.loginError")}</p>
-              <p className="text-sm text-gray-500 mt-1">{message}</p>
+              <p className="text-lg font-bold text-txt-1">{t("login.errors.loginError")}</p>
+              <p className="text-sm text-txt-2 mt-1">{message}</p>
             </div>
             <button
               onClick={() => navigate(-1)}

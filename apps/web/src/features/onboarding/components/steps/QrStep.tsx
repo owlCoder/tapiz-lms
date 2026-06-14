@@ -16,9 +16,9 @@ export function QrStep({ onFinish }: { onFinish: () => void }) {
         <p className="text-xs text-emerald-700 leading-relaxed">{t("qr.doneDesc")}</p>
       </div>
 
-      <div className="rounded-xl border border-gray-100 p-4">
-        <p className="text-xs font-semibold text-gray-700 mb-2">{t("qr.nextTitle")}</p>
-        <ul className="space-y-2 text-xs text-gray-600">
+      <div className="rounded-xl border border-border p-4">
+        <p className="text-xs font-semibold text-txt-1 mb-2">{t("qr.nextTitle")}</p>
+        <ul className="space-y-2 text-xs text-txt-2">
           <li className="flex items-start gap-2">
             <QrCode size={13} className="text-primary-500 mt-0.5 shrink-0" />
             <Trans i18nKey="qr.next1" ns="onboarding" components={[<strong />]} />

@@ -134,14 +134,14 @@ export function AccountSection() {
             label={t("account.changePassword")}
             desc={t("account.changePasswordDesc")}
             onClick={() => setPwView("form")}
-            right={<ChevronRight size={14} className="text-gray-400" />}
+            right={<ChevronRight size={14} className="text-txt-3" />}
           />
           <SRow
             icon={<Shield size={18} />}
             label={t("account.activeSession")}
             desc={t("account.activeSessionDesc")}
             onClick={() => setShowSessions(true)}
-            right={<ChevronRight size={14} className="text-gray-400" />}
+            right={<ChevronRight size={14} className="text-txt-3" />}
           />
           <TwoFactorRow
             twoFactorEnabled={(activeProfile as FacultyManagerProfile | SuperAdminProfile | null)?.twoFactorEnabled ?? undefined}
@@ -152,7 +152,7 @@ export function AccountSection() {
             label={t("account.qrLogin")}
             desc={t("account.qrLoginDesc")}
             onClick={() => setShowQrScanner(true)}
-            right={<ChevronRight size={14} className="text-gray-400" />}
+            right={<ChevronRight size={14} className="text-txt-3" />}
           />
         </div>
       </SettingsCard>
@@ -170,7 +170,7 @@ export function AccountSection() {
               label={t("account.editData")}
               desc={isAssistant ? t("account.editDataDescAssistant") : t("account.editDataDescStudent")}
               onClick={() => setEditView(true)}
-              right={<ChevronRight size={14} className="text-gray-400" />}
+              right={<ChevronRight size={14} className="text-txt-3" />}
             />
             <SRow
               icon={<Ban size={18} />}
@@ -178,7 +178,7 @@ export function AccountSection() {
               label={t("account.deactivate")}
               desc={t("account.deactivateDesc")}
               onClick={() => setDeactView("form")}
-              right={<ChevronRight size={14} className="text-gray-400" />}
+              right={<ChevronRight size={14} className="text-txt-3" />}
             />
           </div>
         </SettingsCard>

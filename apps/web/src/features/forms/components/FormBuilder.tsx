@@ -98,7 +98,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
             <Plus size={18} className="text-primary-600" />}
         </div>
         <div>
-          <h3 className="text-base font-semibold text-gray-900">
+          <h3 className="text-base font-semibold text-txt-1">
             {initialForm ? t("builder.editTitle") : t("builder.newTitle")}
           </h3>
           <p className="text-xs text-primary-600 mt-0.5">
@@ -117,12 +117,12 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
             value={title} onChange={(e) => setTitle(e.target.value)} />
         </div>
         <div>
-          <label className="label">{t("builder.descLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
+          <label className="label">{t("builder.descLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
           <textarea className="input-field resize-none" rows={2} placeholder={t("builder.descPlaceholder")}
             value={description} onChange={(e) => setDescription(e.target.value)} />
         </div>
         <div>
-          <label className="label">{t("builder.subjectLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
+          <label className="label">{t("builder.subjectLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
           <select
             className="input-field"
             value={subjectId ?? ""}
@@ -134,30 +134,30 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
               <option key={s.id} value={s.id}>{s.academicYear} {s.name}</option>
             ))}
           </select>
-          <p className="text-[11px] text-gray-400 mt-1">
+          <p className="text-[11px] text-txt-3 mt-1">
             {initialForm ? t("builder.subjectLockedHint") : t("builder.subjectHint")}
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div>
-            <label className="label">{t("builder.openAtLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
+            <label className="label">{t("builder.openAtLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
             <input
               type="datetime-local"
               className="input-field text-sm"
               value={openAt}
               onChange={(e) => setOpenAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">{t("builder.openAtHint")}</p>
+            <p className="text-[11px] text-txt-3 mt-1">{t("builder.openAtHint")}</p>
           </div>
           <div>
-            <label className="label">{t("builder.closeAtLabel")} <span className="text-gray-400 font-normal">({t("builder.optional")})</span></label>
+            <label className="label">{t("builder.closeAtLabel")} <span className="text-txt-3 font-normal">({t("builder.optional")})</span></label>
             <input
               type="datetime-local"
               className="input-field text-sm"
               value={closeAt}
               onChange={(e) => setCloseAt(e.target.value)}
             />
-            <p className="text-[11px] text-gray-400 mt-1">{t("builder.closeAtHint")}</p>
+            <p className="text-[11px] text-txt-3 mt-1">{t("builder.closeAtHint")}</p>
           </div>
         </div>
       </div>
@@ -180,7 +180,7 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         ))}
 
         <button onClick={addQuestion}
-          className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-200 hover:border-primary-300 hover:bg-primary-50/50 rounded-2xl text-sm text-gray-400 hover:text-primary-600 transition-all">
+          className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-border hover:border-primary-300 hover:bg-primary-50/50 rounded-2xl text-sm text-txt-3 hover:text-primary-600 transition-all">
           <Plus size={16} />{t("builder.addQuestion")}
         </button>
 

@@ -76,9 +76,9 @@ export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats })
     return (
       <div className="flex flex-col items-center justify-center h-full text-center">
         <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
-          <Info size={28} className="text-gray-500" />
+          <Info size={28} className="text-txt-2" />
         </div>
-        <p className="text-sm text-gray-400 mt-0.5">{t("charts.cumulative.noData")}</p>
+        <p className="text-sm text-txt-3 mt-0.5">{t("charts.cumulative.noData")}</p>
       </div>
     );
 

@@ -11,15 +11,15 @@ export function StudentsPageTabs({ tab, pendingCount, onChange }: Props) {
   const { t } = useTranslation("subjects");
 
   return (
-    <div className="flex w-fit gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+    <div className="flex w-fit gap-1 rounded-xl bg-ink-100 p-1">
       {(["active", "pending"] as const).map((key) => (
         <button
           key={key}
           onClick={() => onChange(key)}
           className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
             tab === key
-              ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
-              : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+              ? "bg-ink-100 text-txt-1 shadow-sm"
+              : "text-txt-2 hover:text-txt-1"
           }`}
         >
           {key === "active" ? <UserCheck size={14} /> : <Clock size={14} />}

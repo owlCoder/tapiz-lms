@@ -16,8 +16,8 @@ export function StudentTableHeader({
 
   return (
     <thead className="hidden md:table-header-group">
-      <tr className="bg-gray-50 border-b border-gray-100">
-        <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider w-8">
+      <tr className="bg-ink-100 border-b border-border">
+        <th className="text-left px-4 py-3 text-xs font-semibold text-txt-3 uppercase tracking-wider w-8">
           #
         </th>
         <SortableHeader sortKey={sortKey} sortDir={sortDir} columnKey="student" onToggle={onToggleSort}>

@@ -15,8 +15,8 @@ interface InfoRowProps {
 function InfoRow({ label, value }: InfoRowProps) {
   return (
     <div className="flex items-center justify-between py-3" style={{ borderBottom: "1px solid var(--color-border, #e5e7eb)" }}>
-      <span className="text-sm font-medium text-gray-500">{label}</span>
-      <span className="text-sm font-semibold text-gray-800">{value}</span>
+      <span className="text-sm font-medium text-txt-2">{label}</span>
+      <span className="text-sm font-semibold text-txt-1">{value}</span>
     </div>
   );
 }
@@ -40,8 +40,8 @@ export function AboutSection() {
         <div className="mb-4">
           <LogoMark size={56} />
         </div>
-        <h2 className="text-xl font-bold text-gray-900 mb-1">Tapiz LMS</h2>
-        <p className="text-sm text-gray-500 max-w-xs leading-relaxed">
+        <h2 className="text-xl font-bold text-txt-1 mb-1">Tapiz LMS</h2>
+        <p className="text-sm text-txt-2 max-w-xs leading-relaxed">
           {t("aboutSection.appDesc")}
         </p>
         <span className="mt-3 px-2.5 py-1 text-xs font-bold tracking-[0.12em] text-primary-700 bg-primary-50 border border-primary-200">
@@ -63,7 +63,7 @@ export function AboutSection() {
         <Link
           to="/changelog"
           target="_blank"
-          className="flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:border-primary-300 hover:text-primary-700 transition-colors"
+          className="flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
         >
           <span>{t("aboutSection.changelog")}</span>
           <ExternalLinkIcon />
@@ -71,7 +71,7 @@ export function AboutSection() {
         <Link
           to="/status"
           target="_blank"
-          className="flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:border-primary-300 hover:text-primary-700 transition-colors"
+          className="flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
         >
           <span className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse inline-block" />
@@ -82,7 +82,7 @@ export function AboutSection() {
       </div>
 
       {/* Legal / footer note */}
-      <p className="text-center text-xs text-gray-400 leading-relaxed">
+      <p className="text-center text-xs text-txt-3 leading-relaxed">
         {t("aboutSection.copyright", { year: new Date().getFullYear() })}<br />
         {t("aboutSection.terms") && (
           <Link to="/status" className="underline hover:text-primary-600 transition-colors">{t("aboutSection.terms")}</Link>

@@ -27,9 +27,9 @@ export function PublicFormQuestionField({
   if (!questionId) return null;
 
   return (
-    <div className="space-y-3 rounded-2xl border border-gray-100 bg-white px-6 py-5 shadow-sm">
+    <div className="space-y-3 rounded-2xl border border-border bg-ink-100 px-6 py-5 shadow-sm">
       <label className="block">
-        <span className="text-sm font-semibold text-gray-800">
+        <span className="text-sm font-semibold text-txt-1">
           {index + 1}. {question.label}
           {question.required && <span className="ml-1 text-red-500">*</span>}
         </span>

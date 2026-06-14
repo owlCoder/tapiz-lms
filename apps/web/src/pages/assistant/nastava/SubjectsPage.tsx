@@ -116,7 +116,7 @@ export default function SubjectsPage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               <div className="col-span-full flex flex-wrap items-center justify-between gap-2">
-                <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit dark:bg-gray-800">
+                <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit">
                   {(["aktivni", "neaktivni"] as SubjectTab[]).map((t2) => (
                     <button key={t2} onClick={() => controller.handleSubjectTabChange(t2)}
                       className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-all ${controller.subjectTab === t2 ? "bg-[var(--color-ink-100)] text-[var(--color-txt-1)] shadow-sm" : "text-[var(--color-txt-3)] hover:text-[var(--color-txt-2)]"}`}>

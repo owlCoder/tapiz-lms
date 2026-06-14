@@ -98,7 +98,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           {}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.firstNameLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.firstNameLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.firstName}
@@ -107,7 +107,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.lastNameLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.lastNameLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.lastName}
@@ -119,7 +119,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
 
           {}
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.emailLabel")}</label>
+            <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.emailLabel")}</label>
             <input
               className="input-field w-full font-mono text-sm"
               value={form.email}
@@ -132,7 +132,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
           {}
           <div className="grid grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.majorLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.majorLabel")}</label>
               <input
                 className="input-field w-full uppercase"
                 value={form.smer}
@@ -142,7 +142,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.indexLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.indexLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.indexNumber}
@@ -152,7 +152,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.yearLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.yearLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.enrollmentYear}
@@ -162,7 +162,7 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">{t("students.edit.groupLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("students.edit.groupLabel")}</label>
               <input
                 className="input-field w-full"
                 value={form.grupa}
@@ -187,11 +187,11 @@ export function EditStudentModal({ student, saving, onSave, onCancel }: Props) {
               type="button"
               onClick={() => set("isActive", !form.isActive)}
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${
-                form.isActive ? "bg-primary-600" : "bg-gray-300"
+                form.isActive ? "bg-primary-600" : "bg-ink-200"
               }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200 ${
+                className={`inline-block h-4 w-4 transform rounded-full bg-ink-100 shadow transition-transform duration-200 ${
                   form.isActive ? "translate-x-6" : "translate-x-1"
                 }`}
               />

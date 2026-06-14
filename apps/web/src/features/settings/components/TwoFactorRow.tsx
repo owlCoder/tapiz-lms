@@ -118,8 +118,8 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
   }
 
   const toggleEl = (
-    <div className={`relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200 pointer-events-none ${enabled ? "bg-primary-500" : "bg-gray-200"}`}>
-      <span className={`inline-block w-4 h-4 rounded-full bg-white shadow transition-transform duration-200 ${enabled ? "translate-x-4.5" : "translate-x-0.5"}`} />
+    <div className={`relative inline-flex items-center h-5 w-9 rounded-full transition-colors duration-200 pointer-events-none ${enabled ? "bg-primary-500" : "bg-ink-200"}`}>
+      <span className={`inline-block w-4 h-4 rounded-full bg-ink-100 shadow transition-transform duration-200 ${enabled ? "translate-x-4.5" : "translate-x-0.5"}`} />
     </div>
   );
 

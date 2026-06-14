@@ -83,15 +83,15 @@ export default function FMStudentsPage() {
         <InfoBanner text={tab === "active" ? t("fm.students.info") : t("fm.students.pending.info")} />
 
         {/* Tabs */}
-        <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-xl w-fit">
+        <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit">
           {tabs.map(({ key, label, count }) => (
             <button
               key={key}
               onClick={() => setTab(key)}
               className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
                 tab === key
-                  ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                  ? "bg-ink-100 text-txt-1 shadow-sm"
+                  : "text-txt-2 hover:text-txt-1"
               }`}
             >
               {key === "active" ? <UserCheck size={14} /> : <Clock size={14} />}

@@ -66,7 +66,7 @@ export function IdentityFieldsSection({
           value={form.email}
           onChange={(event) => onEmailChange(event.target.value)}
         />
-        <p className="mt-1 flex items-center gap-1 text-[10px] text-gray-400">
+        <p className="mt-1 flex items-center gap-1 text-[10px] text-txt-3">
           <Info size={10} />
           {emailManuallyEdited
             ? t("students.add.emailManual")
@@ -90,7 +90,7 @@ export function IdentityFieldsSection({
           <button
             type="button"
             onClick={onTogglePassword}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 transition-colors hover:text-txt-2"
             tabIndex={-1}
           >
             {showPw ? <EyeOff size={16} /> : <Eye size={16} />}

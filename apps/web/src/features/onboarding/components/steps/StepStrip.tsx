@@ -5,7 +5,7 @@ export function StepStrip({ current }: { current: number }) {
   const { t } = useTranslation("onboarding");
 
   return (
-    <div className="flex items-center gap-0 border-b border-gray-100">
+    <div className="flex items-center gap-0 border-b border-border">
       {STEPS.map((step, i) => {
         const Icon = step.icon;
         const isActive = i === current;
@@ -18,7 +18,7 @@ export function StepStrip({ current }: { current: number }) {
                 ? "text-primary-700 border-b-2 border-primary-600"
                 : isDone
                   ? "text-primary-400"
-                  : "text-gray-300"
+                  : "text-txt-3"
             }`}
           >
             <Icon size={14} />

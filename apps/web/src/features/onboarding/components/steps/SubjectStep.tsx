@@ -45,16 +45,16 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
       )}
       <div className="space-y-3">
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">{t("subject.nameLabel")}</label>
+          <label className="block text-xs font-medium text-txt-1 mb-1">{t("subject.nameLabel")}</label>
           <input className="input-field w-full text-sm" placeholder={t("subject.namePlaceholder")} value={name} onChange={(e) => setName(e.target.value)} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">{t("subject.codeLabel")}</label>
+            <label className="block text-xs font-medium text-txt-1 mb-1">{t("subject.codeLabel")}</label>
             <input className="input-field w-full text-sm" placeholder={t("subject.codePlaceholder")} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={20} />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-700 mb-1">{t("subject.thresholdLabel")}</label>
+            <label className="block text-xs font-medium text-txt-1 mb-1">{t("subject.thresholdLabel")}</label>
             <input type="number" className="input-field w-full text-sm" min={1} max={50} value={threshold} onChange={(e) => setThreshold(parseInt(e.target.value) || 30)} />
           </div>
         </div>
