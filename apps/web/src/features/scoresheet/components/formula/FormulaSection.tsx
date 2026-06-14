@@ -13,7 +13,7 @@ interface FormulaSectionProps {
 export function FormulaSection({ numCols, formula, formulaError, onChange }: FormulaSectionProps) {
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-medium text-gray-600">Formula</label>
+      <label className="block text-xs font-medium text-txt-2">Formula</label>
       <FormulaBuilder numCols={numCols} formula={formula} onChange={onChange} />
 
       {formulaError && (
@@ -28,18 +28,18 @@ export function FormulaSection({ numCols, formula, formulaError, onChange }: For
       )}
 
       <details className="group">
-        <summary className="text-[10px] text-gray-400 cursor-pointer hover:text-gray-600 select-none">
+        <summary className="text-[10px] text-txt-3 cursor-pointer hover:text-txt-2 select-none">
           Primeri sintakse ?
         </summary>
-        <div className="mt-1.5 bg-gray-50 rounded-lg p-2.5 text-[10px] text-gray-500 space-y-1">
+        <div className="mt-1.5 bg-ink-100 rounded-lg p-2.5 text-[10px] text-txt-2 space-y-1">
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">col7 + col8 + col9</span> — sabiranje
+            <span className="font-mono bg-ink-100 px-1 rounded border border-border">col7 + col8 + col9</span> — sabiranje
           </p>
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">SUM(col7, col8, col9)</span> — isto, zbir
+            <span className="font-mono bg-ink-100 px-1 rounded border border-border">SUM(col7, col8, col9)</span> — isto, zbir
           </p>
           <p>
-            <span className="font-mono bg-white px-1 rounded border border-gray-200">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> — ocene
+            <span className="font-mono bg-ink-100 px-1 rounded border border-border">IF(col7&gt;=91, 10, IF(col7&gt;=81, 9, ""))</span> — ocene
           </p>
         </div>
       </details>

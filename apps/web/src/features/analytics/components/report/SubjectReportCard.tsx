@@ -54,10 +54,10 @@ export function SubjectReportCard({
             </span>
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-gray-900">
+            <p className="truncate text-sm font-semibold text-txt-1">
               {report.subjectName} {report.academicYear}
             </p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-txt-3">
               {t("reportCard.enrolledCount", { count: report.enrolledCount })} - {sessionCountLabel}
             </p>
           </div>
@@ -68,28 +68,28 @@ export function SubjectReportCard({
               <p className={`text-base font-bold ${derivedAvgPct >= 50 ? "text-emerald-600" : "text-amber-600"}`}>
                 {derivedAvgPct}%
               </p>
-              <p className="text-xs text-gray-400">{t("reportCard.avg")}</p>
+              <p className="text-xs text-txt-3">{t("reportCard.avg")}</p>
             </div>
             {atRiskCount > 0 && (
               <div>
                 <p className="text-base font-bold text-red-500">{atRiskCount}</p>
-                <p className="text-xs text-gray-400">{t("reportCard.edge")}</p>
+                <p className="text-xs text-txt-3">{t("reportCard.edge")}</p>
               </div>
             )}
           </div>
-          <ChevronDown size={16} className={`text-gray-400 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
+          <ChevronDown size={16} className={`text-txt-3 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
         </div>
       </button>
 
       {expanded && (
-        <div className="mt-5 space-y-5 border-t border-gray-100 pt-5">
-          <div className="flex w-fit gap-1 rounded-xl bg-gray-100 p-1">
+        <div className="mt-5 space-y-5 border-t border-border pt-5">
+          <div className="flex w-fit gap-1 rounded-xl bg-ink-100 p-1">
             <button
               onClick={() => setActiveTab("overview")}
               className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
                 activeTab === "overview"
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "bg-ink-200 text-txt-1 shadow-sm"
+                  : "text-txt-2 hover:text-txt-1"
               }`}
             >
               <Eye size={14} />
@@ -99,8 +99,8 @@ export function SubjectReportCard({
               onClick={() => setActiveTab("students")}
               className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
                 activeTab === "students"
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "bg-ink-200 text-txt-1 shadow-sm"
+                  : "text-txt-2 hover:text-txt-1"
               }`}
             >
               <Users size={14} />

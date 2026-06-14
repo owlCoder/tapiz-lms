@@ -20,7 +20,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
         <Skeleton className="h-4 w-48" />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="bg-gray-50 rounded-xl p-3 space-y-2">
+            <div key={i} className="bg-ink-100 rounded-xl p-3 space-y-2">
               <Skeleton className="h-3 w-20" />
               <Skeleton className="h-6 w-12" />
             </div>
@@ -39,15 +39,15 @@ export function SheetCard({ sheetId }: SheetCardProps) {
       {}
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-semibold text-gray-900">{sheet.sheetName}</p>
-          <p className="text-xs text-gray-400">{sheet.academicYear}</p>
+          <p className="text-sm font-semibold text-txt-1">{sheet.sheetName}</p>
+          <p className="text-xs text-txt-3">{sheet.academicYear}</p>
         </div>
         {row ? (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-primary-700 bg-primary-50 px-3 py-1 rounded-full">
             {t("grades.card.evidented")}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-txt-3 bg-ink-100 px-2.5 py-1 rounded-full">
             {t("grades.card.pending")}
           </span>
         )}
@@ -55,7 +55,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
 
       {}
       {!row && (
-        <p className="text-sm text-gray-400 text-center py-4">
+        <p className="text-sm text-txt-3 text-center py-4">
           {t("grades.card.notEntered")}
         </p>
       )}
@@ -71,26 +71,26 @@ export function SheetCard({ sheetId }: SheetCardProps) {
 
             const threshold = effectivePassThreshold(col);
             const passed = isNumeric && raw !== "" && threshold != null ? num >= threshold : null;
-            const valueColor = !hasValue ? "text-gray-300"
+            const valueColor = !hasValue ? "text-txt-3"
               : passed === true ? "text-primary-700"
               : passed === false ? "text-red-600"
-              : "text-gray-900";
+              : "text-txt-1";
 
             const ColIcon = col.type === "number" ? NumberIcon :
                 col.type === "text" ? TextIcon :
                 col.type === "formula" ? FormulaIcon : Table;
 
             return (
-              <div key={col.id} className={`rounded-xl p-3 shadow-sm border transition-colors ${hasValue ? "bg-gray-50" : "bg-gray-100"}`}>
+              <div key={col.id} className={`rounded-xl p-3 shadow-sm border transition-colors ${hasValue ? "bg-ink-100" : "bg-ink-200"}`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <ColIcon size={14} className="text-gray-400" />
+                  <ColIcon size={14} className="text-txt-3" />
                   <p className="text-[11px] font-medium text-primary-500 truncate">{col.name}</p>
                 </div>
                 <p className={`text-xl font-bold ${valueColor}`}>
                   {isNumeric && raw !== "" && (
                     <>
                       {Number.isInteger(num) ? num : num.toFixed(2)}
-                      {col.maxPoints && <span className="text-xs font-normal text-gray-600 ml-1">/ {col.maxPoints}</span>}
+                      {col.maxPoints && <span className="text-xs font-normal text-txt-2 ml-1">/ {col.maxPoints}</span>}
                     </>
                   )}
                   {!isNumeric && raw !== "" && raw}
@@ -102,7 +102,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                   </span>
                 )}
                 {threshold != null && (
-                  <p className="mt-0.5 text-[10px] text-gray-400">
+                  <p className="mt-0.5 text-[10px] text-txt-3">
                     {t("grades.card.passReq", { threshold: Number.isInteger(threshold) ? threshold : threshold.toFixed(2) })}
                   </p>
                 )}
@@ -117,7 +117,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
 
       {}
       {row && columns.some((c) => c.type === "formula") && (
-        <div className="border-t border-gray-100 pt-3 flex flex-wrap gap-3">
+        <div className="border-t border-border pt-3 flex flex-wrap gap-3">
           {columns
             .filter((c) => c.type === "formula")
             .map((col) => {
@@ -133,7 +133,7 @@ export function SheetCard({ sheetId }: SheetCardProps) {
                   <span className="text-sm font-bold text-primary-700">
                     {displayValue}
                     {col.maxPoints && !isNaN(num) && (
-                      <span className="text-xs font-normal text-gray-400 ml-0.5">/ {col.maxPoints}</span>
+                      <span className="text-xs font-normal text-txt-3 ml-0.5">/ {col.maxPoints}</span>
                     )}
                   </span>
                 </div>

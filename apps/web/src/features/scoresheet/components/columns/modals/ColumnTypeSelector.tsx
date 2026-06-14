@@ -22,7 +22,7 @@ export function ColumnTypeSelector({ value, onChange }: ColumnTypeSelectorProps)
           className={`flex-1 flex flex-col items-center gap-1 py-2.5 rounded-lg border text-xs font-medium transition-all ${
             value === t.id
               ? "border-primary-500 bg-primary-50 text-primary-700"
-              : "border-gray-200 text-gray-500 hover:border-gray-300"
+              : "border-border text-txt-2 hover:border-border"
           }`}
         >
           <span className="text-base font-bold">{t.badge}</span>

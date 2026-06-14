@@ -51,22 +51,22 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
       <div>
         <div className="flex items-center gap-2 mb-1">
           <Shield size={18} className="text-primary-600" />
-          <h2 className="text-lg font-bold text-gray-900">Skenirajte QR kod</h2>
+          <h2 className="text-lg font-bold text-txt-1">Skenirajte QR kod</h2>
         </div>
-        <p className="text-sm text-gray-500">Otvorite <strong>Google Authenticator</strong>, <strong>Authy</strong> ili drugu Auth aplikaciju i skenirajte QR kod ispod:</p>
+        <p className="text-sm text-txt-2">Otvorite <strong>Google Authenticator</strong>, <strong>Authy</strong> ili drugu Auth aplikaciju i skenirajte QR kod ispod:</p>
       </div>
       <div className="flex justify-center">
         <div className="p-4 bg-white rounded-2xl shadow-md border border-gray-100">
           {qrDataUrl && !qrError
             ? <img src={qrDataUrl} alt="QR kod za 2FA" className="w-48 h-48 rounded-lg" />
-            : <div className="w-48 h-48 bg-gray-100 rounded-xl animate-pulse" />}
+            : <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />}
         </div>
       </div>
       <div className="text-sm">
-        <p className="text-gray-500 pl-1 select-none">Ne možete skenirati QR kod? Unesite kod ručno u auth aplikaciju:</p>
-        <div className="mt-3 p-3 bg-gray-50 rounded-xl flex items-center gap-2">
-          <code className="flex-1 font-mono text-xs text-gray-700 break-all">{secret}</code>
-          <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-gray-200 transition-colors" title={t("common.copy")}>
+        <p className="text-txt-2 pl-1 select-none">Ne možete skenirati QR kod? Unesite kod ručno u auth aplikaciju:</p>
+        <div className="mt-3 p-3 bg-ink-100 rounded-xl flex items-center gap-2">
+          <code className="flex-1 font-mono text-xs text-txt-1 break-all">{secret}</code>
+          <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-ink-200 transition-colors" title={t("common.copy")}>
             {copied ? <Check size={14} className="text-green-600" /> : (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />

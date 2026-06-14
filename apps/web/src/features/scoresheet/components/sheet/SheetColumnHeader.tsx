@@ -61,7 +61,7 @@ export const ColHeader = memo(({
       onDragStart={onDragStart}
       onDragOver={onDragOver}
       onDrop={onDrop}
-      className={`select-none border-b border-r border-gray-200 bg-gray-50 px-0 py-0 text-left font-medium text-gray-700 text-xs uppercase tracking-wider whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
+      className={`select-none border-b border-r border-border bg-ink-100 px-0 py-0 text-left font-medium text-txt-1 text-xs uppercase tracking-wider whitespace-nowrap transition-all ${dragging ? "opacity-40 bg-primary-50" : ""}`}
       style={{ minWidth: 120, maxWidth: 200, position: "relative" }}
     >
       <div className="flex items-center gap-1 px-3 py-2">
@@ -92,7 +92,7 @@ export const ColHeader = memo(({
               if (e.key === "Escape") { setVal(col.name); setEditing(false); }
             }}
             onClick={e => e.stopPropagation()}
-            className="flex-1 min-w-0 bg-white border border-primary-400 rounded px-1 py-0 text-xs outline-none"
+            className="flex-1 min-w-0 bg-ink-100 border border-primary-400 rounded px-1 py-0 text-xs outline-none"
           />
         ) : (
           <span
@@ -105,7 +105,7 @@ export const ColHeader = memo(({
 
         {}
         {col.maxPoints != null && (
-          <span className="text-[10px] text-gray-400 shrink-0">/{col.maxPoints}</span>
+          <span className="text-[10px] text-txt-3 shrink-0">/{col.maxPoints}</span>
         )}
 
         {}
@@ -113,33 +113,33 @@ export const ColHeader = memo(({
           <Tooltip text="Opcije kolone" position="bottom">
             <button
               onClick={() => setMenu(v => !v)}
-              className="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700 transition-colors"
+              className="w-5 h-5 flex items-center justify-center rounded hover:bg-ink-200 text-txt-3 hover:text-txt-1 transition-colors"
             >
               <Edit size={12} />
             </button>
           </Tooltip>
 
           {menu && (
-            <div className="absolute right-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-xl w-48 text-xs p-1">
+            <div className="absolute right-0 top-full mt-1 z-50 bg-ink-100 border border-border rounded-lg shadow-xl w-48 text-xs p-1">
               <button
-                className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
+                className="w-full text-left px-3 py-2 hover:bg-ink-200 flex items-center gap-2 text-txt-2 hover:text-txt-1 transition-colors rounded-md"
                 onClick={() => { setEditing(true); setMenu(false); }}
               >
                 <Edit size={13} /> {t("colMenu.rename")}
               </button>
               <button
-                className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
+                className="w-full text-left px-3 py-2 hover:bg-ink-200 flex items-center gap-2 text-txt-2 hover:text-txt-1 transition-colors rounded-md"
                 onClick={() => { onEdit(col); setMenu(false); }}
               >
                 <Gear size={13} /> {t("colMenu.edit")}
               </button>
               <button
-                className="w-full text-left px-3 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors rounded-md"
+                className="w-full text-left px-3 py-2 hover:bg-ink-200 flex items-center gap-2 text-txt-2 hover:text-txt-1 transition-colors rounded-md"
                 onClick={() => { onToggleHide(col.id, true); setMenu(false); }}
               >
                 <EyeOff size={13} /> {t("colMenu.hide")}
               </button>
-              <hr className="border-gray-200 my-1" />
+              <hr className="border-border my-1" />
               <button
                 className="w-full text-left px-3 py-2 hover:bg-red-50 flex items-center gap-2 text-red-500 hover:text-red-700 transition-colors rounded-md"
                 onClick={() => { onDelete(col.id); setMenu(false); }}

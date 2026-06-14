@@ -45,7 +45,7 @@ interface SubjectDetailPanelProps {
 // Layout placeholder to keep tab-bar height stable when no subject is selected.
 function GhostTabs() {
   return (
-    <div className="flex gap-1 bg-gray-100 pb-1 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto">
+    <div className="flex gap-1 bg-ink-100 pb-1 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto">
       <button className="opacity-0 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium">&nbsp;</button>
     </div>
   );
@@ -83,7 +83,7 @@ export function SubjectDetailPanel({
     if (!selectedSubject) {
       return (
         <div className="hidden md:block self-start">
-          <EmptyState icon={<Info size={28} className="text-gray-700" />} message={tr("detailPanel.selectInactive")} />
+          <EmptyState icon={<Info size={28} className="text-txt-1" />} message={tr("detailPanel.selectInactive")} />
         </div>
       );
     }
@@ -91,7 +91,7 @@ export function SubjectDetailPanel({
       <div>
         <GhostTabs />
         <div className="card flex flex-col items-center justify-center py-8 sm:py-12 text-center gap-3 p-4 sm:p-6">
-          <span className="text-gray-400 text-xs sm:text-sm wrap-break-word">
+          <span className="text-txt-3 text-xs sm:text-sm wrap-break-word">
             {tr("detailPanel.inactiveMsgBefore")} <strong>{selectedSubject.name}</strong> {tr("detailPanel.inactiveMsgAfter")}
           </span>
           <Button variant="primary" onClick={() => onActivate(selectedSubject)} className="w-full sm:w-auto">
@@ -105,7 +105,7 @@ export function SubjectDetailPanel({
   if (!selectedSubject) {
     return (
       <div className="hidden md:block self-start">
-        <EmptyState icon={<Info size={28} className="text-gray-700" />} message={tr("detailPanel.selectSubject")} />
+        <EmptyState icon={<Info size={28} className="text-txt-1" />} message={tr("detailPanel.selectSubject")} />
       </div>
     );
   }

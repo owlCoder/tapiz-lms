@@ -77,15 +77,15 @@ export function AssistantOfficeHoursPanel() {
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex w-fit gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+        <div className="flex w-fit gap-1 rounded-xl bg-ink-100 p-1 dark:bg-gray-800">
           {(["upcoming", "past"] as Tab[]).map((t2) => (
             <button
               key={t2}
               onClick={() => setTab(t2)}
               className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
                 tab === t2
-                  ? "bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-gray-100"
-                  : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                  ? "bg-ink-100 text-txt-1 shadow-sm dark:bg-gray-700 dark:text-gray-100"
+                  : "text-txt-2 hover:text-txt-1 dark:hover:text-gray-300"
               }`}
             >
               {t2 === "upcoming" ? <Icon.Calendar size={14} /> : <Icon.Clock size={14} />}

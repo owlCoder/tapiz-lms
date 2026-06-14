@@ -12,10 +12,10 @@ export function AllPresentState({ message, sub, className = "py-8" }: Props) {
   return (
     <div className={`flex flex-col items-center justify-center text-center ${className}`}>
       <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
-        <CheckCircle size={28} className="text-gray-500" />
+        <CheckCircle size={28} className="text-txt-2" />
       </div>
-      <p className="text-sm text-gray-700">{message ?? t("shared.allPresent")}</p>
-      {sub && <p className="text-sm text-gray-400 mt-0.5">{sub}</p>}
+      <p className="text-sm text-txt-1">{message ?? t("shared.allPresent")}</p>
+      {sub && <p className="text-sm text-txt-3 mt-0.5">{sub}</p>}
     </div>
   );
 }

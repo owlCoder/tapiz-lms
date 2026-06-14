@@ -39,7 +39,7 @@ export function VersionTable({
     {
       id: "label",
       header: t("versionTable.colName"),
-      className: "font-medium text-gray-800 wrap-break-word max-w-50",
+      className: "font-medium text-txt-1 wrap-break-word max-w-50",
       cell: (v) => {
         const isCompareBase = compareBase?.id === v.id;
         return (
@@ -59,9 +59,9 @@ export function VersionTable({
       header: t("versionTable.colAuthor"),
       cell: (v) =>
         v.createdByName ? (
-          <span className="text-xs text-gray-500">{v.createdByName}</span>
+          <span className="text-xs text-txt-2">{v.createdByName}</span>
         ) : (
-          <span className="text-xs text-gray-300">—</span>
+          <span className="text-xs text-txt-3">—</span>
         ),
     },
     {
@@ -79,7 +79,7 @@ export function VersionTable({
         data={versions}
         columns={columns}
         rowKey={(v) => String(v.id)}
-        emptyState={<span className="text-gray-400 text-sm">{t("versionTable.noVersions")}</span>}
+        emptyState={<span className="text-txt-3 text-sm">{t("versionTable.noVersions")}</span>}
         rowActions={(v) => {
           const isVsCurrentLoading = vsCurrentLoading === v.id;
           const isCompareLoading = compareLoading === v.id;

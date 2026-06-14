@@ -5,7 +5,7 @@ export function SkeletonVersionList({ rows = 3 }: VersionListSkeletonProps) {
   return (
     <div className="space-y-2">
       {Array.from({ length: rows }).map((_, index) => (
-        <div key={index} className="flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50">
+        <div key={index} className="flex items-center justify-between px-4 py-3 rounded-xl bg-ink-100">
           <div className="space-y-1.5">
             <Skeleton className="h-3.5 w-40" />
             <Skeleton className="h-3 w-24" />

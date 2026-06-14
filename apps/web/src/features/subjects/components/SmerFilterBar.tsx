@@ -20,7 +20,7 @@ export function SmerFilterBar({ smers, active, onToggle }: SmerProps) {
             className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-all ${
               isActive
                 ? `${bg} ${text} border-transparent`
-                : "bg-white text-gray-400 border-gray-500 hover:border-gray-300"
+                : "bg-ink-100 text-txt-3 border-border hover:border-border"
             }`}
           >
             {s}

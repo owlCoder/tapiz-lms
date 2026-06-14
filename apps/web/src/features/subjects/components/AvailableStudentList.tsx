@@ -54,7 +54,7 @@ export function AvailableStudentList({
   return (
     <div className="card">
       <div className="flex items-center justify-between pb-2">
-        <h3 className="flex text-sm font-semibold text-gray-800">
+        <h3 className="flex text-sm font-semibold text-txt-1">
           <UserCheck className="mt-0.5 mr-1" size={16} />
           {t("enrollment.availableTitle")}
           {!loadingEnrolled && (
@@ -107,7 +107,7 @@ export function AvailableStudentList({
                       <span className={`px-1.5 py-0.5 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>
                         {s.smer}&nbsp;{s.indexNumber}/{s.enrollmentYear}
                       </span>
-                      <span className="text-sm text-gray-900 truncate">{s.lastName} {s.firstName}</span>
+                      <span className="text-sm text-txt-1 truncate">{s.lastName} {s.firstName}</span>
                     </div>
                     <button
                       onClick={() => onEnroll(s.id)}

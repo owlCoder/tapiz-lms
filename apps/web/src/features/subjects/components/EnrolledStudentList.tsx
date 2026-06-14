@@ -35,7 +35,7 @@ export function EnrolledStudentList({
   return (
     <div className="card">
       <div className="flex items-center justify-between pb-2">
-        <h3 className="flex text-sm font-semibold text-gray-800">
+        <h3 className="flex text-sm font-semibold text-txt-1">
           <UserPlus className="mt-0.5 mr-1" size={16} />
           {t("enrollment.enrolledTitle")}
           {!loadingEnrolled && (
@@ -88,7 +88,7 @@ export function EnrolledStudentList({
                       <span className={`px-1.5 py-0.5 rounded text-xs font-semibold mr-1 ${bg} ${text}`}>
                         {ss.student.smer}&nbsp;{ss.student.indexNumber}/{ss.student.enrollmentYear}
                       </span>
-                      <span className="text-sm font-medium text-gray-900 truncate">
+                      <span className="text-sm font-medium text-txt-1 truncate">
                         {ss.student.lastName} {ss.student.firstName}
                       </span>
                     </div>

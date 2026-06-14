@@ -19,7 +19,7 @@ export function VersionPagination({ page, totalPages, totalCount, pageSize, onPr
   const to = Math.min(page * pageSize, totalCount);
 
   return (
-    <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+    <div className="flex items-center justify-between mt-4 pt-3 border-t border-border">
       <span className="text-[11px] text-primary-600 font-medium">
         {from}–{to} od {totalCount}
       </span>
@@ -27,7 +27,7 @@ export function VersionPagination({ page, totalPages, totalCount, pageSize, onPr
         <button
           onClick={onPrev}
           disabled={page <= 1}
-          className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-100"
+          className="p-1.5 rounded-lg border border-border text-txt-2 hover:bg-ink-100 hover:border-border disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-100"
           title={t("pagination.prev")}
         >
           <ChevronLeft size={14} />
@@ -35,7 +35,7 @@ export function VersionPagination({ page, totalPages, totalCount, pageSize, onPr
         <button
           onClick={onNext}
           disabled={page >= totalPages}
-          className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-100"
+          className="p-1.5 rounded-lg border border-border text-txt-2 hover:bg-ink-100 hover:border-border disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-100"
           title={t("pagination.next")}
         >
           <ChevronRight size={14} />

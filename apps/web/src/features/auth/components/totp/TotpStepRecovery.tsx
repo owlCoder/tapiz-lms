@@ -22,8 +22,8 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-gray-900 mb-1">{t("login.totpSetup.recoveryTitle")}</h2>
-        <p className="text-sm text-gray-500">{t("login.totpSetup.recoveryDescPre")}<strong>{t("login.totpSetup.recoveryDescOnce")}</strong>{t("login.totpSetup.recoveryDescPost")}</p>
+        <h2 className="text-lg font-bold text-txt-1 mb-1">{t("login.totpSetup.recoveryTitle")}</h2>
+        <p className="text-sm text-txt-2">{t("login.totpSetup.recoveryDescPre")}<strong>{t("login.totpSetup.recoveryDescOnce")}</strong>{t("login.totpSetup.recoveryDescPost")}</p>
       </div>
       <div className="bg-ink-300 border border-ink-500 rounded-2xl p-4">
         <div className="grid grid-cols-2 gap-2">

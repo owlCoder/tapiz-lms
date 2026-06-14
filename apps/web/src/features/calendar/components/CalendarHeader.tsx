@@ -29,11 +29,11 @@ export function CalendarHeader({
       : `${sessionCount} ${sessionCount === 1 ? t("shared.session") : t("shared.sessions")}`;
 
   return (
-    <div className="px-4 pt-4 pb-3 border-b border-gray-200">
+    <div className="px-4 pt-4 pb-3 border-b border-border">
       <div className="flex items-center justify-between">
         <div className="flex items-baseline gap-2">
-          <h2 className="text-base font-bold text-gray-900 tracking-tight">{MONTH_NAMES[month]}</h2>
-          <span className="text-xs font-medium text-gray-400">{year}</span>
+          <h2 className="text-base font-bold text-txt-1 tracking-tight">{MONTH_NAMES[month]}</h2>
+          <span className="text-xs font-medium text-txt-3">{year}</span>
         </div>
         <div className="flex items-center gap-1">
           {!isCurrentMonthView && (
@@ -44,21 +44,21 @@ export function CalendarHeader({
               {t("shared.today")}
             </button>
           )}
-          <button onClick={onPrev} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700">
+          <button onClick={onPrev} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-ink-100 transition-colors text-txt-2 hover:text-txt-1">
             <ChevronLeft size={13} />
           </button>
-          <button onClick={onNext} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors text-gray-500 hover:text-gray-700">
+          <button onClick={onNext} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-ink-100 transition-colors text-txt-2 hover:text-txt-1">
             <ChevronRight size={13} />
           </button>
         </div>
       </div>
 
       <div className="flex items-center gap-3 mt-1.5 flex-wrap">
-        <span className="text-xs text-gray-400">{sessionLabel}</span>
+        <span className="text-xs text-txt-3">{sessionLabel}</span>
         {!loading && typesThisMonth.length > 0 && (
           <div className="flex items-center gap-2 flex-wrap">
             {typesThisMonth.map((t) => (
-              <span key={t} className="flex items-center gap-1 text-xs text-gray-500">
+              <span key={t} className="flex items-center gap-1 text-xs text-txt-2">
                 <span className={`w-1.5 h-1.5 rounded-full ${TYPE_DOT_LEGEND[t] ?? "bg-gray-400"}`} />
                 {t}
               </span>
@@ -69,11 +69,11 @@ export function CalendarHeader({
 
       {showAttendance && (
         <div className="flex items-center gap-4 mt-2">
-          <span className="flex items-center gap-1.5 text-xs text-gray-500">
+          <span className="flex items-center gap-1.5 text-xs text-txt-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             {t("shared.present")}
           </span>
-          <span className="flex items-center gap-1.5 text-xs text-gray-500">
+          <span className="flex items-center gap-1.5 text-xs text-txt-2">
             <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
             {t("shared.absent")}
           </span>

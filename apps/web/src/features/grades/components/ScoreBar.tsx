@@ -19,7 +19,7 @@ export function ScoreBar({ value, max, passThreshold }: ScoreBarProps) {
     passThreshold != null && max > 0 ? Math.min(100, (passThreshold / max) * 100) : null;
   return (
     <div className="flex items-center gap-2 mt-1">
-      <div className="relative flex-1 bg-gray-100 rounded-full h-1.5 overflow-hidden">
+      <div className="relative flex-1 bg-ink-100 rounded-full h-1.5 overflow-hidden">
         <div
           className={`h-1.5 rounded-full transition-all duration-700 ${color}`}
           style={{ width: `${pct}%` }}
@@ -31,7 +31,7 @@ export function ScoreBar({ value, max, passThreshold }: ScoreBarProps) {
           />
         )}
       </div>
-      <span className="text-[10px] text-gray-400 w-8 text-right shrink-0">{pct}%</span>
+      <span className="text-[10px] text-txt-3 w-8 text-right shrink-0">{pct}%</span>
     </div>
   );
 }

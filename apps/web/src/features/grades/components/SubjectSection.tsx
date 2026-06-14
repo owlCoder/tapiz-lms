@@ -25,7 +25,7 @@ export function SubjectSection({ item }: SubjectSectionProps) {
         <span className="text-xs text-primary-400 mr-1">{item.sheets.length} {item.sheets.length === 1 ? "tabela" : "tabele"}</span>
         <ChevronDown
           size={14}
-          className={`text-gray-400 transition-transform duration-200 ${open ? "" : "-rotate-90"}`}
+          className={`text-txt-3 transition-transform duration-200 ${open ? "" : "-rotate-90"}`}
         />
       </button>
 

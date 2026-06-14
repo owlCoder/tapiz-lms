@@ -24,25 +24,25 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
 
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+      <p className="mb-2 text-xs font-semibold tracking-wider text-txt-2 uppercase">
         {t("reportCard.atRiskTitle")}
         {activeSessionType && (
-          <span className="ml-1 text-gray-400 normal-case font-normal">
+          <span className="ml-1 text-txt-3 normal-case font-normal">
             {t("reportCard.scopedNote", { type: activeSessionType })}
           </span>
         )}
       </p>
-      <div className="overflow-hidden rounded-xl border border-gray-100">
+      <div className="overflow-hidden rounded-xl border border-border">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-gray-100 bg-gray-50">
-              <th className="px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-gray-400 uppercase">
+            <tr className="border-b border-border bg-ink-100">
+              <th className="px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-txt-3 uppercase">
                 {t("reportCard.colStudent")}
               </th>
-              <th className="px-3 py-2.5 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase">
+              <th className="px-3 py-2.5 text-center text-xs font-semibold tracking-wider text-txt-3 uppercase">
                 {t("reportCard.colAttendance")}
               </th>
-              <th className="px-3 py-2.5 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase">
+              <th className="px-3 py-2.5 text-center text-xs font-semibold tracking-wider text-txt-3 uppercase">
                 {t("reportCard.colStatus")}
               </th>
             </tr>
@@ -53,20 +53,20 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
               const remaining = Math.max(0, student.remainingAllowed);
 
               return (
-                <tr key={student.studentId} className="hover:bg-gray-50/70">
+                <tr key={student.studentId} className="hover:bg-ink-100/70">
                   <td className="px-4 py-2.5">
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-sm font-medium text-txt-1">
                       {student.lastName} {student.firstName}
                     </p>
-                    <p className="font-mono text-xs text-gray-400">
+                    <p className="font-mono text-xs text-txt-3">
                       {student.smer} {student.indexNumber}/{student.enrollmentYear}
                     </p>
                   </td>
                   <td className="px-3 py-2.5 text-center">
-                    <span className="text-sm font-semibold text-gray-700">
+                    <span className="text-sm font-semibold text-txt-1">
                       {student.attended}/{student.totalSessions}
                     </span>
-                    <p className="text-xs text-gray-400">{student.attendancePct}%</p>
+                    <p className="text-xs text-txt-3">{student.attendancePct}%</p>
                   </td>
                   <td className="px-3 py-2.5 text-center">
                     {exceeded ? (

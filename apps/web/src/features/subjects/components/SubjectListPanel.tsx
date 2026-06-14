@@ -62,7 +62,7 @@ export function SubjectListPanel({
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <SortableContext items={localOrder} strategy={verticalListSortingStrategy}>
             <div className="space-y-2">
-              {orderedSubjects.length === 0 && <EmptyState message={t("list.emptyActive")} icon={<Info size={28} className="text-gray-700" />} />}
+              {orderedSubjects.length === 0 && <EmptyState message={t("list.emptyActive")} icon={<Info size={28} className="text-txt-1" />} />}
               {orderedSubjects.map((s, idx) => {
                 if (isFreePlan && idx >= FREE_PLAN_SUBJECT_LIMIT) return null;
                 return (
@@ -105,7 +105,7 @@ export function SubjectListPanel({
         </DndContext>
       ) : (
         <div className="space-y-2">
-          {inactiveSubjects.length === 0 && <EmptyState message={t("list.emptyInactive")} icon={<Info size={28} className="text-gray-700" />} />}
+          {inactiveSubjects.length === 0 && <EmptyState message={t("list.emptyInactive")} icon={<Info size={28} className="text-txt-1" />} />}
           {inactiveSubjects.map((s) => (
             <SubjectCard key={s.id} subject={s} isSelected={selectedSubjectId === s.id}
               onSelect={() => onSelect(s)}

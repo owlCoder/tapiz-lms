@@ -37,12 +37,12 @@ export function OverviewTab({
     {
       label: t("reportCard.kpiEdge"),
       value: nearLimit,
-      color: nearLimit > 0 ? "text-amber-600" : "text-gray-400",
+      color: nearLimit > 0 ? "text-amber-600" : "text-txt-3",
     },
     {
       label: t("reportCard.kpiExceeded"),
       value: thresholdExceeded,
-      color: thresholdExceeded > 0 ? "text-red-500" : "text-gray-400",
+      color: thresholdExceeded > 0 ? "text-red-500" : "text-txt-3",
     },
     {
       label: t("reportCard.kpiTotal"),
@@ -57,7 +57,7 @@ export function OverviewTab({
         {kpis.map((kpi) => (
           <div key={kpi.label} className="rounded-xl border p-5 text-center shadow-sm transition-colors">
             <p className={`text-xl font-bold ${kpi.color}`}>{kpi.value}</p>
-            <p className="mt-0.5 text-xs leading-tight text-gray-400">{kpi.label}</p>
+            <p className="mt-0.5 text-xs leading-tight text-txt-3">{kpi.label}</p>
           </div>
         ))}
       </div>
@@ -69,7 +69,7 @@ export function OverviewTab({
           <TrendChart report={report} trendDatasetLabel={t("reportCard.trendDataset")} />
         </div>
       ) : (
-        <EmptyState icon={<Info size={28} className="text-gray-500" />} message={t("reportCard.noData")} />
+        <EmptyState icon={<Info size={28} className="text-txt-2" />} message={t("reportCard.noData")} />
       )}
 
       {lowestFiltered.length > 0 && (

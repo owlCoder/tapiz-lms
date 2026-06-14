@@ -10,20 +10,20 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
     <div className="space-y-4 animate-fade-in-up">
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.lastName", "Last name")}</label>
+          <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.fields.lastName", "Last name")}</label>
           <FieldWrapper icon={<User />}>
             <input type="text" className="input-field pl-10" placeholder="Prezimic" value={form.lastName} onChange={e => set("lastName", e.target.value)} autoFocus />
           </FieldWrapper>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.firstName", "First name")}</label>
+          <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.fields.firstName", "First name")}</label>
           <FieldWrapper icon={<User />}>
             <input type="text" className="input-field pl-10" placeholder="Ana" value={form.firstName} onChange={e => set("firstName", e.target.value)} />
           </FieldWrapper>
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("forgotPassword.emailLabel")}</label>
+        <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("forgotPassword.emailLabel")}</label>
         <FieldWrapper icon={<Mail />}>
           <input
             type="email"
@@ -34,7 +34,7 @@ export function Step1({ form, set, setEmail }: { form: RegisterForm; set: (k: st
             autoComplete="email"
           />
         </FieldWrapper>
-        <p className="mt-1.5 text-xs text-gray-400 flex items-center gap-1">
+        <p className="mt-1.5 text-xs text-txt-3 flex items-center gap-1">
           <Info size={11} />
           {form.email
             ? t("register.fields.emailAuto", "Email is auto-generated — you can edit it")

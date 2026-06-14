@@ -25,11 +25,11 @@ export function PasswordStrength({ password }: { password: string }) {
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
-            className={`h-1 flex-1 rounded-full transition-all duration-300 ${i < score ? colors[score - 1] : "bg-gray-200"}`}
+            className={`h-1 flex-1 rounded-full transition-all duration-300 ${i < score ? colors[score - 1] : "bg-ink-200"}`}
           />
         ))}
       </div>
-      <p className="text-xs text-gray-400 mt-1">{score > 0 ? labels[score - 1] : ""}</p>
+      <p className="text-xs text-txt-3 mt-1">{score > 0 ? labels[score - 1] : ""}</p>
     </div>
   );
 }

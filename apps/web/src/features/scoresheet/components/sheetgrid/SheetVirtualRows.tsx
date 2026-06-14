@@ -49,7 +49,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
   return (
     <div
       onDoubleClick={() => { if (!isReadOnly) setEditing(true); }}
-      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " font-mono" : ""} ${value ? "text-gray-800" : "text-gray-300 italic"}`}
+      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " font-mono" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
       title={isReadOnly ? undefined : "Dvaput kliknite da promenite"}
     >
       {value || (placeholder ?? "—")}
@@ -101,9 +101,9 @@ export function SheetVirtualRows({
             key={row.id}
             data-index={virtualRow.index}
             ref={virtualizer.measureElement}
-            className="group hover:bg-gray-50/60 transition-colors"
+            className="group hover:bg-ink-100/60 transition-colors"
           >
-            <td className="border-b border-r border-gray-100 px-0 py-0">
+            <td className="border-b border-r border-border px-0 py-0">
               <div className="flex items-center gap-1.5">
                 {row.transferredFromYear && (
                   <span
@@ -119,7 +119,7 @@ export function SheetVirtualRows({
                 />
               </div>
             </td>
-            <td className="border-b border-r border-gray-100 px-0 py-0">
+            <td className="border-b border-r border-border px-0 py-0">
               <InlineTextCell
                 value={row.indexNumber}
                 isReadOnly={isReadOnly}
@@ -140,7 +140,7 @@ export function SheetVirtualRows({
                 onSave={onCellSave}
               />
             ))}
-            <td className="border-b border-gray-100 px-2 py-2 flex items-center justify-center">
+            <td className="border-b border-border px-2 py-2 flex items-center justify-center">
               <button
                 onClick={() => onDeleteRow(row.id)}
                 disabled={isReadOnly}

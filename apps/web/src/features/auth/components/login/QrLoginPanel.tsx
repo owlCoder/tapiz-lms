@@ -132,13 +132,13 @@ export default function QrLoginPanel() {
 
   return (
     <div className="flex flex-col items-center gap-4 py-2">
-      <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
+      <p className="text-sm text-txt-2 dark:text-gray-400 text-center">
         {t("login.qr.scanInstruction")}
       </p>
 
       <div className="p-3 bg-white rounded-2xl shadow border border-gray-100 relative">
         {status === "loading" && (
-          <div className="w-48 h-48 bg-gray-100 rounded-xl animate-pulse" />
+          <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />
         )}
         {status === "ready" && qrDataUrl && (
           <img src={qrDataUrl} alt="QR" className="w-48 h-48 rounded-lg" />
@@ -152,7 +152,7 @@ export default function QrLoginPanel() {
           </div>
         )}
         {status === "expired" && (
-          <div className="w-48 h-48 flex flex-col items-center justify-center gap-2 text-gray-400">
+          <div className="w-48 h-48 flex flex-col items-center justify-center gap-2 text-txt-3">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10" /><path d="M12 8v4l3 3" />
             </svg>
@@ -160,7 +160,7 @@ export default function QrLoginPanel() {
           </div>
         )}
         {status === "ready" && (
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white border border-gray-200 rounded-full px-2 py-0.5 text-xs text-gray-400 shadow-sm">
+          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-ink-100 border border-border rounded-full px-2 py-0.5 text-xs text-txt-3 shadow-sm">
             {timeLeft}s
           </div>
         )}
@@ -176,7 +176,7 @@ export default function QrLoginPanel() {
       )}
 
       {status === "ready" && (
-        <p className="text-xs text-gray-400 text-center">
+        <p className="text-xs text-txt-3 text-center">
           {t("login.qr.openOnPhone")}
         </p>
       )}

@@ -55,7 +55,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
     >
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.nameLabel")}</label>
+          <label className="block text-xs font-medium text-txt-2 mb-1">{t("colModal.nameLabel")}</label>
           <input
             className="input-field"
             placeholder={t("colModal.namePlaceholder")}
@@ -65,14 +65,14 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.typeLabel")}</label>
+          <label className="block text-xs font-medium text-txt-2 mb-1">{t("colModal.typeLabel")}</label>
           <ColumnTypeSelector value={type} onChange={setType} />
         </div>
 
         {type === "number" && (
           <>
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.maxPointsLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("colModal.maxPointsLabel")}</label>
               <input
                 type="number"
                 className="input-field"
@@ -83,7 +83,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">{t("colModal.passThresholdLabel")}</label>
+              <label className="block text-xs font-medium text-txt-2 mb-1">{t("colModal.passThresholdLabel")}</label>
               <input
                 type="number"
                 className="input-field"
@@ -92,7 +92,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
                 onChange={(e) => setPassThreshold(e.target.value)}
               />
               {maxPoints && !passThreshold && (
-                <p className="mt-1 text-[11px] text-gray-400">
+                <p className="mt-1 text-[11px] text-txt-3">
                   {t("colModal.passThresholdHint", { value: Math.round(Number(maxPoints) * 0.51 * 100) / 100 })}
                 </p>
               )}

@@ -38,7 +38,7 @@ export function SubjectSelector({ value, onChange, onSubjectChange, role, classN
 
   if (subjects.length === 0) {
     return (
-      <span className="text-sm text-gray-400 italic">
+      <span className="text-sm text-txt-3 italic">
         {role === "student" ? t("selector.emptyStudent") : t("selector.emptyAssistant")}
       </span>
     );

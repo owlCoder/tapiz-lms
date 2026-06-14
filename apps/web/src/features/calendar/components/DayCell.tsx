@@ -74,9 +74,9 @@ export function DayCell({
             ? "text-white"
             : isCurrentMonth
             ? isWeekend
-              ? "text-gray-500"
-              : "text-gray-700"
-            : "text-gray-400",
+              ? "text-txt-2"
+              : "text-txt-1"
+            : "text-txt-3",
         ]
           .filter(Boolean)
           .join(" ")}
@@ -110,7 +110,7 @@ export function DayCell({
           {overflow > 0 && (
             <span
               className={`text-[8px] font-bold leading-none ${
-                isToday ? "text-white/70" : "text-gray-400"
+                isToday ? "text-white/70" : "text-txt-3"
               }`}
             >
               +{overflow}
@@ -132,7 +132,7 @@ export function DayCell({
             );
           })}
           {overflow > 0 && (
-            <span className={`text-[8px] font-bold leading-none ${isToday ? "text-white/70" : "text-gray-400"}`}>
+            <span className={`text-[8px] font-bold leading-none ${isToday ? "text-white/70" : "text-txt-3"}`}>
               +{overflow}
             </span>
           )}

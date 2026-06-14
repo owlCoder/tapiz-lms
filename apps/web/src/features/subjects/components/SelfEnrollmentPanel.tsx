@@ -55,20 +55,20 @@ export function SelfEnrollmentPanel() {
 
       <div className="p-4 space-y-3">
         {/* Tabs */}
-        <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-xl w-fit">
+        <div className="flex gap-1 bg-ink-100 dark:bg-gray-800 p-1 rounded-xl w-fit">
           <button
             onClick={() => setActiveTab("dostupni")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
               activeTab === "dostupni"
-                ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm"
-                : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                ? "bg-ink-100 dark:bg-gray-700 text-txt-1 dark:text-gray-100 shadow-sm"
+                : "text-txt-2 hover:text-txt-1 dark:hover:text-gray-300"
             }`}
           >
             <Plus size={12} />
             <span>{t("selfEnrollment.tabAvailable")}</span>
             {!isLoading && (
               <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
-                activeTab === "dostupni" ? "bg-primary-100 text-primary-700" : "bg-gray-200 text-gray-500"
+                activeTab === "dostupni" ? "bg-primary-100 text-primary-700" : "bg-ink-200 text-txt-2"
               }`}>{browsable.length}</span>
             )}
           </button>
@@ -76,15 +76,15 @@ export function SelfEnrollmentPanel() {
             onClick={() => setActiveTab("upisani")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
               activeTab === "upisani"
-                ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm"
-                : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                ? "bg-ink-100 dark:bg-gray-700 text-txt-1 dark:text-gray-100 shadow-sm"
+                : "text-txt-2 hover:text-txt-1 dark:hover:text-gray-300"
             }`}
           >
             <Check size={12} />
             <span>{t("selfEnrollment.tabEnrolled")}</span>
             {!isLoading && (
               <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
-                activeTab === "upisani" ? "bg-emerald-100 text-emerald-700" : "bg-gray-200 text-gray-500"
+                activeTab === "upisani" ? "bg-emerald-100 text-emerald-700" : "bg-ink-200 text-txt-2"
               }`}>{unenrollableOnly.length}</span>
             )}
           </button>

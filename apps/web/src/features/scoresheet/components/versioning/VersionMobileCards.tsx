@@ -30,7 +30,7 @@ export function VersionMobileCards({
   const { t: tc } = useTranslation("common");
   if (versions.length === 0) {
     return (
-      <div className="block md:hidden text-center text-gray-400 text-sm py-10">
+      <div className="block md:hidden text-center text-txt-3 text-sm py-10">
         {t("versionTable.noVersions")}
       </div>
     );
@@ -48,7 +48,7 @@ export function VersionMobileCards({
             key={v.id}
             className={[
               "p-4 rounded-xl border transition-all duration-150",
-              isCompareBase ? "border-violet-300 bg-violet-50 ring-1 ring-violet-200" : "border-gray-200",
+              isCompareBase ? "border-violet-300 bg-violet-50 ring-1 ring-violet-200" : "border-border",
             ].join(" ")}
           >
             <div className="flex items-start justify-between gap-3">
@@ -57,10 +57,10 @@ export function VersionMobileCards({
                   {isCompareBase && (
                     <span className="inline-block text-[9px] font-bold text-violet-600 bg-violet-100 rounded-full px-1.5 py-0.5 mb-1 uppercase tracking-wide">{t("versionTable.baseLabel")}</span>
                   )}
-                  <p className="font-semibold text-gray-800 text-sm truncate">{v.label}</p>
+                  <p className="font-semibold text-txt-1 text-sm truncate">{v.label}</p>
                   <p className="text-xs text-primary-600 mt-0.5">{formatDate(v.createdAt)}</p>
                   {v.createdByName && (
-                    <p className="text-xs text-gray-400 mt-0.5">{v.createdByName}</p>
+                    <p className="text-xs text-txt-3 mt-0.5">{v.createdByName}</p>
                   )}
                 </div>
               </div>

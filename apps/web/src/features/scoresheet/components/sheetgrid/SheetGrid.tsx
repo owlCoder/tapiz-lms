@@ -144,7 +144,7 @@ export function SheetGrid({  sheet,
 
       <div className="card p-0 overflow-hidden" style={{ animation: "var(--animate-fade-in-up)" }}>
         {isEmpty ? (
-          <div className="text-center text-gray-400 py-12">
+          <div className="text-center text-txt-3 py-12">
             <Table size={36} className="mx-auto mb-3 opacity-30" />
             <p className="text-sm mb-1">{t("grid.emptyTitle")}</p>
             <p className="text-xs">{t("grid.emptyDesc")}</p>
@@ -155,7 +155,7 @@ export function SheetGrid({  sheet,
             {canScrollLeft && (
               <button
                 onClick={scrollLeft}
-                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-white/90 hover:bg-primary-50 border border-gray-200 rounded-r-lg shadow-md text-gray-500 hover:text-primary-600 transition-all"
+                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-50 border border-border rounded-r-lg shadow-md text-txt-2 hover:text-primary-600 transition-all"
                 title={t("grid.scrollLeft")}
                 style={{ marginTop: -12 }}
               >
@@ -168,7 +168,7 @@ export function SheetGrid({  sheet,
             {canScrollRight && (
               <button
                 onClick={scrollRight}
-                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-white/90 hover:bg-primary-50 border border-gray-200 rounded-l-lg shadow-md text-gray-500 hover:text-primary-600 transition-all"
+                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-12 flex items-center justify-center bg-ink-100/90 hover:bg-primary-50 border border-border rounded-l-lg shadow-md text-txt-2 hover:text-primary-600 transition-all"
                 title={t("grid.scrollRight")}
                 style={{ marginTop: -12 }}
               >

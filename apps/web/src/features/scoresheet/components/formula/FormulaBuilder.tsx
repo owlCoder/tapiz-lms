@@ -17,7 +17,7 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
     <div className="space-y-2">
       {numCols.length > 0 && (
         <div>
-          <p className="text-[10px] font-medium text-gray-500 mb-1.5">
+          <p className="text-[10px] font-medium text-txt-2 mb-1.5">
             Klikni kolonu da je dodaš u formulu:
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -44,14 +44,14 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
       )}
 
       <div>
-        <p className="text-[10px] font-medium text-gray-500 mb-1.5">Operatori:</p>
+        <p className="text-[10px] font-medium text-txt-2 mb-1.5">Operatori:</p>
         <div className="flex flex-wrap gap-1">
           {FORMULA_OPERATORS.map((op) => (
             <button
               key={op.label}
               type="button"
               onClick={() => insert(op.insert)}
-              className="px-2 py-0.5 rounded text-[11px] font-mono bg-gray-100 border border-gray-200 text-gray-600 hover:bg-gray-200 transition-colors"
+              className="px-2 py-0.5 rounded text-[11px] font-mono bg-ink-100 border border-border text-txt-2 hover:bg-ink-200 transition-colors"
             >
               {op.label}
             </button>

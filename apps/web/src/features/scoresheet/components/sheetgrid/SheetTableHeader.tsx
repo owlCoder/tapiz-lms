@@ -38,7 +38,7 @@ export function SheetTableHeader({
       <tr>
         {}
         <th
-          className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-medium text-gray-700 uppercase tracking-wider cursor-pointer select-none"
+          className="border-b border-r border-border bg-ink-100 px-3 py-2 text-left text-xs font-medium text-txt-1 uppercase tracking-wider cursor-pointer select-none"
           style={{ minWidth: 160 }}
           onClick={handleStudentSort}
         >
@@ -50,7 +50,7 @@ export function SheetTableHeader({
 
         {}
         <th
-          className="border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs font-medium text-gray-700 uppercase tracking-wider cursor-pointer select-none"
+          className="border-b border-r border-border bg-ink-100 px-3 py-2 text-left text-xs font-medium text-txt-1 uppercase tracking-wider cursor-pointer select-none"
           style={{ minWidth: 100 }}
           onClick={handleIndexSort}
         >
@@ -80,7 +80,7 @@ export function SheetTableHeader({
         ))}
 
         {}
-        <th className="select-none border-b border-r border-gray-200 bg-gray-50 px-3 py-2 text-center text-xs font-medium text-gray-700 uppercase tracking-wider whitespace-nowrap">
+        <th className="select-none border-b border-r border-border bg-ink-100 px-3 py-2 text-center text-xs font-medium text-txt-1 uppercase tracking-wider whitespace-nowrap">
           Brisanje
         </th>
       </tr>

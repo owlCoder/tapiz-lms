@@ -7,7 +7,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
   const numCols = sheet.columns.filter((c) => c.type !== "text");
   if (numCols.length === 0)
     return (
-      <div className="text-center text-gray-400 py-6 text-sm">
+      <div className="text-center text-txt-3 py-6 text-sm">
         {t("stats.noNumericCols")}
       </div>
     );
@@ -63,7 +63,7 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   {col.type === "number" ? <>123</> : col.type === "formula" ? <>f<sub>X</sub></> : <>T</>}
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900">
+                  <h3 className="text-base font-semibold text-txt-1">
                     {col.name}
                   </h3>
                   <p className="text-xs text-primary-600 mt-0.5">
@@ -73,32 +73,32 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
               </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-              <div className="text-center p-2 bg-gray-50 rounded-lg">
+              <div className="text-center p-2 bg-ink-100 rounded-lg">
                 <p className="text-lg font-bold text-primary-700">
                   {isNaN(avg) ? "0" : formatNumber(avg)}
                 </p>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wide">
+                <p className="text-[10px] text-txt-3 uppercase tracking-wide">
                   {t("stats.avg")}
                 </p>
               </div>
-              <div className="text-center p-2 bg-gray-50 rounded-lg">
+              <div className="text-center p-2 bg-ink-100 rounded-lg">
                 <p className="text-lg font-bold" style={{ color: "var(--color-good, #4ade80)" }}>{formatNumber(max)}</p>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wide">
+                <p className="text-[10px] text-txt-3 uppercase tracking-wide">
                   {t("stats.max")}
                 </p>
               </div>
-              <div className="text-center p-2 bg-gray-50 rounded-lg">
+              <div className="text-center p-2 bg-ink-100 rounded-lg">
                 <p className="text-lg font-bold" style={{ color: "var(--color-warn, #fb923c)" }}>{formatNumber(min)}</p>
-                <p className="text-[10px] text-gray-400 uppercase tracking-wide">
+                <p className="text-[10px] text-txt-3 uppercase tracking-wide">
                   {t("stats.min")}
                 </p>
               </div>
               {pass !== null && (
-                <div className="text-center p-2 bg-gray-50 rounded-lg">
+                <div className="text-center p-2 bg-ink-100 rounded-lg">
                   <p className="text-lg font-bold text-sky-600">
                     {pass}/{vals.length}
                   </p>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wide">
+                  <p className="text-[10px] text-txt-3 uppercase tracking-wide">
                     {t("stats.passed", { threshold: formatNumber(passThreshold!) })}
                   </p>
                 </div>
@@ -106,11 +106,11 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
             </div>
             {pct !== null && (
               <div className="mb-3">
-                <div className="flex justify-between text-xs text-gray-500 mb-1">
+                <div className="flex justify-between text-xs text-txt-2 mb-1">
                   <span>{t("averagePerformance")}</span>
                   <span>{pct}%</span>
                 </div>
-                <div className="w-full bg-gray-100 rounded-full h-2">
+                <div className="w-full bg-ink-100 rounded-full h-2">
                   <div
                     className={`h-2 rounded-full ${pct >= 70 ? "bg-green-500/70" : pct >= 50 ? "bg-amber-500/70" : "bg-red-500/70"
                       }`}

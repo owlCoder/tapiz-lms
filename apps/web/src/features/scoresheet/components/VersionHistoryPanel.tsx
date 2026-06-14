@@ -119,11 +119,11 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
       {!diffResult && (
         <>
           {/* Sheet info */}
-          <div className="mb-4 pb-3 border-b border-gray-100">
-            <p className="text-xs text-gray-600">Tabela</p>
-            <p className="text-sm font-medium text-gray-800">
+          <div className="mb-4 pb-3 border-b border-border">
+            <p className="text-xs text-txt-2">Tabela</p>
+            <p className="text-sm font-medium text-txt-1">
               {sheet.name}{" "}
-              <span className="text-gray-400 font-normal">· {sheet.academicYear}</span>
+              <span className="text-txt-3 font-normal">· {sheet.academicYear}</span>
             </p>
           </div>
 
@@ -155,7 +155,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
             {loading ? (
               <SkeletonVersionList rows={3} />
             ) : versions.length === 0 ? (
-              <div className="text-center py-8 text-gray-400">
+              <div className="text-center py-8 text-txt-3">
                 <History size={28} className="mx-auto mb-2 opacity-30" />
                 <p className="text-sm">Nema sačuvanih verzija</p>
                 <p className="text-xs mt-1 opacity-70">Verzija će biti kreirana nakon prve izmene</p>
@@ -197,7 +197,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
           </div>
 
           {/* Usage */}
-          <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
+          <div className="mt-4 pt-3 border-t border-border text-[11px] text-txt-3">
             {t("versionHistory.savedCount", { count: versions.length })}
           </div>
         </>

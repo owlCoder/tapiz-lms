@@ -15,7 +15,7 @@ export function SheetGridFooter({
 }: SheetGridFooterProps) {
   const { t } = useTranslation("scoresheet");
   return (
-    <div className="px-4 py-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+    <div className="px-4 py-2 border-t border-border flex items-center justify-between text-xs text-txt-3">
       <span>
         {visibleRowsCount !== totalRowsCount
           ? `${visibleRowsCount} / ${totalRowsCount} redova`

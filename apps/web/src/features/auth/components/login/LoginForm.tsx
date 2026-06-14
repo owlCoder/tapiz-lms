@@ -66,7 +66,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
       </div>
 
       {tab === "qr" && (
-        <Suspense fallback={<div className="w-full h-64 bg-gray-100 rounded-2xl animate-pulse" />}>
+        <Suspense fallback={<div className="w-full h-64 bg-ink-100 rounded-2xl animate-pulse" />}>
           <div role="tabpanel" id="login-qr-panel" aria-labelledby="login-qr-tab">
             <QrLoginPanel />
           </div>

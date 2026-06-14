@@ -20,7 +20,7 @@ interface TrendChartProps {
 
 export function TrendChart({ report, trendDatasetLabel }: TrendChartProps) {
   if (report.sessionAttendance.length === 0) {
-    return <p className="py-4 text-center text-xs text-gray-400" />;
+    return <p className="py-4 text-center text-xs text-txt-3" />;
   }
 
   const data = {

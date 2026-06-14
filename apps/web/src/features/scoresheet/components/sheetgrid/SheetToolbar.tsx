@@ -37,18 +37,18 @@ export function SheetToolbar({
     <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 items-start sm:items-center">
       {}
       <div className="relative w-full sm:w-auto">
-        <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+        <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none" />
         <input
           type="text"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
           placeholder={t("toolbar.searchPlaceholder")}
-          className="pl-8 pr-8 py-1.5 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-primary-300 w-full sm:w-52"
+          className="pl-8 pr-8 py-1.5 text-xs rounded-lg border border-border bg-ink-100 focus:outline-none focus:ring-2 focus:ring-primary-300 w-full sm:w-52"
         />
         {searchQuery && (
           <button
             onClick={() => onSearchChange("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-300 hover:text-gray-500"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2"
           >
             <X size={12} />
           </button>
@@ -74,7 +74,7 @@ export function SheetToolbar({
       {}
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {savingCell && (
-          <span className="text-xs text-gray-400 flex items-center gap-1">
+          <span className="text-xs text-txt-3 flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse shrink-0" />{t("toolbar.saving")}
           </span>
         )}

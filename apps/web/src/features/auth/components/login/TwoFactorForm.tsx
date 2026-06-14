@@ -64,18 +64,18 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
       <div className="w-full max-w-sm mx-auto" style={{ animation: "fadeInUp 0.3s ease both" }}>
         <div className="mb-6">
           <button onClick={() => { setMode("otp"); onErrorClear(); setRecoveryCode(""); }}
-            className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-700 mb-4 transition-colors">
+            className="flex items-center gap-1.5 text-sm text-txt-3 hover:text-txt-1 mb-4 transition-colors">
             <ArrowLeft size={14} /> {t("login.twoFactor.recovery.backToVerify")}
           </button>
           <div className="mb-3">
             <Shield size={28} className="text-amber-500" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900">{t("login.twoFactor.recovery.title")}</h1>
-          <p className="text-gray-400 mt-1 text-sm">{t("login.twoFactor.recovery.description")}</p>
+          <h1 className="text-xl font-bold text-txt-1">{t("login.twoFactor.recovery.title")}</h1>
+          <p className="text-txt-3 mt-1 text-sm">{t("login.twoFactor.recovery.description")}</p>
         </div>
         <FormError message={error} className="mb-4" />
         <div className="mb-4">
-          <label className="text-sm font-medium text-gray-700 mb-2 block">{t("login.twoFactor.recovery.label")}</label>
+          <label className="text-sm font-medium text-txt-1 mb-2 block">{t("login.twoFactor.recovery.label")}</label>
           <input autoFocus className="input-field font-mono tracking-widest text-center text-lg"
             placeholder="A3F2C1B4E7" value={recoveryCode} maxLength={10}
             onChange={(e) => { onErrorClear(); setRecoveryCode(e.target.value.toUpperCase()); }}
@@ -95,14 +95,14 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <div className="relative inline-flex mb-2 -ml-1">
           <Shield size={28} className="text-primary-600" />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{t("login.twoFactor.title")}</h1>
-        <p className="text-gray-400 mt-1.5 text-sm leading-relaxed">
+        <h1 className="text-2xl font-bold text-txt-1 tracking-tight">{t("login.twoFactor.title")}</h1>
+        <p className="text-txt-3 mt-1.5 text-sm leading-relaxed">
           {method === "totp" ? (
             <>{t("login.twoFactor.totpDesc")}{" "}
-              <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>.</>
+              <span className="font-semibold text-txt-2 bg-ink-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>.</>
           ) : (
             <>{t("login.twoFactor.emailDesc")}{" "}
-              <span className="font-semibold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>
+              <span className="font-semibold text-txt-2 bg-ink-100 px-1.5 py-0.5 rounded-md text-xs font-mono">{email}</span>
               . {t("login.twoFactor.validFor")}.</>
           )}
         </p>
@@ -111,7 +111,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
       <div style={shake ? { animation: "shake 0.45s ease both" } : undefined}>
         <FormError message={error} className="mb-5" />
         <div className="mb-2">
-          <p className="text-sm font-medium text-gray-700 mb-3">{t("login.twoFactor.enterCode")}</p>
+          <p className="text-sm font-medium text-txt-1 mb-3">{t("login.twoFactor.enterCode")}</p>
           <div className="flex gap-2.5 justify-between">
             {digits.map((digit, i) => (
               <div key={i} className="relative flex-1">
@@ -136,20 +136,20 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
           <div className="mt-3 h-1 w-full rounded-full overflow-hidden bg-primary-500">
             <div className="h-full rounded-full transition-all duration-300 ease-out bg-primary-800" style={{ width: `${progress}%` }} />
           </div>
-          <p className="text-[11px] text-gray-400 mt-1.5 text-right">{filled}/6 {t("login.twoFactor.digits")}</p>
+          <p className="text-[11px] text-txt-3 mt-1.5 text-right">{filled}/6 {t("login.twoFactor.digits")}</p>
         </div>
 
         <div className="mt-5 space-y-3">
           <Button variant="primary" fullWidth size="lg" onClick={() => onSubmit(digits.join(""))} loading={loading} icon={<Check size={15} />}>
             {loading ? t("login.twoFactor.verifying") : t("login.twoFactor.confirmCode")}
           </Button>
-          <button type="button" onClick={onBack} className="w-full flex items-center justify-center gap-1.5 text-sm text-gray-400 hover:text-gray-700 transition-colors py-2 rounded-lg hover:bg-gray-50">
+          <button type="button" onClick={onBack} className="w-full flex items-center justify-center gap-1.5 text-sm text-txt-3 hover:text-txt-1 transition-colors py-2 rounded-lg hover:bg-ink-100">
             <ArrowLeft size={14} /> {t("login.twoFactor.backToLogin")}
           </button>
         </div>
       </div>
 
-      <div className="mt-6 text-xs text-center text-gray-400 leading-relaxed">
+      <div className="mt-6 text-xs text-center text-txt-3 leading-relaxed">
         {method === "totp" ? (
           <p>{t("login.twoFactor.noAppAccess")}{" "}
             <button onClick={() => { setMode("recovery"); onErrorClear(); }} className="text-primary-600 hover:underline font-medium">

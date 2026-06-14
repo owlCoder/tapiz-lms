@@ -34,8 +34,8 @@ export function MobileDrawerBottomBar({
                 active
                   ? "text-primary-600 drop-shadow-sm"
                   : locked
-                    ? "text-gray-500 opacity-70 hover:text-gray-600"
-                    : "text-gray-700 hover:text-primary-500"
+                    ? "text-txt-2 opacity-70 hover:text-txt-2"
+                    : "text-txt-1 hover:text-primary-500"
               }`}
             >
               <MobileNavIcon
@@ -50,7 +50,7 @@ export function MobileDrawerBottomBar({
         })}
         <button
           onClick={onMoreOpen}
-          className="flex flex-col items-center gap-1 rounded-lg px-2 py-1 text-gray-700 transition-colors hover:text-primary-500"
+          className="flex flex-col items-center gap-1 rounded-lg px-2 py-1 text-txt-1 transition-colors hover:text-primary-500"
         >
           <span className="flex h-7 w-7 items-center justify-center">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

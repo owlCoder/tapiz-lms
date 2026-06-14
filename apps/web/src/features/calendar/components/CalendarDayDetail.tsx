@@ -14,11 +14,11 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
     return (
       <div className="p-4 h-full flex items-center justify-center text-center">
         <div className="space-y-2">
-          <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center mx-auto">
-            <Calendar size={18} className="text-gray-400" />
+          <div className="w-10 h-10 rounded-full bg-ink-100 flex items-center justify-center mx-auto">
+            <Calendar size={18} className="text-txt-3" />
           </div>
-          <p className="text-sm text-gray-400">{t("shared.noDateSelected")}</p>
-          <p className="text-xs text-gray-300">{t("shared.clickDate")}</p>
+          <p className="text-sm text-txt-3">{t("shared.noDateSelected")}</p>
+          <p className="text-xs text-txt-3">{t("shared.clickDate")}</p>
         </div>
       </div>
     );
@@ -27,7 +27,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
   return (
     <div className="p-4 h-full">
       <div className="mb-3">
-        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+        <p className="text-xs font-semibold text-txt-2 uppercase tracking-wider">
           {selectedDate.toLocaleDateString(dateLocale(), { day: "numeric", month: "long", year: "numeric" })}
         </p>
       </div>
@@ -35,7 +35,7 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
         {sessions.map((session) => {
           const attended = attendedSessionIds.has(session.id);
           return (
-            <div key={session.id} className="rounded-xl border border-gray-300 bg-gray-50 p-3 space-y-2">
+            <div key={session.id} className="rounded-xl border border-border bg-ink-100 p-3 space-y-2">
               <div className="flex justify-between items-start gap-2">
                 <div className="min-w-0">
                   {session.subjectName && (
@@ -43,10 +43,10 @@ export function CalendarDayDetail<TSession extends MinimalSession>({
                       {session.subjectName}
                     </p>
                   )}
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-sm font-semibold text-txt-1">
                     {t("shared.sessionNumber", { number: session.sessionNumber })}
                   </p>
-                  <p className="text-xs text-gray-400 mt-0.5">
+                  <p className="text-xs text-txt-3 mt-0.5">
                     {new Date(session.createdAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>

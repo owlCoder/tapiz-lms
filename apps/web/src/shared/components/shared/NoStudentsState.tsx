@@ -11,9 +11,9 @@ export function NoStudentsState({ message, className = "py-8" }: Props) {
   return (
     <div className={`flex flex-col items-center justify-center text-center ${className}`}>
       <div className="w-10 h-10 rounded-full flex items-center justify-center mb-2">
-        <Users size={28} className="text-gray-400" />
+        <Users size={28} className="text-txt-3" />
       </div>
-      <p className="text-sm text-gray-500">{message ?? t("shared.noStudents")}</p>
+      <p className="text-sm text-txt-2">{message ?? t("shared.noStudents")}</p>
     </div>
   );
 }

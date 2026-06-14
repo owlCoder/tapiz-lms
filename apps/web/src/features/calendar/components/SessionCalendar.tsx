@@ -137,10 +137,10 @@ export function SessionCalendar<TSession extends MinimalSession>({
 
   return (
     <div className="card overflow-hidden p-0">
-      <div className="flex flex-col md:flex-row md:divide-x md:divide-gray-100">
+      <div className="flex flex-col md:flex-row md:divide-x md:divide-border">
 
         {/* Left: calendar grid */}
-        <div className="md:w-2/5 min-w-0 border-r border-gray-300">
+        <div className="md:w-2/5 min-w-0 border-r border-border">
           <CalendarHeader
             year={year}
             month={month}
@@ -156,7 +156,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
 
           {loading ? (
             <div className="px-3 py-10 flex items-center justify-center">
-              <span className="text-xs text-gray-400">Učitavanje termina...</span>
+              <span className="text-xs text-txt-3">Učitavanje termina...</span>
             </div>
           ) : (
             <div className="px-2 pt-2 pb-1.5">
@@ -165,7 +165,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
                   <div
                     key={w}
                     className={`text-center text-[9px] font-semibold py-1 uppercase tracking-wider ${
-                      i >= 5 ? "text-gray-400" : "text-primary-500"
+                      i >= 5 ? "text-txt-3" : "text-primary-500"
                     }`}
                   >
                     {w}

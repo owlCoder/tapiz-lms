@@ -78,7 +78,7 @@ export function ReportsTab() {
 
   if (!loaded && !loading) {
     return (
-      <div className="card text-center py-16 text-gray-400">
+      <div className="card text-center py-16 text-txt-3">
         <FileText size={44} className="mx-auto mb-3 opacity-30" />
         <p className="font-medium">{t("reports.hint")}</p>
         <p className="text-sm mt-1">{t("reports.hintSub")}</p>
@@ -115,12 +115,12 @@ export function ReportsTab() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
+        <div className="flex gap-1 bg-ink-100 p-1 rounded-xl">
           {(["weekly", "monthly"] as Period[]).map((p) => (
             <button
               key={p}
               onClick={() => handlePeriodChange(p)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${period === p ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${period === p ? "bg-ink-200 text-txt-1 shadow-sm" : "text-txt-2 hover:text-txt-1"}`}
             >
               {p === "weekly" ? <CalendarWeek size={14} /> : <CalendarMonth size={14} />}
               {p === "weekly" ? t("reports.weekly") : t("reports.monthly")}
@@ -134,18 +134,18 @@ export function ReportsTab() {
 
       {availableSessionTypes.size > 1 && (
         <div className="flex flex-wrap gap-2 items-center">
-          <span className="text-xs text-gray-400 font-medium shrink-0">{t("reports.sessionType")}</span>
+          <span className="text-xs text-txt-3 font-medium shrink-0">{t("reports.sessionType")}</span>
           <button
             onClick={() => setSessionTypeFilter(null)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${sessionTypeFilter === null ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${sessionTypeFilter === null ? "bg-ink-400 text-txt-1" : "bg-ink-100 text-txt-2 hover:bg-ink-200"}`}
           >
             {t("reports.allTypes")}
           </button>
           {ALL_SESSION_TYPES.filter((tt) => availableSessionTypes.has(tt)).map((tt) => {
             const isActive = sessionTypeFilter === tt;
             const cls = isActive
-              ? TYPE_ACTIVE_COLORS[tt] ?? "bg-gray-200 text-gray-800 ring-1 ring-gray-400"
-              : (TYPE_COLORS[tt] ?? "bg-gray-100 text-gray-600") + " opacity-70 hover:opacity-100";
+              ? TYPE_ACTIVE_COLORS[tt] ?? "bg-ink-200 text-txt-1 ring-1 ring-border"
+              : (TYPE_COLORS[tt] ?? "bg-ink-100 text-txt-2") + " opacity-70 hover:opacity-100";
             return (
               <button key={tt} onClick={() => setSessionTypeFilter(isActive ? null : tt)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${cls}`}
@@ -170,7 +170,7 @@ export function ReportsTab() {
       )}
 
       {filteredReports.length === 0 ? (
-        <div className="card text-center py-12 text-gray-400">
+        <div className="card text-center py-12 text-txt-3">
           <p>
             {sessionTypeFilter
               ? t("reports.emptyType", { type: sessionTypeFilter })
@@ -181,7 +181,7 @@ export function ReportsTab() {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             {sessionTypeFilter && (
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-txt-3">
                 {t("reports.countType", { count: filteredReports.length, type: sessionTypeFilter })}
               </span>
             )}

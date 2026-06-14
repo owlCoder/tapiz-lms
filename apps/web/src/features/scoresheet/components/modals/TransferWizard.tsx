@@ -143,8 +143,8 @@ export function TransferWizard({ sheet, onClose, onDone }: {
           <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
             <Check size={28} className="text-green-600" />
           </div>
-          <p className="text-lg font-semibold text-gray-900">{t("transfer.done")}</p>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-lg font-semibold text-txt-1">{t("transfer.done")}</p>
+          <p className="text-sm text-txt-2 mt-1">
             {t("transfer.transferredCount", { count: "" }).split("<bold>")[0]}
             <span className="font-bold text-emerald-600">{result.transferred}</span>
             {t("transfer.transferredCount", { count: "" }).split("</bold>")[1]}
@@ -156,21 +156,21 @@ export function TransferWizard({ sheet, onClose, onDone }: {
       ) : step === "students" ? (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-gray-600">{t("transfer.studentsLabel")} ({selectedIds.size}/{studentRows.length})</p>
+            <p className="text-xs font-medium text-txt-2">{t("transfer.studentsLabel")} ({selectedIds.size}/{studentRows.length})</p>
             <div className="flex gap-2">
               <button onClick={selectAll}   className="text-xs text-primary-600 hover:underline">{t("transfer.selectAll")}</button>
-              <span className="text-gray-300">·</span>
-              <button onClick={deselectAll} className="text-xs text-gray-500 hover:underline">{t("transfer.deselectAll")}</button>
+              <span className="text-txt-3">·</span>
+              <button onClick={deselectAll} className="text-xs text-txt-2 hover:underline">{t("transfer.deselectAll")}</button>
             </div>
           </div>
 
           <div className="max-h-64 overflow-y-auto space-y-1 pr-1">
             {studentRows.length === 0 ? (
-              <p className="text-xs text-gray-400 py-2">{t("transfer.noStudents")}</p>
+              <p className="text-xs text-txt-3 py-2">{t("transfer.noStudents")}</p>
             ) : studentRows.map(r => (
               <label
                 key={r.studentId}
-                className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-gray-50 cursor-pointer select-none"
+                className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-ink-100 cursor-pointer select-none"
               >
                 <input
                   type="checkbox"
@@ -178,9 +178,9 @@ export function TransferWizard({ sheet, onClose, onDone }: {
                   onChange={() => toggleStudent(r.studentId)}
                   className="accent-primary-600"
                 />
-                <span className="flex-1 text-xs text-gray-800 truncate">
+                <span className="flex-1 text-xs text-txt-1 truncate">
                   {r.studentName ?? `ID ${r.studentId}`}
-                  {r.indexNumber && <span className="ml-1 text-gray-400">({r.indexNumber})</span>}
+                  {r.indexNumber && <span className="ml-1 text-txt-3">({r.indexNumber})</span>}
                 </span>
                 {r.hasExistingValue && (
                   <Badge variant="warning">{t("transfer.alreadyHasPoints")}</Badge>
@@ -212,7 +212,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
       ) : (
         <div className="space-y-5">
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1.5">{t("transfer.sourceLabel")}</label>
+            <label className="block text-xs font-medium text-txt-2 mb-1.5">{t("transfer.sourceLabel")}</label>
             {loadingAll ? (
               <Skeleton className="h-9 w-full rounded-lg" />
             ) : (
@@ -245,13 +245,13 @@ export function TransferWizard({ sheet, onClose, onDone }: {
 
           {sourceSheet && !loadingSrc && (
             <div>
-              <p className="text-xs font-medium text-gray-600 mb-2">{t("transfer.mappingLabel")}</p>
-              {srcCols.length === 0 && <p className="text-xs text-gray-400">{t("transfer.noNumericCols")}</p>}
+              <p className="text-xs font-medium text-txt-2 mb-2">{t("transfer.mappingLabel")}</p>
+              {srcCols.length === 0 && <p className="text-xs text-txt-3">{t("transfer.noNumericCols")}</p>}
               <div className="space-y-2">
                 {srcCols.map(sc => (
                   <div key={sc.id} className="flex items-center gap-3">
-                    <div className="flex-1 text-xs bg-gray-50 border border-gray-200 rounded px-2 py-1.5 truncate">{sc.name}</div>
-                    <ArrowRight size={16} className="text-gray-400 shrink-0" />
+                    <div className="flex-1 text-xs bg-ink-100 border border-border rounded px-2 py-1.5 truncate">{sc.name}</div>
+                    <ArrowRight size={16} className="text-txt-3 shrink-0" />
                     <select
                       className="flex-1 input-field text-xs py-1.5"
                       value={mapping[sc.id] ?? ""}

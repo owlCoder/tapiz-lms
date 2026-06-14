@@ -20,12 +20,12 @@ export function NewSheetModal({ onClose, onCreate }: {
     <BaseModal isOpen onClose={onClose} title={t("modal.title")} subtitle={t("modal.subtitle")} icon={<Plus size={18} className="text-primary-600" />}>
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">{t("modal.nameLabel")}</label>
+          <label className="block text-xs font-medium text-txt-2 mb-1">{t("modal.nameLabel")}</label>
           <input className="input-field" placeholder={t("modal.namePlaceholder")} value={name}
             onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleCreate()} />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">{t("modal.yearLabel")}</label>
+          <label className="block text-xs font-medium text-txt-2 mb-1">{t("modal.yearLabel")}</label>
           <input className="input-field" placeholder={t("modal.yearPlaceholder")} value={year}
             onChange={(e) => setYear(e.target.value)} />
         </div>

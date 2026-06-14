@@ -31,12 +31,12 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
     enabled: facultyId !== null,
   });
 
-  const inputCls = "w-full border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-100 appearance-none";
+  const inputCls = "w-full border border-border bg-ink-100 px-3.5 py-2.5 text-sm text-txt-1 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-100 appearance-none";
 
   return (
     <div className="space-y-4 animate-fade-in-up">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.institution.university", "University")}</label>
+        <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.institution.university", "University")}</label>
         <SelectWrapper icon={<Book size={16} />}>
           <select
             className={`${inputCls} pl-10 pr-8`}
@@ -57,7 +57,7 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.institution.faculty", "Faculty")}</label>
+        <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.institution.faculty", "Faculty")}</label>
         <SelectWrapper icon={<Book size={16} />}>
           <select
             className={`${inputCls} pl-10 pr-8`}
@@ -75,11 +75,11 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             ))}
           </select>
         </SelectWrapper>
-        {loadingFac && <p className="mt-1 text-xs text-gray-400 font-mono">{t("register.institution.loading", "Loading...")}</p>}
+        {loadingFac && <p className="mt-1 text-xs text-txt-3 font-mono">{t("register.institution.loading", "Loading...")}</p>}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">{t("register.fields.major", "Study program")}</label>
+        <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("register.fields.major", "Study program")}</label>
         <SelectWrapper icon={<Book size={16} />}>
           <select
             className={`${inputCls} pl-10 pr-8`}
@@ -99,12 +99,12 @@ export function Step1Institution({ form, set }: { form: RegisterForm; set: (k: s
             ))}
           </select>
         </SelectWrapper>
-        {loadingSp && <p className="mt-1 text-xs text-gray-400 font-mono">{t("register.institution.loading", "Loading...")}</p>}
+        {loadingSp && <p className="mt-1 text-xs text-txt-3 font-mono">{t("register.institution.loading", "Loading...")}</p>}
         {errorSp && (
           <p className="mt-1 text-xs text-red-500 font-mono">{t("register.institution.loadError", "Failed to load study programs. Please try again.")}</p>
         )}
         {form.facultyId && !loadingSp && !errorSp && studyPrograms.length === 0 && (
-          <p className="mt-1 text-xs text-gray-400 font-mono">{t("register.institution.noPrograms", "No study programs available for this faculty.")}</p>
+          <p className="mt-1 text-xs text-txt-3 font-mono">{t("register.institution.noPrograms", "No study programs available for this faculty.")}</p>
         )}
       </div>
     </div>
