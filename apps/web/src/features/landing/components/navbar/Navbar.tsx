@@ -40,6 +40,7 @@ export function Navbar() {
   };
 
   return (
+    <>
     <header className="lp-header">
       <div className="lp-container lp-nav-shell">
         <Brand />
@@ -75,7 +76,16 @@ export function Navbar() {
           </button>
         </div>
       </div>
+    </header>
 
+      {open && (
+        <button
+          type="button"
+          className="lp-mobile-scrim"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+        />
+      )}
       {open && (
         <div className="lp-mobile-drawer" role="dialog" aria-label={t("navbar.menu")}>
           <nav aria-label="Mobile landing navigation">
@@ -93,6 +103,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

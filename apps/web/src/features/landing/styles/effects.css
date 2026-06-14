@@ -237,7 +237,9 @@ html:not(.dark) .lp-page {
 .lp-header {
   position: sticky;
   top: 0;
-  z-index: 90;
+  /* Above the scrim (100) and drawer (120) so the bar stays crisp + clickable
+     while the rest of the page is dimmed/blurred behind the open menu. */
+  z-index: 130;
   border-bottom: 1px solid var(--lp-border);
   background: color-mix(in srgb, var(--color-ink-000) 72%, transparent);
   backdrop-filter: blur(20px) saturate(140%);
@@ -326,13 +328,15 @@ html:not(.dark) .lp-page {
   place-items: center;
   width: 2.4rem;
   height: 2.4rem;
-  border: 1px solid var(--lp-border);
+  border: 0;
   border-radius: 10px;
-  background: var(--lp-surface);
+  background: transparent;
   color: var(--lp-text);
   cursor: pointer;
-  transition: border-color .16s ease, background-color .16s ease;
+  transition: color .16s ease, background-color .16s ease;
 }
+
+.lp-mobile-menu:hover { background: var(--lp-accent-soft); color: var(--lp-accent); }
 
 .lp-icon-button:hover,
 .lp-mobile-menu:hover {
@@ -394,18 +398,43 @@ html:not(.dark) .lp-page {
 .lp-theme-toggle.is-light .lp-theme-sun,
 .lp-theme-toggle.is-dark .lp-theme-moon { opacity: 1; transform: scale(1); }
 
-/* mobile drawer */
+/* Scrim behind the open mobile drawer — dim + blur the whole page. Sits above
+   page content (z 100), below the drawer (120) and the header (130) so the bar
+   stays crisp while everything else blurs. */
+.lp-mobile-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--color-ink-000) 55%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: lpScrimIn .2s ease;
+}
+
+@keyframes lpScrimIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* mobile drawer — full-width sheet below the bar; height follows content so the
+   blurred page stays visible underneath (no card side-edges, no full height). */
 .lp-mobile-drawer {
   position: fixed;
-  inset: 4.25rem .75rem auto;
+  inset: 4.25rem 0 auto 0;
   z-index: 120;
   display: grid;
   gap: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--lp-border-hi);
-  border-radius: var(--lp-radius);
+  padding: 1.25rem var(--lp-pad) calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 4.25rem);
+  border: 0;
+  border-bottom: 1px solid var(--lp-border);
+  border-radius: 0;
   background: var(--lp-surface-solid);
   box-shadow: var(--lp-shadow-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   animation: lpDrawerIn .22s ease;
 }
 
