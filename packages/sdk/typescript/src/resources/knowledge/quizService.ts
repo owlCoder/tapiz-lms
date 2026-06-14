@@ -1,0 +1,79 @@
+import apiClient from "../../client/apiClient";
+import type { PageResult } from "../../shared/types/pagination";
+import type {
+  QuizSummaryDto,
+  QuizDetailDto,
+  QuizAttemptStartDto,
+  AttemptResultDto,
+  QuizResultsSummaryDto,
+  QuizQuestionStatsDto,
+} from "../../contracts/knowledge/models/Quiz";
+
+// ── Quizzes ────────────────────────────────────────────────────────────────────
+export const quizService = {
+  list: (subjectId: number, page = 1, limit = 10) =>
+    apiClient.get<PageResult<QuizSummaryDto>>(`/knowledge/quizzes/subject/${subjectId}?page=${page}&limit=${limit}`),
+
+  get: (quizId: number) =>
+    apiClient.get<QuizDetailDto>(`/knowledge/quizzes/${quizId}`),
+
+  create: (subjectId: number, data: {
+    title: string;
+    questionIds: number[];
+    opensAt?: string;
+    closesAt?: string;
+    durationMinutes?: number;
+    maxAttempts?: number;
+    shuffleQuestions?: boolean;
+    shuffleOptions?: boolean;
+    showResultsAfter?: "submission" | "closing";
+    showDetailedResults?: boolean;
+    scoreColumnId?: number;
+    penaltyPercent?: number;
+    drawCount?: number;
+  }) => apiClient.post<QuizDetailDto>(`/knowledge/quizzes/subject/${subjectId}`, data),
+
+  update: (quizId: number, data: Partial<{
+    title: string;
+    questionIds: number[];
+    opensAt: string | null;
+    closesAt: string | null;
+    durationMinutes: number | null;
+    maxAttempts: number;
+    shuffleQuestions: boolean;
+    shuffleOptions: boolean;
+    showResultsAfter: "submission" | "closing";
+    showDetailedResults: boolean;
+    scoreColumnId: number | null;
+    penaltyPercent: number | null;
+    drawCount: number | null;
+  }>) => apiClient.patch<QuizDetailDto>(`/knowledge/quizzes/${quizId}`, data),
+
+  delete: (quizId: number) =>
+    apiClient.delete<{ message: string }>(`/knowledge/quizzes/${quizId}`),
+
+  getResults: (quizId: number) =>
+    apiClient.get<QuizResultsSummaryDto>(`/knowledge/quizzes/${quizId}/results`),
+
+  getQuestionStats: (quizId: number) =>
+    apiClient.get<QuizQuestionStatsDto>(`/knowledge/quizzes/${quizId}/question-stats`),
+
+  // Student
+  start: (quizId: number) =>
+    apiClient.post<QuizAttemptStartDto>(`/knowledge/quizzes/${quizId}/start`, {}),
+
+  saveDraft: (attemptId: number, answers: Record<number, number[]>) =>
+    apiClient.patch<{ ok: boolean }>(`/knowledge/attempts/${attemptId}/draft`, { answers }),
+
+  submit: (attemptId: number, answers: { questionId: number; selectedOptions: number[] }[]) =>
+    apiClient.post<AttemptResultDto>(`/knowledge/attempts/${attemptId}/submit`, { answers }),
+
+  getResult: (attemptId: number) =>
+    apiClient.get<AttemptResultDto>(`/knowledge/attempts/${attemptId}/result`),
+
+  getMyAttempts: (quizId: number) =>
+    apiClient.get<AttemptResultDto[]>(`/knowledge/quizzes/${quizId}/my-attempts`),
+
+  getAttemptResultForAssistant: (attemptId: number) =>
+    apiClient.get<AttemptResultDto>(`/knowledge/attempts/${attemptId}/result-assistant`),
+};

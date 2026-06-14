@@ -1,4 +1,5 @@
-import { PLAN_ACCENTS, type PlanType } from "./planConfig";
+import type { PlanType } from "./planConfig";
+import { PLAN_ACCENTS } from "./planConfigDisplay";
 
 export interface PlanDef {
   type: PlanType;

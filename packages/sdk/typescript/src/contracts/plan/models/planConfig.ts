@@ -76,18 +76,6 @@ export const PLAN_FEATURES: Record<PlanType, PlanFeature[]> = {
   institution: FALLBACK_PLAN_CATALOG.limits.institution.features,
 };
 
-export const PLAN_LABELS: Record<PlanType, string> = {
-  starter: "Starter",
-  pro: "Pro",
-  institution: "Campus",
-};
-
-export const PLAN_ACCENTS: Record<PlanType, string> = {
-  starter: "#378ADD",
-  pro: "var(--color-primary-300)",
-  institution: "#534AB7",
-};
-
 export interface PlanDefinitionDto {
   id: number;
   name: string;
