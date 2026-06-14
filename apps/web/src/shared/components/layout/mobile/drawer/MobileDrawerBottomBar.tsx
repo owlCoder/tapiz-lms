@@ -32,7 +32,7 @@ export function MobileDrawerBottomBar({
               onClick={onClose}
               className={`flex flex-col items-center gap-1 rounded-lg px-2 py-1 transition-all ${
                 active
-                  ? "text-primary-600 drop-shadow-sm"
+                  ? "text-primary-300 drop-shadow-sm"
                   : locked
                     ? "text-txt-2 opacity-70 hover:text-txt-2"
                     : "text-txt-1 hover:text-primary-500"
