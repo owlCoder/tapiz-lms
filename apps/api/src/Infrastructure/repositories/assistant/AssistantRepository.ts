@@ -78,7 +78,8 @@ export class AssistantRepository implements IAssistantRepository {
       await this.db.update(assistants).set({ lastLoginAt }).where(eq(assistants.id, id));
       return Ok(undefined);
     } catch (err) {
-      getAppLogger().error("[AssistantRepository.updateLastLogin]", err);
+      // Best-effort timestamp; a failure here must not read as a hard error.
+      getAppLogger().warn("[AssistantRepository.updateLastLogin]", err);
       return Err("Greška pri ažuriranju poslednje prijave", StatusByCode[ErrorCode.INTERNAL]);
     }
   }
