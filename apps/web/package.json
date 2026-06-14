@@ -26,7 +26,7 @@
     "@tanstack/react-query": "^5.101.0",
     "@tanstack/react-virtual": "^3.14.2",
     "@tapizlabs/sdk": "0.1.14",
-    "@tapizlabs/ui": "^0.2.12",
+    "@tapizlabs/ui": "^0.2.13",
     "@tiptap/extension-bubble-menu": "3.25.0",
     "@tiptap/extension-color": "3.25.0",
     "@tiptap/extension-floating-menu": "3.25.0",

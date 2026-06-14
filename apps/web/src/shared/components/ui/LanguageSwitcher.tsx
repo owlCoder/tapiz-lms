@@ -1,5 +1,6 @@
 import { useNamespace } from '../../../i18n/useNamespace'
 import { useState, useRef, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useLanguage, type Language } from '../../hooks/useLanguage'
 import { Globe } from '@tapizlabs/ui'
 
@@ -28,10 +29,12 @@ interface LanguageSwitcherProps {
 }
 
 const dropdownStyle: React.CSSProperties = {
-  background: 'var(--color-ink-200)',
+  background: 'color-mix(in srgb, var(--color-ink-200) 92%, transparent)',
   border: '1px solid var(--color-border-hi)',
   borderTop: '2px solid var(--color-primary-300)',
   boxShadow: '0 16px 48px -8px rgba(0,0,0,0.45)',
+  backdropFilter: 'blur(18px) saturate(145%)',
+  WebkitBackdropFilter: 'blur(18px) saturate(145%)',
 }
 
 function OptionRow({ opt, language, onSelect }: { opt: Option; language: Language; onSelect: () => void }) {
@@ -61,6 +64,9 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
   const { language, setLanguage } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const [menuStyle, setMenuStyle] = useState<React.CSSProperties | null>(null)
 
   const OPTIONS: Option[] = [
     { value: 'sr',      label: t('language.sr'),       short: t('language.srShort') },
@@ -74,17 +80,68 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
 
   useEffect(() => {
     function onClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+      const target = e.target as Node
+      if (ref.current?.contains(target) || menuRef.current?.contains(target)) return
+      setOpen(false)
     }
     document.addEventListener('mousedown', onClickOutside)
     return () => document.removeEventListener('mousedown', onClickOutside)
   }, [])
+
+  useEffect(() => {
+    if (!open) return
+
+    const updatePosition = () => {
+      const trigger = buttonRef.current
+      const menu = menuRef.current
+      if (!trigger || !menu) return
+
+      const rect = trigger.getBoundingClientRect()
+      const menuWidth = Math.max(menu.offsetWidth, variant === 'full' ? 160 : 176)
+      const menuHeight = menu.offsetHeight
+      const spaceBelow = window.innerHeight - rect.bottom - 8
+      const spaceAbove = rect.top - 8
+      const openUp = spaceBelow < menuHeight && spaceAbove > spaceBelow
+      const top = openUp ? Math.max(8, rect.top - menuHeight - 8) : Math.min(window.innerHeight - menuHeight - 8, rect.bottom + 8)
+      const leftBase = variant === 'full' ? rect.right - menuWidth : rect.left
+      const left = Math.min(window.innerWidth - menuWidth - 8, Math.max(8, leftBase))
+
+      setMenuStyle({
+        ...dropdownStyle,
+        position: 'fixed',
+        top,
+        left,
+        minWidth: menuWidth,
+        zIndex: 400,
+      })
+    }
+
+    const rafId = window.requestAnimationFrame(updatePosition)
+    window.addEventListener('resize', updatePosition)
+    window.addEventListener('scroll', updatePosition, true)
+
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      window.removeEventListener('resize', updatePosition)
+      window.removeEventListener('scroll', updatePosition, true)
+    }
+  }, [open, variant])
+
+  const dropdown = open ? createPortal(
+    <div ref={menuRef} style={menuStyle ?? { ...dropdownStyle, position: 'fixed', visibility: 'hidden', zIndex: 400 }}>
+      {OPTIONS.map(opt => (
+        <OptionRow key={opt.value} opt={opt} language={language} onSelect={() => { setLanguage(opt.value); setOpen(false) }} />
+      ))}
+    </div>,
+    document.body,
+  ) : null
 
   // Compact sidebar-collapsed variant: globe badge only, dropdown opens upward
   if (collapsed) {
     return (
       <div ref={ref} className="relative flex justify-center">
         <button
+          ref={buttonRef}
           onClick={() => setOpen(o => !o)}
           title={t('language.label')}
           className="flex items-center justify-center w-8 h-8 rounded-md transition-colors duration-150"
@@ -92,16 +149,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
         >
           <Globe size={15} />
         </button>
-        {open && (
-          <div
-            className="absolute bottom-full mb-1 ml-20 z-50 min-w-52 overflow-hidden"
-            style={dropdownStyle}
-          >
-            {OPTIONS.map(opt => (
-              <OptionRow key={opt.value} opt={opt} language={language} onSelect={() => { setLanguage(opt.value); setOpen(false) }} />
-            ))}
-          </div>
-        )}
+        {dropdown}
       </div>
     )
   }
@@ -111,6 +159,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
     return (
       <div ref={ref} className="relative">
         <button
+          ref={buttonRef}
           onClick={() => setOpen(o => !o)}
           title={t('language.label')}
           className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold transition-colors duration-150"
@@ -120,16 +169,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
           <span className="font-mono text-xs font-bold">{current.short}</span>
           <ChevronIcon open={open} />
         </button>
-        {open && (
-          <div
-            className="absolute bottom-full mb-1 left-0 z-50 min-w-44 overflow-hidden"
-            style={dropdownStyle}
-          >
-            {OPTIONS.map(opt => (
-              <OptionRow key={opt.value} opt={opt} language={language} onSelect={() => { setLanguage(opt.value); setOpen(false) }} />
-            ))}
-          </div>
-        )}
+        {dropdown}
       </div>
     )
   }
@@ -138,6 +178,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
   return (
     <div ref={ref} className="relative">
       <button
+        ref={buttonRef}
         onClick={() => setOpen(o => !o)}
         className="flex items-center gap-1.5 px-2.5 py-1.5 text-sm transition-colors duration-150"
         style={{ color: open ? 'var(--color-txt-1)' : 'var(--color-txt-3)', background: 'transparent', border: 'none', cursor: 'pointer' }}
@@ -146,16 +187,7 @@ export function LanguageSwitcher({ variant = 'full', collapsed = false }: Langua
         <span className="font-mono text-xs font-bold">{current.short}</span>
         <ChevronIcon open={open} />
       </button>
-      {open && (
-        <div
-          className="absolute top-full right-0 mt-2 z-50 min-w-40 overflow-hidden"
-          style={dropdownStyle}
-        >
-          {OPTIONS.map(opt => (
-            <OptionRow key={opt.value} opt={opt} language={language} onSelect={() => { setLanguage(opt.value); setOpen(false) }} />
-          ))}
-        </div>
-      )}
+      {dropdown}
     </div>
   )
 }

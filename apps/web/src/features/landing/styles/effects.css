@@ -199,7 +199,10 @@ html:not(.dark) .lp-page {
 }
 
 .lp-page .btn-primary,
-.lp-page .btn-secondary { box-shadow: none; }
+.lp-page .btn-secondary {
+  box-shadow: none;
+  border-color: transparent !important;
+}
 
 .lp-btn:hover { transform: translateY(-2px); }
 
