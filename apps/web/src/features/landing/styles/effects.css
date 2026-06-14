@@ -237,10 +237,18 @@ html:not(.dark) .lp-page {
 .lp-header {
   position: sticky;
   top: 0;
-  z-index: 90;
+  /* Above the mobile drawer (110) so the bar's logo + theme + close stay on top
+     and there is never a duplicated logo/close. */
+  z-index: 130;
   border-bottom: 1px solid var(--lp-border);
   background: color-mix(in srgb, var(--color-ink-000) 72%, transparent);
   backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* When the mobile drawer is open the bar must be opaque so the drawer behind it
+   doesn't bleed through (the bar still owns logo + theme + close). */
+body.lp-drawer-open .lp-header {
+  background: var(--lp-surface-solid);
 }
 
 .lp-nav-shell {
@@ -248,7 +256,7 @@ html:not(.dark) .lp-page {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
-  min-height: 4.25rem;
+  min-height: var(--lp-header-h, 4.25rem);
 }
 
 .lp-brand {
@@ -395,17 +403,23 @@ html:not(.dark) .lp-page {
 .lp-theme-toggle.is-dark .lp-theme-moon { opacity: 1; transform: scale(1); }
 
 /* mobile drawer */
+/* Full-screen overlay below the header bar. The bar (logo + theme + close)
+   stays on top via a higher z-index, so the drawer shows only nav + language —
+   no duplicated logo or close button. */
 .lp-mobile-drawer {
   position: fixed;
-  inset: 4.25rem .75rem auto;
-  z-index: 120;
+  inset: 0;
+  z-index: 110;
   display: grid;
+  grid-template-rows: 1fr auto;
   gap: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--lp-border-hi);
-  border-radius: var(--lp-radius);
+  padding: calc(var(--lp-header-h, 4.25rem) + .5rem) var(--lp-pad) calc(1rem + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: 0;
   background: var(--lp-surface-solid);
-  box-shadow: var(--lp-shadow-lg);
+  box-shadow: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   animation: lpDrawerIn .22s ease;
 }
 
@@ -414,10 +428,11 @@ html:not(.dark) .lp-page {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* The drawer's own head is no longer needed — the header bar above stays
+   visible and owns the logo + theme toggle + close button. Hidden defensively
+   in case the markup still renders it. */
 .lp-mobile-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: none;
 }
 
 .lp-mobile-drawer nav {

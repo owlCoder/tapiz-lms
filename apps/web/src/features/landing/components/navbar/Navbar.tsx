@@ -29,7 +29,11 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    document.body.classList.toggle("lp-drawer-open", open);
+    return () => {
+      document.body.style.overflow = "";
+      document.body.classList.remove("lp-drawer-open");
+    };
   }, [open]);
 
   const handleThemeToggle = () => {
@@ -77,11 +81,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="lp-mobile-drawer" role="dialog" aria-label={t("navbar.menu")}>
-          <div className="lp-mobile-drawer-head">
-            <Brand />
-            <button type="button" className="lp-icon-button" aria-label="Close menu" onClick={() => setOpen(false)}><X size={18} /></button>
-          </div>
+        <div className="lp-mobile-drawer" role="dialog" aria-modal="true" aria-label={t("navbar.menu")}>
           <nav aria-label="Mobile landing navigation">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
