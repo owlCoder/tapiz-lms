@@ -41,7 +41,9 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     const fullResult = await this.assistantRepo.findById(candidate.id);
     if (!fullResult.ok) return fullResult;
     const assistant = fullResult.value;
-    await this.assistantRepo.updateLastLogin(assistant.id, new Date());
+    // Best-effort, non-critical write — launched before the response and never
+    // awaited so a slow/contended DB can't delay or fail login (hot path).
+    void this.assistantRepo.updateLastLogin(assistant.id, new Date());
     const { token, facultyLogoUrl } = await this.buildAssistantToken(assistant);
     return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName, facultyLogoUrl });
   }
@@ -54,7 +56,9 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     const assistant = result.value;
     if (!assistant || !assistant.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
 
-    await this.assistantRepo.updateLastLogin(assistant.id, new Date());
+    // Best-effort, non-critical write — launched before the response and never
+    // awaited so a slow/contended DB can't delay or fail login (hot path).
+    void this.assistantRepo.updateLastLogin(assistant.id, new Date());
     const { token, facultyLogoUrl } = await this.buildAssistantToken(assistant);
     return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName, facultyLogoUrl });
   }

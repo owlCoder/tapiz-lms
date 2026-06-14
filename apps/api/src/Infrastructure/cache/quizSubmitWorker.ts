@@ -12,7 +12,8 @@ export function startQuizSubmitFlushWorker(): void {
     if (flushRunning) return;
     flushRunning = true;
     try { await withTimeout(flushQuizSubmissions(), 2 * QUIZ_SUBMIT_FLUSH_INTERVAL_MS, "QuizSubmitBuffer flush"); }
-    catch (err) { getFlushLogger().error("QuizSubmitBuffer worker error", err); }
+    // Transient Redis/DB timeout — best-effort worker retries next interval, so warn (not error).
+    catch (err) { getFlushLogger().warn("QuizSubmitBuffer worker error (will retry next interval)", err); }
     finally { flushRunning = false; }
   }, QUIZ_SUBMIT_FLUSH_INTERVAL_MS);
   if (flushTimer.unref) flushTimer.unref();
