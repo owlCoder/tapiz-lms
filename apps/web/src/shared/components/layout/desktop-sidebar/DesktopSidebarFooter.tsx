@@ -47,19 +47,22 @@ export function DesktopSidebarFooter({
       {!collapsed && (
         <div className="mb-1.5 flex items-stretch justify-between gap-2 px-1 py-2">
           <div className="flex min-w-0 items-stretch gap-2">
-            <div className="my-auto grid h-7 w-7 shrink-0 place-items-center bg-primary-300 font-display text-[11px] font-bold text-ink-100">
+            <div
+              className="my-auto grid h-7 w-7 shrink-0 place-items-center bg-primary-300 font-display text-[11px] font-bold"
+              style={{ color: "#ffffff" }}
+            >
               {initials}
             </div>
             <div className="min-w-0">
               <div className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold text-txt-1">
                 {user?.firstName} {user?.lastName}
               </div>
-              <div className="mt-0.5 inline-flex items-center border border-primary-300/60 bg-primary-300 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-white uppercase dark:bg-transparent dark:text-primary-300">
+              <div className="mt-0.5 inline-flex items-center border border-primary-300/60 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-primary-300 uppercase">
                 {getRoleLabel(user, t)}
               </div>
               {institutionLabel && (
                 <div
-                  className="mt-1 inline-flex max-w-full items-center truncate border border-signal-400/50 bg-signal-400 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-white uppercase dark:bg-transparent dark:text-signal-400"
+                  className="mt-1 inline-flex max-w-full items-center truncate border border-signal-400/50 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-signal-400 uppercase"
                   title={institutionTooltip}
                 >
                   {institutionLabel}
@@ -83,7 +86,8 @@ export function DesktopSidebarFooter({
       {collapsed && (
         <div className="flex flex-col items-center gap-2 pb-1">
           <div
-            className="grid h-7 w-7 place-items-center bg-primary-300 font-display text-[11px] font-bold text-ink-100"
+            className="grid h-7 w-7 place-items-center bg-primary-300 font-display text-[11px] font-bold"
+            style={{ color: "#ffffff" }}
             title={[
               `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
               institutionLabel || undefined,
