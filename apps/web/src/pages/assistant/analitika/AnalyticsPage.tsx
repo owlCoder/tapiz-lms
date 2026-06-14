@@ -16,6 +16,11 @@ import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/An
 import { SkeletonTable } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { InfoBanner } from "@tapizlabs/ui";
+import {
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+  segmentedTabIconClass,
+} from "../../../shared/components/ui/segmentedTabStyles";
 
 export default function AnalyticsPage() {
   const { t } = useNamespace('analytics');
@@ -173,11 +178,14 @@ export default function AnalyticsPage() {
 
             <AnalyticsKpiRow stats={stats} matrix={matrix} stableEnrolledCount={stableEnrolledCount} absenceThreshold={absenceThreshold} />
 
-            <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit">
+            <div className={segmentedTabContainerClass}>
               {INNER_TABS.map(({ key, label, icon: Icon }) => (
                 <button key={key} onClick={() => setActiveTab(key)}
-                  className={`flex px-4 py-1.5 rounded-lg text-sm font-medium transition-all items-center gap-1.5 ${activeTab === key ? "bg-ink-100 text-txt-1 shadow-sm" : "text-txt-2 hover:text-txt-1"}`}>
-                  <Icon size={14} />{label}
+                  className={segmentedTabButtonClass({ active: activeTab === key })}>
+                  <span className={segmentedTabIconClass(activeTab === key)}>
+                    <Icon size={14} />
+                  </span>
+                  {label}
                 </button>
               ))}
             </div>

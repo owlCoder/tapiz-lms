@@ -18,6 +18,11 @@ import { AttendanceMatrixRow } from "../../../shared/models/AttendanceStats";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { PlanGate } from "../../../features/plan";
+import {
+  segmentedTabBadgeClass,
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+} from "../../../shared/components/ui/segmentedTabStyles";
 
 type CompareGroup = "both" | "only-a" | "only-b" | "neither";
 const PAGE_SIZE = 12;
@@ -200,20 +205,16 @@ export default function SessionComparisonPage() {
             {/* Student list card with tabs */}
             <div className="card">
               {/* Tabs */}
-              <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-ink-100 p-1 sm:flex">
+              <div className={`mb-4 grid grid-cols-2 sm:flex ${segmentedTabContainerClass}`}>
                 {TAB_CONFIG.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => handleGroupChange(tab.id)}
-                    className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium transition-all sm:flex-1 ${
-                      activeGroup === tab.id
-                        ? "bg-ink-100 text-txt-1 shadow-sm"
-                        : "text-txt-2 hover:text-txt-1"
-                    }`}
+                    className={`${segmentedTabButtonClass({ active: activeGroup === tab.id })} justify-center px-2 sm:flex-1`}
                   >
                     <span className="truncate">{t(tab.labelKey)}</span>
-                    <span className={`shrink-0 text-xs px-1.5 py-0.5 rounded-full font-semibold ${
-                      activeGroup === tab.id ? tab.badgeActive : "bg-ink-200 text-txt-2"
+                    <span className={`shrink-0 rounded-full border px-1.5 py-[2px] text-xs font-semibold ${
+                      activeGroup === tab.id ? tab.badgeActive : segmentedTabBadgeClass(false)
                     }`}>
                       {counts[tab.id]}
                     </span>
@@ -266,3 +267,5 @@ export default function SessionComparisonPage() {
     </Layout>
   );
 }
+
+

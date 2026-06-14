@@ -13,6 +13,11 @@ import { useMySubjects } from "../../../features/subjects";
 import { ExamDrawView, QuestionBankList, QuizList } from "../../../features/knowledge";
 import { PracticalActivityList } from "../../../features/knowledge";
 import { PlanGate } from "../../../features/plan/PlanGate";
+import {
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+  segmentedTabIconClass,
+} from "../../../shared/components/ui/segmentedTabStyles";
 
 type KnowledgeTab = "banks" | "quizzes" | "practical" | "examDraw";
 
@@ -72,7 +77,7 @@ export default function KnowledgePage() {
             {resolvedId && resolvedSubject && (
               <div className="flex flex-col gap-4">
                 <div className="max-w-full overflow-x-auto">
-                  <div className="flex w-fit min-w-full flex-wrap gap-1 rounded-xl bg-ink-100 p-1">
+                  <div className={`${segmentedTabContainerClass} min-w-full`}>
                     {TABS.map(tab => {
                       const active = activeTab === tab.id;
                       return (
@@ -80,13 +85,9 @@ export default function KnowledgePage() {
                           key={tab.id}
                           type="button"
                           onClick={() => setActiveTab(tab.id)}
-                          className={`flex min-h-10.5 min-w-42.5 flex-1 items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all sm:flex-none ${
-                            active
-                              ? "bg-ink-100 text-txt-1 shadow-sm"
-                              : "text-txt-2 hover:text-txt-1"
-                          }`}
+                          className={`${segmentedTabButtonClass({ active })} min-h-10 min-w-42.5 flex-1 sm:flex-none`}
                         >
-                          <span className="shrink-0">{tab.icon}</span>
+                          <span className={`shrink-0 ${segmentedTabIconClass(active)}`}>{tab.icon}</span>
                           <span className="min-w-0 text-left leading-snug">{tab.label}</span>
                         </button>
                       );
@@ -116,3 +117,5 @@ export default function KnowledgePage() {
     </Layout>
   );
 }
+
+

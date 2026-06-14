@@ -54,12 +54,12 @@ export function DesktopSidebarFooter({
               <div className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold text-txt-1">
                 {user?.firstName} {user?.lastName}
               </div>
-              <div className="mt-0.5 inline-flex items-center border border-primary-300/60 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-primary-300 uppercase">
+              <div className="mt-0.5 inline-flex items-center border border-primary-300/60 bg-primary-300 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-white uppercase dark:bg-transparent dark:text-primary-300">
                 {getRoleLabel(user, t)}
               </div>
               {institutionLabel && (
                 <div
-                  className="mt-1 inline-flex max-w-full items-center truncate border border-signal-400/50 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-signal-400 uppercase"
+                  className="mt-1 inline-flex max-w-full items-center truncate border border-signal-400/50 bg-signal-400 px-1.5 py-px font-mono text-[9px] tracking-[.14em] text-white uppercase dark:bg-transparent dark:text-signal-400"
                   title={institutionTooltip}
                 >
                   {institutionLabel}

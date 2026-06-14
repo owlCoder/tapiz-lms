@@ -15,6 +15,10 @@ import type { Session } from "../../../../shared/models/Session";
 import { AttendanceDotGrid } from "./AttendanceDotGrid";
 import { AttendanceTrendChart } from "./AttendanceTrendChart";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import {
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+} from "../../../../shared/components/ui/segmentedTabStyles";
 
 interface TypeTabsProps {
   available: SessionType[];
@@ -26,16 +30,16 @@ function TypeTabs({ available, active, onChange }: TypeTabsProps) {
   const { t } = useNamespace('analytics');
   if (available.length < 2) return null;
   return (
-    <div className="flex flex-wrap gap-1 mb-4">
+    <div className={`${segmentedTabContainerClass} mb-4`}>
       <button onClick={() => onChange(null)}
-        className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border transition-all ${active === null ? "bg-primary-300 border-primary-300 text-black" : "bg-transparent border-border-hi text-txt-3"}`}>
+        className={`${segmentedTabButtonClass({ active: active === null, size: "sm" })} font-(--font-mono) tracking-widest uppercase`}>
         {t("subjectAttendance.all")}
       </button>
       {ALL_SESSION_TYPES.filter((tp) => available.includes(tp)).map((tp) => {
         const isActive = active === tp;
         return (
           <button key={tp} onClick={() => onChange(isActive ? null : tp)}
-            className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border transition-all ${isActive ? "bg-primary-300 border-primary-300 text-black" : "bg-transparent border-border-hi text-txt-3"}`}>
+            className={`${segmentedTabButtonClass({ active: isActive, size: "sm" })} font-(--font-mono) tracking-widest uppercase`}>
             {tp.toUpperCase()}
           </button>
         );

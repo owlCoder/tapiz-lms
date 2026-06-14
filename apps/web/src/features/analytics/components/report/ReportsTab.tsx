@@ -8,6 +8,11 @@ import { reportService } from "@tapizlabs/sdk/reports";
 import { Info, CalendarWeek, CalendarMonth, Repeat, FileText } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import {
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+  segmentedTabIconClass,
+} from "../../../../shared/components/ui/segmentedTabStyles";
 
 type Period = "weekly" | "monthly";
 
@@ -115,14 +120,16 @@ export function ReportsTab() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 bg-ink-100 p-1 rounded-xl">
+        <div className={segmentedTabContainerClass}>
           {(["weekly", "monthly"] as Period[]).map((p) => (
             <button
               key={p}
               onClick={() => handlePeriodChange(p)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${period === p ? "bg-ink-200 text-txt-1 shadow-sm" : "text-txt-2 hover:text-txt-1"}`}
+              className={segmentedTabButtonClass({ active: period === p })}
             >
-              {p === "weekly" ? <CalendarWeek size={14} /> : <CalendarMonth size={14} />}
+              <span className={segmentedTabIconClass(period === p)}>
+                {p === "weekly" ? <CalendarWeek size={14} /> : <CalendarMonth size={14} />}
+              </span>
               {p === "weekly" ? t("reports.weekly") : t("reports.monthly")}
             </button>
           ))}
@@ -208,4 +215,5 @@ export function ReportsTab() {
     </div>
   );
 }
+
 

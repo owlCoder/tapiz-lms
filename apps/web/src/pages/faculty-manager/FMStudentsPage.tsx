@@ -13,6 +13,7 @@ import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyMana
 import { FMStudentSkeletonRows } from "../../features/facultyManager";
 import { FMPendingStudentTableRow } from "../../features/facultyManager";
 import { useToast } from "../../shared/hooks/useToast";
+import { SegmentedTabs } from "../../shared/components/ui/segmentedTabs";
 
 type Tab = "active" | "pending";
 
@@ -83,27 +84,17 @@ export default function FMStudentsPage() {
         <InfoBanner text={tab === "active" ? t("fm.students.info") : t("fm.students.pending.info")} />
 
         {/* Tabs */}
-        <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit">
-          {tabs.map(({ key, label, count }) => (
-            <button
-              key={key}
-              onClick={() => setTab(key)}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                tab === key
-                  ? "bg-ink-100 text-txt-1 shadow-sm"
-                  : "text-txt-2 hover:text-txt-1"
-              }`}
-            >
-              {key === "active" ? <UserCheck size={14} /> : <Clock size={14} />}
-              {label}
-              {key === "pending" && count > 0 && (
-                <span className="inline-flex items-center justify-center w-4 h-4 text-[9px] rounded-full bg-primary-300/20 text-primary-300">
-                  {count}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
+        <SegmentedTabs
+          activeId={tab}
+          onChange={setTab}
+          className="grid grid-cols-2"
+          items={tabs.map(({ key, label, count }) => ({
+            id: key,
+            label,
+            icon: key === "active" ? <UserCheck size={14} /> : <Clock size={14} />,
+            badge: key === "pending" && count > 0 ? count : undefined,
+          }))}
+        />
 
         <AdminSearchInput
           value={search}

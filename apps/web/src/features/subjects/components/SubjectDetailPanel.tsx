@@ -10,6 +10,7 @@ import type { Subject } from "../../../shared/models/Subject";
 import type { Student } from "../../../shared/models/Student";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
 import type { AvailableFilters, PanelTab, SubjectTab } from "../types";
+import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 interface SubjectDetailPanelProps {
   selectedSubject: Subject | null;
@@ -45,8 +46,8 @@ interface SubjectDetailPanelProps {
 // Layout placeholder to keep tab-bar height stable when no subject is selected.
 function GhostTabs() {
   return (
-    <div className="flex gap-1 bg-ink-100 pb-1 rounded-xl w-full sm:w-fit opacity-0 overflow-x-auto">
-      <button className="opacity-0 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium">&nbsp;</button>
+    <div className="inline-flex w-full opacity-0 overflow-x-auto sm:w-fit">
+      <button className="opacity-0">&nbsp;</button>
     </div>
   );
 }
@@ -113,20 +114,24 @@ export function SubjectDetailPanel({
   return (
     <div className="space-y-3 sm:space-y-4">
       {/* Tab switcher */}
-      <div className="flex gap-1 rounded-xl border border-border bg-ink-100 p-1 w-full sm:w-fit">
-        {(["studenti", "asistenti"] as PanelTab[]).map((t) => (
-          <button
-            key={t}
-            onClick={() => onPanelTabChange(t)}
-            className={`flex-1 sm:flex-none px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium capitalize transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-              panelTab === t ? "bg-ink-200 text-txt-1 shadow-sm" : "text-txt-3 hover:text-txt-2"
-            }`}
-          >
-            {t === "studenti" ? <Users size={14} /> : <UserCheck size={14} />}
-            {t === "studenti" ? tr("detailPanel.tabStudents") : tr("detailPanel.tabAssistants")}
-          </button>
-        ))}
-      </div>
+      <SegmentedTabs
+        activeId={panelTab}
+        onChange={onPanelTabChange}
+        className="w-full sm:w-fit"
+        buttonClassName="flex-1 justify-center whitespace-nowrap text-xs sm:flex-none sm:text-sm"
+        items={[
+          {
+            id: "studenti",
+            label: tr("detailPanel.tabStudents"),
+            icon: <Users size={14} />,
+          },
+          {
+            id: "asistenti",
+            label: tr("detailPanel.tabAssistants"),
+            icon: <UserCheck size={14} />,
+          },
+        ]}
+      />
 
       {panelTab === "studenti" ? (
         <div className="overflow-x-auto -mx-2 sm:mx-0 px-2 sm:px-0">

@@ -6,6 +6,7 @@ import { usePlan } from "../../plan/hooks/usePlan";
 import { Button } from "@tapizlabs/ui";
 import { ArrowRight, Plus, UserPlus, Check } from "@tapizlabs/ui";
 import { EmptyState } from "@tapizlabs/ui";
+import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 const FREE_PLAN_SUBJECT_LIMIT = 2;
 
@@ -55,40 +56,24 @@ export function SelfEnrollmentPanel() {
 
       <div className="p-4 space-y-3">
         {/* Tabs */}
-        <div className="flex gap-1 bg-ink-100 dark:bg-gray-800 p-1 rounded-xl w-fit">
-          <button
-            onClick={() => setActiveTab("dostupni")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-              activeTab === "dostupni"
-                ? "bg-ink-100 dark:bg-gray-700 text-txt-1 dark:text-gray-100 shadow-sm"
-                : "text-txt-2 hover:text-txt-1 dark:hover:text-gray-300"
-            }`}
-          >
-            <Plus size={12} />
-            <span>{t("selfEnrollment.tabAvailable")}</span>
-            {!isLoading && (
-              <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
-                activeTab === "dostupni" ? "bg-primary-100 text-primary-700" : "bg-ink-200 text-txt-2"
-              }`}>{browsable.length}</span>
-            )}
-          </button>
-          <button
-            onClick={() => setActiveTab("upisani")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-              activeTab === "upisani"
-                ? "bg-ink-100 dark:bg-gray-700 text-txt-1 dark:text-gray-100 shadow-sm"
-                : "text-txt-2 hover:text-txt-1 dark:hover:text-gray-300"
-            }`}
-          >
-            <Check size={12} />
-            <span>{t("selfEnrollment.tabEnrolled")}</span>
-            {!isLoading && (
-              <span className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
-                activeTab === "upisani" ? "bg-emerald-100 text-emerald-700" : "bg-ink-200 text-txt-2"
-              }`}>{unenrollableOnly.length}</span>
-            )}
-          </button>
-        </div>
+        <SegmentedTabs
+          activeId={activeTab}
+          onChange={setActiveTab}
+          items={[
+            {
+              id: "dostupni",
+              label: t("selfEnrollment.tabAvailable"),
+              icon: <Plus size={12} />,
+              badge: !isLoading ? browsable.length : undefined,
+            },
+            {
+              id: "upisani",
+              label: t("selfEnrollment.tabEnrolled"),
+              icon: <Check size={12} />,
+              badge: !isLoading ? unenrollableOnly.length : undefined,
+            },
+          ]}
+        />
 
         {/* Content */}
         {isLoading ? (

@@ -11,6 +11,12 @@ import {
   useSubjectReportMetrics,
   type Tab,
 } from "./report-card";
+import {
+  segmentedTabBadgeClass,
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+  segmentedTabIconClass,
+} from "../../../../shared/components/ui/segmentedTabStyles";
 
 interface SubjectReportCardProps {
   report: SubjectReport;
@@ -83,30 +89,28 @@ export function SubjectReportCard({
 
       {expanded && (
         <div className="mt-5 space-y-5 border-t border-border pt-5">
-          <div className="flex w-fit gap-1 rounded-xl bg-ink-100 p-1">
+          <div className={segmentedTabContainerClass}>
             <button
               onClick={() => setActiveTab("overview")}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
-                activeTab === "overview"
-                  ? "bg-ink-200 text-txt-1 shadow-sm"
-                  : "text-txt-2 hover:text-txt-1"
-              }`}
+              className={segmentedTabButtonClass({ active: activeTab === "overview" })}
             >
-              <Eye size={14} />
+              <span className={segmentedTabIconClass(activeTab === "overview")}>
+                <Eye size={14} />
+              </span>
               {t("reportCard.tabOverview")}
             </button>
             <button
               onClick={() => setActiveTab("students")}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
-                activeTab === "students"
-                  ? "bg-ink-200 text-txt-1 shadow-sm"
-                  : "text-txt-2 hover:text-txt-1"
-              }`}
+              className={segmentedTabButtonClass({ active: activeTab === "students" })}
             >
-              <Users size={14} />
+              <span className={segmentedTabIconClass(activeTab === "students")}>
+                <Users size={14} />
+              </span>
               {t("reportCard.tabAtRisk")}
               {atRiskCount > 0 && (
-                <span className="ml-1 rounded-full bg-red-100 px-1.5 py-0.5 text-xs font-bold leading-none text-red-600">
+                <span
+                  className={`ml-1 rounded-full border px-1.5 py-[2px] text-xs font-bold leading-none ${segmentedTabBadgeClass(activeTab === "students")}`}
+                >
                   {atRiskCount}
                 </span>
               )}
@@ -141,4 +145,5 @@ export function SubjectReportCard({
     </div>
   );
 }
+
 

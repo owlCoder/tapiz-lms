@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { UserCheck, Clock } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES } from "../../../../constants/SessionTypes";
+import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
 
 const TYPE_ICON_CLS: Record<SessionType, string> = {
   "Predavanja":           "text-txt-3",
@@ -40,36 +41,21 @@ export function TypeFilterBar({ active, available, onChange }: TypeFilterProps) 
       </select>
 
       {/* Desktop: pill tabs */}
-      <div className="hidden md:flex w-fit gap-1 rounded-xl bg-ink-100 p-1">
-        <button
-          onClick={() => onChange(null)}
-          className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
-            active === null
-              ? "bg-ink-200 text-txt-1 shadow-sm"
-              : "text-txt-2 hover:text-txt-1"
-          }`}
-        >
-          <UserCheck size={14} />
-          {allLabel}
-        </button>
-        {availableList.map((type) => {
-          const isActive = active === type;
-          return (
-            <button
-              key={type}
-              onClick={() => onChange(isActive ? null : type)}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
-                isActive
-                  ? "bg-ink-200 text-txt-1 shadow-sm"
-                  : "text-txt-2 hover:text-txt-1"
-              }`}
-            >
-              <Clock size={14} className={isActive ? "text-txt-1" : TYPE_ICON_CLS[type]} />
-              {t(`sessionTypes.${type}`, { defaultValue: type })}
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedTabs
+        activeId={active ?? ""}
+        onChange={(next) => onChange(next === "" ? null : (next as SessionType))}
+        className="hidden md:flex"
+        items={[
+          { id: "", label: allLabel, icon: <UserCheck size={14} /> },
+          ...availableList.map((type) => ({
+            id: type,
+            label: t(`sessionTypes.${type}`, { defaultValue: type }),
+            icon: <Clock size={14} className={TYPE_ICON_CLS[type]} />,
+          })),
+        ]}
+      />
     </>
   );
 }
+
+

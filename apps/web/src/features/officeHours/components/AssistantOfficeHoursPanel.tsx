@@ -8,6 +8,7 @@ import { CreateSlotForm } from "./CreateSlotForm";
 import { EditSlotForm } from "./EditSlotForm";
 import { Button, ConfirmDialog, EmptyState, Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 type Tab = "upcoming" | "past";
 
@@ -77,22 +78,14 @@ export function AssistantOfficeHoursPanel() {
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex w-fit gap-1 rounded-xl bg-ink-100 p-1 dark:bg-gray-800">
-          {(["upcoming", "past"] as Tab[]).map((t2) => (
-            <button
-              key={t2}
-              onClick={() => setTab(t2)}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
-                tab === t2
-                  ? "bg-ink-100 text-txt-1 shadow-sm dark:bg-gray-700 dark:text-gray-100"
-                  : "text-txt-2 hover:text-txt-1 dark:hover:text-gray-300"
-              }`}
-            >
-              {t2 === "upcoming" ? <Icon.Calendar size={14} /> : <Icon.Clock size={14} />}
-              {t(`officeHours.tab.${t2}`)}
-            </button>
-          ))}
-        </div>
+        <SegmentedTabs
+          activeId={tab}
+          onChange={setTab}
+          items={[
+            { id: "upcoming", label: t("officeHours.tab.upcoming"), icon: <Icon.Calendar size={14} /> },
+            { id: "past", label: t("officeHours.tab.past"), icon: <Icon.Clock size={14} /> },
+          ]}
+        />
         <Button
           variant="primary"
           icon={<Icon.Plus size={15} />}
@@ -152,3 +145,5 @@ export function AssistantOfficeHoursPanel() {
     </div>
   );
 }
+
+

@@ -12,6 +12,11 @@ import {
   SubmissionsTable,
   groupByStudent,
 } from "./quiz-results";
+import {
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+  segmentedTabIconClass,
+} from "../../../../shared/components/ui/segmentedTabStyles";
 
 const LIVE_REFETCH_INTERVAL_MS = 60_000;
 
@@ -65,7 +70,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
         </p>
       </div>
 
-      <div className="w-fit rounded-xl bg-ink-100 p-1">
+      <div className={segmentedTabContainerClass}>
         {([
           { id: "submissions" as const, label: t("quiz.tabSubmissions"), icon: <FileText size={13} /> },
           { id: "question-stats" as const, label: t("quiz.tabQuestionStats"), icon: <BarChart size={13} /> },
@@ -73,11 +78,9 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`mr-1 inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium transition-all ${
-              activeTab === tab.id ? "bg-ink-100 text-txt-1 shadow-sm" : "text-txt-2 hover:text-txt-1"
-            }`}
+            className={segmentedTabButtonClass({ active: activeTab === tab.id })}
           >
-            {tab.icon}
+            <span className={segmentedTabIconClass(activeTab === tab.id)}>{tab.icon}</span>
             {tab.label}
           </button>
         ))}
@@ -127,4 +130,5 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
     </div>
   );
 }
+
 

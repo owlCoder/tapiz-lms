@@ -8,6 +8,11 @@ import { ResponsesTable } from "../../features/forms";
 import { ResponsesStats } from "../../features/forms";
 import { PublicFormLoading, PublicFormUnavailable } from "../../features/forms";
 import { LogoMark, Table, BarChart } from "@tapizlabs/ui";
+import {
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+  segmentedTabIconClass,
+} from "../../shared/components/ui/segmentedTabStyles";
 
 export default function PublicFormResultsPage() {
   const { t } = useTranslation("forms");
@@ -61,16 +66,28 @@ export default function PublicFormResultsPage() {
           </p>
         </div>
 
-        <div className="flex gap-1 bg-ink-100 p-1 rounded-xl w-fit">
+        <div className={segmentedTabContainerClass}>
           {(["tabela", "statistika"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
-                activeTab === tab ? "bg-ink-100 text-txt-1 shadow-sm" : "text-txt-2 hover:text-txt-1"
-              }`}
+              className={segmentedTabButtonClass({ active: activeTab === tab })}
             >
-              {tab === "tabela" ? <><Table size={13} />{t("publicResults.tabTable")}</> : <><BarChart size={13} />{t("publicResults.tabStats")}</>}
+              {tab === "tabela" ? (
+                <>
+                  <span className={segmentedTabIconClass(activeTab === tab)}>
+                    <Table size={13} />
+                  </span>
+                  {t("publicResults.tabTable")}
+                </>
+              ) : (
+                <>
+                  <span className={segmentedTabIconClass(activeTab === tab)}>
+                    <BarChart size={13} />
+                  </span>
+                  {t("publicResults.tabStats")}
+                </>
+              )}
             </button>
           ))}
         </div>
