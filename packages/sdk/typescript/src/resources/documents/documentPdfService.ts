@@ -1,6 +1,6 @@
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import { TapizApiError } from "../../errors/TapizApiError";
-import type { HeaderConfig, FooterConfig } from "../../contracts/documents/models/DocumentConfig";
+import type { HeaderConfig, FooterConfig, PageConfig } from "../../contracts/documents/models/DocumentConfig";
 import type { TiptapDoc } from "../../contracts/documents/models/DocumentContent";
 
 interface DocumentPdfPayload {
@@ -8,6 +8,7 @@ interface DocumentPdfPayload {
   content: TiptapDoc;
   header?: HeaderConfig;
   footer?: FooterConfig;
+  pageConfig?: PageConfig;
 }
 
 export async function downloadDocumentPdf(payload: DocumentPdfPayload): Promise<void> {

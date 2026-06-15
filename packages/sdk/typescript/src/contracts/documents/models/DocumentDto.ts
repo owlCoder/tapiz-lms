@@ -1,5 +1,5 @@
 import type { TiptapDoc } from "./DocumentContent";
-import type { HeaderConfig, FooterConfig } from "./DocumentConfig";
+import type { HeaderConfig, FooterConfig, PageConfig } from "./DocumentConfig";
 
 /** Effective permission of the current user on a document. owner > edit > view. */
 export type DocumentPermission = "owner" | "edit" | "view";
@@ -14,6 +14,7 @@ export interface DocumentDto {
   content: TiptapDoc;
   headerConfig: HeaderConfig;
   footerConfig: FooterConfig;
+  pageConfig: PageConfig;
   sortOrder: number;
   permission: DocumentPermission;
   editingByAssistantId: number | null;
@@ -44,6 +45,7 @@ export interface UpdateDocumentDto {
   content?: TiptapDoc;
   headerConfig?: HeaderConfig;
   footerConfig?: FooterConfig;
+  pageConfig?: PageConfig;
   editingSessionId?: string;
 }
 
