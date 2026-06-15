@@ -2,7 +2,7 @@ import type { Document } from "../../../Domain/models/Document";
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import type { TiptapDoc } from "../../../Domain/dto/documents/TiptapContent";
-import type { HeaderConfig, FooterConfig } from "../../../Domain/dto/documents/DocumentConfig";
+import type { HeaderConfig, FooterConfig, PageConfig } from "../../../Domain/dto/documents/DocumentConfig";
 import type { LeaseRow } from "../../../Domain/repositories/document/IDocumentRepository";
 import { Document as DocumentModel } from "../../../Domain/models/Document";
 import { documents } from "../../db/schema";
@@ -19,6 +19,7 @@ export function mapDocumentRow(row: DocumentRow): Document {
     content: row.content as TiptapDoc,
     header_config: row.header_config as HeaderConfig,
     footer_config: row.footer_config as FooterConfig,
+    page_config: (row.page_config ?? {}) as PageConfig,
     sort_order: row.sort_order,
     editing_session_id: row.editing_session_id,
     editing_by_assistant_id: row.editing_by_assistant_id,
@@ -41,12 +42,14 @@ export function buildDocumentUpdates(fields: Partial<{
   content: unknown;
   headerConfig: unknown;
   footerConfig: unknown;
+  pageConfig: unknown;
 }>): Partial<typeof documents.$inferInsert> {
   const updates: Partial<typeof documents.$inferInsert> = { updatedAt: new Date() };
   if (fields.title !== undefined) updates.title = fields.title;
   if (fields.content !== undefined) updates.content = fields.content as TiptapDoc;
   if (fields.headerConfig !== undefined) updates.header_config = fields.headerConfig as HeaderConfig;
   if (fields.footerConfig !== undefined) updates.footer_config = fields.footerConfig as FooterConfig;
+  if (fields.pageConfig !== undefined) updates.page_config = fields.pageConfig as PageConfig;
   return updates;
 }
 

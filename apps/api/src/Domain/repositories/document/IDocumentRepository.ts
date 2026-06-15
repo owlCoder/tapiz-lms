@@ -29,6 +29,7 @@ export interface IDocumentRepository {
     content: unknown;
     headerConfig: unknown;
     footerConfig: unknown;
+    pageConfig: unknown;
   }>): Promise<Result<Document>>;
 
   /** Lease-guarded content update; succeeds only if the session still holds the lease. */
@@ -37,6 +38,7 @@ export interface IDocumentRepository {
     content: unknown;
     headerConfig: unknown;
     footerConfig: unknown;
+    pageConfig: unknown;
   }>): Promise<Result<Document | null>>;
 
   delete(id: number): Promise<Result<void>>;

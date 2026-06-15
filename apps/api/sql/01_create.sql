@@ -752,6 +752,7 @@ CREATE TABLE documents (
   content                 JSONB        NOT NULL DEFAULT '{"type":"doc","content":[]}'::jsonb,
   header_config           JSONB        NOT NULL DEFAULT '{}'::jsonb,
   footer_config           JSONB        NOT NULL DEFAULT '{}'::jsonb,
+  page_config             JSONB        NOT NULL DEFAULT '{}'::jsonb,
   sort_order              INTEGER      NOT NULL DEFAULT 0,
   editing_session_id      UUID         NULL,
   editing_by_assistant_id INTEGER      NULL     REFERENCES assistants(id)       ON DELETE SET NULL,
@@ -783,3 +784,8 @@ CREATE TABLE plan_definitions (
   created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
+-- ── migrations ────────────────────────────────────────────────
+-- Run once against existing databases that predate the CREATE above.
+ALTER TABLE documents
+  ADD COLUMN IF NOT EXISTS page_config JSONB NOT NULL DEFAULT '{}'::jsonb;

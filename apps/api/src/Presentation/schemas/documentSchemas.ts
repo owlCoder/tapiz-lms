@@ -30,6 +30,12 @@ const footerConfig = z.object({
   pageNumberFormat: z.enum(["plain", "withTotal", "withLabel"]).optional(),
 }).strict();
 
+const pageConfig = z.object({
+  orientation: z.enum(["portrait", "landscape"]).optional(),
+  size:        z.enum(["A4", "Letter"]).optional(),
+  margin:      z.enum(["normal", "narrow", "wide"]).optional(),
+}).strict();
+
 const permission = z.enum(["view", "edit"]);
 
 // --- params ---
@@ -51,6 +57,7 @@ export const updateDocumentSchema = z.object({
   content:          tiptapDoc.optional(),
   headerConfig:     headerConfig.optional(),
   footerConfig:     footerConfig.optional(),
+  pageConfig:       pageConfig.optional(),
   editingSessionId: z.string().uuid().optional(),
 }).refine((v) => Object.keys(v).length > 0, { message: "Nema izmena" });
 

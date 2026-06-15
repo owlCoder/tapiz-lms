@@ -32,6 +32,7 @@ export const documents = pgTable("documents", {
   content:                 jsonb("content").notNull().default(EMPTY_TIPTAP_DOC),
   header_config:           jsonb("header_config").notNull().default({}),
   footer_config:           jsonb("footer_config").notNull().default({}),
+  page_config:             jsonb("page_config").notNull().default({}),
   sort_order:              integer("sort_order").notNull().default(0),
   editing_session_id:      uuid("editing_session_id"),
   editing_by_assistant_id: integer("editing_by_assistant_id").references(() => assistants.id, { onDelete: "set null" }),

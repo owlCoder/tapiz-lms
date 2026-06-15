@@ -14,6 +14,7 @@ export function toDocumentDto(doc: Document, permission: DocumentPermission): Do
     content: doc.content,
     headerConfig: doc.header_config,
     footerConfig: doc.footer_config,
+    pageConfig: doc.page_config,
     sortOrder: doc.sort_order,
     permission,
     editingByAssistantId: doc.editing_by_assistant_id,
