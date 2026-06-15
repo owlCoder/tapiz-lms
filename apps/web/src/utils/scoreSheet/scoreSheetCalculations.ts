@@ -1,6 +1,5 @@
-// Sort and formula evaluation helpers for score sheet row processing.
-import { Column } from "../shared/models/Column";
-import { SheetFull } from "../shared/models/SheetFull";
+import { Column } from "../../shared/models/Column";
+import { SheetFull } from "../../shared/models/SheetFull";
 
 export type SortConfig = {
   colId: number | "studentName" | "indexNumber";
@@ -71,12 +70,6 @@ export function isPassing(value: number, col: ThresholdCol): boolean | null {
   const threshold = effectivePassThreshold(col);
   if (threshold == null || isNaN(value)) return null;
   return value >= threshold;
-}
-
-export function currentAcademicYear(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  return now.getMonth() >= 8 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
 }
 
 export function numVal(v: string | undefined): number {
@@ -162,17 +155,6 @@ function evalFormula(formula: string, colValues: Record<number, number>): number
   }
 }
 
-export function validateFormula(formula: string, colIds: number[]): string | null {
-  if (!formula.trim()) return "Formula ne sme biti prazna.";
-  const refs = [...formula.matchAll(/col(\d+)/gi)].map(m => Number(m[1]));
-  const missing = refs.filter(id => !colIds.includes(id));
-  if (missing.length > 0) return `Nepostojeće kolone: ${missing.map(id => `col${id}`).join(", ")}`;
-  const dummy: Record<number, number> = {};
-  colIds.forEach(id => { dummy[id] = 50; });
-  try { evalFormula(formula, dummy); return null; }
-  catch { return "Formula je nevažeća — proveriti sintaksu."; }
-}
-
 export function applyFormulas(
   cells: Record<number, string>,
   columns: Column[],
@@ -204,63 +186,4 @@ export function applyFormulas(
   return result;
 }
 
-type ExportRow = {
-  studentName?: string | null;
-  indexNumber?: string | null;
-  computedCells: Record<number, string>;
-};
-
-type ExportSheet = {
-  name: string;
-  academicYear: string;
-  columns: Column[];
-  rows: ExportRow[];
-};
-
-export async function exportScoreSheetPdf(
-  sheet: ExportSheet,
-  PDF_API: string,
-  exportColumns?: string[],
-  title?: string,
-): Promise<void> {
-  const visCols = sheet.columns.filter(c => !c.isHidden);
-
-  const response = await fetch(`${PDF_API}/api/pdf/scoresheet`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name: sheet.name,
-      ...(title && title.trim() ? { title: title.trim() } : {}),
-      academicYear: sheet.academicYear,
-      ...(exportColumns && exportColumns.length > 0 ? { exportColumns } : {}),
-
-      columns: visCols.map(c => ({
-        id: c.id,
-        name: c.name,
-        type: c.type,
-        maxPoints: c.maxPoints ?? null,
-        passThreshold: effectivePassThreshold(c),
-        isHidden: false,
-      })),
-
-      rows: sheet.rows.map(r => ({
-        studentName: r.studentName ?? "",
-        indexNumber: r.indexNumber ?? "",
-        computedCells: r.computedCells,
-      })),
-    }),
-  });
-
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    throw new Error(`HTTP ${response.status}${detail ? `: ${detail}` : ""}`);
-  }
-
-  const blob = await response.blob();
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${sheet.name}_${sheet.academicYear}.pdf`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+export { evalFormula };

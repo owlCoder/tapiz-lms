@@ -193,6 +193,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                               selectedId={wm.selectedId}
                               ownerActions={wm.tab === "mine"}
                               actions={wm.getActions(subject.id)}
+                              storageKey={`tapiz-doc-tree-${wm.tab}-${subject.id}`}
                             />
                           ) : (
                             <p className="text-xs px-8 py-2" style={{ color: "var(--color-txt-4)" }}>

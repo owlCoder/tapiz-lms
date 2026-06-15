@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LogoMark } from "@tapizlabs/ui";
 import type { Editor } from "@tiptap/react";
-import { useQueryClient } from "@tanstack/react-query";
-import { documentService } from "@tapizlabs/sdk/documents";
-import { useDocument, documentKey } from "../hooks/useDocument";
+import { useDocument } from "../hooks/useDocument";
 import { useDocumentLease } from "../hooks/useDocumentLease";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { EMPTY_DOC } from "../models/DocumentContent";
 import type { PageConfig, HeaderConfig, FooterConfig } from "../models/DocumentConfig";
-import { documentTreeKey } from "../hooks/useDocumentTree";
+import { useDocumentTitleEdit } from "../hooks/useDocumentTitleEdit";
+import { useDocumentKeyboardShortcuts } from "../hooks/useDocumentKeyboardShortcuts";
+import { useToast } from "../../../shared/hooks/useToast";
 import { DocumentEditorTiptap } from "./DocumentEditorTiptap";
 import { SaveStatusIndicator } from "./SaveStatusIndicator";
 import { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";
@@ -18,7 +18,6 @@ import { DocumentToolbar } from "./DocumentToolbar";
 import { HelpPanel } from "./editor/HelpPanel";
 import { RibbonTabs } from "./editor/RibbonTabs";
 import { type RibbonTab } from "./editor/ribbonTabTypes";
-import { useToast } from "../../../shared/hooks/useToast";
 
 import { LayoutRibbon } from "./editor/LayoutRibbon";
 import { ReviewPanel } from "./editor/ReviewPanel";
@@ -42,7 +41,6 @@ function SaveGlyph() {
 export function DocumentEditor({ documentId }: Props) {
   const { t } = useTranslation("documents");
   const { showToast } = useToast();
-  const qc = useQueryClient();
   const { data: doc, isLoading } = useDocument(documentId);
 
   const canEditPermission = doc?.permission === "owner" || doc?.permission === "edit";
@@ -58,15 +56,17 @@ export function DocumentEditor({ documentId }: Props) {
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
   const [wordCount, setWordCount] = useState(0);
-  const [titleEditing, setTitleEditing] = useState(false);
-  const [titleDraft, setTitleDraft] = useState("");
-  const titleInputRef = useRef<HTMLInputElement>(null);
 
   const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable);
 
   // After a 409 (lease lost/taken) further typing can never be saved, so lock the editor to avoid
   // a data-loss trap. The lease refresh tick will resolve the lease state shortly after.
   const editorEditable = editable && status !== "conflict";
+
+  const { titleEditing, titleDraft, titleInputRef, setTitleDraft, onTitleDoubleClick, commitTitleRename, onTitleKeyDown } =
+    useDocumentTitleEdit({ documentId, doc, editorEditable });
+
+  useDocumentKeyboardShortcuts({ setActiveTab });
 
   // Seed the draft/state when the document loads or switches.
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -126,20 +126,6 @@ export function DocumentEditor({ documentId }: Props) {
     return () => window.removeEventListener("beforeunload", handler);
   }, [status]);
 
-  useEffect(() => {
-    const TABS: RibbonTab[] = ["home", "insert", "layout", "references", "review", "header", "footer"];
-    const handler = (e: KeyboardEvent) => {
-      if (!e.altKey) return;
-      const idx = Number(e.key) - 1;
-      if (idx >= 0 && idx < TABS.length) {
-        e.preventDefault();
-        setActiveTab(TABS[idx]!);
-      }
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
-
   const onImageClick = useCallback(() => {
     showToast(t("editor.imageComingSoon"), false);
   }, [showToast, t]);
@@ -147,38 +133,6 @@ export function DocumentEditor({ documentId }: Props) {
   const onManualSave = useCallback(() => {
     void flush();
   }, [flush]);
-
-  const onTitleDoubleClick = () => {
-    if (!editorEditable || !doc) return;
-    setTitleDraft(doc.title);
-    setTitleEditing(true);
-    setTimeout(() => {
-      titleInputRef.current?.select();
-    }, 0);
-  };
-
-  const commitTitleRename = useCallback(async () => {
-    if (!doc) return;
-    const trimmed = titleDraft.trim();
-    if (trimmed && trimmed !== doc.title) {
-      try {
-        await documentService.update(documentId, { title: trimmed });
-        await qc.invalidateQueries({ queryKey: documentKey(documentId) });
-        await qc.invalidateQueries({ queryKey: documentTreeKey(doc.subjectId) });
-      } catch {
-        showToast(t("errors.generic"), false);
-      }
-    }
-    setTitleEditing(false);
-  }, [doc, titleDraft, documentId, qc, showToast, t]);
-
-  const onTitleKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      void commitTitleRename();
-    } else if (e.key === "Escape") {
-      setTitleEditing(false);
-    }
-  };
 
   const readOnlyNotice = (() => {
     if (!doc) return null;
