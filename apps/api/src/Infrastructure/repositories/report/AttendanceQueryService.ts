@@ -58,12 +58,12 @@ export class AttendanceQueryService implements IReportQueryRepository {
           ORDER BY COUNT(a.id) ASC`,
     );
     return (result.rows as Array<Record<string, unknown>>).map((r) => ({
-      studentId: asString(r.studentId),
+      studentId: asNumber(r.studentId),
       firstName: asString(r.firstName),
       lastName: asString(r.lastName),
-      indexNumber: asString(r.indexNumber),
+      indexNumber: asNumber(r.indexNumber),
       smer: asString(r.smer),
-      enrollmentYear: asString(r.enrollmentYear),
+      enrollmentYear: asNumber(r.enrollmentYear),
       attended: asNumber(r.attended),
     }));
   }
@@ -128,12 +128,12 @@ export class AttendanceQueryService implements IReportQueryRepository {
       let arr = map.get(sid);
       if (!arr) { arr = []; map.set(sid, arr); }
       arr.push({
-        studentId: asString(r.studentId),
+        studentId: asNumber(r.studentId),
         firstName: asString(r.firstName),
         lastName: asString(r.lastName),
-        indexNumber: asString(r.indexNumber),
+        indexNumber: asNumber(r.indexNumber),
         smer: asString(r.smer),
-        enrollmentYear: asString(r.enrollmentYear),
+        enrollmentYear: asNumber(r.enrollmentYear),
         attended: asNumber(r.attended),
       });
     }

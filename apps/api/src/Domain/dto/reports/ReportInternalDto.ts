@@ -7,11 +7,11 @@ export interface SessionRow {
 }
 
 export interface EnrolledRow {
-  studentId: string;
+  studentId: number;
   firstName: string;
   lastName: string;
-  indexNumber: string;
+  indexNumber: number;
   smer: string;
-  enrollmentYear: string;
+  enrollmentYear: number;
   attended: number;
 }

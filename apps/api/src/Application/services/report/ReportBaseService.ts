@@ -60,18 +60,18 @@ export class ReportBaseService implements IReportBaseService {
 
         const studentsAtRisk = enrolledRows
           .map((s) => {
-            const attended = s.attended as unknown as number;
+            const attended = s.attended;
             const absences = totalSessions - attended;
             const remainingAllowed = maxAbsences - absences;
             const attendancePct =
               totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
             return {
-              studentId: s.studentId as unknown as number,
+              studentId: s.studentId,
               firstName: s.firstName,
               lastName: s.lastName,
-              indexNumber: s.indexNumber as unknown as number,
+              indexNumber: s.indexNumber,
               smer: s.smer,
-              enrollmentYear: s.enrollmentYear as unknown as number,
+              enrollmentYear: s.enrollmentYear,
               attended,
               totalSessions,
               attendancePct,
@@ -83,16 +83,16 @@ export class ReportBaseService implements IReportBaseService {
         const sessionAttendance = rows.map((r) => ({
           sessionNumber: r.sessionNumber,
           sessionType: r.sessionType,
-          count: r.attendanceCount as unknown as number,
+          count: r.attendanceCount,
           pct:
             enrolledCount > 0
-              ? Math.round(((r.attendanceCount as unknown as number) / enrolledCount) * 100)
+              ? Math.round((r.attendanceCount / enrolledCount) * 100)
               : 0,
           createdAt: r.sessionCreatedAt,
         }));
 
         const totalAttended = enrolledRows.reduce(
-          (sum, s) => sum + (s.attended as unknown as number),
+          (sum, s) => sum + s.attended,
           0,
         );
         const avgAttendancePct =
