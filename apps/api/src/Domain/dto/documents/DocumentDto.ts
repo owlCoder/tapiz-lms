@@ -1,5 +1,5 @@
 import type { TiptapDoc } from "./TiptapContent";
-import type { HeaderConfig, FooterConfig } from "./DocumentConfig";
+import type { HeaderConfig, FooterConfig, PageConfig } from "./DocumentConfig";
 import type { DocumentPermission } from "./DocumentPermission";
 
 export interface CreateDocumentDto {
@@ -14,6 +14,7 @@ export interface UpdateDocumentDto {
   content?: unknown;
   headerConfig?: HeaderConfig;
   footerConfig?: FooterConfig;
+  pageConfig?: PageConfig;
   /** Required to authorize a content/title write against the active edit lease. */
   editingSessionId?: string;
 }
@@ -38,6 +39,7 @@ export interface DocumentDto {
   content: TiptapDoc;
   headerConfig: HeaderConfig;
   footerConfig: FooterConfig;
+  pageConfig: PageConfig;
   sortOrder: number;
   permission: DocumentPermission;
   editingByAssistantId: number | null;

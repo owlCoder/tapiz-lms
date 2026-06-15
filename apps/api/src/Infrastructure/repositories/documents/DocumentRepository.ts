@@ -75,7 +75,7 @@ export class DocumentRepository implements IDocumentRepository {
   }
 
   async updateFields(id: number, fields: Partial<{
-    title: string; content: unknown; headerConfig: unknown; footerConfig: unknown;
+    title: string; content: unknown; headerConfig: unknown; footerConfig: unknown; pageConfig: unknown;
   }>): Promise<Result<Document>> {
     try {
       const updates = buildDocumentUpdates(fields);
@@ -88,7 +88,7 @@ export class DocumentRepository implements IDocumentRepository {
   }
 
   async updateWithLease(id: number, sessionId: string, fields: Partial<{
-    title: string; content: unknown; headerConfig: unknown; footerConfig: unknown;
+    title: string; content: unknown; headerConfig: unknown; footerConfig: unknown; pageConfig: unknown;
   }>): Promise<Result<Document | null>> {
     try {
       const updates = buildDocumentUpdates(fields);
@@ -124,6 +124,7 @@ export class DocumentRepository implements IDocumentRepository {
         content: source.content,
         header_config: source.header_config,
         footer_config: source.footer_config,
+        page_config: source.page_config,
         sort_order: params.sortOrder,
       }).returning();
       return Ok(mapDocumentRow(row));

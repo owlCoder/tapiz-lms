@@ -1,5 +1,5 @@
 import type { TiptapDoc } from "../dto/documents/TiptapContent";
-import type { HeaderConfig, FooterConfig } from "../dto/documents/DocumentConfig";
+import type { HeaderConfig, FooterConfig, PageConfig } from "../dto/documents/DocumentConfig";
 
 export class Document {
   id!: number;
@@ -10,6 +10,7 @@ export class Document {
   content!: TiptapDoc;
   header_config!: HeaderConfig;
   footer_config!: FooterConfig;
+  page_config!: PageConfig;
   sort_order!: number;
   editing_session_id!: string | null;
   editing_by_assistant_id!: number | null;

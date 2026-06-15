@@ -72,6 +72,7 @@ export class DocumentService implements IDocumentService {
       content: dto.content !== undefined ? sanitizeTiptapDoc(dto.content) : undefined,
       headerConfig: dto.headerConfig,
       footerConfig: dto.footerConfig,
+      pageConfig: dto.pageConfig,
     };
 
     // Rich document content changes require a valid edit lease (race protection). Metadata-only
