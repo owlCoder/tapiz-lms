@@ -32,6 +32,7 @@ export interface Cursor {
   y: number;
   pageW: number;
   pageH: number;
+  marginX: number;
 }
 
 export interface Token {
@@ -40,7 +41,6 @@ export interface Token {
   hardBreak: boolean;
 }
 
-export const MARGIN_X = 16;
 export const CONTENT_TOP = 30;
 export const CONTENT_BOTTOM = 16;
 export const LINE_GAP = 1.4;

@@ -8,7 +8,6 @@ import {
   CONTENT_BOTTOM,
   CONTENT_TOP,
   HEADING_SIZE,
-  MARGIN_X,
   PARA_GAP,
   PT_TO_MM,
   type Cursor,
@@ -21,7 +20,7 @@ function renderHeading(cur: Cursor, node: TiptapNode): void {
   cur.y += PARA_GAP;
   const indent = readIndent(node);
   const runs = collectRuns(node, { bold: true, italic: false, underline: false });
-  renderInline(cur, runs, MARGIN_X + indent, cur.pageW - MARGIN_X * 2 - indent, size, readAlign(node));
+  renderInline(cur, runs, cur.marginX + indent, cur.pageW - cur.marginX * 2 - indent, size, readAlign(node));
 }
 
 function renderParagraph(cur: Cursor, node: TiptapNode, baseIndent = 0): void {
@@ -31,7 +30,7 @@ function renderParagraph(cur: Cursor, node: TiptapNode, baseIndent = 0): void {
     cur.y += BODY_SIZE * PT_TO_MM;
     return;
   }
-  renderInline(cur, runs, MARGIN_X + indent, cur.pageW - MARGIN_X * 2 - indent, BODY_SIZE, readAlign(node));
+  renderInline(cur, runs, cur.marginX + indent, cur.pageW - cur.marginX * 2 - indent, BODY_SIZE, readAlign(node));
   cur.y += PARA_GAP;
 }
 
@@ -43,7 +42,7 @@ function renderList(cur: Cursor, node: TiptapNode, ordered: boolean): void {
     cur.doc.setFont(FONT, "normal");
     cur.doc.setFontSize(BODY_SIZE);
     cur.doc.setTextColor(...C.gray900);
-    cur.doc.text(marker, MARGIN_X + 2, cur.y);
+    cur.doc.text(marker, cur.marginX + 2, cur.y);
     for (const child of item.content ?? []) {
       if (child.type === "paragraph") renderParagraph(cur, child, 8);
       else renderBlock(cur, child);
@@ -59,7 +58,7 @@ function renderBlockquote(cur: Cursor, node: TiptapNode): void {
   }
   cur.doc.setDrawColor(...C.primary);
   cur.doc.setLineWidth(1);
-  cur.doc.line(MARGIN_X + 1, startY - 3, MARGIN_X + 1, cur.y - PARA_GAP);
+  cur.doc.line(cur.marginX + 1, startY - 3, cur.marginX + 1, cur.y - PARA_GAP);
 }
 
 function renderHorizontalRule(cur: Cursor): void {
@@ -67,7 +66,7 @@ function renderHorizontalRule(cur: Cursor): void {
   cur.y += 1.5;
   cur.doc.setDrawColor(...C.gray300);
   cur.doc.setLineWidth(0.3);
-  cur.doc.line(MARGIN_X, cur.y, cur.pageW - MARGIN_X, cur.y);
+  cur.doc.line(cur.marginX, cur.y, cur.pageW - cur.marginX, cur.y);
   cur.y += 3;
 }
 
@@ -91,7 +90,7 @@ function renderTable(cur: Cursor, node: TiptapNode): void {
     styles: { font: FONT, fontSize: 9, cellPadding: 1.8, overflow: "linebreak", textColor: C.gray800 },
     headStyles: tableHeadStyles,
     bodyStyles: tableBodyStyles,
-    margin: { left: MARGIN_X, right: MARGIN_X, top: CONTENT_TOP, bottom: CONTENT_BOTTOM },
+    margin: { left: cur.marginX, right: cur.marginX, top: CONTENT_TOP, bottom: CONTENT_BOTTOM },
   });
   const after = (cur.doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable;
   cur.y = (after?.finalY ?? cur.y) + PARA_GAP;

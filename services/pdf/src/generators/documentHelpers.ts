@@ -3,7 +3,6 @@ import { C } from "../core/colors";
 import { drawHeaderBrand, fillRect, FONT } from "../helpers/pdf";
 import type { DocumentPdfFooter, DocumentPdfHeader } from "../schemas/document.schema";
 
-const MARGIN_X = 16;
 const FOOTER_EDGE = 9;
 
 export function drawDocumentHeader(
@@ -12,19 +11,20 @@ export function drawDocumentHeader(
   title: string,
   header?: DocumentPdfHeader,
   showTitle = true,
+  marginX = 16,
 ): number {
   let y = 14;
   const lines = [header?.universityName, header?.facultyName].filter(Boolean) as string[];
   const sub = [header?.subjectName, header?.academicYear].filter(Boolean).join(" · ");
 
   fillRect(doc, 0, 0, 3, 26, C.primary);
-  drawHeaderBrand(doc, pageW - MARGIN_X, 9, "DOCS");
+  drawHeaderBrand(doc, pageW - marginX, 9, "DOCS");
 
   doc.setFont(FONT, "bold");
   doc.setFontSize(9);
   doc.setTextColor(...C.gray700);
   for (const line of lines) {
-    doc.text(line, MARGIN_X, y, { maxWidth: pageW - MARGIN_X * 2 });
+    doc.text(line, marginX, y, { maxWidth: pageW - marginX * 2 });
     y += 4.5;
   }
 
@@ -32,7 +32,7 @@ export function drawDocumentHeader(
     doc.setFont(FONT, "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(...C.gray500);
-    doc.text(sub, MARGIN_X, y);
+    doc.text(sub, marginX, y);
     y += 4.5;
   }
 
@@ -41,13 +41,13 @@ export function drawDocumentHeader(
     doc.setFontSize(15);
     doc.setTextColor(...C.gray900);
     y = Math.max(y, 20);
-    doc.text(title, MARGIN_X, y, { maxWidth: pageW - MARGIN_X * 2 });
+    doc.text(title, marginX, y, { maxWidth: pageW - marginX * 2 });
     y += 3;
   }
 
   doc.setDrawColor(...C.gray200);
   doc.setLineWidth(0.3);
-  doc.line(MARGIN_X, y, pageW - MARGIN_X, y);
+  doc.line(marginX, y, pageW - marginX, y);
 
   return y + 6;
 }

@@ -15,6 +15,11 @@ export const DocumentPdfBodySchema = z.object({
   title:     z.string().max(300),
   showTitle: z.boolean().optional(),
   content: tiptapDoc,
+  pageConfig: z.object({
+    orientation: z.enum(["portrait", "landscape"]).optional(),
+    size:        z.enum(["A4", "Letter"]).optional(),
+    margin:      z.enum(["normal", "narrow", "wide"]).optional(),
+  }).optional(),
   header: z.object({
     universityName: z.string().max(200).optional(),
     facultyName:    z.string().max(200).optional(),
