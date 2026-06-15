@@ -18,7 +18,7 @@ export function ToolbarButton({ active, disabled, onClick, title, children }: To
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className="flex h-6 w-6 items-center justify-center rounded-sm text-xs font-medium transition-colors"
+      className="flex h-6 min-w-7 w-6 items-center justify-center rounded-sm text-xs font-medium transition-colors"
       style={{
         color: disabled ? "var(--color-txt-4)" : active ? "var(--color-primary-300)" : "var(--color-txt-2)",
         background: active ? "color-mix(in srgb, var(--color-primary-300) 12%, transparent)" : "transparent",
@@ -30,15 +30,24 @@ export function ToolbarButton({ active, disabled, onClick, title, children }: To
   );
 }
 
-/** A vertical group: top rows of controls + centered group label, with a right divider. */
+/** A vertical group: top rows of controls + centered group label. */
 export function RibbonGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex shrink-0 flex-col justify-between px-2 py-1" style={{ borderRight: "1px solid var(--color-border)" }}>
+    <div className="flex shrink-0 flex-col justify-between px-2 py-1">
       <div className="flex flex-1 flex-col justify-center gap-1">{children}</div>
-      <div className="pt-1 text-center text-[8px] font-medium uppercase tracking-[0.08em]" style={{ color: "var(--color-txt-4)" }}>
+      <div className="pt-1 text-center text-[9px] font-medium uppercase tracking-[0.08em]" style={{ color: "var(--color-txt-4)" }}>
         {label}
       </div>
     </div>
+  );
+}
+
+export function RibbonSeparator() {
+  return (
+    <div
+      className="mx-1 self-stretch"
+      style={{ width: 1, background: "var(--color-border)", opacity: 0.6 }}
+    />
   );
 }
 

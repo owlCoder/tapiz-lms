@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { applyCaseTransform } from "./caseTransform";
 import { useClipboardActions } from "./useClipboardActions";
 import {
-  RibbonGroup, Row, ToolbarButton, ToolbarSelect, ColorControl,
+  RibbonGroup, RibbonSeparator, Row, ToolbarButton, ToolbarSelect, ColorControl,
   PasteButton, ClipboardActionButton,
   ScissorsIcon, PaintbrushIcon, PilcrowIcon, ListBulletIcon, ListOrderedIcon,
   QuoteIcon, AlignLeftIcon, AlignCenterIcon, AlignRightIcon, AlignJustifyIcon,
@@ -55,6 +55,8 @@ export function HomeRibbon({ editor }: Props) {
         </div>
       </RibbonGroup>
 
+      <RibbonSeparator />
+
       {/* Font */}
       <RibbonGroup label={t("editor.groupFont")}>
         <Row>
@@ -88,6 +90,8 @@ export function HomeRibbon({ editor }: Props) {
           <ColorControl title={t("editor.textColor")} glyph="A" value={currentColor} onPick={(hex) => editor.chain().focus().setColor(hex).run()} />
         </Row>
       </RibbonGroup>
+
+      <RibbonSeparator />
 
       {/* Paragraph */}
       <RibbonGroup label={t("editor.groupParagraph")}>

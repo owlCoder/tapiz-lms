@@ -10,7 +10,7 @@ interface Props {
 function countParagraphs(editor: Editor): number {
   let count = 0;
   editor.state.doc.descendants((node) => {
-    if (node.type.name === "paragraph") count++;
+    if (node.type.name === "paragraph" && node.textContent.trim().length > 0) count++;
   });
   return count;
 }

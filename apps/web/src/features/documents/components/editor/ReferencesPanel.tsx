@@ -11,7 +11,7 @@ interface HeadingEntry {
 function collectHeadings(editor: Editor): HeadingEntry[] {
   const entries: HeadingEntry[] = [];
   editor.state.doc.descendants((node, pos) => {
-    if (node.type.name === "heading" && (node.attrs.level === 1 || node.attrs.level === 2)) {
+    if (node.type.name === "heading" && (node.attrs.level === 1 || node.attrs.level === 2 || node.attrs.level === 3)) {
       entries.push({ pos, level: node.attrs.level as number, text: node.textContent });
     }
   });
@@ -59,8 +59,8 @@ export function ReferencesPanel({ editor }: Props) {
                 }
                 className="w-full rounded-sm px-2 py-0.5 text-left text-xs transition-colors hover:opacity-80"
                 style={{
-                  paddingLeft: h.level === 1 ? "0.5rem" : "1.5rem",
-                  color: h.level === 1 ? "var(--color-txt-1)" : "var(--color-txt-2)",
+                  paddingLeft: h.level === 1 ? "0.5rem" : h.level === 2 ? "1.5rem" : "2.5rem",
+                  color: h.level === 1 ? "var(--color-txt-1)" : h.level === 2 ? "var(--color-txt-2)" : "var(--color-txt-3)",
                   fontWeight: h.level === 1 ? 600 : 400,
                   background: "transparent",
                 }}

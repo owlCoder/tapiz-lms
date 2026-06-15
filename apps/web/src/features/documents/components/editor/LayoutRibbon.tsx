@@ -44,6 +44,18 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
     { value: "wide",   label: t("layout.marginWide") },
   ];
 
+  const size        = pageConfig.size        ?? "A4";
+  const orientation = pageConfig.orientation ?? "portrait";
+  const margin      = pageConfig.margin      ?? "normal";
+
+  const marginKey = ({ normal: "layout.marginNormal", narrow: "layout.marginNarrow", wide: "layout.marginWide" } as const)[margin];
+
+  const configSummary = [
+    t(`layout.size${size}` as const),
+    t(`layout.${orientation}` as const),
+    t(marginKey),
+  ].join(" · ");
+
   return (
     <div
       className="flex items-stretch gap-0 overflow-x-auto px-1 py-1"
@@ -98,6 +110,15 @@ export function LayoutRibbon({ pageConfig, editable, editor, onChange }: Props) 
         <p className="text-[11px] leading-4" style={{ color: "var(--color-txt-4)" }}>
           {t("layout.previewNote")}
         </p>
+      </div>
+
+      <div className="ml-auto flex items-center px-3">
+        <span
+          className="rounded-full px-2.5 py-0.5 text-[11px] font-mono"
+          style={{ color: "var(--color-txt-3)", background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }}
+        >
+          {configSummary}
+        </span>
       </div>
     </div>
   );

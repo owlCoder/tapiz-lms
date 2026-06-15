@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
 import { applyCaseTransform, type CaseTransform } from "./caseTransform";
-import { RibbonGroup, ToolbarButton, ToolbarSelect, TableIcon, ImageIcon, RuleIcon } from "./ribbonPrimitives";
+import { RibbonGroup, RibbonSeparator, ToolbarButton, ToolbarSelect, TableIcon, ImageIcon, RuleIcon } from "./ribbonPrimitives";
 import { TableInsertPicker } from "./TableInsertPicker";
 
 const CASE_TRANSFORMS: CaseTransform[] = ["upper", "lower", "title", "sentence"];
@@ -53,6 +53,8 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
         </div>
       </RibbonGroup>
 
+      <RibbonSeparator />
+
       {/* Illustrations */}
       <RibbonGroup label={t("editor.image")}>
         <div className="flex h-full items-center">
@@ -68,6 +70,8 @@ export function InsertRibbon({ editor, onImageClick }: Props) {
           </button>
         </div>
       </RibbonGroup>
+
+      <RibbonSeparator />
 
       {/* Text tools */}
       <RibbonGroup label={t("editor.groupText")}>
