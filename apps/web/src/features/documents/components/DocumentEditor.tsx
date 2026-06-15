@@ -1,13 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { LogoMark } from "@tapizlabs/ui";
 import type { Editor } from "@tiptap/react";
-import { useDocument } from "../hooks/useDocument";
+import { useQueryClient } from "@tanstack/react-query";
+import { documentService } from "@tapizlabs/sdk/documents";
+import { useDocument, documentKey } from "../hooks/useDocument";
 import { useDocumentLease } from "../hooks/useDocumentLease";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { EMPTY_DOC } from "../models/DocumentContent";
 import type { PageConfig, HeaderConfig, FooterConfig } from "../models/DocumentConfig";
+import { documentTreeKey } from "../hooks/useDocumentTree";
 import { DocumentEditorTiptap } from "./DocumentEditorTiptap";
 import { SaveStatusIndicator } from "./SaveStatusIndicator";
 import { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";
@@ -39,6 +42,7 @@ function SaveGlyph() {
 export function DocumentEditor({ documentId }: Props) {
   const { t } = useTranslation("documents");
   const { showToast } = useToast();
+  const qc = useQueryClient();
   const { data: doc, isLoading } = useDocument(documentId);
 
   const canEditPermission = doc?.permission === "owner" || doc?.permission === "edit";
@@ -53,6 +57,10 @@ export function DocumentEditor({ documentId }: Props) {
   const [pageConfig, setPageConfig] = useState<PageConfig>({});
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
+  const [wordCount, setWordCount] = useState(0);
+  const [titleEditing, setTitleEditing] = useState(false);
+  const [titleDraft, setTitleDraft] = useState("");
+  const titleInputRef = useRef<HTMLInputElement>(null);
 
   const { status, markDirty, flush } = useDocumentAutosave(documentId, draftRef, sessionId, editable);
 
@@ -98,6 +106,40 @@ export function DocumentEditor({ documentId }: Props) {
     setEditorInstance(editor);
   }, []);
 
+  useEffect(() => {
+    if (!editorInstance) return;
+    const update = () => {
+      setWordCount(editorInstance.storage?.characterCount?.words?.() ?? 0);
+    };
+    update();
+    editorInstance.on("transaction", update);
+    return () => { editorInstance.off("transaction", update); };
+  }, [editorInstance]);
+
+  useEffect(() => {
+    const handler = (e: BeforeUnloadEvent) => {
+      if (status === "dirty" || status === "saving") {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [status]);
+
+  useEffect(() => {
+    const TABS: RibbonTab[] = ["home", "insert", "layout", "references", "review", "header", "footer"];
+    const handler = (e: KeyboardEvent) => {
+      if (!e.altKey) return;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < TABS.length) {
+        e.preventDefault();
+        setActiveTab(TABS[idx]!);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
   const onImageClick = useCallback(() => {
     showToast(t("editor.imageComingSoon"), false);
   }, [showToast, t]);
@@ -105,6 +147,38 @@ export function DocumentEditor({ documentId }: Props) {
   const onManualSave = useCallback(() => {
     void flush();
   }, [flush]);
+
+  const onTitleDoubleClick = () => {
+    if (!editorEditable || !doc) return;
+    setTitleDraft(doc.title);
+    setTitleEditing(true);
+    setTimeout(() => {
+      titleInputRef.current?.select();
+    }, 0);
+  };
+
+  const commitTitleRename = useCallback(async () => {
+    if (!doc) return;
+    const trimmed = titleDraft.trim();
+    if (trimmed && trimmed !== doc.title) {
+      try {
+        await documentService.update(documentId, { title: trimmed });
+        await qc.invalidateQueries({ queryKey: documentKey(documentId) });
+        await qc.invalidateQueries({ queryKey: documentTreeKey(doc.subjectId) });
+      } catch {
+        showToast(t("errors.generic"), false);
+      }
+    }
+    setTitleEditing(false);
+  }, [doc, titleDraft, documentId, qc, showToast, t]);
+
+  const onTitleKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      void commitTitleRename();
+    } else if (e.key === "Escape") {
+      setTitleEditing(false);
+    }
+  };
 
   const readOnlyNotice = (() => {
     if (!doc) return null;
@@ -226,9 +300,35 @@ export function DocumentEditor({ documentId }: Props) {
             <button type="button" onClick={() => editorInstance?.chain().focus().redo().run()} className="text-sm opacity-80 transition-opacity hover:opacity-100" title={t("editor.redo")} style={{ color: "var(--color-txt-2)" }}>↷</button>
           </div>
           <div className="min-w-0 flex-1 text-center">
-            <div className="min-w-0 text-sm truncate" style={{ color: "var(--color-txt-1)" }}>{doc.title} - Word</div>
+            {titleEditing ? (
+              <input
+                ref={titleInputRef}
+                value={titleDraft}
+                onChange={(e) => setTitleDraft(e.target.value)}
+                onBlur={() => { void commitTitleRename(); }}
+                onKeyDown={onTitleKeyDown}
+                className="min-w-0 w-full text-sm text-center bg-transparent outline-none"
+                style={{
+                  color: "var(--color-txt-1)",
+                  borderBottom: "1px solid var(--color-primary-300)",
+                }}
+              />
+            ) : (
+              <div
+                className="min-w-0 text-sm truncate"
+                style={{ color: "var(--color-txt-1)", cursor: editorEditable ? "text" : "default" }}
+                onDoubleClick={onTitleDoubleClick}
+              >
+                {doc.title} - Tapiz Docs
+              </div>
+            )}
           </div>
           <div className="shrink-0 text-xs font-semibold flex items-center gap-3">
+            {editorInstance && wordCount > 0 && (
+              <span className="text-xs" style={{ color: "var(--color-txt-3)" }}>
+                {wordCount} {t("review.words").toLowerCase()}
+              </span>
+            )}
             <SaveStatusIndicator status={status} leaseState={leaseState} />
           </div>
         </div>

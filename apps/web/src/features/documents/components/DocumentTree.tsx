@@ -17,6 +17,27 @@ interface Props {
   /** True for the "mine" bucket where owner actions are available. */
   ownerActions: boolean;
   actions: DocumentTreeActions;
+  storageKey: string;
+}
+
+function readExpandedFromStorage(key: string): Set<number> {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return new Set(parsed as number[]);
+  } catch {
+    // ignore
+  }
+  return new Set();
+}
+
+function writeExpandedToStorage(key: string, set: Set<number>): void {
+  try {
+    localStorage.setItem(key, JSON.stringify([...set]));
+  } catch {
+    // ignore
+  }
 }
 
 function findFolderDescendants(
@@ -35,9 +56,9 @@ function findFolderDescendants(
 }
 
 /** Subject document tree with nested folders, root documents, and drag-and-drop move support. */
-export function DocumentTree({ bucket, selectedId, ownerActions, actions }: Props) {
+export function DocumentTree({ bucket, selectedId, ownerActions, actions, storageKey }: Props) {
   const { t } = useTranslation("documents");
-  const [expandedFolders, setExpandedFolders] = useState<Set<number>>(new Set());
+  const [expandedFolders, setExpandedFolders] = useState<Set<number>>(() => readExpandedFromStorage(storageKey));
   const [dropTarget, setDropTarget] = useState<string | null>(null);
 
   const folderIds = useMemo(() => new Set(bucket.folders.map((f) => f.id)), [bucket.folders]);
@@ -91,6 +112,7 @@ export function DocumentTree({ bucket, selectedId, ownerActions, actions }: Prop
       const next = new Set(prev);
       if (next.has(folderId)) next.delete(folderId);
       else next.add(folderId);
+      writeExpandedToStorage(storageKey, next);
       return next;
     });
   };
