@@ -216,5 +216,34 @@
   },
   "errors": {
     "generic": "Something went wrong."
+  },
+  "layout": {
+    "orientation": "Orientation",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "size": "Paper size",
+    "sizeA4": "A4",
+    "sizeLetter": "Letter",
+    "margin": "Margins",
+    "marginNormal": "Normal",
+    "marginNarrow": "Narrow",
+    "marginWide": "Wide",
+    "pageBreak": "Page break",
+    "groupPage": "Page",
+    "groupMargins": "Margins",
+    "groupInsert": "Insert",
+    "previewNote": "Layout settings are reflected in the editor preview. PDF output will follow in a future update."
+  },
+  "review": {
+    "words": "Words",
+    "characters": "Characters",
+    "paragraphs": "Paragraphs",
+    "title": "Document statistics",
+    "empty": "Start typing to see statistics."
+  },
+  "references": {
+    "toc": "Table of contents",
+    "empty": "Add headings to the document to generate a table of contents.",
+    "goTo": "Go to heading"
   }
 }

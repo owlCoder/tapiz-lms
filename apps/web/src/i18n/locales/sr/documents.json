@@ -216,5 +216,34 @@
   },
   "errors": {
     "generic": "Došlo je do greške."
+  },
+  "layout": {
+    "orientation": "Orijentacija",
+    "portrait": "Portret",
+    "landscape": "Pejzaž",
+    "size": "Format papira",
+    "sizeA4": "A4",
+    "sizeLetter": "Letter",
+    "margin": "Margine",
+    "marginNormal": "Normalne",
+    "marginNarrow": "Uske",
+    "marginWide": "Široke",
+    "pageBreak": "Prelom stranice",
+    "groupPage": "Stranica",
+    "groupMargins": "Margine",
+    "groupInsert": "Umetni",
+    "previewNote": "Podešavanja rasporeda se odražavaju u pregledu editora. PDF izvoz će slediti u budućem ažuriranju."
+  },
+  "review": {
+    "words": "Reči",
+    "characters": "Znakovi",
+    "paragraphs": "Paragrafi",
+    "title": "Statistika dokumenta",
+    "empty": "Počnite da kucate da biste videli statistiku."
+  },
+  "references": {
+    "toc": "Sadržaj",
+    "empty": "Dodajte naslove u dokument da biste generisali sadržaj.",
+    "goTo": "Idi na naslov"
   }
 }

@@ -139,10 +139,12 @@ export function DocumentsWorkspace({ subjects }: Props) {
                       borderBottom: "1px solid color-mix(in srgb, var(--color-border) 80%, transparent)",
                     }}
                   >
-                    <button
-                      type="button"
+                    <div
+                      role="button"
+                      tabIndex={0}
                       onClick={() => toggleSubject(subject.id)}
-                      className="w-full px-2 py-2 text-left transition-colors"
+                      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && toggleSubject(subject.id)}
+                      className="w-full px-2 py-2 text-left transition-colors cursor-pointer"
                     >
                       <div className="flex items-start gap-2">
                         <span className="mt-0.5 shrink-0" style={{ color: "var(--color-txt-4)" }}>
@@ -180,7 +182,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
                           </div>
                         )}
                       </div>
-                    </button>
+                    </div>
 
                     {isExpanded && (
                       <div className="pb-2">

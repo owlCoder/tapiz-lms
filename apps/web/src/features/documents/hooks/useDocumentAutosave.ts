@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { env } from "../../../lib/env";
 import { documentService } from "@tapizlabs/sdk/documents";
 import type { TiptapDoc } from "../models/DocumentContent";
-import type { HeaderConfig, FooterConfig } from "../models/DocumentConfig";
+import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentConfig";
 
 const AUTOSAVE_INTERVAL_MS = 30 * 1000;
 
@@ -25,6 +25,7 @@ function keepaliveSave(documentId: number, draft: DocumentDraft, sessionId: stri
         content: draft.content,
         headerConfig: draft.headerConfig,
         footerConfig: draft.footerConfig,
+        pageConfig: draft.pageConfig,
         editingSessionId: sessionId,
       }),
     });
@@ -37,6 +38,7 @@ export interface DocumentDraft {
   content: TiptapDoc;
   headerConfig: HeaderConfig;
   footerConfig: FooterConfig;
+  pageConfig: PageConfig;
 }
 
 interface UseDocumentAutosaveResult {
@@ -82,6 +84,7 @@ export function useDocumentAutosave(
         content: draft.content,
         headerConfig: draft.headerConfig,
         footerConfig: draft.footerConfig,
+        pageConfig: draft.pageConfig,
         editingSessionId: sessionId,
       });
       lastSavedRef.current = snapshot;

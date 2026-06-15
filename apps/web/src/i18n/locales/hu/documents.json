@@ -216,5 +216,34 @@
   },
   "errors": {
     "generic": "Hiba történt."
+  },
+  "layout": {
+    "orientation": "Tájolás",
+    "portrait": "Álló",
+    "landscape": "Fekvő",
+    "size": "Papírméret",
+    "sizeA4": "A4",
+    "sizeLetter": "Letter",
+    "margin": "Margók",
+    "marginNormal": "Normál",
+    "marginNarrow": "Szűk",
+    "marginWide": "Széles",
+    "pageBreak": "Oldaltörés",
+    "groupPage": "Oldal",
+    "groupMargins": "Margók",
+    "groupInsert": "Beszúr",
+    "previewNote": "Az elrendezési beállítások tükröződnek a szerkesztő előnézetében. A PDF-export egy jövőbeli frissítésben követi."
+  },
+  "review": {
+    "words": "Szavak",
+    "characters": "Karakterek",
+    "paragraphs": "Bekezdések",
+    "title": "Dokumentumstatisztika",
+    "empty": "Kezdjen el gépelni a statisztikák megtekintéséhez."
+  },
+  "references": {
+    "toc": "Tartalomjegyzék",
+    "empty": "Adjon címsorokat a dokumentumhoz a tartalomjegyzék generálásához.",
+    "goTo": "Ugrás a címsorhoz"
   }
 }

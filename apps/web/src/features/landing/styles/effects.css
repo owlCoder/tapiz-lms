@@ -316,6 +316,9 @@ html:not(.dark) .lp-page {
 }
 
 .lp-login-link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   padding: .5rem .7rem;
   color: var(--lp-muted);
   font-family: var(--font-display);

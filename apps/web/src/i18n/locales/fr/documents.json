@@ -216,5 +216,34 @@
   },
   "errors": {
     "generic": "Une erreur s'est produite."
+  },
+  "layout": {
+    "orientation": "Orientation",
+    "portrait": "Portrait",
+    "landscape": "Paysage",
+    "size": "Format de papier",
+    "sizeA4": "A4",
+    "sizeLetter": "Letter",
+    "margin": "Marges",
+    "marginNormal": "Normal",
+    "marginNarrow": "Étroit",
+    "marginWide": "Large",
+    "pageBreak": "Saut de page",
+    "groupPage": "Page",
+    "groupMargins": "Marges",
+    "groupInsert": "Insérer",
+    "previewNote": "Les paramètres de mise en page sont reflétés dans l'aperçu de l'éditeur. L'export PDF suivra dans une prochaine mise à jour."
+  },
+  "review": {
+    "words": "Mots",
+    "characters": "Caractères",
+    "paragraphs": "Paragraphes",
+    "title": "Statistiques du document",
+    "empty": "Commencez à taper pour voir les statistiques."
+  },
+  "references": {
+    "toc": "Table des matières",
+    "empty": "Ajoutez des titres au document pour générer une table des matières.",
+    "goTo": "Aller au titre"
   }
 }

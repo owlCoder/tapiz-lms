@@ -27,12 +27,10 @@
     "@tanstack/react-virtual": "^3.14.2",
     "@tapizlabs/sdk": "0.1.14",
     "@tapizlabs/ui": "^0.2.20",
-    "@tiptap/extension-bubble-menu": "3.25.0",
+    "@tiptap/extension-character-count": "^3.25.0",
     "@tiptap/extension-color": "3.25.0",
-    "@tiptap/extension-floating-menu": "3.25.0",
     "@tiptap/extension-highlight": "3.25.0",
-    "@tiptap/extension-link": "3.25.0",
-    "@tiptap/extension-placeholder": "3.25.0",
+    "@tiptap/extension-placeholder": "^3.25.0",
     "@tiptap/extension-subscript": "3.25.0",
     "@tiptap/extension-superscript": "3.25.0",
     "@tiptap/extension-table": "3.25.0",
@@ -109,4 +107,3 @@
     "@tiptap/extension-text-style": "3.25.0"
   }
 }
-

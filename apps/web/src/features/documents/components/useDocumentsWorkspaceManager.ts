@@ -183,6 +183,7 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
           content: fullDoc.content,
           header: fullDoc.headerConfig,
           footer: fullDoc.footerConfig,
+          pageConfig: fullDoc.pageConfig,
         });
       }),
     onDuplicateDocument: (doc: DocumentNodeDto) =>

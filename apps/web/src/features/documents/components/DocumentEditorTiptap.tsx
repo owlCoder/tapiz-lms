@@ -11,18 +11,43 @@ import { Highlight } from "@tiptap/extension-highlight";
 import { Subscript } from "@tiptap/extension-subscript";
 import { Superscript } from "@tiptap/extension-superscript";
 import { TextAlign } from "@tiptap/extension-text-align";
+import { CharacterCount } from "@tiptap/extension-character-count";
 import { useEffect, useRef, useState } from "react";
 import { Indent } from "./editor/indentExtension";
 import "./editor/documentSheet.css";
 import type { TiptapDoc } from "../models/DocumentContent";
-import type { HeaderConfig, FooterConfig } from "../models/DocumentConfig";
+import type { HeaderConfig, FooterConfig, PageConfig } from "../models/DocumentConfig";
 import type { Editor } from "@tiptap/react";
 
-// A4 geometry in CSS px (96 dpi: 1mm = 3.7795px). Content height = page height minus top+bottom margins.
 const MM = 3.779528;
 const PAGE_MARGIN_TOP_MM = 30;
 const PAGE_MARGIN_BOTTOM_MM = 22;
-const PAGE_CONTENT_PX = (297 - PAGE_MARGIN_TOP_MM - PAGE_MARGIN_BOTTOM_MM) * MM;
+
+// Page dimensions in mm by size (width × height in portrait).
+const PAGE_DIMS: Record<string, [number, number]> = {
+  A4:     [210, 297],
+  Letter: [215.9, 279.4],
+};
+
+function resolvePageCssVars(pageConfig: PageConfig): React.CSSProperties {
+  const [pw, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS["A4"];
+  const landscape = pageConfig.orientation === "landscape";
+  const w = landscape ? ph : pw;
+  const h = landscape ? pw : ph;
+  const marginX = pageConfig.margin === "narrow" ? "12mm" : pageConfig.margin === "wide" ? "25mm" : "18mm";
+  return {
+    "--doc-page-w": `${w}mm`,
+    "--doc-page-h": `${h}mm`,
+    "--doc-margin-x": marginX,
+  } as React.CSSProperties;
+}
+
+function pageContentPx(pageConfig: PageConfig): number {
+  const [, ph] = PAGE_DIMS[pageConfig.size ?? "A4"] ?? PAGE_DIMS["A4"];
+  const landscape = pageConfig.orientation === "landscape";
+  const h = landscape ? (PAGE_DIMS[pageConfig.size ?? "A4"]?.[0] ?? 210) : ph;
+  return (h - PAGE_MARGIN_TOP_MM - PAGE_MARGIN_BOTTOM_MM) * MM;
+}
 
 const alignClass = (align: "left" | "center" | "right") =>
   align === "center" ? "tapiz-doc-footer-center" : align === "right" ? "tapiz-doc-footer-right" : "tapiz-doc-footer-left";
@@ -32,6 +57,7 @@ interface Props {
   editable: boolean;
   header: HeaderConfig;
   footer: FooterConfig;
+  pageConfig?: PageConfig;
   onChange: (doc: TiptapDoc) => void;
   onReady?: (editor: Editor | null) => void;
 }
@@ -43,7 +69,7 @@ interface Props {
  * (image surfaces a "Coming soon" toast). Every styling option here is whitelisted by the
  * server sanitizer and rendered by the PDF generator so the export stays WYSIWYG.
  */
-export function DocumentEditorTiptap({ content, editable, header, footer, onChange, onReady }: Props) {
+export function DocumentEditorTiptap({ content, editable, header, footer, pageConfig = {}, onChange, onReady }: Props) {
   const { t } = useTranslation("documents");
   const [zoom, setZoom] = useState(1);
   const editor = useEditor({
@@ -68,6 +94,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, onChan
       TableRow,
       TableHeader,
       TableCell,
+      CharacterCount,
     ],
     content: content as Content,
     editable,
@@ -104,6 +131,7 @@ export function DocumentEditorTiptap({ content, editable, header, footer, onChan
           editor={editor}
           header={header}
           footer={footer}
+          pageConfig={pageConfig}
           zoom={zoom}
           headerLabel={t("pdf.header")}
           markLabel={t("pdf.generatedMark")}
@@ -165,10 +193,11 @@ function ZoomControl({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => vo
   );
 }
 
-function SinglePageSheet({ editor, header, footer, zoom, headerLabel, markLabel, formatPage }: {
+function SinglePageSheet({ editor, header, footer, pageConfig, zoom, headerLabel, markLabel, formatPage }: {
   editor: ReturnType<typeof useEditor>;
   header: HeaderConfig;
   footer: FooterConfig;
+  pageConfig: PageConfig;
   zoom: number;
   headerLabel: string;
   markLabel: string;
@@ -178,6 +207,7 @@ function SinglePageSheet({ editor, header, footer, zoom, headerLabel, markLabel,
   const measureRef = useRef<HTMLDivElement | null>(null);
   const [pageCount, setPageCount] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
+  const contentPx = pageContentPx(pageConfig);
 
   useEffect(() => {
     if (!editor) return;
@@ -186,16 +216,16 @@ function SinglePageSheet({ editor, header, footer, zoom, headerLabel, markLabel,
     if (!viewport || !contentEl) return;
 
     const updatePages = () => {
-      const total = Math.max(1, Math.ceil(contentEl.scrollHeight / PAGE_CONTENT_PX) || 1);
+      const total = Math.max(1, Math.ceil(contentEl.scrollHeight / contentPx) || 1);
       setPageCount(total);
-      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / PAGE_CONTENT_PX) + 1));
+      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / contentPx) + 1));
       setCurrentPage(nextPage);
     };
 
     updatePages();
     const onScroll = () => {
-      const total = Math.max(1, Math.ceil(contentEl.scrollHeight / PAGE_CONTENT_PX) || 1);
-      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / PAGE_CONTENT_PX) + 1));
+      const total = Math.max(1, Math.ceil(contentEl.scrollHeight / contentPx) || 1);
+      const nextPage = Math.min(total, Math.max(1, Math.floor(viewport.scrollTop / contentPx) + 1));
       setCurrentPage((prev) => (prev === nextPage ? prev : nextPage));
     };
 
@@ -207,7 +237,7 @@ function SinglePageSheet({ editor, header, footer, zoom, headerLabel, markLabel,
       ro.disconnect();
       viewport.removeEventListener("scroll", onScroll);
     };
-  }, [editor]);
+  }, [editor, contentPx]);
 
   if (!editor) return null;
 
@@ -215,7 +245,7 @@ function SinglePageSheet({ editor, header, footer, zoom, headerLabel, markLabel,
     .filter((line): line is string => !!line && line.trim().length > 0);
 
   return (
-    <div className="tapiz-doc-sheet-shell" style={{ "--doc-zoom": zoom } as React.CSSProperties}>
+    <div className="tapiz-doc-sheet-shell" style={{ "--doc-zoom": zoom, ...resolvePageCssVars(pageConfig) } as React.CSSProperties}>
       <div className="tapiz-doc-sheet">
         <div className="tapiz-doc-sheet-accent" />
 

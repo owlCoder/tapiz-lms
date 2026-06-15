@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LogoMark } from "@tapizlabs/ui";
 import type { Editor } from "@tiptap/react";
@@ -7,20 +7,23 @@ import { useDocumentLease } from "../hooks/useDocumentLease";
 import { useDocumentAutosave, type DocumentDraft } from "../hooks/useDocumentAutosave";
 import type { TiptapDoc } from "../models/DocumentContent";
 import { EMPTY_DOC } from "../models/DocumentContent";
+import type { PageConfig, HeaderConfig, FooterConfig } from "../models/DocumentConfig";
 import { DocumentEditorTiptap } from "./DocumentEditorTiptap";
 import { SaveStatusIndicator } from "./SaveStatusIndicator";
 import { DocumentPdfConfigPanel } from "./DocumentPdfConfigPanel";
 import { DocumentToolbar } from "./DocumentToolbar";
+import { HelpPanel } from "./editor/HelpPanel";
+import { RibbonTabs } from "./editor/RibbonTabs";
+import { type RibbonTab } from "./editor/ribbonTabTypes";
 import { useToast } from "../../../shared/hooks/useToast";
-import { APP_VERSION } from "../../dashboard/components/app-info-card/constants";
+
+import { LayoutRibbon } from "./editor/LayoutRibbon";
+import { ReviewPanel } from "./editor/ReviewPanel";
+import { ReferencesPanel } from "./editor/ReferencesPanel";
 
 interface Props {
   documentId: number;
 }
-
-type RibbonTab = "home" | "insert" | "layout" | "references" | "review" | "header" | "footer" | "help";
-const RIBBON_TABS: RibbonTab[] = ["home", "insert", "layout", "references", "review", "header", "footer", "help"];
-const DISABLED_TABS: RibbonTab[] = ["layout", "references", "review"];
 
 function SaveGlyph() {
   return (
@@ -30,6 +33,7 @@ function SaveGlyph() {
     </svg>
   );
 }
+
 
 /** Container: loads a document, manages the edit lease + autosave, and exposes title/PDF actions. */
 export function DocumentEditor({ documentId }: Props) {
@@ -42,10 +46,11 @@ export function DocumentEditor({ documentId }: Props) {
   const editable = canEdit;
 
   const draftRef = useRef<DocumentDraft>({
-    content: EMPTY_DOC, headerConfig: {}, footerConfig: {},
+    content: EMPTY_DOC, headerConfig: {}, footerConfig: {}, pageConfig: {},
   });
   const [headerConfig, setHeaderConfig] = useState<DocumentDraft["headerConfig"]>({});
   const [footerConfig, setFooterConfig] = useState<DocumentDraft["footerConfig"]>({});
+  const [pageConfig, setPageConfig] = useState<PageConfig>({});
   const [activeTab, setActiveTab] = useState<RibbonTab>("home");
   const [editorInstance, setEditorInstance] = useState<Editor | null>(null);
 
@@ -63,9 +68,11 @@ export function DocumentEditor({ documentId }: Props) {
       content: doc.content ?? EMPTY_DOC,
       headerConfig: doc.headerConfig ?? {},
       footerConfig: doc.footerConfig ?? {},
+      pageConfig: doc.pageConfig ?? {},
     };
     setHeaderConfig(doc.headerConfig ?? {});
     setFooterConfig(doc.footerConfig ?? {});
+    setPageConfig(doc.pageConfig ?? {});
   }, [doc]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -74,13 +81,19 @@ export function DocumentEditor({ documentId }: Props) {
     markDirty();
   }, [markDirty]);
 
-  const onConfigChange = useCallback((next: Pick<DocumentDraft, "headerConfig" | "footerConfig">) => {
+  const onHeaderFooterChange = useCallback((next: { headerConfig: HeaderConfig; footerConfig: FooterConfig }) => {
     setHeaderConfig(next.headerConfig);
     setFooterConfig(next.footerConfig);
     draftRef.current = { ...draftRef.current, ...next };
     markDirty();
   }, [markDirty]);
-  
+
+  const onPageConfigChange = useCallback((next: PageConfig) => {
+    setPageConfig(next);
+    draftRef.current = { ...draftRef.current, pageConfig: next };
+    markDirty();
+  }, [markDirty]);
+
   const onEditorReady = useCallback((editor: Editor | null) => {
     setEditorInstance(editor);
   }, []);
@@ -93,17 +106,87 @@ export function DocumentEditor({ documentId }: Props) {
     void flush();
   }, [flush]);
 
-  const readOnlyNotice = useMemo(() => {
+  const readOnlyNotice = (() => {
     if (!doc) return null;
     if (!canEditPermission) return t("status.viewOnly");
     if (leaseState === "denied") return t("status.beingEdited");
     if (leaseState === "lost" || status === "conflict") return t("status.leaseLost");
     if (leaseState === "error") return t("status.leaseError");
     return null;
-  }, [doc, canEditPermission, leaseState, status, t]);
+  })();
 
   if (isLoading) return <div className="p-6 text-sm" style={{ color: "var(--color-txt-3)" }}>{t("loading")}</div>;
   if (!doc) return <div className="p-6 text-sm" style={{ color: "var(--color-txt-3)" }}>{t("notFound")}</div>;
+
+  // ── Tab content switch ──────────────────────────────────────────────────────
+  const renderTabContent = () => {
+    if (activeTab === "help") return <HelpPanel />;
+    if (activeTab === "review") return (
+      <div className="flex flex-col flex-1 min-h-0">
+        <ReviewPanel editor={editorInstance} />
+        <DocumentEditorTiptap
+          key={documentId}
+          content={doc.content ?? EMPTY_DOC}
+          editable={editorEditable}
+          header={headerConfig}
+          footer={footerConfig}
+          pageConfig={pageConfig}
+          onChange={onContentChange}
+          onReady={onEditorReady}
+        />
+      </div>
+    );
+    if (activeTab === "references") return (
+      <div className="flex flex-col flex-1 min-h-0">
+        <ReferencesPanel editor={editorInstance} />
+        <DocumentEditorTiptap
+          key={documentId}
+          content={doc.content ?? EMPTY_DOC}
+          editable={editorEditable}
+          header={headerConfig}
+          footer={footerConfig}
+          pageConfig={pageConfig}
+          onChange={onContentChange}
+          onReady={onEditorReady}
+        />
+      </div>
+    );
+
+    return (
+      <div className="flex flex-col flex-1 min-h-0">
+        {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
+          <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} />
+        )}
+        {(activeTab === "header" || activeTab === "footer") && (
+          <DocumentPdfConfigPanel
+            section={activeTab}
+            header={headerConfig}
+            footer={footerConfig}
+            editable={editorEditable}
+            onChange={onHeaderFooterChange}
+          />
+        )}
+        {activeTab === "layout" && (
+          <LayoutRibbon
+            pageConfig={pageConfig}
+            editable={editorEditable}
+            editor={editorInstance}
+            onChange={onPageConfigChange}
+          />
+        )}
+        <DocumentEditorTiptap
+          key={documentId}
+          content={doc.content ?? EMPTY_DOC}
+          editable={editorEditable}
+          header={headerConfig}
+          footer={footerConfig}
+          pageConfig={pageConfig}
+          onChange={onContentChange}
+          onReady={onEditorReady}
+        />
+      </div>
+    );
+  };
 
   return (
     <div
@@ -149,29 +232,7 @@ export function DocumentEditor({ documentId }: Props) {
             <SaveStatusIndicator status={status} leaseState={leaseState} />
           </div>
         </div>
-        <div className="flex items-end gap-4 px-3 pt-0.5" style={{ color: "var(--color-txt-2)" }}>
-          {RIBBON_TABS.map((tab) => {
-            const isActive = activeTab === tab;
-            const disabled = DISABLED_TABS.includes(tab);
-            return (
-              <button
-                key={tab}
-                type="button"
-                disabled={disabled}
-                onClick={() => !disabled && setActiveTab(tab)}
-                className="pb-1.5 text-sm font-medium capitalize transition-opacity"
-                style={{
-                  // TODO: remove reduced-opacity disabled styling once these tabs are implemented in v2.
-                  color: disabled ? "var(--color-txt-4)" : isActive ? "var(--color-txt-1)" : "var(--color-txt-2)",
-                  opacity: disabled ? 0.46 : 1,
-                  borderBottom: isActive ? "3px solid var(--color-primary-300)" : "3px solid transparent",
-                }}
-              >
-                {tab === "header" ? t("pdf.header") : tab === "footer" ? t("pdf.footer") : t(`ribbon.${tab}`)}
-              </button>
-            );
-          })}
-        </div>
+        <RibbonTabs activeTab={activeTab} onTabChange={setActiveTab} />
       </div>
 
       <div className="flex-1 min-h-0">
@@ -180,145 +241,10 @@ export function DocumentEditor({ documentId }: Props) {
             {readOnlyNotice}
           </div>
         )}
-
         <div className="flex-1 min-h-0">
-          {activeTab === "help" ? (
-            <HelpPanel t={t} />
-          ) : DISABLED_TABS.includes(activeTab) ? (
-            <FuturePanel title={tabTitle(activeTab, t)} description={t("ribbon.comingSoon")} />
-          ) : (
-            // Home / Insert / Header / Footer all keep the document visible; the strip above the
-            // editor swaps between the formatting ribbon and the header/footer config controls.
-            <div className="flex flex-col flex-1 min-h-0">
-              {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
-                <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} />
-              )}
-              {(activeTab === "header" || activeTab === "footer") && (
-                <DocumentPdfConfigPanel
-                  section={activeTab}
-                  header={headerConfig}
-                  footer={footerConfig}
-                  editable={editorEditable}
-                  onChange={onConfigChange}
-                />
-              )}
-              <DocumentEditorTiptap
-                key={documentId}
-                content={doc.content ?? EMPTY_DOC}
-                editable={editorEditable}
-                header={headerConfig}
-                footer={footerConfig}
-                onChange={onContentChange}
-                onReady={onEditorReady}
-              />
-            </div>
-          )}
+          {renderTabContent()}
         </div>
       </div>
-    </div>
-  );
-}
-
-function tabTitle(tab: RibbonTab, t: (key: string) => string) {
-  if (tab === "header") return t("pdf.header");
-  if (tab === "footer") return t("pdf.footer");
-  return t(`ribbon.${tab}`);
-}
-
-function FuturePanel({ title, description }: { title: string; description: string }) {
-  return (
-    <div className="flex h-full items-center justify-center p-6" style={{ background: "var(--color-ink-200)" }}>
-      <div className="max-w-md rounded-md border px-6 py-6 text-center" style={{ borderColor: "var(--color-border)", background: "var(--color-ink-300)" }}>
-        <div className="mb-2 text-lg font-semibold" style={{ color: "var(--color-txt-1)" }}>{title}</div>
-        <div className="text-sm" style={{ color: "var(--color-txt-3)" }}>{description}</div>
-      </div>
-    </div>
-  );
-}
-
-function HelpPanel({ t }: { t: (key: string, options?: Record<string, unknown>) => string }) {
-  return (
-    <div className="h-full overflow-auto px-6 py-8" style={{ background: "var(--color-ink-200)" }}>
-      <div className="mx-auto w-full max-w-5xl">
-        {/* Hero */}
-        <div
-          className="relative overflow-hidden rounded-md border px-8 py-8"
-          style={{
-            borderColor: "var(--color-border-hi)",
-            background: "linear-gradient(135deg, color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-100)) 0%, var(--color-ink-100) 60%)",
-          }}
-        >
-          <div
-            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full"
-            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-primary-300) 22%, transparent) 0%, transparent 70%)" }}
-          />
-          <div className="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-            <div
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border"
-              style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-000)", color: "var(--color-primary-300)" }}
-            >
-              <LogoMark size={36} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-2xl font-bold" style={{ color: "var(--color-txt-1)" }}>{t("help.appName")}</h2>
-                <span
-                  className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-[0.18em]"
-                  style={{ border: "1px solid var(--color-primary-500)", color: "var(--color-primary-500)" }}
-                >
-                  {t("help.docsBadge")}
-                </span>
-              </div>
-              <p className="mt-2 max-w-2xl text-sm leading-7" style={{ color: "var(--color-txt-2)" }}>
-                {t("help.description")}
-              </p>
-              <span
-                className="mt-3 inline-flex px-3 py-1 text-xs font-mono font-bold tracking-[0.18em] border"
-                style={{ borderColor: "var(--color-border-hi)", color: "var(--color-primary-500)", background: "var(--color-ink-000)" }}
-              >
-                {t("help.release", { version: "1.0.2", core: APP_VERSION })}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Details + narrative */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rounded-md border p-5" style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-100)" }}>
-            <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-txt-3)" }}>
-              {t("help.detailsTitle")}
-            </div>
-            <InfoRow label={t("help.versionLabel")} value="v1.0.2" />
-            <InfoRow label={t("help.environmentLabel")} value={t("help.environmentValue")} />
-            <InfoRow label={t("help.platformLabel")} value={t("help.platformValue")} />
-            <InfoRow label={t("help.authorLabel")} value="Tapiz Labs" />
-            <InfoRow label={t("help.updatedLabel")} value={t("help.updatedValue")} last />
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <div className="rounded-md border p-5" style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-100)" }}>
-              <div className="mb-1.5 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.aboutTitle")}</div>
-              <div className="text-sm leading-7" style={{ color: "var(--color-txt-2)" }}>{t("help.aboutBody")}</div>
-            </div>
-            <div className="rounded-md border p-5" style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-100)" }}>
-              <div className="mb-1.5 text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{t("help.releaseTitle")}</div>
-              <div className="text-sm leading-7" style={{ color: "var(--color-txt-2)" }}>{t("help.releaseBody")}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function InfoRow({ label, value, last = false }: { label: string; value: string; last?: boolean }) {
-  return (
-    <div
-      className="flex items-center justify-between py-3"
-      style={{ borderBottom: last ? "none" : "1px solid var(--color-border)" }}
-    >
-      <span className="text-xs font-mono" style={{ color: "var(--color-txt-3)" }}>{label}</span>
-      <span className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>{value}</span>
     </div>
   );
 }
