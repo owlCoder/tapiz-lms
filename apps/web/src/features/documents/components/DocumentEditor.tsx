@@ -18,7 +18,6 @@ import { DocumentToolbar } from "./DocumentToolbar";
 import { HelpPanel } from "./editor/HelpPanel";
 import { RibbonTabs } from "./editor/RibbonTabs";
 import { type RibbonTab } from "./editor/ribbonTabTypes";
-
 import { LayoutRibbon } from "./editor/LayoutRibbon";
 import { ReviewPanel } from "./editor/ReviewPanel";
 import { ReferencesPanel } from "./editor/ReferencesPanel";
@@ -67,6 +66,13 @@ export function DocumentEditor({ documentId }: Props) {
     useDocumentTitleEdit({ documentId, doc, editorEditable });
 
   useDocumentKeyboardShortcuts({ setActiveTab });
+
+  // Reset word count when document switches so stale count from previous doc is not shown.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    setWordCount(0);
+  }, [documentId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Seed the draft/state when the document loads or switches.
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -145,76 +151,6 @@ export function DocumentEditor({ documentId }: Props) {
 
   if (isLoading) return <div className="p-6 text-sm" style={{ color: "var(--color-txt-3)" }}>{t("loading")}</div>;
   if (!doc) return <div className="p-6 text-sm" style={{ color: "var(--color-txt-3)" }}>{t("notFound")}</div>;
-
-  // ── Tab content switch ──────────────────────────────────────────────────────
-  const renderTabContent = () => {
-    if (activeTab === "help") return <HelpPanel />;
-    if (activeTab === "review") return (
-      <div className="flex flex-col flex-1 min-h-0">
-        <ReviewPanel editor={editorInstance} />
-        <DocumentEditorTiptap
-          key={documentId}
-          content={doc.content ?? EMPTY_DOC}
-          editable={editorEditable}
-          header={headerConfig}
-          footer={footerConfig}
-          pageConfig={pageConfig}
-          onChange={onContentChange}
-          onReady={onEditorReady}
-        />
-      </div>
-    );
-    if (activeTab === "references") return (
-      <div className="flex flex-col flex-1 min-h-0">
-        <ReferencesPanel editor={editorInstance} />
-        <DocumentEditorTiptap
-          key={documentId}
-          content={doc.content ?? EMPTY_DOC}
-          editable={editorEditable}
-          header={headerConfig}
-          footer={footerConfig}
-          pageConfig={pageConfig}
-          onChange={onContentChange}
-          onReady={onEditorReady}
-        />
-      </div>
-    );
-
-    return (
-      <div className="flex flex-col flex-1 min-h-0">
-        {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
-          <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} />
-        )}
-        {(activeTab === "header" || activeTab === "footer") && (
-          <DocumentPdfConfigPanel
-            section={activeTab}
-            header={headerConfig}
-            footer={footerConfig}
-            editable={editorEditable}
-            onChange={onHeaderFooterChange}
-          />
-        )}
-        {activeTab === "layout" && (
-          <LayoutRibbon
-            pageConfig={pageConfig}
-            editable={editorEditable}
-            editor={editorInstance}
-            onChange={onPageConfigChange}
-          />
-        )}
-        <DocumentEditorTiptap
-          key={documentId}
-          content={doc.content ?? EMPTY_DOC}
-          editable={editorEditable}
-          header={headerConfig}
-          footer={footerConfig}
-          pageConfig={pageConfig}
-          onChange={onContentChange}
-          onReady={onEditorReady}
-        />
-      </div>
-    );
-  };
 
   return (
     <div
@@ -295,8 +231,43 @@ export function DocumentEditor({ documentId }: Props) {
             {readOnlyNotice}
           </div>
         )}
-        <div className="flex-1 min-h-0">
-          {renderTabContent()}
+        {/* ── Tab content ──────────────────────────────────────────────────────
+            The editor is always mounted (key={documentId} remounts only on doc
+            change, not on tab change). Panels render above the editor. */}
+        <div className="flex flex-col flex-1 min-h-0">
+          {activeTab === "help" && <HelpPanel />}
+          {activeTab === "review" && <ReviewPanel editor={editorInstance} />}
+          {activeTab === "references" && <ReferencesPanel editor={editorInstance} />}
+          {(activeTab === "home" || activeTab === "insert") && editorEditable && editorInstance && (
+            <DocumentToolbar editor={editorInstance} onImageClick={onImageClick} mode={activeTab} />
+          )}
+          {(activeTab === "header" || activeTab === "footer") && (
+            <DocumentPdfConfigPanel
+              section={activeTab}
+              header={headerConfig}
+              footer={footerConfig}
+              editable={editorEditable}
+              onChange={onHeaderFooterChange}
+            />
+          )}
+          {activeTab === "layout" && (
+            <LayoutRibbon
+              pageConfig={pageConfig}
+              editable={editorEditable}
+              editor={editorInstance}
+              onChange={onPageConfigChange}
+            />
+          )}
+          <DocumentEditorTiptap
+            key={documentId}
+            content={doc.content ?? EMPTY_DOC}
+            editable={editorEditable}
+            header={headerConfig}
+            footer={footerConfig}
+            pageConfig={pageConfig}
+            onChange={onContentChange}
+            onReady={onEditorReady}
+          />
         </div>
       </div>
     </div>
