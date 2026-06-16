@@ -10,5 +10,5 @@ export interface IQuestionTagRepository {
   setBulkQuestionTags(assignments: Array<{ questionId: number; tagIds: number[] }>): Promise<Result<void>>;
   getTagsForQuestion(questionId: number): Promise<Result<QuestionTag[]>>;
   getTagsForQuestions(questionIds: number[]): Promise<Result<Map<number, QuestionTag[]>>>;
-  drawRandomByTag(tagId: number, count: number): Promise<Result<number[]>>;
+  drawRandomByTag(tagId: number, count: number, excludeQuestionIds?: number[]): Promise<Result<number[]>>;
 }
