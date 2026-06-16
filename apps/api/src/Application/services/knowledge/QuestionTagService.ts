@@ -57,13 +57,18 @@ export class QuestionTagService implements IQuestionTagService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return Err("Banka nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
 
-    const drawResults = await Promise.all(
-      distribution.map(({ tagId, count }) => this.tagRepo.drawRandomByTag(tagId, count)),
-    );
     const idSet = new Set<number>();
-    for (const result of drawResults) {
+    for (const { tagId, count } of distribution) {
+      if (count <= 0) continue;
+      const result = await this.tagRepo.drawRandomByTag(tagId, count, Array.from(idSet));
       if (!result.ok) return result;
-      result.value.forEach(id => idSet.add(id));
+      if (result.value.length < count) {
+        return Err(
+          "Nema dovoljno jedinstvenih pitanja za traženu raspodelu tagova",
+          StatusByCode[ErrorCode.VALIDATION],
+        );
+      }
+      result.value.forEach((id) => idSet.add(id));
     }
 
     if (idSet.size === 0) return Ok([]);

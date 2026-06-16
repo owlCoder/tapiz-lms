@@ -1,4 +1,4 @@
-import { eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionTags, questionTagAssignments, questions } from "../../db/schema";
 import { Ok, Err, type Result } from "../../../shared/result";
@@ -136,13 +136,23 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     }
   }
 
-  async drawRandomByTag(tagId: number, count: number): Promise<Result<number[]>> {
+  async drawRandomByTag(
+    tagId: number,
+    count: number,
+    excludeQuestionIds: number[] = [],
+  ): Promise<Result<number[]>> {
     try {
+      const whereClause = excludeQuestionIds.length > 0
+        ? and(
+            eq(questionTagAssignments.tag_id, tagId),
+            notInArray(questions.id, excludeQuestionIds),
+          )
+        : eq(questionTagAssignments.tag_id, tagId);
       const rows = await this.db
         .select({ id: questions.id })
         .from(questionTagAssignments)
         .innerJoin(questions, eq(questionTagAssignments.question_id, questions.id))
-        .where(eq(questionTagAssignments.tag_id, tagId))
+        .where(whereClause)
         .orderBy(sql`RANDOM()`)
         .limit(count);
       return Ok(rows.map(r => r.id));
@@ -152,5 +162,4 @@ export class QuestionTagRepository implements IQuestionTagRepository {
     }
   }
 }
-
 
