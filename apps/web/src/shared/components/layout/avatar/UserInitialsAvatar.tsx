@@ -1,4 +1,5 @@
-// Square brutalist avatar — softened accent for better theme balance.
+// Square avatar — soft accent chip (accent-soft bg + accent text + inset ring)
+// for balanced contrast on both themes.
 import { useNamespace } from "../../../../i18n/useNamespace";
 
 export const UserInitialsAvatar = ({
@@ -22,10 +23,12 @@ export const UserInitialsAvatar = ({
     hash = (nameKey.charCodeAt(i) + ((hash << 5) - hash)) | 0;
   }
   const useSignal = Math.abs(hash) % 3 === 0;
-  // Pun akcenat + slova u boji pozadine teme (kao na Tapiz Boards):
-  // svetla tema → bela slova, tamna tema → tamna slova.
-  const background = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
-  const textColor = "var(--color-ink-100)";
+  // Prigušena akcentna pozadina (accent-soft / signal-soft) + akcentna slova i
+  // inset akcentni ring — usklađeno sa DESIGN.md icon-chip jezikom. Izbegava
+  // puni jaki akcenat koji je presvetao na tamnoj temi.
+  const background = useSignal ? "var(--tapiz-signal-soft)" : "var(--tapiz-accent-soft)";
+  const textColor = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
+  const ring = useSignal ? "var(--color-signal-400)" : "var(--color-primary-300)";
 
   return (
     <div
@@ -33,7 +36,7 @@ export const UserInitialsAvatar = ({
         width: dims,
         height: dims,
         background,
-        border: "1px solid var(--color-border)",
+        boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${ring} 35%, transparent)`,
         display: "grid",
         placeItems: "center",
         fontFamily: "var(--font-display)",

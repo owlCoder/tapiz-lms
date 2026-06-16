@@ -49,12 +49,28 @@ export default function LoginPage() {
       return false;
     }
     const { token, role, firstName, lastName, facultyLogoUrl } = payload as Required<typeof payload>;
+    const oauthRedirect = consumePostLoginRedirect();
+    if (oauthRedirect) {
+      // OAuth consent povratak: NE diramo React auth state (bez login()/setUser).
+      // login() bi okinuo re-render, a PublicOnlyRoute (omotač /login) bi tada
+      // uradio <Navigate to={roleHome}> i — pošto window.location.assign nije
+      // sinhron — SPA navigacija na /assistant bi se izvršila pre hard-nav-a,
+      // odvodeći korisnika na dashboard umesto nazad na consent → izvorni sajt.
+      // Upisujemo auth direktno u localStorage; posle hard reload-a AuthProvider
+      // ga pročita (initAuthState re-dekodira JWT za role/plan/itd.) i prikaže
+      // consent. Minimalni stored user — schema traži samo token+role.
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify({ token, role, firstName, lastName }));
+      if (facultyLogoUrl) localStorage.setItem("facultyLogoUrl", facultyLogoUrl);
+      window.location.assign(oauthRedirect);
+      return true;
+    }
     // Write token to localStorage before navigate so apiClient interceptor
     // can read it synchronously when dashboard queries fire on mount.
     localStorage.setItem("token", token);
     login(token, role as UserRole, firstName, lastName, facultyLogoUrl);
     queryClient.clear();
-    navigate(consumePostLoginRedirect() ?? roleHome(role), { replace: true });
+    navigate(roleHome(role), { replace: true });
     return true;
   };
 

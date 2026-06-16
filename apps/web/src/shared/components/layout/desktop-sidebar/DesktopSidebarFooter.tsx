@@ -48,8 +48,11 @@ export function DesktopSidebarFooter({
         <div className="mb-1.5 flex items-stretch justify-between gap-2 px-1 py-2">
           <div className="flex min-w-0 items-stretch gap-2">
             <div
-              className="my-auto grid h-7 w-7 shrink-0 place-items-center bg-primary-300 font-display text-[11px] font-bold"
-              style={{ color: "#ffffff" }}
+              className="my-auto grid h-7 w-7 shrink-0 place-items-center font-display text-[11px] font-bold text-primary-300"
+              style={{
+                background: "var(--tapiz-accent-soft)",
+                boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--color-primary-300) 35%, transparent)",
+              }}
             >
               {initials}
             </div>
@@ -86,8 +89,11 @@ export function DesktopSidebarFooter({
       {collapsed && (
         <div className="flex flex-col items-center gap-2 pb-1">
           <div
-            className="grid h-7 w-7 place-items-center bg-primary-300 font-display text-[11px] font-bold"
-            style={{ color: "#ffffff" }}
+            className="grid h-7 w-7 place-items-center font-display text-[11px] font-bold text-primary-300"
+            style={{
+              background: "var(--tapiz-accent-soft)",
+              boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--color-primary-300) 35%, transparent)",
+            }}
             title={[
               `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim(),
               institutionLabel || undefined,
