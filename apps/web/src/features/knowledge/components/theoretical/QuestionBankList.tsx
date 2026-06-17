@@ -187,18 +187,17 @@ export function QuestionBankList({ subjectId }: Props) {
         />
       )}
 
-      {showCreate && (
-        <QuestionBankCreatePanel
-          newName={newName}
-          creating={createMutation.isPending}
-          onNameChange={setNewName}
-          onCreate={() => createMutation.mutate()}
-          onCancel={() => {
-            setShowCreate(false);
-            setNewName("");
-          }}
-        />
-      )}
+      <QuestionBankCreatePanel
+        isOpen={showCreate}
+        newName={newName}
+        creating={createMutation.isPending}
+        onNameChange={setNewName}
+        onCreate={() => createMutation.mutate()}
+        onCancel={() => {
+          setShowCreate(false);
+          setNewName("");
+        }}
+      />
 
       {!hasBanks && !showCreate ? (
         <QuestionBankEmptyState />

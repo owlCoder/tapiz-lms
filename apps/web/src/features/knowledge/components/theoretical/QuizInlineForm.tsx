@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Check, CheckSquare, X } from "@tapizlabs/ui";
 import {
   QuizGeneralSection,
@@ -38,14 +39,30 @@ export function QuizInlineForm({
     mode === "edit" ? t("quiz.editTitle") : mode === "duplicate" ? t("quiz.duplicateTitle") : t("quiz.newTitle");
 
   return (
-    <div className="form-panel animate-fade-in-up space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/20 bg-primary-300/10">
-          <CheckSquare size={14} className="text-primary-300" />
+    <SidePanel
+      isOpen
+      onClose={onCancel}
+      title={titleLabel}
+      icon={<CheckSquare size={18} className="text-primary-300" />}
+      closeLabel={t("quiz.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            fullWidth
+            icon={<Check size={14} />}
+            disabled={!manager.canSubmit}
+            loading={manager.isPending}
+            onClick={manager.submit}
+          >
+            {mode === "edit" ? t("quiz.saveChanges") : t("quiz.createQuiz")}
+          </Button>
+          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel} disabled={manager.isPending}>
+            {t("quiz.cancel")}
+          </Button>
         </div>
-        <p className="text-sm font-semibold text-txt-1">{titleLabel}</p>
-      </div>
-
+      }
+    >
+      <div className="space-y-4">
       <QuizGeneralSection t={t} form={form} setForm={setForm} mode={mode} />
 
       <QuizQuestionSelectionSection
@@ -78,22 +95,8 @@ export function QuizInlineForm({
         showNewColumnForm={manager.showNewColumnForm}
         setShowNewColumnForm={manager.setShowNewColumnForm}
       />
-
-      <div className="flex items-center gap-2 border-t border-border pt-1">
-        <Button
-          size="sm"
-          icon={<Check size={13} />}
-          disabled={!manager.canSubmit}
-          loading={manager.isPending}
-          onClick={manager.submit}
-        >
-          {mode === "edit" ? t("quiz.saveChanges") : t("quiz.createQuiz")}
-        </Button>
-        <Button variant="ghost" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={manager.isPending}>
-          {t("quiz.cancel")}
-        </Button>
       </div>
-    </div>
+    </SidePanel>
   );
 }
 

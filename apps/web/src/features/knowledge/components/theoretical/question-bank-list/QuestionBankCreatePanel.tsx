@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface Props {
+  isOpen: boolean;
   newName: string;
   creating: boolean;
   onNameChange: (nextValue: string) => void;
@@ -10,18 +12,28 @@ interface Props {
   onCancel: () => void;
 }
 
-export function QuestionBankCreatePanel({ newName, creating, onNameChange, onCreate, onCancel }: Props) {
+export function QuestionBankCreatePanel({ isOpen, newName, creating, onNameChange, onCreate, onCancel }: Props) {
   const { t } = useTranslation("knowledge");
   const canCreate = Boolean(newName.trim());
 
   return (
-    <div className="form-panel animate-fade-in-up space-y-3">
-      <div className="mb-1 flex items-center gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.15)] bg-[rgba(94,231,255,0.08)]">
-          <Icon.Book size={14} className="text-primary-300" />
+    <SidePanel
+      isOpen={isOpen}
+      onClose={onCancel}
+      title={t("banks.formTitle")}
+      icon={<Icon.Book size={18} className="text-primary-300" />}
+      closeLabel={t("banks.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button fullWidth icon={<Icon.Check size={14} />} disabled={!canCreate} loading={creating} onClick={onCreate}>
+            {t("banks.create")}
+          </Button>
+          <Button variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={onCancel}>
+            {t("banks.cancel")}
+          </Button>
         </div>
-        <p className="text-sm font-semibold text-txt-1">{t("banks.formTitle")}</p>
-      </div>
+      }
+    >
       <div>
         <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">{t("banks.nameLabel")}</label>
         <input
@@ -35,15 +47,7 @@ export function QuestionBankCreatePanel({ newName, creating, onNameChange, onCre
           }}
         />
       </div>
-      <div className="flex items-center gap-2 border-t border-border pt-1">
-        <Button icon={<Icon.Check size={13} />} size="sm" disabled={!canCreate} loading={creating} onClick={onCreate}>
-          {t("banks.create")}
-        </Button>
-        <Button variant="secondary" size="sm" icon={<Icon.X size={13} />} onClick={onCancel}>
-          {t("banks.cancel")}
-        </Button>
-      </div>
-    </div>
+    </SidePanel>
   );
 }
 

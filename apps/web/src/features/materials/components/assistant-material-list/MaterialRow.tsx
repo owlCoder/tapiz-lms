@@ -158,7 +158,6 @@ export function MaterialRow({
           onCancel={handleDone}
           invalidateKey={invalidateKey}
           folderSuggestions={folderSuggestions}
-          inline
         />
       )}
     </div>

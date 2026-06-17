@@ -8,7 +8,6 @@ export interface MaterialFormProps {
   onDone: () => void;
   onCancel: () => void;
   invalidateKey: readonly unknown[];
-  inline?: boolean;
   folderSuggestions?: string[];
 }
 
