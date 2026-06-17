@@ -10,7 +10,7 @@ import {
   type QuizQuestionStatsProps,
 } from "./quiz-question-stats";
 
-export function QuizQuestionStats({ quizId }: QuizQuestionStatsProps) {
+export function QuizQuestionStats({ quizId, compact = false }: QuizQuestionStatsProps) {
   const { t } = useTranslation("knowledge");
   const { data, isLoading } = useQuery({
     queryKey: qk.quizQuestionStats(quizId),
@@ -42,8 +42,7 @@ export function QuizQuestionStats({ quizId }: QuizQuestionStatsProps) {
         />
       )}
 
-      <QuestionStatsTable questions={data.questions} />
+      <QuestionStatsTable questions={data.questions} compact={compact} />
     </div>
   );
 }
-

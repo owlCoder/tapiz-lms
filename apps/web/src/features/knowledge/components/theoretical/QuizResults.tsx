@@ -24,11 +24,12 @@ interface QuizResultsProps {
   quizId: number;
   quizTitle: string;
   quizStatus?: QuizStatus;
+  inPanel?: boolean;
 }
 
 type ResultsTab = "submissions" | "question-stats";
 
-export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps) {
+export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: QuizResultsProps) {
   const { t } = useTranslation("knowledge");
   const [activeTab, setActiveTab] = useState<ResultsTab>("submissions");
   const [expandedStudentId, setExpandedStudentId] = useState<number | null>(null);
@@ -51,14 +52,11 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
   if (!data) return null;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-border border-t-2 border-t-primary-300 bg-ink-200 px-4 py-3.5">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
-          <FileText size={18} />
-        </div>
-        <div className="min-w-0 flex-1">
+    <div className={inPanel ? "space-y-4" : "space-y-6"}>
+      {inPanel ? (
+        <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate font-display text-base font-bold text-txt-1">{quizTitle}</h3>
+            <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.resultsSubtitle")}</p>
             {isLive && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-good">
                 <span className="h-1.5 w-1.5 rounded-full bg-good animate-pulse" />
@@ -66,16 +64,35 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-xs text-txt-4">
-            {t("quiz.resultsSubtitle")}
-            {isLive && lastUpdatedLabel && (
-              <span className="ml-2 text-txt-3">{lastUpdatedLabel}</span>
-            )}
+          <p className="mt-1 text-xs text-txt-4">
+            {quizTitle}
+            {isLive && lastUpdatedLabel && <span className="ml-2 text-txt-3">{lastUpdatedLabel}</span>}
           </p>
         </div>
-      </div>
+      ) : (
+        <div className="flex items-start gap-3 rounded-xl border border-border border-t-2 border-t-primary-300 bg-ink-200 px-4 py-3.5">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
+            <FileText size={18} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="truncate font-display text-base font-bold text-txt-1">{quizTitle}</h3>
+              {isLive && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-good">
+                  <span className="h-1.5 w-1.5 rounded-full bg-good animate-pulse" />
+                  {t("quiz.liveLabel")}
+                </span>
+              )}
+            </div>
+            <p className="mt-0.5 text-xs text-txt-4">
+              {t("quiz.resultsSubtitle")}
+              {isLive && lastUpdatedLabel && <span className="ml-2 text-txt-3">{lastUpdatedLabel}</span>}
+            </p>
+          </div>
+        </div>
+      )}
 
-      <div className={segmentedTabContainerClass}>
+      <div className={`${segmentedTabContainerClass} grid grid-cols-2`}>
         {([
           { id: "submissions" as const, label: t("quiz.tabSubmissions"), icon: <FileText size={13} /> },
           { id: "question-stats" as const, label: t("quiz.tabQuestionStats"), icon: <BarChart size={13} /> },
@@ -91,11 +108,11 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
         ))}
       </div>
 
-      {activeTab === "question-stats" && <QuizQuestionStats quizId={quizId} />}
+      {activeTab === "question-stats" && <QuizQuestionStats quizId={quizId} compact={inPanel} />}
 
       {activeTab === "submissions" && (
         <>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {[
               { label: t("quiz.statsStudents"), value: groups.length },
               { label: t("quiz.statsAvg"), value: data.avgScore !== null ? data.avgScore.toFixed(1) : "-" },
@@ -121,6 +138,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
               groups={groups}
               expandedStudentId={expandedStudentId}
               viewAttemptId={viewAttemptId}
+              compact={inPanel}
               onToggleStudent={(studentId) =>
                 setExpandedStudentId((currentId) => (currentId === studentId ? null : studentId))
               }
@@ -135,5 +153,3 @@ export function QuizResults({ quizId, quizTitle, quizStatus }: QuizResultsProps)
     </div>
   );
 }
-
-
