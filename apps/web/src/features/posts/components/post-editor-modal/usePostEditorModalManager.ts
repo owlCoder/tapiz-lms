@@ -29,8 +29,8 @@ export function usePostEditorModalManager({
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      if (!title.trim()) throw new Error("Naslov je obavezan");
-      if (!content.trim() || content === "{}") throw new Error("Sadržaj je obavezan");
+      if (!title.trim()) throw new Error(t("posts.titleRequired"));
+      if (!content.trim() || content === "{}") throw new Error(t("posts.contentRequired"));
 
       if (isEdit) {
         await postService.update(post.id, { title, content, isPublished });

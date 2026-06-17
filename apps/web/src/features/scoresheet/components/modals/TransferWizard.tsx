@@ -142,13 +142,6 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
   const footer = result ? null : step === "students" ? (
     <div className="flex gap-2">
       <Button
-        variant="secondary"
-        onClick={() => setStep("source")}
-        icon={<ArrowRight size={14} className="rotate-180" />}
-      >
-        {t("transfer.backBtn")}
-      </Button>
-      <Button
         variant="primary"
         fullWidth
         onClick={handleTransfer}
@@ -157,6 +150,14 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
         icon={<Repeat size={14} />}
       >
         {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
+      </Button>
+      <Button
+        variant="secondary"
+        fullWidth
+        onClick={() => setStep("source")}
+        icon={<ArrowRight size={14} className="rotate-180" />}
+      >
+        {t("transfer.backBtn")}
       </Button>
     </div>
   ) : (

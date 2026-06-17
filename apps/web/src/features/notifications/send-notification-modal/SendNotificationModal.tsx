@@ -1,10 +1,10 @@
-import { createPortal } from "react-dom";
+import { Bell, X } from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { MessageField } from "./MessageField";
 import { RecipientModeSelector } from "./RecipientModeSelector";
-import { SendNotificationFooter } from "./SendNotificationFooter";
-import { SendNotificationHeader } from "./SendNotificationHeader";
 import { SendNotificationSuccess } from "./SendNotificationSuccess";
 import { StudentPicker } from "./StudentPicker";
 import { SubjectSelector } from "./SubjectSelector";
@@ -22,69 +22,72 @@ export function SendNotificationModal({
     initialSubjectName,
   });
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-300 flex items-center justify-center bg-[rgba(5,6,8,0.55)] px-4 backdrop-blur-sm"
-      onClick={onClose}
+  const subtitle = manager.resolvedSubjectName
+    ? `${manager.resolvedSubjectName}${manager.resolvedAcademicYear ? ` · ${manager.resolvedAcademicYear}` : ""}`
+    : undefined;
+
+  return (
+    <SidePanel
+      isOpen
+      onClose={onClose}
+      title={t("modal.title")}
+      subtitle={subtitle}
+      icon={<Bell size={18} className="text-primary-300" />}
+      closeLabel={t("modal.cancel")}
+      footer={
+        manager.sent !== null ? (
+          <Button variant="primary" fullWidth icon={<X size={14} />} onClick={onClose}>
+            {t("modal.close")}
+          </Button>
+        ) : (
+          <div className="flex gap-2">
+            <Button fullWidth icon={<Bell size={14} />} disabled={!manager.canSend} loading={manager.sendPending} onClick={manager.send}>
+              {t("modal.send")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onClose} disabled={manager.sendPending}>
+              {t("modal.cancel")}
+            </Button>
+          </div>
+        )
+      }
     >
-      <div
-        className="relative flex max-h-[calc(100vh-64px)] w-full max-w-lg flex-col border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 animate-scale-in"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <SendNotificationHeader
-          resolvedSubjectName={manager.resolvedSubjectName}
-          resolvedAcademicYear={manager.resolvedAcademicYear}
-          onClose={onClose}
-        />
+      <div className="flex flex-col gap-5">
+        {manager.sent !== null ? (
+          <SendNotificationSuccess sent={manager.sent} />
+        ) : (
+          <>
+            {!initialSubjectId && (
+              <SubjectSelector
+                subjects={manager.activeSubjects}
+                selectedSubjectId={manager.subjectId}
+                onSelect={manager.setSubject}
+              />
+            )}
 
-        <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-6 py-5">
-          {manager.sent !== null ? (
-            <SendNotificationSuccess sent={manager.sent} />
-          ) : (
-            <>
-              {!initialSubjectId && (
-                <SubjectSelector
-                  subjects={manager.activeSubjects}
-                  selectedSubjectId={manager.subjectId}
-                  onSelect={manager.setSubject}
-                />
-              )}
+            {manager.subjectId && (
+              <RecipientModeSelector
+                mode={manager.mode}
+                onChange={manager.setMode}
+              />
+            )}
 
-              {manager.subjectId && (
-                <RecipientModeSelector
-                  mode={manager.mode}
-                  onChange={manager.setMode}
-                />
-              )}
+            {manager.subjectId && manager.mode === "single" && (
+              <StudentPicker
+                search={manager.search}
+                onSearchChange={manager.setSearch}
+                students={manager.filteredStudents}
+                selectedStudentId={manager.selectedStudentId}
+                studentsLoading={manager.studentsLoading}
+                onSelectStudent={manager.setSelectedStudentId}
+              />
+            )}
 
-              {manager.subjectId && manager.mode === "single" && (
-                <StudentPicker
-                  search={manager.search}
-                  onSearchChange={manager.setSearch}
-                  students={manager.filteredStudents}
-                  selectedStudentId={manager.selectedStudentId}
-                  studentsLoading={manager.studentsLoading}
-                  onSelectStudent={manager.setSelectedStudentId}
-                />
-              )}
+            <MessageField message={manager.message} onChange={manager.setMessage} />
 
-              <MessageField message={manager.message} onChange={manager.setMessage} />
-
-              <FormError message={manager.sendError ? t("modal.sendError") : null} />
-            </>
-          )}
-        </div>
-
-        <SendNotificationFooter
-          sent={manager.sent}
-          canSend={manager.canSend}
-          sendPending={manager.sendPending}
-          onClose={onClose}
-          onSend={manager.send}
-        />
+            <FormError message={manager.sendError ? t("modal.sendError") : null} />
+          </>
+        )}
       </div>
-    </div>,
-    document.body,
+    </SidePanel>
   );
 }
-

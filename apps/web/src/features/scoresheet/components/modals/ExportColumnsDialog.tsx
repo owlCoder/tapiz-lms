@@ -46,25 +46,20 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
       icon={<Pdf size={18} className="text-primary-300" />}
       closeLabel={t("common.cancel")}
       footer={
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-txt-3">
-            {selected.size} / {allIds.length}
-          </span>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={loading}>
-              {t("common.cancel")}
-            </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              icon={<Download size={13} />}
-              loading={loading}
-              disabled={selected.size === 0}
-              onClick={() => onConfirm([...selected], title)}
-            >
-              {t("exportDialog.confirm")}
-            </Button>
-          </div>
+        <div className="flex gap-2">
+          <Button
+            variant="primary"
+            fullWidth
+            icon={<Download size={13} />}
+            loading={loading}
+            disabled={selected.size === 0}
+            onClick={() => onConfirm([...selected], title)}
+          >
+            {t("exportDialog.confirm")}
+          </Button>
+          <Button variant="secondary" fullWidth icon={<X size={13} />} onClick={onCancel} disabled={loading}>
+            {t("common.cancel")}
+          </Button>
         </div>
       }
     >
@@ -85,10 +80,13 @@ export function ExportColumnsDialog({ isOpen, columns, defaultTitle, loading, on
         </label>
 
         {/* Select all toggle */}
-        <label className="flex items-center gap-2 cursor-pointer select-none pb-1 border-b border-border-hi">
-          <input type="checkbox" checked={allChecked} onChange={toggleAll} className="accent-primary-400" />
-          <span className="text-xs font-semibold text-txt-2">{t("exportDialog.selectAll")}</span>
-        </label>
+        <div className="flex items-center justify-between gap-2 pb-1 border-b border-border-hi">
+          <label className="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" checked={allChecked} onChange={toggleAll} className="accent-primary-400" />
+            <span className="text-xs font-semibold text-txt-2">{t("exportDialog.selectAll")}</span>
+          </label>
+          <span className="text-xs text-txt-3">{selected.size} / {allIds.length}</span>
+        </div>
 
         {/* Column list */}
         <div className="flex flex-col gap-1">

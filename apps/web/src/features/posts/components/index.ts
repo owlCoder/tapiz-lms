@@ -7,7 +7,7 @@ export { AssistantPostRow, PostsEmptyState, PostsHeader, useAssistantPostListMan
 export type { AssistantPostListProps, AssistantPostRowProps } from "./assistant-post-list";
 export { PostCard, PostCardContent, PostCardFooter, PostCardHeader } from "./post-card";
 export type { PostCardProps } from "./post-card";
-export { PostEditorModal, PostEditorModalFooter, usePostEditorModalManager } from "./post-editor-modal";
+export { PostEditorModal, usePostEditorModalManager } from "./post-editor-modal";
 export type { PostEditorModalProps, PostEditorModalManager } from "./post-editor-modal";
 export { ALLOWED_MIME_TYPES, ALLOWED_ACCEPT, POST_INPUT_CLASSNAME, POST_LABEL_CLASSNAME, PendingPostFileList, PostForm, PostFormActions, PostFormAttachmentsSection, PostFormFields, PostFormHeader, PostPublishToggle, usePostFormManager, formatKilobytes } from "./post-form";
 export type { PostFormProps, PostFormManager } from "./post-form";

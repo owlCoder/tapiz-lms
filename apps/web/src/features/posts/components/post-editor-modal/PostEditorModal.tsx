@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
+import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
-import { BaseModal } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { PostFormAttachmentsSection } from "../post-form/PostFormAttachmentsSection";
 import { PostFormFields } from "../post-form/PostFormFields";
 import { PostPublishToggle } from "../post-form/PostPublishToggle";
-import { PostEditorModalFooter } from "./PostEditorModalFooter";
 import type { PostEditorModalProps } from "./types";
 import { usePostEditorModalManager } from "./usePostEditorModalManager";
 
@@ -14,14 +14,29 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
   const manager = usePostEditorModalManager({ subjectId, post, onClose });
 
   return (
-    <BaseModal
+    <SidePanel
       isOpen
       onClose={onClose}
       title={manager.isEdit ? t("posts.editModalTitle") : t("posts.newModalTitle")}
-      subtitle={manager.isEdit ? "IZMENA" : "KREIRANJE"}
-      icon={<Icon.Edit size={18} />}
-      size="xl"
-      xShown
+      subtitle={manager.isEdit ? t("posts.editEyebrow") : t("posts.createEyebrow")}
+      icon={<Icon.Edit size={18} className="text-primary-300" />}
+      closeLabel={t("posts.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            variant="primary"
+            fullWidth
+            icon={<Icon.Check size={14} />}
+            loading={manager.savePending}
+            onClick={manager.handleSave}
+          >
+            {manager.isEdit ? t("posts.saveChanges") : t("posts.createPost")}
+          </Button>
+          <Button variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={onClose} disabled={manager.savePending}>
+            {t("posts.cancel")}
+          </Button>
+        </div>
+      }
     >
       <div className="flex flex-col gap-4">
         <PostFormFields
@@ -54,16 +69,7 @@ export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalPro
         />
 
         <FormError message={manager.error} />
-
-        <PostEditorModalFooter
-          isEdit={manager.isEdit}
-          savePending={manager.savePending}
-          onCancel={onClose}
-          onSave={manager.handleSave}
-        />
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }
-
-
