@@ -1,8 +1,10 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
-import { CheckSquare, ChevronLeft, Plus, Trash } from "@tapizlabs/ui";
+import { BarChart, CheckSquare, Plus, Trash } from "@tapizlabs/ui";
 import { QuizResults } from "./QuizResults";
 import { SkeletonQuizList } from "./SkeletonQuizList";
 import { QuizInlineForm } from "./QuizInlineForm";
@@ -12,28 +14,37 @@ interface Props {
   subjectId: number;
 }
 
+const PANEL_CLOSE_DELAY_MS = 220;
+
 export function QuizList({ subjectId }: Props) {
   const { t } = useTranslation("knowledge");
   const manager = useQuizListManager({ subjectId, duplicatePrefix: "Kopija - " });
+  const [isResultsPanelOpen, setIsResultsPanelOpen] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const selectedResultsQuiz = manager.viewResultsId
+    ? manager.quizzes.find((item) => item.id === manager.viewResultsId) ?? null
+    : null;
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const closeResultsPanel = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+    }
+    setIsResultsPanelOpen(false);
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      manager.setViewResultsId(null);
+    }, PANEL_CLOSE_DELAY_MS);
+  };
 
   if (manager.isLoading) return <SkeletonQuizList />;
-
-  if (manager.viewResultsId) {
-    const quiz = manager.quizzes.find((item) => item.id === manager.viewResultsId);
-    return (
-      <div className="space-y-4">
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<ChevronLeft size={13} />}
-          onClick={() => manager.setViewResultsId(null)}
-        >
-          {t("quiz.allQuizzes")}
-        </Button>
-        {quiz && <QuizResults quizId={manager.viewResultsId} quizTitle={quiz.title} quizStatus={quiz.status} />}
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-4">
@@ -47,6 +58,7 @@ export function QuizList({ subjectId }: Props) {
 
       {manager.formMode && (
         <QuizInlineForm
+          key={`${manager.formMode}-${manager.editingQuiz?.id ?? "new"}`}
           mode={manager.formMode}
           subjectId={subjectId}
           banks={manager.banks}
@@ -74,7 +86,14 @@ export function QuizList({ subjectId }: Props) {
                 t={t}
                 loadingEdit={manager.loadingEditId === quiz.id}
                 loadingDuplicate={manager.loadingDupId === quiz.id}
-                onViewResults={(id) => manager.setViewResultsId(id)}
+                onViewResults={(id) => {
+                  if (closeTimerRef.current) {
+                    clearTimeout(closeTimerRef.current);
+                    closeTimerRef.current = null;
+                  }
+                  manager.setViewResultsId(id);
+                  setIsResultsPanelOpen(true);
+                }}
                 onEdit={manager.openEdit}
                 onDuplicate={manager.openDuplicate}
                 onDelete={manager.setConfirmDelete}
@@ -97,7 +116,23 @@ export function QuizList({ subjectId }: Props) {
           onCancel={() => manager.setConfirmDelete(null)}
         />
       )}
+
+      {selectedResultsQuiz && (
+        <SidePanel
+          isOpen={isResultsPanelOpen}
+          onClose={closeResultsPanel}
+          title={selectedResultsQuiz.title}
+          icon={<BarChart size={18} className="text-primary-300" />}
+          closeLabel={t("quiz.cancel")}
+        >
+          <QuizResults
+            quizId={selectedResultsQuiz.id}
+            quizTitle={selectedResultsQuiz.title}
+            quizStatus={selectedResultsQuiz.status}
+            inPanel
+          />
+        </SidePanel>
+      )}
     </div>
   );
 }
-

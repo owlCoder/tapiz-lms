@@ -71,7 +71,9 @@ export function useQuizInlineFormManager({
         penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : undefined,
         drawCount: form.drawCount ? parseInt(form.drawCount, 10) : undefined,
       }),
-    onSuccess: onCreated,
+    onSuccess: () => {
+      onCreated();
+    },
   });
 
   const updateMutation = useMutation({
@@ -91,7 +93,9 @@ export function useQuizInlineFormManager({
         penaltyPercent: form.penaltyPercent ? parseFloat(form.penaltyPercent) : null,
         drawCount: form.drawCount ? parseInt(form.drawCount, 10) : null,
       }),
-    onSuccess: onCreated,
+    onSuccess: () => {
+      onCreated();
+    },
   });
 
   const allQuestionsInBank = bankDetail?.questions ?? [];

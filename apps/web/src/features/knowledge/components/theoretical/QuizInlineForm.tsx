@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
@@ -14,6 +15,8 @@ import {
 
 export type { FormMode, QuizFormState };
 
+const PANEL_CLOSE_DELAY_MS = 220;
+
 export function QuizInlineForm({
   mode,
   subjectId,
@@ -25,6 +28,8 @@ export function QuizInlineForm({
   onCancel,
 }: QuizInlineFormProps) {
   const { t } = useTranslation("knowledge");
+  const [isOpen, setIsOpen] = useState(true);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const manager = useQuizInlineFormManager({
     mode,
     subjectId,
@@ -38,10 +43,29 @@ export function QuizInlineForm({
   const titleLabel =
     mode === "edit" ? t("quiz.editTitle") : mode === "duplicate" ? t("quiz.duplicateTitle") : t("quiz.newTitle");
 
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const runAfterClose = (callback: () => void) => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+    }
+    setIsOpen(false);
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      callback();
+    }, PANEL_CLOSE_DELAY_MS);
+  };
+
   return (
     <SidePanel
-      isOpen
-      onClose={onCancel}
+      isOpen={isOpen}
+      onClose={() => runAfterClose(onCancel)}
       title={titleLabel}
       icon={<CheckSquare size={18} className="text-primary-300" />}
       closeLabel={t("quiz.cancel")}
@@ -56,7 +80,13 @@ export function QuizInlineForm({
           >
             {mode === "edit" ? t("quiz.saveChanges") : t("quiz.createQuiz")}
           </Button>
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel} disabled={manager.isPending}>
+          <Button
+            variant="secondary"
+            fullWidth
+            icon={<X size={14} />}
+            onClick={() => runAfterClose(onCancel)}
+            disabled={manager.isPending}
+          >
             {t("quiz.cancel")}
           </Button>
         </div>

@@ -9,6 +9,7 @@ interface SubmissionsTableProps {
   groups: StudentGroup[];
   expandedStudentId: number | null;
   viewAttemptId: number | null;
+  compact?: boolean;
   onToggleStudent: (studentId: number) => void;
   onToggleAttempt: (attemptId: number) => void;
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -18,17 +19,21 @@ export function SubmissionsTable({
   groups,
   expandedStudentId,
   viewAttemptId,
+  compact = false,
   onToggleStudent,
   onToggleAttempt,
   t,
 }: SubmissionsTableProps) {
+  const desktopRowClass = compact ? "hidden" : "hidden md:grid";
+  const mobileRowClass = compact ? "flex" : "flex md:hidden";
+
   if (groups.length === 0) {
     return <p className="py-6 text-center text-sm text-txt-4">{t("quiz.noSubmissions")}</p>;
   }
 
   return (
     <div className="overflow-hidden border border-border-hi">
-      <div className={`hidden ${ROW_GRID} gap-x-3 border-b border-border-hi bg-ink-300 px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-txt-4 md:grid`}>
+      <div className={`${desktopRowClass} ${ROW_GRID} gap-x-3 border-b border-border-hi bg-ink-300 px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-txt-4`}>
         <span />
         <span>{t("quiz.colStudent")}</span>
         <span>{t("quiz.colIndex")}</span>
@@ -65,7 +70,7 @@ export function SubmissionsTable({
           <div key={group.studentId}>
             {/* Desktop: single grid row */}
             <div
-              className={`hidden ${ROW_GRID} items-center gap-x-3 px-3 py-2.5 text-xs md:grid ${
+              className={`${desktopRowClass} ${ROW_GRID} items-center gap-x-3 px-3 py-2.5 text-xs ${
                 groupIndex > 0 ? "border-t border-border-hi" : ""
               } ${hasMultipleAttempts ? "cursor-pointer" : ""}`}
               onClick={() => hasMultipleAttempts && onToggleStudent(group.studentId)}
@@ -90,7 +95,7 @@ export function SubmissionsTable({
 
             {/* Mobile: stacked card */}
             <div
-              className={`flex flex-col gap-1.5 px-3 py-3 text-xs md:hidden ${
+              className={`${mobileRowClass} flex-col gap-1.5 px-3 py-3 text-xs ${
                 groupIndex > 0 ? "border-t border-border-hi" : ""
               } ${hasMultipleAttempts ? "cursor-pointer" : ""}`}
               onClick={() => hasMultipleAttempts && onToggleStudent(group.studentId)}
@@ -140,7 +145,7 @@ export function SubmissionsTable({
                     <div key={attempt.attemptId}>
                       {/* Desktop attempt row */}
                       <div
-                        className={`hidden ${ROW_GRID} items-center gap-x-3 px-3 py-2 text-xs md:grid ${
+                        className={`${desktopRowClass} ${ROW_GRID} items-center gap-x-3 px-3 py-2 text-xs ${
                           attemptIndex > 0 ? "border-t border-border-hi" : ""
                         }`}
                       >
@@ -155,7 +160,7 @@ export function SubmissionsTable({
 
                       {/* Mobile attempt row */}
                       <div
-                        className={`flex flex-col gap-1.5 border-l-2 border-primary-300/35 px-3 py-2.5 text-xs md:hidden ${
+                        className={`${mobileRowClass} flex-col gap-1.5 border-l-2 border-primary-300/35 px-3 py-2.5 text-xs ${
                           attemptIndex > 0 ? "border-t border-border-hi" : ""
                         }`}
                       >
@@ -187,4 +192,3 @@ export function SubmissionsTable({
     </div>
   );
 }
-
