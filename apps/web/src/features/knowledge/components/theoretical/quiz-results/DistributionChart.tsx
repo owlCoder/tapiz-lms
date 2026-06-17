@@ -13,8 +13,8 @@ export function DistributionChart({ distribution, title }: DistributionChartProp
     "rgba(255,255,255,0.08)";
 
   return (
-    <div className="border border-border-hi bg-ink-300 p-4">
-      <p className="mb-3 text-xs font-semibold text-txt-3">{title}</p>
+    <div className="rounded-xl border border-border bg-ink-200 p-4">
+      <p className="mb-3 font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{title}</p>
       <div className="h-40">
         <Bar
           data={{

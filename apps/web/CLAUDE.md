@@ -46,6 +46,7 @@ Import all UI primitives from `@tapizlabs/ui`. Do not reimplement existing compo
 - One React component per file, except thematic icon sets.
 - Complex props/payload shapes go to `*.types.ts` or models, not inline.
 - Use Tailwind classes by default. Inline style only for dynamic values, CSS variables, canvas/chart dimensions, or runtime animation offsets.
+- **Use canonical Tailwind classes, never arbitrary-value equivalents** (the `tailwindcss-intellisense` `suggestCanonicalClasses` warnings must stay at zero). Write `text-txt-4` not `text-[var(--color-txt-4)]`, `border-border` not `border-[var(--color-border)]`, `rounded-xs` not `rounded-[2px]`, `py-0.5` not `py-[2px]`. For colour/spacing/radius that maps to a design-system token or default scale step, use the named utility. Reserve `[...]` arbitrary values only for genuinely one-off values with no token/scale equivalent. The same applies to inline `style={{ color: "var(--color-...)" }}` — prefer the Tailwind token class.
 - Keep existing i18n namespaces and UI language. Avoid hardcoded text where namespace exists.
 - If adding barrel exports, update consumers to canonical imports immediately.
 - Avoid cyclic imports; fix dependency direction or move shared types/helpers to neutral files.

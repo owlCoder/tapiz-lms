@@ -19,65 +19,34 @@ export function SRow({
 }) {
   return (
     <button
+      type="button"
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
-      className="group"
-      style={{
-        width: "100%",
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        padding: "12px",
-        textAlign: "left",
-        cursor: disabled ? "not-allowed" : "pointer",
-        opacity: disabled ? 0.4 : 1,
-        background: "var(--color-ink-100)",
-        border: "1px solid var(--color-border)",
-        transition: "background 0.12s ease, border-color 0.12s ease, transform 0.12s ease",
-      }}
-      onMouseEnter={e => {
-        if (!disabled) {
-          (e.currentTarget as HTMLElement).style.background = "var(--color-ink-300)";
-          (e.currentTarget as HTMLElement).style.borderColor = danger ? "rgba(255,122,77,0.45)" : "var(--color-primary-300)";
-        }
-      }}
-      onMouseLeave={e => {
-        (e.currentTarget as HTMLElement).style.background = "var(--color-ink-100)";
-        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-border)";
-      }}
+      className={`group flex w-full items-center gap-3 rounded-xl border border-border bg-ink-300/40 p-3 text-left transition-colors duration-150 ${
+        disabled
+          ? "cursor-not-allowed opacity-40"
+          : danger
+            ? "hover:border-warn/40 hover:bg-warn/5"
+            : "hover:border-primary-300/40 hover:bg-ink-300"
+      }`}
     >
-      <div style={{
-        width: 38,
-        height: 38,
-        display: "grid",
-        placeItems: "center",
-        flexShrink: 0,
-        background: danger ? "rgba(255,122,77,0.08)" : "var(--color-icon-bg)",
-        border: `1px solid ${danger ? "rgba(255,122,77,0.3)" : "var(--color-primary-300)"}`,
-        color: danger ? "var(--color-warn)" : "var(--color-primary-300)",
-      }}>
+      <div
+        className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${
+          danger
+            ? "bg-warn/10 text-warn ring-1 ring-inset ring-warn/25"
+            : "bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20"
+        }`}
+      >
         {icon}
       </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{
-          fontFamily: "var(--font-display)",
-          fontSize: 14,
-          fontWeight: 600,
-          color: danger ? "var(--color-warn)" : "var(--color-txt-1)",
-          marginBottom: 2,
-        }}>
+      <div className="min-w-0 flex-1">
+        <div className={`font-display text-sm font-semibold ${danger ? "text-warn" : "text-txt-1"}`}>
           {label}
         </div>
-        <div style={{
-          fontSize: 13,
-          lineHeight: 1.5,
-          color: "var(--color-txt-3)",
-        }}>
-          {desc}
-        </div>
+        <div className="mt-0.5 text-[13px] leading-snug text-txt-3">{desc}</div>
       </div>
-      <span style={{ color: "var(--color-txt-4)", flexShrink: 0 }}>
-        {right ?? <ChevronRight size={13} />}
+      <span className="shrink-0 text-txt-4 transition-colors group-hover:text-txt-2">
+        {right ?? <ChevronRight size={14} />}
       </span>
     </button>
   );

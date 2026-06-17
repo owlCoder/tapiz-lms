@@ -69,7 +69,7 @@ export function SegmentedTabs<T extends string>({
             <span className="flex items-center gap-2.5">{item.label}</span>
             {item.badge ? (
               <span
-                className={`inline-flex min-w-7 items-center justify-center rounded-[6px] border px-1.5 py-[2px] text-xs font-semibold tabular-nums ${segmentedTabBadgeClass(active)}`}
+                className={`inline-flex min-w-7 items-center justify-center rounded-md border px-1.5 py-0.5 text-xs font-semibold tabular-nums ${segmentedTabBadgeClass(active)}`}
               >
                 {item.badge}
               </span>

@@ -34,6 +34,7 @@
     "title": "Banke pitanja ({{count}})",
     "new": "Nova banka",
     "formTitle": "Nova banka pitanja",
+    "createHint": "Napravite praznu banku, pa dodajte pitanja",
     "nameLabel": "Naziv",
     "namePlaceholder": "npr. Banka pitanja za kolokvijum 1",
     "create": "Kreiraj banku",

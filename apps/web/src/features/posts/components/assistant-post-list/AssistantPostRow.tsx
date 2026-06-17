@@ -53,8 +53,8 @@ export function AssistantPostRow({
   };
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300">
-      <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start">
+    <div className="rounded-lg border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 transition-colors hover:border-primary-300/40">
+      <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-start">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <div className="mt-0.5 shrink-0 border border-primary-300/12 bg-primary-300/8 p-2">
             <Icon.FileText size={14} className="text-primary-300" />

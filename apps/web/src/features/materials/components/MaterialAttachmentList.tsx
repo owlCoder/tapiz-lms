@@ -21,20 +21,20 @@ export function MaterialAttachmentList({ attachments, onDownload, onDelete, dele
   if (attachments.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+    <div className="flex flex-col gap-1.5">
       {attachments.map((att) => (
         <div
           key={att.id}
-          className="flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-ink-300)] px-2.5 py-1.5"
+          className="flex items-center gap-2 border border-border bg-ink-300 px-2.5 py-2"
         >
-          <Icon.FileText size={13} className="shrink-0 text-[var(--color-primary-300)]" />
-          <span className="flex-1 truncate text-xs text-[var(--color-txt-2)]">
+          <Icon.FileText size={14} className="shrink-0 text-primary-300" />
+          <span className="min-w-0 flex-1 truncate text-xs text-txt-2" title={att.fileName}>
             {att.fileName}
           </span>
-          <span className="shrink-0 text-[10px] text-[var(--color-txt-4)]">
+          <span className="shrink-0 text-[10px] text-txt-4">
             {formatSize(att.size)}
           </span>
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex shrink-0 items-center gap-1">
             <Button
               variant="ghost"
               size="xs"
