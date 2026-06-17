@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { Material } from "../../../Domain/models/Material";
 import type { MaterialDetailDto } from "../../../Domain/dto/materials/MaterialDetailDto";
 import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialSummaryDto";
@@ -22,7 +22,7 @@ export class MaterialBaseService implements IMaterialBaseService {
   async getById(id: number): Promise<Result<MaterialDetailDto>> {
     const result = await this.materialRepo.findById(id);
     if (!result.ok) return result;
-    if (!result.value) return Err("Materijal nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND);
     return Ok(result.value);
   }
 
@@ -46,10 +46,10 @@ export class MaterialBaseService implements IMaterialBaseService {
   async update(assistantId: number, id: number, dto: UpdateMaterialDto): Promise<Result<Material>> {
     const ownerResult = await this.materialRepo.isOwner(id, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
     const currentResult = await this.materialRepo.findById(id);
     if (!currentResult.ok) return currentResult;
-    if (!currentResult.value) return Err("Materijal nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!currentResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND);
 
     const patch: UpdateMaterialDto = {};
     if (dto.title           !== undefined) patch.title           = dto.title.trim();
@@ -74,7 +74,7 @@ export class MaterialBaseService implements IMaterialBaseService {
   async schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean): Promise<Result<Material>> {
     const ownerResult = await this.materialRepo.isOwner(id, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
     return this.materialRepo.schedule(id, assistantId, publishAt, notifyOnPublish);
   }
 
@@ -85,7 +85,7 @@ export class MaterialBaseService implements IMaterialBaseService {
   async delete(assistantId: number, id: number): Promise<Result<void>> {
     const result = await this.materialRepo.delete(id, assistantId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!result.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
     return Ok(undefined);
   }
 }

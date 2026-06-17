@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
@@ -34,7 +34,7 @@ export class QuestionBankService implements IQuestionBankService {
   async getBankDetail(bankId: number): Promise<Result<QuestionBankDetailDto>> {
     const result = await this.bankReadRepo.findById(bankId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Banka pitanja nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND);
     return Ok(result.value);
   }
 
@@ -45,14 +45,14 @@ export class QuestionBankService implements IQuestionBankService {
   async updateBank(assistantId: number, bankId: number, dto: UpdateQuestionBankDto): Promise<Result<QuestionBank>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.bankWriteRepo.update(bankId, assistantId, dto);
   }
 
   async deleteBank(assistantId: number, bankId: number): Promise<Result<void>> {
     const result = await this.bankWriteRepo.delete(bankId, assistantId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!result.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return Ok(undefined);
   }
 
@@ -63,14 +63,14 @@ export class QuestionBankService implements IQuestionBankService {
   async addQuestion(assistantId: number, bankId: number, dto: CreateQuestionDto): Promise<Result<QuestionDetailDto>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.questionRepo.addQuestion(bankId, dto);
   }
 
   async addQuestionsBulk(assistantId: number, bankId: number, questions: CreateQuestionDto[]): Promise<Result<QuestionDetailDto[]>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     if (questions.length > 500) {
       return Err("Maksimalno 500 pitanja po zahtevu", StatusByCode[ErrorCode.VALIDATION]);
     }
@@ -80,7 +80,7 @@ export class QuestionBankService implements IQuestionBankService {
   async updateQuestion(assistantId: number, bankId: number, questionId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.questionRepo.updateQuestion(questionId, bankId, dto);
   }
 
@@ -96,7 +96,7 @@ export class QuestionBankService implements IQuestionBankService {
   async deleteQuestion(assistantId: number, bankId: number, questionId: number): Promise<Result<void>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     const result = await this.questionRepo.deleteQuestion(questionId, bankId);
     if (!result.ok) return result;
     if (!result.value) return Err("Pitanje nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
@@ -106,14 +106,14 @@ export class QuestionBankService implements IQuestionBankService {
   async getDeleteSummary(assistantId: number, bankId: number): Promise<Result<BankDeleteSummaryDto>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.bankReadRepo.getDeleteSummary(bankId);
   }
 
   async getAttemptsExport(assistantId: number, bankId: number): Promise<Result<BankAttemptExportRowDto[]>> {
     const ownerResult = await this.bankReadRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.bankReadRepo.getAttemptsExport(bankId);
   }
 }

@@ -3,8 +3,8 @@ import type { QRGenerateResult } from "../../../Domain/dto/common/QRGenerateResu
 import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Err, Ok, ErrCode } from "../../../shared/result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
@@ -95,7 +95,7 @@ export class SessionBaseService implements ISessionBaseService {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
-    if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
     if (!session.isActive) return Err("Termin nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
     const accessResult = await this.accessService.ensureAssistantSessionAccess(assistantId, sessionId);
     if (!accessResult.ok) return accessResult;
@@ -145,7 +145,7 @@ export class SessionBaseService implements ISessionBaseService {
   async deleteSession(assistantId: number, sessionId: number): Promise<Result<void>> {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
-    if (!sessionResult.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sessionResult.value) return ErrCode(MessageCode.SLOT_NOT_FOUND);
     const accessResult = await this.accessService.ensureAssistantSessionAccess(assistantId, sessionId);
     if (!accessResult.ok) return accessResult;
     await this.qrService.clearSessionArtifacts(sessionId, "delete");

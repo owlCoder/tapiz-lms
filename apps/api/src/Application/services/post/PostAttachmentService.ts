@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { PostAttachment } from "../../../Domain/models/PostAttachment";
 import type { IPostRepository } from "../../../Domain/repositories/post/IPostRepository";
@@ -59,7 +59,7 @@ export class PostAttachmentService implements IPostAttachmentService {
 
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
-    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (attachResult.value.post_id !== postId) return Err("Fajl ne pripada ovoj objavi", StatusByCode[ErrorCode.FORBIDDEN]);
 
     try {
@@ -76,7 +76,7 @@ export class PostAttachmentService implements IPostAttachmentService {
   async getDownloadUrl(attachmentId: number): Promise<Result<string>> {
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
-    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
     try {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);

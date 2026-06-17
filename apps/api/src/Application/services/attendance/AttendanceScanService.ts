@@ -21,8 +21,8 @@ import {
   setSessionScanCache,
 } from "../../../Infrastructure/cache/scanCache";
 import type { Result } from "../../../shared/result";
-import { Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import {
   duplicateAttendance,
   expiredQr,
@@ -84,7 +84,7 @@ export class AttendanceScanService {
       const sessionResult = await this.sessionRepo.findById(dto.sessionId);
       if (!sessionResult.ok) return sessionResult;
       const session = sessionResult.value;
-      if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
       if (session.qrToken !== dto.token) return invalidQr();
       if (new Date() > session.qrExpiresAt) return expiredQr();
       sessionNumber = session.sessionNumber;
@@ -142,7 +142,7 @@ export class AttendanceScanService {
     if (!studentResult.ok) return studentResult;
     const sessionFallback = await this.sessionRepo.findById(dto.sessionId);
     if (!sessionFallback.ok) return sessionFallback;
-    if (!sessionFallback.value) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sessionFallback.value) return ErrCode(MessageCode.SLOT_NOT_FOUND);
 
     const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionFallback.value);
     if (!saveResult.ok) return saveResult;

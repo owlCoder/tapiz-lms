@@ -1,7 +1,7 @@
 import * as bcrypt from "bcryptjs";
 import * as crypto from "crypto";
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
+import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
@@ -99,7 +99,7 @@ export class TwoFactorService implements ITwoFactorService {
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);
       if (!r.ok) return r;
-      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!r.value) return ErrCode(MessageCode.USER_NOT_FOUND);
       r.value.twoFactorEnabled = enabled;
       r.value.twoFactorMethod  = enabled ? method : "email";
       if (!enabled) { r.value.totpSecret = null; r.value.totpRecoveryCodes = null; }
@@ -108,7 +108,7 @@ export class TwoFactorService implements ITwoFactorService {
     }
     const r = await this.studentRepo.findByIdFull(userId);
     if (!r.ok) return r;
-    if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!r.value) return ErrCode(MessageCode.USER_NOT_FOUND);
     r.value.twoFactorEnabled = enabled;
     r.value.twoFactorMethod  = enabled ? method : "email";
     if (!enabled) { r.value.totpSecret = null; r.value.totpRecoveryCodes = null; }
@@ -120,12 +120,12 @@ export class TwoFactorService implements ITwoFactorService {
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);
       if (!r.ok) return r;
-      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!r.value) return ErrCode(MessageCode.USER_NOT_FOUND);
       return Ok({ enabled: r.value.twoFactorEnabled, method: (r.value.twoFactorMethod as TwoFactorMethod) ?? "email" });
     }
     const r = await this.studentRepo.findByIdFull(userId);
     if (!r.ok) return r;
-    if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!r.value) return ErrCode(MessageCode.USER_NOT_FOUND);
     return Ok({ enabled: r.value.twoFactorEnabled, method: (r.value.twoFactorMethod as TwoFactorMethod) ?? "email" });
   }
 

@@ -1,8 +1,8 @@
 import { eq, and } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { officeHoursSlots, officeHoursBookings } from "../../db/schema";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
 import type { IOfficeHoursRepository, OfficeHoursSlotInput, OfficeHoursSlotUpdate } from "../../../Domain/repositories/officeHours/IOfficeHoursRepository";
 import {
@@ -72,7 +72,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         .set(buildOfficeHoursSlotUpdate(data))
         .where(and(eq(officeHoursSlots.id, id), eq(officeHoursSlots.assistantId, assistantId)))
         .returning();
-      if (!row) return Err("Termin nije pronađen", 404);
+      if (!row) return ErrCode(MessageCode.SLOT_NOT_FOUND);
       const bookingCount = await getConfirmedBookingCount(this.db, id);
       return Ok(toSlotDto(row, bookingCount));
     } catch {
@@ -105,7 +105,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         .where(eq(officeHoursSlots.id, slotId))
         .limit(1);
 
-      if (!slotRows[0]) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!slotRows[0]) return ErrCode(MessageCode.SLOT_NOT_FOUND);
       const slot = {
         ...slotRows[0],
         bookingCount: await getConfirmedBookingCount(this.db, slotId),
@@ -174,7 +174,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         .where(eq(officeHoursSlots.id, slotId))
         .limit(1);
       if (!slotRows[0] || slotRows[0].assistantId !== assistantId) {
-        return Err("Termin nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+        return ErrCode(MessageCode.SLOT_NOT_FOUND);
       }
       return Ok(await loadBookingsForSlot(this.db, slotId));
     } catch {

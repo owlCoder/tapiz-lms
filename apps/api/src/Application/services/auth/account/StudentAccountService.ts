@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { Result, Err, Ok } from "../../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
+import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
 import { UpdateStudentProfileDto } from "../../../../Domain/dto/auth/UpdateStudentProfileDto";
@@ -191,7 +191,7 @@ export class StudentAccountService implements IStudentAccountService {
     await valkey.del(`pwd-reset:${token}`);
     const studentResult = await this.studentRepo.findByEmail(email);
     if (!studentResult.ok) return studentResult;
-    if (!studentResult.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!studentResult.value) return ErrCode(MessageCode.USER_NOT_FOUND);
     const student = studentResult.value;
     student.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
     const updateResult = await this.studentRepo.update(student);

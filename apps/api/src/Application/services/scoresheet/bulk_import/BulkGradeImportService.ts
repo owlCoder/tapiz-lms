@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
-import { Err, Ok, Result } from "../../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
+import { Err, Ok, Result, ErrCode } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { IBulkGradeImportService } from "../../../../Domain/services/scoresheet/IBulkGradeImportService";
 import { IScoreSheetBaseRepository } from "../../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
@@ -118,10 +118,10 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
-    if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
 
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
 
     const col = sheet.columns.find(c => c.id === columnId);

@@ -1,7 +1,7 @@
 import * as bcrypt from "bcryptjs";
 import * as crypto from "crypto";
-import { Result, Err, Ok } from "../../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
+import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
 import type { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import type { TotpSetupResult } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
@@ -25,12 +25,12 @@ export class TotpSetupService implements ITotpSetupService {
     if (role === "assistant") {
       const r = await this.assistantRepo.findById(userId);
       if (!r.ok) return r;
-      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!r.value) return ErrCode(MessageCode.USER_NOT_FOUND);
       email = r.value.email;
     } else {
       const r = await this.studentRepo.findByIdFull(userId);
       if (!r.ok) return r;
-      if (!r.value) return Err("Korisnik nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!r.value) return ErrCode(MessageCode.USER_NOT_FOUND);
       email = r.value.email;
     }
     const { otpauthUrl, base32 } = generateTotpSetup(email, appName);

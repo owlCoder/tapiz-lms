@@ -5,8 +5,8 @@ import type { ISubjectEnrollmentRepository } from "../../../Domain/repositories/
 import type { Session } from "../../../Domain/models/Session";
 import type { Subject } from "../../../Domain/models/Subject";
 import { SessionType } from "../../../Domain/types";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Err, Ok, type Result, ErrCode } from "../../../shared/result";
 import { VALID_SESSION_TYPES } from "./sessionShared";
 
 export class SessionAccessService {
@@ -33,9 +33,9 @@ export class SessionAccessService {
       this.subjectAssistantRepo.hasAccess(assistantId, subjectId),
     ]);
     if (!subjectResult.ok) return subjectResult;
-    if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (!accessResult.ok || !accessResult.value) {
-      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     }
     return Ok(subjectResult.value);
   }
@@ -44,11 +44,11 @@ export class SessionAccessService {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
-    if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
 
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, session.subject.id);
     if (!accessResult.ok || !accessResult.value) {
-      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     }
 
     return Ok(session);

@@ -1,8 +1,8 @@
 import { eq, and, asc, desc, sql, inArray } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions, formResponses, formShares, assistants } from "../../db/schema";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
 import { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
 import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
 import { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
@@ -248,7 +248,7 @@ export class FormBaseRepository implements IFormBaseRepository {
       if (!shareRows[0]) return Ok(null);
       return Ok(shareRows[0].permission as FormPermission);
     } catch {
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 

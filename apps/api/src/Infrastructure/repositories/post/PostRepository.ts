@@ -7,8 +7,8 @@ import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
 import type { PostAttachmentDto } from "../../../Domain/dto/posts/PostAttachmentDto";
 import type { CreatePostDto } from "../../../Domain/dto/posts/CreatePostDto";
 import type { UpdatePostDto } from "../../../Domain/dto/posts/UpdatePostDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 function postVisibleCondition(subjectId: number) {
   return and(
@@ -225,7 +225,7 @@ export class PostRepository implements IPostRepository {
       `);
       return Ok(rows.rows.length > 0);
     } catch {
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 

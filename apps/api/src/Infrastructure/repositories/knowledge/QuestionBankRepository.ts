@@ -14,8 +14,8 @@ import type {
   BankDeleteSummaryDto,
   BankAttemptExportRowDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToBank } from "./questionBankRepositoryShared";
@@ -81,7 +81,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
       return Ok(rows.rows.length > 0);
     } catch (err) {
       this.logger.error("[QuestionBankRepository.isOwner]", err);
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 
@@ -109,7 +109,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
         .where(and(eq(questionBanks.id, id), eq(questionBanks.assistant_id, assistantId)))
         .returning();
 
-      if (!row) return Err("Banka pitanja nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!row) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToBank(row));
     } catch (err) {
       this.logger.error("[QuestionBankRepository.update]", err);

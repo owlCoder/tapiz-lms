@@ -3,8 +3,8 @@ import type { Db } from "../../db/index";
 import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { SubjectAssistantDto } from "../../../Domain/dto/subject/SubjectAssistantDto";
 
 export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepository {
@@ -23,7 +23,7 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
       `);
       return Ok(result.rows.length > 0);
     } catch {
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 
@@ -37,7 +37,7 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
       `);
       return Ok(result.rows.length > 0);
     } catch {
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 
@@ -46,7 +46,7 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
       const subjectRows = await this.db.select({ subject: subjects, owner: assistants })
         .from(subjects).innerJoin(assistants, eq(subjects.assistant_id, assistants.id))
         .where(eq(subjects.id, subjectId)).limit(1);
-      if (!subjectRows[0]) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!subjectRows[0]) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
       const { owner } = subjectRows[0];
 
       const coRows = await this.db.select({ sa: subjectAssistants, a: assistants })
@@ -96,7 +96,7 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
         this.db.select({ id: subjectAssistants.id }).from(subjectAssistants)
           .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1),
       ]);
-      if (!subjectRows[0]) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!subjectRows[0]) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
       if (subjectRows[0].assistantId === assistantId) return Err("Asistent je već vlasnik predmeta", StatusByCode[ErrorCode.CONFLICT]);
       if (!assistantRows[0]) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
       if (existing.length > 0) return Err("Asistent je već dodeljen ovom predmetu", StatusByCode[ErrorCode.CONFLICT]);

@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { Err, Result } from "../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
+import { Err, Result, ErrCode } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
@@ -22,9 +22,9 @@ export class RowService implements IRowService {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
-    if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
     const result = await this.rowRepo.addRow({
       sheet, studentId, studentName, indexNumber,
@@ -42,7 +42,7 @@ export class RowService implements IRowService {
     if (!rowResult.ok) return rowResult;
     if (!rowResult.value) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
     if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
     const { sheet, studentId } = rowResult.value;
@@ -60,7 +60,7 @@ export class RowService implements IRowService {
     if (!rowResult.ok) return rowResult;
     if (!rowResult.value) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
     if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
     if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
     const patch: Partial<ScoreRow> = {};
