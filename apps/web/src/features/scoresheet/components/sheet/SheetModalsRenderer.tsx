@@ -93,16 +93,18 @@ export function SheetModalsRenderer({
           onSave={onSaveEditCol}
         />
       )}
-      {showTransfer && sheet && (
+      {sheet && (
         <TransferWizard
+          isOpen={showTransfer}
           sheet={sheet}
           allSheets={sheets}
           onClose={onCloseTransfer}
           onDone={onTransferDone}
         />
       )}
-      {showExportDialog && sheet && (
+      {sheet && (
         <ExportColumnsDialog
+          isOpen={showExportDialog}
           columns={sheet.columns}
           defaultTitle={sheet.name}
           loading={exportingPdf}

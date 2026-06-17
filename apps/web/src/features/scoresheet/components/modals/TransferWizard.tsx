@@ -7,7 +7,7 @@ import { subjectService } from "../../../../features/subjects";
 import { X, Check, ArrowRight, Repeat } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
-import { BaseModal } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Badge } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -24,8 +24,8 @@ interface StudentPickerRow {
   hasExistingValue: boolean;
 }
 
-export function TransferWizard({ sheet, onClose, onDone }: {
-  sheet: SheetFull; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
+export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
+  isOpen: boolean; sheet: SheetFull; allSheets?: SheetSummary[]; onClose: () => void; onDone: () => void;
 }) {
   const { t } = useNamespace("scoresheet");
   const [sourceId, setSourceId]       = useState<number | "">("");
@@ -40,7 +40,17 @@ export function TransferWizard({ sheet, onClose, onDone }: {
   const [allOptions, setAllOptions]   = useState<SheetOption[]>([]);
   const [loadingAll, setLoadingAll]   = useState(true);
 
+  // Reset the wizard when the panel opens (stays mounted for the close animation).
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) {
+      setSourceId(""); setSourceSheet(null); setMapping({}); setResult(null); setStep("source");
+    }
+  }
+
   useEffect(() => {
+    if (!isOpen) return;
     (async () => {
       setLoadingAll(true);
       try {
@@ -58,7 +68,7 @@ export function TransferWizard({ sheet, onClose, onDone }: {
         setLoadingAll(false);
       }
     })();
-  }, [sheet.id]);
+  }, [sheet.id, isOpen]);
 
   const loadSource = async (id: number) => {
     setLoadingSrc(true);
@@ -130,13 +140,14 @@ export function TransferWizard({ sheet, onClose, onDone }: {
   };
 
   return (
-    <BaseModal
-      isOpen
+    <SidePanel
+      isOpen={isOpen}
       onClose={onClose}
       title={t("transfer.title")}
       subtitle={t("transfer.subtitle")}
-      icon={<Repeat size={18} className="text-primary-600" />}
-      xShown
+      icon={<Repeat size={18} className="text-primary-300" />}
+      width="lg"
+      closeLabel={t("transfer.cancelBtn")}
     >
       {result ? (
         <div className="text-center py-4">
@@ -282,6 +293,6 @@ export function TransferWizard({ sheet, onClose, onDone }: {
           </div>
         </div>
       )}
-    </BaseModal>
+    </SidePanel>
   );
 }
