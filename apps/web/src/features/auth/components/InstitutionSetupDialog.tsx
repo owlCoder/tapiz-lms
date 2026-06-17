@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { createPortal } from "react-dom";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../hooks/useAuth";
 import { Check, Layers, ChevronDown } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 
 export const INSTITUTION_SETUP_KEY = "tapiz_institution_set";
 
@@ -84,28 +84,28 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
     }
   };
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-200 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)" }}
+  return (
+    <SidePanel
+      isOpen
+      onClose={() => { /* required setup — cannot be dismissed until completed */ }}
+      title={t("institutionSetup.title")}
+      subtitle={t("institutionSetup.badge")}
+      icon={<Layers size={18} className="text-primary-300" />}
+      closeLabel={t("common.save")}
+      footer={
+        <Button
+          variant="primary"
+          fullWidth
+          icon={<Check size={14} />}
+          onClick={handleSave}
+          loading={saving}
+          disabled={!univId || !facId}
+        >
+          {t("common.save")}
+        </Button>
+      }
     >
-      <div
-        className="w-full max-w-md bg-ink-200 border border-border"
-        style={{ animation: "var(--animate-scale-in)" }}
-      >
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-border flex items-center gap-3">
-          <div className="w-8 h-8 bg-primary-300/10 border border-primary-300/30 flex items-center justify-center text-primary-300 shrink-0">
-            <Layers size={16} />
-          </div>
-          <div>
-            <div className="font-mono text-[9px] tracking-[.18em] uppercase text-primary-300 mb-0.5">{t("institutionSetup.badge")}</div>
-            <div className="font-display font-bold text-sm text-txt-1">{t("institutionSetup.title")}</div>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="p-5 space-y-4">
+        <div className="space-y-4">
           <p className="font-mono text-[11px] text-txt-3 leading-relaxed">
             {t("institutionSetup.description")}
           </p>
@@ -144,23 +144,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
 
           <FormError message={error} />
         </div>
-
-        {/* Footer */}
-        <div className="px-5 py-3.5 border-t border-border flex items-center justify-between gap-3">
-          <Button
-            variant="primary"
-            size="sm"
-            icon={<Check size={13} />}
-            onClick={handleSave}
-            loading={saving}
-            disabled={!univId || !facId}
-          >
-            {t("common.save")}
-          </Button>
-        </div>
-      </div>
-    </div>,
-    document.body
+    </SidePanel>
   );
 }
 
