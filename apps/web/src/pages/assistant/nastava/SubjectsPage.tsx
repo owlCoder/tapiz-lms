@@ -82,9 +82,8 @@ export default function SubjectsPage() {
 
             <InfoBanner text={t("page.info")} />
 
-            {(form.showCreateForm || form.editingSubject) && (
-              <div className="max-w-full overflow-x-auto">
-                <SubjectForm
+            <SubjectForm
+                  isOpen={form.showCreateForm || form.editingSubject !== null}
                   mode={form.editingSubject ? "edit" : "create"}
                   name={form.formName}
                   code={form.formCode}
@@ -111,8 +110,6 @@ export default function SubjectsPage() {
                     )}
                   onCancel={form.cancelForm}
                 />
-              </div>
-            )}
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               <div className="col-span-full flex flex-wrap items-center justify-between gap-2">

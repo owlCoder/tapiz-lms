@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Check, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Edit, Plus } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { getAcademicYearOptions, getCurrentAcademicYear } from "../../../utils/academicYear";
 import { smerStyle } from "../../../config/smerConfig";
 import { ALL_SESSION_TYPES } from "../../../constants/SessionTypes";
@@ -13,6 +14,7 @@ const DEFAULT_SMERS = ["PR", "RN", "SI", "IT", "AR", "MR"];
 const SMER_OPTIONS = DEFAULT_SMERS.map((s) => ({ value: s, label: s }));
 
 interface Props {
+  isOpen: boolean;
   mode: "create" | "edit";
   name: string;
   code: string;
@@ -32,7 +34,7 @@ interface Props {
 }
 
 export function SubjectForm({
-  mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, smer = "PR", loading,
+  isOpen, mode, name, code, academicYear, absenceThreshold, sessionTypeLimits, smer = "PR", loading,
   onNameChange, onCodeChange, onAcademicYearChange, onThresholdChange, onLimitsChange, onSmerChange,
   onSubmit, onCancel,
 }: Props) {
@@ -41,17 +43,22 @@ export function SubjectForm({
   const smerBadge = smer ? smerStyle(smer) : null;
 
   return (
-    <div className="form-panel">
-      <div className="flex items-center gap-3 mb-5">
-        <div className="flex items-center justify-center w-10 h-10 bg-primary-300/10">
-          {mode === "edit" ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
+    <SidePanel
+      isOpen={isOpen}
+      onClose={onCancel}
+      title={mode === "edit" ? t("form.editTitle") : t("form.createTitle")}
+      subtitle={t("form.subtitle")}
+      icon={mode === "edit" ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
+      closeLabel={t("form.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button variant="primary" fullWidth onClick={onSubmit} disabled={!name.trim() || !code.trim() || !academicYear} loading={loading} icon={<Check size={14} />}>
+            {mode === "edit" ? t("form.savingChanges") : t("form.confirm")}
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onCancel} icon={<X size={14} />}>{t("form.cancel")}</Button>
         </div>
-        <div>
-          <h3 className="text-base font-semibold text-txt-1">{mode === "edit" ? t("form.editTitle") : t("form.createTitle")}</h3>
-          <p className="text-xs text-primary-300 mt-0.5">{t("form.subtitle")}</p>
-        </div>
-      </div>
-
+      }
+    >
       <div className="space-y-3">
         {/* Naziv — pun red */}
         <div>
@@ -59,8 +66,8 @@ export function SubjectForm({
           <input className="input-field w-full" placeholder={t("form.namePlaceholder")} value={name} onChange={(e) => onNameChange(e.target.value)} />
         </div>
 
-        {/* Ostali atributi — 4 kolone na većim ekranima */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* Ostali atributi */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="label">{t("form.codeLabel")}</label>
             <input className="input-field w-full" placeholder={t("form.codePlaceholder")} value={code} onChange={(e) => onCodeChange(e.target.value.toUpperCase())} />
@@ -108,7 +115,7 @@ export function SubjectForm({
         {/* Izostanci po tipu nastave */}
         <div>
           <label className="label mb-1.5 block">{t("form.sessionTypeLimitsLabel")}</label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {ALL_SESSION_TYPES.map((type) => (
               <div key={type}>
                 <label className="font-mono text-[9.5px] tracking-widest uppercase text-txt-4 block mb-1 truncate" title={type}>{type}</label>
@@ -131,17 +138,9 @@ export function SubjectForm({
               </div>
             ))}
           </div>
-          <p className="font-mono text-[10px] text-txt-4 mt-1.5">0 ili prazno = neograničeno</p>
+          <p className="font-mono text-[10px] text-txt-4 mt-1.5">{t("form.limitsHint")}</p>
         </div>
       </div>
-
-      <div className="flex gap-2 mt-4">
-        <Button variant="primary" onClick={onSubmit} disabled={!name.trim() || !code.trim() || !academicYear} loading={loading} icon={<Check size={14} />} className="w-1/2 sm:w-auto">
-          {mode === "edit" ? t("form.savingChanges") : t("form.confirm")}
-        </Button>
-        <Button className="w-1/2 sm:w-auto" variant="secondary" onClick={onCancel} icon={<X size={14} />}>{t("form.cancel")}</Button>
-      </div>
-    </div>
+    </SidePanel>
   );
 }
-

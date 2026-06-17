@@ -46,6 +46,7 @@
     "absenceThresholdLabel": "Max. absences",
     "sessionTypeLimitsLabel": "Absences par type de séance",
     "absencePlaceholder": "ex. 5",
+    "limitsHint": "0 ou vide = illimité",
     "majorLabel": "Filière",
     "createTitle": "Nouvelle matière",
     "editTitle": "Modifier la matière",

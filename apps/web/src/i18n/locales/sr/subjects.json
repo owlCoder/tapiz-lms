@@ -46,6 +46,7 @@
     "absenceThresholdLabel": "Maks. broj izostanaka",
     "sessionTypeLimitsLabel": "Izostanci po tipu nastave",
     "absencePlaceholder": "npr. 5",
+    "limitsHint": "0 ili prazno = neograničeno",
     "majorLabel": "Smer",
     "createTitle": "Novi predmet",
     "editTitle": "Izmena predmeta",

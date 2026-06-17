@@ -46,6 +46,7 @@
     "absenceThresholdLabel": "Макс. број изостанака",
     "sessionTypeLimitsLabel": "Изостанци по врсти наставе",
     "absencePlaceholder": "нпр. 5",
+    "limitsHint": "0 или празно = неограничено",
     "majorLabel": "Смер",
     "createTitle": "Нови предмет",
     "editTitle": "Измена предмета",

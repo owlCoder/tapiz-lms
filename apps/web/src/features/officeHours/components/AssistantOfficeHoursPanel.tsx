@@ -54,28 +54,22 @@ export function AssistantOfficeHoursPanel() {
 
   return (
     <div className="space-y-5">
-      {showForm && (
-        <div className="animate-fade-in-up">
-          <CreateSlotForm
-            onDone={(ok) => {
-              setShowForm(false);
-              if (ok) showToast(t("officeHours.createSuccess"), true);
-            }}
-          />
-        </div>
-      )}
+      <CreateSlotForm
+        isOpen={showForm}
+        onDone={(ok) => {
+          setShowForm(false);
+          if (ok) showToast(t("officeHours.createSuccess"), true);
+        }}
+      />
 
-      {editSlot && (
-        <div className="animate-fade-in-up">
-          <EditSlotForm
-            slot={editSlot}
-            onDone={(ok) => {
-              setEditSlot(null);
-              if (ok) showToast(t("officeHours.updateSuccess"), true);
-            }}
-          />
-        </div>
-      )}
+      <EditSlotForm
+        slot={editSlot}
+        isOpen={editSlot !== null}
+        onDone={(ok) => {
+          setEditSlot(null);
+          if (ok) showToast(t("officeHours.updateSuccess"), true);
+        }}
+      />
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SegmentedTabs

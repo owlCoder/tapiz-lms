@@ -46,6 +46,7 @@
     "absenceThresholdLabel": "Max. absences",
     "sessionTypeLimitsLabel": "Absences per session type",
     "absencePlaceholder": "e.g. 5",
+    "limitsHint": "0 or empty = unlimited",
     "majorLabel": "Major",
     "createTitle": "New subject",
     "editTitle": "Edit subject",

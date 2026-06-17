@@ -46,6 +46,7 @@
     "absenceThresholdLabel": "Max. hiányzás",
     "sessionTypeLimitsLabel": "Hiányzások típusonként",
     "absencePlaceholder": "pl. 5",
+    "limitsHint": "0 vagy üres = korlátlan",
     "majorLabel": "Szak",
     "createTitle": "Új tantárgy",
     "editTitle": "Tantárgy szerkesztése",

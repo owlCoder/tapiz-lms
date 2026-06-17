@@ -6,16 +6,18 @@ import { localDatetimeToIso } from "../../../utils/date";
 import { useMySubjects } from "../../subjects";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
 interface CreateSlotFormProps {
+  isOpen: boolean;
   onDone: (ok: boolean) => void;
 }
 
 const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3";
 const inputCls = "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300";
 
-export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
+export function CreateSlotForm({ isOpen, onDone }: CreateSlotFormProps) {
   const { t } = useTranslation("subjects");
   const { data: subjects = [] } = useMySubjects();
   const [subjectId,    setSubjectId]    = useState("");
@@ -26,10 +28,19 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
   const [notes,        setNotes]        = useState("");
   const [error,        setError]        = useState<string | null>(null);
 
+  // Reset form when the panel opens (it stays mounted for the close animation).
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) {
+      setSubjectId(""); setStartsAt(""); setEndsAt("");
+      setLocation(""); setMaxBookings(1); setNotes(""); setError(null);
+    }
+  }
+
   const { mutate, isPending } = useCreateSlot();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     setError(null);
     if (subjects.length > 0 && !subjectId) { setError(t("officeHours.form.subjectRequired")); return; }
     if (!startsAt || !endsAt) { setError(t("officeHours.form.dateRequired")); return; }
@@ -56,19 +67,26 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
   };
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/15 bg-primary-300/8">
-            <Icon.OfficeHours size={14} className="text-primary-300" />
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-txt-1">{t("officeHours.form.title")}</p>
-            <p className="text-[10px] uppercase tracking-[.12em] text-txt-4">{t("officeHours.form.subtitle")}</p>
-          </div>
+    <SidePanel
+      isOpen={isOpen}
+      onClose={() => onDone(false)}
+      title={t("officeHours.form.title")}
+      subtitle={t("officeHours.form.subtitle")}
+      icon={<Icon.OfficeHours size={18} className="text-primary-300" />}
+      closeLabel={t("officeHours.form.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button type="button" fullWidth icon={<Icon.Check size={14} />} loading={isPending} onClick={handleSubmit}>
+            {isPending ? t("officeHours.form.saving") : t("officeHours.form.save")}
+          </Button>
+          <Button type="button" variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={() => onDone(false)}>
+            {t("officeHours.form.cancel")}
+          </Button>
         </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      }
+    >
+      <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {subjects.length > 0 && (
             <div className="sm:col-span-1">
               <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
@@ -92,7 +110,7 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label className={labelCls}>{t("officeHours.form.locationLabel")}</label>
             <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("officeHours.form.locationPlaceholder")} className={inputCls} maxLength={200} />
@@ -101,23 +119,15 @@ export function CreateSlotForm({ onDone }: CreateSlotFormProps) {
             <label className={labelCls}>{t("officeHours.form.maxBookingsLabel")}</label>
             <input type="number" value={maxBookings} onChange={(e) => setMaxBookings(Number(e.target.value))} min={1} max={100} className={inputCls} />
           </div>
-          <div>
-            <label className={labelCls}>{t("officeHours.form.notesLabel")}</label>
-            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={1} className={inputCls} maxLength={1000} />
-          </div>
+        </div>
+
+        <div>
+          <label className={labelCls}>{t("officeHours.form.notesLabel")}</label>
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className={inputCls} maxLength={1000} />
         </div>
 
         <FormError message={error} />
-
-        <div className="flex items-center gap-2 border-t border-t-border pt-1">
-          <Button type="submit" size="sm" icon={<Icon.Check size={13} />} loading={isPending}>
-            {isPending ? t("officeHours.form.saving") : t("officeHours.form.save")}
-          </Button>
-          <Button type="button" variant="ghost" size="sm" icon={<Icon.X size={13} />} onClick={() => onDone(false)}>
-            {t("officeHours.form.cancel")}
-          </Button>
-        </div>
       </form>
-    </div>
+    </SidePanel>
   );
 }
