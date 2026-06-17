@@ -55,7 +55,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
 
       <div className="grid grid-cols-3 gap-3">
         <div>
-          <label className="mb-1.5 flex min-h-8 items-start text-xs font-semibold uppercase leading-tight tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
             {t("quiz.durationLabel")}
           </label>
           <input
@@ -70,7 +70,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
           />
         </div>
         <div>
-          <label className="mb-1.5 flex min-h-8 items-start text-xs font-semibold uppercase leading-tight tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
             {t("quiz.maxAttemptsLabel")}
           </label>
           <input
@@ -84,7 +84,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
           />
         </div>
         <div>
-          <label className="mb-1.5 flex min-h-8 items-start text-xs font-semibold uppercase leading-tight tracking-wide text-txt-3">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
             {t("quiz.penaltyLabelShort")}{" "}
             <span className="ml-1 normal-case font-normal text-txt-4">(%)</span>
           </label>
@@ -105,7 +105,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
 
       {/* Opcije kviza */}
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-ink-300/40 p-3">
-        <p className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{t("quiz.optionsSection")}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.optionsSection")}</p>
 
         <div className="flex flex-wrap gap-x-5 gap-y-2.5">
           <Checkbox
@@ -131,8 +131,8 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
           />
         </div>
 
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+        <div className="space-y-2 pt-1">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-txt-3">
             {t("quiz.resultsVisible")}
           </label>
           <div className="flex flex-wrap gap-2">
