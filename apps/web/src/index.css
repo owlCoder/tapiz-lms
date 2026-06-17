@@ -226,6 +226,17 @@ a.btn-primary:active {
   background-clip: padding-box;
 }
 
+/* Desktop sidebar nav: scrollable but no visible scrollbar (the cyan 12px bar
+   looks heavy against the nav). Scrolling still works via wheel/trackpad. */
+.nav-scroll {
+  scrollbar-width: none; /* Firefox */
+}
+
+.nav-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 /* Landing readability fixes for both themes. */
 .tapiz-landing-shell {
   background:

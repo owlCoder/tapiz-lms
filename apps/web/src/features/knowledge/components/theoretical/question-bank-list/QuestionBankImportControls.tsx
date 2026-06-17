@@ -45,7 +45,7 @@ export function QuestionBankImportControls({
           variant="secondary"
           size="sm"
           icon={<X size={14} />}
-          className="shrink-0"
+          className="shrink-0 whitespace-nowrap"
           onClick={onClear}
           disabled={importedQuestionsCount === 0 && !bankName}
         >

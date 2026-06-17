@@ -41,6 +41,9 @@ export function QuestionBankList({ subjectId }: Props) {
   const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [pageState, setPageState] = useState<{ subjectId: number; page: number }>({ subjectId, page: 1 });
+  // Retains the last opened bank so the detail panel stays mounted (and animates
+  // out) for one render after closing, instead of unmounting instantly.
+  const [panelBank, setPanelBank] = useState<QuestionBankSummaryDto | null>(null);
 
   const page = pageState.subjectId === subjectId ? pageState.page : 1;
 
@@ -67,6 +70,7 @@ export function QuestionBankList({ subjectId }: Props) {
     closeRename();
     setOpenWithForm(withForm);
     setSelectedBankId(bankId);
+    setPanelBank(banks.find((item) => item.id === bankId) ?? null);
   };
 
   const closeBankPanel = () => {
@@ -215,26 +219,18 @@ export function QuestionBankList({ subjectId }: Props) {
         />
       )}
 
-      {selectedBank && (
-        <SidePanel
-          isOpen
+      {panelBank && (
+        <QuestionBankDetail
+          key={`${panelBank.id}-${openWithForm ? "new" : "view"}`}
+          isOpen={selectedBank !== null}
+          bankId={panelBank.id}
+          bankName={panelBank.name}
+          subjectId={subjectId}
+          autoOpenForm={openWithForm}
+          mode={openWithForm ? "new-question" : "questions"}
+          onOpenTags={() => setSelectedTagsBank(panelBank)}
           onClose={closeBankPanel}
-          title={openWithForm ? t("banks.newQuestion") : t("banks.viewQuestions")}
-          subtitle={selectedBank.name}
-          icon={openWithForm ? <Icon.Plus size={18} className="text-primary-300" /> : <Icon.Eye size={18} className="text-primary-300" />}
-          closeLabel={t("banks.cancel")}
-        >
-          <QuestionBankDetail
-            key={`${selectedBank.id}-${openWithForm ? "new" : "view"}`}
-            bankId={selectedBank.id}
-            bankName={selectedBank.name}
-            subjectId={subjectId}
-            autoOpenForm={openWithForm}
-            mode={openWithForm ? "new-question" : "questions"}
-            onOpenTags={() => setSelectedTagsBank(selectedBank)}
-            onRequestClose={closeBankPanel}
-          />
-        </SidePanel>
+        />
       )}
 
       {selectedTagsBank && (
