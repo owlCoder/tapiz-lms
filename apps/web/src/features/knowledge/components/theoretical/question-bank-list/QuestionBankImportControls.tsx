@@ -14,32 +14,29 @@ export function QuestionBankImportControls({
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="grid gap-3 lg:grid-cols-12">
-      <div className="space-y-1 lg:col-span-5">
-        <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
-          {t("banks.nameLabel")}
-        </label>
+    <div>
+      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-4">
+        {t("banks.nameLabel")}
+      </label>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="application/json,.json"
+        className="hidden"
+        onChange={onFileChange}
+      />
+      <div className="flex items-stretch gap-2">
         <input
           value={bankName}
           onChange={(event) => onBankNameChange(event.target.value)}
-          className="h-9 w-full border border-border-hi bg-ink-200 px-3 text-sm text-txt-1 outline-none"
+          className="h-9 min-w-0 flex-2 border border-border-hi bg-ink-400 px-3 text-sm text-txt-1 outline-none focus:border-primary-300"
           placeholder={t("banks.namePlaceholder")}
-        />
-      </div>
-
-      <div className="flex flex-wrap items-end gap-2 lg:col-span-7 lg:justify-start">
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="application/json,.json"
-          className="hidden"
-          onChange={onFileChange}
         />
         <Button
           variant="primary"
           size="sm"
-          icon={<FileUpload size={13} />}
-          className="w-full sm:w-1/2 lg:w-auto"
+          icon={<FileUpload size={14} />}
+          className="flex-1 justify-center whitespace-nowrap"
           onClick={() => fileInputRef.current?.click()}
         >
           {t("banks.import")}
@@ -47,8 +44,8 @@ export function QuestionBankImportControls({
         <Button
           variant="secondary"
           size="sm"
-          icon={<X size={13} />}
-          className="w-full sm:w-1/2 lg:w-auto"
+          icon={<X size={14} />}
+          className="shrink-0"
           onClick={onClear}
           disabled={importedQuestionsCount === 0 && !bankName}
         >

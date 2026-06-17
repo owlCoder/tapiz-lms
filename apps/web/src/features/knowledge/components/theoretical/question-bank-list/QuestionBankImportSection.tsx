@@ -93,37 +93,29 @@ export function QuestionBankImportSection({ subjectId, onImported }: QuestionBan
   };
 
   return (
-    <div
-      className="space-y-3 p-4"
-      style={{
-        background: "var(--color-ink-200)",
-        border: "1px solid var(--color-border-hi)",
-        borderTop: "2px solid var(--color-primary-300)",
-      }}
-    >
-      <div className="flex items-center gap-3 mb-1">
-        <div
-          className="flex items-center justify-center w-8 h-8 shrink-0"
-          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
-        >
-          <Icon.FileUpload size={14} style={{ color: "var(--color-primary-300)" }} />
+    <div className="flex h-full flex-col gap-4 border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
+      <div className="flex items-center gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-300/8 ring-1 ring-inset ring-primary-300/15">
+          <Icon.FileUpload size={16} className="text-primary-300" />
         </div>
         <div>
-          <p className="text-sm font-semibold" style={{ color: "var(--color-txt-1)" }}>
+          <p className="text-sm font-semibold text-txt-1">
             {t("banks.importSectionTitle")}
           </p>
-          <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("banks.importSectionHint")}</p>
+          <p className="text-xs text-txt-4">{t("banks.importSectionHint")}</p>
         </div>
       </div>
 
-      <QuestionBankImportControls
-        bankName={bankName}
-        importedQuestionsCount={importedQuestions.length}
-        fileInputRef={fileInputRef}
-        onBankNameChange={setBankName}
-        onClear={clearImportState}
-        onFileChange={(event) => void handleFileChange(event)}
-      />
+      <div className="mt-auto">
+        <QuestionBankImportControls
+          bankName={bankName}
+          importedQuestionsCount={importedQuestions.length}
+          fileInputRef={fileInputRef}
+          onBankNameChange={setBankName}
+          onClear={clearImportState}
+          onFileChange={(event) => void handleFileChange(event)}
+        />
+      </div>
 
       <QuestionImportPreview
         questions={importedQuestions}
