@@ -5,6 +5,7 @@ import { qk } from "../../../../shared/queryKeys";
 import { practicalService } from "@tapizlabs/sdk/knowledge";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { PostEditor } from "../../../posts/components/PostEditor";
 import { Skeleton } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -21,6 +22,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
   const [gradingId, setGradingId] = useState<number | null>(null);
+  const [submissionsOpen, setSubmissionsOpen] = useState(false);
 
   const { data: activity, isLoading } = useQuery({
     queryKey: qk.practicalActivity(activityId),
@@ -160,10 +162,36 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
         )}
       </div>
 
-      <div>
-        <p className="mb-2 text-xs font-semibold text-txt-3">
-          {t("practical.submissions", { count: submissions.length })}
-        </p>
+      <div className="flex items-center justify-between border border-border-hi bg-ink-300 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+            <Icon.FileText size={15} className="text-primary-300" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-txt-1">{t("practical.submissions", { count: submissions.length })}</p>
+            <p className="text-xs text-txt-4">{t("practical.submissionsTitle")}</p>
+          </div>
+        </div>
+        <Button
+          size="sm"
+          variant="secondary"
+          className="whitespace-nowrap"
+          icon={<Icon.ChevronRight size={13} />}
+          onClick={() => setSubmissionsOpen(true)}
+        >
+          {t("practical.open")}
+        </Button>
+      </div>
+
+      <SidePanel
+        isOpen={submissionsOpen}
+        onClose={() => setSubmissionsOpen(false)}
+        title={t("practical.submissionsTitle")}
+        subtitle={t("practical.submissions", { count: submissions.length })}
+        width="lg"
+        icon={<Icon.FileText size={18} className="text-primary-300" />}
+        closeLabel={t("practical.cancel")}
+      >
         {subsLoading ? (
           <div className="space-y-2 animate-pulse">
             {[0, 1, 2].map((index) => (
@@ -203,7 +231,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
             ))}
           </div>
         )}
-      </div>
+      </SidePanel>
 
       {confirmDeleteAttId !== null && (
         <ConfirmDialog

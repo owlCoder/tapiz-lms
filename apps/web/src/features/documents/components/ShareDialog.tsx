@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { SidePanel, Button, Select } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useSubjectAssistants } from "../../subjects";
+import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import { useToast } from "../../../shared/hooks/useToast";
 import type { SharePermission } from "../models/DocumentDto";
 import type { DocumentShareListItem } from "../models/DocumentDto";
@@ -113,19 +114,22 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
               ) : !shares || shares.length === 0 ? (
                 <div className="text-xs text-txt-3 py-2">{t("share.noShares")}</div>
               ) : (
-                <ul className="flex flex-col gap-1">
+                <ul className="flex flex-col gap-2">
                   {shares.map((s) => (
                     <li
                       key={s.assistantId}
-                      className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-ink-100 border border-border"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-border bg-ink-200 px-3 py-2"
                     >
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-medium truncate">{s.firstName} {s.lastName}</span>
-                        <span className="text-[10px] text-txt-3 truncate">{s.email} · {t(`permission.${s.permission}`)}</span>
+                      <div className="flex min-w-0 items-center gap-3">
+                        <UserInitialsAvatar firstName={s.firstName} lastName={s.lastName} size="sm" />
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-txt-1">{s.firstName} {s.lastName}</p>
+                          <p className="truncate text-xs text-txt-3">{s.email} · {t(`permission.${s.permission}`)}</p>
+                        </div>
                       </div>
                       <button
                         type="button"
-                        className="shrink-0 text-red-400 hover:text-red-600 transition-colors disabled:opacity-40"
+                        className="shrink-0 text-txt-4 transition-colors hover:text-warn disabled:opacity-40"
                         title={t("share.removeAccess")}
                         disabled={removingId === s.assistantId}
                         onClick={() => void handleRemove(s.assistantId)}

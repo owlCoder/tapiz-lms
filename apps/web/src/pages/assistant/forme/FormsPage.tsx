@@ -13,153 +13,74 @@ import { formService } from "../../../features/forms";
 import { Form } from "../../../features/forms";
 import { useToast } from "../../../shared/hooks/useToast";
 import { PageHeader } from "@tapizlabs/ui";
-import { FormIcon, Plus, X, ArrowLeft } from "@tapizlabs/ui";
+import { FormIcon, Plus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { FormList } from "../../../features/forms";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
-
-type View = "list" | "edit" | "responses";
 
 export default function FormsPage() {
   const { t } = useTranslation("forms");
   const qc = useQueryClient();
   const { user } = useAuth();
   const { data: forms = [], isLoading: loading } = useForms();
-  const [view, setView] = useState<View>("list");
-  const [selectedForm, setSelectedForm] = useState<Form | null>(null);
-  const [showInlineBuilder, setShowInlineBuilder] = useState(false);
   const { showToast } = useToast();
 
-  const backToList = () => {
-    setView("list");
-    setSelectedForm(null);
-    setShowInlineBuilder(false);
+  // Builder panel: either editing an existing form (editForm set) or creating new (creating=true).
+  const [editForm, setEditForm] = useState<Form | null>(null);
+  const [creating, setCreating] = useState(false);
+  // Responses panel.
+  const [responsesForm, setResponsesForm] = useState<Form | null>(null);
+  const [responsesOpen, setResponsesOpen] = useState(false);
+
+  const builderOpen = creating || editForm !== null;
+
+  const closeBuilder = () => {
+    setCreating(false);
+    setEditForm(null);
   };
 
-  // Helper to open new form builder (inline)
-  const openNewForm = () => {
-    setView("list");
-    setSelectedForm(null);
-    setShowInlineBuilder(true);
+  const openResponses = (form: Form) => {
+    setResponsesForm(form);
+    setResponsesOpen(true);
   };
+  const closeResponses = () => setResponsesOpen(false);
 
-  // Helper to close inline builder
-  const closeInlineBuilder = () => {
-    setShowInlineBuilder(false);
-  };
-
-  // Determine page action button
-  const getPageAction = () => {
-    if (view === "responses") return null; // No action needed in responses view (has its own back)
-    if (view === "edit") {
-      return (
-        <Button variant="secondary" icon={<ArrowLeft size={14} />} onClick={backToList}>
-          {t("page.backToForms")}
-        </Button>
-      );
-    }
-    if (showInlineBuilder) {
-      return (
-        <Button variant="secondary" icon={<X size={14} />} onClick={closeInlineBuilder}>
-          {t("page.close")}
-        </Button>
-      );
-    }
-    return (
-      <Button variant="primary" icon={<Plus size={14} />} onClick={openNewForm}>
-        {t("page.newForm")}
-      </Button>
-    );
-  };
-
-  // Responses view (separate full page)
-  if (view === "responses" && selectedForm) {
-    return (
-      <Layout wide>
-        <PlanGate feature="forms">
-          <FormResponsesView form={selectedForm} onBack={backToList} />
-        </PlanGate>
-      </Layout>
-    );
-  }
-
-  const pageAction = loading ? null : getPageAction();
-
-  // Main list/edit view
   return (
     <Layout wide>
       <PlanGate feature="forms">
-      <div className="space-y-4">
-        {loading ? (
-          <SkeletonPageHeader />
-        ) : (
-          <PageHeader
-            icon={<FormIcon size={18} className="text-primary-300 mt-1" />}
-            title={t("page.title")}
-            subtitle={t("page.subtitle", { count: forms.length })}
-          />
-        )}
-
-        {view === "list" && !loading && (
-          <InfoBanner text={t("page.info")} />
-        )}
-
-        {pageAction && (
-          <div className="flex justify-end">
-            {pageAction}
-          </div>
-        )}
-
-        {/* Edit mode (inline, but hides list and builder) */}
-        {view === "edit" && selectedForm && (
-          <div className="form-panel p-4">
-            <FormBuilder
-              initialForm={selectedForm}
-              onSave={async ({ openAt, closeAt, ...data }) => {
-                await formService.update(selectedForm.id, { ...data, openAt: openAt ?? null, closeAt: closeAt ?? null });
-                qc.invalidateQueries({ queryKey: qk.forms() });
-                backToList();
-                showToast(t("page.toastUpdated"), true);
-              }}
-              onCancel={backToList}
+        <div className="space-y-4">
+          {loading ? (
+            <SkeletonPageHeader />
+          ) : (
+            <PageHeader
+              icon={<FormIcon size={18} className="text-primary-300 mt-1" />}
+              title={t("page.title")}
+              subtitle={t("page.subtitle", { count: forms.length })}
             />
-          </div>
-        )}
+          )}
 
-        {/* New form builder (inline, above list) */}
-        {showInlineBuilder && (
-          <div className="form-panel p-4">
-            <FormBuilder
-              onSave={async (data) => {
-                const res = await formService.create(data);
-                qc.setQueryData<Form[]>(qk.forms(), (prev) => [{ ...res.data } as unknown as Form, ...(prev ?? [])]);
-                qc.invalidateQueries({ queryKey: qk.forms() });
-                setShowInlineBuilder(false);
-                showToast(t("page.toastCreated"), true);
-              }}
-              onCancel={() => setShowInlineBuilder(false)}
-            />
-          </div>
-        )}
+          {!loading && <InfoBanner text={t("page.info")} />}
 
-        {/* List of forms – only visible when not in edit mode */}
-        {view === "list" && (
+          {!loading && (
+            <div className="flex justify-end">
+              <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setEditForm(null); setCreating(true); }}>
+                {t("page.newForm")}
+              </Button>
+            </div>
+          )}
+
           <FormList
             forms={forms}
             loading={loading}
             currentUserId={user?.sub ?? 0}
-            onNewForm={openNewForm}
+            onNewForm={() => { setEditForm(null); setCreating(true); }}
             onEditForm={async (form) => {
               const res = await formService.get(form.id);
-              setSelectedForm(res.data);
-              setView("edit");
-              setShowInlineBuilder(false);
+              setCreating(false);
+              setEditForm(res.data);
             }}
-            onViewResponses={(form) => {
-              setSelectedForm(form);
-              setView("responses");
-            }}
+            onViewResponses={openResponses}
             onToggleActive={async (form) => {
               try {
                 await formService.update(form.id, { isActive: !form.isActive });
@@ -181,8 +102,41 @@ export default function FormsPage() {
               }
             }}
           />
-        )}
-      </div>
+
+          {/* Create / edit form builder — in a SidePanel */}
+          {builderOpen && (
+            <FormBuilder
+              key={editForm?.id ?? "new"}
+              isOpen={builderOpen}
+              initialForm={editForm ?? undefined}
+              onSave={async ({ openAt, closeAt, ...data }) => {
+                if (editForm) {
+                  await formService.update(editForm.id, { ...data, openAt: openAt ?? null, closeAt: closeAt ?? null });
+                  qc.invalidateQueries({ queryKey: qk.forms() });
+                  closeBuilder();
+                  showToast(t("page.toastUpdated"), true);
+                } else {
+                  const res = await formService.create({ ...data, openAt: openAt ?? null, closeAt: closeAt ?? null });
+                  qc.setQueryData<Form[]>(qk.forms(), (prev) => [{ ...res.data } as unknown as Form, ...(prev ?? [])]);
+                  qc.invalidateQueries({ queryKey: qk.forms() });
+                  closeBuilder();
+                  showToast(t("page.toastCreated"), true);
+                }
+              }}
+              onCancel={closeBuilder}
+            />
+          )}
+
+          {/* Responses — in a SidePanel */}
+          {responsesForm && (
+            <FormResponsesView
+              key={responsesForm.id}
+              isOpen={responsesOpen}
+              form={responsesForm}
+              onBack={closeResponses}
+            />
+          )}
+        </div>
       </PlanGate>
     </Layout>
   );

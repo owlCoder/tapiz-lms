@@ -86,20 +86,21 @@ export function CreateSlotForm({ isOpen, onDone }: CreateSlotFormProps) {
       }
     >
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
+        {subjects.length > 0 && (
+          <div>
+            <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
+            <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls}>
+              <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {subjects.length > 0 && (
-            <div className="sm:col-span-1">
-              <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
-              <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls}>
-                <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
-                {subjects.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
           <div>
             <label className={labelCls}>{t("officeHours.form.startsAtLabel")}</label>
             <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} required />

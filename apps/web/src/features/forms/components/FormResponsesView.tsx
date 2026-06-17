@@ -1,14 +1,14 @@
 // Full responses panel with stats, table, and export actions.
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, PageHeader } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormResponsesData } from "../models/FormResponsesData";
 import { formService } from "@tapizlabs/sdk/forms";
 import { useAuth } from "../../../features/auth";
 import { exportFormResponsesExcel, exportFormResponsesPdf } from "../hooks/useFormExport";
 import { useToast } from "../../../shared/hooks/useToast";
-import { Table, BarChart, ArrowLeft } from "@tapizlabs/ui";
+import { Table, BarChart, FormIcon } from "@tapizlabs/ui";
 import { DetailModal } from "./responses/DetailModal";
 import { EmptyResponses } from "./responses/EmptyResponses";
 import { ErrorState } from "./responses/ErrorState";
@@ -24,11 +24,13 @@ import {
 } from "../../../shared/components/ui/segmentedTabStyles";
 
 interface Props {
+  /** Controls the SidePanel open/close (drives the slide animation). */
+  isOpen: boolean;
   form: Form;
   onBack: () => void;
 }
 
-export function FormResponsesView({ form, onBack }: Props) {
+export function FormResponsesView({ isOpen, form, onBack }: Props) {
   const { t } = useTranslation("forms");
   const { user } = useAuth();
   const isOwner = form.assistantId === user?.sub;
@@ -126,8 +128,15 @@ export function FormResponsesView({ form, onBack }: Props) {
   const questions = data?.questions ?? [];
 
   return (
-    <>
-
+    <SidePanel
+      isOpen={isOpen}
+      onClose={onBack}
+      title={form.title}
+      subtitle={t("responses.subtitle", { count: data?.responses.length ?? "..." })}
+      width="xl"
+      icon={<FormIcon size={18} className="text-primary-300" />}
+      closeLabel={t("back")}
+    >
       {detailIdx !== null && data && (
         <DetailModal
           key={`${detailIdx}-${detailStartEditing}`}
@@ -144,11 +153,6 @@ export function FormResponsesView({ form, onBack }: Props) {
       )}
 
       <div className="space-y-5">
-        <PageHeader
-          title={form.title}
-          subtitle={t("responses.subtitle", { count: data?.responses.length ?? "..." })}
-        />
-
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className={segmentedTabContainerClass}>
             {(["tabela", "statistika"] as const).map(tab => (
@@ -177,9 +181,6 @@ export function FormResponsesView({ form, onBack }: Props) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="secondary" icon={<ArrowLeft size={14} />} onClick={onBack}>
-              {t("back")}
-            </Button>
             <FormResponsesHeaderActions
               onCopyLink={copyLink}
               onCopyResultsLink={copyResultsLink}
@@ -223,7 +224,7 @@ export function FormResponsesView({ form, onBack }: Props) {
           <FormResponseStatsView formId={form.id} />
         )}
       </div>
-    </>
+    </SidePanel>
   );
 }
 

@@ -396,6 +396,8 @@
       "startInFuture": "A kezdési időpontnak a jövőben kell lennie.",
       "createError": "Nem sikerült létrehozni a konzultációs időpontot.",
       "editTitle": "Konzultációs időpont szerkesztése",
+      "saveEdit": "Módosítások mentése",
+      "savingEdit": "Mentés...",
       "updateError": "Nem sikerült módosítani a konzultációs időpontot."
     }
   },

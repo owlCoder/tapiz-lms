@@ -6,6 +6,7 @@ import { useAuth } from "../../features/auth";
 import { AppInfoCard, AtRiskCard, AttendanceChart, DashboardHero, DashboardKpiCard, SectionHeader, StatusBar } from "../../features/dashboard";
 import { ActivityTimelinePanel } from "../../features/activityLog";
 import { SendNotificationModal } from "../../features/notifications";
+import { DeferredPanel } from "../../shared/components/overlays/DeferredPanel";
 import { PlanStatusCard } from "../../features/plan";
 import { useAssistantProfile } from "../../features/settings";
 import { DashboardSkeleton } from "../../shared/components/ui/skeleton/DashboardSkeleton";
@@ -240,7 +241,11 @@ export default function AssistantDashboard() {
           </div>
         </div>
       </Layout>
-      {notifOpen && <SendNotificationModal onClose={() => setNotifOpen(false)} />}
+      <DeferredPanel value={notifOpen || null}>
+        {(_value, open) => (
+          <SendNotificationModal isOpen={open} onClose={() => setNotifOpen(false)} />
+        )}
+      </DeferredPanel>
     </>
   );
 }

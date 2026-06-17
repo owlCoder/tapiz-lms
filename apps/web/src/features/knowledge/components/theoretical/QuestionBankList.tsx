@@ -36,6 +36,13 @@ export function QuestionBankList({ subjectId }: Props) {
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
   const [openWithForm, setOpenWithForm] = useState(false);
   const [selectedTagsBank, setSelectedTagsBank] = useState<QuestionBankSummaryDto | null>(null);
+  // `tagsOpen` drives the slide animation; `selectedTagsBank` is retained during
+  // the close animation so the panel stays mounted and animates out.
+  const [tagsOpen, setTagsOpen] = useState(false);
+  const openTagsBank = (bank: QuestionBankSummaryDto) => {
+    setSelectedTagsBank(bank);
+    setTagsOpen(true);
+  };
   const [newName, setNewName] = useState("");
   const [deletingBankId, setDeletingBankId] = useState<number | null>(null);
   const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
@@ -201,7 +208,7 @@ export function QuestionBankList({ subjectId }: Props) {
           onPageChange={setPage}
           onOpen={(bankId) => openBank(bankId, false)}
           onOpenWithNewQuestion={(bankId) => openBank(bankId, true)}
-          onOpenTags={(bank) => setSelectedTagsBank(bank)}
+          onOpenTags={(bank) => openTagsBank(bank)}
           onRenameStart={(bank) => {
             setRenamingBankId(bank.id);
             setRenameValue(bank.name);
@@ -228,15 +235,15 @@ export function QuestionBankList({ subjectId }: Props) {
           subjectId={subjectId}
           autoOpenForm={openWithForm}
           mode={openWithForm ? "new-question" : "questions"}
-          onOpenTags={() => setSelectedTagsBank(panelBank)}
+          onOpenTags={() => panelBank && openTagsBank(panelBank)}
           onClose={closeBankPanel}
         />
       )}
 
       {selectedTagsBank && (
         <SidePanel
-          isOpen
-          onClose={() => setSelectedTagsBank(null)}
+          isOpen={tagsOpen}
+          onClose={() => setTagsOpen(false)}
           title={selectedTagsBank.name}
           icon={<Icon.Book size={18} className="text-primary-300" />}
           closeLabel={t("banks.cancel")}

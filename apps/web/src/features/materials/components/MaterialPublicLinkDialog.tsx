@@ -8,10 +8,12 @@ import * as Icon from "@tapizlabs/ui";
 
 interface Props {
   materialId: number;
+  /** Controls the SidePanel open/close (drives the slide animation). Defaults to true. */
+  isOpen?: boolean;
   onClose: () => void;
 }
 
-export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
+export function MaterialPublicLinkDialog({ materialId, isOpen = true, onClose }: Props) {
   const { t } = useTranslation("subjects");
   const [token, setToken] = useState<string | null>(null);
   const [expiresAt, setExpiresAt] = useState<string | null>(null);
@@ -85,7 +87,7 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
 
   return (
     <SidePanel
-      isOpen
+      isOpen={isOpen}
       onClose={onClose}
       title={t("materials.publicLink.title")}
       icon={<Icon.ExternalLink size={18} className="text-primary-300" />}

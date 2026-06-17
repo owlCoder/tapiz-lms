@@ -16,7 +16,7 @@ interface SubmissionRowProps {
 }
 
 const inputClassName =
-  "w-full border border-[var(--color-border-hi)] bg-[var(--color-ink-400)] px-3 py-2 text-sm text-[var(--color-txt-1)] outline-none";
+  "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300";
 
 export function SubmissionRow({
   submission,
@@ -46,18 +46,18 @@ export function SubmissionRow({
   };
 
   return (
-    <div className="border border-[var(--color-border-hi)] bg-[var(--color-ink-300)]">
+    <div className="border border-border-hi bg-ink-300">
       <div className="space-y-2 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-[var(--color-txt-1)]">{submission.studentName}</p>
-            <p className="text-xs font-mono text-[var(--color-txt-4)]">
+            <p className="text-sm font-medium text-txt-1">{submission.studentName}</p>
+            <p className="text-xs font-mono text-txt-4">
               {submission.smer} {submission.indexNumber}/{submission.enrollmentYear}
             </p>
           </div>
           <div className="flex items-center gap-2">
             {submission.score !== null && (
-              <span className="text-sm font-semibold text-[var(--color-good)]">
+              <span className="text-sm font-semibold text-good">
                 {submission.score} {t("practical.scoreLabel")}
               </span>
             )}
@@ -70,7 +70,7 @@ export function SubmissionRow({
         </div>
 
         {submission.comment && !isGrading && (
-          <p className="text-xs italic text-[var(--color-txt-3)]">
+          <p className="text-xs italic text-txt-3">
             {t("practical.commentPrefix")}
             {submission.comment}
           </p>
@@ -80,7 +80,7 @@ export function SubmissionRow({
           <div className="space-y-1 pl-2">
             {submission.files.map((file) => (
               <div key={file.id} className="flex items-center justify-between">
-                <span className="text-xs text-[var(--color-txt-2)]">{file.fileName}</span>
+                <span className="text-xs text-txt-2">{file.fileName}</span>
                 <Button
                   size="xs"
                   variant="ghost"
@@ -95,13 +95,13 @@ export function SubmissionRow({
       </div>
 
       {isGrading && (
-        <div className="space-y-3 border-t border-t-[var(--color-border-hi)] bg-[var(--color-ink-200)] px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-txt-3)]">
+        <div className="space-y-3 border-t border-t-border-hi bg-ink-200 px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">
             {t("practical.gradeSection")}
           </p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[var(--color-txt-3)]">
+              <label className="mb-1 block text-xs font-semibold text-txt-3">
                 {t("practical.pointsLabel")}
               </label>
               <input
@@ -112,7 +112,7 @@ export function SubmissionRow({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[var(--color-txt-3)]">
+              <label className="mb-1 block text-xs font-semibold text-txt-3">
                 {t("practical.commentLabel")}
               </label>
               <input

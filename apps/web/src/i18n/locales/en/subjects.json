@@ -424,6 +424,8 @@
       "startInFuture": "Start time must be in the future.",
       "createError": "Failed to create consultation slot.",
       "editTitle": "Edit consultation slot",
+      "saveEdit": "Save changes",
+      "savingEdit": "Saving...",
       "updateError": "Failed to update consultation slot."
     }
   },

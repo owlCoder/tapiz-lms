@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Form } from "../models/Form";
 import { FormQuestion } from "../models/FormQuestion";
 import { FormQuestionCard } from "./FormQuestionCard";
@@ -11,6 +12,8 @@ import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date
 import { useMySubjects } from "../../subjects";
 
 interface Props {
+  /** Controls the SidePanel open/close (drives the slide animation). */
+  isOpen: boolean;
   initialForm?: Form;
   onSave: (data: {
     title: string;
@@ -24,7 +27,7 @@ interface Props {
   onCancel: () => void;
 }
 
-export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
+export function FormBuilder({ isOpen, initialForm, onSave, onCancel }: Props) {
   const { t } = useTranslation("forms");
   const { data: subjects = [] } = useMySubjects();
   const [title, setTitle] = useState(initialForm?.title ?? "");
@@ -90,23 +93,26 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
   };
 
   return (
+    <SidePanel
+      isOpen={isOpen}
+      onClose={onCancel}
+      title={initialForm ? t("builder.editTitle") : t("builder.newTitle")}
+      subtitle={t("builder.subtitle")}
+      width="lg"
+      icon={initialForm ? <Edit size={18} className="text-primary-300" /> : <Plus size={18} className="text-primary-300" />}
+      closeLabel={t("builder.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button variant="primary" fullWidth icon={<Check size={16} />} onClick={handleSave} loading={saving}>
+            {saving ? t("builder.saving") : t("builder.save")}
+          </Button>
+          <Button variant="secondary" fullWidth icon={<X size={16} />} onClick={onCancel} disabled={saving}>
+            {t("builder.cancel")}
+          </Button>
+        </div>
+      }
+    >
     <div className="space-y-5">
-      {/* Header with icon, title, and subtitle */}
-      <div className="flex items-center gap-3 mb-5">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50">
-          {initialForm ? <Edit size={18} className="text-primary-600" /> :
-            <Plus size={18} className="text-primary-600" />}
-        </div>
-        <div>
-          <h3 className="text-base font-semibold text-txt-1">
-            {initialForm ? t("builder.editTitle") : t("builder.newTitle")}
-          </h3>
-          <p className="text-xs text-primary-600 mt-0.5">
-            {t("builder.subtitle")}
-          </p>
-        </div>
-      </div>
-
       <FormError message={error ?? ""} />
 
       {/* Form meta */}
@@ -180,19 +186,12 @@ export function FormBuilder({ initialForm, onSave, onCancel }: Props) {
         ))}
 
         <button onClick={addQuestion}
-          className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-border hover:border-primary-300 hover:bg-primary-50/50 rounded-2xl text-sm text-txt-3 hover:text-primary-600 transition-all">
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border py-3 text-sm text-txt-3 transition-colors hover:border-primary-300 hover:bg-primary-300/8 hover:text-primary-300">
           <Plus size={16} />{t("builder.addQuestion")}
         </button>
-
-        <div className="flex gap-2 mt-5 justify-start">
-          <Button variant="primary" className="w-1/2 sm:w-auto" icon={<Check size={16} />} onClick={handleSave} loading={saving}>
-            {saving ? t("builder.saving") : t("builder.save")}
-          </Button>
-          <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>{t("builder.cancel")}</Button>
-
-        </div>
       </div>
     </div>
+    </SidePanel>
   );
 }
 

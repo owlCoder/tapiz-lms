@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 export function PostForm({
   subjectId,
   post,
+  isOpen = true,
   onDone,
   onCancel,
   invalidateKey,
@@ -27,7 +28,7 @@ export function PostForm({
 
   return (
     <SidePanel
-      isOpen
+      isOpen={isOpen}
       onClose={onCancel}
       title={manager.isEdit ? t("posts.editModalTitle") : t("posts.newModalTitle")}
       subtitle={manager.isEdit ? t("posts.editEyebrow") : t("posts.createEyebrow")}
@@ -82,15 +83,10 @@ export function PostForm({
         />
 
         <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <PostPublishToggle
-              isPublished={manager.isPublished}
-              onToggle={() => manager.setIsPublished(!manager.isPublished)}
-            />
-            <span className="font-mono text-[10px] uppercase tracking-[.12em] text-txt-4">
-              {t("posts.scheduleInlineLabel")}
-            </span>
-          </div>
+          <PostPublishToggle
+            isPublished={manager.isPublished}
+            onToggle={() => manager.setIsPublished(!manager.isPublished)}
+          />
           <PostSchedulePanel
             publishAt={manager.publishAt}
             setPublishAt={manager.setPublishAt}

@@ -1,12 +1,13 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { SortConfig, sortRows } from "../../../../utils/scoreSheet";
 import { Column } from "../../../../shared/models/Column";
 import { SheetFull } from "../../../../shared/models/SheetFull";
-import { Table, BarChart } from "@tapizlabs/ui";
+import { Table, BarChart, Intersect } from "@tapizlabs/ui";
 import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 import { InfoBanner } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 import { SheetLockedBanner } from "./SheetLockedBanner";
 import { SheetFilterPanel } from "./SheetFilterPanel";
@@ -72,9 +73,6 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
   const [searchQuery, setSearchQuery] = useState("");
   const [sortConfig, setSortConfig] = useState<SortConfig>({ colId: "indexNumber", dir: "asc" });
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [isFilterPanelMounted, setIsFilterPanelMounted] = useState(false);
-  const [isFilterPanelClosing, setIsFilterPanelClosing] = useState(false);
-  const filterCloseTimeoutRef = useRef<number | null>(null);
   const baseRows = filter.filterState.active ? filter.matchingRows : sheet.rows;
   const isReadOnly = isLocked || filter.filterState.active;
 
@@ -84,29 +82,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
   );
 
   const noop = () => {};
-  const handleToggleFilter = () => {
-    if (isFilterOpen) {
-      setIsFilterOpen(false);
-      setIsFilterPanelClosing(true);
-      if (filterCloseTimeoutRef.current !== null) {
-        window.clearTimeout(filterCloseTimeoutRef.current);
-      }
-      filterCloseTimeoutRef.current = window.setTimeout(() => {
-        setIsFilterPanelMounted(false);
-        setIsFilterPanelClosing(false);
-        filterCloseTimeoutRef.current = null;
-      }, 220);
-      return;
-    }
-
-    if (filterCloseTimeoutRef.current !== null) {
-      window.clearTimeout(filterCloseTimeoutRef.current);
-      filterCloseTimeoutRef.current = null;
-    }
-    setIsFilterPanelMounted(true);
-    setIsFilterPanelClosing(false);
-    setIsFilterOpen(true);
-  };
+  const handleToggleFilter = () => setIsFilterOpen((open) => !open);
 
   return (
     <>
@@ -134,24 +110,32 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
         {layout.actionBarSlot ?? null}
       </div>
 
+      {numberCols.length > 0 && (
+        <SidePanel
+          isOpen={isFilterOpen}
+          onClose={() => setIsFilterOpen(false)}
+          title={t("filter.title")}
+          subtitle={t("filter.subtitle")}
+          width="xl"
+          icon={<Intersect size={18} className="text-primary-300" />}
+          closeLabel={t("filter.reset")}
+        >
+          <SheetFilterPanel
+            columns={numberCols}
+            filterState={filter.filterState}
+            matchCount={filter.matchCount}
+            onAdd={filter.onAdd}
+            onRemove={filter.onRemove}
+            onUpdate={filter.onUpdate}
+            onSetLogic={filter.onSetLogic}
+            onSetActive={filter.onSetActive}
+            onReset={filter.onReset}
+          />
+        </SidePanel>
+      )}
+
       {layout.activeTab === "grid" && (
         <div className="space-y-4">
-          {isFilterPanelMounted && numberCols.length > 0 && (
-            <div style={{ animation: isFilterPanelClosing ? "var(--animate-fade-out)" : "var(--animate-fade-in-up)" }}>
-              <SheetFilterPanel
-                columns={numberCols}
-                filterState={filter.filterState}
-                matchCount={filter.matchCount}
-                onAdd={filter.onAdd}
-                onRemove={filter.onRemove}
-                onUpdate={filter.onUpdate}
-                onSetLogic={filter.onSetLogic}
-                onSetActive={filter.onSetActive}
-                onReset={filter.onReset}
-              />
-            </div>
-          )}
-
           <SheetGrid
             sheet={sheet} visibleCols={visibleCols} hiddenCount={layout.hiddenCount} savingCell={savingCell}
             hasFilter={numberCols.length > 0}

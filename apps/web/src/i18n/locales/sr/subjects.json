@@ -428,6 +428,8 @@
       "startInFuture": "Početak termina mora biti u budućnosti.",
       "createError": "Greška pri kreiranju termina konsultacija.",
       "editTitle": "Izmena termina konsultacija",
+      "saveEdit": "Sačuvaj izmene",
+      "savingEdit": "Čuvanje...",
       "updateError": "Greška pri izmeni termina konsultacija."
     }
   },

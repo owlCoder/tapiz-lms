@@ -5,6 +5,7 @@ import * as Icon from "@tapizlabs/ui";
 import { useSubjectAssistants } from "../../subjects";
 import { useToast } from "../../../shared/hooks/useToast";
 import { useFormShares, useShareForm, useUnshareForm } from "../hooks/useFormQueries";
+import { UserInitialsAvatar } from "../../../shared/components/layout/avatar/UserInitialsAvatar";
 import type { FormSharePermission } from "../models/Form";
 
 interface Props {
@@ -109,10 +110,17 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
                 <p className="text-xs text-txt-4">{t("share.empty")}</p>
               ) : (
                 shares.map((s) => (
-                  <div key={s.assistantId} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="truncate text-txt-2">
-                      {s.firstName} {s.lastName} · {t(`share.${s.permission}`)}
-                    </span>
+                  <div
+                    key={s.assistantId}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-border bg-ink-200 px-3 py-2"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <UserInitialsAvatar firstName={s.firstName} lastName={s.lastName} size="sm" />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-txt-1">{s.firstName} {s.lastName}</p>
+                        <p className="truncate text-xs text-txt-3">{t(`share.${s.permission}`)}</p>
+                      </div>
+                    </div>
                     <Button
                       variant="outline-danger"
                       size="xs"

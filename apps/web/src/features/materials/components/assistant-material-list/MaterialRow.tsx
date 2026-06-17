@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { MaterialForm } from "../material-form";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import { MaterialPublicLinkDialog } from "../MaterialPublicLinkDialog";
+import { DeferredPanel } from "../../../../shared/components/overlays/DeferredPanel";
 import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { materialService } from "@tapizlabs/sdk/materials";
@@ -147,19 +148,26 @@ export function MaterialRow({
           />
         </div>
 
-        {showPublicLink && <MaterialPublicLinkDialog materialId={material.id} onClose={() => setShowPublicLink(false)} />}
+        <DeferredPanel value={showPublicLink || null}>
+          {(_value, open) => (
+            <MaterialPublicLinkDialog materialId={material.id} isOpen={open} onClose={() => setShowPublicLink(false)} />
+          )}
+        </DeferredPanel>
       </div>
 
-      {isEditing && editMaterial && (
-        <MaterialForm
-          subjectId={subjectId}
-          material={editMaterial}
-          onDone={handleDone}
-          onCancel={handleDone}
-          invalidateKey={invalidateKey}
-          folderSuggestions={folderSuggestions}
-        />
-      )}
+      <DeferredPanel value={isEditing ? editMaterial : null}>
+        {(mat, open) => (
+          <MaterialForm
+            subjectId={subjectId}
+            material={mat}
+            isOpen={open}
+            onDone={handleDone}
+            onCancel={handleDone}
+            invalidateKey={invalidateKey}
+            folderSuggestions={folderSuggestions}
+          />
+        )}
+      </DeferredPanel>
     </div>
   );
 }

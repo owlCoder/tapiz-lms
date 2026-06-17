@@ -2,7 +2,6 @@ import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
 import { Icons, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
-import { env } from "../lib/env";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
   return [
@@ -109,7 +108,6 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.materials"),  to: "/assistant/materials",    icon: Icons.layers,      requiredFeature: "materials" },
           { label: t("nav.knowledge"),  to: "/assistant/knowledge",    icon: Icons.checkSquare, requiredFeature: "quizzes" },
           { label: t("nav.officeHours"), to: "/assistant/office-hours", icon: Icons.officeHours },
-          { label: t("nav.specs"),      to: env.specsUrl,              icon: Icons.fileText, requiredFeature: "specs", external: true },
         ],
       },
     },
