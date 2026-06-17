@@ -1,7 +1,7 @@
 import * as bcrypt from "bcryptjs";
 import * as crypto from "crypto";
-import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
-import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
 import type { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import type { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
 import type { TotpSetupResult } from "../../../../Domain/services/auth/twofa/ITwoFactorService";

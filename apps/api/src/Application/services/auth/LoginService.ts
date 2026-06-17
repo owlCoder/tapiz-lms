@@ -1,6 +1,6 @@
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { type Result, Err, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { type Result, ErrCode } from "../../../shared/result";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { ILoginService } from "../../../Domain/services/auth/ILoginService";

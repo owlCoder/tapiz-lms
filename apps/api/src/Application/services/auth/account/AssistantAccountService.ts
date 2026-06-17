@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
-import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { UpdateAssistantProfileDto } from "../../../../Domain/dto/auth/UpdateAssistantProfileDto";
 import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProfileDto";

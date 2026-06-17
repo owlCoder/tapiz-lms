@@ -1,7 +1,7 @@
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
 import type { StudyProgram } from "../../../Domain/models/StudyProgram";
 import { MessageCode } from "../../../shared/errorCode";
-import { Err, ErrCode, type Result } from "../../../shared/result";
+import { ErrCode, type Result } from "../../../shared/result";
 import { requireStudyProgramRepo } from "./facultyManagerShared";
 
 export class FacultyManagerStudyProgramService {

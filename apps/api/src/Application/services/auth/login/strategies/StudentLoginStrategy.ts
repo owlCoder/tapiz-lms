@@ -1,6 +1,6 @@
 import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../../../shared/errorCode";
-import { Err, Ok, ErrCode, type Result } from "../../../../../shared/result";
+import { MessageCode } from "../../../../../shared/errorCode";
+import { Ok, ErrCode, type Result } from "../../../../../shared/result";
 import type { IStudentBaseRepository } from "../../../../../Domain/repositories/student/IStudentBaseRepository";
 import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { Student } from "../../../../../Domain/models/Student";
