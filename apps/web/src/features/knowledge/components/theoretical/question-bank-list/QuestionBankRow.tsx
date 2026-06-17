@@ -98,18 +98,18 @@ export function QuestionBankRow({
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:self-center">
-          <Button size="sm" onClick={() => onOpenWithNewQuestion(bank.id)} icon={<Icon.Plus size={13} />}>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:shrink-0 lg:self-center">
+          <Button size="sm" className="whitespace-nowrap" onClick={() => onOpenWithNewQuestion(bank.id)} icon={<Icon.Plus size={13} />}>
             {t("banks.newQuestion")}
           </Button>
-          <Button size="sm" variant="secondary" onClick={() => onOpen(bank.id)} icon={<Icon.Eye size={13} />}>
+          <Button size="sm" variant="secondary" className="whitespace-nowrap" onClick={() => onOpen(bank.id)} icon={<Icon.Eye size={13} />}>
             {t("banks.viewQuestions")}
           </Button>
           <ActionMenu
             label={t("banks.actions")}
             icon={<Icon.Gear size={12} />}
             fullWidth
-            buttonClassName="w-full sm:w-auto"
+            buttonClassName="w-full whitespace-nowrap sm:w-auto"
             items={[
               {
                 key: "tags",

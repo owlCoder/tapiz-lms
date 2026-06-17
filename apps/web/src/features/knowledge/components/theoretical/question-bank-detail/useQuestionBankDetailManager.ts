@@ -159,6 +159,11 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
 
   const questions = (questionPage?.data ?? []) as QuestionWithTags[];
   const isFormOpen = showForm || editingQuestion !== null;
+  const canSubmitForm = Boolean(
+    form.text.trim() &&
+      (form.type === "truefalse" ||
+        (form.options.length >= 2 && form.options.some((option) => option.is_correct)))
+  );
   const isLoading = bankLoading;
   const isQuestionsLoading = questionsLoading;
 
@@ -177,6 +182,7 @@ export function useQuestionBankDetailManager({ bankId, subjectId, autoOpenForm }
     setSearchInput,
     search,
     isFormOpen,
+    canSubmitForm,
     showForm,
     editingQuestion,
     form,
