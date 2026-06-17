@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
-import { Err, Ok, Result } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
+import { Ok, Result, ErrCode } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ITransferService } from "../../../../Domain/services/scoresheet/transfer/ITransferService";
 import { IScoreCellRepository } from "../../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -24,11 +24,11 @@ export class TransferService implements ITransferService {
     if (!tgtResult.ok) return tgtResult;
     const src = srcResult.value;
     const tgt = tgtResult.value;
-    if (!src || !tgt) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!src || !tgt) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, src.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     if (!(await this.accessHelper.checkAccess(assistantId, tgt.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
 
     const tgtRowByStudent = new Map(tgt.rows.filter(r => r.studentId).map(r => [r.studentId, r]));
     const selectedStudents = studentIds && studentIds.length > 0 ? new Set(studentIds) : null;

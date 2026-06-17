@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { Err, Ok, Result } from "../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
+import { Err, Ok, Result, ErrCode } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { SheetFullView, SheetRowView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
@@ -27,9 +27,9 @@ export class SheetService implements ISheetService {
   async listBySubject(assistantId: number, subjectId: number): Promise<Result<ScoreSheet[]>> {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
-    if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, subjectId)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     return this.sheetBaseRepo.listBySubject(subjectId);
   }
 
@@ -37,9 +37,9 @@ export class SheetService implements ISheetService {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
-    if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
 
     sheet.columns.sort((a, b) => a.position - b.position);
     sheet.rows.sort((a, b) => a.position - b.position);
@@ -68,9 +68,9 @@ export class SheetService implements ISheetService {
       this.assistantRepo.findById(assistantId),
     ]);
     if (!subjectResult.ok) return subjectResult;
-    if (!subjectResult.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, subjectId)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     if (!assistantResult.ok) return assistantResult;
     const saveResult = await this.sheetBaseRepo.createSheet({
       name, academicYear,
@@ -88,18 +88,18 @@ export class SheetService implements ISheetService {
   async deleteSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
-    if (!sheetResult.value) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     return this.sheetBaseRepo.deleteSheet(sheetId);
   }
 
   async renameSheet(assistantId: number, sheetId: number, name: string): Promise<Result<void>> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
-    if (!sheetResult.value) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     return this.sheetBaseRepo.renameSheet(sheetId, name);
   }
 
@@ -107,9 +107,9 @@ export class SheetService implements ISheetService {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
-    if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
 
     // ── 1. Columns: delete columns not in snapshot, add columns missing from live ──
     const liveColIds  = new Set(sheet.columns.map(c => c.id));
@@ -211,18 +211,18 @@ export class SheetService implements ISheetService {
   async lockSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
-    if (!sheetResult.value) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     return this.sheetBaseRepo.setLocked(sheetId, true);
   }
 
   async unlockSheet(assistantId: number, sheetId: number): Promise<Result<void>> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
-    if (!sheetResult.value) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     return this.sheetBaseRepo.setLocked(sheetId, false);
   }
 

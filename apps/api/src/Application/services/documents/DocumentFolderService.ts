@@ -6,8 +6,8 @@ import type {
   CreateFolderDto, UpdateFolderDto, MoveFolderDto,
 } from "../../../Domain/dto/documents/DocumentFolderDto";
 import type { ShareFolderDto } from "../../../Domain/dto/documents/DocumentShareDto";
-import { Ok, Err, isErr, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, isErr, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
 const SORT_GAP = 100;
 
@@ -54,7 +54,7 @@ export class DocumentFolderService implements IDocumentFolderService {
   async create(assistantId: number, dto: CreateFolderDto): Promise<Result<DocumentFolder>> {
     const access = await this.subjectAssistantRepo.hasAccess(assistantId, dto.subjectId);
     if (isErr(access)) return access;
-    if (!access.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     const parentId = dto.parentId ?? null;
     const parentOk = await this.validateParent(parentId, dto.subjectId, assistantId);
@@ -81,7 +81,7 @@ export class DocumentFolderService implements IDocumentFolderService {
     if (isErr(owned)) return owned;
     const access = await this.subjectAssistantRepo.hasAccess(assistantId, dto.subjectId);
     if (isErr(access)) return access;
-    if (!access.value) return Err("Nemate pristup ciljnom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     const parentId = dto.parentId ?? null;
     if (parentId === id) return Err("Folder ne može biti svoj roditelj", StatusByCode[ErrorCode.VALIDATION]);

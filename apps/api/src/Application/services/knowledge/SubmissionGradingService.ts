@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { SubmissionFile } from "../../../Domain/models/SubmissionFile";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
 import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
@@ -71,7 +71,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
 
     const fileResult = await this.repo.findSubmissionFile(fileId);
     if (!fileResult.ok) return fileResult;
-    if (!fileResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!fileResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (fileResult.value.submission_id !== submissionResult.value.id)
       return Err("Fajl ne pripada vašoj predaji", StatusByCode[ErrorCode.FORBIDDEN]);
 
@@ -87,11 +87,11 @@ export class SubmissionGradingService implements ISubmissionGradingService {
   ): Promise<Result<string>> {
     const fileResult = await this.repo.findSubmissionFile(fileId);
     if (!fileResult.ok) return fileResult;
-    if (!fileResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!fileResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
     const submResult = await this.repo.findSubmissionById(fileResult.value.submission_id);
     if (!submResult.ok) return submResult;
-    if (!submResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!submResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
     if (requesterRole === "student") {
       if (submResult.value.student_id !== requesterId)
@@ -99,7 +99,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
     } else {
       const ownerResult = await this.repo.isOwner(submResult.value.activity_id, requesterId);
       if (!ownerResult.ok) return ownerResult;
-      if (!ownerResult.value) return Err("Nemate pristup ovom radu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!ownerResult.value) return ErrCode(MessageCode.ACCESS_DENIED);
     }
 
     try {

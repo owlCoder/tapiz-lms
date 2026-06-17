@@ -2,8 +2,8 @@ import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/su
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubjectDto";
 import { Subject } from "../../../Domain/models/Subject";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Err, Ok } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Err, Ok, resultErrorMessage, ErrCode } from "../../../shared/result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
@@ -38,7 +38,7 @@ export class SubjectBaseService implements ISubjectBaseService {
 
   async getAll(): Promise<Result<Subject[]>> {
     const data = await getOrSet(cacheKey("subjects", "all"), SUBJECT_TTL, () =>
-      this.subjectRepo.findAll().then((r) => { if (!r.ok) throw new Error(r.error); return r.value; })
+      this.subjectRepo.findAll().then((r) => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; })
     ).catch(() => null);
     if (data) return Ok(data);
     return this.subjectRepo.findAll();
@@ -47,13 +47,13 @@ export class SubjectBaseService implements ISubjectBaseService {
   async getById(id: number): Promise<Result<Subject>> {
     const result = await this.subjectRepo.findById(id);
     if (!result.ok) return result;
-    if (!result.value) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     return Ok(result.value);
   }
 
   async getByAssistant(assistantId: number): Promise<Result<Subject[]>> {
     const data = await getOrSet(cacheKey("subjects", "assistant", assistantId), SUBJECT_TTL, () =>
-      this.subjectRepo.findAllByAssistant(assistantId).then((r) => { if (!r.ok) throw new Error(r.error); return r.value; })
+      this.subjectRepo.findAllByAssistant(assistantId).then((r) => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; })
     ).catch(() => null);
     if (data) return Ok(data);
     return this.subjectRepo.findAllByAssistant(assistantId);
@@ -110,11 +110,11 @@ export class SubjectBaseService implements ISubjectBaseService {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
-    if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!subject) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
 
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok || !accessResult.value)
-      return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     const newName = dto.name?.trim() ?? subject.name;
     const newCode = dto.code?.trim().toUpperCase() ?? subject.code;
@@ -161,8 +161,8 @@ export class SubjectBaseService implements ISubjectBaseService {
     const subjectResult = await this.subjectRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
-    if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (subject.assistant.id !== assistantId) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!subject) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+    if (subject.assistant.id !== assistantId) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     subject.isActive = false;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
@@ -177,8 +177,8 @@ export class SubjectBaseService implements ISubjectBaseService {
     ]);
     if (!subjectResult.ok) return subjectResult;
     const subject = subjectResult.value;
-    if (!subject) return Err("Predmet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (!accessResult.ok || !accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!subject) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
+    if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     if (subject.isActive) return Err("Predmet je već aktivan", StatusByCode[ErrorCode.CONFLICT]);
     const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
     const activeCount = allResult.ok ? allResult.value.filter((s) => s.isActive).length : 0;

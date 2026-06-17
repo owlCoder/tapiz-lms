@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
-import { Err, Ok, Result } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
+import { Ok, Result, ErrCode } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { IScoreRowRepository } from "../../../../Domain/repositories/scoresheet/IScoreRowRepository";
 import { IScoreSheetBaseRepository } from "../../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
@@ -18,9 +18,9 @@ export class EnrollmentService implements IEnrollmentService {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
-    if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
 
     const enrolledResult = await this.enrollmentQueryRepo.findEnrolledStudents(sheet.subject.id);
     if (!enrolledResult.ok) return enrolledResult;

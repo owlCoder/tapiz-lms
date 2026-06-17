@@ -1,4 +1,4 @@
-import { Ok, Err, type Result } from "../../../shared/result";
+import { Ok, Err, resultErrorMessage, type Result } from "../../../shared/result";
 import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
@@ -38,7 +38,7 @@ export class QuizAttemptStartService {
     return cacheWithFallback({
       key: quizDetailKey(quizId),
       ttlSeconds: QUIZ_CACHE_TTL_S,
-      fetch: () => this.quizReadRepo.findById(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value!; }),
+      fetch: () => this.quizReadRepo.findById(quizId).then(r => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value!; }),
     }).catch(() => null);
   }
 
@@ -46,7 +46,7 @@ export class QuizAttemptStartService {
     return cacheWithFallback({
       key: quizQuestionsKey(quizId),
       ttlSeconds: QUIZ_CACHE_TTL_S,
-      fetch: () => this.quizReadRepo.findQuizQuestionsWithOptions(quizId).then(r => { if (!r.ok) throw new Error(r.error); return r.value; }),
+      fetch: () => this.quizReadRepo.findQuizQuestionsWithOptions(quizId).then(r => { if (!r.ok) throw new Error(resultErrorMessage(r.error)); return r.value; }),
     }).catch(() => null);
   }
 

@@ -1,12 +1,12 @@
 import type { INotificationBaseService, SendNotificationDto } from "../../../Domain/services/notification/INotificationBaseService";
 import type { Notification } from "../../../Domain/models/Notification";
-import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import { INotificationBaseRepository } from "../../../Domain/repositories/notification/INotificationBaseRepository";
 import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject/IEnrollmentQueryRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { MessageCode } from "../../../shared/errorCode";
 
 const UNREAD_TTL = 120;
 const unreadKey = (studentId: number) => `notif:unread:${studentId}`;
@@ -53,7 +53,7 @@ export class NotificationBaseService implements INotificationBaseService {
   async send(assistantId: number, dto: SendNotificationDto): Promise<Result<{ sent: number }>> {
     const access = await this.subjectAssistantRepo.hasAccess(assistantId, dto.subjectId);
     if (!access.ok) return Err(access.error, access.statusCode);
-    if (!access.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     // Single broadcast record — no fan-out at write time
     const result = await this.notificationRepo.createBroadcast(

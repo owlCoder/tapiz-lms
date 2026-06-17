@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
-import { Err, Ok, Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, resultErrorMessage, Result, ErrCode } from "../../../shared/result";
 import { StudentSheetView, SheetColumnView } from "../../../Domain/dto/scoresheet/ScoreSheetViewDto";
 import { SubjectWithSheets } from "../../../Domain/dto/scoresheet/SubjectWithSheets";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
@@ -36,9 +36,9 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
       return Ok(view);
     } catch (err: unknown) {
       if (err instanceof Error && err.message === "NOT_FOUND")
-        return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+        return ErrCode(MessageCode.SHEET_NOT_FOUND);
       if (err instanceof Error && err.message === "FORBIDDEN")
-        return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
+        return ErrCode(MessageCode.ACCESS_DENIED);
       // Valkey down — fall back directly to DB
       return this._fetchSheetViewAsResult(studentId, sheetId);
     }
@@ -62,12 +62,12 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
   /** Throws string-keyed errors so getOrSet propagates domain errors through the cache layer. */
   private async _fetchSheetView(studentId: number, sheetId: number): Promise<StudentSheetView> {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
-    if (!sheetResult.ok) throw new Error(sheetResult.error);
+    if (!sheetResult.ok) throw new Error(resultErrorMessage(sheetResult.error));
     const sheet = sheetResult.value;
     if (!sheet) throw new Error("NOT_FOUND");
 
     const enrollmentResult = await this.enrollementRepo.findEnrollment(studentId, sheet.subject.id);
-    if (!enrollmentResult.ok) throw new Error(enrollmentResult.error);
+    if (!enrollmentResult.ok) throw new Error(resultErrorMessage(enrollmentResult.error));
     if (!enrollmentResult.value) throw new Error("FORBIDDEN");
 
     return this._buildView(studentId, sheet);
@@ -78,11 +78,11 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
     const sheetResult = await this.sheetBaseRepo.getSheetFull(sheetId);
     if (!sheetResult.ok) return sheetResult;
     const sheet = sheetResult.value;
-    if (!sheet) return Err("Tabela nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
 
     const enrollmentResult = await this.enrollementRepo.findEnrollment(studentId, sheet.subject.id);
     if (!enrollmentResult.ok) return enrollmentResult;
-    if (!enrollmentResult.value) return Err("Nemate pristup ovoj tabeli", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!enrollmentResult.value) return ErrCode(MessageCode.ACCESS_DENIED);
 
     return Ok(this._buildView(studentId, sheet));
   }

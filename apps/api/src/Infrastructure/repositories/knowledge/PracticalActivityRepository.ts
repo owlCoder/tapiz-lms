@@ -10,8 +10,8 @@ import type {
   PracticalActivitySummaryDto, PracticalActivityDetailDto, SubmissionDto,
   MySubmissionDto, CreatePracticalActivityDto, UpdatePracticalActivityDto, GradeSubmissionDto,
 } from "../../../Domain/dto/knowledge/PracticalActivityDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToActivity } from "./practicalActivityRowMappers";
 import type { IActivityAttachmentRepository } from "../../../Domain/repositories/knowledge/practical/IActivityAttachmentRepository";
@@ -95,7 +95,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
       return Ok(await hasPracticalActivityAccess(this.db, id, assistantId));
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.isOwner]", err);
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 

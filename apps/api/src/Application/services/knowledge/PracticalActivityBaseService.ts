@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { PracticalActivity } from "../../../Domain/models/PracticalActivity";
 import type { ActivityAttachment } from "../../../Domain/models/ActivityAttachment";
 import type { IPracticalActivityRepository } from "../../../Domain/repositories/knowledge/practical/IPracticalActivityRepository";
@@ -86,7 +86,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
 
     const attachResult = await this.repo.findAttachment(attachmentId);
     if (!attachResult.ok) return attachResult;
-    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (attachResult.value.activity_id !== activityId) return Err("Fajl ne pripada ovoj aktivnosti", StatusByCode[ErrorCode.FORBIDDEN]);
 
     try { await this.storage.delete(attachResult.value.fileId); } catch (e) {
@@ -99,7 +99,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   async getAttachmentDownloadUrl(attachmentId: number): Promise<Result<string>> {
     const attachResult = await this.repo.findAttachment(attachmentId);
     if (!attachResult.ok) return attachResult;
-    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
     try {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);

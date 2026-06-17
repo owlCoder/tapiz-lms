@@ -7,8 +7,8 @@ import type {
   QuizDetailDto,
 } from "../../../Domain/dto/knowledge/QuizDto";
 import type { QuestionDetailDto } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { getOrSet } from "../../cache/cacheHelper";
@@ -165,7 +165,7 @@ export class QuizReadRepository implements IQuizReadRepository {
       return Ok(rows.rows.length > 0);
     } catch (err) {
       this.logger.error("[QuizReadRepository.isOwner]", err);
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 

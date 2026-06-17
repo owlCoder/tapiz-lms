@@ -10,8 +10,8 @@ import type {
   AcquireDocumentLeaseDto, RefreshDocumentLeaseDto, ReleaseDocumentLeaseDto, DocumentLeaseDto,
 } from "../../../Domain/dto/documents/DocumentLeaseDto";
 import type { ShareDocumentDto, SharedUnseenCountDto, DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
-import { Ok, Err, isErr, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, isErr, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { sanitizeTiptapDoc } from "./tiptapSanitizer";
 import { DocumentAccessPolicy } from "./documentAccessPolicy";
 import { toDocumentDto, toDocumentLeaseDto } from "./documentMappers";
@@ -165,7 +165,7 @@ export class DocumentService implements IDocumentService {
   async getShares(documentId: number, requesterId: number): Promise<Result<DocumentShareListItem[]>> {
     const doc = await this.accessPolicy.loadOwned(documentId, requesterId);
     if (isErr(doc))
-      return Err("Nemate pristup", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     return this.repo.listDocumentShares(documentId);
   }
 

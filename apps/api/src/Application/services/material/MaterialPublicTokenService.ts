@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
 import type { IMaterialPublicTokenRepository } from "../../../Domain/repositories/material/IMaterialPublicTokenRepository";
@@ -19,7 +19,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   async createToken(assistantId: number, materialId: number, expiresAt: Date | null): Promise<Result<PublicTokenDto>> {
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
 
     const result = await this.tokenRepo.upsert(materialId, expiresAt);
     if (!result.ok) return result;
@@ -29,7 +29,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   async getToken(assistantId: number, materialId: number): Promise<Result<PublicTokenDto | null>> {
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
 
     const result = await this.tokenRepo.findByMaterialId(materialId);
     if (!result.ok) return result;
@@ -40,7 +40,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   async revokeToken(assistantId: number, materialId: number): Promise<Result<void>> {
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
 
     return this.tokenRepo.deleteByMaterialId(materialId);
   }
@@ -74,7 +74,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
     if (!materialCtx.ok) return materialCtx;
 
     const attachment = materialCtx.value.attachments.find((item) => item.id === attachmentId);
-    if (!attachment) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attachment) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
     try {
       return Ok(await this.storage.download(attachment.fileId));
@@ -99,7 +99,7 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
 
     const materialResult = await this.materialRepo.findById(tokenResult.value.material_id);
     if (!materialResult.ok) return materialResult;
-    if (!materialResult.value) return Err("Materijal nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!materialResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND);
 
     const attachmentsResult = await this.attachmentRepo.findByMaterial(tokenResult.value.material_id);
     if (!attachmentsResult.ok) return attachmentsResult;

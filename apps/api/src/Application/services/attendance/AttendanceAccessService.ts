@@ -3,8 +3,8 @@ import type { ISessionBaseRepository } from "../../../Domain/repositories/sessio
 import type { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import type { Attendance } from "../../../Domain/models/Attendance";
 import type { Session } from "../../../Domain/models/Session";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Err, Ok, type Result, ErrCode } from "../../../shared/result";
 
 export class AttendanceAccessService {
   constructor(
@@ -16,7 +16,7 @@ export class AttendanceAccessService {
   async ensureAssistantSubjectAccess(assistantId: number, subjectId: number): Promise<Result<void>> {
     const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (!accessResult.ok) return accessResult;
-    if (!accessResult.value) return Err("Nemate pristup ovom predmetu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     return Ok(undefined);
   }
 
@@ -24,7 +24,7 @@ export class AttendanceAccessService {
     const sessionResult = await this.sessionRepo.findById(sessionId);
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
-    if (!session) return Err("Termin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
     if (session.subject?.id !== subjectId) {
       return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
     }
@@ -37,7 +37,7 @@ export class AttendanceAccessService {
     const attendance = attendanceResult.value;
     if (!attendance) return Err("Prisustvo nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
     if (attendance.session.subject?.id !== subjectId) {
-      return Err("Nemate pristup ovom prisustvu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     }
     return Ok(attendance);
   }

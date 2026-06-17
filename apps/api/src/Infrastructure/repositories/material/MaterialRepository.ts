@@ -8,8 +8,8 @@ import type { MaterialSummaryDto } from "../../../Domain/dto/materials/MaterialS
 import type { MaterialAttachmentDto } from "../../../Domain/dto/materials/MaterialAttachmentDto";
 import type { CreateMaterialDto } from "../../../Domain/dto/materials/CreateMaterialDto";
 import type { UpdateMaterialDto } from "../../../Domain/dto/materials/UpdateMaterialDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 function visibleCondition(subjectId: number) {
   return and(
@@ -225,7 +225,7 @@ export class MaterialRepository implements IMaterialRepository {
         .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)))
         .returning();
 
-      if (!row) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!row) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToMaterial(row));
     } catch {
       return Err("Greška pri ažuriranju materijala", StatusByCode[ErrorCode.INTERNAL]);
@@ -275,7 +275,7 @@ export class MaterialRepository implements IMaterialRepository {
       `);
       return Ok(rows.rows.length > 0);
     } catch {
-      return Err("Greška pri proveri pristupa", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.ACCESS_CHECK_FAILED);
     }
   }
 
@@ -286,7 +286,7 @@ export class MaterialRepository implements IMaterialRepository {
         .set({ publishAt, notifyOnPublish, updatedAt: new Date() })
         .where(and(eq(materials.id, id), eq(materials.assistant_id, assistantId)))
         .returning();
-      if (!row) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!row) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToMaterial(row));
     } catch {
       return Err("Greška pri zakazivanju materijala", StatusByCode[ErrorCode.INTERNAL]);

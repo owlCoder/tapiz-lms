@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import { MAX_ATTACHMENT_SIZE, ALLOWED_ATTACHMENT_MIME_TYPES } from "../../../shared/fileUpload";
 import { MaterialAttachment } from "../../../Domain/models/MaterialAttachment";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
@@ -33,7 +33,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
 
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
 
     let uploaded;
     try {
@@ -55,11 +55,11 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
   async delete(assistantId: number, materialId: number, attachmentId: number): Promise<Result<void>> {
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Materijal nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.MATERIAL_NOT_FOUND_OR_FORBIDDEN);
 
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
-    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (attachResult.value.material_id !== materialId) return Err("Fajl ne pripada ovom materijalu", StatusByCode[ErrorCode.FORBIDDEN]);
 
     try {
@@ -76,7 +76,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
   async getDownloadUrl(attachmentId: number): Promise<Result<string>> {
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
-    if (!attachResult.value) return Err("Fajl nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
 
     try {
       const url = await this.storage.getDownloadUrl(attachResult.value.fileId);
