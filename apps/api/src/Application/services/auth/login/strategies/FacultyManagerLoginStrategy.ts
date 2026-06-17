@@ -1,6 +1,6 @@
 import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../../../shared/errorCode";
+import { Err, Ok, ErrCode, type Result } from "../../../../../shared/result";
 import type { IFacultyManagerRepository } from "../../../../../Domain/repositories/admin/IFacultyManagerRepository";
 import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ITokenService } from "../../../../../Domain/services/auth/token/ITokenService";
@@ -25,7 +25,7 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
     if (!manager || !match) return null;
 
     if (!manager.isActive) {
-      return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.ACCOUNT_DEACTIVATED);
     }
 
     if (!manager.totpSecret) {
@@ -52,7 +52,7 @@ export class FacultyManagerLoginStrategy implements LoginRoleStrategy {
     const result = await this.facultyManagerRepo.findById(identity.id);
     if (!result.ok) return result;
     const manager = result.value;
-    if (!manager || !manager.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!manager || !manager.isActive) return ErrCode(MessageCode.USER_NOT_FOUND);
 
     const token = await this.buildFacultyManagerToken(manager);
     return Ok({ token, role: this.role, firstName: manager.firstName, lastName: manager.lastName });

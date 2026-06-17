@@ -1,6 +1,6 @@
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { type Result, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { type Result, Err, ErrCode } from "../../../shared/result";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import type { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import type { ILoginService } from "../../../Domain/services/auth/ILoginService";
@@ -83,7 +83,7 @@ export class LoginService implements ILoginService {
     }
 
     this.logger.warn("[LoginService] failed login attempt", { email });
-    return Err("Pogresan email ili lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    return ErrCode(MessageCode.INVALID_CREDENTIALS);
   }
 
   async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
@@ -91,21 +91,21 @@ export class LoginService implements ILoginService {
     if (!verifyResult.ok) return verifyResult;
 
     const identity = verifyResult.value;
-    if (!identity) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!identity) return ErrCode(MessageCode.USER_NOT_FOUND);
 
     const strategy = this.strategyByRole[identity.role as LoginRole];
-    if (!strategy) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!strategy) return ErrCode(MessageCode.USER_NOT_FOUND);
 
     const result = await strategy.verifyIdentity(identity);
     if (result) return result;
 
-    return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    return ErrCode(MessageCode.USER_NOT_FOUND);
   }
 
   async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
     const strategy = this.strategyByRole[role];
     if (!strategy.refreshToken) {
-      return Err("Nepodrzano osvezavanje tokena", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.UNSUPPORTED_TOKEN_REFRESH);
     }
     return strategy.refreshToken(userId);
   }

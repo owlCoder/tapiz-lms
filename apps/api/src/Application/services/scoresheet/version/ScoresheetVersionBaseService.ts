@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
 import { IScoresheetVersionBaseService } from "../../../../Domain/services/scoresheet/version/IScoresheetVersionBaseService";
 import { SheetVersion } from "../../../../Domain/models/SheetVersion";
 import { ISheetVersionBaseRepository } from "../../../../Domain/repositories/scoresheet/version/ISheetVersionBaseRepository";
@@ -14,10 +14,7 @@ export class ScoresheetVersionBaseService implements IScoresheetVersionBaseServi
     const { sheetId, assistantId, label, snapshot } = params;
 
     if (!sheetId || !assistantId || !label || !snapshot) {
-      return Err(
-        "Nedostaju obavezni podaci za kreiranje verzije",
-        StatusByCode[ErrorCode.VALIDATION]
-      );
+      return ErrCode(MessageCode.SHEET_ID_REQUIRED);
     }
 
     const saveResult = await this.versionRepo.save({
@@ -36,14 +33,14 @@ export class ScoresheetVersionBaseService implements IScoresheetVersionBaseServi
 
   async getVersionsBySheet(sheetId: number): Promise<Result<SheetVersion[]>> {
     if (!sheetId) {
-      return Err("ID lista je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.SHEET_ID_REQUIRED);
     }
     return this.versionRepo.listBySheet(sheetId);
   }
 
   async getVersionById(versionId: number): Promise<Result<SheetVersion | null>> {
     if (!versionId) {
-      return Err("ID verzije je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.VERSION_ID_REQUIRED);
     }
     return this.versionRepo.findById(versionId);
   }

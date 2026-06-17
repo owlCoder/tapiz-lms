@@ -4,8 +4,8 @@ import { documentFolders, documents, documentShares } from "../../db/schema";
 import { DocumentFolder } from "../../../Domain/models/DocumentFolder";
 import type { IDocumentFolderRepository } from "../../../Domain/repositories/documentFolder/IDocumentFolderRepository";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
 type FolderRow = typeof documentFolders.$inferSelect;
 
@@ -57,7 +57,7 @@ export class DocumentFolderRepository implements IDocumentFolderRepository {
       if (fields.name !== undefined) updates.name = fields.name;
       if (fields.sortOrder !== undefined) updates.sort_order = fields.sortOrder;
       const [row] = await this.db.update(documentFolders).set(updates).where(eq(documentFolders.id, id)).returning();
-      if (!row) return Err("Folder nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
       return Ok(this.map(row));
     } catch {
       return Err("Greška pri ažuriranju foldera", StatusByCode[ErrorCode.INTERNAL]);
@@ -72,7 +72,7 @@ export class DocumentFolderRepository implements IDocumentFolderRepository {
         sort_order: params.sortOrder,
         updatedAt: new Date(),
       }).where(eq(documentFolders.id, id)).returning();
-      if (!row) return Err("Folder nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
       return Ok(this.map(row));
     } catch {
       return Err("Greška pri premeštanju foldera", StatusByCode[ErrorCode.INTERNAL]);

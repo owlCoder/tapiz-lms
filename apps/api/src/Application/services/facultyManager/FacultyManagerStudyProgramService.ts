@@ -1,7 +1,7 @@
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
 import type { StudyProgram } from "../../../Domain/models/StudyProgram";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Err, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Err, ErrCode, type Result } from "../../../shared/result";
 import { requireStudyProgramRepo } from "./facultyManagerShared";
 
 export class FacultyManagerStudyProgramService {
@@ -40,7 +40,7 @@ export class FacultyManagerStudyProgramService {
     const studyProgram = await repo.value.findById(id);
     if (!studyProgram.ok) return studyProgram;
     if (!studyProgram.value || studyProgram.value.facultyId !== facultyId) {
-      return Err("Smer nije pronađen ili ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.PROGRAM_NOT_FOUND_OR_NOT_IN_FACULTY);
     }
 
     return repo.value.setActive(id, isActive);

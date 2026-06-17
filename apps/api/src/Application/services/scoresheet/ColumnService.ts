@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
-import { Err, Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ColumnType, ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
@@ -31,7 +31,7 @@ export class ColumnService implements IColumnService {
     if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const validTypes: ColumnType[] = ["text", "number", "formula"];
     const columnType: ColumnType = validTypes.includes(type as ColumnType) ? (type as ColumnType) : "number";
     const result = await this.columnRepo.addColumn({
@@ -49,11 +49,11 @@ export class ColumnService implements IColumnService {
   ): Promise<Result<void>> {
     const colResult = await this.columnRepo.findColumnById(colId);
     if (!colResult.ok) return colResult;
-    if (!colResult.value) return Err("Kolona nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!colResult.value) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, colResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     const sheetResult = await this.sheetBaseRepo.getSheetFull(colResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const result = await this.columnRepo.updateColumn(colId, updates);
     if (result.ok) bustSheetForAllStudents(colResult.value.sheet.id);
     return result;
@@ -65,18 +65,18 @@ export class ColumnService implements IColumnService {
     if (!sheetResult.value) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheetResult.value.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    if (sheetResult.value.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheetResult.value.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     return this.columnRepo.reorderColumns(orderedIds);
   }
 
   async deleteColumn(assistantId: number, colId: number): Promise<Result<void>> {
     const colResult = await this.columnRepo.findColumnById(colId);
     if (!colResult.ok) return colResult;
-    if (!colResult.value) return Err("Kolona nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!colResult.value) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, colResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     const sheetResult = await this.sheetBaseRepo.getSheetFull(colResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const result = await this.columnRepo.deleteColumn(colId);
     if (result.ok) bustSheetForAllStudents(colResult.value.sheet.id);
     return result;

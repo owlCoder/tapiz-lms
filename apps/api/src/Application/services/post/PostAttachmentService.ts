@@ -24,16 +24,16 @@ export class PostAttachmentService implements IPostAttachmentService {
     buffer: Buffer,
   ): Promise<Result<PostAttachment>> {
     if (buffer.byteLength > MAX_ATTACHMENT_SIZE) {
-      return Err("Fajl ne sme biti veći od 10 MB", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 10 });
     }
 
     if (!ALLOWED_ATTACHMENT_MIME_TYPES.has(mimeType)) {
-      return Err("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_FILE_TYPE);
     }
 
     const ownerResult = await this.postRepo.isOwner(postId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
 
     let uploaded;
     try {
@@ -55,12 +55,12 @@ export class PostAttachmentService implements IPostAttachmentService {
   async delete(assistantId: number, postId: number, attachmentId: number): Promise<Result<void>> {
     const ownerResult = await this.postRepo.isOwner(postId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
 
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
-    if (attachResult.value.post_id !== postId) return Err("Fajl ne pripada ovoj objavi", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (attachResult.value.post_id !== postId) return ErrCode(MessageCode.FILE_WRONG_POST);
 
     try {
       await this.storage.delete(attachResult.value.fileId);

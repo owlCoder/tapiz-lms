@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
@@ -30,10 +30,10 @@ export class QuizAttemptScoreService {
   async submitAttempt(attemptId: number, studentId: number, dto: QuizSubmitDto): Promise<Result<AttemptResultDto>> {
     const attemptResult = await this.quizAttemptRepo.findAttempt(attemptId);
     if (!attemptResult.ok) return attemptResult;
-    if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attemptResult.value) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND);
     const attempt = attemptResult.value;
-    if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
-    if (attempt.submittedAt) return Err("Ovaj pokušaj je već predat", StatusByCode[ErrorCode.VALIDATION]);
+    if (attempt.student_id !== studentId) return ErrCode(MessageCode.ATTEMPT_NOT_ALLOWED);
+    if (attempt.submittedAt) return ErrCode(MessageCode.ATTEMPT_ALREADY_SUBMITTED);
 
     const [quizResult, questions] = await Promise.all([
       this.startService.loadQuiz(attempt.quiz_id),
@@ -45,11 +45,11 @@ export class QuizAttemptScoreService {
 
     const now = new Date();
     if (quiz.closesAt && now > new Date(quiz.closesAt))
-      return Err("attempt.errorQuizClosed", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.QUIZ_CLOSED);
     if (quiz.durationMinutes) {
       const deadline = getAttemptExpiryDate(attempt.startedAt, quiz.durationMinutes)!;
       if (now > deadline)
-        return Err("attempt.errorTimeExpired", StatusByCode[ErrorCode.FORBIDDEN]);
+        return ErrCode(MessageCode.ATTEMPT_TIME_EXPIRED);
     }
 
     const { questionOrder } = getAttemptOrder(attempt);
@@ -105,13 +105,13 @@ export class QuizAttemptScoreService {
       this.quizAttemptRepo.findAttemptAnswers(attemptId),
     ]);
     if (!attemptResult.ok) return attemptResult;
-    if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attemptResult.value) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND);
     const attempt = attemptResult.value;
-    if (attempt.student_id !== studentId) return Err("Nemate dozvolu za ovaj pokušaj", StatusByCode[ErrorCode.FORBIDDEN]);
-    if (!attempt.submittedAt) return Err("Pokušaj nije završen", StatusByCode[ErrorCode.VALIDATION]);
+    if (attempt.student_id !== studentId) return ErrCode(MessageCode.ATTEMPT_NOT_ALLOWED);
+    if (!attempt.submittedAt) return ErrCode(MessageCode.ATTEMPT_NOT_COMPLETED);
 
     const quiz = await this.startService.cachedQuiz(attempt.quiz_id);
-    if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!quiz) return ErrCode(MessageCode.QUIZ_NOT_FOUND);
     const visibilityReached = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
     const showAnswers = visibilityReached && quiz.showDetailedResults;
     const detailedAnswers = showAnswers && quizAnswersResult.ok && quizAnswersResult.value.length > 0
@@ -127,7 +127,7 @@ export class QuizAttemptScoreService {
       this.startService.cachedQuiz(quizId),
     ]);
     if (!attemptsResult.ok) return attemptsResult;
-    if (!quiz) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!quiz) return ErrCode(MessageCode.QUIZ_NOT_FOUND);
     const visibilityReached = quiz.showResultsAfter === "submission" || (quiz.showResultsAfter === "closing" && quiz.status === "closed");
     const showAnswers = visibilityReached && quiz.showDetailedResults;
     const submitted = attemptsResult.value.filter(a => a.submittedAt);
@@ -153,12 +153,12 @@ export class QuizAttemptScoreService {
       this.quizAttemptRepo.findAttemptAnswers(attemptId),
     ]);
     if (!attemptResult.ok) return attemptResult;
-    if (!attemptResult.value) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attemptResult.value) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND);
     const attempt = attemptResult.value;
     const ownerResult = await this.quizReadRepo.isOwner(attempt.quiz_id, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
-    if (!attempt.submittedAt) return Err("Pokušaj nije završen", StatusByCode[ErrorCode.VALIDATION]);
+    if (!ownerResult.value) return ErrCode(MessageCode.ACCESS_DENIED);
+    if (!attempt.submittedAt) return ErrCode(MessageCode.ATTEMPT_NOT_COMPLETED);
     return Ok(toAttemptResultDto(attemptId, attempt.score ?? 0, attempt.maxScore ?? 0, attempt.submittedAt, answersResult.ok ? answersResult.value : undefined));
   }
 }

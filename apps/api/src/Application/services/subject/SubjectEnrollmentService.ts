@@ -2,8 +2,8 @@ import { ISubjectEnrollmentService } from "../../../Domain/services/subject/ISub
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { Subject } from "../../../Domain/models/Subject";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Err, Ok, resultErrorMessage, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, resultErrorMessage, ErrCode } from "../../../shared/result";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
@@ -105,15 +105,15 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     if (!studentResult.ok) return studentResult;
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
-    if (!subjectResult.value.isActive) return Err("Predmet nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!subjectResult.value.allowSelfEnrollment) return Err("Samostalni upis nije dozvoljen za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!subjectResult.value.isActive) return ErrCode(MessageCode.SUBJECT_NOT_ACTIVE);
+    if (!subjectResult.value.allowSelfEnrollment) return ErrCode(MessageCode.SELF_ENROLL_NOT_ALLOWED);
 
     const student = studentResult.value;
     const subject = subjectResult.value;
     if (student.facultyId != null) {
       const subjectAssistantFacultyId = subject.assistant?.facultyId ?? null;
       if (subjectAssistantFacultyId != null && subjectAssistantFacultyId !== student.facultyId) {
-        return Err("Ne možete se upisati na predmete drugog fakulteta", StatusByCode[ErrorCode.FORBIDDEN]);
+        return ErrCode(MessageCode.CANNOT_ENROLL_OTHER_FACULTY);
       }
     }
 
@@ -128,7 +128,7 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     const subjectResult = await this.subjectBaseRepo.findById(subjectId);
     if (!subjectResult.ok) return subjectResult;
     if (!subjectResult.value) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
-    if (!subjectResult.value.allowSelfEnrollment) return Err("Samostalni ispis nije dozvoljen za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!subjectResult.value.allowSelfEnrollment) return ErrCode(MessageCode.SELF_UNENROLL_NOT_ALLOWED);
     const result = await this.subjectEnrollmentRepo.unenrollStudent(studentId, subjectId);
     if (!result.ok) return result;
     removeEnrolledStudent(studentId, subjectId).catch(() => {});

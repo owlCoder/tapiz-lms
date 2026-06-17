@@ -97,9 +97,9 @@ export class SubjectAssistantBaseRepository implements ISubjectAssistantBaseRepo
           .where(and(eq(subjectAssistants.subject_id, subjectId), eq(subjectAssistants.assistant_id, assistantId))).limit(1),
       ]);
       if (!subjectRows[0]) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
-      if (subjectRows[0].assistantId === assistantId) return Err("Asistent je već vlasnik predmeta", StatusByCode[ErrorCode.CONFLICT]);
-      if (!assistantRows[0]) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-      if (existing.length > 0) return Err("Asistent je već dodeljen ovom predmetu", StatusByCode[ErrorCode.CONFLICT]);
+      if (subjectRows[0].assistantId === assistantId) return ErrCode(MessageCode.ASSISTANT_ALREADY_OWNER);
+      if (!assistantRows[0]) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
+      if (existing.length > 0) return ErrCode(MessageCode.ASSISTANT_ALREADY_ASSIGNED);
       await this.db.insert(subjectAssistants).values({ subject_id: subjectId, assistant_id: assistantId });
       return Ok(undefined);
     } catch {

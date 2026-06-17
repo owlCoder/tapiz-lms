@@ -1,6 +1,6 @@
 import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../../../shared/errorCode";
+import { Err, Ok, ErrCode, type Result } from "../../../../../shared/result";
 import type { ISuperAdminRepository } from "../../../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ITokenService } from "../../../../../Domain/services/auth/token/ITokenService";
@@ -25,7 +25,7 @@ export class SuperAdminLoginStrategy implements LoginRoleStrategy {
     if (!admin || !match) return null;
 
     if (!admin.isActive) {
-      return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.ACCOUNT_DEACTIVATED);
     }
 
     if (!admin.totpSecret) {
@@ -52,7 +52,7 @@ export class SuperAdminLoginStrategy implements LoginRoleStrategy {
     const result = await this.superAdminRepo.findById(identity.id);
     if (!result.ok) return result;
     const admin = result.value;
-    if (!admin || !admin.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!admin || !admin.isActive) return ErrCode(MessageCode.USER_NOT_FOUND);
 
     const token = this.buildSuperAdminToken(admin);
     return Ok({ token, role: this.role, firstName: admin.firstName, lastName: admin.lastName });

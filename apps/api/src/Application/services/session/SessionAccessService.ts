@@ -5,8 +5,8 @@ import type { ISubjectEnrollmentRepository } from "../../../Domain/repositories/
 import type { Session } from "../../../Domain/models/Session";
 import type { Subject } from "../../../Domain/models/Subject";
 import { SessionType } from "../../../Domain/types";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Err, Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
 import { VALID_SESSION_TYPES } from "./sessionShared";
 
 export class SessionAccessService {
@@ -19,10 +19,10 @@ export class SessionAccessService {
 
   validateGenerateInput(sessionNumber: number, sessionType: SessionType): Result<void> {
     if (isNaN(sessionNumber) || sessionNumber < 1) {
-      return Err("Unesite validan broj termina", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_SLOT_COUNT);
     }
     if (!VALID_SESSION_TYPES.includes(sessionType)) {
-      return Err("Neispravan tip termina", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_SLOT_TYPE);
     }
     return Ok(undefined);
   }
@@ -57,7 +57,7 @@ export class SessionAccessService {
   async ensureStudentSubjectAccess(studentId: number, subjectId: number): Promise<Result<void>> {
     const enrolledResult = await this.subjectEnrollmentRepo.findEnrollment(studentId, subjectId);
     if (!enrolledResult.ok) return enrolledResult;
-    if (!enrolledResult.value) return Err("Niste upisani na ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!enrolledResult.value) return ErrCode(MessageCode.NOT_ENROLLED);
     return Ok(undefined);
   }
 }

@@ -1,5 +1,5 @@
-import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
-import { Err, Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
 import { IAccessHelper } from "../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/IScoreRowRepository";
@@ -25,7 +25,7 @@ export class RowService implements IRowService {
     if (!sheet) return ErrCode(MessageCode.SHEET_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const result = await this.rowRepo.addRow({
       sheet, studentId, studentName, indexNumber,
       position: sheet.rows.length,
@@ -40,11 +40,11 @@ export class RowService implements IRowService {
   async deleteRow(assistantId: number, rowId: number): Promise<Result<void>> {
     const rowResult = await this.rowRepo.findRowById(rowId);
     if (!rowResult.ok) return rowResult;
-    if (!rowResult.value) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!rowResult.value) return ErrCode(MessageCode.ROW_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const { sheet, studentId } = rowResult.value;
     const result = await this.rowRepo.deleteRow(rowId);
     if (result.ok && studentId !== null)
@@ -58,11 +58,11 @@ export class RowService implements IRowService {
   ): Promise<Result<void>> {
     const rowResult = await this.rowRepo.findRowById(rowId);
     if (!rowResult.ok) return rowResult;
-    if (!rowResult.value) return Err("Red nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!rowResult.value) return ErrCode(MessageCode.ROW_NOT_FOUND);
     if (!(await this.accessHelper.checkAccess(assistantId, rowResult.value.sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
     const sheetResult = await this.sheetBaseRepo.getSheetFull(rowResult.value.sheet.id);
-    if (sheetResult.ok && sheetResult.value?.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheetResult.ok && sheetResult.value?.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
     const patch: Partial<ScoreRow> = {};
     if (studentName !== undefined) patch.studentName = studentName;
     if (indexNumber !== undefined) patch.indexNumber = indexNumber;

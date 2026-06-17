@@ -8,8 +8,8 @@ import type {
   CreateQuestionDto,
   UpdateQuestionDto,
 } from "../../../Domain/dto/knowledge/QuestionBankDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { mapQuestionDetailDto, loadOptionsByQuestion } from "./questionRowMapper";
@@ -67,7 +67,7 @@ export class QuestionRepository implements IQuestionRepository {
   async updateQuestion(questionId: number, bankId: number, dto: UpdateQuestionDto): Promise<Result<QuestionDetailDto>> {
     try {
       if (await hasStartedAttempts(this.db, questionId)) {
-        return Err("Pitanje je zaključano jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
+        return ErrCode(MessageCode.QUESTION_LOCKED);
       }
       const linkedQuizIdsForQuestion = await linkedQuizIds(this.db, questionId);
 
@@ -83,7 +83,7 @@ export class QuestionRepository implements IQuestionRepository {
         .where(and(eq(questions.id, questionId), eq(questions.bank_id, bankId)))
         .returning();
 
-      if (!qRow) return Err("Pitanje nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!qRow) return ErrCode(MessageCode.QUESTION_NOT_FOUND);
 
       if (dto.options !== undefined) {
         await this.db.delete(questionOptions).where(eq(questionOptions.question_id, questionId));
@@ -116,7 +116,7 @@ export class QuestionRepository implements IQuestionRepository {
   async deleteQuestion(questionId: number, bankId: number): Promise<Result<boolean>> {
     try {
       if (await hasStartedAttempts(this.db, questionId)) {
-        return Err("Pitanje je zaključano jer postoje započeti pokušaji kviza", StatusByCode[ErrorCode.VALIDATION]);
+        return ErrCode(MessageCode.QUESTION_LOCKED);
       }
       const linkedQuizIdsForQuestion = await linkedQuizIds(this.db, questionId);
       const result = await this.db

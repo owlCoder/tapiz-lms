@@ -155,8 +155,8 @@ export class FormBaseRepository implements IFormBaseRepository {
       });
       return Ok(undefined);
     } catch (e: unknown) {
-      if (e instanceof Error && e.message === "NOT_FOUND") return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
-      if (e instanceof Error && e.message === "FORBIDDEN") return Err("Nemate dozvolu za ovu formu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (e instanceof Error && e.message === "NOT_FOUND") return ErrCode(MessageCode.FORM_NOT_FOUND);
+      if (e instanceof Error && e.message === "FORBIDDEN") return ErrCode(MessageCode.ACCESS_DENIED);
       return Err("Greška pri ažuriranju forme", StatusByCode[ErrorCode.INTERNAL]);
     }
   }

@@ -24,11 +24,11 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     buffer: Buffer,
   ): Promise<Result<MaterialAttachment>> {
     if (buffer.byteLength > MAX_ATTACHMENT_SIZE) {
-      return Err("Fajl ne sme biti veći od 10 MB", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 10 });
     }
 
     if (!ALLOWED_ATTACHMENT_MIME_TYPES.has(mimeType)) {
-      return Err("Dozvoljeni formati: PDF, DOC/DOCX, PPT/PPTX, ZIP, TXT", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_FILE_TYPE);
     }
 
     const ownerResult = await this.materialRepo.isOwner(materialId, assistantId);
@@ -60,7 +60,7 @@ export class MaterialAttachmentService implements IMaterialAttachmentService {
     const attachResult = await this.attachmentRepo.findById(attachmentId);
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
-    if (attachResult.value.material_id !== materialId) return Err("Fajl ne pripada ovom materijalu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (attachResult.value.material_id !== materialId) return ErrCode(MessageCode.FILE_WRONG_MATERIAL);
 
     try {
       await this.storage.delete(attachResult.value.fileId);

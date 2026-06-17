@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { Result, Err, Ok } from "../../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../../shared/errorCode";
+import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { UpdateAssistantProfileDto } from "../../../../Domain/dto/auth/UpdateAssistantProfileDto";
 import { AssistantProfileDto } from "../../../../Domain/dto/common/AssistantProfileDto";
@@ -19,12 +19,12 @@ export class AssistantAccountService implements IAssistantAccountService {
 
   async changePassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> {
     if (dto.newPassword.length < 8)
-      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
     const assistant = assistantResult.value;
     const match = await bcrypt.compare(dto.currentPassword, assistant.passwordHash);
-    if (!match) return Err("Trenutna lozinka nije ispravna", StatusByCode[ErrorCode.VALIDATION]);
+    if (!match) return ErrCode(MessageCode.CURRENT_PASSWORD_INCORRECT);
     assistant.passwordHash = await bcrypt.hash(dto.newPassword, SALT_ROUNDS);
     const updateResult = await this.assistantRepo.update(assistant);
     if (!updateResult.ok) return updateResult;
@@ -34,7 +34,7 @@ export class AssistantAccountService implements IAssistantAccountService {
   async getProfile(assistantId: number): Promise<Result<AssistantProfileDto>> {
     const result = await this.assistantRepo.getProfile(assistantId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
     return Ok(result.value);
   }
 
@@ -48,7 +48,7 @@ export class AssistantAccountService implements IAssistantAccountService {
       const existing = await this.assistantRepo.findByEmail(dto.email.trim());
       if (!existing.ok) return existing;
       if (existing.value && existing.value.id !== assistantId)
-        return Err("Email je već u upotrebi", StatusByCode[ErrorCode.CONFLICT]);
+        return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
       assistant.email = dto.email.trim();
     }
     if (dto.universityId !== undefined) assistant.universityId = dto.universityId;
@@ -62,7 +62,7 @@ export class AssistantAccountService implements IAssistantAccountService {
     const result = await this.assistantRepo.findById(assistantId);
     if (!result.ok) return result;
     const match = await bcrypt.compare(password, result.value.passwordHash);
-    if (!match) return Err("Pogrešna lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!match) return ErrCode(MessageCode.INVALID_PASSWORD);
     return this.assistantRepo.deactivate(assistantId);
   }
 
@@ -82,19 +82,19 @@ export class AssistantAccountService implements IAssistantAccountService {
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
     if (newPassword.length < 8)
-      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
-    if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!raw) return ErrCode(MessageCode.INVALID_TOKEN);
     const { email, role } = JSON.parse(raw) as { email: string; role: string };
     // Check role BEFORE deleting — if this token belongs to another role,
     // return silently so the facade can pass it to the correct service.
-    if (role !== "assistant") return Err("Token nije validan za ovaj nalog", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (role !== "assistant") return ErrCode(MessageCode.INVALID_TOKEN_FOR_ACCOUNT);
     // Only delete once we know this service owns the token.
     await valkey.del(`pwd-reset:${token}`);
     const assistantResult = await this.assistantRepo.findByEmail(email);
     if (!assistantResult.ok) return assistantResult;
-    if (!assistantResult.value) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!assistantResult.value) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
     const assistant = assistantResult.value;
     assistant.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
     const updateResult = await this.assistantRepo.update(assistant);

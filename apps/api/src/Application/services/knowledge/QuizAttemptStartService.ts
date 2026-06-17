@@ -1,5 +1,5 @@
-import { Ok, Err, resultErrorMessage, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, resultErrorMessage, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { AttemptQuestionDto, QuizAttemptStartDto, QuizDetailDto } from "../../../Domain/dto/knowledge/QuizDto";
@@ -30,7 +30,7 @@ export class QuizAttemptStartService {
 
     const result = await this.quizReadRepo.findById(quizId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND);
     return Ok(result.value);
   }
 
@@ -86,7 +86,7 @@ export class QuizAttemptStartService {
     const quizResult = await this.loadQuiz(quizId);
     if (!quizResult.ok) return quizResult;
     const quiz = quizResult.value;
-    if (quiz.status !== "open") return Err("Kviz nije trenutno dostupan", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (quiz.status !== "open") return ErrCode(MessageCode.QUIZ_NOT_AVAILABLE);
 
     // Count + active lookup + questions in parallel.
     // Questions are loaded eagerly because we need them if the active attempt is expired
@@ -165,7 +165,7 @@ export class QuizAttemptStartService {
     }
 
     if (!countResult.ok) return countResult;
-    if (countResult.value >= quiz.maxAttempts) return Err("Iskoristili ste sve pokušaje za ovaj kviz", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (countResult.value >= quiz.maxAttempts) return ErrCode(MessageCode.ATTEMPTS_EXHAUSTED);
 
     // If drawCount is set, randomly sample that many questions from the pool per attempt.
     const pool = quiz.drawCount && quiz.drawCount < questions.length

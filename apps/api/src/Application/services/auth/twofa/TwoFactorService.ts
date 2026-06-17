@@ -74,7 +74,7 @@ export class TwoFactorService implements ITwoFactorService {
       const provided = Buffer.from(code.padEnd(cachedEntry.code.length, "\0").slice(0, cachedEntry.code.length));
       const match = expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
       if (!match)
-        return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+        return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
       await getValkeyClient().del(cacheKey("2fa", email));
       return Ok({ id: cachedEntry.id, role: cachedEntry.role });
     }
@@ -87,7 +87,7 @@ export class TwoFactorService implements ITwoFactorService {
         return Ok(identity);
       }
       if (totpResult === "invalid")
-        return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+        return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
     }
 
     return this._verifyTotpOrRecoveryFromDB(email, code);
@@ -237,11 +237,11 @@ export class TwoFactorService implements ITwoFactorService {
     const assistant = aResult?.ok ? aResult.value : null;
     const student   = sResult?.ok ? sResult.value : null;
     const user      = assistant ?? student;
-    if (!user) return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!user) return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
     const role: "assistant" | "student" = assistant ? "assistant" : "student";
 
     const result = await this._verifyTotpCode({ id: user.id, role }, code);
     if (result === "ok") return Ok({ id: user.id, role });
-    return Err("Pogrešan ili istekao kod", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
   }
 }

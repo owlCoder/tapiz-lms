@@ -24,7 +24,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
   async createSlot(data: OfficeHoursSlotInput): Promise<Result<SlotDto>> {
     try {
       if (!await ensureAssistantCanUseSubject(this.db, data.subjectId, data.assistantId)) {
-        return Err("Nemate dozvolu za ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+        return ErrCode(MessageCode.ACCESS_DENIED);
       }
 
       const [row] = await this.db
@@ -110,13 +110,13 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         ...slotRows[0],
         bookingCount: await getConfirmedBookingCount(this.db, slotId),
       };
-      if (!slot.isActive) return Err("Termin nije aktivan", 400);
-      if (slot.startsAt < new Date()) return Err("Termin je već prošao", 400);
-      if (slot.bookingCount >= slot.maxBookings) return Err("Termin je popunjen", 409);
+      if (!slot.isActive) return ErrCode(MessageCode.SLOT_NOT_ACTIVE);
+      if (slot.startsAt < new Date()) return ErrCode(MessageCode.SLOT_ALREADY_PAST);
+      if (slot.bookingCount >= slot.maxBookings) return ErrCode(MessageCode.SLOT_FULL);
       if (slot.subjectId != null) {
         const enrolledResult = await this.isStudentEnrolledInSubject(studentId, slot.subjectId);
         if (!enrolledResult.ok) return enrolledResult;
-        if (!enrolledResult.value) return Err("Niste upisani na ovaj predmet", StatusByCode[ErrorCode.FORBIDDEN]);
+        if (!enrolledResult.value) return ErrCode(MessageCode.NOT_ENROLLED);
       }
 
       // Upsert: if a cancelled booking exists, reactivate it; otherwise insert
@@ -127,7 +127,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
         .limit(1);
 
       if (existing[0]) {
-        if (existing[0].status === "confirmed") return Err("Već ste prijavili ovaj termin", 409);
+        if (existing[0].status === "confirmed") return ErrCode(MessageCode.SLOT_ALREADY_REGISTERED);
         const [row] = await this.db
           .update(officeHoursBookings)
           .set({ status: "confirmed", note, cancelledAt: null })
@@ -159,7 +159,7 @@ export class OfficeHoursRepository implements IOfficeHoursRepository {
           ),
         )
         .returning();
-      if (!row) return Err("Prijava nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.REGISTRATION_NOT_FOUND);
       return Ok(undefined);
     } catch {
       return Err("Greška pri otkazivanju termina", StatusByCode[ErrorCode.INTERNAL]);

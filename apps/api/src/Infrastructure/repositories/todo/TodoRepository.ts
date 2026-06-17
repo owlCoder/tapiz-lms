@@ -4,8 +4,8 @@ import { assistantTodos } from "../../db/schema";
 import { AssistantTodo } from "../../../Domain/models/AssistantTodo";
 import type { ITodoRepository } from "../../../Domain/repositories/todo/ITodoRepository";
 import type { CreateTodoDto, UpdateTodoDto } from "../../../Domain/dto/todos/TodoDto";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
 export class TodoRepository implements ITodoRepository {
   constructor(private readonly db: Db) {}
@@ -59,7 +59,7 @@ export class TodoRepository implements ITodoRepository {
         .set(updates)
         .where(and(eq(assistantTodos.id, id), eq(assistantTodos.assistant_id, assistantId)))
         .returning();
-      if (!row) return Err("Zadatak nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.TASK_NOT_FOUND);
       return Ok(this.map(row));
     } catch {
       return Err("Greška pri ažuriranju zadatka", StatusByCode[ErrorCode.INTERNAL]);

@@ -6,8 +6,8 @@ import { Student } from "../../../Domain/models/Student";
 import { StudentSubject } from "../../../Domain/models/StudentSubject";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/StudentAvailabilityFiltersDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 
 export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository {
@@ -153,7 +153,7 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
       return Ok(ss);
     } catch (e: unknown) {
       if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
-        return Err("Student je već upisan na ovaj predmet", StatusByCode[ErrorCode.CONFLICT]);
+        return ErrCode(MessageCode.STUDENT_ALREADY_ENROLLED);
       }
       return Err("Greška pri upisu studenta", StatusByCode[ErrorCode.INTERNAL]);
     }

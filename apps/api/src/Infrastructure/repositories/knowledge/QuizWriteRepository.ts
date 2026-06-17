@@ -4,8 +4,8 @@ import { quizzes, quizQuestions } from "../../db/schema";
 import { Quiz } from "../../../Domain/models/Quiz";
 import type { IQuizWriteRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizWriteRepository";
 import type { CreateQuizDto, UpdateQuizDto } from "../../../Domain/dto/knowledge/QuizDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { invalidate } from "../../cache/cacheHelper";
 import { quizDetailKey, quizQuestionsKey } from "../../cache/quizCacheKeys";
@@ -74,7 +74,7 @@ export class QuizWriteRepository implements IQuizWriteRepository {
         .where(and(eq(quizzes.id, id), eq(quizzes.assistant_id, assistantId)))
         .returning();
 
-      if (!row) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!row) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
 
       if (dto.questionIds !== undefined) {
         await this.db.delete(quizQuestions).where(eq(quizQuestions.quiz_id, id));

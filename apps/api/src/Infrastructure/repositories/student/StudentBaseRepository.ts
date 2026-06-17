@@ -3,8 +3,8 @@ import type { Db } from "../../db/index";
 import { students } from "../../db/schema";
 import { Student } from "../../../Domain/models/Student";
 import { IStudentBaseRepository, StudentFilterOptions } from "../../../Domain/repositories/student/IStudentBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 
 const PUBLIC_COLS = {
@@ -119,7 +119,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
         firstName: students.firstName, email: students.email, grupa: students.grupa,
         universityId: students.universityId, facultyId: students.facultyId,
       }).from(students).where(eq(students.id, id)).limit(1);
-      if (!rows[0]) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!rows[0]) return ErrCode(MessageCode.STUDENT_NOT_FOUND);
       return Ok(rowToStudent(rows[0]));
     } catch {
       return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);
@@ -129,7 +129,7 @@ export class StudentBaseRepository implements IStudentBaseRepository {
   async findByIdFull(id: number): Promise<Result<Student>> {
     try {
       const rows = await this.db.select().from(students).where(eq(students.id, id)).limit(1);
-      if (!rows[0]) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!rows[0]) return ErrCode(MessageCode.STUDENT_NOT_FOUND);
       return Ok(rowToStudent(rows[0]));
     } catch {
       return Err("Greška pri učitavanju studenta", StatusByCode[ErrorCode.INTERNAL]);

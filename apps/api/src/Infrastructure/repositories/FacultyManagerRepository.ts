@@ -3,8 +3,8 @@ import type { Db } from "../db/index";
 import { facultyManagers } from "../db/schema";
 import type { FacultyManager } from "../../Domain/models/FacultyManager";
 import type { IFacultyManagerRepository } from "../../Domain/repositories/admin/IFacultyManagerRepository";
-import { ErrorCode, StatusByCode } from "../../shared/errorCode";
-import { Result, Ok, Err } from "../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../shared/result";
 
 function rowToFM(row: typeof facultyManagers.$inferSelect): FacultyManager {
   return {
@@ -80,7 +80,7 @@ export class FacultyManagerRepository implements IFacultyManagerRepository {
       return Ok(rowToFM(row));
     } catch (e: unknown) {
       if (typeof e === "object" && e !== null && "code" in e && (e as { code: string }).code === "23505") {
-        return Err("Email je već zauzet", StatusByCode[ErrorCode.CONFLICT]);
+        return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
       }
       return Err("Greška pri kreiranju menadžera", StatusByCode[ErrorCode.INTERNAL]);
     }

@@ -69,7 +69,7 @@ export class PracticalActivityRepository implements IPracticalActivityRepository
     try {
       const [row] = await this.db.update(practicalActivities).set(buildPracticalActivityUpdateValues(dto))
         .where(and(eq(practicalActivities.id, id), eq(practicalActivities.assistant_id, assistantId))).returning();
-      if (!row) return Err("Aktivnost nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!row) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToActivity(row));
     } catch (err) {
       this.logger.error("[PracticalActivityRepository.update]", err);

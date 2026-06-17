@@ -3,8 +3,8 @@ import type { Db } from "../../db/index";
 import { chairs } from "../../db/schema";
 import type { Chair } from "../../../Domain/models/Chair";
 import type { IChairRepository } from "../../../Domain/repositories/institution/IChairRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 function rowToChair(row: typeof chairs.$inferSelect): Chair {
   return {
@@ -55,7 +55,7 @@ export class ChairRepository implements IChairRepository {
   async update(id: number, data: Partial<Omit<Chair, "id" | "createdAt">>): Promise<Result<Chair>> {
     try {
       const [row] = await this.db.update(chairs).set(data).where(eq(chairs.id, id)).returning();
-      if (!row) return Err("Katedra nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.CHAIR_NOT_FOUND);
       return Ok(rowToChair(row));
     } catch {
       return Err("Greška pri ažuriranju katedre", StatusByCode[ErrorCode.INTERNAL]);

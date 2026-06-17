@@ -1,8 +1,9 @@
 import type { BookingDto, SlotDto } from "../../../Domain/dto/officeHours/OfficeHoursDto";
 import type { IOfficeHoursRepository, OfficeHoursSlotUpdate } from "../../../Domain/repositories/officeHours/IOfficeHoursRepository";
 import type { IOfficeHoursService } from "../../../Domain/services/officeHours/IOfficeHoursService";
-import { Err } from "../../../shared/result";
+import { ErrCode } from "../../../shared/result";
 import type { Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 
 export class OfficeHoursService implements IOfficeHoursService {
   constructor(private readonly repo: IOfficeHoursRepository) {}
@@ -25,7 +26,7 @@ export class OfficeHoursService implements IOfficeHoursService {
   async listBySubjectForStudent(studentId: number, subjectId: number): Promise<Result<SlotDto[]>> {
     const enrolledResult = await this.repo.isStudentEnrolledInSubject(studentId, subjectId);
     if (!enrolledResult.ok) return enrolledResult;
-    if (!enrolledResult.value) return Err("Niste upisani na ovaj predmet", 403);
+    if (!enrolledResult.value) return ErrCode(MessageCode.NOT_ENROLLED);
     return this.repo.findSlotsBySubject(subjectId);
   }
 

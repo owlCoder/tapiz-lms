@@ -6,8 +6,8 @@ import { NewsPost } from "../../../Domain/models/NewsPost";
 import type { CreateNewsPostDto } from "../../../Domain/dto/news/CreateNewsPostDto";
 import type { UpdateNewsPostDto } from "../../../Domain/dto/news/UpdateNewsPostDto";
 import type { Result } from "../../../shared/result";
-import { Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
 function toModel(row: typeof newsPosts.$inferSelect): NewsPost {
   return Object.assign(new NewsPost(), {
@@ -79,7 +79,7 @@ export class NewsRepository implements INewsRepository {
   async update(id: number, dto: UpdateNewsPostDto): Promise<Result<NewsPost>> {
     try {
       const [existing] = await this.db.select().from(newsPosts).where(eq(newsPosts.id, id)).limit(1);
-      if (!existing) return Err("Vest nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!existing) return ErrCode(MessageCode.NEWS_NOT_FOUND);
 
       const nextPublished = dto.published ?? existing.is_published;
       const publishTransition = !existing.is_published && nextPublished;

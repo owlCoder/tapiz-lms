@@ -6,8 +6,8 @@ import type { IDocumentRepository, LeaseRow } from "../../../Domain/repositories
 import type { DocumentTreeDto } from "../../../Domain/dto/documents/DocumentTreeDto";
 import type { SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
 import type { DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import {
   buildDocumentTree,
   buildDocumentUpdates,
@@ -80,7 +80,7 @@ export class DocumentRepository implements IDocumentRepository {
     try {
       const updates = buildDocumentUpdates(fields);
       const [row] = await this.db.update(documents).set(updates).where(eq(documents.id, id)).returning();
-      if (!row) return Err("Dokument nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.DOCUMENT_NOT_FOUND);
       return Ok(mapDocumentRow(row));
     } catch {
       return Err("Greška pri ažuriranju dokumenta", StatusByCode[ErrorCode.INTERNAL]);
@@ -141,7 +141,7 @@ export class DocumentRepository implements IDocumentRepository {
         sort_order: params.sortOrder,
         updatedAt: new Date(),
       }).where(eq(documents.id, id)).returning();
-      if (!row) return Err("Dokument nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.DOCUMENT_NOT_FOUND);
       return Ok(mapDocumentRow(row));
     } catch {
       return Err("Greška pri premeštanju dokumenta", StatusByCode[ErrorCode.INTERNAL]);

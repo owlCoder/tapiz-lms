@@ -10,8 +10,8 @@ import type {
   AcquireDocumentLeaseDto, RefreshDocumentLeaseDto, ReleaseDocumentLeaseDto, DocumentLeaseDto,
 } from "../../../Domain/dto/documents/DocumentLeaseDto";
 import type { ShareDocumentDto, SharedUnseenCountDto, DocumentShareListItem } from "../../../Domain/dto/documents/DocumentShareDto";
-import { Ok, Err, isErr, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { sanitizeTiptapDoc } from "./tiptapSanitizer";
 import { DocumentAccessPolicy } from "./documentAccessPolicy";
 import { toDocumentDto, toDocumentLeaseDto } from "./documentMappers";
@@ -64,7 +64,7 @@ export class DocumentService implements IDocumentService {
     const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za izmenu");
     if (isErr(found)) return found as Result<DocumentDto>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
-      return Err("Nemate dozvolu za izmenu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     }
 
     const fields = {
@@ -80,11 +80,11 @@ export class DocumentService implements IDocumentService {
     const touchesLeasedContent = dto.content !== undefined;
     if (touchesLeasedContent) {
       if (!dto.editingSessionId) {
-        return Err("Nedostaje sesija uređivanja", StatusByCode[ErrorCode.CONFLICT]);
+        return ErrCode(MessageCode.EDIT_SESSION_MISSING);
       }
       const updated = await this.repo.updateWithLease(id, dto.editingSessionId, fields);
       if (isErr(updated)) return updated;
-      if (!updated.value) return Err("Lease istekao ili preuzet", StatusByCode[ErrorCode.CONFLICT]);
+      if (!updated.value) return ErrCode(MessageCode.LEASE_EXPIRED);
       return Ok(toDocumentDto(updated.value, found.value.permission));
     }
 
@@ -142,18 +142,18 @@ export class DocumentService implements IDocumentService {
     const found = await this.accessPolicy.loadWithPermission(id, assistantId, "Nemate dozvolu za uređivanje");
     if (isErr(found)) return found as Result<DocumentLeaseDto>;
     if (found.value.permission !== "owner" && found.value.permission !== "edit") {
-      return Err("Nemate dozvolu za uređivanje", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     }
     const lease = await this.repo.acquireLease(id, assistantId, dto.sessionId, LEASE_TTL_SECONDS);
     if (isErr(lease)) return lease;
-    if (!lease.value) return Err("Dokument se trenutno uređuje", StatusByCode[ErrorCode.CONFLICT]);
+    if (!lease.value) return ErrCode(MessageCode.DOCUMENT_BEING_EDITED);
     return Ok(toDocumentLeaseDto(lease.value));
   }
 
   async refreshLease(id: number, _assistantId: number, dto: RefreshDocumentLeaseDto): Promise<Result<DocumentLeaseDto>> {
     const lease = await this.repo.refreshLease(id, dto.sessionId, LEASE_TTL_SECONDS);
     if (isErr(lease)) return lease;
-    if (!lease.value) return Err("Lease istekao ili preuzet", StatusByCode[ErrorCode.CONFLICT]);
+    if (!lease.value) return ErrCode(MessageCode.LEASE_EXPIRED);
     return Ok(toDocumentLeaseDto(lease.value));
   }
 
@@ -173,7 +173,7 @@ export class DocumentService implements IDocumentService {
     const owned = await this.accessPolicy.loadOwned(documentId, ownerId);
     if (isErr(owned)) return owned;
     if (dto.assistantId === ownerId) {
-      return Err("Ne možete podeliti dokument sa samim sobom", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.CANNOT_SHARE_WITH_SELF);
     }
     const member = await this.accessPolicy.ensureSubjectMember(dto.assistantId, owned.value.subject_id);
     if (isErr(member)) return member;

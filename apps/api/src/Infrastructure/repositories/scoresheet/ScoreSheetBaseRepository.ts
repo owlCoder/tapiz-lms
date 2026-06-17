@@ -7,8 +7,8 @@ import { ScoreRow } from "../../../Domain/models/ScoreRow";
 import { ScoreCell } from "../../../Domain/models/ScoreCell";
 import { Subject } from "../../../Domain/models/Subject";
 import { IScoreSheetBaseRepository } from "../../../Domain/repositories/scoresheet/IScoreSheetBaseRepository";
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
 export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
   constructor(private readonly db: Db) {}
@@ -95,7 +95,7 @@ export class ScoreSheetBaseRepository implements IScoreSheetBaseRepository {
     const subjectId = data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id;
     const assistantId = data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id;
     if (!subjectId || !assistantId)
-      return Err("Predmet i asistent su obavezni", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.SUBJECT_AND_ASSISTANT_REQUIRED);
 
     try {
       const [row] = await this.db.insert(scoreSheets).values({

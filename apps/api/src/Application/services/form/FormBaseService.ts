@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { FormSummaryDto } from "../../../Domain/dto/forms/FormSummaryDto";
 import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
 import { CreateFormDto } from "../../../Domain/dto/forms/CreateFormDto";
@@ -42,8 +42,8 @@ export class FormBaseService implements IFormBaseService {
   private async loadOwnedForm(formId: number, ownerId: number): Promise<Result<{ assistantId: number; subjectId: number | null }>> {
     const owned = await this.formBaseRepo.findOwnership(formId);
     if (!owned.ok) return owned;
-    if (!owned.value) return Err("Forma nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (owned.value.assistantId !== ownerId) return Err("Nemate dozvolu za ovu radnju", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!owned.value) return ErrCode(MessageCode.FORM_NOT_FOUND);
+    if (owned.value.assistantId !== ownerId) return ErrCode(MessageCode.ACCESS_DENIED);
     return Ok(owned.value);
   }
 
@@ -57,14 +57,14 @@ export class FormBaseService implements IFormBaseService {
     const owned = await this.loadOwnedForm(formId, ownerId);
     if (!owned.ok) return owned;
     if (dto.assistantId === ownerId) {
-      return Err("Ne možete podeliti formu sa samim sobom", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.CANNOT_SHARE_WITH_SELF);
     }
     if (owned.value.subjectId == null) {
-      return Err("Forma nije vezana za predmet pa se ne može deliti", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.FORM_NOT_LINKED);
     }
     const member = await this.subjectAssistantRepo.hasAccess(dto.assistantId, owned.value.subjectId);
     if (!member.ok) return member;
-    if (!member.value) return Err("Primalac nije asistent ovog predmeta", StatusByCode[ErrorCode.VALIDATION]);
+    if (!member.value) return ErrCode(MessageCode.RECIPIENT_NOT_ASSISTANT);
     return this.formBaseRepo.upsertShare(formId, dto.assistantId, dto.permission, ownerId);
   }
 

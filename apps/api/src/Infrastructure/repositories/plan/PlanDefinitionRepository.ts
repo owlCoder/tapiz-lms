@@ -2,8 +2,8 @@ import { asc, eq } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { planDefinitions } from "../../db/schema";
 import type { IPlanDefinitionRepository, PlanDefinition, UpdatePlanDefinitionData, CreatePlanDefinitionData } from "../../../Domain/repositories/plan/IPlanDefinitionRepository";
-import { Err, Ok, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, Ok, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 
 function rowToPlanDefinition(row: typeof planDefinitions.$inferSelect): PlanDefinition {
@@ -75,7 +75,7 @@ export class PlanDefinitionRepository implements IPlanDefinitionRepository {
       if (data.sortOrder !== undefined) values["sortOrder"] = data.sortOrder;
 
       const [row] = await this.db.update(planDefinitions).set(values).where(eq(planDefinitions.id, id)).returning();
-      if (!row) return Err("Plan nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.PLAN_NOT_FOUND);
       return Ok(rowToPlanDefinition(row));
     } catch (err) {
       this.logger.error("Greška pri ažuriranju plana", err);

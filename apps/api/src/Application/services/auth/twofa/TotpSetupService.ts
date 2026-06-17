@@ -60,13 +60,13 @@ export class TotpSetupService implements ITotpSetupService {
 
   async confirmAdminTotpSetup(userId: number, totpCode: string, role: "super_admin" | "faculty_manager" = "super_admin"): Promise<Result<{ hashedCodes: string[]; secret: string; plainCodes: string[] }>> {
     const raw = await getValkeyClient().get(cacheKey("totp-setup", role, userId));
-    if (!raw) return Err("Sesija podešavanja je istekla — pokrenite proces ponovo", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!raw) return ErrCode(MessageCode.SETUP_SESSION_EXPIRED);
 
     const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
     const totp = buildTotp(secret);
     const delta = totp.validate({ token: totpCode, window: 1 });
     if (delta === null)
-      return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.INVALID_TOTP_CODE);
 
     const hashedCodes: string[] = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
     return Ok({ hashedCodes, secret, plainCodes });
@@ -74,13 +74,13 @@ export class TotpSetupService implements ITotpSetupService {
 
   async confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>> {
     const raw = await getValkeyClient().get(cacheKey("totp-setup", role, userId));
-    if (!raw) return Err("Sesija podešavanja je istekla — pokrenite proces ponovo", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!raw) return ErrCode(MessageCode.SETUP_SESSION_EXPIRED);
 
     const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
     const totp = buildTotp(secret);
     const delta = totp.validate({ token: totpCode, window: 1 });
     if (delta === null)
-      return Err("Kod nije ispravan — proverite da li je vreme na uređaju ispravno", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.INVALID_TOTP_CODE);
 
     const hashedCodes = await Promise.all(plainCodes.map((c) => bcrypt.hash(c, BCRYPT_ROUNDS)));
 

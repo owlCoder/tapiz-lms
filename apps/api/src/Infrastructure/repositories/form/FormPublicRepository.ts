@@ -1,8 +1,8 @@
 import { eq, and, asc } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions } from "../../db/schema";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
 import { FormDetailDto } from "../../../Domain/dto/forms/FormDetailDto";
 import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPublicRepository";
 
@@ -46,7 +46,7 @@ export class FormPublicRepository implements IFormPublicRepository {
         .where(eq(forms.publicToken, token))
         .limit(1);
       if (!rows[0]) return Ok(null);
-      if (!rows[0].isResultsPublic) return Err("Rezultati nisu javno dostupni", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!rows[0].isResultsPublic) return ErrCode(MessageCode.RESULTS_NOT_PUBLIC);
       return Ok({ id: rows[0].id });
     } catch {
       return Err("Greška pri učitavanju forme", StatusByCode[ErrorCode.INTERNAL]);

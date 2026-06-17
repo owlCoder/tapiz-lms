@@ -4,8 +4,8 @@ import { licenses } from "../../db/schema";
 import type { License, LicenseBoundType } from "../../../Domain/models/License";
 import type { ILicenseRepository, CreateLicenseData } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { LicenseListQueryDto } from "../../../Domain/dto/license/licenseDtos";
-import { Err, Ok, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { isPlanType } from "../../../Domain/types";
 
@@ -122,7 +122,7 @@ export class LicenseRepository implements ILicenseRepository {
         values[k] = v;
       }
       const [row] = await this.db.update(licenses).set(values).where(eq(licenses.id, id)).returning();
-      if (!row) return Err("Licenca nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
       return Ok(rowToLicense(row));
     } catch (err) {
       this.logger.error("Greška pri ažuriranju licence", err);

@@ -3,8 +3,8 @@ import type { Db } from "../../db/index";
 import { universities } from "../../db/schema";
 import type { University } from "../../../Domain/models/University";
 import type { IUniversityRepository } from "../../../Domain/repositories/institution/IUniversityRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 function rowToUniversity(row: typeof universities.$inferSelect): University {
   return {
@@ -69,7 +69,7 @@ export class UniversityRepository implements IUniversityRepository {
   async update(id: number, data: Partial<Omit<University, "id" | "createdAt">>): Promise<Result<University>> {
     try {
       const [row] = await this.db.update(universities).set(data).where(eq(universities.id, id)).returning();
-      if (!row) return Err("Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.UNIVERSITY_NOT_FOUND);
       return Ok(rowToUniversity(row));
     } catch {
       return Err("Greška pri ažuriranju univerziteta", StatusByCode[ErrorCode.INTERNAL]);

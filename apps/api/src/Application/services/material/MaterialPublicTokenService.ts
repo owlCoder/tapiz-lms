@@ -1,5 +1,5 @@
 import { Result, Ok, Err, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { MessageCode } from "../../../shared/errorCode";
 import type { IMaterialRepository } from "../../../Domain/repositories/material/IMaterialRepository";
 import type { IMaterialAttachmentRepository } from "../../../Domain/repositories/material/IMaterialAttachmentRepository";
 import type { IMaterialPublicTokenRepository } from "../../../Domain/repositories/material/IMaterialPublicTokenRepository";
@@ -91,10 +91,10 @@ export class MaterialPublicTokenService implements IMaterialPublicTokenService {
   private async resolvePublicMaterialContext(token: string) {
     const tokenResult = await this.tokenRepo.findByToken(token);
     if (!tokenResult.ok) return tokenResult;
-    if (!tokenResult.value) return Err("Link ne postoji", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!tokenResult.value) return ErrCode(MessageCode.LINK_NOT_FOUND);
 
     if (tokenResult.value.expires_at && tokenResult.value.expires_at < new Date()) {
-      return Err("TOKEN_EXPIRED", 410);
+      return ErrCode(MessageCode.TOKEN_EXPIRED);
     }
 
     const materialResult = await this.materialRepo.findById(tokenResult.value.material_id);

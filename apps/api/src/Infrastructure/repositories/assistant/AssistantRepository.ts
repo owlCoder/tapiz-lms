@@ -4,8 +4,8 @@ import type { Db } from "../../db/index";
 import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { AssistantProfileDto } from "../../../Domain/dto/common/AssistantProfileDto";
 import { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
 import { getAppLogger } from "../../logging/appLogger";
@@ -43,7 +43,7 @@ export class AssistantRepository implements IAssistantRepository {
   async findById(id: number): Promise<Result<Assistant>> {
     try {
       const rows = await this.db.select().from(assistants).where(eq(assistants.id, id)).limit(1);
-      if (!rows[0]) return Err("Asistent nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!rows[0]) return ErrCode(MessageCode.ASSISTANT_NOT_FOUND);
       return Ok(rowToAssistant(rows[0]));
     } catch (err) {
       getAppLogger().error("[AssistantRepository.findById]", err);

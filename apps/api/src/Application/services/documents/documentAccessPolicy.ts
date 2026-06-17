@@ -3,8 +3,8 @@ import type { IDocumentFolderRepository } from "../../../Domain/repositories/doc
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Document } from "../../../Domain/models/Document";
 import type { DocumentPermission, SharePermission } from "../../../Domain/dto/documents/DocumentPermission";
-import { Ok, Err, isErr, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, isErr, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
 export function strongestDocumentPermission(
   direct: SharePermission | null,
@@ -32,7 +32,7 @@ export class DocumentAccessPolicy {
   async ensureSubjectMember(assistantId: number, subjectId: number): Promise<Result<void>> {
     const access = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
     if (isErr(access)) return access;
-    if (!access.value) return Err("Primalac nije član ovog predmeta", StatusByCode[ErrorCode.VALIDATION]);
+    if (!access.value) return ErrCode(MessageCode.RECIPIENT_NOT_MEMBER);
     return Ok(undefined);
   }
 
@@ -41,10 +41,10 @@ export class DocumentAccessPolicy {
     const folder = await this.folderRepo.findById(folderId);
     if (isErr(folder)) return folder;
     if (!folder.value || folder.value.subject_id !== subjectId) {
-      return Err("Ciljni folder nije pronađen u ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.TARGET_FOLDER_NOT_FOUND);
     }
     if (folder.value.assistant_id !== assistantId) {
-      return Err("Nemate dozvolu za ovaj folder", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     }
     return Ok(undefined);
   }
@@ -67,7 +67,7 @@ export class DocumentAccessPolicy {
   async loadDocument(id: number): Promise<Result<Document>> {
     const found = await this.repo.findById(id);
     if (isErr(found)) return found;
-    if (!found.value) return Err("Dokument nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!found.value) return ErrCode(MessageCode.DOCUMENT_NOT_FOUND);
     return Ok(found.value);
   }
 
@@ -75,7 +75,7 @@ export class DocumentAccessPolicy {
     const found = await this.loadDocument(id);
     if (isErr(found)) return found;
     if (found.value.owner_assistant_id !== assistantId) {
-      return Err("Nemate dozvolu za ovu radnju", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     }
     return found;
   }

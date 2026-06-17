@@ -1,6 +1,6 @@
 import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../../../shared/errorCode";
+import { Err, Ok, ErrCode, type Result } from "../../../../../shared/result";
 import type { IAssistantRepository } from "../../../../../Domain/repositories/assistant/IAssistantRepository";
 import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { Assistant } from "../../../../../Domain/models/Assistant";
@@ -25,7 +25,7 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     if (!candidate || !match) return null;
 
     if (!candidate.isActive) {
-      return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.ACCOUNT_DEACTIVATED);
     }
 
     if (candidate.twoFactorEnabled) {
@@ -54,7 +54,7 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     const result = await this.assistantRepo.findById(identity.id);
     if (!result.ok) return result;
     const assistant = result.value;
-    if (!assistant || !assistant.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!assistant || !assistant.isActive) return ErrCode(MessageCode.USER_NOT_FOUND);
 
     // Best-effort, non-critical write — launched before the response and never
     // awaited so a slow/contended DB can't delay or fail login (hot path).
@@ -67,7 +67,7 @@ export class AssistantLoginStrategy implements LoginRoleStrategy {
     const result = await this.assistantRepo.findById(userId);
     if (!result.ok) return result;
     const assistant = result.value;
-    if (!assistant || !assistant.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!assistant || !assistant.isActive) return ErrCode(MessageCode.USER_NOT_ACTIVE);
 
     const { token, facultyLogoUrl } = await this.buildAssistantToken(assistant);
     return Ok({ token, role: "assistant", firstName: assistant.firstName, lastName: assistant.lastName, facultyLogoUrl });

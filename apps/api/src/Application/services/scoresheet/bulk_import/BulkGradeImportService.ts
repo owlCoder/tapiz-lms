@@ -122,12 +122,12 @@ export class BulkGradeImportService implements IBulkGradeImportService {
 
     if (!(await this.accessHelper.checkAccess(assistantId, sheet.subject.id)))
       return ErrCode(MessageCode.ACCESS_DENIED);
-    if (sheet.isLocked) return Err("SHEET_LOCKED", 423);
+    if (sheet.isLocked) return ErrCode(MessageCode.SHEET_LOCKED);
 
     const col = sheet.columns.find(c => c.id === columnId);
-    if (!col) return Err("Kolona nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!col) return ErrCode(MessageCode.COLUMN_NOT_FOUND);
     if (col.type !== "number")
-      return Err("Uvoz ocena je dozvoljen samo za numeričke kolone", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.IMPORT_ONLY_NUMERIC_COLUMNS);
 
     const enrolledResult = await this.enrollmentQueryRepo.findEnrolledStudents(sheet.subject.id);
     if (!enrolledResult.ok) return enrolledResult;

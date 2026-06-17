@@ -3,8 +3,8 @@ import type { Db } from "../../db/index";
 import { studyPrograms } from "../../db/schema";
 import type { StudyProgram } from "../../../Domain/models/StudyProgram";
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { getOrSet, invalidate as valkeyInvalidate } from "../../cache/cacheHelper";
 
 function rowToModel(row: typeof studyPrograms.$inferSelect): StudyProgram {
@@ -88,7 +88,7 @@ export class StudyProgramRepository implements IStudyProgramRepository {
         .set({ isActive })
         .where(eq(studyPrograms.id, id))
         .returning();
-      if (!row) return Err("Smer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.PROGRAM_NOT_FOUND);
       await valkeyInvalidate(studyProgramsKey(row.facultyId));
       return Ok(rowToModel(row));
     } catch {

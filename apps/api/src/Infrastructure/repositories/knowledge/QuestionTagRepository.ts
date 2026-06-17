@@ -1,8 +1,8 @@
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { questionTags, questionTagAssignments, questions } from "../../db/schema";
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import type { QuestionTag } from "../../../Domain/models/QuestionTag";
 import type { ILogger } from "../../../Domain/ports/ILogger";
@@ -29,7 +29,7 @@ export class QuestionTagRepository implements IQuestionTagRepository {
       return Ok(toTag(row));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.create]", err);
-      return Err("Tag sa tim imenom već postoji", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.TAG_ALREADY_EXISTS);
     }
   }
 
@@ -40,11 +40,11 @@ export class QuestionTagRepository implements IQuestionTagRepository {
         .set({ name, color })
         .where(eq(questionTags.id, tagId))
         .returning();
-      if (!row) return Err("Tag nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.TAG_NOT_FOUND);
       return Ok(toTag(row));
     } catch (err) {
       this.logger.error("[QuestionTagRepository.update]", err);
-      return Err("Tag sa tim imenom već postoji", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.TAG_ALREADY_EXISTS);
     }
   }
 
