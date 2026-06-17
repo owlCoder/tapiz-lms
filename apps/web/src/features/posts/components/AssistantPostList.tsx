@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { PostForm } from "./post-form";
 import { ConfirmDialog } from "@tapizlabs/ui";
+import { DeferredPanel } from "../../../shared/components/overlays/DeferredPanel";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { SkeletonPostList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import * as Icon from "@tapizlabs/ui";
@@ -28,15 +29,18 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
         }}
       />
 
-      {manager.showNew && (
-        <PostForm
-          subjectId={subjectId}
-          post={null}
-          onDone={manager.onCreateDone}
-          onCancel={() => manager.setShowNew(false)}
-          invalidateKey={manager.invalidateKey}
-        />
-      )}
+      <DeferredPanel value={manager.showNew || null}>
+        {(_value, open) => (
+          <PostForm
+            subjectId={subjectId}
+            post={null}
+            isOpen={open}
+            onDone={manager.onCreateDone}
+            onCancel={() => manager.setShowNew(false)}
+            invalidateKey={manager.invalidateKey}
+          />
+        )}
+      </DeferredPanel>
 
       {manager.listPending && <SkeletonPostList count={PAGE_SIZE} />}
       {!manager.isLoading && manager.posts.length === 0 && <PostsEmptyState />}

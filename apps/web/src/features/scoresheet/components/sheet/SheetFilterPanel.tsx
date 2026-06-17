@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, Intersect, Plus, Refresh } from "@tapizlabs/ui";
+import { Check, Plus, Refresh } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import type { Column } from "../../../../shared/models/Column";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
@@ -126,25 +126,7 @@ export function SheetFilterPanel({
   const showReset = hasConditions || filterState.active;
 
   return (
-    <section
-      className="form-panel p-4 sm:p-5"
-      style={{
-        animation: "var(--animate-fade-in-up)",
-        borderColor: "var(--color-border-hi)",
-        borderTopColor: "var(--color-primary-300)",
-      }}
-    >
-      <div className="mb-4 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center bg-primary-300/10">
-          <Intersect size={18} className="text-primary-300" />
-        </div>
-        <div>
-          <h3 className="text-base font-semibold text-txt-1">{t("filter.subtitle")}</h3>
-          <p className="mt-0.5 text-xs text-primary-300">{t("filter.helper")}</p>
-        </div>
-      </div>
-
-      <div className="space-y-3.5">
+    <div className="space-y-3.5">
         <div
           className="flex flex-col gap-3 border border-border-hi bg-ink-100 p-3.5 lg:flex-row lg:items-start lg:justify-between"
           style={{
@@ -288,7 +270,6 @@ export function SheetFilterPanel({
           </div>
         </div>
       </div>
-    </section>
   );
 }
 

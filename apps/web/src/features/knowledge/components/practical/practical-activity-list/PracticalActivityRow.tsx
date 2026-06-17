@@ -15,24 +15,28 @@ export function PracticalActivityRow({
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+    <div className="group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
           <span className="font-mono text-xs font-semibold text-primary-300">
             A{String(index).padStart(2, "0")}
           </span>
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="mb-1 flex items-center gap-2">
-            <p className="text-sm font-semibold text-txt-1">{activity.title}</p>
-            <span className="border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
-              {activity.activityType}
+          <button className="min-w-0 text-left" onClick={onOpen}>
+            <span className="flex items-center gap-2">
+              <span className="truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{activity.title}</span>
+              <span className="shrink-0 border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
+                {activity.activityType}
+              </span>
             </span>
-          </div>
-          <div className="flex flex-wrap gap-4 text-xs text-txt-4">
+          </button>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-txt-4">
             <span>{t("practical.submissions", { count: activity.submissionCount })}</span>
+            <span className="text-border-hi">•</span>
             <span>{t("practical.attachments", { count: activity.attachmentCount })}</span>
+            <span className="text-border-hi">•</span>
             <span>
               {t("practical.uploadRange", {
                 from: formatDate(activity.uploadsOpenAt),
@@ -42,7 +46,7 @@ export function PracticalActivityRow({
           </div>
         </div>
 
-        <div className="sm:self-start">
+        <div className="lg:shrink-0 lg:self-center">
           <ActionMenu
             label={t("practical.actions")}
             icon={<Icon.Gear size={12} />}

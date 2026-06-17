@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { SlotDto } from "@tapizlabs/sdk/office-hours";
 import { useSlotBookings } from "../hooks/useOfficeHours";
-import { ActionMenu, BaseModal, Button, Skeleton } from "@tapizlabs/ui";
+import { ActionMenu, Button, SidePanel, Skeleton } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import * as Icon from "@tapizlabs/ui";
 import { dateLocale } from "../../../utils/date";
@@ -63,9 +63,9 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
   return (
     <>
-      <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-4">
+      <div className="group border border-border-hi bg-ink-300 px-4 py-4 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
           <span className="font-mono text-xs font-semibold text-primary-300">
             K{String(index).padStart(2, "0")}
           </span>
@@ -74,7 +74,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-txt-1">
+                <p className="text-base font-semibold text-txt-1 group-hover:text-primary-300">
                   {formatTime(slot.startsAt)} — {endTime}
                 </p>
 
@@ -171,14 +171,19 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
       </div>
 
       {role === "assistant" && (
-        <BaseModal
+        <SidePanel
           isOpen={showBookingsModal}
           onClose={() => setShowBookingsModal(false)}
           title={t("officeHours.attendeesTitle")}
           subtitle={t("officeHours.attendeesSubtitle", { count: confirmedBookings.length })}
-          icon={<Icon.Users size={18} />}
-          xShown
-          size="md"
+          icon={<Icon.Users size={18} className="text-primary-300" />}
+          width="md"
+          closeLabel={t("officeHours.form.cancel")}
+          footer={
+            <Button type="button" variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={() => setShowBookingsModal(false)}>
+              {t("officeHours.form.cancel")}
+            </Button>
+          }
         >
           <div className="space-y-3">
             {loadingBookings ? (
@@ -197,14 +202,17 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
                 <div className="space-y-2">
                   {pagedBookings.map((booking, bookingIndex) => (
                     <div key={booking.id} className="border border-border-hi bg-ink-300 px-3 py-2.5">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
+                      <div className="flex items-start gap-3">
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-border-hi bg-ink-400">
+                          <span className="font-mono text-xs font-semibold text-primary-300">
+                            {String((page - 1) * PAGE_SIZE + bookingIndex + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+                        <div className="min-w-0 flex-1">
                           <p className="text-sm font-semibold text-txt-1">
                             {formatStudentLabel(booking)}
                           </p>
                           <p className="mt-0.5 text-xs text-txt-4">
-                            {t("officeHours.attendeeLabel", { index: (page - 1) * PAGE_SIZE + bookingIndex + 1 })}
-                            {" · "}
                             {new Date(booking.bookedAt).toLocaleString(locale, {
                               day: "2-digit",
                               month: "2-digit",
@@ -214,9 +222,6 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
                             })}
                           </p>
                         </div>
-                        <span className="shrink-0 border border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] px-2 py-1 text-[10px] font-mono uppercase tracking-[0.12em] text-primary-300">
-                          {formatStudentLabel(booking)}
-                        </span>
                       </div>
                     </div>
                   ))}
@@ -233,7 +238,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
               </>
             )}
           </div>
-        </BaseModal>
+        </SidePanel>
       )}
     </>
   );

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { SkeletonMaterialList } from "../../../shared/components/ui/skeleton/page-skeletons";
 import * as Icon from "@tapizlabs/ui";
+import { DeferredPanel } from "../../../shared/components/overlays/DeferredPanel";
 import { MaterialForm } from "./material-form";
 import {
   FolderGroup,
@@ -26,16 +27,19 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
         }}
       />
 
-      {manager.showNew && (
-        <MaterialForm
-          subjectId={subjectId}
-          material={null}
-          onDone={manager.onCreateDone}
-          onCancel={() => manager.setShowNew(false)}
-          invalidateKey={manager.invalidateKey}
-          folderSuggestions={manager.folderSuggestions}
-        />
-      )}
+      <DeferredPanel value={manager.showNew || null}>
+        {(_value, open) => (
+          <MaterialForm
+            subjectId={subjectId}
+            material={null}
+            isOpen={open}
+            onDone={manager.onCreateDone}
+            onCancel={() => manager.setShowNew(false)}
+            invalidateKey={manager.invalidateKey}
+            folderSuggestions={manager.folderSuggestions}
+          />
+        )}
+      </DeferredPanel>
 
       {manager.listPending && <SkeletonMaterialList count={4} />}
       {!manager.isLoading && manager.allMaterials.length === 0 && <MaterialsEmptyState />}

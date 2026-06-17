@@ -51,14 +51,14 @@ export function AttendanceColumn({
   );
 
   return (
-    <div className="space-y-3 bg-primary-50/3 rounded-xl border border-primary-200 px-3 py-2">
+    <div className="space-y-3 rounded-xl border border-border-hi bg-ink-300 px-3 py-2">
       {/* Column header */}
-      <div className="flex items-center justify-between min-h-12 bg-ink-100 border-b border-primary-100 rounded-t-xl -mx-3 -mt-2 px-3 pt-2 pb-2">
-        <h4 className="flex items-center gap-1.5 text-sm font-medium transition-all">
+      <div className="-mx-3 -mt-2 mb-0 flex min-h-12 items-center justify-between rounded-t-xl border-b border-border bg-ink-200 px-3 pb-2 pt-2">
+        <h4 className="flex items-center gap-1.5 text-sm font-semibold text-txt-1">
           {isPresent ? (
-            <UserCheck size={16} className="text-green-600 mt-0.5" />
+            <UserCheck size={16} className="text-primary-300" />
           ) : (
-            <UserMinus size={16} className="text-red-600 mt-0.5" />
+            <UserMinus size={16} className="text-txt-4" />
           )}
           {isPresent ? t("panel.presentHeader", { count: totalCount }) : t("panel.absentHeader", { count: totalCount })}
         </h4>
@@ -79,7 +79,7 @@ export function AttendanceColumn({
               if (isPresent) {
                 const attendance = getAttendance(student.id);
                 return (
-                  <div key={student.id} className="bg-ink-100 border border-border rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow">
+                  <div key={student.id} className="overflow-hidden rounded-xl border border-border bg-ink-200 transition-colors hover:border-border-hi">
                     <PresentStudentItem
                       student={student}
                       attendance={attendance}
@@ -90,7 +90,7 @@ export function AttendanceColumn({
                 );
               }
               return (
-                <div key={student.id} className="bg-ink-100 border border-border rounded-xl overflow-hidden shadow-sm hover:shadow transition-shadow">
+                <div key={student.id} className="overflow-hidden rounded-xl border border-border bg-ink-200 transition-colors hover:border-border-hi">
                   <AbsentStudentItem
                     student={student}
                     onAdd={onAdd}

@@ -12,6 +12,7 @@ import type { SendNotificationModalProps } from "./types";
 import { useSendNotificationModalManager } from "./useSendNotificationModalManager";
 
 export function SendNotificationModal({
+  isOpen = true,
   subjectId: initialSubjectId,
   subjectName: initialSubjectName,
   onClose,
@@ -28,7 +29,7 @@ export function SendNotificationModal({
 
   return (
     <SidePanel
-      isOpen
+      isOpen={isOpen}
       onClose={onClose}
       title={t("modal.title")}
       subtitle={subtitle}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PostForm } from "../post-form";
+import { DeferredPanel } from "../../../../shared/components/overlays/DeferredPanel";
 import { PostAttachmentList } from "../PostAttachmentList";
 import { ActionMenu } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
@@ -53,16 +54,16 @@ export function AssistantPostRow({
   };
 
   return (
-    <div className="rounded-lg border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 transition-colors hover:border-primary-300/40">
+    <div className="group border border-border-hi bg-ink-300 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
       <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-start">
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="mt-0.5 shrink-0 border border-primary-300/12 bg-primary-300/8 p-2">
-            <Icon.FileText size={14} className="text-primary-300" />
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+            <Icon.FileText size={15} className="text-primary-300" />
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-semibold text-txt-1">{post.title}</span>
+              <span className="text-base font-semibold text-txt-1 group-hover:text-primary-300">{post.title}</span>
               <span
                 className={`shrink-0 border px-1.5 py-0.5 text-[10px] font-semibold ${
                   post.isPublished
@@ -135,15 +136,18 @@ export function AssistantPostRow({
         </div>
       </div>
 
-      {isEditing && editPost && (
-        <PostForm
-          subjectId={subjectId}
-          post={editPost}
-          onDone={handleDone}
-          onCancel={handleDone}
-          invalidateKey={invalidateKey}
-        />
-      )}
+      <DeferredPanel value={isEditing ? editPost : null}>
+        {(post, open) => (
+          <PostForm
+            subjectId={subjectId}
+            post={post}
+            isOpen={open}
+            onDone={handleDone}
+            onCancel={handleDone}
+            invalidateKey={invalidateKey}
+          />
+        )}
+      </DeferredPanel>
     </div>
   );
 }

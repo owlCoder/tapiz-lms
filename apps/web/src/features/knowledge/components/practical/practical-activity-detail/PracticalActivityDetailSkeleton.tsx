@@ -15,7 +15,7 @@ export function PracticalActivityDetailSkeleton() {
         {[0, 1].map((index) => (
           <div
             key={index}
-            className="border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-3 py-2"
+            className="border border-border-hi bg-ink-300 px-3 py-2"
           >
             <Skeleton className="h-4 w-40" />
           </div>
@@ -26,7 +26,7 @@ export function PracticalActivityDetailSkeleton() {
         {[0, 1, 2].map((index) => (
           <div
             key={index}
-            className="border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-4 py-3"
+            className="border border-border-hi bg-ink-300 px-4 py-3"
           >
             <Skeleton className="h-4 w-full" />
           </div>

@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 export function MaterialForm({
   subjectId,
   material,
+  isOpen = true,
   onDone,
   onCancel,
   invalidateKey,
@@ -27,7 +28,7 @@ export function MaterialForm({
 
   return (
     <SidePanel
-      isOpen
+      isOpen={isOpen}
       onClose={onCancel}
       title={manager.isEdit ? t("materials.formTitleEdit") : t("materials.formTitleNew")}
       subtitle={manager.isEdit ? t("materials.saveChanges") : t("materials.createMaterial")}

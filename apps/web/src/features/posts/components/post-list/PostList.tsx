@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import * as Icon from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
+import { DeferredPanel } from "../../../../shared/components/overlays/DeferredPanel";
 import { Pagination } from "../../../../shared/components/shared/Pagination";
 import { SkeletonPostList } from "../../../../shared/components/ui/skeleton/page-skeletons";
 import { PostCard } from "../post-card";
@@ -83,13 +84,16 @@ export function PostList({ subjectId, isAssistant }: PostListProps) {
 
       <PostDetailModal postId={manager.viewId} onClose={() => manager.setViewId(null)} />
 
-      {manager.editPost != null && (
-        <PostEditorModal
-          subjectId={subjectId}
-          post={manager.editPost === "new" ? null : manager.editPost}
-          onClose={() => manager.setEditPost(null)}
-        />
-      )}
+      <DeferredPanel value={manager.editPost}>
+        {(editPost, open) => (
+          <PostEditorModal
+            subjectId={subjectId}
+            post={editPost === "new" ? null : editPost}
+            isOpen={open}
+            onClose={() => manager.setEditPost(null)}
+          />
+        )}
+      </DeferredPanel>
     </div>
   );
 }

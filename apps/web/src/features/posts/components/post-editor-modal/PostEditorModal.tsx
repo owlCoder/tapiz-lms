@@ -9,13 +9,13 @@ import { PostPublishToggle } from "../post-form/PostPublishToggle";
 import type { PostEditorModalProps } from "./types";
 import { usePostEditorModalManager } from "./usePostEditorModalManager";
 
-export function PostEditorModal({ subjectId, post, onClose }: PostEditorModalProps) {
+export function PostEditorModal({ subjectId, post, isOpen = true, onClose }: PostEditorModalProps) {
   const { t } = useTranslation("subjects");
   const manager = usePostEditorModalManager({ subjectId, post, onClose });
 
   return (
     <SidePanel
-      isOpen
+      isOpen={isOpen}
       onClose={onClose}
       title={manager.isEdit ? t("posts.editModalTitle") : t("posts.newModalTitle")}
       subtitle={manager.isEdit ? t("posts.editEyebrow") : t("posts.createEyebrow")}

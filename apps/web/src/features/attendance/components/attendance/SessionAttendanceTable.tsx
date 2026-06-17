@@ -55,7 +55,7 @@ export const AttendanceTable = memo(function AttendanceTable({
             {a.student.lastName} {a.student.firstName}
           </span>
           <p className="text-xs text-txt-3 mt-0.5 font-mono">
-            <span className="px-1 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-semibold mr-1">
+            <span className="mr-1 rounded border border-border-hi bg-ink-300 px-1 py-0.5 text-xs font-semibold text-primary-300">
               {a.student.smer} {a.student.indexNumber}/{a.student.enrollmentYear}
             </span>
           </p>
@@ -68,7 +68,7 @@ export const AttendanceTable = memo(function AttendanceTable({
       sortable: true,
       sortAccessor: (a) => a.session.sessionNumber,
       cell: (a) => (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary-50 text-primary-700 rounded text-xs font-medium">
+        <span className="inline-flex items-center gap-1 rounded border border-border-hi bg-ink-300 px-2 py-0.5 text-xs font-medium text-primary-300">
           #{a.session.sessionNumber}
         </span>
       ),
@@ -122,8 +122,8 @@ export const AttendanceTable = memo(function AttendanceTable({
             <div className="card p-4 space-y-3" style={{ animation: "var(--animate-fade-in-up)" }}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-primary-50 flex items-center justify-center">
-                    <User size={14} className="text-primary-600" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border-hi bg-ink-300">
+                    <User size={14} className="text-primary-300" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-txt-1">
@@ -138,7 +138,7 @@ export const AttendanceTable = memo(function AttendanceTable({
               </div>
 
               <div className="flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary-50 text-primary-700 rounded font-medium">
+                <span className="inline-flex items-center gap-1 rounded border border-border-hi bg-ink-300 px-2 py-0.5 font-medium text-primary-300">
                   {t("attendanceTable.colSession")}&nbsp;#{a.session.sessionNumber}
                 </span>
                 <span className="text-txt-3">

@@ -195,12 +195,21 @@ export function PostEditor({ content, onChange, readOnly = false, placeholder = 
         </ToolbarButton>
       </div>
 
-      {/* Editor area */}
-      <EditorContent
-        editor={editor}
-        className="tiptap-editor px-3 py-3 min-h-48 max-h-128 overflow-y-auto text-sm"
+      {/* Editor area — clicking anywhere in the padded area focuses the editor
+          (not just the first line). Clicks that land inside the ProseMirror
+          content keep their natural caret placement. */}
+      <div
+        className="tiptap-editor px-3 py-3 min-h-48 max-h-128 overflow-y-auto text-sm cursor-text"
         style={{ color: "var(--color-txt-1)" }}
-      />
+        onMouseDown={(e) => {
+          if (!(e.target as HTMLElement).closest(".ProseMirror")) {
+            e.preventDefault();
+            editor.chain().focus("end").run();
+          }
+        }}
+      >
+        <EditorContent editor={editor} />
+      </div>
     </div>
   );
 }

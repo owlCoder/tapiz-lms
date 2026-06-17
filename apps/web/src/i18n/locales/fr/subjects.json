@@ -424,6 +424,8 @@
       "startInFuture": "L'heure de début doit être dans le futur.",
       "createError": "Échec de la création du créneau de consultation.",
       "editTitle": "Modifier le créneau de consultation",
+      "saveEdit": "Enregistrer les modifications",
+      "savingEdit": "Enregistrement...",
       "updateError": "Échec de la modification du créneau de consultation."
     }
   },

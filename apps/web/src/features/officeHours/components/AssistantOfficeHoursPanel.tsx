@@ -92,7 +92,7 @@ export function AssistantOfficeHoursPanel() {
       {isLoading && (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-4 space-y-3">
+            <div key={i} className="border border-border-hi bg-ink-300 px-4 py-4 space-y-3">
               <div className="flex items-start gap-3">
                 <Skeleton className="h-9 w-9 shrink-0" />
                 <div className="flex-1 space-y-2">

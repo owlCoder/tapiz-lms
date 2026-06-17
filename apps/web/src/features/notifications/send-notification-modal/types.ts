@@ -4,6 +4,8 @@ import type { StudentSubject } from "../../../shared/models/StudentSubject";
 export interface SendNotificationModalProps {
   subjectId?: number;
   subjectName?: string;
+  /** Controls the SidePanel open/close (drives the slide animation). Defaults to true. */
+  isOpen?: boolean;
   onClose: () => void;
 }
 

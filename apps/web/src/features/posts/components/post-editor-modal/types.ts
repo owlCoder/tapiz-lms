@@ -5,6 +5,8 @@ import type { PostDetailDto } from "../../models/PostDetailDto";
 export interface PostEditorModalProps {
   subjectId: number;
   post?: PostDetailDto | null;
+  /** Controls the SidePanel open/close (drives the slide animation). Defaults to true. */
+  isOpen?: boolean;
   onClose: () => void;
 }
 

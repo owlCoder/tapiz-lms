@@ -93,7 +93,7 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
       footer={
         <div className="flex gap-2">
           <Button type="button" fullWidth icon={<Icon.Check size={14} />} loading={isPending} onClick={handleSubmit}>
-            {isPending ? t("officeHours.form.saving") : t("officeHours.form.save")}
+            {isPending ? t("officeHours.form.savingEdit") : t("officeHours.form.saveEdit")}
           </Button>
           <Button type="button" variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={() => onDone(false)}>
             {t("officeHours.form.cancel")}
@@ -102,20 +102,21 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
       }
     >
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
+        {subjects.length > 0 && (
+          <div>
+            <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
+            <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls}>
+              <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {subjects.length > 0 && (
-            <div className="sm:col-span-1">
-              <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
-              <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls}>
-                <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
-                {subjects.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
           <div>
             <label className={labelCls}>{t("officeHours.form.startsAtLabel")}</label>
             <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} required />

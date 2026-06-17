@@ -10,7 +10,7 @@ export function PracticalActivityListSkeleton() {
       {[0, 1, 2].map((index) => (
         <div
           key={index}
-          className="border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-4 py-3"
+          className="border border-border-hi bg-ink-300 px-4 py-3"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 space-y-2">

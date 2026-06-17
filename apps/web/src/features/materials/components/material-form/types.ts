@@ -5,6 +5,8 @@ import type { MaterialDetailDto } from "../../models/MaterialDetailDto";
 export interface MaterialFormProps {
   subjectId: number;
   material?: MaterialDetailDto | null;
+  /** Controls the SidePanel open/close (drives the slide animation). Defaults to true. */
+  isOpen?: boolean;
   onDone: () => void;
   onCancel: () => void;
   invalidateKey: readonly unknown[];

@@ -47,6 +47,7 @@ export function PracticalActivityList({ subjectId }: PracticalActivityListProps)
 
       {manager.formMode && (
         <PracticalActivityForm
+          isOpen
           mode={manager.formMode}
           form={manager.form}
           isPending={manager.isFormPending}
