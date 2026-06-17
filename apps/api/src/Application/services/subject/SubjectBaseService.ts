@@ -84,7 +84,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     const activeCount = allSubjects.filter((s) => s.isActive).length;
     const maxSubjects = await this.resolveMaxSubjects(plan);
     if (Number.isFinite(maxSubjects) && activeCount >= maxSubjects)
-      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED);
+      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED, { count: maxSubjects });
 
     const nextOrder = allSubjects.length;
 
@@ -184,7 +184,7 @@ export class SubjectBaseService implements ISubjectBaseService {
     const activeCount = allResult.ok ? allResult.value.filter((s) => s.isActive).length : 0;
     const maxSubjects = await this.resolveMaxSubjects(plan);
     if (Number.isFinite(maxSubjects) && activeCount >= maxSubjects)
-      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED);
+      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED, { count: maxSubjects });
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;
