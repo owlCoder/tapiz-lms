@@ -121,7 +121,7 @@ export class QuestionBankRepository implements IQuestionBankReadRepository, IQue
     try {
       if (!await assistantOwnsBank(this.db, id, assistantId)) return Ok(false);
       if (await hasRecentActiveAttemptsForBank(this.db, id)) {
-        return Err("Banka pitanja je zaključana jer student trenutno rješava kviz", StatusByCode[ErrorCode.VALIDATION]);
+        return ErrCode(MessageCode.QUESTION_BANK_LOCKED);
       }
 
       await deleteBankGraph(this.db, id);

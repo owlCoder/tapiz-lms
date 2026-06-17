@@ -3,8 +3,8 @@ import type { ISessionBaseRepository } from "../../../Domain/repositories/sessio
 import type { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
 import type { Attendance } from "../../../Domain/models/Attendance";
 import type { Session } from "../../../Domain/models/Session";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Err, Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
 
 export class AttendanceAccessService {
   constructor(
@@ -26,7 +26,7 @@ export class AttendanceAccessService {
     const session = sessionResult.value;
     if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
     if (session.subject?.id !== subjectId) {
-      return Err("Termin ne pripada ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.SLOT_NOT_BELONG_TO_SUBJECT);
     }
     return Ok(session);
   }
@@ -35,7 +35,7 @@ export class AttendanceAccessService {
     const attendanceResult = await this.attendanceBaseRepo.findById(attendanceId);
     if (!attendanceResult.ok) return attendanceResult;
     const attendance = attendanceResult.value;
-    if (!attendance) return Err("Prisustvo nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!attendance) return ErrCode(MessageCode.ATTENDANCE_NOT_FOUND);
     if (attendance.session.subject?.id !== subjectId) {
       return ErrCode(MessageCode.ACCESS_DENIED);
     }

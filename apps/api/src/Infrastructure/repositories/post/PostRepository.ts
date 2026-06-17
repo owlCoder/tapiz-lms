@@ -192,7 +192,7 @@ export class PostRepository implements IPostRepository {
         .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)))
         .returning();
 
-      if (!row) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!row) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToPost(row));
     } catch {
       return Err("Greška pri ažuriranju objave", StatusByCode[ErrorCode.INTERNAL]);
@@ -236,7 +236,7 @@ export class PostRepository implements IPostRepository {
         .set({ publishAt, notifyOnPublish, publishToAllGroups, updatedAt: new Date() })
         .where(and(eq(posts.id, id), eq(posts.assistant_id, assistantId)))
         .returning();
-      if (!row) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!row) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
       return Ok(rowToPost(row));
     } catch {
       return Err("Greška pri zakazivanju objave", StatusByCode[ErrorCode.INTERNAL]);

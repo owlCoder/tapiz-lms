@@ -5,8 +5,8 @@ import type { IAuditService } from "../../../Domain/services/audit/IAuditService
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
 import type { License, LicenseBoundType, EffectiveLicenseSnapshot } from "../../../Domain/models/License";
 import type { IssueLicenseDto, ActivateLicenseDto, AdminActivateLicenseDto, ExtendLicenseDto, RevokeLicenseDto, LicenseListQueryDto, LicenseActionResultDto, SendLicenseDto } from "../../../Domain/dto/license/licenseDtos";
-import { Err, Ok, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { LicenseMailClient } from "./LicenseMailClient";
 import { LicenseAuditLogger } from "./LicenseAuditLogger";
 import { LicenseIssuanceService } from "./LicenseIssuanceService";
@@ -44,7 +44,7 @@ export class LicenseService implements ILicenseService {
   async getLicense(id: number): Promise<Result<License>> {
     const result = await this.licenseRepo.findById(id);
     if (!result.ok) return result;
-    if (!result.value) return Err("Licenca nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
     return Ok(result.value);
   }
 

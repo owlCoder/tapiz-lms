@@ -9,8 +9,8 @@ import type { FacultyManager } from "../../../Domain/models/FacultyManager";
 import type { IAdminService } from "../../../Domain/services/admin/IAdminService";
 import type { CreateFacultyManagerDto } from "../../../Domain/dto/admin/CreateFacultyManagerDto";
 import type { InstitutionLinkDto } from "../../../Domain/dto/common/InstitutionLinkDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
 import { PageQuery } from "../../../shared/pagination";
 
 export class AdminService implements IAdminService {
@@ -34,7 +34,7 @@ export class AdminService implements IAdminService {
   async createFacultyManager(data: CreateFacultyManagerDto): Promise<Result<FacultyManager>> {
     const facultyResult = await this.facultyRepo.findById(data.facultyId);
     if (!facultyResult.ok) return facultyResult;
-    if (!facultyResult.value) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!facultyResult.value) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
 
     const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
     return this.facultyManagerRepo.create({
@@ -56,7 +56,7 @@ export class AdminService implements IAdminService {
   async resetFacultyManagerPassword(id: number): Promise<Result<{ temporaryPassword: string }>> {
     const managerResult = await this.facultyManagerRepo.findById(id);
     if (!managerResult.ok) return managerResult;
-    if (!managerResult.value) return Err("Menadžer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!managerResult.value) return ErrCode(MessageCode.MANAGER_NOT_FOUND);
 
     const temporaryPassword = randomBytes(12).toString("base64url");
 

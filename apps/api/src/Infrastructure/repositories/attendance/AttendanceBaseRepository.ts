@@ -6,8 +6,8 @@ import { Student } from "../../../Domain/models/Student";
 import { Session } from "../../../Domain/models/Session";
 import { Subject } from "../../../Domain/models/Subject";
 import { IAttendanceBaseRepository } from "../../../Domain/repositories/attendance/IAttendanceBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 // Safe columns — never read passwordHash / sensitive auth fields for attendance display
 const STUDENT_SAFE_COLS = {
@@ -207,7 +207,7 @@ export class AttendanceBaseRepository implements IAttendanceBaseRepository {
         .values({ student_id: student.id, session_id: session.id })
         .onConflictDoNothing()
         .returning();
-      if (rows.length === 0) return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
+      if (rows.length === 0) return ErrCode(MessageCode.ATTENDANCE_ALREADY_RECORDED);
       return Ok(buildAttendance(rows[0], student as Partial<typeof students.$inferSelect>, session as Partial<typeof sessions.$inferSelect>));
     } catch {
       return Err("Greška pri čuvanju prisustva", StatusByCode[ErrorCode.INTERNAL]);

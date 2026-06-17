@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
 import type { IQuestionTagRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionTagRepository";
 import type { IQuestionRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionRepository";
@@ -18,14 +18,14 @@ export class QuestionTagService implements IQuestionTagService {
   async listTags(bankId: number, assistantId: number): Promise<Result<QuestionTag[]>> {
     const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.tagRepo.listByBank(bankId);
   }
 
   async createTag(bankId: number, assistantId: number, name: string, color = "#6366f1"): Promise<Result<QuestionTag>> {
     const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     return this.tagRepo.create(bankId, name, color);
   }
 
@@ -55,7 +55,7 @@ export class QuestionTagService implements IQuestionTagService {
   ): Promise<Result<QuestionDrawDto[]>> {
     const ownerResult = await this.bankRepo.isOwner(bankId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Banka nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
 
     const idSet = new Set<number>();
     for (const { tagId, count } of distribution) {

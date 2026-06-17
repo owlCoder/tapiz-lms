@@ -1,11 +1,11 @@
-import { Result, Ok, Err } from "../../../shared/result";
+import { Result, Ok, ErrCode } from "../../../shared/result";
 import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
 import { IFormPublicRepository } from "../../../Domain/repositories/form/IFormPublicRepository";
 import { IFormBaseRepository } from "../../../Domain/repositories/form/IFormBaseRepository";
 import { IFormResponseService, FormResponseStatsDto } from "../../../Domain/services/form/IFormResponseService";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { MessageCode } from "../../../shared/errorCode";
 
 export class FormResponseService implements IFormResponseService {
   constructor(
@@ -17,14 +17,14 @@ export class FormResponseService implements IFormResponseService {
   async getResponses(formId: number, assistantId: number): Promise<Result<{ questions: FormQuestionDto[]; responses: FormResponseDto[] } | null>> {
     const ownerCheck = await this.formBaseRepo.findByIdForAssistant(formId, assistantId);
     if (!ownerCheck.ok) return ownerCheck;
-    if (!ownerCheck.value) return Err("Forma nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerCheck.value) return ErrCode(MessageCode.FORM_NOT_FOUND_OR_FORBIDDEN);
     return this.formResponseRepo.getResponses(formId);
   }
 
   async getResponseStats(formId: number, assistantId: number): Promise<Result<FormResponseStatsDto | null>> {
     const ownerCheck = await this.formBaseRepo.findByIdForAssistant(formId, assistantId);
     if (!ownerCheck.ok) return ownerCheck;
-    if (!ownerCheck.value) return Err("Forma nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerCheck.value) return ErrCode(MessageCode.FORM_NOT_FOUND_OR_FORBIDDEN);
     return this._buildStats(formId);
   }
 

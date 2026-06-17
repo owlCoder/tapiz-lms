@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
 import type { IQuizAttemptRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizAttemptRepository";
 import type { QuizResultsSummaryDto } from "../../../Domain/dto/knowledge/QuizDto";
@@ -21,7 +21,7 @@ export class QuizAnalyticsService implements IQuizAnalyticsService {
   async getResults(quizId: number, assistantId: number): Promise<Result<QuizResultsSummaryDto>> {
     const ownerResult = await this.quizReadRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
     const [quizResult, submissionsResult] = await Promise.all([
       this.quizReadRepo.findById(quizId),
       this.quizAttemptRepo.findSubmissions(quizId),
@@ -39,7 +39,7 @@ export class QuizAnalyticsService implements IQuizAnalyticsService {
   async getQuestionStats(quizId: number, assistantId: number): Promise<Result<QuestionStatsDto>> {
     const ownerResult = await this.quizReadRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
 
     const submissionsResult = await this.quizAttemptRepo.findSubmissions(quizId);
     if (!submissionsResult.ok) return submissionsResult;

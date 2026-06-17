@@ -3,8 +3,8 @@ import type { Db } from "../../db/index";
 import { quizAttempts, questions } from "../../db/schema";
 import type { QuizAttempt } from "../../../Domain/models/QuizAttempt";
 import type { AttemptQuestionDto, SubmitAnswerDto } from "../../../Domain/dto/knowledge/QuizDto";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Ok, Err, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { rowToAttempt } from "./quizAttemptHelpers";
 import { getValkeyClient } from "../../cache/valkeyClient";
@@ -141,7 +141,7 @@ export class QuizAttemptLifecycleRepository {
       return Ok(rowToAttempt(row));
     } catch (err: unknown) {
       if (isDuplicateKeyError(err)) {
-        return Err("Kviz je već aktivan, osvežite stranicu", 409);
+        return ErrCode(MessageCode.QUIZ_ALREADY_ACTIVE);
       }
       this.logger.error("[QuizAttemptLifecycleRepository.createAttempt]", err);
       return Err("Greška pri pokretanju kviza", StatusByCode[ErrorCode.INTERNAL]);
@@ -160,7 +160,7 @@ export class QuizAttemptLifecycleRepository {
   async findAttemptQuestions(attemptId: number): Promise<Result<AttemptQuestionDto[]>> {
     try {
       const questions = await findAttemptQuestionsWithCache(this.db, attemptId);
-      if (questions === null) return Err("Pokušaj nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (questions === null) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND);
       return Ok(questions);
     } catch (err) {
       this.logger.error("[QuizAttemptLifecycleRepository.findAttemptQuestions]", err);
@@ -171,7 +171,7 @@ export class QuizAttemptLifecycleRepository {
   async saveDraft(attemptId: number, studentId: number, answers: Record<number, number[]>): Promise<Result<void>> {
     try {
       const saved = await saveDraftWithFallback(this.db, attemptId, studentId, answers, DRAFT_TTL_S);
-      if (!saved) return Err("Pokušaj nije pronađen ili je već predat", StatusByCode[ErrorCode.FORBIDDEN]);
+      if (!saved) return ErrCode(MessageCode.ATTEMPT_NOT_FOUND_OR_SUBMITTED);
       return Ok(undefined);
     } catch (dbErr) {
       this.logger.error("[QuizAttemptLifecycleRepository.saveDraft]", dbErr);
@@ -183,7 +183,7 @@ export class QuizAttemptLifecycleRepository {
     try {
       const updateResult = await submitAttemptTransaction(this.db, attemptId, studentId, score, maxScore, answers);
       if (!updateResult) {
-        return Err("Pokušaj nije pronađen ili je već predat", StatusByCode[ErrorCode.VALIDATION]);
+        return ErrCode(MessageCode.ATTEMPT_NOT_FOUND_OR_SUBMITTED);
       }
 
       // Invalidate attempt-questions cache — attempt is now immutable; no more resume calls expected.

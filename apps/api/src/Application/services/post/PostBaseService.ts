@@ -1,5 +1,5 @@
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { Post } from "../../../Domain/models/Post";
 import type { PostDetailDto } from "../../../Domain/dto/posts/PostDetailDto";
 import type { PostPage } from "../../../Domain/repositories/post/IPostRepository";
@@ -18,13 +18,13 @@ export class PostBaseService implements IPostBaseService {
   async getById(id: number): Promise<Result<PostDetailDto>> {
     const result = await this.postRepo.findById(id);
     if (!result.ok) return result;
-    if (!result.value) return Err("Objava nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.POST_NOT_FOUND);
     return Ok(result.value);
   }
 
   async create(assistantId: number, subjectId: number, dto: CreatePostDto): Promise<Result<Post>> {
     if (dto.publishAt && dto.expiresAt && dto.expiresAt <= dto.publishAt) {
-      return Err("Datum isteka mora biti posle datuma objave", 400);
+      return ErrCode(MessageCode.EXPIRY_BEFORE_PUBLISH);
     }
 
     return this.postRepo.create(assistantId, subjectId, {
@@ -42,10 +42,10 @@ export class PostBaseService implements IPostBaseService {
   async update(assistantId: number, id: number, dto: UpdatePostDto): Promise<Result<Post>> {
     const ownerResult = await this.postRepo.isOwner(id, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
     const currentResult = await this.postRepo.findById(id);
     if (!currentResult.ok) return currentResult;
-    if (!currentResult.value) return Err("Objava nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!currentResult.value) return ErrCode(MessageCode.POST_NOT_FOUND);
 
     const patch: UpdatePostDto = {};
     if (dto.title              !== undefined) patch.title              = dto.title.trim();
@@ -60,7 +60,7 @@ export class PostBaseService implements IPostBaseService {
     const nextPublishAt = patch.publishAt !== undefined ? patch.publishAt : currentResult.value.publishAt;
     const nextExpiresAt = patch.expiresAt !== undefined ? patch.expiresAt : currentResult.value.expiresAt;
     if (nextPublishAt && nextExpiresAt && nextExpiresAt <= nextPublishAt) {
-      return Err("Datum isteka mora biti posle datuma objave", 400);
+      return ErrCode(MessageCode.EXPIRY_BEFORE_PUBLISH);
     }
 
     return this.postRepo.update(id, assistantId, patch);
@@ -69,14 +69,14 @@ export class PostBaseService implements IPostBaseService {
   async schedule(assistantId: number, id: number, publishAt: Date | null, notifyOnPublish: boolean, publishToAllGroups: boolean): Promise<Result<Post>> {
     const ownerResult = await this.postRepo.isOwner(id, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
     return this.postRepo.schedule(id, assistantId, publishAt, notifyOnPublish, publishToAllGroups);
   }
 
   async delete(assistantId: number, id: number): Promise<Result<void>> {
     const result = await this.postRepo.delete(id, assistantId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Objava nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!result.value) return ErrCode(MessageCode.POST_NOT_FOUND_OR_FORBIDDEN);
     return Ok(undefined);
   }
 }

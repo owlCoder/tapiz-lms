@@ -3,8 +3,8 @@ import type { QRGenerateResult } from "../../../Domain/dto/common/QRGenerateResu
 import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import type { Session } from "../../../Domain/models/Session";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Err, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../shared/result";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
@@ -96,12 +96,12 @@ export class SessionBaseService implements ISessionBaseService {
     if (!sessionResult.ok) return sessionResult;
     const session = sessionResult.value;
     if (!session) return ErrCode(MessageCode.SLOT_NOT_FOUND);
-    if (!session.isActive) return Err("Termin nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!session.isActive) return ErrCode(MessageCode.SLOT_NOT_ACTIVE);
     const accessResult = await this.accessService.ensureAssistantSessionAccess(assistantId, sessionId);
     if (!accessResult.ok) return accessResult;
 
     const secondsLeft = Math.floor((new Date(session.qrExpiresAt).getTime() - Date.now()) / 1000);
-    if (secondsLeft <= 0) return Err("Sesija je istekla", StatusByCode[ErrorCode.VALIDATION]);
+    if (secondsLeft <= 0) return ErrCode(MessageCode.SESSION_EXPIRED);
 
     session.qrToken = crypto.randomUUID();
     const updateResult = await this.sessionRepo.update(session);

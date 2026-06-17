@@ -1,4 +1,4 @@
-import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { Result, Ok, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { Material } from "../../../Domain/models/Material";
 import type { MaterialDetailDto } from "../../../Domain/dto/materials/MaterialDetailDto";
@@ -28,7 +28,7 @@ export class MaterialBaseService implements IMaterialBaseService {
 
   async create(assistantId: number, subjectId: number, dto: CreateMaterialDto): Promise<Result<Material>> {
     if (dto.publishAt && dto.expiresAt && dto.expiresAt <= dto.publishAt) {
-      return Err("Datum isteka mora biti posle datuma objave", 400);
+      return ErrCode(MessageCode.EXPIRY_BEFORE_PUBLISH);
     }
 
     return this.materialRepo.create(assistantId, subjectId, {
@@ -65,7 +65,7 @@ export class MaterialBaseService implements IMaterialBaseService {
     const nextPublishAt = patch.publishAt !== undefined ? patch.publishAt : currentResult.value.publishAt;
     const nextExpiresAt = patch.expiresAt !== undefined ? patch.expiresAt : currentResult.value.expiresAt;
     if (nextPublishAt && nextExpiresAt && nextExpiresAt <= nextPublishAt) {
-      return Err("Datum isteka mora biti posle datuma objave", 400);
+      return ErrCode(MessageCode.EXPIRY_BEFORE_PUBLISH);
     }
 
     return this.materialRepo.update(id, assistantId, patch);

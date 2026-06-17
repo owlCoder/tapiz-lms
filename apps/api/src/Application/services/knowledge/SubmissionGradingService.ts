@@ -24,22 +24,22 @@ export class SubmissionGradingService implements ISubmissionGradingService {
   ): Promise<Result<SubmissionFile>> {
     const activityResult = await this.repo.findById(activityId);
     if (!activityResult.ok) return activityResult;
-    if (!activityResult.value) return Err("Aktivnost nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!activityResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
 
     const activity = activityResult.value;
     const now = new Date();
 
     if (activity.uploadsOpenAt && now < activity.uploadsOpenAt)
-      return Err("Upload još nije otvoren", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.UPLOAD_NOT_OPEN);
     if (activity.uploadsCloseAt && now > activity.uploadsCloseAt)
-      return Err("Upload je zatvoren", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.UPLOAD_CLOSED);
 
     const maxBytes = activity.maxFileSizeMb * 1024 * 1024;
     if (buffer.byteLength > maxBytes)
-      return Err(`Fajl ne sme biti veći od ${activity.maxFileSizeMb} MB`, StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: activity.maxFileSizeMb });
 
     if (activity.allowedMimeTypes.length > 0 && !activity.allowedMimeTypes.includes(mimeType))
-      return Err("Ovaj tip fajla nije dozvoljen", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_FILE_TYPE);
 
     const submissionResult = await this.repo.findOrCreateSubmission(activityId, studentId);
     if (!submissionResult.ok) return submissionResult;
@@ -58,22 +58,22 @@ export class SubmissionGradingService implements ISubmissionGradingService {
   async deleteSubmissionFile(studentId: number, activityId: number, fileId: number): Promise<Result<void>> {
     const activityResult = await this.repo.findById(activityId);
     if (!activityResult.ok) return activityResult;
-    if (!activityResult.value) return Err("Aktivnost nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!activityResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
 
     const activity = activityResult.value;
     const now = new Date();
     if (activity.uploadsCloseAt && now > activity.uploadsCloseAt)
-      return Err("Upload je zatvoren, fajlove više nije moguće brisati", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.UPLOAD_CLOSED_CANNOT_DELETE);
 
     const submissionResult = await this.repo.findSubmission(activityId, studentId);
     if (!submissionResult.ok) return submissionResult;
-    if (!submissionResult.value) return Err("Nemate predaju za ovu aktivnost", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!submissionResult.value) return ErrCode(MessageCode.NO_SUBMISSION_FOR_ACTIVITY);
 
     const fileResult = await this.repo.findSubmissionFile(fileId);
     if (!fileResult.ok) return fileResult;
     if (!fileResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
     if (fileResult.value.submission_id !== submissionResult.value.id)
-      return Err("Fajl ne pripada vašoj predaji", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.FILE_WRONG_SUBMISSION);
 
     try { await this.storage.delete(fileResult.value.fileId); } catch (e) {
       this.logger.warn("[SubmissionGradingService.deleteSubmissionFile] storage delete failed (best-effort)", { fileId, error: e });
@@ -95,7 +95,7 @@ export class SubmissionGradingService implements ISubmissionGradingService {
 
     if (requesterRole === "student") {
       if (submResult.value.student_id !== requesterId)
-        return Err("Nemate dozvolu za ovaj fajl", StatusByCode[ErrorCode.FORBIDDEN]);
+        return ErrCode(MessageCode.ACCESS_DENIED);
     } else {
       const ownerResult = await this.repo.isOwner(submResult.value.activity_id, requesterId);
       if (!ownerResult.ok) return ownerResult;
@@ -118,18 +118,18 @@ export class SubmissionGradingService implements ISubmissionGradingService {
   async getAllSubmissions(assistantId: number, activityId: number): Promise<Result<SubmissionDto[]>> {
     const ownerResult = await this.repo.isOwner(activityId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Aktivnost nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
     return this.repo.findAllSubmissions(activityId);
   }
 
   async gradeSubmission(assistantId: number, submissionId: number, dto: GradeSubmissionDto): Promise<Result<void>> {
     const submResult = await this.repo.findSubmissionById(submissionId);
     if (!submResult.ok) return submResult;
-    if (!submResult.value) return Err("Predaja nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!submResult.value) return ErrCode(MessageCode.SUBMISSION_NOT_FOUND);
 
     const ownerResult = await this.repo.isOwner(submResult.value.activity_id, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Nemate dozvolu za ovu aktivnost", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.ACCESS_DENIED);
 
     return this.repo.gradeSubmission(submissionId, dto);
   }

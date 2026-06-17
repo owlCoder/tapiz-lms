@@ -2,8 +2,8 @@ import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/su
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { CreateSubjectDto } from "../../../Domain/dto/subject/CreateSubjectDto";
 import { Subject } from "../../../Domain/models/Subject";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
-import { Result, Err, Ok, resultErrorMessage, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, resultErrorMessage, ErrCode } from "../../../shared/result";
 import { ISubjectBaseService } from "../../../Domain/services/subject/ISubjectBaseService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { getOrSet, invalidatePattern } from "../../../Infrastructure/cache/cacheHelper";
@@ -61,11 +61,11 @@ export class SubjectBaseService implements ISubjectBaseService {
 
   async create(assistantId: number, dto: CreateSubjectDto, plan: PlanType = "starter"): Promise<Result<Subject>> {
     if (!dto.name?.trim() || !dto.code?.trim())
-      return Err("Naziv i šifra predmeta su obavezni", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.SUBJECT_NAME_AND_CODE_REQUIRED);
 
     const academicYear = dto.academicYear?.trim() || getCurrentAcademicYear();
     if (!isValidAcademicYear(academicYear))
-      return Err("Akademska godina mora biti u formatu 20YY/20YY (npr. 2024/2025)", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_ACADEMIC_YEAR_FORMAT);
 
     const name = dto.name.trim();
     const code = dto.code.trim().toUpperCase();
@@ -77,14 +77,14 @@ export class SubjectBaseService implements ISubjectBaseService {
     ]);
     if (!existingResult.ok) return existingResult;
     if (existingResult.value)
-      return Err("Predmet sa istim nazivom, šifrom i akademskom godinom već postoji", StatusByCode[ErrorCode.CONFLICT]);
+      return ErrCode(MessageCode.SUBJECT_ALREADY_EXISTS);
     if (!assistantResult.ok) return assistantResult;
 
     const allSubjects = allResult.ok ? allResult.value : [];
     const activeCount = allSubjects.filter((s) => s.isActive).length;
     const maxSubjects = await this.resolveMaxSubjects(plan);
     if (Number.isFinite(maxSubjects) && activeCount >= maxSubjects)
-      return Err(`Dostigli ste maksimalan broj aktivnih predmeta (${maxSubjects}) za vaš plan. Nadogradite plan za više predmeta.`, StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED);
 
     const nextOrder = allSubjects.length;
 
@@ -121,14 +121,14 @@ export class SubjectBaseService implements ISubjectBaseService {
     const newYear = dto.academicYear?.trim() ?? subject.academicYear;
 
     if (dto.academicYear && !isValidAcademicYear(newYear))
-      return Err("Akademska godina mora biti u formatu 20YY/20YY", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_ACADEMIC_YEAR_FORMAT);
 
     const keyChanged = newName !== subject.name || newCode !== subject.code || newYear !== subject.academicYear;
     if (keyChanged) {
       const existingResult = await this.subjectRepo.findByNameCodeYear(newName, newCode, newYear);
       if (!existingResult.ok) return existingResult;
       if (existingResult.value && existingResult.value.id !== subjectId)
-        return Err("Predmet sa istim nazivom, šifrom i akademskom godinom već postoji", StatusByCode[ErrorCode.CONFLICT]);
+        return ErrCode(MessageCode.SUBJECT_ALREADY_EXISTS);
     }
 
     subject.name = newName;
@@ -144,13 +144,13 @@ export class SubjectBaseService implements ISubjectBaseService {
 
   async reorder(assistantId: number, orderedIds: number[]): Promise<Result<void>> {
     if (!Array.isArray(orderedIds) || orderedIds.length === 0)
-      return Err("Lista predmeta je prazna", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.SUBJECT_LIST_EMPTY);
 
     const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
     if (!allResult.ok) return allResult;
     const ownedIds = new Set(allResult.value.map((s) => s.id));
     if (!orderedIds.every((id) => ownedIds.has(id)))
-      return Err("Jedan ili više predmeta ne pripada vašem nalogu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.SUBJECT_DOES_NOT_BELONG);
 
     const result = await this.subjectRepo.reorder(assistantId, orderedIds);
     if (result.ok) await invalidatePattern(cacheKey("subjects") + ":*");
@@ -179,12 +179,12 @@ export class SubjectBaseService implements ISubjectBaseService {
     const subject = subjectResult.value;
     if (!subject) return ErrCode(MessageCode.SUBJECT_NOT_FOUND);
     if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
-    if (subject.isActive) return Err("Predmet je već aktivan", StatusByCode[ErrorCode.CONFLICT]);
+    if (subject.isActive) return ErrCode(MessageCode.SUBJECT_ALREADY_ACTIVE);
     const allResult = await this.subjectRepo.findAllByAssistant(assistantId);
     const activeCount = allResult.ok ? allResult.value.filter((s) => s.isActive).length : 0;
     const maxSubjects = await this.resolveMaxSubjects(plan);
     if (Number.isFinite(maxSubjects) && activeCount >= maxSubjects)
-      return Err(`Dostigli ste maksimalan broj aktivnih predmeta (${maxSubjects}) za vaš plan. Nadogradite plan za više predmeta.`, StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.PLAN_SUBJECTS_LIMIT_REACHED);
     subject.isActive = true;
     const updateResult = await this.subjectRepo.update(subject);
     if (!updateResult.ok) return updateResult;

@@ -4,8 +4,8 @@ import { sessions, subjects } from "../../db/schema";
 import { Session } from "../../../Domain/models/Session";
 import { Subject } from "../../../Domain/models/Subject";
 import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 import { SessionType } from "../../../Domain/types";
 
 function rowToSession(row: typeof sessions.$inferSelect, subject?: Subject): Session {
@@ -90,7 +90,7 @@ export class SessionBaseRepository implements ISessionBaseRepository {
 
   async save(data: Partial<Session>): Promise<Result<Session>> {
     const subjectId = data.subject?.id ?? (data as unknown as { subject_id?: number }).subject_id;
-    if (!subjectId) return Err("Predmet je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!subjectId) return ErrCode(MessageCode.SUBJECT_REQUIRED);
 
     try {
       const insert: typeof sessions.$inferInsert = {

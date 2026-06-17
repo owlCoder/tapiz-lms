@@ -1,21 +1,21 @@
 import type { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { ErrCode, Ok, type Result } from "../../../shared/result";
 
 export function invalidQr(): Result<never> {
-  return Err("Neispravan QR kod", StatusByCode[ErrorCode.VALIDATION]);
+  return ErrCode(MessageCode.INVALID_QR_CODE);
 }
 
 export function expiredQr(): Result<never> {
-  return Err("QR kod je istekao. Zamolite asistenta da generiše novi.", StatusByCode[ErrorCode.GONE]);
+  return ErrCode(MessageCode.QR_CODE_EXPIRED);
 }
 
 export function notEnrolled(): Result<never> {
-  return Err("Niste upisani na ovaj predmet.", StatusByCode[ErrorCode.FORBIDDEN]);
+  return ErrCode(MessageCode.NOT_ENROLLED);
 }
 
 export function duplicateAttendance(): Result<never> {
-  return Err("Prisustvo je već evidentirano za ovaj termin", StatusByCode[ErrorCode.CONFLICT]);
+  return ErrCode(MessageCode.ATTENDANCE_ALREADY_RECORDED);
 }
 
 export function successScan(sessionNumber: number, recordedAt: Date): Result<ScanResult> {

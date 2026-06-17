@@ -28,7 +28,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   async getActivity(activityId: number): Promise<Result<PracticalActivityDetailDto>> {
     const result = await this.repo.findById(activityId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Aktivnost nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND);
     return Ok(result.value);
   }
 
@@ -39,7 +39,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   async updateActivity(assistantId: number, activityId: number, dto: UpdatePracticalActivityDto): Promise<Result<PracticalActivity>> {
     const ownerResult = await this.repo.isOwner(activityId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Aktivnost nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
     return this.repo.update(activityId, assistantId, dto);
   }
 
@@ -52,7 +52,7 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
 
     const result = await this.repo.delete(activityId, assistantId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Aktivnost nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!result.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
     return Ok(undefined);
   }
 
@@ -61,12 +61,12 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
     fileName: string, mimeType: string, buffer: Buffer,
   ): Promise<Result<ActivityAttachment>> {
     if (buffer.byteLength > MAX_TASK_FILE_SIZE) {
-      return Err("Fajl ne sme biti veći od 50 MB", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 50 });
     }
 
     const ownerResult = await this.repo.isOwner(activityId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Aktivnost nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
 
     let uploaded;
     try {
@@ -82,12 +82,12 @@ export class PracticalActivityBaseService implements IPracticalActivityService {
   async deleteAttachment(assistantId: number, activityId: number, attachmentId: number): Promise<Result<void>> {
     const ownerResult = await this.repo.isOwner(activityId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Aktivnost nije pronađena ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.ACTIVITY_NOT_FOUND_OR_FORBIDDEN);
 
     const attachResult = await this.repo.findAttachment(attachmentId);
     if (!attachResult.ok) return attachResult;
     if (!attachResult.value) return ErrCode(MessageCode.FILE_NOT_FOUND);
-    if (attachResult.value.activity_id !== activityId) return Err("Fajl ne pripada ovoj aktivnosti", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (attachResult.value.activity_id !== activityId) return ErrCode(MessageCode.FILE_WRONG_ACTIVITY);
 
     try { await this.storage.delete(attachResult.value.fileId); } catch (e) {
       this.logger.warn("[PracticalActivityBaseService.deleteAttachment] storage delete failed (best-effort)", { attachmentId, error: e });

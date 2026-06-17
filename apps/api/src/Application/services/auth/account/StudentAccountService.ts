@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
-import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
 import { ChangePasswordDto } from "../../../../Domain/dto/auth/ChangePasswordDto";
 import { RegisterStudentDto } from "../../../../Domain/dto/auth/RegisterStudentDto";
 import { UpdateStudentProfileDto } from "../../../../Domain/dto/auth/UpdateStudentProfileDto";
@@ -30,15 +30,15 @@ export class StudentAccountService implements IStudentAccountService {
     const emailLower = email.trim().toLowerCase();
     const isAcademicEmail = ALLOWED_STUDENT_EMAIL_SUFFIXES.some((suffix) => emailLower.endsWith(`.${suffix}`) || emailLower.endsWith(`@${suffix}`));
     if (!isAcademicEmail) {
-      return Err(`Email mora završavati na: ${ALLOWED_STUDENT_EMAIL_SUFFIXES.join(", ")}`, StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.EMAIL_DOMAIN_RESTRICTED, { domains: ALLOWED_STUDENT_EMAIL_SUFFIXES.join(", ") });
     }
     if (indexNumber < 1 || indexNumber > 300)
-      return Err("Broj indeksa mora biti između 1 i 300", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INDEX_RANGE_INVALID);
     const currentYear = new Date().getFullYear();
     if (enrollmentYear < 2012 || enrollmentYear > currentYear)
-      return Err(`Godina upisa mora biti između 2012 i ${currentYear}`, StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.ENROLLMENT_YEAR_INVALID, { maxYear: currentYear });
     if (password.length < 8)
-      return Err("Lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
 
     // Resolve study program → smer shortName (new flow), or use direct smer string (admin flow)
     let smer = smerDirect ?? "PR";
@@ -46,7 +46,7 @@ export class StudentAccountService implements IStudentAccountService {
       const spResult = await this.studyProgramRepo.findById(studyProgramId);
       if (!spResult.ok) return spResult;
       if (!spResult.value || !spResult.value.isActive) {
-        return Err("Izabrani smer nije pronađen ili nije aktivan", StatusByCode[ErrorCode.VALIDATION]);
+        return ErrCode(MessageCode.SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE);
       }
       smer = spResult.value.shortName;
     }
@@ -56,17 +56,17 @@ export class StudentAccountService implements IStudentAccountService {
       this.studentRepo.findByIndexNumber(smer, indexNumber, enrollmentYear),
     ]);
     if (!emailResult.ok) return emailResult;
-    if (emailResult.value) return Err("Email je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
+    if (emailResult.value) return ErrCode(MessageCode.EMAIL_ALREADY_IN_USE);
     if (!indexResult.ok) return indexResult;
     // A matching index is normally a conflict. allowDuplicateIndex is an explicit
     // admin override for the rare but valid case of two students sharing the same
     // (smer, indexNumber, enrollmentYear) — it bypasses both this check and the
     // partial unique index (which excludes allowDuplicateIndex = TRUE rows).
     if (indexResult.value && !allowDuplicateIndex)
-      return Err("Broj indeksa je već registrovan", StatusByCode[ErrorCode.CONFLICT]);
+      return ErrCode(MessageCode.INDEX_ALREADY_REGISTERED);
 
     if (grupa !== undefined && grupa !== null && (grupa < 1 || grupa > 100))
-      return Err("Broj grupe mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.GROUP_RANGE_INVALID);
 
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
     const saveResult = await this.studentRepo.save({
@@ -84,8 +84,8 @@ export class StudentAccountService implements IStudentAccountService {
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
-    if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
-    if (student.facultyId !== actorFacultyId) return Err("Nemate dozvolu da resetujete lozinku ovom studentu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!student) return ErrCode(MessageCode.STUDENT_NOT_FOUND);
+    if (student.facultyId !== actorFacultyId) return ErrCode(MessageCode.ACCESS_DENIED);
     return this.resetPassword(studentId);
   }
 
@@ -102,12 +102,12 @@ export class StudentAccountService implements IStudentAccountService {
 
   async changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> {
     if (dto.newPassword.length < 8)
-      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
     const match = await bcrypt.compare(dto.currentPassword, student.passwordHash);
-    if (!match) return Err("Trenutna lozinka nije ispravna", StatusByCode[ErrorCode.VALIDATION]);
+    if (!match) return ErrCode(MessageCode.CURRENT_PASSWORD_INCORRECT);
     student.passwordHash = await bcrypt.hash(dto.newPassword, SALT_ROUNDS);
     const updateResult = await this.studentRepo.update(student);
     if (!updateResult.ok) return updateResult;
@@ -129,7 +129,7 @@ export class StudentAccountService implements IStudentAccountService {
     if (dto.lastName?.trim()) student.lastName = dto.lastName.trim();
     if (dto.grupa !== undefined) {
       if (dto.grupa !== null && (dto.grupa < 1 || dto.grupa > 100))
-        return Err("Broj grupe mora biti između 1 i 100", StatusByCode[ErrorCode.VALIDATION]);
+        return ErrCode(MessageCode.GROUP_RANGE_INVALID);
       student.grupa = dto.grupa;
     }
     if (dto.universityId !== undefined) student.universityId = dto.universityId;
@@ -143,11 +143,11 @@ export class StudentAccountService implements IStudentAccountService {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return result;
     const student = result.value;
-    if (!student) return Err("Student nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!student) return ErrCode(MessageCode.STUDENT_NOT_FOUND);
     if (student.facultyId !== actorFacultyId) {
-      return Err("Student ne pripada vašem fakultetu", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.STUDENT_NOT_IN_FACULTY);
     }
-    if (student.isApproved) return Err("Nalog studenta je već odobren", StatusByCode[ErrorCode.CONFLICT]);
+    if (student.isApproved) return ErrCode(MessageCode.ACCOUNT_ALREADY_APPROVED);
     return this.studentRepo.setApproved(studentId, true);
   }
 
@@ -155,7 +155,7 @@ export class StudentAccountService implements IStudentAccountService {
     const result = await this.studentRepo.findByIdFull(studentId);
     if (!result.ok) return result;
     const match = await bcrypt.compare(password, result.value.passwordHash);
-    if (!match) return Err("Pogrešna lozinka", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!match) return ErrCode(MessageCode.INVALID_PASSWORD);
     const student = result.value;
     student.isActive = false;
     const updateResult = await this.studentRepo.update(student);
@@ -179,14 +179,14 @@ export class StudentAccountService implements IStudentAccountService {
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
     if (newPassword.length < 8)
-      return Err("Nova lozinka mora imati najmanje 8 karaktera", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
-    if (!raw) return Err("Token je nevažeći ili je istekao", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!raw) return ErrCode(MessageCode.INVALID_TOKEN);
     const { email, role } = JSON.parse(raw) as { email: string; role: string };
     // Check role BEFORE deleting — if this token belongs to another role,
     // return silently so the facade can pass it to the correct service.
-    if (role !== "student") return Err("Token nije validan za ovaj nalog", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (role !== "student") return ErrCode(MessageCode.INVALID_TOKEN_FOR_ACCOUNT);
     // Only delete once we know this service owns the token.
     await valkey.del(`pwd-reset:${token}`);
     const studentResult = await this.studentRepo.findByEmail(email);

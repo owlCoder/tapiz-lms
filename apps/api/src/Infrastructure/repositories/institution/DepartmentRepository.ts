@@ -3,8 +3,8 @@ import type { Db } from "../../db/index";
 import { departments } from "../../db/schema";
 import type { Department } from "../../../Domain/models/Department";
 import type { IDepartmentRepository } from "../../../Domain/repositories/institution/IDepartmentRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 function rowToDepartment(row: typeof departments.$inferSelect): Department {
   return {
@@ -55,7 +55,7 @@ export class DepartmentRepository implements IDepartmentRepository {
   async update(id: number, data: Partial<Omit<Department, "id" | "createdAt">>): Promise<Result<Department>> {
     try {
       const [row] = await this.db.update(departments).set(data).where(eq(departments.id, id)).returning();
-      if (!row) return Err("Departman nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!row) return ErrCode(MessageCode.DEPARTMENT_NOT_FOUND);
       return Ok(rowToDepartment(row));
     } catch {
       return Err("Greška pri ažuriranju departmana", StatusByCode[ErrorCode.INTERNAL]);

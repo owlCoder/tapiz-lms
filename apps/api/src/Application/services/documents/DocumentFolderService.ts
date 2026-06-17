@@ -6,8 +6,8 @@ import type {
   CreateFolderDto, UpdateFolderDto, MoveFolderDto,
 } from "../../../Domain/dto/documents/DocumentFolderDto";
 import type { ShareFolderDto } from "../../../Domain/dto/documents/DocumentShareDto";
-import { Ok, Err, isErr, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, isErr, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 
 const SORT_GAP = 100;
 
@@ -30,13 +30,13 @@ export class DocumentFolderService implements IDocumentFolderService {
     const parent = await this.repo.findById(parentId);
     if (isErr(parent)) return parent;
     if (!parent.value || parent.value.subject_id !== subjectId) {
-      return Err("Roditeljski folder nije pronađen u ovom predmetu", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.PARENT_FOLDER_NOT_FOUND);
     }
     if (parent.value.parent_id !== null) {
-      return Err("Dozvoljen je samo jedan nivo foldera", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.FOLDER_DEPTH_EXCEEDED);
     }
     if (parent.value.assistant_id !== assistantId) {
-      return Err("Nemate dozvolu za roditeljski folder", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     }
     return Ok(undefined);
   }
@@ -44,9 +44,9 @@ export class DocumentFolderService implements IDocumentFolderService {
   private async loadOwned(id: number, assistantId: number): Promise<Result<DocumentFolder>> {
     const found = await this.repo.findById(id);
     if (isErr(found)) return found;
-    if (!found.value) return Err("Folder nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!found.value) return ErrCode(MessageCode.FOLDER_NOT_FOUND);
     if (found.value.assistant_id !== assistantId) {
-      return Err("Nemate dozvolu za ovu radnju", StatusByCode[ErrorCode.FORBIDDEN]);
+      return ErrCode(MessageCode.ACCESS_DENIED);
     }
     return Ok(found.value);
   }
@@ -84,7 +84,7 @@ export class DocumentFolderService implements IDocumentFolderService {
     if (!access.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
 
     const parentId = dto.parentId ?? null;
-    if (parentId === id) return Err("Folder ne može biti svoj roditelj", StatusByCode[ErrorCode.VALIDATION]);
+    if (parentId === id) return ErrCode(MessageCode.FOLDER_SELF_PARENT);
     const parentOk = await this.validateParent(parentId, dto.subjectId, assistantId);
     if (isErr(parentOk)) return parentOk;
 
@@ -107,11 +107,11 @@ export class DocumentFolderService implements IDocumentFolderService {
     const owned = await this.loadOwned(folderId, ownerId);
     if (isErr(owned)) return owned;
     if (dto.assistantId === ownerId) {
-      return Err("Ne možete podeliti folder sa samim sobom", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.CANNOT_SHARE_WITH_SELF);
     }
     const member = await this.subjectAssistantRepo.hasAccess(dto.assistantId, owned.value.subject_id);
     if (isErr(member)) return member;
-    if (!member.value) return Err("Primalac nije član ovog predmeta", StatusByCode[ErrorCode.VALIDATION]);
+    if (!member.value) return ErrCode(MessageCode.RECIPIENT_NOT_ASSISTANT);
     return this.repo.upsertFolderShare(folderId, dto.assistantId, dto.permission, ownerId);
   }
 

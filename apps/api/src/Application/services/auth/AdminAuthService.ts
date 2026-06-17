@@ -1,6 +1,6 @@
 import type { Result } from "../../../shared/result";
-import { Err, Ok } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, Ok, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { ITwoFactorService, TotpSetupResult } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
@@ -28,13 +28,13 @@ export class AdminAuthService implements IAdminAuthService {
     if (role === "super_admin") {
       const result = await this.superAdminRepo.findById(userId);
       if (!result.ok) return result;
-      if (!result.value) return Err("Admin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!result.value) return ErrCode(MessageCode.ADMIN_NOT_FOUND);
       const { passwordHash: _, totpSecret: __, totpRecoveryCodes: ___, ...safe } = result.value;
       return Ok(safe as AdminProfileDto);
     }
     const result = await this.facultyManagerRepo.findById(userId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Menadžer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.MANAGER_NOT_FOUND);
     const { passwordHash: _, totpSecret: __, totpRecoveryCodes: ___, ...safe } = result.value;
     return Ok(safe as AdminProfileDto);
   }
@@ -43,11 +43,11 @@ export class AdminAuthService implements IAdminAuthService {
     let email: string;
     if (role === "faculty_manager") {
       const fmResult = await this.facultyManagerRepo.findById(userId);
-      if (!fmResult.ok || !fmResult.value) return Err("Menadžer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!fmResult.ok || !fmResult.value) return ErrCode(MessageCode.MANAGER_NOT_FOUND);
       email = fmResult.value.email;
     } else {
       const saResult = await this.superAdminRepo.findById(userId);
-      if (!saResult.ok || !saResult.value) return Err("Admin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!saResult.ok || !saResult.value) return ErrCode(MessageCode.ADMIN_NOT_FOUND);
       email = saResult.value.email;
     }
     return this.twoFactorService.initAdminTotpSetup(userId, email, role);
@@ -63,7 +63,7 @@ export class AdminAuthService implements IAdminAuthService {
         this.facultyManagerRepo.updateTotp(userId, secret, JSON.stringify(hashedCodes)),
         this.facultyManagerRepo.findById(userId),
       ]);
-      if (!fmResult.ok || !fmResult.value) return Err("Menadžer nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!fmResult.ok || !fmResult.value) return ErrCode(MessageCode.MANAGER_NOT_FOUND);
       const fm = fmResult.value;
       let fmPlan: "starter" | "pro" | "institution" = "starter";
       let facShortName: string | null = null, facName: string | null = null;
@@ -118,7 +118,7 @@ export class AdminAuthService implements IAdminAuthService {
       this.superAdminRepo.updateTotp(userId, secret, JSON.stringify(hashedCodes)),
       this.superAdminRepo.findById(userId),
     ]);
-    if (!saResult.ok || !saResult.value) return Err("Admin nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!saResult.ok || !saResult.value) return ErrCode(MessageCode.ADMIN_NOT_FOUND);
     const sa = saResult.value;
     const token = this.tokenService.generateToken(
       sa.id,

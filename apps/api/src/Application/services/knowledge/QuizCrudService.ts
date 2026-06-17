@@ -1,5 +1,5 @@
-import { Ok, Err, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Quiz } from "../../../Domain/models/Quiz";
 import type { IQuizReadRepository } from "../../../Domain/repositories/knowledge/quiz/IQuizReadRepository";
@@ -27,7 +27,7 @@ export class QuizCrudService implements IQuizCrudService {
   async getQuizDetail(quizId: number): Promise<Result<QuizDetailDto>> {
     const result = await this.quizReadRepo.findById(quizId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Kviz nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND);
     return Ok(result.value);
   }
 
@@ -38,7 +38,7 @@ export class QuizCrudService implements IQuizCrudService {
   async updateQuiz(assistantId: number, quizId: number, dto: UpdateQuizDto): Promise<Result<Quiz>> {
     const ownerResult = await this.quizReadRepo.isOwner(quizId, assistantId);
     if (!ownerResult.ok) return ownerResult;
-    if (!ownerResult.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!ownerResult.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
     const result = await this.quizWriteRepo.update(quizId, assistantId, dto);
     if (result.ok) {
       invalidate(quizDetailKey(quizId)).catch(() => {});
@@ -53,7 +53,7 @@ export class QuizCrudService implements IQuizCrudService {
   async deleteQuiz(assistantId: number, quizId: number): Promise<Result<void>> {
     const result = await this.quizWriteRepo.delete(quizId, assistantId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Kviz nije pronađen ili nemate dozvolu", StatusByCode[ErrorCode.FORBIDDEN]);
+    if (!result.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
     invalidate(quizDetailKey(quizId)).catch(() => {});
     invalidate(quizQuestionsKey(quizId)).catch(() => {});
     return Ok(undefined);

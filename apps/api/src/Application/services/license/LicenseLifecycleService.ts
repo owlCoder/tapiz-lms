@@ -1,8 +1,8 @@
 import type { EffectiveLicenseSnapshot, License, LicenseBoundType } from "../../../Domain/models/License";
 import type { ILicenseRepository } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { ActivateLicenseDto, ExtendLicenseDto, IssueLicenseDto, LicenseActionResultDto, RevokeLicenseDto } from "../../../Domain/dto/license/licenseDtos";
-import { Err, Ok, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Ok, ErrCode, type Result } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { invalidateLicenseSnapshot, subtractLicenseGracePeriod } from "../../../Infrastructure/cache/licenseCache";
 import { addDays } from "./licenseShared";
 import { LicenseAuditLogger } from "./LicenseAuditLogger";
@@ -19,17 +19,17 @@ export class LicenseLifecycleService {
 
   async activateLicense(input: ActivateLicenseDto, actorId?: number | null): Promise<Result<LicenseActionResultDto>> {
     const key = this.issuanceService.normalizeKey(input.key);
-    if (!this.issuanceService.isValidKeyFormat(key)) return Err("Format licencnog ključa nije validan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!this.issuanceService.isValidKeyFormat(key)) return ErrCode(MessageCode.INVALID_LICENSE_KEY);
     const binding = await this.snapshotService.ensureBinding(input.boundType, input.boundId);
     if (!binding.ok) return binding as Result<LicenseActionResultDto>;
     const found = await this.licenseRepo.findByKey(key);
     if (!found.ok) return found;
-    if (!found.value) return Err("Licenca nije pronađena", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!found.value) return ErrCode(MessageCode.LICENSE_NOT_FOUND);
     const license = found.value;
     if (license.status === "active" && license.boundType === input.boundType && license.boundId === input.boundId) {
       return Ok({ license, message: "Licenca je već aktivna" });
     }
-    if (license.status !== "unused") return Err("Licenca nije dostupna za aktivaciju", StatusByCode[ErrorCode.VALIDATION]);
+    if (license.status !== "unused") return ErrCode(MessageCode.LICENSE_NOT_AVAILABLE);
 
     if (license.supersedesLicenseId) {
       const old = await this.licenseRepo.findById(license.supersedesLicenseId);
@@ -64,7 +64,7 @@ export class LicenseLifecycleService {
   }
 
   async deactivateLicense(existing: License, actorId: number): Promise<Result<LicenseActionResultDto>> {
-    if (existing.status !== "active") return Err("Samo aktivna licenca može da se deaktivira", StatusByCode[ErrorCode.VALIDATION]);
+    if (existing.status !== "active") return ErrCode(MessageCode.ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE);
     const updated = await this.licenseRepo.update(existing.id, { status: "deactivated", revokedAt: new Date(), revokedReason: "deactivated" });
     if (!updated.ok) return updated;
     if (existing.boundType && existing.boundId) await this.snapshotService.syncBindingSnapshot(existing.boundType, existing.boundId);
@@ -73,7 +73,7 @@ export class LicenseLifecycleService {
   }
 
   async reactivateLicense(existing: License, actorId: number): Promise<Result<LicenseActionResultDto>> {
-    if (existing.status !== "deactivated") return Err("Samo deaktivirana licenca može da se reaktivira", StatusByCode[ErrorCode.VALIDATION]);
+    if (existing.status !== "deactivated") return ErrCode(MessageCode.ONLY_DEACTIVATED_LICENSE_CAN_REACTIVATE);
     const status = existing.boundType && existing.boundId ? "active" : "unused";
     const updated = await this.licenseRepo.update(existing.id, { status, revokedAt: null, revokedReason: null });
     if (!updated.ok) return updated;
@@ -85,7 +85,7 @@ export class LicenseLifecycleService {
   async extendLicense(existing: License, input: ExtendLicenseDto, actorId: number): Promise<Result<LicenseActionResultDto>> {
     const base = existing.expiresAt && existing.expiresAt > new Date() ? existing.expiresAt : new Date();
     const expiresAt = input.expiresAt ? new Date(input.expiresAt) : addDays(base, input.addDays ?? 0);
-    if (Number.isNaN(expiresAt.getTime())) return Err("Datum isteka nije validan", StatusByCode[ErrorCode.VALIDATION]);
+    if (Number.isNaN(expiresAt.getTime())) return ErrCode(MessageCode.INVALID_EXPIRY_DATE);
     const updated = await this.licenseRepo.update(existing.id, { expiresAt, status: existing.status === "expired" ? "active" : existing.status });
     if (!updated.ok) return updated;
     if (updated.value.boundType && updated.value.boundId) await this.snapshotService.syncBindingSnapshot(updated.value.boundType, updated.value.boundId);

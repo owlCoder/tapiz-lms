@@ -7,14 +7,14 @@ import type { Assistant } from "../../../Domain/models/Assistant";
 import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
 import type { Student } from "../../../Domain/models/Student";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../shared/result";
+import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, ErrCode, Ok, type Result } from "../../../shared/result";
 
 export function requireStudyProgramRepo(
   repo?: IStudyProgramRepository,
 ): Result<IStudyProgramRepository> {
   if (!repo) {
-    return Err("Repozitorijum smerova nije dostupan", StatusByCode[ErrorCode.INTERNAL]);
+    return ErrCode(MessageCode.PROGRAM_REPOSITORY_UNAVAILABLE);
   }
   return Ok(repo);
 }

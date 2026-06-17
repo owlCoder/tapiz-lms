@@ -1,5 +1,5 @@
-import { Ok, Err, type Result, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, type Result, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 import type { QuestionBank } from "../../../Domain/models/QuestionBank";
 import type { IQuestionBankReadRepository } from "../../../Domain/repositories/knowledge/bank/IQuestionBankReadRepository";
@@ -72,7 +72,7 @@ export class QuestionBankService implements IQuestionBankService {
     if (!ownerResult.ok) return ownerResult;
     if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     if (questions.length > 500) {
-      return Err("Maksimalno 500 pitanja po zahtevu", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.MAX_QUESTIONS_EXCEEDED);
     }
     return this.questionRepo.addQuestionsBulk(bankId, questions);
   }
@@ -99,7 +99,7 @@ export class QuestionBankService implements IQuestionBankService {
     if (!ownerResult.value) return ErrCode(MessageCode.QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN);
     const result = await this.questionRepo.deleteQuestion(questionId, bankId);
     if (!result.ok) return result;
-    if (!result.value) return Err("Pitanje nije pronađeno", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!result.value) return ErrCode(MessageCode.QUESTION_NOT_FOUND);
     return Ok(undefined);
   }
 

@@ -6,8 +6,8 @@ import type { University } from "../../../Domain/models/University";
 import type { Faculty } from "../../../Domain/models/Faculty";
 import type { Department } from "../../../Domain/models/Department";
 import type { Chair } from "../../../Domain/models/Chair";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Err } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { Result, ErrCode } from "../../../shared/result";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
 const MAX_LOGO_BASE64_BYTES = 3 * 1024 * 1024; // ~2 MB decoded
 
@@ -63,7 +63,7 @@ export class InstitutionService implements IInstitutionService {
   async createFaculty(data: Omit<Faculty, "id" | "createdAt">): Promise<Result<Faculty>> {
     const univResult = await this.universityRepo.findById(data.universityId);
     if (!univResult.ok) return univResult;
-    if (!univResult.value) return Err("Univerzitet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!univResult.value) return ErrCode(MessageCode.UNIVERSITY_NOT_FOUND);
     return this.facultyRepo.create(data);
   }
 
@@ -86,13 +86,13 @@ export class InstitutionService implements IInstitutionService {
 
   async uploadFacultyLogo(id: number, logoBase64: string): Promise<Result<Faculty>> {
     if (!logoBase64.startsWith("data:image/png;base64,") && !logoBase64.startsWith("data:image/jpeg;base64,"))
-      return Err("Logo mora biti PNG ili JPG fajl", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.INVALID_FILE_TYPE);
     if (logoBase64.length > MAX_LOGO_BASE64_BYTES)
-      return Err("Logo ne sme biti veći od 2 MB", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.FILE_TOO_LARGE);
 
     const existing = await this.facultyRepo.findById(id);
     if (!existing.ok) return existing;
-    if (!existing.value) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!existing.value) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
 
     return this.facultyRepo.update(id, { logoUrl: logoBase64 });
   }
@@ -100,7 +100,7 @@ export class InstitutionService implements IInstitutionService {
   async deleteFacultyLogo(id: number): Promise<Result<Faculty>> {
     const existing = await this.facultyRepo.findById(id);
     if (!existing.ok) return existing;
-    if (!existing.value) return Err("Fakultet nije pronađen", StatusByCode[ErrorCode.NOT_FOUND]);
+    if (!existing.value) return ErrCode(MessageCode.FACULTY_NOT_FOUND);
 
     return this.facultyRepo.update(id, { logoUrl: null });
   }

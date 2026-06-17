@@ -2,8 +2,8 @@ import type { License } from "../../../Domain/models/License";
 import type { ILicenseRepository } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { IssueLicenseDto, LicenseActionResultDto, SendLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import { isPlanType } from "../../../Domain/types";
-import { Err, Ok, type Result } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import type { LicenseMailClient } from "./LicenseMailClient";
 import { isValidLicenseKeyFormat, makeLicenseKey, normalizeLicenseKey } from "../../../Domain/utils/licenseKey";
 import { addDays } from "./licenseShared";
@@ -24,12 +24,12 @@ export class LicenseIssuanceService {
   }
 
   async issueLicense(input: IssueLicenseDto, issuedBy: number): Promise<Result<LicenseActionResultDto>> {
-    if (!isPlanType(input.plan)) return Err("Nepoznat plan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!isPlanType(input.plan)) return ErrCode(MessageCode.UNKNOWN_PLAN);
     if (input.sendEmail && !input.issuedToEmail) {
-      return Err("Email primaoca je obavezan kada je uključeno slanje licence", StatusByCode[ErrorCode.VALIDATION]);
+      return ErrCode(MessageCode.RECIPIENT_EMAIL_REQUIRED);
     }
     if (input.sendEmail && !this.mailClient?.isEnabled()) {
-      return Err("Mail servis za licence nije konfigurisan", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.LICENSE_MAIL_NOT_CONFIGURED);
     }
     let created: Result<License> | null = null;
     for (let i = 0; i < 5; i++) {
@@ -60,8 +60,8 @@ export class LicenseIssuanceService {
 
   async sendLicense(existing: License, input: SendLicenseDto): Promise<Result<LicenseActionResultDto>> {
     const to = input.to ?? existing.issuedToEmail;
-    if (!to) return Err("Email primaoca nije definisan", StatusByCode[ErrorCode.VALIDATION]);
-    if (!this.mailClient?.isEnabled()) return Err("Mail servis za licence nije konfigurisan", StatusByCode[ErrorCode.INTERNAL]);
+    if (!to) return ErrCode(MessageCode.RECIPIENT_EMAIL_NOT_DEFINED);
+    if (!this.mailClient?.isEnabled()) return ErrCode(MessageCode.LICENSE_MAIL_NOT_CONFIGURED);
     await this.mailClient?.sendLicenseKey(to, existing);
     await this.auditLogger.log(existing.issuedBy, "license_sent", existing, { to });
     return Ok({ license: existing, message: "Licenca je poslata na mejl" });

@@ -1,8 +1,8 @@
 import { eq, and, asc, desc, or, sql } from "drizzle-orm";
 import type { Db } from "../../db/index";
 import { forms, formQuestions, formResponses, formShares } from "../../db/schema";
-import { Result, Ok, Err } from "../../../shared/result";
-import { StatusByCode, ErrorCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { StatusByCode, ErrorCode, MessageCode } from "../../../shared/errorCode";
 import { FormQuestionDto } from "../../../Domain/dto/forms/FormQuestionDto";
 import { FormResponseDto } from "../../../Domain/dto/forms/FormResponseDto";
 import { IFormResponseRepository } from "../../../Domain/repositories/form/IFormResponseRepository";
@@ -92,12 +92,12 @@ export class FormResponseRepository implements IFormResponseRepository {
     try {
       const formRows = await this.db.select().from(forms)
         .where(and(eq(forms.publicToken, token), eq(forms.isActive, true))).limit(1);
-      if (!formRows[0]) return Err("Forma nije dostupna", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (!formRows[0]) return ErrCode(MessageCode.FORM_NOT_AVAILABLE);
 
       const now = new Date();
       const { openAt, closeAt } = formRows[0];
-      if (openAt && now < openAt) return Err("Forma još nije otvorena", StatusByCode[ErrorCode.NOT_FOUND]);
-      if (closeAt && now > closeAt) return Err("Forma je zatvorena", StatusByCode[ErrorCode.NOT_FOUND]);
+      if (openAt && now < openAt) return ErrCode(MessageCode.FORM_NOT_OPEN_YET);
+      if (closeAt && now > closeAt) return ErrCode(MessageCode.FORM_CLOSED);
 
       await this.db.insert(formResponses).values({ formId: formRows[0].id, answers, ip });
       return Ok(undefined);

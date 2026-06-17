@@ -4,8 +4,8 @@ import { subjects, assistants, subjectAssistants } from "../../db/schema";
 import { Subject } from "../../../Domain/models/Subject";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
-import { Result, Ok, Err } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
 
 // Safe subset — never read passwordHash / totpSecret for display
 const ASSISTANT_SAFE_COLS = {
@@ -97,7 +97,7 @@ export class SubjectBaseRepository implements ISubjectBaseRepository {
 
   async save(data: Partial<Subject>): Promise<Result<Subject>> {
     const assistantId = data.assistant?.id ?? (data as unknown as { assistant_id?: number }).assistant_id;
-    if (!assistantId) return Err("Asistent je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!assistantId) return ErrCode(MessageCode.ASSISTANT_REQUIRED);
 
     try {
       const insert: typeof subjects.$inferInsert = {

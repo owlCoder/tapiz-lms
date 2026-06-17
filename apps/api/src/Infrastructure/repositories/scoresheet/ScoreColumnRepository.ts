@@ -5,15 +5,15 @@ import { ScoreColumn } from "../../../Domain/models/ScoreColumn";
 import { ScoreSheet } from "../../../Domain/models/ScoreSheet";
 import { Subject } from "../../../Domain/models/Subject";
 import { IScoreColumnRepository } from "../../../Domain/repositories/scoresheet/IScoreColumnRepository";
-import { Result, Ok, Err } from "../../../shared/result";
-import { ErrorCode, StatusByCode } from "../../../shared/errorCode";
+import { Result, Ok, Err, ErrCode } from "../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 
 export class ScoreColumnRepository implements IScoreColumnRepository {
   constructor(private readonly db: Db) {}
 
   async addColumn(data: Partial<ScoreColumn>): Promise<Result<ScoreColumn>> {
     const sheetId = data.sheet?.id ?? (data as unknown as { sheet_id?: number }).sheet_id;
-    if (!sheetId) return Err("ID tabele je obavezan", StatusByCode[ErrorCode.VALIDATION]);
+    if (!sheetId) return ErrCode(MessageCode.SHEET_ID_REQUIRED);
 
     try {
       const [row] = await this.db.insert(scoreColumns).values({

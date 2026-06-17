@@ -1,6 +1,6 @@
 import type { LoginResult } from "../../../../../Domain/dto/auth/LoginResult";
-import { ErrorCode, StatusByCode } from "../../../../../shared/errorCode";
-import { Err, Ok, type Result } from "../../../../../shared/result";
+import { ErrorCode, StatusByCode, MessageCode } from "../../../../../shared/errorCode";
+import { Err, Ok, ErrCode, type Result } from "../../../../../shared/result";
 import type { IStudentBaseRepository } from "../../../../../Domain/repositories/student/IStudentBaseRepository";
 import type { ITwoFactorService } from "../../../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { Student } from "../../../../../Domain/models/Student";
@@ -25,11 +25,11 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     if (!candidate || !match) return null;
 
     if (!candidate.isActive) {
-      return Err("Nalog je deaktiviran. Kontaktirajte administratora.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.ACCOUNT_DEACTIVATED);
     }
 
     if (!candidate.isApproved) {
-      return Err("Nalog čeka odobrenje od strane administracije fakulteta.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+      return ErrCode(MessageCode.ACCOUNT_PENDING_APPROVAL);
     }
 
     if (candidate.twoFactorEnabled) {
@@ -55,8 +55,8 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     const result = await this.studentRepo.findByIdFull(identity.id);
     if (!result.ok) return result;
     const student = result.value;
-    if (!student || !student.isActive) return Err("Korisnik nije pronadjen", StatusByCode[ErrorCode.UNAUTHORIZED]);
-    if (!student.isApproved) return Err("Nalog čeka odobrenje od strane administracije fakulteta.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!student || !student.isActive) return ErrCode(MessageCode.USER_NOT_FOUND);
+    if (!student.isApproved) return ErrCode(MessageCode.ACCOUNT_PENDING_APPROVAL);
 
     const { token, facultyLogoUrl } = await this.buildStudentToken(student);
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, email: student.email, createdAt: student.createdAt, facultyLogoUrl });
@@ -66,8 +66,8 @@ export class StudentLoginStrategy implements LoginRoleStrategy {
     const result = await this.studentRepo.findByIdFull(userId);
     if (!result.ok) return result;
     const student = result.value;
-    if (!student || !student.isActive) return Err("Korisnik nije aktivan", StatusByCode[ErrorCode.UNAUTHORIZED]);
-    if (!student.isApproved) return Err("Nalog čeka odobrenje od strane administracije fakulteta.", StatusByCode[ErrorCode.UNAUTHORIZED]);
+    if (!student || !student.isActive) return ErrCode(MessageCode.USER_NOT_ACTIVE);
+    if (!student.isApproved) return ErrCode(MessageCode.ACCOUNT_PENDING_APPROVAL);
 
     const { token, facultyLogoUrl } = await this.buildStudentToken(student);
     return Ok({ token, role: "student", firstName: student.firstName, lastName: student.lastName, facultyLogoUrl });
