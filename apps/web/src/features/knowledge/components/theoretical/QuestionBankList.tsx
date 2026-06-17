@@ -6,7 +6,9 @@ import { bankService } from "@tapizlabs/sdk/knowledge";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { Button } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
+import { BankTagsPanel } from "./BankTagsPanel";
 import { QuestionBankDetail } from "./QuestionBankDetail";
 import {
   QuestionBankCreatePanel,
@@ -33,6 +35,7 @@ export function QuestionBankList({ subjectId }: Props) {
 
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
   const [openWithForm, setOpenWithForm] = useState(false);
+  const [selectedTagsBank, setSelectedTagsBank] = useState<QuestionBankSummaryDto | null>(null);
   const [newName, setNewName] = useState("");
   const [deletingBankId, setDeletingBankId] = useState<number | null>(null);
   const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
@@ -64,6 +67,11 @@ export function QuestionBankList({ subjectId }: Props) {
     closeRename();
     setOpenWithForm(withForm);
     setSelectedBankId(bankId);
+  };
+
+  const closeBankPanel = () => {
+    setSelectedBankId(null);
+    setOpenWithForm(false);
   };
 
   const { data: bankPage, isLoading } = useQuery({
@@ -152,19 +160,7 @@ export function QuestionBankList({ subjectId }: Props) {
   });
 
   if (isLoading) return <QuestionBankListSkeleton />;
-
-  if (selectedBankId) {
-    const bank = banks.find((item) => item.id === selectedBankId);
-
-    return (
-      <div className="space-y-4">
-        <Button variant="secondary" size="sm" icon={<Icon.ChevronLeft size={13} />} onClick={() => setSelectedBankId(null)}>
-          {t("banks.allBanks")}
-        </Button>
-        {bank && <QuestionBankDetail bankId={selectedBankId} bankName={bank.name} subjectId={subjectId} autoOpenForm={openWithForm} />}
-      </div>
-    );
-  }
+  const selectedBank = selectedBankId ? banks.find((item) => item.id === selectedBankId) ?? null : null;
 
   return (
     <div className="space-y-4">
@@ -201,6 +197,7 @@ export function QuestionBankList({ subjectId }: Props) {
           onPageChange={setPage}
           onOpen={(bankId) => openBank(bankId, false)}
           onOpenWithNewQuestion={(bankId) => openBank(bankId, true)}
+          onOpenTags={(bank) => setSelectedTagsBank(bank)}
           onRenameStart={(bank) => {
             setRenamingBankId(bank.id);
             setRenameValue(bank.name);
@@ -216,6 +213,46 @@ export function QuestionBankList({ subjectId }: Props) {
           }}
           onDelete={setDeletingBankId}
         />
+      )}
+
+      {selectedBank && (
+        <SidePanel
+          isOpen
+          onClose={closeBankPanel}
+          title={openWithForm ? t("banks.newQuestion") : t("banks.viewQuestions")}
+          subtitle={selectedBank.name}
+          icon={openWithForm ? <Icon.Plus size={18} className="text-primary-300" /> : <Icon.Eye size={18} className="text-primary-300" />}
+          closeLabel={t("banks.cancel")}
+        >
+          <QuestionBankDetail
+            key={`${selectedBank.id}-${openWithForm ? "new" : "view"}`}
+            bankId={selectedBank.id}
+            bankName={selectedBank.name}
+            subjectId={subjectId}
+            autoOpenForm={openWithForm}
+            mode={openWithForm ? "new-question" : "questions"}
+            onOpenTags={() => setSelectedTagsBank(selectedBank)}
+            onRequestClose={closeBankPanel}
+          />
+        </SidePanel>
+      )}
+
+      {selectedTagsBank && (
+        <SidePanel
+          isOpen
+          onClose={() => setSelectedTagsBank(null)}
+          title={selectedTagsBank.name}
+          icon={<Icon.Book size={18} className="text-primary-300" />}
+          closeLabel={t("banks.cancel")}
+        >
+          <div className="space-y-4">
+            <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-txt-4">{t("banks.tags.panelTitle")}</p>
+              <p className="mt-1 text-sm text-txt-4">{selectedTagsBank.name}</p>
+            </div>
+            <BankTagsPanel bankId={selectedTagsBank.id} />
+          </div>
+        </SidePanel>
       )}
 
       {deletingBankId !== null && (
@@ -265,4 +302,3 @@ export function QuestionBankList({ subjectId }: Props) {
     </div>
   );
 }
-
