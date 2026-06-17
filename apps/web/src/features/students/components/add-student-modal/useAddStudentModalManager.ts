@@ -68,6 +68,13 @@ export function useAddStudentModalManager({ onSave, t }: UseAddStudentModalManag
     onSave(toPayload(form));
   };
 
+  const reset = () => {
+    setForm(createDefaultForm());
+    setEmailManuallyEdited(false);
+    setError(null);
+    setShowPw(false);
+  };
+
   return {
     form,
     error,
@@ -79,5 +86,6 @@ export function useAddStudentModalManager({ onSave, t }: UseAddStudentModalManag
     setEmailField,
     resetEmailToAuto,
     submit,
+    reset,
   };
 }

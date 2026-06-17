@@ -61,6 +61,13 @@ export default function StudentsPage() {
 
   return (
     <Layout wide>
+      <AddStudentModal
+        isOpen={actions.addStudentOpen}
+        saving={actions.createStudent.isPending}
+        onSave={actions.handleAddStudent}
+        onCancel={() => actions.setAddStudentOpen(false)}
+      />
+
       <StudentsPageDialogs
         confirmApprove={actions.confirmApprove}
         approveLoading={actions.approveStudent.isPending}
@@ -99,13 +106,6 @@ export default function StudentsPage() {
             />
 
             <InfoBanner text={tab === "active" ? t("studentsPage.info") : t("studentsPage.pendingInfo")} />
-            {actions.addStudentOpen && (
-              <AddStudentModal
-                saving={actions.createStudent.isPending}
-                onSave={actions.handleAddStudent}
-                onCancel={() => actions.setAddStudentOpen(false)}
-              />
-            )}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <StudentsPageTabs tab={tab} pendingCount={pendingRows.length} onChange={setTab} />
               <div className="flex gap-2">

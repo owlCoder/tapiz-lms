@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
 import { UserPlus, X, Check } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import {
   AcademicFieldsSection,
   IdentityFieldsSection,
@@ -9,22 +11,36 @@ import {
   type AddStudentModalProps,
 } from "./add-student-modal";
 
-export function AddStudentModal({ saving, onSave, onCancel }: AddStudentModalProps) {
+export function AddStudentModal({ isOpen, saving, onSave, onCancel }: AddStudentModalProps) {
   const { t } = useTranslation("subjects");
   const manager = useAddStudentModalManager({ onSave, t });
 
-  return (
-    <div className="form-panel">
-      <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50">
-          <UserPlus size={18} className="text-primary-600" />
-        </div>
-        <div>
-          <h3 className="text-base font-semibold text-txt-1">{t("students.add.title")}</h3>
-          <p className="mt-0.5 text-xs text-primary-600">{t("students.add.subtitle")}</p>
-        </div>
-      </div>
+  // Reset form when the panel opens (it stays mounted for the close animation).
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) manager.reset();
+  }
 
+  return (
+    <SidePanel
+      isOpen={isOpen}
+      onClose={onCancel}
+      title={t("students.add.title")}
+      subtitle={t("students.add.subtitle")}
+      icon={<UserPlus size={18} className="text-primary-300" />}
+      closeLabel={t("students.add.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button variant="primary" fullWidth onClick={manager.submit} loading={saving} icon={<Check size={16} />}>
+            {saving ? t("students.add.creating") : t("students.add.confirm")}
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onCancel} disabled={saving} icon={<X size={16} />}>
+            {t("students.add.cancel")}
+          </Button>
+        </div>
+      }
+    >
       <FormError message={manager.error} className="mb-4" />
 
       <div className="space-y-3">
@@ -41,28 +57,6 @@ export function AddStudentModal({ saving, onSave, onCancel }: AddStudentModalPro
           onTogglePassword={() => manager.setShowPw((prev) => !prev)}
         />
       </div>
-
-      <div className="mt-5 flex justify-start gap-2">
-        <Button
-          variant="primary"
-          onClick={manager.submit}
-          loading={saving}
-          icon={<Check size={16} />}
-          className="w-1/2 sm:w-auto"
-        >
-          {saving ? t("students.add.creating") : t("students.add.confirm")}
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={onCancel}
-          disabled={saving}
-          icon={<X size={16} />}
-          className="w-1/2 sm:w-auto"
-        >
-          {t("students.add.cancel")}
-        </Button>
-      </div>
-    </div>
+    </SidePanel>
   );
 }
-

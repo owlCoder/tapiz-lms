@@ -103,9 +103,13 @@ export function StudentsPageDialogs({
         </BaseModal>
       )}
 
-      {editStudent && (
-        <EditStudentModal student={editStudent} saving={updateLoading} onSave={onEditSave} onCancel={onEditCancel} />
-      )}
+      <EditStudentModal
+        student={editStudent}
+        isOpen={editStudent !== null}
+        saving={updateLoading}
+        onSave={onEditSave}
+        onCancel={onEditCancel}
+      />
     </>
   );
 }

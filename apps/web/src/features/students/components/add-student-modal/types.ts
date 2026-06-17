@@ -21,6 +21,7 @@ export interface AddStudentPayload {
 }
 
 export interface AddStudentModalProps {
+  isOpen: boolean;
   saving: boolean;
   onSave: (data: AddStudentPayload) => void;
   onCancel: () => void;
