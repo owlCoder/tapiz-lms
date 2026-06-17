@@ -206,6 +206,7 @@
       "button": "Javni link",
       "title": "Javni link za materijal",
       "loading": "Učitavanje...",
+      "close": "Zatvori",
       "copy": "Kopiraj",
       "statusExpired": "Istekao",
       "statusActive": "Aktivan do {{date}}",

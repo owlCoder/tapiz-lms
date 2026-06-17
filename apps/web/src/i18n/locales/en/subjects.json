@@ -206,6 +206,7 @@
       "button": "Public link",
       "title": "Public material link",
       "loading": "Loading...",
+      "close": "Close",
       "copy": "Copy",
       "statusExpired": "Expired",
       "statusActive": "Active until {{date}}",

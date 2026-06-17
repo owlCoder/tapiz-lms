@@ -206,6 +206,7 @@
       "button": "Nyilvános link",
       "title": "Nyilvános anyaglink",
       "loading": "Betöltés...",
+      "close": "Bezárás",
       "copy": "Másolás",
       "statusExpired": "Lejárt",
       "statusActive": "Aktív {{date}}-ig",

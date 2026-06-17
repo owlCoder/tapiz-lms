@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { materialService } from "@tapizlabs/sdk/materials";
 import { useToast } from "../../../shared/hooks/useToast";
-import { BaseModal } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
@@ -84,13 +84,31 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
   };
 
   return (
-    <BaseModal
+    <SidePanel
       isOpen
       onClose={onClose}
       title={t("materials.publicLink.title")}
-      icon={<Icon.ExternalLink size={18} />}
-      xShown
-      size="md"
+      icon={<Icon.ExternalLink size={18} className="text-primary-300" />}
+      closeLabel={t("materials.publicLink.close")}
+      footer={
+        loading ? undefined : (
+          <div className="flex gap-2">
+            <Button
+              fullWidth
+              icon={<Icon.ExternalLink size={14} />}
+              loading={saving}
+              onClick={handleGenerate}
+            >
+              {token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
+            </Button>
+            {token && (
+              <Button variant="outline-danger" fullWidth icon={<Icon.Trash size={14} />} onClick={handleRevoke} disabled={saving}>
+                {t("materials.publicLink.revoke")}
+              </Button>
+            )}
+          </div>
+        )
+      }
     >
       {loading ? (
         <p className="text-sm py-4 text-center text-txt-4">
@@ -135,26 +153,9 @@ export function MaterialPublicLinkDialog({ materialId, onClose }: Props) {
               min={new Date().toISOString().slice(0, 10)}
             />
           </div>
-
-          <div className="flex flex-col gap-2 border-t border-border pt-1 sm:flex-row sm:items-center">
-            <Button
-              icon={<Icon.ExternalLink size={13} />}
-              size="sm"
-              loading={saving}
-              onClick={handleGenerate}
-              className="w-full sm:w-auto"
-            >
-              {token ? t("materials.publicLink.regenerate") : t("materials.publicLink.generate")}
-            </Button>
-            {token && (
-              <Button variant="outline-danger" size="sm" icon={<Icon.Trash size={13} />} onClick={handleRevoke} disabled={saving} className="w-full sm:w-auto">
-                {t("materials.publicLink.revoke")}
-              </Button>
-            )}
-          </div>
         </div>
       )}
-    </BaseModal>
+    </SidePanel>
   );
 }
 

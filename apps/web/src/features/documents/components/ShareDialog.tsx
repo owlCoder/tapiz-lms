@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Select } from "@tapizlabs/ui";
+import { SidePanel, Button, Select } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useSubjectAssistants } from "../../subjects";
 import { useToast } from "../../../shared/hooks/useToast";
@@ -77,19 +77,35 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
   };
 
   return (
-    <BaseModal
+    <SidePanel
       isOpen={open}
       onClose={onClose}
       title={t("share.title")}
       subtitle={t("share.subtitle")}
-      icon={<Icon.Users size={18} />}
+      icon={<Icon.Users size={18} className="text-primary-300" />}
+      closeLabel={t("actions.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            variant="primary"
+            fullWidth
+            icon={<Icon.Users size={14} />}
+            loading={busy}
+            disabled={assistantId == null}
+            onClick={submit}
+          >
+            {t("share.confirm")}
+          </Button>
+          <Button variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={onClose}>{t("actions.cancel")}</Button>
+        </div>
+      }
     >
-      <div className="flex flex-col gap-4 p-1">
+      <div className="flex flex-col gap-4">
         {/* existing shares — documents only */}
         {documentId != null && (
           <>
             <div>
-              <label className="text-xs font-medium mb-2 block" style={{ color: "var(--color-txt-3)" }}>
+              <label className="mb-2 block text-xs font-medium text-txt-3">
                 {t("share.sharedWith")}
               </label>
               {loadingShares ? (
@@ -127,8 +143,8 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
 
         {/* add new share */}
         <div className="flex flex-col gap-3">
-          <label className="text-xs font-medium" style={{ color: "var(--color-txt-3)" }}>{t("share.newShare")}</label>
-          <label className="text-xs" style={{ color: "var(--color-txt-3)" }}>{t("share.member")}</label>
+          <label className="text-xs font-medium text-txt-3">{t("share.newShare")}</label>
+          <label className="text-xs text-txt-3">{t("share.member")}</label>
           <Select value={assistantId ?? ""} onChange={(e) => setAssistantId(Number(e.target.value) || null)}>
             <option value="">{t("share.choose")}</option>
             {candidates.map((m) => (
@@ -136,27 +152,13 @@ export function ShareDialog({ open, documentId, subjectId, ownerAssistantId, onC
             ))}
           </Select>
 
-          <label className="text-xs" style={{ color: "var(--color-txt-3)" }}>{t("share.permission")}</label>
+          <label className="text-xs text-txt-3">{t("share.permission")}</label>
           <Select value={permission} onChange={(e) => setPermission(e.target.value as SharePermission)}>
             <option value="view">{t("permission.view")}</option>
             <option value="edit">{t("permission.edit")}</option>
           </Select>
         </div>
-
-        <div className="flex justify-end gap-2 mt-1">
-          <Button variant="secondary" size="sm" icon={<Icon.X size={14} />} onClick={onClose}>{t("actions.cancel")}</Button>
-          <Button
-            variant="primary"
-            size="sm"
-            icon={<Icon.Users size={14} />}
-            loading={busy}
-            disabled={assistantId == null}
-            onClick={submit}
-          >
-            {t("share.confirm")}
-          </Button>
-        </div>
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }

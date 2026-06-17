@@ -206,6 +206,7 @@
       "button": "Lien public",
       "title": "Lien public vers le document",
       "loading": "Chargement...",
+      "close": "Fermer",
       "copy": "Copier",
       "statusExpired": "Expiré",
       "statusActive": "Actif jusqu'au {{date}}",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BaseModal, Button, Select } from "@tapizlabs/ui";
+import { SidePanel, Button, Select } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 import { useSubjectAssistants } from "../../subjects";
 import { useToast } from "../../../shared/hooks/useToast";
@@ -55,20 +55,38 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
   };
 
   return (
-    <BaseModal
+    <SidePanel
       isOpen={open}
       onClose={onClose}
       title={t("share.title")}
       subtitle={t("share.subtitle")}
-      icon={<Icon.Users size={18} />}
+      icon={<Icon.Users size={18} className="text-primary-300" />}
+      closeLabel={t("share.cancel")}
+      footer={
+        subjectId == null ? undefined : (
+          <div className="flex gap-2">
+            <Button
+              variant="primary"
+              fullWidth
+              icon={<Icon.Users size={14} />}
+              loading={shareMut.isPending}
+              disabled={!canShare}
+              onClick={submit}
+            >
+              {t("share.confirm")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<Icon.X size={14} />} onClick={onClose}>{t("share.cancel")}</Button>
+          </div>
+        )
+      }
     >
-      <div className="flex flex-col gap-4 p-1">
+      <div className="flex flex-col gap-4">
         {subjectId == null ? (
-          <p className="text-xs py-4" style={{ color: "var(--color-warn)" }}>{t("share.noSubject")}</p>
+          <p className="py-4 text-xs text-warn">{t("share.noSubject")}</p>
         ) : (
           <>
             <div className="flex flex-col gap-3">
-              <label className="text-xs font-medium" style={{ color: "var(--color-txt-3)" }}>{t("share.member")}</label>
+              <label className="text-xs font-medium text-txt-3">{t("share.member")}</label>
               <Select value={assistantId ?? ""} onChange={(e) => setAssistantId(Number(e.target.value) || null)}>
                 <option value="">{t("share.choose")}</option>
                 {candidates.map((m) => (
@@ -78,35 +96,21 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
             </div>
 
             <div className="flex flex-col gap-3">
-              <label className="text-xs font-medium" style={{ color: "var(--color-txt-3)" }}>{t("share.permission")}</label>
+              <label className="text-xs font-medium text-txt-3">{t("share.permission")}</label>
               <Select value={permission} onChange={(e) => setPermission(e.target.value as FormSharePermission)}>
                 <option value="view">{t("share.view")}</option>
                 <option value="edit">{t("share.edit")}</option>
               </Select>
             </div>
 
-            <div className="flex justify-end gap-2 pt-1">
-              <Button variant="secondary" size="sm" icon={<Icon.X size={14} />} onClick={onClose}>{t("share.cancel")}</Button>
-              <Button
-                variant="primary"
-                size="sm"
-                icon={<Icon.Users size={14} />}
-                loading={shareMut.isPending}
-                disabled={!canShare}
-                onClick={submit}
-              >
-                {t("share.confirm")}
-              </Button>
-            </div>
-
-            <div className="flex flex-col gap-2 pt-3" style={{ borderTop: "1px solid var(--color-border)" }}>
-              <span className="text-xs font-medium" style={{ color: "var(--color-txt-3)" }}>{t("share.sharedWith")}</span>
+            <div className="flex flex-col gap-2 border-t border-border pt-3">
+              <span className="text-xs font-medium text-txt-3">{t("share.sharedWith")}</span>
               {shares.length === 0 ? (
-                <p className="text-xs" style={{ color: "var(--color-txt-4)" }}>{t("share.empty")}</p>
+                <p className="text-xs text-txt-4">{t("share.empty")}</p>
               ) : (
                 shares.map((s) => (
                   <div key={s.assistantId} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="truncate" style={{ color: "var(--color-txt-2)" }}>
+                    <span className="truncate text-txt-2">
                       {s.firstName} {s.lastName} · {t(`share.${s.permission}`)}
                     </span>
                     <Button
@@ -125,6 +129,6 @@ export function FormShareDialog({ open, formId, subjectId, ownerAssistantId, onC
           </>
         )}
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }
