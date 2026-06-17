@@ -154,6 +154,8 @@
     "durationPlaceholder": "neograničeno",
     "maxAttemptsLabel": "Maks. pokušaja",
     "penaltyLabel": "Kazna za pogrešan odgovor",
+    "penaltyLabelShort": "Kazna",
+    "optionsSection": "Opcije kviza",
     "penaltyPlaceholder": "0 = bez kazne",
     "shuffleQuestions": "Mešaj pitanja",
     "shuffleOptions": "Mešaj opcije",

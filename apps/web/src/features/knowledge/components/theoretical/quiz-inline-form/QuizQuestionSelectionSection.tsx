@@ -83,7 +83,7 @@ export function QuizQuestionSelectionSection({
 
       {allQuestionsInBank.length > 0 && (
         <>
-          <div className="mb-2 flex items-center gap-2">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
             <input
               type="number"
               min={1}
@@ -93,7 +93,7 @@ export function QuizQuestionSelectionSection({
                 setForm((currentForm) => ({ ...currentForm, randomCount: event.target.value }))
               }
               placeholder="N"
-              className="w-16 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
+              className="w-16 shrink-0 border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
             />
             <Button size="xs" variant="ghost" icon={<Refresh size={11} />} onClick={onSelectRandom}>
               {t("quiz.randomDraw")}

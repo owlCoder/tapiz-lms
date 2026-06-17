@@ -55,7 +55,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
 
       <div className="grid grid-cols-3 gap-3">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 flex min-h-8 items-start text-xs font-semibold uppercase leading-tight tracking-wide text-txt-3">
             {t("quiz.durationLabel")}
           </label>
           <input
@@ -70,7 +70,7 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+          <label className="mb-1.5 flex min-h-8 items-start text-xs font-semibold uppercase leading-tight tracking-wide text-txt-3">
             {t("quiz.maxAttemptsLabel")}
           </label>
           <input
@@ -84,9 +84,9 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
-            {t("quiz.penaltyLabel")}{" "}
-            <span className="normal-case font-normal text-txt-4">(%)</span>
+          <label className="mb-1.5 flex min-h-8 items-start text-xs font-semibold uppercase leading-tight tracking-wide text-txt-3">
+            {t("quiz.penaltyLabelShort")}{" "}
+            <span className="ml-1 normal-case font-normal text-txt-4">(%)</span>
           </label>
           <input
             type="number"
@@ -103,52 +103,54 @@ export function QuizGeneralSection({ t, form, setForm, mode }: QuizGeneralSectio
         </div>
       </div>
 
-      <div className="flex gap-4">
-        <Checkbox
-          label={t("quiz.shuffleQuestions")}
-          checked={form.shuffleQuestions}
-          onChange={(event) =>
-            setForm((currentForm) => ({ ...currentForm, shuffleQuestions: event.target.checked }))
-          }
-        />
-        <Checkbox
-          label={t("quiz.shuffleOptions")}
-          checked={form.shuffleOptions}
-          onChange={(event) =>
-            setForm((currentForm) => ({ ...currentForm, shuffleOptions: event.target.checked }))
-          }
-        />
-      </div>
+      {/* Opcije kviza */}
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-ink-300/40 p-3">
+        <p className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{t("quiz.optionsSection")}</p>
 
-      <div>
-        <Checkbox
-          label={t("quiz.showDetailedResults")}
-          checked={form.showDetailedResults}
-          onChange={(event) =>
-            setForm((currentForm) => ({ ...currentForm, showDetailedResults: event.target.checked }))
-          }
-        />
-      </div>
+        <div className="flex flex-wrap gap-x-5 gap-y-2.5">
+          <Checkbox
+            label={t("quiz.shuffleQuestions")}
+            checked={form.shuffleQuestions}
+            onChange={(event) =>
+              setForm((currentForm) => ({ ...currentForm, shuffleQuestions: event.target.checked }))
+            }
+          />
+          <Checkbox
+            label={t("quiz.shuffleOptions")}
+            checked={form.shuffleOptions}
+            onChange={(event) =>
+              setForm((currentForm) => ({ ...currentForm, shuffleOptions: event.target.checked }))
+            }
+          />
+          <Checkbox
+            label={t("quiz.showDetailedResults")}
+            checked={form.showDetailedResults}
+            onChange={(event) =>
+              setForm((currentForm) => ({ ...currentForm, showDetailedResults: event.target.checked }))
+            }
+          />
+        </div>
 
-      <div>
-        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
-          {t("quiz.resultsVisible")}
-        </label>
-        <div className="flex gap-2">
-          {(["submission", "closing"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setForm((currentForm) => ({ ...currentForm, showResultsAfter: value }))}
-              className={`border px-3 py-1.5 text-xs ${
-                form.showResultsAfter === value
-                  ? "border-primary-300 bg-primary-300/10 text-primary-300"
-                  : "border-border-hi bg-ink-400 text-txt-3"
-              }`}
-            >
-              {value === "submission" ? t("quiz.afterSubmission") : t("quiz.afterClosing")}
-            </button>
-          ))}
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-txt-3">
+            {t("quiz.resultsVisible")}
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {(["submission", "closing"] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setForm((currentForm) => ({ ...currentForm, showResultsAfter: value }))}
+                className={`border px-3 py-1.5 text-xs ${
+                  form.showResultsAfter === value
+                    ? "border-primary-300 bg-primary-300/10 text-primary-300"
+                    : "border-border-hi bg-ink-400 text-txt-3"
+                }`}
+              >
+                {value === "submission" ? t("quiz.afterSubmission") : t("quiz.afterClosing")}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
