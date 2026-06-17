@@ -165,5 +165,19 @@
     "loadingFaculties": "Betöltés...",
     "validationError": "Kérjük, válasszon egyetemet és kart.",
     "saveError": "Hiba a mentés során. Kérjük, próbálja újra."
+  },
+  "errors": {
+    "ACCESS_DENIED": "Nincs hozzáférése.",
+    "ACCESS_CHECK_FAILED": "Hiba a hozzáférés ellenőrzésekor.",
+    "SUBJECT_NOT_FOUND": "A tantárgy nem található.",
+    "SUBJECT_ACCESS_DENIED": "Nincs hozzáférése ehhez a tantárgyhoz.",
+    "SHEET_NOT_FOUND": "A pontozótábla nem található.",
+    "FILE_NOT_FOUND": "A fájl nem található.",
+    "MATERIAL_NOT_FOUND": "Az anyag nem található.",
+    "MATERIAL_NOT_FOUND_OR_FORBIDDEN": "Az anyag nem található, vagy nincs jogosultsága.",
+    "USER_NOT_FOUND": "A felhasználó nem található.",
+    "SLOT_NOT_FOUND": "Az időpont nem található.",
+    "QUESTION_BANK_NOT_FOUND": "A kérdésbank nem található.",
+    "QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN": "A kérdésbank nem található, vagy nincs jogosultsága."
   }
 }

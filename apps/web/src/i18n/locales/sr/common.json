@@ -165,5 +165,19 @@
     "loadingFaculties": "Učitavanje...",
     "validationError": "Izaberite univerzitet i fakultet.",
     "saveError": "Greška pri čuvanju. Pokušajte ponovo."
+  },
+  "errors": {
+    "ACCESS_DENIED": "Nemate pristup.",
+    "ACCESS_CHECK_FAILED": "Greška pri proveri pristupa.",
+    "SUBJECT_NOT_FOUND": "Predmet nije pronađen.",
+    "SUBJECT_ACCESS_DENIED": "Nemate pristup ovom predmetu.",
+    "SHEET_NOT_FOUND": "Tabela nije pronađena.",
+    "FILE_NOT_FOUND": "Fajl nije pronađen.",
+    "MATERIAL_NOT_FOUND": "Materijal nije pronađen.",
+    "MATERIAL_NOT_FOUND_OR_FORBIDDEN": "Materijal nije pronađen ili nemate dozvolu.",
+    "USER_NOT_FOUND": "Korisnik nije pronađen.",
+    "SLOT_NOT_FOUND": "Termin nije pronađen.",
+    "QUESTION_BANK_NOT_FOUND": "Banka pitanja nije pronađena.",
+    "QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN": "Banka pitanja nije pronađena ili nemate dozvolu."
   }
 }

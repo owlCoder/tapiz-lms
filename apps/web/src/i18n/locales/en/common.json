@@ -165,5 +165,19 @@
     "loadingFaculties": "Loading...",
     "validationError": "Please select a university and faculty.",
     "saveError": "Error saving. Please try again."
+  },
+  "errors": {
+    "ACCESS_DENIED": "You do not have access.",
+    "ACCESS_CHECK_FAILED": "Failed to check access.",
+    "SUBJECT_NOT_FOUND": "Subject not found.",
+    "SUBJECT_ACCESS_DENIED": "You do not have access to this subject.",
+    "SHEET_NOT_FOUND": "Score sheet not found.",
+    "FILE_NOT_FOUND": "File not found.",
+    "MATERIAL_NOT_FOUND": "Material not found.",
+    "MATERIAL_NOT_FOUND_OR_FORBIDDEN": "Material not found or you do not have permission.",
+    "USER_NOT_FOUND": "User not found.",
+    "SLOT_NOT_FOUND": "Slot not found.",
+    "QUESTION_BANK_NOT_FOUND": "Question bank not found.",
+    "QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN": "Question bank not found or you do not have permission."
   }
 }

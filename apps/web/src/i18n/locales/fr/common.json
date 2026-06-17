@@ -165,5 +165,19 @@
     "loadingFaculties": "Chargement...",
     "validationError": "Veuillez sélectionner une université et une faculté.",
     "saveError": "Erreur lors de l'enregistrement. Veuillez réessayer."
+  },
+  "errors": {
+    "ACCESS_DENIED": "Vous n'avez pas accès.",
+    "ACCESS_CHECK_FAILED": "Échec de la vérification de l'accès.",
+    "SUBJECT_NOT_FOUND": "Matière introuvable.",
+    "SUBJECT_ACCESS_DENIED": "Vous n'avez pas accès à cette matière.",
+    "SHEET_NOT_FOUND": "Feuille de notes introuvable.",
+    "FILE_NOT_FOUND": "Fichier introuvable.",
+    "MATERIAL_NOT_FOUND": "Support introuvable.",
+    "MATERIAL_NOT_FOUND_OR_FORBIDDEN": "Support introuvable ou vous n'avez pas la permission.",
+    "USER_NOT_FOUND": "Utilisateur introuvable.",
+    "SLOT_NOT_FOUND": "Créneau introuvable.",
+    "QUESTION_BANK_NOT_FOUND": "Banque de questions introuvable.",
+    "QUESTION_BANK_NOT_FOUND_OR_FORBIDDEN": "Banque de questions introuvable ou vous n'avez pas la permission."
   }
 }
