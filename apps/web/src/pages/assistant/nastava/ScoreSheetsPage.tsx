@@ -246,8 +246,9 @@ export default function ScoreSheetsPage() {
 
       </div>
 
-      {sheet && showBulkImport && (
+      {sheet && (
         <BulkGradeImportDialog
+          isOpen={showBulkImport}
           onClose={() => setShowBulkImport(false)}
           sheetId={sheet.id}
           columns={numberCols}

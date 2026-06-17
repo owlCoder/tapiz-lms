@@ -122,7 +122,7 @@ export function SubjectPicker({
                     className={`flex min-w-0 items-start justify-between gap-3 border px-3 py-3 text-left transition-colors ${
                       active
                         ? "border-primary-300 bg-[rgba(94,231,255,0.08)]"
-                        : "border-border-hi bg-ink-400 hover:border-primary-300"
+                        : "border-border bg-ink-300 hover:border-primary-300 hover:bg-ink-300/60"
                     }`}
                   >
                     <div className="min-w-0">
@@ -147,7 +147,7 @@ export function SubjectPicker({
                           <Check size={14} />
                         </span>
                       ) : (
-                        <span className="block h-8 w-8 border border-border-hi bg-ink-300" />
+                        <span className="block h-8 w-8 border border-border-hi bg-ink-400" />
                       )}
                     </div>
                   </button>

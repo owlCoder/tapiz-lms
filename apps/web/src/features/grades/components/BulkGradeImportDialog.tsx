@@ -1,31 +1,43 @@
 // Container dialog: assistant uploads a CSV, previews validated rows, then commits grades.
-// Mounted only while open (parent gates on state), so each open is a fresh instance —
-// transient file/column/result state resets naturally without an effect.
+// Stays mounted (parent passes isOpen) for the close animation; transient file/column/
+// mutation state is reset on open.
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
 import { FileUpload, Check, Info, LockIcon, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { BaseModal } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
 import { BulkGradeImportPreviewTable } from "./BulkGradeImportPreviewTable";
 
 interface BulkGradeImportDialogProps {
+  isOpen: boolean;
   onClose: () => void;
   sheetId: number;
   /** Number-type columns of the sheet the grades can be imported into. */
   columns: Column[];
 }
 
-export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeImportDialogProps) {
+export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: BulkGradeImportDialogProps) {
   const { t } = useNamespace("scoresheet");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [file, setFile] = useState<File | null>(null);
   const [columnId, setColumnId] = useState<number | null>(columns[0]?.id ?? null);
 
-  const { preview, previewResult, isPreviewing, commit, commitResult, isCommitting } =
+  const { preview, previewResult, isPreviewing, commit, commitResult, isCommitting, reset } =
     useBulkGradeImport();
+
+  // Reset on open (the panel stays mounted for the close animation).
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) {
+      setFile(null);
+      setColumnId(columns[0]?.id ?? null);
+      reset();
+    }
+  }
 
   const handlePreview = () => {
     if (!file || columnId == null) return;
@@ -41,14 +53,33 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
   const canCommit = !!previewResult && previewResult.okCount > 0 && !isCommitting && !commitResult;
 
   return (
-    <BaseModal
-      isOpen
+    <SidePanel
+      isOpen={isOpen}
       onClose={onClose}
-      xShown
-      icon={<FileUpload size={16} />}
+      icon={<FileUpload size={18} className="text-primary-300" />}
       title={t("bulkImport.title")}
       subtitle={t("bulkImport.subtitle")}
-      size="xl"
+      width="lg"
+      closeLabel={t("bulkImport.cancel")}
+      footer={
+        <div className="flex justify-end gap-2">
+          <Button variant="secondary" size="sm" icon={<X size={14} />} onClick={onClose}>
+            {commitResult ? t("bulkImport.close") : t("bulkImport.cancel")}
+          </Button>
+          {!commitResult && (
+            <Button
+              variant="primary"
+              size="sm"
+              icon={<LockIcon size={13} />}
+              onClick={handleCommit}
+              disabled={!canCommit}
+              loading={isCommitting}
+            >
+              {t("bulkImport.commit", { count: previewResult?.okCount ?? 0 })}
+            </Button>
+          )}
+        </div>
+      }
     >
       <div className="space-y-4">
         <p className="text-xs text-txt-3">{t("bulkImport.formatHint")}</p>
@@ -163,27 +194,8 @@ export function BulkGradeImportDialog({ onClose, sheetId, columns }: BulkGradeIm
             )}
           </div>
         )}
-
-        {/* Footer actions. */}
-        <div className="flex justify-end gap-2 pt-2">
-          <Button variant="secondary" size="sm" icon={<X size={14} />} onClick={onClose}>
-            {commitResult ? t("bulkImport.close") : t("bulkImport.cancel")}
-          </Button>
-          {!commitResult && (
-            <Button
-              variant="primary"
-              size="sm"
-              icon={<LockIcon size={13} />}
-              onClick={handleCommit}
-              disabled={!canCommit}
-              loading={isCommitting}
-            >
-              {t("bulkImport.commit", { count: previewResult?.okCount ?? 0 })}
-            </Button>
-          )}
-        </div>
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }
 
