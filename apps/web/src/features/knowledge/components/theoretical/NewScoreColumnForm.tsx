@@ -4,8 +4,6 @@ import { scoreSheetService } from "../../../../features/scoresheet";
 import { Button } from "@tapizlabs/ui";
 import * as Icon from "@tapizlabs/ui";
 
-const INPUT_STYLE = { background: "var(--color-ink-400)", border: "1px solid var(--color-border-hi)", color: "var(--color-txt-1)" };
-
 interface Props {
   sheets: { id: number; name: string }[];
   onCreated: (columnId: number) => void;
@@ -31,42 +29,43 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
   };
 
   return (
-    <div className="space-y-2 pl-4" style={{ borderLeft: "2px solid rgba(94,231,255,0.3)" }}>
-      <div className="flex gap-2 flex-wrap">
-        {sheets.map(s => (
+    <div className="space-y-3 border-l-2 border-primary-300/30 pl-4">
+      <div className="flex flex-wrap gap-2">
+        {sheets.map((s) => (
           <button
             key={s.id}
             type="button"
-            className="px-2 py-0.5 text-xs"
-            style={{
-              background: sheetId === s.id ? "rgba(94,231,255,0.1)" : "var(--color-ink-400)",
-              border: `1px solid ${sheetId === s.id ? "var(--color-primary-300)" : "var(--color-border-hi)"}`,
-              color: sheetId === s.id ? "var(--color-primary-300)" : "var(--color-txt-3)",
-            }}
+            className={`px-2 py-0.5 text-xs ${
+              sheetId === s.id
+                ? "border border-primary-300 bg-primary-300/10 text-primary-300"
+                : "border border-border-hi bg-ink-400 text-txt-3"
+            }`}
             onClick={() => setSheetId(s.id)}
           >
             {s.name}
           </button>
         ))}
       </div>
-      <div className="flex gap-2">
+
+      <div className="grid grid-cols-[minmax(0,1fr)_84px] gap-2">
         <input
           autoFocus
           value={name}
-          onChange={e => setName(e.target.value)}
+          onChange={(e) => setName(e.target.value)}
           placeholder={t("quiz.columnName")}
-          className="flex-1 px-2 py-1 text-xs outline-none"
-          style={INPUT_STYLE}
+          className="w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
         />
         <input
           type="number"
           min={0}
           value={max}
-          onChange={e => setMax(e.target.value)}
+          onChange={(e) => setMax(e.target.value)}
           placeholder={t("quiz.columnMax")}
-          className="w-20 px-2 py-1 text-xs outline-none"
-          style={INPUT_STYLE}
+          className="w-full border border-border-hi bg-ink-400 px-2 py-1 text-xs text-txt-1 outline-none"
         />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
         <Button size="xs" icon={<Icon.Check size={11} />} disabled={!name.trim() || !sheetId} loading={creating} onClick={handleCreate}>
           {t("quiz.createColumn")}
         </Button>
@@ -77,5 +76,4 @@ export function NewScoreColumnForm({ sheets, onCreated, onCancel }: Props) {
     </div>
   );
 }
-
 

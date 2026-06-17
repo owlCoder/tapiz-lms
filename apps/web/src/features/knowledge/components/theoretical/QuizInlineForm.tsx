@@ -63,40 +63,39 @@ export function QuizInlineForm({
       }
     >
       <div className="space-y-4">
-      <QuizGeneralSection t={t} form={form} setForm={setForm} mode={mode} />
+        <QuizGeneralSection t={t} form={form} setForm={setForm} mode={mode} />
 
-      <QuizQuestionSelectionSection
-        t={t}
-        mode={mode}
-        banks={banks}
-        form={form}
-        setForm={setForm}
-        selectedBankId={manager.selectedBankId}
-        onSelectBank={manager.setSelectedBankId}
-        bankTags={manager.bankTags}
-        allQuestionsInBank={manager.allQuestionsInBank}
-        showTagDistribution={manager.showTagDistribution}
-        setShowTagDistribution={manager.setShowTagDistribution}
-        tagDistribution={manager.tagDistribution}
-        setTagDistribution={manager.setTagDistribution}
-        onToggleQuestion={manager.toggleQuestion}
-        onSelectRandom={manager.selectRandom}
-        onSelectAllQuestions={manager.selectAllQuestions}
-        onClearSelectedQuestions={manager.clearSelectedQuestions}
-        onDrawByTagDistribution={manager.drawByTagDistribution}
-      />
+        <QuizQuestionSelectionSection
+          t={t}
+          mode={mode}
+          banks={banks}
+          form={form}
+          setForm={setForm}
+          selectedBankId={manager.selectedBankId}
+          onSelectBank={manager.setSelectedBankId}
+          bankTags={manager.bankTags}
+          allQuestionsInBank={manager.allQuestionsInBank}
+          showTagDistribution={manager.showTagDistribution}
+          setShowTagDistribution={manager.setShowTagDistribution}
+          tagDistribution={manager.tagDistribution}
+          setTagDistribution={manager.setTagDistribution}
+          onToggleQuestion={manager.toggleQuestion}
+          onSelectRandom={manager.selectRandom}
+          onSelectAllQuestions={manager.selectAllQuestions}
+          onClearSelectedQuestions={manager.clearSelectedQuestions}
+          onDrawByTagDistribution={manager.drawByTagDistribution}
+        />
 
-      <QuizScoreColumnSection
-        t={t}
-        form={form}
-        setForm={setForm}
-        sheets={manager.sheets}
-        scoreColumns={manager.scoreColumns}
-        showNewColumnForm={manager.showNewColumnForm}
-        setShowNewColumnForm={manager.setShowNewColumnForm}
-      />
+        <QuizScoreColumnSection
+          t={t}
+          form={form}
+          setForm={setForm}
+          sheets={manager.sheets}
+          scoreColumns={manager.scoreColumns}
+          showNewColumnForm={manager.showNewColumnForm}
+          setShowNewColumnForm={manager.setShowNewColumnForm}
+        />
       </div>
     </SidePanel>
   );
 }
-
