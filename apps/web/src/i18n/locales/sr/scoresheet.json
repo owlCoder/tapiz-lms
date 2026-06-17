@@ -221,10 +221,6 @@
     "commit": "Potvrdi {{count}} redova",
     "close": "Zatvori",
     "cancel": "Odustani",
-    "status": {
-      "ok": "Ispravno",
-      "error": "Greška"
-    },
     "summary": {
       "column": "Kolona: {{name}}",
       "total": "Ukupno: {{count}}",
@@ -232,12 +228,22 @@
       "errors": "Greške: {{count}}"
     },
     "table": {
-      "status": "Status",
       "row": "Red",
       "indexNumber": "Broj indeksa",
       "value": "Vrednost",
       "error": "Greška",
       "empty": "Nema redova"
+    },
+    "errorCodes": {
+      "MISSING_IDENTIFIER": "Nedostaje identifikator studenta",
+      "DUPLICATE_IN_FILE": "Duplikat studenta u fajlu",
+      "STUDENT_NOT_FOUND": "Student nije pronađen ili nije upisan",
+      "VALUE_REQUIRED": "Vrednost je obavezna",
+      "VALUE_NOT_A_NUMBER": "Vrednost mora biti broj",
+      "VALUE_NEGATIVE": "Vrednost ne može biti negativna",
+      "VALUE_EXCEEDS_MAX": "Vrednost prelazi maksimum ({{max}})",
+      "STUDENT_UNRESOLVED": "Student nije razrešen",
+      "ROW_NOT_FOUND": "Red nije pronađen"
     },
     "result": {
       "applied": "Primenjeno: {{count}}",

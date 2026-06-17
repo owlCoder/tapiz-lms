@@ -3,6 +3,18 @@
 
 export type BulkGradeImportRowStatus = "ok" | "error";
 
+/** Stable, locale-agnostic per-row error codes (mapped to localized text in the UI). */
+export type BulkGradeImportRowErrorCode =
+  | "MISSING_IDENTIFIER"
+  | "DUPLICATE_IN_FILE"
+  | "STUDENT_NOT_FOUND"
+  | "VALUE_REQUIRED"
+  | "VALUE_NOT_A_NUMBER"
+  | "VALUE_NEGATIVE"
+  | "VALUE_EXCEEDS_MAX"
+  | "STUDENT_UNRESOLVED"
+  | "ROW_NOT_FOUND";
+
 /** A single validated row returned by the preview endpoint. */
 export interface BulkGradeImportPreviewRow {
   rowIndex: number;
@@ -10,7 +22,8 @@ export interface BulkGradeImportPreviewRow {
   resolvedStudentId: number | null;
   value: string;
   status: BulkGradeImportRowStatus;
-  error?: string;
+  errorCode?: BulkGradeImportRowErrorCode;
+  errorParams?: Record<string, string | number>;
 }
 
 /** Response body of POST /score-sheets/bulk-grade-import/preview. */
@@ -40,7 +53,8 @@ export interface BulkGradeImportCommitRequest {
 /** A single error returned by the commit endpoint. */
 export interface BulkGradeImportCommitError {
   studentIdentifier: string;
-  error: string;
+  errorCode: BulkGradeImportRowErrorCode;
+  errorParams?: Record<string, string | number>;
 }
 
 /** Response body of POST /score-sheets/bulk-grade-import/commit. */

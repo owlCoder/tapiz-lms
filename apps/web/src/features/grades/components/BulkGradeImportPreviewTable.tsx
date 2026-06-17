@@ -1,7 +1,6 @@
-// Presentational preview table for bulk grade import rows (ok vs error styled distinctly).
+// Presentational preview table for bulk grade import rows (error rows styled distinctly).
 import { useMemo } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
-import { Check, Info } from "@tapizlabs/ui";
 import { DataTable } from "@tapizlabs/ui";
 import type { Column } from "@tapizlabs/ui";
 import type { BulkGradeImportPreviewRow } from "../models/bulkGradeImport.types";
@@ -15,21 +14,6 @@ export function BulkGradeImportPreviewTable({ rows }: BulkGradeImportPreviewTabl
 
   const columns = useMemo<Column<BulkGradeImportPreviewRow>[]>(
     () => [
-      {
-        id: "status",
-        header: t("bulkImport.table.status"),
-        align: "center",
-        cell: (row) =>
-          row.status === "ok" ? (
-            <span className="inline-flex items-center justify-center text-[var(--color-good)]" title={t("bulkImport.status.ok")}>
-              <Check size={14} />
-            </span>
-          ) : (
-            <span className="inline-flex items-center justify-center text-[var(--color-warn)]" title={t("bulkImport.status.error")}>
-              <Info size={14} />
-            </span>
-          ),
-      },
       {
         id: "rowIndex",
         header: t("bulkImport.table.row"),
@@ -54,7 +38,13 @@ export function BulkGradeImportPreviewTable({ rows }: BulkGradeImportPreviewTabl
         id: "error",
         header: t("bulkImport.table.error"),
         cell: (row) =>
-          row.error ? <span className="text-[var(--color-warn)]">{row.error}</span> : "—",
+          row.errorCode ? (
+            <span className="text-warn">
+              {t(`bulkImport.errorCodes.${row.errorCode}`, row.errorParams)}
+            </span>
+          ) : (
+            "—"
+          ),
       },
     ],
     [t],

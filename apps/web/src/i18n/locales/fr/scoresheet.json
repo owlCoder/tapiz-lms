@@ -221,10 +221,6 @@
     "commit": "Confirmer {{count}} lignes",
     "close": "Fermer",
     "cancel": "Annuler",
-    "status": {
-      "ok": "Valide",
-      "error": "Erreur"
-    },
     "summary": {
       "column": "Colonne : {{name}}",
       "total": "Total : {{count}}",
@@ -232,12 +228,22 @@
       "errors": "Erreurs : {{count}}"
     },
     "table": {
-      "status": "Statut",
       "row": "Ligne",
       "indexNumber": "Numéro d'index",
       "value": "Valeur",
       "error": "Erreur",
       "empty": "Aucune ligne"
+    },
+    "errorCodes": {
+      "MISSING_IDENTIFIER": "Identifiant d'étudiant manquant",
+      "DUPLICATE_IN_FILE": "Étudiant en double dans le fichier",
+      "STUDENT_NOT_FOUND": "Étudiant introuvable ou non inscrit",
+      "VALUE_REQUIRED": "La valeur est obligatoire",
+      "VALUE_NOT_A_NUMBER": "La valeur doit être un nombre",
+      "VALUE_NEGATIVE": "La valeur ne peut pas être négative",
+      "VALUE_EXCEEDS_MAX": "La valeur dépasse le maximum ({{max}})",
+      "STUDENT_UNRESOLVED": "Étudiant non résolu",
+      "ROW_NOT_FOUND": "Ligne introuvable"
     },
     "result": {
       "applied": "Appliquées : {{count}}",

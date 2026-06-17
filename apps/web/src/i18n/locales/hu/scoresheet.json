@@ -221,10 +221,6 @@
     "commit": "{{count}} sor véglegesítése",
     "close": "Bezárás",
     "cancel": "Mégse",
-    "status": {
-      "ok": "Érvényes",
-      "error": "Hiba"
-    },
     "summary": {
       "column": "Oszlop: {{name}}",
       "total": "Összesen: {{count}}",
@@ -232,12 +228,22 @@
       "errors": "Hibák: {{count}}"
     },
     "table": {
-      "status": "Állapot",
       "row": "Sor",
       "indexNumber": "Indexszám",
       "value": "Érték",
       "error": "Hiba",
       "empty": "Nincsenek sorok"
+    },
+    "errorCodes": {
+      "MISSING_IDENTIFIER": "Hiányzó hallgatói azonosító",
+      "DUPLICATE_IN_FILE": "Duplikált hallgató a fájlban",
+      "STUDENT_NOT_FOUND": "A hallgató nem található vagy nincs beiratkozva",
+      "VALUE_REQUIRED": "Az érték kötelező",
+      "VALUE_NOT_A_NUMBER": "Az értéknek számnak kell lennie",
+      "VALUE_NEGATIVE": "Az érték nem lehet negatív",
+      "VALUE_EXCEEDS_MAX": "Az érték meghaladja a maximumot ({{max}})",
+      "STUDENT_UNRESOLVED": "A hallgató nem azonosítható",
+      "ROW_NOT_FOUND": "A sor nem található"
     },
     "result": {
       "applied": "Alkalmazva: {{count}}",

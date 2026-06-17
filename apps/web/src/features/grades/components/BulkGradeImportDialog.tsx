@@ -59,17 +59,13 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
       icon={<FileUpload size={18} className="text-primary-300" />}
       title={t("bulkImport.title")}
       subtitle={t("bulkImport.subtitle")}
-      width="lg"
       closeLabel={t("bulkImport.cancel")}
       footer={
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" size="sm" icon={<X size={14} />} onClick={onClose}>
-            {commitResult ? t("bulkImport.close") : t("bulkImport.cancel")}
-          </Button>
+        <div className="flex gap-2">
           {!commitResult && (
             <Button
               variant="primary"
-              size="sm"
+              fullWidth
               icon={<LockIcon size={13} />}
               onClick={handleCommit}
               disabled={!canCommit}
@@ -78,6 +74,9 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
               {t("bulkImport.commit", { count: previewResult?.okCount ?? 0 })}
             </Button>
           )}
+          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onClose}>
+            {commitResult ? t("bulkImport.close") : t("bulkImport.cancel")}
+          </Button>
         </div>
       }
     >
@@ -187,7 +186,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
                 {commitResult.errors.map((err) => (
                   <li key={err.studentIdentifier} className="inline-flex items-center gap-1 text-warn">
                     <Info size={12} />
-                    <span className="font-mono">{err.studentIdentifier}</span>: {err.error}
+                    <span className="font-mono">{err.studentIdentifier}</span>: {t(`bulkImport.errorCodes.${err.errorCode}`, err.errorParams)}
                   </li>
                 ))}
               </ul>

@@ -221,10 +221,6 @@
     "commit": "Commit {{count}} rows",
     "close": "Close",
     "cancel": "Cancel",
-    "status": {
-      "ok": "Valid",
-      "error": "Error"
-    },
     "summary": {
       "column": "Column: {{name}}",
       "total": "Total: {{count}}",
@@ -232,12 +228,22 @@
       "errors": "Errors: {{count}}"
     },
     "table": {
-      "status": "Status",
       "row": "Row",
       "indexNumber": "Index number",
       "value": "Value",
       "error": "Error",
       "empty": "No rows"
+    },
+    "errorCodes": {
+      "MISSING_IDENTIFIER": "Missing student identifier",
+      "DUPLICATE_IN_FILE": "Duplicate student in file",
+      "STUDENT_NOT_FOUND": "Student not found or not enrolled",
+      "VALUE_REQUIRED": "Value is required",
+      "VALUE_NOT_A_NUMBER": "Value must be a number",
+      "VALUE_NEGATIVE": "Value cannot be negative",
+      "VALUE_EXCEEDS_MAX": "Value exceeds the maximum ({{max}})",
+      "STUDENT_UNRESOLVED": "Student could not be resolved",
+      "ROW_NOT_FOUND": "Row not found"
     },
     "result": {
       "applied": "Applied: {{count}}",

@@ -221,10 +221,6 @@
     "commit": "Потврди {{count}} редова",
     "close": "Затвори",
     "cancel": "Одустани",
-    "status": {
-      "ok": "Исправно",
-      "error": "Грешка"
-    },
     "summary": {
       "column": "Колона: {{name}}",
       "total": "Укупно: {{count}}",
@@ -232,12 +228,22 @@
       "errors": "Грешке: {{count}}"
     },
     "table": {
-      "status": "Статус",
       "row": "Ред",
       "indexNumber": "Број индекса",
       "value": "Вредност",
       "error": "Грешка",
       "empty": "Нема редова"
+    },
+    "errorCodes": {
+      "MISSING_IDENTIFIER": "Недостаје идентификатор студента",
+      "DUPLICATE_IN_FILE": "Дупликат студента у фајлу",
+      "STUDENT_NOT_FOUND": "Студент није пронађен или није уписан",
+      "VALUE_REQUIRED": "Вредност је обавезна",
+      "VALUE_NOT_A_NUMBER": "Вредност мора бити број",
+      "VALUE_NEGATIVE": "Вредност не може бити негативна",
+      "VALUE_EXCEEDS_MAX": "Вредност прелази максимум ({{max}})",
+      "STUDENT_UNRESOLVED": "Студент није разрешен",
+      "ROW_NOT_FOUND": "Ред није пронађен"
     },
     "result": {
       "applied": "Примењено: {{count}}",
