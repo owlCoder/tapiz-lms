@@ -154,6 +154,8 @@
     "durationPlaceholder": "unlimited",
     "maxAttemptsLabel": "Max attempts",
     "penaltyLabel": "Penalty for wrong",
+    "penaltyLabelShort": "Penalty",
+    "optionsSection": "Quiz options",
     "penaltyPlaceholder": "0 = no penalty",
     "shuffleQuestions": "Shuffle questions",
     "shuffleOptions": "Shuffle options",

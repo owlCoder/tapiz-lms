@@ -154,6 +154,8 @@
     "durationPlaceholder": "korlátlan",
     "maxAttemptsLabel": "Max. próbálkozások",
     "penaltyLabel": "Büntetés téves válaszért",
+    "penaltyLabelShort": "Büntetés",
+    "optionsSection": "Kvíz beállításai",
     "penaltyPlaceholder": "0 = nincs büntetés",
     "shuffleQuestions": "Kérdések keverése",
     "shuffleOptions": "Válaszlehetőségek keverése",
