@@ -16,7 +16,7 @@ import { useSheetActions } from "../../../features/scoresheet";
 import { SheetFull } from "../../../shared/models/SheetFull";
 import { Button } from "@tapizlabs/ui";
 import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
-import { BaseModal } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { SkeletonSheetTabs, SkeletonSheetContent } from "../../../shared/components/ui/skeleton/SheetSkeletons";
 import { VersionHistoryContent } from "../../../features/scoresheet";
 import { InfoBanner } from "@tapizlabs/ui";
@@ -254,13 +254,21 @@ export default function ScoreSheetsPage() {
         />
       )}
 
-      {actions.showHistory && sheet && (
-        <BaseModal xShown={true} icon={<History size={14} />} isOpen={actions.showHistory} onClose={() => actions.setShowHistory(false)} title={t("history.title")} subtitle={t("history.subtitle")} size="lg">
+      {sheet && (
+        <SidePanel
+          icon={<History size={18} className="text-primary-300" />}
+          isOpen={actions.showHistory}
+          onClose={() => actions.setShowHistory(false)}
+          title={t("history.title")}
+          subtitle={t("history.subtitle")}
+          width="lg"
+          closeLabel={tCommon("common.cancel")}
+        >
           <VersionHistoryContent
             sheet={sheet}
             currentSheet={sheet}
           />
-        </BaseModal>
+        </SidePanel>
       )}
     </Layout>
   );

@@ -139,6 +139,43 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
     } finally { setLoading(false); }
   };
 
+  const footer = result ? null : step === "students" ? (
+    <div className="flex gap-2">
+      <Button
+        variant="secondary"
+        onClick={() => setStep("source")}
+        icon={<ArrowRight size={14} className="rotate-180" />}
+      >
+        {t("transfer.backBtn")}
+      </Button>
+      <Button
+        variant="primary"
+        fullWidth
+        onClick={handleTransfer}
+        disabled={selectedIds.size === 0}
+        loading={loading}
+        icon={<Repeat size={14} />}
+      >
+        {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
+      </Button>
+    </div>
+  ) : (
+    <div className="flex gap-2">
+      <Button
+        variant="primary"
+        fullWidth
+        onClick={() => setStep("students")}
+        disabled={!sourceId || activeMapping.length === 0}
+        icon={<ArrowRight size={14} />}
+      >
+        {t("transfer.nextBtn")}
+      </Button>
+      <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+        {t("transfer.cancelBtn")}
+      </Button>
+    </div>
+  );
+
   return (
     <SidePanel
       isOpen={isOpen}
@@ -146,8 +183,8 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
       title={t("transfer.title")}
       subtitle={t("transfer.subtitle")}
       icon={<Repeat size={18} className="text-primary-300" />}
-      width="lg"
       closeLabel={t("transfer.cancelBtn")}
+      footer={footer}
     >
       {result ? (
         <div className="text-center py-4">
@@ -175,7 +212,7 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
             </div>
           </div>
 
-          <div className="max-h-64 overflow-y-auto space-y-1 pr-1">
+          <div className="space-y-1">
             {studentRows.length === 0 ? (
               <p className="text-xs text-txt-3 py-2">{t("transfer.noStudents")}</p>
             ) : studentRows.map(r => (
@@ -198,26 +235,6 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
                 )}
               </label>
             ))}
-          </div>
-
-          <div className="flex gap-2 pt-2">
-            <Button
-              variant="secondary"
-              onClick={() => setStep("source")}
-              icon={<ArrowRight size={14} className="rotate-180" />}
-            >
-              {t("transfer.backBtn")}
-            </Button>
-            <Button
-              variant="primary"
-              fullWidth
-              onClick={handleTransfer}
-              disabled={selectedIds.size === 0}
-              loading={loading}
-              icon={<Repeat size={14} />}
-            >
-              {loading ? t("transfer.btnLoading") : t("transfer.btnLabel")}
-            </Button>
           </div>
         </div>
       ) : (
@@ -260,11 +277,11 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
               {srcCols.length === 0 && <p className="text-xs text-txt-3">{t("transfer.noNumericCols")}</p>}
               <div className="space-y-2">
                 {srcCols.map(sc => (
-                  <div key={sc.id} className="flex items-center gap-3">
-                    <div className="flex-1 text-xs bg-ink-100 border border-border rounded px-2 py-1.5 truncate">{sc.name}</div>
+                  <div key={sc.id} className="flex items-center gap-2">
+                    <div className="flex-1 min-w-0 text-xs bg-ink-100 border border-border rounded px-2 py-1.5 truncate">{sc.name}</div>
                     <ArrowRight size={16} className="text-txt-3 shrink-0" />
                     <select
-                      className="flex-1 input-field text-xs py-1.5"
+                      className="flex-1 min-w-0 input-field text-xs py-1.5"
                       value={mapping[sc.id] ?? ""}
                       onChange={e => setMapping(p => ({ ...p, [sc.id]: Number(e.target.value) }))}
                     >
@@ -276,21 +293,6 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
               </div>
             </div>
           )}
-
-          <div className="flex gap-2 pt-2">
-            <Button
-              variant="primary"
-              fullWidth
-              onClick={() => setStep("students")}
-              disabled={!sourceId || activeMapping.length === 0}
-              icon={<ArrowRight size={14} />}
-            >
-              {t("transfer.nextBtn")}
-            </Button>
-            <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-              {t("transfer.cancelBtn")}
-            </Button>
-          </div>
         </div>
       )}
     </SidePanel>
