@@ -14,6 +14,7 @@ interface Props {
   loadingPdf: boolean;
   onOpen: (bankId: number) => void;
   onOpenWithNewQuestion: (bankId: number) => void;
+  onOpenTags: (bank: QuestionBankSummaryDto) => void;
   onRenameStart: (bank: QuestionBankSummaryDto) => void;
   onRenameValueChange: (nextValue: string) => void;
   onRenameSubmit: (bankId: number) => void;
@@ -33,6 +34,7 @@ export function QuestionBankRow({
   loadingPdf,
   onOpen,
   onOpenWithNewQuestion,
+  onOpenTags,
   onRenameStart,
   onRenameValueChange,
   onRenameSubmit,
@@ -45,15 +47,15 @@ export function QuestionBankRow({
 
   if (isRenaming) {
     return (
-      <div className="flex h-full flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+      <div className="border border-border-hi bg-ink-300 px-4 py-3 transition-colors">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
             <span className="font-mono text-xs font-semibold text-primary-300">
               B{String(index).padStart(2, "0")}
             </span>
           </div>
           <form
-            className="flex min-w-0 flex-1 items-center gap-2"
+            className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center"
             onSubmit={(event) => {
               event.preventDefault();
               if (renameValue.trim()) onRenameSubmit(bank.id);
@@ -69,7 +71,7 @@ export function QuestionBankRow({
               }}
             />
             <Button size="sm" type="submit" icon={<Icon.Check size={12} />} disabled={!renameValue.trim()} loading={renaming} />
-            <Button size="sm" variant="ghost" type="button" icon={<Icon.X size={12} />} onClick={onRenameCancel} />
+            <Button size="sm" variant="secondary" type="button" icon={<Icon.X size={12} />} onClick={onRenameCancel} />
           </form>
         </div>
       </div>
@@ -77,9 +79,9 @@ export function QuestionBankRow({
   }
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+    <div className="group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
           <span className="font-mono text-xs font-semibold text-primary-300">
             B{String(index).padStart(2, "0")}
           </span>
@@ -87,12 +89,22 @@ export function QuestionBankRow({
 
         <div className="min-w-0 flex-1">
           <button className="min-w-0 text-left" onClick={() => onOpen(bank.id)}>
-            <span className="block truncate text-sm font-semibold text-txt-1">{bank.name}</span>
+            <span className="block truncate text-base font-semibold text-txt-1 group-hover:text-primary-300">{bank.name}</span>
           </button>
-          <p className="mt-0.5 text-xs text-txt-4">{t("banks.questions_other", { count: bank.questionCount })}</p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-txt-4">
+            <span>{t("banks.questions_other", { count: bank.questionCount })}</span>
+            <span className="text-border-hi">•</span>
+            <span>{bank.questionCount === 0 ? t("banks.noQuestionsEmpty") : t("banks.viewQuestions")}</span>
+          </div>
         </div>
 
-        <div className="sm:self-start">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:self-center">
+          <Button size="sm" onClick={() => onOpenWithNewQuestion(bank.id)} icon={<Icon.Plus size={13} />}>
+            {t("banks.newQuestion")}
+          </Button>
+          <Button size="sm" variant="secondary" onClick={() => onOpen(bank.id)} icon={<Icon.Eye size={13} />}>
+            {t("banks.viewQuestions")}
+          </Button>
           <ActionMenu
             label={t("banks.actions")}
             icon={<Icon.Gear size={12} />}
@@ -100,16 +112,10 @@ export function QuestionBankRow({
             buttonClassName="w-full sm:w-auto"
             items={[
               {
-                key: "view",
-                label: t("banks.viewQuestions"),
-                icon: <Icon.Eye size={14} />,
-                onSelect: () => onOpen(bank.id),
-              },
-              {
-                key: "new-question",
-                label: t("banks.newQuestion"),
-                icon: <Icon.Plus size={14} />,
-                onSelect: () => onOpenWithNewQuestion(bank.id),
+                key: "tags",
+                label: t("banks.tags.panelTitle"),
+                icon: <Icon.Book size={14} />,
+                onSelect: () => onOpenTags(bank),
               },
               {
                 key: "rename",

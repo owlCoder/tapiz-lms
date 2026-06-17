@@ -27,18 +27,27 @@ export function QuestionCard({
   deleteTitle,
 }: QuestionCardProps) {
   return (
-    <div className="space-y-2 border border-border-hi bg-ink-300 px-4 py-3">
+    <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="mb-1 text-xs font-mono text-txt-4">
-            #{index + 1} - {typeLabel} - {question.points} {pointLabel}
-          </p>
-          <p className="text-sm text-txt-1">{question.text}</p>
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 font-mono text-[10px] text-txt-4">
+              #{index + 1}
+            </span>
+            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
+              {typeLabel}
+            </span>
+            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
+              {question.points} {pointLabel}
+            </span>
+            <QuestionTagSelector questionTags={question.tags ?? []} />
+          </div>
+          <p className="text-base font-medium text-txt-1">{question.text}</p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <Button
             size="xs"
-            variant="ghost"
+            variant="secondary"
             icon={<Edit size={12} />}
             onClick={() => onEdit(question)}
             title={editTitle}
@@ -53,30 +62,35 @@ export function QuestionCard({
         </div>
       </div>
 
-      <div className="space-y-1 pl-2">
+      <div className="space-y-2">
         {question.options.map((option) => (
-          <div key={option.id} className="flex items-center gap-2">
+          <div
+            key={option.id}
+            className={`flex items-start gap-2 border px-3 py-2 ${
+              option.is_correct
+                ? "border-good/30 bg-good/10"
+                : "border-border-hi bg-ink-300"
+            }`}
+          >
             <span
-              className={`h-3 w-3 shrink-0 border ${
+              className={`mt-0.5 h-3 w-3 shrink-0 border ${
                 option.is_correct ? "border-good bg-good" : "border-border-hi"
               } ${question.type === "multiple" ? "rounded-sm" : "rounded-full"}`}
             />
-            <span className={`text-xs ${option.is_correct ? "text-good" : "text-txt-3"}`}>{option.text}</span>
+            <span className={`text-sm ${option.is_correct ? "text-good" : "text-txt-3"}`}>{option.text}</span>
           </div>
         ))}
       </div>
 
       {question.explanation && (
-        <p className="pl-2 text-xs italic text-txt-4">
-          {explanationPrefix}
-          {question.explanation}
-        </p>
+        <div className="border border-border-hi bg-ink-300 px-3 py-2">
+          <p className="text-xs italic text-txt-4">
+            {explanationPrefix}
+            {question.explanation}
+          </p>
+        </div>
       )}
 
-      <QuestionTagSelector
-        questionTags={question.tags ?? []}
-      />
     </div>
   );
 }
-

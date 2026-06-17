@@ -16,6 +16,7 @@ interface Props {
   onPageChange: (page: number) => void;
   onOpen: (bankId: number) => void;
   onOpenWithNewQuestion: (bankId: number) => void;
+  onOpenTags: (bank: QuestionBankSummaryDto) => void;
   onRenameStart: (bank: QuestionBankSummaryDto) => void;
   onRenameValueChange: (value: string) => void;
   onRenameSubmit: (bankId: number) => void;
@@ -39,6 +40,7 @@ export function QuestionBankRows({
   onPageChange,
   onOpen,
   onOpenWithNewQuestion,
+  onOpenTags,
   onRenameStart,
   onRenameValueChange,
   onRenameSubmit,
@@ -48,8 +50,8 @@ export function QuestionBankRows({
   onDelete,
 }: Props) {
   return (
-    <>
-      <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+    <div className="space-y-3">
+      <div className="space-y-2">
         {banks.map((bank, index) => (
           <QuestionBankRow
             key={bank.id}
@@ -62,6 +64,7 @@ export function QuestionBankRows({
             loadingPdf={loadingPdfBankId === bank.id}
             onOpen={onOpen}
             onOpenWithNewQuestion={onOpenWithNewQuestion}
+            onOpenTags={onOpenTags}
             onRenameStart={onRenameStart}
             onRenameValueChange={onRenameValueChange}
             onRenameSubmit={onRenameSubmit}
@@ -73,6 +76,6 @@ export function QuestionBankRows({
         ))}
       </div>
       <Pagination page={page} totalPages={totalPages} onChange={onPageChange} totalItems={totalItems} pageSize={pageSize} />
-    </>
+    </div>
   );
 }

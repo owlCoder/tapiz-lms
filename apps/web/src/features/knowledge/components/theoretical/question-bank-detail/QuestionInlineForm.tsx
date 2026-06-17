@@ -1,7 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
-import { SidePanel } from "@tapizlabs/ui";
 import { Check, CheckSquare, X } from "@tapizlabs/ui";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuestionFormState } from "./types";
@@ -60,30 +59,15 @@ export function QuestionInlineForm({
   };
 
   return (
-    <SidePanel
-      isOpen
-      onClose={onCancel}
-      title={title}
-      icon={<CheckSquare size={18} className="text-primary-300" />}
-      closeLabel={t("banks.cancel")}
-      footer={
-        <div className="flex gap-2">
-          <Button
-            fullWidth
-            icon={<Check size={14} />}
-            disabled={!canSubmit}
-            loading={isPending}
-            onClick={onSubmit}
-          >
-            {t("banks.saveQuestion")}
-          </Button>
-          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel} disabled={isPending}>
-            {t("banks.cancel")}
-          </Button>
+    <div className="space-y-4">
+      <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
+        <div className="flex items-center gap-2">
+          <CheckSquare size={16} className="text-primary-300" />
+          <p className="text-sm font-semibold text-txt-1">{title}</p>
         </div>
-      }
-    >
-      <div className="space-y-4">
+      </div>
+
+      <div className="space-y-4 rounded-xl border border-border bg-ink-200 p-4">
         <QuestionTypeSection form={form} setForm={setForm} />
         <QuestionBodySection form={form} setForm={setForm} />
 
@@ -98,7 +82,21 @@ export function QuestionInlineForm({
         <QuestionExplanationSection form={form} setForm={setForm} />
         <QuestionTagsSection bankTags={bankTags} selectedTagIds={selectedTagIds} onToggleTag={onToggleTag} />
       </div>
-    </SidePanel>
+
+      <div className="flex gap-2">
+        <Button
+          fullWidth
+          icon={<Check size={14} />}
+          disabled={!canSubmit}
+          loading={isPending}
+          onClick={onSubmit}
+        >
+          {t("banks.saveQuestion")}
+        </Button>
+        <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel} disabled={isPending}>
+          {t("banks.cancel")}
+        </Button>
+      </div>
+    </div>
   );
 }
-
