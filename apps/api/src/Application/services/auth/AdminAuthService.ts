@@ -1,6 +1,6 @@
 import type { Result } from "../../../shared/result";
-import { Err, Ok, ErrCode } from "../../../shared/result";
-import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
+import { Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import type { ITwoFactorService, TotpSetupResult } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ISuperAdminRepository } from "../../../Domain/repositories/admin/ISuperAdminRepository";
 import type { IFacultyManagerRepository } from "../../../Domain/repositories/admin/IFacultyManagerRepository";
