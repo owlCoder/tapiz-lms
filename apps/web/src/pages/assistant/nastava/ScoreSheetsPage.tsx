@@ -261,7 +261,6 @@ export default function ScoreSheetsPage() {
           onClose={() => actions.setShowHistory(false)}
           title={t("history.title")}
           subtitle={t("history.subtitle")}
-          width="lg"
           closeLabel={tCommon("common.cancel")}
         >
           <VersionHistoryContent

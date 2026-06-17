@@ -38,7 +38,12 @@
     "restoring": "Restoring version...",
     "restoreTitle": "Restore version",
     "restoreLabel": "Restore",
-    "savedCount": "Saved versions: {{count}}/30"
+    "savedCount": "Saved versions: {{count}}/30",
+    "sheetLabel": "Sheet",
+    "compareBaseLabel": "Base:",
+    "compareHint": "pick another version to compare",
+    "emptyTitle": "No saved versions",
+    "emptyDesc": "A version will be created after the first change"
   },
   "pagination": {
     "prev": "Previous",

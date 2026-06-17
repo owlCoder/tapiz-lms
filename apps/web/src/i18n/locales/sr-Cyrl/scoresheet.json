@@ -38,7 +38,12 @@
     "restoring": "Враћање верзије...",
     "restoreTitle": "Враћање верзије",
     "restoreLabel": "Врати",
-    "savedCount": "Сачуване верзије: {{count}}/30"
+    "savedCount": "Сачуване верзије: {{count}}/30",
+    "sheetLabel": "Табела",
+    "compareBaseLabel": "Основа:",
+    "compareHint": "изаберите другу верзију за поређење",
+    "emptyTitle": "Нема сачуваних верзија",
+    "emptyDesc": "Верзија ће бити креирана након прве измене"
   },
   "pagination": {
     "prev": "Претходна",

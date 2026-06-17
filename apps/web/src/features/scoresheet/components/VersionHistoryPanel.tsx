@@ -120,7 +120,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
         <>
           {/* Sheet info */}
           <div className="mb-4 pb-3 border-b border-border">
-            <p className="text-xs text-txt-2">Tabela</p>
+            <p className="text-xs text-txt-2">{t("versionHistory.sheetLabel")}</p>
             <p className="text-sm font-medium text-txt-1">
               {sheet.name}{" "}
               <span className="text-txt-3 font-normal">· {sheet.academicYear}</span>
@@ -139,7 +139,7 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
           {compareBase && (
             <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 bg-violet-50 rounded-lg border border-violet-200">
               <p className="text-xs text-violet-700">
-                <span className="font-semibold">Osnova:</span> {compareBase.label} — izaberite drugu verziju za poređenje
+                <span className="font-semibold">{t("versionHistory.compareBaseLabel")}</span> {compareBase.label} — {t("versionHistory.compareHint")}
               </p>
               <button
                 onClick={() => setCompareBase(null)}
@@ -157,8 +157,8 @@ export function VersionHistoryContent({ sheet, currentSheet }: Props) {
             ) : versions.length === 0 ? (
               <div className="text-center py-8 text-txt-3">
                 <History size={28} className="mx-auto mb-2 opacity-30" />
-                <p className="text-sm">Nema sačuvanih verzija</p>
-                <p className="text-xs mt-1 opacity-70">Verzija će biti kreirana nakon prve izmene</p>
+                <p className="text-sm">{t("versionHistory.emptyTitle")}</p>
+                <p className="text-xs mt-1 opacity-70">{t("versionHistory.emptyDesc")}</p>
               </div>
             ) : (
               <>

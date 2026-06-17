@@ -38,7 +38,12 @@
     "restoring": "Verzió visszaállítása...",
     "restoreTitle": "Verzió visszaállítása",
     "restoreLabel": "Visszaállítás",
-    "savedCount": "Mentett verziók: {{count}}/30"
+    "savedCount": "Mentett verziók: {{count}}/30",
+    "sheetLabel": "Munkalap",
+    "compareBaseLabel": "Alap:",
+    "compareHint": "válasszon másik verziót az összehasonlításhoz",
+    "emptyTitle": "Nincs mentett verzió",
+    "emptyDesc": "A verzió az első módosítás után jön létre"
   },
   "pagination": {
     "prev": "Előző",

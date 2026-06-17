@@ -38,7 +38,12 @@
     "restoring": "Vraćanje verzije...",
     "restoreTitle": "Vraćanje verzije",
     "restoreLabel": "Vrati",
-    "savedCount": "Sačuvane verzije: {{count}}/30"
+    "savedCount": "Sačuvane verzije: {{count}}/30",
+    "sheetLabel": "Tabela",
+    "compareBaseLabel": "Osnova:",
+    "compareHint": "izaberite drugu verziju za poređenje",
+    "emptyTitle": "Nema sačuvanih verzija",
+    "emptyDesc": "Verzija će biti kreirana nakon prve izmene"
   },
   "pagination": {
     "prev": "Prethodna",
