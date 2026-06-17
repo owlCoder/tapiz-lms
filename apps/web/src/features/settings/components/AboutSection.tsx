@@ -5,7 +5,7 @@ import { LogoMark } from "@tapizlabs/ui";
 
 declare const __APP_VERSION__: string;
 
-const VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "26.5.18";
+const VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "26.12.18";
 
 interface InfoRowProps {
   label: string;
@@ -85,7 +85,7 @@ export function AboutSection() {
       <p className="text-center text-xs text-txt-3 leading-relaxed">
         {t("aboutSection.copyright", { year: new Date().getFullYear() })}<br />
         {t("aboutSection.terms") && (
-          <Link to="/status" className="underline hover:text-primary-600 transition-colors">{t("aboutSection.terms")}</Link>
+          <Link target="_blank" to="/terms-of-service" className="underline hover:text-primary-600 transition-colors">{t("aboutSection.terms")}</Link>
         )}
       </p>
     </div>
