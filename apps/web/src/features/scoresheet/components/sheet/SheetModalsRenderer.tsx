@@ -81,13 +81,11 @@ export function SheetModalsRenderer({
           danger={confirm.danger}
         />
       )}
-      {showNewSheet && (
-        <NewSheetModal onClose={onCloseNewSheet} onCreate={onCreateSheet} />
+      <NewSheetModal isOpen={showNewSheet} onClose={onCloseNewSheet} onCreate={onCreateSheet} />
+      {sheet && (
+        <AddColumnModal isOpen={showAddCol} sheetColumns={sheet.columns} onClose={onCloseAddCol} onAdd={onAddColumn} />
       )}
-      {showAddCol && sheet && (
-        <AddColumnModal sheetColumns={sheet.columns} onClose={onCloseAddCol} onAdd={onAddColumn} />
-      )}
-      {editingCol && sheet && (
+      {sheet && (
         <EditColumnModal
           col={editingCol}
           sheetColumns={sheet.columns}

@@ -49,7 +49,7 @@ function InlineTextCell({ value, isReadOnly, onSave, placeholder, mono }: Inline
   return (
     <div
       onDoubleClick={() => { if (!isReadOnly) setEditing(true); }}
-      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " font-mono" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
+      className={`px-3 py-2 min-h-8 cursor-default text-xs${mono ? " font-mono whitespace-nowrap" : ""} ${value ? "text-txt-1" : "text-txt-3 italic"}`}
       title={isReadOnly ? undefined : "Dvaput kliknite da promenite"}
     >
       {value || (placeholder ?? "—")}

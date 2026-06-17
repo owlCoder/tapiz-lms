@@ -18,10 +18,10 @@ export function SheetGridFooter({
     <div className="px-4 py-2 border-t border-border flex items-center justify-between text-xs text-txt-3">
       <span>
         {visibleRowsCount !== totalRowsCount
-          ? `${visibleRowsCount} / ${totalRowsCount} redova`
-          : `${totalRowsCount} redova`}
-        {" · "}{visibleColsCount} kolona
-        {hiddenCount > 0 ? ` (${hiddenCount} skriveno)` : ""}
+          ? t("grid.footerRowsFiltered", { visible: visibleRowsCount, total: totalRowsCount })
+          : t("grid.footerRows", { count: totalRowsCount })}
+        {" · "}{t("grid.footerCols", { count: visibleColsCount })}
+        {hiddenCount > 0 ? ` ${t("grid.footerHidden", { count: hiddenCount })}` : ""}
       </span>
       <span>{t("toolbar.doubleClickHint")}</span>
     </div>

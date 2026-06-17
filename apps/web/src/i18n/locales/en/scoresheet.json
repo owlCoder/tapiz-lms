@@ -28,7 +28,11 @@
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right",
     "emptyTitle": "Empty sheet",
-    "emptyDesc": "Add columns and students"
+    "emptyDesc": "Add columns and students",
+    "footerRows": "{{count}} rows",
+    "footerRowsFiltered": "{{visible}} / {{total}} rows",
+    "footerCols": "{{count}} columns",
+    "footerHidden": "({{count}} hidden)"
   },
   "versionHistory": {
     "restoring": "Restoring version...",

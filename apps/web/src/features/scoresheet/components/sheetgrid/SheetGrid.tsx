@@ -180,7 +180,7 @@ export function SheetGrid({  sheet,
 
             <div
               ref={scrollRef}
-              className="overflow-auto"
+              className="overflow-auto sheet-scroll"
               style={{ maxHeight: "70vh", opacity: isFiltering ? 0.6 : 1, transition: "opacity 150ms ease" }}
             >
               <table className="w-full text-sm border-collapse" style={{ minWidth: Math.max(600, 200 + visibleCols.length * 140) }}>

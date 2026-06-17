@@ -28,7 +28,11 @@
     "scrollLeft": "Faire défiler à gauche",
     "scrollRight": "Faire défiler à droite",
     "emptyTitle": "Feuille vide",
-    "emptyDesc": "Ajoutez des colonnes et des étudiants"
+    "emptyDesc": "Ajoutez des colonnes et des étudiants",
+    "footerRows": "{{count}} lignes",
+    "footerRowsFiltered": "{{visible}} / {{total}} lignes",
+    "footerCols": "{{count}} colonnes",
+    "footerHidden": "({{count}} masquées)"
   },
   "versionHistory": {
     "restoring": "Restauration en cours...",

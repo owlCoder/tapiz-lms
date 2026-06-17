@@ -7,15 +7,16 @@ import { X, Plus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
 import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
-import { BaseModal } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 
 interface AddColumnModalProps {
+  isOpen: boolean;
   sheetColumns: Column[];
   onClose: () => void;
   onAdd: (name: string, type: string, maxPoints: number | null, passThreshold: number | null, formula: string | null) => void;
 }
 
-export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalProps) {
+export function AddColumnModal({ isOpen, sheetColumns, onClose, onAdd }: AddColumnModalProps) {
   const { t } = useNamespace("scoresheet");
   const [name, setName] = useState("");
   const [type, setType] = useState<ColumnType>("number");
@@ -23,6 +24,14 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
   const [passThreshold, setPassThreshold] = useState("");
   const [formula, setFormula] = useState("");
   const [formulaError, setFormulaError] = useState<string | null>(null);
+  // Reset form when the panel opens (it stays mounted for the close animation).
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) {
+      setName(""); setType("number"); setMaxPoints(""); setPassThreshold(""); setFormula(""); setFormulaError(null);
+    }
+  }
 
   const numCols = sheetColumns.filter((c) => c.type !== "text");
   const colIds = numCols.map((c) => c.id);
@@ -46,12 +55,29 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
   const isValid = !!name.trim() && (type !== "formula" || (!formulaError && !!formula.trim()));
 
   return (
-    <BaseModal
-      isOpen
+    <SidePanel
+      isOpen={isOpen}
       onClose={onClose}
       title={t("colModal.addTitle")}
       subtitle={t("colModal.addSubtitle")}
-      icon={<Plus size={18} className="text-primary-600" />}
+      icon={<Plus size={18} className="text-primary-300" />}
+      closeLabel={t("colModal.cancelBtn")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            variant="primary"
+            fullWidth
+            disabled={!isValid}
+            onClick={handleAdd}
+            icon={<Plus size={14} />}
+          >
+            {t("colModal.addBtn")}
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+            {t("colModal.cancelBtn")}
+          </Button>
+        </div>
+      }
     >
       <div className="space-y-4">
         <div>
@@ -108,22 +134,7 @@ export function AddColumnModal({ sheetColumns, onClose, onAdd }: AddColumnModalP
             onChange={handleFormulaChange}
           />
         )}
-
-        <div className="flex gap-2 pt-2">
-          <Button
-            variant="primary"
-            fullWidth
-            disabled={!isValid}
-            onClick={handleAdd}
-            icon={<Plus size={14} />}
-          >
-            {t("colModal.addBtn")}
-          </Button>
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            {t("colModal.cancelBtn")}
-          </Button>
-        </div>
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }

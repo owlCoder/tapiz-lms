@@ -197,6 +197,35 @@ a.btn-primary:active {
   background: var(--color-primary-300);
 }
 
+/* Slim, unobtrusive scrollbar for dense data grids (scoresheet): the floating
+   arrow buttons handle navigation, so the bar stays thin and only the thumb shows. */
+.sheet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary-300) 55%, transparent) transparent;
+}
+
+.sheet-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sheet-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border: none;
+}
+
+.sheet-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary-300) 45%, transparent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+.sheet-scroll:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary-300) 75%, transparent);
+  background-clip: padding-box;
+}
+
 /* Landing readability fixes for both themes. */
 .tapiz-landing-shell {
   background:

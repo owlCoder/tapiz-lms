@@ -6,11 +6,11 @@ import { Column } from "../../../../../shared/models/Column";
 import { Check, X, Edit } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { FormulaSection } from "../../formula/FormulaSection";
-import { ColumnTypeSelector } from "./ColumnTypeSelector";
-import { BaseModal } from "@tapizlabs/ui";
+import { ColumnTypeSelector, ColumnType } from "./ColumnTypeSelector";
+import { SidePanel } from "@tapizlabs/ui";
 
 interface EditColumnModalProps {
-  col: Column;
+  col: Column | null;
   sheetColumns: Column[];
   onClose: () => void;
   onSave: (colId: number, updates: { name: string; type: string; maxPoints: number | null; passThreshold: number | null; formula: string | null }) => void;
@@ -18,14 +18,31 @@ interface EditColumnModalProps {
 
 export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColumnModalProps) {
   const { t } = useNamespace("scoresheet");
-  const [name, setName] = useState(col.name);
-  const [type, setType] = useState(col.type);
-  const [maxPoints, setMaxPoints] = useState(col.maxPoints != null ? String(col.maxPoints) : "");
-  const [passThreshold, setPassThreshold] = useState(col.passThreshold != null ? String(col.passThreshold) : "");
-  const [formula, setFormula] = useState(col.formula ?? "");
+  // Keep the last edited column so the panel still renders its data while sliding out.
+  const [activeCol, setActiveCol] = useState<Column | null>(col);
+  const [name, setName] = useState("");
+  const [type, setType] = useState<ColumnType>("number");
+  const [maxPoints, setMaxPoints] = useState("");
+  const [passThreshold, setPassThreshold] = useState("");
+  const [formula, setFormula] = useState("");
   const [formulaError, setFormulaError] = useState<string | null>(null);
+  // Seed form state from the column when a new one is opened (panel stays mounted for the
+  // close animation, so we react to col identity changes during render).
+  const [prevColId, setPrevColId] = useState<number | null>(col?.id ?? null);
+  if (col && col.id !== prevColId) {
+    setPrevColId(col.id);
+    setActiveCol(col);
+    setName(col.name);
+    setType(col.type);
+    setMaxPoints(col.maxPoints != null ? String(col.maxPoints) : "");
+    setPassThreshold(col.passThreshold != null ? String(col.passThreshold) : "");
+    setFormula(col.formula ?? "");
+    setFormulaError(null);
+  } else if (!col && prevColId !== null) {
+    setPrevColId(null);
+  }
 
-  const numCols = sheetColumns.filter((c) => c.type !== "text" && c.id !== col.id);
+  const numCols = sheetColumns.filter((c) => c.type !== "text" && c.id !== activeCol?.id);
   const colIds = numCols.map((c) => c.id);
 
   const handleFormulaChange = (v: string) => {
@@ -34,6 +51,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
   };
 
   const handleSave = () => {
+    if (!activeCol) return;
     if (type === "formula") {
       const err = validateFormula(formula, colIds);
       if (err) {
@@ -41,7 +59,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
         return;
       }
     }
-    onSave(col.id, {
+    onSave(activeCol.id, {
       name: name.trim(),
       type,
       maxPoints: maxPoints ? Number(maxPoints) : null,
@@ -53,12 +71,29 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
   const isValid = !!name.trim() && (type !== "formula" || (!formulaError && !!formula.trim()));
 
   return (
-    <BaseModal
-      isOpen
+    <SidePanel
+      isOpen={col !== null}
       onClose={onClose}
       title={t("colModal.editTitle")}
       subtitle={t("colModal.editSubtitle")}
-      icon={<Edit size={18} className="text-primary-600" />}
+      icon={<Edit size={18} className="text-primary-300" />}
+      closeLabel={t("colModal.cancelBtn")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            variant="primary"
+            fullWidth
+            disabled={!isValid}
+            onClick={handleSave}
+            icon={<Check size={16} />}
+          >
+            {t("colModal.confirmBtn")}
+          </Button>
+          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
+            {t("colModal.cancelBtn")}
+          </Button>
+        </div>
+      }
     >
       <div className="space-y-4">
         <div>
@@ -114,22 +149,7 @@ export function EditColumnModal({ col, sheetColumns, onClose, onSave }: EditColu
             onChange={handleFormulaChange}
           />
         )}
-
-        <div className="flex gap-2 pt-2">
-          <Button
-            variant="primary"
-            fullWidth
-            disabled={!isValid}
-            onClick={handleSave}
-            icon={<Check size={16} />}
-          >
-            {t("colModal.confirmBtn")}
-          </Button>
-          <Button variant="secondary" fullWidth onClick={onClose} icon={<X size={14} />}>
-            {t("colModal.cancelBtn")}
-          </Button>
-        </div>
       </div>
-    </BaseModal>
+    </SidePanel>
   );
 }

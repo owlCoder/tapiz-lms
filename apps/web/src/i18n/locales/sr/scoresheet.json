@@ -28,7 +28,11 @@
     "scrollLeft": "Skroluj levo",
     "scrollRight": "Skroluj desno",
     "emptyTitle": "Prazna tabela",
-    "emptyDesc": "Dodajte kolone i studente"
+    "emptyDesc": "Dodajte kolone i studente",
+    "footerRows": "{{count}} redova",
+    "footerRowsFiltered": "{{visible}} / {{total}} redova",
+    "footerCols": "{{count}} kolona",
+    "footerHidden": "({{count}} skriveno)"
   },
   "versionHistory": {
     "restoring": "Vraćanje verzije...",
