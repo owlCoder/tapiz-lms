@@ -65,7 +65,9 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     const errors: BulkGradeCommitError[] = [];
     const okRows = validated.filter((r) => r.status !== "error");
     for (const r of validated) {
-      if (r.status === "error") errors.push({ studentIdentifier: r.studentIdentifier, error: r.error ?? "Greška" });
+      if (r.status === "error") {
+        errors.push({ studentIdentifier: r.studentIdentifier, errorCode: r.errorCode ?? "STUDENT_UNRESOLVED", errorParams: r.errorParams });
+      }
     }
 
     // Batch-insert rows that are not yet in the sheet (avoids N+1 INSERTs).
@@ -86,12 +88,12 @@ export class BulkGradeImportService implements IBulkGradeImportService {
     const toWrite: ScoreCellValueDto[] = [];
     for (const row of okRows) {
       if (row.resolvedStudentId === null) {
-        errors.push({ studentIdentifier: row.studentIdentifier, error: "Student nije razrešen" });
+        errors.push({ studentIdentifier: row.studentIdentifier, errorCode: "STUDENT_UNRESOLVED" });
         continue;
       }
       const existing = sheet.rows.find((r) => r.studentId === row.resolvedStudentId);
       if (!existing) {
-        errors.push({ studentIdentifier: row.studentIdentifier, error: "Red nije pronađen" });
+        errors.push({ studentIdentifier: row.studentIdentifier, errorCode: "ROW_NOT_FOUND" });
         continue;
       }
       toWrite.push({ rowId: existing.id, columnId, value: row.value });

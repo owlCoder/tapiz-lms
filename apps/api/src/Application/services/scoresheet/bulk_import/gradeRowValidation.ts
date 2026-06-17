@@ -1,5 +1,5 @@
 import { parseCsv } from "../../../../shared/csv";
-import { BulkGradePreviewRow } from "../../../../Domain/dto/scoresheet/BulkGradeImportDto";
+import { BulkGradePreviewRow, BulkGradeRowErrorCode } from "../../../../Domain/dto/scoresheet/BulkGradeImportDto";
 
 /** Header name (case-insensitive) for the student identifier column. */
 export const STUDENT_ID_HEADER = "indexNumber";
@@ -73,37 +73,43 @@ export function validateGradeRows(
     };
 
     if (row.studentIdentifier === "") {
-      return { ...base, resolvedStudentId: null, status: "error", error: "Nedostaje identifikator studenta" };
+      return { ...base, resolvedStudentId: null, status: "error", errorCode: "MISSING_IDENTIFIER" };
     }
 
     const key = normalizeIdentifier(row.studentIdentifier);
     if (seen.has(key)) {
-      return { ...base, resolvedStudentId: null, status: "error", error: "Duplikat studenta u fajlu" };
+      return { ...base, resolvedStudentId: null, status: "error", errorCode: "DUPLICATE_IN_FILE" };
     }
     seen.add(key);
 
     const resolvedStudentId = lookup.enrolledByIndex.get(key) ?? null;
     if (resolvedStudentId === null) {
-      return { ...base, resolvedStudentId: null, status: "error", error: "Student nije pronađen ili nije upisan" };
+      return { ...base, resolvedStudentId: null, status: "error", errorCode: "STUDENT_NOT_FOUND" };
     }
 
     const valueError = validateValue(row.value, column);
     if (valueError) {
-      return { ...base, resolvedStudentId, status: "error", error: valueError };
+      return { ...base, resolvedStudentId, status: "error", errorCode: valueError.code, errorParams: valueError.params };
     }
 
     return { ...base, resolvedStudentId, status: "ok" };
   });
 }
 
+/** A value-validation failure as a stable code plus optional interpolation params. */
+export interface ValueError {
+  code: BulkGradeRowErrorCode;
+  params?: Record<string, string | number>;
+}
+
 /** Validate a single numeric grade value against the column's maxPoints. */
-export function validateValue(value: string, column: ColumnSpec): string | null {
-  if (value === "") return "Vrednost je obavezna";
+export function validateValue(value: string, column: ColumnSpec): ValueError | null {
+  if (value === "") return { code: "VALUE_REQUIRED" };
   const num = Number(value);
-  if (!Number.isFinite(num)) return "Vrednost mora biti broj";
-  if (num < 0) return "Vrednost ne može biti negativna";
+  if (!Number.isFinite(num)) return { code: "VALUE_NOT_A_NUMBER" };
+  if (num < 0) return { code: "VALUE_NEGATIVE" };
   if (column.maxPoints !== null && num > column.maxPoints) {
-    return `Vrednost prelazi maksimum (${column.maxPoints})`;
+    return { code: "VALUE_EXCEEDS_MAX", params: { max: column.maxPoints } };
   }
   return null;
 }
