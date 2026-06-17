@@ -88,7 +88,7 @@ export class InstitutionService implements IInstitutionService {
     if (!logoBase64.startsWith("data:image/png;base64,") && !logoBase64.startsWith("data:image/jpeg;base64,"))
       return ErrCode(MessageCode.INVALID_FILE_TYPE);
     if (logoBase64.length > MAX_LOGO_BASE64_BYTES)
-      return ErrCode(MessageCode.FILE_TOO_LARGE);
+      return ErrCode(MessageCode.FILE_TOO_LARGE, { maxMb: 2 });
 
     const existing = await this.facultyRepo.findById(id);
     if (!existing.ok) return existing;
