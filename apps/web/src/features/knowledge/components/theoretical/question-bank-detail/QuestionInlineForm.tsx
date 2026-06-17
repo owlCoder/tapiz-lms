@@ -1,6 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
 import { Check, CheckSquare, X } from "@tapizlabs/ui";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuestionFormState } from "./types";
@@ -59,43 +60,45 @@ export function QuestionInlineForm({
   };
 
   return (
-    <div className="animate-fade-in-up space-y-4 border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
-      <div className="flex items-center gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-primary-300/20 bg-primary-300/10">
-          <CheckSquare size={14} className="text-primary-300" />
+    <SidePanel
+      isOpen
+      onClose={onCancel}
+      title={title}
+      icon={<CheckSquare size={18} className="text-primary-300" />}
+      closeLabel={t("banks.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            fullWidth
+            icon={<Check size={14} />}
+            disabled={!canSubmit}
+            loading={isPending}
+            onClick={onSubmit}
+          >
+            {t("banks.saveQuestion")}
+          </Button>
+          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={onCancel} disabled={isPending}>
+            {t("banks.cancel")}
+          </Button>
         </div>
-        <p className="text-sm font-semibold text-txt-1">{title}</p>
+      }
+    >
+      <div className="space-y-4">
+        <QuestionTypeSection form={form} setForm={setForm} />
+        <QuestionBodySection form={form} setForm={setForm} />
+
+        {form.type === "truefalse" && (
+          <TrueFalseAnswerSection form={form} setForm={setForm} />
+        )}
+
+        {form.type !== "truefalse" && (
+          <QuestionOptionsSection form={form} setForm={setForm} onSetOption={setOption} />
+        )}
+
+        <QuestionExplanationSection form={form} setForm={setForm} />
+        <QuestionTagsSection bankTags={bankTags} selectedTagIds={selectedTagIds} onToggleTag={onToggleTag} />
       </div>
-
-      <QuestionTypeSection form={form} setForm={setForm} />
-      <QuestionBodySection form={form} setForm={setForm} />
-
-      {form.type === "truefalse" && (
-        <TrueFalseAnswerSection form={form} setForm={setForm} />
-      )}
-
-      {form.type !== "truefalse" && (
-        <QuestionOptionsSection form={form} setForm={setForm} onSetOption={setOption} />
-      )}
-
-      <QuestionExplanationSection form={form} setForm={setForm} />
-      <QuestionTagsSection bankTags={bankTags} selectedTagIds={selectedTagIds} onToggleTag={onToggleTag} />
-
-      <div className="flex items-center gap-2 border-t border-border pt-1">
-        <Button
-          size="sm"
-          icon={<Check size={13} />}
-          disabled={!canSubmit}
-          loading={isPending}
-          onClick={onSubmit}
-        >
-          {t("banks.saveQuestion")}
-        </Button>
-        <Button variant="secondary" size="sm" icon={<X size={13} />} onClick={onCancel} disabled={isPending}>
-          {t("banks.cancel")}
-        </Button>
-      </div>
-    </div>
+    </SidePanel>
   );
 }
 
