@@ -38,7 +38,7 @@ export function AssistantMaterialList({ subjectId }: AssistantMaterialListProps)
       )}
 
       {manager.listPending && <SkeletonMaterialList count={4} />}
-      {!manager.isLoading && manager.allMaterials.length === 0 && !manager.showNew && <MaterialsEmptyState />}
+      {!manager.isLoading && manager.allMaterials.length === 0 && <MaterialsEmptyState />}
 
       {manager.allMaterials.length > 0 && (
         <div

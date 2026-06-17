@@ -142,7 +142,6 @@ export function AssistantPostRow({
           onDone={handleDone}
           onCancel={handleDone}
           invalidateKey={invalidateKey}
-          inline
         />
       )}
     </div>

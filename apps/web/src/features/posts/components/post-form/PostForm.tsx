@@ -1,8 +1,9 @@
 import { FormError } from "@tapizlabs/ui";
-import { PostFormActions } from "./PostFormActions";
+import { Button } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
 import { PostFormAttachmentsSection } from "./PostFormAttachmentsSection";
 import { PostFormFields } from "./PostFormFields";
-import { PostFormHeader } from "./PostFormHeader";
 import { PostPublishToggle } from "./PostPublishToggle";
 import { PostSchedulePanel } from "./PostSchedulePanel";
 import type { PostFormProps } from "./types";
@@ -15,7 +16,6 @@ export function PostForm({
   onDone,
   onCancel,
   invalidateKey,
-  inline = false,
 }: PostFormProps) {
   const { t } = useTranslation("subjects");
   const manager = usePostFormManager({
@@ -26,71 +26,86 @@ export function PostForm({
   });
 
   return (
-    <div
-      className={
-        inline
-          ? "flex flex-col gap-4 border-t border-[var(--color-border)] bg-[var(--color-ink-300)] p-4"
-          : "flex flex-col gap-4 border border-[var(--color-border-hi)] border-t-2 border-t-[var(--color-primary-300)] bg-[var(--color-ink-200)] p-4"
+    <SidePanel
+      isOpen
+      onClose={onCancel}
+      title={manager.isEdit ? t("posts.editModalTitle") : t("posts.newModalTitle")}
+      subtitle={manager.isEdit ? t("posts.editEyebrow") : t("posts.createEyebrow")}
+      icon={<Icon.FileText size={18} className="text-primary-300" />}
+      closeLabel={t("posts.cancel")}
+      footer={
+        <div className="flex gap-2">
+          <Button
+            variant="primary"
+            fullWidth
+            icon={<Icon.Check size={14} />}
+            loading={manager.savePending}
+            onClick={manager.handleSave}
+          >
+            {manager.isEdit ? t("posts.saveChanges") : t("posts.createPost")}
+          </Button>
+          <Button
+            variant="secondary"
+            fullWidth
+            icon={<Icon.X size={14} />}
+            onClick={onCancel}
+            disabled={manager.savePending}
+          >
+            {t("posts.cancel")}
+          </Button>
+        </div>
       }
     >
-      {!inline && <PostFormHeader isEdit={manager.isEdit} />}
-
-      <PostFormFields
-        title={manager.title}
-        content={manager.content}
-        onTitleChange={(value) => {
-          manager.setTitle(value);
-          manager.setError(null);
-        }}
-        onContentChange={manager.setContent}
-      />
-
-      <PostFormAttachmentsSection
-        isEdit={manager.isEdit}
-        attachments={manager.attachments}
-        pendingFiles={manager.pendingFiles}
-        uploadingFile={manager.uploadingFile}
-        deletingId={manager.deletingId}
-        fileInputRef={manager.fileInputRef}
-        onFileSelect={manager.handleFileSelect}
-        onDeleteAttachment={manager.handleDeleteAttachment}
-        onDownloadAttachment={manager.handleDownload}
-        onRemovePendingFile={manager.removePendingFile}
-        onOpenFilePicker={manager.openFilePicker}
-      />
-
-      <div className="space-y-3">
-        <div className="flex items-center gap-3">
-          <PostPublishToggle
-            isPublished={manager.isPublished}
-            onToggle={() => manager.setIsPublished(!manager.isPublished)}
-          />
-          <span className="font-mono text-[10px] uppercase tracking-[.12em] text-txt-4">
-            {t("posts.scheduleInlineLabel")}
-          </span>
-        </div>
-        <PostSchedulePanel
-          publishAt={manager.publishAt}
-          setPublishAt={manager.setPublishAt}
-          expiresAt={manager.expiresAt}
-          setExpiresAt={manager.setExpiresAt}
-          notifyOnPublish={manager.notifyOnPublish}
-          setNotifyOnPublish={manager.setNotifyOnPublish}
-          publishToAllGroups={manager.publishToAllGroups}
-          setPublishToAllGroups={manager.setPublishToAllGroups}
-          onClear={manager.clearSchedule}
+      <div className="flex flex-col gap-4">
+        <PostFormFields
+          title={manager.title}
+          content={manager.content}
+          onTitleChange={(value) => {
+            manager.setTitle(value);
+            manager.setError(null);
+          }}
+          onContentChange={manager.setContent}
         />
+
+        <PostFormAttachmentsSection
+          isEdit={manager.isEdit}
+          attachments={manager.attachments}
+          pendingFiles={manager.pendingFiles}
+          uploadingFile={manager.uploadingFile}
+          deletingId={manager.deletingId}
+          fileInputRef={manager.fileInputRef}
+          onFileSelect={manager.handleFileSelect}
+          onDeleteAttachment={manager.handleDeleteAttachment}
+          onDownloadAttachment={manager.handleDownload}
+          onRemovePendingFile={manager.removePendingFile}
+          onOpenFilePicker={manager.openFilePicker}
+        />
+
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            <PostPublishToggle
+              isPublished={manager.isPublished}
+              onToggle={() => manager.setIsPublished(!manager.isPublished)}
+            />
+            <span className="font-mono text-[10px] uppercase tracking-[.12em] text-txt-4">
+              {t("posts.scheduleInlineLabel")}
+            </span>
+          </div>
+          <PostSchedulePanel
+            publishAt={manager.publishAt}
+            setPublishAt={manager.setPublishAt}
+            expiresAt={manager.expiresAt}
+            setExpiresAt={manager.setExpiresAt}
+            notifyOnPublish={manager.notifyOnPublish}
+            setNotifyOnPublish={manager.setNotifyOnPublish}
+            publishToAllGroups={manager.publishToAllGroups}
+            setPublishToAllGroups={manager.setPublishToAllGroups}
+            onClear={manager.clearSchedule}
+          />
+        </div>
+
+        <FormError message={manager.error} />
       </div>
-
-      <FormError message={manager.error} />
-
-      <PostFormActions
-        isEdit={manager.isEdit}
-        savePending={manager.savePending}
-        onSave={manager.handleSave}
-        onCancel={onCancel}
-      />
-    </div>
+    </SidePanel>
   );
 }
-

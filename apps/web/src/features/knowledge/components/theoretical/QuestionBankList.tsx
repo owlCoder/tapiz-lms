@@ -171,21 +171,17 @@ export function QuestionBankList({ subjectId }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-end">
-        {!showCreate && (
-          <Button size="sm" icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
-            {t("banks.new")}
-          </Button>
-        )}
+        <Button size="sm" icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
+          {t("banks.new")}
+        </Button>
       </div>
 
-      {!showCreate && (
-        <QuestionBankImportSection
-          subjectId={subjectId}
-          onImported={(bankId) => {
-            openBank(bankId, false);
-          }}
-        />
-      )}
+      <QuestionBankImportSection
+        subjectId={subjectId}
+        onImported={(bankId) => {
+          openBank(bankId, false);
+        }}
+      />
 
       <QuestionBankCreatePanel
         isOpen={showCreate}
@@ -199,7 +195,7 @@ export function QuestionBankList({ subjectId }: Props) {
         }}
       />
 
-      {!hasBanks && !showCreate ? (
+      {!hasBanks ? (
         <QuestionBankEmptyState />
       ) : (
         <QuestionBankRows

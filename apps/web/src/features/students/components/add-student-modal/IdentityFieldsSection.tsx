@@ -25,7 +25,7 @@ export function IdentityFieldsSection({
   onTogglePassword,
 }: IdentityFieldsSectionProps) {
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3">
       <div>
         <label className="label">{t("students.add.lastNameLabel")}</label>
         <input
@@ -46,7 +46,7 @@ export function IdentityFieldsSection({
         />
       </div>
 
-      <div>
+      <div className="col-span-2">
         <div className="mb-1 flex items-center justify-between">
           <label className="label">{t("students.add.emailLabel")}</label>
           {emailManuallyEdited && autoEmail && (
@@ -76,7 +76,7 @@ export function IdentityFieldsSection({
         </p>
       </div>
 
-      <div>
+      <div className="col-span-2">
         <label className="label">{t("students.add.passwordLabel")}</label>
         <div className="relative">
           <input

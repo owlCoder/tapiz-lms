@@ -10,7 +10,7 @@ interface AcademicFieldsSectionProps {
 
 export function AcademicFieldsSection({ form, t, onFieldChange }: AcademicFieldsSectionProps) {
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3">
       <div>
         <label className="label">{t("students.add.majorLabel")}</label>
         <input

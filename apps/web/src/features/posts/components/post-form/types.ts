@@ -8,7 +8,6 @@ export interface PostFormProps {
   onDone: () => void;
   onCancel: () => void;
   invalidateKey: readonly unknown[];
-  inline?: boolean;
 }
 
 export interface PostFormManager {

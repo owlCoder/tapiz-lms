@@ -39,7 +39,7 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
       )}
 
       {manager.listPending && <SkeletonPostList count={PAGE_SIZE} />}
-      {!manager.isLoading && manager.posts.length === 0 && !manager.showNew && <PostsEmptyState />}
+      {!manager.isLoading && manager.posts.length === 0 && <PostsEmptyState />}
 
       {manager.posts.length > 0 && (
         <div
