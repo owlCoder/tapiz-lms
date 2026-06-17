@@ -69,7 +69,7 @@ export function MaterialRow({
             className="rounded p-0.5 transition-opacity duration-150 hover:opacity-70 disabled:opacity-25"
             title={t("materials.moveUp")}
           >
-            <Icon.ChevronUp size={13} className="text-[var(--color-txt-4)]" />
+            <Icon.ChevronUp size={13} className="text-txt-4" />
           </button>
           <button
             type="button"
@@ -78,23 +78,23 @@ export function MaterialRow({
             className="rounded p-0.5 transition-opacity duration-150 hover:opacity-70 disabled:opacity-25"
             title={t("materials.moveDown")}
           >
-            <Icon.ChevronDown size={13} className="text-[var(--color-txt-4)]" />
+            <Icon.ChevronDown size={13} className="text-txt-4" />
           </button>
         </div>
 
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <div className="mt-0.5 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.08)] p-2">
-            <Icon.Layers size={14} className="text-[var(--color-primary-300)]" />
+          <div className="mt-0.5 shrink-0 rounded-lg bg-primary-300/8 p-2 ring-1 ring-inset ring-primary-300/15">
+            <Icon.Layers size={14} className="text-primary-300" />
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <span className="text-sm font-semibold text-[var(--color-txt-1)]">{material.title}</span>
+            <span className="text-sm font-semibold text-txt-1">{material.title}</span>
 
             {material.description && (
-              <p className="line-clamp-2 text-xs text-[var(--color-txt-3)]">{material.description}</p>
+              <p className="line-clamp-2 text-xs text-txt-3">{material.description}</p>
             )}
 
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--color-txt-4)]">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-txt-4">
               <span>{timeAgo(material.createdAt)}</span>
               {material.attachmentCount > 0 && (
                 <span className="flex items-center gap-1">

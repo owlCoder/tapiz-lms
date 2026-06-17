@@ -34,6 +34,7 @@
     "title": "Kérdésbankok ({{count}})",
     "new": "Új bank",
     "formTitle": "Új kérdésbank",
+    "createHint": "Hozzon létre üres bankot, majd adjon hozzá kérdéseket",
     "nameLabel": "Név",
     "namePlaceholder": "pl. Kérdésbank a félévi dolgozat 1-hez",
     "create": "Bank létrehozása",

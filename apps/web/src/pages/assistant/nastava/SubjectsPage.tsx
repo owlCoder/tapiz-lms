@@ -122,7 +122,7 @@ export default function SubjectsPage() {
                       id: "aktivni",
                       label: (
                         <>
-                          <span className="h-2.5 w-2.5 rounded-[2px] bg-good" />
+                          <span className="h-2.5 w-2.5 rounded-xs bg-good" />
                           {controller.t("tabs.active")}
                         </>
                       ),
@@ -132,7 +132,7 @@ export default function SubjectsPage() {
                       id: "neaktivni",
                       label: (
                         <>
-                          <span className="h-2.5 w-2.5 rounded-[2px] bg-txt-4" />
+                          <span className="h-2.5 w-2.5 rounded-xs bg-txt-4" />
                           {controller.t("tabs.inactive")}
                         </>
                       ),

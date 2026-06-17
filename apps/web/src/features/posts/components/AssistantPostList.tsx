@@ -43,7 +43,7 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
 
       {manager.posts.length > 0 && (
         <div
-          className={`flex flex-col gap-2 transition-opacity duration-150 ${
+          className={`grid grid-cols-1 gap-3 transition-opacity duration-150 lg:grid-cols-2 ${
             manager.isLoading ? "opacity-60" : "opacity-100"
           }`}
         >

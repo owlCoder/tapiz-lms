@@ -33,7 +33,6 @@ export function QuestionBankList({ subjectId }: Props) {
 
   const [selectedBankId, setSelectedBankId] = useState<number | null>(null);
   const [openWithForm, setOpenWithForm] = useState(false);
-  const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
   const [deletingBankId, setDeletingBankId] = useState<number | null>(null);
   const [renamingBankId, setRenamingBankId] = useState<number | null>(null);
@@ -80,7 +79,6 @@ export function QuestionBankList({ subjectId }: Props) {
     mutationFn: () => bankService.create(subjectId, newName.trim()),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.questionBanks(subjectId) });
-      setShowCreate(false);
       setNewName("");
     },
   });
@@ -170,30 +168,21 @@ export function QuestionBankList({ subjectId }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-end">
-        <Button size="sm" icon={<Icon.Plus size={15} />} onClick={() => setShowCreate(true)}>
-          {t("banks.new")}
-        </Button>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <QuestionBankCreatePanel
+          newName={newName}
+          creating={createMutation.isPending}
+          onNameChange={setNewName}
+          onCreate={() => createMutation.mutate()}
+        />
+
+        <QuestionBankImportSection
+          subjectId={subjectId}
+          onImported={(bankId) => {
+            openBank(bankId, false);
+          }}
+        />
       </div>
-
-      <QuestionBankImportSection
-        subjectId={subjectId}
-        onImported={(bankId) => {
-          openBank(bankId, false);
-        }}
-      />
-
-      <QuestionBankCreatePanel
-        isOpen={showCreate}
-        newName={newName}
-        creating={createMutation.isPending}
-        onNameChange={setNewName}
-        onCreate={() => createMutation.mutate()}
-        onCancel={() => {
-          setShowCreate(false);
-          setNewName("");
-        }}
-      />
 
       {!hasBanks ? (
         <QuestionBankEmptyState />
