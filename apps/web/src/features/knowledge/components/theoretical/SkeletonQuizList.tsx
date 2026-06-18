@@ -9,7 +9,7 @@ export const SkeletonQuizList = React.memo(function SkeletonQuizList() {
         <Skeleton className="h-9 w-28" />
       </div>
       {[0, 1, 2].map(i => (
-        <div key={i} className="px-4 py-3" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border-hi)" }}>
+        <div key={i} className="px-4 py-3" style={{ background: "var(--color-ink-300)" }}>
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 space-y-2">
               <div className="flex items-center gap-2">
@@ -29,4 +29,3 @@ export const SkeletonQuizList = React.memo(function SkeletonQuizList() {
     </div>
   );
 });
-

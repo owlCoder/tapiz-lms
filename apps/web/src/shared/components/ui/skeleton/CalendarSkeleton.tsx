@@ -1,6 +1,6 @@
 export function SkeletonCalendarPage() {
   return (
-    <div className="rounded-xl border border-primary-100 bg-ink-100 shadow-sm p-6 animate-pulse">
+    <div className="rounded-xl bg-ink-100 shadow-sm p-6 animate-pulse">
       {/* View toggle / month navigation placeholder */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex gap-2">
@@ -25,7 +25,7 @@ export function SkeletonCalendarPage() {
       {/* Calendar grid (5 rows of weeks) */}
       <div className="grid grid-cols-7 grid-rows-5 gap-1">
         {Array.from({ length: 35 }).map((_, i) => (
-          <div key={i} className="aspect-square p-1 border border-border rounded-lg bg-ink-100">
+          <div key={i} className="aspect-square rounded-lg bg-ink-100 p-1">
             <div className="h-5 w-5 bg-ink-200 rounded-full mb-1" />
             <div className="space-y-1">
               <div className="h-2 bg-ink-200 rounded w-3/4" />

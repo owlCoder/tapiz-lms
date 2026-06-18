@@ -14,7 +14,7 @@ export function SkeletonStudentsTrendPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Left column: student selector skeleton */}
         <div className="lg:col-span-1">
-          <div className="rounded-xl border border-primary-100 bg-ink-100 shadow-sm p-4 sticky top-6">
+          <div className="rounded-xl bg-ink-100 shadow-sm p-4 sticky top-6">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-ink-200" />
@@ -56,7 +56,7 @@ export function SkeletonStudentsTrendPage() {
             </div>
 
             {/* Selected student card skeleton */}
-            <div className="mt-4 p-3 rounded-xl bg-ink-100 border border-border">
+            <div className="mt-4 rounded-xl bg-ink-100 p-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-full bg-ink-200" />
                 <div className="flex-1 space-y-1">
@@ -76,7 +76,7 @@ export function SkeletonStudentsTrendPage() {
         <div className="lg:col-span-2">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="rounded-xl border border-primary-100 bg-ink-100 shadow-sm p-4 space-y-3">
+              <div key={i} className="rounded-xl bg-ink-100 shadow-sm p-4 space-y-3">
                 {/* Card header */}
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-ink-200" />

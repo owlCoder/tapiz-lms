@@ -13,10 +13,7 @@ export function PracticalActivityDetailSkeleton() {
 
       <div className="space-y-1">
         {[0, 1].map((index) => (
-          <div
-            key={index}
-            className="border border-border-hi bg-ink-300 px-3 py-2"
-          >
+          <div key={index} className="bg-ink-300 px-3 py-2">
             <Skeleton className="h-4 w-40" />
           </div>
         ))}
@@ -24,10 +21,7 @@ export function PracticalActivityDetailSkeleton() {
 
       <div className="space-y-2">
         {[0, 1, 2].map((index) => (
-          <div
-            key={index}
-            className="border border-border-hi bg-ink-300 px-4 py-3"
-          >
+          <div key={index} className="bg-ink-300 px-4 py-3">
             <Skeleton className="h-4 w-full" />
           </div>
         ))}
@@ -35,4 +29,3 @@ export function PracticalActivityDetailSkeleton() {
     </div>
   );
 }
-

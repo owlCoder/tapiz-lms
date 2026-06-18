@@ -9,7 +9,7 @@ export function SkeletonKnowledgeList({ count = 4 }: CountSkeletonProps) {
         <Skeleton className="h-7 w-24" />
       </div>
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="px-4 py-3 border border-border-hi bg-ink-300">
+        <div key={index} className="bg-ink-300 px-4 py-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1 flex flex-col gap-2">
               <div className="flex items-center gap-2">
