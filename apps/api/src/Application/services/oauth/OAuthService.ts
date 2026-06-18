@@ -6,7 +6,8 @@ import { students, assistants, facultyManagers, superAdmins } from "../../../Inf
 import { faculties, universities } from "../../../Infrastructure/db/schema/institution.schema";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { JWT_SECRET } from "../../../shared/config";
-import type { UserRole } from "../../../Domain/types";
+import type { UserRole, PlanType } from "../../../Domain/types";
+import { effectivePlan, entitlementsForPlan, type BindingPlanSnapshot } from "./entitlementResolver";
 
 // OAuth 2.0 Authorization Code + PKCE — LMS as identity provider for trusted
 // first-party clients (Tapiz Boards). See tapiz-boards/SSO_PLAN.md.
@@ -43,6 +44,12 @@ export type OAuthUserInfo = {
   faculty_id?: number;
   university_short_name?: string;
   faculty_short_name?: string;
+  /** Effective plan for this user (strongest active faculty/university license). */
+  plan: PlanType;
+  /** Feature keys the user is entitled to; spokes gate paid features off this. */
+  entitlements: string[];
+  /** Last time the user's effective license changed — lets spokes detect staleness. */
+  updated_at: string | null;
 };
 
 export function loadClients(): OAuthClient[] {
@@ -163,21 +170,36 @@ export async function getUserInfo(role: UserRole, userId: number): Promise<OAuth
   const row = await fetchProfile(role, userId);
   if (!row || row.isActive === false) return null;
 
-  // Pripadnost (kratka imena) — Boards koristi za izolaciju po fakultetu.
+  // Pripadnost (kratka imena) + license snapshot (plan) — Boards koristi short name
+  // za izolaciju po fakultetu; plan/entitlements idu u token za monetizaciju.
+  // Plan kolone su denormalizovane na faculty/university redovima, pa nema dodatnih upita.
   let universityShort: string | undefined;
   let facultyShort: string | undefined;
+  const bindingSnapshots: BindingPlanSnapshot[] = [];
+  let licenseUpdatedAt: Date | null = null;
   if (row.facultyId != null) {
     const [fac] = await db
-      .select({ shortName: faculties.shortName })
+      .select({ shortName: faculties.shortName, plan: faculties.plan, licenseActive: faculties.licenseActive, licenseExpiresAt: faculties.licenseExpiresAt, licenseUpdatedAt: faculties.licenseUpdatedAt })
       .from(faculties).where(eq(faculties.id, row.facultyId)).limit(1);
     facultyShort = fac?.shortName;
+    if (fac) {
+      bindingSnapshots.push({ plan: fac.plan, licenseActive: fac.licenseActive, licenseExpiresAt: fac.licenseExpiresAt });
+      if (fac.licenseUpdatedAt) licenseUpdatedAt = fac.licenseUpdatedAt;
+    }
   }
   if (row.universityId != null) {
     const [uni] = await db
-      .select({ shortName: universities.shortName })
+      .select({ shortName: universities.shortName, plan: universities.plan, licenseActive: universities.licenseActive, licenseExpiresAt: universities.licenseExpiresAt, licenseUpdatedAt: universities.licenseUpdatedAt })
       .from(universities).where(eq(universities.id, row.universityId)).limit(1);
     universityShort = uni?.shortName;
+    if (uni) {
+      bindingSnapshots.push({ plan: uni.plan, licenseActive: uni.licenseActive, licenseExpiresAt: uni.licenseExpiresAt });
+      if (uni.licenseUpdatedAt && (!licenseUpdatedAt || uni.licenseUpdatedAt > licenseUpdatedAt)) licenseUpdatedAt = uni.licenseUpdatedAt;
+    }
   }
+
+  const plan = effectivePlan(bindingSnapshots);
+  const entitlements = await entitlementsForPlan(plan);
 
   return {
     sub:         `${role}:${userId}`,
@@ -192,6 +214,9 @@ export async function getUserInfo(role: UserRole, userId: number): Promise<OAuth
     ...(row.facultyId    != null && { faculty_id: row.facultyId }),
     ...(universityShort  !== undefined && { university_short_name: universityShort }),
     ...(facultyShort     !== undefined && { faculty_short_name: facultyShort }),
+    plan,
+    entitlements,
+    updated_at: licenseUpdatedAt ? licenseUpdatedAt.toISOString() : null,
   };
 }
 
