@@ -9,17 +9,16 @@ export function QuizResultsSkeleton() {
       </div>
       <div className="grid grid-cols-3 gap-3">
         {[0, 1, 2].map((index) => (
-          <div key={index} className="border border-border-hi bg-ink-300 px-4 py-3 text-center">
+          <div key={index} className="bg-ink-300 px-4 py-3 text-center">
             <Skeleton className="mx-auto mb-1 h-8 w-12" />
             <Skeleton className="mx-auto h-3 w-16" />
           </div>
         ))}
       </div>
-      <div className="border border-border-hi bg-ink-300 p-4">
+      <div className="bg-ink-300 p-4">
         <Skeleton className="mb-3 h-3 w-28" />
         <Skeleton className="h-40 w-full" />
       </div>
     </div>
   );
 }
-

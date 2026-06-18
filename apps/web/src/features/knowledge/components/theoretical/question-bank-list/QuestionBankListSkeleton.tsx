@@ -8,7 +8,7 @@ export function QuestionBankListSkeleton() {
         <Skeleton className="h-9 w-28" />
       </div>
       {[0, 1, 2].map((item) => (
-        <div key={item} className="flex items-center justify-between border border-border-hi bg-ink-300 px-4 py-3">
+        <div key={item} className="flex items-center justify-between bg-ink-300 px-4 py-3">
           <div className="space-y-1.5">
             <Skeleton className="h-4 w-40" />
             <Skeleton className="h-3 w-20" />
@@ -22,4 +22,3 @@ export function QuestionBankListSkeleton() {
     </div>
   );
 }
-
