@@ -59,6 +59,11 @@ export const auditActionEnum = pgEnum("audit_action", [
   "university_deleted",
   "manager_created",
   "manager_deleted",
+  // Billing / invoices
+  "invoice_created",
+  "invoice_issued",
+  "invoice_paid",
+  "invoice_voided",
 ]);
 
 export type AuditAction = (typeof auditActionEnum.enumValues)[number];
