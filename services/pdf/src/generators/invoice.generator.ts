@@ -1,0 +1,169 @@
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
+import { C } from "../core/colors";
+import { drawFooter, registerFonts, FONT } from "../helpers/pdf";
+import type { InvoiceBody } from "../schemas/invoice.schema";
+
+// Money formatter mora da se slaže sa rest-api `shared/money.ts` formatMinor
+// (RS lokalizacija: `.` hiljade, `,` decimale). Float ulazi tek ovde, pri prikazu.
+function fmtMinor(minorValue: number, currency: string): string {
+  const negative = minorValue < 0;
+  const abs = Math.abs(minorValue);
+  const major = Math.floor(abs / 100);
+  const frac = abs % 100;
+  const majorStr = major.toLocaleString("de-DE");
+  return `${negative ? "-" : ""}${majorStr},${String(frac).padStart(2, "0")} ${currency}`;
+}
+
+function fmtPct(bps: number): string {
+  return `${(bps / 100).toLocaleString("de-DE")}%`;
+}
+
+export function generateInvoicePdf(body: InvoiceBody): Uint8Array {
+  const { seller, buyer, currency } = body;
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  registerFonts(doc);
+  const pageW = doc.internal.pageSize.getWidth();
+  const margin = 16;
+  const docTitle = body.isCreditNote ? "KNJIŽNO ODOBRENJE" : "FAKTURA";
+
+  // ── Naslov + broj/datumi (gore desno) ──────────────────────────────
+  doc.setFont(FONT, "bold");
+  doc.setFontSize(20);
+  doc.setTextColor(...C.gray900);
+  doc.text(docTitle, margin, 22);
+
+  doc.setFontSize(10);
+  doc.setFont(FONT, "normal");
+  doc.setTextColor(...C.gray700);
+  const metaX = pageW - margin;
+  const meta: Array<[string, string]> = [
+    ["Broj", body.number ?? "—"],
+    ["Datum izdavanja", body.issueDate ?? "—"],
+    ["Datum prometa", body.supplyDate ?? "—"],
+    ["Valuta plaćanja", body.dueDate ?? "—"],
+  ];
+  let metaY = 16;
+  for (const [label, value] of meta) {
+    doc.setFont(FONT, "normal");
+    doc.text(`${label}:`, metaX - 52, metaY);
+    doc.setFont(FONT, "bold");
+    doc.text(value, metaX, metaY, { align: "right" });
+    metaY += 5;
+  }
+
+  // ── Prodavac / Kupac blokovi ───────────────────────────────────────
+  const blockY = 44;
+  const drawParty = (x: number, title: string, lines: string[]) => {
+    doc.setFont(FONT, "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(...C.primary700);
+    doc.text(title, x, blockY);
+    doc.setFont(FONT, "normal");
+    doc.setFontSize(9.5);
+    doc.setTextColor(...C.gray800);
+    let y = blockY + 6;
+    for (const line of lines) {
+      if (!line) continue;
+      doc.text(line, x, y);
+      y += 5;
+    }
+  };
+
+  drawParty(margin, "PRODAVAC", [
+    seller.legalName,
+    seller.address,
+    [seller.city, seller.country].filter(Boolean).join(", "),
+    `PIB: ${seller.pib}`,
+    seller.vatId ? `PDV: ${seller.vatId}` : "",
+    seller.registrationNo ? `Matični broj: ${seller.registrationNo}` : "",
+    seller.email ?? "",
+  ]);
+
+  drawParty(pageW / 2 + 4, "KUPAC", [
+    buyer.legalName ?? buyer.name ?? "",
+    buyer.address ?? "",
+    [buyer.city, buyer.country].filter(Boolean).join(", "),
+    buyer.pib ? `PIB: ${buyer.pib}` : "",
+    buyer.vatId ? `PDV: ${buyer.vatId}` : "",
+    buyer.registrationNo ? `Matični broj: ${buyer.registrationNo}` : "",
+    buyer.email ?? "",
+  ]);
+
+  // ── Tabela stavki (novac desno poravnat, sa hiljadama) ─────────────
+  const head = [["#", "Opis", "Kol.", "Jed. cena", "Osnovica", "PDV", "PDV iznos", "Ukupno"]];
+  const rows = body.lines.map((l, i) => [
+    String(i + 1),
+    l.description,
+    String(l.quantity),
+    fmtMinor(l.unitPriceMinor, currency),
+    fmtMinor(l.lineSubtotalMinor, currency),
+    fmtPct(l.vatRateBps),
+    fmtMinor(l.lineVatMinor, currency),
+    fmtMinor(l.lineTotalMinor, currency),
+  ]);
+
+  autoTable(doc, {
+    startY: 86,
+    head,
+    body: rows,
+    theme: "grid",
+    styles: { font: FONT, fontSize: 8.5, cellPadding: 2, textColor: C.gray800 as [number, number, number] },
+    headStyles: { font: FONT, fontStyle: "bold", fillColor: C.primary700 as [number, number, number], textColor: [255, 255, 255], halign: "center" },
+    columnStyles: {
+      0: { halign: "center", cellWidth: 8 },
+      2: { halign: "center", cellWidth: 12 },
+      3: { halign: "right" },
+      4: { halign: "right" },
+      5: { halign: "center", cellWidth: 14 },
+      6: { halign: "right" },
+      7: { halign: "right" },
+    },
+    margin: { left: margin, right: margin },
+  });
+
+  // ── Ukupni iznosi (desno) ──────────────────────────────────────────
+  const afterTable = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
+  const totalsX = pageW - margin;
+  const labelX = totalsX - 60;
+  doc.setFontSize(10);
+  const totalRow = (label: string, value: string, bold = false) => {
+    doc.setFont(FONT, bold ? "bold" : "normal");
+    doc.setTextColor(...(bold ? C.gray900 : C.gray700));
+    doc.text(label, labelX, totalsY);
+    doc.text(value, totalsX, totalsY, { align: "right" });
+  };
+  let totalsY = afterTable;
+  totalRow("Osnovica:", fmtMinor(body.totals.subtotalMinor, currency)); totalsY += 6;
+  totalRow(`PDV (${fmtPct(body.totals.vatRateBps)}):`, fmtMinor(body.totals.vatMinor, currency)); totalsY += 7;
+  doc.setDrawColor(...C.gray400);
+  doc.line(labelX, totalsY - 4, totalsX, totalsY - 4);
+  doc.setFontSize(12);
+  totalRow("ZA UPLATU:", fmtMinor(body.totals.totalMinor, currency), true);
+
+  // ── Instrukcije plaćanja ───────────────────────────────────────────
+  let payY = totalsY + 14;
+  doc.setFontSize(9);
+  doc.setFont(FONT, "bold");
+  doc.setTextColor(...C.primary700);
+  doc.text("INSTRUKCIJE ZA PLAĆANJE", margin, payY);
+  payY += 6;
+  doc.setFont(FONT, "normal");
+  doc.setTextColor(...C.gray800);
+  doc.text(`Žiro račun: ${seller.bankAccount}`, margin, payY); payY += 5;
+  if (body.number) {
+    const model = seller.paymentModel ?? "97";
+    doc.text(`Poziv na broj (model ${model}): ${body.number}`, margin, payY); payY += 5;
+  }
+  if (body.dueDate) { doc.text(`Rok plaćanja: ${body.dueDate}`, margin, payY); payY += 5; }
+  if (body.notes) {
+    payY += 3;
+    doc.setTextColor(...C.gray600);
+    doc.setFontSize(8.5);
+    const wrapped = doc.splitTextToSize(body.notes, pageW - margin * 2);
+    doc.text(wrapped, margin, payY);
+  }
+
+  drawFooter(doc, seller.name);
+  return new Uint8Array(doc.output("arraybuffer"));
+}

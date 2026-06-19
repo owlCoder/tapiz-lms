@@ -3,6 +3,12 @@ import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { getSmtpFrom, getTransporter } from "../core/mailer";
 import { smtpErrorMessage } from "./smtpErrorUtil";
 
+export interface MailAttachment {
+  filename: string;
+  content: Buffer;
+  contentType?: string;
+}
+
 export interface SendMailOptions {
   appName: string;
   to: string;
@@ -11,13 +17,14 @@ export interface SendMailOptions {
   text: string;
   successMessage: string;
   logLabel: string;
+  attachments?: MailAttachment[];
 }
 
 export async function sendMailResponse(
   c: Context,
   options: SendMailOptions,
 ): Promise<Response> {
-  const { appName, to, subject, html, text, successMessage, logLabel } = options;
+  const { appName, to, subject, html, text, successMessage, logLabel, attachments } = options;
 
   try {
     const info = await getTransporter().sendMail({
@@ -26,6 +33,7 @@ export async function sendMailResponse(
       subject,
       html,
       text,
+      attachments,
     } as SMTPTransport.Options);
 
     console.log(`[Mail Service] ${logLabel} to ${to}, messageId: ${info.messageId}`);

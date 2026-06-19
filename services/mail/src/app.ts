@@ -8,6 +8,7 @@ import { send2faRouter } from "./routes/send2faRoute";
 import { sendResetPasswordRouter } from "./routes/sendResetPasswordRoute";
 import { sendSessionSummaryRouter } from "./routes/sendSessionSummaryRoute";
 import { sendLicenseRouter } from "./routes/sendLicenseRoute";
+import { sendInvoiceRouter } from "./routes/sendInvoiceRoute";
 import { docsHtml } from "./core/docs";
 import { apiKeyAuth } from "./middleware/authMiddleware";
 
@@ -18,8 +19,8 @@ const allowedOrigins =
   process.env.CLIENT_URL?.split(",").map((u) => u.trim()) ?? ["*"];
 app.use("*", cors({ origin: allowedOrigins }));
 
-// ── Body limit (1 MB — mail payloads are tiny) ────────────────────
-app.use("/api/mail/*", bodyLimit({ maxSize: 1 * 1024 * 1024 }));
+// ── Body limit (5 MB — većina poruka je sitna; faktura nosi PDF prilog u base64) ──
+app.use("/api/mail/*", bodyLimit({ maxSize: 5 * 1024 * 1024 }));
 
 // Auth middleware
 app.use("/api/mail/*", apiKeyAuth); 
@@ -32,6 +33,7 @@ app.route("/api/mail/send-2fa", send2faRouter);
 app.route("/api/mail/send-reset-password", sendResetPasswordRouter);
 app.route("/api/mail/send-session-summary", sendSessionSummaryRouter);
 app.route("/api/mail/send-license", sendLicenseRouter);
+app.route("/api/mail/send-invoice", sendInvoiceRouter);
 
 // ── Health check ──────────────────────────────────────────────────
 app.get("/api/mail/health", (c) =>
