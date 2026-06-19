@@ -240,6 +240,53 @@
       "resetPasswordClose": "Close"
     }
   },
+  "billing": {
+    "title": "Invoices",
+    "subtitle": "Issuing VAT invoices to institutions · {{count}} records",
+    "info": "Invoices are issued to legal entities (faculty/university) bound to a license. Payment by bank transfer; when you mark an invoice paid, the bound license is activated automatically.",
+    "newSection": "New invoice (draft)",
+    "listSection": "All invoices",
+    "searchPlaceholder": "Search by number, buyer, status…",
+    "empty": "No invoices.",
+    "form": {
+      "licenseId": "License ID",
+      "buyerLegalName": "Buyer legal name",
+      "buyerName": "Buyer name",
+      "buyerPib": "Tax ID (PIB)",
+      "buyerAddress": "Address",
+      "buyerCity": "City",
+      "buyerEmail": "Email (for delivery)",
+      "lines": "Line items",
+      "lineDescription": "Item description",
+      "quantity": "Qty",
+      "unitPriceMinor": "Price (minor)",
+      "addLine": "Add line"
+    },
+    "columns": {
+      "number": "Number",
+      "buyer": "Buyer",
+      "status": "Status",
+      "total": "Total",
+      "issued": "Issued",
+      "due": "Due",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "paid": "Paid",
+      "void": "Void"
+    },
+    "actions": {
+      "createDraft": "Create draft",
+      "issue": "Issue",
+      "markPaid": "Mark paid",
+      "download": "Download PDF",
+      "void": "Void",
+      "paymentRefPrompt": "Enter payment reference:",
+      "voidPrompt": "Void reason:"
+    }
+  },
   "licenses": {
     "title": "Licenses",
     "subtitle": "Issue, deliver and manage digital license keys · {{count}} record(s)",

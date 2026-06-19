@@ -48,7 +48,8 @@
       "forms": "űrlapok"
     },
     "documents": "Dokumentumok",
-    "plans": "Csomagok"
+    "plans": "Csomagok",
+    "billing": "Számlák"
   },
   "roles": {
     "student": "Hallgató",

@@ -240,6 +240,53 @@
       "resetPasswordClose": "Fermer"
     }
   },
+  "billing": {
+    "title": "Factures",
+    "subtitle": "Émission de factures TVA aux institutions · {{count}} enregistrements",
+    "info": "Les factures sont émises à des entités juridiques (faculté/université) liées à une licence. Paiement par virement ; lorsque vous marquez une facture payée, la licence liée est activée automatiquement.",
+    "newSection": "Nouvelle facture (brouillon)",
+    "listSection": "Toutes les factures",
+    "searchPlaceholder": "Rechercher par numéro, client, statut…",
+    "empty": "Aucune facture.",
+    "form": {
+      "licenseId": "ID de licence",
+      "buyerLegalName": "Raison sociale du client",
+      "buyerName": "Nom du client",
+      "buyerPib": "N° fiscal (PIB)",
+      "buyerAddress": "Adresse",
+      "buyerCity": "Ville",
+      "buyerEmail": "E-mail (pour l'envoi)",
+      "lines": "Lignes",
+      "lineDescription": "Description de l'article",
+      "quantity": "Qté",
+      "unitPriceMinor": "Prix (unité min.)",
+      "addLine": "Ajouter une ligne"
+    },
+    "columns": {
+      "number": "Numéro",
+      "buyer": "Client",
+      "status": "Statut",
+      "total": "Total",
+      "issued": "Émise",
+      "due": "Échéance",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "issued": "Émise",
+      "paid": "Payée",
+      "void": "Annulée"
+    },
+    "actions": {
+      "createDraft": "Créer un brouillon",
+      "issue": "Émettre",
+      "markPaid": "Marquer payée",
+      "download": "Télécharger PDF",
+      "void": "Annuler",
+      "paymentRefPrompt": "Saisir la référence de paiement :",
+      "voidPrompt": "Motif d'annulation :"
+    }
+  },
   "licenses": {
     "title": "Licences",
     "subtitle": "Émettre, envoyer et gérer les clés de licence numériques · {{count}} enregistrement(s)",

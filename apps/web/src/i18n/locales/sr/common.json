@@ -48,7 +48,8 @@
       "forms": "forme"
     },
     "documents": "Dokumenti",
-    "plans": "Planovi"
+    "plans": "Planovi",
+    "billing": "Fakture"
   },
   "roles": {
     "student": "Student",
