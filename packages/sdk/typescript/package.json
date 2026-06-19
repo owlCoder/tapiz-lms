@@ -83,6 +83,10 @@
       "types": "./dist/resources/license/index.d.ts",
       "import": "./dist/resources/license/index.js"
     },
+    "./billing": {
+      "types": "./dist/resources/billing/index.d.ts",
+      "import": "./dist/resources/billing/index.js"
+    },
     "./materials": {
       "types": "./dist/resources/materials/index.d.ts",
       "import": "./dist/resources/materials/index.js"
