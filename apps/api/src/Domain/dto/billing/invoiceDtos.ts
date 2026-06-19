@@ -10,7 +10,13 @@ export interface CreateInvoiceLineDto {
 }
 
 export interface CreateInvoiceDraftDto {
-  licenseId: number;
+  // Institucija + plan koje faktura naplaćuje; licenca nastaje pri plaćanju.
+  boundType: LicenseBoundType;
+  boundId: number;
+  plan: string;
+  durationDays?: number | null;
+  // Opciono — popunjeno samo za obnovu već postojeće licence.
+  licenseId?: number | null;
   buyerName?: string | null;
   buyerLegalName?: string | null;
   buyerAddress?: string | null;

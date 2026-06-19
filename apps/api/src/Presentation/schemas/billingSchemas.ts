@@ -21,13 +21,17 @@ const invoiceLineSchema = z.object({
 });
 
 export const createInvoiceDraftSchema = z.object({
-  licenseId: z.number().int().positive(),
+  boundType: z.enum(["faculty", "university"]),
+  boundId: z.number().int().positive(),
+  plan: z.enum(["starter", "pro", "institution"]),
+  durationDays: z.number().int().positive().max(3650).nullable().optional(),
+  licenseId: z.number().int().positive().nullable().optional(),
   buyerName: z.string().trim().max(200).nullable().optional(),
   buyerLegalName: z.string().trim().max(200).nullable().optional(),
   buyerAddress: z.string().trim().max(300).nullable().optional(),
   buyerCity: z.string().trim().max(100).nullable().optional(),
   buyerCountry: z.string().trim().max(100).nullable().optional(),
-  buyerPib: z.string().trim().max(16).nullable().optional(),
+  buyerPib: z.string().trim().regex(/^\d+$/, "PIB sme sadržati samo cifre").max(16).nullable().optional(),
   buyerVatId: z.string().trim().max(24).nullable().optional(),
   buyerRegistrationNo: z.string().trim().max(32).nullable().optional(),
   buyerEmail: z.string().email().nullable().optional(),

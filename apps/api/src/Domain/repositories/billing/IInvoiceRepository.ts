@@ -4,9 +4,11 @@ import type { LicenseBoundType } from "../../models/License";
 import type { Result } from "../../../shared/result";
 
 export interface CreateInvoiceData {
-  licenseId: number;
+  licenseId?: number | null;
   boundType: LicenseBoundType | null;
   boundId: number | null;
+  plan?: string | null;
+  durationDays?: number | null;
   buyerName?: string | null;
   buyerLegalName?: string | null;
   buyerAddress?: string | null;
@@ -54,6 +56,7 @@ export interface IInvoiceRepository {
   /** Atomično: dodeli sledeći broj za godinu + flip na 'issued' + datumi + seller. */
   issueInTx(data: IssueInvoiceData): Promise<Result<Invoice>>;
   setPdfStorageKey(id: number, key: string): Promise<Result<Invoice>>;
+  setLicenseId(id: number, licenseId: number): Promise<Result<Invoice>>;
   markPaid(id: number, paidAt: Date, paymentRef: string): Promise<Result<Invoice>>;
   markVoid(id: number, reason: string): Promise<Result<Invoice>>;
   /** Knjižno odobrenje sa sopstvenim brojem (deli sekvencu) — atomično. */
