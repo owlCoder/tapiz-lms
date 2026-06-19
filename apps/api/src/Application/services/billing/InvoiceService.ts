@@ -11,6 +11,7 @@ import type {
   MarkInvoicePaidDto,
   VoidInvoiceDto,
 } from "../../../Domain/dto/billing/invoiceDtos";
+import type { IssueLicenseDto } from "../../../Domain/dto/license/licenseDtos";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import {
@@ -44,6 +45,13 @@ export class InvoiceService implements IInvoiceService {
     this.audit = new BillingAuditLogger(auditService);
   }
 
+  /** Izvuci čitljivu poruku iz greške (StructuredError ili string). */
+  private errText(error: unknown): string {
+    if (typeof error === "string") return error;
+    if (error && typeof error === "object" && "message" in error) return String((error as { message: unknown }).message);
+    return "nepoznata greška";
+  }
+
   listInvoices(query?: InvoiceListQueryDto): Promise<Result<Invoice[]>> {
     return this.invoiceRepo.list(query);
   }
@@ -58,10 +66,8 @@ export class InvoiceService implements IInvoiceService {
   async createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {
     if (!input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
 
-    // Licenca mora postojati — faktura referencira instituciju preko nje.
-    const license = await this.licenseService.getLicense(input.licenseId);
-    if (!license.ok) return ErrCode(MessageCode.LICENSE_REQUIRED_FOR_INVOICE);
-
+    // Faktura bira instituciju + plan; licenca NE mora postojati — nastaje pri plaćanju.
+    // (Ako je licenseId prosleđen, to je obnova postojeće licence.)
     const vatRateBps = DEFAULT_VAT_BPS;
     const computedLines = input.lines.map((l) => {
       const lineSubtotalMinor = computeLineSubtotalMinor({ quantity: l.quantity, unitPriceMinor: l.unitPriceMinor });
@@ -77,9 +83,11 @@ export class InvoiceService implements IInvoiceService {
     const totals = computeInvoiceTotals(computedLines.map((l) => l.lineSubtotalMinor), vatRateBps);
 
     const data: CreateInvoiceData = {
-      licenseId: input.licenseId,
-      boundType: license.value.boundType,
-      boundId: license.value.boundId,
+      licenseId: input.licenseId ?? null,
+      boundType: input.boundType,
+      boundId: input.boundId,
+      plan: input.plan,
+      durationDays: input.durationDays ?? null,
       buyerName: input.buyerName ?? null,
       buyerLegalName: input.buyerLegalName ?? null,
       buyerAddress: input.buyerAddress ?? null,
@@ -185,21 +193,48 @@ export class InvoiceService implements IInvoiceService {
     const updated = await this.invoiceRepo.markPaid(id, paidAt, input.paymentRef);
     if (!updated.ok) return updated;
 
-    // Integracija sa license lifecycle: plaćena faktura aktivira vezanu licencu.
+    // Integracija sa license lifecycle: plaćena faktura KREIRA (ako ne postoji) i
+    // aktivira licencu vezanu za instituciju. Nema viseće licence pre uplate.
     let message = "Faktura je označena kao plaćena";
-    const license = await this.licenseService.getLicense(invoice.licenseId);
-    if (license.ok && invoice.boundType && invoice.boundId) {
-      const activated = await this.licenseService.activateLicense(
-        { key: license.value.key, boundType: invoice.boundType, boundId: invoice.boundId },
-        actorId,
-      );
-      message = activated.ok
-        ? `Faktura plaćena; licenca ${license.value.key} je aktivirana`
-        : `Faktura plaćena; aktivacija licence nije uspela: ${activated.error}`;
+    if (invoice.boundType && invoice.boundId && invoice.plan) {
+      // 1) licenca: postojeća (obnova) ili nova izdata na osnovu fakture
+      let licenseKey: string | null = null;
+      if (invoice.licenseId) {
+        const existing = await this.licenseService.getLicense(invoice.licenseId);
+        if (existing.ok) licenseKey = existing.value.key;
+      }
+      if (!licenseKey) {
+        const issued = await this.licenseService.issueLicense(
+          {
+            plan: invoice.plan as IssueLicenseDto["plan"],
+            durationDays: invoice.durationDays ?? null,
+            issuedToEmail: invoice.buyerEmail,
+            discountNote: `Faktura ${invoice.number}`,
+          },
+          actorId,
+        );
+        if (issued.ok) {
+          licenseKey = issued.value.license.key;
+          await this.invoiceRepo.setLicenseId(id, issued.value.license.id);
+        } else {
+          message = `Faktura plaćena; izdavanje licence nije uspelo: ${this.errText(issued.error)}`;
+        }
+      }
+      // 2) aktivacija (vezivanje za instituciju)
+      if (licenseKey) {
+        const activated = await this.licenseService.activateLicense(
+          { key: licenseKey, boundType: invoice.boundType, boundId: invoice.boundId },
+          actorId,
+        );
+        message = activated.ok
+          ? `Faktura plaćena; licenca ${licenseKey} je aktivirana za instituciju`
+          : `Faktura plaćena; aktivacija licence nije uspela: ${this.errText(activated.error)}`;
+      }
     }
 
     await this.audit.log(actorId, "invoice_paid", updated.value, { paymentRef: input.paymentRef });
-    return Ok({ invoice: updated.value, message });
+    const refreshed = await this.invoiceRepo.findById(id);
+    return Ok({ invoice: refreshed.ok && refreshed.value ? refreshed.value : updated.value, message });
   }
 
   async voidInvoice(id: number, input: VoidInvoiceDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {

@@ -20,9 +20,12 @@ CREATE TABLE billing.invoices (
   id                     SERIAL        PRIMARY KEY,
   number                 VARCHAR(32),                                  -- NULL dok je nacrt
   status                 VARCHAR(16)   NOT NULL DEFAULT 'draft',
-  license_id             INTEGER       NOT NULL REFERENCES public.licenses(id) ON DELETE RESTRICT,
+  -- NULL dok faktura nije plaćena — licenca se kreira/aktivira na markPaid.
+  license_id             INTEGER       REFERENCES public.licenses(id) ON DELETE SET NULL,
   bound_type             VARCHAR(24),
   bound_id               INTEGER,
+  plan                   VARCHAR(32),
+  duration_days          INTEGER,
 
   -- kupac (snapshot)
   buyer_name             TEXT,

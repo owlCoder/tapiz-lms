@@ -16,10 +16,14 @@ export const invoices = billing.table("invoices", {
   // broj se dodeljuje tek pri izdavanju (gap-free, vidi InvoiceNumberingService).
   number:               varchar("number", { length: 32 }),
   status:               varchar("status", { length: 16 }).notNull().default("draft"),
-  licenseId:            integer("license_id").notNull().references(() => licenses.id, { onDelete: "restrict" }),
-  // Snapshot vezivanja institucije (denormalizovano — faktura je samoopisna).
+  // NULL dok faktura nije plaćena — licenca se KREIRA i aktivira tek na markPaid
+  // (može biti popunjen unapred za obnovu postojeće licence).
+  licenseId:            integer("license_id").references(() => licenses.id, { onDelete: "set null" }),
+  // Institucija koju faktura naplaćuje (obavezno) + spec licence koja će nastati.
   boundType:            varchar("bound_type", { length: 24 }),
   boundId:              integer("bound_id"),
+  plan:                 varchar("plan", { length: 32 }),
+  durationDays:         integer("duration_days"),
 
   // ── Kupac (snapshot, nepromenljiv — faktura je pravni dokument) ──
   buyerName:            text("buyer_name"),

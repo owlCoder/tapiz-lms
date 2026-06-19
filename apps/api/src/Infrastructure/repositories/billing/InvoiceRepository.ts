@@ -18,9 +18,11 @@ function rowToInvoice(row: InvoiceRow): Invoice {
     id: row.id,
     number: row.number ?? null,
     status: row.status as Invoice["status"],
-    licenseId: row.licenseId,
+    licenseId: row.licenseId ?? null,
     boundType: row.boundType as Invoice["boundType"],
     boundId: row.boundId ?? null,
+    plan: row.plan ?? null,
+    durationDays: row.durationDays ?? null,
     buyerName: row.buyerName ?? null,
     buyerLegalName: row.buyerLegalName ?? null,
     buyerAddress: row.buyerAddress ?? null,
@@ -122,10 +124,12 @@ export class InvoiceRepository implements IInvoiceRepository {
     try {
       const result = await this.db.transaction(async (tx) => {
         const [inv] = await tx.insert(invoices).values({
-          licenseId: data.licenseId,
+          licenseId: data.licenseId ?? null,
           status: "draft",
           boundType: data.boundType,
           boundId: data.boundId,
+          plan: data.plan ?? null,
+          durationDays: data.durationDays ?? null,
           buyerName: data.buyerName ?? null,
           buyerLegalName: data.buyerLegalName ?? null,
           buyerAddress: data.buyerAddress ?? null,
@@ -190,6 +194,19 @@ export class InvoiceRepository implements IInvoiceRepository {
     }
   }
 
+  async setLicenseId(id: number, licenseId: number): Promise<Result<Invoice>> {
+    try {
+      const [row] = await this.db.update(invoices)
+        .set({ licenseId, updatedAt: new Date() })
+        .where(eq(invoices.id, id)).returning();
+      if (!row) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
+      return Ok(rowToInvoice(row));
+    } catch (err) {
+      this.logger.error("Greška pri vezivanju licence za fakturu", err);
+      return Err("Greška pri vezivanju licence za fakturu", intern);
+    }
+  }
+
   async markPaid(id: number, paidAt: Date, paymentRef: string): Promise<Result<Invoice>> {
     try {
       const [row] = await this.db.update(invoices)
@@ -225,9 +242,11 @@ export class InvoiceRepository implements IInvoiceRepository {
         const [inv] = await tx.insert(invoices).values({
           number,
           status: "issued",
-          licenseId: data.licenseId,
+          licenseId: data.licenseId ?? null,
           boundType: data.boundType,
           boundId: data.boundId,
+          plan: data.plan ?? null,
+          durationDays: data.durationDays ?? null,
           buyerName: data.buyerName ?? null,
           buyerLegalName: data.buyerLegalName ?? null,
           buyerAddress: data.buyerAddress ?? null,
