@@ -5,6 +5,15 @@ export interface InvoicePdfClientConfig {
   secret: string;
 }
 
+/** Tip dokumenta: predračun (avans), konačan račun, knjižno odobrenje. */
+export type InvoiceDocType = "avans" | "final" | "credit";
+
+export interface RenderInvoiceOptions {
+  docType: InvoiceDocType;
+  /** IPS QR kao base64 PNG data URL — samo na konačnom računu. */
+  qrImage?: string | null;
+}
+
 /** Server-to-server klijent ka tapiz-services/pdf — renderuje fakturu u PDF bajtove. */
 export class InvoicePdfClient {
   constructor(private readonly config: InvoicePdfClientConfig) {}
@@ -14,7 +23,7 @@ export class InvoicePdfClient {
   }
 
   /** Vraća PDF bajtove; baca na grešku (servis ih mapira u INVOICE_PDF_RENDER_FAILED). */
-  async renderInvoice(invoice: Invoice, lines: InvoiceLine[], seller: SellerSnapshot): Promise<Uint8Array> {
+  async renderInvoice(invoice: Invoice, lines: InvoiceLine[], seller: SellerSnapshot, options: RenderInvoiceOptions): Promise<Uint8Array> {
     if (!this.isEnabled()) throw new Error("PDF service not configured");
     const ctrl = new AbortController();
     const timeout = setTimeout(() => ctrl.abort(), 15_000);
@@ -23,6 +32,8 @@ export class InvoicePdfClient {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-secret": this.config.secret },
         body: JSON.stringify({
+          docType: options.docType,
+          qrImage: options.qrImage ?? null,
           seller,
           number: invoice.number,
           issueDate: invoice.issueDate,

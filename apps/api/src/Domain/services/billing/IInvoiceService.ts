@@ -13,6 +13,7 @@ export interface IInvoiceService {
   listInvoices(query?: InvoiceListQueryDto): Promise<Result<Invoice[]>>;
   getInvoice(id: number): Promise<Result<InvoiceWithLines>>;
   createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
+  updateDraft(id: number, input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
   issueInvoice(id: number, actorId: number): Promise<Result<InvoiceActionResultDto>>;
   markPaid(id: number, input: MarkInvoicePaidDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
   voidInvoice(id: number, input: VoidInvoiceDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;

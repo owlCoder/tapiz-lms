@@ -115,7 +115,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     secret: process.env.MAIL_SERVICE_SECRET ?? "",
   });
   const licenseService = new LicenseService(r.licenseRepo, r.facultyRepo, r.universityRepo, licenseMailClient, content.auditService);
-  const billing = buildBillingServices(r, logger, storageService, licenseService, content.auditService);
+  const billing = buildBillingServices(r, logger, licenseService, content.auditService);
 
   return {
     logger,

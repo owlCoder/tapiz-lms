@@ -61,6 +61,7 @@ export const auditActionEnum = pgEnum("audit_action", [
   "manager_deleted",
   // Billing / invoices
   "invoice_created",
+  "invoice_updated",
   "invoice_issued",
   "invoice_paid",
   "invoice_voided",

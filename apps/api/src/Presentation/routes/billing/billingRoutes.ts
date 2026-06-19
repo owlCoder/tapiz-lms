@@ -34,6 +34,14 @@ export function createBillingRouter(invoiceService: IInvoiceService): Hono {
     return c.json(result.value);
   });
 
+  r.put("/:id", async (c) => {
+    const { id } = parseParams(c, invoiceIdParamSchema);
+    const body = await parseBody(c, createInvoiceDraftSchema);
+    const result = await invoiceService.updateDraft(id, body, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
   r.post("/:id/issue", async (c) => {
     const { id } = parseParams(c, invoiceIdParamSchema);
     const result = await invoiceService.issueInvoice(id, c.get("user").sub);
