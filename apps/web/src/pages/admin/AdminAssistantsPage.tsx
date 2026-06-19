@@ -3,16 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../shared/hooks/useToast";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapizlabs/ui";
+import { PageHeader, SidePanel, Button, ConfirmDialog, Users, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { Users, UserCheck, UserMinus } from "@tapizlabs/ui";
-import { adminService } from "../../features/admin";
-import { AdminSearchInput } from "../../features/admin";
-import { FilterBar } from "../../features/admin";
-import { InfoBanner } from "../../features/admin";
-import { AssistantTableRow, type AssistantRow, type ActiveRow } from "../../features/admin";
+import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
+import { AssistantTableRow, type AssistantRow } from "../../features/admin";
 import { AssistantSkeletonRows } from "../../features/admin";
 
 interface University { id: number; name: string; shortName: string; }
@@ -21,13 +16,14 @@ interface PageResult { data: AssistantRow[]; total: number; page: number; totalP
 
 export default function AdminAssistantsPage() {
   const { t } = useTranslation("admin");
+  const { t: tc } = useTranslation("common");
   const qc = useQueryClient();
   const { showToast } = useToast();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [filterUnivId, setFilterUnivId] = useState<number | null>(null);
   const [filterFacId, setFilterFacId] = useState<number | null>(null);
-  const [activeRow, setActiveRow] = useState<ActiveRow>(null);
+  const [instTarget, setInstTarget] = useState<AssistantRow | null>(null);
   const [instForm, setInstForm] = useState<{ universityId: number | ""; facultyId: number | "" }>({ universityId: "", facultyId: "" });
   const [confirmToggle, setConfirmToggle] = useState<AssistantRow | null>(null);
 
@@ -72,8 +68,13 @@ export default function AdminAssistantsPage() {
 
   const instMutation = useMutation({
     mutationFn: (aId: number) => adminService.updateAssistantInstitution(aId, { universityId: instForm.universityId || null, facultyId: instForm.facultyId || null, departmentId: null, chairId: null }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setActiveRow(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "assistants"] }); setInstTarget(null); },
   });
+
+  const openInst = (a: AssistantRow) => {
+    setInstForm({ universityId: a.universityId ?? "", facultyId: a.facultyId ?? "" });
+    setInstTarget(a);
+  };
 
   const assistants = data?.data ?? [];
 
@@ -117,15 +118,10 @@ export default function AdminAssistantsPage() {
                   <tr><td colSpan={5} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("assistants.empty")}</td></tr>
                 ) : assistants.map((a) => (
                   <AssistantTableRow
-                    key={a.id} a={a} activeRow={activeRow}
-                    instForm={instForm} onInstFormChange={setInstForm}
-                    universities={universities} instFaculties={instFaculties}
+                    key={a.id} a={a}
                     allFaculties={allFaculties} allUniversities={universities}
-                    onInst={(a) => { setInstForm({ universityId: a.universityId ?? "", facultyId: a.facultyId ?? "" }); setActiveRow({ type: "inst", a }); }}
+                    onInst={openInst}
                     onToggleActive={setConfirmToggle}
-                    onSaveInst={() => instMutation.mutate(a.id)}
-                    onCancel={() => setActiveRow(null)}
-                    instPending={instMutation.isPending}
                   />
                 ))}
               </tbody>
@@ -134,6 +130,44 @@ export default function AdminAssistantsPage() {
           <Pagination page={page} totalPages={data?.totalPages ?? 1} totalItems={data?.total} pageSize={25} onChange={setPage} />
         </section>
       </div>
+
+      <SidePanel
+        isOpen={instTarget !== null}
+        onClose={() => setInstTarget(null)}
+        title={instTarget ? `${instTarget.firstName} ${instTarget.lastName}` : ""}
+        subtitle={t("shared.actions.institution")}
+        icon={<Users size={18} />}
+        closeLabel={tc("common.cancel")}
+        footer={
+          <div className="flex gap-2">
+            <Button fullWidth icon={<Check size={14} />} onClick={() => instTarget && instMutation.mutate(instTarget.id)} loading={instMutation.isPending}>
+              {tc("common.save")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => setInstTarget(null)}>
+              {tc("common.cancel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <Field label={t("shared.fields.university")}>
+            <select className={iS} value={instForm.universityId}
+              onChange={(e) => setInstForm({ universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
+              <option value="">{t("shared.options.noLink")}</option>
+              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+            </select>
+          </Field>
+          {instForm.universityId && (
+            <Field label={t("shared.fields.faculty")}>
+              <select className={iS} value={instForm.facultyId}
+                onChange={(e) => setInstForm({ ...instForm, facultyId: e.target.value ? Number(e.target.value) : "" })}>
+                <option value="">{t("shared.options.noFaculty")}</option>
+                {instFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
+              </select>
+            </Field>
+          )}
+        </div>
+      </SidePanel>
 
       {confirmToggle && (
         <ConfirmDialog

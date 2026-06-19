@@ -1,16 +1,16 @@
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapizlabs/ui";
+import { PageHeader, SidePanel, Button, FileText, Plus, Check, X } from "@tapizlabs/ui";
 import { InfoBanner } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapizlabs/ui";
-import { FileText, Plus } from "@tapizlabs/ui";
 import { useNamespace } from "../../i18n/useNamespace";
+import { useTranslation } from "react-i18next";
 import { useToast } from "../../shared/hooks/useToast";
 import { AdminNewsPostsSection, NewsComposer } from "../../features/news/components";
 import { useAdminNewsManager } from "../../features/news/hooks";
 
 export default function AdminNewsPage() {
   const { t } = useNamespace("admin");
+  const { t: tc } = useTranslation("common");
   const { showToast } = useToast();
   const manager = useAdminNewsManager({ t, showToast });
 
@@ -21,7 +21,7 @@ export default function AdminNewsPage() {
           title={t("news.pageTitle")}
           subtitle={t("news.subtitle")}
           icon={<FileText size={20} />}
-          action={(
+          actions={(
             <Button variant="primary" size="md" icon={<Plus size={14} />} onClick={manager.openCreate}>
               {t("news.openComposer")}
             </Button>
@@ -32,29 +32,6 @@ export default function AdminNewsPage() {
 
         <section>
           <SectionHeader num="01" title={t("news.sectionKicker")} />
-
-          {manager.showComposer && (
-            <NewsComposer
-              editingId={manager.editingId}
-              title={manager.title}
-              summary={manager.summary}
-              contentMarkdown={manager.contentMarkdown}
-              type={manager.type}
-              typeOptions={manager.typeOptions}
-              formError={manager.formError}
-              imageBusy={manager.imageBusy}
-              previewHtml={manager.previewHtml}
-              saving={manager.saving}
-              onTitleChange={manager.setTitle}
-              onSummaryChange={manager.setSummary}
-              onContentChange={manager.setContentMarkdown}
-              onTypeChange={manager.setType}
-              onAddImage={(file) => void manager.onAddImage(file)}
-              onCancel={manager.closeComposer}
-              onSubmit={() => void manager.submitPost()}
-              t={t}
-            />
-          )}
 
           <AdminNewsPostsSection
             t={t}
@@ -69,6 +46,43 @@ export default function AdminNewsPage() {
           />
         </section>
       </div>
+
+      <SidePanel
+        isOpen={manager.showComposer}
+        onClose={manager.closeComposer}
+        title={manager.editingId ? t("news.editPost") : t("news.newPost")}
+        subtitle={t("news.sectionKicker")}
+        icon={<FileText size={18} />}
+        width="lg"
+        closeLabel={tc("common.cancel")}
+        footer={
+          <div className="flex gap-2">
+            <Button fullWidth icon={<Check size={14} />} onClick={() => void manager.submitPost()} loading={manager.saving}>
+              {manager.editingId ? t("news.updatePost") : t("news.create")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={manager.closeComposer}>
+              {tc("common.cancel")}
+            </Button>
+          </div>
+        }
+      >
+        <NewsComposer
+          title={manager.title}
+          summary={manager.summary}
+          contentMarkdown={manager.contentMarkdown}
+          type={manager.type}
+          typeOptions={manager.typeOptions}
+          formError={manager.formError}
+          imageBusy={manager.imageBusy}
+          previewHtml={manager.previewHtml}
+          onTitleChange={manager.setTitle}
+          onSummaryChange={manager.setSummary}
+          onContentChange={manager.setContentMarkdown}
+          onTypeChange={manager.setType}
+          onAddImage={(file) => void manager.onAddImage(file)}
+          t={t}
+        />
+      </SidePanel>
     </Layout>
   );
 }

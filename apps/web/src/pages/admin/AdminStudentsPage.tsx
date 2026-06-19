@@ -2,15 +2,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapizlabs/ui";
+import { PageHeader, SidePanel, Button, ConfirmDialog, InfoBanner as DSInfoBanner, Book, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { ConfirmDialog } from "@tapizlabs/ui";
-import { UserCheck, UserMinus } from "@tapizlabs/ui";
-import { adminService } from "../../features/admin";
-import { AdminSearchInput } from "../../features/admin";
-import { FilterBar } from "../../features/admin";
-import { InfoBanner } from "../../features/admin";
+import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
 import { StudentTableRow, type StudentRow } from "../../features/admin";
 import { StudentSkeletonRows } from "../../features/admin";
 
@@ -20,6 +15,7 @@ interface PageResult { data: StudentRow[]; total: number; page: number; totalPag
 
 export default function AdminStudentsPage() {
   const { t } = useTranslation("admin");
+  const { t: tc } = useTranslation("common");
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -122,16 +118,9 @@ export default function AdminStudentsPage() {
                 ) : students.map((s) => (
                   <StudentTableRow
                     key={s.id} s={s}
-                    isFacultyOpen={facultyTarget?.id === s.id}
-                    universities={universities} formFaculties={formFaculties} allFaculties={allFaculties}
-                    univId={univId} facId={facId}
-                    onUnivChange={(id) => { setUnivId(id); setFacId(""); }}
-                    onFacChange={setFacId}
+                    universities={universities} allFaculties={allFaculties}
                     onFaculty={openFaculty}
                     onToggleActive={setConfirmToggle}
-                    onSaveFaculty={() => facultyMutation.mutate()}
-                    onCancelFaculty={() => setFacultyTarget(null)}
-                    facultyPending={facultyMutation.isPending}
                   />
                 ))}
               </tbody>
@@ -140,6 +129,43 @@ export default function AdminStudentsPage() {
           <Pagination page={page} totalPages={data?.totalPages ?? 1} totalItems={data?.total} pageSize={25} onChange={setPage} />
         </section>
       </div>
+
+      <SidePanel
+        isOpen={facultyTarget !== null}
+        onClose={() => setFacultyTarget(null)}
+        title={facultyTarget ? `${facultyTarget.firstName} ${facultyTarget.lastName}` : ""}
+        subtitle={t("shared.actions.faculty")}
+        icon={<Book size={18} />}
+        closeLabel={tc("common.cancel")}
+        footer={
+          <div className="flex gap-2">
+            <Button variant="warning" fullWidth icon={<Check size={14} />} onClick={() => facultyMutation.mutate()} loading={facultyMutation.isPending}>
+              {t("shared.actions.change")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => setFacultyTarget(null)}>
+              {tc("common.cancel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <DSInfoBanner variant="warn" text={t("shared.errors.enrollmentWarn")} />
+          <Field label={t("shared.fields.university")}>
+            <select className={iS} value={univId} onChange={(e) => { setUnivId(e.target.value ? Number(e.target.value) : ""); setFacId(""); }}>
+              <option value="">{t("shared.options.noLink")}</option>
+              {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+            </select>
+          </Field>
+          {univId && (
+            <Field label={t("shared.fields.faculty")}>
+              <select className={iS} value={facId} onChange={(e) => setFacId(e.target.value ? Number(e.target.value) : "")}>
+                <option value="">{t("shared.options.noFaculty")}</option>
+                {formFaculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
+              </select>
+            </Field>
+          )}
+        </div>
+      </SidePanel>
 
       {confirmToggle && (
         <ConfirmDialog

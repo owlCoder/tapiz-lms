@@ -2,7 +2,6 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { Book, UserCheck, UserMinus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { FacultyFormCell } from "./FacultyFormCell";
 
 export interface StudentRow {
   id: number; firstName: string; lastName: string; email: string;
@@ -17,22 +16,13 @@ interface Faculty { id: number; name: string; shortName: string; }
 
 interface Props {
   s: StudentRow;
-  isFacultyOpen: boolean;
   universities: University[];
-  formFaculties: Faculty[];
   allFaculties: Faculty[];
-  univId: number | "";
-  facId: number | "";
-  onUnivChange: (id: number | "") => void;
-  onFacChange: (id: number | "") => void;
   onFaculty: (s: StudentRow) => void;
   onToggleActive: (s: StudentRow) => void;
-  onSaveFaculty: () => void;
-  onCancelFaculty: () => void;
-  facultyPending: boolean;
 }
 
-export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties, allFaculties, univId, facId, onUnivChange, onFacChange, onFaculty, onToggleActive, onSaveFaculty, onCancelFaculty, facultyPending }: Props) {
+export function StudentTableRow({ s, universities, allFaculties, onFaculty, onToggleActive }: Props) {
   const { t } = useNamespace('admin');
   const facultyLabel = s.facultyShortName ?? (s.facultyId ? (allFaculties.find((f) => f.id === s.facultyId)?.shortName ?? `F${s.facultyId}`) : null);
   const univLabel = s.universityShortName ?? (s.universityId ? (universities.find((u) => u.id === s.universityId)?.shortName ?? null) : null);
@@ -46,7 +36,7 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isFacultyOpen ? "primary" : "outline-secondary"} size="xs" icon={<Book size={12} />} onClick={() => isFacultyOpen ? onCancelFaculty() : onFaculty(s)}>
+      <Button variant="outline-secondary" size="xs" icon={<Book size={12} />} onClick={() => onFaculty(s)}>
         {t("shared.actions.faculty")}
       </Button>
       <Button
@@ -57,18 +47,9 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
       </Button>
     </div>
   );
-  const formRow = isFacultyOpen && (
-    <FacultyFormCell
-      universities={universities} faculties={formFaculties}
-      univId={univId} facId={facId}
-      onUnivChange={onUnivChange} onFacChange={onFacChange}
-      onSave={onSaveFaculty} onCancel={onCancelFaculty}
-      isPending={facultyPending}
-    />
-  );
   return (
     <>
-      <tr className={`hidden md:table-row border-t border-border transition-colors ${isFacultyOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
+      <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{s.firstName} {s.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{s.smer} {s.indexNumber}/{s.enrollmentYear}</td>
@@ -76,11 +57,8 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
         <td className="px-4 py-3">{instInfo}</td>
         <td className="px-4 py-3">{actions}</td>
       </tr>
-      {isFacultyOpen && (
-        <tr className="hidden md:table-row border-t border-warn/30">{formRow}</tr>
-      )}
       <tr className="md:hidden border-t border-border">
-        <td colSpan={6} className={`px-4 py-3 ${isFacultyOpen ? "bg-ink-200" : ""}`}>
+        <td colSpan={6} className="px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-txt-1 text-[13px]">{s.firstName} {s.lastName}</p>
@@ -93,10 +71,6 @@ export function StudentTableRow({ s, isFacultyOpen, universities, formFaculties,
           <div className="mt-2">{actions}</div>
         </td>
       </tr>
-      {isFacultyOpen && (
-        <tr className="md:hidden border-t border-warn/30">{formRow}</tr>
-      )}
     </>
   );
 }
-
