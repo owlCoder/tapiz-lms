@@ -1,5 +1,10 @@
 # @tapizlabs/sdk
 
+[![npm version](https://img.shields.io/npm/v/@tapizlabs/sdk.svg)](https://www.npmjs.com/package/@tapizlabs/sdk)
+[![CI](https://github.com/owlCoder/tapiz-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/owlCoder/tapiz-sdk/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@tapizlabs/sdk.svg)](./LICENSE)
+[![types](https://img.shields.io/npm/types/@tapizlabs/sdk.svg)](https://www.npmjs.com/package/@tapizlabs/sdk)
+
 Framework-agnostic TypeScript SDK for Tapiz frontends.
 
 The SDK contains API clients, contracts, error handling and runtime configuration for Tapiz services. It does not depend on React, Angular, Vue, or any UI framework.
