@@ -1,11 +1,15 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, Ban, Button, CheckCircle, Download, Gear, PageHeader, Plus, Trash } from "@tapizlabs/ui";
+import { useQuery } from "@tanstack/react-query";
+import { adminService } from "@tapizlabs/sdk/admin";
+import { ActionMenu, Ban, Button, CheckCircle, Download, FormError, Gear, PageHeader, Plus, Trash } from "@tapizlabs/ui";
 import Layout from "../../shared/components/layout/UILayout";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
 import { useInvoices, formatMinor, type CreateInvoiceLinePayload } from "../../features/billing";
 import { AdminBillingStatusBadge } from "./AdminBillingStatusBadge";
+
+interface Institution { id: number; name: string; shortName: string; city?: string | null; contactEmail?: string | null }
 
 function formatDate(value?: string | null) {
   if (!value) return "—";
@@ -16,9 +20,12 @@ function formatDate(value?: string | null) {
 const emptyLine = (): CreateInvoiceLinePayload => ({ description: "", quantity: 1, unitPriceMinor: 0 });
 
 interface DraftForm {
-  licenseId: number;
+  boundType: "faculty" | "university";
+  universityId: number | null;
+  boundId: number | null;
+  plan: "starter" | "pro" | "institution";
+  durationDays: number;
   buyerLegalName: string;
-  buyerName: string;
   buyerAddress: string;
   buyerCity: string;
   buyerPib: string;
@@ -28,8 +35,9 @@ interface DraftForm {
 }
 
 const emptyDraft = (): DraftForm => ({
-  licenseId: 0, buyerLegalName: "", buyerName: "", buyerAddress: "", buyerCity: "",
-  buyerPib: "", buyerVatId: "", buyerEmail: "", lines: [emptyLine()],
+  boundType: "faculty", universityId: null, boundId: null, plan: "institution", durationDays: 365,
+  buyerLegalName: "", buyerAddress: "", buyerCity: "", buyerPib: "", buyerVatId: "", buyerEmail: "",
+  lines: [emptyLine()],
 });
 
 export default function AdminBillingPage() {
@@ -38,6 +46,17 @@ export default function AdminBillingPage() {
   const invoices = useInvoices();
   const [search, setSearch] = useState("");
   const [form, setForm] = useState<DraftForm>(emptyDraft());
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const { data: universities = [] } = useQuery<Institution[]>({
+    queryKey: ["admin", "universities"],
+    queryFn: () => adminService.getUniversities().then((r) => r.data),
+  });
+  const { data: faculties = [] } = useQuery<Institution[]>({
+    queryKey: ["admin", "faculties", form.universityId],
+    queryFn: () => adminService.getFaculties(form.universityId!).then((r) => r.data),
+    enabled: form.boundType === "faculty" && form.universityId != null,
+  });
 
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -49,19 +68,40 @@ export default function AdminBillingPage() {
   const setLine = (idx: number, patch: Partial<CreateInvoiceLinePayload>) =>
     setForm((f) => ({ ...f, lines: f.lines.map((l, i) => (i === idx ? { ...l, ...patch } : l)) }));
 
+  // Auto-popuni podatke kupca kad se izabere institucija (uz kasniji ručni edit).
+  const pickInstitution = (inst: Institution | undefined) =>
+    setForm((f) => ({
+      ...f,
+      boundId: inst?.id ?? null,
+      buyerLegalName: inst?.name ?? f.buyerLegalName,
+      buyerCity: inst?.city ?? f.buyerCity,
+      buyerEmail: inst?.contactEmail ?? f.buyerEmail,
+    }));
+
   const createDraft = () => {
+    setFormError(null);
+    if (!form.boundId) { setFormError(t("billing.errors.pickInstitution")); return; }
+    const validLines = form.lines.filter((l) => l.description.trim() && l.unitPriceMinor >= 0);
+    if (!validLines.length) { setFormError(t("billing.errors.noLines")); return; }
     invoices.createDraft.mutate({
-      licenseId: form.licenseId,
+      boundType: form.boundType,
+      boundId: form.boundId,
+      plan: form.plan,
+      durationDays: form.durationDays,
       buyerLegalName: form.buyerLegalName || null,
-      buyerName: form.buyerName || null,
       buyerAddress: form.buyerAddress || null,
       buyerCity: form.buyerCity || null,
       buyerPib: form.buyerPib || null,
       buyerVatId: form.buyerVatId || null,
       buyerEmail: form.buyerEmail || null,
-      lines: form.lines.filter((l) => l.description.trim() && l.unitPriceMinor >= 0),
-    }, { onSuccess: () => setForm(emptyDraft()) });
+      lines: validLines,
+    }, {
+      onSuccess: () => { setForm(emptyDraft()); setFormError(null); },
+      onError: (e: unknown) => setFormError(extractError(e) ?? t("billing.errors.generic")),
+    });
   };
+
+  const institutions = form.boundType === "faculty" ? faculties : universities;
 
   return (
     <Layout wide>
@@ -74,18 +114,77 @@ export default function AdminBillingPage() {
 
         <InfoBanner text={t("billing.info")} />
 
-        {/* ── Nova faktura (nacrt) ── */}
         <section className="min-w-0 border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4 sm:p-5 space-y-4 animate-fade-in-up">
           <SectionHeader num="+" title={t("billing.newSection")} />
+
+          <FormError message={formError} />
+
+          {/* Institucija + plan */}
           <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3">
-            <Field label={t("billing.form.licenseId")}>
-              <input type="number" min={1} value={form.licenseId || ""} onChange={(e) => setForm((f) => ({ ...f, licenseId: Number(e.target.value) }))} className={inputClass} />
+            <Field label={t("billing.form.boundType")}>
+              <select
+                value={form.boundType}
+                onChange={(e) => setForm((f) => ({ ...f, boundType: e.target.value as DraftForm["boundType"], universityId: null, boundId: null }))}
+                className={inputClass}
+              >
+                <option value="faculty">{t("billing.form.faculty")}</option>
+                <option value="university">{t("billing.form.university")}</option>
+              </select>
             </Field>
+
+            {form.boundType === "faculty" && (
+              <Field label={t("billing.form.university")}>
+                <select
+                  value={form.universityId ?? ""}
+                  onChange={(e) => setForm((f) => ({ ...f, universityId: Number(e.target.value) || null, boundId: null }))}
+                  className={inputClass}
+                >
+                  <option value="">—</option>
+                  {universities.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+                </select>
+              </Field>
+            )}
+
+            <Field label={form.boundType === "faculty" ? t("billing.form.faculty") : t("billing.form.university")}>
+              <select
+                value={form.boundId ?? ""}
+                onChange={(e) => pickInstitution(institutions.find((i) => i.id === Number(e.target.value)))}
+                className={inputClass}
+                disabled={form.boundType === "faculty" && !form.universityId}
+              >
+                <option value="">—</option>
+                {institutions.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
+              </select>
+            </Field>
+
+            <Field label={t("billing.form.plan")}>
+              <select value={form.plan} onChange={(e) => setForm((f) => ({ ...f, plan: e.target.value as DraftForm["plan"] }))} className={inputClass}>
+                <option value="starter">{t("shared.plans.starter")}</option>
+                <option value="pro">{t("shared.plans.pro")}</option>
+                <option value="institution">{t("shared.plans.institution")}</option>
+              </select>
+            </Field>
+            <Field label={t("billing.form.durationDays")}>
+              <input type="number" min={1} value={form.durationDays} onChange={(e) => setForm((f) => ({ ...f, durationDays: Number(e.target.value) }))} className={inputClass} />
+            </Field>
+          </div>
+
+          {/* Kupac (auto-popunjeno, editabilno) */}
+          <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3">
             <Field label={t("billing.form.buyerLegalName")}>
               <input value={form.buyerLegalName} onChange={(e) => setForm((f) => ({ ...f, buyerLegalName: e.target.value }))} className={inputClass} />
             </Field>
             <Field label={t("billing.form.buyerPib")}>
-              <input value={form.buyerPib} onChange={(e) => setForm((f) => ({ ...f, buyerPib: e.target.value }))} className={inputClass} />
+              <input
+                value={form.buyerPib}
+                onChange={(e) => setForm((f) => ({ ...f, buyerPib: e.target.value.replace(/\D/g, "") }))}
+                inputMode="numeric"
+                placeholder={t("billing.form.buyerPibPlaceholder")}
+                className={inputClass}
+              />
+            </Field>
+            <Field label={t("billing.form.buyerVatId")}>
+              <input value={form.buyerVatId} onChange={(e) => setForm((f) => ({ ...f, buyerVatId: e.target.value }))} className={inputClass} />
             </Field>
             <Field label={t("billing.form.buyerAddress")}>
               <input value={form.buyerAddress} onChange={(e) => setForm((f) => ({ ...f, buyerAddress: e.target.value }))} className={inputClass} />
@@ -98,7 +197,7 @@ export default function AdminBillingPage() {
             </Field>
           </div>
 
-          {/* stavke */}
+          {/* Stavke */}
           <div className="space-y-2">
             <div className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{t("billing.form.lines")}</div>
             {form.lines.map((line, idx) => (
@@ -115,13 +214,13 @@ export default function AdminBillingPage() {
           </div>
 
           <div className="flex justify-end">
-            <Button variant="primary" icon={<Plus size={14} />} onClick={createDraft} loading={invoices.createDraft.isPending} disabled={!form.licenseId}>
+            <Button variant="primary" icon={<Plus size={14} />} onClick={createDraft} loading={invoices.createDraft.isPending} disabled={!form.boundId}>
               {t("billing.actions.createDraft")}
             </Button>
           </div>
         </section>
 
-        {/* ── Lista ── */}
+        {/* Lista */}
         <section>
           <SectionHeader num="01" title={t("billing.listSection")} />
           <div className="mt-4 mb-4 max-w-full sm:max-w-95">
@@ -197,4 +296,13 @@ export default function AdminBillingPage() {
       </div>
     </Layout>
   );
+}
+
+/** Izvuci poruku greške iz axios/SDK error objekta. */
+function extractError(e: unknown): string | null {
+  if (e && typeof e === "object") {
+    const resp = (e as { response?: { data?: { error?: string; message?: string } } }).response;
+    return resp?.data?.error ?? resp?.data?.message ?? (e as { message?: string }).message ?? null;
+  }
+  return null;
 }
