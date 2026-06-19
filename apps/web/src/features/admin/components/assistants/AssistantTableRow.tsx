@@ -2,7 +2,6 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { Users, UserCheck, UserMinus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { InstitutionFormCell } from "./InstitutionFormCell";
 
 export interface AssistantRow {
   id: number; firstName: string; lastName: string; email: string;
@@ -15,27 +14,16 @@ export interface AssistantRow {
 interface University { id: number; name: string; shortName: string; }
 interface Faculty { id: number; name: string; shortName: string; }
 
-export type ActiveRow = { type: "inst"; a: AssistantRow } | null;
-
 interface Props {
   a: AssistantRow;
-  activeRow: ActiveRow;
-  instForm: { universityId: number | ""; facultyId: number | "" };
-  onInstFormChange: (f: { universityId: number | ""; facultyId: number | "" }) => void;
-  universities: University[];
-  instFaculties: Faculty[];
   allFaculties: Faculty[];
   allUniversities: University[];
   onInst: (a: AssistantRow) => void;
   onToggleActive: (a: AssistantRow) => void;
-  onSaveInst: () => void;
-  onCancel: () => void;
-  instPending: boolean;
 }
 
-export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, universities, instFaculties, allFaculties, allUniversities, onInst, onToggleActive, onSaveInst, onCancel, instPending }: Props) {
+export function AssistantTableRow({ a, allFaculties, allUniversities, onInst, onToggleActive }: Props) {
   const { t } = useNamespace('admin');
-  const isInstOpen = activeRow?.type === "inst" && activeRow.a.id === a.id;
 
   const facultyLabel = (() => {
     if (a.facultyShortName) return a.facultyShortName;
@@ -66,7 +54,7 @@ export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, un
 
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isInstOpen ? "primary" : "outline-secondary"} size="xs" icon={<Users size={12} />} onClick={() => isInstOpen ? onCancel() : onInst(a)}>
+      <Button variant="outline-secondary" size="xs" icon={<Users size={12} />} onClick={() => onInst(a)}>
         {t("shared.actions.institution")}
       </Button>
       <Button
@@ -79,20 +67,15 @@ export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, un
   );
   return (
     <>
-      <tr className={`hidden md:table-row border-t border-border transition-colors ${isInstOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
+      <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{a.email}</td>
         <td className="px-4 py-3">{instInfo}</td>
         <td className="px-4 py-3"><StatusBadge active={a.isActive} /></td>
         <td className="px-4 py-3">{actions}</td>
       </tr>
-      {isInstOpen && (
-        <tr className="hidden md:table-row border-t border-signal-400/30">
-          <InstitutionFormCell universities={universities} faculties={instFaculties} form={instForm} onChange={onInstFormChange} onSave={onSaveInst} onCancel={onCancel} isPending={instPending} />
-        </tr>
-      )}
       <tr className="md:hidden border-t border-border">
-        <td colSpan={5} className={`px-4 py-3 ${isInstOpen ? "bg-ink-200" : ""}`}>
+        <td colSpan={5} className="px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-txt-1 text-[13px]">{a.firstName} {a.lastName}</p>
@@ -104,12 +87,6 @@ export function AssistantTableRow({ a, activeRow, instForm, onInstFormChange, un
           <div className="mt-2">{actions}</div>
         </td>
       </tr>
-      {isInstOpen && (
-        <tr className="md:hidden border-t border-signal-400/30">
-          <InstitutionFormCell universities={universities} faculties={instFaculties} form={instForm} onChange={onInstFormChange} onSave={onSaveInst} onCancel={onCancel} isPending={instPending} />
-        </tr>
-      )}
     </>
   );
 }
-

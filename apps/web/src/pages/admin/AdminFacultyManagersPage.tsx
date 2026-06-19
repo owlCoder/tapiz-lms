@@ -2,16 +2,15 @@ import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Layout from "../../shared/components/layout/UILayout";
-import { PageHeader } from "@tapizlabs/ui";
+import { PageHeader, SidePanel, FormError, Button, Plus, UserCog, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
-import { Button } from "@tapizlabs/ui";
-import { Plus, UserCog } from "@tapizlabs/ui";
 import {
   adminService,
   AdminSearchInput,
   FilterBar,
   InfoBanner,
-  ManagerCreateForm,
+  Field,
+  adminInputClass as iS,
   ManagerTableRow,
   ManagerSkeletonRows,
   EMPTY_CREATE,
@@ -20,11 +19,13 @@ import {
 } from "../../features/admin";
 import { AdminFacultyManagersDialogs, useFacultyManagersView, type Faculty, type University } from "./admin-faculty-managers-page";
 
+type PanelMode = { type: "create" } | { type: "edit"; m: FacultyManager } | null;
+
 export default function AdminFacultyManagersPage() {
   const { t } = useTranslation("admin");
+  const { t: tc } = useTranslation("common");
   const qc = useQueryClient();
-  const [showCreate, setShowCreate] = useState(false);
-  const [editTarget, setEditTarget] = useState<FacultyManager | null>(null);
+  const [panel, setPanel] = useState<PanelMode>(null);
   const [createForm, setCreateForm] = useState(EMPTY_CREATE);
   const [editForm, setEditForm] = useState(EMPTY_EDIT);
   const [deleteTarget, setDeleteTarget] = useState<FacultyManager | null>(null);
@@ -68,14 +69,16 @@ export default function AdminFacultyManagersPage() {
     },
   });
 
+  const closePanel = () => setPanel(null);
+
   const createMutation = useMutation({
     mutationFn: () => adminService.createFacultyManager({ facultyId: Number(createForm.facultyId), email: createForm.email, firstName: createForm.firstName, lastName: createForm.lastName, password: createForm.password }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculty-managers"] }); setShowCreate(false); setCreateForm(EMPTY_CREATE); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculty-managers"] }); closePanel(); setCreateForm(EMPTY_CREATE); },
   });
 
   const editMutation = useMutation({
     mutationFn: (id: number) => adminService.updateFacultyManager(id, { firstName: editForm.firstName, lastName: editForm.lastName, email: editForm.email }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculty-managers"] }); setEditTarget(null); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "faculty-managers"] }); closePanel(); },
   });
 
   const activateMutation = useMutation({
@@ -106,10 +109,18 @@ export default function AdminFacultyManagersPage() {
     });
   }, [resetResult]);
 
+  const openCreate = () => { setCreateForm(EMPTY_CREATE); setPanel({ type: "create" }); };
   const openEdit = (m: FacultyManager) => {
     setEditForm({ firstName: m.firstName, lastName: m.lastName, email: m.email });
-    setEditTarget(m);
+    setPanel({ type: "edit", m });
   };
+
+  const savePanel = () => {
+    if (panel?.type === "create") createMutation.mutate();
+    else if (panel?.type === "edit") editMutation.mutate(panel.m.id);
+  };
+  const savePending = createMutation.isPending || editMutation.isPending;
+  const isCreate = panel?.type === "create";
 
   const { filtered, facultyLabel } = useFacultyManagersView({
     managers,
@@ -127,25 +138,14 @@ export default function AdminFacultyManagersPage() {
           icon={<UserCog size={18} />}
           title={t("facultyManagers.title")}
           subtitle={t("facultyManagers.subtitle", { count: managers.length })}
-          action={
-            <Button variant="primary" icon={<Plus size={14} />} onClick={() => { setShowCreate((v) => !v); setEditTarget(null); }}>
-              {showCreate ? t("facultyManagers.toggleClose") : t("facultyManagers.toggleOpen")}
+          actions={
+            <Button variant="primary" icon={<Plus size={14} />} onClick={openCreate}>
+              {t("facultyManagers.toggleOpen")}
             </Button>
           }
         />
 
         <InfoBanner text={t("facultyManagers.info")} />
-
-        {showCreate && (
-          <ManagerCreateForm
-            form={createForm} onChange={setCreateForm}
-            universities={universities} faculties={faculties}
-            onSave={() => createMutation.mutate()}
-            onCancel={() => { setShowCreate(false); setCreateForm(EMPTY_CREATE); }}
-            isPending={createMutation.isPending}
-            isError={createMutation.isError}
-          />
-        )}
 
         <FilterBar
           universities={universities} faculties={filterFaculties}
@@ -177,8 +177,6 @@ export default function AdminFacultyManagersPage() {
                 ) : filtered.map((m) => (
                   <ManagerTableRow
                     key={m.id} m={m}
-                    isEditOpen={editTarget?.id === m.id}
-                    editForm={editForm} onEditFormChange={setEditForm}
                     facultyLabel={facultyLabel}
                     universities={universities}
                     allFaculties={allFaculties}
@@ -186,9 +184,6 @@ export default function AdminFacultyManagersPage() {
                     onToggleActive={setConfirmToggle}
                     onDelete={setDeleteTarget}
                     onResetPassword={setResetTarget}
-                    onSaveEdit={() => editMutation.mutate(m.id)}
-                    onCancelEdit={() => setEditTarget(null)}
-                    editPending={editMutation.isPending}
                   />
                 ))}
               </tbody>
@@ -196,6 +191,71 @@ export default function AdminFacultyManagersPage() {
           </div>
         </section>
       </div>
+
+      <SidePanel
+        isOpen={panel !== null}
+        onClose={closePanel}
+        title={isCreate ? t("shared.forms.newManager") : t("shared.actions.edit")}
+        subtitle={t("facultyManagers.section")}
+        icon={<UserCog size={18} />}
+        closeLabel={tc("common.cancel")}
+        footer={
+          <div className="flex gap-2">
+            <Button fullWidth icon={<Check size={14} />} onClick={savePanel} loading={savePending}>
+              {isCreate ? t("shared.actions.create") : tc("common.save")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={closePanel}>
+              {tc("common.cancel")}
+            </Button>
+          </div>
+        }
+      >
+        {isCreate ? (
+          <div className="space-y-4">
+            <Field label={t("shared.fields.university")}>
+              <select className={iS} value={createForm.universityId}
+                onChange={(e) => setCreateForm({ ...createForm, universityId: e.target.value ? Number(e.target.value) : "", facultyId: "" })}>
+                <option value="">{t("shared.options.selectUniversity")}</option>
+                {universities.map((u) => <option key={u.id} value={u.id}>{u.shortName} — {u.name}</option>)}
+              </select>
+            </Field>
+            <Field label={t("shared.fields.faculty")}>
+              <select className={iS} value={createForm.facultyId}
+                onChange={(e) => setCreateForm({ ...createForm, facultyId: e.target.value ? Number(e.target.value) : "" })}
+                disabled={!createForm.universityId}>
+                <option value="">{t("shared.options.selectFaculty")}</option>
+                {faculties.map((f) => <option key={f.id} value={f.id}>{f.shortName} — {f.name}</option>)}
+              </select>
+            </Field>
+            <Field label={t("shared.fields.email")}>
+              <input type="email" className={iS} value={createForm.email} onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })} placeholder="email@example.com" />
+            </Field>
+            <Field label={t("shared.fields.firstName")}>
+              <input className={iS} value={createForm.firstName} onChange={(e) => setCreateForm({ ...createForm, firstName: e.target.value })} />
+            </Field>
+            <Field label={t("shared.fields.lastName")}>
+              <input className={iS} value={createForm.lastName} onChange={(e) => setCreateForm({ ...createForm, lastName: e.target.value })} />
+            </Field>
+            <Field label={t("shared.fields.password")}>
+              <input type="password" className={iS} value={createForm.password} onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })} />
+            </Field>
+            <FormError message={createMutation.isError ? t("shared.errors.createErrorCheck") : null} />
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <Field label={t("shared.fields.firstName")}>
+              <input className={iS} value={editForm.firstName} onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })} />
+            </Field>
+            <Field label={t("shared.fields.lastName")}>
+              <input className={iS} value={editForm.lastName} onChange={(e) => setEditForm({ ...editForm, lastName: e.target.value })} />
+            </Field>
+            <Field label={t("shared.fields.email")}>
+              <input type="email" className={iS} value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} />
+            </Field>
+            <FormError message={editMutation.isError ? t("shared.errors.createErrorCheck") : null} />
+          </div>
+        )}
+      </SidePanel>
 
       <AdminFacultyManagersDialogs
         confirmToggle={confirmToggle}

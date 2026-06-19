@@ -95,7 +95,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
   };
 
   return (
-    <td colSpan={5} className="px-4 py-4 bg-ink-200 border-t border-border">
+    <div>
       <div className="flex flex-col gap-3 max-w-sm">
         <p className="text-xs font-semibold text-txt-2">{t("faculties.logo.section")}</p>
 
@@ -177,7 +177,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
           )}
         </div>
       </div>
-    </td>
+    </div>
   );
 }
 

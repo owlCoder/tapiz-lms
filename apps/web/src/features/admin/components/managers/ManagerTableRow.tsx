@@ -2,8 +2,6 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { Edit, Refresh, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
-import { ManagerEditFormCell } from "./ManagerEditFormCell";
-import { EMPTY_EDIT } from "./managerFormDefaults";
 
 export interface FacultyManager {
   id: number; facultyId: number; email: string;
@@ -17,9 +15,6 @@ interface Faculty { id: number; name: string; shortName: string; universityId?: 
 
 interface Props {
   m: FacultyManager;
-  isEditOpen: boolean;
-  editForm: typeof EMPTY_EDIT;
-  onEditFormChange: (f: typeof EMPTY_EDIT) => void;
   facultyLabel: (id: number) => string;
   universities: University[];
   allFaculties: Faculty[];
@@ -27,12 +22,9 @@ interface Props {
   onToggleActive: (m: FacultyManager) => void;
   onDelete: (m: FacultyManager) => void;
   onResetPassword: (m: FacultyManager) => void;
-  onSaveEdit: () => void;
-  onCancelEdit: () => void;
-  editPending: boolean;
 }
 
-export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, facultyLabel, universities, allFaculties, onEdit, onToggleActive, onDelete, onResetPassword, onSaveEdit, onCancelEdit, editPending }: Props) {
+export function ManagerTableRow({ m, facultyLabel, universities, allFaculties, onEdit, onToggleActive, onDelete, onResetPassword }: Props) {
   const { t } = useNamespace('admin');
   const facLabel = m.facultyShortName ?? facultyLabel(m.facultyId);
 
@@ -54,7 +46,7 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
   );
   const actions = (
     <div className="flex gap-1.5 flex-wrap">
-      <Button variant={isEditOpen ? "primary" : "outline-secondary"} size="xs" icon={<Edit size={12} />} onClick={() => isEditOpen ? onCancelEdit() : onEdit(m)}>{t("shared.actions.edit")}</Button>
+      <Button variant="outline-secondary" size="xs" icon={<Edit size={12} />} onClick={() => onEdit(m)}>{t("shared.actions.edit")}</Button>
       <Button
         variant={m.isActive ? "outline-danger" : "outline-success"} size="xs"
         icon={m.isActive ? <UserMinus size={12} /> : <UserCheck size={12} />}
@@ -67,20 +59,15 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
   );
   return (
     <>
-      <tr className={`hidden md:table-row border-t border-border transition-colors ${isEditOpen ? "bg-ink-200" : "hover:bg-ink-300/50"}`}>
+      <tr className="hidden md:table-row border-t border-border transition-colors hover:bg-ink-300/50">
         <td className="px-4 py-3 font-semibold text-txt-1 text-[13px]">{m.firstName} {m.lastName}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{m.email}</td>
         <td className="px-4 py-3">{instInfo}</td>
         <td className="px-4 py-3"><StatusBadge active={m.isActive ?? false} /></td>
         <td className="px-4 py-3">{actions}</td>
       </tr>
-      {isEditOpen && (
-        <tr className="hidden md:table-row border-t border-primary-300/30">
-          <ManagerEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} />
-        </tr>
-      )}
       <tr className="md:hidden border-t border-border">
-        <td colSpan={5} className={`px-4 py-3 ${isEditOpen ? "bg-ink-200" : ""}`}>
+        <td colSpan={5} className="px-4 py-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-txt-1 text-[13px]">{m.firstName} {m.lastName}</p>
@@ -92,12 +79,6 @@ export function ManagerTableRow({ m, isEditOpen, editForm, onEditFormChange, fac
           <div className="mt-2">{actions}</div>
         </td>
       </tr>
-      {isEditOpen && (
-        <tr className="md:hidden border-t border-primary-300/30">
-          <ManagerEditFormCell form={editForm} onChange={onEditFormChange} onSave={onSaveEdit} onCancel={onCancelEdit} isPending={editPending} />
-        </tr>
-      )}
     </>
   );
 }
-
