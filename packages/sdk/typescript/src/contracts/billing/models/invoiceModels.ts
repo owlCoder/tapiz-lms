@@ -89,6 +89,9 @@ export interface CreateInvoiceDraftPayload {
   notes?: string | null;
 }
 
+/** Izmena nacrta — isti payload kao kreiranje (samo za status 'draft'). */
+export type UpdateInvoiceDraftPayload = CreateInvoiceDraftPayload;
+
 export interface MarkInvoicePaidPayload {
   paymentRef: string;
   paidAt?: string | null;

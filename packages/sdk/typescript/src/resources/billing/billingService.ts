@@ -2,7 +2,7 @@ import apiClient from "../../client/apiClient";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
   CreateInvoiceDraftPayload, InvoiceActionResult, InvoiceDto, InvoiceListParams,
-  InvoiceWithLinesDto, MarkInvoicePaidPayload, VoidInvoicePayload,
+  InvoiceWithLinesDto, MarkInvoicePaidPayload, UpdateInvoiceDraftPayload, VoidInvoicePayload,
 } from "../../contracts/billing/models/invoiceModels";
 
 export const billingService = {
@@ -12,6 +12,8 @@ export const billingService = {
     apiClient.get<InvoiceWithLinesDto>(`/admin/billing/${id}`).then((r) => r.data),
   createDraft: (payload: CreateInvoiceDraftPayload) =>
     apiClient.post<InvoiceActionResult>("/admin/billing", payload).then((r) => r.data),
+  updateDraft: (id: number, payload: UpdateInvoiceDraftPayload) =>
+    apiClient.put<InvoiceActionResult>(`/admin/billing/${id}`, payload).then((r) => r.data),
   issue: (id: number) =>
     apiClient.post<InvoiceActionResult>(`/admin/billing/${id}/issue`, {}).then((r) => r.data),
   markPaid: (id: number, payload: MarkInvoicePaidPayload) =>
