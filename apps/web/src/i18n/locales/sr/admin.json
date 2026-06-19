@@ -249,10 +249,16 @@
     "searchPlaceholder": "Pretraga po broju, kupcu, statusu…",
     "empty": "Nema faktura.",
     "form": {
-      "licenseId": "ID licence",
+      "boundType": "Tip institucije",
+      "faculty": "Fakultet",
+      "university": "Univerzitet",
+      "plan": "Plan",
+      "durationDays": "Trajanje (dana)",
       "buyerLegalName": "Pravno ime kupca",
       "buyerName": "Naziv kupca",
       "buyerPib": "PIB",
+      "buyerPibPlaceholder": "samo cifre",
+      "buyerVatId": "PDV broj",
       "buyerAddress": "Adresa",
       "buyerCity": "Grad",
       "buyerEmail": "Email (za slanje)",
@@ -261,6 +267,11 @@
       "quantity": "Kol.",
       "unitPriceMinor": "Cena (para)",
       "addLine": "Dodaj stavku"
+    },
+    "errors": {
+      "pickInstitution": "Izaberi instituciju (fakultet ili univerzitet).",
+      "noLines": "Dodaj bar jednu stavku sa opisom.",
+      "generic": "Kreiranje nacrta nije uspelo."
     },
     "columns": {
       "number": "Broj",

@@ -249,10 +249,16 @@
     "searchPlaceholder": "Search by number, buyer, status…",
     "empty": "No invoices.",
     "form": {
-      "licenseId": "License ID",
+      "boundType": "Institution type",
+      "faculty": "Faculty",
+      "university": "University",
+      "plan": "Plan",
+      "durationDays": "Duration (days)",
       "buyerLegalName": "Buyer legal name",
       "buyerName": "Buyer name",
       "buyerPib": "Tax ID (PIB)",
+      "buyerPibPlaceholder": "digits only",
+      "buyerVatId": "VAT ID",
       "buyerAddress": "Address",
       "buyerCity": "City",
       "buyerEmail": "Email (for delivery)",
@@ -261,6 +267,11 @@
       "quantity": "Qty",
       "unitPriceMinor": "Price (minor)",
       "addLine": "Add line"
+    },
+    "errors": {
+      "pickInstitution": "Select an institution (faculty or university).",
+      "noLines": "Add at least one line item with a description.",
+      "generic": "Creating the draft failed."
     },
     "columns": {
       "number": "Number",

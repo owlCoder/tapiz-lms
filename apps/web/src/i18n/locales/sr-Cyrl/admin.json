@@ -249,10 +249,16 @@
     "searchPlaceholder": "Претрага по броју, купцу, статусу…",
     "empty": "Нема фактура.",
     "form": {
-      "licenseId": "ID лиценце",
+      "boundType": "Тип институције",
+      "faculty": "Факултет",
+      "university": "Универзитет",
+      "plan": "План",
+      "durationDays": "Трајање (дана)",
       "buyerLegalName": "Правно име купца",
       "buyerName": "Назив купца",
       "buyerPib": "ПИБ",
+      "buyerPibPlaceholder": "само цифре",
+      "buyerVatId": "ПДВ број",
       "buyerAddress": "Адреса",
       "buyerCity": "Град",
       "buyerEmail": "Имејл (за слање)",
@@ -261,6 +267,11 @@
       "quantity": "Кол.",
       "unitPriceMinor": "Цена (пара)",
       "addLine": "Додај ставку"
+    },
+    "errors": {
+      "pickInstitution": "Изабери институцију (факултет или универзитет).",
+      "noLines": "Додај бар једну ставку са описом.",
+      "generic": "Креирање нацрта није успело."
     },
     "columns": {
       "number": "Број",

@@ -249,10 +249,16 @@
     "searchPlaceholder": "Rechercher par numéro, client, statut…",
     "empty": "Aucune facture.",
     "form": {
-      "licenseId": "ID de licence",
+      "boundType": "Type d'institution",
+      "faculty": "Faculté",
+      "university": "Université",
+      "plan": "Forfait",
+      "durationDays": "Durée (jours)",
       "buyerLegalName": "Raison sociale du client",
       "buyerName": "Nom du client",
       "buyerPib": "N° fiscal (PIB)",
+      "buyerPibPlaceholder": "chiffres uniquement",
+      "buyerVatId": "N° TVA",
       "buyerAddress": "Adresse",
       "buyerCity": "Ville",
       "buyerEmail": "E-mail (pour l'envoi)",
@@ -261,6 +267,11 @@
       "quantity": "Qté",
       "unitPriceMinor": "Prix (unité min.)",
       "addLine": "Ajouter une ligne"
+    },
+    "errors": {
+      "pickInstitution": "Sélectionnez une institution (faculté ou université).",
+      "noLines": "Ajoutez au moins une ligne avec une description.",
+      "generic": "La création du brouillon a échoué."
     },
     "columns": {
       "number": "Numéro",

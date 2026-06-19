@@ -249,10 +249,16 @@
     "searchPlaceholder": "Keresés szám, vevő, állapot szerint…",
     "empty": "Nincs számla.",
     "form": {
-      "licenseId": "Licenc azonosító",
+      "boundType": "Intézmény típusa",
+      "faculty": "Kar",
+      "university": "Egyetem",
+      "plan": "Csomag",
+      "durationDays": "Időtartam (nap)",
       "buyerLegalName": "Vevő cégneve",
       "buyerName": "Vevő neve",
       "buyerPib": "Adószám (PIB)",
+      "buyerPibPlaceholder": "csak számjegyek",
+      "buyerVatId": "ÁFA-szám",
       "buyerAddress": "Cím",
       "buyerCity": "Város",
       "buyerEmail": "E-mail (küldéshez)",
@@ -261,6 +267,11 @@
       "quantity": "Menny.",
       "unitPriceMinor": "Ár (alapegység)",
       "addLine": "Tétel hozzáadása"
+    },
+    "errors": {
+      "pickInstitution": "Válassz intézményt (kar vagy egyetem).",
+      "noLines": "Adj hozzá legalább egy tételt leírással.",
+      "generic": "A piszkozat létrehozása sikertelen."
     },
     "columns": {
       "number": "Szám",
