@@ -1,0 +1,93 @@
+import {
+  pgSchema, serial, integer, bigint, varchar, text, jsonb, date, timestamp,
+  index, uniqueIndex, type AnyPgColumn,
+} from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { licenses } from "./license.schema";
+import { superAdmins } from "./auth.schema";
+
+// Finansijski domen je izolovan u zaseban `billing` schema (ne `public` sa studentima).
+// Novac je uvek u minor jedinicama (para; 100 para = 1 RSD) kao bigint — nikad float.
+export const billing = pgSchema("billing");
+
+export const invoices = billing.table("invoices", {
+  id:                   serial("id").primaryKey(),
+  // Zvaničan, sekvencijalan broj fakture (npr. "2026-000017"). NULL dok je nacrt —
+  // broj se dodeljuje tek pri izdavanju (gap-free, vidi InvoiceNumberingService).
+  number:               varchar("number", { length: 32 }),
+  status:               varchar("status", { length: 16 }).notNull().default("draft"),
+  licenseId:            integer("license_id").notNull().references(() => licenses.id, { onDelete: "restrict" }),
+  // Snapshot vezivanja institucije (denormalizovano — faktura je samoopisna).
+  boundType:            varchar("bound_type", { length: 24 }),
+  boundId:              integer("bound_id"),
+
+  // ── Kupac (snapshot, nepromenljiv — faktura je pravni dokument) ──
+  buyerName:            text("buyer_name"),
+  buyerLegalName:       text("buyer_legal_name"),
+  buyerAddress:         text("buyer_address"),
+  buyerCity:            text("buyer_city"),
+  buyerCountry:         text("buyer_country").default("Serbia"),
+  buyerPib:             varchar("buyer_pib", { length: 16 }),
+  buyerVatId:           varchar("buyer_vat_id", { length: 24 }),
+  buyerRegistrationNo:  varchar("buyer_registration_no", { length: 32 }),
+  buyerEmail:           text("buyer_email"),
+
+  // ── Prodavac (snapshot iz env/config-a pri izdavanju) ──
+  sellerSnapshot:       jsonb("seller_snapshot"),
+
+  // ── Novac (integer minor jedinice = para) ──
+  currency:             varchar("currency", { length: 3 }).notNull().default("RSD"),
+  subtotalMinor:        bigint("subtotal_minor", { mode: "number" }).notNull().default(0),
+  vatRateBps:           integer("vat_rate_bps").notNull().default(2000), // 2000 bps = 20.00%
+  vatMinor:             bigint("vat_minor", { mode: "number" }).notNull().default(0),
+  totalMinor:           bigint("total_minor", { mode: "number" }).notNull().default(0),
+
+  // ── Datumi (NULL dok je nacrt) ──
+  issueDate:            date("issue_date"),
+  supplyDate:           date("supply_date"),   // datum prometa
+  dueDate:              date("due_date"),       // valuta plaćanja
+
+  pdfStorageKey:        text("pdf_storage_key"),
+  paidAt:               timestamp("paid_at", { withTimezone: true }),
+  paymentRef:           text("payment_ref"),    // poziv na broj / izvod virmana
+
+  voidReason:           text("void_reason"),
+  voidedAt:             timestamp("voided_at", { withTimezone: true }),
+  // Knjižno odobrenje: ova faktura storni original (deli istu sekvencu brojeva).
+  creditNoteOfId:       integer("credit_note_of_id").references((): AnyPgColumn => invoices.id, { onDelete: "set null" }),
+
+  notes:                text("notes"),
+  issuedBy:             integer("issued_by").references(() => superAdmins.id, { onDelete: "set null" }),
+  createdAt:            timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt:            timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  // Gap-free: broj jedinstven kad postoji (nacrti nemaju broj).
+  uniqueIndex("invoices_number_unique").on(t.number).where(sql`${t.number} IS NOT NULL`),
+  index("idx_invoices_status").on(t.status),
+  index("idx_invoices_license").on(t.licenseId),
+  index("idx_invoices_bound").on(t.boundType, t.boundId),
+]);
+
+export const invoiceLines = billing.table("invoice_lines", {
+  id:                 serial("id").primaryKey(),
+  invoiceId:          integer("invoice_id").notNull().references(() => invoices.id, { onDelete: "cascade" }),
+  description:        text("description").notNull(),
+  quantity:           integer("quantity").notNull().default(1),
+  unitPriceMinor:     bigint("unit_price_minor", { mode: "number" }).notNull(),
+  lineSubtotalMinor:  bigint("line_subtotal_minor", { mode: "number" }).notNull(),
+  vatRateBps:         integer("vat_rate_bps").notNull().default(2000),
+  lineVatMinor:       bigint("line_vat_minor", { mode: "number" }).notNull(),
+  lineTotalMinor:     bigint("line_total_minor", { mode: "number" }).notNull(),
+  sortOrder:          integer("sort_order").notNull().default(0),
+}, (t) => [
+  index("idx_invoice_lines_invoice").on(t.invoiceId),
+]);
+
+// Per-godina brojač za gap-free, concurrency-safe numerisanje (upsert lock serijalizuje).
+export const invoiceNumberSeq = billing.table("invoice_number_seq", {
+  year:    integer("year").primaryKey(),
+  lastSeq: integer("last_seq").notNull().default(0),
+});
+
+export type InvoiceRow = typeof invoices.$inferSelect;
+export type InvoiceLineRow = typeof invoiceLines.$inferSelect;

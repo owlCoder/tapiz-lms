@@ -49,6 +49,8 @@ import { LicenseService } from "../../Application/services/license/LicenseServic
 import { LicenseMailClient } from "../../Application/services/license/LicenseMailClient";
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 import { PlanDefinitionService } from "../../Application/services/plan/PlanDefinitionService";
+import type { IInvoiceService } from "../../Domain/services/billing/IInvoiceService";
+import { buildBillingServices } from "./services/buildBillingServices";
 
 export interface AppServices {
   logger:                  ILogger;
@@ -88,6 +90,7 @@ export interface AppServices {
   documentFolderService:   IDocumentFolderService;
   licenseService:          ILicenseService;
   planDefinitionService:   IPlanDefinitionService;
+  invoiceService:          IInvoiceService;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
@@ -112,6 +115,7 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     secret: process.env.MAIL_SERVICE_SECRET ?? "",
   });
   const licenseService = new LicenseService(r.licenseRepo, r.facultyRepo, r.universityRepo, licenseMailClient, content.auditService);
+  const billing = buildBillingServices(r, logger, storageService, licenseService, content.auditService);
 
   return {
     logger,
@@ -124,5 +128,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     ...documents,
     licenseService,
     planDefinitionService,
+    ...billing,
   };
 }

@@ -61,6 +61,7 @@ import { NewsRepository } from "../repositories/news/NewsRepository";
 import { AuditRepository } from "../repositories/audit/AuditRepository";
 import { LicenseRepository } from "../repositories/license/LicenseRepository";
 import { PlanDefinitionRepository } from "../repositories/plan/PlanDefinitionRepository";
+import { InvoiceRepository } from "../repositories/billing/InvoiceRepository";
 
 export interface AppRepositories {
   attendanceQueryRepo:    AttendanceQueryService;
@@ -115,6 +116,7 @@ export interface AppRepositories {
   documentFolderRepo:     DocumentFolderRepository;
   licenseRepo:            LicenseRepository;
   planDefinitionRepo:     PlanDefinitionRepository;
+  invoiceRepo:            InvoiceRepository;
 }
 
 export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): AppRepositories {
@@ -130,5 +132,6 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
     ...buildDocumentRepositories(repoDb),
     licenseRepo: new LicenseRepository(repoDb("LicenseRepository"), logger),
     planDefinitionRepo: new PlanDefinitionRepository(repoDb("PlanDefinitionRepository"), logger),
+    invoiceRepo: new InvoiceRepository(repoDb("InvoiceRepository"), logger),
   };
 }

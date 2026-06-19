@@ -202,6 +202,18 @@ export const MessageCode = {
   ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE: "ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE",
   INVALID_LICENSE_KEY: "INVALID_LICENSE_KEY",
 
+  // — Billing / invoices ————————————————————————————————————————————————
+  INVOICE_NOT_FOUND: "INVOICE_NOT_FOUND",
+  INVOICE_NOT_DRAFT: "INVOICE_NOT_DRAFT",
+  INVOICE_NOT_ISSUED: "INVOICE_NOT_ISSUED",
+  INVOICE_ALREADY_PAID: "INVOICE_ALREADY_PAID",
+  INVOICE_TOTALS_MISMATCH: "INVOICE_TOTALS_MISMATCH",
+  INVOICE_BUYER_TAX_FIELDS_REQUIRED: "INVOICE_BUYER_TAX_FIELDS_REQUIRED",
+  INVOICE_NO_LINES: "INVOICE_NO_LINES",
+  INVOICE_PDF_NOT_AVAILABLE: "INVOICE_PDF_NOT_AVAILABLE",
+  INVOICE_PDF_RENDER_FAILED: "INVOICE_PDF_RENDER_FAILED",
+  LICENSE_REQUIRED_FOR_INVOICE: "LICENSE_REQUIRED_FOR_INVOICE",
+
   // — Posts / dates —————————————————————————————————————————————————————
   EXPIRY_BEFORE_PUBLISH: "EXPIRY_BEFORE_PUBLISH",
   INVALID_EXPIRY_DATE: "INVALID_EXPIRY_DATE",
@@ -380,6 +392,17 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   ONLY_DEACTIVATED_LICENSE_CAN_REACTIVATE: 400,
   ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE: 400,
   INVALID_LICENSE_KEY: 400,
+  // Billing / invoices
+  INVOICE_NOT_FOUND: 404,
+  INVOICE_NOT_DRAFT: 409,
+  INVOICE_NOT_ISSUED: 409,
+  INVOICE_ALREADY_PAID: 409,
+  INVOICE_TOTALS_MISMATCH: 400,
+  INVOICE_BUYER_TAX_FIELDS_REQUIRED: 400,
+  INVOICE_NO_LINES: 400,
+  INVOICE_PDF_NOT_AVAILABLE: 404,
+  INVOICE_PDF_RENDER_FAILED: 502,
+  LICENSE_REQUIRED_FOR_INVOICE: 400,
   // Posts / dates
   EXPIRY_BEFORE_PUBLISH: 400,
   INVALID_EXPIRY_DATE: 400,
@@ -555,6 +578,17 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   ONLY_DEACTIVATED_LICENSE_CAN_REACTIVATE: "Only a deactivated license can be reactivated",
   ONLY_ACTIVE_LICENSE_CAN_DEACTIVATE: "Only an active license can be deactivated",
   INVALID_LICENSE_KEY: "Invalid license key format",
+  // Billing / invoices
+  INVOICE_NOT_FOUND: "Invoice not found",
+  INVOICE_NOT_DRAFT: "Only a draft invoice can be edited or issued",
+  INVOICE_NOT_ISSUED: "Only an issued invoice can be marked paid",
+  INVOICE_ALREADY_PAID: "Invoice is already paid",
+  INVOICE_TOTALS_MISMATCH: "Invoice subtotal + VAT must equal the total",
+  INVOICE_BUYER_TAX_FIELDS_REQUIRED: "Buyer tax fields (name, legal name, address, PIB) are required to issue",
+  INVOICE_NO_LINES: "Invoice must have at least one line item",
+  INVOICE_PDF_NOT_AVAILABLE: "Invoice PDF is not available",
+  INVOICE_PDF_RENDER_FAILED: "Invoice PDF rendering failed",
+  LICENSE_REQUIRED_FOR_INVOICE: "A valid license is required to create an invoice",
   // Posts / dates
   EXPIRY_BEFORE_PUBLISH: "Expiry date must be after the publish date",
   INVALID_EXPIRY_DATE: "Expiry date is not valid",

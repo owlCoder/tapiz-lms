@@ -1,0 +1,22 @@
+import type { Result } from "../../../shared/result";
+import type { Invoice, InvoiceWithLines } from "../../models/Invoice";
+import type {
+  CreateInvoiceDraftDto,
+  InvoiceActionResultDto,
+  InvoiceListQueryDto,
+  MarkInvoicePaidDto,
+  VoidInvoiceDto,
+} from "../../dto/billing/invoiceDtos";
+import type { DownloadResult } from "../../ports/IFileStorageProvider";
+
+export interface IInvoiceService {
+  listInvoices(query?: InvoiceListQueryDto): Promise<Result<Invoice[]>>;
+  getInvoice(id: number): Promise<Result<InvoiceWithLines>>;
+  createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
+  issueInvoice(id: number, actorId: number): Promise<Result<InvoiceActionResultDto>>;
+  markPaid(id: number, input: MarkInvoicePaidDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
+  voidInvoice(id: number, input: VoidInvoiceDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
+  getPdfForDownload(id: number): Promise<Result<DownloadResult>>;
+  /** Recovery: re-render PDF iz snapshot-a već izdate fakture (broj/iznosi se ne menjaju). */
+  regeneratePdf(id: number): Promise<Result<Invoice>>;
+}

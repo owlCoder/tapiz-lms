@@ -1,0 +1,47 @@
+import { z } from "zod";
+import { INVOICE_STATUSES } from "../../Domain/models/Invoice";
+
+export const invoiceIdParamSchema = z.object({ id: z.coerce.number().int().positive() });
+
+export const invoiceListQuerySchema = z.object({
+  status: z.enum(INVOICE_STATUSES).optional(),
+  licenseId: z.coerce.number().int().positive().optional(),
+  boundType: z.enum(["faculty", "university"]).optional(),
+  boundId: z.coerce.number().int().positive().optional(),
+  year: z.coerce.number().int().min(2000).max(9999).optional(),
+  search: z.string().trim().min(1).max(120).optional(),
+});
+
+const invoiceLineSchema = z.object({
+  description: z.string().trim().min(1).max(500),
+  quantity: z.number().int().positive(),
+  // novac u minor jedinicama (para)
+  unitPriceMinor: z.number().int().nonnegative(),
+  vatRateBps: z.number().int().min(0).max(10000).optional(),
+});
+
+export const createInvoiceDraftSchema = z.object({
+  licenseId: z.number().int().positive(),
+  buyerName: z.string().trim().max(200).nullable().optional(),
+  buyerLegalName: z.string().trim().max(200).nullable().optional(),
+  buyerAddress: z.string().trim().max(300).nullable().optional(),
+  buyerCity: z.string().trim().max(100).nullable().optional(),
+  buyerCountry: z.string().trim().max(100).nullable().optional(),
+  buyerPib: z.string().trim().max(16).nullable().optional(),
+  buyerVatId: z.string().trim().max(24).nullable().optional(),
+  buyerRegistrationNo: z.string().trim().max(32).nullable().optional(),
+  buyerEmail: z.string().email().nullable().optional(),
+  lines: z.array(invoiceLineSchema).min(1),
+  dueDays: z.number().int().positive().max(365).nullable().optional(),
+  supplyDate: z.string().date().nullable().optional(),
+  notes: z.string().max(2000).nullable().optional(),
+});
+
+export const markInvoicePaidSchema = z.object({
+  paymentRef: z.string().trim().min(1).max(140),
+  paidAt: z.string().datetime().nullable().optional(),
+});
+
+export const voidInvoiceSchema = z.object({
+  reason: z.string().trim().min(1).max(500),
+});

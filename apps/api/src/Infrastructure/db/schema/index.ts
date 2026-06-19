@@ -18,3 +18,4 @@ export * from "./document.schema";
 
 export * from "./license.schema";
 export * from "./planDefinition.schema";
+export * from "./billing.schema";
