@@ -41,6 +41,10 @@ const lineSchema = z.object({
 });
 
 export const InvoiceBodySchema = z.object({
+  // Tip dokumenta vodi naslov: predračun (avans), konačan račun, knjižno odobrenje.
+  docType: z.enum(["avans", "final", "credit"]).default("final"),
+  // IPS QR (base64 PNG data URL) — samo na konačnom računu; PDF servis ga samo crta.
+  qrImage: z.string().nullable().optional(),
   seller: sellerSchema,
   buyer: buyerSchema,
   number: z.string().nullable(),
