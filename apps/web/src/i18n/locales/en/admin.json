@@ -266,12 +266,27 @@
       "lineDescription": "Item description",
       "quantity": "Qty",
       "unitPriceMinor": "Price (minor)",
-      "addLine": "Add line"
+      "addLine": "Add line",
+      "paymentRef": "Payment reference",
+      "paymentRefPlaceholder": "e.g. 97 or statement no.",
+      "voidReason": "Void reason",
+      "voidReasonPlaceholder": "Justification for the credit note",
+      "titleNew": "New invoice (draft)",
+      "titleEdit": "Edit draft",
+      "subtitleNew": "Create an invoice draft",
+      "subtitleEdit": "Edit draft details",
+      "unitPriceMajor": "Price (RSD)",
+      "subtotal": "Subtotal",
+      "vat": "VAT (20%)",
+      "total": "Total",
+      "sectionBuyer": "Institution & buyer",
+      "sectionLines": "Line items"
     },
     "errors": {
       "pickInstitution": "Select an institution (faculty or university).",
       "noLines": "Add at least one line item with a description.",
-      "generic": "Creating the draft failed."
+      "generic": "Creating the draft failed.",
+      "taxFieldsRequired": "Buyer tax fields (legal name, address, PIB) are required to issue"
     },
     "columns": {
       "number": "Number",
@@ -295,7 +310,16 @@
       "download": "Download PDF",
       "void": "Void",
       "paymentRefPrompt": "Enter payment reference:",
-      "voidPrompt": "Void reason:"
+      "voidPrompt": "Void reason:",
+      "edit": "Edit",
+      "saveDraft": "Save draft"
+    },
+    "toasts": {
+      "issued": "Invoice issued",
+      "paid": "Invoice marked as paid",
+      "voided": "Invoice voided",
+      "created": "Invoice draft created",
+      "updated": "Invoice draft updated"
     }
   },
   "licenses": {

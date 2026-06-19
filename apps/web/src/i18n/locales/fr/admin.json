@@ -266,12 +266,27 @@
       "lineDescription": "Description de l'article",
       "quantity": "Qté",
       "unitPriceMinor": "Prix (unité min.)",
-      "addLine": "Ajouter une ligne"
+      "addLine": "Ajouter une ligne",
+      "paymentRef": "Référence de paiement",
+      "paymentRefPlaceholder": "ex. 97 ou n° de relevé",
+      "voidReason": "Motif d'annulation",
+      "voidReasonPlaceholder": "Justification de l'avoir",
+      "titleNew": "Nouvelle facture (brouillon)",
+      "titleEdit": "Modifier le brouillon",
+      "subtitleNew": "Créer un brouillon de facture",
+      "subtitleEdit": "Modifier les détails du brouillon",
+      "unitPriceMajor": "Prix (RSD)",
+      "subtotal": "Montant HT",
+      "vat": "TVA (20%)",
+      "total": "Total",
+      "sectionBuyer": "Institution et acheteur",
+      "sectionLines": "Lignes"
     },
     "errors": {
       "pickInstitution": "Sélectionnez une institution (faculté ou université).",
       "noLines": "Ajoutez au moins une ligne avec une description.",
-      "generic": "La création du brouillon a échoué."
+      "generic": "La création du brouillon a échoué.",
+      "taxFieldsRequired": "Les champs fiscaux de l'acheteur (raison sociale, adresse, PIB) sont requis pour émettre"
     },
     "columns": {
       "number": "Numéro",
@@ -295,7 +310,16 @@
       "download": "Télécharger PDF",
       "void": "Annuler",
       "paymentRefPrompt": "Saisir la référence de paiement :",
-      "voidPrompt": "Motif d'annulation :"
+      "voidPrompt": "Motif d'annulation :",
+      "edit": "Modifier",
+      "saveDraft": "Enregistrer le brouillon"
+    },
+    "toasts": {
+      "issued": "Facture émise",
+      "paid": "Facture marquée comme payée",
+      "voided": "Facture annulée",
+      "created": "Brouillon de facture créé",
+      "updated": "Brouillon de facture modifié"
     }
   },
   "licenses": {

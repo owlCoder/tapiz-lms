@@ -266,12 +266,27 @@
       "lineDescription": "Opis stavke",
       "quantity": "Kol.",
       "unitPriceMinor": "Cena (para)",
-      "addLine": "Dodaj stavku"
+      "addLine": "Dodaj stavku",
+      "paymentRef": "Poziv na broj / referenca uplate",
+      "paymentRefPlaceholder": "npr. 97 ili broj izvoda",
+      "voidReason": "Razlog storniranja",
+      "voidReasonPlaceholder": "Obrazloženje za knjižno odobrenje",
+      "titleNew": "Nova faktura (nacrt)",
+      "titleEdit": "Izmena nacrta",
+      "subtitleNew": "Kreiraj nacrt fakture",
+      "subtitleEdit": "Izmeni podatke nacrta",
+      "unitPriceMajor": "Cena (RSD)",
+      "subtotal": "Osnovica",
+      "vat": "PDV (20%)",
+      "total": "Ukupno",
+      "sectionBuyer": "Institucija i kupac",
+      "sectionLines": "Stavke"
     },
     "errors": {
       "pickInstitution": "Izaberi instituciju (fakultet ili univerzitet).",
       "noLines": "Dodaj bar jednu stavku sa opisom.",
-      "generic": "Kreiranje nacrta nije uspelo."
+      "generic": "Kreiranje nacrta nije uspelo.",
+      "taxFieldsRequired": "Poreska polja kupca (pun naziv, adresa, PIB) su obavezna za izdavanje"
     },
     "columns": {
       "number": "Broj",
@@ -295,7 +310,16 @@
       "download": "Preuzmi PDF",
       "void": "Storniraj",
       "paymentRefPrompt": "Unesi poziv na broj / referencu uplate:",
-      "voidPrompt": "Razlog storniranja:"
+      "voidPrompt": "Razlog storniranja:",
+      "edit": "Izmeni",
+      "saveDraft": "Sačuvaj nacrt"
+    },
+    "toasts": {
+      "issued": "Faktura je izdata",
+      "paid": "Faktura je označena kao plaćena",
+      "voided": "Faktura je stornirana",
+      "created": "Nacrt fakture je kreiran",
+      "updated": "Nacrt fakture je izmenjen"
     }
   },
   "licenses": {
