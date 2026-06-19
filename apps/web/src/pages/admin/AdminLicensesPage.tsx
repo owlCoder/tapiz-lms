@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, ArrowRight, Ban, Button, CalendarMonth, CheckCircle, Copy, Gear, Mail, PageHeader } from "@tapizlabs/ui";
+import { ActionMenu, ArrowRight, Ban, Button, CalendarMonth, CheckCircle, Copy, Gear, Mail, PageHeader, Plus, SidePanel, X } from "@tapizlabs/ui";
 import Layout from "../../shared/components/layout/UILayout";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
@@ -21,6 +21,7 @@ export default function AdminLicensesPage() {
   const { t: tc } = useTranslation("common");
   const licenses = useLicenses();
   const [search, setSearch] = useState("");
+  const [panelOpen, setPanelOpen] = useState(false);
   const [form, setForm] = useState<IssueLicensePayload>({ plan: "pro", durationDays: 365, isTrial: false, sendEmail: false });
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -28,7 +29,11 @@ export default function AdminLicensesPage() {
     return (licenses.data ?? []).filter((l) => [l.key, l.issuedToEmail, l.plan, l.status, l.discountNote].some((v) => String(v ?? "").toLowerCase().includes(q)));
   }, [licenses.data, search]);
 
-  const issue = () => licenses.issue.mutate(form);
+  const openIssue = () => {
+    setForm({ plan: "pro", durationDays: 365, isTrial: false, sendEmail: false });
+    setPanelOpen(true);
+  };
+  const issue = () => licenses.issue.mutate(form, { onSuccess: () => setPanelOpen(false) });
   const setPlan = (plan: PlanType) => setForm((f) => ({ ...f, plan }));
 
   return (
@@ -38,65 +43,14 @@ export default function AdminLicensesPage() {
           icon={<LicenseIcon size={18} />}
           title={t("licenses.title")}
           subtitle={t("licenses.subtitle", { count: licenses.data?.length ?? 0 })}
+          actions={
+            <Button variant="primary" icon={<Plus size={14} />} onClick={openIssue}>
+              {t("licenses.actions.issue")}
+            </Button>
+          }
         />
 
         <InfoBanner text={t("licenses.info")} />
-
-        <section className="min-w-0 border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4 sm:p-5 space-y-4 animate-fade-in-up">
-          <SectionHeader num="+" title={t("licenses.issueSection")} />
-          <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.1fr)_180px_minmax(0,1fr)_minmax(0,1fr)]">
-            <Field label={t("licenses.form.plan")}>
-              <select value={form.plan} onChange={(e) => setPlan(e.target.value as PlanType)} className={inputClass}>
-                <option value="starter">{t("shared.plans.starter")}</option>
-                <option value="pro">{t("shared.plans.pro")}</option>
-                <option value="institution">{t("shared.plans.institution")}</option>
-              </select>
-            </Field>
-            <Field label={form.isTrial ? t("licenses.form.trialDays") : t("licenses.form.durationDays")}>
-              <input
-                type="number"
-                min={1}
-                value={form.isTrial ? form.trialDays ?? 7 : form.durationDays ?? 365}
-                onChange={(e) => {
-                  const n = Number(e.target.value);
-                  setForm((f) => f.isTrial ? { ...f, trialDays: n } : { ...f, durationDays: n });
-                }}
-                className={inputClass}
-              />
-            </Field>
-            <Field label={t("licenses.form.email")}>
-              <input
-                value={form.issuedToEmail ?? ""}
-                onChange={(e) => setForm((f) => ({ ...f, issuedToEmail: e.target.value || null }))}
-                placeholder={t("licenses.form.emailPlaceholder")}
-                className={inputClass}
-              />
-            </Field>
-            <Field label={t("licenses.form.discountNote")}>
-              <input
-                value={form.discountNote ?? ""}
-                onChange={(e) => setForm((f) => ({ ...f, discountNote: e.target.value || null }))}
-                placeholder={t("licenses.form.discountPlaceholder")}
-                className={inputClass}
-              />
-            </Field>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-4">
-              <label className="font-mono text-[10px] text-txt-3 flex items-center gap-2">
-                <input type="checkbox" checked={!!form.isTrial} onChange={(e) => setForm((f) => ({ ...f, isTrial: e.target.checked, trialDays: e.target.checked ? 7 : f.trialDays }))} />
-                {t("licenses.form.isTrial")}
-              </label>
-              <label className="font-mono text-[10px] text-txt-3 flex items-center gap-2">
-                <input type="checkbox" checked={!!form.sendEmail} onChange={(e) => setForm((f) => ({ ...f, sendEmail: e.target.checked }))} />
-                {t("licenses.form.sendEmail")}
-              </label>
-            </div>
-            <Button variant="primary" icon={<LicenseIcon size={14} />} onClick={issue} loading={licenses.issue.isPending} className="w-full sm:w-auto">
-              {t("licenses.actions.issue")}
-            </Button>
-          </div>
-        </section>
 
         <section>
           <SectionHeader num="01" title={t("licenses.listSection")} />
@@ -194,6 +148,74 @@ export default function AdminLicensesPage() {
           </div>
         </section>
       </div>
+
+      {/* Izdavanje licence — SidePanel forma */}
+      <SidePanel
+        isOpen={panelOpen}
+        onClose={() => setPanelOpen(false)}
+        title={t("licenses.issueSection")}
+        subtitle={t("licenses.subtitle", { count: licenses.data?.length ?? 0 })}
+        icon={<LicenseIcon size={18} />}
+        closeLabel={tc("common.cancel")}
+        footer={
+          <div className="flex gap-2">
+            <Button fullWidth icon={<LicenseIcon size={14} />} onClick={issue} loading={licenses.issue.isPending}>
+              {t("licenses.actions.issue")}
+            </Button>
+            <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => setPanelOpen(false)}>
+              {tc("common.cancel")}
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-4">
+          <Field label={t("licenses.form.plan")}>
+            <select value={form.plan} onChange={(e) => setPlan(e.target.value as PlanType)} className={inputClass}>
+              <option value="starter">{t("shared.plans.starter")}</option>
+              <option value="pro">{t("shared.plans.pro")}</option>
+              <option value="institution">{t("shared.plans.institution")}</option>
+            </select>
+          </Field>
+          <Field label={form.isTrial ? t("licenses.form.trialDays") : t("licenses.form.durationDays")}>
+            <input
+              type="number"
+              min={1}
+              value={form.isTrial ? form.trialDays ?? 7 : form.durationDays ?? 365}
+              onChange={(e) => {
+                const n = Number(e.target.value);
+                setForm((f) => f.isTrial ? { ...f, trialDays: n } : { ...f, durationDays: n });
+              }}
+              className={inputClass}
+            />
+          </Field>
+          <Field label={t("licenses.form.email")}>
+            <input
+              value={form.issuedToEmail ?? ""}
+              onChange={(e) => setForm((f) => ({ ...f, issuedToEmail: e.target.value || null }))}
+              placeholder={t("licenses.form.emailPlaceholder")}
+              className={inputClass}
+            />
+          </Field>
+          <Field label={t("licenses.form.discountNote")}>
+            <input
+              value={form.discountNote ?? ""}
+              onChange={(e) => setForm((f) => ({ ...f, discountNote: e.target.value || null }))}
+              placeholder={t("licenses.form.discountPlaceholder")}
+              className={inputClass}
+            />
+          </Field>
+          <div className="flex flex-wrap gap-4 pt-1">
+            <label className="font-mono text-[10px] text-txt-3 flex items-center gap-2">
+              <input type="checkbox" checked={!!form.isTrial} onChange={(e) => setForm((f) => ({ ...f, isTrial: e.target.checked, trialDays: e.target.checked ? 7 : f.trialDays }))} />
+              {t("licenses.form.isTrial")}
+            </label>
+            <label className="font-mono text-[10px] text-txt-3 flex items-center gap-2">
+              <input type="checkbox" checked={!!form.sendEmail} onChange={(e) => setForm((f) => ({ ...f, sendEmail: e.target.checked }))} />
+              {t("licenses.form.sendEmail")}
+            </label>
+          </div>
+        </div>
+      </SidePanel>
     </Layout>
   );
 }

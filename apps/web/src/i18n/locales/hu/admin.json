@@ -266,12 +266,27 @@
       "lineDescription": "Tétel leírása",
       "quantity": "Menny.",
       "unitPriceMinor": "Ár (alapegység)",
-      "addLine": "Tétel hozzáadása"
+      "addLine": "Tétel hozzáadása",
+      "paymentRef": "Fizetési hivatkozás",
+      "paymentRefPlaceholder": "pl. 97 vagy kivonatszám",
+      "voidReason": "Sztornó oka",
+      "voidReasonPlaceholder": "A jóváírás indoklása",
+      "titleNew": "Új számla (piszkozat)",
+      "titleEdit": "Piszkozat szerkesztése",
+      "subtitleNew": "Számlapiszkozat létrehozása",
+      "subtitleEdit": "Piszkozat adatainak szerkesztése",
+      "unitPriceMajor": "Ár (RSD)",
+      "subtotal": "Nettó",
+      "vat": "ÁFA (20%)",
+      "total": "Összesen",
+      "sectionBuyer": "Intézmény és vevő",
+      "sectionLines": "Tételek"
     },
     "errors": {
       "pickInstitution": "Válassz intézményt (kar vagy egyetem).",
       "noLines": "Adj hozzá legalább egy tételt leírással.",
-      "generic": "A piszkozat létrehozása sikertelen."
+      "generic": "A piszkozat létrehozása sikertelen.",
+      "taxFieldsRequired": "A vevő adómezői (cégnév, cím, PIB) kötelezőek a kiállításhoz"
     },
     "columns": {
       "number": "Szám",
@@ -295,7 +310,16 @@
       "download": "PDF letöltése",
       "void": "Sztornó",
       "paymentRefPrompt": "Add meg a fizetési hivatkozást:",
-      "voidPrompt": "Sztornó oka:"
+      "voidPrompt": "Sztornó oka:",
+      "edit": "Szerkesztés",
+      "saveDraft": "Piszkozat mentése"
+    },
+    "toasts": {
+      "issued": "Számla kiállítva",
+      "paid": "Számla fizetettnek jelölve",
+      "voided": "Számla sztornózva",
+      "created": "Számlapiszkozat létrehozva",
+      "updated": "Számlapiszkozat frissítve"
     }
   },
   "licenses": {

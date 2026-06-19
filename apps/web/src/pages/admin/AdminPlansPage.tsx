@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, BaseModal, PageHeader, FormError, Edit, Grid, Check } from "@tapizlabs/ui";
+import { Button, SidePanel, PageHeader, FormError, Edit, Grid, Check, X } from "@tapizlabs/ui";
 import Layout from "../../shared/components/layout/UILayout";
 import { SectionHeader } from "../../features/dashboard";
 import { InfoBanner, adminInputClass as inputClass } from "../../features/admin";
@@ -159,13 +159,25 @@ export default function AdminPlansPage() {
         </section>
 
         {editing && (
-          <BaseModal
+          <SidePanel
             isOpen
             onClose={() => setEditing(null)}
             title={`${t("plans.editTitle")} · ${editing.plan.name}`}
-            icon={<Grid size={16} />}
+            subtitle={t("plans.subtitle")}
+            icon={<Grid size={18} />}
+            closeLabel={t("plans.cancel")}
+            footer={
+              <div className="flex gap-2">
+                <Button fullWidth onClick={handleSave} loading={update.isPending} icon={<Check size={14} />}>
+                  {t("plans.save")}
+                </Button>
+                <Button variant="secondary" fullWidth onClick={() => setEditing(null)} icon={<X size={14} />}>
+                  {t("plans.cancel")}
+                </Button>
+              </div>
+            }
           >
-            <div className="space-y-5 w-full sm:min-w-96">
+            <div className="space-y-5">
               <div>
                 <label className="block font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-1.5">
                   {t("plans.labelField")}
@@ -223,17 +235,8 @@ export default function AdminPlansPage() {
               </div>
 
               {update.isError && <FormError message={t("plans.toastUpdateError")} />}
-
-              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-1">
-                <Button variant="secondary" onClick={() => setEditing(null)}>
-                  {t("plans.cancel")}
-                </Button>
-                <Button variant="primary" onClick={handleSave} loading={update.isPending} icon={<Check size={14} />}>
-                  {t("plans.save")}
-                </Button>
-              </div>
             </div>
-          </BaseModal>
+          </SidePanel>
         )}
       </div>
     </Layout>
