@@ -11,6 +11,7 @@ import { formService } from "./forms";
 import { bulkGradeImportService } from "./grades";
 import { bankService, practicalService, quizService } from "./knowledge";
 import { licenseService } from "./license";
+import { billingService } from "./billing";
 import { materialService } from "./materials";
 import { newsService } from "./news";
 import { notificationService } from "./notifications";
@@ -38,6 +39,7 @@ export * from "./forms";
 export * from "./grades";
 export * from "./knowledge";
 export * from "./license";
+export * from "./billing";
 export * from "./materials";
 export * from "./news";
 export * from "./notifications";
@@ -69,6 +71,7 @@ export const resources = {
   grades: bulkGradeImportService,
   knowledge: { banks: bankService, quizzes: quizService, practical: practicalService },
   license: licenseService,
+  billing: billingService,
   materials: materialService,
   news: newsService,
   notifications: notificationService,
