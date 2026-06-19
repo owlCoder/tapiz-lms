@@ -18,9 +18,11 @@ export interface InvoiceDto {
   id: number;
   number: string | null;
   status: InvoiceStatus;
-  licenseId: number;
+  licenseId: number | null;
   boundType: InvoiceBoundType | null;
   boundId: number | null;
+  plan: string | null;
+  durationDays: number | null;
   buyerName: string | null;
   buyerLegalName: string | null;
   buyerAddress: string | null;
@@ -67,7 +69,11 @@ export interface CreateInvoiceLinePayload {
 }
 
 export interface CreateInvoiceDraftPayload {
-  licenseId: number;
+  boundType: InvoiceBoundType;
+  boundId: number;
+  plan: "starter" | "pro" | "institution";
+  durationDays?: number | null;
+  licenseId?: number | null;
   buyerName?: string | null;
   buyerLegalName?: string | null;
   buyerAddress?: string | null;
