@@ -53,6 +53,8 @@ export interface IInvoiceRepository {
   findById(id: number): Promise<Result<Invoice | null>>;
   findByIdWithLines(id: number): Promise<Result<InvoiceWithLines | null>>;
   createDraft(data: CreateInvoiceData): Promise<Result<InvoiceWithLines>>;
+  /** Izmena nacrta: update polja + zameni stavke (atomično). Samo za status 'draft'. */
+  updateDraft(id: number, data: CreateInvoiceData): Promise<Result<InvoiceWithLines>>;
   /** Atomično: dodeli sledeći broj za godinu + flip na 'issued' + datumi + seller. */
   issueInTx(data: IssueInvoiceData): Promise<Result<Invoice>>;
   setPdfStorageKey(id: number, key: string): Promise<Result<Invoice>>;

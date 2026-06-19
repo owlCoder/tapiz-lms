@@ -8,6 +8,7 @@
 -- ── enum dopuna: billing audit akcije ────────────────────────
 -- ALTER TYPE ... ADD VALUE ne sme unutar transakcije; svaki kao zaseban statement.
 ALTER TYPE audit_action ADD VALUE IF NOT EXISTS 'invoice_created';
+ALTER TYPE audit_action ADD VALUE IF NOT EXISTS 'invoice_updated';
 ALTER TYPE audit_action ADD VALUE IF NOT EXISTS 'invoice_issued';
 ALTER TYPE audit_action ADD VALUE IF NOT EXISTS 'invoice_paid';
 ALTER TYPE audit_action ADD VALUE IF NOT EXISTS 'invoice_voided';

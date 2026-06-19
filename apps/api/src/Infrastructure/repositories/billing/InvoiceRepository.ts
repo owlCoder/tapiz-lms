@@ -157,6 +157,47 @@ export class InvoiceRepository implements IInvoiceRepository {
     }
   }
 
+  async updateDraft(id: number, data: CreateInvoiceData): Promise<Result<InvoiceWithLines>> {
+    try {
+      const result = await this.db.transaction(async (tx) => {
+        // Update polja nacrta (number/status/sellerSnapshot ostaju netaknuti).
+        const [inv] = await tx.update(invoices).set({
+          licenseId: data.licenseId ?? null,
+          boundType: data.boundType,
+          boundId: data.boundId,
+          plan: data.plan ?? null,
+          durationDays: data.durationDays ?? null,
+          buyerName: data.buyerName ?? null,
+          buyerLegalName: data.buyerLegalName ?? null,
+          buyerAddress: data.buyerAddress ?? null,
+          buyerCity: data.buyerCity ?? null,
+          buyerCountry: data.buyerCountry ?? "Serbia",
+          buyerPib: data.buyerPib ?? null,
+          buyerVatId: data.buyerVatId ?? null,
+          buyerRegistrationNo: data.buyerRegistrationNo ?? null,
+          buyerEmail: data.buyerEmail ?? null,
+          currency: data.currency,
+          vatRateBps: data.vatRateBps,
+          subtotalMinor: data.subtotalMinor,
+          vatMinor: data.vatMinor,
+          totalMinor: data.totalMinor,
+          notes: data.notes ?? null,
+          updatedAt: new Date(),
+        }).where(eq(invoices.id, id)).returning();
+        if (!inv) return null;
+        // Zameni stavke: obriši stare → ubaci nove (isti helper kao createDraft).
+        await tx.delete(invoiceLines).where(eq(invoiceLines.invoiceId, id));
+        const lineRows = await this.insertLines(tx, id, data);
+        return { ...rowToInvoice(inv), lines: lineRows.map(rowToLine) };
+      });
+      if (!result) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
+      return Ok(result);
+    } catch (err) {
+      this.logger.error("Greška pri izmeni nacrta fakture", err);
+      return Err("Greška pri izmeni nacrta fakture", intern);
+    }
+  }
+
   async issueInTx(data: IssueInvoiceData): Promise<Result<Invoice>> {
     try {
       const row = await this.db.transaction(async (tx) => {

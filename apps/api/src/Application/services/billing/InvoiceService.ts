@@ -1,7 +1,7 @@
 import type { IInvoiceService } from "../../../Domain/services/billing/IInvoiceService";
 import type { IInvoiceRepository, CreateInvoiceData } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
-import type { IFileStorageProvider, DownloadResult } from "../../../Domain/ports/IFileStorageProvider";
+import type { DownloadResult } from "../../../Domain/ports/IFileStorageProvider";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import type { Invoice, InvoiceWithLines, SellerSnapshot } from "../../../Domain/models/Invoice";
 import type {
@@ -17,7 +17,9 @@ import { MessageCode } from "../../../shared/errorCode";
 import {
   computeInvoiceTotals, computeLineSubtotalMinor, lineVatMinor, totalsAreConsistent, negateTotals,
 } from "../../../shared/money";
-import { InvoicePdfClient } from "./InvoicePdfClient";
+import QRCode from "qrcode";
+import { buildIpsQrString } from "../../../shared/ipsQr";
+import { InvoicePdfClient, type InvoiceDocType } from "./InvoicePdfClient";
 import { InvoiceMailClient } from "./InvoiceMailClient";
 import { BillingAuditLogger } from "./BillingAuditLogger";
 
@@ -36,7 +38,6 @@ export class InvoiceService implements IInvoiceService {
   constructor(
     private readonly invoiceRepo: IInvoiceRepository,
     private readonly licenseService: ILicenseService,
-    private readonly storageService: IFileStorageProvider,
     private readonly pdfClient: InvoicePdfClient,
     private readonly mailClient: InvoiceMailClient,
     private readonly seller: SellerSnapshot,
@@ -63,11 +64,8 @@ export class InvoiceService implements IInvoiceService {
     return Ok(found.value);
   }
 
-  async createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {
-    if (!input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
-
-    // Faktura bira instituciju + plan; licenca NE mora postojati — nastaje pri plaćanju.
-    // (Ako je licenseId prosleđen, to je obnova postojeće licence.)
+  /** Mapiraj DTO nacrta u repo podatke + izračunaj sve iznose (deljeno create/update). */
+  private buildDraftData(input: CreateInvoiceDraftDto, actorId: number): CreateInvoiceData {
     const vatRateBps = DEFAULT_VAT_BPS;
     const computedLines = input.lines.map((l) => {
       const lineSubtotalMinor = computeLineSubtotalMinor({ quantity: l.quantity, unitPriceMinor: l.unitPriceMinor });
@@ -82,13 +80,15 @@ export class InvoiceService implements IInvoiceService {
     });
     const totals = computeInvoiceTotals(computedLines.map((l) => l.lineSubtotalMinor), vatRateBps);
 
-    const data: CreateInvoiceData = {
+    return {
       licenseId: input.licenseId ?? null,
       boundType: input.boundType,
       boundId: input.boundId,
       plan: input.plan,
       durationDays: input.durationDays ?? null,
-      buyerName: input.buyerName ?? null,
+      // buyerName je kratak/prikazni naziv; UI prikuplja samo pun pravni naziv,
+      // pa padamo na buyerLegalName da zadovoljimo poreski gate pri izdavanju.
+      buyerName: input.buyerName ?? input.buyerLegalName ?? null,
       buyerLegalName: input.buyerLegalName ?? null,
       buyerAddress: input.buyerAddress ?? null,
       buyerCity: input.buyerCity ?? null,
@@ -106,11 +106,33 @@ export class InvoiceService implements IInvoiceService {
       issuedBy: actorId,
       lines: computedLines,
     };
+  }
 
+  async createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {
+    if (!input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
+
+    // Faktura bira instituciju + plan; licenca NE mora postojati — nastaje pri plaćanju.
+    // (Ako je licenseId prosleđen, to je obnova postojeće licence.)
+    const data = this.buildDraftData(input, actorId);
     const created = await this.invoiceRepo.createDraft(data);
     if (!created.ok) return created;
     await this.audit.log(actorId, "invoice_created", created.value);
     return Ok({ invoice: created.value, message: "Nacrt fakture je kreiran" });
+  }
+
+  async updateDraft(id: number, input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {
+    if (!input.lines.length) return ErrCode(MessageCode.INVOICE_NO_LINES);
+    const found = await this.invoiceRepo.findById(id);
+    if (!found.ok) return found;
+    if (!found.value) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
+    // Samo nacrt je promenljiv; izdata faktura je pravni dokument.
+    if (found.value.status !== "draft") return ErrCode(MessageCode.INVOICE_NOT_DRAFT);
+
+    const data = this.buildDraftData(input, actorId);
+    const updated = await this.invoiceRepo.updateDraft(id, data);
+    if (!updated.ok) return updated;
+    await this.audit.log(actorId, "invoice_updated", updated.value);
+    return Ok({ invoice: updated.value, message: "Nacrt fakture je izmenjen" });
   }
 
   async issueInvoice(id: number, actorId: number): Promise<Result<InvoiceActionResultDto>> {
@@ -143,40 +165,53 @@ export class InvoiceService implements IInvoiceService {
     });
     if (!issued.ok) return issued;
 
-    // PDF se generiše JEDNOM posle commit-a (eksterni HTTP ne može u tx).
-    // Sve awaited pre odgovora (Vercel freeze). Greška u PDF-u ne poništava broj —
-    // faktura ostaje 'issued', regeneratePdf je recovery.
-    await this.renderStoreAndMail(issued.value);
+    // PDF se NE čuva — deterministički je (render iz nepromenljivog snapshot-a),
+    // pa se generiše on-demand pri preuzimanju. Pri izdavanju samo (best-effort)
+    // pošaljemo PDF mejlom kupcu. Greška u mejlu ne poništava broj.
+    await this.renderAndMail(issued.value);
 
     const final = await this.invoiceRepo.findById(id);
     await this.audit.log(actorId, "invoice_issued", issued.value, { number: issued.value.number });
     return Ok({ invoice: final.ok && final.value ? final.value : issued.value, message: `Faktura ${issued.value.number} je izdata` });
   }
 
-  /** Render PDF → storage → upiši key → pošalji mejl. Sve awaited; greške se gutaju (recovery). */
-  private async renderStoreAndMail(invoice: Invoice): Promise<void> {
+  /** Tip dokumenta po stanju: storno → knjižno odobrenje; plaćeno → konačan račun; inače avans. */
+  private docType(invoice: Invoice): InvoiceDocType {
+    if (invoice.creditNoteOfId !== null) return "credit";
+    return invoice.status === "paid" ? "final" : "avans";
+  }
+
+  /** Render PDF bajtove iz nepromenljivog snapshot-a fakture (ili null ako render padne). */
+  private async renderPdfBytes(invoice: Invoice): Promise<Uint8Array | null> {
     const withLines = await this.invoiceRepo.findByIdWithLines(invoice.id);
-    if (!withLines.ok || !withLines.value) return;
+    if (!withLines.ok || !withLines.value) return null;
     const seller = invoice.sellerSnapshot ?? this.seller;
-    let pdfBytes: Uint8Array;
-    try {
-      pdfBytes = await this.pdfClient.renderInvoice(invoice, withLines.value.lines, seller);
-    } catch {
-      return; // ostaje bez pdf_storage_key; regeneratePdf popravlja
-    }
-    try {
-      const fileName = `faktura-${invoice.number ?? invoice.id}.pdf`;
-      const uploaded = await this.storageService.upload(fileName, "application/pdf", Buffer.from(pdfBytes), "invoices", false);
-      await this.invoiceRepo.setPdfStorageKey(invoice.id, uploaded.fileId);
-    } catch {
-      return;
-    }
-    if (invoice.buyerEmail) {
+    const docType = this.docType(invoice);
+    // IPS QR za plaćanje stoji SAMO na konačnom računu (plaćena faktura).
+    let qrImage: string | null = null;
+    if (docType === "final") {
       try {
-        await this.mailClient.sendInvoice(invoice.buyerEmail, invoice, pdfBytes);
+        qrImage = await QRCode.toDataURL(buildIpsQrString(invoice, seller), { width: 240, margin: 1 });
       } catch {
-        // mejl je best-effort; faktura je izdata i sačuvana
+        qrImage = null; // QR je best-effort; račun se i bez njega renderuje
       }
+    }
+    try {
+      return await this.pdfClient.renderInvoice(invoice, withLines.value.lines, seller, { docType, qrImage });
+    } catch {
+      return null;
+    }
+  }
+
+  /** Render PDF → pošalji mejl kupcu (best-effort). PDF se NE čuva u storage. */
+  private async renderAndMail(invoice: Invoice): Promise<void> {
+    if (!invoice.buyerEmail) return;
+    const pdfBytes = await this.renderPdfBytes(invoice);
+    if (!pdfBytes) return;
+    try {
+      await this.mailClient.sendInvoice(invoice.buyerEmail, invoice, pdfBytes);
+    } catch {
+      // mejl je best-effort; faktura je izdata bez obzira na ishod mejla
     }
   }
 
@@ -289,7 +324,7 @@ export class InvoiceService implements IInvoiceService {
     const voided = await this.invoiceRepo.markVoid(id, input.reason);
     if (!voided.ok) return voided;
 
-    await this.renderStoreAndMail(creditNote.value);
+    await this.renderAndMail(creditNote.value);
     await this.audit.log(actorId, "invoice_voided", voided.value, { reason: input.reason, creditNoteId: creditNote.value.id });
     return Ok({ invoice: voided.value, message: `Izdato knjižno odobrenje ${creditNote.value.number}` });
   }
@@ -298,13 +333,17 @@ export class InvoiceService implements IInvoiceService {
     const found = await this.invoiceRepo.findById(id);
     if (!found.ok) return found;
     if (!found.value) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
-    if (!found.value.pdfStorageKey) return ErrCode(MessageCode.INVOICE_PDF_NOT_AVAILABLE);
-    try {
-      const dl = await this.storageService.download(found.value.pdfStorageKey);
-      return Ok(dl);
-    } catch {
-      return ErrCode(MessageCode.INVOICE_PDF_NOT_AVAILABLE);
-    }
+    // Nacrt nema broj/snapshot → nema dokumenta za preuzimanje.
+    if (found.value.status === "draft") return ErrCode(MessageCode.INVOICE_NOT_DRAFT);
+    // PDF se renderuje on-demand iz nepromenljivih podataka (ne čuva se u storage).
+    const pdfBytes = await this.renderPdfBytes(found.value);
+    if (!pdfBytes) return ErrCode(MessageCode.INVOICE_PDF_NOT_AVAILABLE);
+    return Ok({
+      body: pdfBytes,
+      contentType: "application/pdf",
+      contentDisposition: null,
+      contentLength: String(pdfBytes.byteLength),
+    });
   }
 
   async regeneratePdf(id: number): Promise<Result<Invoice>> {
@@ -312,8 +351,8 @@ export class InvoiceService implements IInvoiceService {
     if (!found.ok) return found;
     if (!found.value) return ErrCode(MessageCode.INVOICE_NOT_FOUND);
     if (found.value.status === "draft") return ErrCode(MessageCode.INVOICE_NOT_DRAFT);
-    await this.renderStoreAndMail(found.value);
-    const refreshed = await this.invoiceRepo.findById(id);
-    return refreshed.ok && refreshed.value ? Ok(refreshed.value) : Ok(found.value);
+    // PDF se ne čuva; "regeneracija" znači re-pošalji mejlom (recovery posle pada mejla).
+    await this.renderAndMail(found.value);
+    return Ok(found.value);
   }
 }

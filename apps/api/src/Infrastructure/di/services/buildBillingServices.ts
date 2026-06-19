@@ -2,7 +2,6 @@ import type { AppRepositories } from "../repositories";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
-import type { IFileStorageProvider } from "../../../Domain/ports/IFileStorageProvider";
 import type { IInvoiceService } from "../../../Domain/services/billing/IInvoiceService";
 import type { SellerSnapshot } from "../../../Domain/models/Invoice";
 import { InvoiceService } from "../../../Application/services/billing/InvoiceService";
@@ -29,7 +28,6 @@ function sellerFromEnv(): SellerSnapshot {
 export function buildBillingServices(
   r: AppRepositories,
   _logger: ILogger,
-  storageService: IFileStorageProvider,
   licenseService: ILicenseService,
   auditService: IAuditService,
 ): { invoiceService: IInvoiceService } {
@@ -44,7 +42,6 @@ export function buildBillingServices(
   const invoiceService = new InvoiceService(
     r.invoiceRepo,
     licenseService,
-    storageService,
     pdfClient,
     mailClient,
     sellerFromEnv(),
