@@ -240,6 +240,53 @@
       "resetPasswordClose": "Bezárás"
     }
   },
+  "billing": {
+    "title": "Számlák",
+    "subtitle": "ÁFA-számlák kiállítása intézményeknek · {{count}} rekord",
+    "info": "A számlák licenchez kötött jogi személyeknek (kar/egyetem) kerülnek kiállításra. Fizetés átutalással; amikor a számlát fizetettnek jelölöd, a kapcsolt licenc automatikusan aktiválódik.",
+    "newSection": "Új számla (piszkozat)",
+    "listSection": "Összes számla",
+    "searchPlaceholder": "Keresés szám, vevő, állapot szerint…",
+    "empty": "Nincs számla.",
+    "form": {
+      "licenseId": "Licenc azonosító",
+      "buyerLegalName": "Vevő cégneve",
+      "buyerName": "Vevő neve",
+      "buyerPib": "Adószám (PIB)",
+      "buyerAddress": "Cím",
+      "buyerCity": "Város",
+      "buyerEmail": "E-mail (küldéshez)",
+      "lines": "Tételek",
+      "lineDescription": "Tétel leírása",
+      "quantity": "Menny.",
+      "unitPriceMinor": "Ár (alapegység)",
+      "addLine": "Tétel hozzáadása"
+    },
+    "columns": {
+      "number": "Szám",
+      "buyer": "Vevő",
+      "status": "Állapot",
+      "total": "Összesen",
+      "issued": "Kiállítva",
+      "due": "Esedékesség",
+      "actions": "Műveletek"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "issued": "Kiállítva",
+      "paid": "Fizetve",
+      "void": "Sztornózva"
+    },
+    "actions": {
+      "createDraft": "Piszkozat létrehozása",
+      "issue": "Kiállítás",
+      "markPaid": "Fizetettnek jelöl",
+      "download": "PDF letöltése",
+      "void": "Sztornó",
+      "paymentRefPrompt": "Add meg a fizetési hivatkozást:",
+      "voidPrompt": "Sztornó oka:"
+    }
+  },
   "licenses": {
     "title": "Licencek",
     "subtitle": "Digitális licenckulcsok kiadása, küldése és kezelése · {{count}} bejegyzés",

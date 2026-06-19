@@ -48,7 +48,8 @@
       "forms": "formulaires"
     },
     "documents": "Documents",
-    "plans": "Plans"
+    "plans": "Plans",
+    "billing": "Factures"
   },
   "roles": {
     "student": "Étudiant",

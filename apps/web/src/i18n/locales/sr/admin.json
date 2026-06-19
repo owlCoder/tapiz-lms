@@ -240,6 +240,53 @@
       "resetPasswordClose": "Zatvori"
     }
   },
+  "billing": {
+    "title": "Fakture",
+    "subtitle": "Izdavanje PDV faktura institucijama · {{count}} zapisa",
+    "info": "Fakture se izdaju pravnim licima (fakultet/univerzitet) vezanim za licencu. Plaćanje virmanom; kada označiš fakturu plaćenom, vezana licenca se automatski aktivira.",
+    "newSection": "Nova faktura (nacrt)",
+    "listSection": "Sve fakture",
+    "searchPlaceholder": "Pretraga po broju, kupcu, statusu…",
+    "empty": "Nema faktura.",
+    "form": {
+      "licenseId": "ID licence",
+      "buyerLegalName": "Pravno ime kupca",
+      "buyerName": "Naziv kupca",
+      "buyerPib": "PIB",
+      "buyerAddress": "Adresa",
+      "buyerCity": "Grad",
+      "buyerEmail": "Email (za slanje)",
+      "lines": "Stavke",
+      "lineDescription": "Opis stavke",
+      "quantity": "Kol.",
+      "unitPriceMinor": "Cena (para)",
+      "addLine": "Dodaj stavku"
+    },
+    "columns": {
+      "number": "Broj",
+      "buyer": "Kupac",
+      "status": "Status",
+      "total": "Ukupno",
+      "issued": "Izdato",
+      "due": "Rok",
+      "actions": "Akcije"
+    },
+    "statuses": {
+      "draft": "Nacrt",
+      "issued": "Izdato",
+      "paid": "Plaćeno",
+      "void": "Stornirano"
+    },
+    "actions": {
+      "createDraft": "Kreiraj nacrt",
+      "issue": "Izdaj",
+      "markPaid": "Označi plaćeno",
+      "download": "Preuzmi PDF",
+      "void": "Storniraj",
+      "paymentRefPrompt": "Unesi poziv na broj / referencu uplate:",
+      "voidPrompt": "Razlog storniranja:"
+    }
+  },
   "licenses": {
     "title": "Licence",
     "subtitle": "Izdavanje, slanje i upravljanje digitalnim licencnim ključevima · {{count}} zapisa",

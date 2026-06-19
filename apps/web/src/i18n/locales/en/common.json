@@ -48,7 +48,8 @@
       "forms": "forms"
     },
     "documents": "Documents",
-    "plans": "Plans"
+    "plans": "Plans",
+    "billing": "Invoices"
   },
   "roles": {
     "student": "Student",
