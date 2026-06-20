@@ -14,7 +14,7 @@ export const subjects = pgTable("subjects", {
   sessionTypeLimits:    jsonb("sessionTypeLimits").notNull().default({}),
   isActive:             boolean("isActive").notNull().default(true),
   allowSelfEnrollment:  boolean("allowSelfEnrollment").notNull().default(false),
-  smer:                 varchar("smer", { length: 10 }).notNull(),
+  smer:                 varchar("smer", { length: 10 }).notNull().default("PR"),
   createdAt:            timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   assistant_id:         integer("assistant_id").notNull().references(() => assistants.id),
 }, (t) => [
@@ -35,7 +35,7 @@ export const sessions = pgTable("sessions", {
   index("idx_sessions_qr_token").on(t.qrToken),
   index("idx_sessions_subject_number").on(t.subject_id, t.sessionNumber),
   index("idx_sessions_active_expires").on(t.subject_id, t.isActive, t.qrExpiresAt),
-  uniqueIndex("sessions_subject_number_type_unique").on(t.sessionNumber, t.sessionType, t.subject_id),
+  uniqueIndex("uq_sessions_subject_number_type").on(t.subject_id, t.sessionNumber, t.sessionType),
 ]);
 
 export const studentSubjects = pgTable("student_subjects", {
@@ -55,7 +55,10 @@ export const subjectAssistants = pgTable("subject_assistants", {
   subject_id:   integer("subject_id").notNull().references(() => subjects.id, { onDelete: "cascade" }),
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   assignedAt:   timestamp("assignedAt", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (t) => [
+  uniqueIndex("subject_assistants_subject_id_assistant_id_key").on(t.subject_id, t.assistant_id),
+  index("idx_subject_assistants_assistant").on(t.assistant_id),
+]);
 
 export type SubjectRow          = typeof subjects.$inferSelect;
 export type SessionRow          = typeof sessions.$inferSelect;

@@ -7,7 +7,7 @@ export const assistants = pgTable("assistants", {
   email:             varchar("email", { length: 150 }).notNull().unique(),
   passwordHash:      text("passwordHash").notNull(),
   firstName:         varchar("firstName", { length: 100 }).notNull(),
-  lastName:          varchar("lastName", { length: 100 }).notNull(),
+  lastName:          varchar("lastName", { length: 100 }).notNull().default(""),
   isActive:          boolean("isActive").notNull().default(true),
   lastLoginAt:       timestamp("lastLoginAt", { withTimezone: true }),
   twoFactorEnabled:  boolean("twoFactorEnabled").notNull().default(false),

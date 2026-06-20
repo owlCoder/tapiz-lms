@@ -17,6 +17,7 @@ export const scoreSheets = pgTable("score_sheets", {
   assistant_id: integer("assistant_id").notNull().references(() => assistants.id),
 }, (t) => [
   index("idx_score_sheets_subject").on(t.subject_id),
+  index("idx_score_sheets_assistant").on(t.assistant_id),
 ]);
 
 export const scoreColumns = pgTable("score_columns", {
@@ -55,7 +56,7 @@ export const scoreCells = pgTable("score_cells", {
   column_id: integer("column_id").notNull().references(() => scoreColumns.id, { onDelete: "cascade" }),
 }, (t) => [
   index("idx_score_cells_row").on(t.row_id),
-  uniqueIndex("idx_score_cells_row_col").on(t.row_id, t.column_id),
+  uniqueIndex("score_cells_row_id_column_id_key").on(t.row_id, t.column_id),
 ]);
 
 export const sheetVersions = pgTable("sheet_versions", {
