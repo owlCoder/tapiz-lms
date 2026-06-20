@@ -1,0 +1,146 @@
+package site.tapiz.student.ui.components
+
+import site.tapiz.student.ui.theme.AppColors
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChevronLeft
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+/** Round white glass icon button with a soft shadow (back / notifications / delete). */
+@Composable
+fun CircleIconButton(
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = AppColors.textPrimary,
+    badgeCount: Int? = null,
+    contentDescription: String? = null,
+) {
+    Box(modifier = modifier.size(44.dp), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .pressScale()
+                .shadow(elevation = 8.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
+                .clip(CircleShape)
+                .background(AppColors.card)
+                .clickableNoRipple(onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = contentDescription, tint = tint)
+        }
+        if (badgeCount != null && badgeCount > 0) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 4.dp, y = (-4).dp)
+                    .size(18.dp)
+                    .clip(CircleShape)
+                    .background(AppColors.coral),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    if (badgeCount > 9) "9+" else badgeCount.toString(),
+                    color = Color.White,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+        }
+    }
+}
+
+/** Circular avatar showing the user's initials over the brand colour. */
+@Composable
+fun InitialsAvatar(
+    name: String,
+    onClick: (() -> Unit)? = null,
+    size: androidx.compose.ui.unit.Dp = 44.dp,
+    modifier: Modifier = Modifier,
+) {
+    val initials = name.split(" ", ".", "@")
+        .filter { it.isNotBlank() }
+        .mapNotNull { it.firstOrNull()?.uppercaseChar() }
+        .take(2)
+        .joinToString("")
+        .ifBlank { "?" }
+
+    Box(
+        modifier = modifier
+            .size(size)
+            .pressScale()
+            .clip(CircleShape)
+            .background(AppColors.primary)
+            .then(if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            initials,
+            color = if (AppColors.isDark) Color.Black else Color.White,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+/**
+ * Standard top bar. Optional circular back button on the left, optional title in
+ * the middle, and (when [userName] is given) a notifications bell + initials
+ * avatar on the right.
+ */
+@Composable
+fun AppTopBar(
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    title: String? = null,
+    userName: String? = null,
+    notificationCount: Int = 0,
+    onNotifications: (() -> Unit)? = null,
+    onAvatar: (() -> Unit)? = null,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth().height(48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (onBack != null) {
+            CircleIconButton(Icons.Outlined.ChevronLeft, onBack, contentDescription = "Nazad")
+        }
+        if (title != null) {
+            Spacer(Modifier.size(12.dp))
+            Text(title, style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.weight(1f))
+        if (userName != null) {
+            if (onNotifications != null) {
+                CircleIconButton(
+                    Icons.Outlined.Notifications,
+                    onNotifications,
+                    badgeCount = notificationCount,
+                    contentDescription = "Obaveštenja",
+                )
+                Spacer(Modifier.size(10.dp))
+            }
+            InitialsAvatar(name = userName, onClick = onAvatar)
+        }
+    }
+}

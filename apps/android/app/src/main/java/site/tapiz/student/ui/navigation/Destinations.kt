@@ -1,0 +1,32 @@
+package site.tapiz.student.ui.navigation
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.graphics.vector.ImageVector
+
+object Routes {
+    const val LOGIN = "login"
+    const val REGISTER = "register"
+
+    const val HOME = "home"
+    const val SUBJECTS = "subjects"
+    const val ATTENDANCE = "attendance"
+    const val PROFILE = "profile"
+    const val SETTINGS = "settings"
+    const val CHANGELOG = "changelog"
+
+    const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}"
+    fun subjectDetail(id: Int, name: String) = "subject/$id/$name"
+
+    const val SCAN = "scan"
+}
+
+enum class TabItem(val route: String, val label: String, val icon: ImageVector) {
+    Home(Routes.HOME, "Početna", Icons.Outlined.Home),
+    Subjects(Routes.SUBJECTS, "Predmeti", Icons.AutoMirrored.Outlined.MenuBook),
+    Attendance(Routes.ATTENDANCE, "Prisustvo", Icons.Outlined.CheckCircle),
+    Settings(Routes.SETTINGS, "Postavke", Icons.Outlined.Settings),
+}

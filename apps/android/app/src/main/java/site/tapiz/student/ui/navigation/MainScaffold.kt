@@ -1,0 +1,166 @@
+package site.tapiz.student.ui.navigation
+
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import site.tapiz.student.ui.components.LocalHazeState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import site.tapiz.student.ui.attendance.AttendanceScreen
+import site.tapiz.student.ui.home.HomeScreen
+import site.tapiz.student.ui.profile.ProfileScreen
+import site.tapiz.student.ui.settings.ChangelogScreen
+import site.tapiz.student.ui.settings.SettingsScreen
+import site.tapiz.student.ui.subjects.SubjectDetailScreen
+import site.tapiz.student.ui.subjects.SubjectsScreen
+
+/**
+ * The authenticated area: four tabs behind a floating glass bar, plus a
+ * subject-detail destination that lives in the same nav graph.
+ */
+@Composable
+fun MainScaffold(
+    displayName: String,
+    notificationCount: Int,
+    onLoggedOut: () -> Unit,
+    onScan: () -> Unit,
+    onNotifications: () -> Unit,
+    navController: NavHostController = rememberNavController(),
+) {
+    val backStack by navController.currentBackStackEntryAsState()
+    val currentRoute = backStack?.destination?.route
+    val showBar = currentRoute in TabItem.entries.map { it.route }
+
+    fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
+
+    // One canonical way to switch tabs — used by both the bottom bar AND the
+    // Home quick shortcuts, so the back stack stays consistent. Without this,
+    // shortcutting Home → Subjects pushed Subjects on top of Home and the Home
+    // tab couldn't return to itself.
+    fun selectTab(route: String) {
+        navController.navigate(route) {
+            popUpTo(Routes.HOME) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    // Local haze source covering the scrolling content, so the floating nav bar
+    // can frost whatever passes beneath it (the screen-level GradientBackground
+    // haze only covers the static canvas, not the NavHost content).
+    val navHaze = remember { HazeState() }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        NavHost(
+            navController = navController,
+            startDestination = Routes.HOME,
+            modifier = Modifier.fillMaxSize().hazeSource(navHaze),
+            // Smooth tab change: gentle fade + slight upward rise + scale-in.
+            enterTransition = {
+                fadeIn(tween(260)) + slideInVertically(tween(260)) { it / 14 } + scaleIn(tween(260), initialScale = 0.985f)
+            },
+            exitTransition = { fadeOut(tween(160)) },
+        ) {
+            composable(Routes.HOME) {
+                HomeScreen(
+                    displayName = displayName,
+                    notificationCount = notificationCount,
+                    onOpenSubject = { openSubject(it.id, it.name) },
+                    onScan = onScan,
+                    onGoSubjects = { selectTab(Routes.SUBJECTS) },
+                    onGoAttendance = { selectTab(Routes.ATTENDANCE) },
+                    onNotifications = onNotifications,
+                    onAvatar = { navController.navigate(Routes.PROFILE) },
+                )
+            }
+            composable(Routes.SUBJECTS) {
+                SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
+            }
+            composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan) }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(onOpenChangelog = { navController.navigate(Routes.CHANGELOG) })
+            }
+            composable(
+                Routes.CHANGELOG,
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) {
+                ChangelogScreen(onBack = { navController.popBackStack() })
+            }
+
+            // Profile is NOT a tab — it opens from the avatar in the top bar, so
+            // it slides in like a detail screen.
+            composable(
+                Routes.PROFILE,
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) {
+                ProfileScreen(onLoggedOut = onLoggedOut, onBack = { navController.popBackStack() })
+            }
+
+            composable(
+                route = Routes.SUBJECT_DETAIL,
+                arguments = listOf(
+                    navArgument("subjectId") { type = NavType.IntType },
+                    navArgument("subjectName") { type = NavType.StringType },
+                ),
+                // Detail slides in from the right, back slides out.
+                enterTransition = {
+                    slideInHorizontally(tween(280)) { it } + fadeIn(tween(280))
+                },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = {
+                    slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260))
+                },
+            ) { entry ->
+                SubjectDetailScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+        }
+
+        if (showBar) {
+            // Feed the nav bar the content-level haze source so it frosts the
+            // cards scrolling underneath it (not just the static canvas).
+            CompositionLocalProvider(LocalHazeState provides navHaze) {
+                GlassBottomBar(
+                    current = currentRoute ?: Routes.HOME,
+                    onSelect = { route -> selectTab(route) },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .padding(bottom = 12.dp),
+                )
+            }
+        }
+    }
+}

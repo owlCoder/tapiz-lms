@@ -1,0 +1,71 @@
+package site.tapiz.student.data.repository
+
+import kotlinx.coroutines.flow.Flow
+import site.tapiz.student.core.Outcome
+import site.tapiz.student.core.apiCall
+import site.tapiz.student.data.local.TokenStore
+import site.tapiz.student.data.model.LoginRequest
+import site.tapiz.student.data.model.LoginResponse
+import site.tapiz.student.data.model.RegisterRequest
+import site.tapiz.student.data.model.StudentProfile
+import site.tapiz.student.data.model.Verify2faRequest
+import site.tapiz.student.data.remote.TapizApi
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class AuthRepository @Inject constructor(
+    private val api: TapizApi,
+    private val tokenStore: TokenStore,
+    private val studentRepository: StudentRepository,
+) {
+    val token: Flow<String?> = tokenStore.token
+    val displayName: Flow<String?> = tokenStore.displayName
+
+    suspend fun login(email: String, password: String): Outcome<LoginResponse> {
+        val result = apiCall { api.login(LoginRequest(email.trim(), password)) }
+        if (result is Outcome.Success) persistIfStudent(result.data)?.let { return it }
+        return result
+    }
+
+    suspend fun verify2fa(email: String, code: String): Outcome<LoginResponse> {
+        val result = apiCall { api.verify2fa(Verify2faRequest(email.trim(), code.trim())) }
+        if (result is Outcome.Success) persistIfStudent(result.data)?.let { return it }
+        return result
+    }
+
+    /**
+     * Saves the token only for student logins. Other roles (assistant/manager)
+     * use a separate app, so we reject them here with a clear message.
+     */
+    private suspend fun persistIfStudent(data: LoginResponse): Outcome.Failure? {
+        if (data.twoFactorRequired) return null // caller handles the 2FA step
+        val token = data.token ?: return Outcome.Failure("Nije dobijen token za prijavu.")
+        if (data.role != null && data.role != "student") {
+            return Outcome.Failure("Ova aplikacija je samo za studente.")
+        }
+        tokenStore.save(token, data.displayName)
+        return null
+    }
+
+    suspend fun register(request: RegisterRequest): Outcome<Unit> =
+        when (val r = apiCall { api.register(request) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
+
+    suspend fun profile(): Outcome<StudentProfile> = apiCall { api.studentProfile() }
+
+    suspend fun refresh(): Outcome<LoginResponse> {
+        val result = apiCall { api.refresh() }
+        if (result is Outcome.Success) {
+            result.data.token?.let { tokenStore.save(it, result.data.displayName) }
+        }
+        return result
+    }
+
+    suspend fun logout() {
+        studentRepository.clearCache()
+        tokenStore.clear()
+    }
+}
