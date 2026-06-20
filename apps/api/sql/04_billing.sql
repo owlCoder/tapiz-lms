@@ -3,9 +3,14 @@
 -- Izolovan `billing` schema (ne `public` sa studentima).
 -- Novac je BIGINT u minor jedinicama (para; 100 para = 1 RSD) — nikad float.
 -- Run posle 01_create.sql / 02_indexes.sql (treba public.licenses, public.super_admins).
+-- KANONSKO/FINALNO stanje: tabela već uključuje izmene iz 05 (license_id NULL +
+-- plan/duration_days + FK ON DELETE SET NULL). Na svežoj bazi 05 NE treba pokretati.
 -- ============================================================
 
 -- ── enum dopuna: billing audit akcije ────────────────────────
+-- Kanonski izvor je sad 01_create.sql (enum audit_action već sadrži ove vrednosti).
+-- Ovi ALTER-i su IF NOT EXISTS → no-op na svežoj bazi, ali drže 04 pokretljivim i
+-- nad starijom bazom čiji enum ih još nema.
 -- ALTER TYPE ... ADD VALUE ne sme unutar transakcije; svaki kao zaseban statement.
 ALTER TYPE audit_action ADD VALUE IF NOT EXISTS 'invoice_created';
 ALTER TYPE audit_action ADD VALUE IF NOT EXISTS 'invoice_updated';

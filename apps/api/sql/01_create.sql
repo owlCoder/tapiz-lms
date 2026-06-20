@@ -648,7 +648,8 @@ CREATE TYPE audit_action AS ENUM (
   'faculty_created', 'faculty_deleted', 'university_created', 'university_deleted',
   'license_issued', 'license_activated', 'license_revoked', 'license_deactivated',
   'license_reactivated', 'license_extended', 'license_upgraded', 'license_expired', 'license_sent',
-  'manager_created', 'manager_deleted'
+  'manager_created', 'manager_deleted',
+  'invoice_created', 'invoice_updated', 'invoice_issued', 'invoice_paid', 'invoice_voided'
 );
 
 CREATE TABLE audit_logs (
