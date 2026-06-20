@@ -8,6 +8,9 @@ const envSchema = z.object({
   VITE_TAPIZ_SPECS_URL: z.url().optional(),
   VITE_TAPIZ_DEV_ENV: z.string().optional(),
   VITE_TAPIZ_QR_EXPIRY_SECONDS: z.string().optional(),
+  VITE_TELEMETRY_URL: z.url().optional(),
+  VITE_TELEMETRY_KEY: z.string().optional(),
+  VITE_APP_VERSION: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(import.meta.env);
@@ -27,4 +30,7 @@ export const env = {
   specsUrl: raw.VITE_TAPIZ_SPECS_URL ?? "https://specs.tapizlabs.com",
   devEnv: raw.VITE_TAPIZ_DEV_ENV,
   qrExpirySeconds: raw.VITE_TAPIZ_QR_EXPIRY_SECONDS,
+  telemetryUrl: raw.VITE_TELEMETRY_URL,
+  telemetryKey: raw.VITE_TELEMETRY_KEY,
+  appVersion: raw.VITE_APP_VERSION,
 } as const;
