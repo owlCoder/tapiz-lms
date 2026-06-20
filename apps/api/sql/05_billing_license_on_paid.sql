@@ -1,8 +1,10 @@
 -- ============================================================
--- 05_billing_license_on_paid.sql
+-- 05_billing_license_on_paid.sql  —  LEGACY MIGRACIJA (samo stare baze)
 -- Faktura više ne zahteva postojeću licencu: bira instituciju + plan,
 -- a licenca se KREIRA i aktivira tek pri markPaid (kad legnu pare).
--- Pokrenuti SAMO ako je 04_billing.sql već primenjen pre ove izmene.
+-- Pokrenuti SAMO ako je STARI 04_billing.sql (pre ove izmene) već primenjen.
+-- NA SVEŽOJ BAZI NE POKRETATI: aktuelni 04_billing.sql već uključuje ove izmene
+-- (license_id NULL + plan/duration_days + FK SET NULL), pa je ovo no-op/redundant.
 -- ============================================================
 
 -- license_id postaje opcioni (NULL dok faktura nije plaćena)
