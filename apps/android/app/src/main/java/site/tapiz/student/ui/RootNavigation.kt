@@ -33,10 +33,8 @@ fun RootNavigation(vm: RootViewModel = hiltViewModel()) {
                     composable("app") {
                         MainScaffold(
                             displayName = s.displayName,
-                            notificationCount = 0,
                             onLoggedOut = { /* token flow flips us back to auth automatically */ },
                             onScan = { navController.navigate(Routes.SCAN) },
-                            onNotifications = { /* notifications screen — coming next iteration */ },
                         )
                     }
                     composable(Routes.SCAN) {

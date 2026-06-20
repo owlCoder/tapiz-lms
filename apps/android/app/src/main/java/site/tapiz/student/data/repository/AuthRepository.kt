@@ -18,6 +18,7 @@ class AuthRepository @Inject constructor(
     private val api: TapizApi,
     private val tokenStore: TokenStore,
     private val studentRepository: StudentRepository,
+    private val notificationRepository: NotificationRepository,
 ) {
     val token: Flow<String?> = tokenStore.token
     val displayName: Flow<String?> = tokenStore.displayName
@@ -66,6 +67,7 @@ class AuthRepository @Inject constructor(
 
     suspend fun logout() {
         studentRepository.clearCache()
+        notificationRepository.clearCache()
         tokenStore.clear()
     }
 }

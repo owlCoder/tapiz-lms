@@ -13,6 +13,8 @@ import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MessageResponse
 import site.tapiz.student.data.model.MyAttendanceResponse
+import site.tapiz.student.data.model.NotificationPage
+import site.tapiz.student.data.model.UnreadCountResponse
 import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.model.ScanRequest
 import site.tapiz.student.data.model.Session
@@ -71,4 +73,20 @@ interface TapizApi {
 
     @POST("attendance/scan")
     suspend fun scanAttendance(@Body body: ScanRequest): MessageResponse
+
+    // ---- Notifications ----
+    @GET("notifications")
+    suspend fun notifications(
+        @Query("page") page: Int = 1,
+        @Query("limit") limit: Int = 50,
+    ): NotificationPage
+
+    @GET("notifications/unread-count")
+    suspend fun unreadNotificationCount(): UnreadCountResponse
+
+    @POST("notifications/read-all")
+    suspend fun markAllNotificationsRead(): MessageResponse
+
+    @PATCH("notifications/{id}/read")
+    suspend fun markNotificationRead(@Path("id") id: Int): MessageResponse
 }

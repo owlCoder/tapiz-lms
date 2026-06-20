@@ -12,10 +12,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -25,6 +28,8 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import site.tapiz.student.ui.attendance.AttendanceScreen
 import site.tapiz.student.ui.home.HomeScreen
+import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
+import site.tapiz.student.ui.notifications.NotificationsScreen
 import site.tapiz.student.ui.profile.ProfileScreen
 import site.tapiz.student.ui.settings.ChangelogScreen
 import site.tapiz.student.ui.settings.SettingsScreen
@@ -38,15 +43,19 @@ import site.tapiz.student.ui.subjects.SubjectsScreen
 @Composable
 fun MainScaffold(
     displayName: String,
-    notificationCount: Int,
     onLoggedOut: () -> Unit,
     onScan: () -> Unit,
-    onNotifications: () -> Unit,
     navController: NavHostController = rememberNavController(),
+    badgeVm: NotificationBadgeViewModel = hiltViewModel(),
 ) {
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in TabItem.entries.map { it.route }
+    val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
+
+    // Refresh the bell badge whenever we return to a tab (e.g. after viewing /
+    // marking notifications) so it reflects the latest unread state.
+    LaunchedEffect(currentRoute) { if (currentRoute != null) badgeVm.refresh() }
 
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
 
@@ -76,12 +85,12 @@ fun MainScaffold(
             composable(Routes.HOME) {
                 HomeScreen(
                     displayName = displayName,
-                    notificationCount = notificationCount,
+                    notificationCount = unreadCount,
                     onOpenSubject = { openSubject(it.id, it.name) },
                     onScan = onScan,
                     onGoSubjects = { selectTab(Routes.SUBJECTS) },
                     onGoAttendance = { selectTab(Routes.ATTENDANCE) },
-                    onNotifications = onNotifications,
+                    onNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
                     onAvatar = { navController.navigate(Routes.PROFILE) },
                 )
             }
@@ -100,6 +109,17 @@ fun MainScaffold(
                 popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
             ) {
                 ChangelogScreen(onBack = { navController.popBackStack() })
+            }
+
+            // Notifications open from the bell in the top bar — slide-in detail.
+            composable(
+                Routes.NOTIFICATIONS,
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) {
+                NotificationsScreen(onBack = { navController.popBackStack() })
             }
 
             // Profile is NOT a tab — it opens from the avatar in the top bar, so

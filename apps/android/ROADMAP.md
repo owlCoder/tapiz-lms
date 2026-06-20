@@ -15,9 +15,20 @@ unless noted.
 - **Design system** — `AppColors` semantic light/dark palette, restrained translucent cards, custom Liquid Glass-style floating navbar, press-scale animations, skeleton loaders, animated tab + screen transitions, Tapiz cyan brand + lime accent.
 - **Caching** — in-memory TTL cache in the repository layer so navigating/reopening screens doesn't re-hit the API on every visit.
 
+## 🎨 Design language
+
+**Soft / iOS** (decided 2026-06-20). Solid rounded cards, hairline borders, soft
+low elevation; floating pill nav bar (solid, no blur). Liquid-glass was tried and
+rejected (translucent bar drowned into content; `RenderEffect` blur removed).
+Component names keep the `Glass*` prefix but are no longer glass. Build new screens
+in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
+`StatusChip`, skeleton loaders, `EmptyState`/`ErrorState` from `ui/components`.
+
 ## 🔜 Next (high value, endpoints exist)
 
-- [ ] **Notifications screen** — `GET /notifications` (bell in the top bar is wired but opens nothing yet); show unread count badge from real data.
+- [x] **Notifications screen** — `GET /notifications?page&limit` (paged), `GET
+  /notifications/unread-count` → `{count}`, `POST /notifications/read-all`, `PATCH
+  /notifications/:id/read`. Bell opens the screen; unread badge from real data.
 - [ ] **News / announcements** — `GET /news` feed on the dashboard or its own tab.
 - [ ] **Material attachment download** — `GET /materials/attachments/{id}/download` (Retrofit method exists, not surfaced in UI); save to device + open.
 - [ ] **Password reset** — `POST /auth/request-password-reset` + `POST /auth/confirm-password-reset` (UI screens missing).
