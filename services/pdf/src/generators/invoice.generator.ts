@@ -142,21 +142,27 @@ export function generateInvoicePdf(body: InvoiceBody): Uint8Array {
   });
 
   // ── Ukupni iznosi (desno) ──────────────────────────────────────────
+  // Labela je desno-poravnata do `labelRightX`, vrednost desno-poravnata do
+  // `totalsX`; između njih je fiksni razmak (gap) da se nikad ne dodiruju,
+  // bez obzira na dužinu iznosa ili veličinu fonta (bold "ZA UPLATU").
   const afterTable = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
   const totalsX = pageW - margin;
-  const labelX = totalsX - 60;
-  doc.setFontSize(10);
+  const valueColW = 38;               // širina kolone vrednosti
+  const valueLeftX = totalsX - valueColW;
+  const labelRightX = valueLeftX - 4; // desni rub labele, sa 4mm razmaka do vrednosti
+  const blockLeftX = totalsX - 70;    // levi rub linije/bloka
   const totalRow = (label: string, value: string, bold = false) => {
     doc.setFont(FONT, bold ? "bold" : "normal");
     doc.setTextColor(...(bold ? C.gray900 : C.gray700));
-    doc.text(label, labelX, totalsY);
+    doc.text(label, labelRightX, totalsY, { align: "right" });
     doc.text(value, totalsX, totalsY, { align: "right" });
   };
   let totalsY = afterTable;
+  doc.setFontSize(10);
   totalRow("Osnovica:", fmtMinor(body.totals.subtotalMinor, currency)); totalsY += 6;
   totalRow(`PDV (${fmtPct(body.totals.vatRateBps)}):`, fmtMinor(body.totals.vatMinor, currency)); totalsY += 7;
   doc.setDrawColor(...C.gray400);
-  doc.line(labelX, totalsY - 4, totalsX, totalsY - 4);
+  doc.line(blockLeftX, totalsY - 4, totalsX, totalsY - 4);
   doc.setFontSize(12);
   totalRow("ZA UPLATU:", fmtMinor(body.totals.totalMinor, currency), true);
 
