@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -51,6 +52,8 @@ fun GlassButton(
         modifier = modifier
             .fillMaxWidth()
             .height(54.dp)
+            .pressScale(0.985f)
+            .shadow(8.dp, shape, spotColor = AppColors.primary.copy(alpha = 0.24f))
             .clip(shape)
             .alpha(if (enabled && !loading) 1f else 0.55f)
             .background(AppColors.primary)
@@ -115,8 +118,8 @@ fun GlassTextField(
         } else null,
         shape = shape,
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = Color(0x66FFFFFF),
-            unfocusedContainerColor = Color(0x4DFFFFFF),
+            focusedContainerColor = AppColors.cardSubtle,
+            unfocusedContainerColor = AppColors.cardSubtle.copy(alpha = 0.82f),
             focusedBorderColor = AppColors.primary,
             unfocusedBorderColor = AppColors.stroke,
             cursorColor = AppColors.primary,

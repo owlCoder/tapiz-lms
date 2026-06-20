@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -85,9 +86,9 @@ fun HomeScreen(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 52.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = 50.dp, bottom = 116.dp,
         ),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
             AppTopBar(
@@ -99,8 +100,9 @@ fun HomeScreen(
         }
         item {
             Column {
-                Text("Zdravo,", style = MaterialTheme.typography.bodyLarge, color = AppColors.textSecondary)
-                Text(displayName, style = MaterialTheme.typography.headlineSmall, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+                Text("DOBRO DOŠAO", style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(3.dp))
+                Text(displayName, style = MaterialTheme.typography.headlineLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
             }
         }
 
@@ -181,13 +183,13 @@ fun HomeScreen(
 
 @Composable
 private fun QuickAction(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    GlassCard(modifier = modifier, onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 18.dp)) {
+    GlassCard(modifier = modifier, onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 16.dp)) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
-                modifier = Modifier.size(44.dp).clip(CircleShape).background(AppColors.accentSoft),
+                modifier = Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, contentDescription = label, tint = AppColors.primary) }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(9.dp))
             Text(label, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary)
         }
     }
@@ -225,13 +227,21 @@ private fun AgendaCard(item: AgendaItem, isPast: Boolean, onClick: () -> Unit) {
 @Composable
 fun SubjectRow(subject: Subject, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Column {
-            Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(2.dp))
-            Text(
-                listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
-                style = MaterialTheme.typography.bodyMedium,
-                color = AppColors.textMuted,
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textMuted,
+                )
+            }
+            Icon(
+                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = AppColors.textMuted,
+                modifier = Modifier.size(22.dp),
             )
         }
     }

@@ -2,6 +2,7 @@ package site.tapiz.student.ui.components
 
 import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,7 +27,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-/** Round white glass icon button with a soft shadow (back / notifications / delete). */
+/** Round glass icon button with a soft edge highlight (back / notifications / delete). */
 @Composable
 fun CircleIconButton(
     icon: ImageVector,
@@ -36,14 +37,15 @@ fun CircleIconButton(
     badgeCount: Int? = null,
     contentDescription: String? = null,
 ) {
-    Box(modifier = modifier.size(44.dp), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.size(42.dp), contentAlignment = Alignment.Center) {
         Box(
             modifier = Modifier
-                .size(44.dp)
+                .size(42.dp)
                 .pressScale()
-                .shadow(elevation = 8.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
+                .shadow(elevation = 6.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
                 .clip(CircleShape)
                 .background(AppColors.card)
+                .border(1.dp, Color.White.copy(alpha = if (AppColors.isDark) 0.14f else 0.75f), CircleShape)
                 .clickableNoRipple(onClick),
             contentAlignment = Alignment.Center,
         ) {
@@ -54,7 +56,7 @@ fun CircleIconButton(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .offset(x = 4.dp, y = (-4).dp)
-                    .size(18.dp)
+                    .size(17.dp)
                     .clip(CircleShape)
                     .background(AppColors.coral),
                 contentAlignment = Alignment.Center,
@@ -75,7 +77,7 @@ fun CircleIconButton(
 fun InitialsAvatar(
     name: String,
     onClick: (() -> Unit)? = null,
-    size: androidx.compose.ui.unit.Dp = 44.dp,
+    size: androidx.compose.ui.unit.Dp = 42.dp,
     modifier: Modifier = Modifier,
 ) {
     val initials = name.split(" ", ".", "@")
@@ -90,7 +92,12 @@ fun InitialsAvatar(
             .size(size)
             .pressScale()
             .clip(CircleShape)
-            .background(AppColors.primary)
+            .background(
+                androidx.compose.ui.graphics.Brush.linearGradient(
+                    listOf(AppColors.primaryBright, AppColors.primary)
+                )
+            )
+            .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape)
             .then(if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {

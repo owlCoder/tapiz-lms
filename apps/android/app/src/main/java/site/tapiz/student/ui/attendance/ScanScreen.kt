@@ -13,11 +13,22 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.HourglassEmpty
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +40,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -67,6 +81,40 @@ fun ScanScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         if (hasPermission && status == ScanStatus.Scanning) {
             CameraPreview(onQr = vm::onQrDetected)
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.Black.copy(alpha = 0.42f), Color.Transparent, Color.Black.copy(alpha = 0.58f))
+                        )
+                    )
+            )
+            Box(
+                modifier = Modifier
+                    .size(248.dp)
+                    .align(Alignment.Center)
+                    .border(2.dp, Color.White.copy(alpha = 0.92f), RoundedCornerShape(32.dp)),
+            )
+        }
+
+        if (hasPermission && status == ScanStatus.Scanning) {
+            GlassCard(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .statusBarsPadding()
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
+                shape = RoundedCornerShape(20.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 14.dp),
+            ) {
+                Text(
+                    "QR skener",
+                    color = AppColors.textPrimary,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
 
         // Status / result overlay
@@ -74,6 +122,7 @@ fun ScanScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -81,26 +130,38 @@ fun ScanScreen(
                 ScanStatus.Scanning -> {
                     if (!hasPermission) {
                         GlassCard(modifier = Modifier.fillMaxWidth()) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("Potrebna je dozvola za kameru", color = AppColors.textPrimary, style = MaterialTheme.typography.titleMedium)
-                                Spacer(Modifier.height(12.dp))
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                StatusIcon(Icons.Outlined.CameraAlt, AppColors.primary)
+                                Text(
+                                    "Potrebna je dozvola za kameru",
+                                    color = AppColors.textPrimary,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    textAlign = TextAlign.Center,
+                                )
+                                Text(
+                                    "Kamera se koristi samo za očitavanje QR koda na času.",
+                                    color = AppColors.textMuted,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    textAlign = TextAlign.Center,
+                                )
                                 GlassButton("Dozvoli kameru", onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) })
                             }
                         }
                     } else {
                         GlassCard(modifier = Modifier.fillMaxWidth()) {
                             Text(
-                                "Usmeri kameru ka QR kodu na času.",
+                                "Postavi QR kod unutar okvira",
                                 color = AppColors.textSecondary,
+                                style = MaterialTheme.typography.bodyLarge,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
                     }
                 }
-                ScanStatus.Submitting -> ResultCard("Beležim prisustvo…", AppColors.textPrimary, onDone, vm::reset, showRetry = false)
-                is ScanStatus.Success -> ResultCard(s.message, AppColors.mint, onDone, vm::reset, showRetry = false, showClose = true)
-                is ScanStatus.Error -> ResultCard(s.message, AppColors.coral, onDone, vm::reset, showRetry = true, showClose = true)
+                ScanStatus.Submitting -> ResultCard("Beležim prisustvo…", AppColors.primary, Icons.Outlined.HourglassEmpty, onDone, vm::reset, showRetry = false)
+                is ScanStatus.Success -> ResultCard(s.message, AppColors.mint, Icons.Outlined.CheckCircle, onDone, vm::reset, showRetry = false, showClose = true)
+                is ScanStatus.Error -> ResultCard(s.message, AppColors.coral, Icons.Outlined.ErrorOutline, onDone, vm::reset, showRetry = true, showClose = true)
             }
         }
     }
@@ -109,18 +170,32 @@ fun ScanScreen(
 @Composable
 private fun ResultCard(
     message: String,
-    color: androidx.compose.ui.graphics.Color,
+    color: Color,
+    icon: ImageVector,
     onDone: () -> Unit,
     onRetry: () -> Unit,
     showRetry: Boolean = false,
     showClose: Boolean = false,
 ) {
     GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            StatusIcon(icon, color)
             Text(message, color = color, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             if (showRetry) GlassButton("Pokušaj ponovo", onClick = onRetry)
             if (showClose) GlassGhostButton("Zatvori", onClick = onDone)
         }
+    }
+}
+
+@Composable
+private fun StatusIcon(icon: ImageVector, color: Color) {
+    Box(
+        modifier = Modifier
+            .size(52.dp)
+            .background(color.copy(alpha = 0.14f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(26.dp))
     }
 }
 

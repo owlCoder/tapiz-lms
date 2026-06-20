@@ -12,7 +12,7 @@ unless noted.
 - **Attendance** — per-subject overview with progress bars; **QR check-in** (CameraX + ML Kit) → `POST /attendance/scan`.
 - **Profile** — student profile (email/name/group/created), logout.
 - **Settings** — light / dark (pitch-black) / auto **theme** (persisted), changelog screen, about.
-- **Design system** — `AppColors` semantic light/dark palette, press-scale animations, skeleton loaders, animated tab + screen transitions, Tapiz cyan brand + lime accent.
+- **Design system** — `AppColors` semantic light/dark palette, restrained translucent cards, custom Liquid Glass-style floating navbar, press-scale animations, skeleton loaders, animated tab + screen transitions, Tapiz cyan brand + lime accent.
 - **Caching** — in-memory TTL cache in the repository layer so navigating/reopening screens doesn't re-hit the API on every visit.
 
 ## 🔜 Next (high value, endpoints exist)
@@ -25,10 +25,9 @@ unless noted.
 - [ ] **Sessions detail** — richer session view per subject (`GET /sessions/student`), session type/date/title.
 - [ ] **Office hours** — `GET /office-hours`, book/cancel a slot (`/slots/:id/book`).
 
-## 🟡 Later (forms, todos, richer UX)
+## 🟡 Later (forms and richer UX)
 
 - [ ] **Forms / quizzes** — `GET /forms`, fill + submit responses, view results (`/:quizId/my-attempts`, `/:quizId/results`).
-- [ ] **To-dos** — `GET /todos` personal task list.
 - [ ] **Edit profile** — `PATCH /auth/student-profile` (name/group); currently read-only.
 - [ ] **2FA management** — toggle + TOTP setup (`/auth/toggle-2fa`, `/auth/2fa/totp/init|confirm`).
 - [ ] **Deactivate account** — `POST /auth/deactivate-student-account`.
@@ -37,7 +36,6 @@ unless noted.
 
 ## 🐞 Known issues / tech debt
 
-- **Nav-bar background blur** — the floating bar is a clean solid glass pill; a real frosted blur of the content behind it (haze 1.2.2 / RenderEffect) did **not** render on the test device and was removed. Revisit with Haze 2.x `blurEffect { }` API or a `graphicsLayer { renderEffect }` snapshot approach.
 - **Notification count** is hard-coded to 0 until the notifications endpoint is wired.
 - **Cache invalidation** is local-only (TTL + on mutation/resume). A check-in recorded by an assistant on another device won't appear until the TTL expires or the screen resumes.
 - **Changelog** content is hard-coded in `ChangelogScreen`; consider sourcing it from a file or the API.
@@ -49,3 +47,12 @@ unless noted.
 - `StudentProfileDto` from the API returns only `email/firstName/lastName/grupa/createdAt` — no index/smer/faculty.
 - Theme is driven by `ThemeViewModel` + `ThemeStore` (DataStore) and provided via `LocalTapizColors`; screens read `AppColors.*`.
 - A separate **assistant** app is planned later; this repo is student-only.
+
+## Student screen reference
+
+The Android app mirrors the screens available to the `student` role in
+`tapiz-reactjs-ui`. Use its protected student routes in
+`src/app/routing/AppRoutes.tsx` and implementations under `src/pages/student/`
+as the source of truth when planning Android screens. Do not infer student
+features from shared feature folders: **to-dos are assistant-only** and are out
+of scope for this app.

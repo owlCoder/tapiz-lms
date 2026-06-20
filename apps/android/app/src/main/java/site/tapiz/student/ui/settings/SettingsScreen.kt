@@ -40,6 +40,7 @@ import site.tapiz.student.BuildConfig
 import site.tapiz.student.data.local.ThemePref
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
+import site.tapiz.student.ui.components.PageHeader
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.ThemeViewModel
 
@@ -71,9 +72,7 @@ fun SettingsScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item {
-            Text("Postavke", style = MaterialTheme.typography.headlineSmall, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-        }
+        item { PageHeader("Postavke", "Prilagodi aplikaciju svom ritmu") }
 
         // Appearance / theme
         item { SectionHeader("Izgled", Icons.Outlined.Palette) }

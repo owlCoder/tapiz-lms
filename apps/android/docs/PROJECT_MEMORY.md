@@ -11,7 +11,7 @@ metadata:
 
 Stack: Kotlin + Jetpack Compose (Material3), Hilt, Retrofit+OkHttp+kotlinx.serialization, DataStore (JWT), CameraX+ML Kit (QR check-in). namespace/applicationId `site.tapiz.student`, minSdk 26 / targetSdk 35. Gradle 8.10.2 wrapper committed (no local Android SDK on this machine — build in Android Studio).
 
-UI is a deliberately distinct **iOS frosted-glass** look (indigo→violet gradient + `GlassCard`/`GlassButton`/`GlassTextField` in `ui/components/`), NOT the Tapiz web LMS style.
+UI is a deliberately distinct **Apple Liquid Glass-inspired** look (`GlassCard`/`GlassButton`/`GlassTextField` in `ui/components/`), NOT the Tapiz web LMS style. Content stays restrained while the floating navbar carries the strongest glass treatment through layered translucency, directional highlights and a subtle Tapiz tint. There is no Haze dependency.
 
 API: `https://api.tapiz.site/api` (the [[project-tapiz-ecosystem]] `tapiz-rest-api`, Hono). Auth = single JWT in `Authorization: Bearer`, login returns `{token, role, firstName, lastName, twoFactorRequired?}`; only `role == "student"` is allowed in. MVP slice: auth (login/register/2FA/refresh/profile), subjects (enrolled/browsable/self-enroll), materials (grouped per subject), attendance (`/my` + QR `/scan`), sessions. DTOs in `data/model/` are the only API-coupled files (tolerant: ignoreUnknownKeys + optional fields).
 
@@ -19,4 +19,4 @@ GitHub: `github.com/owlCoder/tapiz-lms-student-android` (private). Build verifie
 
 Design: light + pitch-black dark theme via `AppColors` (LocalTapizColors), Tapiz cyan (`#1496B3`) primary + lime accent. Floating glass nav bar (Home/Predmeti/Prisustvo/Postavke — Profil moved to top-bar avatar). Has: dashboard (week strip + month calendar w/ per-day attendance), skeleton loaders, press/tab animations, theme persisted (ThemeStore DataStore), changelog, in-memory TTL cache (StudentRepository).
 
-Known issue: real nav-bar background blur (haze 1.2.2 + RenderEffect) would NOT render on device — removed, bar is solid glass now; revisit w/ Haze 2.x. See ROADMAP.md for remaining student features (notifications/news/attachment download/password reset/forms/todos/office-hours). Assistant app still planned separately.
+The UI polish pass was verified on-device in light/dark themes, including the QR scanner. Haze was removed after inconsistent rendering and nested-effect crashes on the test device; the current deterministic material avoids runtime blur failures and keeps list performance smooth. See ROADMAP.md for remaining student features (notifications/news/attachment download/password reset/forms/office-hours). Assistant app still planned separately.

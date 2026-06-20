@@ -1,15 +1,22 @@
 package site.tapiz.student.ui.auth
 
-import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -28,7 +36,9 @@ import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
+import site.tapiz.student.ui.components.GlassSurface
 import site.tapiz.student.ui.components.GlassTextField
+import site.tapiz.student.ui.theme.AppColors
 
 @Composable
 fun LoginScreen(
@@ -45,31 +55,58 @@ fun LoginScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 64.dp),
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .padding(horizontal = 24.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
+        Column(
+            modifier = Modifier.widthIn(max = 480.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            GlassSurface(modifier = Modifier.size(72.dp), shape = CircleShape) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        "T",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = AppColors.primary,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            Spacer(Modifier.height(18.dp))
             Text(
                 "Tapiz",
-                style = androidx.compose.material3.MaterialTheme.typography.headlineLarge,
+                style = MaterialTheme.typography.headlineLarge,
                 color = AppColors.textPrimary,
+                fontWeight = FontWeight.Bold,
             )
             Text(
-                "Studentski portal",
-                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                "Tvoj studentski prostor, na jednom mestu.",
+                style = MaterialTheme.typography.bodyLarge,
                 color = AppColors.textSecondary,
                 textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(32.dp))
 
-            GlassCard(modifier = Modifier.fillMaxWidth()) {
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(24.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
                     if (!state.twoFactorRequired) {
-                        Text(
-                            "Prijava",
-                            style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-                            color = AppColors.textPrimary,
-                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                "Dobro došao nazad",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = AppColors.textPrimary,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                "Prijavi se svojim fakultetskim nalogom.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.textMuted,
+                            )
+                        }
                         GlassTextField(
                             value = email,
                             onValueChange = { email = it; vm.clearError() },
@@ -90,16 +127,19 @@ fun LoginScreen(
                         )
                         GlassGhostButton(text = "Nemaš nalog? Registruj se", onClick = onGoRegister)
                     } else {
-                        Text(
-                            "Dvofaktorska potvrda",
-                            style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-                            color = AppColors.textPrimary,
-                        )
-                        Text(
-                            "Unesi 6-cifreni kod.",
-                            style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                            color = AppColors.textMuted,
-                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                "Još samo jedan korak",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = AppColors.textPrimary,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                "Unesi 6-cifreni kod za potvrdu identiteta.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.textMuted,
+                            )
+                        }
                         GlassTextField(
                             value = code,
                             onValueChange = { code = it; vm.clearError() },
@@ -115,5 +155,6 @@ fun LoginScreen(
                     }
                 }
             }
+        }
     }
 }

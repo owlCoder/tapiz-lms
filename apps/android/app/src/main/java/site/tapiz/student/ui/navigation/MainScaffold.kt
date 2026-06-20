@@ -12,12 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
-import site.tapiz.student.ui.components.LocalHazeState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -67,16 +62,11 @@ fun MainScaffold(
         }
     }
 
-    // Local haze source covering the scrolling content, so the floating nav bar
-    // can frost whatever passes beneath it (the screen-level GradientBackground
-    // haze only covers the static canvas, not the NavHost content).
-    val navHaze = remember { HazeState() }
-
     Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
-            modifier = Modifier.fillMaxSize().hazeSource(navHaze),
+            modifier = Modifier.fillMaxSize(),
             // Smooth tab change: gentle fade + slight upward rise + scale-in.
             enterTransition = {
                 fadeIn(tween(260)) + slideInVertically(tween(260)) { it / 14 } + scaleIn(tween(260), initialScale = 0.985f)
@@ -149,18 +139,14 @@ fun MainScaffold(
         }
 
         if (showBar) {
-            // Feed the nav bar the content-level haze source so it frosts the
-            // cards scrolling underneath it (not just the static canvas).
-            CompositionLocalProvider(LocalHazeState provides navHaze) {
-                GlassBottomBar(
-                    current = currentRoute ?: Routes.HOME,
-                    onSelect = { route -> selectTab(route) },
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .navigationBarsPadding()
-                        .padding(bottom = 12.dp),
-                )
-            }
+            GlassBottomBar(
+                current = currentRoute ?: Routes.HOME,
+                onSelect = { route -> selectTab(route) },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = 12.dp),
+            )
         }
     }
 }

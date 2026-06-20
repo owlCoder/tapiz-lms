@@ -3,6 +3,7 @@ package site.tapiz.student.ui.components
 import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -40,5 +41,23 @@ fun SectionHeader(
             Spacer(Modifier.width(10.dp))
             trailing()
         }
+    }
+}
+
+/** Consistent page heading with a restrained eyebrow-style subtitle. */
+@Composable
+fun PageHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineLarge,
+            color = AppColors.textPrimary,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            subtitle,
+            style = MaterialTheme.typography.bodyMedium,
+            color = AppColors.textSecondary,
+        )
     }
 }

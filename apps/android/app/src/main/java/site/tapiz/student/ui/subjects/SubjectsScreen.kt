@@ -35,6 +35,7 @@ import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
+import site.tapiz.student.ui.components.PageHeader
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.components.clickableNoRipple
@@ -55,9 +56,7 @@ fun SubjectsScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item {
-            Text("Predmeti", style = MaterialTheme.typography.headlineSmall, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-        }
+        item { PageHeader("Predmeti", "Tvoja nastava i dostupni kursevi") }
 
         // Summary cards
         item {

@@ -21,7 +21,7 @@ fun StatusChip(text: String, tone: ChipTone = ChipTone.Neutral, modifier: Modifi
     val c = AppColors
     val (bg, fg) = when (tone) {
         ChipTone.Success -> c.mint to Color.White
-        ChipTone.Info -> c.primary to Color.White
+        ChipTone.Info -> c.primary to if (c.isDark) Color.Black else Color.White
         ChipTone.Danger -> c.coral to Color.White
         // Muted = inactive: dim, low-contrast pill that recedes vs. a coloured one.
         ChipTone.Muted -> c.cardSubtle to c.textMuted

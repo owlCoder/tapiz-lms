@@ -1,14 +1,20 @@
 package site.tapiz.student.ui.auth
 
-import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +27,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,7 +38,9 @@ import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
+import site.tapiz.student.ui.components.GlassSurface
 import site.tapiz.student.ui.components.GlassTextField
+import site.tapiz.student.ui.theme.AppColors
 
 @Composable
 fun RegisterScreen(
@@ -57,14 +67,48 @@ fun RegisterScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 56.dp),
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .padding(horizontal = 24.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-            Text("Registracija", style = MaterialTheme.typography.headlineSmall, color = AppColors.textPrimary)
-            Spacer(Modifier.height(20.dp))
+        Column(
+            modifier = Modifier.widthIn(max = 520.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            GlassSurface(modifier = Modifier.size(64.dp), shape = CircleShape) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(
+                        "T",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = AppColors.primary,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            Text(
+                "Napravi studentski nalog",
+                style = MaterialTheme.typography.headlineSmall,
+                color = AppColors.textPrimary,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "Unesi podatke koje koristiš na fakultetu.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = AppColors.textSecondary,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(24.dp))
 
-            GlassCard(modifier = Modifier.fillMaxWidth()) {
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            GlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(24.dp),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         GlassTextField(firstName, { firstName = it; vm.clearError() }, "Ime", Modifier.weight(1f))
                         GlassTextField(lastName, { lastName = it; vm.clearError() }, "Prezime", Modifier.weight(1f))
@@ -78,9 +122,11 @@ fun RegisterScreen(
                     GlassTextField(smer, { smer = it; vm.clearError() }, "Smer")
 
                     Text(
-                        "Nalog odobrava asistent/fakultet pre prve prijave.",
-                        style = MaterialTheme.typography.labelSmall,
+                        "Nakon registracije, fakultet potvrđuje nalog pre prve prijave.",
+                        style = MaterialTheme.typography.bodySmall,
                         color = AppColors.textMuted,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
                     )
 
                     state.error?.let { ErrorBanner(it) }
@@ -106,5 +152,6 @@ fun RegisterScreen(
                     GlassGhostButton(text = "Nazad na prijavu", onClick = onBackToLogin)
                 }
             }
+        }
     }
 }
