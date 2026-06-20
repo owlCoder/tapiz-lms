@@ -319,7 +319,9 @@
       "paid": "Invoice marked as paid",
       "voided": "Invoice voided",
       "created": "Invoice draft created",
-      "updated": "Invoice draft updated"
+      "updated": "Invoice draft updated",
+      "paidNoLicense": "Invoice paid, but it is not bound to an institution — license was NOT activated.",
+      "paidLicenseFailed": "Invoice paid, but license activation failed."
     }
   },
   "licenses": {
@@ -358,7 +360,8 @@
       "reactivate": "Reactivate",
       "revoke": "Revoke",
       "extend30": "+30d",
-      "upgrade": "Upgrade"
+      "upgrade": "Upgrade",
+      "details": "Details"
     },
     "labels": {
       "trial": "trial"
@@ -374,6 +377,12 @@
     "binding": {
       "faculty": "Faculty",
       "university": "University"
+    },
+    "detailsSection": "License details",
+    "detailLabels": {
+      "issuedAt": "Issued",
+      "activatedAt": "Activated",
+      "discountNote": "Note"
     }
   },
   "fm": {

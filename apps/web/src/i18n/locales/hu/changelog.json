@@ -1,4 +1,9 @@
 {
+  "v26_6_20_invoice_icon": "A számláknak mostantól külön ikonja van a menüben és az oldalon (az általános helyett).",
+  "v26_6_20_license_institution_name": "A licenclista a teljes intézménynevet mutatja a „Kar #1” helyett.",
+  "v26_6_20_license_details": "Új „Részletek” művelet a licenclistában — látható, kinek és melyik intézménynek állították ki a licencet.",
+  "v26_6_20_invoice_license_feedback": "A számla kifizetésekor egyértelműen látszik, hogy a licenc aktiválódott-e — nincs több csendes hiba.",
+  "v26_6_20_invoice_pdf_totals": "Javítva az összegek igazítása és a „FIZETENDŐ” térköze a PDF-számlán.",
   "v26_6_11_plan_definitions": "Az előfizetési csomagok (Starter, Pro, Campus) mostantól adatbázisban tárolódnak — a szuperadmin kódmódosítás nélkül megváltoztathatja, hogy az egyes csomagok milyen funkciókat tartalmazzanak és mekkora a maximális tantárgyszám.",
   "v26_6_11_plan_admin_ui": "Új adminisztrációs oldal a csomagok kezeléséhez — aktív csomagok áttekintése, megjelenítési név, max. tantárgyszám és funkciólista inline szerkesztése jelölőnégyzetekkel. A módosítások 24 óráig kerülnek gyorsítótárba, és mentéskor azonnal érvénytelenítődnek.",
   "v26_6_11_super_admin_nav": "A szuperadmin navigáció tematikus csoportokba rendezve (Intézmények, Felhasználók, Előfizetés) a hosszú, egyszerű lista helyett.",

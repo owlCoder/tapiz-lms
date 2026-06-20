@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { adminService } from "@tapizlabs/sdk/admin";
 import {
   Accordion, ActionMenu, Ban, BaseModal, Button, CheckCircle, Download, Edit, FormError, Gear,
-  Input, PageHeader, Plus, SidePanel, Textarea, Trash, useToast,
+  Input, PageHeader, Plus, Receipt, SidePanel, Textarea, Trash, useToast,
 } from "@tapizlabs/ui";
 import Layout from "../../shared/components/layout/UILayout";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
@@ -194,7 +194,7 @@ export default function AdminBillingPage() {
     <Layout wide>
       <div className="min-w-0 space-y-5">
         <PageHeader
-          icon={<Gear size={18} />}
+          icon={<Receipt size={18} />}
           title={t("billing.title")}
           subtitle={t("billing.subtitle", { count: invoices.data?.length ?? 0 })}
           actions={
@@ -464,7 +464,18 @@ export default function AdminBillingPage() {
               onClick={() => {
                 if (!payModal?.ref.trim()) return;
                 invoices.markPaid.mutate({ id: payModal.id, payload: { paymentRef: payModal.ref.trim() } }, {
-                  onSuccess: () => { setPayModal(null); showToast(t("billing.toasts.paid"), true); },
+                  onSuccess: (res) => {
+                    setPayModal(null);
+                    // Uplata je uspela, ali licenca možda NIJE primenjena — ne prikazuj
+                    // lažno "uspešno". "skipped" = faktura bez veze; "failed" = aktivacija pala.
+                    if (res.licenseResult === "skipped") {
+                      showToast(t("billing.toasts.paidNoLicense"), false);
+                    } else if (res.licenseResult === "failed") {
+                      showToast(res.message || t("billing.toasts.paidLicenseFailed"), false);
+                    } else {
+                      showToast(t("billing.toasts.paid"), true);
+                    }
+                  },
                   onError: (e: unknown) => showToast(extractError(e) ?? t("billing.errors.generic"), false),
                 });
               }}

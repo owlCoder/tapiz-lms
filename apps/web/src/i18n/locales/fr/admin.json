@@ -319,7 +319,9 @@
       "paid": "Facture marquée comme payée",
       "voided": "Facture annulée",
       "created": "Brouillon de facture créé",
-      "updated": "Brouillon de facture modifié"
+      "updated": "Brouillon de facture modifié",
+      "paidNoLicense": "Facture payée, mais non liée à une institution — la licence n'a PAS été activée.",
+      "paidLicenseFailed": "Facture payée, mais l'activation de la licence a échoué."
     }
   },
   "licenses": {
@@ -358,7 +360,8 @@
       "reactivate": "Réactiver",
       "revoke": "Révoquer",
       "extend30": "+30j",
-      "upgrade": "Mettre à niveau"
+      "upgrade": "Mettre à niveau",
+      "details": "Détails"
     },
     "labels": {
       "trial": "essai"
@@ -374,6 +377,12 @@
     "binding": {
       "faculty": "Faculté",
       "university": "Université"
+    },
+    "detailsSection": "Détails de la licence",
+    "detailLabels": {
+      "issuedAt": "Émise",
+      "activatedAt": "Activée",
+      "discountNote": "Note"
     }
   },
   "fm": {

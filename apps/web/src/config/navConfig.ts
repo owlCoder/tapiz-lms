@@ -60,7 +60,7 @@ export function getSuperAdminNav(t: TFunction): NavEntry[] {
         items: [
           { label: t("nav.licenses"), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) },
           { label: t("nav.plans"),    to: "/super-admin/plans",    icon: Icons.grid },
-          { label: t("nav.billing"),  to: "/super-admin/billing",  icon: Icons.grid },
+          { label: t("nav.billing"),  to: "/super-admin/billing",  icon: Icons.receipt },
         ],
       },
     },
