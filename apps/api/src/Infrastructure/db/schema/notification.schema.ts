@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, text, timestamp, index, uniqueIndex,
+  pgTable, serial, varchar, integer, text, timestamp, index, primaryKey,
 } from "drizzle-orm/pg-core";
 import { assistants, students } from "./auth.schema";
 import { subjects } from "./subject.schema";
@@ -21,7 +21,7 @@ export const notificationReads = pgTable("notification_reads", {
   student_id:      integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
   readAt:          timestamp("readAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
-  uniqueIndex("uq_notif_read").on(t.notification_id, t.student_id),
+  primaryKey({ name: "notification_reads_pkey", columns: [t.notification_id, t.student_id] }),
   index("idx_notif_read_student").on(t.student_id),
 ]);
 

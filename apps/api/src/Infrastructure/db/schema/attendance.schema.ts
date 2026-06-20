@@ -12,6 +12,8 @@ export const attendances = pgTable("attendances", {
 }, (t) => [
   uniqueIndex("attendances_student_session_unique").on(t.student_id, t.session_id),
   index("idx_attendances_session_stats").on(t.session_id, t.student_id, t.recordedAt),
+  index("attendances_idx_student_id_recordedat").on(t.student_id, t.recordedAt.desc()),
+  index("idx_attendances_recorded_at").on(t.recordedAt.desc()),
 ]);
 
 export type AttendanceRow = typeof attendances.$inferSelect;

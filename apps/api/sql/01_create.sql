@@ -169,13 +169,14 @@ CREATE TABLE subjects (
   code                  VARCHAR(20)   NOT NULL,
   academic_year         VARCHAR(9)    NOT NULL DEFAULT '',
   "absenceThreshold"    INTEGER       NOT NULL DEFAULT 5,
+  "sessionTypeLimits"   JSONB         NOT NULL DEFAULT '{}',
   "isActive"            BOOLEAN       NOT NULL DEFAULT TRUE,
   "allowSelfEnrollment" BOOLEAN       NOT NULL DEFAULT FALSE,
   sort_order            INTEGER       NOT NULL DEFAULT 0,
   smer                  VARCHAR(10)   NOT NULL DEFAULT 'PR',
   "createdAt"           TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   assistant_id          INTEGER       NOT NULL REFERENCES assistants(id),
-  UNIQUE (name, code, academic_year)
+  CONSTRAINT subjects_name_code_year_unique UNIQUE (name, code, academic_year)
 );
 
 -- ── subject_assistants ───────────────────────────────────────
@@ -227,7 +228,7 @@ CREATE TABLE sessions (
   "sessionType"    VARCHAR(50)   NOT NULL DEFAULT 'Računarske vežbe',
   "createdAt"      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   subject_id       INTEGER       NOT NULL REFERENCES subjects(id),
-  UNIQUE ("sessionNumber", "sessionType", subject_id)
+  CONSTRAINT uq_sessions_subject_number_type UNIQUE (subject_id, "sessionNumber", "sessionType")
 );
 
 -- ── attendances ──────────────────────────────────────────────

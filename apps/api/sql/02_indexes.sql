@@ -77,6 +77,10 @@ CREATE INDEX IF NOT EXISTS idx_students_index_number
 CREATE INDEX IF NOT EXISTS idx_students_grupa
   ON students (grupa);
 
+-- Active-student filtering in admin/listing queries
+CREATE INDEX IF NOT EXISTS idx_students_is_active
+  ON students ("isActive");
+
 -- Admin listing by faculty
 CREATE INDEX IF NOT EXISTS idx_students_faculty
   ON students ("facultyId")
@@ -114,6 +118,14 @@ CREATE INDEX IF NOT EXISTS idx_sessions_qr_token
 CREATE INDEX IF NOT EXISTS idx_attendances_session_stats
   ON attendances (session_id, student_id, "recordedAt");
 
+-- Per-student attendance history, newest first
+CREATE INDEX IF NOT EXISTS attendances_idx_student_id_recordedat
+  ON attendances (student_id, "recordedAt" DESC);
+
+-- Recent-activity sweeps ordered by recordedAt
+CREATE INDEX IF NOT EXISTS idx_attendances_recorded_at
+  ON attendances ("recordedAt" DESC);
+
 -- ── student_subjects ─────────────────────────────────────────
 -- findEnrollment(studentId, subjectId) + enrollment checker
 CREATE INDEX IF NOT EXISTS idx_student_subjects_subject_student
@@ -122,10 +134,18 @@ CREATE INDEX IF NOT EXISTS idx_student_subjects_subject_student
 -- findStudentSubjects — lists subjects for a student
 CREATE INDEX IF NOT EXISTS idx_student_subjects_student_id
   ON student_subjects (student_id);
+-- NOTE: a standalone (subject_id) index is intentionally absent — the composite
+-- idx_student_subjects_subject_student (subject_id, student_id) already serves
+-- subject-side lookups via its leftmost prefix. See 05_dedupe_indexes.sql.
 
 -- findSubjectStudents — lists students ordered by enrolledAt
 CREATE INDEX IF NOT EXISTS idx_student_subjects_enrolled
   ON student_subjects (subject_id, "enrolledAt" DESC);
+
+-- ── subject_assistants ───────────────────────────────────────
+-- Co-assistant lookups by assistant (subject_id side covered by the UNIQUE)
+CREATE INDEX IF NOT EXISTS idx_subject_assistants_assistant
+  ON subject_assistants (assistant_id);
 
 -- ── notifications ────────────────────────────────────────────
 -- Primary query: all notifications for a subject ordered by date
@@ -147,6 +167,10 @@ CREATE INDEX IF NOT EXISTS idx_notif_read_student
 CREATE INDEX IF NOT EXISTS idx_score_sheets_subject
   ON score_sheets (subject_id);
 
+-- Sheets owned by an assistant
+CREATE INDEX IF NOT EXISTS idx_score_sheets_assistant
+  ON score_sheets (assistant_id);
+
 -- ── score_columns ────────────────────────────────────────────
 -- getSheetFull loads all columns for a sheet
 CREATE INDEX IF NOT EXISTS idx_score_columns_sheet
@@ -167,10 +191,9 @@ CREATE INDEX IF NOT EXISTS idx_score_rows_student_id
 CREATE INDEX IF NOT EXISTS idx_score_cells_row
   ON score_cells (row_id);
 
--- upsert conflict detection — unique (row, column) pair
--- Note: the UNIQUE constraint in CREATE TABLE already creates this index.
-CREATE UNIQUE INDEX IF NOT EXISTS idx_score_cells_row_col
-  ON score_cells (row_id, column_id);
+-- upsert conflict detection — unique (row, column) pair is already enforced by the
+-- UNIQUE (row_id, column_id) table constraint (score_cells_row_id_column_id_key).
+-- No separate index needed; see 05_dedupe_indexes.sql.
 
 -- ── sheet_versions ───────────────────────────────────────────
 -- Version history queries filter + order by (sheet_id, createdAt)
@@ -264,7 +287,8 @@ CREATE INDEX IF NOT EXISTS idx_question_tag_assignments_tag         ON question_
 
 -- ── material_public_tokens ────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_material_public_tokens_material ON material_public_tokens (material_id);
-CREATE INDEX IF NOT EXISTS idx_material_public_tokens_token    ON material_public_tokens (token);
+-- token lookups served by the UNIQUE (token) constraint (material_public_tokens_token_key);
+-- a separate index would be redundant. See 05_dedupe_indexes.sql.
 CREATE INDEX IF NOT EXISTS idx_news_posts_published ON news_posts (is_published, published_at);
 CREATE INDEX IF NOT EXISTS idx_news_posts_created_at ON news_posts (created_at);
 
@@ -288,8 +312,7 @@ CREATE INDEX IF NOT EXISTS idx_oh_slots_subject    ON office_hours_slots (subjec
 CREATE INDEX IF NOT EXISTS idx_oh_bookings_student ON office_hours_bookings (student_id);
 
 -- ── activity_logs ─────────────────────────────────────────────
-CREATE INDEX IF NOT EXISTS idx_al_assistant_created ON activity_logs (assistant_id, created_at DESC) WHERE assistant_id IS NOT NULL;
-CREATE INDEX IF NOT EXISTS idx_al_created           ON activity_logs (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_activity_logs_assistant ON activity_logs (assistant_id, created_at DESC) WHERE assistant_id IS NOT NULL;
 
 -- ── content_drafts ────────────────────────────────────────────
 -- Purge cron (DELETE WHERE expires_at < NOW())

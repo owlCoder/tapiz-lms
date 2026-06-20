@@ -47,7 +47,7 @@ export const materialPublicTokens = pgTable("material_public_tokens", {
   created_at:  timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index("idx_material_public_tokens_material").on(t.material_id),
-  index("idx_material_public_tokens_token").on(t.token),
+  // token lookups served by the UNIQUE(token) constraint — no separate index.
 ]);
 
 export type MaterialRow                = typeof materials.$inferSelect;

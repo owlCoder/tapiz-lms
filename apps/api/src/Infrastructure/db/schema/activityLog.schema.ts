@@ -23,8 +23,7 @@ export const activityLogs = pgTable("activity_logs", {
   entityTitle: varchar("entity_title", { length: 300 }).notNull().default(""),
   createdAt:   timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
-  index("idx_al_assistant_created").on(t.assistantId, t.createdAt),
-  index("idx_al_created").on(t.createdAt),
+  index("idx_activity_logs_assistant").on(t.assistantId, t.createdAt),
 ]);
 
 export type ActivityLogRow = typeof activityLogs.$inferSelect;

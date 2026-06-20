@@ -1,5 +1,5 @@
 import {
-  pgTable, serial, varchar, integer, boolean, text, json, jsonb, timestamp, index, uniqueIndex,
+  pgTable, serial, varchar, integer, boolean, text, jsonb, timestamp, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { subjects } from "./subject.schema";
 import { assistants } from "./auth.schema";
@@ -13,7 +13,7 @@ export const forms = pgTable("forms", {
   isResultsPublic:   boolean("isResultsPublic").notNull().default(false),
   openAt:       timestamp("openAt", { withTimezone: true }),
   closeAt:      timestamp("closeAt", { withTimezone: true }),
-  assistantId:  integer("assistant_id").notNull(),
+  assistantId:  integer("assistant_id").notNull().references(() => assistants.id, { onDelete: "cascade" }),
   subject_id:   integer("subject_id").references(() => subjects.id, { onDelete: "cascade" }),
   createdAt:    timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
   updatedAt:    timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow(),
@@ -41,7 +41,7 @@ export const formQuestions = pgTable("form_questions", {
   label:     varchar("label", { length: 300 }).notNull(),
   type:      varchar("type", { length: 20 }).notNull().default("text"),
   required:  boolean("required").notNull().default(false),
-  options:   json("options"),
+  options:   jsonb("options").default({}),
   position:  integer("position").notNull().default(0),
   createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
