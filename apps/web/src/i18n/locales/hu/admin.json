@@ -319,7 +319,9 @@
       "paid": "Számla fizetettnek jelölve",
       "voided": "Számla sztornózva",
       "created": "Számlapiszkozat létrehozva",
-      "updated": "Számlapiszkozat frissítve"
+      "updated": "Számlapiszkozat frissítve",
+      "paidNoLicense": "A számla kifizetve, de nincs intézményhez kötve — a licenc NEM lett aktiválva.",
+      "paidLicenseFailed": "A számla kifizetve, de a licenc aktiválása sikertelen."
     }
   },
   "licenses": {
@@ -358,7 +360,8 @@
       "reactivate": "Újraaktiválás",
       "revoke": "Visszavonás",
       "extend30": "+30n",
-      "upgrade": "Frissítés"
+      "upgrade": "Frissítés",
+      "details": "Részletek"
     },
     "labels": {
       "trial": "próba"
@@ -374,6 +377,12 @@
     "binding": {
       "faculty": "Kar",
       "university": "Egyetem"
+    },
+    "detailsSection": "Licenc részletei",
+    "detailLabels": {
+      "issuedAt": "Kiállítva",
+      "activatedAt": "Aktiválva",
+      "discountNote": "Megjegyzés"
     }
   },
   "fm": {

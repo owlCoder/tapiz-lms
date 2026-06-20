@@ -1,4 +1,9 @@
 {
+  "v26_6_20_invoice_icon": "Les factures ont désormais une icône dédiée dans le menu et sur la page (au lieu d'une icône générique).",
+  "v26_6_20_license_institution_name": "La liste des licences affiche le nom complet de l'institution au lieu de « Faculté n°1 ».",
+  "v26_6_20_license_details": "Nouvelle action « Détails » dans la liste des licences — voir à qui et à quelle institution une licence a été délivrée.",
+  "v26_6_20_invoice_license_feedback": "Le paiement d'une facture indique clairement si la licence a été activée — fini les échecs silencieux.",
+  "v26_6_20_invoice_pdf_totals": "Correction de l'alignement des montants et de l'espacement de « TOTAL À PAYER » sur la facture PDF.",
   "v26_6_11_plan_definitions": "Les plans d'abonnement (Starter, Pro, Campus) sont désormais stockés en base de données — un super-administrateur peut modifier les fonctionnalités incluses dans chaque plan et le nombre maximal de cours sans aucune modification de code.",
   "v26_6_11_plan_admin_ui": "Nouvelle page d'administration pour gérer les plans — vue d'ensemble des plans actifs, édition du nom d'affichage, du nombre max. de cours et de la liste des fonctionnalités via des cases à cocher. Les modifications sont mises en cache 24h et invalidées immédiatement à l'enregistrement.",
   "v26_6_11_super_admin_nav": "La navigation super-administrateur a été réorganisée en groupes thématiques (Institutions, Utilisateurs, Abonnement) au lieu d'une longue liste plate.",

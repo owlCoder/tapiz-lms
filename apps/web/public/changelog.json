@@ -1,5 +1,32 @@
 [
   {
+    "version": "26.6.20",
+    "date": "2026-06-20",
+    "tag": "release",
+    "changes": [
+      {
+        "key": "v26_6_20_invoice_icon",
+        "type": "improved"
+      },
+      {
+        "key": "v26_6_20_license_institution_name",
+        "type": "improved"
+      },
+      {
+        "key": "v26_6_20_license_details",
+        "type": "new"
+      },
+      {
+        "key": "v26_6_20_invoice_license_feedback",
+        "type": "improved"
+      },
+      {
+        "key": "v26_6_20_invoice_pdf_totals",
+        "type": "fix"
+      }
+    ]
+  },
+  {
     "version": "26.6.11",
     "date": "2026-06-11",
     "tag": "release",

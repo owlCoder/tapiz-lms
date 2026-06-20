@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionMenu, ArrowRight, Ban, Button, CalendarMonth, CheckCircle, Copy, Gear, Mail, PageHeader, Plus, SidePanel, X } from "@tapizlabs/ui";
+import { ActionMenu, Ban, Button, CalendarMonth, CheckCircle, Copy, Eye, Gear, Mail, PageHeader, Plus, SidePanel, X } from "@tapizlabs/ui";
+import type { LicenseDto } from "../../features/license";
 import Layout from "../../shared/components/layout/UILayout";
 import { AdminSearchInput, Field, InfoBanner, adminInputClass as inputClass } from "../../features/admin";
 import { SectionHeader } from "../../features/dashboard";
@@ -22,6 +23,7 @@ export default function AdminLicensesPage() {
   const licenses = useLicenses();
   const [search, setSearch] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
+  const [details, setDetails] = useState<LicenseDto | null>(null);
   const [form, setForm] = useState<IssueLicensePayload>({ plan: "pro", durationDays: 365, isTrial: false, sendEmail: false });
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -82,7 +84,7 @@ export default function AdminLicensesPage() {
                   <td className="px-3 py-3 font-mono text-xs uppercase text-txt-2">{t(`shared.plans.${l.plan}`)}{l.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}</td>
                   <td className="px-3 py-3"><AdminLicenseStatusBadge status={l.status} /></td>
                   <td className="px-3 py-3 font-mono text-xs text-txt-3">{l.issuedToEmail ?? "—"}</td>
-                  <td className="px-3 py-3 font-mono text-xs text-txt-3">{l.boundType ? `${t(`licenses.binding.${l.boundType}`)} #${l.boundId}` : "—"}</td>
+                  <td className="px-3 py-3 font-mono text-xs text-txt-3">{l.boundType ? (l.boundName ?? `${t(`licenses.binding.${l.boundType}`)} #${l.boundId}`) : "—"}</td>
                   <td className="px-3 py-3 font-mono text-xs text-txt-3">{formatDate(l.expiresAt)}</td>
                   <td className="px-3 py-3">
                     <ActionMenu
@@ -93,6 +95,12 @@ export default function AdminLicensesPage() {
                       buttonClassName="h-8 px-3 text-xs"
                       menuStyle={{ minWidth: "12rem" }}
                       items={[
+                        {
+                          key: "details",
+                          label: t("licenses.actions.details"),
+                          icon: <Eye size={14} />,
+                          onSelect: () => setDetails(l),
+                        },
                         {
                           key: "copy",
                           label: t("licenses.actions.copy"),
@@ -131,12 +139,8 @@ export default function AdminLicensesPage() {
                           icon: <CalendarMonth size={14} />,
                           onSelect: () => licenses.extend.mutate({ id: l.id, addDays: 30 }),
                         },
-                        {
-                          key: "upgrade",
-                          label: t("licenses.actions.upgrade"),
-                          icon: <ArrowRight size={14} />,
-                          onSelect: () => licenses.upgrade.mutate({ id: l.id, payload: { plan: "institution", durationDays: 365, issuedToEmail: l.issuedToEmail, discountNote: "upgrade", sendEmail: false } }),
-                        },
+                        // Ručna promena plana je uklonjena: plan je posledica naplate.
+                        // Drugi plan → nova faktura sa tim planom → uplata aktivira.
                       ]}
                     />
                   </td>
@@ -215,6 +219,45 @@ export default function AdminLicensesPage() {
             </label>
           </div>
         </div>
+      </SidePanel>
+
+      {/* Detalji licence — read-only pregled kome je izdata i za koju instituciju */}
+      <SidePanel
+        isOpen={!!details}
+        onClose={() => setDetails(null)}
+        title={t("licenses.detailsSection")}
+        subtitle={details?.key}
+        icon={<LicenseIcon size={18} />}
+        closeLabel={tc("common.close")}
+        footer={
+          <Button variant="secondary" fullWidth icon={<X size={14} />} onClick={() => setDetails(null)}>
+            {tc("common.close")}
+          </Button>
+        }
+      >
+        {details && (
+          <dl className="space-y-3">
+            {([
+              [t("licenses.columns.key"), details.key],
+              [t("licenses.columns.plan"), `${t(`shared.plans.${details.plan}`)}${details.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}`],
+              [t("licenses.columns.recipient"), details.issuedToEmail ?? "—"],
+              [t("licenses.columns.binding"), details.boundType ? (details.boundName ?? `${t(`licenses.binding.${details.boundType}`)} #${details.boundId}`) : "—"],
+              [t("licenses.detailLabels.issuedAt"), formatDate(details.issuedAt)],
+              [t("licenses.detailLabels.activatedAt"), formatDate(details.activatedAt)],
+              [t("licenses.columns.expires"), formatDate(details.expiresAt)],
+              [t("licenses.detailLabels.discountNote"), details.discountNote ?? "—"],
+            ] as const).map(([label, value]) => (
+              <div key={label} className="flex flex-col gap-0.5 border-b border-border pb-2 last:border-b-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{label}</dt>
+                <dd className="font-mono text-xs text-txt-1 wrap-break-word">{value}</dd>
+              </div>
+            ))}
+            <div className="flex flex-col gap-0.5">
+              <dt className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{t("licenses.columns.status")}</dt>
+              <dd><AdminLicenseStatusBadge status={details.status} /></dd>
+            </div>
+          </dl>
+        )}
       </SidePanel>
     </Layout>
   );

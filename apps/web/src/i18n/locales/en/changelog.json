@@ -1,4 +1,9 @@
 {
+  "v26_6_20_invoice_icon": "Invoices now have a dedicated icon in the menu and on the page (instead of a generic one).",
+  "v26_6_20_license_institution_name": "The license list shows the full institution name instead of \"Faculty #1\".",
+  "v26_6_20_license_details": "New \"Details\" action in the license list — see who and which institution a license was issued for.",
+  "v26_6_20_invoice_license_feedback": "Marking an invoice paid now clearly reports whether the license was activated — no more silent failures.",
+  "v26_6_20_invoice_pdf_totals": "Fixed amount alignment and the \"TOTAL DUE\" spacing on the PDF invoice.",
   "v26_6_11_plan_definitions": "Subscription plans (Starter, Pro, Campus) are now stored in the database — a super-admin can change which features each plan includes and the maximum subject count without any code change.",
   "v26_6_11_plan_admin_ui": "New admin page for managing plans — overview of active plans, inline editing of display name, max subjects, and feature list with a checkbox picker. Changes are cached for 24h and invalidated immediately on save.",
   "v26_6_11_super_admin_nav": "Super-admin navigation reorganised into themed groups (Institutions, Users, Subscription) instead of a long flat list.",

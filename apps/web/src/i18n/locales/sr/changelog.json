@@ -1,4 +1,9 @@
 {
+  "v26_6_20_invoice_icon": "Fakture sada imaju zasebnu ikonicu u meniju i na stranici (umesto generičke).",
+  "v26_6_20_license_institution_name": "Lista licenci prikazuje pun naziv institucije umesto „Fakultet #1“.",
+  "v26_6_20_license_details": "Nova akcija „Detalji“ u listi licenci — pregled kome je i za koju instituciju licenca izdata.",
+  "v26_6_20_invoice_license_feedback": "Kod potvrde uplate jasno se prikazuje da li je licenca aktivirana — nema više tihog propusta.",
+  "v26_6_20_invoice_pdf_totals": "Ispravljeno poravnanje iznosa i razmak kod „ZA UPLATU“ na PDF fakturi.",
   "v26_6_11_plan_definitions": "Planovi pretplate (Starter, Pro, Campus) sada se čuvaju u bazi podataka — super-admin može da menja koje funkcionalnosti svaki plan uključuje i maksimalan broj predmeta bez ijedne izmene koda.",
   "v26_6_11_plan_admin_ui": "Nova admin stranica za upravljanje planovima — pregled aktivnih planova, inline uređivanje naziva, maks. predmeta i liste funkcionalnosti sa checkbox izborom. Promene se kešu 24h i invaliduju odmah po izmeni.",
   "v26_6_11_super_admin_nav": "Super-admin navigacija reorganizovana u tematske grupe (Institucije, Korisnici, Pretplata) umesto dugačke flat liste.",

@@ -319,7 +319,9 @@
       "paid": "Фактура је означена као плаћена",
       "voided": "Фактура је сторнирана",
       "created": "Нацрт фактуре је креиран",
-      "updated": "Нацрт фактуре је измењен"
+      "updated": "Нацрт фактуре је измењен",
+      "paidNoLicense": "Фактура плаћена, али није везана за институцију — лиценца НИЈЕ активирана.",
+      "paidLicenseFailed": "Фактура плаћена, али активација лиценце није успела."
     }
   },
   "licenses": {
@@ -358,7 +360,8 @@
       "reactivate": "Реактивирај",
       "revoke": "Поништи",
       "extend30": "+30d",
-      "upgrade": "Upgrade"
+      "upgrade": "Upgrade",
+      "details": "Детаљи"
     },
     "labels": {
       "trial": "trial"
@@ -374,6 +377,12 @@
     "binding": {
       "faculty": "Факултет",
       "university": "Универзитет"
+    },
+    "detailsSection": "Детаљи лиценце",
+    "detailLabels": {
+      "issuedAt": "Издато",
+      "activatedAt": "Активирано",
+      "discountNote": "Напомена"
     }
   },
   "fm": {

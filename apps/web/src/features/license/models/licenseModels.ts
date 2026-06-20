@@ -11,6 +11,7 @@ export interface LicenseDto {
   maxSubjects: number | null;
   boundType: LicenseBoundType | null;
   boundId: number | null;
+  boundName: string | null;
   issuedToEmail: string | null;
   notes: string | null;
   discountNote: string | null;

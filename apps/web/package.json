@@ -1,7 +1,7 @@
 {
   "name": "tapiz-client",
   "private": true,
-  "version": "26.6.11",
+  "version": "26.6.20",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -26,7 +26,7 @@
     "@tanstack/react-query": "^5.101.0",
     "@tanstack/react-virtual": "^3.14.3",
     "@tapizlabs/identity": "0.1.0",
-    "@tapizlabs/sdk": "0.1.19",
+    "@tapizlabs/sdk": "0.1.21",
     "@tapizlabs/ui": "^0.2.22",
     "@tiptap/extension-character-count": "3.25.0",
     "@tiptap/extension-color": "3.25.0",
