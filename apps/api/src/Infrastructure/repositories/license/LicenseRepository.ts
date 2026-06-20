@@ -1,6 +1,6 @@
 import { and, desc, eq, ilike, lte, or } from "drizzle-orm";
 import type { Db } from "../../db/index";
-import { licenses } from "../../db/schema";
+import { licenses, faculties, universities } from "../../db/schema";
 import type { License, LicenseBoundType } from "../../../Domain/models/License";
 import type { ILicenseRepository, CreateLicenseData } from "../../../Domain/repositories/license/ILicenseRepository";
 import type { LicenseListQueryDto } from "../../../Domain/dto/license/licenseDtos";
@@ -9,7 +9,7 @@ import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode"
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { isPlanType } from "../../../Domain/types";
 
-function rowToLicense(row: typeof licenses.$inferSelect): License {
+function rowToLicense(row: typeof licenses.$inferSelect, boundName: string | null = null): License {
   return {
     id: row.id,
     key: row.key,
@@ -18,6 +18,7 @@ function rowToLicense(row: typeof licenses.$inferSelect): License {
     maxSubjects: row.maxSubjects ?? null,
     boundType: row.boundType as License["boundType"],
     boundId: row.boundId ?? null,
+    boundName,
     issuedToEmail: row.issuedToEmail ?? null,
     notes: row.notes ?? null,
     discountNote: row.discountNote ?? null,
@@ -48,11 +49,22 @@ export class LicenseRepository implements ILicenseRepository {
         const pattern = `%${query.search}%`;
         filters.push(or(ilike(licenses.key, pattern), ilike(licenses.issuedToEmail, pattern), ilike(licenses.discountNote, pattern))!);
       }
-      const rows = await this.db.select().from(licenses)
+      // LEFT JOIN na obe institucije; ime se bira po boundType. Jedan upit
+      // (bez N+1) — licenca → naziv fakulteta/univerziteta za prikaz u listi.
+      const rows = await this.db.select({
+        license: licenses,
+        facultyName: faculties.name,
+        universityName: universities.name,
+      }).from(licenses)
+        .leftJoin(faculties, and(eq(licenses.boundType, "faculty"), eq(licenses.boundId, faculties.id)))
+        .leftJoin(universities, and(eq(licenses.boundType, "university"), eq(licenses.boundId, universities.id)))
         .where(filters.length ? and(...filters) : undefined)
         .orderBy(desc(licenses.createdAt))
         .limit(500);
-      return Ok(rows.map(rowToLicense));
+      return Ok(rows.map((r) => rowToLicense(
+        r.license,
+        r.license.boundType === "faculty" ? r.facultyName : r.license.boundType === "university" ? r.universityName : null,
+      )));
     } catch (err) {
       this.logger.error("Greška pri učitavanju licenci", err);
       return Err("Greška pri učitavanju licenci", StatusByCode[ErrorCode.INTERNAL]);
@@ -84,7 +96,7 @@ export class LicenseRepository implements ILicenseRepository {
       const rows = await this.db.select().from(licenses)
         .where(and(eq(licenses.boundType, boundType), eq(licenses.boundId, boundId), eq(licenses.status, "active")))
         .orderBy(desc(licenses.activatedAt));
-      return Ok(rows.map(rowToLicense));
+      return Ok(rows.map((r) => rowToLicense(r)));
     } catch (err) {
       this.logger.error("Greška pri učitavanju aktivnih licenci", err);
       return Err("Greška pri učitavanju aktivnih licenci", StatusByCode[ErrorCode.INTERNAL]);
@@ -136,7 +148,7 @@ export class LicenseRepository implements ILicenseRepository {
         .set({ status: "expired", updatedAt: new Date() })
         .where(and(eq(licenses.status, "active"), lte(licenses.expiresAt, cutoff)))
         .returning();
-      return Ok(rows.map(rowToLicense));
+      return Ok(rows.map((r) => rowToLicense(r)));
     } catch (err) {
       this.logger.error("Greška pri isteku licenci", err);
       return Err("Greška pri isteku licenci", StatusByCode[ErrorCode.INTERNAL]);

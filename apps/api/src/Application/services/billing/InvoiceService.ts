@@ -231,6 +231,10 @@ export class InvoiceService implements IInvoiceService {
     // Integracija sa license lifecycle: plaćena faktura KREIRA (ako ne postoji) i
     // aktivira licencu vezanu za instituciju. Nema viseće licence pre uplate.
     let message = "Faktura je označena kao plaćena";
+    // Faktura bez veze (boundType/boundId/plan) ne aktivira ništa — to je tih
+    // propust koji UI mora da vidi, pa default-ujemo na "skipped".
+    let licenseResult: InvoiceActionResultDto["licenseResult"] =
+      (invoice.boundType && invoice.boundId && invoice.plan) ? "failed" : "skipped";
     if (invoice.boundType && invoice.boundId && invoice.plan) {
       // 1) licenca: postojeća (obnova) ili nova izdata na osnovu fakture
       let licenseKey: string | null = null;
@@ -261,15 +265,20 @@ export class InvoiceService implements IInvoiceService {
           { key: licenseKey, boundType: invoice.boundType, boundId: invoice.boundId },
           actorId,
         );
-        message = activated.ok
-          ? `Faktura plaćena; licenca ${licenseKey} je aktivirana za instituciju`
-          : `Faktura plaćena; aktivacija licence nije uspela: ${this.errText(activated.error)}`;
+        if (activated.ok) {
+          message = `Faktura plaćena; licenca ${licenseKey} je aktivirana za instituciju`;
+          licenseResult = "applied";
+        } else {
+          message = `Faktura plaćena; aktivacija licence nije uspela: ${this.errText(activated.error)}`;
+          licenseResult = "failed";
+        }
       }
+      // licenseResult ostaje "failed" ako licenseKey nije dobijen (izdavanje palo).
     }
 
-    await this.audit.log(actorId, "invoice_paid", updated.value, { paymentRef: input.paymentRef });
+    await this.audit.log(actorId, "invoice_paid", updated.value, { paymentRef: input.paymentRef, licenseResult });
     const refreshed = await this.invoiceRepo.findById(id);
-    return Ok({ invoice: refreshed.ok && refreshed.value ? refreshed.value : updated.value, message });
+    return Ok({ invoice: refreshed.ok && refreshed.value ? refreshed.value : updated.value, message, licenseResult });
   }
 
   async voidInvoice(id: number, input: VoidInvoiceDto, actorId: number): Promise<Result<InvoiceActionResultDto>> {
