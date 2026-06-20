@@ -2,7 +2,6 @@ package site.tapiz.student.ui.components
 
 import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -45,18 +44,19 @@ fun GlassButton(
     enabled: Boolean = true,
     loading: Boolean = false,
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val c = AppColors
+    val shape = RoundedCornerShape(16.dp)
     // On the bright dark-theme cyan, black text reads far better than white.
-    val onPrimary = if (AppColors.isDark) Color.Black else Color.White
+    val onPrimary = if (c.isDark) Color.Black else Color.White
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(54.dp)
+            .height(52.dp)
             .pressScale(0.985f)
-            .shadow(8.dp, shape, spotColor = AppColors.primary.copy(alpha = 0.24f))
+            .shadow(6.dp, shape, spotColor = c.primary.copy(alpha = 0.28f))
             .clip(shape)
             .alpha(if (enabled && !loading) 1f else 0.55f)
-            .background(AppColors.primary)
+            .background(c.primary)
             .let { if (enabled && !loading) it.clickableNoRipple(onClick) else it },
         contentAlignment = Alignment.Center,
     ) {

@@ -27,14 +27,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import site.tapiz.student.ui.components.clickableNoRipple
 
 /**
- * Floating frosted nav bar (modeled on the reference): a rounded pill that blurs
- * whatever scrolls beneath it. The active tab expands into a solid black pill
- * with icon + label; inactive tabs are muted icons with a small label.
+ * Floating pill tab bar in the Soft / iOS look: a solid rounded surface with a
+ * hairline edge and a soft drop shadow (no blur, no specular). The active tab is a
+ * soft accent-tinted pill that expands to show its label; inactive tabs are muted
+ * icons. Positioned (float + insets) by the caller.
  */
 @Composable
 fun GlassBottomBar(
@@ -44,28 +44,15 @@ fun GlassBottomBar(
 ) {
     val c = AppColors
     val shape = RoundedCornerShape(30.dp)
-    val glassFill = Brush.verticalGradient(
-        if (c.isDark) {
-            listOf(Color(0x8A343940), Color(0xB31A1D22), Color(0xA60C0E12))
-        } else {
-            listOf(Color(0xE6FFFFFF), Color(0xBFFFFFFF), Color(0xA6E7EDE9))
-        }
-    )
-    val glassEdge = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (c.isDark) 0.38f else 0.95f),
-            Color.White.copy(alpha = if (c.isDark) 0.10f else 0.42f),
-            c.primary.copy(alpha = 0.18f),
-        )
-    )
+    val solid = if (c.isDark) Color(0xFF15171B) else Color(0xFFFFFFFF)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 22.dp)
             .shadow(elevation = 14.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
-            .background(glassFill)
-            .border(1.dp, glassEdge, shape)
+            .background(solid)
+            .border(1.dp, c.stroke, shape)
             .padding(horizontal = 6.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -96,14 +83,14 @@ private fun TabPill(
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(20.dp)
-    val activeSurface = if (AppColors.isDark) AppColors.primary.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.64f)
+    val activeSurface = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.22f else 0.14f)
     val bg by animateColorAsState(
         if (selected) activeSurface else Color.Transparent,
         animationSpec = tween(220),
         label = "tabBg",
     )
     val fg by animateColorAsState(
-        if (selected) AppColors.primary else AppColors.textMuted,
+        if (selected) AppColors.primary else AppColors.textSecondary,
         animationSpec = tween(180),
         label = "tabFg",
     )
@@ -113,7 +100,7 @@ private fun TabPill(
             .height(44.dp)
             .clip(shape)
             .background(bg)
-            .then(if (selected) Modifier.border(1.dp, AppColors.primary.copy(alpha = 0.28f), shape) else Modifier)
+            .then(if (selected) Modifier.border(1.dp, AppColors.primary.copy(alpha = 0.24f), shape) else Modifier)
             .clickableNoRipple(onClick)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

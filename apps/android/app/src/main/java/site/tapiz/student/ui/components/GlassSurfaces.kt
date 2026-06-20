@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -19,7 +18,8 @@ import androidx.compose.ui.unit.dp
 import site.tapiz.student.ui.theme.AppColors
 
 /**
- * Light neutral canvas with a few soft tinted blobs behind translucent surfaces.
+ * Flat app canvas (Soft / iOS look): a clean neutral background with a very subtle
+ * vertical gradient. No mesh blobs — surfaces sit on a calm backdrop.
  */
 @Composable
 fun GradientBackground(
@@ -32,61 +32,36 @@ fun GradientBackground(
             .fillMaxSize()
             .background(Brush.verticalGradient(listOf(c.canvasTop, c.canvasBottom))),
     ) {
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.radialGradient(listOf(c.blobA, Color.Transparent), center = Offset(120f, 200f), radius = 700f)
-            )
-        )
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.radialGradient(listOf(c.blobB, Color.Transparent), center = Offset(1000f, 600f), radius = 800f)
-            )
-        )
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.radialGradient(listOf(c.blobC, Color.Transparent), center = Offset(400f, 1800f), radius = 900f)
-            )
-        )
         content()
     }
 }
 
 /**
- * Translucent content card with a directional highlight and soft diffuse shadow.
- * Real-time blur is intentionally reserved for the floating nav bar so lists stay
- * smooth and Haze sources never nest.
+ * Content card in the Soft / iOS style: a solid rounded surface with a hairline
+ * border and a soft, low elevation. Tappable cards get a light press-scale.
  */
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(22.dp),
+    shape: Shape = RoundedCornerShape(20.dp),
     strong: Boolean = false,
     onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(20.dp),
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
-    val sheen = Brush.verticalGradient(
-        listOf(
-            Color.White.copy(alpha = if (c.isDark) 0.035f else 0.12f),
-            Color.Transparent,
-        )
-    )
-    val edge = if (c.isDark) {
-        Brush.linearGradient(listOf(Color.White.copy(alpha = 0.11f), c.stroke, Color.Transparent))
-    } else {
-        Brush.linearGradient(listOf(Color.White.copy(alpha = 0.95f), c.stroke, Color.Transparent))
-    }
+    val solid = if (c.isDark) Color(0xFF15171B) else Color(0xFFFFFFFF)
+    val press = if (onClick != null) Modifier.pressScale(0.98f) else Modifier
+    val click = if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier
+
     Box(
         modifier = modifier
-            // Tappable cards get springy press feedback for an interactive feel.
-            .then(if (onClick != null) Modifier.pressScale(0.98f) else Modifier)
-            .shadow(elevation = 7.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
+            .then(press)
+            .shadow(elevation = if (strong) 4.dp else 2.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
-            .background(c.card.copy(alpha = if (strong) 0.96f else c.card.alpha))
-            .background(sheen)
-            .then(if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier)
-            .border(1.dp, edge, shape)
+            .background(solid)
+            .border(1.dp, c.stroke, shape)
+            .then(click)
             .padding(contentPadding),
     ) {
         content()
@@ -101,18 +76,11 @@ fun GlassSurface(
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
-    val edge = Brush.linearGradient(
-        listOf(
-            Color.White.copy(alpha = if (c.isDark) 0.13f else 0.72f),
-            c.stroke,
-            Color.Transparent,
-        )
-    )
     Box(
         modifier = modifier
             .clip(shape)
             .background(c.cardSubtle)
-            .border(1.dp, edge, shape),
+            .border(1.dp, c.stroke, shape),
         content = { content() },
     )
 }

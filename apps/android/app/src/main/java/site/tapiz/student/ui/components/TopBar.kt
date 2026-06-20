@@ -42,10 +42,10 @@ fun CircleIconButton(
             modifier = Modifier
                 .size(42.dp)
                 .pressScale()
-                .shadow(elevation = 6.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
+                .shadow(elevation = 2.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
                 .clip(CircleShape)
-                .background(AppColors.card)
-                .border(1.dp, Color.White.copy(alpha = if (AppColors.isDark) 0.14f else 0.75f), CircleShape)
+                .background(if (AppColors.isDark) Color(0xFF15171B) else Color(0xFFFFFFFF))
+                .border(1.dp, AppColors.stroke, CircleShape)
                 .clickableNoRipple(onClick),
             contentAlignment = Alignment.Center,
         ) {

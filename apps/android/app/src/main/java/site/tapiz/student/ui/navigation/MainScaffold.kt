@@ -139,6 +139,7 @@ fun MainScaffold(
         }
 
         if (showBar) {
+            // Floating pill nav bar above the system gesture area.
             GlassBottomBar(
                 current = currentRoute ?: Routes.HOME,
                 onSelect = { route -> selectTab(route) },

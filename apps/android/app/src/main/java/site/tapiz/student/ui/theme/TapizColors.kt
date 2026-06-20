@@ -14,19 +14,13 @@ data class TapizColors(
     val isDark: Boolean,
     val canvasTop: Color,
     val canvasBottom: Color,
-    val blobA: Color,
-    val blobB: Color,
-    val blobC: Color,
     val card: Color,
     val cardSubtle: Color,
-    val navGlass: Color,      // opaque-ish fallback fill when blur is unavailable
-    val navTint: Color,       // light tint layered over the real blur
     val stroke: Color,
     val shadow: Color,
     val primary: Color,
     val primaryBright: Color,
     val accentSoft: Color,
-    val lime: Color,
     val coral: Color,
     val selectedDay: Color,   // calendar selected-day fill
     val onSelectedDay: Color,
@@ -34,34 +28,26 @@ data class TapizColors(
     val textSecondary: Color,
     val textMuted: Color,
     val mint: Color,
-    val navActive: Color,     // active tab pill colour
 )
 
 val LightColors = TapizColors(
     isDark = false,
     canvasTop = Color(0xFFF3F5F1),
     canvasBottom = Color(0xFFEAF0EA),
-    blobA = Color(0x5AB7E0C2),
-    blobB = Color(0x4AD9E7CF),
-    blobC = Color(0x40CFE3DA),
     card = Color(0xD9FFFFFF),
     cardSubtle = Color(0xBFE8ECEA),
-    navGlass = Color(0xA6FFFFFF),
-    navTint = Color(0x52FFFFFF),
     stroke = Color(0x100B1711),
     shadow = Color(0x1215221B),
     primary = Color(0xFF13839C),          // slightly deeper cyan for stronger contrast
     primaryBright = Color(0xFF1EB5D4),
     accentSoft = Color(0x261496B3),       // more visible soft accent
-    lime = Color(0xFFD4FF3A),
     coral = Color(0xFFF26B5E),
-    selectedDay = Color(0xFF5EE7FF),   // light primary (primary-300), not lime
+    selectedDay = Color(0xFF5EE7FF),   // light primary (primary-300)
     onSelectedDay = Color(0xFF06303B),
     textPrimary = Color(0xFF11151E),
     textSecondary = Color(0xB311151E),
     textMuted = Color(0x8011151E),
     mint = Color(0xFF1F8A53),
-    navActive = Color(0xFF1496B3),
 )
 
 val DarkColors = TapizColors(
@@ -69,20 +55,14 @@ val DarkColors = TapizColors(
     // Pitch black canvas.
     canvasTop = Color(0xFF000000),
     canvasBottom = Color(0xFF000000),
-    blobA = Color(0x261EB5D4),
-    blobB = Color(0x1A5EE7FF),
-    blobC = Color(0x14D4FF3A),
     card = Color(0xCC15171B),
     cardSubtle = Color(0xB31D2025),
-    navGlass = Color(0xA61A1D22),
-    navTint = Color(0x5212161B),
     stroke = Color(0x14FFFFFF),
     shadow = Color(0x59000000),
     // Moderated cyan — clearly visible on black but not glaring/electric.
     primary = Color(0xFF1FA3C0),
     primaryBright = Color(0xFF2BBBD8),
     accentSoft = Color(0x261FA3C0),
-    lime = Color(0xFFBEE85C),
     coral = Color(0xFFE0655A),
     selectedDay = Color(0xFF1FA3C0),
     onSelectedDay = Color(0xFFFFFFFF),
@@ -90,7 +70,6 @@ val DarkColors = TapizColors(
     textSecondary = Color(0xB3F1F4F9),
     textMuted = Color(0x80F1F4F9),
     mint = Color(0xFF2BB673),
-    navActive = Color(0xFF1FA3C0),
 )
 
 val LocalTapizColors = compositionLocalOf { LightColors }
