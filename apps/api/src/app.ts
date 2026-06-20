@@ -6,6 +6,7 @@ import { db } from "./Infrastructure/db/index";
 import { buildContainer } from "./Infrastructure/di/container";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { correlationId } from "./Presentation/middleware/correlationId";
+import { initTelemetry } from "./Infrastructure/logging/telemetry";
 import { swaggerUI } from "@hono/swagger-ui";
 import { RouteDescriptor } from "./Presentation/docs";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
@@ -90,6 +91,12 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
     c.redirect("/api/docs", 302),
   );
 }
+
+// Initialize error telemetry at module load so it runs in both the Node server
+// and the Vercel serverless handler. No-op when TELEMETRY_URL is unset. Loads the
+// ESM-only SDK via dynamic import; we don't await it here, the error handler
+// guards on the SDK being ready.
+void initTelemetry();
 
 const app = new Hono().basePath("/api");
 app.use("*", correlationId);
