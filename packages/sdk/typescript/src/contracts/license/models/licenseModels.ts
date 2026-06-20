@@ -11,6 +11,8 @@ export interface LicenseDto {
   maxSubjects: number | null;
   boundType: LicenseBoundType | null;
   boundId: number | null;
+  /** Naziv vezane institucije (read-only, razrešen na serveru u listi). */
+  boundName: string | null;
   issuedToEmail: string | null;
   notes: string | null;
   discountNote: string | null;

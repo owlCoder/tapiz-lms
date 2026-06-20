@@ -59,6 +59,14 @@ export interface InvoiceWithLinesDto extends InvoiceDto {
 export interface InvoiceActionResult {
   invoice: InvoiceDto;
   message: string;
+  /**
+   * Ishod vezane licence kod markPaid:
+   * - "applied": licenca aktivirana za instituciju,
+   * - "skipped": faktura nema boundType/boundId/plan → ništa nije aktivirano,
+   * - "failed": izdavanje/aktivacija licence pala (faktura ostaje plaćena),
+   * - null/undefined: akcija ne dira licencu.
+   */
+  licenseResult?: "applied" | "skipped" | "failed" | null;
 }
 
 export interface CreateInvoiceLinePayload {
