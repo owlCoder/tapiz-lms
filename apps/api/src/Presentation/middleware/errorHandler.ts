@@ -1,5 +1,6 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
+import { reportError, flushTelemetry } from "../../Infrastructure/logging/telemetry";
 import { AppError } from "../../shared/errors";
 import { getAppLogger } from "../../Infrastructure/logging/appLogger";
 import { isStructuredError, type StructuredError } from "../../shared/result";
@@ -11,7 +12,7 @@ function toErrorStatus(statusCode: number): Parameters<Context["json"]>[1] {
 }
 
 /** Global Hono error handler — registered via app.onError() */
-export function errorHandler(err: unknown, c: Context): Response {
+export async function errorHandler(err: unknown, c: Context): Promise<Response> {
   if (err instanceof HTTPException) {
     return c.json({ message: err.message }, err.status);
   }
@@ -19,6 +20,21 @@ export function errorHandler(err: unknown, c: Context): Response {
     return c.json({ message: err.message }, toErrorStatus(err.statusCode));
   }
   getAppLogger().error("[errorHandler] Unhandled error", err);
+
+  // Report only genuinely unhandled errors (not the expected HTTPException/AppError
+  // control-flow above). Context is request-shape only — never body, tokens or PII.
+  // We await capture+flush here because the serverless function freezes after the
+  // response is sent, so a fire-and-forget flush would not run (see CLAUDE.md).
+  reportError(err, {
+    context: {
+      route: c.req.path,
+      method: c.req.method,
+      status: 500,
+      requestId: c.get("correlationId"),
+    },
+  });
+  await flushTelemetry();
+
   return c.json({ message: "Greška na serveru" }, 500);
 }
 
