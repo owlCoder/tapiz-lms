@@ -53,6 +53,15 @@ export interface InvoiceListQueryDto {
 export interface InvoiceActionResultDto {
   invoice: Invoice;
   message: string;
+  /**
+   * Stanje vezane licence posle akcije (relevantno za markPaid):
+   * - "applied": licenca izdata/aktivirana za instituciju,
+   * - "skipped": faktura nema boundType/boundId/plan → ništa nije aktivirano,
+   * - "failed": pokušaj izdavanja/aktivacije pao (faktura ostaje plaćena),
+   * - null: akcija ne dira licencu (createDraft, issue, void…).
+   * UI koristi ovo da NE prikaže lažno "uspešno" kad licenca nije primenjena.
+   */
+  licenseResult?: "applied" | "skipped" | "failed" | null;
 }
 
 export type InvoiceDto = Invoice;

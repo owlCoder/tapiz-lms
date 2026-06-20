@@ -12,6 +12,12 @@ export interface License {
   maxSubjects: number | null;
   boundType: LicenseBoundType | null;
   boundId: number | null;
+  /**
+   * Naziv vezane institucije (faculties.name / universities.name), razrešen JOIN-om
+   * u list(). null za nevezane licence ili kad ime nije dostupno. Read-only prikaz —
+   * ne perzistira se na licenci (izvor istine je institucija).
+   */
+  boundName: string | null;
   issuedToEmail: string | null;
   notes: string | null;
   discountNote: string | null;
