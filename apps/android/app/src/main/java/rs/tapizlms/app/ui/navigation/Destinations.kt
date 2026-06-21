@@ -37,6 +37,9 @@ object Routes {
 
     const val A_SUBJECT_DETAIL = "a/subject/{subjectId}/{subjectName}"
     fun assistantSubjectDetail(id: Int, name: String) = "a/subject/$id/$name"
+
+    const val A_SUBJECT_ATTENDANCE = "a/attendance/{subjectId}/{subjectName}"
+    fun assistantSubjectAttendance(id: Int, name: String) = "a/attendance/$id/$name"
 }
 
 /**

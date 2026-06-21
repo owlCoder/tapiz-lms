@@ -1,0 +1,205 @@
+package rs.tapizlms.app.ui.assistant.attendance
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlms.app.data.model.ManagedSession
+import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.ChipTone
+import rs.tapizlms.app.ui.components.EmptyState
+import rs.tapizlms.app.ui.components.ErrorBanner
+import rs.tapizlms.app.ui.components.GlassButton
+import rs.tapizlms.app.ui.components.GlassCard
+import rs.tapizlms.app.ui.components.LocalToast
+import rs.tapizlms.app.ui.components.SkeletonList
+import rs.tapizlms.app.ui.components.StatusChip
+import rs.tapizlms.app.ui.components.clickableNoRipple
+import rs.tapizlms.app.ui.theme.AppColors
+
+@Composable
+fun AssistantSubjectAttendanceScreen(
+    subjectId: Int,
+    subjectName: String,
+    onBack: () -> Unit,
+    vm: AssistantAttendanceViewModel = hiltViewModel(),
+) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    val toast = LocalToast.current
+    var generateOpen by remember { mutableStateOf(false) }
+
+    LaunchedEffect(subjectId) { vm.bind(subjectId) }
+    LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
+
+    BackHandler(enabled = generateOpen) { generateOpen = false }
+    BackHandler(enabled = state.activeQr != null) { vm.dismissQr() }
+    BackHandler(enabled = state.sheetSessionId != null) { vm.closeManual() }
+
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 96.dp, bottom = 120.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            state.error?.let { item { ErrorBanner(it) } }
+
+            item {
+                GlassButton(
+                    text = "Generiši QR",
+                    icon = Icons.Outlined.QrCode2,
+                    enabled = !state.busy,
+                    onClick = { generateOpen = true },
+                )
+            }
+
+            if (state.loading) {
+                item { SkeletonList(count = 4) }
+            } else if (state.sessions.isEmpty()) {
+                item {
+                    EmptyState(
+                        "Nema sesija",
+                        "Generiši QR da pokreneš prvu sesiju.",
+                        icon = Icons.Outlined.QrCode2,
+                    )
+                }
+            } else {
+                items(state.sessions, key = { it.id }) { session ->
+                    SessionCard(
+                        session = session,
+                        busy = state.busy,
+                        onShowQr = { vm.rotate(session.id) },
+                        onManual = { vm.openManual(session.id) },
+                        onInvalidate = { vm.invalidate(session.id) },
+                    )
+                }
+            }
+        }
+
+        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Prisustvo", modifier = Modifier.padding(top = 8.dp))
+    }
+
+    GenerateQrSheet(
+        visible = generateOpen,
+        busy = state.busy,
+        onDismiss = { generateOpen = false },
+        onGenerate = { number, type ->
+            vm.generate(number, type)
+            generateOpen = false
+        },
+    )
+
+    QrDisplaySheet(
+        qr = state.activeQr,
+        busy = state.busy,
+        onDismiss = { vm.dismissQr() },
+        onRotate = { vm.activeQrSessionId()?.let(vm::rotate) },
+        onInvalidate = { vm.activeQrSessionId()?.let(vm::invalidate) },
+    )
+
+    ManualAttendanceSheet(
+        state = state,
+        onDismiss = { vm.closeManual() },
+        onToggle = vm::togglePresent,
+        onMarkAll = vm::markAllPresent,
+    )
+}
+
+@Composable
+private fun SessionCard(
+    session: ManagedSession,
+    busy: Boolean,
+    onShowQr: () -> Unit,
+    onManual: () -> Unit,
+    onInvalidate: () -> Unit,
+) {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("${session.sessionNumber}", style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                }
+                Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                    Text(
+                        session.sessionType.ifBlank { "Sesija ${session.sessionNumber}" },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = AppColors.textPrimary,
+                        maxLines = 1,
+                    )
+                    Text(
+                        "Sesija ${session.sessionNumber}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = AppColors.textMuted,
+                    )
+                }
+                if (session.isActive) StatusChip("Aktivna", ChipTone.Success)
+                else StatusChip("Zatvorena", ChipTone.Muted)
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SmallAction(Icons.Outlined.EditNote, "Prisustvo", AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onManual)
+                if (session.isActive) {
+                    SmallAction(Icons.Outlined.QrCode2, "Novi QR", AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onShowQr)
+                    SmallAction(Icons.Outlined.Close, "Zatvori", AppColors.coral, Modifier.weight(1f), enabled = !busy, onClick = onInvalidate)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SmallAction(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    tint: androidx.compose.ui.graphics.Color,
+    modifier: Modifier = Modifier,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(tint.copy(alpha = 0.10f))
+            .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
+            .padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.size(6.dp))
+        Text(label, color = tint, style = MaterialTheme.typography.labelLarge)
+    }
+}
