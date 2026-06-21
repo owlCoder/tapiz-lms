@@ -41,6 +41,8 @@ import site.tapiz.student.ui.components.AttendanceDonut
 import site.tapiz.student.ui.components.ChartLegendRow
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.HelpButton
+import site.tapiz.student.ui.components.HelpInfo
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.StackedAttendanceBar
@@ -51,6 +53,7 @@ import site.tapiz.student.ui.components.SkeletonList
 @Composable
 fun AttendanceScreen(
     onScan: () -> Unit,
+    onShowHelp: (HelpInfo) -> Unit,
     vm: AttendanceOverviewViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -70,7 +73,23 @@ fun AttendanceScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item { PageHeader("Prisustvo", "Check-in i pregled dolazaka") }
+        item {
+            PageHeader(
+                "Prisustvo",
+                "Check-in i pregled dolazaka",
+                trailing = {
+                    HelpButton(onClick = {
+                        onShowHelp(
+                            HelpInfo(
+                                "Prisustvo",
+                                "Skeniraj QR kod na času da evidentiraš dolazak. Ispod vidiš pregled " +
+                                    "prisustva po predmetima i procenat dolazaka.",
+                            ),
+                        )
+                    })
+                },
+            )
+        }
         state.error?.let { message -> item { ErrorBanner(message) } }
 
         // Hero check-in card

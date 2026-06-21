@@ -105,7 +105,9 @@ internal fun SubjectTabBar(
     ) {
         tabs.forEach { t ->
             val active = t == selected
-            Column(
+            val content = if (active) AppColors.primary else AppColors.textSecondary
+            // Icon inline with the label (same row), with breathing room between.
+            Row(
                 modifier = Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
@@ -116,20 +118,21 @@ internal fun SubjectTabBar(
                         shape = RoundedCornerShape(12.dp),
                     )
                     .clickableNoRipple { onSelect(t) }
-                    .padding(vertical = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+                    .padding(vertical = 9.dp, horizontal = 6.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
                     t.icon,
                     contentDescription = t.label,
-                    tint = if (active) AppColors.primary else AppColors.textSecondary,
-                    modifier = Modifier.size(18.dp),
+                    tint = content,
+                    modifier = Modifier.size(16.dp),
                 )
+                Spacer(Modifier.size(6.dp))
                 Text(
                     t.label,
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (active) AppColors.primary else AppColors.textSecondary,
+                    color = content,
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                     maxLines = 1,
                 )

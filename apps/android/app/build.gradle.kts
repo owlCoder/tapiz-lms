@@ -99,6 +99,9 @@ dependencies {
     // DataStore for token persistence
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 
+    // Splash screen — a clean brand launch surface instead of the bare app icon.
+    implementation("androidx.core:core-splashscreen:1.0.1")
+
     // Coil image loading
     implementation("io.coil-kt:coil-compose:2.7.0")
 

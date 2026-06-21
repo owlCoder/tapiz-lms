@@ -44,20 +44,35 @@ fun SectionHeader(
     }
 }
 
-/** Consistent page heading with a restrained eyebrow-style subtitle. */
+/**
+ * Consistent page heading with a restrained eyebrow-style subtitle. An optional
+ * [trailing] slot (e.g. a help "?" button) sits at the top-right, vertically
+ * centred against the title block.
+ */
 @Composable
-fun PageHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
-        Text(
-            title,
-            style = MaterialTheme.typography.headlineLarge,
-            color = AppColors.textPrimary,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            subtitle,
-            style = MaterialTheme.typography.bodyMedium,
-            color = AppColors.textSecondary,
-        )
+fun PageHeader(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineLarge,
+                color = AppColors.textPrimary,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = AppColors.textSecondary,
+            )
+        }
+        if (trailing != null) {
+            Spacer(Modifier.width(12.dp))
+            trailing()
+        }
     }
 }

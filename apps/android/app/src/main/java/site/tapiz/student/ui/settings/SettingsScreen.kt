@@ -41,6 +41,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import site.tapiz.student.data.local.ThemePref
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.HelpButton
+import site.tapiz.student.ui.components.HelpInfo
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.PageHeader
 import site.tapiz.student.ui.components.clickableNoRipple
@@ -66,6 +68,7 @@ fun SettingsScreen(
     onChangePassword: () -> Unit,
     onOpenSecurity: () -> Unit,
     onScanLogin: () -> Unit,
+    onShowHelp: (HelpInfo) -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
@@ -77,7 +80,23 @@ fun SettingsScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item { PageHeader("Postavke", "Prilagodi aplikaciju svom ritmu") }
+        item {
+            PageHeader(
+                "Postavke",
+                "Prilagodi aplikaciju svom ritmu",
+                trailing = {
+                    HelpButton(onClick = {
+                        onShowHelp(
+                            HelpInfo(
+                                "Postavke",
+                                "Ovde menjaš temu (svetla/tamna/sistemska), lozinku i bezbednost naloga. " +
+                                    "Promene se primenjuju odmah.",
+                            ),
+                        )
+                    })
+                },
+            )
+        }
 
         // Appearance / theme
         item { SectionHeader("Izgled", Icons.Outlined.Palette) }
