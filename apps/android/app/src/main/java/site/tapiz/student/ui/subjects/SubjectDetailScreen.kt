@@ -101,9 +101,9 @@ fun SubjectDetailScreen(
                         Text("Nema podataka o prisustvu.", color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium)
                     } else {
                         Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                            Stat("Prisutan", att.attendedCount.toString(), AppColors.mint, Modifier.weight(1f))
-                            Stat("Izostao", att.missedCount.toString(), AppColors.coral, Modifier.weight(1f))
-                            Stat("Ukupno", att.totalSessions.toString(), AppColors.primary, Modifier.weight(1f))
+                            Stat("Prisutan", att.attendedCount.toString(), AppColors.mint, Icons.Outlined.CheckCircle, Modifier.weight(1f))
+                            Stat("Izostao", att.missedCount.toString(), AppColors.coral, Icons.Outlined.Close, Modifier.weight(1f))
+                            Stat("Ukupno", att.totalSessions.toString(), AppColors.primary, Icons.Outlined.EventNote, Modifier.weight(1f))
                         }
                     }
                 }
@@ -328,8 +328,19 @@ private fun formatSlotTime(startsAt: String?, endsAt: String?): String {
 }
 
 @Composable
-private fun Stat(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
+private fun Stat(
+    label: String,
+    value: String,
+    color: Color,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(color.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center,
+        ) { Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp)) }
+        Spacer(Modifier.size(8.dp))
         Text(value, style = MaterialTheme.typography.headlineSmall, color = color, fontWeight = FontWeight.Bold)
         Text(label, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
     }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,6 +26,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /** Round glass icon button with a soft edge highlight (back / notifications / delete). */
@@ -123,6 +125,7 @@ fun AppTopBar(
     subtitle: String? = null,
     userName: String? = null,
     notificationCount: Int = 0,
+    onSearch: (() -> Unit)? = null,
     onNotifications: (() -> Unit)? = null,
     onAvatar: (() -> Unit)? = null,
 ) {
@@ -135,13 +138,15 @@ fun AppTopBar(
         }
         if (title != null) {
             Spacer(Modifier.size(12.dp))
-            androidx.compose.foundation.layout.Column(Modifier.weight(1f, fill = false)) {
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
                 Text(
                     title,
                     style = MaterialTheme.typography.titleLarge,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.Bold,
+                    // Single line; ellipsize long subject names instead of clipping.
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
@@ -149,12 +154,18 @@ fun AppTopBar(
                         style = MaterialTheme.typography.labelMedium,
                         color = AppColors.textMuted,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
+        } else {
+            Spacer(Modifier.weight(1f))
         }
-        Spacer(Modifier.weight(1f))
         if (userName != null) {
+            if (onSearch != null) {
+                CircleIconButton(Icons.Outlined.Search, onSearch, contentDescription = "Pretraga")
+                Spacer(Modifier.size(10.dp))
+            }
             if (onNotifications != null) {
                 CircleIconButton(
                     Icons.Outlined.Notifications,
