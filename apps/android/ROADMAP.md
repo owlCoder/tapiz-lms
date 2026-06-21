@@ -46,7 +46,8 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
   that opens the in-app confirm form with the token pre-filled (backend honours
   `app` flag → `APP_RESET_URL`). Manual "Imam kod" step still available.
 - [x] **Change password** — `POST /auth/change-password` from Settings → Sigurnost.
-- [ ] **Sessions detail** — richer session view per subject (`GET /sessions/student`), session type/date/title.
+- [x] **Sessions detail** — "Termini" section in subject detail (`GET
+  /sessions/student`): session number, type · title, date.
 - [x] **Office hours** — `GET /office-hours/subject/:id` slots + `/my-bookings`;
   "Konsultacije" section in subject detail with book/cancel (`POST`/`DELETE
   /slots/:id/book`); booked/full states, per-row spinner + toast.

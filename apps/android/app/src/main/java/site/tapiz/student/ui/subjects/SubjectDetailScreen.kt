@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.EventNote
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Schedule
@@ -106,6 +107,14 @@ fun SubjectDetailScreen(
             }
         }
 
+        // Sessions / termini
+        if (!state.loading && state.sessions.isNotEmpty()) {
+            item { SectionHeader("Termini", Icons.Outlined.EventNote) }
+            items(state.sessions, key = { "session-${it.id}" }) { session ->
+                SessionRow(session)
+            }
+        }
+
         // Materials
         item { SectionHeader("Materijali", Icons.Outlined.FolderOpen) }
         when {
@@ -138,6 +147,34 @@ fun SubjectDetailScreen(
                     busy = slot.id in state.bookingSlotIds,
                     onToggle = { vm.toggleBooking(slot) },
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SessionRow(session: site.tapiz.student.data.model.Session) {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("#${session.sessionNumber}", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text(
+                    listOfNotNull(session.type, session.title).joinToString(" · ").ifBlank { "Termin ${session.sessionNumber}" },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                )
+                session.date?.take(10)?.let { iso ->
+                    val parts = iso.split("-")
+                    val date = if (parts.size == 3) "${parts[2]}.${parts[1]}.${parts[0]}." else iso
+                    Text(date, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                }
             }
         }
     }
