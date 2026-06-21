@@ -26,6 +26,7 @@ import androidx.compose.foundation.border
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.HourglassEmpty
@@ -53,6 +54,7 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import site.tapiz.student.ui.components.CircleIconButton
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
@@ -118,6 +120,18 @@ fun ScanScreen(
                 )
             }
         }
+
+        // Back button — always available so the student can leave the scanner
+        // (camera permission denied, mid-scan, etc.), mirroring the hardware back.
+        CircleIconButton(
+            icon = Icons.Outlined.ChevronLeft,
+            onClick = onDone,
+            contentDescription = "Nazad",
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .statusBarsPadding()
+                .padding(start = 16.dp, top = 16.dp),
+        )
 
         // Status / result overlay
         Column(
