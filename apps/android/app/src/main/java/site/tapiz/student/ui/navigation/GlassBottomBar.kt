@@ -43,14 +43,13 @@ fun GlassBottomBar(
 ) {
     val c = AppColors
     val shape = RoundedCornerShape(30.dp)
-    val solid = if (c.isDark) Color(0xFF15171B) else Color(0xFFFFFFFF)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 22.dp)
             .shadow(elevation = 14.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
-            .background(solid)
+            .background(c.surfaceSolid)
             .border(1.dp, c.stroke, shape)
             .padding(horizontal = 6.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -82,7 +81,12 @@ private fun TabPill(
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(20.dp)
-    val activeSurface = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.22f else 0.14f)
+    val activeAlpha by animateFloatAsState(
+        targetValue = if (AppColors.isDark) 0.22f else 0.14f,
+        animationSpec = Motion.enterTween(Motion.Slow),
+        label = "tabActiveAlpha",
+    )
+    val activeSurface = AppColors.primary.copy(alpha = activeAlpha)
     val bg by animateColorAsState(
         if (selected) activeSurface else Color.Transparent,
         animationSpec = Motion.enterTween(Motion.Normal),

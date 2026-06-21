@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -19,7 +20,10 @@ import site.tapiz.student.ui.navigation.Routes
  * whether a JWT is stored. Everything sits on the shared [GradientBackground].
  */
 @Composable
-fun RootNavigation(vm: RootViewModel = hiltViewModel()) {
+fun RootNavigation(
+    appNavController: NavHostController,
+    vm: RootViewModel = hiltViewModel(),
+) {
     val session by vm.session.collectAsStateWithLifecycle()
 
     GradientBackground {
@@ -32,6 +36,7 @@ fun RootNavigation(vm: RootViewModel = hiltViewModel()) {
                 MainScaffold(
                     displayName = s.displayName,
                     onLoggedOut = { /* token flow flips us back to auth automatically */ },
+                    navController = appNavController,
                 )
             }
         }

@@ -46,7 +46,7 @@ fun CircleIconButton(
                 .pressScale()
                 .shadow(elevation = 2.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
                 .clip(CircleShape)
-                .background(if (AppColors.isDark) Color(0xFF15171B) else Color(0xFFFFFFFF))
+                .background(AppColors.surfaceSolid)
                 .border(1.dp, AppColors.stroke, CircleShape)
                 .clickableNoRipple(onClick),
             contentAlignment = Alignment.Center,
@@ -105,7 +105,7 @@ fun InitialsAvatar(
     ) {
         Text(
             initials,
-            color = if (AppColors.isDark) Color.Black else Color.White,
+            color = AppColors.onPrimary,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
         )

@@ -15,11 +15,13 @@ data class TapizColors(
     val canvasTop: Color,
     val canvasBottom: Color,
     val card: Color,
+    val surfaceSolid: Color,
     val cardSubtle: Color,
     val stroke: Color,
     val shadow: Color,
     val primary: Color,
     val primaryBright: Color,
+    val onPrimary: Color,
     val accentSoft: Color,
     val coral: Color,
     val selectedDay: Color,   // calendar selected-day fill
@@ -37,11 +39,13 @@ val LightColors = TapizColors(
     canvasTop = Color(0xFFF4F5F7),
     canvasBottom = Color(0xFFEDEFF2),
     card = Color(0xD9FFFFFF),
+    surfaceSolid = Color(0xFFFFFFFF),
     cardSubtle = Color(0xBFE8ECEA),
     stroke = Color(0x100B1711),
     shadow = Color(0x1215221B),
     primary = Color(0xFF13839C),          // slightly deeper cyan for stronger contrast
     primaryBright = Color(0xFF1EB5D4),
+    onPrimary = Color.White,
     accentSoft = Color(0x261496B3),       // more visible soft accent
     coral = Color(0xFFF26B5E),
     selectedDay = Color(0xFF5EE7FF),   // light primary (primary-300)
@@ -58,12 +62,14 @@ val DarkColors = TapizColors(
     canvasTop = Color(0xFF000000),
     canvasBottom = Color(0xFF000000),
     card = Color(0xCC15171B),
+    surfaceSolid = Color(0xFF15171B),
     cardSubtle = Color(0xB31D2025),
     stroke = Color(0x14FFFFFF),
     shadow = Color(0x59000000),
     // Moderated cyan — clearly visible on black but not glaring/electric.
     primary = Color(0xFF1FA3C0),
     primaryBright = Color(0xFF2BBBD8),
+    onPrimary = Color.Black,
     accentSoft = Color(0x261FA3C0),
     coral = Color(0xFFE0655A),
     selectedDay = Color(0xFF1FA3C0),

@@ -71,7 +71,7 @@ fun SheetOverlay(
                         // scanner sheet) when heightFraction is null.
                         .then(if (heightFraction != null) Modifier.fillMaxHeight(heightFraction) else Modifier)
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                        .background(if (AppColors.isDark) Color(0xFF15171B) else Color.White)
+                        .background(AppColors.surfaceSolid)
                         .clickableNoRipple { /* consume taps inside the sheet */ },
                 ) {
                     Row(

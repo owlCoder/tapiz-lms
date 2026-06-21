@@ -93,7 +93,7 @@ fun NotificationsOverlay(
                         .fillMaxWidth()
                         .fillMaxHeight(0.82f)
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                        .background(if (AppColors.isDark) Color(0xFF15171B) else Color.White)
+                        .background(AppColors.surfaceSolid)
                         .clickableNoRipple { /* consume taps inside the sheet */ },
                 ) {
                     // Header: back arrow + title + "mark all read". No drag handle —

@@ -377,8 +377,7 @@ private fun ToggleChip(label: String, selected: Boolean, isClear: Boolean = fals
     }
     val fg = when {
         isClear -> c.textMuted
-        selected && c.isDark -> Color.Black
-        selected -> Color.White
+        selected -> c.onPrimary
         else -> c.textSecondary
     }
     Row(

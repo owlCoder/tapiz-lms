@@ -9,11 +9,16 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import kotlinx.coroutines.delay
 import site.tapiz.student.data.local.ThemePref
 import site.tapiz.student.ui.components.LocalToast
 import site.tapiz.student.ui.components.ToastController
@@ -32,11 +37,13 @@ private fun rememberAnimatedColors(target: TapizColors): TapizColors {
         canvasTop = c(target.canvasTop),
         canvasBottom = c(target.canvasBottom),
         card = c(target.card),
+        surfaceSolid = c(target.surfaceSolid),
         cardSubtle = c(target.cardSubtle),
         stroke = c(target.stroke),
         shadow = c(target.shadow),
         primary = c(target.primary),
         primaryBright = c(target.primaryBright),
+        onPrimary = c(target.onPrimary),
         accentSoft = c(target.accentSoft),
         coral = c(target.coral),
         selectedDay = c(target.selectedDay),
@@ -66,45 +73,52 @@ fun TapizStudentTheme(
     }
     val colors = if (dark) DarkColors else LightColors
 
+    // Animate semantic tokens first, then feed those same in-flight colours to
+    // Material. This keeps Material surfaces in lockstep with custom surfaces.
+    val animatedColors = rememberAnimatedColors(colors)
+
     val materialScheme = if (dark) {
         darkColorScheme(
-            primary = colors.primary,
-            onPrimary = Color.Black,
-            background = colors.canvasTop,
-            onBackground = colors.textPrimary,
-            surface = colors.card,
-            onSurface = colors.textPrimary,
-            error = colors.coral,
+            primary = animatedColors.primary,
+            onPrimary = animatedColors.onPrimary,
+            background = animatedColors.canvasTop,
+            onBackground = animatedColors.textPrimary,
+            surface = animatedColors.card,
+            onSurface = animatedColors.textPrimary,
+            error = animatedColors.coral,
         )
     } else {
         lightColorScheme(
-            primary = colors.primary,
-            onPrimary = Color.White,
-            background = colors.canvasTop,
-            onBackground = colors.textPrimary,
-            surface = colors.card,
-            onSurface = colors.textPrimary,
-            error = colors.coral,
+            primary = animatedColors.primary,
+            onPrimary = animatedColors.onPrimary,
+            background = animatedColors.canvasTop,
+            onBackground = animatedColors.textPrimary,
+            surface = animatedColors.card,
+            onSurface = animatedColors.textPrimary,
+            error = animatedColors.coral,
         )
     }
 
     val view = LocalView.current
+    var useDarkSystemBars by remember { mutableStateOf(dark) }
+    LaunchedEffect(dark) {
+        delay((Motion.Slow / 2).toLong())
+        useDarkSystemBars = dark
+    }
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
             WindowCompat.setDecorFitsSystemWindows(window, false)
             val controller = WindowCompat.getInsetsController(window, view)
             // Dark icons on the light canvas; light icons on the pitch-black one.
-            controller.isAppearanceLightStatusBars = !dark
-            controller.isAppearanceLightNavigationBars = !dark
+            controller.isAppearanceLightStatusBars = !useDarkSystemBars
+            controller.isAppearanceLightNavigationBars = !useDarkSystemBars
         }
     }
 
     // Animate the semantic tokens so screens cross-fade between themes; the
     // Material scheme + system-bar contrast still swap instantly (they're not
     // read per-frame and a mid-fade bar icon looks worse than a clean switch).
-    val animatedColors = rememberAnimatedColors(colors)
-
     val toast = remember { ToastController() }
     CompositionLocalProvider(
         LocalTapizColors provides animatedColors,
