@@ -75,7 +75,7 @@ fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
             .background(AppColors.coral.copy(alpha = 0.12f))
             .border(1.dp, AppColors.coral.copy(alpha = 0.30f), RoundedCornerShape(16.dp))
             .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.Top,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             Icons.Outlined.ErrorOutline,

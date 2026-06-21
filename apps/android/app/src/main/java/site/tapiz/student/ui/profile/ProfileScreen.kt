@@ -1,6 +1,5 @@
 package site.tapiz.student.ui.profile
 
-import android.widget.Toast
 import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
@@ -46,6 +46,7 @@ import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.GlassTextField
+import site.tapiz.student.ui.components.LocalToast
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.components.SkeletonList
 
@@ -56,9 +57,9 @@ fun ProfileScreen(
     vm: ProfileViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val toast = LocalToast.current
     LaunchedEffect(state.message) {
-        state.message?.let { Toast.makeText(context, it, Toast.LENGTH_SHORT).show(); vm.consumeMessage() }
+        state.message?.let { toast.success(it); vm.consumeMessage() }
     }
 
     Column(
@@ -94,44 +95,78 @@ private fun ProfileContent(state: ProfileUiState, vm: ProfileViewModel, onLogged
         .take(2)
         .joinToString("")
 
+    // Avatar with a soft accent ring + tinted halo, so the identity block reads
+    // as a deliberate header rather than a bare circle.
     Box(
         modifier = Modifier
-            .size(96.dp)
+            .size(104.dp)
             .clip(CircleShape)
-            .background(AppColors.primary),
+            .background(AppColors.accentSoft),
         contentAlignment = Alignment.Center,
     ) {
-        Text(initials, style = MaterialTheme.typography.headlineSmall, color = Color.White, fontWeight = FontWeight.Bold)
+        Box(
+            modifier = Modifier
+                .size(88.dp)
+                .clip(CircleShape)
+                .background(AppColors.primary),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(initials, style = MaterialTheme.typography.headlineSmall, color = Color.White, fontWeight = FontWeight.Bold)
+        }
     }
     Spacer(Modifier.height(14.dp))
-    Text(profile.displayName, style = MaterialTheme.typography.headlineSmall, color = AppColors.textPrimary)
-    profile.email?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary) }
+    Text(
+        profile.displayName,
+        style = MaterialTheme.typography.headlineSmall,
+        color = AppColors.textPrimary,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+    )
+    profile.email?.let {
+        Spacer(Modifier.height(2.dp))
+        Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, textAlign = TextAlign.Center)
+    }
     Spacer(Modifier.height(24.dp))
 
     // Account details (this endpoint returns email / name / group / created date).
     GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(if (state.editing) 14.dp else 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle("Nalog")
                 Spacer(Modifier.weight(1f))
                 if (!state.editing) {
                     Row(
-                        modifier = Modifier.clickableNoRipple(vm::startEdit),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(AppColors.accentSoft)
+                            .clickableNoRipple(vm::startEdit)
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Outlined.Edit, contentDescription = "Izmeni", tint = AppColors.primary, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(4.dp))
+                        Icon(Icons.Outlined.Edit, contentDescription = "Izmeni", tint = AppColors.primary, modifier = Modifier.size(15.dp))
+                        Spacer(Modifier.width(5.dp))
                         Text("Izmeni", style = MaterialTheme.typography.labelLarge, color = AppColors.primary, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
 
             if (state.editing) {
-                GlassTextField(state.editFirstName, vm::setEditFirstName, "Ime")
-                GlassTextField(state.editLastName, vm::setEditLastName, "Prezime")
-                GlassTextField(state.editGrupa, vm::setEditGrupa, "Grupa", keyboardType = KeyboardType.Number)
-                InfoRow("Email", profile.email)  // email not editable here
+                LabeledField("Ime") {
+                    GlassTextField(state.editFirstName, vm::setEditFirstName, "Ime")
+                }
+                LabeledField("Prezime") {
+                    GlassTextField(state.editLastName, vm::setEditLastName, "Prezime")
+                }
+                LabeledField("Grupa") {
+                    GlassTextField(state.editGrupa, vm::setEditGrupa, "Grupa", keyboardType = KeyboardType.Number)
+                }
+                // Email is set at registration and not editable here — show it as a
+                // calm, locked read-only row instead of a jammed inline label.
+                LabeledField("Email") {
+                    ReadOnlyValue(profile.email)
+                }
                 state.saveError?.let { ErrorBanner(it) }
+                Spacer(Modifier.height(2.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassGhostButton(text = "Otkaži", onClick = vm::cancelEdit, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
                     GlassButton(text = "Sačuvaj", onClick = vm::saveProfile, loading = state.saving, loadingText = "Čuvanje…", icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
@@ -154,6 +189,33 @@ private fun ProfileContent(state: ProfileUiState, vm: ProfileViewModel, onLogged
 @Composable
 private fun SectionTitle(text: String) {
     Text(text, style = MaterialTheme.typography.labelLarge, color = AppColors.textMuted)
+}
+
+/** A small muted label stacked above its input — used in profile edit mode. */
+@Composable
+private fun LabeledField(label: String, field: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted)
+        field()
+    }
+}
+
+/** Read-only field surface that visually matches an input but isn't editable. */
+@Composable
+private fun ReadOnlyValue(value: String?) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(AppColors.cardSubtle)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+    ) {
+        Text(
+            value?.takeIf { it.isNotBlank() } ?: "—",
+            style = MaterialTheme.typography.bodyMedium,
+            color = AppColors.textSecondary,
+        )
+    }
 }
 
 @Composable
