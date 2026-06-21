@@ -17,7 +17,6 @@ data class ScoreSubjectRef(
     val id: Int,
     val name: String = "",
     val code: String = "",
-    val absenceThreshold: Int = 0,
 )
 
 @Serializable
@@ -55,8 +54,6 @@ data class ScoreColumn(
 
 @Serializable
 data class ScoreRow(
-    val studentName: String? = null,
-    val indexNumber: String? = null,
     /** Column id → computed cell value (already evaluated server-side). */
     val computedCells: Map<Int, String> = emptyMap(),
 )

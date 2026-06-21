@@ -11,7 +11,7 @@ data class LoginRequest(
 /**
  * Response of `POST /auth/login` and `POST /auth/refresh`.
  * Mirrors the API's LoginResult DTO — most fields are optional because a 2FA
- * challenge returns no token, only [twoFactorRequired]/[tempToken].
+ * challenge returns no token, only [twoFactorRequired]/[twoFactorMethod].
  */
 @Serializable
 data class LoginResponse(
@@ -22,9 +22,6 @@ data class LoginResponse(
     val email: String? = null,
     val twoFactorRequired: Boolean = false,
     val twoFactorMethod: String? = null,
-    val requiresTotpSetup: Boolean = false,
-    val tempToken: String? = null,
-    val facultyLogoUrl: String? = null,
 ) {
     val displayName: String
         get() = listOfNotNull(firstName, lastName).joinToString(" ").ifBlank { email ?: "Student" }

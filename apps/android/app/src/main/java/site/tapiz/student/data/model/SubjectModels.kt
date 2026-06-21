@@ -10,7 +10,6 @@ data class Subject(
     val code: String = "",
     val academicYear: String = "",
     val smer: String = "",
-    val absenceThreshold: Int = 0,
     val isActive: Boolean = true,
     val allowSelfEnrollment: Boolean = false,
 )
