@@ -35,6 +35,9 @@ data class SessionRow(
     val recordedAt: String?,
 )
 
+/** Attendance-status filter applied to the Termini list. */
+enum class TerminFilter { All, Present, Absent }
+
 data class SubjectDetailUiState(
     val loading: Boolean = true,
     /** Subject metadata shown under the title (code · academic year · smer). */
@@ -53,7 +56,26 @@ data class SubjectDetailUiState(
     val bookingSlotIds: Set<Int> = emptySet(),  // in-flight book/cancel, for spinners
     // Quizzes.
     val quizzes: List<QuizSummary> = emptyList(),
-)
+    // Termini filters.
+    /** Selected session type, or null for "all types". */
+    val typeFilter: String? = null,
+    val statusFilter: TerminFilter = TerminFilter.All,
+) {
+    /** Distinct session types present in the list, for the filter chips. */
+    val sessionTypes: List<String>
+        get() = sessions.mapNotNull { it.sessionType?.takeIf(String::isNotBlank) }.distinct()
+
+    /** Sessions after applying the active type + status filters. */
+    val filteredSessions: List<SessionRow>
+        get() = sessions.filter { s ->
+            (typeFilter == null || s.sessionType == typeFilter) &&
+                when (statusFilter) {
+                    TerminFilter.All -> true
+                    TerminFilter.Present -> s.attended
+                    TerminFilter.Absent -> !s.attended
+                }
+        }
+}
 
 @HiltViewModel
 class SubjectDetailViewModel @Inject constructor(
@@ -92,7 +114,8 @@ class SubjectDetailViewModel @Inject constructor(
 
     fun load(subjectId: Int) {
         currentSubjectId = subjectId
-        _state.update { it.copy(loading = true, error = null) }
+        // Reset filters so they don't carry over from a previously viewed subject.
+        _state.update { it.copy(loading = true, error = null, typeFilter = null, statusFilter = TerminFilter.All) }
         viewModelScope.launch {
             // Resolve subject metadata (academic year, smer) from the cached
             // enrolled list so the header can show it under the name.
@@ -136,6 +159,12 @@ class SubjectDetailViewModel @Inject constructor(
             _state.update { it.copy(loading = false) }
         }
     }
+
+    /** Filter Termini by session type (null clears the type filter). */
+    fun setTypeFilter(type: String?) = _state.update { it.copy(typeFilter = type) }
+
+    /** Filter Termini by attendance status. */
+    fun setStatusFilter(filter: TerminFilter) = _state.update { it.copy(statusFilter = filter) }
 
     private suspend fun loadOfficeHours(subjectId: Int) {
         val slots = (officeHoursRepo.slots(subjectId) as? Outcome.Success)?.data ?: emptyList()

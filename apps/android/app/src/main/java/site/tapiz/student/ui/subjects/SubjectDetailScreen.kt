@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import android.widget.Toast
@@ -49,6 +50,7 @@ import site.tapiz.student.ui.components.AppTopBar
 import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
+import site.tapiz.student.ui.components.FilterChip
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.SkeletonList
@@ -111,8 +113,30 @@ fun SubjectDetailScreen(
         // Sessions / termini
         if (!state.loading && state.sessions.isNotEmpty()) {
             item { SectionHeader("Termini", Icons.Outlined.EventNote) }
-            items(state.sessions, key = { "session-${it.sessionId}" }) { session ->
-                SessionRow(session)
+            item {
+                TerminFilters(
+                    types = state.sessionTypes,
+                    typeFilter = state.typeFilter,
+                    statusFilter = state.statusFilter,
+                    onType = vm::setTypeFilter,
+                    onStatus = vm::setStatusFilter,
+                )
+            }
+            val visible = state.filteredSessions
+            if (visible.isEmpty()) {
+                item {
+                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            "Nema termina za izabrani filter.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AppColors.textMuted,
+                        )
+                    }
+                }
+            } else {
+                items(visible, key = { "session-${it.sessionId}" }) { session ->
+                    SessionRow(session)
+                }
             }
         }
 
@@ -148,6 +172,36 @@ fun SubjectDetailScreen(
                     busy = slot.id in state.bookingSlotIds,
                     onToggle = { vm.toggleBooking(slot) },
                 )
+            }
+        }
+    }
+}
+
+/**
+ * Filter controls for the Termini list: a status row (all / present / absent)
+ * and a horizontally scrollable session-type row. Type chips appear only when a
+ * subject actually has more than one type, to avoid a redundant single chip.
+ */
+@Composable
+private fun TerminFilters(
+    types: List<String>,
+    typeFilter: String?,
+    statusFilter: TerminFilter,
+    onType: (String?) -> Unit,
+    onStatus: (TerminFilter) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip("Svi", statusFilter == TerminFilter.All) { onStatus(TerminFilter.All) }
+            FilterChip("Prisutan", statusFilter == TerminFilter.Present) { onStatus(TerminFilter.Present) }
+            FilterChip("Izostao", statusFilter == TerminFilter.Absent) { onStatus(TerminFilter.Absent) }
+        }
+        if (types.size > 1) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item { FilterChip("Svi tipovi", typeFilter == null) { onType(null) } }
+                items(types, key = { it }) { type ->
+                    FilterChip(type, typeFilter == type) { onType(type) }
+                }
             }
         }
     }

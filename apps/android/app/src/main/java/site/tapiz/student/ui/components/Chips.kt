@@ -2,6 +2,7 @@ package site.tapiz.student.ui.components
 
 import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -14,6 +15,38 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 enum class ChipTone { Success, Info, Danger, Neutral, Muted }
+
+/**
+ * Selectable filter pill. Selected = filled brand accent; unselected = subtle
+ * surface with a hairline border. Used for the Termini type/status filters.
+ */
+@Composable
+fun FilterChip(
+    label: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val c = AppColors
+    val bg = if (selected) c.primary else c.cardSubtle
+    val fg = when {
+        selected && c.isDark -> Color.Black
+        selected -> Color.White
+        else -> c.textSecondary
+    }
+    Text(
+        text = label,
+        color = fg,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.SemiBold,
+        modifier = modifier
+            .clip(RoundedCornerShape(50))
+            .background(bg)
+            .then(if (!selected) Modifier.border(1.dp, c.stroke, RoundedCornerShape(50)) else Modifier)
+            .clickableNoRipple(onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+    )
+}
 
 /** Small rounded status pill (e.g. "Active" / "Pending"), like the reference. */
 @Composable
