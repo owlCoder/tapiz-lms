@@ -18,6 +18,9 @@ class SessionManager @Inject constructor(
     private val scoreRepository: ScoreRepository,
     private val institutionRepository: InstitutionRepository,
     private val entitlementsRepository: EntitlementsRepository,
+    private val assistantSubjectsRepository: AssistantSubjectsRepository,
+    private val assistantAttendanceRepository: AssistantAttendanceRepository,
+    private val assistantReadRepository: AssistantReadRepository,
 ) {
     suspend fun clear() {
         studentRepository.clearCache()
@@ -28,6 +31,9 @@ class SessionManager @Inject constructor(
         scoreRepository.clearCache()
         institutionRepository.clearCache()
         entitlementsRepository.clearCache()
+        assistantSubjectsRepository.clearCache()
+        assistantAttendanceRepository.clearCache()
+        assistantReadRepository.clearCache()
         offlineCache.clear()
         tokenStore.clear()
     }

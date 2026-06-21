@@ -2,7 +2,12 @@ package rs.tapizlms.app.data.model
 
 import kotlinx.serialization.Serializable
 
-/** A subject as returned by `GET /subjects/enrolled` and `/subjects/browsable`. */
+/**
+ * A subject. The student endpoints (`GET /subjects/enrolled`, `/subjects/browsable`)
+ * send the core fields; the assistant endpoints (`GET /subjects/my`, `/my/inactive`,
+ * `PATCH /subjects/:id`) additionally send the management fields below. All extra
+ * fields default so the same tolerant DTO serves both roles.
+ */
 @Serializable
 data class Subject(
     val id: Int,
@@ -12,6 +17,21 @@ data class Subject(
     val smer: String = "",
     val isActive: Boolean = true,
     val allowSelfEnrollment: Boolean = false,
+    // ── Assistant-only management fields (absent on student responses) ──────────
+    val absenceThreshold: Int = 0,
+    val sessionTypeLimits: Map<String, Int> = emptyMap(),
+)
+
+/** Body for `PATCH /subjects/:id` (assistant edit — all fields optional/partial). */
+@Serializable
+data class UpdateSubjectRequest(
+    val name: String? = null,
+    val code: String? = null,
+    val academicYear: String? = null,
+    val absenceThreshold: Int? = null,
+    val sessionTypeLimits: Map<String, Int>? = null,
+    val smer: String? = null,
+    val allowSelfEnrollment: Boolean? = null,
 )
 
 /**
