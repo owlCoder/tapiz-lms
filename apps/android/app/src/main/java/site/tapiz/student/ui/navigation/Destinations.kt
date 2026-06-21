@@ -20,7 +20,6 @@ object Routes {
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
-    const val NOTIFICATIONS = "notifications"
     const val NEWS = "news"
     const val CHANGE_PASSWORD = "change-password"
     const val SECURITY = "security"

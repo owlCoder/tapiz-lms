@@ -36,7 +36,7 @@ import site.tapiz.student.ui.auth.ChangePasswordScreen
 import site.tapiz.student.ui.home.HomeScreen
 import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
-import site.tapiz.student.ui.notifications.NotificationsScreen
+import site.tapiz.student.ui.notifications.NotificationsOverlay
 import site.tapiz.student.ui.profile.ProfileScreen
 import site.tapiz.student.ui.quiz.QuizAttemptScreen
 import site.tapiz.student.ui.scores.ScoresScreen
@@ -64,12 +64,15 @@ fun MainScaffold(
     val showBar = currentRoute in TabItem.entries.map { it.route }
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
 
-    // Command-palette search overlay (opened from the Home top-bar icon).
+    // Command-palette search + notifications overlays (Home top-bar icons).
     var searchOpen by rememberSaveable { mutableStateOf(false) }
+    var notifOpen by rememberSaveable { mutableStateOf(false) }
 
-    // Refresh the bell badge whenever we return to a tab (e.g. after viewing /
-    // marking notifications) so it reflects the latest unread state.
+    // Refresh the bell badge whenever we return to a tab so it reflects the
+    // latest unread state, and again when the notifications sheet closes (the
+    // user may have marked items read inside it).
     LaunchedEffect(currentRoute) { if (currentRoute != null) badgeVm.refresh() }
+    LaunchedEffect(notifOpen) { if (!notifOpen) badgeVm.refresh() }
 
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
 
@@ -89,9 +92,9 @@ fun MainScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen) 14.dp else 0.dp,
         animationSpec = tween(200),
-        label = "searchBackdropBlur",
+        label = "overlayBackdropBlur",
     )
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -113,7 +116,7 @@ fun MainScaffold(
                     onScan = onScan,
                     onGoSubjects = { selectTab(Routes.SUBJECTS) },
                     onGoAttendance = { selectTab(Routes.ATTENDANCE) },
-                    onNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
+                    onNotifications = { notifOpen = true },
                     onAvatar = { navController.navigate(Routes.PROFILE) },
                     onOpenNews = { navController.navigate(Routes.NEWS) },
                     onGoScores = { navController.navigate(Routes.SCORES) },
@@ -139,17 +142,6 @@ fun MainScaffold(
                 popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
             ) {
                 AboutScreen(onBack = { navController.popBackStack() })
-            }
-
-            // Notifications open from the bell in the top bar — slide-in detail.
-            composable(
-                Routes.NOTIFICATIONS,
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
-            ) {
-                NotificationsScreen(onBack = { navController.popBackStack() })
             }
 
             // Ecosystem news — opens from the Home "Novosti" section.
@@ -268,6 +260,12 @@ fun MainScaffold(
             visible = searchOpen,
             onDismiss = { searchOpen = false },
             onOpenSubject = { openSubject(it.id, it.name) },
+        )
+
+        // Notifications bottom-sheet — slides up over a blurred backdrop.
+        NotificationsOverlay(
+            visible = notifOpen,
+            onDismiss = { notifOpen = false },
         )
     }
 }
