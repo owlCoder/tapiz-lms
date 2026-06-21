@@ -1,13 +1,17 @@
 package site.tapiz.student.ui.components
 
 import site.tapiz.student.ui.theme.AppColors
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,11 +38,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 
@@ -114,7 +123,54 @@ fun GlassGhostButton(
     }
 }
 
-/** Frosted input field on the light canvas. */
+/**
+ * A small 3-segment password-strength meter (0 = empty, 1 weak … 3 strong).
+ * Segments fill and warm from coral → primary as the score rises.
+ */
+@Composable
+fun PasswordStrengthMeter(strength: Int, modifier: Modifier = Modifier) {
+    val label = when (strength) {
+        0 -> ""
+        1 -> "Slaba"
+        2 -> "Solidna"
+        else -> "Jaka"
+    }
+    val tint = when (strength) {
+        0, 1 -> AppColors.coral
+        2 -> AppColors.primary.copy(alpha = 0.7f)
+        else -> AppColors.primary
+    }
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            repeat(3) { i ->
+                val filled = i < strength
+                val c by animateColorAsState(if (filled) tint else AppColors.stroke, label = "pwSeg")
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(c),
+                )
+            }
+        }
+        if (label.isNotEmpty()) {
+            Spacer(Modifier.width(10.dp))
+            Text(label, style = MaterialTheme.typography.labelSmall, color = tint, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+/**
+ * Frosted input field on the light canvas.
+ *
+ * Interactivity: a roomier min height, a focus border that animates thicker +
+ * to primary, and IME-action wiring ([imeAction] + [onImeAction]) so callers
+ * can chain fields with "Next" and submit with "Done" for a fluid keyboard flow.
+ */
 @Composable
 fun GlassTextField(
     value: String,
@@ -124,9 +180,21 @@ fun GlassTextField(
     isPassword: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
     singleLine: Boolean = true,
+    imeAction: ImeAction = ImeAction.Default,
+    onImeAction: (() -> Unit)? = null,
 ) {
     var visible by remember { mutableStateOf(false) }
+    var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(18.dp)
+    val focus = LocalFocusManager.current
+
+    // Animate the focus affordance: border thickens and warms to primary, so the
+    // active field reads clearly without a jarring snap.
+    val borderWidth by animateDpAsState(if (focused) 1.8.dp else 1.dp, label = "fieldBorder")
+    val borderColor by animateColorAsState(
+        if (focused) AppColors.primary else AppColors.stroke,
+        label = "fieldBorderColor",
+    )
 
     // Use a placeholder instead of a floating label so there's no white "notch"
     // cut into the border on focus — just the text on the field's surface.
@@ -137,7 +205,16 @@ fun GlassTextField(
         singleLine = singleLine,
         textStyle = LocalTextStyle.current.copy(color = AppColors.textPrimary),
         visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
-        keyboardOptions = KeyboardOptions(keyboardType = if (isPassword) KeyboardType.Password else keyboardType),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
+            imeAction = imeAction,
+        ),
+        keyboardActions = KeyboardActions(
+            onNext = { focus.moveFocus(FocusDirection.Down) },
+            onDone = { focus.clearFocus(); onImeAction?.invoke() },
+            onGo = { onImeAction?.invoke() },
+            onSend = { onImeAction?.invoke() },
+        ),
         trailingIcon = if (isPassword) {
             {
                 IconButton(onClick = { visible = !visible }) {
@@ -153,14 +230,20 @@ fun GlassTextField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = AppColors.cardSubtle,
             unfocusedContainerColor = AppColors.cardSubtle,
-            focusedBorderColor = AppColors.primary,
-            unfocusedBorderColor = AppColors.stroke,
+            // Border is drawn by our animated overlay; keep the field's own
+            // border transparent so the two don't double up.
+            focusedBorderColor = Color.Transparent,
+            unfocusedBorderColor = Color.Transparent,
             cursorColor = AppColors.primary,
             focusedTextColor = AppColors.textPrimary,
             unfocusedTextColor = AppColors.textPrimary,
             focusedPlaceholderColor = AppColors.textMuted,
             unfocusedPlaceholderColor = AppColors.textMuted,
         ),
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 58.dp)
+            .border(borderWidth, borderColor, shape)
+            .onFocusChanged { focused = it.isFocused },
     )
 }

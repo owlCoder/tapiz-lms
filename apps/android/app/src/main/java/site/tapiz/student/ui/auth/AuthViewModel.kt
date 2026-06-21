@@ -29,6 +29,8 @@ class AuthViewModel @Inject constructor(
 
     fun clearError() = _state.update { it.copy(error = null) }
 
+    fun showError(message: String) = _state.update { it.copy(error = message) }
+
     fun login(email: String, password: String, onLoggedIn: () -> Unit) {
         if (email.isBlank() || password.isBlank()) {
             _state.update { it.copy(error = "Unesite email i lozinku.") }
