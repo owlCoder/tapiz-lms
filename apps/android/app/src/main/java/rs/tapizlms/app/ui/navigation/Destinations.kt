@@ -40,6 +40,20 @@ object Routes {
 
     const val A_SUBJECT_ATTENDANCE = "a/attendance/{subjectId}/{subjectName}"
     fun assistantSubjectAttendance(id: Int, name: String) = "a/attendance/$id/$name"
+
+    const val A_SUBJECT_SCORES = "a/scores/{subjectId}/{subjectName}"
+    fun assistantSubjectScores(id: Int, name: String) = "a/scores/$id/$name"
+
+    const val A_SUBJECT_ANALYTICS = "a/analytics/{subjectId}/{subjectName}"
+    fun assistantSubjectAnalytics(id: Int, name: String) = "a/analytics/$id/$name"
+
+    const val A_FORMS = "a/forms"
+    const val A_FORM_DETAIL = "a/forms/{formId}/{formTitle}"
+    fun assistantFormDetail(id: Int, title: String) = "a/forms/$id/$title"
+
+    // Shared account screens reachable from the assistant settings tab.
+    const val A_ABOUT = "a/about"
+    const val A_SECURITY = "a/security"
 }
 
 /**
