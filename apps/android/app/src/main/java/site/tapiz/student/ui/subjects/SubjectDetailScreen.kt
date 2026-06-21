@@ -53,12 +53,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import site.tapiz.student.core.DateFormat
@@ -140,20 +142,24 @@ fun SubjectDetailScreen(
         }
 
         if (!state.loading) {
-            // Icon tab bar — only offer tabs that have content (Termini/Materijali always).
-            item {
+            // Tab bar is sticky so it stays visible as the user scrolls through
+            // a long Termini list without needing to scroll back to the top.
+            stickyHeader(key = "tab-bar") {
                 SubjectTabBar(
                     selected = tab,
                     showQuizzes = state.quizzes.isNotEmpty(),
                     showSlots = state.slots.isNotEmpty(),
                     onSelect = { tab = it },
+                    modifier = Modifier
+                        .zIndex(1f)
+                        .background(AppColors.canvasTop)
+                        .padding(bottom = 4.dp),
                 )
             }
 
-            // Termini keeps its sticky search/filter header; render it outside the
-            // AnimatedContent so it stays pinned while scrolling.
+            // Search + filter bar, pinned below the tab bar while scrolling.
             if (tab == SubjectTab.Termini && state.sessions.isNotEmpty()) {
-                stickyHeader {
+                stickyHeader(key = "termin-controls") {
                     TerminControls(
                         query = state.terminQuery,
                         onQuery = vm::setTerminQuery,
@@ -163,6 +169,7 @@ fun SubjectDetailScreen(
                         onToggleType = vm::toggleTypeFilter,
                         onToggleStatus = vm::toggleStatusFilter,
                         onClear = vm::clearTerminFilters,
+                        modifier = Modifier.zIndex(1f).shadow(elevation = 2.dp, spotColor = Color.Transparent),
                     )
                 }
             }
