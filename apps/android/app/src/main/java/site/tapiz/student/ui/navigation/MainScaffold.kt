@@ -36,9 +36,10 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import site.tapiz.student.core.rememberIsOnline
 import site.tapiz.student.ui.attendance.AttendanceScreen
-import site.tapiz.student.ui.attendance.ScanScreen
+import site.tapiz.student.ui.attendance.ScanSheetContent
 import site.tapiz.student.ui.auth.ChangePasswordOverlay
 import site.tapiz.student.ui.components.OfflineBanner
+import site.tapiz.student.ui.components.SheetOverlay
 import site.tapiz.student.ui.home.HomeScreen
 import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
@@ -110,7 +111,7 @@ fun MainScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || scanOpen) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -282,16 +283,16 @@ fun MainScaffold(
             onDismiss = { changePasswordOpen = false },
         )
 
-        // QR scanner — a full-bleed overlay (camera fills it) above the blurred
-        // backdrop, opened from the bottom bar action / Home / Attendance /
-        // Settings (login QR). Fades in/out; dismiss returns to the current tab.
-        AnimatedVisibility(
+        // QR scanner — a bottom-sheet overlay (bounded camera + status cards),
+        // opened from Home / Attendance check-in / Settings login QR. Both the
+        // attendance check-in and the web-login flows share this one sheet.
+        SheetOverlay(
             visible = scanOpen,
-            enter = fadeIn(Motion.enterTween(Motion.Normal)) + scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.96f),
-            exit = fadeOut(Motion.exitTween(Motion.Fast)),
-            modifier = Modifier.fillMaxSize(),
+            title = "QR skener",
+            onDismiss = { scanOpen = false },
+            heightFraction = null,  // wrap the compact scanner content (not full height)
         ) {
-            ScanScreen(onDone = { scanOpen = false })
+            ScanSheetContent(onDone = { scanOpen = false })
         }
 
         // Offline strip — slides down from the top edge only while there's no

@@ -14,23 +14,20 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.HourglassEmpty
@@ -59,14 +56,19 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import site.tapiz.student.ui.components.CircleIconButton
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
 import java.util.concurrent.Executors
 
+/**
+ * QR scanner body for a bottom-sheet overlay: a bounded, rounded camera preview
+ * with the scan frame on top, and the status / result / login-approve cards
+ * stacked beneath it. The sheet chrome (scrim, slide-up, back arrow + title) is
+ * provided by [SheetOverlay] in MainScaffold, so this content has no top bar.
+ */
 @Composable
-fun ScanScreen(
+fun ScanSheetContent(
     onDone: () -> Unit,
     vm: ScanViewModel = hiltViewModel(),
 ) {
@@ -96,111 +98,80 @@ fun ScanScreen(
         if (!hasPermission) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        // Camera lives in a bounded, rounded box (only while actively scanning &
+        // permitted). The scan frame + a soft top/bottom scrim sit on top.
         if (hasPermission && status == ScanStatus.Scanning) {
-            CameraPreview(onQr = vm::onQrDetected)
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(Color.Black.copy(alpha = 0.42f), Color.Transparent, Color.Black.copy(alpha = 0.58f))
-                        )
-                    )
-            )
             Box(
                 modifier = Modifier
-                    .size(248.dp)
-                    .align(Alignment.Center)
-                    .border(2.dp, Color.White.copy(alpha = 0.92f), RoundedCornerShape(32.dp)),
-            )
-        }
-
-        // Top bar: back button + centered title in one row, so the title card no
-        // longer sits under the back button (the previous overlap). The back
-        // button stays available even without permission so the student can leave.
-        Row(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CircleIconButton(
-                icon = Icons.Outlined.ChevronLeft,
-                onClick = onDone,
-                contentDescription = "Nazad",
-            )
-            if (hasPermission && status == ScanStatus.Scanning) {
-                GlassCard(
-                    modifier = Modifier.weight(1f).padding(start = 12.dp),
-                    shape = RoundedCornerShape(20.dp),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 12.dp),
-                ) {
-                    Text(
-                        "QR skener",
-                        color = AppColors.textPrimary,
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            } else {
-                Spacer(Modifier.weight(1f))
+                    .fillMaxWidth()
+                    .height(248.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color.Black),
+            ) {
+                CameraPreview(onQr = vm::onQrDetected, modifier = Modifier.fillMaxSize())
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.Black.copy(alpha = 0.32f), Color.Transparent, Color.Black.copy(alpha = 0.42f))
+                            )
+                        )
+                )
+                Box(
+                    modifier = Modifier
+                        .size(168.dp)
+                        .align(Alignment.Center)
+                        .border(2.dp, Color.White.copy(alpha = 0.92f), RoundedCornerShape(28.dp)),
+                )
             }
         }
 
-        // Status / result overlay
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            when (val s = status) {
-                ScanStatus.Scanning -> {
-                    if (!hasPermission) {
-                        GlassCard(modifier = Modifier.fillMaxWidth()) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                StatusIcon(Icons.Outlined.CameraAlt, AppColors.primary)
-                                Text(
-                                    "Potrebna je dozvola za kameru",
-                                    color = AppColors.textPrimary,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    textAlign = TextAlign.Center,
-                                )
-                                Text(
-                                    "Kamera se koristi samo za očitavanje QR koda na času.",
-                                    color = AppColors.textMuted,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    textAlign = TextAlign.Center,
-                                )
-                                GlassButton("Dozvoli kameru", onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, icon = Icons.Outlined.CameraAlt)
-                            }
-                        }
-                    } else {
-                        GlassCard(modifier = Modifier.fillMaxWidth()) {
+        // Status / result section.
+        when (val s = status) {
+            ScanStatus.Scanning -> {
+                if (!hasPermission) {
+                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            StatusIcon(Icons.Outlined.CameraAlt, AppColors.primary)
                             Text(
-                                "Postavi QR kod unutar okvira",
-                                color = AppColors.textSecondary,
-                                style = MaterialTheme.typography.bodyLarge,
+                                "Potrebna je dozvola za kameru",
+                                color = AppColors.textPrimary,
+                                style = MaterialTheme.typography.titleMedium,
                                 textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth(),
                             )
+                            Text(
+                                "Kamera se koristi samo za očitavanje QR koda na času.",
+                                color = AppColors.textMuted,
+                                style = MaterialTheme.typography.bodyMedium,
+                                textAlign = TextAlign.Center,
+                            )
+                            GlassButton("Dozvoli kameru", onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, icon = Icons.Outlined.CameraAlt)
                         }
                     }
+                } else {
+                    Text(
+                        "Postavi QR kod unutar okvira",
+                        color = AppColors.textSecondary,
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
-                ScanStatus.Submitting -> ResultCard("Obrađujem…", AppColors.primary, Icons.Outlined.HourglassEmpty, onDone, vm::reset, showRetry = false)
-                is ScanStatus.LoginPrompt -> LoginApproveCard(
-                    onApprove = { vm.confirmLogin(s.token) },
-                    onCancel = vm::reset,
-                )
-                is ScanStatus.Success -> ResultCard(s.message, AppColors.mint, Icons.Outlined.CheckCircle, onDone, vm::reset, showRetry = false, showClose = true)
-                is ScanStatus.Error -> ResultCard(s.message, AppColors.coral, Icons.Outlined.ErrorOutline, onDone, vm::reset, showRetry = true, showClose = true)
             }
+            ScanStatus.Submitting -> ResultCard("Obrađujem…", AppColors.primary, Icons.Outlined.HourglassEmpty, onDone, vm::reset, showRetry = false)
+            is ScanStatus.LoginPrompt -> LoginApproveCard(
+                onApprove = { vm.confirmLogin(s.token) },
+                onCancel = vm::reset,
+            )
+            is ScanStatus.Success -> ResultCard(s.message, AppColors.mint, Icons.Outlined.CheckCircle, onDone, vm::reset, showRetry = false, showClose = true)
+            is ScanStatus.Error -> ResultCard(s.message, AppColors.coral, Icons.Outlined.ErrorOutline, onDone, vm::reset, showRetry = true, showClose = true)
         }
     }
 }
@@ -261,7 +232,7 @@ private fun StatusIcon(icon: ImageVector, color: Color) {
 }
 
 @Composable
-private fun CameraPreview(onQr: (String) -> Unit) {
+private fun CameraPreview(onQr: (String) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
@@ -272,7 +243,7 @@ private fun CameraPreview(onQr: (String) -> Unit) {
     }
 
     AndroidView(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier,
         factory = { previewView },
         update = { view ->
             val providerFuture = ProcessCameraProvider.getInstance(context)

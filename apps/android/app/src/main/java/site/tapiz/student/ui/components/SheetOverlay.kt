@@ -43,7 +43,8 @@ fun SheetOverlay(
     visible: Boolean,
     title: String,
     onDismiss: () -> Unit,
-    heightFraction: Float = 0.82f,
+    /** Fixed sheet height as a fraction of the screen, or null to wrap content. */
+    heightFraction: Float? = 0.82f,
     content: @Composable () -> Unit,
 ) {
     AnimatedVisibility(
@@ -66,7 +67,9 @@ fun SheetOverlay(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight(heightFraction)
+                        // Fixed fraction, or wrap to content (e.g. the compact QR
+                        // scanner sheet) when heightFraction is null.
+                        .then(if (heightFraction != null) Modifier.fillMaxHeight(heightFraction) else Modifier)
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
                         .background(if (AppColors.isDark) Color(0xFF15171B) else Color.White)
                         .clickableNoRipple { /* consume taps inside the sheet */ },
