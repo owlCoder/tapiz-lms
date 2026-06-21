@@ -30,8 +30,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -73,10 +75,19 @@ fun LoginScreen(
     // Forgot-password is a bottom-sheet overlay (like notifications), not a route.
     var forgotOpen by rememberSaveable { mutableStateOf(false) }
 
+    // Soft-blur the form behind the reset sheet, matching the overlay backdrop
+    // language used across the authenticated area (no-op below API 31).
+    val backdropBlur by animateDpAsState(
+        targetValue = if (forgotOpen) 14.dp else 0.dp,
+        animationSpec = Motion.enterTween(200),
+        label = "loginBackdropBlur",
+    )
+
   Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .blur(backdropBlur)
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
             .navigationBarsPadding()

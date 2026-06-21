@@ -1,10 +1,6 @@
 package site.tapiz.student.ui.quiz
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -41,8 +37,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -52,7 +48,9 @@ import site.tapiz.student.ui.components.AppTopBar
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.LoadingState
+import site.tapiz.student.ui.components.SheetOverlay
 import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.clickableNoRipple
@@ -82,7 +80,16 @@ fun QuizAttemptScreen(
 private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, onBack: () -> Unit) {
     var showConfirm by remember { mutableStateOf(false) }
 
+    // Soft-blur the questions behind the confirmation sheet, matching the overlay
+    // backdrop language used across the app (no-op below API 31).
+    val backdropBlur by animateDpAsState(
+        targetValue = if (showConfirm) 14.dp else 0.dp,
+        animationSpec = Motion.enterTween(200),
+        label = "quizBackdropBlur",
+    )
+
     Box(Modifier.fillMaxSize()) {
+      Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 52.dp, bottom = 120.dp),
@@ -122,27 +129,14 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
                 .padding(horizontal = 20.dp, vertical = 16.dp)
                 .navigationBarsPadding(),
         )
+      }
 
-        // Dim scrim
-        AnimatedVisibility(
+        // Confirmation sheet (canonical overlay chrome).
+        SheetOverlay(
             visible = showConfirm,
-            enter = fadeIn(Motion.enterTween(200)),
-            exit = fadeOut(Motion.exitTween(180)),
-        ) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.45f))
-                    .clickableNoRipple { showConfirm = false },
-            )
-        }
-
-        // Confirmation bottom sheet
-        AnimatedVisibility(
-            visible = showConfirm,
-            modifier = Modifier.align(Alignment.BottomCenter),
-            enter = slideInVertically(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)),
-            exit = slideOutVertically(Motion.exitTween(220)) { it } + fadeOut(Motion.exitTween(180)),
+            title = "Predaj kviz",
+            onDismiss = { showConfirm = false },
+            heightFraction = null,
         ) {
             QuizSubmitSheet(
                 title = state.title.ifBlank { "Kviz" },
@@ -168,23 +162,16 @@ private fun QuizSubmitSheet(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-            .background(AppColors.card)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-            .padding(horizontal = 20.dp, vertical = 24.dp)
-            .navigationBarsPadding(),
+            .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // Header
+        // Quiz name (the sheet title "Predaj kviz" is provided by SheetOverlay).
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(
                 modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Quiz, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
-            Column(Modifier.weight(1f)) {
-                Text("Predaj kviz", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
-                Text(title, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, maxLines = 1)
-            }
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary, maxLines = 2, modifier = Modifier.weight(1f))
         }
 
         // Summary
@@ -210,7 +197,7 @@ private fun QuizSubmitSheet(
 
         // Actions
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            GlassButton(
+            GlassGhostButton(
                 text = "Odustani",
                 onClick = onCancel,
                 icon = Icons.Outlined.Close,
