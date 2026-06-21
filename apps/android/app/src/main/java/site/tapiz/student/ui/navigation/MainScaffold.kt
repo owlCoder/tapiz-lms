@@ -1,5 +1,6 @@
 package site.tapiz.student.ui.navigation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -7,10 +8,12 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,8 +33,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import site.tapiz.student.core.rememberIsOnline
 import site.tapiz.student.ui.attendance.AttendanceScreen
 import site.tapiz.student.ui.auth.ChangePasswordScreen
+import site.tapiz.student.ui.components.OfflineBanner
 import site.tapiz.student.ui.home.HomeScreen
 import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
@@ -267,5 +272,17 @@ fun MainScaffold(
             visible = notifOpen,
             onDismiss = { notifOpen = false },
         )
+
+        // Offline strip — slides down from the top edge only while there's no
+        // internet, so reads silently degrade to cached data instead of failing.
+        val online by rememberIsOnline()
+        AnimatedVisibility(
+            visible = !online,
+            enter = slideInVertically(Motion.enterTween(Motion.Normal)) { -it } + fadeIn(Motion.enterTween(Motion.Normal)),
+            exit = slideOutVertically(Motion.exitTween(Motion.Fast)) { -it } + fadeOut(Motion.exitTween(Motion.Fast)),
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
+        ) {
+            OfflineBanner()
+        }
     }
 }
