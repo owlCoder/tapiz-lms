@@ -32,6 +32,8 @@ import site.tapiz.student.data.model.Faculty
 import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.ScanRequest
+import site.tapiz.student.data.model.StudentScoreSubject
+import site.tapiz.student.data.model.StudentSheetView
 import site.tapiz.student.data.model.StudyProgram
 import site.tapiz.student.data.model.Toggle2faRequest
 import site.tapiz.student.data.model.TotpConfirmRequest
@@ -125,6 +127,13 @@ interface TapizApi {
 
     @POST("attendance/scan")
     suspend fun scanAttendance(@Body body: ScanRequest): MessageResponse
+
+    // ---- Score sheets (Moji poeni) ----
+    @GET("score-sheets/student/subjects")
+    suspend fun studentScoreSubjects(): List<StudentScoreSubject>
+
+    @GET("score-sheets/student/sheet/{sheetId}")
+    suspend fun studentScoreSheet(@Path("sheetId") sheetId: Int): StudentSheetView
 
     // ---- Notifications ----
     @GET("notifications")
