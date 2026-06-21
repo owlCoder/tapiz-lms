@@ -162,7 +162,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.post("/request-password-reset", async (c) => {
     const body = await parseBody(c, requestPasswordResetSchema);
-    await svc.requestPasswordReset(body.email, body.app ?? false);
+    await svc.requestPasswordReset(body.email);
     return c.json({ message: "Ako email postoji, link za reset je poslat" });
   });
 

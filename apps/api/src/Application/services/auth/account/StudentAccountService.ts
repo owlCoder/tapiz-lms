@@ -12,7 +12,7 @@ import type { IStudyProgramRepository } from "../../../../Domain/repositories/in
 import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { runInBackground } from "../../../../Infrastructure/background/backgroundTask";
 import { randomBytes } from "crypto";
-import { SALT_ROUNDS, CLIENT_URL, APP_RESET_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
+import { SALT_ROUNDS, CLIENT_URL, ALLOWED_STUDENT_EMAIL_SUFFIXES } from "../../../../shared/config";
 
 function generateTemporaryPassword(): string {
   return randomBytes(12).toString("base64url");
@@ -163,18 +163,15 @@ export class StudentAccountService implements IStudentAccountService {
     return Ok(undefined);
   }
 
-  async requestPasswordReset(email: string, app = false): Promise<Result<void>> {
+  async requestPasswordReset(email: string): Promise<Result<void>> {
     const emailResult = await this.studentRepo.findByEmail(email);
     if (!emailResult.ok) return emailResult;
     if (!emailResult.value) return Ok(undefined); // silent — ne otkrivamo da email ne postoji
     const token = crypto.randomUUID();
     const valkey = getValkeyClient();
     await valkey.setex(`pwd-reset:${token}`, 1800, JSON.stringify({ email, role: "student" }));
-    // From the mobile app, link to the app deep link so the reset form opens
-    // in-app with the token; otherwise link to the web client.
-    const resetLink = app
-      ? `${APP_RESET_URL}?token=${token}`
-      : `${CLIENT_URL}/reset-password?token=${token}`;
+    // Reset always goes through the web client; the app just triggers the email.
+    const resetLink = `${CLIENT_URL}/reset-password?token=${token}`;
     // Non-blocking: mail-api can take up to 15s; waitUntil keeps the Vercel
     // invocation alive after the response so the send still completes.
     runInBackground("password-reset-email", this.emailService.sendPasswordResetLink(email, resetLink));

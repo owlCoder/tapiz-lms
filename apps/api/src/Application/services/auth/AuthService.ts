@@ -57,12 +57,11 @@ export class AuthService implements IAuthService {
   updateAssistantProfile(assistantId: number, dto: UpdateAssistantProfileDto): Promise<Result<void>> { return this.assistantAccountService.updateProfile(assistantId, dto); }
   deactivateAssistant(assistantId: number, password: string): Promise<Result<void>> { return this.assistantAccountService.deactivate(assistantId, password); }
 
-  async requestPasswordReset(email: string, app = false): Promise<Result<void>> {
+  async requestPasswordReset(email: string): Promise<Result<void>> {
     // Unknown emails already resolve to Ok inside each service (anti-enumeration);
     // an Err here is a real infrastructure failure and must not look like success.
-    // `app` only affects the student email's link target (deep link vs. web).
     const [studentResult, assistantResult] = await Promise.all([
-      this.studentAccountService.requestPasswordReset(email, app),
+      this.studentAccountService.requestPasswordReset(email),
       this.assistantAccountService.requestPasswordReset(email),
     ]);
     if (!studentResult.ok) return studentResult;

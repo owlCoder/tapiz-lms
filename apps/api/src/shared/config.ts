@@ -17,9 +17,6 @@ export const JWT_EXPIRY = process.env.JWT_EXPIRY ?? "8h";
 // all other requests. Existing $2a$12$ hashes stay valid — the cost is encoded per-hash.
 export const SALT_ROUNDS = Math.max(10, getIntEnv("SALT_ROUNDS", 10, 10));
 export const CLIENT_URL = process.env.CLIENT_URL ?? "";
-// Deep link base for the student Android app's password-reset form. When a reset
-// is requested from the app, the email links here instead of the web client.
-export const APP_RESET_URL = process.env.APP_RESET_URL ?? "tapizstudent://reset-password";
 export const QR_EXPIRY_SEC = getIntEnv("QR_EXPIRY_SECONDS", 300, 1);
 export const CACHE_PREFIX = process.env.CACHE_PREFIX ?? `tapiz:${process.env.NODE_ENV ?? "dev"}`;
 export const ATTENDANCE_FLUSH_INTERVAL_MS = getIntEnv("ATTENDANCE_FLUSH_INTERVAL_MS", 300000, 1000);
