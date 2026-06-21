@@ -25,6 +25,9 @@ object Routes {
     const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}"
     fun subjectDetail(id: Int, name: String) = "subject/$id/$name"
 
+    const val QUIZ_ATTEMPT = "quiz/{quizId}"
+    fun quizAttempt(id: Int) = "quiz/$id"
+
     const val SCAN = "scan"
 }
 

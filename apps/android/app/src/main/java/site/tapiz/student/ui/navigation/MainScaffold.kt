@@ -33,6 +33,7 @@ import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
 import site.tapiz.student.ui.notifications.NotificationsScreen
 import site.tapiz.student.ui.profile.ProfileScreen
+import site.tapiz.student.ui.quiz.QuizAttemptScreen
 import site.tapiz.student.ui.settings.ChangelogScreen
 import site.tapiz.student.ui.settings.SettingsScreen
 import site.tapiz.student.ui.subjects.SubjectDetailScreen
@@ -181,6 +182,21 @@ fun MainScaffold(
                 SubjectDetailScreen(
                     subjectId = entry.arguments?.getInt("subjectId") ?: 0,
                     subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                    onOpenQuiz = { quizId -> navController.navigate(Routes.quizAttempt(quizId)) },
+                )
+            }
+
+            composable(
+                route = Routes.QUIZ_ATTEMPT,
+                arguments = listOf(navArgument("quizId") { type = NavType.IntType }),
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) { entry ->
+                QuizAttemptScreen(
+                    quizId = entry.arguments?.getInt("quizId") ?: 0,
                     onBack = { navController.popBackStack() },
                 )
             }

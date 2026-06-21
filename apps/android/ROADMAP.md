@@ -49,7 +49,11 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
 
 ## 🟡 Later (forms and richer UX)
 
-- [ ] **Forms / quizzes** — `GET /forms`, fill + submit responses, view results (`/:quizId/my-attempts`, `/:quizId/results`).
+- [x] **Quizzes** — `GET /knowledge/quizzes/subject/:id` (list), `POST
+  /:quizId/start` (attempt + questions + draft), `PATCH /attempts/:id/draft`
+  (debounced autosave), `POST /attempts/:id/submit`, result inline. "Kvizovi"
+  section in subject detail → QuizAttemptScreen (single/multiple/truefalse,
+  answered counter, per-question result breakdown).
 - [x] **Edit profile** — `PATCH /auth/student-profile`; inline edit (Izmeni) on
   Profile for ime/prezime/grupa with save/cancel, toast on success.
 - [ ] **2FA management** — toggle + TOTP setup (`/auth/toggle-2fa`, `/auth/2fa/totp/init|confirm`).

@@ -14,8 +14,10 @@ import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MaterialAttachment
 import site.tapiz.student.data.model.MyAttendanceResponse
 import site.tapiz.student.data.model.OfficeHoursSlot
+import site.tapiz.student.data.model.QuizSummary
 import site.tapiz.student.data.model.Session
 import site.tapiz.student.data.repository.OfficeHoursRepository
+import site.tapiz.student.data.repository.QuizRepository
 import site.tapiz.student.data.repository.StudentRepository
 import javax.inject.Inject
 
@@ -33,12 +35,15 @@ data class SubjectDetailUiState(
     val slots: List<OfficeHoursSlot> = emptyList(),
     val bookedSlotIds: Set<Int> = emptySet(),
     val bookingSlotIds: Set<Int> = emptySet(),  // in-flight book/cancel, for spinners
+    // Quizzes.
+    val quizzes: List<QuizSummary> = emptyList(),
 )
 
 @HiltViewModel
 class SubjectDetailViewModel @Inject constructor(
     private val repo: StudentRepository,
     private val officeHoursRepo: OfficeHoursRepository,
+    private val quizRepo: QuizRepository,
     private val downloader: AttachmentDownloader,
 ) : ViewModel() {
 
@@ -84,6 +89,9 @@ class SubjectDetailViewModel @Inject constructor(
                 _state.update { it.copy(attendance = a.data) }
             }
             loadOfficeHours(subjectId)
+            (quizRepo.quizzes(subjectId) as? Outcome.Success)?.let { q ->
+                _state.update { it.copy(quizzes = q.data) }
+            }
             _state.update { it.copy(loading = false) }
         }
     }

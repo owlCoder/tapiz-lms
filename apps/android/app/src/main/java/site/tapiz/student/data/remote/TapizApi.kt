@@ -21,6 +21,11 @@ import site.tapiz.student.data.model.NewsPost
 import site.tapiz.student.data.model.NotificationPage
 import site.tapiz.student.data.model.OfficeHoursBooking
 import site.tapiz.student.data.model.OfficeHoursSlot
+import site.tapiz.student.data.model.AttemptResult
+import site.tapiz.student.data.model.QuizAttemptStart
+import site.tapiz.student.data.model.QuizPage
+import site.tapiz.student.data.model.QuizSubmitRequest
+import site.tapiz.student.data.model.SaveDraftRequest
 import site.tapiz.student.data.model.UnreadCountResponse
 import site.tapiz.student.data.model.Faculty
 import site.tapiz.student.data.model.RegisterRequest
@@ -143,4 +148,33 @@ interface TapizApi {
 
     @DELETE("office-hours/slots/{slotId}/book")
     suspend fun cancelOfficeHoursBooking(@Path("slotId") slotId: Int): MessageResponse
+
+    // ---- Quizzes (knowledge) ----
+    @GET("knowledge/quizzes/subject/{subjectId}")
+    suspend fun quizzes(
+        @Path("subjectId") subjectId: Int,
+        @Query("page") page: Int = 1,
+        @Query("limit") limit: Int = 50,
+    ): QuizPage
+
+    @POST("knowledge/quizzes/{quizId}/start")
+    suspend fun startQuizAttempt(@Path("quizId") quizId: Int): QuizAttemptStart
+
+    @GET("knowledge/quizzes/{quizId}/my-attempts")
+    suspend fun myQuizAttempts(@Path("quizId") quizId: Int): List<AttemptResult>
+
+    @PATCH("knowledge/attempts/{attemptId}/draft")
+    suspend fun saveQuizDraft(
+        @Path("attemptId") attemptId: Int,
+        @Body body: SaveDraftRequest,
+    ): MessageResponse
+
+    @POST("knowledge/attempts/{attemptId}/submit")
+    suspend fun submitQuizAttempt(
+        @Path("attemptId") attemptId: Int,
+        @Body body: QuizSubmitRequest,
+    ): AttemptResult
+
+    @GET("knowledge/attempts/{attemptId}/result")
+    suspend fun quizAttemptResult(@Path("attemptId") attemptId: Int): AttemptResult
 }

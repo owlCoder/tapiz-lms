@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -58,6 +59,7 @@ fun SubjectDetailScreen(
     subjectId: Int,
     subjectName: String,
     onBack: () -> Unit,
+    onOpenQuiz: (Int) -> Unit,
     vm: SubjectDetailViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -118,6 +120,14 @@ fun SubjectDetailScreen(
             }
         }
 
+        // Quizzes — only shown when the subject has visible quizzes.
+        if (!state.loading && state.quizzes.isNotEmpty()) {
+            item { SectionHeader("Kvizovi", Icons.Outlined.Quiz) }
+            items(state.quizzes, key = { "quiz-${it.id}" }) { quiz ->
+                QuizRow(quiz, onClick = { if (quiz.status == "open") onOpenQuiz(quiz.id) })
+            }
+        }
+
         // Office hours / consultations — only shown when slots exist.
         if (!state.loading && state.slots.isNotEmpty()) {
             item { SectionHeader("Konsultacije", Icons.Outlined.Schedule) }
@@ -129,6 +139,28 @@ fun SubjectDetailScreen(
                     onToggle = { vm.toggleBooking(slot) },
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun QuizRow(quiz: site.tapiz.student.data.model.QuizSummary, onClick: () -> Unit) {
+    val open = quiz.status == "open"
+    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = if (open) onClick else null) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.Quiz, contentDescription = null, tint = AppColors.primary) }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text(quiz.title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(
+                    "${quiz.questionCount} pitanja" + (quiz.durationMinutes?.let { " · $it min" } ?: ""),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textMuted,
+                )
+            }
+            StatusChip(if (open) "Otvoren" else "Zatvoren", if (open) ChipTone.Success else ChipTone.Muted)
         }
     }
 }
