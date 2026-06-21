@@ -2,20 +2,28 @@
 
 Native Android app for **students** in the Tapiz LMS ecosystem. This is the
 student client only — assistants/managers get a separate app later. Built with
-**Kotlin + Jetpack Compose**, with an iOS-style frosted-glass / glassmorphism UI
-that is deliberately a different look from the Tapiz web LMS.
+**Kotlin + Jetpack Compose**, in a **Soft / iOS** design language (solid rounded
+cards, hairline borders, a floating pill nav bar, a faint primary edge-glow) that
+is deliberately a different look from the Tapiz web LMS. Design rules live in
+[`CLAUDE.md`](CLAUDE.md) — follow them when adding screens.
 
 It talks to the public Tapiz REST API at **`https://api.tapiz.site/api`**.
 
-## Features (MVP)
+## Features
 
-- **Auth** — login, register, optional 2FA challenge, JWT persisted in DataStore,
-  auto-routing between the auth and main graphs based on the stored token.
-- **Subjects** — enrolled subjects, browsable/self-enrollable subjects.
-- **Materials** — materials grouped per subject, with attachment counts.
-- **Attendance** — per-subject summary (present / missed / total) and a **QR
-  check-in** scanner (CameraX + ML Kit) that posts to `POST /attendance/scan`.
-- **Profile** — student profile + logout.
+- **Auth** — login, register (institution cascade + auto-email), optional 2FA
+  challenge, password change + reset (deep link), JWT in DataStore.
+- **Dashboard** — attendance ring, quick actions (Skener / Moji poeni / Predmeti
+  / Prisustvo), week strip + month calendar marked from real attendance, agenda,
+  enrolled subjects, latest news. Command-palette **search** from the top bar.
+- **Subjects** — enrolled + self-enrollable lists; subject detail with attendance
+  summary, **Termini** (filterable by session type / status, real recorded
+  date-time), materials (download via FileProvider), quizzes, office hours.
+- **Moji poeni** — score sheets per subject (read-only, server-computed cells).
+- **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
+- **Notifications** — bottom-sheet overlay with unread badge + mark-read.
+- **Profile & settings** — inline profile edit, 2FA/TOTP/deactivate, theme,
+  "O aplikaciji" (about + what's new).
 
 ## Tech stack
 

@@ -11,3 +11,6 @@
 local.properties
 *.keystore
 !debug.keystore
+
+# Local emulator screenshots (never commit)
+/*.png
