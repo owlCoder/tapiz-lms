@@ -12,6 +12,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import site.tapiz.student.BuildConfig
 import site.tapiz.student.data.remote.AuthInterceptor
+import site.tapiz.student.data.remote.SessionAuthenticator
 import site.tapiz.student.data.remote.TapizApi
 import javax.inject.Singleton
 
@@ -29,16 +30,23 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttp(authInterceptor: AuthInterceptor): OkHttpClient {
+    fun provideOkHttp(
+        authInterceptor: AuthInterceptor,
+        sessionAuthenticator: SessionAuthenticator,
+    ): OkHttpClient {
         val logging = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) {
-                HttpLoggingInterceptor.Level.BODY
+                // Request/response bodies can contain passwords, 2FA codes and
+                // tokens. BASIC keeps debugging useful without logging payloads.
+                HttpLoggingInterceptor.Level.BASIC
             } else {
                 HttpLoggingInterceptor.Level.NONE
             }
+            redactHeader("Authorization")
         }
         return OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
+            .authenticator(sessionAuthenticator)
             .addInterceptor(logging)
             .build()
     }

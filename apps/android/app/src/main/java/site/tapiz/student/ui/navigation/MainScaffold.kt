@@ -1,3 +1,4 @@
+
 package site.tapiz.student.ui.navigation
 
 import androidx.activity.compose.BackHandler
@@ -89,8 +90,9 @@ fun MainScaffold(
     // Refresh the bell badge whenever we return to a tab so it reflects the
     // latest unread state, and again when the notifications sheet closes (the
     // user may have marked items read inside it).
-    LaunchedEffect(currentRoute) { if (currentRoute != null) badgeVm.refresh() }
-    LaunchedEffect(notifOpen) { if (!notifOpen) badgeVm.refresh() }
+    LaunchedEffect(currentRoute, notifOpen) {
+        if (currentRoute != null && !notifOpen) badgeVm.refresh()
+    }
 
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
 
@@ -116,139 +118,18 @@ fun MainScaffold(
     )
 
     Box(modifier = Modifier.fillMaxSize()) {
-        NavHost(
+        AuthenticatedNavHost(
             navController = navController,
-            startDestination = Routes.HOME,
-            modifier = Modifier.fillMaxSize().blur(backdropBlur),
-            // Smooth tab change: gentle fade + slight upward rise + scale-in.
-            enterTransition = {
-                fadeIn(Motion.enterTween(Motion.Normal)) + slideInVertically(Motion.enterTween(Motion.Normal)) { it / 14 } + scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.985f)
-            },
-            exitTransition = { fadeOut(Motion.exitTween(Motion.Fast)) },
-        ) {
-            composable(Routes.HOME) {
-                HomeScreen(
-                    displayName = displayName,
-                    notificationCount = unreadCount,
-                    onOpenSubject = { openSubject(it.id, it.name) },
-                    onScan = onScan,
-                    onGoSubjects = { selectTab(Routes.SUBJECTS) },
-                    onGoAttendance = { selectTab(Routes.ATTENDANCE) },
-                    onNotifications = { notifOpen = true },
-                    onAvatar = { navController.navigate(Routes.PROFILE) },
-                    onOpenNews = { navController.navigate(Routes.NEWS) },
-                    onGoScores = { navController.navigate(Routes.SCORES) },
-                    onSearch = { searchOpen = true },
-                )
-            }
-            composable(Routes.SUBJECTS) {
-                SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
-            }
-            composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan) }
-            composable(Routes.SETTINGS) {
-                SettingsScreen(
-                    onOpenAbout = { navController.navigate(Routes.ABOUT) },
-                    onChangePassword = { changePasswordOpen = true },
-                    onOpenSecurity = { navController.navigate(Routes.SECURITY) },
-                    onScanLogin = onScan,
-                )
-            }
-            composable(
-                Routes.ABOUT,
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-            ) {
-                AboutScreen(onBack = { navController.popBackStack() })
-            }
-
-            // Ecosystem news — opens from the Home "Novosti" section.
-            composable(
-                Routes.NEWS,
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-            ) {
-                NewsScreen(onBack = { navController.popBackStack() })
-            }
-
-            // Moji poeni (score sheets) — opens from a Home quick action.
-            composable(
-                Routes.SCORES,
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-            ) {
-                ScoresScreen(onBack = { navController.popBackStack() })
-            }
-
-            // Account security — 2FA, TOTP, deactivate.
-            composable(
-                Routes.SECURITY,
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-            ) {
-                SecurityScreen(
-                    onBack = { navController.popBackStack() },
-                    onDeactivated = onLoggedOut,
-                )
-            }
-
-            // Profile is NOT a tab — it opens from the avatar in the top bar, so
-            // it slides in like a detail screen.
-            composable(
-                Routes.PROFILE,
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-            ) {
-                ProfileScreen(onLoggedOut = onLoggedOut, onBack = { navController.popBackStack() })
-            }
-
-            composable(
-                route = Routes.SUBJECT_DETAIL,
-                arguments = listOf(
-                    navArgument("subjectId") { type = NavType.IntType },
-                    navArgument("subjectName") { type = NavType.StringType },
-                ),
-                // Detail slides in from the right, back slides out.
-                enterTransition = {
-                    slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280))
-                },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = {
-                    slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260))
-                },
-            ) { entry ->
-                SubjectDetailScreen(
-                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
-                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
-                    onBack = { navController.popBackStack() },
-                    onOpenQuiz = { quizId -> navController.navigate(Routes.quizAttempt(quizId)) },
-                )
-            }
-
-            composable(
-                route = Routes.QUIZ_ATTEMPT,
-                arguments = listOf(navArgument("quizId") { type = NavType.IntType }),
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-            ) { entry ->
-                QuizAttemptScreen(
-                    quizId = entry.arguments?.getInt("quizId") ?: 0,
-                    onBack = { navController.popBackStack() },
-                )
-            }
-        }
+            displayName = displayName,
+            unreadCount = unreadCount,
+            backdropBlur = backdropBlur,
+            onScan = onScan,
+            onSelectTab = ::selectTab,
+            onOpenNotifications = { notifOpen = true },
+            onOpenSearch = { searchOpen = true },
+            onChangePassword = { changePasswordOpen = true },
+            onLoggedOut = onLoggedOut,
+        )
 
         if (showBar) {
             // Floating pill nav bar above the system gesture area.

@@ -6,11 +6,14 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import site.tapiz.student.core.Outcome
 import site.tapiz.student.data.model.Subject
 import site.tapiz.student.data.repository.StudentRepository
@@ -29,6 +32,7 @@ data class AttendanceOverviewState(
     val loading: Boolean = true,
     val refreshing: Boolean = false,
     val rows: List<SubjectAttendance> = emptyList(),
+    val error: String? = null,
 )
 
 @HiltViewModel
@@ -38,29 +42,50 @@ class AttendanceOverviewViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(AttendanceOverviewState())
     val state: StateFlow<AttendanceOverviewState> = _state.asStateFlow()
+    private var loadJob: Job? = null
 
     init { load() }
 
     fun load() {
-        _state.update { it.copy(loading = true) }
-        viewModelScope.launch { fetch() }
+        loadJob?.cancel()
+        _state.update { it.copy(loading = it.rows.isEmpty(), error = null) }
+        loadJob = viewModelScope.launch { fetch() }
     }
 
     fun refresh() {
-        _state.update { it.copy(refreshing = true) }
-        viewModelScope.launch { repo.invalidateAttendance(); fetch() }
+        loadJob?.cancel()
+        _state.update { it.copy(refreshing = true, error = null) }
+        loadJob = viewModelScope.launch { repo.invalidateAttendance(); fetch() }
     }
 
     private suspend fun fetch() {
-        val subjects = (repo.enrolledSubjects() as? Outcome.Success)?.data ?: emptyList()
-        val rows = coroutineScope {
+        val subjectsResult = repo.enrolledSubjects()
+        if (subjectsResult is Outcome.Failure) {
+            _state.update { it.copy(loading = false, refreshing = false, error = subjectsResult.message) }
+            return
+        }
+        val subjects = (subjectsResult as Outcome.Success).data
+        val semaphore = Semaphore(4)
+        val results = coroutineScope {
             subjects.map { subject ->
                 async {
-                    val att = (repo.attendance(subject.id) as? Outcome.Success)?.data
-                    SubjectAttendance(subject, attended = att?.attendedCount ?: 0, total = att?.totalSessions ?: 0)
+                    subject to semaphore.withPermit { repo.attendance(subject.id) }
                 }
             }.awaitAll()
         }
-        _state.update { it.copy(loading = false, refreshing = false, rows = rows) }
+        val rows = results.mapNotNull { (subject, result) ->
+            (result as? Outcome.Success)?.data?.let { att ->
+                SubjectAttendance(subject, attended = att.attendedCount, total = att.totalSessions)
+            }
+        }
+        val failures = results.count { it.second is Outcome.Failure }
+        _state.update {
+            it.copy(
+                loading = false,
+                refreshing = false,
+                rows = rows,
+                error = if (failures > 0) "Neki podaci o prisustvu trenutno nisu dostupni." else null,
+            )
+        }
     }
 }

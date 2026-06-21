@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import site.tapiz.student.core.Outcome
 import site.tapiz.student.data.model.Subject
 import site.tapiz.student.data.repository.StudentRepository
@@ -29,6 +31,7 @@ data class MaterialHit(
 data class SearchUiState(
     val query: String = "",
     val loading: Boolean = false,
+    val error: String? = null,
     val subjects: List<Subject> = emptyList(),
     val materials: List<MaterialHit> = emptyList(),
 ) {
@@ -53,10 +56,10 @@ class SearchViewModel @Inject constructor(
     private var searchJob: Job? = null
 
     fun onQueryChange(query: String) {
-        _state.update { it.copy(query = query) }
+        _state.update { it.copy(query = query, error = null) }
         searchJob?.cancel()
         if (query.isBlank()) {
-            _state.update { it.copy(loading = false, subjects = emptyList(), materials = emptyList()) }
+            _state.update { it.copy(loading = false, error = null, subjects = emptyList(), materials = emptyList()) }
             return
         }
         searchJob = viewModelScope.launch {
@@ -69,7 +72,14 @@ class SearchViewModel @Inject constructor(
         _state.update { it.copy(loading = true) }
         val q = query.lowercase()
 
-        val enrolled = (repo.enrolledSubjects() as? Outcome.Success)?.data ?: emptyList()
+        val enrolledResult = repo.enrolledSubjects()
+        if (enrolledResult is Outcome.Failure) {
+            if (_state.value.query.trim() == query) {
+                _state.update { it.copy(loading = false, error = enrolledResult.message, subjects = emptyList(), materials = emptyList()) }
+            }
+            return
+        }
+        val enrolled = (enrolledResult as Outcome.Success).data
         val matchedSubjects = enrolled.filter { s ->
             s.name.lowercase().contains(q) ||
                 s.code.lowercase().contains(q) ||
@@ -78,10 +88,13 @@ class SearchViewModel @Inject constructor(
 
         // Search materials only within enrolled subjects (the only ones the
         // student can open), in parallel and from cache.
-        val materialHits = coroutineScope {
+        val semaphore = Semaphore(4)
+        val materialResults = coroutineScope {
             enrolled.map { subject ->
                 async {
-                    val materials = (repo.materials(subject.id) as? Outcome.Success)?.data ?: emptyList()
+                    val result = semaphore.withPermit { repo.materials(subject.id) }
+                    val materials = (result as? Outcome.Success)?.data ?: emptyList()
+                    val failed = result is Outcome.Failure
                     materials.filter { m ->
                         m.title.lowercase().contains(q) ||
                             (m.description?.lowercase()?.contains(q) == true) ||
@@ -94,13 +107,22 @@ class SearchViewModel @Inject constructor(
                             subtitle = listOfNotNull(subject.name, m.category?.takeIf { it.isNotBlank() })
                                 .joinToString(" · "),
                         )
-                    }
+                    } to failed
                 }
-            }.awaitAll().flatten()
+            }.awaitAll()
         }
+        val materialHits = materialResults.flatMap { it.first }
+        val hasPartialFailure = materialResults.any { it.second }
 
         // Ignore stale results if the query changed while we were searching.
         if (_state.value.query.trim() != query) return
-        _state.update { it.copy(loading = false, subjects = matchedSubjects, materials = materialHits) }
+        _state.update {
+            it.copy(
+                loading = false,
+                error = if (hasPartialFailure) "Neki materijali trenutno nisu dostupni." else null,
+                subjects = matchedSubjects,
+                materials = materialHits,
+            )
+        }
     }
 }

@@ -4,12 +4,14 @@ import kotlinx.coroutines.flow.Flow
 import site.tapiz.student.core.Outcome
 import site.tapiz.student.core.apiCall
 import site.tapiz.student.data.local.TokenStore
+import site.tapiz.student.data.local.OfflineCache
 import site.tapiz.student.data.model.ChangePasswordRequest
 import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.QrConfirmRequest
 import site.tapiz.student.data.model.DeactivateAccountRequest
 import site.tapiz.student.data.model.RegisterRequest
+import site.tapiz.student.data.model.RefreshSessionRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.Toggle2faRequest
 import site.tapiz.student.data.model.TotpConfirmRequest
@@ -27,13 +29,8 @@ import javax.inject.Singleton
 class AuthRepository @Inject constructor(
     private val api: TapizApi,
     private val tokenStore: TokenStore,
-    private val studentRepository: StudentRepository,
-    private val notificationRepository: NotificationRepository,
-    private val newsRepository: NewsRepository,
-    private val officeHoursRepository: OfficeHoursRepository,
-    private val quizRepository: QuizRepository,
-    private val scoreRepository: ScoreRepository,
-    private val institutionRepository: InstitutionRepository,
+    private val offlineCache: OfflineCache,
+    private val sessionManager: SessionManager,
 ) {
     // Profile changes rarely; cache it so re-opening the Profile screen doesn't
     // re-hit the API every time (the VM is recreated on each navigation).
@@ -43,7 +40,9 @@ class AuthRepository @Inject constructor(
     val displayName: Flow<String?> = tokenStore.displayName
 
     suspend fun login(email: String, password: String): Outcome<LoginResponse> {
-        val result = apiCall { api.login(LoginRequest(email.trim(), password)) }
+        val result = apiCall(unauthorizedMessage = "Pogrešan email ili lozinka.") {
+            api.login(LoginRequest(email.trim(), password))
+        }
         if (result is Outcome.Success) persistIfStudent(result.data)?.let { return it }
         return result
     }
@@ -71,7 +70,7 @@ class AuthRepository @Inject constructor(
         if (data.role != null && data.role != "student") {
             return Outcome.Failure("Ova aplikacija je samo za studente.")
         }
-        tokenStore.save(token, data.displayName)
+        tokenStore.save(token, data.refreshToken, data.displayName)
         return null
     }
 
@@ -82,7 +81,11 @@ class AuthRepository @Inject constructor(
         }
 
     suspend fun profile(): Outcome<StudentProfile> =
-        profileCache.getOrLoad("me") { apiCall { api.studentProfile() } }
+        profileCache.getOrLoad("me") {
+            offlineCache.getOrFetch("auth:profile", StudentProfile.serializer()) {
+                apiCall { api.studentProfile() }
+            }
+        }
 
     /** Force a fresh profile fetch (pull-to-refresh). */
     suspend fun refreshProfile(): Outcome<StudentProfile> {
@@ -92,7 +95,11 @@ class AuthRepository @Inject constructor(
 
     suspend fun updateProfile(firstName: String, lastName: String, grupa: Int?): Outcome<Unit> =
         when (val r = apiCall { api.updateStudentProfile(UpdateStudentProfileRequest(firstName.trim(), lastName.trim(), grupa)) }) {
-            is Outcome.Success -> { profileCache.invalidate("me"); Outcome.Success(Unit) }
+            is Outcome.Success -> {
+                profileCache.invalidate("me")
+                offlineCache.invalidate("auth:profile")
+                Outcome.Success(Unit)
+            }
             is Outcome.Failure -> r
         }
 
@@ -129,22 +136,17 @@ class AuthRepository @Inject constructor(
         }
 
     suspend fun refresh(): Outcome<LoginResponse> {
-        val result = apiCall { api.refresh() }
+        val refreshToken = tokenStore.currentRefreshToken()
+            ?: return Outcome.Failure("Sesija je istekla. Prijavi se ponovo.", 401)
+        val result = apiCall { api.refresh(RefreshSessionRequest(refreshToken)) }
         if (result is Outcome.Success) {
-            result.data.token?.let { tokenStore.save(it, result.data.displayName) }
+            result.data.token?.let { tokenStore.save(it, result.data.refreshToken, result.data.displayName) }
         }
         return result
     }
 
     suspend fun logout() {
-        studentRepository.clearCache()
-        notificationRepository.clearCache()
-        newsRepository.clearCache()
-        officeHoursRepository.clearCache()
-        quizRepository.clearCache()
-        scoreRepository.clearCache()
-        institutionRepository.clearCache()
         profileCache.clear()
-        tokenStore.clear()
+        sessionManager.clear()
     }
 }

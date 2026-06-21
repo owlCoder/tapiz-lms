@@ -34,7 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import android.view.HapticFeedbackConstants
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -43,6 +42,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import site.tapiz.student.core.performConfirmationHaptic
+import site.tapiz.student.core.performErrorHaptic
 import site.tapiz.student.ui.theme.AppColors
 import site.tapiz.student.ui.theme.Motion
 
@@ -99,10 +100,8 @@ fun ToastHost(
         // a light confirm/reject buzz so the toast is felt, not just seen.
         LaunchedEffect(data?.id) {
             if (data != null) {
-                view.performHapticFeedback(
-                    if (data.tone == ToastTone.Error) HapticFeedbackConstants.REJECT
-                    else HapticFeedbackConstants.CONFIRM
-                )
+                if (data.tone == ToastTone.Error) view.performErrorHaptic()
+                else view.performConfirmationHaptic()
                 delay(2600)
                 if (controller.current?.id == data.id) controller.dismiss()
             }

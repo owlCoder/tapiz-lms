@@ -4,9 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import site.tapiz.student.ui.RootNavigation
@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
             // below without replacing the controller and returning to Home.
             val appNavController = rememberNavController()
             val themeVm: ThemeViewModel = hiltViewModel()
-            val pref by themeVm.theme.collectAsState()
+            val pref by themeVm.theme.collectAsStateWithLifecycle()
             TapizStudentTheme(pref = pref) {
                 RootNavigation(appNavController = appNavController)
             }

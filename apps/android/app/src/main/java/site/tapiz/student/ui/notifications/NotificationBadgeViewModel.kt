@@ -24,8 +24,6 @@ class NotificationBadgeViewModel @Inject constructor(
     private val _unread = MutableStateFlow(0)
     val unread: StateFlow<Int> = _unread.asStateFlow()
 
-    init { refresh() }
-
     fun refresh() {
         viewModelScope.launch {
             (repo.unreadCount() as? Outcome.Success)?.let { _unread.value = it.data }

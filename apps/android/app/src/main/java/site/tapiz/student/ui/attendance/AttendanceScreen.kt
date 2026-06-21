@@ -23,6 +23,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,6 +41,7 @@ import site.tapiz.student.ui.components.AttendanceDonut
 import site.tapiz.student.ui.components.ChartLegendRow
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.StackedAttendanceBar
 import site.tapiz.student.ui.components.PageHeader
@@ -50,10 +54,11 @@ fun AttendanceScreen(
     vm: AttendanceOverviewViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    var handledInitialResume by rememberSaveable { mutableStateOf(false) }
 
     // Refresh on resume so a check-in done via the scanner is reflected here.
     LifecycleResumeEffect(Unit) {
-        vm.load()
+        if (handledInitialResume) vm.load() else handledInitialResume = true
         onPauseOrDispose { }
     }
 
@@ -66,6 +71,7 @@ fun AttendanceScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item { PageHeader("Prisustvo", "Check-in i pregled dolazaka") }
+        state.error?.let { message -> item { ErrorBanner(message) } }
 
         // Hero check-in card
         item {
