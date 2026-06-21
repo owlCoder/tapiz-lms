@@ -1,7 +1,6 @@
 package site.tapiz.student.ui.attendance
 
 import site.tapiz.student.ui.theme.AppColors
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.QrCodeScanner
@@ -36,9 +34,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import site.tapiz.student.ui.components.AttendanceDonut
+import site.tapiz.student.ui.components.ChartLegendRow
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
+import site.tapiz.student.ui.components.StackedAttendanceBar
 import site.tapiz.student.ui.components.PageHeader
 import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SkeletonList
@@ -94,6 +95,28 @@ fun AttendanceScreen(
             }
         }
 
+        // Aggregate donut hero — present vs absent across all enrolled subjects.
+        if (!state.loading && state.rows.any { it.total > 0 }) {
+            item {
+                val attended = state.rows.sumOf { it.attended }
+                val missed = state.rows.sumOf { it.missed }
+                val total = state.rows.sumOf { it.total }
+                GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AttendanceDonut(attended = attended, missed = missed)
+                        Column(
+                            Modifier.padding(start = 18.dp).weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            ChartLegendRow(AppColors.mint, "Prisutan", attended.toString())
+                            ChartLegendRow(AppColors.coral, "Izostao", missed.toString())
+                            ChartLegendRow(AppColors.primary, "Ukupno", total.toString())
+                        }
+                    }
+                }
+            }
+        }
+
         // Per-subject overview
         item { SectionHeader("Pregled po predmetu", Icons.Outlined.CheckCircle) }
 
@@ -113,44 +136,31 @@ fun AttendanceScreen(
 @Composable
 private fun AttendanceRow(row: SubjectAttendance) {
     val pct = (row.ratio * 100).toInt()
-    val barColor = when {
+    // The percentage colour reads the standing at a glance; coral once at-risk.
+    val pctColor = when {
         row.total == 0 -> AppColors.textMuted
-        row.ratio >= 0.75f -> AppColors.mint
+        row.ratio >= 0.7f -> AppColors.mint
         row.ratio >= 0.5f -> AppColors.primary
         else -> AppColors.coral
     }
-    val animated by animateFloatAsState(row.ratio, label = "attBar")
 
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(row.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
-                    Text(
-                        "Prisutan ${row.attended} / ${row.total} · izostao ${row.missed}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = AppColors.textMuted,
-                    )
+                    // Two-tone counts so present/absent read distinctly (better
+                    // contrast than a single muted line).
+                    Row {
+                        Text("Prisutan ${row.attended}", style = MaterialTheme.typography.bodyMedium, color = AppColors.mint, fontWeight = FontWeight.Medium)
+                        Text(" · ", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                        Text("izostao ${row.missed}", style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
+                    }
                 }
-                Text("$pct%", style = MaterialTheme.typography.titleLarge, color = barColor, fontWeight = FontWeight.Bold)
+                Text("$pct%", style = MaterialTheme.typography.titleLarge, color = pctColor, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(12.dp))
-            // Progress track
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(AppColors.accentSoft),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(animated.coerceIn(0f, 1f))
-                        .height(8.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(barColor),
-                )
-            }
+            StackedAttendanceBar(attended = row.attended, missed = row.missed)
         }
     }
 }

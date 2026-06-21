@@ -48,14 +48,18 @@ fun FilterChip(
     )
 }
 
-/** Small rounded status pill (e.g. "Active" / "Pending"), like the reference. */
+/**
+ * Small rounded status pill (e.g. "Prisutan" / "Izostao"). Coloured tones use a
+ * soft tinted fill + the colour itself as text — higher, calmer contrast than
+ * white-on-saturated, and consistent with the tinted icon-chips used elsewhere.
+ */
 @Composable
 fun StatusChip(text: String, tone: ChipTone = ChipTone.Neutral, modifier: Modifier = Modifier) {
     val c = AppColors
     val (bg, fg) = when (tone) {
-        ChipTone.Success -> c.mint to Color.White
-        ChipTone.Info -> c.primary to if (c.isDark) Color.Black else Color.White
-        ChipTone.Danger -> c.coral to Color.White
+        ChipTone.Success -> c.mint.copy(alpha = 0.16f) to c.mint
+        ChipTone.Info -> c.primary.copy(alpha = 0.16f) to c.primary
+        ChipTone.Danger -> c.coral.copy(alpha = 0.16f) to c.coral
         // Muted = inactive: dim, low-contrast pill that recedes vs. a coloured one.
         ChipTone.Muted -> c.cardSubtle to c.textMuted
         ChipTone.Neutral -> c.cardSubtle to c.textMuted

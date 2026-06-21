@@ -14,6 +14,8 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -114,36 +116,40 @@ fun ScanScreen(
             )
         }
 
-        if (hasPermission && status == ScanStatus.Scanning) {
-            GlassCard(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .statusBarsPadding()
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
-                shape = RoundedCornerShape(20.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 14.dp),
-            ) {
-                Text(
-                    "QR skener",
-                    color = AppColors.textPrimary,
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center,
-                )
+        // Top bar: back button + centered title in one row, so the title card no
+        // longer sits under the back button (the previous overlap). The back
+        // button stays available even without permission so the student can leave.
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CircleIconButton(
+                icon = Icons.Outlined.ChevronLeft,
+                onClick = onDone,
+                contentDescription = "Nazad",
+            )
+            if (hasPermission && status == ScanStatus.Scanning) {
+                GlassCard(
+                    modifier = Modifier.weight(1f).padding(start = 12.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 12.dp),
+                ) {
+                    Text(
+                        "QR skener",
+                        color = AppColors.textPrimary,
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else {
+                Spacer(Modifier.weight(1f))
             }
         }
-
-        // Back button — always available so the student can leave the scanner
-        // (camera permission denied, mid-scan, etc.), mirroring the hardware back.
-        CircleIconButton(
-            icon = Icons.Outlined.ChevronLeft,
-            onClick = onDone,
-            contentDescription = "Nazad",
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .statusBarsPadding()
-                .padding(start = 16.dp, top = 16.dp),
-        )
 
         // Status / result overlay
         Column(

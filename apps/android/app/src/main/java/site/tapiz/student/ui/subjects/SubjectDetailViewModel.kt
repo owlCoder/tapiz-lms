@@ -35,8 +35,8 @@ data class SessionRow(
     val recordedAt: String?,
 )
 
-/** Attendance-status filter applied to the Termini list. */
-enum class TerminFilter { All, Present, Absent }
+/** A selectable attendance-status facet for the Termini list (multi-select). */
+enum class TerminStatus(val label: String) { Present("Prisutan"), Absent("Izostao") }
 
 data class SubjectDetailUiState(
     val loading: Boolean = true,
@@ -56,10 +56,11 @@ data class SubjectDetailUiState(
     val bookingSlotIds: Set<Int> = emptySet(),  // in-flight book/cancel, for spinners
     // Quizzes.
     val quizzes: List<QuizSummary> = emptyList(),
-    // Termini filters.
-    /** Selected session type, or null for "all types". */
-    val typeFilter: String? = null,
-    val statusFilter: TerminFilter = TerminFilter.All,
+    // Termini filters (multi-select: empty set = no constraint).
+    /** Selected session types; empty = all types. */
+    val typeFilters: Set<String> = emptySet(),
+    /** Selected attendance statuses; empty = all statuses. */
+    val statusFilters: Set<TerminStatus> = emptySet(),
     /** Free-text query over Termini (matches type or date). */
     val terminQuery: String = "",
 ) {
@@ -72,12 +73,10 @@ data class SubjectDetailUiState(
         get() {
             val q = terminQuery.trim().lowercase()
             return sessions.filter { s ->
-                (typeFilter == null || s.sessionType == typeFilter) &&
-                    when (statusFilter) {
-                        TerminFilter.All -> true
-                        TerminFilter.Present -> s.attended
-                        TerminFilter.Absent -> !s.attended
-                    } &&
+                (typeFilters.isEmpty() || s.sessionType in typeFilters) &&
+                    (statusFilters.isEmpty() ||
+                        (s.attended && TerminStatus.Present in statusFilters) ||
+                        (!s.attended && TerminStatus.Absent in statusFilters)) &&
                     (q.isEmpty() ||
                         s.sessionType?.lowercase()?.contains(q) == true ||
                         site.tapiz.student.core.DateFormat.dateTime(s.recordedAt).lowercase().contains(q) ||
@@ -86,14 +85,33 @@ data class SubjectDetailUiState(
         }
 
     /**
-     * Filtered Termini grouped by recorded day (newest first), for sticky day
-     * headers — makes a long list (e.g. 75 entries) scannable.
+     * Filtered Termini grouped by recorded month (newest first), for a vertical
+     * timeline with sticky month headers — makes a long list (e.g. 75 entries)
+     * scannable with far less scrolling than per-day grouping.
      */
-    val groupedSessions: List<Pair<String, List<SessionRow>>>
+    val sessionsByMonth: List<Pair<String, List<SessionRow>>>
         get() = filteredSessions
-            .groupBy { site.tapiz.student.core.DateFormat.date(it.recordedAt).ifBlank { "Bez datuma" } }
+            .sortedByDescending { it.recordedAt ?: "" }
+            .groupBy { monthKey(it.recordedAt) }
             .toList()
             .sortedByDescending { (_, rows) -> rows.firstOrNull()?.recordedAt ?: "" }
+            .map { (key, rows) -> monthLabel(key) to rows }
+}
+
+/** "2026-06" sort key from an ISO timestamp; "0000-00" when missing. */
+private fun monthKey(iso: String?): String = iso?.take(7) ?: "0000-00"
+
+/** "jun 2026" from a "yyyy-MM" key. */
+private fun monthLabel(key: String): String {
+    val months = listOf(
+        "januar", "februar", "mart", "april", "maj", "jun",
+        "jul", "avgust", "septembar", "oktobar", "novembar", "decembar",
+    )
+    val parts = key.split("-")
+    if (parts.size != 2) return "Bez datuma"
+    val m = parts[1].toIntOrNull() ?: return "Bez datuma"
+    val name = months.getOrNull(m - 1) ?: return "Bez datuma"
+    return "$name ${parts[0]}"
 }
 
 @HiltViewModel
@@ -134,7 +152,7 @@ class SubjectDetailViewModel @Inject constructor(
     fun load(subjectId: Int) {
         currentSubjectId = subjectId
         // Reset filters so they don't carry over from a previously viewed subject.
-        _state.update { it.copy(loading = true, error = null, typeFilter = null, statusFilter = TerminFilter.All, terminQuery = "") }
+        _state.update { it.copy(loading = true, error = null, typeFilters = emptySet(), statusFilters = emptySet(), terminQuery = "") }
         viewModelScope.launch {
             // Resolve subject metadata (academic year, smer) from the cached
             // enrolled list so the header can show it under the name.
@@ -179,11 +197,20 @@ class SubjectDetailViewModel @Inject constructor(
         }
     }
 
-    /** Filter Termini by session type (null clears the type filter). */
-    fun setTypeFilter(type: String?) = _state.update { it.copy(typeFilter = type) }
+    /** Toggle a session-type facet (multi-select). */
+    fun toggleTypeFilter(type: String) = _state.update {
+        it.copy(typeFilters = it.typeFilters.toggle(type))
+    }
 
-    /** Filter Termini by attendance status. */
-    fun setStatusFilter(filter: TerminFilter) = _state.update { it.copy(statusFilter = filter) }
+    /** Toggle an attendance-status facet (multi-select). */
+    fun toggleStatusFilter(status: TerminStatus) = _state.update {
+        it.copy(statusFilters = it.statusFilters.toggle(status))
+    }
+
+    /** Clear all Termini filters (type + status). */
+    fun clearTerminFilters() = _state.update { it.copy(typeFilters = emptySet(), statusFilters = emptySet()) }
+
+    private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
 
     /** Free-text Termini search (type / date / #number). */
     fun setTerminQuery(q: String) = _state.update { it.copy(terminQuery = q) }

@@ -7,7 +7,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import site.tapiz.student.ui.attendance.ScanScreen
 import site.tapiz.student.ui.auth.LoginScreen
 import site.tapiz.student.ui.auth.RegisterScreen
 import site.tapiz.student.ui.components.GradientBackground
@@ -22,25 +21,18 @@ import site.tapiz.student.ui.navigation.Routes
 @Composable
 fun RootNavigation(vm: RootViewModel = hiltViewModel()) {
     val session by vm.session.collectAsStateWithLifecycle()
-    val navController = rememberNavController()
 
     GradientBackground {
         when (val s = session) {
             SessionState.Loading -> LoadingState()
             SessionState.LoggedOut -> AuthGraph()
             is SessionState.LoggedIn -> {
-                NavHost(navController = navController, startDestination = "app") {
-                    composable("app") {
-                        MainScaffold(
-                            displayName = s.displayName,
-                            onLoggedOut = { /* token flow flips us back to auth automatically */ },
-                            onScan = { navController.navigate(Routes.SCAN) },
-                        )
-                    }
-                    composable(Routes.SCAN) {
-                        ScanScreen(onDone = { navController.popBackStack() })
-                    }
-                }
+                // MainScaffold owns the whole authenticated area, including the QR
+                // scanner (now an overlay), so no extra nav graph is needed here.
+                MainScaffold(
+                    displayName = s.displayName,
+                    onLoggedOut = { /* token flow flips us back to auth automatically */ },
+                )
             }
         }
     }

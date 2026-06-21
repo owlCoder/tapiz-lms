@@ -1,5 +1,6 @@
 package site.tapiz.student.ui.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
@@ -35,7 +36,8 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import site.tapiz.student.core.rememberIsOnline
 import site.tapiz.student.ui.attendance.AttendanceScreen
-import site.tapiz.student.ui.auth.ChangePasswordScreen
+import site.tapiz.student.ui.attendance.ScanScreen
+import site.tapiz.student.ui.auth.ChangePasswordOverlay
 import site.tapiz.student.ui.components.OfflineBanner
 import site.tapiz.student.ui.home.HomeScreen
 import site.tapiz.student.ui.news.NewsScreen
@@ -60,7 +62,6 @@ import site.tapiz.student.ui.theme.Motion
 fun MainScaffold(
     displayName: String,
     onLoggedOut: () -> Unit,
-    onScan: () -> Unit,
     navController: NavHostController = rememberNavController(),
     badgeVm: NotificationBadgeViewModel = hiltViewModel(),
 ) {
@@ -72,6 +73,18 @@ fun MainScaffold(
     // Command-palette search + notifications overlays (Home top-bar icons).
     var searchOpen by rememberSaveable { mutableStateOf(false) }
     var notifOpen by rememberSaveable { mutableStateOf(false) }
+    // QR scanner + change-password are overlays (full-bleed / bottom-sheet) rather
+    // than nav destinations, so they float above the current tab.
+    var scanOpen by rememberSaveable { mutableStateOf(false) }
+    var changePasswordOpen by rememberSaveable { mutableStateOf(false) }
+    val onScan = { scanOpen = true }
+
+    // System back closes any open overlay first (in priority order) instead of
+    // popping the nav back-stack, so back behaves as "dismiss this surface".
+    BackHandler(enabled = scanOpen) { scanOpen = false }
+    BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
+    BackHandler(enabled = notifOpen) { notifOpen = false }
+    BackHandler(enabled = searchOpen) { searchOpen = false }
 
     // Refresh the bell badge whenever we return to a tab so it reflects the
     // latest unread state, and again when the notifications sheet closes (the
@@ -97,7 +110,7 @@ fun MainScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -135,8 +148,9 @@ fun MainScaffold(
             composable(Routes.SETTINGS) {
                 SettingsScreen(
                     onOpenAbout = { navController.navigate(Routes.ABOUT) },
-                    onChangePassword = { navController.navigate(Routes.CHANGE_PASSWORD) },
+                    onChangePassword = { changePasswordOpen = true },
                     onOpenSecurity = { navController.navigate(Routes.SECURITY) },
+                    onScanLogin = onScan,
                 )
             }
             composable(
@@ -169,17 +183,6 @@ fun MainScaffold(
                 popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) {
                 ScoresScreen(onBack = { navController.popBackStack() })
-            }
-
-            // Change password — opens from Settings.
-            composable(
-                Routes.CHANGE_PASSWORD,
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-            ) {
-                ChangePasswordScreen(onBack = { navController.popBackStack() })
             }
 
             // Account security — 2FA, TOTP, deactivate.
@@ -272,6 +275,24 @@ fun MainScaffold(
             visible = notifOpen,
             onDismiss = { notifOpen = false },
         )
+
+        // Change-password bottom-sheet — opened from Settings.
+        ChangePasswordOverlay(
+            visible = changePasswordOpen,
+            onDismiss = { changePasswordOpen = false },
+        )
+
+        // QR scanner — a full-bleed overlay (camera fills it) above the blurred
+        // backdrop, opened from the bottom bar action / Home / Attendance /
+        // Settings (login QR). Fades in/out; dismiss returns to the current tab.
+        AnimatedVisibility(
+            visible = scanOpen,
+            enter = fadeIn(Motion.enterTween(Motion.Normal)) + scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.96f),
+            exit = fadeOut(Motion.exitTween(Motion.Fast)),
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            ScanScreen(onDone = { scanOpen = false })
+        }
 
         // Offline strip — slides down from the top edge only while there's no
         // internet, so reads silently degrade to cached data instead of failing.
