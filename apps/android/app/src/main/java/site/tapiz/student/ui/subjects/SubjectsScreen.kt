@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Icon
@@ -127,15 +128,27 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
             }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1, fontWeight = FontWeight.SemiBold)
+                // Richer subtitle: code · year · smer when present.
                 Text(
-                    listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
+                    listOfNotNull(
+                        subject.code.ifBlank { null },
+                        subject.academicYear.ifBlank { null },
+                        subject.smer.ifBlank { null },
+                    ).joinToString(" · "),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                     maxLines = 1,
                 )
             }
+            Spacer(Modifier.size(8.dp))
             if (subject.isActive) StatusChip("Aktivan", ChipTone.Success)
             else StatusChip("Neaktivan", ChipTone.Muted)
+            Icon(
+                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = AppColors.textMuted,
+                modifier = Modifier.padding(start = 6.dp).size(20.dp),
+            )
         }
     }
 }

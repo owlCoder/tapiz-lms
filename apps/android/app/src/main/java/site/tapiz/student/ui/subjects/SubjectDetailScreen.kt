@@ -1,18 +1,29 @@
 package site.tapiz.student.ui.subjects
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -40,8 +51,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -50,10 +64,11 @@ import site.tapiz.student.core.DateFormat
 import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MaterialAttachment
 import site.tapiz.student.ui.components.AppTopBar
+import site.tapiz.student.ui.components.AttendanceDonut
+import site.tapiz.student.ui.components.ChartLegendRow
 import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
-import site.tapiz.student.ui.components.FilterChip
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.LocalToast
 import site.tapiz.student.ui.components.SkeletonList
@@ -61,7 +76,7 @@ import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
 @Composable
 fun SubjectDetailScreen(
     subjectId: Int,
@@ -96,20 +111,27 @@ fun SubjectDetailScreen(
 
         state.error?.let { item { ErrorBanner(it) } }
 
-        // Attendance summary — pinned above the tabs as the at-a-glance standing.
+        // Attendance summary — a donut + legend pinned above the tabs as the
+        // at-a-glance standing (replaces the dry three-number row).
         if (state.loading) {
             item { SkeletonList(count = 1) }
         } else {
             item {
                 val att = state.attendance
-                GlassCard(modifier = Modifier.fillMaxWidth()) {
+                GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
                     if (att == null) {
                         Text("Nema podataka o prisustvu.", color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium)
                     } else {
-                        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                            Stat("Prisutan", att.attendedCount.toString(), AppColors.mint, Icons.Outlined.CheckCircle, Modifier.weight(1f))
-                            Stat("Izostao", att.missedCount.toString(), AppColors.coral, Icons.Outlined.Close, Modifier.weight(1f))
-                            Stat("Ukupno", att.totalSessions.toString(), AppColors.primary, Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            AttendanceDonut(attended = att.attendedCount, missed = att.missedCount)
+                            Column(
+                                Modifier.padding(start = 18.dp).weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                ChartLegendRow(AppColors.mint, "Prisutan", att.attendedCount.toString())
+                                ChartLegendRow(AppColors.coral, "Izostao", att.missedCount.toString())
+                                ChartLegendRow(AppColors.primary, "Ukupno", att.totalSessions.toString())
+                            }
                         }
                     }
                 }
@@ -117,7 +139,7 @@ fun SubjectDetailScreen(
         }
 
         if (!state.loading) {
-            // Tab bar — only offer tabs that have content (Termini/Materijali always).
+            // Icon tab bar — only offer tabs that have content (Termini/Materijali always).
             item {
                 SubjectTabBar(
                     selected = tab,
@@ -127,74 +149,92 @@ fun SubjectDetailScreen(
                 )
             }
 
-            when (tab) {
-                SubjectTab.Termini -> {
-                    if (state.sessions.isEmpty()) {
-                        item { EmptyState("Nema termina", "Za ovaj predmet još nema evidentiranih termina.", icon = Icons.AutoMirrored.Outlined.EventNote) }
-                    } else {
-                        // Search + filters stay glued to the top while the list scrolls.
-                        stickyHeader {
-                            TerminControls(
-                                query = state.terminQuery,
-                                onQuery = vm::setTerminQuery,
-                                types = state.sessionTypes,
-                                typeFilter = state.typeFilter,
-                                statusFilter = state.statusFilter,
-                                onType = vm::setTypeFilter,
-                                onStatus = vm::setStatusFilter,
-                            )
+            // Termini keeps its sticky search/filter header; render it outside the
+            // AnimatedContent so it stays pinned while scrolling.
+            if (tab == SubjectTab.Termini && state.sessions.isNotEmpty()) {
+                stickyHeader {
+                    TerminControls(
+                        query = state.terminQuery,
+                        onQuery = vm::setTerminQuery,
+                        types = state.sessionTypes,
+                        typeFilters = state.typeFilters,
+                        statusFilters = state.statusFilters,
+                        onToggleType = vm::toggleTypeFilter,
+                        onToggleStatus = vm::toggleStatusFilter,
+                        onClear = vm::clearTerminFilters,
+                    )
+                }
+            }
+
+            // Termini renders as real lazy items so a long history (e.g. 75
+            // records) stays virtualised; the other tabs are short lists and get
+            // the animated horizontal swap.
+            if (tab == SubjectTab.Termini) {
+                if (state.sessions.isEmpty()) {
+                    item { EmptyState("Nema termina", "Za ovaj predmet još nema evidentiranih termina.", icon = Icons.AutoMirrored.Outlined.EventNote) }
+                } else {
+                    val months = state.sessionsByMonth
+                    if (months.isEmpty()) {
+                        item {
+                            GlassCard(modifier = Modifier.fillMaxWidth()) {
+                                Text(
+                                    "Nema termina za izabrani filter.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = AppColors.textMuted,
+                                )
+                            }
                         }
-                        val groups = state.groupedSessions
-                        if (groups.isEmpty()) {
-                            item {
-                                GlassCard(modifier = Modifier.fillMaxWidth()) {
-                                    Text(
-                                        "Nema termina za izabrani filter.",
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = AppColors.textMuted,
-                                    )
+                    } else {
+                        months.forEach { (month, rows) ->
+                            item(key = "month-$month") { MonthHeader(month, rows.size) }
+                            items(rows, key = { "session-${it.sessionId}" }) { session ->
+                                TimelineRow(session, isLast = session.sessionId == rows.last().sessionId)
+                            }
+                        }
+                    }
+                }
+            } else {
+                item {
+                    AnimatedContent(
+                        targetState = tab,
+                        transitionSpec = {
+                            val forward = targetState.ordinal > initialState.ordinal
+                            val dir = if (forward) 1 else -1
+                            (slideInHorizontally { w -> dir * w / 6 } + fadeIn())
+                                .togetherWith(slideOutHorizontally { w -> -dir * w / 6 } + fadeOut())
+                        },
+                        label = "subjectTabSwap",
+                    ) { active ->
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth()) {
+                            when (active) {
+                                SubjectTab.Materijali -> {
+                                    if (state.materials.isEmpty()) {
+                                        EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.", icon = Icons.Outlined.Description)
+                                    } else state.materials.forEach { material ->
+                                        MaterialRow(material = material, downloading = state.downloading, onDownload = vm::downloadAttachment)
+                                    }
                                 }
+                                SubjectTab.Kvizovi -> {
+                                    if (state.quizzes.isEmpty()) {
+                                        EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz)
+                                    } else state.quizzes.forEach { quiz ->
+                                        QuizRow(quiz, onClick = { if (quiz.status == "open") onOpenQuiz(quiz.id) })
+                                    }
+                                }
+                                SubjectTab.Konsultacije -> {
+                                    if (state.slots.isEmpty()) {
+                                        EmptyState("Nema konsultacija", "Trenutno nema otvorenih termina za konsultacije.", icon = Icons.Outlined.Schedule)
+                                    } else state.slots.forEach { slot ->
+                                        SlotRow(
+                                            slot = slot,
+                                            booked = slot.id in state.bookedSlotIds,
+                                            busy = slot.id in state.bookingSlotIds,
+                                            onToggle = { vm.toggleBooking(slot) },
+                                        )
+                                    }
+                                }
+                                SubjectTab.Termini -> Unit  // handled lazily above
                             }
-                        } else {
-                            groups.forEach { (day, rows) ->
-                                item(key = "day-$day") { DayHeader(day, rows.size) }
-                                items(rows, key = { "session-${it.sessionId}" }) { session -> SessionRow(session) }
-                            }
-                        }
-                    }
-                }
-
-                SubjectTab.Materijali -> {
-                    if (state.materials.isEmpty()) {
-                        item { EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.", icon = Icons.Outlined.Description) }
-                    } else {
-                        items(state.materials, key = { it.id }) { material ->
-                            MaterialRow(material = material, downloading = state.downloading, onDownload = vm::downloadAttachment)
-                        }
-                    }
-                }
-
-                SubjectTab.Kvizovi -> {
-                    if (state.quizzes.isEmpty()) {
-                        item { EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz) }
-                    } else {
-                        items(state.quizzes, key = { "quiz-${it.id}" }) { quiz ->
-                            QuizRow(quiz, onClick = { if (quiz.status == "open") onOpenQuiz(quiz.id) })
-                        }
-                    }
-                }
-
-                SubjectTab.Konsultacije -> {
-                    if (state.slots.isEmpty()) {
-                        item { EmptyState("Nema konsultacija", "Trenutno nema otvorenih termina za konsultacije.", icon = Icons.Outlined.Schedule) }
-                    } else {
-                        items(state.slots, key = { "slot-${it.id}" }) { slot ->
-                            SlotRow(
-                                slot = slot,
-                                booked = slot.id in state.bookedSlotIds,
-                                busy = slot.id in state.bookingSlotIds,
-                                onToggle = { vm.toggleBooking(slot) },
-                            )
                         }
                     }
                 }
@@ -203,15 +243,19 @@ fun SubjectDetailScreen(
     }
 }
 
-/** Sections of a subject, shown as a tab bar. */
-enum class SubjectTab(val label: String) {
-    Termini("Termini"),
-    Materijali("Materijali"),
-    Kvizovi("Kvizovi"),
-    Konsultacije("Konsultacije"),
+/** Sections of a subject, shown as an icon tab bar. */
+enum class SubjectTab(val label: String, val icon: ImageVector) {
+    Termini("Termini", Icons.AutoMirrored.Outlined.EventNote),
+    Materijali("Materijali", Icons.Outlined.Description),
+    Kvizovi("Kvizovi", Icons.Outlined.Quiz),
+    Konsultacije("Konsultacije", Icons.Outlined.Schedule),
 }
 
-/** Horizontal pill tab bar; quizzes/consultations tabs appear only when present. */
+/**
+ * Segmented icon tab bar. Visually distinct from the round filter pills: a single
+ * surface holding equal segments, the selected one filled with the soft accent
+ * and primary icon+label. Quizzes/consultations segments appear only when present.
+ */
 @Composable
 private fun SubjectTabBar(
     selected: SubjectTab,
@@ -226,18 +270,54 @@ private fun SubjectTabBar(
             else -> true
         }
     }
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(tabs, key = { it.name }) { t ->
-            FilterChip(t.label, t == selected) { onSelect(t) }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(AppColors.cardSubtle)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        tabs.forEach { t ->
+            val active = t == selected
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (active) AppColors.accentSoft else Color.Transparent)
+                    .clickableNoRipple { onSelect(t) }
+                    .padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Icon(
+                    t.icon,
+                    contentDescription = t.label,
+                    tint = if (active) AppColors.primary else AppColors.textMuted,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    t.label,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (active) AppColors.primary else AppColors.textMuted,
+                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }
 
-/** A day group header inside the Termini list. */
+/** A month group header inside the Termini timeline. */
 @Composable
-private fun DayHeader(day: String, count: Int) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
-        Text(day, style = MaterialTheme.typography.labelLarge, color = AppColors.textSecondary, fontWeight = FontWeight.SemiBold)
+private fun MonthHeader(month: String, count: Int) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp, bottom = 2.dp)) {
+        Text(
+            month.replaceFirstChar { it.uppercase() },
+            style = MaterialTheme.typography.labelLarge,
+            color = AppColors.textSecondary,
+            fontWeight = FontWeight.SemiBold,
+        )
         Spacer(Modifier.size(8.dp))
         Box(modifier = Modifier.size(4.dp).clip(RoundedCornerShape(50)).background(AppColors.textMuted))
         Spacer(Modifier.size(8.dp))
@@ -246,21 +326,23 @@ private fun DayHeader(day: String, count: Int) {
 }
 
 /**
- * Search + filter controls for the Termini list, pinned as a sticky header: a
- * free-text field, a status row (all / present / absent) and a horizontally
- * scrollable session-type row. Sits on the canvas colour so list rows don't show
- * through while it's stuck to the top.
+ * Search + multi-select filter controls for the Termini list, pinned as a sticky
+ * header: a free-text field and a single wrapped row of toggle chips (status +
+ * session types). Sits on the canvas colour so list rows don't show through.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TerminControls(
     query: String,
     onQuery: (String) -> Unit,
     types: List<String>,
-    typeFilter: String?,
-    statusFilter: TerminFilter,
-    onType: (String?) -> Unit,
-    onStatus: (TerminFilter) -> Unit,
+    typeFilters: Set<String>,
+    statusFilters: Set<TerminStatus>,
+    onToggleType: (String) -> Unit,
+    onToggleStatus: (TerminStatus) -> Unit,
+    onClear: () -> Unit,
 ) {
+    val anyActive = typeFilters.isNotEmpty() || statusFilters.isNotEmpty()
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -269,19 +351,50 @@ private fun TerminControls(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         SearchField(value = query, onValueChange = onQuery, placeholder = "Pretraži termine…")
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip("Svi", statusFilter == TerminFilter.All) { onStatus(TerminFilter.All) }
-            FilterChip("Prisutan", statusFilter == TerminFilter.Present) { onStatus(TerminFilter.Present) }
-            FilterChip("Izostao", statusFilter == TerminFilter.Absent) { onStatus(TerminFilter.Absent) }
-        }
-        if (types.size > 1) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { FilterChip("Svi tipovi", typeFilter == null) { onType(null) } }
-                items(types, key = { it }) { type ->
-                    FilterChip(type, typeFilter == type) { onType(type) }
-                }
+        // One wrapped row: status facets + type facets, each independently toggled.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            TerminStatus.entries.forEach { s ->
+                ToggleChip(s.label, s in statusFilters) { onToggleStatus(s) }
+            }
+            types.forEach { type ->
+                ToggleChip(type, type in typeFilters) { onToggleType(type) }
+            }
+            if (anyActive) {
+                ToggleChip("Poništi", selected = false, isClear = true) { onClear() }
             }
         }
+    }
+}
+
+/** A toggle filter pill (multi-select). Selected = filled accent; clear = subtle. */
+@Composable
+private fun ToggleChip(label: String, selected: Boolean, isClear: Boolean = false, onClick: () -> Unit) {
+    val c = AppColors
+    val bg = when {
+        isClear -> Color.Transparent
+        selected -> c.primary
+        else -> c.cardSubtle
+    }
+    val fg = when {
+        isClear -> c.textMuted
+        selected && c.isDark -> Color.Black
+        selected -> Color.White
+        else -> c.textSecondary
+    }
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(bg)
+            .then(if (!selected || isClear) Modifier.border(1.dp, c.stroke, RoundedCornerShape(50)) else Modifier)
+            .clickableNoRipple(onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (selected && !isClear) {
+            Icon(Icons.Outlined.Check, contentDescription = null, tint = fg, modifier = Modifier.size(14.dp))
+            Spacer(Modifier.size(5.dp))
+        }
+        Text(label, color = fg, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -323,8 +436,61 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit, placehol
     }
 }
 
+/**
+ * One Termini entry as a timeline row: a left rail with a node dot (mint=present,
+ * coral=absent) and a connector line spanning the row, then the session card.
+ * The Row uses IntrinsicSize.Min so the rail stretches to the card's height.
+ */
 @Composable
-private fun SessionRow(session: SessionRow) {
+private fun TimelineRow(session: SessionRow, isLast: Boolean) {
+    val nodeColor = if (session.attended) AppColors.mint else AppColors.coral
+    val railColor = AppColors.stroke
+    Row(modifier = Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)) {
+        // Rail: a centered vertical line drawn behind a node dot.
+        Box(
+            modifier = Modifier
+                .width(24.dp)
+                .fillMaxSize()
+                .drawBehind {
+                    val x = this.size.width / 2
+                    val nodeY = 22.dp.toPx() + 5.dp.toPx()  // card vertical pad + half node
+                    // Connector up to the previous row (always; a stub at the very
+                    // top reads fine for in-month continuity).
+                    drawLine(
+                        color = railColor,
+                        start = Offset(x, 0f),
+                        end = Offset(x, nodeY),
+                        strokeWidth = 2.dp.toPx(),
+                    )
+                    // Connector down to the next row (omit on the last entry).
+                    if (!isLast) {
+                        drawLine(
+                            color = railColor,
+                            start = Offset(x, nodeY),
+                            end = Offset(x, this.size.height),
+                            strokeWidth = 2.dp.toPx(),
+                        )
+                    }
+                },
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Box(
+                modifier = Modifier
+                    .padding(top = 22.dp)
+                    .size(10.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(nodeColor),
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Box(Modifier.weight(1f).padding(vertical = 5.dp)) {
+            SessionCard(session)
+        }
+    }
+}
+
+@Composable
+private fun SessionCard(session: SessionRow) {
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -342,8 +508,7 @@ private fun SessionRow(session: SessionRow) {
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                 )
-                // Subtitle = when the student was actually recorded (date + time),
-                // making the entry real evidence rather than a placeholder.
+                // Subtitle = when the student was actually recorded (date + time).
                 val stamp = DateFormat.dateTime(session.recordedAt)
                 if (stamp.isNotBlank()) {
                     Text(
@@ -353,8 +518,6 @@ private fun SessionRow(session: SessionRow) {
                     )
                 }
             }
-            // Mirror the attendance status so the student sees, per termin, whether
-            // their presence was recorded.
             if (session.attended) StatusChip("Prisutan", ChipTone.Success)
             else StatusChip("Izostao", ChipTone.Danger)
         }
@@ -406,7 +569,6 @@ private fun SlotRow(
                     Text(sub, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, maxLines = 1)
                 }
             }
-            // Booked → cancel; free & not full → book; full → disabled chip.
             when {
                 busy -> CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 booked -> SlotAction("Otkaži", Icons.Outlined.Close, AppColors.coral, onToggle)
@@ -418,7 +580,7 @@ private fun SlotRow(
 }
 
 @Composable
-private fun SlotAction(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, color: Color, onClick: () -> Unit) {
+private fun SlotAction(text: String, icon: ImageVector, color: Color, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
@@ -444,25 +606,6 @@ private fun formatSlotTime(startsAt: String?, endsAt: String?): String {
 }
 
 @Composable
-private fun Stat(
-    label: String,
-    value: String,
-    color: Color,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(color.copy(alpha = 0.14f)),
-            contentAlignment = Alignment.Center,
-        ) { Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp)) }
-        Spacer(Modifier.size(8.dp))
-        Text(value, style = MaterialTheme.typography.headlineSmall, color = color, fontWeight = FontWeight.Bold)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
-    }
-}
-
-@Composable
 private fun MaterialRow(
     material: Material,
     downloading: Set<Int>,
@@ -482,7 +625,6 @@ private fun MaterialRow(
                     }
                 }
             }
-            // Each attachment is a tappable download row.
             material.attachments.forEach { att ->
                 AttachmentRow(
                     att = att,

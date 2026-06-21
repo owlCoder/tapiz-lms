@@ -6,7 +6,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,8 +49,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -61,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import site.tapiz.student.core.DateFormat
 import site.tapiz.student.data.model.Subject
 import site.tapiz.student.ui.components.AppTopBar
+import site.tapiz.student.ui.components.AttendanceDonut
 import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.components.EmptyState
@@ -138,7 +136,6 @@ fun HomeScreen(
                     SkeletonList(count = 1)
                 } else {
                     OverviewCard(
-                        ratio = state.attendanceRatio,
                         attended = state.attendedTotal,
                         sessions = state.sessionsTotal,
                         subjects = state.subjects.size,
@@ -285,46 +282,17 @@ fun HomeScreen(
 }
 
 /**
- * Dashboard hero: an animated attendance ring on the left and a small stat
- * column on the right. The ring fills to the overall present/total ratio across
- * all enrolled subjects, giving the screen a clear, lively focal point.
+ * Dashboard hero: an animated attendance donut on the left (present vs absent
+ * across all enrolled subjects) and a small stat column on the right, giving the
+ * screen a clear, lively focal point.
  */
 @Composable
-private fun OverviewCard(ratio: Float, attended: Int, sessions: Int, subjects: Int) {
-    val animated by animateFloatAsState(
-        targetValue = ratio,
-        animationSpec = tween(900),
-        label = "attendanceRing",
-    )
-    val pct = (ratio * 100).toInt()
+private fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
     val c = AppColors
+    val missed = (sessions - attended).coerceAtLeast(0)
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(modifier = Modifier.size(108.dp), contentAlignment = Alignment.Center) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val stroke = 12.dp.toPx()
-                    val inset = stroke / 2
-                    val arcSize = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke)
-                    val topLeft = androidx.compose.ui.geometry.Offset(inset, inset)
-                    // Track + filled sweep, rounded caps for the Soft look.
-                    drawArc(
-                        color = c.cardSubtle,
-                        startAngle = -90f, sweepAngle = 360f, useCenter = false,
-                        topLeft = topLeft, size = arcSize,
-                        style = Stroke(width = stroke, cap = StrokeCap.Round),
-                    )
-                    drawArc(
-                        color = c.primary,
-                        startAngle = -90f, sweepAngle = 360f * animated, useCenter = false,
-                        topLeft = topLeft, size = arcSize,
-                        style = Stroke(width = stroke, cap = StrokeCap.Round),
-                    )
-                }
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("$pct%", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
-                    Text("prisustvo", style = MaterialTheme.typography.labelSmall, color = c.textMuted)
-                }
-            }
+            AttendanceDonut(attended = attended, missed = missed)
             Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 MiniStat(Icons.Outlined.CheckCircle, "$attended / $sessions", "Evidentirano", c.primary)
                 MiniStat(Icons.AutoMirrored.Outlined.MenuBook, subjects.toString(), "Predmeta", c.mint)

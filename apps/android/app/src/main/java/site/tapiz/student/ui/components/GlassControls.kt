@@ -67,15 +67,16 @@ fun GlassButton(
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
-    val shape = RoundedCornerShape(16.dp)
+    // Shared, slimmer button geometry (see GlassGhostButton): height 46, radius 14.
+    val shape = RoundedCornerShape(14.dp)
     // On the bright dark-theme cyan, black text reads far better than white.
     val onPrimary = if (c.isDark) Color.Black else Color.White
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp)
+            .height(46.dp)
             .pressScale(0.985f)
-            .shadow(6.dp, shape, spotColor = c.primary.copy(alpha = 0.28f))
+            .shadow(3.dp, shape, spotColor = c.primary.copy(alpha = 0.22f))
             .clip(shape)
             .alpha(if (enabled && !loading) 1f else 0.55f)
             .background(c.primary)
@@ -86,9 +87,9 @@ fun GlassButton(
         // its size; only the leading glyph swaps to a small spinner.
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (loading) {
-                CircularProgressIndicator(color = onPrimary, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                CircularProgressIndicator(color = onPrimary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
             } else {
-                Icon(icon, contentDescription = null, tint = onPrimary, modifier = Modifier.size(20.dp))
+                Icon(icon, contentDescription = null, tint = onPrimary, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(8.dp))
             Text(
@@ -109,14 +110,15 @@ fun GlassGhostButton(
     modifier: Modifier = Modifier,
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
-    val shape = RoundedCornerShape(18.dp)
-    GlassSurface(modifier = modifier.fillMaxWidth().height(54.dp).clickableNoRipple(onClick), shape = shape) {
+    // Match GlassButton's slimmer geometry for a consistent button language.
+    val shape = RoundedCornerShape(14.dp)
+    GlassSurface(modifier = modifier.fillMaxWidth().height(46.dp).clickableNoRipple(onClick), shape = shape) {
         Row(
-            Modifier.fillMaxWidth().height(54.dp),
+            Modifier.fillMaxWidth().height(46.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelLarge)
         }

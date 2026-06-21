@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Info
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Password
+import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -63,6 +65,7 @@ fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onChangePassword: () -> Unit,
     onOpenSecurity: () -> Unit,
+    onScanLogin: () -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsState()
@@ -91,6 +94,18 @@ fun SettingsScreen(
                     }
                 }
             }
+        }
+
+        // Account — login via QR (scan the code shown on tapiz.site to log the
+        // web session in with this account).
+        item { SectionHeader("Nalog", Icons.Outlined.AccountCircle) }
+        item {
+            NavRow(
+                icon = Icons.Outlined.QrCodeScanner,
+                title = "Skeniraj QR kod za prijavu",
+                subtitle = "Prijavi se na tapiz.site skeniranjem koda",
+                onClick = onScanLogin,
+            )
         }
 
         // Security

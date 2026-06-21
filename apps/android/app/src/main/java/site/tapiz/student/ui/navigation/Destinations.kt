@@ -18,7 +18,6 @@ object Routes {
     const val SETTINGS = "settings"
     const val ABOUT = "about"
     const val NEWS = "news"
-    const val CHANGE_PASSWORD = "change-password"
     const val SECURITY = "security"
     const val SCORES = "scores"
 
@@ -27,8 +26,6 @@ object Routes {
 
     const val QUIZ_ATTEMPT = "quiz/{quizId}"
     fun quizAttempt(id: Int) = "quiz/$id"
-
-    const val SCAN = "scan"
 }
 
 enum class TabItem(val route: String, val label: String, val icon: ImageVector) {

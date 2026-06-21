@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-06-21
+
+### Added
+- **Grafici prisustva** — animirani donut (prisutan vs izostao) i složene
+  (stacked) trake po predmetu. Donut je hero na „Prisustvo" stranici i u
+  detaljima predmeta; trake porede predmete; sve crta animirano.
+- **Detalj predmeta — vremenska osa** (timeline) grupisana po mesecu sa sticky
+  zaglavljima, čvorovima (zelen=prisutan, coral=izostao) i konektorom — mnogo
+  manje skrolovanja za dugačku istoriju (npr. 75 zapisa).
+- **Detalj predmeta — ikonice na tabovima** (Termini/Materijali/Kvizovi/
+  Konsultacije) sa animiranim prelazom (horizontalni slide + fade), vizuelno
+  odvojeni od filtera.
+- **Multi-select filteri termina** — status (Prisutan/Izostao) i tipovi sesija u
+  jednom redu; može se birati više odjednom + „Poništi".
+- **Postavke → Nalog** sekcija sa **„Skeniraj QR kod za prijavu"** (prijava na
+  tapiz.site skeniranjem) — ranije nedostupno iz UI-a.
+
+### Changed
+- **QR skener je sada overlay** (preko trenutnog taba) umesto zasebnog ekrana;
+  rešeno preklapanje back dugmeta i naslova.
+- **Promena lozinke je sada bottom-sheet overlay** umesto cele rute.
+- **Tanji, konzistentni stil dugmadi** kroz celu aplikaciju (jedinstvena visina,
+  radius i blaža senka) — npr. 2FA „Otkaži/Potvrdi" više nisu predebeli.
+- **Bolji kontrast** statusnih oznaka (Prisutan/Izostao): meka tonirana ispuna +
+  obojen tekst umesto belog na zasićenoj boji.
+- Home „prisustvo" prsten zamenjen donutom (prisutan vs izostao).
+- Predmeti — bogatije kartice (kod · godina · smer, strelica).
+
 ## [1.1.0] — 2026-06-21
 
 ### Added
@@ -46,6 +74,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   konsultacije, poeni, novosti, obaveštenja, profil i podešavanja.
 - Soft / iOS dizajn jezik, svetla i tamna (pitch-black) tema.
 
-[Unreleased]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/owlCoder/tapiz-lms-student-android/releases/tag/v1.0.0
