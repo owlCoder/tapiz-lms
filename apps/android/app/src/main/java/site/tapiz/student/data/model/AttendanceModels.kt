@@ -15,7 +15,6 @@ data class MyAttendanceResponse(
 
 @Serializable
 data class AttendanceRecord(
-    val id: Int,
     /** ISO timestamp when the student was checked in — the authoritative date/time. */
     val recordedAt: String? = null,
     val session: SessionRef? = null,

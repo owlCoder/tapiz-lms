@@ -12,7 +12,6 @@ data class OfficeHoursSlot(
     val location: String = "",
     val maxBookings: Int = 0,
     val isActive: Boolean = true,
-    val notes: String = "",
     val bookingCount: Int = 0,
 ) {
     val isFull: Boolean get() = maxBookings in 1..bookingCount
