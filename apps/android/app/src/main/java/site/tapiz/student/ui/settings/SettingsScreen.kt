@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
@@ -34,12 +33,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import site.tapiz.student.BuildConfig
 import site.tapiz.student.data.local.ThemePref
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
@@ -63,7 +60,7 @@ private val ThemePref.icon: ImageVector
 
 @Composable
 fun SettingsScreen(
-    onOpenChangelog: () -> Unit,
+    onOpenAbout: () -> Unit,
     onChangePassword: () -> Unit,
     onOpenSecurity: () -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
@@ -116,41 +113,13 @@ fun SettingsScreen(
         }
 
         // About
-        item { SectionHeader("O aplikaciji", Icons.Outlined.Info) }
-        item {
-            GlassCard(modifier = Modifier.fillMaxWidth()) {
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        // App icon: stylised "T" on the brand square, themed contrast.
-                        Box(
-                            modifier = Modifier.size(50.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.primary),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                "T",
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = if (AppColors.isDark) Color.Black else Color.White,
-                            )
-                        }
-                        Column(Modifier.padding(start = 14.dp)) {
-                            Text("Tapiz LMS", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-                            Text("Studentska aplikacija", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                        }
-                    }
-                    InfoLine("Verzija", "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-                    InfoLine("API", "api.tapiz.site")
-                }
-            }
-        }
-
-        // Changelog
+        item { SectionHeader("Više", Icons.Outlined.Info) }
         item {
             NavRow(
-                icon = Icons.Outlined.History,
-                title = "Šta je novo",
-                subtitle = "Changelog i istorija verzija",
-                onClick = onOpenChangelog,
+                icon = Icons.Outlined.Info,
+                title = "O aplikaciji",
+                subtitle = "Verzija, informacije i šta je novo",
+                onClick = onOpenAbout,
             )
         }
     }
@@ -179,14 +148,6 @@ private fun ThemeOption(
             color = if (selected) AppColors.primary else AppColors.textPrimary,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
         )
-    }
-}
-
-@Composable
-private fun InfoLine(label: String, value: String) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary)
     }
 }
 

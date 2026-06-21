@@ -35,7 +35,7 @@ import site.tapiz.student.ui.notifications.NotificationsScreen
 import site.tapiz.student.ui.profile.ProfileScreen
 import site.tapiz.student.ui.quiz.QuizAttemptScreen
 import site.tapiz.student.ui.scores.ScoresScreen
-import site.tapiz.student.ui.settings.ChangelogScreen
+import site.tapiz.student.ui.settings.AboutScreen
 import site.tapiz.student.ui.settings.SecurityScreen
 import site.tapiz.student.ui.settings.SettingsScreen
 import site.tapiz.student.ui.subjects.SubjectDetailScreen
@@ -107,19 +107,19 @@ fun MainScaffold(
             composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan) }
             composable(Routes.SETTINGS) {
                 SettingsScreen(
-                    onOpenChangelog = { navController.navigate(Routes.CHANGELOG) },
+                    onOpenAbout = { navController.navigate(Routes.ABOUT) },
                     onChangePassword = { navController.navigate(Routes.CHANGE_PASSWORD) },
                     onOpenSecurity = { navController.navigate(Routes.SECURITY) },
                 )
             }
             composable(
-                Routes.CHANGELOG,
+                Routes.ABOUT,
                 enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
                 exitTransition = { fadeOut(tween(180)) },
                 popEnterTransition = { fadeIn(tween(180)) },
                 popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
             ) {
-                ChangelogScreen(onBack = { navController.popBackStack() })
+                AboutScreen(onBack = { navController.popBackStack() })
             }
 
             // Notifications open from the bell in the top bar — slide-in detail.

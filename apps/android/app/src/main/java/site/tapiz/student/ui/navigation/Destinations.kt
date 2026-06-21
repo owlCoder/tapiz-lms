@@ -19,7 +19,7 @@ object Routes {
     const val ATTENDANCE = "attendance"
     const val PROFILE = "profile"
     const val SETTINGS = "settings"
-    const val CHANGELOG = "changelog"
+    const val ABOUT = "about"
     const val NOTIFICATIONS = "notifications"
     const val NEWS = "news"
     const val CHANGE_PASSWORD = "change-password"
