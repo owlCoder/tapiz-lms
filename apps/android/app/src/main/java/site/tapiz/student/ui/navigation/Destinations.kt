@@ -24,6 +24,7 @@ object Routes {
     const val NEWS = "news"
     const val CHANGE_PASSWORD = "change-password"
     const val SECURITY = "security"
+    const val SCORES = "scores"
 
     const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}"
     fun subjectDetail(id: Int, name: String) = "subject/$id/$name"

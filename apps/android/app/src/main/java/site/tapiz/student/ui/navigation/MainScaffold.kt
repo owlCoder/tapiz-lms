@@ -34,6 +34,7 @@ import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
 import site.tapiz.student.ui.notifications.NotificationsScreen
 import site.tapiz.student.ui.profile.ProfileScreen
 import site.tapiz.student.ui.quiz.QuizAttemptScreen
+import site.tapiz.student.ui.scores.ScoresScreen
 import site.tapiz.student.ui.settings.ChangelogScreen
 import site.tapiz.student.ui.settings.SecurityScreen
 import site.tapiz.student.ui.settings.SettingsScreen
@@ -97,6 +98,7 @@ fun MainScaffold(
                     onNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
                     onAvatar = { navController.navigate(Routes.PROFILE) },
                     onOpenNews = { navController.navigate(Routes.NEWS) },
+                    onGoScores = { navController.navigate(Routes.SCORES) },
                 )
             }
             composable(Routes.SUBJECTS) {
@@ -140,6 +142,17 @@ fun MainScaffold(
                 popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
             ) {
                 NewsScreen(onBack = { navController.popBackStack() })
+            }
+
+            // Moji poeni (score sheets) — opens from a Home quick action.
+            composable(
+                Routes.SCORES,
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) {
+                ScoresScreen(onBack = { navController.popBackStack() })
             }
 
             // Change password — opens from Settings.
