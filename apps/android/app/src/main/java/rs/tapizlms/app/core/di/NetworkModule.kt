@@ -1,0 +1,66 @@
+package rs.tapizlms.app.core.di
+
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import rs.tapizlms.app.BuildConfig
+import rs.tapizlms.app.data.remote.AuthInterceptor
+import rs.tapizlms.app.data.remote.SessionAuthenticator
+import rs.tapizlms.app.data.remote.TapizApi
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object NetworkModule {
+
+    @Provides
+    @Singleton
+    fun provideJson(): Json = Json {
+        ignoreUnknownKeys = true   // tolerate fields the app doesn't model yet
+        coerceInputValues = true
+        explicitNulls = false
+    }
+
+    @Provides
+    @Singleton
+    fun provideOkHttp(
+        authInterceptor: AuthInterceptor,
+        sessionAuthenticator: SessionAuthenticator,
+    ): OkHttpClient {
+        val logging = HttpLoggingInterceptor().apply {
+            level = if (BuildConfig.DEBUG) {
+                // Request/response bodies can contain passwords, 2FA codes and
+                // tokens. BASIC keeps debugging useful without logging payloads.
+                HttpLoggingInterceptor.Level.BASIC
+            } else {
+                HttpLoggingInterceptor.Level.NONE
+            }
+            redactHeader("Authorization")
+        }
+        return OkHttpClient.Builder()
+            .addInterceptor(authInterceptor)
+            .authenticator(sessionAuthenticator)
+            .addInterceptor(logging)
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideRetrofit(client: OkHttpClient, json: Json): Retrofit =
+        Retrofit.Builder()
+            .baseUrl(BuildConfig.API_BASE_URL)
+            .client(client)
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+
+    @Provides
+    @Singleton
+    fun provideTapizApi(retrofit: Retrofit): TapizApi = retrofit.create(TapizApi::class.java)
+}

@@ -1,10 +1,15 @@
-# Tapiz LMS Student (Android) — Claude Code Rules
+# Tapiz LMS (Android) — Claude Code Rules
 
-Native **student-only** Android client for the Tapiz LMS ecosystem. Kotlin +
-Jetpack Compose (Material3), Hilt, Retrofit + kotlinx.serialization, DataStore,
-CameraX + ML Kit. Talks to the public REST API at `https://api.tapiz.site/api`.
-Package `site.tapiz.student`, minSdk 26 / targetSdk 35. Assistants/managers get a
-separate app later — **do not** add non-student features here.
+Native **role-aware** Android client (student + assistant) for the Tapiz LMS
+ecosystem. Kotlin + Jetpack Compose (Material3), Hilt, Retrofit +
+kotlinx.serialization, DataStore, CameraX + ML Kit. Talks to the public REST API
+at `https://api.tapiz.site/api`. Package `rs.tapizlms.app`, minSdk 26 / targetSdk
+35. After login the stored `role` (`student` / `assistant`) picks the navigation
+graph — see `ui/navigation/MainScaffold.kt` (dispatcher), `StudentScaffold`
+(in the same file) and `AssistantScaffold`. Managers/admins use the web console
+and are rejected at login. Heavy edit flows (quiz/forms builder, scoresheet grid,
+documents, reports/PDF) stay **web-only**; the app shows read-only views or
+omits them.
 
 ## Build & run (Windows gotcha)
 
@@ -28,7 +33,9 @@ data/repository  one repo per domain; in-memory TtlCache; Outcome<T> results
 core             Outcome, TtlCache, DateFormat, AttachmentDownloader, DI
 ui/<feature>     <Feature>ViewModel (Hilt) + <Feature>Screen/Overlay (Compose)
 ui/components    design-system primitives (see below)
-ui/navigation    Routes, MainScaffold (NavHost + overlays), GlassBottomBar
+ui/navigation    Routes, UserRole, MainScaffold dispatcher → Student/Assistant
+                 scaffold, role-aware GlassBottomBar (takes a List<TabItem>)
+ui/assistant     assistant-only screens (dashboard, subjects, attendance, …)
 ui/theme         TapizColors (light/dark), AppColors accessor
 ```
 
