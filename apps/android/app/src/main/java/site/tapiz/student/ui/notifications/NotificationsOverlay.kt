@@ -87,22 +87,14 @@ fun NotificationsOverlay(
                         .fillMaxHeight(0.82f)
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
                         .background(if (AppColors.isDark) Color(0xFF15171B) else Color.White)
-                        .clickableNoRipple { /* consume taps inside the sheet */ }
-                        .statusBarsPadding(),
+                        .clickableNoRipple { /* consume taps inside the sheet */ },
                 ) {
-                    // Drag handle, lifted up toward the top edge.
-                    Box(
-                        modifier = Modifier
-                            .padding(top = 8.dp)
-                            .align(Alignment.CenterHorizontally)
-                            .size(width = 40.dp, height = 4.dp)
-                            .clip(CircleShape)
-                            .background(AppColors.stroke),
-                    )
-
-                    // Header: back arrow + title + "mark all read".
+                    // Header: back arrow + title + "mark all read". No drag handle —
+                    // the back arrow and tapping outside both dismiss the sheet.
+                    // The sheet sits below the status bar already, so content starts
+                    // right at the top edge (no status-bar padding gap).
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
+                        modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         CircleIconButton(Icons.Outlined.ChevronLeft, onDismiss, contentDescription = "Nazad")

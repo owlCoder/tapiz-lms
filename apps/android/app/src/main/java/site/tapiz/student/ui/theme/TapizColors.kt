@@ -32,8 +32,10 @@ data class TapizColors(
 
 val LightColors = TapizColors(
     isDark = false,
-    canvasTop = Color(0xFFF3F5F1),
-    canvasBottom = Color(0xFFEAF0EA),
+    // Neutral, very slightly cool grey (was faintly green) so the canvas reads
+    // clean and lets the primary edge-glow provide the only colour cast.
+    canvasTop = Color(0xFFF4F5F7),
+    canvasBottom = Color(0xFFEDEFF2),
     card = Color(0xD9FFFFFF),
     cardSubtle = Color(0xBFE8ECEA),
     stroke = Color(0x100B1711),

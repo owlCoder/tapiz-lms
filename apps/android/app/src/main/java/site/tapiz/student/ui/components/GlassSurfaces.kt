@@ -18,8 +18,10 @@ import androidx.compose.ui.unit.dp
 import site.tapiz.student.ui.theme.AppColors
 
 /**
- * Flat app canvas (Soft / iOS look): a clean neutral background with a very subtle
- * vertical gradient. No mesh blobs — surfaces sit on a calm backdrop.
+ * Flat app canvas (Soft / iOS look): a calm neutral base with a very subtle
+ * vertical gradient, plus two barely-there primary radial glows in opposite
+ * corners. The glows are extremely low-alpha so they read as a faint brand tint
+ * around the edges without becoming a "mesh blob" backdrop or hurting contrast.
  */
 @Composable
 fun GradientBackground(
@@ -27,10 +29,41 @@ fun GradientBackground(
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
+    // Dark theme = flat pitch-black (any radial glow bands visibly on pure black,
+    // so we keep it single-colour). Light theme keeps a soft primary edge-glow,
+    // where it reads smoothly and looks good.
+    if (c.isDark) {
+        Box(modifier = modifier.fillMaxSize().background(c.canvasTop)) { content() }
+        return
+    }
+
+    val peak = 0.13f
+    val glowStops = arrayOf(
+        0.00f to c.primary.copy(alpha = peak),
+        0.20f to c.primary.copy(alpha = peak * 0.62f),
+        0.40f to c.primary.copy(alpha = peak * 0.34f),
+        0.62f to c.primary.copy(alpha = peak * 0.15f),
+        0.82f to c.primary.copy(alpha = peak * 0.05f),
+        1.00f to Color.Transparent,
+    )
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(c.canvasTop, c.canvasBottom))),
+            .background(Brush.verticalGradient(listOf(c.canvasTop, c.canvasBottom)))
+            .background(
+                Brush.radialGradient(
+                    colorStops = glowStops,
+                    center = androidx.compose.ui.geometry.Offset(-200f, -200f),
+                    radius = 2200f,
+                )
+            )
+            .background(
+                Brush.radialGradient(
+                    colorStops = glowStops,
+                    center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
+                    radius = 2400f,
+                )
+            ),
     ) {
         content()
     }
