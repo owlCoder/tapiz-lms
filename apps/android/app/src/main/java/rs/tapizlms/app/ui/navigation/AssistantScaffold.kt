@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
@@ -32,6 +30,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import rs.tapizlms.app.core.rememberIsOnline
 import rs.tapizlms.app.ui.assistant.AssistantPlaceholder
+import rs.tapizlms.app.ui.assistant.dashboard.AssistantDashboardScreen
+import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
+import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.ui.theme.Motion
 
@@ -61,6 +62,8 @@ internal fun AssistantScaffold(
         }
     }
 
+    fun openSubject(id: Int, name: String) = navController.navigate(Routes.assistantSubjectDetail(id, name))
+
     Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
@@ -74,18 +77,14 @@ internal fun AssistantScaffold(
             exitTransition = { fadeOut(Motion.exitTween(Motion.Fast)) },
         ) {
             composable(Routes.A_DASHBOARD) {
-                AssistantPlaceholder(
-                    title = "Pregled",
-                    subtitle = "Zdravo, $displayName",
-                    icon = Icons.Outlined.Home,
+                AssistantDashboardScreen(
+                    displayName = displayName,
+                    onOpenSubject = { openSubject(it.id, it.name) },
+                    onOpenAttendance = { selectTab(Routes.A_ATTENDANCE) },
                 )
             }
             composable(Routes.A_SUBJECTS) {
-                AssistantPlaceholder(
-                    title = "Predmeti",
-                    subtitle = "Tvoji predmeti i studenti",
-                    icon = Icons.AutoMirrored.Outlined.MenuBook,
-                )
+                AssistantSubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
             }
             composable(Routes.A_ATTENDANCE) {
                 AssistantPlaceholder(
@@ -113,10 +112,10 @@ internal fun AssistantScaffold(
                 popEnterTransition = { fadeIn(Motion.enterTween(180)) },
                 popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) { entry ->
-                AssistantPlaceholder(
-                    title = entry.arguments?.getString("subjectName").orEmpty(),
-                    subtitle = "Detalj predmeta",
-                    icon = Icons.AutoMirrored.Outlined.MenuBook,
+                AssistantSubjectDetailScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
                 )
             }
         }
