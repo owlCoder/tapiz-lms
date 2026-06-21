@@ -31,7 +31,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import site.tapiz.student.core.rememberIsOnline
@@ -63,7 +62,7 @@ import site.tapiz.student.ui.theme.Motion
 fun MainScaffold(
     displayName: String,
     onLoggedOut: () -> Unit,
-    navController: NavHostController = rememberNavController(),
+    navController: NavHostController,
     badgeVm: NotificationBadgeViewModel = hiltViewModel(),
 ) {
     val backStack by navController.currentBackStackEntryAsState()

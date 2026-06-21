@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -29,15 +30,13 @@ fun GradientBackground(
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
-    // Dark theme = flat pitch-black (any radial glow bands visibly on pure black,
-    // so we keep it single-colour). Light theme keeps a soft primary edge-glow,
-    // where it reads smoothly and looks good.
-    if (c.isDark) {
-        Box(modifier = modifier.fillMaxSize().background(c.canvasTop)) { content() }
-        return
-    }
-
-    val peak = 0.13f
+    // Fade the light-theme edge glow out while the canvas darkens. Keeping one
+    // drawing structure avoids a one-frame flash caused by swapping whole trees.
+    val peak = animateFloatAsState(
+        targetValue = if (c.isDark) 0f else 0.13f,
+        animationSpec = site.tapiz.student.ui.theme.Motion.enterTween(site.tapiz.student.ui.theme.Motion.Slow),
+        label = "backgroundGlow",
+    ).value
     val glowStops = arrayOf(
         0.00f to c.primary.copy(alpha = peak),
         0.20f to c.primary.copy(alpha = peak * 0.62f),
@@ -83,7 +82,6 @@ fun GlassCard(
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
-    val solid = if (c.isDark) Color(0xFF15171B) else Color(0xFFFFFFFF)
     val press = if (onClick != null) Modifier.pressScale(0.98f) else Modifier
     val click = if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier
 
@@ -92,7 +90,7 @@ fun GlassCard(
             .then(press)
             .shadow(elevation = if (strong) 4.dp else 2.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
-            .background(solid)
+            .background(c.surfaceSolid)
             .border(1.dp, c.stroke, shape)
             .then(click)
             .padding(contentPadding),

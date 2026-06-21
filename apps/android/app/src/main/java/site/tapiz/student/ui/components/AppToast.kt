@@ -149,7 +149,7 @@ private fun ToastCard(data: ToastData, onClick: () -> Unit) {
             .widthIn(max = 460.dp)
             .shadow(14.dp, RoundedCornerShape(20.dp), spotColor = AppColors.shadow)
             .clip(RoundedCornerShape(20.dp))
-            .background(if (AppColors.isDark) Color(0xFF1B1E24) else Color.White)
+            .background(AppColors.surfaceSolid)
             .border(1.dp, AppColors.stroke, RoundedCornerShape(20.dp))
             .clickableNoRipple(onClick)
             .padding(horizontal = 14.dp, vertical = 13.dp),

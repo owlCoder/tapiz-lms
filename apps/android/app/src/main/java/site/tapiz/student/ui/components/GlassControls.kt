@@ -70,7 +70,7 @@ fun GlassButton(
     // Shared, slimmer button geometry (see GlassGhostButton): height 46, radius 14.
     val shape = RoundedCornerShape(14.dp)
     // On the bright dark-theme cyan, black text reads far better than white.
-    val onPrimary = if (c.isDark) Color.Black else Color.White
+    val onPrimary = c.onPrimary
     Box(
         modifier = modifier
             .fillMaxWidth()

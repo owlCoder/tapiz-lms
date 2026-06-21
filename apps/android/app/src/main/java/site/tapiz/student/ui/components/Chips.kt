@@ -30,8 +30,7 @@ fun FilterChip(
     val c = AppColors
     val bg = if (selected) c.primary else c.cardSubtle
     val fg = when {
-        selected && c.isDark -> Color.Black
-        selected -> Color.White
+        selected -> c.onPrimary
         else -> c.textSecondary
     }
     Text(
