@@ -66,21 +66,40 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
   TOTP setup (secret + recovery codes + confirm).
 - [x] **Deactivate account** — `POST /auth/deactivate-student-account`;
   password-confirmed "Opasna zona" on SecurityScreen → logout.
-- [ ] **Search** — across subjects/materials.
+- [x] **Search** — command-palette overlay (`SearchOverlay`) from the Home top
+  bar; debounced client-side filtering of cached subjects + materials over a
+  blurred backdrop. No dedicated student endpoint.
 - [x] **Pull-to-refresh** on Home, Subjects, Attendance, Notifications, News
   (Material3 PullToRefreshBox; cache-bypassing refresh).
 
+## 🆕 Polish pass (2026-06-21)
+
+- [x] **Moji poeni** — score sheets per subject (read-only, server-computed
+  cells); `GET /score-sheets/student/{subjects,sheet}`.
+- [x] **Attendance correctness** — calendar markers, Home agenda and subject
+  **Termini** all derive from real attendance `recordedAt` + `sessionType` (there
+  is no scheduled "date" in the LMS). Termini are filterable by type / status.
+- [x] **Dashboard graphics** — animated attendance ring + 2×2 quick actions.
+- [x] **Search** + **Notifications** as blurred overlays (command palette /
+  bottom-sheet) instead of full routes.
+- [x] **Quiz fix** — fractional question `points` (Double) no longer crash JSON.
+- [x] **About screen** — "O aplikaciji" (identity + build info + what's new).
+- [x] **Profile caching** — re-opening Profile no longer re-hits the API.
+- [x] **Adaptive launcher icon** — centred brand "T" + cyan bg + monochrome layer.
+- [x] **Design polish** — Soft/iOS calendar selection (tinted, no border), neutral
+  light canvas with a smooth primary edge-glow, **flat pitch-black dark** (no
+  glow — it bands on pure black), icon-led empty states.
+
 ## ⏳ Remaining (optional)
 
-- [ ] **Search** — across subjects/materials. The only roadmap item not yet
-  built; no dedicated student search endpoint, so it'd be client-side filtering.
+- Nothing blocking. Nice-to-haves: real-time notification push (FCM); sourcing the
+  changelog from the API instead of in-app; richer offline cache.
 
 ## 🐞 Known issues / tech debt
 
-- **Notification badge** comes from `/notifications/unread-count` (refreshed on tab change); real-time push is not implemented.
+- **Notification badge** comes from `/notifications/unread-count` (refreshed on tab change + when the notifications sheet closes); real-time push is not implemented.
 - **Cache invalidation** is local-only (TTL + on mutation/resume + pull-to-refresh). A check-in recorded by an assistant on another device won't appear until the TTL expires, the screen resumes, or the user pulls to refresh.
-- **Changelog** content is hard-coded in `ChangelogScreen`; consider sourcing it from a file or the API.
-- **App launcher icon** is a simple vector "T"; replace with a proper designed adaptive icon.
+- **Changelog** content is hard-coded in `AboutScreen` (intentional for now — see CLAUDE.md / user decision).
 - **Deep-link reset** uses a custom scheme (`tapizstudent://`); requires `APP_RESET_URL` set on the backend in prod (defaults to the scheme).
 
 ## Architecture notes
