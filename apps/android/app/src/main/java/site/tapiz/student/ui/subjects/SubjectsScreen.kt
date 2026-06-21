@@ -1,11 +1,14 @@
 package site.tapiz.student.ui.subjects
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,12 +16,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -30,9 +30,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -42,21 +46,27 @@ import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassCard
-import site.tapiz.student.ui.components.SectionHeader
+import site.tapiz.student.ui.components.HelpButton
+import site.tapiz.student.ui.components.HelpInfo
 import site.tapiz.student.ui.components.PageHeader
 import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
+import site.tapiz.student.ui.theme.Motion
+
+private enum class SubjectsTab { Enrolled, Available }
 
 @Composable
 fun SubjectsScreen(
     onOpenSubject: (Subject) -> Unit,
+    onShowHelp: (HelpInfo) -> Unit,
     vm: SubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val available = state.browsable.filter { it.allowSelfEnrollment }
+    var tab by rememberSaveable { mutableStateOf(SubjectsTab.Enrolled) }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     LazyColumn(
@@ -66,110 +76,174 @@ fun SubjectsScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { PageHeader("Predmeti", "Tvoja nastava i dostupni kursevi") }
-
-        // Summary cards
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard("Upisano", state.enrolled.size.toString(), Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f))
-                StatCard("Dostupno", available.size.toString(), Icons.Outlined.Add, Modifier.weight(1f))
-            }
+            PageHeader(
+                "Predmeti",
+                "Pregled podataka o predmetima",
+                trailing = {
+                    HelpButton(onClick = {
+                        onShowHelp(
+                            HelpInfo(
+                                "Kako se pojavljuju predmeti?",
+                                "Asistent te upisuje na predmet, pa se on automatski pojavi ovde. " +
+                                    "Otvori predmet za materijale, prisustvo i kvizove.",
+                            ),
+                        )
+                    })
+                },
+            )
         }
 
         state.error?.let { item { ErrorBanner(it) } }
 
-        item { SectionHeader("Upisani", Icons.AutoMirrored.Outlined.MenuBook) }
-
-        when {
-            state.loading -> item { SkeletonList(count = 3) }
-            state.enrolled.isEmpty() -> item { EmptyState("Nema upisanih predmeta", "Predmeti će se pojaviti čim te asistent upiše.") }
-            else -> items(state.enrolled, key = { "e${it.id}" }) { subject ->
-                SubjectCard(subject) { onOpenSubject(subject) }
-            }
+        // Two tabs with live counts; switching swaps the list below.
+        item {
+            SubjectsTabs(
+                selected = tab,
+                enrolledCount = state.enrolled.size,
+                availableCount = available.size,
+                onSelect = { tab = it },
+            )
         }
 
-        if (available.isNotEmpty()) {
-            item { SectionHeader("Dostupni za upis", Icons.Outlined.Add) }
-            items(available, key = { "b${it.id}" }) { subject ->
-                EnrollableRow(subject) { vm.selfEnroll(subject.id) }
+        // The whole tab body lives in one item that cross-fades + slides when the
+        // tab changes, so switching Upisano↔Dostupno animates as a unit.
+        item {
+            AnimatedContent(
+                targetState = tab,
+                transitionSpec = {
+                    val forward = targetState == SubjectsTab.Available
+                    val dir = if (forward) 1 else -1
+                    (slideInHorizontally(Motion.enterTween()) { full -> dir * full / 4 } +
+                        fadeIn(tween(Motion.Normal)))
+                        .togetherWith(
+                            slideOutHorizontally(Motion.exitTween()) { full -> -dir * full / 4 } +
+                                fadeOut(tween(Motion.Fast)),
+                        )
+                },
+                label = "subjectsTab",
+            ) { current ->
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    when (current) {
+                        SubjectsTab.Enrolled -> when {
+                            state.loading -> SkeletonList(count = 3)
+                            state.enrolled.isEmpty() ->
+                                EmptyState(
+                                    "Nema upisanih predmeta",
+                                    "Predmeti će se pojaviti čim te asistent upiše.",
+                                    icon = Icons.Outlined.Info,
+                                )
+                            else -> state.enrolled.forEach { subject ->
+                                SubjectCard(subject) { onOpenSubject(subject) }
+                            }
+                        }
+                        SubjectsTab.Available -> when {
+                            state.loading -> SkeletonList(count = 3)
+                            available.isEmpty() ->
+                                EmptyState(
+                                    "Nema dostupnih predmeta",
+                                    "Trenutno nema predmeta otvorenih za samostalni upis.",
+                                    icon = Icons.Outlined.Info,
+                                )
+                            else -> available.forEach { subject ->
+                                EnrollableRow(subject) { vm.selfEnroll(subject.id) }
+                            }
+                        }
+                    }
+                }
             }
-        }
-
-        // Calm closing hint so the screen never reads as a half-empty list — and
-        // it tells the student how new subjects actually show up.
-        if (!state.loading && state.error == null) {
-            item { Spacer(Modifier.height(2.dp)) }
-            item { HintCard() }
         }
     }
     }
-}
-
-/** A small mint dot that gently breathes — a low-key "live"/active indicator. */
-@Composable
-private fun LivePulseDot(modifier: Modifier = Modifier) {
-    val transition = rememberInfiniteTransition(label = "livePulse")
-    val alpha by transition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-        label = "livePulseAlpha",
-    )
-    Box(
-        modifier = modifier
-            .size(9.dp)
-            .clip(CircleShape)
-            .background(AppColors.mint.copy(alpha = alpha)),
-    )
 }
 
 /**
- * A soft informational card explaining how enrollment works, used to round off
- * the Predmeti list. Same surface language as the rest of the screen.
+ * Two-tab control (Upisano / Dostupno) matching the subject-detail tab style:
+ * a `card` container with a hairline border, each tab an icon + label, and the
+ * active tab filled with the soft accent + a thin primary ring so it reads
+ * clearly instead of blending in. A count badge sits next to the label.
  */
 @Composable
-private fun HintCard() {
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Info, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text(
-                    "Kako se pojavljuju predmeti?",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = AppColors.textPrimary,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    "Asistent te upisuje na predmet, pa se on automatski pojavi ovde. " +
-                        "Otvori predmet za materijale, prisustvo i kvizove.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                )
-            }
-        }
+private fun SubjectsTabs(
+    selected: SubjectsTab,
+    enrolledCount: Int,
+    availableCount: Int,
+    onSelect: (SubjectsTab) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(AppColors.card)
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(16.dp))
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        TabSegment(
+            label = "Upisano",
+            count = enrolledCount,
+            icon = Icons.AutoMirrored.Outlined.MenuBook,
+            selected = selected == SubjectsTab.Enrolled,
+            modifier = Modifier.weight(1f),
+        ) { onSelect(SubjectsTab.Enrolled) }
+        TabSegment(
+            label = "Dostupno",
+            count = availableCount,
+            icon = Icons.Outlined.Add,
+            selected = selected == SubjectsTab.Available,
+            modifier = Modifier.weight(1f),
+        ) { onSelect(SubjectsTab.Available) }
     }
 }
 
 @Composable
-private fun StatCard(
+private fun TabSegment(
     label: String,
-    value: String,
+    count: Int,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
+    selected: Boolean,
     modifier: Modifier = Modifier,
+    onClick: () -> Unit,
 ) {
-    GlassCard(modifier = modifier) {
-        Column {
-            Box(
-                modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
-            Spacer(Modifier.size(10.dp))
-            Text(value, style = MaterialTheme.typography.headlineSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+    val content = if (selected) AppColors.primary else AppColors.textSecondary
+    // Icon + label + count badge all on one row, with breathing room between.
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (selected) AppColors.accentSoft else Color.Transparent)
+            .border(
+                width = if (selected) 1.dp else 0.dp,
+                color = if (selected) AppColors.primary.copy(alpha = 0.25f) else Color.Transparent,
+                shape = RoundedCornerShape(12.dp),
+            )
+            .clickableNoRipple(onClick)
+            .padding(vertical = 10.dp, horizontal = 12.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = label, tint = content, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.size(8.dp))
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            color = content,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            maxLines = 1,
+        )
+        Spacer(Modifier.size(8.dp))
+        // Count badge.
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .background(if (selected) AppColors.primary else AppColors.stroke)
+                .padding(horizontal = 8.dp, vertical = 1.dp),
+        ) {
+            Text(
+                count.toString(),
+                style = MaterialTheme.typography.labelMedium,
+                color = if (selected) AppColors.onPrimary else AppColors.textMuted,
+                fontWeight = FontWeight.Bold,
+            )
         }
     }
 }
@@ -178,21 +252,16 @@ private fun StatCard(
 private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(contentAlignment = Alignment.TopEnd) {
-                Box(
-                    modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        subject.code.take(2).uppercase().ifBlank { "PR" },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = AppColors.primary,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-                // A soft live pulse marks an active subject — a calm sign of life
-                // rather than a static badge.
-                if (subject.isActive) LivePulseDot(modifier = Modifier.padding(top = 3.dp, end = 3.dp))
+            Box(
+                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    subject.code.take(2).uppercase().ifBlank { "PR" },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.primary,
+                    fontWeight = FontWeight.Bold,
+                )
             }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1, fontWeight = FontWeight.SemiBold)

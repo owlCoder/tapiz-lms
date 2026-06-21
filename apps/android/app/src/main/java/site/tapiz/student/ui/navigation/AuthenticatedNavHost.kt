@@ -44,7 +44,6 @@ import site.tapiz.student.ui.home.HomeScreen
 import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
 import site.tapiz.student.ui.notifications.NotificationsOverlay
-import site.tapiz.student.ui.profile.ProfileScreen
 import site.tapiz.student.ui.quiz.QuizAttemptScreen
 import site.tapiz.student.ui.scores.ScoresScreen
 import site.tapiz.student.ui.search.SearchOverlay
@@ -52,6 +51,7 @@ import site.tapiz.student.ui.settings.AboutScreen
 import site.tapiz.student.ui.settings.SecurityScreen
 import site.tapiz.student.ui.settings.SettingsScreen
 import site.tapiz.student.ui.subjects.SubjectDetailScreen
+import site.tapiz.student.ui.components.HelpInfo
 import site.tapiz.student.ui.subjects.SubjectsScreen
 import site.tapiz.student.ui.theme.Motion
 
@@ -67,6 +67,8 @@ internal fun AuthenticatedNavHost(
     onOpenNotifications: () -> Unit,
     onOpenSearch: () -> Unit,
     onChangePassword: () -> Unit,
+    onOpenProfile: () -> Unit,
+    onShowHelp: (HelpInfo) -> Unit,
     onLoggedOut: () -> Unit,
 ) {
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
@@ -89,22 +91,23 @@ internal fun AuthenticatedNavHost(
                 onGoSubjects = { onSelectTab(Routes.SUBJECTS) },
                 onGoAttendance = { onSelectTab(Routes.ATTENDANCE) },
                 onNotifications = onOpenNotifications,
-                onAvatar = { navController.navigate(Routes.PROFILE) },
+                onAvatar = onOpenProfile,
                 onOpenNews = { navController.navigate(Routes.NEWS) },
                 onGoScores = { navController.navigate(Routes.SCORES) },
                 onSearch = onOpenSearch,
             )
         }
         composable(Routes.SUBJECTS) {
-            SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
+            SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) }, onShowHelp = onShowHelp)
         }
-        composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan) }
+        composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan, onShowHelp = onShowHelp) }
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
                 onChangePassword = onChangePassword,
                 onOpenSecurity = { navController.navigate(Routes.SECURITY) },
                 onScanLogin = onScan,
+                onShowHelp = onShowHelp,
             )
         }
         composable(
@@ -151,18 +154,6 @@ internal fun AuthenticatedNavHost(
                 onBack = { navController.popBackStack() },
                 onDeactivated = onLoggedOut,
             )
-        }
-
-        // Profile is NOT a tab — it opens from the avatar in the top bar, so
-        // it slides in like a detail screen.
-        composable(
-            Routes.PROFILE,
-            enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-            exitTransition = { fadeOut(Motion.exitTween(180)) },
-            popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-            popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-        ) {
-            ProfileScreen(onLoggedOut = onLoggedOut, onBack = { navController.popBackStack() })
         }
 
         composable(

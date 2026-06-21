@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,13 +39,15 @@ import site.tapiz.student.core.rememberIsOnline
 import site.tapiz.student.ui.attendance.AttendanceScreen
 import site.tapiz.student.ui.attendance.ScanSheetContent
 import site.tapiz.student.ui.auth.ChangePasswordOverlay
+import site.tapiz.student.ui.components.HelpInfo
+import site.tapiz.student.ui.components.HelpTooltipOverlay
 import site.tapiz.student.ui.components.OfflineBanner
 import site.tapiz.student.ui.components.SheetOverlay
 import site.tapiz.student.ui.home.HomeScreen
 import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
 import site.tapiz.student.ui.notifications.NotificationsOverlay
-import site.tapiz.student.ui.profile.ProfileScreen
+import site.tapiz.student.ui.profile.ProfileOverlay
 import site.tapiz.student.ui.quiz.QuizAttemptScreen
 import site.tapiz.student.ui.scores.ScoresScreen
 import site.tapiz.student.ui.search.SearchOverlay
@@ -78,12 +81,18 @@ fun MainScaffold(
     // than nav destinations, so they float above the current tab.
     var scanOpen by rememberSaveable { mutableStateOf(false) }
     var changePasswordOpen by rememberSaveable { mutableStateOf(false) }
+    var profileOpen by rememberSaveable { mutableStateOf(false) }
+    // Page-help tooltip (the top-right "?" on each page). Lifted here so the blur
+    // covers the whole scaffold including the bottom nav bar.
+    var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
     val onScan = { scanOpen = true }
 
     // System back closes any open overlay first (in priority order) instead of
     // popping the nav back-stack, so back behaves as "dismiss this surface".
     BackHandler(enabled = scanOpen) { scanOpen = false }
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
+    BackHandler(enabled = profileOpen) { profileOpen = false }
+    BackHandler(enabled = helpInfo != null) { helpInfo = null }
     BackHandler(enabled = notifOpen) { notifOpen = false }
     BackHandler(enabled = searchOpen) { searchOpen = false }
 
@@ -112,7 +121,7 @@ fun MainScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || scanOpen) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || scanOpen || profileOpen || helpInfo != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -128,6 +137,8 @@ fun MainScaffold(
             onOpenNotifications = { notifOpen = true },
             onOpenSearch = { searchOpen = true },
             onChangePassword = { changePasswordOpen = true },
+            onOpenProfile = { profileOpen = true },
+            onShowHelp = { helpInfo = it },
             onLoggedOut = onLoggedOut,
         )
 
@@ -161,6 +172,22 @@ fun MainScaffold(
         ChangePasswordOverlay(
             visible = changePasswordOpen,
             onDismiss = { changePasswordOpen = false },
+        )
+
+        // Profile bottom-sheet — opened from the Home top-bar avatar.
+        ProfileOverlay(
+            visible = profileOpen,
+            onDismiss = { profileOpen = false },
+            onLoggedOut = onLoggedOut,
+        )
+
+        // Page-help tooltip — drawn above everything (incl. the nav bar) so only
+        // it stays sharp while the rest is blurred + dimmed.
+        HelpTooltipOverlay(
+            visible = helpInfo != null,
+            title = helpInfo?.title.orEmpty(),
+            message = helpInfo?.message.orEmpty(),
+            onDismiss = { helpInfo = null },
         )
 
         // QR scanner — a bottom-sheet overlay (bounded camera + status cards),

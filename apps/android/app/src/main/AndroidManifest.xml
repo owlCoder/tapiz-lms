@@ -23,7 +23,7 @@
             android:exported="true"
             android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.TapizStudent">
+            android:theme="@style/Theme.TapizStudent.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

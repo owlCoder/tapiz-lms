@@ -16,8 +16,10 @@ class ThemeViewModel @Inject constructor(
     private val store: ThemeStore,
 ) : ViewModel() {
 
+    // Seed with the persisted choice read synchronously, so the first frame is
+    // already the correct theme (no system-theme flash on launch).
     val theme: StateFlow<ThemePref> =
-        store.theme.stateIn(viewModelScope, SharingStarted.Eagerly, ThemePref.System)
+        store.theme.stateIn(viewModelScope, SharingStarted.Eagerly, store.themeBlocking())
 
     fun setTheme(pref: ThemePref) {
         viewModelScope.launch { store.set(pref) }
