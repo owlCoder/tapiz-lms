@@ -11,7 +11,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,7 +38,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -76,22 +74,18 @@ fun SubjectDetailScreen(
 
     var tab by rememberSaveable(subjectId) { mutableStateOf(SubjectTab.Termini) }
 
-    // Measured height of the pinned panel in px → converted to dp for contentPadding.
     var pinnedHeightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val pinnedHeightDp = with(density) { pinnedHeightPx.toDp() }
 
-    // Gradient that matches GradientBackground so the pinned panel is invisible.
-    val bgBrush = Brush.verticalGradient(listOf(AppColors.canvasTop, AppColors.canvasBottom))
-
     Box(modifier = Modifier.fillMaxSize()) {
-        // ── Scrollable content ──────────────────────────────────────────────
+        // List is offset down by pinned panel height so it starts below the panel,
+        // never sliding behind it — no background needed on the panel itself.
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                top = pinnedHeightDp + 8.dp,
-                bottom = 40.dp,
-            ),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = pinnedHeightDp),
+            contentPadding = PaddingValues(top = 8.dp, bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             state.error?.let { item { ErrorBanner(it, modifier = Modifier.padding(horizontal = 20.dp)) } }
@@ -179,11 +173,10 @@ fun SubjectDetailScreen(
             }
         }
 
-        // ── Pinned panel (transparent-matching background, floats above list) ──
+        // ── Pinned panel — no background, root GradientBackground shows through ──
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(bgBrush)
                 .onSizeChanged { pinnedHeightPx = it.height }
                 .padding(top = 52.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
