@@ -4,26 +4,22 @@ package site.tapiz.student.ui.subjects
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -50,8 +46,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -67,9 +63,10 @@ import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.LocalToast
+import site.tapiz.student.ui.components.SheetOverlay
 import site.tapiz.student.ui.components.SkeletonList
-import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
 import site.tapiz.student.ui.theme.Motion
 
@@ -97,7 +94,16 @@ fun SubjectDetailScreen(
     val density = LocalDensity.current
     val pinnedHeightDp = with(density) { pinnedHeightPx.toDp() }
 
+    // Soft-blur the screen behind the quiz-start sheet, matching the overlay
+    // backdrop language used across the app (no-op below API 31).
+    val backdropBlur by animateDpAsState(
+        targetValue = if (pendingQuiz != null) 14.dp else 0.dp,
+        animationSpec = Motion.enterTween(200),
+        label = "subjectBackdropBlur",
+    )
+
     Box(modifier = Modifier.fillMaxSize()) {
+      Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
         // List is offset down by pinned panel height so it starts below the panel,
         // never sliding behind it — no background needed on the panel itself.
         LazyColumn(
@@ -171,34 +177,6 @@ fun SubjectDetailScreen(
             }
         }
 
-        // ── Quiz start confirmation overlay ──
-        AnimatedVisibility(
-            visible = pendingQuiz != null,
-            enter = fadeIn(Motion.enterTween(200)),
-            exit = fadeOut(Motion.exitTween(180)),
-        ) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.5f))
-                    .clickableNoRipple { pendingQuiz = null },
-            )
-        }
-        AnimatedVisibility(
-            visible = pendingQuiz != null,
-            modifier = Modifier.align(Alignment.BottomCenter),
-            enter = slideInVertically(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)),
-            exit = slideOutVertically(Motion.exitTween(220)) { it } + fadeOut(Motion.exitTween(180)),
-        ) {
-            pendingQuiz?.let { quiz ->
-                QuizStartSheet(
-                    quiz = quiz,
-                    onCancel = { pendingQuiz = null },
-                    onConfirm = { pendingQuiz = null; onOpenQuiz(quiz.id) },
-                )
-            }
-        }
-
         // ── Pinned panel — no background, root GradientBackground shows through ──
         Column(
             modifier = Modifier
@@ -264,6 +242,23 @@ fun SubjectDetailScreen(
                 }
             }
         }
+      }
+
+        // ── Quiz start confirmation sheet (canonical overlay chrome) ──
+        SheetOverlay(
+            visible = pendingQuiz != null,
+            title = "Pokreni kviz",
+            onDismiss = { pendingQuiz = null },
+            heightFraction = null,
+        ) {
+            pendingQuiz?.let { quiz ->
+                QuizStartSheet(
+                    quiz = quiz,
+                    onCancel = { pendingQuiz = null },
+                    onConfirm = { pendingQuiz = null; onOpenQuiz(quiz.id) },
+                )
+            }
+        }
     }
 }
 
@@ -280,11 +275,7 @@ private fun QuizStartSheet(quiz: QuizSummary, onCancel: () -> Unit, onConfirm: (
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-            .background(AppColors.card)
-            .border(1.dp, AppColors.stroke, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-            .padding(horizontal = 20.dp, vertical = 24.dp)
-            .navigationBarsPadding(),
+            .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -292,10 +283,7 @@ private fun QuizStartSheet(quiz: QuizSummary, onCancel: () -> Unit, onConfirm: (
                 modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Quiz, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
-            Column(Modifier.weight(1f)) {
-                Text("Pokreni kviz", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
-                Text(quiz.title, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, maxLines = 1)
-            }
+            Text(quiz.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary, maxLines = 2, modifier = Modifier.weight(1f))
         }
 
         GlassCard(modifier = Modifier.fillMaxWidth()) {
@@ -329,7 +317,7 @@ private fun QuizStartSheet(quiz: QuizSummary, onCancel: () -> Unit, onConfirm: (
         )
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            GlassButton(text = "Odustani", onClick = onCancel, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
+            GlassGhostButton(text = "Odustani", onClick = onCancel, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
             GlassButton(text = "Pokreni", onClick = onConfirm, icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
         }
     }
