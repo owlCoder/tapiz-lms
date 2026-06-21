@@ -12,11 +12,10 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -155,12 +155,6 @@ internal fun MonthHeader(month: String, count: Int, modifier: Modifier = Modifie
     }
 }
 
-/**
- * Search + multi-select filter controls for the Termini list, pinned as a sticky
- * header: a free-text field and a single wrapped row of toggle chips (status +
- * session types). Sits on the canvas colour so list rows don't show through.
- */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TerminControls(
     query: String,
@@ -174,21 +168,26 @@ internal fun TerminControls(
     modifier: Modifier = Modifier,
 ) {
     val anyActive = typeFilters.isNotEmpty() || statusFilters.isNotEmpty()
-    GlassCard(modifier = modifier.fillMaxWidth().padding(bottom = 4.dp)) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+    val scrollState = rememberScrollState()
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SearchField(value = query, onValueChange = onQuery, placeholder = "Pretraži termine…")
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(scrollState),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SearchField(value = query, onValueChange = onQuery, placeholder = "Pretraži termine…")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                TerminStatus.entries.forEach { s ->
-                    ToggleChip(s.label, s in statusFilters) { onToggleStatus(s) }
-                }
-                types.forEach { type ->
-                    ToggleChip(type, type in typeFilters) { onToggleType(type) }
-                }
-                if (anyActive) {
-                    ToggleChip("Poništi", selected = false, isClear = true) { onClear() }
-                }
+            TerminStatus.entries.forEach { s ->
+                ToggleChip(s.label, s in statusFilters) { onToggleStatus(s) }
+            }
+            types.forEach { type ->
+                ToggleChip(type, type in typeFilters) { onToggleType(type) }
+            }
+            if (anyActive) {
+                ToggleChip("Poništi", selected = false, isClear = true) { onClear() }
             }
         }
     }
@@ -201,7 +200,7 @@ internal fun ToggleChip(label: String, selected: Boolean, isClear: Boolean = fal
     val bg = when {
         isClear -> Color.Transparent
         selected -> c.primary
-        else -> c.cardSubtle
+        else -> c.surfaceSolid
     }
     val fg = when {
         isClear -> c.textMuted
@@ -232,7 +231,8 @@ internal fun SearchField(value: String, onValueChange: (String) -> Unit, placeho
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(AppColors.cardSubtle)
+            .background(AppColors.surfaceSolid)
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(14.dp))
             .padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

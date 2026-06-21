@@ -91,28 +91,7 @@ fun SubjectDetailScreen(
             state.error?.let { item { ErrorBanner(it, modifier = Modifier.padding(horizontal = 20.dp)) } }
 
             if (state.loading) {
-                item { SkeletonList(count = 1, modifier = Modifier.padding(horizontal = 20.dp)) }
-            } else {
-                item {
-                    val att = state.attendance
-                    GlassCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp), strong = true) {
-                        if (att == null) {
-                            Text("Nema podataka o prisustvu.", color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium)
-                        } else {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                AttendanceDonut(attended = att.attendedCount, missed = att.missedCount)
-                                Column(
-                                    Modifier.padding(start = 18.dp).weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                                ) {
-                                    ChartLegendRow(AppColors.mint, "Prisutan", att.attendedCount.toString())
-                                    ChartLegendRow(AppColors.coral, "Izostao", att.missedCount.toString())
-                                    ChartLegendRow(AppColors.primary, "Ukupno", att.totalSessions.toString())
-                                }
-                            }
-                        }
-                    }
-                }
+                item { SkeletonList(count = 3, modifier = Modifier.padding(horizontal = 20.dp)) }
             }
 
             if (!state.loading) {
@@ -198,21 +177,43 @@ fun SubjectDetailScreen(
                 )
 
                 AnimatedVisibility(
-                    visible = tab == SubjectTab.Termini && state.sessions.isNotEmpty(),
+                    visible = tab == SubjectTab.Termini,
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                 ) {
-                    TerminControls(
-                        query = state.terminQuery,
-                        onQuery = vm::setTerminQuery,
-                        types = state.sessionTypes,
-                        typeFilters = state.typeFilters,
-                        statusFilters = state.statusFilters,
-                        onToggleType = vm::toggleTypeFilter,
-                        onToggleStatus = vm::toggleStatusFilter,
-                        onClear = vm::clearTerminFilters,
+                    Column(
                         modifier = Modifier.padding(horizontal = 20.dp),
-                    )
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        val att = state.attendance
+                        if (att != null) {
+                            GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    AttendanceDonut(attended = att.attendedCount, missed = att.missedCount)
+                                    Column(
+                                        Modifier.padding(start = 18.dp).weight(1f),
+                                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                                    ) {
+                                        ChartLegendRow(AppColors.mint, "Prisutan", att.attendedCount.toString())
+                                        ChartLegendRow(AppColors.coral, "Izostao", att.missedCount.toString())
+                                        ChartLegendRow(AppColors.primary, "Ukupno", att.totalSessions.toString())
+                                    }
+                                }
+                            }
+                        }
+                        if (state.sessions.isNotEmpty()) {
+                            TerminControls(
+                                query = state.terminQuery,
+                                onQuery = vm::setTerminQuery,
+                                types = state.sessionTypes,
+                                typeFilters = state.typeFilters,
+                                statusFilters = state.statusFilters,
+                                onToggleType = vm::toggleTypeFilter,
+                                onToggleStatus = vm::toggleStatusFilter,
+                                onClear = vm::clearTerminFilters,
+                            )
+                        }
+                    }
                 }
             }
         }
