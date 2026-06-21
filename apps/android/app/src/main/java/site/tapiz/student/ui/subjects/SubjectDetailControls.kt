@@ -98,7 +98,8 @@ internal fun SubjectTabBar(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(AppColors.cardSubtle)
+            .background(AppColors.card)
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(16.dp))
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -109,6 +110,11 @@ internal fun SubjectTabBar(
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (active) AppColors.accentSoft else Color.Transparent)
+                    .border(
+                        width = if (active) 1.dp else 0.dp,
+                        color = if (active) AppColors.primary.copy(alpha = 0.25f) else Color.Transparent,
+                        shape = RoundedCornerShape(12.dp),
+                    )
                     .clickableNoRipple { onSelect(t) }
                     .padding(vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -117,13 +123,13 @@ internal fun SubjectTabBar(
                 Icon(
                     t.icon,
                     contentDescription = t.label,
-                    tint = if (active) AppColors.primary else AppColors.textMuted,
+                    tint = if (active) AppColors.primary else AppColors.textSecondary,
                     modifier = Modifier.size(18.dp),
                 )
                 Text(
                     t.label,
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (active) AppColors.primary else AppColors.textMuted,
+                    color = if (active) AppColors.primary else AppColors.textSecondary,
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                     maxLines = 1,
                 )
@@ -168,24 +174,21 @@ internal fun TerminControls(
     modifier: Modifier = Modifier,
 ) {
     val anyActive = typeFilters.isNotEmpty() || statusFilters.isNotEmpty()
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(AppColors.canvasTop)
-            .padding(bottom = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        SearchField(value = query, onValueChange = onQuery, placeholder = "Pretraži termine…")
-        // One wrapped row: status facets + type facets, each independently toggled.
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            TerminStatus.entries.forEach { s ->
-                ToggleChip(s.label, s in statusFilters) { onToggleStatus(s) }
-            }
-            types.forEach { type ->
-                ToggleChip(type, type in typeFilters) { onToggleType(type) }
-            }
-            if (anyActive) {
-                ToggleChip("Poništi", selected = false, isClear = true) { onClear() }
+    GlassCard(modifier = modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            SearchField(value = query, onValueChange = onQuery, placeholder = "Pretraži termine…")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                TerminStatus.entries.forEach { s ->
+                    ToggleChip(s.label, s in statusFilters) { onToggleStatus(s) }
+                }
+                types.forEach { type ->
+                    ToggleChip(type, type in typeFilters) { onToggleType(type) }
+                }
+                if (anyActive) {
+                    ToggleChip("Poništi", selected = false, isClear = true) { onClear() }
+                }
             }
         }
     }
