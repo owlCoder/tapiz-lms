@@ -10,7 +10,6 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 import retrofit2.http.Streaming
 import site.tapiz.student.data.model.ChangePasswordRequest
-import site.tapiz.student.data.model.ConfirmPasswordResetRequest
 import site.tapiz.student.data.model.DeactivateAccountRequest
 import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
@@ -78,9 +77,6 @@ interface TapizApi {
 
     @POST("auth/request-password-reset")
     suspend fun requestPasswordReset(@Body body: RequestPasswordResetRequest): MessageResponse
-
-    @POST("auth/confirm-password-reset")
-    suspend fun confirmPasswordReset(@Body body: ConfirmPasswordResetRequest): MessageResponse
 
     // ---- 2FA / TOTP ----
     @GET("auth/2fa-status")

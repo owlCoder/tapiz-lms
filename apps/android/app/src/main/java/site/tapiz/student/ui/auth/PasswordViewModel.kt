@@ -29,6 +29,9 @@ class PasswordViewModel @Inject constructor(
 
     fun clearError() = _state.update { it.copy(error = null) }
 
+    /** Clear back to the initial state (e.g. when an overlay re-opens). */
+    fun reset() = _state.update { PasswordUiState() }
+
     fun changePassword(current: String, new: String, confirm: String) {
         validate(new, confirm)?.let { msg -> _state.update { it.copy(error = msg) }; return }
         if (current.isBlank()) { _state.update { it.copy(error = "Unesite trenutnu lozinku.") }; return }
@@ -38,12 +41,6 @@ class PasswordViewModel @Inject constructor(
     fun requestReset(email: String) {
         if (email.isBlank()) { _state.update { it.copy(error = "Unesite email.") }; return }
         run { repo.requestPasswordReset(email) }
-    }
-
-    fun confirmReset(token: String, new: String, confirm: String) {
-        if (token.isBlank()) { _state.update { it.copy(error = "Unesite kod iz email-a.") }; return }
-        validate(new, confirm)?.let { msg -> _state.update { it.copy(error = msg) }; return }
-        run { repo.confirmPasswordReset(token, new) }
     }
 
     /** Shared submit: flips loading, runs [block], maps to done/error. */
