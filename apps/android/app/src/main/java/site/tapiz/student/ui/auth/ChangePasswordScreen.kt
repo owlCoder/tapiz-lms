@@ -16,7 +16,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -82,6 +84,8 @@ fun ChangePasswordScreen(
                         text = "Sačuvaj lozinku",
                         onClick = { vm.changePassword(current, newPass, confirm) },
                         loading = state.loading,
+                        loadingText = "Čuvanje…",
+                        icon = Icons.Outlined.Lock,
                     )
                 }
             }
@@ -107,7 +111,7 @@ fun SuccessCard(title: String, message: String, onDone: () -> Unit) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
             Text(message, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, textAlign = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
-            GlassButton(text = "U redu", onClick = onDone)
+            GlassButton(text = "U redu", onClick = onDone, icon = Icons.Outlined.Check)
         }
     }
 }

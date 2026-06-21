@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,7 +64,7 @@ fun ProfileScreen(
             else -> {
                 ErrorBanner(state.error ?: "Greška pri učitavanju profila.")
                 Spacer(Modifier.height(16.dp))
-                GlassGhostButton(text = "Odjavi se", onClick = { vm.logout(onLoggedOut) })
+                GlassGhostButton(text = "Odjavi se", onClick = { vm.logout(onLoggedOut) }, icon = Icons.AutoMirrored.Outlined.Logout)
             }
         }
     }
@@ -102,7 +104,7 @@ private fun ProfileContent(profile: StudentProfile, onLogout: () -> Unit) {
     }
 
     Spacer(Modifier.height(20.dp))
-    GlassGhostButton(text = "Odjavi se", onClick = onLogout)
+    GlassGhostButton(text = "Odjavi se", onClick = onLogout, icon = Icons.AutoMirrored.Outlined.Logout)
     Spacer(Modifier.height(24.dp))
 }
 

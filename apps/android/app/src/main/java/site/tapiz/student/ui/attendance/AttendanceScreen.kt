@@ -87,7 +87,7 @@ fun AttendanceScreen(
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(18.dp))
-                    GlassButton(text = "Otvori skener", onClick = onScan)
+                    GlassButton(text = "Otvori skener", onClick = onScan, icon = Icons.Outlined.QrCodeScanner)
                 }
             }
         }

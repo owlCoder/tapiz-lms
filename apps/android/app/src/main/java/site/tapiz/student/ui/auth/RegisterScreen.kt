@@ -17,6 +17,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -133,7 +136,9 @@ fun RegisterScreen(
 
                     GlassButton(
                         text = "Kreiraj nalog",
+                        icon = Icons.Outlined.PersonAdd,
                         loading = state.loading,
+                        loadingText = "Kreiranje…",
                         onClick = {
                             vm.register(
                                 RegisterRequest(
@@ -149,7 +154,7 @@ fun RegisterScreen(
                             )
                         },
                     )
-                    GlassGhostButton(text = "Nazad na prijavu", onClick = onBackToLogin)
+                    GlassGhostButton(text = "Nazad na prijavu", onClick = onBackToLogin, icon = Icons.AutoMirrored.Outlined.ArrowBack)
                 }
             }
         }

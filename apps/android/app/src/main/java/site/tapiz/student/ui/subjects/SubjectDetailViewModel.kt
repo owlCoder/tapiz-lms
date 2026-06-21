@@ -8,8 +8,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import site.tapiz.student.core.AttachmentDownloader
 import site.tapiz.student.core.Outcome
 import site.tapiz.student.data.model.Material
+import site.tapiz.student.data.model.MaterialAttachment
 import site.tapiz.student.data.model.MyAttendanceResponse
 import site.tapiz.student.data.model.Session
 import site.tapiz.student.data.repository.StudentRepository
@@ -21,15 +23,42 @@ data class SubjectDetailUiState(
     val sessions: List<Session> = emptyList(),
     val attendance: MyAttendanceResponse? = null,
     val error: String? = null,
+    /** Attachment ids currently downloading, for per-row spinners. */
+    val downloading: Set<Int> = emptySet(),
+    /** One-shot user message (download done / failed); cleared after shown. */
+    val message: String? = null,
 )
 
 @HiltViewModel
 class SubjectDetailViewModel @Inject constructor(
     private val repo: StudentRepository,
+    private val downloader: AttachmentDownloader,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SubjectDetailUiState())
     val state: StateFlow<SubjectDetailUiState> = _state.asStateFlow()
+
+    fun consumeMessage() = _state.update { it.copy(message = null) }
+
+    /** Download an attachment, then open it in an external viewer. */
+    fun downloadAttachment(att: MaterialAttachment) {
+        if (att.id in _state.value.downloading) return
+        _state.update { it.copy(downloading = it.downloading + att.id) }
+        viewModelScope.launch {
+            val msg = when (val r = repo.downloadAttachment(att.id)) {
+                is Outcome.Success -> {
+                    val file = downloader.save(att.fileName, r.data)
+                    when {
+                        file == null -> "Greška pri čuvanju fajla."
+                        !downloader.open(file, att.mimeType) -> "Sačuvano, ali nema aplikacije za otvaranje."
+                        else -> null
+                    }
+                }
+                is Outcome.Failure -> r.message
+            }
+            _state.update { it.copy(downloading = it.downloading - att.id, message = msg) }
+        }
+    }
 
     fun load(subjectId: Int) {
         _state.update { it.copy(loading = true, error = null) }

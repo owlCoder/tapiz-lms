@@ -2,13 +2,20 @@ package site.tapiz.student.ui.components
 
 import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,7 +42,11 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 
-/** AppColors.primary action — solid Tapiz-cyan pill. */
+/**
+ * Primary action — solid Tapiz-cyan pill. Always pairs a leading [icon] with the
+ * label (brand convention: no text-only buttons). Defaults to an arrow so callers
+ * that don't pass one still get an icon.
+ */
 @Composable
 fun GlassButton(
     text: String,
@@ -43,6 +54,8 @@ fun GlassButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     loading: Boolean = false,
+    loadingText: String = "Sačekaj…",
+    icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
     val shape = RoundedCornerShape(16.dp)
@@ -60,24 +73,42 @@ fun GlassButton(
             .let { if (enabled && !loading) it.clickableNoRipple(onClick) else it },
         contentAlignment = Alignment.Center,
     ) {
-        if (loading) {
-            CircularProgressIndicator(color = onPrimary, strokeWidth = 2.dp, modifier = Modifier.height(22.dp))
-        } else {
-            Text(text, color = onPrimary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+        // Loading and idle share the same icon+label layout, so the button keeps
+        // its size; only the leading glyph swaps to a small spinner.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (loading) {
+                CircularProgressIndicator(color = onPrimary, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+            } else {
+                Icon(icon, contentDescription = null, tint = onPrimary, modifier = Modifier.size(20.dp))
+            }
+            Spacer(Modifier.width(8.dp))
+            Text(
+                if (loading) loadingText else text,
+                color = onPrimary,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
         }
     }
 }
 
-/** Secondary action — neutral frosted-glass pill, no colour. */
+/** Secondary action — neutral frosted pill with a leading [icon] + label. */
 @Composable
 fun GlassGhostButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val shape = RoundedCornerShape(18.dp)
     GlassSurface(modifier = modifier.fillMaxWidth().height(54.dp).clickableNoRipple(onClick), shape = shape) {
-        Box(Modifier.fillMaxWidth().height(54.dp), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier.fillMaxWidth().height(54.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
             Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelLarge)
         }
     }

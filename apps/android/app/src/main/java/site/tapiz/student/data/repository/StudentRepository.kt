@@ -52,6 +52,10 @@ class StudentRepository @Inject constructor(
     suspend fun materials(subjectId: Int): Outcome<List<Material>> =
         materialsCache.getOrLoad(subjectId) { apiCall { api.materials(subjectId) } }
 
+    /** Streams an attachment's bytes (not cached — large + one-shot). */
+    suspend fun downloadAttachment(attachmentId: Int): Outcome<okhttp3.ResponseBody> =
+        apiCall { api.downloadAttachment(attachmentId) }
+
     suspend fun attendance(subjectId: Int): Outcome<MyAttendanceResponse> =
         attendanceCache.getOrLoad(subjectId) { apiCall { api.myAttendance(subjectId) } }
 

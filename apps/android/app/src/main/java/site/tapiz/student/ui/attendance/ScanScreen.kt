@@ -26,8 +26,10 @@ import androidx.compose.foundation.border
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.HourglassEmpty
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -144,7 +146,7 @@ fun ScanScreen(
                                     style = MaterialTheme.typography.bodyMedium,
                                     textAlign = TextAlign.Center,
                                 )
-                                GlassButton("Dozvoli kameru", onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) })
+                                GlassButton("Dozvoli kameru", onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, icon = Icons.Outlined.CameraAlt)
                             }
                         }
                     } else {
@@ -181,8 +183,8 @@ private fun ResultCard(
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             StatusIcon(icon, color)
             Text(message, color = color, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-            if (showRetry) GlassButton("Pokušaj ponovo", onClick = onRetry)
-            if (showClose) GlassGhostButton("Zatvori", onClick = onDone)
+            if (showRetry) GlassButton("Pokušaj ponovo", onClick = onRetry, icon = Icons.Outlined.Refresh)
+            if (showClose) GlassGhostButton("Zatvori", onClick = onDone, icon = Icons.Outlined.Close)
         }
     }
 }

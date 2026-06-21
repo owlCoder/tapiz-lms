@@ -23,6 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.outlined.LockReset
+import androidx.compose.material.icons.outlined.VpnKey
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import site.tapiz.student.ui.components.AppTopBar
@@ -94,6 +99,8 @@ fun ForgotPasswordScreen(
                             text = "Resetuj lozinku",
                             onClick = { confirmVm.confirmReset(token, newPass, confirmPass) },
                             loading = confState.loading,
+                            loadingText = "Resetovanje…",
+                            icon = Icons.Outlined.LockReset,
                         )
                     }
                 }
@@ -108,8 +115,8 @@ fun ForgotPasswordScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AppColors.textSecondary,
                             )
-                            GlassButton(text = "Imam kod", onClick = { showConfirm = true })
-                            GlassGhostButton(text = "Nazad na prijavu", onClick = onBack)
+                            GlassButton(text = "Imam kod", onClick = { showConfirm = true }, icon = Icons.Outlined.VpnKey)
+                            GlassGhostButton(text = "Nazad na prijavu", onClick = onBack, icon = Icons.AutoMirrored.Outlined.ArrowBack)
                         } else {
                             Text(
                                 "Unesi email svog naloga da dobiješ kod za reset lozinke.",
@@ -122,6 +129,8 @@ fun ForgotPasswordScreen(
                                 text = "Pošalji kod",
                                 onClick = { requestVm.requestReset(email) },
                                 loading = reqState.loading,
+                                loadingText = "Slanje…",
+                                icon = Icons.AutoMirrored.Outlined.Send,
                             )
                         }
                     }

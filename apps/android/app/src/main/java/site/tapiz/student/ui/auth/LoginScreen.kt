@@ -39,6 +39,10 @@ import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.GlassSurface
 import site.tapiz.student.ui.components.GlassTextField
 import site.tapiz.student.ui.components.clickableNoRipple
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.PersonAdd
 import site.tapiz.student.ui.theme.AppColors
 
 @Composable
@@ -126,7 +130,10 @@ fun LoginScreen(
                             text = "Prijavi se",
                             onClick = { vm.login(email, password, onLoggedIn) },
                             loading = state.loading,
+                            loadingText = "Prijavljivanje…",
+                            icon = Icons.AutoMirrored.Filled.Login,
                         )
+                        GlassGhostButton(text = "Nemaš nalog? Registruj se", onClick = onGoRegister, icon = Icons.Outlined.PersonAdd)
                         Text(
                             "Zaboravljena lozinka?",
                             style = MaterialTheme.typography.labelLarge,
@@ -137,7 +144,6 @@ fun LoginScreen(
                                 .fillMaxWidth()
                                 .clickableNoRipple(onForgotPassword),
                         )
-                        GlassGhostButton(text = "Nemaš nalog? Registruj se", onClick = onGoRegister)
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
@@ -163,6 +169,8 @@ fun LoginScreen(
                             text = "Potvrdi",
                             onClick = { vm.verify2fa(code, onLoggedIn) },
                             loading = state.loading,
+                            loadingText = "Provera…",
+                            icon = Icons.Outlined.Check,
                         )
                     }
                 }
