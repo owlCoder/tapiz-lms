@@ -146,7 +146,11 @@ private fun EnrollableRow(subject: Subject, onEnroll: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                Text(subject.code, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                Text(
+                    listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textMuted,
+                )
             }
             Row(
                 modifier = Modifier

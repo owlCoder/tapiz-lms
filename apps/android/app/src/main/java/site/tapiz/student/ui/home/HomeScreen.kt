@@ -2,7 +2,9 @@ package site.tapiz.student.ui.home
 
 import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -28,6 +30,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -44,12 +47,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import site.tapiz.student.core.DateFormat
 import site.tapiz.student.data.model.Subject
 import site.tapiz.student.ui.components.AppTopBar
 import site.tapiz.student.ui.components.ChipTone
@@ -73,6 +79,7 @@ fun HomeScreen(
     onNotifications: () -> Unit,
     onAvatar: () -> Unit,
     onOpenNews: () -> Unit,
+    onGoScores: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
     newsVm: site.tapiz.student.ui.news.NewsViewModel = hiltViewModel(),
 ) {
@@ -112,12 +119,32 @@ fun HomeScreen(
             }
         }
 
-        // Quick shortcuts
+        // At-a-glance overview: attendance ring + key counts. Gives the dashboard
+        // life and surfaces the student's standing without opening a subject.
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                QuickAction("Skener", Icons.Outlined.QrCodeScanner, Modifier.weight(1f), onScan)
-                QuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onGoSubjects)
-                QuickAction("Prisustvo", Icons.Outlined.CheckCircle, Modifier.weight(1f), onGoAttendance)
+            if (state.loading) {
+                SkeletonList(count = 1)
+            } else {
+                OverviewCard(
+                    ratio = state.attendanceRatio,
+                    attended = state.attendedTotal,
+                    sessions = state.sessionsTotal,
+                    subjects = state.subjects.size,
+                )
+            }
+        }
+
+        // Quick shortcuts — Skener / Moji poeni / Predmeti / Prisustvo (2×2).
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    QuickAction("Skener", Icons.Outlined.QrCodeScanner, Modifier.weight(1f), onScan)
+                    QuickAction("Moji poeni", Icons.Outlined.EmojiEvents, Modifier.weight(1f), onGoScores)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    QuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onGoSubjects)
+                    QuickAction("Prisustvo", Icons.Outlined.CheckCircle, Modifier.weight(1f), onGoAttendance)
+                }
             }
         }
 
@@ -129,7 +156,7 @@ fun HomeScreen(
         }
         item {
             val marked = remember(state.agenda) {
-                state.agenda.mapNotNull { it.session.date?.take(10)?.let(::runCatchingDate) }.toSet()
+                state.agenda.mapNotNull { DateFormat.localDate(it.recordedAt) }.toSet()
             }
             // Smoothly cross-fade + expand between the week strip and the month grid.
             AnimatedContent(
@@ -153,21 +180,20 @@ fun HomeScreen(
         when {
             state.loading -> item { SkeletonList(count = 2) }
             else -> {
-                val dayAgenda = state.agenda.filter { sameDay(it.session.date, selectedDay) }
+                val dayAgenda = state.agenda.filter { sameDay(it.recordedAt, selectedDay) }
                 if (dayAgenda.isEmpty()) {
                     item {
                         GlassCard(modifier = Modifier.fillMaxWidth()) {
                             Text(
-                                "Nema zakazanih sesija za ovaj dan.",
+                                "Nema evidentiranih sesija za ovaj dan.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AppColors.textMuted,
                             )
                         }
                     }
                 } else {
-                    val isPast = selectedDay.isBefore(LocalDate.now())
-                    items(dayAgenda, key = { "${it.subject.id}-${it.session.id}" }) { item ->
-                        AgendaCard(item, isPast = isPast) { onOpenSubject(item.subject) }
+                    items(dayAgenda, key = { "${it.subject.id}-${it.sessionId}" }) { item ->
+                        AgendaCard(item) { onOpenSubject(item.subject) }
                     }
                 }
             }
@@ -209,6 +235,69 @@ fun HomeScreen(
     }
 }
 
+/**
+ * Dashboard hero: an animated attendance ring on the left and a small stat
+ * column on the right. The ring fills to the overall present/total ratio across
+ * all enrolled subjects, giving the screen a clear, lively focal point.
+ */
+@Composable
+private fun OverviewCard(ratio: Float, attended: Int, sessions: Int, subjects: Int) {
+    val animated by animateFloatAsState(
+        targetValue = ratio,
+        animationSpec = tween(900),
+        label = "attendanceRing",
+    )
+    val pct = (ratio * 100).toInt()
+    val c = AppColors
+    GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(modifier = Modifier.size(108.dp), contentAlignment = Alignment.Center) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val stroke = 12.dp.toPx()
+                    val inset = stroke / 2
+                    val arcSize = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke)
+                    val topLeft = androidx.compose.ui.geometry.Offset(inset, inset)
+                    // Track + filled sweep, rounded caps for the Soft look.
+                    drawArc(
+                        color = c.cardSubtle,
+                        startAngle = -90f, sweepAngle = 360f, useCenter = false,
+                        topLeft = topLeft, size = arcSize,
+                        style = Stroke(width = stroke, cap = StrokeCap.Round),
+                    )
+                    drawArc(
+                        color = c.primary,
+                        startAngle = -90f, sweepAngle = 360f * animated, useCenter = false,
+                        topLeft = topLeft, size = arcSize,
+                        style = Stroke(width = stroke, cap = StrokeCap.Round),
+                    )
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("$pct%", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
+                    Text("prisustvo", style = MaterialTheme.typography.labelSmall, color = c.textMuted)
+                }
+            }
+            Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                MiniStat(Icons.Outlined.CheckCircle, "$attended / $sessions", "Evidentirano", c.primary)
+                MiniStat(Icons.AutoMirrored.Outlined.MenuBook, subjects.toString(), "Predmeta", c.mint)
+            }
+        }
+    }
+}
+
+@Composable
+private fun MiniStat(icon: ImageVector, value: String, label: String, tint: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+            contentAlignment = Alignment.Center,
+        ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp)) }
+        Column(Modifier.padding(start = 10.dp)) {
+            Text(value, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+            Text(label, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+        }
+    }
+}
+
 @Composable
 private fun QuickAction(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
     GlassCard(modifier = modifier, onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 16.dp)) {
@@ -224,30 +313,29 @@ private fun QuickAction(label: String, icon: ImageVector, modifier: Modifier = M
 }
 
 @Composable
-private fun AgendaCard(item: AgendaItem, isPast: Boolean, onClick: () -> Unit) {
+private fun AgendaCard(item: AgendaItem, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("#${item.session.sessionNumber}", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text("#${item.sessionNumber}", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(item.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
+                // Session type + the time it was recorded — concrete evidence.
+                val time = DateFormat.time(item.recordedAt)
                 Text(
-                    listOfNotNull(item.session.type, item.session.title)
+                    listOfNotNull(item.sessionType, time.takeIf { it.isNotBlank() })
                         .joinToString(" · ").ifBlank { item.subject.code },
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                     maxLines = 1,
                 )
             }
-            // For days in the past, show whether the student attended.
-            if (isPast) {
-                if (item.attended) StatusChip("Prisutan", ChipTone.Success)
-                else StatusChip("Izostao", ChipTone.Danger)
-            }
+            // Every agenda entry is an attended session.
+            StatusChip("Prisutan", ChipTone.Success)
         }
     }
 }
@@ -275,15 +363,9 @@ fun SubjectRow(subject: Subject, onClick: () -> Unit) {
     }
 }
 
-/** The API session date may be ISO ("2026-06-20...") or null; match by day prefix. */
-private fun sameDay(date: String?, day: LocalDate): Boolean {
-    val iso = date?.take(10) ?: return false
-    return iso == day.toString()
-}
-
-/** Parse an ISO date prefix into a LocalDate, or null if it doesn't parse. */
-private fun runCatchingDate(iso: String): LocalDate? =
-    runCatching { LocalDate.parse(iso) }.getOrNull()
+/** The ISO timestamp may be null; match it to a calendar day by its date prefix. */
+private fun sameDay(iso: String?, day: LocalDate): Boolean =
+    DateFormat.localDate(iso) == day
 
 /** Small pill toggle that expands/collapses the month view. */
 @Composable

@@ -1,0 +1,37 @@
+package site.tapiz.student.core
+
+import java.time.LocalDate
+
+/**
+ * Lightweight formatting for the ISO-8601 timestamps the REST API returns
+ * (e.g. "2026-06-21T10:32:00.000Z"). Kept dependency-free and tolerant of
+ * partial/blank input so a missing time degrades to just the date.
+ */
+object DateFormat {
+
+    /** "21.06.2026." from an ISO date/timestamp, or the raw prefix if unparseable. */
+    fun date(iso: String?): String {
+        val day = iso?.take(10) ?: return ""
+        val p = day.split("-")
+        return if (p.size == 3) "${p[2]}.${p[1]}.${p[0]}." else day
+    }
+
+    /** "HH:mm" from an ISO timestamp, or "" when no time component is present. */
+    fun time(iso: String?): String {
+        val t = iso?.drop(11)?.take(5) ?: return ""
+        return if (t.length == 5) t else ""
+    }
+
+    /** "21.06.2026. 10:32" — date plus time when available, else just the date. */
+    fun dateTime(iso: String?): String {
+        val d = date(iso)
+        val t = time(iso)
+        return if (t.isNotEmpty()) "$d $t" else d
+    }
+
+    /** Parses the ISO date prefix into a [LocalDate], or null if it doesn't parse. */
+    fun localDate(iso: String?): LocalDate? {
+        val day = iso?.take(10) ?: return null
+        return runCatching { LocalDate.parse(day) }.getOrNull()
+    }
+}

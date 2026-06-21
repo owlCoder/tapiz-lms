@@ -12,19 +12,24 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import site.tapiz.student.core.Outcome
-import site.tapiz.student.data.model.Session
+import site.tapiz.student.data.model.MyAttendanceResponse
 import site.tapiz.student.data.model.Subject
 import site.tapiz.student.data.repository.StudentRepository
 import javax.inject.Inject
 
 /**
- * A session paired with its subject, plus whether the student attended it — the
- * dashboard agenda doubles as an attendance log when looking at past days.
+ * A session the student actually attended, paired with its subject. Built from
+ * the attendance records (which carry the real `recordedAt` timestamp + session
+ * type) — there is no "scheduled date" in the LMS, so the agenda is an
+ * attendance log, exactly like the web calendar marks days by `recordedAt`.
  */
 data class AgendaItem(
     val subject: Subject,
-    val session: Session,
-    val attended: Boolean,
+    val sessionId: Int,
+    val sessionNumber: Int,
+    val sessionType: String?,
+    /** ISO timestamp the attendance was recorded — the authoritative date/time. */
+    val recordedAt: String?,
 )
 
 data class HomeUiState(
@@ -32,8 +37,15 @@ data class HomeUiState(
     val refreshing: Boolean = false,
     val subjects: List<Subject> = emptyList(),
     val agenda: List<AgendaItem> = emptyList(),
+    /** Aggregate attendance across all enrolled subjects, for the dashboard graphic. */
+    val attendedTotal: Int = 0,
+    val sessionsTotal: Int = 0,
     val error: String? = null,
-)
+) {
+    /** Overall attendance ratio 0..1 across all subjects (0 when nothing scheduled). */
+    val attendanceRatio: Float
+        get() = if (sessionsTotal <= 0) 0f else (attendedTotal.toFloat() / sessionsTotal).coerceIn(0f, 1f)
+}
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -69,21 +81,41 @@ class HomeViewModel @Inject constructor(
                 val subjects = subjectsResult.data
                 _state.update { it.copy(subjects = subjects) }
 
-                // Fan out per subject in parallel: pull its sessions AND the
-                // student's attendance, then mark each session attended/not.
-                // (There's no global "all my sessions" endpoint.)
-                val agenda = coroutineScope {
+                // Fan out per subject in parallel: each subject's attendance carries
+                // the recorded sessions (real date + type). One agenda entry per
+                // attended session, plus per-subject totals for the overview graphic.
+                val perSubject = coroutineScope {
                     subjects.map { subject ->
                         async {
-                            val sessions = (repo.sessions(subject.id) as? Outcome.Success)?.data ?: emptyList()
-                            val attendedIds = (repo.attendance(subject.id) as? Outcome.Success)
-                                ?.data?.attendances?.mapNotNull { it.session?.id }?.toSet() ?: emptySet()
-                            sessions.map { AgendaItem(subject, it, attended = it.id in attendedIds) }
+                            val attendance = (repo.attendance(subject.id) as? Outcome.Success)?.data
+                                ?: MyAttendanceResponse()
+                            val items = attendance.attendances.map { rec ->
+                                AgendaItem(
+                                    subject = subject,
+                                    sessionId = rec.session?.id ?: 0,
+                                    sessionNumber = rec.session?.sessionNumber ?: 0,
+                                    sessionType = rec.session?.sessionType,
+                                    recordedAt = rec.recordedAt,
+                                )
+                            }
+                            items to attendance
                         }
-                    }.awaitAll().flatten()
+                    }.awaitAll()
                 }
 
-                _state.update { it.copy(loading = false, refreshing = false, agenda = agenda) }
+                val agenda = perSubject.flatMap { it.first }
+                val attendedTotal = perSubject.sumOf { it.second.attendedCount }
+                val sessionsTotal = perSubject.sumOf { it.second.totalSessions }
+
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        refreshing = false,
+                        agenda = agenda,
+                        attendedTotal = attendedTotal,
+                        sessionsTotal = sessionsTotal,
+                    )
+                }
             }
         }
     }

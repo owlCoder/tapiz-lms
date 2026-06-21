@@ -16,6 +16,7 @@ data class MyAttendanceResponse(
 @Serializable
 data class AttendanceRecord(
     val id: Int,
+    /** ISO timestamp when the student was checked in — the authoritative date/time. */
     val recordedAt: String? = null,
     val session: SessionRef? = null,
 )
@@ -24,7 +25,8 @@ data class AttendanceRecord(
 data class SessionRef(
     val id: Int,
     val sessionNumber: Int = 0,
-    val type: String? = null,
+    /** API field is `sessionType` (e.g. "Računarske vežbe"); kept as the public name. */
+    val sessionType: String? = null,
 )
 
 /** Body for `POST /attendance/scan` — the QR encodes sessionId + a one-time token. */

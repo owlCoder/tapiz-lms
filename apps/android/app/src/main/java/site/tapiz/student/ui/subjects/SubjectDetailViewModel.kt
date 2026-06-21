@@ -15,16 +15,32 @@ import site.tapiz.student.data.model.MaterialAttachment
 import site.tapiz.student.data.model.MyAttendanceResponse
 import site.tapiz.student.data.model.OfficeHoursSlot
 import site.tapiz.student.data.model.QuizSummary
-import site.tapiz.student.data.model.Session
 import site.tapiz.student.data.repository.OfficeHoursRepository
 import site.tapiz.student.data.repository.QuizRepository
 import site.tapiz.student.data.repository.StudentRepository
 import javax.inject.Inject
 
+/**
+ * A subject session joined with this student's attendance: shows the session
+ * type and, when the student was checked in, the exact date/time it was recorded
+ * (`recordedAt`). Without this join the Termini list could only show fictional
+ * placeholders — the real evidence is in the attendance records.
+ */
+data class SessionRow(
+    val sessionId: Int,
+    val sessionNumber: Int,
+    val sessionType: String?,
+    val attended: Boolean,
+    /** ISO timestamp the student was recorded for this session, if attended. */
+    val recordedAt: String?,
+)
+
 data class SubjectDetailUiState(
     val loading: Boolean = true,
+    /** Subject metadata shown under the title (code · academic year · smer). */
+    val subtitle: String = "",
     val materials: List<Material> = emptyList(),
-    val sessions: List<Session> = emptyList(),
+    val sessions: List<SessionRow> = emptyList(),
     val attendance: MyAttendanceResponse? = null,
     val error: String? = null,
     /** Attachment ids currently downloading, for per-row spinners. */
@@ -78,15 +94,40 @@ class SubjectDetailViewModel @Inject constructor(
         currentSubjectId = subjectId
         _state.update { it.copy(loading = true, error = null) }
         viewModelScope.launch {
+            // Resolve subject metadata (academic year, smer) from the cached
+            // enrolled list so the header can show it under the name.
+            (repo.enrolledSubjects() as? Outcome.Success)?.data
+                ?.firstOrNull { it.id == subjectId }
+                ?.let { subj ->
+                    val subtitle = listOfNotNull(
+                        subj.code.ifBlank { null },
+                        subj.academicYear.ifBlank { null },
+                        subj.smer.ifBlank { null },
+                    ).joinToString(" · ")
+                    _state.update { it.copy(subtitle = subtitle) }
+                }
             when (val m = repo.materials(subjectId)) {
                 is Outcome.Success -> _state.update { it.copy(materials = m.data) }
                 is Outcome.Failure -> _state.update { it.copy(error = m.message) }
             }
+            // Load attendance first so each session row can show the real
+            // date/time the student was recorded (recordedAt), not a placeholder.
+            val attendance = (repo.attendance(subjectId) as? Outcome.Success)?.data
+            attendance?.let { a -> _state.update { it.copy(attendance = a) } }
+            val recordedBySession = attendance?.attendances
+                ?.mapNotNull { rec -> rec.session?.id?.let { it to rec.recordedAt } }
+                ?.toMap().orEmpty()
             (repo.sessions(subjectId) as? Outcome.Success)?.let { s ->
-                _state.update { it.copy(sessions = s.data) }
-            }
-            (repo.attendance(subjectId) as? Outcome.Success)?.let { a ->
-                _state.update { it.copy(attendance = a.data) }
+                val rows = s.data.map { session ->
+                    SessionRow(
+                        sessionId = session.id,
+                        sessionNumber = session.sessionNumber,
+                        sessionType = session.sessionType,
+                        attended = session.id in recordedBySession,
+                        recordedAt = recordedBySession[session.id] ?: session.createdAt,
+                    )
+                }
+                _state.update { it.copy(sessions = rows) }
             }
             loadOfficeHours(subjectId)
             (quizRepo.quizzes(subjectId) as? Outcome.Success)?.let { q ->

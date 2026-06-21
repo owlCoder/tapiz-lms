@@ -15,12 +15,17 @@ data class Subject(
     val allowSelfEnrollment: Boolean = false,
 )
 
-/** One session of a subject — `GET /sessions/student?subjectId=`. */
+/**
+ * One session of a subject — `GET /sessions/student?subjectId=`.
+ *
+ * The API exposes `sessionType` (e.g. "Računarske vežbe") and `createdAt` (when
+ * the session/QR was created, which is effectively the class day). There is no
+ * separate "scheduled date" concept in the LMS, so `createdAt` is the day marker.
+ */
 @Serializable
 data class Session(
     val id: Int,
     val sessionNumber: Int = 0,
-    val type: String? = null,
-    val title: String? = null,
-    val date: String? = null,
+    val sessionType: String? = null,
+    val createdAt: String? = null,
 )

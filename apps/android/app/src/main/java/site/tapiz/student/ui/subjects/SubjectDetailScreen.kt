@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import site.tapiz.student.core.DateFormat
 import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MaterialAttachment
 import site.tapiz.student.ui.components.AppTopBar
@@ -82,7 +83,7 @@ fun SubjectDetailScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item { AppTopBar(onBack = onBack, title = subjectName) }
+        item { AppTopBar(onBack = onBack, title = subjectName, subtitle = state.subtitle.ifBlank { null }) }
 
         state.error?.let { item { ErrorBanner(it) } }
 
@@ -110,7 +111,7 @@ fun SubjectDetailScreen(
         // Sessions / termini
         if (!state.loading && state.sessions.isNotEmpty()) {
             item { SectionHeader("Termini", Icons.Outlined.EventNote) }
-            items(state.sessions, key = { "session-${it.id}" }) { session ->
+            items(state.sessions, key = { "session-${it.sessionId}" }) { session ->
                 SessionRow(session)
             }
         }
@@ -153,7 +154,7 @@ fun SubjectDetailScreen(
 }
 
 @Composable
-private fun SessionRow(session: site.tapiz.student.data.model.Session) {
+private fun SessionRow(session: SessionRow) {
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -163,19 +164,29 @@ private fun SessionRow(session: site.tapiz.student.data.model.Session) {
                 Text("#${session.sessionNumber}", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                // Title = the session type ("Računarske vežbe", "Predavanja", …).
                 Text(
-                    listOfNotNull(session.type, session.title).joinToString(" · ").ifBlank { "Termin ${session.sessionNumber}" },
+                    session.sessionType?.takeIf { it.isNotBlank() } ?: "Termin ${session.sessionNumber}",
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                 )
-                session.date?.take(10)?.let { iso ->
-                    val parts = iso.split("-")
-                    val date = if (parts.size == 3) "${parts[2]}.${parts[1]}.${parts[0]}." else iso
-                    Text(date, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                // Subtitle = when the student was actually recorded (date + time),
+                // making the entry real evidence rather than a placeholder.
+                val stamp = DateFormat.dateTime(session.recordedAt)
+                if (stamp.isNotBlank()) {
+                    Text(
+                        if (session.attended) "Evidentiran · $stamp" else stamp,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = AppColors.textMuted,
+                    )
                 }
             }
+            // Mirror the attendance status so the student sees, per termin, whether
+            // their presence was recorded.
+            if (session.attended) StatusChip("Prisutan", ChipTone.Success)
+            else StatusChip("Izostao", ChipTone.Danger)
         }
     }
 }

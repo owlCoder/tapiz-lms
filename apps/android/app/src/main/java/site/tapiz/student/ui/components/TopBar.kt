@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -120,13 +120,14 @@ fun AppTopBar(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     title: String? = null,
+    subtitle: String? = null,
     userName: String? = null,
     notificationCount: Int = 0,
     onNotifications: (() -> Unit)? = null,
     onAvatar: (() -> Unit)? = null,
 ) {
     Row(
-        modifier = modifier.fillMaxWidth().height(48.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {
@@ -134,7 +135,23 @@ fun AppTopBar(
         }
         if (title != null) {
             Spacer(Modifier.size(12.dp))
-            Text(title, style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f, fill = false)) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = AppColors.textPrimary,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                )
+                if (!subtitle.isNullOrBlank()) {
+                    Text(
+                        subtitle,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = AppColors.textMuted,
+                        maxLines = 1,
+                    )
+                }
+            }
         }
         Spacer(Modifier.weight(1f))
         if (userName != null) {
