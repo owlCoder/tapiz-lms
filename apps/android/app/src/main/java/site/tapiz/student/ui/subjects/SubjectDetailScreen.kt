@@ -9,23 +9,35 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.EventNote
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +50,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -45,15 +59,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import site.tapiz.student.data.model.QuizSummary
 import site.tapiz.student.ui.components.AppTopBar
 import site.tapiz.student.ui.components.AttendanceDonut
 import site.tapiz.student.ui.components.ChartLegendRow
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
+import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.LocalToast
 import site.tapiz.student.ui.components.SkeletonList
+import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
+import site.tapiz.student.ui.theme.Motion
 
 @OptIn(ExperimentalAnimationApi::class)
 @Composable
@@ -73,6 +91,7 @@ fun SubjectDetailScreen(
     }
 
     var tab by rememberSaveable(subjectId) { mutableStateOf(SubjectTab.Termini) }
+    var pendingQuiz by remember { mutableStateOf<QuizSummary?>(null) }
 
     var pinnedHeightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
@@ -135,7 +154,7 @@ fun SubjectDetailScreen(
                                     }
                                     SubjectTab.Kvizovi -> {
                                         if (state.quizzes.isEmpty()) EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz)
-                                        else state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") onOpenQuiz(quiz.id) }) }
+                                        else state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
                                     }
                                     SubjectTab.Konsultacije -> {
                                         if (state.slots.isEmpty()) EmptyState("Nema konsultacija", "Trenutno nema otvorenih termina za konsultacije.", icon = Icons.Outlined.Schedule)
@@ -149,6 +168,34 @@ fun SubjectDetailScreen(
                         }
                     }
                 }
+            }
+        }
+
+        // ── Quiz start confirmation overlay ──
+        AnimatedVisibility(
+            visible = pendingQuiz != null,
+            enter = fadeIn(Motion.enterTween(200)),
+            exit = fadeOut(Motion.exitTween(180)),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.5f))
+                    .clickableNoRipple { pendingQuiz = null },
+            )
+        }
+        AnimatedVisibility(
+            visible = pendingQuiz != null,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = slideInVertically(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)),
+            exit = slideOutVertically(Motion.exitTween(220)) { it } + fadeOut(Motion.exitTween(180)),
+        ) {
+            pendingQuiz?.let { quiz ->
+                QuizStartSheet(
+                    quiz = quiz,
+                    onCancel = { pendingQuiz = null },
+                    onConfirm = { pendingQuiz = null; onOpenQuiz(quiz.id) },
+                )
             }
         }
 
@@ -226,4 +273,64 @@ enum class SubjectTab(val label: String, val icon: ImageVector) {
     Materijali("Materijali", Icons.Outlined.Description),
     Kvizovi("Kvizovi", Icons.Outlined.Quiz),
     Konsultacije("Konsultacije", Icons.Outlined.Schedule),
+}
+
+@Composable
+private fun QuizStartSheet(quiz: QuizSummary, onCancel: () -> Unit, onConfirm: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+            .background(AppColors.card)
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+            .padding(horizontal = 20.dp, vertical = 24.dp)
+            .navigationBarsPadding(),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.Quiz, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
+            Column(Modifier.weight(1f)) {
+                Text("Pokreni kviz", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
+                Text(quiz.title, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, maxLines = 1)
+            }
+        }
+
+        GlassCard(modifier = Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Broj pitanja", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                    Text("${quiz.questionCount}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
+                }
+                if (quiz.durationMinutes != null) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Vremenski limit", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Icon(Icons.Outlined.Timer, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(14.dp))
+                            Text("${quiz.durationMinutes} min", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
+                        }
+                    }
+                }
+                if (quiz.maxAttempts > 0) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("Dozvoljeni pokušaji", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                        Text("${quiz.maxAttempts}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
+                    }
+                }
+            }
+        }
+
+        Text(
+            "Nakon pokretanja kviz odmah počinje. Uveri se da si spreman/na pre nego što nastaviš.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = AppColors.textMuted,
+        )
+
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            GlassButton(text = "Odustani", onClick = onCancel, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
+            GlassButton(text = "Pokreni", onClick = onConfirm, icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
+        }
+    }
 }

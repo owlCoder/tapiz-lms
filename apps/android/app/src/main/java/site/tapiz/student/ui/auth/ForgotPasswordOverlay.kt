@@ -76,7 +76,7 @@ fun ForgotPasswordOverlay(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.32f))
+                .background(Color.Black.copy(alpha = 0.5f))
                 .clickableNoRipple(onDismiss),
         ) {
             AnimatedVisibility(
@@ -89,7 +89,7 @@ fun ForgotPasswordOverlay(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                        .background(AppColors.surfaceSolid)
+                        .background(AppColors.card)
                         .clickableNoRipple { /* consume taps inside the sheet */ }
                         .navigationBarsPadding()
                         .imePadding()
