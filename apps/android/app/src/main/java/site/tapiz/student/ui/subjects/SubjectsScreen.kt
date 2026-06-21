@@ -1,5 +1,10 @@
 package site.tapiz.student.ui.subjects
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,11 +18,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -87,7 +94,63 @@ fun SubjectsScreen(
                 EnrollableRow(subject) { vm.selfEnroll(subject.id) }
             }
         }
+
+        // Calm closing hint so the screen never reads as a half-empty list — and
+        // it tells the student how new subjects actually show up.
+        if (!state.loading && state.error == null) {
+            item { Spacer(Modifier.height(2.dp)) }
+            item { HintCard() }
+        }
     }
+    }
+}
+
+/** A small mint dot that gently breathes — a low-key "live"/active indicator. */
+@Composable
+private fun LivePulseDot(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "livePulse")
+    val alpha by transition.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+        label = "livePulseAlpha",
+    )
+    Box(
+        modifier = modifier
+            .size(9.dp)
+            .clip(CircleShape)
+            .background(AppColors.mint.copy(alpha = alpha)),
+    )
+}
+
+/**
+ * A soft informational card explaining how enrollment works, used to round off
+ * the Predmeti list. Same surface language as the rest of the screen.
+ */
+@Composable
+private fun HintCard() {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.Info, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text(
+                    "Kako se pojavljuju predmeti?",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = AppColors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    "Asistent te upisuje na predmet, pa se on automatski pojavi ovde. " +
+                        "Otvori predmet za materijale, prisustvo i kvizove.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textMuted,
+                )
+            }
+        }
     }
 }
 
@@ -115,16 +178,21 @@ private fun StatCard(
 private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    subject.code.take(2).uppercase().ifBlank { "PR" },
-                    style = MaterialTheme.typography.titleMedium,
-                    color = AppColors.primary,
-                    fontWeight = FontWeight.Bold,
-                )
+            Box(contentAlignment = Alignment.TopEnd) {
+                Box(
+                    modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        subject.code.take(2).uppercase().ifBlank { "PR" },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = AppColors.primary,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                // A soft live pulse marks an active subject — a calm sign of life
+                // rather than a static badge.
+                if (subject.isActive) LivePulseDot(modifier = Modifier.padding(top = 3.dp, end = 3.dp))
             }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1, fontWeight = FontWeight.SemiBold)
