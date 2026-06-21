@@ -32,6 +32,7 @@ class AuthRepository @Inject constructor(
     private val officeHoursRepository: OfficeHoursRepository,
     private val quizRepository: QuizRepository,
     private val scoreRepository: ScoreRepository,
+    private val institutionRepository: InstitutionRepository,
 ) {
     // Profile changes rarely; cache it so re-opening the Profile screen doesn't
     // re-hit the API every time (the VM is recreated on each navigation).
@@ -134,6 +135,7 @@ class AuthRepository @Inject constructor(
         officeHoursRepository.clearCache()
         quizRepository.clearCache()
         scoreRepository.clearCache()
+        institutionRepository.clearCache()
         profileCache.clear()
         tokenStore.clear()
     }
