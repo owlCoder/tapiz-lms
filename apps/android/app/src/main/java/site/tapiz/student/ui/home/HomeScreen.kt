@@ -56,6 +56,7 @@ import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.StatusChip
@@ -87,6 +88,7 @@ fun HomeScreen(
         onPauseOrDispose { }
     }
 
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -203,6 +205,7 @@ fun HomeScreen(
                 site.tapiz.student.ui.news.NewsCard(latestNews, expanded = false, onClick = onOpenNews)
             }
         }
+    }
     }
 }
 

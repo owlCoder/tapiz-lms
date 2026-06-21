@@ -36,6 +36,7 @@ import site.tapiz.student.ui.components.AppTopBar
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
@@ -52,6 +53,7 @@ fun NotificationsScreen(
         onPauseOrDispose { }
     }
 
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 52.dp, bottom = 40.dp),
@@ -102,6 +104,7 @@ fun NotificationsScreen(
                 NotificationCard(n, onClick = { if (!n.isRead) vm.markRead(n.id) })
             }
         }
+    }
     }
 }
 

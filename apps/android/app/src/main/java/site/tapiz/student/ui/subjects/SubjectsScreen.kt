@@ -36,6 +36,7 @@ import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.PageHeader
+import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.components.clickableNoRipple
@@ -49,6 +50,7 @@ fun SubjectsScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val available = state.browsable.filter { it.allowSelfEnrollment }
 
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -84,6 +86,7 @@ fun SubjectsScreen(
                 EnrollableRow(subject) { vm.selfEnroll(subject.id) }
             }
         }
+    }
     }
 }
 

@@ -40,6 +40,7 @@ import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.PageHeader
+import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SkeletonList
 
 @Composable
@@ -55,6 +56,7 @@ fun AttendanceScreen(
         onPauseOrDispose { }
     }
 
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -104,6 +106,7 @@ fun AttendanceScreen(
             }
             else -> items(state.rows, key = { it.subject.id }) { row -> AttendanceRow(row) }
         }
+    }
     }
 }
 

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,6 +29,7 @@ data class AgendaItem(
 
 data class HomeUiState(
     val loading: Boolean = true,
+    val refreshing: Boolean = false,
     val subjects: List<Subject> = emptyList(),
     val agenda: List<AgendaItem> = emptyList(),
     val error: String? = null,
@@ -46,19 +48,32 @@ class HomeViewModel @Inject constructor(
     /** Re-pull dashboard data (used on resume so a fresh check-in shows up). */
     fun refresh() = load()
 
+    /** Pull-to-refresh: bypass caches, no skeleton flicker. */
+    fun pullRefresh() {
+        _state.update { it.copy(refreshing = true, error = null) }
+        viewModelScope.launch {
+            repo.invalidateAttendance()
+            fetch()
+        }
+    }
+
     fun load() {
         _state.update { it.copy(loading = true, error = null) }
-        viewModelScope.launch {
-            when (val subjectsResult = repo.enrolledSubjects()) {
-                is Outcome.Failure -> _state.update { it.copy(loading = false, error = subjectsResult.message) }
-                is Outcome.Success -> {
-                    val subjects = subjectsResult.data
-                    _state.update { it.copy(subjects = subjects) }
+        viewModelScope.launch { fetch() }
+    }
 
-                    // Fan out per subject in parallel: pull its sessions AND the
-                    // student's attendance, then mark each session attended/not.
-                    // (There's no global "all my sessions" endpoint.)
-                    val agenda = subjects.map { subject ->
+    private suspend fun fetch() {
+        when (val subjectsResult = repo.enrolledSubjects()) {
+            is Outcome.Failure -> _state.update { it.copy(loading = false, refreshing = false, error = subjectsResult.message) }
+            is Outcome.Success -> {
+                val subjects = subjectsResult.data
+                _state.update { it.copy(subjects = subjects) }
+
+                // Fan out per subject in parallel: pull its sessions AND the
+                // student's attendance, then mark each session attended/not.
+                // (There's no global "all my sessions" endpoint.)
+                val agenda = coroutineScope {
+                    subjects.map { subject ->
                         async {
                             val sessions = (repo.sessions(subject.id) as? Outcome.Success)?.data ?: emptyList()
                             val attendedIds = (repo.attendance(subject.id) as? Outcome.Success)
@@ -66,9 +81,9 @@ class HomeViewModel @Inject constructor(
                             sessions.map { AgendaItem(subject, it, attended = it.id in attendedIds) }
                         }
                     }.awaitAll().flatten()
-
-                    _state.update { it.copy(loading = false, agenda = agenda) }
                 }
+
+                _state.update { it.copy(loading = false, refreshing = false, agenda = agenda) }
             }
         }
     }

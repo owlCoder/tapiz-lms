@@ -15,6 +15,7 @@ import javax.inject.Inject
 
 data class NewsState(
     val loading: Boolean = true,
+    val refreshing: Boolean = false,
     val items: List<NewsPost> = emptyList(),
     val error: String? = null,
 )
@@ -31,11 +32,18 @@ class NewsViewModel @Inject constructor(
 
     fun load() {
         _state.update { it.copy(loading = true, error = null) }
-        viewModelScope.launch {
-            when (val r = repo.news()) {
-                is Outcome.Success -> _state.update { it.copy(loading = false, items = r.data) }
-                is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }
-            }
+        viewModelScope.launch { fetch() }
+    }
+
+    fun refresh() {
+        _state.update { it.copy(refreshing = true, error = null) }
+        viewModelScope.launch { repo.clearCache(); fetch() }
+    }
+
+    private suspend fun fetch() {
+        when (val r = repo.news()) {
+            is Outcome.Success -> _state.update { it.copy(loading = false, refreshing = false, items = r.data) }
+            is Outcome.Failure -> _state.update { it.copy(loading = false, refreshing = false, error = r.message) }
         }
     }
 }

@@ -25,6 +25,7 @@ import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.theme.AppColors
@@ -36,6 +37,7 @@ fun NewsScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
 
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 52.dp, bottom = 40.dp),
@@ -54,6 +56,7 @@ fun NewsScreen(
                 NewsCard(post, expanded = true)
             }
         }
+    }
     }
 }
 

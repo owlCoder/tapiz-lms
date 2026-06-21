@@ -35,6 +35,18 @@ class StudentRepository @Inject constructor(
     suspend fun browsableSubjects(): Outcome<List<Subject>> =
         subjectsCache.getOrLoad("browsable") { apiCall { api.browsableSubjects() } }
 
+    /** Drop the subject lists so the next read refetches (pull-to-refresh). */
+    suspend fun invalidateSubjects() {
+        subjectsCache.invalidate("enrolled")
+        subjectsCache.invalidate("browsable")
+    }
+
+    /** Drop subjects + attendance so the next read refetches (pull-to-refresh). */
+    suspend fun invalidateAttendance() {
+        subjectsCache.invalidate("enrolled")
+        attendanceCache.clear()
+    }
+
     suspend fun selfEnroll(subjectId: Int): Outcome<Unit> =
         when (val r = apiCall { api.selfEnroll(subjectId) }) {
             is Outcome.Success -> {
