@@ -136,7 +136,10 @@ private fun DayBubble(
             modifier = Modifier
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(if (isSelected) c.selectedDay else Color.Transparent)
+                // Soft tinted fill + primary ring for the selected day, instead of
+                // a loud full-cyan circle.
+                .background(if (isSelected) c.accentSoft else Color.Transparent)
+                // Today keeps a ring only when not selected; selected uses fill alone.
                 .then(if (isToday && !isSelected) Modifier.border(1.5.dp, c.primary, CircleShape) else Modifier)
                 .clickableNoRipple(onClick),
             contentAlignment = Alignment.Center,
@@ -146,7 +149,7 @@ private fun DayBubble(
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (isSelected || isToday) FontWeight.Bold else FontWeight.Normal,
                 color = when {
-                    isSelected -> c.onSelectedDay
+                    isSelected -> c.primary
                     isToday -> c.primary
                     else -> c.textPrimary
                 },
@@ -154,7 +157,7 @@ private fun DayBubble(
         }
         Box(
             modifier = Modifier.padding(top = 2.dp).size(4.dp).clip(CircleShape)
-                .background(if (marked && !isSelected) c.primary else Color.Transparent)
+                .background(if (marked) c.primary else Color.Transparent)
         )
     }
 }

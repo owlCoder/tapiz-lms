@@ -79,9 +79,11 @@ private fun DayCell(
     onClick: () -> Unit,
 ) {
     val c = AppColors
-    val bg = if (isSelected) c.selectedDay else c.card
+    // Selected day = soft tinted surface (not a loud full-cyan fill) with a
+    // primary outline, so it reads clearly without the harsh bright block.
+    val bg = if (isSelected) c.accentSoft else c.card
     val numberColor = when {
-        isSelected -> c.onSelectedDay
+        isSelected -> c.primary
         isToday -> c.primary
         else -> c.textPrimary
     }
@@ -90,6 +92,8 @@ private fun DayCell(
             .clip(RoundedCornerShape(18.dp))
             .background(bg)
             .then(
+                // Today keeps a thin outline only when not selected; the selected
+                // day relies on its tinted fill alone (no border).
                 if (isToday && !isSelected) Modifier.border(1.5.dp, c.primary, RoundedCornerShape(18.dp))
                 else Modifier
             )
@@ -102,7 +106,7 @@ private fun DayCell(
         Text(
             day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale).replaceFirstChar { it.uppercase() },
             style = MaterialTheme.typography.labelSmall,
-            color = if (isSelected) c.onSelectedDay else c.textMuted,
+            color = if (isSelected) c.primary else c.textMuted,
         )
         Spacer(Modifier.height(6.dp))
         Text(
