@@ -1,7 +1,9 @@
 package site.tapiz.student.ui.home
 
 import site.tapiz.student.ui.theme.AppColors
+import site.tapiz.student.ui.theme.Motion
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -35,6 +37,7 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -83,9 +86,11 @@ fun HomeScreen(
     onSearch: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
     newsVm: site.tapiz.student.ui.news.NewsViewModel = hiltViewModel(),
+    scoresVm: site.tapiz.student.ui.scores.ScoresViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val newsState by newsVm.state.collectAsStateWithLifecycle()
+    val scoresState by scoresVm.state.collectAsStateWithLifecycle()
     var selectedDay by remember { mutableStateOf(LocalDate.now()) }
     var monthExpanded by remember { mutableStateOf(false) }
 
@@ -115,23 +120,65 @@ fun HomeScreen(
         }
         item {
             Column {
-                Text("DOBRO DOŠAO", style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(3.dp))
                 Text(displayName, style = MaterialTheme.typography.headlineLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(2.dp))
+                Text(todayLabel(), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
         }
 
         // At-a-glance overview: attendance ring + key counts. Gives the dashboard
         // life and surfaces the student's standing without opening a subject.
         item {
-            if (state.loading) {
-                SkeletonList(count = 1)
-            } else {
-                OverviewCard(
-                    ratio = state.attendanceRatio,
-                    attended = state.attendedTotal,
-                    sessions = state.sessionsTotal,
-                    subjects = state.subjects.size,
+            // Cross-fade the skeleton into the live overview so the dashboard's
+            // focal card settles in rather than popping.
+            Crossfade(targetState = state.loading, animationSpec = tween(Motion.Normal), label = "overviewSwap") { loading ->
+                if (loading) {
+                    SkeletonList(count = 1)
+                } else {
+                    OverviewCard(
+                        ratio = state.attendanceRatio,
+                        attended = state.attendedTotal,
+                        sessions = state.sessionsTotal,
+                        subjects = state.subjects.size,
+                    )
+                }
+            }
+        }
+
+        // Latest recorded activity — the most recent session, with a relative day
+        // ("danas" / "pre 3 dana") so the dashboard always shows what just happened.
+        if (!state.loading) {
+            state.latestActivity?.let { latest ->
+                item { LatestActivityCard(latest) { onOpenSubject(latest.subject) } }
+            }
+        }
+
+        // Per-subject attendance bars with a low-attendance warning, so the student
+        // can spot a subject approaching the absence limit at a glance.
+        if (!state.loading && state.perSubjectAttendance.any { it.total > 0 }) {
+            item {
+                SectionHeader("Prisustvo po predmetu", Icons.Outlined.CheckCircle, modifier = Modifier.fillMaxWidth()) {
+                    if (state.atRiskCount > 0) {
+                        StatusChip("${state.atRiskCount} u riziku", ChipTone.Danger)
+                    }
+                }
+            }
+            item { AttendanceBars(state.perSubjectAttendance) { onOpenSubject(it) } }
+        }
+
+        // Scores preview — a compact tap-through to "Moji poeni" so grades are one
+        // tap from the dashboard. Uses the cached score-subjects list (no per-sheet
+        // fetch here), and only appears once there's something to show.
+        val scoreSubjects = scoresState.subjects
+        val sheetCount = scoreSubjects.sumOf { it.sheets.size }
+        if (!scoresState.loading && scoreSubjects.isNotEmpty()) {
+            item {
+                ScoresPreviewCard(
+                    subjects = scoreSubjects.size,
+                    sheets = sheetCount,
+                    onClick = onGoScores,
                 )
             }
         }
@@ -299,6 +346,135 @@ private fun MiniStat(icon: ImageVector, value: String, label: String, tint: Colo
         }
     }
 }
+
+/** Eyebrow greeting by time of day. */
+private fun greetingEyebrow(now: java.time.LocalTime = java.time.LocalTime.now()): String = when (now.hour) {
+    in 5..11 -> "DOBRO JUTRO"
+    in 12..17 -> "DOBAR DAN"
+    in 18..21 -> "DOBRO VEČE"
+    else -> "DOBRO DOŠAO"
+}
+
+/** "subota, 21.06.2026." — lowercase weekday + date, in Serbian. */
+private fun todayLabel(today: LocalDate = LocalDate.now()): String {
+    val days = listOf("ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota", "nedelja")
+    val name = days.getOrElse(today.dayOfWeek.value - 1) { "" }
+    return "$name, ${DateFormat.date(today.toString())}".trimStart(',', ' ')
+}
+
+/**
+ * Dashboard "latest activity" hero: the most recent recorded session with a
+ * relative-day label, tappable through to its subject. Replaces a fake
+ * "upcoming" countdown — the LMS has no scheduled future sessions, only the
+ * attendance log, so we surface what genuinely just happened.
+ */
+@Composable
+private fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
+    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick, strong = true) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.Schedule, contentDescription = null, tint = AppColors.primary) }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text("NAJNOVIJA AKTIVNOST", style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(2.dp))
+                Text(item.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                val rel = DateFormat.relativeDay(item.recordedAt)
+                val time = DateFormat.time(item.recordedAt)
+                Text(
+                    listOfNotNull(item.sessionType, rel.takeIf { it.isNotBlank() }, time.takeIf { it.isNotBlank() })
+                        .joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textMuted,
+                    maxLines = 1,
+                )
+            }
+            StatusChip("Prisutan", ChipTone.Success)
+        }
+    }
+}
+
+/** Per-subject attendance progress bars; at-risk subjects warm to coral. */
+@Composable
+private fun AttendanceBars(rows: List<SubjectAttendance>, onOpen: (Subject) -> Unit) {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            rows.forEach { row ->
+                val tint = if (row.atRisk) AppColors.coral else AppColors.primary
+                val animated by animateFloatAsState(targetValue = row.ratio, animationSpec = tween(700), label = "attBar")
+                Column(
+                    modifier = Modifier.fillMaxWidth().clickableNoRipple { onOpen(row.subject) },
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            row.subject.name,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AppColors.textPrimary,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.size(8.dp))
+                        Text(
+                            "${row.attended}/${row.total}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = tint,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(7.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(AppColors.cardSubtle),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(animated)
+                                .height(7.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(tint),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Compact scores preview → taps through to "Moji poeni". */
+@Composable
+private fun ScoresPreviewCard(subjects: Int, sheets: Int, onClick: () -> Unit) {
+    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.EmojiEvents, contentDescription = null, tint = AppColors.primary) }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text("Moji poeni", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    "$subjects ${pluralPredmet(subjects)} · $sheets ${pluralLista(sheets)}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textMuted,
+                )
+            }
+            Icon(
+                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = AppColors.textMuted,
+                modifier = Modifier.size(22.dp),
+            )
+        }
+    }
+}
+
+private fun pluralPredmet(n: Int) = if (n == 1) "predmet" else "predmeta"
+private fun pluralLista(n: Int) = if (n == 1) "lista" else "lista"
 
 @Composable
 private fun QuickAction(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {

@@ -32,11 +32,24 @@ data class AgendaItem(
     val recordedAt: String?,
 )
 
+/** Per-subject attendance standing, for the dashboard bars + low-attendance warning. */
+data class SubjectAttendance(
+    val subject: Subject,
+    val attended: Int,
+    val total: Int,
+) {
+    val ratio: Float get() = if (total <= 0) 0f else (attended.toFloat() / total).coerceIn(0f, 1f)
+    /** Below ~70% present is the warning zone (typical ≤30% max-absence policy). */
+    val atRisk: Boolean get() = total > 0 && ratio < 0.7f
+}
+
 data class HomeUiState(
     val loading: Boolean = true,
     val refreshing: Boolean = false,
     val subjects: List<Subject> = emptyList(),
     val agenda: List<AgendaItem> = emptyList(),
+    /** Per-subject attendance breakdown (sorted at-risk first), for the bars card. */
+    val perSubjectAttendance: List<SubjectAttendance> = emptyList(),
     /** Aggregate attendance across all enrolled subjects, for the dashboard graphic. */
     val attendedTotal: Int = 0,
     val sessionsTotal: Int = 0,
@@ -45,6 +58,13 @@ data class HomeUiState(
     /** Overall attendance ratio 0..1 across all subjects (0 when nothing scheduled). */
     val attendanceRatio: Float
         get() = if (sessionsTotal <= 0) 0f else (attendedTotal.toFloat() / sessionsTotal).coerceIn(0f, 1f)
+
+    /** The single most recent recorded session — the dashboard "latest activity" hero. */
+    val latestActivity: AgendaItem?
+        get() = agenda.maxByOrNull { it.recordedAt ?: "" }
+
+    /** Subjects whose attendance is in the warning zone. */
+    val atRiskCount: Int get() = perSubjectAttendance.count { it.atRisk }
 }
 
 @HiltViewModel
@@ -98,20 +118,26 @@ class HomeViewModel @Inject constructor(
                                     recordedAt = rec.recordedAt,
                                 )
                             }
-                            items to attendance
+                            Triple(subject, items, attendance)
                         }
                     }.awaitAll()
                 }
 
-                val agenda = perSubject.flatMap { it.first }
-                val attendedTotal = perSubject.sumOf { it.second.attendedCount }
-                val sessionsTotal = perSubject.sumOf { it.second.totalSessions }
+                val agenda = perSubject.flatMap { it.second }
+                val attendedTotal = perSubject.sumOf { it.third.attendedCount }
+                val sessionsTotal = perSubject.sumOf { it.third.totalSessions }
+                // Per-subject breakdown; at-risk subjects float to the top so the
+                // student sees trouble first.
+                val perSubjectAttendance = perSubject
+                    .map { (subject, _, att) -> SubjectAttendance(subject, att.attendedCount, att.totalSessions) }
+                    .sortedWith(compareByDescending<SubjectAttendance> { it.atRisk }.thenBy { it.ratio })
 
                 _state.update {
                     it.copy(
                         loading = false,
                         refreshing = false,
                         agenda = agenda,
+                        perSubjectAttendance = perSubjectAttendance,
                         attendedTotal = attendedTotal,
                         sessionsTotal = sessionsTotal,
                     )
