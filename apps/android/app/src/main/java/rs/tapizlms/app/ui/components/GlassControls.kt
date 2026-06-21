@@ -108,11 +108,13 @@ fun GlassGhostButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     // Match GlassButton's slimmer geometry for a consistent button language.
     val shape = RoundedCornerShape(14.dp)
-    GlassSurface(modifier = modifier.fillMaxWidth().height(46.dp).clickableNoRipple(onClick), shape = shape) {
+    val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
+    GlassSurface(modifier = modifier.fillMaxWidth().height(46.dp).alpha(if (enabled) 1f else 0.55f).then(clickable), shape = shape) {
         Row(
             Modifier.fillMaxWidth().height(46.dp),
             verticalAlignment = Alignment.CenterVertically,
