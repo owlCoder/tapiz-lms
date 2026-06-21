@@ -50,6 +50,8 @@ data class ScoreColumn(
     val maxPoints: Double? = null,
     val passThreshold: Double? = null,
     val position: Int = 0,
+    /** Present only on the assistant sheet view; null for student/text columns. */
+    val formula: String? = null,
 )
 
 @Serializable

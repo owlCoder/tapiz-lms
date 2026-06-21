@@ -11,6 +11,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import rs.tapizlms.app.BuildConfig
+import rs.tapizlms.app.data.remote.AssistantApi
 import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
@@ -63,4 +64,8 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideTapizApi(retrofit: Retrofit): TapizApi = retrofit.create(TapizApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAssistantApi(retrofit: Retrofit): AssistantApi = retrofit.create(AssistantApi::class.java)
 }
