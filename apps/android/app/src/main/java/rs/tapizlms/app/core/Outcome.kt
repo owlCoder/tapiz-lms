@@ -9,7 +9,16 @@ import java.io.IOException
 /** Lightweight result type so the UI never deals with raw exceptions. */
 sealed interface Outcome<out T> {
     data class Success<T>(val data: T) : Outcome<T>
-    data class Failure(val message: String, val code: Int? = null) : Outcome<Nothing>
+    data class Failure(val message: String, val code: Int? = null) : Outcome<Nothing> {
+        /**
+         * A 403 from a gated endpoint means the plan doesn't include the feature
+         * (backend `requireFeature`). Gated read screens should render a lock /
+         * upsell instead of an error banner — see `LocalEntitlements`. Authz-only
+         * 403s are pre-empted client-side by `hasFeature`, so treating 403 as a
+         * lock on those screens is the correct, graceful fallback.
+         */
+        val isFeatureLocked: Boolean get() = code == 403
+    }
 }
 
 private val errorJson = Json { ignoreUnknownKeys = true }
