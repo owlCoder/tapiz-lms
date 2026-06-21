@@ -80,10 +80,10 @@ import site.tapiz.student.ui.theme.AppColors
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
 @Composable
-internal fun TimelineRow(session: SessionRow, isLast: Boolean) {
+internal fun TimelineRow(session: SessionRow, isLast: Boolean, modifier: Modifier = Modifier) {
     val nodeColor = if (session.attended) AppColors.mint else AppColors.coral
     val railColor = AppColors.stroke
-    Row(modifier = Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)) {
+    Row(modifier = modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)) {
         // Rail: a centered vertical line drawn behind a node dot.
         Box(
             modifier = Modifier
