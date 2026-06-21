@@ -134,8 +134,8 @@ internal fun SubjectTabBar(
 
 /** A month group header inside the Termini timeline. */
 @Composable
-internal fun MonthHeader(month: String, count: Int) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp, bottom = 2.dp)) {
+internal fun MonthHeader(month: String, count: Int, modifier: Modifier = Modifier) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.padding(top = 2.dp, bottom = 2.dp)) {
         Text(
             month.replaceFirstChar { it.uppercase() },
             style = MaterialTheme.typography.labelLarge,

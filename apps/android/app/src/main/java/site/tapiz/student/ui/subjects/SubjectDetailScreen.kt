@@ -53,7 +53,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -105,23 +104,21 @@ fun SubjectDetailScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 52.dp, bottom = 40.dp,
-        ),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 52.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item { AppTopBar(onBack = onBack, title = subjectName, subtitle = state.subtitle.ifBlank { null }) }
+        item { AppTopBar(onBack = onBack, title = subjectName, subtitle = state.subtitle.ifBlank { null }, modifier = Modifier.padding(horizontal = 20.dp)) }
 
-        state.error?.let { item { ErrorBanner(it) } }
+        state.error?.let { item { ErrorBanner(it, modifier = Modifier.padding(horizontal = 20.dp)) } }
 
         // Attendance summary — a donut + legend pinned above the tabs as the
         // at-a-glance standing (replaces the dry three-number row).
         if (state.loading) {
-            item { SkeletonList(count = 1) }
+            item { SkeletonList(count = 1, modifier = Modifier.padding(horizontal = 20.dp)) }
         } else {
             item {
                 val att = state.attendance
-                GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
+                GlassCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp), strong = true) {
                     if (att == null) {
                         Text("Nema podataka o prisustvu.", color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium)
                     } else {
@@ -151,9 +148,10 @@ fun SubjectDetailScreen(
                     showSlots = state.slots.isNotEmpty(),
                     onSelect = { tab = it },
                     modifier = Modifier
+                        .fillMaxWidth()
                         .zIndex(1f)
                         .background(AppColors.canvasTop)
-                        .padding(bottom = 4.dp),
+                        .padding(horizontal = 20.dp, vertical = 4.dp),
                 )
             }
 
@@ -169,7 +167,11 @@ fun SubjectDetailScreen(
                         onToggleType = vm::toggleTypeFilter,
                         onToggleStatus = vm::toggleStatusFilter,
                         onClear = vm::clearTerminFilters,
-                        modifier = Modifier.zIndex(1f).shadow(elevation = 2.dp, spotColor = Color.Transparent),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .zIndex(1f)
+                            .background(AppColors.canvasTop)
+                            .padding(horizontal = 20.dp),
                     )
                 }
             }
@@ -184,7 +186,7 @@ fun SubjectDetailScreen(
                     val months = state.sessionsByMonth
                     if (months.isEmpty()) {
                         item {
-                            GlassCard(modifier = Modifier.fillMaxWidth()) {
+                            GlassCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                                 Text(
                                     "Nema termina za izabrani filter.",
                                     style = MaterialTheme.typography.bodyMedium,
@@ -194,9 +196,9 @@ fun SubjectDetailScreen(
                         }
                     } else {
                         months.forEach { (month, rows) ->
-                            item(key = "month-$month") { MonthHeader(month, rows.size) }
+                            item(key = "month-$month") { MonthHeader(month, rows.size, modifier = Modifier.padding(horizontal = 20.dp)) }
                             items(rows, key = { "session-${it.sessionId}" }) { session ->
-                                TimelineRow(session, isLast = session.sessionId == rows.last().sessionId)
+                                TimelineRow(session, isLast = session.sessionId == rows.last().sessionId, modifier = Modifier.padding(horizontal = 20.dp))
                             }
                         }
                     }
