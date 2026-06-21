@@ -7,6 +7,7 @@ import site.tapiz.student.data.local.TokenStore
 import site.tapiz.student.data.model.ChangePasswordRequest
 import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
+import site.tapiz.student.data.model.QrConfirmRequest
 import site.tapiz.student.data.model.DeactivateAccountRequest
 import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
@@ -52,6 +53,13 @@ class AuthRepository @Inject constructor(
         if (result is Outcome.Success) persistIfStudent(result.data)?.let { return it }
         return result
     }
+
+    /** Approve a web login from a scanned QR token (phone must be logged in). */
+    suspend fun qrConfirm(token: String): Outcome<Unit> =
+        when (val r = apiCall { api.qrConfirm(QrConfirmRequest(token.trim())) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
 
     /**
      * Saves the token only for student logins. Other roles (assistant/manager)

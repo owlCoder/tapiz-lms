@@ -50,6 +50,16 @@ data class Verify2faRequest(
 )
 
 /**
+ * Body for `POST /auth/qr/confirm`. The phone (already logged in) approves a
+ * web login by sending the token encoded in the desktop QR. The web side then
+ * polls `/auth/qr/poll/:token` and receives a fresh desktop JWT.
+ */
+@Serializable
+data class QrConfirmRequest(
+    val token: String,
+)
+
+/**
  * `GET /auth/student-profile`. The API's StudentProfileDto returns exactly these
  * fields — email, name, group and account creation date. (Index/smer/faculty are
  * NOT part of this endpoint.) Kept tolerant in case the API adds fields later.
