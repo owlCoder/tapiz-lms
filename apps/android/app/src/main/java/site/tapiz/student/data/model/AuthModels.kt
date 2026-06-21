@@ -69,6 +69,14 @@ data class StudentProfile(
         get() = listOfNotNull(firstName, lastName).joinToString(" ").ifBlank { email ?: "Student" }
 }
 
+/** Body for `PATCH /auth/student-profile`. All fields optional (partial update). */
+@Serializable
+data class UpdateStudentProfileRequest(
+    val firstName: String? = null,
+    val lastName: String? = null,
+    val grupa: Int? = null,
+)
+
 /** Body for `POST /auth/change-password` (authenticated student). */
 @Serializable
 data class ChangePasswordRequest(

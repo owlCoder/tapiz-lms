@@ -17,6 +17,14 @@ data class ProfileUiState(
     val loading: Boolean = true,
     val profile: StudentProfile? = null,
     val error: String? = null,
+    // Inline edit.
+    val editing: Boolean = false,
+    val saving: Boolean = false,
+    val editFirstName: String = "",
+    val editLastName: String = "",
+    val editGrupa: String = "",
+    val saveError: String? = null,
+    val message: String? = null,
 )
 
 @HiltViewModel
@@ -35,6 +43,46 @@ class ProfileViewModel @Inject constructor(
             when (val r = repo.profile()) {
                 is Outcome.Success -> _state.update { it.copy(loading = false, profile = r.data) }
                 is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }
+            }
+        }
+    }
+
+    fun startEdit() {
+        val p = _state.value.profile ?: return
+        _state.update {
+            it.copy(
+                editing = true,
+                saveError = null,
+                editFirstName = p.firstName.orEmpty(),
+                editLastName = p.lastName.orEmpty(),
+                editGrupa = p.grupa?.toString().orEmpty(),
+            )
+        }
+    }
+
+    fun cancelEdit() = _state.update { it.copy(editing = false, saveError = null) }
+
+    fun setEditFirstName(v: String) = _state.update { it.copy(editFirstName = v, saveError = null) }
+    fun setEditLastName(v: String) = _state.update { it.copy(editLastName = v, saveError = null) }
+    fun setEditGrupa(v: String) = _state.update { it.copy(editGrupa = v.filter(Char::isDigit), saveError = null) }
+
+    fun consumeMessage() = _state.update { it.copy(message = null) }
+
+    fun saveProfile() {
+        val s = _state.value
+        if (s.editFirstName.isBlank() || s.editLastName.isBlank()) {
+            _state.update { it.copy(saveError = "Ime i prezime su obavezni.") }
+            return
+        }
+        _state.update { it.copy(saving = true, saveError = null) }
+        viewModelScope.launch {
+            val grupa = s.editGrupa.trim().toIntOrNull()
+            when (val r = repo.updateProfile(s.editFirstName, s.editLastName, grupa)) {
+                is Outcome.Success -> {
+                    _state.update { it.copy(saving = false, editing = false, message = "Profil ažuriran") }
+                    load()
+                }
+                is Outcome.Failure -> _state.update { it.copy(saving = false, saveError = r.message) }
             }
         }
     }

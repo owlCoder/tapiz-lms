@@ -10,6 +10,7 @@ import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
+import site.tapiz.student.data.model.UpdateStudentProfileRequest
 import site.tapiz.student.data.model.StudentProfile
 import site.tapiz.student.data.model.Verify2faRequest
 import site.tapiz.student.data.remote.TapizApi
@@ -61,6 +62,12 @@ class AuthRepository @Inject constructor(
         }
 
     suspend fun profile(): Outcome<StudentProfile> = apiCall { api.studentProfile() }
+
+    suspend fun updateProfile(firstName: String, lastName: String, grupa: Int?): Outcome<Unit> =
+        when (val r = apiCall { api.updateStudentProfile(UpdateStudentProfileRequest(firstName.trim(), lastName.trim(), grupa)) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
 
     suspend fun changePassword(current: String, new: String): Outcome<Unit> =
         when (val r = apiCall { api.changePassword(ChangePasswordRequest(current, new)) }) {

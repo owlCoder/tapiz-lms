@@ -50,7 +50,8 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
 ## 🟡 Later (forms and richer UX)
 
 - [ ] **Forms / quizzes** — `GET /forms`, fill + submit responses, view results (`/:quizId/my-attempts`, `/:quizId/results`).
-- [ ] **Edit profile** — `PATCH /auth/student-profile` (name/group); currently read-only.
+- [x] **Edit profile** — `PATCH /auth/student-profile`; inline edit (Izmeni) on
+  Profile for ime/prezime/grupa with save/cancel, toast on success.
 - [ ] **2FA management** — toggle + TOTP setup (`/auth/toggle-2fa`, `/auth/2fa/totp/init|confirm`).
 - [ ] **Deactivate account** — `POST /auth/deactivate-student-account`.
 - [ ] **Search** — across subjects/materials.

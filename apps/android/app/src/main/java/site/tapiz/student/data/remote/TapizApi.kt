@@ -28,6 +28,7 @@ import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.ScanRequest
 import site.tapiz.student.data.model.StudyProgram
 import site.tapiz.student.data.model.University
+import site.tapiz.student.data.model.UpdateStudentProfileRequest
 import site.tapiz.student.data.model.Session
 import site.tapiz.student.data.model.StudentProfile
 import site.tapiz.student.data.model.Subject
@@ -55,6 +56,9 @@ interface TapizApi {
 
     @GET("auth/student-profile")
     suspend fun studentProfile(): StudentProfile
+
+    @PATCH("auth/student-profile")
+    suspend fun updateStudentProfile(@Body body: UpdateStudentProfileRequest): MessageResponse
 
     @POST("auth/change-password")
     suspend fun changePassword(@Body body: ChangePasswordRequest): MessageResponse
