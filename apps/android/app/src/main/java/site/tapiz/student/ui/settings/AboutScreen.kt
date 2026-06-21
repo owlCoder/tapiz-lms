@@ -34,6 +34,7 @@ import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.StatusChip
+import site.tapiz.student.ui.components.TapizLogo
 import site.tapiz.student.ui.theme.AppColors
 
 /** One released version with its highlights, newest first. */
@@ -79,17 +80,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Box(
-                        modifier = Modifier.size(64.dp).clip(RoundedCornerShape(18.dp)).background(AppColors.primary),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            "T",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = if (AppColors.isDark) Color.Black else Color.White,
-                        )
-                    }
+                    TapizLogo(size = 64.dp, tile = true)
                     Text("Tapiz LMS", style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
                     Text(
                         "Studentska aplikacija Tapiz LMS ekosistema — raspored, prisustvo, materijali i bodovi na jednom mestu.",

@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import site.tapiz.student.ui.components.ErrorBanner
+import site.tapiz.student.ui.components.TapizLogo
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassDropdown
@@ -69,7 +70,7 @@ fun RegisterScreen(
         ) {
             GlassSurface(modifier = Modifier.size(64.dp), shape = CircleShape) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("T", style = MaterialTheme.typography.headlineSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                    TapizLogo(size = 34.dp, tile = false)
                 }
             }
             Spacer(Modifier.height(16.dp))

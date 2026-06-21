@@ -3,19 +3,13 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!--
-      Monochrome (themed icon, Android 13+). Single-colour "T" — the system
-      tints it to match the user's wallpaper theme, so all paths are one fill.
-    -->
-    <group android:scaleX="0.78" android:scaleY="0.78" android:translateX="11.88" android:translateY="11.88">
+    <!-- Monochrome (themed icon, Android 13+): same LMS "T" bars, single fill. -->
+    <group android:scaleX="1.15" android:scaleY="1.15" android:translateX="17.2" android:translateY="17.2">
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M14,14h36a3,3 0 0 1 3,3v4a3,3 0 0 1 -3,3h-36a3,3 0 0 1 -3,-3v-4a3,3 0 0 1 3,-3z" />
+            android:pathData="M17,14 h30 a3,3 0 0 1 3,3 v4 a3,3 0 0 1 -3,3 h-30 a3,3 0 0 1 -3,-3 v-4 a3,3 0 0 1 3,-3 z" />
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M27,14h10a3,3 0 0 1 3,3v33a3,3 0 0 1 -3,3h-10a3,3 0 0 1 -3,-3v-33a3,3 0 0 1 3,-3z" />
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M50,46m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+            android:pathData="M29,14 h6 a3,3 0 0 1 3,3 v33 a3,3 0 0 1 -3,3 h-6 a3,3 0 0 1 -3,-3 v-33 a3,3 0 0 1 3,-3 z" />
     </group>
 </vector>
