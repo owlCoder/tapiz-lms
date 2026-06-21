@@ -39,7 +39,7 @@ data class AttemptQuestion(
     val id: Int,
     val text: String = "",
     val type: String = "single",           // single | multiple | truefalse
-    val points: Int = 0,
+    val points: Double = 0.0,              // API allows fractional points (e.g. 1.5)
     val options: List<QuestionOption> = emptyList(),
 )
 
@@ -91,7 +91,7 @@ data class AttemptAnswerResult(
     val questionText: String = "",
     val selectedOptions: List<Int> = emptyList(),
     val isCorrect: Boolean = false,
-    val points: Int = 0,
+    val points: Double = 0.0,              // API allows fractional points (e.g. 1.5)
     val earnedPoints: Double = 0.0,
     val explanation: String? = null,
 )
