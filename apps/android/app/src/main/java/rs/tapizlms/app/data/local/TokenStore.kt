@@ -1,0 +1,80 @@
+package rs.tapizlms.app.data.local
+
+import android.content.Context
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import javax.inject.Inject
+import javax.inject.Singleton
+
+private val Context.dataStore by preferencesDataStore(name = "tapiz_session")
+
+/**
+ * Persists the JWT issued by `POST /auth/login`. The Tapiz API uses a single
+ * bearer token (refreshed in place via `POST /auth/refresh`), so we store one
+ * value plus a little cached profile info for instant UI on launch.
+ */
+@Singleton
+class TokenStore @Inject constructor(
+    @ApplicationContext private val context: Context,
+) {
+    private val tokenKey = stringPreferencesKey("jwt")
+    private val refreshTokenKey = stringPreferencesKey("refresh_jwt")
+    private val nameKey = stringPreferencesKey("display_name")
+    private val roleKey = stringPreferencesKey("role")
+
+    private val loadMutex = Mutex()
+    @Volatile private var loaded = false
+    @Volatile private var cachedToken: String? = null
+    @Volatile private var cachedRefreshToken: String? = null
+
+    val token: Flow<String?> = context.dataStore.data.map { it[tokenKey] }.distinctUntilChanged()
+    val displayName: Flow<String?> = context.dataStore.data.map { it[nameKey] }.distinctUntilChanged()
+    /** The logged-in user's role (`student` / `assistant` / …). Drives role-aware navigation. */
+    val role: Flow<String?> = context.dataStore.data.map { it[roleKey] }.distinctUntilChanged()
+
+    /** Reads DataStore once, then serves interceptors from memory. */
+    suspend fun current(): String? {
+        if (loaded) return cachedToken
+        return loadMutex.withLock {
+            if (!loaded) {
+                val prefs = context.dataStore.data.first()
+                cachedToken = prefs[tokenKey]
+                cachedRefreshToken = prefs[refreshTokenKey]
+                loaded = true
+            }
+            cachedToken
+        }
+    }
+
+    suspend fun currentRefreshToken(): String? {
+        current() // initializes both cached credentials once
+        return cachedRefreshToken
+    }
+
+    suspend fun save(token: String, refreshToken: String?, displayName: String?, role: String? = null) {
+        context.dataStore.edit { prefs ->
+            prefs[tokenKey] = token
+            if (refreshToken != null) prefs[refreshTokenKey] = refreshToken else prefs.remove(refreshTokenKey)
+            if (displayName != null) prefs[nameKey] = displayName
+            if (role != null) prefs[roleKey] = role
+        }
+        cachedToken = token
+        cachedRefreshToken = refreshToken
+        loaded = true
+    }
+
+    suspend fun clear() {
+        context.dataStore.edit { it.clear() }
+        cachedToken = null
+        cachedRefreshToken = null
+        loaded = true
+    }
+}

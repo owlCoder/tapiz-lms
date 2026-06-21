@@ -15,15 +15,15 @@ val keystoreProps = Properties().also { props ->
 }
 
 android {
-    namespace = "site.tapiz.student"
+    namespace = "rs.tapizlms.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "site.tapiz.student"
+        applicationId = "rs.tapizlms.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "2.0.0"
 
         // API base URL — points at the Tapiz REST API.
         buildConfigField("String", "API_BASE_URL", "\"https://api.tapiz.site/api/\"")
