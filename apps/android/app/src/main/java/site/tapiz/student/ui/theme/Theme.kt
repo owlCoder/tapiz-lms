@@ -1,6 +1,8 @@
 package site.tapiz.student.ui.theme
 
 import android.app.Activity
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -16,6 +18,35 @@ import site.tapiz.student.data.local.ThemePref
 import site.tapiz.student.ui.components.LocalToast
 import site.tapiz.student.ui.components.ToastController
 import site.tapiz.student.ui.components.ToastHost
+
+/**
+ * Cross-fades every semantic token between the two themes so flipping
+ * Light↔Dark glides instead of snapping. Each field animates independently with
+ * the same emphasized duration.
+ */
+@Composable
+private fun rememberAnimatedColors(target: TapizColors): TapizColors {
+    val spec = tween<Color>(Motion.Slow, easing = Motion.EmphasizedEasing)
+    @Composable fun c(value: Color) = animateColorAsState(value, spec, label = "themeColor").value
+    return target.copy(
+        canvasTop = c(target.canvasTop),
+        canvasBottom = c(target.canvasBottom),
+        card = c(target.card),
+        cardSubtle = c(target.cardSubtle),
+        stroke = c(target.stroke),
+        shadow = c(target.shadow),
+        primary = c(target.primary),
+        primaryBright = c(target.primaryBright),
+        accentSoft = c(target.accentSoft),
+        coral = c(target.coral),
+        selectedDay = c(target.selectedDay),
+        onSelectedDay = c(target.onSelectedDay),
+        textPrimary = c(target.textPrimary),
+        textSecondary = c(target.textSecondary),
+        textMuted = c(target.textMuted),
+        mint = c(target.mint),
+    )
+}
 
 /**
  * Light frosted-glass theme or a pitch-black dark theme, chosen by [pref]. All
@@ -69,9 +100,14 @@ fun TapizStudentTheme(
         }
     }
 
+    // Animate the semantic tokens so screens cross-fade between themes; the
+    // Material scheme + system-bar contrast still swap instantly (they're not
+    // read per-frame and a mid-fade bar icon looks worse than a clean switch).
+    val animatedColors = rememberAnimatedColors(colors)
+
     val toast = remember { ToastController() }
     CompositionLocalProvider(
-        LocalTapizColors provides colors,
+        LocalTapizColors provides animatedColors,
         LocalToast provides toast,
     ) {
         MaterialTheme(
