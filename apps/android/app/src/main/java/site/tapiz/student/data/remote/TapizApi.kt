@@ -18,9 +18,12 @@ import site.tapiz.student.data.model.MyAttendanceResponse
 import site.tapiz.student.data.model.NewsPost
 import site.tapiz.student.data.model.NotificationPage
 import site.tapiz.student.data.model.UnreadCountResponse
+import site.tapiz.student.data.model.Faculty
 import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.ScanRequest
+import site.tapiz.student.data.model.StudyProgram
+import site.tapiz.student.data.model.University
 import site.tapiz.student.data.model.Session
 import site.tapiz.student.data.model.StudentProfile
 import site.tapiz.student.data.model.Subject
@@ -106,4 +109,14 @@ interface TapizApi {
     // ---- News (ecosystem announcements, public) ----
     @GET("news/public")
     suspend fun publicNews(): List<NewsPost>
+
+    // ---- Institutions (public lookups for registration) ----
+    @GET("institutions/universities")
+    suspend fun universities(): List<University>
+
+    @GET("institutions/universities/{univId}/faculties")
+    suspend fun faculties(@Path("univId") universityId: Int): List<Faculty>
+
+    @GET("institutions/faculties/{facId}/study-programs")
+    suspend fun studyPrograms(@Path("facId") facultyId: Int): List<StudyProgram>
 }

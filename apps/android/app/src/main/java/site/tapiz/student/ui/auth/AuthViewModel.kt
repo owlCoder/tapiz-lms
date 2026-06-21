@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import site.tapiz.student.core.Outcome
-import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.repository.AuthRepository
 import javax.inject.Inject
 
@@ -18,7 +17,6 @@ data class AuthUiState(
     val error: String? = null,
     val twoFactorRequired: Boolean = false,
     val twoFactorEmail: String? = null,
-    val registeredOk: Boolean = false,
 )
 
 @HiltViewModel
@@ -62,19 +60,6 @@ class AuthViewModel @Inject constructor(
                 is Outcome.Success -> {
                     _state.update { it.copy(loading = false, twoFactorRequired = false) }
                     onLoggedIn()
-                }
-                is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }
-            }
-        }
-    }
-
-    fun register(form: RegisterRequest, onDone: () -> Unit) {
-        _state.update { it.copy(loading = true, error = null) }
-        viewModelScope.launch {
-            when (val r = repo.register(form)) {
-                is Outcome.Success -> {
-                    _state.update { it.copy(loading = false, registeredOk = true) }
-                    onDone()
                 }
                 is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }
             }

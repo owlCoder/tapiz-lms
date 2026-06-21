@@ -25,9 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -36,10 +33,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.GlassDropdown
 import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.GlassSurface
 import site.tapiz.student.ui.components.GlassTextField
@@ -49,22 +46,12 @@ import site.tapiz.student.ui.theme.AppColors
 fun RegisterScreen(
     onRegistered: () -> Unit,
     onBackToLogin: () -> Unit,
-    vm: AuthViewModel = hiltViewModel(),
+    vm: RegisterViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
 
-    var firstName by rememberSaveable { mutableStateOf("") }
-    var lastName by rememberSaveable { mutableStateOf("") }
-    var email by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable { mutableStateOf("") }
-    var indexNumber by rememberSaveable { mutableStateOf("") }
-    var enrollmentYear by rememberSaveable { mutableStateOf("") }
-    var smer by rememberSaveable { mutableStateOf("") }
-
     // After a successful register, drop back to the login screen.
-    LaunchedEffect(state.registeredOk) {
-        if (state.registeredOk) onRegistered()
-    }
+    LaunchedEffect(state.done) { if (state.done) onRegistered() }
 
     Column(
         modifier = Modifier
@@ -82,12 +69,7 @@ fun RegisterScreen(
         ) {
             GlassSurface(modifier = Modifier.size(64.dp), shape = CircleShape) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        "T",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = AppColors.primary,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Text("T", style = MaterialTheme.typography.headlineSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -100,7 +82,7 @@ fun RegisterScreen(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                "Unesi podatke koje koristiš na fakultetu.",
+                "Izaberi instituciju i smer — email se generiše automatski.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
                 textAlign = TextAlign.Center,
@@ -111,18 +93,74 @@ fun RegisterScreen(
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(24.dp),
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        GlassTextField(firstName, { firstName = it; vm.clearError() }, "Ime", Modifier.weight(1f))
-                        GlassTextField(lastName, { lastName = it; vm.clearError() }, "Prezime", Modifier.weight(1f))
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Field("Univerzitet") {
+                        GlassDropdown(
+                            options = state.universities,
+                            selected = state.university,
+                            onSelect = vm::selectUniversity,
+                            label = { "${it.name} (${it.shortName})" },
+                            placeholder = "Izaberi univerzitet",
+                        )
                     }
-                    GlassTextField(email, { email = it; vm.clearError() }, "Email (ac.rs / edu.rs)", keyboardType = KeyboardType.Email)
-                    GlassTextField(password, { password = it; vm.clearError() }, "Lozinka (min 8)", isPassword = true)
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        GlassTextField(indexNumber, { indexNumber = it; vm.clearError() }, "Broj indeksa", Modifier.weight(1f), keyboardType = KeyboardType.Number)
-                        GlassTextField(enrollmentYear, { enrollmentYear = it; vm.clearError() }, "Godina upisa", Modifier.weight(1f), keyboardType = KeyboardType.Number)
+
+                    Field("Fakultet") {
+                        GlassDropdown(
+                            options = state.faculties,
+                            selected = state.faculty,
+                            onSelect = vm::selectFaculty,
+                            label = { "${it.name} (${it.shortName})" },
+                            placeholder = if (state.loadingFaculties) "Učitavanje…" else "Izaberi fakultet",
+                            enabled = state.university != null && !state.loadingFaculties,
+                        )
                     }
-                    GlassTextField(smer, { smer = it; vm.clearError() }, "Smer")
+
+                    Field("Smer") {
+                        GlassDropdown(
+                            options = state.studyPrograms,
+                            selected = state.studyProgram,
+                            onSelect = vm::selectStudyProgram,
+                            label = { sp -> sp.shortName + (sp.name.takeIf { it.isNotBlank() }?.let { " — $it" } ?: "") },
+                            placeholder = if (state.loadingPrograms) "Učitavanje…" else "Izaberi smer",
+                            enabled = state.faculty != null && !state.loadingPrograms,
+                        )
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Field("Broj indeksa", Modifier.weight(1f)) {
+                            GlassTextField(state.indexNumber, vm::setIndexNumber, "npr. 55", keyboardType = KeyboardType.Number)
+                        }
+                        Field("Godina upisa", Modifier.weight(1f)) {
+                            GlassDropdown(
+                                options = state.enrollmentYears,
+                                selected = state.enrollmentYear,
+                                onSelect = vm::setEnrollmentYear,
+                                label = { it },
+                                placeholder = "Godina",
+                            )
+                        }
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Field("Ime", Modifier.weight(1f)) {
+                            GlassTextField(state.firstName, vm::setFirstName, "Ime")
+                        }
+                        Field("Prezime", Modifier.weight(1f)) {
+                            GlassTextField(state.lastName, vm::setLastName, "Prezime")
+                        }
+                    }
+
+                    Field("Grupa (opciono)") {
+                        GlassTextField(state.grupa, vm::setGrupa, "npr. 1", keyboardType = KeyboardType.Number)
+                    }
+
+                    Field("Email (generisan, možeš izmeniti)") {
+                        GlassTextField(state.email, vm::setEmail, "ime.smer.godina@uns.ac.rs", keyboardType = KeyboardType.Email)
+                    }
+
+                    Field("Lozinka") {
+                        GlassTextField(state.password, vm::setPassword, "Lozinka (min 8)", isPassword = true)
+                    }
 
                     Text(
                         "Nakon registracije, fakultet potvrđuje nalog pre prve prijave.",
@@ -139,24 +177,25 @@ fun RegisterScreen(
                         icon = Icons.Outlined.PersonAdd,
                         loading = state.loading,
                         loadingText = "Kreiranje…",
-                        onClick = {
-                            vm.register(
-                                RegisterRequest(
-                                    firstName = firstName.trim(),
-                                    lastName = lastName.trim(),
-                                    email = email.trim(),
-                                    password = password,
-                                    indexNumber = indexNumber.trim(),
-                                    enrollmentYear = enrollmentYear.trim(),
-                                    smer = smer.trim(),
-                                ),
-                                onDone = {},
-                            )
-                        },
+                        onClick = vm::submit,
                     )
                     GlassGhostButton(text = "Nazad na prijavu", onClick = onBackToLogin, icon = Icons.AutoMirrored.Outlined.ArrowBack)
                 }
             }
         }
+    }
+}
+
+/** A labelled field group: small label above its input, tightly spaced. */
+@Composable
+private fun Field(label: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            color = AppColors.textSecondary,
+            fontWeight = FontWeight.Medium,
+        )
+        content()
     }
 }

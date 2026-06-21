@@ -15,6 +15,13 @@ unless noted.
 - **Design system** — `AppColors` semantic light/dark palette, restrained translucent cards, custom Liquid Glass-style floating navbar, press-scale animations, skeleton loaders, animated tab + screen transitions, Tapiz cyan brand + lime accent.
 - **Caching** — in-memory TTL cache in the repository layer so navigating/reopening screens doesn't re-hit the API on every visit.
 
+## 🧩 Auth polish (done)
+
+- **Register rework** — matches web: university → faculty → study-program cascade
+  (`/institutions/...` public lookups) + **auto-generated institutional email**
+  (`prezime.smerINDEX.godina@uns.ac.rs`, overridable). `RegisterViewModel` owns the
+  orchestration; `GlassDropdown` DS select; `EmailGenerator` util.
+
 ## 🎨 Design language
 
 **Soft / iOS** (decided 2026-06-20). Solid rounded cards, hairline borders, soft
