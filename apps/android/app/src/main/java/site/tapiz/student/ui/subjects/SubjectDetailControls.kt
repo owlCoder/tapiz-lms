@@ -85,6 +85,7 @@ internal fun SubjectTabBar(
     showQuizzes: Boolean,
     showSlots: Boolean,
     onSelect: (SubjectTab) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val tabs = SubjectTab.entries.filter {
         when (it) {
@@ -94,7 +95,7 @@ internal fun SubjectTabBar(
         }
     }
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(AppColors.cardSubtle)
@@ -164,10 +165,11 @@ internal fun TerminControls(
     onToggleType: (String) -> Unit,
     onToggleStatus: (TerminStatus) -> Unit,
     onClear: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val anyActive = typeFilters.isNotEmpty() || statusFilters.isNotEmpty()
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(AppColors.canvasTop)
             .padding(bottom = 10.dp),
