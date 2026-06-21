@@ -111,9 +111,5 @@ local/staging API.
 
 ## Not yet built (next iterations)
 
-- Notifications, news, todos, office hours, forms/quizzes (the API already
-  exposes these — see `/notifications`, `/news`, `/todos`, `/office-hours`, `/forms`).
-- Attachment download to device storage (the streaming endpoint is wired in
-  `TapizApi.downloadAttachment` but not surfaced in the UI yet).
-- Password reset / change password screens (endpoints exist).
-- A separate **assistant** app.
+- A separate **assistant** app (assistant-only features such as to-dos,
+  analytics and score editing intentionally live there, not in this student app).

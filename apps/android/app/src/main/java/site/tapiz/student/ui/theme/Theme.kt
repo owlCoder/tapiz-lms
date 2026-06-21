@@ -8,10 +8,14 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import site.tapiz.student.data.local.ThemePref
+import site.tapiz.student.ui.components.LocalToast
+import site.tapiz.student.ui.components.ToastController
+import site.tapiz.student.ui.components.ToastHost
 
 /**
  * Light frosted-glass theme or a pitch-black dark theme, chosen by [pref]. All
@@ -65,11 +69,16 @@ fun TapizStudentTheme(
         }
     }
 
-    CompositionLocalProvider(LocalTapizColors provides colors) {
+    val toast = remember { ToastController() }
+    CompositionLocalProvider(
+        LocalTapizColors provides colors,
+        LocalToast provides toast,
+    ) {
         MaterialTheme(
             colorScheme = materialScheme,
             typography = AppTypography,
-            content = content,
-        )
+        ) {
+            ToastHost(controller = toast, content = content)
+        }
     }
 }

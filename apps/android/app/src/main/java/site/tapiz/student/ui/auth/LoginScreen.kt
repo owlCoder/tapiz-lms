@@ -113,7 +113,9 @@ fun LoginScreen(
                 if (state.twoFactorRequired) {
                     TwoFactorStep(
                         code = code,
-                        onCodeChange = { code = it; vm.clearError() },
+                        // Cap at the 6 digits the server expects so the input can't
+                        // overflow into a raw "Too big" validation error.
+                        onCodeChange = { code = it.filter(Char::isDigit).take(6); vm.clearError() },
                         error = state.error,
                         loading = state.loading,
                         onVerify = { vm.verify2fa(code, onLoggedIn) },

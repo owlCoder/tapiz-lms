@@ -1,6 +1,5 @@
 package site.tapiz.student.ui.settings
 
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -42,6 +40,7 @@ import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.GlassTextField
+import site.tapiz.student.ui.components.LocalToast
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.theme.AppColors
@@ -56,10 +55,10 @@ fun SecurityScreen(
     vm: SecurityViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val toast = LocalToast.current
 
     LaunchedEffect(state.message) {
-        state.message?.let { Toast.makeText(context, it, Toast.LENGTH_SHORT).show(); vm.consumeMessage() }
+        state.message?.let { toast.success(it); vm.consumeMessage() }
     }
     LaunchedEffect(state.deactivated) { if (state.deactivated) vm.logout(onDeactivated) }
 
