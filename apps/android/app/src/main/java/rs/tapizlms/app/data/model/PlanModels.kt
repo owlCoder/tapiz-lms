@@ -1,0 +1,89 @@
+package rs.tapizlms.app.data.model
+
+import kotlinx.serialization.Serializable
+
+/**
+ * Feature gating contract, mirroring the web `usePlan()` flow. The app resolves
+ * an effective plan (license snapshot → JWT plan → "starter") and checks the
+ * catalog's feature list for that plan. Heavy edit flows are web-only; the app
+ * only ever gates read/lightweight surfaces.
+ *
+ * Keep these keys in sync with `tapiz-rest-api/src/Domain/plan/planCatalog.ts`
+ * (the backend `requireFeature` middleware uses the same strings). Adding a new
+ * key here without a backend counterpart simply means it is never granted.
+ */
+object FeatureKeys {
+    const val NOTIFICATIONS = "notifications"
+    const val MATERIALS = "materials"
+    const val QUIZZES = "quizzes"
+    const val FORMS = "forms"
+    const val POSTS = "posts"
+    const val ANALYTICS = "analytics"
+    const val DOCUMENTS = "documents"
+    const val PRACTICAL_ACTIVITIES = "practical_activities"
+}
+
+/** Response of `GET /plan/catalog`: each plan name → its limits (incl. features). */
+@Serializable
+data class PlanCatalog(
+    val plans: List<String> = emptyList(),
+    val features: List<String> = emptyList(),
+    val limits: Map<String, PlanLimits> = emptyMap(),
+) {
+    /** Feature list for [plan], falling back to starter when the plan is unknown. */
+    fun featuresFor(plan: String): List<String> =
+        limits[plan]?.features
+            ?: FALLBACK_PLAN_CATALOG.limits[plan]?.features
+            ?: FALLBACK_PLAN_CATALOG.limits.getValue("starter").features
+}
+
+@Serializable
+data class PlanLimits(
+    val maxSubjects: Int? = null,
+    val features: List<String> = emptyList(),
+)
+
+/**
+ * Hardcoded catalog used when `GET /plan/catalog` is unreachable, mirroring the
+ * web `FALLBACK_PLAN_CATALOG`. Keeps gating sensible offline / on transient API
+ * failures instead of silently locking everything.
+ */
+val FALLBACK_PLAN_CATALOG = PlanCatalog(
+    plans = listOf("starter", "pro", "institution"),
+    features = listOf(
+        "qr_attendance", "score_sheets", "pdf_export", "two_fa", "materials", "posts",
+        "notifications", "analytics", "quizzes", "practical_activities", "forms",
+        "csv_export", "documents", "absence_reports", "admin_panel", "sso", "sla",
+    ),
+    limits = mapOf(
+        "starter" to PlanLimits(
+            maxSubjects = 2,
+            features = listOf("qr_attendance", "score_sheets", "pdf_export", "two_fa", "materials", "posts"),
+        ),
+        "pro" to PlanLimits(
+            maxSubjects = null,
+            features = listOf(
+                "qr_attendance", "score_sheets", "pdf_export", "two_fa", "materials", "posts",
+                "notifications", "quizzes", "practical_activities",
+            ),
+        ),
+        "institution" to PlanLimits(maxSubjects = null, features = listOf("*")),
+    ),
+)
+
+/**
+ * Response of `GET /license/current` (an `EffectiveLicenseSnapshot`). Tolerant of
+ * missing fields; `licenseKey` is only present for faculty managers (not assistants),
+ * so it's optional. `status` is one of unused/active/revoked/expired/deactivated/none.
+ */
+@Serializable
+data class EffectiveLicenseSnapshot(
+    val plan: String = "starter",
+    val licenseId: Int? = null,
+    val licenseActive: Boolean = false,
+    val licenseExpiresAt: String? = null,
+    val status: String = "none",
+    val isTrial: Boolean = false,
+    val graceUntil: String? = null,
+    val licenseKey: String? = null,
+)

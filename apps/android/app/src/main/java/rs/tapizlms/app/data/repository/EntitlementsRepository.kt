@@ -1,0 +1,104 @@
+package rs.tapizlms.app.data.repository
+
+import kotlinx.serialization.builtins.nullable
+import rs.tapizlms.app.core.JwtClaims
+import rs.tapizlms.app.core.Outcome
+import rs.tapizlms.app.core.TtlCache
+import rs.tapizlms.app.core.apiCall
+import rs.tapizlms.app.data.local.OfflineCache
+import rs.tapizlms.app.data.local.TokenStore
+import rs.tapizlms.app.data.model.EffectiveLicenseSnapshot
+import rs.tapizlms.app.data.model.FALLBACK_PLAN_CATALOG
+import rs.tapizlms.app.data.model.PlanCatalog
+import rs.tapizlms.app.data.remote.TapizApi
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * Resolved feature entitlements for the current session — the Android twin of the
+ * web `usePlan()` result. [hasFeature] is the single gate the UI consults.
+ */
+data class Entitlements(
+    val plan: String,
+    val features: Set<String>,
+    val snapshot: EffectiveLicenseSnapshot?,
+) {
+    fun hasFeature(key: String): Boolean = "*" in features || key in features
+
+    companion object {
+        /** Safe default before resolution / when everything fails. */
+        val STARTER = Entitlements(
+            plan = "starter",
+            features = FALLBACK_PLAN_CATALOG.limits.getValue("starter").features.toSet(),
+            snapshot = null,
+        )
+    }
+}
+
+/**
+ * Resolves the effective plan + its feature set, mirroring web's `usePlan()`:
+ *
+ *   effectivePlan = licenseSnapshot.plan ?? jwt.plan ?? "starter"
+ *
+ * The license snapshot (`GET /license/current`) is only fetched for bound,
+ * non-super-admin users; the plan catalog (`GET /plan/catalog`) maps a plan to
+ * its features, falling back to [FALLBACK_PLAN_CATALOG] when unreachable. Result
+ * is cached ~5min (like the profile) and cleared on logout.
+ */
+@Singleton
+class EntitlementsRepository @Inject constructor(
+    private val api: TapizApi,
+    private val tokenStore: TokenStore,
+    private val offlineCache: OfflineCache,
+) {
+    private val catalogCache = TtlCache<String, PlanCatalog>(ttlMillis = 300_000)
+    private val snapshotCache = TtlCache<String, EffectiveLicenseSnapshot?>(ttlMillis = 300_000)
+    private val entitlementsCache = TtlCache<String, Entitlements>(ttlMillis = 300_000)
+
+    suspend fun entitlements(): Outcome<Entitlements> =
+        entitlementsCache.getOrLoad("me") { resolve() }
+
+    /** Force a fresh resolve (e.g. after the license card refresh). */
+    suspend fun refresh(): Outcome<Entitlements> {
+        catalogCache.invalidate("catalog")
+        snapshotCache.invalidate("snapshot")
+        entitlementsCache.invalidate("me")
+        return entitlements()
+    }
+
+    private suspend fun resolve(): Outcome<Entitlements> {
+        val claims = JwtClaims.decode(tokenStore.current())
+
+        // The license snapshot is best-effort: a failure (incl. 400 for unbound
+        // users) must not break gating — we just fall back to the JWT plan.
+        val snapshot: EffectiveLicenseSnapshot? =
+            if (claims.canResolveLicense) (loadSnapshot() as? Outcome.Success)?.data else null
+
+        val catalog = (loadCatalog() as? Outcome.Success)?.data ?: FALLBACK_PLAN_CATALOG
+        val plan = snapshot?.plan ?: claims.plan ?: "starter"
+        val features = catalog.featuresFor(plan).toSet()
+
+        return Outcome.Success(Entitlements(plan = plan, features = features, snapshot = snapshot))
+    }
+
+    private suspend fun loadCatalog(): Outcome<PlanCatalog> =
+        catalogCache.getOrLoad("catalog") {
+            offlineCache.getOrFetch("plan:catalog", PlanCatalog.serializer()) {
+                apiCall { api.planCatalog() }
+            }
+        }
+
+    private suspend fun loadSnapshot(): Outcome<EffectiveLicenseSnapshot?> =
+        snapshotCache.getOrLoad("snapshot") {
+            offlineCache.getOrFetch("license:current", EffectiveLicenseSnapshot.serializer().nullable) {
+                apiCall { api.licenseCurrent() }
+            }
+        }
+
+    /** Clears cached entitlements — call on logout. */
+    suspend fun clearCache() {
+        catalogCache.clear()
+        snapshotCache.clear()
+        entitlementsCache.clear()
+    }
+}

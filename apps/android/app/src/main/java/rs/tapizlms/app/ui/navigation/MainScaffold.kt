@@ -36,6 +36,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import rs.tapizlms.app.core.rememberIsOnline
+import rs.tapizlms.app.ui.gating.ProvideEntitlements
 import rs.tapizlms.app.ui.attendance.AttendanceScreen
 import rs.tapizlms.app.ui.attendance.ScanSheetContent
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
@@ -70,9 +71,13 @@ fun MainScaffold(
     onLoggedOut: () -> Unit,
     navController: NavHostController,
 ) {
-    when (role) {
-        UserRole.Student -> StudentScaffold(displayName, onLoggedOut, navController)
-        UserRole.Assistant -> AssistantScaffold(displayName, onLoggedOut, navController)
+    // Resolve feature entitlements once for the whole authenticated tree so any
+    // screen (student or assistant) can gate via LocalEntitlements.hasFeature(...).
+    ProvideEntitlements {
+        when (role) {
+            UserRole.Student -> StudentScaffold(displayName, onLoggedOut, navController)
+            UserRole.Assistant -> AssistantScaffold(displayName, onLoggedOut, navController)
+        }
     }
 }
 

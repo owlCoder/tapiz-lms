@@ -12,8 +12,10 @@ import retrofit2.http.Query
 import retrofit2.http.Streaming
 import rs.tapizlms.app.data.model.ChangePasswordRequest
 import rs.tapizlms.app.data.model.DeactivateAccountRequest
+import rs.tapizlms.app.data.model.EffectiveLicenseSnapshot
 import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
+import rs.tapizlms.app.data.model.PlanCatalog
 import rs.tapizlms.app.data.model.Material
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.MyAttendanceResponse
@@ -216,4 +218,12 @@ interface TapizApi {
 
     @GET("knowledge/attempts/{attemptId}/result")
     suspend fun quizAttemptResult(@Path("attemptId") attemptId: Int): AttemptResult
+
+    // ---- Plan / license (feature gating) ----
+    @GET("plan/catalog")
+    suspend fun planCatalog(): PlanCatalog
+
+    /** Only resolvable for non-super-admins bound to a faculty/university (400 otherwise). */
+    @GET("license/current")
+    suspend fun licenseCurrent(): EffectiveLicenseSnapshot
 }
