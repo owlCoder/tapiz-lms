@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 object Routes {
     const val LOGIN = "login"
     const val REGISTER = "register"
+    const val FORGOT_PASSWORD = "forgot-password"
 
     const val HOME = "home"
     const val SUBJECTS = "subjects"
@@ -19,6 +20,7 @@ object Routes {
     const val CHANGELOG = "changelog"
     const val NOTIFICATIONS = "notifications"
     const val NEWS = "news"
+    const val CHANGE_PASSWORD = "change-password"
 
     const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}"
     fun subjectDetail(id: Int, name: String) = "subject/$id/$name"

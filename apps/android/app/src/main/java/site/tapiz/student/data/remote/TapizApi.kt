@@ -8,6 +8,8 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 import retrofit2.http.Streaming
+import site.tapiz.student.data.model.ChangePasswordRequest
+import site.tapiz.student.data.model.ConfirmPasswordResetRequest
 import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.Material
@@ -17,6 +19,7 @@ import site.tapiz.student.data.model.NewsPost
 import site.tapiz.student.data.model.NotificationPage
 import site.tapiz.student.data.model.UnreadCountResponse
 import site.tapiz.student.data.model.RegisterRequest
+import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.ScanRequest
 import site.tapiz.student.data.model.Session
 import site.tapiz.student.data.model.StudentProfile
@@ -45,6 +48,15 @@ interface TapizApi {
 
     @GET("auth/student-profile")
     suspend fun studentProfile(): StudentProfile
+
+    @POST("auth/change-password")
+    suspend fun changePassword(@Body body: ChangePasswordRequest): MessageResponse
+
+    @POST("auth/request-password-reset")
+    suspend fun requestPasswordReset(@Body body: RequestPasswordResetRequest): MessageResponse
+
+    @POST("auth/confirm-password-reset")
+    suspend fun confirmPasswordReset(@Body body: ConfirmPasswordResetRequest): MessageResponse
 
     // ---- Subjects ----
     @GET("subjects/enrolled")

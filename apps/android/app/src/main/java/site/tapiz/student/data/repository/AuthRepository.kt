@@ -4,9 +4,12 @@ import kotlinx.coroutines.flow.Flow
 import site.tapiz.student.core.Outcome
 import site.tapiz.student.core.apiCall
 import site.tapiz.student.data.local.TokenStore
+import site.tapiz.student.data.model.ChangePasswordRequest
+import site.tapiz.student.data.model.ConfirmPasswordResetRequest
 import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.RegisterRequest
+import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.StudentProfile
 import site.tapiz.student.data.model.Verify2faRequest
 import site.tapiz.student.data.remote.TapizApi
@@ -57,6 +60,24 @@ class AuthRepository @Inject constructor(
         }
 
     suspend fun profile(): Outcome<StudentProfile> = apiCall { api.studentProfile() }
+
+    suspend fun changePassword(current: String, new: String): Outcome<Unit> =
+        when (val r = apiCall { api.changePassword(ChangePasswordRequest(current, new)) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
+
+    suspend fun requestPasswordReset(email: String): Outcome<Unit> =
+        when (val r = apiCall { api.requestPasswordReset(RequestPasswordResetRequest(email.trim())) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
+
+    suspend fun confirmPasswordReset(token: String, new: String): Outcome<Unit> =
+        when (val r = apiCall { api.confirmPasswordReset(ConfirmPasswordResetRequest(token.trim(), new)) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
 
     suspend fun refresh(): Outcome<LoginResponse> {
         val result = apiCall { api.refresh() }

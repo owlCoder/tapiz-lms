@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import site.tapiz.student.ui.attendance.ScanScreen
+import site.tapiz.student.ui.auth.ForgotPasswordScreen
 import site.tapiz.student.ui.auth.LoginScreen
 import site.tapiz.student.ui.auth.RegisterScreen
 import site.tapiz.student.ui.components.GradientBackground
@@ -54,6 +55,7 @@ private fun AuthGraph() {
             LoginScreen(
                 onLoggedIn = { /* session flow swaps the graph */ },
                 onGoRegister = { nav.navigate(Routes.REGISTER) },
+                onForgotPassword = { nav.navigate(Routes.FORGOT_PASSWORD) },
             )
         }
         composable(Routes.REGISTER) {
@@ -61,6 +63,9 @@ private fun AuthGraph() {
                 onRegistered = { nav.popBackStack(Routes.LOGIN, inclusive = false) },
                 onBackToLogin = { nav.popBackStack() },
             )
+        }
+        composable(Routes.FORGOT_PASSWORD) {
+            ForgotPasswordScreen(onBack = { nav.popBackStack() })
         }
     }
 }

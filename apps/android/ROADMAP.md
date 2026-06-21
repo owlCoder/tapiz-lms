@@ -33,8 +33,8 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
   facing public endpoint, NOT `/news` which is super_admin-only). "Novosti"
   section on the dashboard (latest post preview) → full News screen.
 - [ ] **Material attachment download** — `GET /materials/attachments/{id}/download` (Retrofit method exists, not surfaced in UI); save to device + open.
-- [ ] **Password reset** — `POST /auth/request-password-reset` + `POST /auth/confirm-password-reset` (UI screens missing).
-- [ ] **Change password** — `POST /auth/change-password` from Settings/Profile.
+- [x] **Password reset** — `POST /auth/request-password-reset` + `POST /auth/confirm-password-reset`; "Zaboravljena lozinka?" on Login → request email → optional "Imam kod" confirm step.
+- [x] **Change password** — `POST /auth/change-password` from Settings → Sigurnost.
 - [ ] **Sessions detail** — richer session view per subject (`GET /sessions/student`), session type/date/title.
 - [ ] **Office hours** — `GET /office-hours`, book/cancel a slot (`/slots/:id/book`).
 

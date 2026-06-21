@@ -21,7 +21,9 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Password
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -61,6 +63,7 @@ private val ThemePref.icon: ImageVector
 @Composable
 fun SettingsScreen(
     onOpenChangelog: () -> Unit,
+    onChangePassword: () -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsState()
@@ -89,6 +92,17 @@ fun SettingsScreen(
                     }
                 }
             }
+        }
+
+        // Security
+        item { SectionHeader("Sigurnost", Icons.Outlined.Lock) }
+        item {
+            NavRow(
+                icon = Icons.Outlined.Password,
+                title = "Promena lozinke",
+                subtitle = "Ažuriraj lozinku svog naloga",
+                onClick = onChangePassword,
+            )
         }
 
         // About

@@ -27,6 +27,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import site.tapiz.student.ui.attendance.AttendanceScreen
+import site.tapiz.student.ui.auth.ChangePasswordScreen
 import site.tapiz.student.ui.home.HomeScreen
 import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
@@ -101,7 +102,10 @@ fun MainScaffold(
             }
             composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan) }
             composable(Routes.SETTINGS) {
-                SettingsScreen(onOpenChangelog = { navController.navigate(Routes.CHANGELOG) })
+                SettingsScreen(
+                    onOpenChangelog = { navController.navigate(Routes.CHANGELOG) },
+                    onChangePassword = { navController.navigate(Routes.CHANGE_PASSWORD) },
+                )
             }
             composable(
                 Routes.CHANGELOG,
@@ -133,6 +137,17 @@ fun MainScaffold(
                 popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
             ) {
                 NewsScreen(onBack = { navController.popBackStack() })
+            }
+
+            // Change password — opens from Settings.
+            composable(
+                Routes.CHANGE_PASSWORD,
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) {
+                ChangePasswordScreen(onBack = { navController.popBackStack() })
             }
 
             // Profile is NOT a tab — it opens from the avatar in the top bar, so

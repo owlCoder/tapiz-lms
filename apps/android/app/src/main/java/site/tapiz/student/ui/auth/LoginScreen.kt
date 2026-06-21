@@ -38,12 +38,14 @@ import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.GlassSurface
 import site.tapiz.student.ui.components.GlassTextField
+import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
 
 @Composable
 fun LoginScreen(
     onLoggedIn: () -> Unit,
     onGoRegister: () -> Unit,
+    onForgotPassword: () -> Unit,
     vm: AuthViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -124,6 +126,16 @@ fun LoginScreen(
                             text = "Prijavi se",
                             onClick = { vm.login(email, password, onLoggedIn) },
                             loading = state.loading,
+                        )
+                        Text(
+                            "Zaboravljena lozinka?",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AppColors.primary,
+                            fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickableNoRipple(onForgotPassword),
                         )
                         GlassGhostButton(text = "Nemaš nalog? Registruj se", onClick = onGoRegister)
                     } else {

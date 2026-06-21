@@ -69,5 +69,25 @@ data class StudentProfile(
         get() = listOfNotNull(firstName, lastName).joinToString(" ").ifBlank { email ?: "Student" }
 }
 
+/** Body for `POST /auth/change-password` (authenticated student). */
+@Serializable
+data class ChangePasswordRequest(
+    val currentPassword: String,
+    val newPassword: String,
+)
+
+/** Body for `POST /auth/request-password-reset` (no auth; always neutral 200). */
+@Serializable
+data class RequestPasswordResetRequest(
+    val email: String,
+)
+
+/** Body for `POST /auth/confirm-password-reset` (no auth; token from email). */
+@Serializable
+data class ConfirmPasswordResetRequest(
+    val token: String,
+    val newPassword: String,
+)
+
 @Serializable
 data class MessageResponse(val message: String? = null)
