@@ -43,7 +43,9 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
 - [x] **Password reset** — `POST /auth/request-password-reset` + `POST /auth/confirm-password-reset`; "Zaboravljena lozinka?" on Login → request email → optional "Imam kod" confirm step.
 - [x] **Change password** — `POST /auth/change-password` from Settings → Sigurnost.
 - [ ] **Sessions detail** — richer session view per subject (`GET /sessions/student`), session type/date/title.
-- [ ] **Office hours** — `GET /office-hours`, book/cancel a slot (`/slots/:id/book`).
+- [x] **Office hours** — `GET /office-hours/subject/:id` slots + `/my-bookings`;
+  "Konsultacije" section in subject detail with book/cancel (`POST`/`DELETE
+  /slots/:id/book`); booked/full states, per-row spinner + toast.
 
 ## 🟡 Later (forms and richer UX)
 

@@ -13,7 +13,9 @@ import site.tapiz.student.core.Outcome
 import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MaterialAttachment
 import site.tapiz.student.data.model.MyAttendanceResponse
+import site.tapiz.student.data.model.OfficeHoursSlot
 import site.tapiz.student.data.model.Session
+import site.tapiz.student.data.repository.OfficeHoursRepository
 import site.tapiz.student.data.repository.StudentRepository
 import javax.inject.Inject
 
@@ -27,13 +29,20 @@ data class SubjectDetailUiState(
     val downloading: Set<Int> = emptySet(),
     /** One-shot user message (download done / failed); cleared after shown. */
     val message: String? = null,
+    // Office hours.
+    val slots: List<OfficeHoursSlot> = emptyList(),
+    val bookedSlotIds: Set<Int> = emptySet(),
+    val bookingSlotIds: Set<Int> = emptySet(),  // in-flight book/cancel, for spinners
 )
 
 @HiltViewModel
 class SubjectDetailViewModel @Inject constructor(
     private val repo: StudentRepository,
+    private val officeHoursRepo: OfficeHoursRepository,
     private val downloader: AttachmentDownloader,
 ) : ViewModel() {
+
+    private var currentSubjectId: Int = 0
 
     private val _state = MutableStateFlow(SubjectDetailUiState())
     val state: StateFlow<SubjectDetailUiState> = _state.asStateFlow()
@@ -61,6 +70,7 @@ class SubjectDetailViewModel @Inject constructor(
     }
 
     fun load(subjectId: Int) {
+        currentSubjectId = subjectId
         _state.update { it.copy(loading = true, error = null) }
         viewModelScope.launch {
             when (val m = repo.materials(subjectId)) {
@@ -73,7 +83,32 @@ class SubjectDetailViewModel @Inject constructor(
             (repo.attendance(subjectId) as? Outcome.Success)?.let { a ->
                 _state.update { it.copy(attendance = a.data) }
             }
+            loadOfficeHours(subjectId)
             _state.update { it.copy(loading = false) }
+        }
+    }
+
+    private suspend fun loadOfficeHours(subjectId: Int) {
+        val slots = (officeHoursRepo.slots(subjectId) as? Outcome.Success)?.data ?: emptyList()
+        val booked = (officeHoursRepo.myBookings() as? Outcome.Success)?.data
+            ?.filter { it.status == "confirmed" }?.map { it.slotId }?.toSet() ?: emptySet()
+        _state.update { it.copy(slots = slots, bookedSlotIds = booked) }
+    }
+
+    /** Book or cancel a consultation slot, then refresh office-hours state. */
+    fun toggleBooking(slot: OfficeHoursSlot) {
+        if (slot.id in _state.value.bookingSlotIds) return
+        val isBooked = slot.id in _state.value.bookedSlotIds
+        _state.update { it.copy(bookingSlotIds = it.bookingSlotIds + slot.id) }
+        viewModelScope.launch {
+            val r = if (isBooked) officeHoursRepo.cancel(slot.id) else officeHoursRepo.book(slot.id, "")
+            val msg = when {
+                r is Outcome.Failure -> r.message
+                isBooked -> "Prijava otkazana"
+                else -> "Uspešno prijavljen"
+            }
+            if (r is Outcome.Success) loadOfficeHours(currentSubjectId)
+            _state.update { it.copy(bookingSlotIds = it.bookingSlotIds - slot.id, message = msg) }
         }
     }
 }

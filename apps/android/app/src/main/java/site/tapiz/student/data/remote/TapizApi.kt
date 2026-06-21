@@ -2,6 +2,7 @@ package site.tapiz.student.data.remote
 
 import okhttp3.ResponseBody
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.POST
@@ -15,8 +16,11 @@ import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MessageResponse
 import site.tapiz.student.data.model.MyAttendanceResponse
+import site.tapiz.student.data.model.BookSlotRequest
 import site.tapiz.student.data.model.NewsPost
 import site.tapiz.student.data.model.NotificationPage
+import site.tapiz.student.data.model.OfficeHoursBooking
+import site.tapiz.student.data.model.OfficeHoursSlot
 import site.tapiz.student.data.model.UnreadCountResponse
 import site.tapiz.student.data.model.Faculty
 import site.tapiz.student.data.model.RegisterRequest
@@ -119,4 +123,20 @@ interface TapizApi {
 
     @GET("institutions/faculties/{facId}/study-programs")
     suspend fun studyPrograms(@Path("facId") facultyId: Int): List<StudyProgram>
+
+    // ---- Office hours (consultations) ----
+    @GET("office-hours/subject/{subjectId}")
+    suspend fun officeHoursSlots(@Path("subjectId") subjectId: Int): List<OfficeHoursSlot>
+
+    @GET("office-hours/my-bookings")
+    suspend fun myOfficeHoursBookings(): List<OfficeHoursBooking>
+
+    @POST("office-hours/slots/{slotId}/book")
+    suspend fun bookOfficeHoursSlot(
+        @Path("slotId") slotId: Int,
+        @Body body: BookSlotRequest,
+    ): OfficeHoursBooking
+
+    @DELETE("office-hours/slots/{slotId}/book")
+    suspend fun cancelOfficeHoursBooking(@Path("slotId") slotId: Int): MessageResponse
 }

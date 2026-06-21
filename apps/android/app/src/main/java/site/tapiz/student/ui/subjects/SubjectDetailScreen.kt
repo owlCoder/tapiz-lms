@@ -17,10 +17,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import android.widget.Toast
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AttachFile
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,11 +43,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MaterialAttachment
 import site.tapiz.student.ui.components.AppTopBar
+import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.SkeletonList
+import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
 
@@ -112,7 +117,80 @@ fun SubjectDetailScreen(
                 )
             }
         }
+
+        // Office hours / consultations — only shown when slots exist.
+        if (!state.loading && state.slots.isNotEmpty()) {
+            item { SectionHeader("Konsultacije", Icons.Outlined.Schedule) }
+            items(state.slots, key = { "slot-${it.id}" }) { slot ->
+                SlotRow(
+                    slot = slot,
+                    booked = slot.id in state.bookedSlotIds,
+                    busy = slot.id in state.bookingSlotIds,
+                    onToggle = { vm.toggleBooking(slot) },
+                )
+            }
+        }
     }
+}
+
+@Composable
+private fun SlotRow(
+    slot: site.tapiz.student.data.model.OfficeHoursSlot,
+    booked: Boolean,
+    busy: Boolean,
+    onToggle: () -> Unit,
+) {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.Schedule, contentDescription = null, tint = AppColors.primary) }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text(formatSlotTime(slot.startsAt, slot.endsAt), style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                val sub = listOfNotNull(
+                    slot.location.takeIf { it.isNotBlank() },
+                    "${slot.bookingCount}/${slot.maxBookings} mesta".takeIf { slot.maxBookings > 0 },
+                ).joinToString(" · ")
+                if (sub.isNotBlank()) {
+                    Text(sub, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, maxLines = 1)
+                }
+            }
+            // Booked → cancel; free & not full → book; full → disabled chip.
+            when {
+                busy -> CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                booked -> SlotAction("Otkaži", Icons.Outlined.Close, AppColors.coral, onToggle)
+                slot.isFull -> StatusChip("Popunjeno", ChipTone.Muted)
+                else -> SlotAction("Prijavi se", Icons.Outlined.Check, AppColors.primary, onToggle)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SlotAction(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, color: Color, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(color.copy(alpha = 0.12f))
+            .clickableNoRipple(onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.size(4.dp))
+        Text(text, style = MaterialTheme.typography.labelLarge, color = color, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+/** "Pon 21.06. 10:00–11:00" from ISO timestamps; tolerant of missing time. */
+private fun formatSlotTime(startsAt: String?, endsAt: String?): String {
+    val start = startsAt ?: return "Termin"
+    val date = start.take(10).split("-").let { if (it.size == 3) "${it[2]}.${it[1]}." else start.take(10) }
+    val from = start.drop(11).take(5)
+    val to = endsAt?.drop(11)?.take(5)
+    val time = listOfNotNull(from.takeIf { it.length == 5 }, to?.takeIf { it.length == 5 }).joinToString("–")
+    return listOf(date, time).filter { it.isNotBlank() }.joinToString(" ")
 }
 
 @Composable
