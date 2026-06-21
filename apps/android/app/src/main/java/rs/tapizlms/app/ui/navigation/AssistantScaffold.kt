@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,6 +29,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import rs.tapizlms.app.core.rememberIsOnline
 import rs.tapizlms.app.ui.assistant.AssistantPlaceholder
+import rs.tapizlms.app.ui.assistant.attendance.AssistantAttendancePickerScreen
+import rs.tapizlms.app.ui.assistant.attendance.AssistantSubjectAttendanceScreen
 import rs.tapizlms.app.ui.assistant.dashboard.AssistantDashboardScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
@@ -87,10 +88,8 @@ internal fun AssistantScaffold(
                 AssistantSubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
             }
             composable(Routes.A_ATTENDANCE) {
-                AssistantPlaceholder(
-                    title = "Prisustvo",
-                    subtitle = "Sesije, QR i ručni unos",
-                    icon = Icons.Outlined.QrCode2,
+                AssistantAttendancePickerScreen(
+                    onOpenSubject = { navController.navigate(Routes.assistantSubjectAttendance(it.id, it.name)) },
                 )
             }
             composable(Routes.A_SETTINGS) {
@@ -113,6 +112,24 @@ internal fun AssistantScaffold(
                 popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) { entry ->
                 AssistantSubjectDetailScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            composable(
+                route = Routes.A_SUBJECT_ATTENDANCE,
+                arguments = listOf(
+                    navArgument("subjectId") { type = NavType.IntType },
+                    navArgument("subjectName") { type = NavType.StringType },
+                ),
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+            ) { entry ->
+                AssistantSubjectAttendanceScreen(
                     subjectId = entry.arguments?.getInt("subjectId") ?: 0,
                     subjectName = entry.arguments?.getString("subjectName").orEmpty(),
                     onBack = { navController.popBackStack() },
