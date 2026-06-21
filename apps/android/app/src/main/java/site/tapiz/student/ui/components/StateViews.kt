@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -88,6 +89,30 @@ fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
             message,
             color = AppColors.coral,
             style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+/**
+ * Slim "you're offline" strip. Meant to sit at the very top of a screen and only
+ * be composed while the device has no internet (caller gates visibility).
+ */
+@Composable
+fun OfflineBanner(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(AppColors.coral.copy(alpha = 0.16f))
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        Icon(Icons.Outlined.CloudOff, contentDescription = null, tint = AppColors.coral, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.size(8.dp))
+        Text(
+            "Nema internet veze",
+            color = AppColors.coral,
+            style = MaterialTheme.typography.labelMedium,
         )
     }
 }
