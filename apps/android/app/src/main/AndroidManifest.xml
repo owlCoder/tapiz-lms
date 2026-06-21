@@ -24,15 +24,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
-            <!-- Password-reset deep link from the reset email: opens the in-app
-                 reset form with the token. tapizstudent://reset-password?token=... -->
-            <intent-filter android:autoVerify="false">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="tapizstudent" android:host="reset-password" />
-            </intent-filter>
         </activity>
 
         <!-- Shares downloaded material attachments to a viewer app. -->

@@ -50,14 +50,16 @@ import site.tapiz.student.ui.theme.AppColors
 fun LoginScreen(
     onLoggedIn: () -> Unit,
     onGoRegister: () -> Unit,
-    onForgotPassword: () -> Unit,
     vm: AuthViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     var code by rememberSaveable { mutableStateOf("") }
+    // Forgot-password is a bottom-sheet overlay (like notifications), not a route.
+    var forgotOpen by rememberSaveable { mutableStateOf(false) }
 
+  Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -138,7 +140,7 @@ fun LoginScreen(
                             textAlign = TextAlign.Center,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickableNoRipple(onForgotPassword),
+                                .clickableNoRipple { forgotOpen = true },
                         )
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -173,4 +175,7 @@ fun LoginScreen(
             }
         }
     }
+
+    ForgotPasswordOverlay(visible = forgotOpen, onDismiss = { forgotOpen = false })
+  }
 }

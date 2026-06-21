@@ -84,19 +84,14 @@ data class ChangePasswordRequest(
     val newPassword: String,
 )
 
-/** Body for `POST /auth/request-password-reset` (no auth; always neutral 200). */
+/**
+ * Body for `POST /auth/request-password-reset` (no auth; always neutral 200).
+ * The reset itself is completed on the web client (tapiz.site) — the app only
+ * triggers the email.
+ */
 @Serializable
 data class RequestPasswordResetRequest(
     val email: String,
-    // Ask the backend to email an app deep link (opens the in-app reset form).
-    val app: Boolean = true,
-)
-
-/** Body for `POST /auth/confirm-password-reset` (no auth; token from email). */
-@Serializable
-data class ConfirmPasswordResetRequest(
-    val token: String,
-    val newPassword: String,
 )
 
 /** `GET /auth/2fa-status`. */
