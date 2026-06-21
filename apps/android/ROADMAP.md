@@ -70,12 +70,18 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
 - [x] **Pull-to-refresh** on Home, Subjects, Attendance, Notifications, News
   (Material3 PullToRefreshBox; cache-bypassing refresh).
 
+## ⏳ Remaining (optional)
+
+- [ ] **Search** — across subjects/materials. The only roadmap item not yet
+  built; no dedicated student search endpoint, so it'd be client-side filtering.
+
 ## 🐞 Known issues / tech debt
 
-- **Notification count** is hard-coded to 0 until the notifications endpoint is wired.
-- **Cache invalidation** is local-only (TTL + on mutation/resume). A check-in recorded by an assistant on another device won't appear until the TTL expires or the screen resumes.
+- **Notification badge** comes from `/notifications/unread-count` (refreshed on tab change); real-time push is not implemented.
+- **Cache invalidation** is local-only (TTL + on mutation/resume + pull-to-refresh). A check-in recorded by an assistant on another device won't appear until the TTL expires, the screen resumes, or the user pulls to refresh.
 - **Changelog** content is hard-coded in `ChangelogScreen`; consider sourcing it from a file or the API.
 - **App launcher icon** is a simple vector "T"; replace with a proper designed adaptive icon.
+- **Deep-link reset** uses a custom scheme (`tapizstudent://`); requires `APP_RESET_URL` set on the backend in prod (defaults to the scheme).
 
 ## Architecture notes
 
