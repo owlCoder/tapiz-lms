@@ -13,6 +13,7 @@ import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.Material
 import site.tapiz.student.data.model.MessageResponse
 import site.tapiz.student.data.model.MyAttendanceResponse
+import site.tapiz.student.data.model.NewsPost
 import site.tapiz.student.data.model.NotificationPage
 import site.tapiz.student.data.model.UnreadCountResponse
 import site.tapiz.student.data.model.RegisterRequest
@@ -89,4 +90,8 @@ interface TapizApi {
 
     @PATCH("notifications/{id}/read")
     suspend fun markNotificationRead(@Path("id") id: Int): MessageResponse
+
+    // ---- News (ecosystem announcements, public) ----
+    @GET("news/public")
+    suspend fun publicNews(): List<NewsPost>
 }

@@ -26,6 +26,7 @@ import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -70,9 +71,12 @@ fun HomeScreen(
     onGoAttendance: () -> Unit,
     onNotifications: () -> Unit,
     onAvatar: () -> Unit,
+    onOpenNews: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
+    newsVm: site.tapiz.student.ui.news.NewsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val newsState by newsVm.state.collectAsStateWithLifecycle()
     var selectedDay by remember { mutableStateOf(LocalDate.now()) }
     var monthExpanded by remember { mutableStateOf(false) }
 
@@ -176,6 +180,27 @@ fun HomeScreen(
             state.subjects.isEmpty() -> item { EmptyState("Nema upisanih predmeta") }
             else -> items(state.subjects, key = { it.id }) { subject ->
                 SubjectRow(subject) { onOpenSubject(subject) }
+            }
+        }
+
+        // Ecosystem news — latest post as a preview, tap-through to the full list.
+        val latestNews = newsState.items.firstOrNull()
+        if (latestNews != null) {
+            item {
+                SectionHeader("Novosti", Icons.Outlined.Campaign, modifier = Modifier.fillMaxWidth()) {
+                    if (newsState.items.size > 1) {
+                        Text(
+                            "Sve",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AppColors.primary,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.clickableNoRipple(onOpenNews),
+                        )
+                    }
+                }
+            }
+            item {
+                site.tapiz.student.ui.news.NewsCard(latestNews, expanded = false, onClick = onOpenNews)
             }
         }
     }

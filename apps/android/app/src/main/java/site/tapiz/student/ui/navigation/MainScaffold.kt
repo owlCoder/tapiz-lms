@@ -28,6 +28,7 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import site.tapiz.student.ui.attendance.AttendanceScreen
 import site.tapiz.student.ui.home.HomeScreen
+import site.tapiz.student.ui.news.NewsScreen
 import site.tapiz.student.ui.notifications.NotificationBadgeViewModel
 import site.tapiz.student.ui.notifications.NotificationsScreen
 import site.tapiz.student.ui.profile.ProfileScreen
@@ -92,6 +93,7 @@ fun MainScaffold(
                     onGoAttendance = { selectTab(Routes.ATTENDANCE) },
                     onNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
                     onAvatar = { navController.navigate(Routes.PROFILE) },
+                    onOpenNews = { navController.navigate(Routes.NEWS) },
                 )
             }
             composable(Routes.SUBJECTS) {
@@ -120,6 +122,17 @@ fun MainScaffold(
                 popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
             ) {
                 NotificationsScreen(onBack = { navController.popBackStack() })
+            }
+
+            // Ecosystem news — opens from the Home "Novosti" section.
+            composable(
+                Routes.NEWS,
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) {
+                NewsScreen(onBack = { navController.popBackStack() })
             }
 
             // Profile is NOT a tab — it opens from the avatar in the top bar, so

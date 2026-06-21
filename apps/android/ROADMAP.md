@@ -29,7 +29,9 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
 - [x] **Notifications screen** — `GET /notifications?page&limit` (paged), `GET
   /notifications/unread-count` → `{count}`, `POST /notifications/read-all`, `PATCH
   /notifications/:id/read`. Bell opens the screen; unread badge from real data.
-- [ ] **News / announcements** — `GET /news` feed on the dashboard or its own tab.
+- [x] **News / announcements** — `GET /news/public` (ecosystem news; student-
+  facing public endpoint, NOT `/news` which is super_admin-only). "Novosti"
+  section on the dashboard (latest post preview) → full News screen.
 - [ ] **Material attachment download** — `GET /materials/attachments/{id}/download` (Retrofit method exists, not surfaced in UI); save to device + open.
 - [ ] **Password reset** — `POST /auth/request-password-reset` + `POST /auth/confirm-password-reset` (UI screens missing).
 - [ ] **Change password** — `POST /auth/change-password` from Settings/Profile.

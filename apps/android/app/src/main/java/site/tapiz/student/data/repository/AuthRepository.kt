@@ -19,6 +19,7 @@ class AuthRepository @Inject constructor(
     private val tokenStore: TokenStore,
     private val studentRepository: StudentRepository,
     private val notificationRepository: NotificationRepository,
+    private val newsRepository: NewsRepository,
 ) {
     val token: Flow<String?> = tokenStore.token
     val displayName: Flow<String?> = tokenStore.displayName
@@ -68,6 +69,7 @@ class AuthRepository @Inject constructor(
     suspend fun logout() {
         studentRepository.clearCache()
         notificationRepository.clearCache()
+        newsRepository.clearCache()
         tokenStore.clear()
     }
 }
