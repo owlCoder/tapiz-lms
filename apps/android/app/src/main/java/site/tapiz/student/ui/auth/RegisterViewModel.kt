@@ -38,6 +38,7 @@ data class RegisterUiState(
     val email: String = "",
     val emailEdited: Boolean = false,   // once the user types, stop auto-filling
     val password: String = "",
+    val confirmPassword: String = "",
     // Submission.
     val loading: Boolean = false,
     val error: String? = null,
@@ -78,6 +79,7 @@ class RegisterViewModel @Inject constructor(
             it.copy(
                 university = u, faculty = null, studyProgram = null,
                 faculties = emptyList(), studyPrograms = emptyList(), loadingFaculties = true,
+                error = null,
             )
         }
         regenerateEmail()
@@ -89,7 +91,7 @@ class RegisterViewModel @Inject constructor(
 
     fun selectFaculty(f: Faculty) {
         _state.update {
-            it.copy(faculty = f, studyProgram = null, studyPrograms = emptyList(), loadingPrograms = true)
+            it.copy(faculty = f, studyProgram = null, studyPrograms = emptyList(), loadingPrograms = true, error = null)
         }
         regenerateEmail()
         viewModelScope.launch {
@@ -99,7 +101,7 @@ class RegisterViewModel @Inject constructor(
     }
 
     fun selectStudyProgram(sp: StudyProgram) {
-        _state.update { it.copy(studyProgram = sp) }
+        _state.update { it.copy(studyProgram = sp, error = null) }
         regenerateEmail()
     }
 
@@ -109,6 +111,7 @@ class RegisterViewModel @Inject constructor(
     fun setEnrollmentYear(v: String) { _state.update { it.copy(enrollmentYear = v, error = null) }; regenerateEmail() }
     fun setGrupa(v: String) = _state.update { it.copy(grupa = v.filter(Char::isDigit), error = null) }
     fun setPassword(v: String) = _state.update { it.copy(password = v, error = null) }
+    fun setConfirmPassword(v: String) = _state.update { it.copy(confirmPassword = v, error = null) }
 
     fun setEmail(v: String) = _state.update { it.copy(email = v, emailEdited = true, error = null) }
 
@@ -123,6 +126,37 @@ class RegisterViewModel @Inject constructor(
             enrollmentYear = s.enrollmentYear,
         )
         _state.update { it.copy(email = generated) }
+    }
+
+    /**
+     * Validates only the fields belonging to [step] (0-based, matching the web
+     * STEPS order: Institucija / Studije / Lični podaci / Lozinka). Returns an
+     * error string to block advancing, or `null` if the step is complete.
+     * Surfaces the error into state as a side effect so the UI just calls this.
+     */
+    fun validateStep(step: Int): String? {
+        val s = _state.value
+        val msg = when (step) {
+            0 -> when {
+                s.university == null -> "Izaberi univerzitet."
+                s.faculty == null -> "Izaberi fakultet."
+                s.studyProgram == null -> "Izaberi smer."
+                else -> null
+            }
+            1 -> when {
+                s.indexNumber.isBlank() -> "Unesi broj indeksa."
+                s.enrollmentYear.isBlank() -> "Izaberi godinu upisa."
+                else -> null
+            }
+            2 -> when {
+                s.firstName.isBlank() || s.lastName.isBlank() -> "Unesi ime i prezime."
+                s.email.isBlank() -> "Email nije generisan — proveri podatke iz prethodnih koraka."
+                else -> null
+            }
+            else -> null
+        }
+        if (msg != null) _state.update { it.copy(error = msg) } else clearError()
+        return msg
     }
 
     fun submit() {
@@ -158,6 +192,18 @@ class RegisterViewModel @Inject constructor(
         s.indexNumber.isBlank() -> "Unesi broj indeksa."
         s.email.isBlank() -> "Email nije generisan — proveri podatke."
         s.password.length < 8 -> "Lozinka mora imati najmanje 8 karaktera."
+        s.password != s.confirmPassword -> "Lozinke se ne poklapaju."
         else -> null
     }
+}
+
+/** 0–3 strength score for a password, used by the registration strength meter. */
+fun passwordStrength(pw: String): Int {
+    if (pw.isEmpty()) return 0
+    var score = 0
+    if (pw.length >= 8) score++
+    if (pw.length >= 12) score++
+    if (pw.any(Char::isDigit) && pw.any(Char::isLetter)) score++
+    if (pw.any { !it.isLetterOrDigit() }) score++
+    return score.coerceIn(0, 3)
 }
