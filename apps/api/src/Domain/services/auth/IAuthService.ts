@@ -47,7 +47,7 @@ export interface IAuthService {
   initTotpSetup(userId: number, role: "assistant" | "student"): Promise<Result<TotpSetupResult>>;
   confirmTotpSetup(userId: number, role: "assistant" | "student", totpCode: string): Promise<Result<string[]>>;
 
-  requestPasswordReset(email: string, app?: boolean): Promise<Result<void>>;
+  requestPasswordReset(email: string): Promise<Result<void>>;
   confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>>;
 
   getAdminProfile(userId: number, role: "super_admin" | "faculty_manager"): Promise<Result<AdminProfileDto>>;

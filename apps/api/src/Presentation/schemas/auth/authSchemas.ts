@@ -36,9 +36,6 @@ export const changePasswordSchema = z.object({
 
 export const requestPasswordResetSchema = z.object({
   email: z.string().email(),
-  // When true (request came from the mobile app), the reset email links to the
-  // app deep link instead of the web client.
-  app: z.boolean().optional(),
 });
 
 export const confirmPasswordResetSchema = z.object({
