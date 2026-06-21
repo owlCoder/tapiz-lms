@@ -30,4 +30,11 @@ class InstitutionRepository @Inject constructor(
 
     suspend fun studyPrograms(facultyId: Int): Outcome<List<StudyProgram>> =
         programsCache.getOrLoad(facultyId) { apiCall { api.studyPrograms(facultyId) } }
+
+    /** Drop all cached reference data — called on logout. */
+    suspend fun clearCache() {
+        universitiesCache.clear()
+        facultiesCache.clear()
+        programsCache.clear()
+    }
 }
