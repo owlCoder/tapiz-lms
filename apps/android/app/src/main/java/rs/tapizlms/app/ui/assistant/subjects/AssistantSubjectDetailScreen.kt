@@ -17,11 +17,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.automirrored.outlined.Grading
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Unarchive
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -51,6 +56,7 @@ import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StatusChip
 import rs.tapizlms.app.ui.components.clickableNoRipple
+import rs.tapizlms.app.ui.gating.LockableNavRow
 import rs.tapizlms.app.ui.theme.AppColors
 
 @Composable
@@ -58,10 +64,16 @@ fun AssistantSubjectDetailScreen(
     subjectId: Int,
     subjectName: String,
     onBack: () -> Unit,
+    onOpenAttendance: () -> Unit,
+    onOpenScores: () -> Unit,
+    onOpenAnalytics: () -> Unit,
+    onAnalyticsLocked: () -> Unit,
     vm: AssistantSubjectDetailViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
+    val entitlements = rs.tapizlms.app.ui.gating.LocalEntitlements.current
+    val analyticsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS)
     var editOpen by remember { mutableStateOf(false) }
     var addOpen by remember { mutableStateOf(false) }
 
@@ -141,6 +153,18 @@ fun AssistantSubjectDetailScreen(
                         )
                     }
                 }
+            }
+
+            // Quick views: attendance, scores, analytics (analytics gated).
+            item { SectionHeader("Pregledi", Icons.Outlined.Dashboard) }
+            item {
+                ViewRow(Icons.Outlined.QrCode2, "Prisustvo i QR", "Sesije, QR i ručni unos", unlocked = true, onClick = onOpenAttendance, onLocked = {})
+            }
+            item {
+                ViewRow(Icons.AutoMirrored.Outlined.Grading, "Poeni", "Tabele poena (pregled)", unlocked = true, onClick = onOpenScores, onLocked = {})
+            }
+            item {
+                ViewRow(Icons.Outlined.BarChart, "Analitika", "Grafici prisustva", unlocked = analyticsUnlocked, onClick = onOpenAnalytics, onLocked = onAnalyticsLocked)
             }
 
             // Roster header + add.
@@ -228,4 +252,17 @@ private fun RosterRow(enrollment: EnrolledStudent, enabled: Boolean, onRemove: (
             }
         }
     }
+}
+
+/** A subject-view shortcut row that gates on a feature (delegates to LockableNavRow). */
+@Composable
+private fun ViewRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    unlocked: Boolean,
+    onClick: () -> Unit,
+    onLocked: () -> Unit,
+) {
+    LockableNavRow(icon = icon, title = title, subtitle = subtitle, unlocked = unlocked, onClick = onClick, onLocked = onLocked)
 }

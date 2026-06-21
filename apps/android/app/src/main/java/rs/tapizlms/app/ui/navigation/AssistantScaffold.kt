@@ -12,12 +12,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -28,13 +29,21 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import rs.tapizlms.app.core.rememberIsOnline
-import rs.tapizlms.app.ui.assistant.AssistantPlaceholder
+import rs.tapizlms.app.ui.assistant.analytics.AssistantAnalyticsScreen
 import rs.tapizlms.app.ui.assistant.attendance.AssistantAttendancePickerScreen
 import rs.tapizlms.app.ui.assistant.attendance.AssistantSubjectAttendanceScreen
 import rs.tapizlms.app.ui.assistant.dashboard.AssistantDashboardScreen
+import rs.tapizlms.app.ui.assistant.forms.AssistantFormDetailScreen
+import rs.tapizlms.app.ui.assistant.forms.AssistantFormsScreen
+import rs.tapizlms.app.ui.assistant.scores.AssistantScoresScreen
+import rs.tapizlms.app.ui.assistant.settings.AssistantSettingsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
+import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
 import rs.tapizlms.app.ui.components.OfflineBanner
+import rs.tapizlms.app.ui.gating.UpsellSheet
+import rs.tapizlms.app.ui.settings.AboutScreen
+import rs.tapizlms.app.ui.settings.SecurityScreen
 import rs.tapizlms.app.ui.theme.Motion
 
 /**
@@ -54,6 +63,15 @@ internal fun AssistantScaffold(
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in tabs.map { it.route }
+
+    // Change-password is a bottom-sheet overlay (matches the student flow); the
+    // upsell sheet opens when a gated link (forms/analytics) is tapped on a plan
+    // that doesn't include it.
+    var changePasswordOpen by remember { mutableStateOf(false) }
+    var upsellFeature by remember { mutableStateOf<String?>(null) }
+
+    BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
+    BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
 
     fun selectTab(route: String) {
         navController.navigate(route) {
@@ -93,10 +111,13 @@ internal fun AssistantScaffold(
                 )
             }
             composable(Routes.A_SETTINGS) {
-                AssistantPlaceholder(
-                    title = "Postavke",
-                    subtitle = "Nalog, licenca i bezbednost",
-                    icon = Icons.Outlined.Settings,
+                AssistantSettingsScreen(
+                    onChangePassword = { changePasswordOpen = true },
+                    onOpenSecurity = { navController.navigate(Routes.A_SECURITY) },
+                    onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
+                    onOpenForms = { navController.navigate(Routes.A_FORMS) },
+                    onFormsLocked = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.FORMS },
+                    onLogout = onLoggedOut,
                 )
             }
 
@@ -111,10 +132,16 @@ internal fun AssistantScaffold(
                 popEnterTransition = { fadeIn(Motion.enterTween(180)) },
                 popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) { entry ->
+                val id = entry.arguments?.getInt("subjectId") ?: 0
+                val name = entry.arguments?.getString("subjectName").orEmpty()
                 AssistantSubjectDetailScreen(
-                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
-                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    subjectId = id,
+                    subjectName = name,
                     onBack = { navController.popBackStack() },
+                    onOpenAttendance = { navController.navigate(Routes.assistantSubjectAttendance(id, name)) },
+                    onOpenScores = { navController.navigate(Routes.assistantSubjectScores(id, name)) },
+                    onOpenAnalytics = { navController.navigate(Routes.assistantSubjectAnalytics(id, name)) },
+                    onAnalyticsLocked = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS },
                 )
             }
 
@@ -135,6 +162,49 @@ internal fun AssistantScaffold(
                     onBack = { navController.popBackStack() },
                 )
             }
+
+            slideComposable(Routes.A_SUBJECT_SCORES, subjectArgs()) { entry ->
+                AssistantScoresScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_SUBJECT_ANALYTICS, subjectArgs()) { entry ->
+                AssistantAnalyticsScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_FORMS) {
+                AssistantFormsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenForm = { id -> navController.navigate(Routes.assistantFormDetail(id, "")) },
+                )
+            }
+
+            slideComposable(
+                Routes.A_FORM_DETAIL,
+                listOf(
+                    navArgument("formId") { type = NavType.IntType },
+                    navArgument("formTitle") { type = NavType.StringType },
+                ),
+            ) { entry ->
+                AssistantFormDetailScreen(
+                    formId = entry.arguments?.getInt("formId") ?: 0,
+                    formTitle = entry.arguments?.getString("formTitle").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
+
+            slideComposable(Routes.A_SECURITY) {
+                SecurityScreen(onBack = { navController.popBackStack() }, onDeactivated = onLoggedOut)
+            }
         }
 
         if (showBar) {
@@ -149,6 +219,10 @@ internal fun AssistantScaffold(
             )
         }
 
+        // Change-password bottom-sheet (from settings) + gated-feature upsell.
+        ChangePasswordOverlay(visible = changePasswordOpen, onDismiss = { changePasswordOpen = false })
+        UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
+
         val online by rememberIsOnline()
         AnimatedVisibility(
             visible = !online,
@@ -159,4 +233,30 @@ internal fun AssistantScaffold(
             OfflineBanner()
         }
     }
+}
+
+/** Subject-route args shared by the per-subject assistant destinations. */
+private fun subjectArgs() = listOf(
+    navArgument("subjectId") { type = NavType.IntType },
+    navArgument("subjectName") { type = NavType.StringType },
+)
+
+/**
+ * A detail destination with the standard slide-in-from-right transition, to keep
+ * the assistant graph's route declarations terse and consistent.
+ */
+private fun androidx.navigation.NavGraphBuilder.slideComposable(
+    route: String,
+    arguments: List<androidx.navigation.NamedNavArgument> = emptyList(),
+    content: @Composable androidx.compose.animation.AnimatedContentScope.(androidx.navigation.NavBackStackEntry) -> Unit,
+) {
+    composable(
+        route = route,
+        arguments = arguments,
+        enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+        exitTransition = { fadeOut(Motion.exitTween(180)) },
+        popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+        popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+        content = content,
+    )
 }
