@@ -60,21 +60,40 @@ data class SubjectDetailUiState(
     /** Selected session type, or null for "all types". */
     val typeFilter: String? = null,
     val statusFilter: TerminFilter = TerminFilter.All,
+    /** Free-text query over Termini (matches type or date). */
+    val terminQuery: String = "",
 ) {
     /** Distinct session types present in the list, for the filter chips. */
     val sessionTypes: List<String>
         get() = sessions.mapNotNull { it.sessionType?.takeIf(String::isNotBlank) }.distinct()
 
-    /** Sessions after applying the active type + status filters. */
+    /** Sessions after applying the active type + status + text filters. */
     val filteredSessions: List<SessionRow>
-        get() = sessions.filter { s ->
-            (typeFilter == null || s.sessionType == typeFilter) &&
-                when (statusFilter) {
-                    TerminFilter.All -> true
-                    TerminFilter.Present -> s.attended
-                    TerminFilter.Absent -> !s.attended
-                }
+        get() {
+            val q = terminQuery.trim().lowercase()
+            return sessions.filter { s ->
+                (typeFilter == null || s.sessionType == typeFilter) &&
+                    when (statusFilter) {
+                        TerminFilter.All -> true
+                        TerminFilter.Present -> s.attended
+                        TerminFilter.Absent -> !s.attended
+                    } &&
+                    (q.isEmpty() ||
+                        s.sessionType?.lowercase()?.contains(q) == true ||
+                        site.tapiz.student.core.DateFormat.dateTime(s.recordedAt).lowercase().contains(q) ||
+                        "#${s.sessionNumber}".contains(q))
+            }
         }
+
+    /**
+     * Filtered Termini grouped by recorded day (newest first), for sticky day
+     * headers — makes a long list (e.g. 75 entries) scannable.
+     */
+    val groupedSessions: List<Pair<String, List<SessionRow>>>
+        get() = filteredSessions
+            .groupBy { site.tapiz.student.core.DateFormat.date(it.recordedAt).ifBlank { "Bez datuma" } }
+            .toList()
+            .sortedByDescending { (_, rows) -> rows.firstOrNull()?.recordedAt ?: "" }
 }
 
 @HiltViewModel
@@ -115,7 +134,7 @@ class SubjectDetailViewModel @Inject constructor(
     fun load(subjectId: Int) {
         currentSubjectId = subjectId
         // Reset filters so they don't carry over from a previously viewed subject.
-        _state.update { it.copy(loading = true, error = null, typeFilter = null, statusFilter = TerminFilter.All) }
+        _state.update { it.copy(loading = true, error = null, typeFilter = null, statusFilter = TerminFilter.All, terminQuery = "") }
         viewModelScope.launch {
             // Resolve subject metadata (academic year, smer) from the cached
             // enrolled list so the header can show it under the name.
@@ -165,6 +184,9 @@ class SubjectDetailViewModel @Inject constructor(
 
     /** Filter Termini by attendance status. */
     fun setStatusFilter(filter: TerminFilter) = _state.update { it.copy(statusFilter = filter) }
+
+    /** Free-text Termini search (type / date / #number). */
+    fun setTerminQuery(q: String) = _state.update { it.copy(terminQuery = q) }
 
     private suspend fun loadOfficeHours(subjectId: Int) {
         val slots = (officeHoursRepo.slots(subjectId) as? Outcome.Success)?.data ?: emptyList()

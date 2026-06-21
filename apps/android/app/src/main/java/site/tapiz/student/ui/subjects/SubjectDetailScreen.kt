@@ -1,5 +1,6 @@
 package site.tapiz.student.ui.subjects
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,24 +9,24 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.EventNote
-import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,10 +34,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -51,12 +56,12 @@ import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.FilterChip
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.LocalToast
-import site.tapiz.student.ui.components.SectionHeader
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.StatusChip
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SubjectDetailScreen(
     subjectId: Int,
@@ -77,6 +82,9 @@ fun SubjectDetailScreen(
         }
     }
 
+    // Active section tab; remembered across recomposition but resets per subject.
+    var tab by rememberSaveable(subjectId) { mutableStateOf(SubjectTab.Termini) }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -88,8 +96,7 @@ fun SubjectDetailScreen(
 
         state.error?.let { item { ErrorBanner(it) } }
 
-        // Attendance summary
-        item { SectionHeader("Prisustvo", Icons.Outlined.CheckCircle) }
+        // Attendance summary — pinned above the tabs as the at-a-glance standing.
         if (state.loading) {
             item { SkeletonList(count = 1) }
         } else {
@@ -102,94 +109,166 @@ fun SubjectDetailScreen(
                         Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                             Stat("Prisutan", att.attendedCount.toString(), AppColors.mint, Icons.Outlined.CheckCircle, Modifier.weight(1f))
                             Stat("Izostao", att.missedCount.toString(), AppColors.coral, Icons.Outlined.Close, Modifier.weight(1f))
-                            Stat("Ukupno", att.totalSessions.toString(), AppColors.primary, Icons.Outlined.EventNote, Modifier.weight(1f))
+                            Stat("Ukupno", att.totalSessions.toString(), AppColors.primary, Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f))
                         }
                     }
                 }
             }
         }
 
-        // Sessions / termini
-        if (!state.loading && state.sessions.isNotEmpty()) {
-            item { SectionHeader("Termini", Icons.Outlined.EventNote) }
+        if (!state.loading) {
+            // Tab bar — only offer tabs that have content (Termini/Materijali always).
             item {
-                TerminFilters(
-                    types = state.sessionTypes,
-                    typeFilter = state.typeFilter,
-                    statusFilter = state.statusFilter,
-                    onType = vm::setTypeFilter,
-                    onStatus = vm::setStatusFilter,
+                SubjectTabBar(
+                    selected = tab,
+                    showQuizzes = state.quizzes.isNotEmpty(),
+                    showSlots = state.slots.isNotEmpty(),
+                    onSelect = { tab = it },
                 )
             }
-            val visible = state.filteredSessions
-            if (visible.isEmpty()) {
-                item {
-                    GlassCard(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            "Nema termina za izabrani filter.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = AppColors.textMuted,
-                        )
+
+            when (tab) {
+                SubjectTab.Termini -> {
+                    if (state.sessions.isEmpty()) {
+                        item { EmptyState("Nema termina", "Za ovaj predmet još nema evidentiranih termina.", icon = Icons.AutoMirrored.Outlined.EventNote) }
+                    } else {
+                        // Search + filters stay glued to the top while the list scrolls.
+                        stickyHeader {
+                            TerminControls(
+                                query = state.terminQuery,
+                                onQuery = vm::setTerminQuery,
+                                types = state.sessionTypes,
+                                typeFilter = state.typeFilter,
+                                statusFilter = state.statusFilter,
+                                onType = vm::setTypeFilter,
+                                onStatus = vm::setStatusFilter,
+                            )
+                        }
+                        val groups = state.groupedSessions
+                        if (groups.isEmpty()) {
+                            item {
+                                GlassCard(modifier = Modifier.fillMaxWidth()) {
+                                    Text(
+                                        "Nema termina za izabrani filter.",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = AppColors.textMuted,
+                                    )
+                                }
+                            }
+                        } else {
+                            groups.forEach { (day, rows) ->
+                                item(key = "day-$day") { DayHeader(day, rows.size) }
+                                items(rows, key = { "session-${it.sessionId}" }) { session -> SessionRow(session) }
+                            }
+                        }
                     }
                 }
-            } else {
-                items(visible, key = { "session-${it.sessionId}" }) { session ->
-                    SessionRow(session)
+
+                SubjectTab.Materijali -> {
+                    if (state.materials.isEmpty()) {
+                        item { EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.", icon = Icons.Outlined.Description) }
+                    } else {
+                        items(state.materials, key = { it.id }) { material ->
+                            MaterialRow(material = material, downloading = state.downloading, onDownload = vm::downloadAttachment)
+                        }
+                    }
                 }
-            }
-        }
 
-        // Materials
-        item { SectionHeader("Materijali", Icons.Outlined.FolderOpen) }
-        when {
-            state.loading -> item { SkeletonList(count = 3) }
-            state.materials.isEmpty() -> item { EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.") }
-            else -> items(state.materials, key = { it.id }) { material ->
-                MaterialRow(
-                    material = material,
-                    downloading = state.downloading,
-                    onDownload = vm::downloadAttachment,
-                )
-            }
-        }
+                SubjectTab.Kvizovi -> {
+                    if (state.quizzes.isEmpty()) {
+                        item { EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz) }
+                    } else {
+                        items(state.quizzes, key = { "quiz-${it.id}" }) { quiz ->
+                            QuizRow(quiz, onClick = { if (quiz.status == "open") onOpenQuiz(quiz.id) })
+                        }
+                    }
+                }
 
-        // Quizzes — only shown when the subject has visible quizzes.
-        if (!state.loading && state.quizzes.isNotEmpty()) {
-            item { SectionHeader("Kvizovi", Icons.Outlined.Quiz) }
-            items(state.quizzes, key = { "quiz-${it.id}" }) { quiz ->
-                QuizRow(quiz, onClick = { if (quiz.status == "open") onOpenQuiz(quiz.id) })
-            }
-        }
-
-        // Office hours / consultations — only shown when slots exist.
-        if (!state.loading && state.slots.isNotEmpty()) {
-            item { SectionHeader("Konsultacije", Icons.Outlined.Schedule) }
-            items(state.slots, key = { "slot-${it.id}" }) { slot ->
-                SlotRow(
-                    slot = slot,
-                    booked = slot.id in state.bookedSlotIds,
-                    busy = slot.id in state.bookingSlotIds,
-                    onToggle = { vm.toggleBooking(slot) },
-                )
+                SubjectTab.Konsultacije -> {
+                    if (state.slots.isEmpty()) {
+                        item { EmptyState("Nema konsultacija", "Trenutno nema otvorenih termina za konsultacije.", icon = Icons.Outlined.Schedule) }
+                    } else {
+                        items(state.slots, key = { "slot-${it.id}" }) { slot ->
+                            SlotRow(
+                                slot = slot,
+                                booked = slot.id in state.bookedSlotIds,
+                                busy = slot.id in state.bookingSlotIds,
+                                onToggle = { vm.toggleBooking(slot) },
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
 
+/** Sections of a subject, shown as a tab bar. */
+enum class SubjectTab(val label: String) {
+    Termini("Termini"),
+    Materijali("Materijali"),
+    Kvizovi("Kvizovi"),
+    Konsultacije("Konsultacije"),
+}
+
+/** Horizontal pill tab bar; quizzes/consultations tabs appear only when present. */
+@Composable
+private fun SubjectTabBar(
+    selected: SubjectTab,
+    showQuizzes: Boolean,
+    showSlots: Boolean,
+    onSelect: (SubjectTab) -> Unit,
+) {
+    val tabs = SubjectTab.entries.filter {
+        when (it) {
+            SubjectTab.Kvizovi -> showQuizzes
+            SubjectTab.Konsultacije -> showSlots
+            else -> true
+        }
+    }
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(tabs, key = { it.name }) { t ->
+            FilterChip(t.label, t == selected) { onSelect(t) }
+        }
+    }
+}
+
+/** A day group header inside the Termini list. */
+@Composable
+private fun DayHeader(day: String, count: Int) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+        Text(day, style = MaterialTheme.typography.labelLarge, color = AppColors.textSecondary, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.size(8.dp))
+        Box(modifier = Modifier.size(4.dp).clip(RoundedCornerShape(50)).background(AppColors.textMuted))
+        Spacer(Modifier.size(8.dp))
+        Text("$count", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted)
+    }
+}
+
 /**
- * Filter controls for the Termini list: a status row (all / present / absent)
- * and a horizontally scrollable session-type row. Type chips appear only when a
- * subject actually has more than one type, to avoid a redundant single chip.
+ * Search + filter controls for the Termini list, pinned as a sticky header: a
+ * free-text field, a status row (all / present / absent) and a horizontally
+ * scrollable session-type row. Sits on the canvas colour so list rows don't show
+ * through while it's stuck to the top.
  */
 @Composable
-private fun TerminFilters(
+private fun TerminControls(
+    query: String,
+    onQuery: (String) -> Unit,
     types: List<String>,
     typeFilter: String?,
     statusFilter: TerminFilter,
     onType: (String?) -> Unit,
     onStatus: (TerminFilter) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(AppColors.canvasTop)
+            .padding(bottom = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        SearchField(value = query, onValueChange = onQuery, placeholder = "Pretraži termine…")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip("Svi", statusFilter == TerminFilter.All) { onStatus(TerminFilter.All) }
             FilterChip("Prisutan", statusFilter == TerminFilter.Present) { onStatus(TerminFilter.Present) }
@@ -202,6 +281,44 @@ private fun TerminFilters(
                     FilterChip(type, typeFilter == type) { onType(type) }
                 }
             }
+        }
+    }
+}
+
+/** Compact rounded search input used by the Termini sticky header. */
+@Composable
+private fun SearchField(value: String, onValueChange: (String) -> Unit, placeholder: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(AppColors.cardSubtle)
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Outlined.Search, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.size(8.dp))
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            textStyle = MaterialTheme.typography.bodyMedium.copy(color = AppColors.textPrimary),
+            cursorBrush = SolidColor(AppColors.primary),
+            modifier = Modifier.weight(1f).padding(vertical = 10.dp),
+            decorationBox = { inner ->
+                if (value.isEmpty()) {
+                    Text(placeholder, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                }
+                inner()
+            },
+        )
+        if (value.isNotEmpty()) {
+            Icon(
+                Icons.Outlined.Close,
+                contentDescription = "Obriši",
+                tint = AppColors.textMuted,
+                modifier = Modifier.size(18.dp).clickableNoRipple { onValueChange("") },
+            )
         }
     }
 }
