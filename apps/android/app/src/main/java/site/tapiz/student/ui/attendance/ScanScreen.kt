@@ -3,6 +3,7 @@ package site.tapiz.student.ui.attendance
 import site.tapiz.student.ui.theme.AppColors
 import android.Manifest
 import android.content.pm.PackageManager
+import android.view.HapticFeedbackConstants
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -24,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ChevronLeft
@@ -47,6 +49,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -67,6 +70,15 @@ fun ScanScreen(
 ) {
     val context = LocalContext.current
     val status by vm.status.collectAsStateWithLifecycle()
+
+    // A confirm buzz the moment a scan/login succeeds — tactile feedback that the
+    // action landed without looking back at the screen.
+    val view = LocalView.current
+    LaunchedEffect(status) {
+        if (status is ScanStatus.Success) {
+            view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        }
+    }
 
     var hasPermission by remember {
         mutableStateOf(
@@ -175,10 +187,37 @@ fun ScanScreen(
                         }
                     }
                 }
-                ScanStatus.Submitting -> ResultCard("Beležim prisustvo…", AppColors.primary, Icons.Outlined.HourglassEmpty, onDone, vm::reset, showRetry = false)
+                ScanStatus.Submitting -> ResultCard("Obrađujem…", AppColors.primary, Icons.Outlined.HourglassEmpty, onDone, vm::reset, showRetry = false)
+                is ScanStatus.LoginPrompt -> LoginApproveCard(
+                    onApprove = { vm.confirmLogin(s.token) },
+                    onCancel = vm::reset,
+                )
                 is ScanStatus.Success -> ResultCard(s.message, AppColors.mint, Icons.Outlined.CheckCircle, onDone, vm::reset, showRetry = false, showClose = true)
                 is ScanStatus.Error -> ResultCard(s.message, AppColors.coral, Icons.Outlined.ErrorOutline, onDone, vm::reset, showRetry = true, showClose = true)
             }
+        }
+    }
+}
+
+@Composable
+private fun LoginApproveCard(onApprove: () -> Unit, onCancel: () -> Unit) {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            StatusIcon(Icons.AutoMirrored.Outlined.Login, AppColors.primary)
+            Text(
+                "Prijava na tapiz.site",
+                color = AppColors.textPrimary,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                "Skenirao si QR kod sa veb prijave. Želiš li da odobriš prijavu na svoj nalog?",
+                color = AppColors.textMuted,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+            )
+            GlassButton("Odobri prijavu", onClick = onApprove, icon = Icons.Outlined.CheckCircle)
+            GlassGhostButton("Odustani", onClick = onCancel, icon = Icons.Outlined.Close)
         }
     }
 }
