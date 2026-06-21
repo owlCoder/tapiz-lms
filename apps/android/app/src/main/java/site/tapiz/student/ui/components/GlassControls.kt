@@ -128,10 +128,12 @@ fun GlassTextField(
     var visible by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(18.dp)
 
+    // Use a placeholder instead of a floating label so there's no white "notch"
+    // cut into the border on focus — just the text on the field's surface.
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label, color = AppColors.textMuted) },
+        placeholder = { Text(label, color = AppColors.textMuted) },
         singleLine = singleLine,
         textStyle = LocalTextStyle.current.copy(color = AppColors.textPrimary),
         visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
@@ -150,12 +152,14 @@ fun GlassTextField(
         shape = shape,
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = AppColors.cardSubtle,
-            unfocusedContainerColor = AppColors.cardSubtle.copy(alpha = 0.82f),
+            unfocusedContainerColor = AppColors.cardSubtle,
             focusedBorderColor = AppColors.primary,
             unfocusedBorderColor = AppColors.stroke,
             cursorColor = AppColors.primary,
             focusedTextColor = AppColors.textPrimary,
             unfocusedTextColor = AppColors.textPrimary,
+            focusedPlaceholderColor = AppColors.textMuted,
+            unfocusedPlaceholderColor = AppColors.textMuted,
         ),
         modifier = modifier.fillMaxWidth(),
     )
