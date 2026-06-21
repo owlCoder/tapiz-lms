@@ -88,6 +88,8 @@ data class ChangePasswordRequest(
 @Serializable
 data class RequestPasswordResetRequest(
     val email: String,
+    // Ask the backend to email an app deep link (opens the in-app reset form).
+    val app: Boolean = true,
 )
 
 /** Body for `POST /auth/confirm-password-reset` (no auth; token from email). */

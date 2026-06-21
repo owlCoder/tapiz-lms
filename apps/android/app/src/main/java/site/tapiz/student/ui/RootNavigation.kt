@@ -1,12 +1,16 @@
 package site.tapiz.student.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import site.tapiz.student.core.DeepLinkBus
 import site.tapiz.student.ui.attendance.ScanScreen
 import site.tapiz.student.ui.auth.ForgotPasswordScreen
 import site.tapiz.student.ui.auth.LoginScreen
@@ -50,12 +54,23 @@ fun RootNavigation(vm: RootViewModel = hiltViewModel()) {
 @Composable
 private fun AuthGraph() {
     val nav = rememberNavController()
+
+    // A password-reset deep link (tapizstudent://reset-password?token=) opens the
+    // reset form with the token, even from the logged-out auth graph.
+    val resetToken by DeepLinkBus.resetToken.collectAsStateWithLifecycle()
+    LaunchedEffect(resetToken) {
+        resetToken?.let {
+            nav.navigate(Routes.forgotPassword(it))
+            DeepLinkBus.consumeResetToken()
+        }
+    }
+
     NavHost(navController = nav, startDestination = Routes.LOGIN) {
         composable(Routes.LOGIN) {
             LoginScreen(
                 onLoggedIn = { /* session flow swaps the graph */ },
                 onGoRegister = { nav.navigate(Routes.REGISTER) },
-                onForgotPassword = { nav.navigate(Routes.FORGOT_PASSWORD) },
+                onForgotPassword = { nav.navigate(Routes.forgotPassword("")) },
             )
         }
         composable(Routes.REGISTER) {
@@ -64,8 +79,14 @@ private fun AuthGraph() {
                 onBackToLogin = { nav.popBackStack() },
             )
         }
-        composable(Routes.FORGOT_PASSWORD) {
-            ForgotPasswordScreen(onBack = { nav.popBackStack() })
+        composable(
+            Routes.FORGOT_PASSWORD,
+            arguments = listOf(navArgument("token") { type = NavType.StringType; defaultValue = "" }),
+        ) { entry ->
+            ForgotPasswordScreen(
+                onBack = { nav.popBackStack() },
+                initialToken = entry.arguments?.getString("token")?.ifBlank { null },
+            )
         }
     }
 }

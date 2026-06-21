@@ -40,7 +40,11 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
   facing public endpoint, NOT `/news` which is super_admin-only). "Novosti"
   section on the dashboard (latest post preview) → full News screen.
 - [x] **Material attachment download** — `GET /materials/attachments/{id}/download`; per-attachment rows in subject detail, stream → save to app external files → open via FileProvider; per-row spinner + toast.
-- [x] **Password reset** — `POST /auth/request-password-reset` + `POST /auth/confirm-password-reset`; "Zaboravljena lozinka?" on Login → request email → optional "Imam kod" confirm step.
+- [x] **Password reset** — `POST /auth/request-password-reset` (sends `app:true`)
+  + `POST /auth/confirm-password-reset`; "Zaboravljena lozinka?" on Login. The
+  reset email links to a **deep link** (`tapizstudent://reset-password?token=`)
+  that opens the in-app confirm form with the token pre-filled (backend honours
+  `app` flag → `APP_RESET_URL`). Manual "Imam kod" step still available.
 - [x] **Change password** — `POST /auth/change-password` from Settings → Sigurnost.
 - [ ] **Sessions detail** — richer session view per subject (`GET /sessions/student`), session type/date/title.
 - [x] **Office hours** — `GET /office-hours/subject/:id` slots + `/my-bookings`;
@@ -62,7 +66,8 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
 - [x] **Deactivate account** — `POST /auth/deactivate-student-account`;
   password-confirmed "Opasna zona" on SecurityScreen → logout.
 - [ ] **Search** — across subjects/materials.
-- [ ] **Pull-to-refresh** on list screens (currently refresh-on-resume only).
+- [x] **Pull-to-refresh** on Home, Subjects, Attendance, Notifications, News
+  (Material3 PullToRefreshBox; cache-bypassing refresh).
 
 ## 🐞 Known issues / tech debt
 

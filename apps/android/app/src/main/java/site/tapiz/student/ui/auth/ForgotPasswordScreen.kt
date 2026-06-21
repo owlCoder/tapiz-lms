@@ -47,14 +47,16 @@ import site.tapiz.student.ui.theme.AppColors
 @Composable
 fun ForgotPasswordScreen(
     onBack: () -> Unit,
+    initialToken: String? = null,
     requestVm: PasswordViewModel = hiltViewModel(key = "reset-request"),
     confirmVm: PasswordViewModel = hiltViewModel(key = "reset-confirm"),
 ) {
     val reqState by requestVm.state.collectAsStateWithLifecycle()
     val confState by confirmVm.state.collectAsStateWithLifecycle()
     var email by remember { mutableStateOf("") }
-    var showConfirm by remember { mutableStateOf(false) }
-    var token by remember { mutableStateOf("") }
+    // A deep-linked token jumps straight to the confirm step, pre-filled.
+    var showConfirm by remember { mutableStateOf(!initialToken.isNullOrBlank()) }
+    var token by remember { mutableStateOf(initialToken.orEmpty()) }
     var newPass by remember { mutableStateOf("") }
     var confirmPass by remember { mutableStateOf("") }
 

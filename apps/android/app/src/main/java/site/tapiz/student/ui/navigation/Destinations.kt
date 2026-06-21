@@ -10,7 +10,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 object Routes {
     const val LOGIN = "login"
     const val REGISTER = "register"
-    const val FORGOT_PASSWORD = "forgot-password"
+    // Optional token arg lets a reset deep link pre-fill the confirm step.
+    const val FORGOT_PASSWORD = "forgot-password?token={token}"
+    fun forgotPassword(token: String) = "forgot-password?token=$token"
 
     const val HOME = "home"
     const val SUBJECTS = "subjects"
