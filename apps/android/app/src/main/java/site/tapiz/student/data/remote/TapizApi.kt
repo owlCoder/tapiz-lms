@@ -4,6 +4,7 @@ import okhttp3.ResponseBody
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Headers
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
@@ -20,6 +21,7 @@ import site.tapiz.student.data.model.BookSlotRequest
 import site.tapiz.student.data.model.NewsPost
 import site.tapiz.student.data.model.NotificationPage
 import site.tapiz.student.data.model.OfficeHoursBooking
+import site.tapiz.student.data.model.QrConfirmRequest
 import site.tapiz.student.data.model.OfficeHoursSlot
 import site.tapiz.student.data.model.AttemptResult
 import site.tapiz.student.data.model.QuizAttemptStart
@@ -61,6 +63,14 @@ interface TapizApi {
 
     @POST("auth/verify-2fa")
     suspend fun verify2fa(@Body body: Verify2faRequest): LoginResponse
+
+    /**
+     * Approve a web (desktop) login by confirming the QR token. Requires the
+     * `x-tapiz-client: qr-confirm` header the backend checks. Returns `{ ok }`.
+     */
+    @Headers("x-tapiz-client: qr-confirm")
+    @POST("auth/qr/confirm")
+    suspend fun qrConfirm(@Body body: QrConfirmRequest): MessageResponse
 
     /** Reissues a fresh JWT for the currently authenticated user. */
     @POST("auth/refresh")
