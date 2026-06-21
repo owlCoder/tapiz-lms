@@ -5,6 +5,8 @@ import site.tapiz.student.core.TtlCache
 import site.tapiz.student.core.apiCall
 import site.tapiz.student.data.model.NewsPost
 import site.tapiz.student.data.remote.TapizApi
+import site.tapiz.student.data.local.OfflineCache
+import kotlinx.serialization.builtins.ListSerializer
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -15,11 +17,16 @@ import javax.inject.Singleton
 @Singleton
 class NewsRepository @Inject constructor(
     private val api: TapizApi,
+    private val offlineCache: OfflineCache,
 ) {
     private val cache = TtlCache<String, List<NewsPost>>(ttlMillis = 5 * 60_000)
 
     suspend fun news(): Outcome<List<NewsPost>> =
-        cache.getOrLoad("public") { apiCall { api.publicNews() } }
+        cache.getOrLoad("public") {
+            offlineCache.getOrFetch("news:public", ListSerializer(NewsPost.serializer())) {
+                apiCall { api.publicNews() }
+            }
+        }
 
     suspend fun clearCache() = cache.clear()
 }

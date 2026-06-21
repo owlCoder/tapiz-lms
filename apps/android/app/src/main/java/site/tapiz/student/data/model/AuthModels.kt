@@ -16,6 +16,7 @@ data class LoginRequest(
 @Serializable
 data class LoginResponse(
     val token: String? = null,
+    val refreshToken: String? = null,
     val role: String? = null,
     val firstName: String? = null,
     val lastName: String? = null,
@@ -26,6 +27,9 @@ data class LoginResponse(
     val displayName: String
         get() = listOfNotNull(firstName, lastName).joinToString(" ").ifBlank { email ?: "Student" }
 }
+
+@Serializable
+data class RefreshSessionRequest(val refreshToken: String)
 
 /** Body for `POST /auth/register`. The API enforces an ac.rs/edu.rs email. */
 @Serializable

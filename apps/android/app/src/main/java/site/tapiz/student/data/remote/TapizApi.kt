@@ -31,6 +31,7 @@ import site.tapiz.student.data.model.SaveDraftRequest
 import site.tapiz.student.data.model.UnreadCountResponse
 import site.tapiz.student.data.model.Faculty
 import site.tapiz.student.data.model.RegisterRequest
+import site.tapiz.student.data.model.RefreshSessionRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.ScanRequest
 import site.tapiz.student.data.model.StudentScoreSubject
@@ -72,9 +73,9 @@ interface TapizApi {
     @POST("auth/qr/confirm")
     suspend fun qrConfirm(@Body body: QrConfirmRequest): MessageResponse
 
-    /** Reissues a fresh JWT for the currently authenticated user. */
+    /** Rotates the mobile access + refresh token pair. */
     @POST("auth/refresh")
-    suspend fun refresh(): LoginResponse
+    suspend fun refresh(@Body body: RefreshSessionRequest): LoginResponse
 
     @GET("auth/student-profile")
     suspend fun studentProfile(): StudentProfile

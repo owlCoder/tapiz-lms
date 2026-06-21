@@ -6,6 +6,8 @@ import site.tapiz.student.core.apiCall
 import site.tapiz.student.data.model.StudentScoreSubject
 import site.tapiz.student.data.model.StudentSheetView
 import site.tapiz.student.data.remote.TapizApi
+import site.tapiz.student.data.local.OfflineCache
+import kotlinx.serialization.builtins.ListSerializer
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -17,15 +19,24 @@ import javax.inject.Singleton
 @Singleton
 class ScoreRepository @Inject constructor(
     private val api: TapizApi,
+    private val offlineCache: OfflineCache,
 ) {
     private val subjectsCache = TtlCache<String, List<StudentScoreSubject>>(ttlMillis = 120_000)
     private val sheetCache = TtlCache<Int, StudentSheetView>(ttlMillis = 120_000)
 
     suspend fun subjects(): Outcome<List<StudentScoreSubject>> =
-        subjectsCache.getOrLoad("subjects") { apiCall { api.studentScoreSubjects() } }
+        subjectsCache.getOrLoad("subjects") {
+            offlineCache.getOrFetch("scores:subjects", ListSerializer(StudentScoreSubject.serializer())) {
+                apiCall { api.studentScoreSubjects() }
+            }
+        }
 
     suspend fun sheet(sheetId: Int): Outcome<StudentSheetView> =
-        sheetCache.getOrLoad(sheetId) { apiCall { api.studentScoreSheet(sheetId) } }
+        sheetCache.getOrLoad(sheetId) {
+            offlineCache.getOrFetch("scores:sheet:$sheetId", StudentSheetView.serializer()) {
+                apiCall { api.studentScoreSheet(sheetId) }
+            }
+        }
 
     /** Drop caches so the next read refetches (pull-to-refresh). */
     suspend fun invalidate() {

@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
@@ -24,13 +26,13 @@ fun rememberIsOnline(): State<Boolean> {
     DisposableEffect(context) {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val callback = object : ConnectivityManager.NetworkCallback() {
-            override fun onAvailable(network: Network) { state.value = true }
+            override fun onAvailable(network: Network) { state.value = currentlyOnline(context) }
             override fun onLost(network: Network) { state.value = currentlyOnline(context) }
             override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
                 state.value = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
             }
         }
-        cm.registerDefaultNetworkCallback(callback)
+        cm.registerDefaultNetworkCallback(callback, Handler(Looper.getMainLooper()))
         onDispose { cm.unregisterNetworkCallback(callback) }
     }
     return state
@@ -39,5 +41,5 @@ fun rememberIsOnline(): State<Boolean> {
 private fun currentlyOnline(context: Context): Boolean {
     val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return true
     val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
-    return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 }

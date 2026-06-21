@@ -24,10 +24,13 @@ private val errorJson = Json { ignoreUnknownKeys = true }
  * `{ "error"/"message": "…" }` bodies) fall back to a per-status message so we
  * still never leak server-side prose to the student.
  */
-suspend fun <T> apiCall(block: suspend () -> T): Outcome<T> = try {
+suspend fun <T> apiCall(
+    unauthorizedMessage: String = "Sesija je istekla. Prijavi se ponovo.",
+    block: suspend () -> T,
+): Outcome<T> = try {
     Outcome.Success(block())
 } catch (e: HttpException) {
-    Outcome.Failure(extractApiError(e) ?: defaultHttpMessage(e.code()), e.code())
+    Outcome.Failure(extractApiError(e) ?: defaultHttpMessage(e.code(), unauthorizedMessage), e.code())
 } catch (e: IOException) {
     Outcome.Failure("Nema veze sa serverom. Proveri internet konekciju.")
 } catch (e: Exception) {
@@ -79,8 +82,8 @@ private fun friendlyForCode(code: String?): String? = when (code) {
     else -> null
 }
 
-private fun defaultHttpMessage(code: Int): String = when (code) {
-    401 -> "Pogrešan email ili lozinka."
+private fun defaultHttpMessage(code: Int, unauthorizedMessage: String): String = when (code) {
+    401 -> unauthorizedMessage
     403 -> "Nemate pristup ovom resursu."
     404 -> "Traženi podatak ne postoji."
     in 500..599 -> "Greška na serveru. Pokušajte ponovo."

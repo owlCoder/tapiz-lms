@@ -10,6 +10,8 @@ import site.tapiz.student.data.model.QuizSummary
 import site.tapiz.student.data.model.SaveDraftRequest
 import site.tapiz.student.data.model.SubmitAnswer
 import site.tapiz.student.data.remote.TapizApi
+import site.tapiz.student.data.local.OfflineCache
+import kotlinx.serialization.builtins.ListSerializer
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,11 +23,16 @@ import javax.inject.Singleton
 @Singleton
 class QuizRepository @Inject constructor(
     private val api: TapizApi,
+    private val offlineCache: OfflineCache,
 ) {
     private val listCache = TtlCache<Int, List<QuizSummary>>(ttlMillis = 30_000)
 
     suspend fun quizzes(subjectId: Int): Outcome<List<QuizSummary>> =
-        listCache.getOrLoad(subjectId) { apiCall { api.quizzes(subjectId).data } }
+        listCache.getOrLoad(subjectId) {
+            offlineCache.getOrFetch("quizzes:list:$subjectId", ListSerializer(QuizSummary.serializer())) {
+                apiCall { api.quizzes(subjectId).data }
+            }
+        }
 
     suspend fun startAttempt(quizId: Int): Outcome<QuizAttemptStart> =
         apiCall { api.startQuizAttempt(quizId) }
@@ -43,7 +50,10 @@ class QuizRepository @Inject constructor(
     suspend fun submit(attemptId: Int, answers: Map<Int, List<Int>>): Outcome<AttemptResult> {
         val body = QuizSubmitRequest(answers.map { SubmitAnswer(it.key, it.value) })
         val result = apiCall { api.submitQuizAttempt(attemptId, body) }
-        if (result is Outcome.Success) listCache.clear()
+        if (result is Outcome.Success) {
+            listCache.clear()
+            offlineCache.invalidate("quizzes:list:")
+        }
         return result
     }
 

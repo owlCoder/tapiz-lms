@@ -3,7 +3,6 @@ package site.tapiz.student.ui.attendance
 import site.tapiz.student.ui.theme.AppColors
 import android.Manifest
 import android.content.pm.PackageManager
-import android.view.HapticFeedbackConstants
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -41,6 +40,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,6 +59,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.GlassGhostButton
+import site.tapiz.student.core.performConfirmationHaptic
 import java.util.concurrent.Executors
 
 /**
@@ -80,7 +81,7 @@ fun ScanSheetContent(
     val view = LocalView.current
     LaunchedEffect(status) {
         if (status is ScanStatus.Success) {
-            view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+            view.performConfirmationHaptic()
         }
     }
 
@@ -237,34 +238,45 @@ private fun CameraPreview(onQr: (String) -> Unit, modifier: Modifier = Modifier)
     val lifecycleOwner = LocalLifecycleOwner.current
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
     val previewView = remember { PreviewView(context) }
+    val currentOnQr = rememberUpdatedState(onQr)
 
-    DisposableEffect(Unit) {
-        onDispose { analysisExecutor.shutdown() }
+    DisposableEffect(context, lifecycleOwner, previewView) {
+        val providerFuture = ProcessCameraProvider.getInstance(context)
+        val analyzer = QrAnalyzer { currentOnQr.value(it) }
+        val preview = Preview.Builder().build().also {
+            it.setSurfaceProvider(previewView.surfaceProvider)
+        }
+        val analysis = ImageAnalysis.Builder()
+            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+            .build()
+            .also { it.setAnalyzer(analysisExecutor, analyzer) }
+        var provider: ProcessCameraProvider? = null
+        var disposed = false
+
+        providerFuture.addListener({
+            if (!disposed) {
+                provider = providerFuture.get().also {
+                    it.bindToLifecycle(
+                        lifecycleOwner,
+                        CameraSelector.DEFAULT_BACK_CAMERA,
+                        preview,
+                        analysis,
+                    )
+                }
+            }
+        }, ContextCompat.getMainExecutor(context))
+
+        onDispose {
+            disposed = true
+            analysis.clearAnalyzer()
+            provider?.unbind(preview, analysis)
+            analyzer.close()
+            analysisExecutor.shutdown()
+        }
     }
 
     AndroidView(
         modifier = modifier,
         factory = { previewView },
-        update = { view ->
-            val providerFuture = ProcessCameraProvider.getInstance(context)
-            providerFuture.addListener({
-                val provider = providerFuture.get()
-                val preview = Preview.Builder().build().also {
-                    it.setSurfaceProvider(view.surfaceProvider)
-                }
-                val analysis = ImageAnalysis.Builder()
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .build()
-                    .also { it.setAnalyzer(analysisExecutor, QrAnalyzer(onQr)) }
-
-                provider.unbindAll()
-                provider.bindToLifecycle(
-                    lifecycleOwner,
-                    CameraSelector.DEFAULT_BACK_CAMERA,
-                    preview,
-                    analysis,
-                )
-            }, ContextCompat.getMainExecutor(context))
-        },
     )
 }

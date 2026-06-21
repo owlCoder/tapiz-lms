@@ -6,11 +6,14 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import site.tapiz.student.core.Outcome
 import site.tapiz.student.data.model.MyAttendanceResponse
 import site.tapiz.student.data.model.Subject
@@ -74,24 +77,31 @@ class HomeViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(HomeUiState())
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
+    private var loadJob: Job? = null
 
     init { load() }
 
     /** Re-pull dashboard data (used on resume so a fresh check-in shows up). */
-    fun refresh() = load()
+    fun refresh() = launchLoad(showSkeleton = false)
 
     /** Pull-to-refresh: bypass caches, no skeleton flicker. */
     fun pullRefresh() {
+        loadJob?.cancel()
         _state.update { it.copy(refreshing = true, error = null) }
-        viewModelScope.launch {
+        loadJob = viewModelScope.launch {
             repo.invalidateAttendance()
             fetch()
         }
     }
 
     fun load() {
-        _state.update { it.copy(loading = true, error = null) }
-        viewModelScope.launch { fetch() }
+        launchLoad(showSkeleton = _state.value.subjects.isEmpty())
+    }
+
+    private fun launchLoad(showSkeleton: Boolean) {
+        loadJob?.cancel()
+        _state.update { it.copy(loading = showSkeleton, error = null) }
+        loadJob = viewModelScope.launch { fetch() }
     }
 
     private suspend fun fetch() {
@@ -104,11 +114,17 @@ class HomeViewModel @Inject constructor(
                 // Fan out per subject in parallel: each subject's attendance carries
                 // the recorded sessions (real date + type). One agenda entry per
                 // attended session, plus per-subject totals for the overview graphic.
-                val perSubject = coroutineScope {
+                val semaphore = Semaphore(4)
+                val attendanceResults = coroutineScope {
                     subjects.map { subject ->
                         async {
-                            val attendance = (repo.attendance(subject.id) as? Outcome.Success)?.data
-                                ?: MyAttendanceResponse()
+                            subject to semaphore.withPermit { repo.attendance(subject.id) }
+                        }
+                    }.awaitAll()
+                }
+                val failures = attendanceResults.count { it.second is Outcome.Failure }
+                val perSubject = attendanceResults.mapNotNull { (subject, result) ->
+                    (result as? Outcome.Success<MyAttendanceResponse>)?.data?.let { attendance ->
                             val items = attendance.attendances.map { rec ->
                                 AgendaItem(
                                     subject = subject,
@@ -119,8 +135,7 @@ class HomeViewModel @Inject constructor(
                                 )
                             }
                             Triple(subject, items, attendance)
-                        }
-                    }.awaitAll()
+                    }
                 }
 
                 val agenda = perSubject.flatMap { it.second }
@@ -140,6 +155,7 @@ class HomeViewModel @Inject constructor(
                         perSubjectAttendance = perSubjectAttendance,
                         attendedTotal = attendedTotal,
                         sessionsTotal = sessionsTotal,
+                        error = if (failures > 0) "Neki podaci o prisustvu trenutno nisu dostupni." else null,
                     )
                 }
             }

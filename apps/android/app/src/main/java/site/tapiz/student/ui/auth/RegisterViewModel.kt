@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -61,6 +62,8 @@ class RegisterViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(RegisterUiState())
     val state: StateFlow<RegisterUiState> = _state.asStateFlow()
+    private var facultiesJob: Job? = null
+    private var programsJob: Job? = null
 
     init { loadUniversities() }
 
@@ -75,6 +78,8 @@ class RegisterViewModel @Inject constructor(
     }
 
     fun selectUniversity(u: University) {
+        facultiesJob?.cancel()
+        programsJob?.cancel()
         _state.update {
             it.copy(
                 university = u, faculty = null, studyProgram = null,
@@ -83,20 +88,25 @@ class RegisterViewModel @Inject constructor(
             )
         }
         regenerateEmail()
-        viewModelScope.launch {
+        facultiesJob = viewModelScope.launch {
             val faculties = (institutionRepo.faculties(u.id) as? Outcome.Success)?.data ?: emptyList()
-            _state.update { it.copy(faculties = faculties, loadingFaculties = false) }
+            _state.update {
+                if (it.university?.id == u.id) it.copy(faculties = faculties, loadingFaculties = false) else it
+            }
         }
     }
 
     fun selectFaculty(f: Faculty) {
+        programsJob?.cancel()
         _state.update {
             it.copy(faculty = f, studyProgram = null, studyPrograms = emptyList(), loadingPrograms = true, error = null)
         }
         regenerateEmail()
-        viewModelScope.launch {
+        programsJob = viewModelScope.launch {
             val programs = (institutionRepo.studyPrograms(f.id) as? Outcome.Success)?.data ?: emptyList()
-            _state.update { it.copy(studyPrograms = programs, loadingPrograms = false) }
+            _state.update {
+                if (it.faculty?.id == f.id) it.copy(studyPrograms = programs, loadingPrograms = false) else it
+            }
         }
     }
 

@@ -1,3 +1,4 @@
+
 package site.tapiz.student.ui.home
 
 import site.tapiz.student.ui.theme.AppColors
@@ -43,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -62,6 +64,7 @@ import site.tapiz.student.ui.components.AttendanceDonut
 import site.tapiz.student.ui.components.ChipTone
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.components.EmptyState
+import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassCard
 import site.tapiz.student.ui.components.Refreshable
 import site.tapiz.student.ui.components.SectionHeader
@@ -91,11 +94,12 @@ fun HomeScreen(
     val scoresState by scoresVm.state.collectAsStateWithLifecycle()
     var selectedDay by remember { mutableStateOf(LocalDate.now()) }
     var monthExpanded by remember { mutableStateOf(false) }
+    var handledInitialResume by rememberSaveable { mutableStateOf(false) }
 
     // Refresh whenever the screen comes back to the foreground (e.g. after a QR
     // check-in) so newly recorded attendance shows up without a manual reload.
     LifecycleResumeEffect(Unit) {
-        vm.refresh()
+        if (handledInitialResume) vm.refresh() else handledInitialResume = true
         onPauseOrDispose { }
     }
 
@@ -116,6 +120,7 @@ fun HomeScreen(
                 onAvatar = onAvatar,
             )
         }
+        state.error?.let { message -> item { ErrorBanner(message) } }
         item {
             Column {
                 Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
@@ -278,263 +283,5 @@ fun HomeScreen(
             }
         }
     }
-    }
-}
-
-/**
- * Dashboard hero: an animated attendance donut on the left (present vs absent
- * across all enrolled subjects) and a small stat column on the right, giving the
- * screen a clear, lively focal point.
- */
-@Composable
-private fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
-    val c = AppColors
-    val missed = (sessions - attended).coerceAtLeast(0)
-    GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AttendanceDonut(attended = attended, missed = missed)
-            Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                MiniStat(Icons.Outlined.CheckCircle, "$attended / $sessions", "Evidentirano", c.primary)
-                MiniStat(Icons.AutoMirrored.Outlined.MenuBook, subjects.toString(), "Predmeta", c.mint)
-            }
-        }
-    }
-}
-
-@Composable
-private fun MiniStat(icon: ImageVector, value: String, label: String, tint: Color) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
-            contentAlignment = Alignment.Center,
-        ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp)) }
-        Column(Modifier.padding(start = 10.dp)) {
-            Text(value, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
-        }
-    }
-}
-
-/** Eyebrow greeting by time of day. */
-private fun greetingEyebrow(now: java.time.LocalTime = java.time.LocalTime.now()): String = when (now.hour) {
-    in 5..11 -> "DOBRO JUTRO"
-    in 12..17 -> "DOBAR DAN"
-    in 18..21 -> "DOBRO VEČE"
-    else -> "DOBRO DOŠAO"
-}
-
-/** "subota, 21.06.2026." — lowercase weekday + date, in Serbian. */
-private fun todayLabel(today: LocalDate = LocalDate.now()): String {
-    val days = listOf("ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota", "nedelja")
-    val name = days.getOrElse(today.dayOfWeek.value - 1) { "" }
-    return "$name, ${DateFormat.date(today.toString())}".trimStart(',', ' ')
-}
-
-/**
- * Dashboard "latest activity" hero: the most recent recorded session with a
- * relative-day label, tappable through to its subject. Replaces a fake
- * "upcoming" countdown — the LMS has no scheduled future sessions, only the
- * attendance log, so we surface what genuinely just happened.
- */
-@Composable
-private fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick, strong = true) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Schedule, contentDescription = null, tint = AppColors.primary) }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text("NAJNOVIJA AKTIVNOST", style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(2.dp))
-                Text(item.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                val rel = DateFormat.relativeDay(item.recordedAt)
-                val time = DateFormat.time(item.recordedAt)
-                Text(
-                    listOfNotNull(item.sessionType, rel.takeIf { it.isNotBlank() }, time.takeIf { it.isNotBlank() })
-                        .joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                    maxLines = 1,
-                )
-            }
-            StatusChip("Prisutan", ChipTone.Success)
-        }
-    }
-}
-
-/** Per-subject attendance progress bars; at-risk subjects warm to coral. */
-@Composable
-private fun AttendanceBars(rows: List<SubjectAttendance>, onOpen: (Subject) -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            rows.forEach { row ->
-                val tint = if (row.atRisk) AppColors.coral else AppColors.primary
-                val animated by animateFloatAsState(targetValue = row.ratio, animationSpec = tween(700), label = "attBar")
-                Column(
-                    modifier = Modifier.fillMaxWidth().clickableNoRipple { onOpen(row.subject) },
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            row.subject.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = AppColors.textPrimary,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        Text(
-                            "${row.attended}/${row.total}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = tint,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(7.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(AppColors.cardSubtle),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(animated)
-                                .height(7.dp)
-                                .clip(RoundedCornerShape(50))
-                                .background(tint),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Compact scores preview → taps through to "Moji poeni". */
-@Composable
-private fun ScoresPreviewCard(subjects: Int, sheets: Int, onClick: () -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.EmojiEvents, contentDescription = null, tint = AppColors.primary) }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text("Moji poeni", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    "$subjects ${pluralPredmet(subjects)} · $sheets ${pluralLista(sheets)}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                )
-            }
-            Icon(
-                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = null,
-                tint = AppColors.textMuted,
-                modifier = Modifier.size(22.dp),
-            )
-        }
-    }
-}
-
-private fun pluralPredmet(n: Int) = if (n == 1) "predmet" else "predmeta"
-private fun pluralLista(n: Int) = if (n == 1) "lista" else "lista"
-
-@Composable
-private fun QuickAction(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    GlassCard(modifier = modifier, onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 16.dp)) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                modifier = Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(icon, contentDescription = label, tint = AppColors.primary) }
-            Spacer(Modifier.height(9.dp))
-            Text(label, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary)
-        }
-    }
-}
-
-@Composable
-private fun AgendaCard(item: AgendaItem, onClick: () -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("#${item.sessionNumber}", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-            }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text(item.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
-                // Session type + the time it was recorded — concrete evidence.
-                val time = DateFormat.time(item.recordedAt)
-                Text(
-                    listOfNotNull(item.sessionType, time.takeIf { it.isNotBlank() })
-                        .joinToString(" · ").ifBlank { item.subject.code },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                    maxLines = 1,
-                )
-            }
-            // Every agenda entry is an attended session.
-            StatusChip("Prisutan", ChipTone.Success)
-        }
-    }
-}
-
-@Composable
-fun SubjectRow(subject: Subject, onClick: () -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                )
-            }
-            Icon(
-                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = null,
-                tint = AppColors.textMuted,
-                modifier = Modifier.size(22.dp),
-            )
-        }
-    }
-}
-
-/** The ISO timestamp may be null; match it to a calendar day by its date prefix. */
-private fun sameDay(iso: String?, day: LocalDate): Boolean =
-    DateFormat.localDate(iso) == day
-
-/** Small pill toggle that expands/collapses the month view. */
-@Composable
-private fun ExpandToggle(expanded: Boolean, onToggle: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(AppColors.accentSoft)
-            .clickableNoRipple(onToggle)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            if (expanded) "Sažmi" else "Mesec",
-            style = MaterialTheme.typography.labelSmall,
-            color = AppColors.primary,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Icon(
-            if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-            contentDescription = null,
-            tint = AppColors.primary,
-            modifier = Modifier.size(16.dp),
-        )
     }
 }

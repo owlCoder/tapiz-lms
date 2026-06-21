@@ -11,12 +11,17 @@ import com.google.mlkit.vision.common.InputImage
 /** ML Kit image analyzer that reports the first decoded QR payload. */
 class QrAnalyzer(
     private val onResult: (String) -> Unit,
-) : ImageAnalysis.Analyzer {
+) : ImageAnalysis.Analyzer, AutoCloseable {
 
     private val scanner = BarcodeScanning.getClient()
+    @Volatile private var closed = false
 
     @OptIn(ExperimentalGetImage::class)
     override fun analyze(imageProxy: ImageProxy) {
+        if (closed) {
+            imageProxy.close()
+            return
+        }
         val mediaImage = imageProxy.image
         if (mediaImage == null) {
             imageProxy.close()
@@ -25,10 +30,17 @@ class QrAnalyzer(
         val input = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
         scanner.process(input)
             .addOnSuccessListener { barcodes ->
-                barcodes.firstOrNull { it.format == Barcode.FORMAT_QR_CODE }
-                    ?.rawValue
-                    ?.let(onResult)
+                if (!closed) {
+                    barcodes.firstOrNull { it.format == Barcode.FORMAT_QR_CODE }
+                        ?.rawValue
+                        ?.let(onResult)
+                }
             }
             .addOnCompleteListener { imageProxy.close() }
+    }
+
+    override fun close() {
+        closed = true
+        scanner.close()
     }
 }

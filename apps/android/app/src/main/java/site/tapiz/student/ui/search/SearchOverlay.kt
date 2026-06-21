@@ -56,6 +56,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import site.tapiz.student.data.model.Subject
 import site.tapiz.student.ui.components.EmptyState
+import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
 import site.tapiz.student.ui.theme.Motion
@@ -163,6 +164,9 @@ fun SearchOverlay(
                         modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
                         contentPadding = PaddingValues(vertical = 8.dp),
                     ) {
+                        state.error?.let { message ->
+                            item { ErrorBanner(message, Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) }
+                        }
                         when {
                             !state.hasQuery -> item {
                                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -174,6 +178,7 @@ fun SearchOverlay(
                                     CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
                                 }
                             }
+                            state.error != null && state.isEmpty -> Unit
                             state.isEmpty -> item {
                                 Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
                                     EmptyState("Nema rezultata", "Ništa ne odgovara pretrazi.")
