@@ -49,6 +49,7 @@ import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.SkeletonList
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
+import site.tapiz.student.ui.theme.Motion
 
 /**
  * Notifications as a bottom-sheet overlay (not a full route): a dimmed,
@@ -68,7 +69,11 @@ fun NotificationsOverlay(
     // Reload each time it opens so the list (and the bell badge) are fresh.
     LaunchedEffect(visible) { if (visible) vm.load() }
 
-    AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut()) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(Motion.enterTween(Motion.Normal)),
+        exit = fadeOut(Motion.exitTween(Motion.Fast)),
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -77,8 +82,10 @@ fun NotificationsOverlay(
         ) {
             AnimatedVisibility(
                 visible = visible,
-                enter = slideInVertically { it } + fadeIn(),
-                exit = slideOutVertically { it } + fadeOut(),
+                enter = slideInVertically(Motion.offsetSpring) { it } +
+                    fadeIn(Motion.enterTween(Motion.Normal)),
+                exit = slideOutVertically(Motion.exitTween(Motion.Normal)) { it } +
+                    fadeOut(Motion.exitTween(Motion.Fast)),
                 modifier = Modifier.align(Alignment.BottomCenter),
             ) {
                 Column(

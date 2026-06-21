@@ -4,8 +4,6 @@ import site.tapiz.student.ui.theme.AppColors
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +27,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import site.tapiz.student.ui.components.clickableNoRipple
+import site.tapiz.student.ui.theme.Motion
 
 /**
  * Floating pill tab bar in the Soft / iOS look: a solid rounded surface with a
@@ -62,7 +61,7 @@ fun GlassBottomBar(
             // Animate the pill's share of the row so it grows/shrinks smoothly.
             val weight by animateFloatAsState(
                 targetValue = if (selected) 1.75f else 1f,
-                animationSpec = spring(dampingRatio = 0.78f, stiffness = 420f),
+                animationSpec = Motion.tabPillSpring(),
                 label = "tabWeight",
             )
             TabPill(
@@ -86,12 +85,12 @@ private fun TabPill(
     val activeSurface = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.22f else 0.14f)
     val bg by animateColorAsState(
         if (selected) activeSurface else Color.Transparent,
-        animationSpec = tween(220),
+        animationSpec = Motion.enterTween(Motion.Normal),
         label = "tabBg",
     )
     val fg by animateColorAsState(
         if (selected) AppColors.primary else AppColors.textSecondary,
-        animationSpec = tween(180),
+        animationSpec = Motion.enterTween(180),
         label = "tabFg",
     )
 
