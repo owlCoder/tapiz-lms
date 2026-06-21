@@ -1,7 +1,6 @@
 package site.tapiz.student.ui.navigation
 
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -46,6 +45,7 @@ import site.tapiz.student.ui.settings.SecurityScreen
 import site.tapiz.student.ui.settings.SettingsScreen
 import site.tapiz.student.ui.subjects.SubjectDetailScreen
 import site.tapiz.student.ui.subjects.SubjectsScreen
+import site.tapiz.student.ui.theme.Motion
 
 /**
  * The authenticated area: four tabs behind a floating glass bar, plus a
@@ -93,7 +93,7 @@ fun MainScaffold(
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
         targetValue = if (searchOpen || notifOpen) 14.dp else 0.dp,
-        animationSpec = tween(200),
+        animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
 
@@ -104,9 +104,9 @@ fun MainScaffold(
             modifier = Modifier.fillMaxSize().blur(backdropBlur),
             // Smooth tab change: gentle fade + slight upward rise + scale-in.
             enterTransition = {
-                fadeIn(tween(260)) + slideInVertically(tween(260)) { it / 14 } + scaleIn(tween(260), initialScale = 0.985f)
+                fadeIn(Motion.enterTween(Motion.Normal)) + slideInVertically(Motion.enterTween(Motion.Normal)) { it / 14 } + scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.985f)
             },
-            exitTransition = { fadeOut(tween(160)) },
+            exitTransition = { fadeOut(Motion.exitTween(Motion.Fast)) },
         ) {
             composable(Routes.HOME) {
                 HomeScreen(
@@ -136,10 +136,10 @@ fun MainScaffold(
             }
             composable(
                 Routes.ABOUT,
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) {
                 AboutScreen(onBack = { navController.popBackStack() })
             }
@@ -147,10 +147,10 @@ fun MainScaffold(
             // Ecosystem news — opens from the Home "Novosti" section.
             composable(
                 Routes.NEWS,
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) {
                 NewsScreen(onBack = { navController.popBackStack() })
             }
@@ -158,10 +158,10 @@ fun MainScaffold(
             // Moji poeni (score sheets) — opens from a Home quick action.
             composable(
                 Routes.SCORES,
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) {
                 ScoresScreen(onBack = { navController.popBackStack() })
             }
@@ -169,10 +169,10 @@ fun MainScaffold(
             // Change password — opens from Settings.
             composable(
                 Routes.CHANGE_PASSWORD,
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) {
                 ChangePasswordScreen(onBack = { navController.popBackStack() })
             }
@@ -180,10 +180,10 @@ fun MainScaffold(
             // Account security — 2FA, TOTP, deactivate.
             composable(
                 Routes.SECURITY,
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) {
                 SecurityScreen(
                     onBack = { navController.popBackStack() },
@@ -195,10 +195,10 @@ fun MainScaffold(
             // it slides in like a detail screen.
             composable(
                 Routes.PROFILE,
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) {
                 ProfileScreen(onLoggedOut = onLoggedOut, onBack = { navController.popBackStack() })
             }
@@ -211,12 +211,12 @@ fun MainScaffold(
                 ),
                 // Detail slides in from the right, back slides out.
                 enterTransition = {
-                    slideInHorizontally(tween(280)) { it } + fadeIn(tween(280))
+                    slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280))
                 },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
                 popExitTransition = {
-                    slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260))
+                    slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260))
                 },
             ) { entry ->
                 SubjectDetailScreen(
@@ -230,10 +230,10 @@ fun MainScaffold(
             composable(
                 route = Routes.QUIZ_ATTEMPT,
                 arguments = listOf(navArgument("quizId") { type = NavType.IntType }),
-                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
-                exitTransition = { fadeOut(tween(180)) },
-                popEnterTransition = { fadeIn(tween(180)) },
-                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) { entry ->
                 QuizAttemptScreen(
                     quizId = entry.arguments?.getInt("quizId") ?: 0,

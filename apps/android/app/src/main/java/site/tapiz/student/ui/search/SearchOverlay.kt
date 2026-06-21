@@ -58,6 +58,7 @@ import site.tapiz.student.data.model.Subject
 import site.tapiz.student.ui.components.EmptyState
 import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.theme.AppColors
+import site.tapiz.student.ui.theme.Motion
 
 /**
  * Command-palette-style search overlay (à la the web CommandPalette): a dimmed
@@ -86,7 +87,11 @@ fun SearchOverlay(
         }
     }
 
-    AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut()) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(Motion.enterTween(Motion.Normal)),
+        exit = fadeOut(Motion.exitTween(Motion.Fast)),
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -98,8 +103,11 @@ fun SearchOverlay(
         ) {
             AnimatedVisibility(
                 visible = visible,
-                enter = fadeIn() + slideInVertically { -it / 6 } + scaleIn(initialScale = 0.96f),
-                exit = fadeOut() + scaleOut(targetScale = 0.96f),
+                enter = fadeIn(Motion.enterTween(Motion.Normal)) +
+                    slideInVertically(Motion.offsetSpring) { -it / 6 } +
+                    scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.96f),
+                exit = fadeOut(Motion.exitTween(Motion.Fast)) +
+                    scaleOut(Motion.exitTween(Motion.Fast), targetScale = 0.96f),
             ) {
                 // The panel itself swallows clicks so taps inside don't dismiss.
                 Column(

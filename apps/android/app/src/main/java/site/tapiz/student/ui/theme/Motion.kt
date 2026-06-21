@@ -40,6 +40,14 @@ object Motion {
     fun <T> snappySpring(): FiniteAnimationSpec<T> =
         spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium)
 
+    /** Lively press-feedback spring — low damping, high stiffness for a quick scale pop. */
+    fun <T> pressSpring(): FiniteAnimationSpec<T> =
+        spring(dampingRatio = 0.45f, stiffness = 600f)
+
+    /** Weighty spring for the bottom-bar active pill growing/shrinking its row share. */
+    fun <T> tabPillSpring(): FiniteAnimationSpec<T> =
+        spring(dampingRatio = 0.78f, stiffness = 420f)
+
     /** Spring tuned for IntOffset slides (panels, sheets). */
     val offsetSpring: FiniteAnimationSpec<IntOffset> =
         spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)
