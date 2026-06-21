@@ -80,6 +80,7 @@ fun HomeScreen(
     onAvatar: () -> Unit,
     onOpenNews: () -> Unit,
     onGoScores: () -> Unit,
+    onSearch: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
     newsVm: site.tapiz.student.ui.news.NewsViewModel = hiltViewModel(),
 ) {
@@ -107,6 +108,7 @@ fun HomeScreen(
             AppTopBar(
                 userName = displayName,
                 notificationCount = notificationCount,
+                onSearch = onSearch,
                 onNotifications = onNotifications,
                 onAvatar = onAvatar,
             )

@@ -1,5 +1,6 @@
 package site.tapiz.student.ui.navigation
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -14,8 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,6 +40,7 @@ import site.tapiz.student.ui.notifications.NotificationsScreen
 import site.tapiz.student.ui.profile.ProfileScreen
 import site.tapiz.student.ui.quiz.QuizAttemptScreen
 import site.tapiz.student.ui.scores.ScoresScreen
+import site.tapiz.student.ui.search.SearchOverlay
 import site.tapiz.student.ui.settings.AboutScreen
 import site.tapiz.student.ui.settings.SecurityScreen
 import site.tapiz.student.ui.settings.SettingsScreen
@@ -58,6 +64,9 @@ fun MainScaffold(
     val showBar = currentRoute in TabItem.entries.map { it.route }
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
 
+    // Command-palette search overlay (opened from the Home top-bar icon).
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
+
     // Refresh the bell badge whenever we return to a tab (e.g. after viewing /
     // marking notifications) so it reflects the latest unread state.
     LaunchedEffect(currentRoute) { if (currentRoute != null) badgeVm.refresh() }
@@ -76,11 +85,20 @@ fun MainScaffold(
         }
     }
 
+    // Soft blur on everything behind the search overlay, animated in/out so the
+    // command palette feels like it floats above a frosted backdrop (blur is a
+    // no-op below API 31, where it simply stays sharp).
+    val backdropBlur by animateDpAsState(
+        targetValue = if (searchOpen) 14.dp else 0.dp,
+        animationSpec = tween(200),
+        label = "searchBackdropBlur",
+    )
+
     Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().blur(backdropBlur),
             // Smooth tab change: gentle fade + slight upward rise + scale-in.
             enterTransition = {
                 fadeIn(tween(260)) + slideInVertically(tween(260)) { it / 14 } + scaleIn(tween(260), initialScale = 0.985f)
@@ -99,6 +117,7 @@ fun MainScaffold(
                     onAvatar = { navController.navigate(Routes.PROFILE) },
                     onOpenNews = { navController.navigate(Routes.NEWS) },
                     onGoScores = { navController.navigate(Routes.SCORES) },
+                    onSearch = { searchOpen = true },
                 )
             }
             composable(Routes.SUBJECTS) {
@@ -239,8 +258,16 @@ fun MainScaffold(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = 12.dp),
+                    .padding(bottom = 12.dp)
+                    .blur(backdropBlur),
             )
         }
+
+        // Command-palette search — drops over everything, dims the background.
+        SearchOverlay(
+            visible = searchOpen,
+            onDismiss = { searchOpen = false },
+            onOpenSubject = { openSubject(it.id, it.name) },
+        )
     }
 }
