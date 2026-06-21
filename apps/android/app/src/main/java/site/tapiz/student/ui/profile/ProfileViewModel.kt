@@ -47,6 +47,16 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
+    /** Bypass the cache (pull-to-refresh / explicit refresh). */
+    fun refresh() {
+        viewModelScope.launch {
+            when (val r = repo.refreshProfile()) {
+                is Outcome.Success -> _state.update { it.copy(loading = false, profile = r.data) }
+                is Outcome.Failure -> _state.update { it.copy(error = r.message) }
+            }
+        }
+    }
+
     fun startEdit() {
         val p = _state.value.profile ?: return
         _state.update {

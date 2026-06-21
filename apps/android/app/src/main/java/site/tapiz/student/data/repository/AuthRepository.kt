@@ -34,6 +34,10 @@ class AuthRepository @Inject constructor(
     private val quizRepository: QuizRepository,
     private val scoreRepository: ScoreRepository,
 ) {
+    // Profile changes rarely; cache it so re-opening the Profile screen doesn't
+    // re-hit the API every time (the VM is recreated on each navigation).
+    private val profileCache = site.tapiz.student.core.TtlCache<String, StudentProfile>(ttlMillis = 300_000)
+
     val token: Flow<String?> = tokenStore.token
     val displayName: Flow<String?> = tokenStore.displayName
 
@@ -69,11 +73,18 @@ class AuthRepository @Inject constructor(
             is Outcome.Failure -> r
         }
 
-    suspend fun profile(): Outcome<StudentProfile> = apiCall { api.studentProfile() }
+    suspend fun profile(): Outcome<StudentProfile> =
+        profileCache.getOrLoad("me") { apiCall { api.studentProfile() } }
+
+    /** Force a fresh profile fetch (pull-to-refresh). */
+    suspend fun refreshProfile(): Outcome<StudentProfile> {
+        profileCache.invalidate("me")
+        return profile()
+    }
 
     suspend fun updateProfile(firstName: String, lastName: String, grupa: Int?): Outcome<Unit> =
         when (val r = apiCall { api.updateStudentProfile(UpdateStudentProfileRequest(firstName.trim(), lastName.trim(), grupa)) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Success -> { profileCache.invalidate("me"); Outcome.Success(Unit) }
             is Outcome.Failure -> r
         }
 
@@ -130,6 +141,7 @@ class AuthRepository @Inject constructor(
         officeHoursRepository.clearCache()
         quizRepository.clearCache()
         scoreRepository.clearCache()
+        profileCache.clear()
         tokenStore.clear()
     }
 }
