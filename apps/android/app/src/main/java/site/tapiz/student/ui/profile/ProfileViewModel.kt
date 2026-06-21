@@ -17,8 +17,7 @@ data class ProfileUiState(
     val loading: Boolean = true,
     val profile: StudentProfile? = null,
     val error: String? = null,
-    // Inline edit.
-    val editing: Boolean = false,
+    // The form is always editable; these hold the current field values.
     val saving: Boolean = false,
     val editFirstName: String = "",
     val editLastName: String = "",
@@ -41,7 +40,7 @@ class ProfileViewModel @Inject constructor(
         _state.update { it.copy(loading = true, error = null) }
         viewModelScope.launch {
             when (val r = repo.profile()) {
-                is Outcome.Success -> _state.update { it.copy(loading = false, profile = r.data) }
+                is Outcome.Success -> _state.update { it.seeded(r.data) }
                 is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }
             }
         }
@@ -51,26 +50,38 @@ class ProfileViewModel @Inject constructor(
     fun refresh() {
         viewModelScope.launch {
             when (val r = repo.refreshProfile()) {
-                is Outcome.Success -> _state.update { it.copy(loading = false, profile = r.data) }
+                is Outcome.Success -> _state.update { it.seeded(r.data) }
                 is Outcome.Failure -> _state.update { it.copy(error = r.message) }
             }
         }
     }
 
-    fun startEdit() {
+    /**
+     * The form is always editable (no separate view/edit toggle), so every load
+     * seeds the editable fields from the freshly fetched profile.
+     */
+    private fun ProfileUiState.seeded(p: StudentProfile) = copy(
+        loading = false,
+        profile = p,
+        saveError = null,
+        editFirstName = p.firstName.orEmpty(),
+        editLastName = p.lastName.orEmpty(),
+        editGrupa = p.grupa?.toString().orEmpty(),
+    )
+
+    /** Discard local edits, restoring the fields to the loaded profile. */
+    fun resetEdits() {
         val p = _state.value.profile ?: return
-        _state.update {
-            it.copy(
-                editing = true,
-                saveError = null,
-                editFirstName = p.firstName.orEmpty(),
-                editLastName = p.lastName.orEmpty(),
-                editGrupa = p.grupa?.toString().orEmpty(),
-            )
-        }
+        _state.update { it.seeded(p) }
     }
 
-    fun cancelEdit() = _state.update { it.copy(editing = false, saveError = null) }
+    /** True when the form differs from the saved profile (enables "Sačuvaj"). */
+    fun isDirty(s: ProfileUiState): Boolean {
+        val p = s.profile ?: return false
+        return s.editFirstName != p.firstName.orEmpty() ||
+            s.editLastName != p.lastName.orEmpty() ||
+            s.editGrupa != p.grupa?.toString().orEmpty()
+    }
 
     fun setEditFirstName(v: String) = _state.update { it.copy(editFirstName = v, saveError = null) }
     fun setEditLastName(v: String) = _state.update { it.copy(editLastName = v, saveError = null) }
@@ -89,7 +100,7 @@ class ProfileViewModel @Inject constructor(
             val grupa = s.editGrupa.trim().toIntOrNull()
             when (val r = repo.updateProfile(s.editFirstName, s.editLastName, grupa)) {
                 is Outcome.Success -> {
-                    _state.update { it.copy(saving = false, editing = false, message = "Profil ažuriran") }
+                    _state.update { it.copy(saving = false, message = "Profil ažuriran") }
                     load()
                 }
                 is Outcome.Failure -> _state.update { it.copy(saving = false, saveError = r.message) }

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,7 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,10 +42,10 @@ import site.tapiz.student.ui.components.AppTopBar
 import site.tapiz.student.ui.components.ErrorBanner
 import site.tapiz.student.ui.components.GlassButton
 import site.tapiz.student.ui.components.GlassCard
+import site.tapiz.student.ui.components.GlassDangerButton
 import site.tapiz.student.ui.components.GlassGhostButton
 import site.tapiz.student.ui.components.GlassTextField
 import site.tapiz.student.ui.components.LocalToast
-import site.tapiz.student.ui.components.clickableNoRipple
 import site.tapiz.student.ui.components.SkeletonList
 
 @Composable
@@ -128,61 +126,48 @@ private fun ProfileContent(state: ProfileUiState, vm: ProfileViewModel, onLogged
     }
     Spacer(Modifier.height(24.dp))
 
-    // Account details (this endpoint returns email / name / group / created date).
+    // Account details — always editable (no separate view/edit toggle), so the
+    // student lands straight on the form and just hits "Sačuvaj" to persist.
+    val dirty = vm.isDirty(state)
     GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(if (state.editing) 14.dp else 12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle("Nalog")
-                Spacer(Modifier.weight(1f))
-                if (!state.editing) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(AppColors.accentSoft)
-                            .clickableNoRipple(vm::startEdit)
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Icons.Outlined.Edit, contentDescription = "Izmeni", tint = AppColors.primary, modifier = Modifier.size(15.dp))
-                        Spacer(Modifier.width(5.dp))
-                        Text("Izmeni", style = MaterialTheme.typography.labelLarge, color = AppColors.primary, fontWeight = FontWeight.SemiBold)
-                    }
-                }
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            SectionTitle("Nalog")
+            LabeledField("Ime") {
+                GlassTextField(state.editFirstName, vm::setEditFirstName, "Ime")
             }
-
-            if (state.editing) {
-                LabeledField("Ime") {
-                    GlassTextField(state.editFirstName, vm::setEditFirstName, "Ime")
+            LabeledField("Prezime") {
+                GlassTextField(state.editLastName, vm::setEditLastName, "Prezime")
+            }
+            LabeledField("Grupa") {
+                GlassTextField(state.editGrupa, vm::setEditGrupa, "Grupa", keyboardType = KeyboardType.Number)
+            }
+            // Email is set at registration and not editable here — show it as a
+            // calm, locked read-only row instead of a jammed inline label.
+            LabeledField("Email") {
+                ReadOnlyValue(profile.email)
+            }
+            state.saveError?.let { ErrorBanner(it) }
+            Spacer(Modifier.height(2.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                // Reset is only meaningful once the form has unsaved changes.
+                if (dirty) {
+                    GlassGhostButton(text = "Poništi", onClick = vm::resetEdits, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
                 }
-                LabeledField("Prezime") {
-                    GlassTextField(state.editLastName, vm::setEditLastName, "Prezime")
-                }
-                LabeledField("Grupa") {
-                    GlassTextField(state.editGrupa, vm::setEditGrupa, "Grupa", keyboardType = KeyboardType.Number)
-                }
-                // Email is set at registration and not editable here — show it as a
-                // calm, locked read-only row instead of a jammed inline label.
-                LabeledField("Email") {
-                    ReadOnlyValue(profile.email)
-                }
-                state.saveError?.let { ErrorBanner(it) }
-                Spacer(Modifier.height(2.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    GlassGhostButton(text = "Otkaži", onClick = vm::cancelEdit, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
-                    GlassButton(text = "Sačuvaj", onClick = vm::saveProfile, loading = state.saving, loadingText = "Čuvanje…", icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
-                }
-            } else {
-                InfoRow("Ime", profile.firstName)
-                InfoRow("Prezime", profile.lastName)
-                InfoRow("Email", profile.email)
-                InfoRow("Grupa", profile.grupa?.toString())
-                InfoRow("Član od", profile.createdAt?.take(10))
+                GlassButton(
+                    text = "Sačuvaj promene",
+                    onClick = vm::saveProfile,
+                    enabled = dirty,
+                    loading = state.saving,
+                    loadingText = "Čuvanje…",
+                    icon = Icons.Outlined.Check,
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
     }
 
     Spacer(Modifier.height(20.dp))
-    GlassGhostButton(text = "Odjavi se", onClick = { vm.logout(onLoggedOut) }, icon = Icons.AutoMirrored.Outlined.Logout)
+    GlassDangerButton(text = "Odjavi se", onClick = { vm.logout(onLoggedOut) }, icon = Icons.AutoMirrored.Outlined.Logout)
     Spacer(Modifier.height(24.dp))
 }
 
@@ -218,26 +203,3 @@ private fun ReadOnlyValue(value: String?) {
     }
 }
 
-@Composable
-private fun InfoRow(label: String, value: String?) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.Top,
-    ) {
-        Text(
-            label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = AppColors.textMuted,
-            modifier = Modifier.width(96.dp),
-        )
-        // Value takes the remaining width and wraps instead of being clipped.
-        Text(
-            value?.takeIf { it.isNotBlank() } ?: "—",
-            style = MaterialTheme.typography.bodyMedium,
-            color = AppColors.textPrimary,
-            textAlign = TextAlign.End,
-            modifier = Modifier.weight(1f),
-        )
-    }
-}

@@ -126,6 +126,39 @@ fun GlassGhostButton(
 }
 
 /**
+ * Destructive action — soft coral pill with a leading [icon] + label. Same slim
+ * geometry as the other buttons; tinted coral (the danger token) so actions like
+ * "Odjavi se" read clearly as a step away from the happy path without shouting.
+ */
+@Composable
+fun GlassDangerButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
+) {
+    val c = AppColors
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .pressScale(0.985f)
+            .clip(shape)
+            .background(c.coral.copy(alpha = 0.14f))
+            .border(1.dp, c.coral.copy(alpha = 0.30f), shape)
+            .clickableNoRipple(onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, tint = c.coral, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(text, color = c.coral, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+/**
  * A small 3-segment password-strength meter (0 = empty, 1 weak … 3 strong).
  * Segments fill and warm from coral → primary as the score rises.
  */
