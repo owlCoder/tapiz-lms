@@ -8,8 +8,14 @@ import site.tapiz.student.data.model.ChangePasswordRequest
 import site.tapiz.student.data.model.ConfirmPasswordResetRequest
 import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
+import site.tapiz.student.data.model.DeactivateAccountRequest
 import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
+import site.tapiz.student.data.model.Toggle2faRequest
+import site.tapiz.student.data.model.TotpConfirmRequest
+import site.tapiz.student.data.model.TotpConfirmResponse
+import site.tapiz.student.data.model.TotpSetup
+import site.tapiz.student.data.model.TwoFactorStatus
 import site.tapiz.student.data.model.UpdateStudentProfileRequest
 import site.tapiz.student.data.model.StudentProfile
 import site.tapiz.student.data.model.Verify2faRequest
@@ -84,6 +90,26 @@ class AuthRepository @Inject constructor(
 
     suspend fun confirmPasswordReset(token: String, new: String): Outcome<Unit> =
         when (val r = apiCall { api.confirmPasswordReset(ConfirmPasswordResetRequest(token.trim(), new)) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
+
+    // ── 2FA ──────────────────────────────────────────────────────────────────
+    suspend fun twoFactorStatus(): Outcome<TwoFactorStatus> = apiCall { api.twoFactorStatus() }
+
+    suspend fun toggle2fa(enabled: Boolean, method: String?): Outcome<Unit> =
+        when (val r = apiCall { api.toggle2fa(Toggle2faRequest(enabled, method)) }) {
+            is Outcome.Success -> Outcome.Success(Unit)
+            is Outcome.Failure -> r
+        }
+
+    suspend fun initTotp(): Outcome<TotpSetup> = apiCall { api.initTotp() }
+
+    suspend fun confirmTotp(code: String): Outcome<TotpConfirmResponse> =
+        apiCall { api.confirmTotp(TotpConfirmRequest(code.trim())) }
+
+    suspend fun deactivateAccount(password: String): Outcome<Unit> =
+        when (val r = apiCall { api.deactivateAccount(DeactivateAccountRequest(password)) }) {
             is Outcome.Success -> Outcome.Success(Unit)
             is Outcome.Failure -> r
         }

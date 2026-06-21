@@ -11,6 +11,7 @@ import retrofit2.http.Query
 import retrofit2.http.Streaming
 import site.tapiz.student.data.model.ChangePasswordRequest
 import site.tapiz.student.data.model.ConfirmPasswordResetRequest
+import site.tapiz.student.data.model.DeactivateAccountRequest
 import site.tapiz.student.data.model.LoginRequest
 import site.tapiz.student.data.model.LoginResponse
 import site.tapiz.student.data.model.Material
@@ -32,6 +33,11 @@ import site.tapiz.student.data.model.RegisterRequest
 import site.tapiz.student.data.model.RequestPasswordResetRequest
 import site.tapiz.student.data.model.ScanRequest
 import site.tapiz.student.data.model.StudyProgram
+import site.tapiz.student.data.model.Toggle2faRequest
+import site.tapiz.student.data.model.TotpConfirmRequest
+import site.tapiz.student.data.model.TotpConfirmResponse
+import site.tapiz.student.data.model.TotpSetup
+import site.tapiz.student.data.model.TwoFactorStatus
 import site.tapiz.student.data.model.University
 import site.tapiz.student.data.model.UpdateStudentProfileRequest
 import site.tapiz.student.data.model.Session
@@ -73,6 +79,23 @@ interface TapizApi {
 
     @POST("auth/confirm-password-reset")
     suspend fun confirmPasswordReset(@Body body: ConfirmPasswordResetRequest): MessageResponse
+
+    // ---- 2FA / TOTP ----
+    @GET("auth/2fa-status")
+    suspend fun twoFactorStatus(): TwoFactorStatus
+
+    @POST("auth/toggle-2fa")
+    suspend fun toggle2fa(@Body body: Toggle2faRequest): MessageResponse
+
+    @POST("auth/2fa/totp/init")
+    suspend fun initTotp(): TotpSetup
+
+    @POST("auth/2fa/totp/confirm")
+    suspend fun confirmTotp(@Body body: TotpConfirmRequest): TotpConfirmResponse
+
+    // ---- Account ----
+    @POST("auth/deactivate-student-account")
+    suspend fun deactivateAccount(@Body body: DeactivateAccountRequest): MessageResponse
 
     // ---- Subjects ----
     @GET("subjects/enrolled")

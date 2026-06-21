@@ -97,5 +97,46 @@ data class ConfirmPasswordResetRequest(
     val newPassword: String,
 )
 
+/** `GET /auth/2fa-status`. */
+@Serializable
+data class TwoFactorStatus(
+    val enabled: Boolean = false,
+    val method: String? = null,        // "email" | "totp"
+)
+
+/** Body for `POST /auth/toggle-2fa`. */
+@Serializable
+data class Toggle2faRequest(
+    val enabled: Boolean,
+    val method: String? = null,
+)
+
+/** `POST /auth/2fa/totp/init` → secret + provisioning URI + recovery codes. */
+@Serializable
+data class TotpSetup(
+    val otpauthUrl: String = "",
+    val secret: String = "",
+    val recoveryCodes: List<String> = emptyList(),
+)
+
+/** Body for `POST /auth/2fa/totp/confirm`. */
+@Serializable
+data class TotpConfirmRequest(
+    val totpCode: String,
+)
+
+/** `POST /auth/2fa/totp/confirm` → recovery codes + message. */
+@Serializable
+data class TotpConfirmResponse(
+    val recoveryCodes: List<String> = emptyList(),
+    val message: String? = null,
+)
+
+/** Body for `POST /auth/deactivate-student-account`. */
+@Serializable
+data class DeactivateAccountRequest(
+    val password: String,
+)
+
 @Serializable
 data class MessageResponse(val message: String? = null)

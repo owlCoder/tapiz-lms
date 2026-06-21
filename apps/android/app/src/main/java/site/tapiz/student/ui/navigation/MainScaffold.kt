@@ -35,6 +35,7 @@ import site.tapiz.student.ui.notifications.NotificationsScreen
 import site.tapiz.student.ui.profile.ProfileScreen
 import site.tapiz.student.ui.quiz.QuizAttemptScreen
 import site.tapiz.student.ui.settings.ChangelogScreen
+import site.tapiz.student.ui.settings.SecurityScreen
 import site.tapiz.student.ui.settings.SettingsScreen
 import site.tapiz.student.ui.subjects.SubjectDetailScreen
 import site.tapiz.student.ui.subjects.SubjectsScreen
@@ -106,6 +107,7 @@ fun MainScaffold(
                 SettingsScreen(
                     onOpenChangelog = { navController.navigate(Routes.CHANGELOG) },
                     onChangePassword = { navController.navigate(Routes.CHANGE_PASSWORD) },
+                    onOpenSecurity = { navController.navigate(Routes.SECURITY) },
                 )
             }
             composable(
@@ -149,6 +151,20 @@ fun MainScaffold(
                 popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
             ) {
                 ChangePasswordScreen(onBack = { navController.popBackStack() })
+            }
+
+            // Account security — 2FA, TOTP, deactivate.
+            composable(
+                Routes.SECURITY,
+                enterTransition = { slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(180)) },
+                popExitTransition = { slideOutHorizontally(tween(260)) { it } + fadeOut(tween(260)) },
+            ) {
+                SecurityScreen(
+                    onBack = { navController.popBackStack() },
+                    onDeactivated = onLoggedOut,
+                )
             }
 
             // Profile is NOT a tab — it opens from the avatar in the top bar, so

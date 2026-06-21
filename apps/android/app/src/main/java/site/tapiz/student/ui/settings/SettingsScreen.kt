@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Password
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -64,6 +65,7 @@ private val ThemePref.icon: ImageVector
 fun SettingsScreen(
     onOpenChangelog: () -> Unit,
     onChangePassword: () -> Unit,
+    onOpenSecurity: () -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsState()
@@ -102,6 +104,14 @@ fun SettingsScreen(
                 title = "Promena lozinke",
                 subtitle = "Ažuriraj lozinku svog naloga",
                 onClick = onChangePassword,
+            )
+        }
+        item {
+            NavRow(
+                icon = Icons.Outlined.Security,
+                title = "2FA i nalog",
+                subtitle = "Dvofaktorska zaštita i deaktivacija",
+                onClick = onOpenSecurity,
             )
         }
 

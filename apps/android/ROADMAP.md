@@ -56,8 +56,11 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
   answered counter, per-question result breakdown).
 - [x] **Edit profile** — `PATCH /auth/student-profile`; inline edit (Izmeni) on
   Profile for ime/prezime/grupa with save/cancel, toast on success.
-- [ ] **2FA management** — toggle + TOTP setup (`/auth/toggle-2fa`, `/auth/2fa/totp/init|confirm`).
-- [ ] **Deactivate account** — `POST /auth/deactivate-student-account`.
+- [x] **2FA management** — `GET /auth/2fa-status`, `/toggle-2fa`, TOTP
+  `init`/`confirm`; Settings → "2FA i nalog" (SecurityScreen): email-2FA switch,
+  TOTP setup (secret + recovery codes + confirm).
+- [x] **Deactivate account** — `POST /auth/deactivate-student-account`;
+  password-confirmed "Opasna zona" on SecurityScreen → logout.
 - [ ] **Search** — across subjects/materials.
 - [ ] **Pull-to-refresh** on list screens (currently refresh-on-resume only).
 
