@@ -14,11 +14,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Password
-import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,7 +31,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import rs.tapizlms.app.data.repository.AuthRepository
 import rs.tapizlms.app.ui.components.GlassDangerButton
-import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SettingsNavRow
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.gating.LocalEntitlements
@@ -55,10 +52,11 @@ class AssistantAccountViewModel @Inject constructor(
 }
 
 /**
- * Assistant identity sheet, opened from the dashboard avatar — the assistant twin
- * of the student [rs.tapizlms.app.ui.profile.ProfileOverlay]. Shows the identity
- * header, a plan line, account shortcuts (password / 2FA), and a working logout.
- * Reuses the canonical [SheetOverlay] chrome so it matches the student exactly.
+ * Assistant "Profil" sheet, opened from the dashboard avatar. Mirrors the student
+ * profile overlay's chrome and identity header, but the assistant has no editable
+ * student-profile endpoint (`auth/student-profile` is student-only → 403), so this
+ * shows the identity + the account actions that DO work: change password, 2FA, and
+ * a working logout. (Same [SheetOverlay] look as the student.)
  */
 @Composable
 fun AssistantProfileOverlay(
@@ -77,7 +75,7 @@ fun AssistantProfileOverlay(
         .joinToString("")
         .ifBlank { "?" }
 
-    SheetOverlay(visible = visible, title = "Nalog", onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(visible = visible, title = "Profil", onDismiss = onDismiss, heightFraction = null) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -112,15 +110,8 @@ fun AssistantProfileOverlay(
                 textAlign = TextAlign.Center,
             )
 
-            Spacer(Modifier.height(20.dp))
-            SectionHeader("Licenca", Icons.Outlined.WorkspacePremium, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(10.dp))
-            LicenseCard(entitlements)
-
-            Spacer(Modifier.height(18.dp))
-            SectionHeader("Sigurnost", Icons.Outlined.Lock, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(10.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Spacer(Modifier.height(22.dp))
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 SettingsNavRow(
                     icon = Icons.Outlined.Password,
                     title = "Promena lozinke",

@@ -110,7 +110,6 @@ internal fun AssistantScaffold(
                     onOpenSubject = { openSubject(it.id, it.name) },
                     onOpenAttendance = { selectTab(Routes.A_ATTENDANCE) },
                     onAvatar = { profileOpen = true },
-                    onShowHelp = { helpInfo = it },
                 )
             }
             composable(Routes.A_SUBJECTS) {
@@ -234,7 +233,9 @@ internal fun AssistantScaffold(
             )
         }
 
-        // Account sheet (from the dashboard avatar) — holds the working logout.
+        // Profile sheet (from the dashboard avatar): identity + account actions +
+        // working logout. The assistant has no editable student-profile endpoint, so
+        // this is identity + actions rather than the student's editable form.
         AssistantProfileOverlay(
             visible = profileOpen,
             displayName = displayName,
@@ -244,7 +245,7 @@ internal fun AssistantScaffold(
             onLoggedOut = onLoggedOut,
         )
 
-        // Change-password bottom-sheet (from settings/profile) + gated-feature upsell.
+        // Change-password bottom-sheet (from settings) + gated-feature upsell.
         ChangePasswordOverlay(visible = changePasswordOpen, onDismiss = { changePasswordOpen = false })
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
 
