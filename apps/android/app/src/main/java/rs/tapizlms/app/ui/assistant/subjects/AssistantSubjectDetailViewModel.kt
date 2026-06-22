@@ -18,6 +18,7 @@ import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.model.UpdateSubjectRequest
 import rs.tapizlms.app.data.repository.AssistantAttendanceRepository
 import rs.tapizlms.app.data.repository.AssistantSubjectsRepository
+import rs.tapizlms.app.data.repository.toUnit
 import javax.inject.Inject
 
 data class AssistantSubjectDetailUiState(
@@ -82,7 +83,7 @@ class AssistantSubjectDetailViewModel @Inject constructor(
 
     fun consumeMessage() = _state.update { it.copy(message = null) }
 
-    fun save(req: UpdateSubjectRequest) = mutate("Predmet sačuvan") { repo.updateSubject(subjectId, req).toUnitOutcome() }
+    fun save(req: UpdateSubjectRequest) = mutate("Predmet sačuvan") { repo.updateSubject(subjectId, req).toUnit() }
 
     fun archive(onArchived: () -> Unit) = mutate("Predmet arhiviran", onDone = onArchived) { repo.archiveSubject(subjectId) }
 
@@ -121,8 +122,8 @@ class AssistantSubjectDetailViewModel @Inject constructor(
         val ids = _state.value.selectedToEnroll.toList()
         if (ids.isEmpty()) return
         mutate(onDone = { resetPicker(); onDone() }, successText = "Upisano ${ids.size} studenata") {
-            val result = if (ids.size == 1) repo.enroll(subjectId, ids.first()).toUnitOutcome()
-            else repo.enrollBulk(subjectId, ids).toUnitOutcome()
+            val result = if (ids.size == 1) repo.enroll(subjectId, ids.first()).toUnit()
+            else repo.enrollBulk(subjectId, ids).toUnit()
             result.also { if (it is Outcome.Success) reloadRoster() }
         }
     }
@@ -149,9 +150,4 @@ class AssistantSubjectDetailViewModel @Inject constructor(
             }
         }
     }
-}
-
-private fun <T> Outcome<T>.toUnitOutcome(): Outcome<Unit> = when (this) {
-    is Outcome.Success -> Outcome.Success(Unit)
-    is Outcome.Failure -> this
 }

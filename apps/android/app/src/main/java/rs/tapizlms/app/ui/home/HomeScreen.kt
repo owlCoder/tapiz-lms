@@ -65,6 +65,7 @@ import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
+import rs.tapizlms.app.ui.components.NoticeBanner
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SectionHeader
@@ -121,6 +122,7 @@ fun HomeScreen(
             )
         }
         state.error?.let { message -> item { ErrorBanner(message) } }
+        state.notice?.let { message -> item { NoticeBanner(message) } }
         item {
             Column {
                 Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)

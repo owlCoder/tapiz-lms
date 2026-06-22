@@ -26,7 +26,7 @@ import javax.inject.Singleton
 class AssistantSubjectsRepository @Inject constructor(
     private val api: AssistantApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val subjectsCache = TtlCache<Boolean, List<Subject>>(ttlMillis = 120_000)
     private val rosterCache = TtlCache<Int, List<EnrolledStudent>>(ttlMillis = 120_000)
 
@@ -82,7 +82,7 @@ class AssistantSubjectsRepository @Inject constructor(
         offlineCache.invalidate("assistant:roster:$subjectId")
     }
 
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         subjectsCache.clear()
         rosterCache.clear()
     }

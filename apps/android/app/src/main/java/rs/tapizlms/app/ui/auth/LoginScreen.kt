@@ -153,7 +153,7 @@ fun LoginScreen(
                                 onEmailChange = { email = it; vm.clearError() },
                                 error = state.error,
                                 onNext = {
-                                    if (email.isBlank()) vm.showError("Unesite email.")
+                                    if (email.isBlank()) vm.showError("Unesi email.")
                                     else { vm.clearError(); step = LoginStep.Password }
                                 },
                                 onGoRegister = onGoRegister,

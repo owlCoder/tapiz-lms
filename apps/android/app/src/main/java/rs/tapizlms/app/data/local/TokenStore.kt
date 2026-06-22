@@ -24,7 +24,11 @@ private val Context.dataStore by preferencesDataStore(name = "tapiz_session")
 @Singleton
 class TokenStore @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val crypto: Crypto,
 ) {
+    // The two access credentials are stored encrypted (Keystore-backed AES/GCM); the
+    // display name and role are low-sensitivity and kept plaintext. A stored value that
+    // fails to decrypt (tampered, or pre-encryption legacy) reads as null → clean re-login.
     private val tokenKey = stringPreferencesKey("jwt")
     private val refreshTokenKey = stringPreferencesKey("refresh_jwt")
     private val nameKey = stringPreferencesKey("display_name")
@@ -42,7 +46,7 @@ class TokenStore @Inject constructor(
     // DataStore-backed flows hydrate themselves on first collection and re-emit
     // on every `edit`, so observers (RootViewModel) and these stay in sync with
     // disk; the mutex below keeps the writes that feed them from interleaving.
-    val token: Flow<String?> = context.dataStore.data.map { it[tokenKey] }.distinctUntilChanged()
+    val token: Flow<String?> = context.dataStore.data.map { it[tokenKey]?.let(crypto::decrypt) }.distinctUntilChanged()
     val displayName: Flow<String?> = context.dataStore.data.map { it[nameKey] }.distinctUntilChanged()
     /** The logged-in user's role (`student` / `assistant` / …). Drives role-aware navigation. */
     val role: Flow<String?> = context.dataStore.data.map { it[roleKey] }.distinctUntilChanged()
@@ -53,8 +57,8 @@ class TokenStore @Inject constructor(
         return loadMutex.withLock {
             if (!loaded) {
                 val prefs = context.dataStore.data.first()
-                cachedToken = prefs[tokenKey]
-                cachedRefreshToken = prefs[refreshTokenKey]
+                cachedToken = prefs[tokenKey]?.let(crypto::decrypt)
+                cachedRefreshToken = prefs[refreshTokenKey]?.let(crypto::decrypt)
                 loaded = true
             }
             cachedToken
@@ -67,9 +71,13 @@ class TokenStore @Inject constructor(
     }
 
     suspend fun save(token: String, refreshToken: String?, displayName: String?, role: String? = null) = loadMutex.withLock {
+        val encToken = crypto.encrypt(token)
+        val encRefresh = refreshToken?.let(crypto::encrypt)
         context.dataStore.edit { prefs ->
-            prefs[tokenKey] = token
-            if (refreshToken != null) prefs[refreshTokenKey] = refreshToken else prefs.remove(refreshTokenKey)
+            // Persist only ciphertext. If encryption somehow fails, drop the key rather
+            // than fall back to plaintext — the in-memory cache still serves this session.
+            if (encToken != null) prefs[tokenKey] = encToken else prefs.remove(tokenKey)
+            if (encRefresh != null) prefs[refreshTokenKey] = encRefresh else prefs.remove(refreshTokenKey)
             if (displayName != null) prefs[nameKey] = displayName
             if (role != null) prefs[roleKey] = role
         }

@@ -33,7 +33,7 @@ class AuthViewModel @Inject constructor(
 
     fun login(email: String, password: String, onLoggedIn: () -> Unit) {
         if (email.isBlank() || password.isBlank()) {
-            _state.update { it.copy(error = "Unesite email i lozinku.") }
+            _state.update { it.copy(error = "Unesi email i lozinku.") }
             return
         }
         _state.update { it.copy(loading = true, error = null) }

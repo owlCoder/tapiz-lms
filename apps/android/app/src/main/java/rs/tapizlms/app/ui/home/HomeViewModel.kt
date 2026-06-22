@@ -56,7 +56,10 @@ data class HomeUiState(
     /** Aggregate attendance across all enrolled subjects, for the dashboard graphic. */
     val attendedTotal: Int = 0,
     val sessionsTotal: Int = 0,
+    /** Hard failure — nothing loaded; shown as a blocking error banner. */
     val error: String? = null,
+    /** Soft, non-blocking notice — content loaded but some part is degraded. */
+    val notice: String? = null,
 ) {
     /** Overall attendance ratio 0..1 across all subjects (0 when nothing scheduled). */
     val attendanceRatio: Float
@@ -87,7 +90,7 @@ class HomeViewModel @Inject constructor(
     /** Pull-to-refresh: bypass caches, no skeleton flicker. */
     fun pullRefresh() {
         loadJob?.cancel()
-        _state.update { it.copy(refreshing = true, error = null) }
+        _state.update { it.copy(refreshing = true, error = null, notice = null) }
         loadJob = viewModelScope.launch {
             repo.invalidateAttendance()
             fetch()
@@ -100,13 +103,13 @@ class HomeViewModel @Inject constructor(
 
     private fun launchLoad(showSkeleton: Boolean) {
         loadJob?.cancel()
-        _state.update { it.copy(loading = showSkeleton, error = null) }
+        _state.update { it.copy(loading = showSkeleton, error = null, notice = null) }
         loadJob = viewModelScope.launch { fetch() }
     }
 
     private suspend fun fetch() {
         when (val subjectsResult = repo.enrolledSubjects()) {
-            is Outcome.Failure -> _state.update { it.copy(loading = false, refreshing = false, error = subjectsResult.message) }
+            is Outcome.Failure -> _state.update { it.copy(loading = false, refreshing = false, error = subjectsResult.message, notice = null) }
             is Outcome.Success -> {
                 val subjects = subjectsResult.data
                 _state.update { it.copy(subjects = subjects) }
@@ -155,7 +158,10 @@ class HomeViewModel @Inject constructor(
                         perSubjectAttendance = perSubjectAttendance,
                         attendedTotal = attendedTotal,
                         sessionsTotal = sessionsTotal,
-                        error = if (failures > 0) "Neki podaci o prisustvu trenutno nisu dostupni." else null,
+                        // Subjects loaded; a partial attendance failure is a soft notice
+                        // over the populated dashboard, not a blocking error.
+                        error = null,
+                        notice = if (failures > 0) "Neki podaci o prisustvu trenutno nisu dostupni." else null,
                     )
                 }
             }

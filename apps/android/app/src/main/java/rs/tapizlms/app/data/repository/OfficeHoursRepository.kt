@@ -20,7 +20,7 @@ import javax.inject.Singleton
 class OfficeHoursRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val slotsCache = TtlCache<Int, List<OfficeHoursSlot>>(ttlMillis = 30_000)
     private val bookingsCache = TtlCache<String, List<OfficeHoursBooking>>(ttlMillis = 30_000)
 
@@ -39,16 +39,10 @@ class OfficeHoursRepository @Inject constructor(
         }
 
     suspend fun book(slotId: Int, note: String): Outcome<Unit> =
-        when (val r = apiCall { api.bookOfficeHoursSlot(slotId, BookSlotRequest(note)) }) {
-            is Outcome.Success -> { invalidate(); Outcome.Success(Unit) }
-            is Outcome.Failure -> r
-        }
+        apiCall { api.bookOfficeHoursSlot(slotId, BookSlotRequest(note)) }.onSuccess { invalidate() }.toUnit()
 
     suspend fun cancel(slotId: Int): Outcome<Unit> =
-        when (val r = apiCall { api.cancelOfficeHoursBooking(slotId) }) {
-            is Outcome.Success -> { invalidate(); Outcome.Success(Unit) }
-            is Outcome.Failure -> r
-        }
+        apiCall { api.cancelOfficeHoursBooking(slotId) }.onSuccess { invalidate() }.toUnit()
 
     private suspend fun invalidate() {
         slotsCache.clear()
@@ -56,7 +50,7 @@ class OfficeHoursRepository @Inject constructor(
         offlineCache.invalidate("office-hours:")
     }
 
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         slotsCache.clear()
         bookingsCache.clear()
     }

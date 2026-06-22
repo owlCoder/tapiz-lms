@@ -23,6 +23,7 @@ private val Context.offlineDataStore by preferencesDataStore(name = "tapiz_offli
 class OfflineCache @Inject constructor(
     @ApplicationContext private val context: Context,
     private val json: Json,
+    private val crypto: Crypto,
 ) {
     private val mutex = Mutex()
     private var generation = 0L
@@ -36,11 +37,16 @@ class OfflineCache @Inject constructor(
         val startedAtGeneration = mutex.withLock { generation }
         val result = fetch()
         if (result is Outcome.Success) {
-            mutex.withLock {
-                if (generation == startedAtGeneration) {
-                    context.offlineDataStore.edit { prefs ->
-                        prefs[payloadKey(key)] = json.encodeToString(serializer, result.data)
-                        prefs[updatedKey(key)] = System.currentTimeMillis()
+            // Encrypt the serialized PII payload at rest; skip persisting if encryption
+            // fails rather than write plaintext (the live Outcome is still returned).
+            val encrypted = crypto.encrypt(json.encodeToString(serializer, result.data))
+            if (encrypted != null) {
+                mutex.withLock {
+                    if (generation == startedAtGeneration) {
+                        context.offlineDataStore.edit { prefs ->
+                            prefs[payloadKey(key)] = encrypted
+                            prefs[updatedKey(key)] = System.currentTimeMillis()
+                        }
                     }
                 }
             }
@@ -77,7 +83,9 @@ class OfflineCache @Inject constructor(
         val prefs = context.offlineDataStore.data.first()
         val updatedAt = prefs[updatedKey(key)] ?: return null
         if (System.currentTimeMillis() - updatedAt > maxStaleMillis) return null
-        val payload = prefs[payloadKey(key)] ?: return null
+        // Decrypt before deserializing; a null here (tampered / legacy plaintext) just
+        // misses the offline fallback, which is safe — the caller surfaces the failure.
+        val payload = prefs[payloadKey(key)]?.let(crypto::decrypt) ?: return null
         return runCatching { json.decodeFromString(serializer, payload) }.getOrNull()
     }
 

@@ -18,7 +18,7 @@ import javax.inject.Singleton
 class NewsRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val cache = TtlCache<String, List<NewsPost>>(ttlMillis = 5 * 60_000)
 
     suspend fun news(): Outcome<List<NewsPost>> =
@@ -28,5 +28,5 @@ class NewsRepository @Inject constructor(
             }
         }
 
-    suspend fun clearCache() = cache.clear()
+    override suspend fun clearCache() = cache.clear()
 }

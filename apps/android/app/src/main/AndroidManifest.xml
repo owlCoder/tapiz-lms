@@ -28,14 +28,10 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
-            <!-- Deep links (e.g. the password-reset email opens tapizlms://reset-password). -->
-            <intent-filter android:autoVerify="false">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="tapizlms" />
-            </intent-filter>
+            <!-- NOTE: the `tapizlms://` deep link (e.g. password-reset) is not wired up
+                 yet — MainActivity does not read the incoming intent. Re-add the VIEW
+                 intent-filter together with the handler when the reset flow lands, so
+                 we don't advertise a link that opens the app to a blank screen. -->
         </activity>
 
         <!-- Shares downloaded material attachments to a viewer app. -->

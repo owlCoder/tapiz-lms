@@ -20,7 +20,7 @@ import javax.inject.Singleton
 class ScoreRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val subjectsCache = TtlCache<String, List<StudentScoreSubject>>(ttlMillis = 120_000)
     private val sheetCache = TtlCache<Int, StudentSheetView>(ttlMillis = 120_000)
 
@@ -45,5 +45,5 @@ class ScoreRepository @Inject constructor(
     }
 
     /** Clears cached scores — call on logout. */
-    suspend fun clearCache() = invalidate()
+    override suspend fun clearCache() = invalidate()
 }
