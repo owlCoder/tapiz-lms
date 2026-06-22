@@ -40,6 +40,7 @@ import rs.tapizlms.app.ui.assistant.forms.AssistantFormsScreen
 import rs.tapizlms.app.ui.assistant.scores.AssistantScoresScreen
 import rs.tapizlms.app.ui.assistant.settings.AssistantProfileOverlay
 import rs.tapizlms.app.ui.assistant.settings.AssistantSettingsScreen
+import rs.tapizlms.app.ui.assistant.subjects.AssistantStudentsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
@@ -120,7 +121,11 @@ internal fun AssistantScaffold(
                 AssistantDashboardScreen(
                     displayName = displayName,
                     onOpenSubject = { openSubject(it.id, it.name) },
+                    onOpenSubjects = { selectTab(Routes.A_SUBJECTS) },
                     onOpenAttendance = { selectTab(Routes.A_ATTENDANCE) },
+                    onOpenForms = { navController.navigate(Routes.A_FORMS) },
+                    onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
+                    onOpenSettings = { selectTab(Routes.A_SETTINGS) },
                     onAvatar = { profileOpen = true },
                 )
             }
@@ -160,6 +165,7 @@ internal fun AssistantScaffold(
                     subjectId = id,
                     subjectName = name,
                     onBack = { navController.popBackStack() },
+                    onOpenStudents = { navController.navigate(Routes.assistantSubjectStudents(id, name)) },
                     onOpenAttendance = { navController.navigate(Routes.assistantSubjectAttendance(id, name)) },
                     onOpenScores = { navController.navigate(Routes.assistantSubjectScores(id, name)) },
                     onOpenForms = { navController.navigate(Routes.A_FORMS) },
@@ -181,6 +187,14 @@ internal fun AssistantScaffold(
                 popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
             ) { entry ->
                 AssistantSubjectAttendanceScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_SUBJECT_STUDENTS, subjectArgs()) { entry ->
+                AssistantStudentsScreen(
                     subjectId = entry.arguments?.getInt("subjectId") ?: 0,
                     subjectName = entry.arguments?.getString("subjectName").orEmpty(),
                     onBack = { navController.popBackStack() },
@@ -242,16 +256,19 @@ internal fun AssistantScaffold(
         }
 
         // Profile sheet (from the dashboard avatar): identity + account actions +
-        // working logout. The assistant has no editable student-profile endpoint, so
-        // this is identity + actions rather than the student's editable form.
+        // working logout. Sub-overlays render AFTER it so they stack on top and
+        // dismissing them returns to the profile sheet (not the dashboard).
         AssistantProfileOverlay(
             visible = profileOpen,
             displayName = displayName,
             onDismiss = { profileOpen = false },
-            onChangePassword = { profileOpen = false; changePasswordOpen = true },
-            onOpenSecurity = { profileOpen = false; securityOpen = true },
+            onChangePassword = { changePasswordOpen = true },
+            onOpenSecurity = { securityOpen = true },
             onLoggedOut = onLoggedOut,
         )
+
+        // Change-password bottom-sheet (from profile, stacks above it).
+        ChangePasswordOverlay(visible = changePasswordOpen, onDismiss = { changePasswordOpen = false })
 
         // Account-security bottom-sheet (2FA + danger zone), opened from Profile.
         SecurityOverlay(
@@ -260,8 +277,6 @@ internal fun AssistantScaffold(
             onDeactivated = onLoggedOut,
         )
 
-        // Change-password bottom-sheet (from profile) + gated-feature upsell.
-        ChangePasswordOverlay(visible = changePasswordOpen, onDismiss = { changePasswordOpen = false })
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
 
         // Page-help tooltip backing the per-page "?" buttons.

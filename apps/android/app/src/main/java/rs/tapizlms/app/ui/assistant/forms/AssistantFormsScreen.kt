@@ -26,6 +26,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.FormSummary
 import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
@@ -68,6 +69,7 @@ fun AssistantFormsScreen(
             }
         }
 
+        TopBarScrim(Modifier.align(Alignment.TopCenter))
         AppTopBar(onBack = onBack, title = "Forme", subtitle = "Pregled i statistika", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 }

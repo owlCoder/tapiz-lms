@@ -48,6 +48,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.AttendanceStats
 import rs.tapizlms.app.data.model.EnrolledStudent
 import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.AttendanceDonut
 import rs.tapizlms.app.ui.components.ChartLegendRow
 import rs.tapizlms.app.ui.components.ChipTone
@@ -69,6 +70,7 @@ fun AssistantSubjectDetailScreen(
     subjectId: Int,
     subjectName: String,
     onBack: () -> Unit,
+    onOpenStudents: () -> Unit,
     onOpenAttendance: () -> Unit,
     onOpenScores: () -> Unit,
     onOpenForms: () -> Unit,
@@ -83,7 +85,6 @@ fun AssistantSubjectDetailScreen(
     val analyticsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS)
     val formsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.FORMS)
     var editOpen by remember { mutableStateOf(false) }
-    var addOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(subjectId) { vm.bind(subjectId, subjectName) }
 
@@ -93,7 +94,6 @@ fun AssistantSubjectDetailScreen(
     }
 
     BackHandler(enabled = editOpen) { editOpen = false }
-    BackHandler(enabled = addOpen) { addOpen = false }
 
     val subject = state.subject
     val archived = subject?.isActive == false
@@ -107,7 +107,8 @@ fun AssistantSubjectDetailScreen(
         ) {
             state.error?.let { item { ErrorBanner(it) } }
 
-            // Info card.
+            // Detalji — subject info card + edit / archive actions.
+            item { SectionHeader("Detalji", Icons.Outlined.Tune) }
             item {
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -134,9 +135,6 @@ fun AssistantSubjectDetailScreen(
                     }
                 }
             }
-
-            // Detalji — edit / archive actions, right under the subject info.
-            item { SectionHeader("Detalji", Icons.Outlined.Tune) }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     GlassGhostButton(
@@ -172,8 +170,11 @@ fun AssistantSubjectDetailScreen(
                 item { AttendanceSummaryCard(stats) }
             }
 
-            // Quick views: attendance, scores, forms, analytics (forms+analytics gated).
+            // Quick views: students, attendance, scores, forms, analytics.
             item { SectionHeader("Pregledi", Icons.Outlined.Dashboard) }
+            item {
+                ViewRow(Icons.Outlined.Group, "Studenti (${state.roster.size})", "Upisani i dostupni studenti", unlocked = true, onClick = onOpenStudents, onLocked = {})
+            }
             item {
                 ViewRow(Icons.Outlined.QrCode2, "Prisustvo i QR", "Sesije, QR i ručni unos", unlocked = true, onClick = onOpenAttendance, onLocked = {})
             }
@@ -186,37 +187,9 @@ fun AssistantSubjectDetailScreen(
             item {
                 ViewRow(Icons.Outlined.BarChart, "Analitika", "Grafici prisustva", unlocked = analyticsUnlocked, onClick = onOpenAnalytics, onLocked = onAnalyticsLocked)
             }
-
-            // Roster header + add.
-            item {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionHeader("Studenti (${state.roster.size})", Icons.Outlined.Group, modifier = Modifier.weight(1f))
-                    GlassGhostButton(
-                        text = "Dodaj",
-                        icon = Icons.Outlined.PersonAdd,
-                        onClick = { vm.resetPicker(); addOpen = true },
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-            }
-
-            if (state.loading) {
-                item { SkeletonList(count = 5) }
-            } else if (state.roster.isEmpty()) {
-                item {
-                    EmptyState(
-                        "Nema upisanih studenata",
-                        "Dodaj studente dugmetom „Dodaj“.",
-                        icon = Icons.Outlined.Group,
-                    )
-                }
-            } else {
-                items(state.roster, key = { it.id }) { enrollment ->
-                    RosterRow(enrollment, enabled = !state.busy) { vm.unenroll(enrollment.student.id) }
-                }
-            }
         }
 
+        TopBarScrim(Modifier.align(Alignment.TopCenter))
         AppTopBar(
             onBack = onBack,
             title = subject?.name.orEmpty().ifBlank { subjectName },
@@ -233,46 +206,6 @@ fun AssistantSubjectDetailScreen(
         onDismiss = { editOpen = false },
         onSave = { vm.save(it); editOpen = false },
     )
-
-    AddStudentsSheet(
-        visible = addOpen,
-        state = state,
-        onDismiss = { addOpen = false },
-        onQuery = vm::setPickerQuery,
-        onToggle = vm::toggleSelected,
-        onConfirm = { vm.enrollSelected(onDone = { addOpen = false }) },
-    )
-}
-
-@Composable
-private fun RosterRow(enrollment: EnrolledStudent, enabled: Boolean, onRemove: () -> Unit) {
-    val s = enrollment.student
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(s.fullName, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
-                Text(
-                    listOfNotNull(
-                        s.indexNumber.takeIf { it > 0 }?.let { "#$it" },
-                        s.smer.ifBlank { null },
-                        s.grupa?.let { "gr. $it" },
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                    maxLines = 1,
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(AppColors.coral.copy(alpha = 0.12f))
-                    .clickableNoRipple { if (enabled) onRemove() }
-                    .padding(8.dp),
-            ) {
-                Icon(Icons.Outlined.PersonRemove, contentDescription = "Otpiši", tint = AppColors.coral, modifier = Modifier.size(18.dp))
-            }
-        }
-    }
 }
 
 /** A subject-view shortcut row that gates on a feature (delegates to LockableNavRow). */

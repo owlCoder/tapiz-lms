@@ -40,6 +40,13 @@ import rs.tapizlms.app.data.model.UpdateSubjectRequest
  */
 interface AssistantApi {
 
+    // ---- Account profile ----
+    @GET("auth/assistant-profile")
+    suspend fun profile(): rs.tapizlms.app.data.model.AssistantProfile
+
+    @PATCH("auth/assistant-profile")
+    suspend fun updateProfile(@Body body: rs.tapizlms.app.data.model.UpdateAssistantProfileRequest): MessageResponse
+
     // ---- Subjects ----
     @GET("subjects/my")
     suspend fun mySubjects(): List<Subject>

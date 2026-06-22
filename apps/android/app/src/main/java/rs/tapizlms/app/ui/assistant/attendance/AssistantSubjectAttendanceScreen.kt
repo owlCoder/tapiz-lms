@@ -37,6 +37,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.ManagedSession
 import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
@@ -164,6 +165,7 @@ fun AssistantSubjectAttendanceScreen(
             }
         }
 
+        TopBarScrim(Modifier.align(Alignment.TopCenter))
         AppTopBar(onBack = onBack, title = subjectName, subtitle = "Prisustvo", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 
