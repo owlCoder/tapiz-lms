@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Shared password rule. max(72) is the bcrypt byte limit — inputs beyond it are
+// silently truncated by bcrypt, so it must be enforced everywhere a password is set.
+export const passwordSchema = z.string().min(8).max(72);
+
 export const loginSchema = z.object({
   email: z.string().min(1).email(),
   password: z.string().min(1),
@@ -24,7 +28,7 @@ export const registerStudentSchema = z.object({
   email: z.string().email().refine((email) => /@(.*\.)?(ac\.rs|edu\.rs)$/i.test(email), {
     message: "Email mora završavati na ac.rs ili edu.rs",
   }),
-  password: z.string().min(8).max(72),
+  password: passwordSchema,
   grupa: z.number().int().nullable().optional(),
   universityId: z.number().int().positive().nullable().optional(),
   facultyId: z.number().int().positive().nullable().optional(),
@@ -35,7 +39,7 @@ export const registerStudentSchema = z.object({
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1),
-  newPassword: z.string().min(8).max(72),
+  newPassword: passwordSchema,
 });
 
 export const requestPasswordResetSchema = z.object({
@@ -44,7 +48,7 @@ export const requestPasswordResetSchema = z.object({
 
 export const confirmPasswordResetSchema = z.object({
   token: z.string().min(1),
-  newPassword: z.string().min(8).max(72),
+  newPassword: passwordSchema,
 });
 
 export const updateAssistantProfileSchema = z.object({

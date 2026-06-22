@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { passwordSchema } from "../auth/authSchemas";
 
 const id = z.coerce.number().int().positive();
 
@@ -27,7 +28,7 @@ export const createAssistantSchema = z.object({
   firstName: z.string().min(1).max(50),
   lastName: z.string().min(1).max(50),
   email: z.string().email(),
-  password: z.string().min(8),
+  password: passwordSchema,
   departmentId: z.number().int().nullable().optional(),
   chairId: z.number().int().nullable().optional(),
 });
