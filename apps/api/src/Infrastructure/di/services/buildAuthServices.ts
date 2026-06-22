@@ -12,6 +12,7 @@ import { HttpEmailService } from "../../email/HttpEmailService";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import type { AppRepositories } from "../repositories";
 import type { AppServices } from "../services";
+import { RefreshTokenService } from "../../../Application/services/auth/token/RefreshTokenService";
 
 export function buildAuthServices(
   r: AppRepositories,
@@ -52,7 +53,7 @@ export function buildAuthServices(
     tokenService,
     planService,
   );
-  const authService = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService);
+  const authService = new AuthService(studentAccountSvc, assistantAccountSvc, loginService, twoFactorService, adminAuthService, new RefreshTokenService());
 
   return { authService, twoFactorService };
 }

@@ -10,6 +10,10 @@ export const verify2faSchema = z.object({
   code: z.string().length(6),
 });
 
+export const refreshSessionSchema = z.object({
+  refreshToken: z.string().trim().min(1).optional(),
+});
+
 export const registerStudentSchema = z.object({
   studyProgramId: z.number().int().positive().optional(),
   smer: z.string().min(1).max(10).optional(),

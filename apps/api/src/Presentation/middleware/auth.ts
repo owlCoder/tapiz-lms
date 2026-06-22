@@ -28,7 +28,8 @@ const jwtPayloadShape = z.object({
   sub: z.number(),
   role: z.enum(["student", "assistant", "faculty_manager", "super_admin"]),
   temp: z.literal(true).optional(),
-}).refine((p) => p.temp !== true, { message: "temp token not allowed" });
+  tokenUse: z.string().optional(),
+}).refine((p) => p.temp !== true && p.tokenUse !== "refresh", { message: "non-access token not allowed" });
 
 // Extend Hono's context variable map so user is typed throughout the app
 declare module "hono" {

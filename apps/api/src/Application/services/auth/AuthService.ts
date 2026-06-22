@@ -12,6 +12,8 @@ import type { IAssistantAccountService } from "../../../Domain/services/auth/acc
 import type { IStudentAccountService } from "../../../Domain/services/auth/account/IStudentAccountService";
 import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { IAdminAuthService } from "./AdminAuthService";
+import { RefreshTokenService } from "./token/RefreshTokenService";
+import { Err } from "../../../shared/result";
 
 export class AuthService implements IAuthService {
   constructor(
@@ -20,12 +22,35 @@ export class AuthService implements IAuthService {
     private readonly loginService: ILoginService,
     private readonly twoFactorService: ITwoFactorService,
     private readonly adminAuthService: IAdminAuthService,
+    private readonly refreshTokenService: RefreshTokenService,
   ) {}
 
   registerStudent(dto: RegisterStudentDto): Promise<Result<void>> { return this.studentAccountService.register(dto); }
-  login(email: string, password: string): Promise<Result<LoginResult>> { return this.loginService.login(email, password); }
-  verify2FA(email: string, code: string): Promise<Result<LoginResult>> { return this.loginService.verify2FA(email, code); }
-  refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> { return this.loginService.refreshToken(userId, role); }
+  async login(email: string, password: string): Promise<Result<LoginResult>> {
+    return this.withRefreshToken(await this.loginService.login(email, password));
+  }
+  async verify2FA(email: string, code: string): Promise<Result<LoginResult>> {
+    return this.withRefreshToken(await this.loginService.verify2FA(email, code));
+  }
+  async refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>> {
+    return this.withRefreshToken(await this.loginService.refreshToken(userId, role));
+  }
+
+  async refreshSession(refreshToken: string): Promise<Result<LoginResult>> {
+    const identity = this.refreshTokenService.verify(refreshToken);
+    if (!identity) return Err("Nevažeći ili istekao refresh token", 401);
+    return this.withRefreshToken(await this.loginService.refreshToken(identity.userId, identity.role));
+  }
+
+  private withRefreshToken(result: Result<LoginResult>): Result<LoginResult> {
+    if (!result.ok || !result.value.token) return result;
+    const role = result.value.role;
+    if (role !== "assistant" && role !== "student") return result;
+    return {
+      ok: true,
+      value: { ...result.value, refreshToken: this.refreshTokenService.issueForAccessToken(result.value.token, role) },
+    };
+  }
 
   toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method?: TwoFactorMethod): Promise<Result<void>> {
     return this.twoFactorService.toggle2FA(userId, role, enabled, method);
