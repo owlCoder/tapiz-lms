@@ -183,7 +183,7 @@ internal fun AssistantScaffold(
             slideComposable(Routes.A_FORMS) {
                 AssistantFormsScreen(
                     onBack = { navController.popBackStack() },
-                    onOpenForm = { id -> navController.navigate(Routes.assistantFormDetail(id, "")) },
+                    onOpenForm = { id, title -> navController.navigate(Routes.assistantFormDetail(id, title)) },
                 )
             }
 

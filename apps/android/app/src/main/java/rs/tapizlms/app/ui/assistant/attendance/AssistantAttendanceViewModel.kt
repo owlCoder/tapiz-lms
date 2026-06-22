@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.data.model.ManagedSession
 import rs.tapizlms.app.data.model.QrSession
@@ -44,6 +46,10 @@ class AssistantAttendanceViewModel @Inject constructor(
     val state: StateFlow<AttendanceUiState> = _state.asStateFlow()
 
     private var subjectId: Int = 0
+
+    // Serializes manual-attendance writes so concurrent toggles (and bulk) can't
+    // interleave and desync the present-set from the backend.
+    private val attendanceMutex = Mutex()
 
     fun bind(id: Int) {
         if (subjectId == id && !_state.value.loading) return
@@ -97,52 +103,68 @@ class AssistantAttendanceViewModel @Inject constructor(
         viewModelScope.launch {
             val roster = (subjectsRepo.enrolledStudents(subjectId) as? Outcome.Success)
                 ?.data?.map { it.student }.orEmpty()
-            val present = (attendanceRepo.attendanceBySession(sessionId) as? Outcome.Success)
-                ?.data?.mapNotNull { it.student.id }?.toSet().orEmpty()
-            _state.update { it.copy(roster = roster, present = present) }
+            _state.update { it.copy(roster = roster) }
+            reconcilePresent(sessionId)
         }
     }
 
     fun closeManual() = _state.update { it.copy(sheetSessionId = null) }
 
-    /** Toggle a single student present/absent immediately. */
+    /**
+     * Toggle a single student present/absent. The optimistic flip gives instant
+     * feedback, but the network mutations are serialized through [attendanceMutex]
+     * and the present-set is reconciled from the server afterwards, so rapid
+     * double-taps and partial failures can't leave UI and backend out of sync.
+     */
     fun togglePresent(studentId: Int) {
         val sessionId = _state.value.sheetSessionId ?: return
-        val currentlyPresent = studentId in _state.value.present
-        // Optimistic flip; revert on failure.
+        val makePresent = studentId !in _state.value.present
+        // Optimistic flip for responsiveness.
         _state.update {
-            it.copy(present = it.present.toMutableSet().apply { if (currentlyPresent) remove(studentId) else add(studentId) })
+            it.copy(present = it.present.toMutableSet().apply { if (makePresent) add(studentId) else remove(studentId) })
         }
         viewModelScope.launch {
-            val result = if (currentlyPresent) {
-                // Find the attendance record id to delete.
-                val record = (attendanceRepo.attendanceBySession(sessionId) as? Outcome.Success)
-                    ?.data?.firstOrNull { it.student.id == studentId }
-                if (record != null) attendanceRepo.deleteAttendance(subjectId, sessionId, record.id)
-                else Outcome.Success(Unit)
-            } else {
-                attendanceRepo.mark(subjectId, sessionId, studentId)
-            }
-            if (result is Outcome.Failure) {
-                _state.update { it.copy(error = result.message, present = revert(it.present, studentId, currentlyPresent)) }
+            attendanceMutex.withLock {
+                val result = if (makePresent) {
+                    attendanceRepo.mark(subjectId, sessionId, studentId)
+                } else {
+                    val record = (attendanceRepo.attendanceBySession(sessionId) as? Outcome.Success)
+                        ?.data?.firstOrNull { it.student.id == studentId }
+                    if (record != null) attendanceRepo.deleteAttendance(subjectId, sessionId, record.id)
+                    else Outcome.Success(Unit)
+                }
+                if (result is Outcome.Failure) _state.update { it.copy(error = result.message) }
+                // Always re-derive from the server — the source of truth.
+                reconcilePresent(sessionId)
             }
         }
     }
 
-    /** Mark every enrolled student present in one bulk call. */
+    /** Mark every enrolled student present in one bulk call, then reconcile. */
     fun markAllPresent() {
         val sessionId = _state.value.sheetSessionId ?: return
         val ids = _state.value.roster.map { it.id }
         if (ids.isEmpty()) return
-        mutate("Svi označeni kao prisutni") {
-            attendanceRepo.markBulk(subjectId, sessionId, ids).also {
-                if (it is Outcome.Success) _state.update { s -> s.copy(present = ids.toSet()) }
+        _state.update { it.copy(busy = true, error = null) }
+        viewModelScope.launch {
+            attendanceMutex.withLock {
+                when (val r = attendanceRepo.markBulk(subjectId, sessionId, ids)) {
+                    is Outcome.Success -> _state.update { it.copy(busy = false, message = "Svi označeni kao prisutni") }
+                    is Outcome.Failure -> _state.update { it.copy(busy = false, error = r.message) }
+                }
+                reconcilePresent(sessionId)
             }
         }
     }
 
-    private fun revert(present: Set<Int>, studentId: Int, wasPresent: Boolean): Set<Int> =
-        present.toMutableSet().apply { if (wasPresent) add(studentId) else remove(studentId) }
+    /** Re-derive [present] from the authoritative attendance list for the session. */
+    private suspend fun reconcilePresent(sessionId: Int) {
+        if (_state.value.sheetSessionId != sessionId) return // sheet changed/closed meanwhile
+        (attendanceRepo.attendanceBySession(sessionId) as? Outcome.Success)?.let { ok ->
+            val present = ok.data.map { it.student.id }.toSet()
+            _state.update { if (it.sheetSessionId == sessionId) it.copy(present = present) else it }
+        }
+    }
 
     private fun mutate(successText: String, block: suspend () -> Outcome<*>) {
         _state.update { it.copy(busy = true, error = null) }
