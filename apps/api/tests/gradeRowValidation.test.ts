@@ -100,7 +100,7 @@ test("flags value out of range but still resolves the student id", () => {
   );
   assert.equal(rows[0].status, "error");
   assert.equal(rows[0].resolvedStudentId, 7);
-  assert.match(rows[0].error ?? "", /maksimum/);
+  assert.equal(rows[0].errorCode, "VALUE_EXCEEDS_MAX");
 });
 
 test("flags the second occurrence of a duplicate student", () => {
@@ -114,7 +114,7 @@ test("flags the second occurrence of a duplicate student", () => {
   );
   assert.equal(rows[0].status, "ok");
   assert.equal(rows[1].status, "error");
-  assert.match(rows[1].error ?? "", /[Dd]uplikat/);
+  assert.equal(rows[1].errorCode, "DUPLICATE_IN_FILE");
 });
 
 test("flags a missing identifier", () => {

@@ -11,6 +11,7 @@ import { swaggerUI } from "@hono/swagger-ui";
 import { RouteDescriptor } from "./Presentation/docs";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
 import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
+import { resolveAllowedOrigins } from "./shared/config";
 
 const API_VERSION = process.env.API_VERSION ?? "0.0.0";
 
@@ -102,12 +103,7 @@ const app = new Hono().basePath("/api");
 app.use("*", correlationId);
 app.use("*", secureHeaders());
 
-const clientUrl = process.env.CLIENT_URL ?? "";
-const allowedOrigins = clientUrl.split(',').map(url => url.trim()).filter(Boolean);
-const devOrigins = process.env.NODE_ENV !== "production"
-  ? ["http://localhost:3000", "http://localhost:5173"]
-  : [];
-const effectiveOrigins = [...allowedOrigins, ...devOrigins];
+const effectiveOrigins = resolveAllowedOrigins();
 app.use("*", cors({
   origin: (origin) => effectiveOrigins.length === 0 ? null : (effectiveOrigins.includes(origin) ? origin : null),
   credentials: true,
