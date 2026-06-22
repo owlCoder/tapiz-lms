@@ -175,7 +175,7 @@ fun AssistantSubjectDetailScreen(
             // Quick views: students, attendance, scores, forms, analytics.
             item { SectionHeader("Pregledi", Icons.Outlined.Dashboard) }
             item {
-                ViewRow(Icons.Outlined.Group, "Studenti (${state.roster.size})", "Upisani i dostupni studenti", unlocked = true, onClick = { onOpenStudents(year) }, onLocked = {})
+                ViewRow(Icons.Outlined.Group, "Studenti", "Upisani i dostupni studenti", unlocked = true, onClick = { onOpenStudents(year) }, onLocked = {}, count = state.roster.size.takeIf { it > 0 })
             }
             item {
                 // Poeni i roster su spojeni — "Prisustvo i QR" i "Studenti" su
@@ -218,8 +218,9 @@ private fun ViewRow(
     unlocked: Boolean,
     onClick: () -> Unit,
     onLocked: () -> Unit,
+    count: Int? = null,
 ) {
-    LockableNavRow(icon = icon, title = title, subtitle = subtitle, unlocked = unlocked, onClick = onClick, onLocked = onLocked)
+    LockableNavRow(icon = icon, title = title, subtitle = subtitle, unlocked = unlocked, onClick = onClick, onLocked = onLocked, count = count)
 }
 
 /** Present/absent attendance donut + counts for the subject, mirroring the student detail chart. */

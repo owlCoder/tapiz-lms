@@ -94,6 +94,8 @@ fun LockableNavRow(
     onClick: () -> Unit,
     onLocked: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Optional count shown as a small superscript primary badge after the title. */
+    count: Int? = null,
 ) {
     val titleColor = if (unlocked) AppColors.textPrimary else AppColors.textMuted
     val iconTint = if (unlocked) AppColors.primary else AppColors.textMuted
@@ -106,7 +108,25 @@ fun LockableNavRow(
                 contentAlignment = Alignment.Center,
             ) { Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp)) }
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, color = titleColor)
+                Row(verticalAlignment = Alignment.Top) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, color = titleColor)
+                    if (count != null) {
+                        Spacer(Modifier.size(4.dp))
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(AppColors.primary)
+                                .padding(horizontal = 6.dp, vertical = 1.dp),
+                        ) {
+                            Text(
+                                count.toString(),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = AppColors.onPrimary,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                            )
+                        }
+                    }
+                }
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             if (unlocked) {

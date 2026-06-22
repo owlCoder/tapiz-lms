@@ -21,6 +21,9 @@ data class Entitlements(
     val plan: String,
     val features: Set<String>,
     val snapshot: EffectiveLicenseSnapshot?,
+    /** Plan expiry from the JWT — fallback for the license card when the snapshot
+     *  has none (web parity: `licenseSnapshot?.licenseExpiresAt ?? user.planExpiresAt`). */
+    val planExpiresAt: String? = null,
 ) {
     fun hasFeature(key: String): Boolean = "*" in features || key in features
 
@@ -77,7 +80,7 @@ class EntitlementsRepository @Inject constructor(
         val plan = snapshot?.plan ?: claims.plan ?: "starter"
         val features = catalog.featuresFor(plan).toSet()
 
-        return Outcome.Success(Entitlements(plan = plan, features = features, snapshot = snapshot))
+        return Outcome.Success(Entitlements(plan = plan, features = features, snapshot = snapshot, planExpiresAt = claims.planExpiresAt))
     }
 
     private suspend fun loadCatalog(): Outcome<PlanCatalog> =
