@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -116,6 +117,10 @@ fun InitialsAvatar(
  * Standard top bar. Optional circular back button on the left, optional title in
  * the middle, and (when [userName] is given) a notifications bell + initials
  * avatar on the right.
+ *
+ * [insetTop] applies status-bar padding so an *overlaid* bar (drawn in a Box over
+ * the content, not as a `LazyColumn` item) clears the system clock. In-list bars
+ * leave it off because their list `contentPadding` already reserves that space.
  */
 @Composable
 fun AppTopBar(
@@ -125,12 +130,16 @@ fun AppTopBar(
     subtitle: String? = null,
     userName: String? = null,
     notificationCount: Int = 0,
+    insetTop: Boolean = false,
     onSearch: (() -> Unit)? = null,
     onNotifications: (() -> Unit)? = null,
     onAvatar: (() -> Unit)? = null,
 ) {
     Row(
-        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (insetTop) Modifier.statusBarsPadding() else Modifier)
+            .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {

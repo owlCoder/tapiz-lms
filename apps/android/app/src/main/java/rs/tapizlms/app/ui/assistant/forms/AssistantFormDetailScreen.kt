@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,7 +51,7 @@ fun AssistantFormDetailScreen(
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 96.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -61,6 +62,14 @@ fun AssistantFormDetailScreen(
 
             if (state.loading) {
                 item { SkeletonList(count = 3) }
+            } else if (state.locked) {
+                item {
+                    EmptyState(
+                        "Forme nisu u tvom planu",
+                        "Nadogradnja se obavlja na tapiz.site.",
+                        icon = Icons.Outlined.Lock,
+                    )
+                }
             } else {
                 val stats = state.stats?.questions.orEmpty()
                 if (stats.isEmpty()) {
@@ -71,7 +80,7 @@ fun AssistantFormDetailScreen(
             }
         }
 
-        AppTopBar(onBack = onBack, title = state.form?.title ?: formTitle, subtitle = "Statistika", modifier = Modifier.padding(top = 8.dp))
+        AppTopBar(onBack = onBack, title = state.form?.title ?: formTitle, subtitle = "Statistika", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 }
 

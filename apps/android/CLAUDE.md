@@ -41,6 +41,13 @@ ui/gating        feature gating: LocalEntitlements.hasFeature(key), LockableNavR
                  LockedPanel, UpsellSheet (web usePlan() parity)
 ui/theme         TapizColors (light/dark), AppColors accessor
 
+Both roles share polish primitives — do NOT fork per-role visuals: ThemePickerCard
++ SettingsNavRow (SettingsComponents.kt), InlineSearchField (filter long lists),
+SegmentedTabs, HelpButton/HelpTooltipOverlay, AppTopBar(insetTop=true for overlaid
+bars so the title clears the status bar). Assistant logout lives in the dashboard
+avatar → AssistantProfileOverlay (calls AuthRepository.logout); RootNavigation's
+onLoggedOut is a no-op, so a logout button MUST clear the token itself first.
+
 Feature gating: EntitlementsRepository resolves effectivePlan =
 licenseSnapshot.plan ?? jwt.plan ?? "starter" → feature set via /plan/catalog
 (FALLBACK_PLAN_CATALOG offline). Gated student items (notifications/materials/

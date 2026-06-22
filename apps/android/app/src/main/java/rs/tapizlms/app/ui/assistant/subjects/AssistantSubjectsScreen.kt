@@ -25,6 +25,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -39,6 +41,9 @@ import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
+import rs.tapizlms.app.ui.components.HelpButton
+import rs.tapizlms.app.ui.components.HelpInfo
+import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.PageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SegmentTab
@@ -50,12 +55,22 @@ import rs.tapizlms.app.ui.theme.AppColors
 @Composable
 fun AssistantSubjectsScreen(
     onOpenSubject: (Subject) -> Unit,
+    onShowHelp: (HelpInfo) -> Unit,
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var query by remember { mutableStateOf("") }
     val showArchived = tab == 1
     val list = if (showArchived) state.archived else state.active
+    val filtered = remember(list, query) {
+        if (query.isBlank()) list
+        else list.filter {
+            it.name.contains(query, ignoreCase = true) ||
+                it.code.contains(query, ignoreCase = true) ||
+                it.smer.contains(query, ignoreCase = true)
+        }
+    }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
         LazyColumn(
@@ -63,7 +78,23 @@ fun AssistantSubjectsScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 56.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item { PageHeader("Predmeti", "Tvoji predmeti i studenti") }
+            item {
+                PageHeader(
+                    "Predmeti",
+                    "Tvoji predmeti i studenti",
+                    trailing = {
+                        HelpButton(onClick = {
+                            onShowHelp(
+                                HelpInfo(
+                                    "Predmeti",
+                                    "Prebacuj između aktivnih i arhiviranih predmeta. Dodirni predmet za " +
+                                        "roster, prisustvo, poene i analitiku. Koristi pretragu da brzo nađeš predmet.",
+                                ),
+                            )
+                        })
+                    },
+                )
+            }
 
             state.error?.let { item { ErrorBanner(it) } }
 
@@ -78,6 +109,17 @@ fun AssistantSubjectsScreen(
                 )
             }
 
+            // Search appears once a list is long enough to warrant filtering.
+            if (list.size > 4) {
+                item {
+                    InlineSearchField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = "Pretraži predmete",
+                    )
+                }
+            }
+
             if (state.loading) {
                 item { SkeletonList(count = 4) }
             } else if (list.isEmpty()) {
@@ -88,8 +130,16 @@ fun AssistantSubjectsScreen(
                         icon = Icons.Outlined.Info,
                     )
                 }
+            } else if (filtered.isEmpty()) {
+                item {
+                    EmptyState(
+                        "Nema rezultata",
+                        "Nijedan predmet ne odgovara pretrazi „$query“.",
+                        icon = Icons.Outlined.Info,
+                    )
+                }
             } else {
-                items(list, key = { it.id }) { subject ->
+                items(filtered, key = { it.id }) { subject ->
                     AssistantSubjectCard(subject) { onOpenSubject(subject) }
                 }
             }

@@ -51,7 +51,7 @@ fun AssistantAnalyticsScreen(
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 96.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -77,7 +77,7 @@ fun AssistantAnalyticsScreen(
             }
         }
 
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Analitika prisustva", modifier = Modifier.padding(top = 8.dp))
+        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Analitika prisustva", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 }
 
