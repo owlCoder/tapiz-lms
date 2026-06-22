@@ -114,9 +114,21 @@ fun GlassGhostButton(
     // Match GlassButton's slimmer geometry for a consistent button language.
     val shape = RoundedCornerShape(14.dp)
     val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
-    GlassSurface(modifier = modifier.fillMaxWidth().height(46.dp).alpha(if (enabled) 1f else 0.55f).then(clickable), shape = shape) {
+    // Solid surface + a slightly stronger border so the button stays distinct on
+    // the light canvas (the subtle fill used to wash out against it).
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .alpha(if (enabled) 1f else 0.55f)
+            .pressScale(0.985f)
+            .clip(shape)
+            .background(AppColors.surfaceSolid)
+            .border(1.dp, AppColors.stroke, shape)
+            .then(clickable),
+        contentAlignment = Alignment.Center,
+    ) {
         Row(
-            Modifier.fillMaxWidth().height(46.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {

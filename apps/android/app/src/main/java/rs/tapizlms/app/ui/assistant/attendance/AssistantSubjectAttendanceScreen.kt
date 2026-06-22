@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,6 +59,7 @@ import rs.tapizlms.app.ui.theme.AppColors
 fun AssistantSubjectAttendanceScreen(
     subjectId: Int,
     subjectName: String,
+    academicYear: String = "",
     onBack: () -> Unit,
     vm: AssistantAttendanceViewModel = hiltViewModel(),
 ) {
@@ -74,11 +76,20 @@ fun AssistantSubjectAttendanceScreen(
     BackHandler(enabled = state.activeQr != null) { vm.dismissQr() }
     BackHandler(enabled = state.sheetSessionId != null) { vm.closeManual() }
 
-    val activeCount = remember(state.sessions) { state.sessions.count { it.isActive } }
+    // Frosted backdrop while any sheet (generate QR / QR display / manual
+    // attendance) is open — mirrors the command-palette overlay pattern.
+    val anySheetOpen = generateOpen || state.activeQr != null || state.sheetSessionId != null
+    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (anySheetOpen) 14.dp else 0.dp,
+        animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
+        label = "attendanceBackdropBlur",
+    )
+
+    val activeCount = remember(state.sessions) { state.sessions.count { it.isLive } }
     val closedCount = state.sessions.size - activeCount
     val visible = remember(state.sessions, tab, query) {
         state.sessions
-            .filter { (tab == 0) == it.isActive }
+            .filter { (tab == 0) == it.isLive }
             .filter { s ->
                 query.isBlank() ||
                     s.sessionType.contains(query, ignoreCase = true) ||
@@ -86,7 +97,7 @@ fun AssistantSubjectAttendanceScreen(
             }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             // Extra top gap so content "breathes" below the floating header.
@@ -166,7 +177,7 @@ fun AssistantSubjectAttendanceScreen(
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter))
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Prisustvo", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Prisustvo" }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 
     GenerateQrSheet(
@@ -225,13 +236,13 @@ private fun SessionCard(
                         color = AppColors.textMuted,
                     )
                 }
-                if (session.isActive) StatusChip("Aktivna", ChipTone.Success)
+                if (session.isLive) StatusChip("Aktivna", ChipTone.Success)
                 else StatusChip("Zatvorena", ChipTone.Muted)
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SmallAction(Icons.Outlined.EditNote, "Prisustvo", AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onManual)
-                if (session.isActive) {
+                if (session.isLive) {
                     SmallAction(Icons.Outlined.QrCode2, "Novi QR", AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onShowQr)
                     SmallAction(Icons.Outlined.Close, "Zatvori", AppColors.coral, Modifier.weight(1f), enabled = !busy, onClick = onInvalidate)
                 }

@@ -41,14 +41,15 @@ object Routes {
     const val A_SUBJECT_DETAIL = "a/subject/{subjectId}/{subjectName}"
     fun assistantSubjectDetail(id: Int, name: String) = "a/subject/$id/${Uri.encode(name)}"
 
-    const val A_SUBJECT_ATTENDANCE = "a/attendance/{subjectId}/{subjectName}"
-    fun assistantSubjectAttendance(id: Int, name: String) = "a/attendance/$id/${Uri.encode(name)}"
+    // The academic year rides along (URL-encoded; "-" placeholder when unknown) so
+    // each sub-screen's header subtitle can show it without an extra fetch.
+    const val A_SUBJECT_ATTENDANCE = "a/attendance/{subjectId}/{subjectName}/{year}"
+    fun assistantSubjectAttendance(id: Int, name: String, year: String = "") =
+        "a/attendance/$id/${Uri.encode(name)}/${Uri.encode(year.ifBlank { "-" })}"
 
-    const val A_SUBJECT_STUDENTS = "a/students/{subjectId}/{subjectName}"
-    fun assistantSubjectStudents(id: Int, name: String) = "a/students/$id/${Uri.encode(name)}"
-
-    const val A_SUBJECT_SCORES = "a/scores/{subjectId}/{subjectName}"
-    fun assistantSubjectScores(id: Int, name: String) = "a/scores/$id/${Uri.encode(name)}"
+    const val A_SUBJECT_STUDENTS = "a/students/{subjectId}/{subjectName}/{year}"
+    fun assistantSubjectStudents(id: Int, name: String, year: String = "") =
+        "a/students/$id/${Uri.encode(name)}/${Uri.encode(year.ifBlank { "-" })}"
 
     const val A_SUBJECT_ANALYTICS = "a/analytics/{subjectId}/{subjectName}"
     fun assistantSubjectAnalytics(id: Int, name: String) = "a/analytics/$id/${Uri.encode(name)}"

@@ -37,7 +37,6 @@ import rs.tapizlms.app.ui.assistant.attendance.AssistantSubjectAttendanceScreen
 import rs.tapizlms.app.ui.assistant.dashboard.AssistantDashboardScreen
 import rs.tapizlms.app.ui.assistant.forms.AssistantFormDetailScreen
 import rs.tapizlms.app.ui.assistant.forms.AssistantFormsScreen
-import rs.tapizlms.app.ui.assistant.scores.AssistantScoresScreen
 import rs.tapizlms.app.ui.assistant.settings.AssistantProfileOverlay
 import rs.tapizlms.app.ui.assistant.settings.AssistantSettingsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantStudentsScreen
@@ -165,11 +164,8 @@ internal fun AssistantScaffold(
                     subjectId = id,
                     subjectName = name,
                     onBack = { navController.popBackStack() },
-                    onOpenStudents = { navController.navigate(Routes.assistantSubjectStudents(id, name)) },
-                    onOpenAttendance = { navController.navigate(Routes.assistantSubjectAttendance(id, name)) },
-                    onOpenScores = { navController.navigate(Routes.assistantSubjectScores(id, name)) },
-                    onOpenForms = { navController.navigate(Routes.A_FORMS) },
-                    onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
+                    onOpenStudents = { year -> navController.navigate(Routes.assistantSubjectStudents(id, name, year)) },
+                    onOpenAttendance = { year -> navController.navigate(Routes.assistantSubjectAttendance(id, name, year)) },
                     onOpenAnalytics = { navController.navigate(Routes.assistantSubjectAnalytics(id, name)) },
                     onAnalyticsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
                 )
@@ -177,10 +173,7 @@ internal fun AssistantScaffold(
 
             composable(
                 route = Routes.A_SUBJECT_ATTENDANCE,
-                arguments = listOf(
-                    navArgument("subjectId") { type = NavType.IntType },
-                    navArgument("subjectName") { type = NavType.StringType },
-                ),
+                arguments = subjectYearArgs(),
                 enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
                 exitTransition = { fadeOut(Motion.exitTween(180)) },
                 popEnterTransition = { fadeIn(Motion.enterTween(180)) },
@@ -189,22 +182,16 @@ internal fun AssistantScaffold(
                 AssistantSubjectAttendanceScreen(
                     subjectId = entry.arguments?.getInt("subjectId") ?: 0,
                     subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    academicYear = entry.yearArg(),
                     onBack = { navController.popBackStack() },
                 )
             }
 
-            slideComposable(Routes.A_SUBJECT_STUDENTS, subjectArgs()) { entry ->
+            slideComposable(Routes.A_SUBJECT_STUDENTS, subjectYearArgs()) { entry ->
                 AssistantStudentsScreen(
                     subjectId = entry.arguments?.getInt("subjectId") ?: 0,
                     subjectName = entry.arguments?.getString("subjectName").orEmpty(),
-                    onBack = { navController.popBackStack() },
-                )
-            }
-
-            slideComposable(Routes.A_SUBJECT_SCORES, subjectArgs()) { entry ->
-                AssistantScoresScreen(
-                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
-                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    academicYear = entry.yearArg(),
                     onBack = { navController.popBackStack() },
                 )
             }
@@ -304,6 +291,13 @@ private fun subjectArgs() = listOf(
     navArgument("subjectId") { type = NavType.IntType },
     navArgument("subjectName") { type = NavType.StringType },
 )
+
+/** Subject-route args + the academic year carried for the header subtitle. */
+private fun subjectYearArgs() = subjectArgs() + navArgument("year") { type = NavType.StringType }
+
+/** Decodes the academic-year nav arg ("-" placeholder → blank). */
+private fun androidx.navigation.NavBackStackEntry.yearArg(): String =
+    arguments?.getString("year").orEmpty().let { if (it == "-") "" else it }
 
 /**
  * A detail destination with the standard slide-in-from-right transition, to keep

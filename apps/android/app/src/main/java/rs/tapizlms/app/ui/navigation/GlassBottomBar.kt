@@ -30,10 +30,11 @@ import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.Motion
 
 /**
- * Floating pill tab bar in the Soft / iOS look: a solid rounded surface with a
- * hairline edge and a soft drop shadow (no blur, no specular). The active tab is a
- * soft accent-tinted pill that expands to show its label; inactive tabs are muted
- * icons. Positioned (float + insets) by the caller.
+ * Floating pill tab bar in the Soft / iOS look: a translucent "glass" rounded
+ * surface with a hairline edge and a soft drop shadow. The slight transparency
+ * lets list content tint through so the bar reads as frosted glass rather than a
+ * flat solid block. The active tab is a soft accent-tinted pill that expands to
+ * show its label; inactive tabs are muted icons. Positioned by the caller.
  */
 @Composable
 fun GlassBottomBar(
@@ -50,7 +51,8 @@ fun GlassBottomBar(
             .padding(horizontal = 22.dp)
             .shadow(elevation = 14.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
-            .background(c.surfaceSolid)
+            // Translucent so the backdrop tints through (frosted-glass feel).
+            .background(c.surfaceSolid.copy(alpha = 0.82f))
             .border(1.dp, c.stroke, shape)
             .padding(horizontal = 6.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -11,8 +11,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlms.app.core.Outcome
+import rs.tapizlms.app.data.model.AssistantScoreSheet
+import rs.tapizlms.app.data.model.AssistantSheetView
 import rs.tapizlms.app.data.model.AvailableStudent
 import rs.tapizlms.app.data.model.EnrolledStudent
+import rs.tapizlms.app.data.repository.AssistantReadRepository
 import rs.tapizlms.app.data.repository.AssistantSubjectsRepository
 import javax.inject.Inject
 
@@ -24,18 +27,37 @@ data class StudentsUiState(
     // ── Upisani (enrolled) ────────────────────────────────────────────────────
     val enrolled: List<EnrolledStudent> = emptyList(),
     val enrolledQuery: String = "",
+    /** Active enrollment-year filter chip, or null for "Sve godine". */
+    val yearFilter: Int? = null,
     // ── Dostupni (available to enrol) ─────────────────────────────────────────
     val availableQuery: String = "",
     val availableLoading: Boolean = false,
     val available: List<AvailableStudent> = emptyList(),
     val availableTotal: Int = 0,
+    // ── Poeni overlay (merged from the old standalone Poeni route) ────────────
+    val scoresOpen: Boolean = false,
+    val scoresLoading: Boolean = false,
+    val scoreSheets: List<AssistantScoreSheet> = emptyList(),
+    val openSheet: AssistantSheetView? = null,
+    val sheetLoading: Boolean = false,
+    val scoresQuery: String = "",
 ) {
+    /** Distinct enrollment years present in the roster, descending (newest first). */
+    fun enrollmentYears(): List<Int> =
+        enrolled.map { it.student.enrollmentYear }.filter { it > 0 }.distinct().sortedDescending()
+
+    /** Enrolled, year-filtered + text-filtered, sorted by index number ascending. */
     fun filteredEnrolled(): List<EnrolledStudent> =
-        if (enrolledQuery.isBlank()) enrolled
-        else enrolled.filter {
-            it.student.fullName.contains(enrolledQuery, true) ||
-                it.student.indexNumber.toString().contains(enrolledQuery)
-        }
+        enrolled
+            .asSequence()
+            .filter { yearFilter == null || it.student.enrollmentYear == yearFilter }
+            .filter {
+                enrolledQuery.isBlank() ||
+                    it.student.fullName.contains(enrolledQuery, true) ||
+                    it.student.indexNumber.toString().contains(enrolledQuery)
+            }
+            .sortedBy { it.student.indexNumber }
+            .toList()
 }
 
 /**
@@ -46,6 +68,7 @@ data class StudentsUiState(
 @HiltViewModel
 class AssistantStudentsViewModel @Inject constructor(
     private val repo: AssistantSubjectsRepository,
+    private val scoresRepo: AssistantReadRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(StudentsUiState())
@@ -73,6 +96,8 @@ class AssistantStudentsViewModel @Inject constructor(
 
     fun consumeMessage() = _state.update { it.copy(message = null) }
     fun setEnrolledQuery(q: String) = _state.update { it.copy(enrolledQuery = q) }
+    /** Toggle the enrollment-year filter chip (tapping the active one clears it). */
+    fun setYearFilter(year: Int?) = _state.update { it.copy(yearFilter = if (it.yearFilter == year) null else year) }
 
     fun setAvailableQuery(q: String) {
         _state.update { it.copy(availableQuery = q) }
@@ -104,6 +129,37 @@ class AssistantStudentsViewModel @Inject constructor(
     private suspend fun refreshBoth() {
         (repo.enrolledStudents(subjectId) as? Outcome.Success)?.let { ok -> _state.update { it.copy(enrolled = ok.data) } }
         searchAvailable(_state.value.availableQuery)
+    }
+
+    // ── Poeni overlay ─────────────────────────────────────────────────────────
+    /** Opens the scores overlay and lazily loads the subject's score sheets. */
+    fun openScores() {
+        _state.update { it.copy(scoresOpen = true) }
+        if (_state.value.scoreSheets.isEmpty()) loadScoreSheets()
+    }
+
+    fun closeScores() = _state.update { it.copy(scoresOpen = false, openSheet = null, scoresQuery = "") }
+    fun closeSheet() = _state.update { it.copy(openSheet = null, scoresQuery = "") }
+    fun setScoresQuery(q: String) = _state.update { it.copy(scoresQuery = q) }
+
+    private fun loadScoreSheets() {
+        _state.update { it.copy(scoresLoading = true) }
+        viewModelScope.launch {
+            when (val r = scoresRepo.scoreSheets(subjectId)) {
+                is Outcome.Success -> _state.update { it.copy(scoresLoading = false, scoreSheets = r.data) }
+                is Outcome.Failure -> _state.update { it.copy(scoresLoading = false, error = r.message) }
+            }
+        }
+    }
+
+    fun openSheet(sheetId: Int) {
+        _state.update { it.copy(sheetLoading = true, scoresQuery = "") }
+        viewModelScope.launch {
+            when (val r = scoresRepo.scoreSheet(sheetId)) {
+                is Outcome.Success -> _state.update { it.copy(sheetLoading = false, openSheet = r.data) }
+                is Outcome.Failure -> _state.update { it.copy(sheetLoading = false, error = r.message) }
+            }
+        }
     }
 
     private fun mutate(successText: String, block: suspend () -> Outcome<*>) {

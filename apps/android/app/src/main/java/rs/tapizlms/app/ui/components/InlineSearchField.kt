@@ -43,7 +43,9 @@ fun InlineSearchField(
             .fillMaxWidth()
             .height(48.dp)
             .clip(shape)
-            .background(AppColors.cardSubtle)
+            // Solid surface (white on light) so the field reads as a distinct
+            // input instead of melting into the canvas like the subtle fill did.
+            .background(AppColors.surfaceSolid)
             .border(1.dp, AppColors.stroke, shape)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -46,10 +46,10 @@ data class HelpInfo(val title: String, val message: String)
 fun HelpButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(36.dp)
+            .size(30.dp)
             .pressScale()
             .clip(CircleShape)
-            .border(1.5.dp, AppColors.textPrimary, CircleShape)
+            .border(1.dp, AppColors.textPrimary, CircleShape)
             .clickableNoRipple(onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -57,7 +57,7 @@ fun HelpButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             Icons.Outlined.QuestionMark,
             contentDescription = "Pomoć",
             tint = AppColors.textPrimary,
-            modifier = Modifier.size(18.dp),
+            modifier = Modifier.size(15.dp),
         )
     }
 }

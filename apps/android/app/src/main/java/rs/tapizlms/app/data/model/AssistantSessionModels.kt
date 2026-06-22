@@ -33,7 +33,16 @@ data class ManagedSession(
     val qrExpiresAt: String? = null,
     val isActive: Boolean = false,
     val createdAt: String? = null,
-)
+) {
+    /**
+     * Whether the session is genuinely live — flagged active *and* its QR window
+     * hasn't elapsed. The backend leaves `isActive=true` until a session is
+     * explicitly closed, so a session whose QR already expired still reports
+     * active; the web treats those as inactive (QR not scannable), so we mirror
+     * that here for the "Aktivne"/"Zatvorene" split to match the web.
+     */
+    val isLive: Boolean get() = isActive && rs.tapizlms.app.core.DateFormat.isFuture(qrExpiresAt)
+}
 
 @Serializable
 data class GenerateSessionRequest(
