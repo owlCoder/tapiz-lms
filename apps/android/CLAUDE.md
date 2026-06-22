@@ -35,8 +35,18 @@ ui/<feature>     <Feature>ViewModel (Hilt) + <Feature>Screen/Overlay (Compose)
 ui/components    design-system primitives (see below)
 ui/navigation    Routes, UserRole, MainScaffold dispatcher → Student/Assistant
                  scaffold, role-aware GlassBottomBar (takes a List<TabItem>)
-ui/assistant     assistant-only screens (dashboard, subjects, attendance, …)
+ui/assistant     assistant-only screens (dashboard, subjects, attendance, scores,
+                 forms, analytics, settings/license)
+ui/gating        feature gating: LocalEntitlements.hasFeature(key), LockableNavRow,
+                 LockedPanel, UpsellSheet (web usePlan() parity)
 ui/theme         TapizColors (light/dark), AppColors accessor
+
+Feature gating: EntitlementsRepository resolves effectivePlan =
+licenseSnapshot.plan ?? jwt.plan ?? "starter" → feature set via /plan/catalog
+(FALLBACK_PLAN_CATALOG offline). Gated student items (notifications/materials/
+quizzes) and assistant items (forms/analytics) show **visible-but-locked** with
+an UpsellSheet; a gated-endpoint 403 maps to a lock via Outcome.isFeatureLocked,
+never an error. Assistant QR is a backend-rendered base64 PNG (no client encode).
 ```
 
 Rules:

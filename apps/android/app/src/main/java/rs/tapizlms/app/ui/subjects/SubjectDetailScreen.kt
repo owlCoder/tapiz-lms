@@ -90,6 +90,13 @@ fun SubjectDetailScreen(
     var tab by rememberSaveable(subjectId) { mutableStateOf(SubjectTab.Termini) }
     var pendingQuiz by remember { mutableStateOf<QuizSummary?>(null) }
 
+    // Feature gating (aligned with web): materials/quizzes are plan-gated. When the
+    // plan excludes them the tab shows a locked panel + upsell instead of the list.
+    val entitlements = rs.tapizlms.app.ui.gating.LocalEntitlements.current
+    val materialsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.MATERIALS)
+    val quizzesUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.QUIZZES)
+    var upsellFeature by remember { mutableStateOf<String?>(null) }
+
     var pinnedHeightPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val pinnedHeightDp = with(density) { pinnedHeightPx.toDp() }
@@ -154,13 +161,23 @@ fun SubjectDetailScreen(
                         ) { active ->
                             Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                                 when (active) {
-                                    SubjectTab.Materijali -> {
-                                        if (state.materials.isEmpty()) EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.", icon = Icons.Outlined.Description)
-                                        else state.materials.forEach { material -> MaterialRow(material = material, downloading = state.downloading, onDownload = vm::downloadAttachment) }
+                                    SubjectTab.Materijali -> when {
+                                        !materialsUnlocked -> rs.tapizlms.app.ui.gating.LockedPanel(
+                                            "Materijali nisu u tvom planu",
+                                            "Nadogradnja se obavlja na tapiz.site.",
+                                            onUpsell = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.MATERIALS },
+                                        )
+                                        state.materials.isEmpty() -> EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.", icon = Icons.Outlined.Description)
+                                        else -> state.materials.forEach { material -> MaterialRow(material = material, downloading = state.downloading, onDownload = vm::downloadAttachment) }
                                     }
-                                    SubjectTab.Kvizovi -> {
-                                        if (state.quizzes.isEmpty()) EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz)
-                                        else state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
+                                    SubjectTab.Kvizovi -> when {
+                                        !quizzesUnlocked -> rs.tapizlms.app.ui.gating.LockedPanel(
+                                            "Kvizovi nisu u tvom planu",
+                                            "Nadogradnja se obavlja na tapiz.site.",
+                                            onUpsell = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.QUIZZES },
+                                        )
+                                        state.quizzes.isEmpty() -> EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz)
+                                        else -> state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
                                     }
                                     SubjectTab.Konsultacije -> {
                                         if (state.slots.isEmpty()) EmptyState("Nema konsultacija", "Trenutno nema otvorenih termina za konsultacije.", icon = Icons.Outlined.Schedule)
@@ -259,6 +276,9 @@ fun SubjectDetailScreen(
                 )
             }
         }
+
+        // Upsell for a tab whose feature isn't in the plan (materials/quizzes).
+        rs.tapizlms.app.ui.gating.UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
     }
 }
 
