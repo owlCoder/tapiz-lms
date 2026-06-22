@@ -11,10 +11,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlms.app.core.Outcome
+import rs.tapizlms.app.data.model.AttendanceStats
 import rs.tapizlms.app.data.model.AvailableStudent
 import rs.tapizlms.app.data.model.EnrolledStudent
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.model.UpdateSubjectRequest
+import rs.tapizlms.app.data.repository.AssistantAttendanceRepository
 import rs.tapizlms.app.data.repository.AssistantSubjectsRepository
 import javax.inject.Inject
 
@@ -22,6 +24,7 @@ data class AssistantSubjectDetailUiState(
     val loading: Boolean = true,
     val subject: Subject? = null,
     val roster: List<EnrolledStudent> = emptyList(),
+    val stats: AttendanceStats? = null, // attendance summary for the charts card (gated; null if locked)
     val error: String? = null,
     val busy: Boolean = false,          // a mutation (edit/archive/enroll) is in flight
     val message: String? = null,        // transient success/info toast text
@@ -40,6 +43,7 @@ data class AssistantSubjectDetailUiState(
 @HiltViewModel
 class AssistantSubjectDetailViewModel @Inject constructor(
     private val repo: AssistantSubjectsRepository,
+    private val attendanceRepo: AssistantAttendanceRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AssistantSubjectDetailUiState())
@@ -66,6 +70,12 @@ class AssistantSubjectDetailViewModel @Inject constructor(
             when (val r = repo.enrolledStudents(subjectId)) {
                 is Outcome.Success -> _state.update { it.copy(loading = false, subject = subject, roster = r.data) }
                 is Outcome.Failure -> _state.update { it.copy(loading = false, subject = subject, error = r.message) }
+            }
+
+            // Attendance summary for the charts card — best-effort and gated
+            // ('analytics'); a 403/failure just hides the card, never errors.
+            (attendanceRepo.stats(subjectId) as? Outcome.Success)?.let { ok ->
+                _state.update { it.copy(stats = ok.data) }
             }
         }
     }

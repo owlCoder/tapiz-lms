@@ -44,9 +44,14 @@ ui/theme         TapizColors (light/dark), AppColors accessor
 Both roles share polish primitives — do NOT fork per-role visuals: ThemePickerCard
 + SettingsNavRow (SettingsComponents.kt), InlineSearchField (filter long lists),
 SegmentedTabs, HelpButton/HelpTooltipOverlay, AppTopBar(insetTop=true for overlaid
-bars so the title clears the status bar). Assistant logout lives in the dashboard
-avatar → AssistantProfileOverlay (calls AuthRepository.logout); RootNavigation's
-onLoggedOut is a no-op, so a logout button MUST clear the token itself first.
+bars so the title clears the status bar), and the chart primitives (AttendanceDonut,
+ChartLegendRow, StackedAttendanceBar) for attendance/analytics. The assistant
+dashboard mirrors the student HomeScreen (eyebrow greeting + avatar, no help button).
+Assistant profile/logout lives in the dashboard avatar → AssistantProfileOverlay
+(calls AuthRepository.logout). NOTE: `auth/student-profile` is student-only (403 for
+assistants), so the assistant profile sheet shows identity + account actions, not an
+editable form. RootNavigation's onLoggedOut is a no-op, so a logout button MUST clear
+the token itself first.
 
 Feature gating: EntitlementsRepository resolves effectivePlan =
 licenseSnapshot.plan ?? jwt.plan ?? "starter" → feature set via /plan/catalog

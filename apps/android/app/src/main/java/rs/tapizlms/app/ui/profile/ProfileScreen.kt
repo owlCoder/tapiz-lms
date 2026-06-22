@@ -139,8 +139,12 @@ private fun ProfileContent(state: ProfileUiState, vm: ProfileViewModel, onLogged
             LabeledField("Prezime") {
                 GlassTextField(state.editLastName, vm::setEditLastName, "Prezime")
             }
-            LabeledField("Grupa") {
-                GlassTextField(state.editGrupa, vm::setEditGrupa, "Grupa", keyboardType = KeyboardType.Number)
+            // Grupa is a student-only field; assistants don't have one, so only show
+            // it when the loaded profile actually carries a group.
+            if (state.profile?.grupa != null) {
+                LabeledField("Grupa") {
+                    GlassTextField(state.editGrupa, vm::setEditGrupa, "Grupa", keyboardType = KeyboardType.Number)
+                }
             }
             state.saveError?.let { ErrorBanner(it) }
             Spacer(Modifier.height(2.dp))

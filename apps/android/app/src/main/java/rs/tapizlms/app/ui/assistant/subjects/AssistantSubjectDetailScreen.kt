@@ -43,8 +43,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlms.app.data.model.AttendanceStats
 import rs.tapizlms.app.data.model.EnrolledStudent
 import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.AttendanceDonut
+import rs.tapizlms.app.ui.components.ChartLegendRow
 import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
@@ -93,7 +96,8 @@ fun AssistantSubjectDetailScreen(
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
+            // Extra top gap so content sits clearly below the floating header.
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -124,6 +128,13 @@ fun AssistantSubjectDetailScreen(
                         )
                     }
                 }
+            }
+
+            // Attendance charts — present/absent donut + counts. Only when the
+            // analytics stats resolved (gated 'analytics'); otherwise hidden.
+            state.stats?.takeIf { it.totalSessions > 0 }?.let { stats ->
+                item { SectionHeader("Grafici", Icons.Outlined.BarChart) }
+                item { AttendanceSummaryCard(stats) }
             }
 
             // Actions.
@@ -266,4 +277,22 @@ private fun ViewRow(
     onLocked: () -> Unit,
 ) {
     LockableNavRow(icon = icon, title = title, subtitle = subtitle, unlocked = unlocked, onClick = onClick, onLocked = onLocked)
+}
+
+/** Present/absent attendance donut + counts for the subject, mirroring the student detail chart. */
+@Composable
+private fun AttendanceSummaryCard(stats: AttendanceStats) {
+    val maxPossible = (stats.totalSessions * stats.totalStudents).coerceAtLeast(0)
+    val present = stats.totalAttendances.coerceAtLeast(0)
+    val absent = (maxPossible - present).coerceAtLeast(0)
+    GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AttendanceDonut(attended = present, missed = absent, caption = "popunjenost")
+            Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                ChartLegendRow(AppColors.mint, "Prisutni", present.toString())
+                ChartLegendRow(AppColors.coral, "Odsutni", absent.toString())
+                ChartLegendRow(AppColors.primary, "Sesije", stats.totalSessions.toString())
+            }
+        }
+    }
 }

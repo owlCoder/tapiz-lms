@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.Class
+import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -43,20 +44,19 @@ import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.InlineSearchField
-import rs.tapizlms.app.ui.components.PageHeader
 import rs.tapizlms.app.ui.components.Refreshable
+import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
+import rs.tapizlms.app.ui.home.greetingEyebrow
+import rs.tapizlms.app.ui.home.todayLabel
 import rs.tapizlms.app.ui.theme.AppColors
 
 /**
- * Assistant home: a top bar with the account avatar, a greeting, quick stats
- * (active / archived subjects + total enrolled), the attendance shortcut, and a
- * searchable list of subjects (tap → detail). Reuses [AssistantSubjectsViewModel]'s
- * cached lists — the dashboard and the Subjects tab hit the same repository cache
- * (separate ViewModel instances, one shared cache), so no duplicate network load.
+ * Assistant home — the assistant twin of the student [HomeScreen]: the same shell
+ * (AppTopBar with the account avatar, eyebrow greeting + name + date), a quick-stats
+ * hero, two shortcuts, and a searchable subject list. Reuses [AssistantSubjectsViewModel]'s
+ * cached lists, so the dashboard and the Subjects tab share one repository cache.
  */
 @Composable
 fun AssistantDashboardScreen(
@@ -64,7 +64,6 @@ fun AssistantDashboardScreen(
     onOpenSubject: (Subject) -> Unit,
     onOpenAttendance: () -> Unit,
     onAvatar: () -> Unit,
-    onShowHelp: (HelpInfo) -> Unit,
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -79,107 +78,86 @@ fun AssistantDashboardScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize()) {
-        Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 96.dp, bottom = 120.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                item {
-                    PageHeader(
-                        "Zdravo, $displayName",
-                        "Tvoj asistentski pregled",
-                        trailing = {
-                            HelpButton(onClick = {
-                                onShowHelp(
-                                    HelpInfo(
-                                        "Pregled",
-                                        "Ovde su tvoji predmeti i brzi pristup prisustvu. Dodirni predmet za " +
-                                            "detalje, roster i poene. Nalog i odjavu otvaraš avatarom gore desno.",
-                                    ),
-                                )
-                            })
-                        },
-                    )
+    Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 50.dp, bottom = 116.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            // Top bar with the account avatar (edit-profile + logout).
+            item { AppTopBar(userName = displayName, onAvatar = onAvatar) }
+
+            // Eyebrow greeting block, exactly like the student dashboard.
+            item {
+                Column {
+                    Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(3.dp))
+                    Text(displayName, style = MaterialTheme.typography.headlineLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(2.dp))
+                    Text(todayLabel(), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                 }
+            }
 
-                state.error?.let { item { ErrorBanner(it) } }
+            state.error?.let { item { ErrorBanner(it) } }
 
-                item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        StatCard("Aktivni", state.active.size, Icons.Outlined.Class, Modifier.weight(1f))
-                        StatCard("Arhivirani", state.archived.size, Icons.Outlined.Archive, Modifier.weight(1f))
-                    }
+            // Quick-stats hero.
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StatCard("Aktivni", state.active.size, Icons.Outlined.Class, Modifier.weight(1f))
+                    StatCard("Arhivirani", state.archived.size, Icons.Outlined.Archive, Modifier.weight(1f))
                 }
+            }
 
-                item {
-                    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onOpenAttendance) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
-                                contentAlignment = Alignment.Center,
-                            ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
-                            Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                                Text("Prisustvo i QR", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                                Text("Generiši QR i vodi prisustvo", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                            }
-                            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted)
+            // Attendance shortcut.
+            item {
+                GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onOpenAttendance, strong = true) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                            contentAlignment = Alignment.Center,
+                        ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary) }
+                        Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                            Text("Prisustvo i QR", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                            Text("Generiši QR i vodi prisustvo", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                         }
-                    }
-                }
-
-                item {
-                    Text(
-                        "Moji predmeti",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = AppColors.textSecondary,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
-
-                // Search field appears once there's a list worth filtering.
-                if (state.active.size > 4) {
-                    item {
-                        InlineSearchField(
-                            value = query,
-                            onValueChange = { query = it },
-                            placeholder = "Pretraži predmete",
-                        )
-                    }
-                }
-
-                when {
-                    state.loading -> item { SkeletonList(count = 3) }
-                    state.active.isEmpty() -> item {
-                        EmptyState(
-                            "Nema aktivnih predmeta",
-                            "Predmeti koje vodiš pojaviće se ovde.",
-                            icon = Icons.AutoMirrored.Outlined.MenuBook,
-                        )
-                    }
-                    filtered.isEmpty() -> item {
-                        EmptyState(
-                            "Nema rezultata",
-                            "Nijedan predmet ne odgovara pretrazi „$query“.",
-                            icon = Icons.AutoMirrored.Outlined.MenuBook,
-                        )
-                    }
-                    else -> items(filtered, key = { it.id }) { subject ->
-                        SubjectShortcut(subject, onClick = { onOpenSubject(subject) })
+                        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(22.dp))
                     }
                 }
             }
-        }
 
-        // Top bar with the account avatar — opens the profile/logout sheet.
-        AppTopBar(
-            userName = displayName,
-            insetTop = true,
-            onAvatar = onAvatar,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
+            item { SectionHeader("Moji predmeti", Icons.Outlined.Group, modifier = Modifier.fillMaxWidth()) }
+
+            if (state.active.size > 4) {
+                item {
+                    InlineSearchField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = "Pretraži predmete",
+                    )
+                }
+            }
+
+            when {
+                state.loading -> item { SkeletonList(count = 3) }
+                state.active.isEmpty() -> item {
+                    EmptyState(
+                        "Nema aktivnih predmeta",
+                        "Predmeti koje vodiš pojaviće se ovde.",
+                        icon = Icons.AutoMirrored.Outlined.MenuBook,
+                    )
+                }
+                filtered.isEmpty() -> item {
+                    EmptyState(
+                        "Nema rezultata",
+                        "Nijedan predmet ne odgovara pretrazi „$query“.",
+                        icon = Icons.AutoMirrored.Outlined.MenuBook,
+                    )
+                }
+                else -> items(filtered, key = { it.id }) { subject ->
+                    SubjectShortcut(subject, onClick = { onOpenSubject(subject) })
+                }
+            }
+        }
     }
 }
 
@@ -188,11 +166,18 @@ private fun SubjectShortcut(subject: Subject, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Class, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
-            Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
+            ) {
+                Text(
+                    subject.code.take(2).uppercase().ifBlank { "PR" },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.primary,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1, fontWeight = FontWeight.SemiBold)
                 Text(
                     listOfNotNull(subject.code.ifBlank { null }, subject.smer.ifBlank { null }).joinToString(" · ").ifBlank { "—" },
                     style = MaterialTheme.typography.bodyMedium,
