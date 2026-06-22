@@ -4,6 +4,19 @@ import jwt from "jsonwebtoken";
 import { z } from "zod";
 import type { JwtPayload, UserRole } from "../../Domain/types";
 import { JWT_SECRET } from "../../shared/config";
+import { DevHintByMessageCode, type MessageCode } from "../../shared/errorCode";
+import type { StructuredError } from "../../shared/result";
+
+/**
+ * A 401 that carries a stable, locale-agnostic `code` as its `cause` so the
+ * error handler emits `{ code, message }` (the rest of the API contract)
+ * instead of raw English prose. Clients localize on `code`; `message` stays an
+ * English dev hint for logs/Swagger.
+ */
+function unauthorized(code: MessageCode): HTTPException {
+  const cause: StructuredError = { code, message: DevHintByMessageCode[code] };
+  return new HTTPException(401, { message: DevHintByMessageCode[code], cause });
+}
 
 // Minimal shape we rely on downstream (c.get("user").sub / .role). A token can carry a valid
 // signature but a malformed payload (e.g. issued by an older schema); validate before trusting it
@@ -27,7 +40,7 @@ declare module "hono" {
 export const authenticate = createMiddleware(async (c, next) => {
   const header = c.req.header("authorization");
   if (!header?.startsWith("Bearer ")) {
-    throw new HTTPException(401, { message: "No token provided" });
+    throw unauthorized("SESSION_EXPIRED");
   }
   const token = header.slice(7);
   let payload: JwtPayload;
@@ -38,7 +51,7 @@ export const authenticate = createMiddleware(async (c, next) => {
     }
     payload = decoded as unknown as JwtPayload;
   } catch {
-    throw new HTTPException(401, { message: "Invalid or expired token" });
+    throw unauthorized("SESSION_EXPIRED");
   }
   c.set("user", payload);
   await next();
