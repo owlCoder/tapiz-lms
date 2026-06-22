@@ -1,6 +1,5 @@
 package rs.tapizlms.app.data.repository
 
-import kotlinx.serialization.builtins.nullable
 import rs.tapizlms.app.core.JwtClaims
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.core.TtlCache
@@ -89,10 +88,13 @@ class EntitlementsRepository @Inject constructor(
         }
 
     private suspend fun loadSnapshot(): Outcome<EffectiveLicenseSnapshot?> =
+        // No persistent offline cache here on purpose: the license snapshot is a
+        // per-user entitlement grant. Serving a week-old snapshot could keep a
+        // downgraded plan unlocked, so entitlements fail CLOSED — a failed fetch
+        // falls through to the JWT plan rather than a stale disk grant. The 5-min
+        // in-memory TtlCache still absorbs repeat reads.
         snapshotCache.getOrLoad("snapshot") {
-            offlineCache.getOrFetch("license:current", EffectiveLicenseSnapshot.serializer().nullable) {
-                apiCall { api.licenseCurrent() }
-            }
+            apiCall { api.licenseCurrent() }
         }
 
     /** Clears cached entitlements — call on logout. */

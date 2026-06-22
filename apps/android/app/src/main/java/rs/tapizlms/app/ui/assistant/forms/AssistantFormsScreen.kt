@@ -37,7 +37,7 @@ import rs.tapizlms.app.ui.theme.AppColors
 @Composable
 fun AssistantFormsScreen(
     onBack: () -> Unit,
-    onOpenForm: (Int) -> Unit,
+    onOpenForm: (Int, String) -> Unit,
     vm: AssistantFormsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -63,7 +63,7 @@ fun AssistantFormsScreen(
                     EmptyState("Nema formi", "Forme koje napraviš na vebu pojaviće se ovde.", icon = Icons.AutoMirrored.Outlined.Assignment)
                 }
                 else -> items(state.forms, key = { it.id }) { form ->
-                    FormCard(form) { onOpenForm(form.id) }
+                    FormCard(form) { onOpenForm(form.id, form.title) }
                 }
             }
         }

@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Home
+import android.net.Uri
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -35,21 +36,24 @@ object Routes {
     const val A_ATTENDANCE = "a/attendance"
     const val A_SETTINGS = "a/settings"
 
+    // Names are URL-encoded so a subject/form title containing "/" or spaces
+    // doesn't create extra path segments and break route matching.
     const val A_SUBJECT_DETAIL = "a/subject/{subjectId}/{subjectName}"
-    fun assistantSubjectDetail(id: Int, name: String) = "a/subject/$id/$name"
+    fun assistantSubjectDetail(id: Int, name: String) = "a/subject/$id/${Uri.encode(name)}"
 
     const val A_SUBJECT_ATTENDANCE = "a/attendance/{subjectId}/{subjectName}"
-    fun assistantSubjectAttendance(id: Int, name: String) = "a/attendance/$id/$name"
+    fun assistantSubjectAttendance(id: Int, name: String) = "a/attendance/$id/${Uri.encode(name)}"
 
     const val A_SUBJECT_SCORES = "a/scores/{subjectId}/{subjectName}"
-    fun assistantSubjectScores(id: Int, name: String) = "a/scores/$id/$name"
+    fun assistantSubjectScores(id: Int, name: String) = "a/scores/$id/${Uri.encode(name)}"
 
     const val A_SUBJECT_ANALYTICS = "a/analytics/{subjectId}/{subjectName}"
-    fun assistantSubjectAnalytics(id: Int, name: String) = "a/analytics/$id/$name"
+    fun assistantSubjectAnalytics(id: Int, name: String) = "a/analytics/$id/${Uri.encode(name)}"
 
     const val A_FORMS = "a/forms"
     const val A_FORM_DETAIL = "a/forms/{formId}/{formTitle}"
-    fun assistantFormDetail(id: Int, title: String) = "a/forms/$id/$title"
+    fun assistantFormDetail(id: Int, title: String) =
+        "a/forms/$id/${Uri.encode(title.ifBlank { "Forma" })}"
 
     // Shared account screens reachable from the assistant settings tab.
     const val A_ABOUT = "a/about"

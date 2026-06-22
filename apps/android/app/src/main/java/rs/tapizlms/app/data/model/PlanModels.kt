@@ -78,7 +78,9 @@ val FALLBACK_PLAN_CATALOG = PlanCatalog(
  */
 @Serializable
 data class EffectiveLicenseSnapshot(
-    val plan: String = "starter",
+    // Nullable so a snapshot without a plan falls THROUGH to the JWT plan rather
+    // than masking it with "starter" (web parity: snapshot.plan ?? jwt.plan).
+    val plan: String? = null,
     val licenseId: Int? = null,
     val licenseActive: Boolean = false,
     val licenseExpiresAt: String? = null,
