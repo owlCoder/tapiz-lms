@@ -14,6 +14,16 @@ function toErrorStatus(statusCode: number): Parameters<Context["json"]>[1] {
 /** Global Hono error handler — registered via app.onError() */
 export async function errorHandler(err: unknown, c: Context): Promise<Response> {
   if (err instanceof HTTPException) {
+    // An HTTPException may carry a StructuredError as its `cause` (e.g. the auth
+    // middleware) so token/session failures emit a stable, locale-agnostic `code`
+    // like the rest of the API instead of raw English prose. Falls back to the
+    // legacy `{ message }` shape when no structured cause is present.
+    if (isStructuredError(err.cause)) {
+      return c.json(
+        { code: err.cause.code, params: err.cause.params, message: err.cause.message },
+        err.status,
+      );
+    }
     return c.json({ message: err.message }, err.status);
   }
   if (err instanceof AppError) {
