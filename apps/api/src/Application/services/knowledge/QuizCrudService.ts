@@ -9,6 +9,7 @@ import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizC
 import { invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { QUIZ_CACHE_TTL_S, quizDetailKey, quizQuestionsKey } from "../../../Infrastructure/cache/quizCacheKeys";
+import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
 
 export class QuizCrudService implements IQuizCrudService {
   constructor(
@@ -41,11 +42,11 @@ export class QuizCrudService implements IQuizCrudService {
     if (!ownerResult.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
     const result = await this.quizWriteRepo.update(quizId, assistantId, dto);
     if (result.ok) {
-      invalidate(quizDetailKey(quizId)).catch(() => {});
-      invalidate(quizQuestionsKey(quizId)).catch(() => {});
+      runInBackground("quiz-cache-invalidate-detail-update", invalidate(quizDetailKey(quizId)));
+      runInBackground("quiz-cache-invalidate-questions-update", invalidate(quizQuestionsKey(quizId)));
       // Best-effort warm-up: if the quiz is now open, populate both cache keys so the
       // first burst of students hitting startAttempt all see Valkey hits (0 DB).
-      this._warmCacheIfOpen(quizId).catch(() => {});
+      runInBackground("quiz-cache-warm-on-update", this._warmCacheIfOpen(quizId));
     }
     return result;
   }
@@ -54,8 +55,8 @@ export class QuizCrudService implements IQuizCrudService {
     const result = await this.quizWriteRepo.delete(quizId, assistantId);
     if (!result.ok) return result;
     if (!result.value) return ErrCode(MessageCode.QUIZ_NOT_FOUND_OR_FORBIDDEN);
-    invalidate(quizDetailKey(quizId)).catch(() => {});
-    invalidate(quizQuestionsKey(quizId)).catch(() => {});
+    runInBackground("quiz-cache-invalidate-detail-delete", invalidate(quizDetailKey(quizId)));
+    runInBackground("quiz-cache-invalidate-questions-delete", invalidate(quizQuestionsKey(quizId)));
     return Ok(undefined);
   }
 

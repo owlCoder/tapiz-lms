@@ -10,6 +10,7 @@ import type { IQuizCrudService } from "../../../Domain/services/knowledge/IQuizC
 import type { IQuizAttemptService } from "../../../Domain/services/knowledge/IQuizAttemptService";
 import type { IQuizAnalyticsService } from "../../../Domain/services/knowledge/IQuizAnalyticsService";
 import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
+import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
 
 export class QuizService implements IQuizService {
   constructor(
@@ -27,7 +28,8 @@ export class QuizService implements IQuizService {
     const result = await this.crud.createQuiz(assistantId, subjectId, dto);
     if (result.ok) {
       const q = result.value;
-      this.activityLog?.log({ assistantId, subjectId: q.subject_id, entity: "quiz", action: "created", entityId: q.id, entityTitle: q.title }).catch(() => {});
+      const logged = this.activityLog?.log({ assistantId, subjectId: q.subject_id, entity: "quiz", action: "created", entityId: q.id, entityTitle: q.title });
+      if (logged) runInBackground("quiz-activity-log-created", logged);
     }
     return result;
   }
@@ -37,7 +39,8 @@ export class QuizService implements IQuizService {
     if (result.ok) {
       const q = result.value;
       const action = dto.opensAt === null ? "unpublished" : dto.opensAt != null ? "published" : "updated";
-      this.activityLog?.log({ assistantId, subjectId: q.subject_id, entity: "quiz", action, entityId: q.id, entityTitle: q.title }).catch(() => {});
+      const logged = this.activityLog?.log({ assistantId, subjectId: q.subject_id, entity: "quiz", action, entityId: q.id, entityTitle: q.title });
+      if (logged) runInBackground("quiz-activity-log-updated", logged);
     }
     return result;
   }
@@ -48,7 +51,8 @@ export class QuizService implements IQuizService {
     if (result.ok) {
       const subjectId = existing.ok ? existing.value.subject_id : undefined;
       const entityTitle = existing.ok ? existing.value.title : undefined;
-      this.activityLog?.log({ assistantId, subjectId, entity: "quiz", action: "deleted", entityId: quizId, entityTitle }).catch(() => {});
+      const logged = this.activityLog?.log({ assistantId, subjectId, entity: "quiz", action: "deleted", entityId: quizId, entityTitle });
+      if (logged) runInBackground("quiz-activity-log-deleted", logged);
     }
     return result;
   }
