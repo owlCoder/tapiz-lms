@@ -322,6 +322,37 @@
     "UNKNOWN_PLAN": "Unknown plan.",
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "Selected program not found or not active.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "Program repository is unavailable.",
-    "PLAN_SUBJECTS_LIMIT_REACHED": "You have reached the maximum of {{count}} active subjects for your plan. Upgrade your plan for more."
+    "PLAN_SUBJECTS_LIMIT_REACHED": "You have reached the maximum of {{count}} active subjects for your plan. Upgrade your plan for more.",
+    "UNSUPPORTED_ROLE": "This role is not supported for this operation.",
+    "NO_FACULTY_ASSIGNED": "No faculty is assigned to your account.",
+    "INVALID_JSON": "The request body is not valid JSON.",
+    "INVALID_MULTIPART": "Invalid multipart/form-data request.",
+    "FILE_FIELD_REQUIRED": "The 'file' field is required.",
+    "SERVICE_UNAVAILABLE": "This service is currently unavailable.",
+    "SERVICE_NOT_CONFIGURED": "This service is not configured.",
+    "TOKEN_REQUIRED": "An authorization token is required.",
+    "REFRESH_TOKEN_REQUIRED": "Refresh token was not provided.",
+    "INVALID_REQUEST": "Invalid request.",
+    "QR_CODE_NOT_FOUND": "QR code has expired or does not exist.",
+    "QR_CODE_ALREADY_USED": "This QR code has already been used.",
+    "UNKNOWN_ENTITY_TYPE": "Unknown entity type.",
+    "VERSION_NOT_FOUND": "Version not found.",
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Response not found or you do not have permission."
+  },
+  "success": {
+    "REGISTRATION_SUCCESSFUL": "Registration successful.",
+    "TWO_FA_ENABLED": "Two-factor authentication enabled.",
+    "TWO_FA_DISABLED": "Two-factor authentication disabled.",
+    "STUDENT_PASSWORD_RESET": "Password reset.",
+    "STUDENT_APPROVED": "Student account approved.",
+    "PASSWORD_CHANGED": "Password changed successfully.",
+    "PROFILE_UPDATED": "Details updated successfully.",
+    "ACCOUNT_DEACTIVATED": "Account deactivated.",
+    "PASSWORD_RESET_LINK_SENT": "If the email exists, a reset link has been sent.",
+    "PASSWORD_RESET_SUCCESSFUL": "Password reset successfully.",
+    "ATTENDANCES_BULK_ADDED": "Added {{added}} attendance records.",
+    "ATTENDANCES_BULK_ADDED_withDuplicates": "Added {{added}} attendance records, {{duplicates}} already recorded.",
+    "STUDENTS_BULK_ENROLLED": "Enrolled {{enrolled}} students.",
+    "STUDENTS_BULK_ENROLLED_withDuplicates": "Enrolled {{enrolled}} students, {{duplicates}} already enrolled."
   }
 }

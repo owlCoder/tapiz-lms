@@ -322,6 +322,37 @@
     "UNKNOWN_PLAN": "Plan inconnu.",
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "Le programme sélectionné est introuvable ou inactif.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "Le référentiel des programmes est indisponible.",
-    "PLAN_SUBJECTS_LIMIT_REACHED": "Vous avez atteint le maximum de {{count}} matières actives pour votre plan. Passez à un plan supérieur pour en avoir plus."
+    "PLAN_SUBJECTS_LIMIT_REACHED": "Vous avez atteint le maximum de {{count}} matières actives pour votre plan. Passez à un plan supérieur pour en avoir plus.",
+    "UNSUPPORTED_ROLE": "Ce rôle n'est pas pris en charge pour cette opération.",
+    "NO_FACULTY_ASSIGNED": "Aucune faculté n'est associée à votre compte.",
+    "INVALID_JSON": "Le corps de la requête n'est pas un JSON valide.",
+    "INVALID_MULTIPART": "Requête multipart/form-data invalide.",
+    "FILE_FIELD_REQUIRED": "Le champ « file » est obligatoire.",
+    "SERVICE_UNAVAILABLE": "Ce service est actuellement indisponible.",
+    "SERVICE_NOT_CONFIGURED": "Ce service n'est pas configuré.",
+    "TOKEN_REQUIRED": "Un jeton d'autorisation est requis.",
+    "REFRESH_TOKEN_REQUIRED": "Le jeton d'actualisation n'a pas été fourni.",
+    "INVALID_REQUEST": "Requête invalide.",
+    "QR_CODE_NOT_FOUND": "Le code QR a expiré ou n'existe pas.",
+    "QR_CODE_ALREADY_USED": "Ce code QR a déjà été utilisé.",
+    "UNKNOWN_ENTITY_TYPE": "Type d'entité inconnu.",
+    "VERSION_NOT_FOUND": "Version introuvable.",
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Réponse introuvable ou vous n'avez pas la permission."
+  },
+  "success": {
+    "REGISTRATION_SUCCESSFUL": "Inscription réussie.",
+    "TWO_FA_ENABLED": "Authentification à deux facteurs activée.",
+    "TWO_FA_DISABLED": "Authentification à deux facteurs désactivée.",
+    "STUDENT_PASSWORD_RESET": "Mot de passe réinitialisé.",
+    "STUDENT_APPROVED": "Compte étudiant approuvé.",
+    "PASSWORD_CHANGED": "Mot de passe modifié avec succès.",
+    "PROFILE_UPDATED": "Informations mises à jour avec succès.",
+    "ACCOUNT_DEACTIVATED": "Compte désactivé.",
+    "PASSWORD_RESET_LINK_SENT": "Si l'e-mail existe, un lien de réinitialisation a été envoyé.",
+    "PASSWORD_RESET_SUCCESSFUL": "Mot de passe réinitialisé avec succès.",
+    "ATTENDANCES_BULK_ADDED": "{{added}} présences ajoutées.",
+    "ATTENDANCES_BULK_ADDED_withDuplicates": "{{added}} présences ajoutées, {{duplicates}} déjà enregistrées.",
+    "STUDENTS_BULK_ENROLLED": "{{enrolled}} étudiants inscrits.",
+    "STUDENTS_BULK_ENROLLED_withDuplicates": "{{enrolled}} étudiants inscrits, {{duplicates}} déjà inscrits."
   }
 }
