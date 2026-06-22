@@ -12,6 +12,7 @@ import type { IMaterialAttachmentService } from "../../../Domain/services/materi
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
 import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
 import { isVisibleNow } from "../../../shared/visibility";
+import { runInBackground } from "../../../Infrastructure/background/backgroundTask";
 
 export class MaterialService implements IMaterialService {
   constructor(
@@ -34,9 +35,10 @@ export class MaterialService implements IMaterialService {
     if (result.ok) {
       const m = result.value;
       const visible = m.isPublished && isVisibleNow(m.publishAt, m.expiresAt);
-      this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action: visible ? "published" : "created", entityId: m.id, entityTitle: m.title }).catch(() => {});
+      const logged = this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action: visible ? "published" : "created", entityId: m.id, entityTitle: m.title });
+      if (logged) runInBackground("material-activity-log-created", logged);
       if (visible && m.notifyOnPublish && this.notificationSvc) {
-        this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }).catch(() => {});
+        runInBackground("material-notify-created", this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }));
       }
     }
     return result;
@@ -48,9 +50,10 @@ export class MaterialService implements IMaterialService {
       const m = result.value;
       const visible = isVisibleNow(m.publishAt, m.expiresAt);
       const action = dto.isPublished === false ? "unpublished" : dto.isPublished === true && visible ? "published" : "updated";
-      this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action, entityId: m.id, entityTitle: m.title }).catch(() => {});
+      const logged = this.activityLog?.log({ assistantId, subjectId: m.subject_id, entity: "material", action, entityId: m.id, entityTitle: m.title });
+      if (logged) runInBackground("material-activity-log-updated", logged);
       if (dto.isPublished === true && visible && m.notifyOnPublish && this.notificationSvc) {
-        this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }).catch(() => {});
+        runInBackground("material-notify-updated", this.notificationSvc.send(assistantId, { subjectId: m.subject_id, message: `Novi materijal: ${m.title}` }));
       }
     }
     return result;
@@ -64,7 +67,8 @@ export class MaterialService implements IMaterialService {
     if (result.ok) {
       const subjectId = existing.ok ? existing.value.subject_id : undefined;
       const entityTitle = existing.ok ? existing.value.title : undefined;
-      this.activityLog?.log({ assistantId, subjectId, entity: "material", action: "deleted", entityId: id, entityTitle }).catch(() => {});
+      const logged = this.activityLog?.log({ assistantId, subjectId, entity: "material", action: "deleted", entityId: id, entityTitle });
+      if (logged) runInBackground("material-activity-log-deleted", logged);
     }
     return result;
   }
