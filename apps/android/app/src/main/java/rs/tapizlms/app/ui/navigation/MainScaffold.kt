@@ -36,6 +36,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import rs.tapizlms.app.core.rememberIsOnline
+import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.ui.gating.LocalEntitlements
 import rs.tapizlms.app.ui.gating.ProvideEntitlements
 import rs.tapizlms.app.ui.gating.UpsellSheet
@@ -115,7 +116,7 @@ private fun StudentScaffold(
 
     // Notifications are plan-gated (web parity): on a plan without them the bell
     // opens the upsell instead of the overlay.
-    val notificationsUnlocked = LocalEntitlements.current.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.NOTIFICATIONS)
+    val notificationsUnlocked = LocalEntitlements.current.hasFeature(FeatureKeys.NOTIFICATIONS)
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     // System back closes any open overlay first (in priority order) instead of
@@ -168,7 +169,7 @@ private fun StudentScaffold(
             onSelectTab = ::selectTab,
             onOpenNotifications = {
                 if (notificationsUnlocked) notifOpen = true
-                else upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.NOTIFICATIONS
+                else upsellFeature = FeatureKeys.NOTIFICATIONS
             },
             onOpenSearch = { searchOpen = true },
             onChangePassword = { changePasswordOpen = true },

@@ -41,6 +41,7 @@ import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
 import rs.tapizlms.app.ui.components.OfflineBanner
+import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.ui.gating.UpsellSheet
 import rs.tapizlms.app.ui.settings.AboutScreen
 import rs.tapizlms.app.ui.settings.SecurityScreen
@@ -116,7 +117,7 @@ internal fun AssistantScaffold(
                     onOpenSecurity = { navController.navigate(Routes.A_SECURITY) },
                     onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
                     onOpenForms = { navController.navigate(Routes.A_FORMS) },
-                    onFormsLocked = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.FORMS },
+                    onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
                     onLogout = onLoggedOut,
                 )
             }
@@ -141,7 +142,7 @@ internal fun AssistantScaffold(
                     onOpenAttendance = { navController.navigate(Routes.assistantSubjectAttendance(id, name)) },
                     onOpenScores = { navController.navigate(Routes.assistantSubjectScores(id, name)) },
                     onOpenAnalytics = { navController.navigate(Routes.assistantSubjectAnalytics(id, name)) },
-                    onAnalyticsLocked = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS },
+                    onAnalyticsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
                 )
             }
 

@@ -55,7 +55,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.data.model.QuizSummary
+import rs.tapizlms.app.ui.gating.LocalEntitlements
+import rs.tapizlms.app.ui.gating.LockedPanel
+import rs.tapizlms.app.ui.gating.UpsellSheet
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.AttendanceDonut
 import rs.tapizlms.app.ui.components.ChartLegendRow
@@ -92,9 +96,9 @@ fun SubjectDetailScreen(
 
     // Feature gating (aligned with web): materials/quizzes are plan-gated. When the
     // plan excludes them the tab shows a locked panel + upsell instead of the list.
-    val entitlements = rs.tapizlms.app.ui.gating.LocalEntitlements.current
-    val materialsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.MATERIALS)
-    val quizzesUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.QUIZZES)
+    val entitlements = LocalEntitlements.current
+    val materialsUnlocked = entitlements.hasFeature(FeatureKeys.MATERIALS)
+    val quizzesUnlocked = entitlements.hasFeature(FeatureKeys.QUIZZES)
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     var pinnedHeightPx by remember { mutableIntStateOf(0) }
@@ -162,19 +166,19 @@ fun SubjectDetailScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                                 when (active) {
                                     SubjectTab.Materijali -> when {
-                                        !materialsUnlocked -> rs.tapizlms.app.ui.gating.LockedPanel(
+                                        !materialsUnlocked -> LockedPanel(
                                             "Materijali nisu u tvom planu",
                                             "Nadogradnja se obavlja na tapiz.site.",
-                                            onUpsell = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.MATERIALS },
+                                            onUpsell = { upsellFeature = FeatureKeys.MATERIALS },
                                         )
                                         state.materials.isEmpty() -> EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.", icon = Icons.Outlined.Description)
                                         else -> state.materials.forEach { material -> MaterialRow(material = material, downloading = state.downloading, onDownload = vm::downloadAttachment) }
                                     }
                                     SubjectTab.Kvizovi -> when {
-                                        !quizzesUnlocked -> rs.tapizlms.app.ui.gating.LockedPanel(
+                                        !quizzesUnlocked -> LockedPanel(
                                             "Kvizovi nisu u tvom planu",
                                             "Nadogradnja se obavlja na tapiz.site.",
-                                            onUpsell = { upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.QUIZZES },
+                                            onUpsell = { upsellFeature = FeatureKeys.QUIZZES },
                                         )
                                         state.quizzes.isEmpty() -> EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz)
                                         else -> state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
@@ -278,7 +282,7 @@ fun SubjectDetailScreen(
         }
 
         // Upsell for a tab whose feature isn't in the plan (materials/quizzes).
-        rs.tapizlms.app.ui.gating.UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
+        UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
     }
 }
 

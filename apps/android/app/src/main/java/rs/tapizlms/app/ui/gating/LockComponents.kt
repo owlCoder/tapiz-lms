@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.theme.AppColors
@@ -57,13 +58,13 @@ fun LockedPanel(
     modifier: Modifier = Modifier,
 ) {
     GlassCard(modifier = modifier.fillMaxWidth(), onClick = onUpsell) {
-        androidx.compose.foundation.layout.Column(
+        Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            androidx.compose.foundation.layout.Box(
+            Box(
                 modifier = Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(AppColors.cardSubtle),
-                contentAlignment = androidx.compose.ui.Alignment.Center,
+                contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(26.dp)) }
             Spacer(Modifier.size(12.dp))
             Text(title, style = MaterialTheme.typography.titleMedium, color = AppColors.textSecondary)
@@ -72,7 +73,7 @@ fun LockedPanel(
                 subtitle,
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textMuted,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                textAlign = TextAlign.Center,
             )
         }
     }
