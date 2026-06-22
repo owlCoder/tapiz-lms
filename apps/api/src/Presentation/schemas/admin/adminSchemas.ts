@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { passwordSchema } from "../auth/authSchemas";
 
 const id = z.coerce.number().int().positive();
 
@@ -7,7 +8,7 @@ export const createFacultyManagerSchema = z.object({
   email: z.string().email(),
   firstName: z.string().min(1).max(50),
   lastName: z.string().min(1).max(50),
-  password: z.string().min(8),
+  password: passwordSchema,
 });
 
 export const updateFacultyManagerSchema = z.object({
