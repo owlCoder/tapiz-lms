@@ -42,10 +42,15 @@ import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
+import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.LocalToast
+import rs.tapizlms.app.ui.components.SegmentTab
+import rs.tapizlms.app.ui.components.SegmentedTabs
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StatusChip
 import rs.tapizlms.app.ui.components.clickableNoRipple
+import androidx.compose.material.icons.automirrored.outlined.EventNote
+import androidx.compose.material.icons.outlined.History
 import rs.tapizlms.app.ui.theme.AppColors
 
 @Composable
@@ -58,6 +63,8 @@ fun AssistantSubjectAttendanceScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     var generateOpen by remember { mutableStateOf(false) }
+    var tab by remember { mutableStateOf(0) }   // 0 = active sessions, 1 = closed
+    var query by remember { mutableStateOf("") }
 
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
@@ -66,10 +73,22 @@ fun AssistantSubjectAttendanceScreen(
     BackHandler(enabled = state.activeQr != null) { vm.dismissQr() }
     BackHandler(enabled = state.sheetSessionId != null) { vm.closeManual() }
 
+    val activeCount = remember(state.sessions) { state.sessions.count { it.isActive } }
+    val closedCount = state.sessions.size - activeCount
+    val visible = remember(state.sessions, tab, query) {
+        state.sessions
+            .filter { (tab == 0) == it.isActive }
+            .filter { s ->
+                query.isBlank() ||
+                    s.sessionType.contains(query, ignoreCase = true) ||
+                    s.sessionNumber.toString().contains(query)
+            }
+    }
+
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 96.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -94,19 +113,50 @@ fun AssistantSubjectAttendanceScreen(
                     )
                 }
             } else {
-                items(state.sessions, key = { it.id }) { session ->
-                    SessionCard(
-                        session = session,
-                        busy = state.busy,
-                        onShowQr = { vm.rotate(session.id) },
-                        onManual = { vm.openManual(session.id) },
-                        onInvalidate = { vm.invalidate(session.id) },
+                // Active / closed split so a subject with dozens of sessions stays
+                // navigable on mobile; search narrows within the selected tab.
+                item {
+                    SegmentedTabs(
+                        tabs = listOf(
+                            SegmentTab("Aktivne", Icons.AutoMirrored.Outlined.EventNote, activeCount),
+                            SegmentTab("Zatvorene", Icons.Outlined.History, closedCount),
+                        ),
+                        selectedIndex = tab,
+                        onSelect = { tab = it },
                     )
+                }
+                if (state.sessions.size > 6) {
+                    item {
+                        InlineSearchField(
+                            value = query,
+                            onValueChange = { query = it },
+                            placeholder = "Pretraži sesije (tip ili broj)",
+                        )
+                    }
+                }
+                if (visible.isEmpty()) {
+                    item {
+                        EmptyState(
+                            if (query.isNotBlank()) "Nema rezultata" else if (tab == 0) "Nema aktivnih sesija" else "Nema zatvorenih sesija",
+                            if (query.isNotBlank()) "Nijedna sesija ne odgovara pretrazi." else "Sesije će se ovde pojaviti.",
+                            icon = Icons.Outlined.QrCode2,
+                        )
+                    }
+                } else {
+                    items(visible, key = { it.id }) { session ->
+                        SessionCard(
+                            session = session,
+                            busy = state.busy,
+                            onShowQr = { vm.rotate(session.id) },
+                            onManual = { vm.openManual(session.id) },
+                            onInvalidate = { vm.invalidate(session.id) },
+                        )
+                    }
                 }
             }
         }
 
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Prisustvo", modifier = Modifier.padding(top = 8.dp))
+        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Prisustvo", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 
     GenerateQrSheet(

@@ -47,6 +47,7 @@ class AssistantFormsViewModel @Inject constructor(
 
 data class FormDetailUiState(
     val loading: Boolean = true,
+    val locked: Boolean = false,    // plan doesn't include 'forms' (403)
     val error: String? = null,
     val form: FormDetail? = null,
     val stats: FormResponseStats? = null,
@@ -69,11 +70,19 @@ class AssistantFormDetailViewModel @Inject constructor(
     }
 
     private fun load() {
-        _state.update { it.copy(loading = true, error = null) }
+        _state.update { it.copy(loading = true, error = null, locked = false) }
         viewModelScope.launch {
             when (val r = repo.form(formId)) {
                 is Outcome.Success -> _state.update { it.copy(loading = false, form = r.data) }
-                is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }
+                is Outcome.Failure ->
+                    if (r.isFeatureLocked) {
+                        // Plan dropped 'forms' mid-session: lock instead of erroring,
+                        // matching the list screen and the gating contract.
+                        _state.update { it.copy(loading = false, locked = true) }
+                        return@launch
+                    } else {
+                        _state.update { it.copy(loading = false, error = r.message) }
+                    }
             }
             (repo.formResponseStats(formId) as? Outcome.Success)?.let { ok ->
                 _state.update { it.copy(stats = ok.data) }

@@ -93,7 +93,7 @@ fun AssistantSubjectDetailScreen(
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 96.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -201,7 +201,8 @@ fun AssistantSubjectDetailScreen(
             onBack = onBack,
             title = subject?.name.orEmpty().ifBlank { subjectName },
             subtitle = "Predmet",
-            modifier = Modifier.padding(top = 8.dp),
+            insetTop = true,
+            modifier = Modifier.padding(horizontal = 20.dp),
         )
     }
 

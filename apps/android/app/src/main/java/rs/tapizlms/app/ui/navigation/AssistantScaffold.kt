@@ -36,10 +36,13 @@ import rs.tapizlms.app.ui.assistant.dashboard.AssistantDashboardScreen
 import rs.tapizlms.app.ui.assistant.forms.AssistantFormDetailScreen
 import rs.tapizlms.app.ui.assistant.forms.AssistantFormsScreen
 import rs.tapizlms.app.ui.assistant.scores.AssistantScoresScreen
+import rs.tapizlms.app.ui.assistant.settings.AssistantProfileOverlay
 import rs.tapizlms.app.ui.assistant.settings.AssistantSettingsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
+import rs.tapizlms.app.ui.components.HelpInfo
+import rs.tapizlms.app.ui.components.HelpTooltipOverlay
 import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.ui.gating.UpsellSheet
@@ -67,11 +70,16 @@ internal fun AssistantScaffold(
 
     // Change-password is a bottom-sheet overlay (matches the student flow); the
     // upsell sheet opens when a gated link (forms/analytics) is tapped on a plan
-    // that doesn't include it.
+    // that doesn't include it. The profile sheet (avatar) holds the working
+    // logout, and the help tooltip backs the per-page "?" buttons.
     var changePasswordOpen by remember { mutableStateOf(false) }
+    var profileOpen by remember { mutableStateOf(false) }
+    var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
+    BackHandler(enabled = profileOpen) { profileOpen = false }
+    BackHandler(enabled = helpInfo != null) { helpInfo = null }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
 
     fun selectTab(route: String) {
@@ -101,14 +109,20 @@ internal fun AssistantScaffold(
                     displayName = displayName,
                     onOpenSubject = { openSubject(it.id, it.name) },
                     onOpenAttendance = { selectTab(Routes.A_ATTENDANCE) },
+                    onAvatar = { profileOpen = true },
+                    onShowHelp = { helpInfo = it },
                 )
             }
             composable(Routes.A_SUBJECTS) {
-                AssistantSubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
+                AssistantSubjectsScreen(
+                    onOpenSubject = { openSubject(it.id, it.name) },
+                    onShowHelp = { helpInfo = it },
+                )
             }
             composable(Routes.A_ATTENDANCE) {
                 AssistantAttendancePickerScreen(
                     onOpenSubject = { navController.navigate(Routes.assistantSubjectAttendance(it.id, it.name)) },
+                    onShowHelp = { helpInfo = it },
                 )
             }
             composable(Routes.A_SETTINGS) {
@@ -118,7 +132,7 @@ internal fun AssistantScaffold(
                     onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
                     onOpenForms = { navController.navigate(Routes.A_FORMS) },
                     onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
-                    onLogout = onLoggedOut,
+                    onShowHelp = { helpInfo = it },
                 )
             }
 
@@ -220,9 +234,27 @@ internal fun AssistantScaffold(
             )
         }
 
-        // Change-password bottom-sheet (from settings) + gated-feature upsell.
+        // Account sheet (from the dashboard avatar) — holds the working logout.
+        AssistantProfileOverlay(
+            visible = profileOpen,
+            displayName = displayName,
+            onDismiss = { profileOpen = false },
+            onChangePassword = { changePasswordOpen = true },
+            onOpenSecurity = { navController.navigate(Routes.A_SECURITY) },
+            onLoggedOut = onLoggedOut,
+        )
+
+        // Change-password bottom-sheet (from settings/profile) + gated-feature upsell.
         ChangePasswordOverlay(visible = changePasswordOpen, onDismiss = { changePasswordOpen = false })
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
+
+        // Page-help tooltip backing the per-page "?" buttons.
+        HelpTooltipOverlay(
+            visible = helpInfo != null,
+            title = helpInfo?.title.orEmpty(),
+            message = helpInfo?.message.orEmpty(),
+            onDismiss = { helpInfo = null },
+        )
 
         val online by rememberIsOnline()
         AnimatedVisibility(

@@ -98,8 +98,13 @@ class AssistantAttendanceViewModel @Inject constructor(
     }
 
     // ── Manual attendance ───────────────────────────────────────────────────
+    // studentId -> attendanceId for the open session, so an un-mark can find the
+    // record to DELETE without re-fetching the whole list on every tap.
+    private val recordIdByStudent = HashMap<Int, Int>()
+
     fun openManual(sessionId: Int) {
         _state.update { it.copy(sheetSessionId = sessionId, roster = emptyList(), present = emptySet()) }
+        recordIdByStudent.clear()
         viewModelScope.launch {
             val roster = (subjectsRepo.enrolledStudents(subjectId) as? Outcome.Success)
                 ?.data?.map { it.student }.orEmpty()
@@ -112,9 +117,10 @@ class AssistantAttendanceViewModel @Inject constructor(
 
     /**
      * Toggle a single student present/absent. The optimistic flip gives instant
-     * feedback, but the network mutations are serialized through [attendanceMutex]
-     * and the present-set is reconciled from the server afterwards, so rapid
-     * double-taps and partial failures can't leave UI and backend out of sync.
+     * feedback; the network mutations are serialized through [attendanceMutex] so
+     * rapid double-taps and partial failures can't desync UI and backend. The
+     * un-mark path uses the cached [recordIdByStudent] map (populated by
+     * [reconcilePresent]) instead of re-fetching the session list per tap.
      */
     fun togglePresent(studentId: Int) {
         val sessionId = _state.value.sheetSessionId ?: return
@@ -128,14 +134,31 @@ class AssistantAttendanceViewModel @Inject constructor(
                 val result = if (makePresent) {
                     attendanceRepo.mark(subjectId, sessionId, studentId)
                 } else {
-                    val record = (attendanceRepo.attendanceBySession(sessionId) as? Outcome.Success)
-                        ?.data?.firstOrNull { it.student.id == studentId }
-                    if (record != null) attendanceRepo.deleteAttendance(subjectId, sessionId, record.id)
-                    else Outcome.Success(Unit)
+                    val recordId = recordIdByStudent[studentId]
+                    when {
+                        recordId != null -> attendanceRepo.deleteAttendance(subjectId, sessionId, recordId)
+                        // Cache miss (e.g. just-marked record not yet reconciled):
+                        // fall back to a single lookup rather than guessing.
+                        else -> {
+                            val record = (attendanceRepo.attendanceBySession(sessionId) as? Outcome.Success)
+                                ?.data?.firstOrNull { it.student.id == studentId }
+                            if (record != null) attendanceRepo.deleteAttendance(subjectId, sessionId, record.id)
+                            else Outcome.Success(Unit)
+                        }
+                    }
                 }
-                if (result is Outcome.Failure) _state.update { it.copy(error = result.message) }
-                // Always re-derive from the server — the source of truth.
-                reconcilePresent(sessionId)
+                if (result is Outcome.Failure) {
+                    _state.update { it.copy(error = result.message) }
+                    // Only re-sync from the server on failure — the optimistic flip
+                    // already reflects success, and the cache map stays valid.
+                    reconcilePresent(sessionId)
+                } else if (makePresent) {
+                    // A new record was created; refresh ids so a later un-mark hits
+                    // the cache. One fetch per *successful mark*, not per tap.
+                    reconcilePresent(sessionId)
+                } else {
+                    recordIdByStudent.remove(studentId)
+                }
             }
         }
     }
@@ -157,10 +180,16 @@ class AssistantAttendanceViewModel @Inject constructor(
         }
     }
 
-    /** Re-derive [present] from the authoritative attendance list for the session. */
+    /**
+     * Re-derive [present] (and the record-id cache) from the authoritative
+     * attendance list for the session. Called on open and after a mutation that
+     * could have changed record ids — not on every toggle.
+     */
     private suspend fun reconcilePresent(sessionId: Int) {
         if (_state.value.sheetSessionId != sessionId) return // sheet changed/closed meanwhile
         (attendanceRepo.attendanceBySession(sessionId) as? Outcome.Success)?.let { ok ->
+            recordIdByStudent.clear()
+            ok.data.forEach { recordIdByStudent[it.student.id] = it.id }
             val present = ok.data.map { it.student.id }.toSet()
             _state.update { if (it.sheetSessionId == sessionId) it.copy(present = present) else it }
         }

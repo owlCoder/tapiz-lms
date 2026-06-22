@@ -39,6 +39,7 @@ import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
+import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.AppColors
@@ -140,6 +141,16 @@ fun ManualAttendanceSheet(
     onMarkAll: () -> Unit,
 ) {
     SheetOverlay(visible = state.sheetSessionId != null, title = "Ručno prisustvo", onDismiss = onDismiss, heightFraction = 0.85f) {
+        // Reset the filter each time a sheet opens for a fresh session.
+        var query by remember(state.sheetSessionId) { mutableStateOf("") }
+        val roster = remember(state.roster, query) {
+            if (query.isBlank()) state.roster
+            else state.roster.filter {
+                it.fullName.contains(query, ignoreCase = true) ||
+                    it.indexNumber.toString().contains(query)
+            }
+        }
+
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -160,12 +171,23 @@ fun ManualAttendanceSheet(
                 )
             }
 
+            // Search keeps the list usable when a subject has dozens of students.
+            if (state.roster.size > 8) {
+                InlineSearchField(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = "Pretraži studenta (ime ili indeks)",
+                )
+            }
+
             Box(Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 480.dp)) {
                 if (state.roster.isEmpty()) {
                     EmptyState("Nema upisanih studenata", "Upiši studente na predmet da bi vodio prisustvo.", icon = Icons.Outlined.Check)
+                } else if (roster.isEmpty()) {
+                    EmptyState("Nema rezultata", "Nijedan student ne odgovara pretrazi.", icon = Icons.Outlined.Check)
                 } else {
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(state.roster, key = { it.id }) { student ->
+                        items(roster, key = { it.id }) { student ->
                             AttendanceRow(
                                 student = student,
                                 present = student.id in state.present,
