@@ -1,4 +1,5 @@
 export * from "./errors/apiError.types";
+export * from "./success/apiSuccess.types";
 export * from "./auth/models/authModels";
 export * from "./auth/schemas/authSchemas";
 export * from "./documents/models/DocumentConfig";

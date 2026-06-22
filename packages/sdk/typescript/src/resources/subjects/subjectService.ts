@@ -1,4 +1,5 @@
 import apiClient from "../../client/apiClient";
+import type { ApiSuccessBody } from "../../contracts/success/apiSuccess.types";
 import type { Subject } from "../../shared/models/Subject";
 import { StudentSubject } from "../../shared/models/StudentSubject";
 import { Student } from "../../shared/models/Student";
@@ -53,7 +54,7 @@ export const subjectService = {
   enrollStudent: (subjectId: number, studentId: number) =>
     apiClient.post(`/subjects/${subjectId}/enroll`, { studentId }),
   enrollStudentBulk: (subjectId: number, studentIds: number[]) =>
-    apiClient.post<{ enrolled: number; failed: number; message: string }>(
+    apiClient.post<ApiSuccessBody & { enrolled: number; duplicates: number }>(
       `/subjects/${subjectId}/enroll-bulk`,
       { studentIds },
     ),
