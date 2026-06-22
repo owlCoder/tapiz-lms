@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.AssistantScoreRow
 import rs.tapizlms.app.data.model.ScoreColumn
 import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
@@ -109,6 +110,7 @@ fun AssistantScoresScreen(
             }
         }
 
+        TopBarScrim(Modifier.align(Alignment.TopCenter))
         AppTopBar(
             onBack = if (sheet != null) ({ vm.closeSheet() }) else onBack,
             title = sheet?.name ?: subjectName,

@@ -15,7 +15,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DeleteForever
+import androidx.compose.material.icons.outlined.ManageAccounts
+import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.Icon
@@ -83,7 +84,7 @@ fun SecurityOverlay(
             SegmentedTabs(
                 tabs = listOf(
                     SegmentTab("2FA", Icons.Outlined.Security),
-                    SegmentTab("Nalog", Icons.Outlined.DeleteForever),
+                    SegmentTab("Nalog", Icons.Outlined.ManageAccounts),
                 ),
                 selectedIndex = tab,
                 onSelect = { tab = it },
@@ -166,12 +167,12 @@ private fun AccountTab(state: SecurityUiState, vm: SecurityViewModel) {
                 GlassTextField(state.deactivatePassword, vm::setDeactivatePassword, "Lozinka", isPassword = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassGhostButton("Odustani", onClick = vm::closeDeactivate, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
-                    GlassButton("Deaktiviraj", onClick = vm::confirmDeactivate, loading = state.working, loadingText = "Slanje…", icon = Icons.Outlined.DeleteForever, modifier = Modifier.weight(1f))
+                    GlassButton("Deaktiviraj", onClick = vm::confirmDeactivate, loading = state.working, loadingText = "Slanje…", icon = Icons.Outlined.PersonRemove, modifier = Modifier.weight(1f))
                 }
             } else {
                 Text("Deaktiviraj nalog", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
                 Text("Tvoji podaci se zadržavaju, ali se ne možeš prijaviti dok ga fakultet ponovo ne aktivira.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                GlassGhostButton("Deaktiviraj nalog", onClick = vm::openDeactivate, icon = Icons.Outlined.DeleteForever)
+                GlassGhostButton("Deaktiviraj nalog", onClick = vm::openDeactivate, icon = Icons.Outlined.PersonRemove)
             }
         }
     }

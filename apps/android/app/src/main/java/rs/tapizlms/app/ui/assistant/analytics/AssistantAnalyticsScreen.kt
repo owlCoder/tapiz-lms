@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.AttendanceStats
 import rs.tapizlms.app.data.model.SessionAttendanceCount
 import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.AttendanceDonut
 import rs.tapizlms.app.ui.components.ChartLegendRow
 import rs.tapizlms.app.ui.components.EmptyState
@@ -114,6 +115,7 @@ fun AssistantAnalyticsScreen(
             }
         }
 
+        TopBarScrim(Modifier.align(Alignment.TopCenter))
         AppTopBar(onBack = onBack, title = subjectName, subtitle = "Analitika prisustva", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 }

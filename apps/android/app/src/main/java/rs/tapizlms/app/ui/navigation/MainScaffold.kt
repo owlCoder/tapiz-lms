@@ -205,20 +205,21 @@ private fun StudentScaffold(
             onDismiss = { notifOpen = false },
         )
 
-        // Change-password bottom-sheet — opened from Settings.
-        ChangePasswordOverlay(
-            visible = changePasswordOpen,
-            onDismiss = { changePasswordOpen = false },
-        )
-
         // Profile bottom-sheet — opened from the Home top-bar avatar. Its menu
-        // opens change-password and the security overlay (so both inherit blur).
+        // opens change-password and the security overlay; those render AFTER the
+        // profile so they stack on top, and dismissing them returns to the profile.
         ProfileOverlay(
             visible = profileOpen,
             onDismiss = { profileOpen = false },
-            onChangePassword = { profileOpen = false; changePasswordOpen = true },
-            onOpenSecurity = { profileOpen = false; securityOpen = true },
+            onChangePassword = { changePasswordOpen = true },
+            onOpenSecurity = { securityOpen = true },
             onLoggedOut = onLoggedOut,
+        )
+
+        // Change-password bottom-sheet — opened from the Profile sheet (stacks above it).
+        ChangePasswordOverlay(
+            visible = changePasswordOpen,
+            onDismiss = { changePasswordOpen = false },
         )
 
         // Account-security bottom-sheet (2FA + danger zone), opened from Profile.

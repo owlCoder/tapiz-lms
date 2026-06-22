@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -29,6 +30,29 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+
+/**
+ * A soft top scrim that sits behind an overlaid [AppTopBar]: a vertical gradient
+ * from the canvas colour (opaque) fading to transparent, so list content scrolling
+ * up reads as fading *under* the header rather than colliding with a hard edge.
+ * Cheap and device-safe (no RenderEffect/haze, which doesn't render here).
+ */
+@Composable
+fun TopBarScrim(modifier: Modifier = Modifier, height: androidx.compose.ui.unit.Dp = 132.dp) {
+    val top = AppColors.canvasTop
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(height)
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0f to top,
+                    0.62f to top.copy(alpha = 0.86f),
+                    1f to top.copy(alpha = 0f),
+                ),
+            ),
+    )
+}
 
 /** Round glass icon button with a soft edge highlight (back / notifications / delete). */
 @Composable

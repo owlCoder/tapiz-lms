@@ -16,12 +16,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.Class
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -48,6 +50,7 @@ import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
+import rs.tapizlms.app.ui.home.QuickAction
 import rs.tapizlms.app.ui.home.greetingEyebrow
 import rs.tapizlms.app.ui.home.todayLabel
 import rs.tapizlms.app.ui.theme.AppColors
@@ -62,11 +65,16 @@ import rs.tapizlms.app.ui.theme.AppColors
 fun AssistantDashboardScreen(
     displayName: String,
     onOpenSubject: (Subject) -> Unit,
+    onOpenSubjects: () -> Unit,
     onOpenAttendance: () -> Unit,
+    onOpenForms: () -> Unit,
+    onFormsLocked: () -> Unit,
+    onOpenSettings: () -> Unit,
     onAvatar: () -> Unit,
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val formsUnlocked = rs.tapizlms.app.ui.gating.LocalEntitlements.current.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.FORMS)
     var query by remember { mutableStateOf("") }
 
     val filtered = remember(state.active, query) {
@@ -108,19 +116,18 @@ fun AssistantDashboardScreen(
                 }
             }
 
-            // Attendance shortcut.
+            // Quick actions — 2×2 grid (like the student dashboard).
             item {
-                GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onOpenAttendance, strong = true) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                            contentAlignment = Alignment.Center,
-                        ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary) }
-                        Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                            Text("Prisustvo i QR", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                            Text("Generiši QR i vodi prisustvo", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        QuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onOpenSubjects)
+                        QuickAction("Prisustvo", Icons.Outlined.QrCode2, Modifier.weight(1f), onOpenAttendance)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        QuickAction("Forme", Icons.AutoMirrored.Outlined.Assignment, Modifier.weight(1f)) {
+                            if (formsUnlocked) onOpenForms() else onFormsLocked()
                         }
-                        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(22.dp))
+                        QuickAction("Postavke", Icons.Outlined.Settings, Modifier.weight(1f), onOpenSettings)
                     }
                 }
             }

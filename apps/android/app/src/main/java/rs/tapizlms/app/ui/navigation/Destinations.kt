@@ -44,6 +44,9 @@ object Routes {
     const val A_SUBJECT_ATTENDANCE = "a/attendance/{subjectId}/{subjectName}"
     fun assistantSubjectAttendance(id: Int, name: String) = "a/attendance/$id/${Uri.encode(name)}"
 
+    const val A_SUBJECT_STUDENTS = "a/students/{subjectId}/{subjectName}"
+    fun assistantSubjectStudents(id: Int, name: String) = "a/students/$id/${Uri.encode(name)}"
+
     const val A_SUBJECT_SCORES = "a/scores/{subjectId}/{subjectName}"
     fun assistantSubjectScores(id: Int, name: String) = "a/scores/$id/${Uri.encode(name)}"
 

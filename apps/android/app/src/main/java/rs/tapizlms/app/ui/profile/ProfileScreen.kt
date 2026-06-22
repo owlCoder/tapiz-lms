@@ -77,7 +77,7 @@ fun ProfileOverlay(
     // System back closes the edit form first, then the sheet.
     BackHandler(enabled = visible && editing) { editing = false }
 
-    SheetOverlay(visible = visible, title = if (editing) "Izmena podataka" else "Profil", onDismiss = { editing = false; onDismiss() }, heightFraction = null) {
+    SheetOverlay(visible = visible, title = if (editing) "Izmena podataka" else "Profil", onDismiss = { if (editing) editing = false else onDismiss() }, heightFraction = null) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
