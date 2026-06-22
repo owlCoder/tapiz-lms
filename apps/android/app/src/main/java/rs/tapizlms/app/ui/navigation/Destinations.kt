@@ -57,7 +57,6 @@ object Routes {
 
     // Shared account screens reachable from the assistant settings tab.
     const val A_ABOUT = "a/about"
-    const val A_SECURITY = "a/security"
 }
 
 /**

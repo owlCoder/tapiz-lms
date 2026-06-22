@@ -56,7 +56,7 @@ import rs.tapizlms.app.ui.quiz.QuizAttemptScreen
 import rs.tapizlms.app.ui.scores.ScoresScreen
 import rs.tapizlms.app.ui.search.SearchOverlay
 import rs.tapizlms.app.ui.settings.AboutScreen
-import rs.tapizlms.app.ui.settings.SecurityScreen
+import rs.tapizlms.app.ui.settings.SecurityOverlay
 import rs.tapizlms.app.ui.settings.SettingsScreen
 import rs.tapizlms.app.ui.subjects.SubjectDetailScreen
 import rs.tapizlms.app.ui.subjects.SubjectsScreen
@@ -109,6 +109,7 @@ private fun StudentScaffold(
     var scanOpen by rememberSaveable { mutableStateOf(false) }
     var changePasswordOpen by rememberSaveable { mutableStateOf(false) }
     var profileOpen by rememberSaveable { mutableStateOf(false) }
+    var securityOpen by rememberSaveable { mutableStateOf(false) }
     // Page-help tooltip (the top-right "?" on each page). Lifted here so the blur
     // covers the whole scaffold including the bottom nav bar.
     var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
@@ -123,6 +124,7 @@ private fun StudentScaffold(
     // popping the nav back-stack, so back behaves as "dismiss this surface".
     BackHandler(enabled = scanOpen) { scanOpen = false }
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
+    BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
     BackHandler(enabled = helpInfo != null) { helpInfo = null }
     BackHandler(enabled = notifOpen) { notifOpen = false }
@@ -154,7 +156,7 @@ private fun StudentScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || scanOpen || profileOpen || helpInfo != null || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || scanOpen || profileOpen || helpInfo != null || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -172,10 +174,8 @@ private fun StudentScaffold(
                 else upsellFeature = FeatureKeys.NOTIFICATIONS
             },
             onOpenSearch = { searchOpen = true },
-            onChangePassword = { changePasswordOpen = true },
             onOpenProfile = { profileOpen = true },
             onShowHelp = { helpInfo = it },
-            onLoggedOut = onLoggedOut,
         )
 
         if (showBar) {
@@ -211,11 +211,21 @@ private fun StudentScaffold(
             onDismiss = { changePasswordOpen = false },
         )
 
-        // Profile bottom-sheet — opened from the Home top-bar avatar.
+        // Profile bottom-sheet — opened from the Home top-bar avatar. Its menu
+        // opens change-password and the security overlay (so both inherit blur).
         ProfileOverlay(
             visible = profileOpen,
             onDismiss = { profileOpen = false },
+            onChangePassword = { profileOpen = false; changePasswordOpen = true },
+            onOpenSecurity = { profileOpen = false; securityOpen = true },
             onLoggedOut = onLoggedOut,
+        )
+
+        // Account-security bottom-sheet (2FA + danger zone), opened from Profile.
+        SecurityOverlay(
+            visible = securityOpen,
+            onDismiss = { securityOpen = false },
+            onDeactivated = onLoggedOut,
         )
 
         // Page-help tooltip — drawn above everything (incl. the nav bar) so only

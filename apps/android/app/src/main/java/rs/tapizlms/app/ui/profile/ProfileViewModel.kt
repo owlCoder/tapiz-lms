@@ -34,6 +34,9 @@ class ProfileViewModel @Inject constructor(
     private val _state = MutableStateFlow(ProfileUiState())
     val state: StateFlow<ProfileUiState> = _state.asStateFlow()
 
+    /** The session role ("student"/"assistant") shown under the identity header. */
+    val role: kotlinx.coroutines.flow.Flow<String?> = repo.role
+
     init { load() }
 
     fun load() {

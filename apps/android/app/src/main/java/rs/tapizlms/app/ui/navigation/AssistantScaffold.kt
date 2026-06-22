@@ -1,6 +1,7 @@
 package rs.tapizlms.app.ui.navigation
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -21,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -47,7 +49,7 @@ import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.ui.gating.UpsellSheet
 import rs.tapizlms.app.ui.settings.AboutScreen
-import rs.tapizlms.app.ui.settings.SecurityScreen
+import rs.tapizlms.app.ui.settings.SecurityOverlay
 import rs.tapizlms.app.ui.theme.Motion
 
 /**
@@ -73,14 +75,24 @@ internal fun AssistantScaffold(
     // that doesn't include it. The profile sheet (avatar) holds the working
     // logout, and the help tooltip backs the per-page "?" buttons.
     var changePasswordOpen by remember { mutableStateOf(false) }
+    var securityOpen by remember { mutableStateOf(false) }
     var profileOpen by remember { mutableStateOf(false) }
     var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
+    BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
     BackHandler(enabled = helpInfo != null) { helpInfo = null }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
+
+    // Soft blur on the content behind any open overlay (student-parity), animated
+    // in/out so sheets float over a frosted backdrop (no-op below API 31).
+    val backdropBlur by animateDpAsState(
+        targetValue = if (changePasswordOpen || securityOpen || profileOpen || helpInfo != null || upsellFeature != null) 14.dp else 0.dp,
+        animationSpec = Motion.enterTween(200),
+        label = "assistantBackdropBlur",
+    )
 
     fun selectTab(route: String) {
         navController.navigate(route) {
@@ -96,7 +108,7 @@ internal fun AssistantScaffold(
         NavHost(
             navController = navController,
             startDestination = Routes.A_DASHBOARD,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().blur(backdropBlur),
             enterTransition = {
                 fadeIn(Motion.enterTween(Motion.Normal)) +
                     slideInVertically(Motion.enterTween(Motion.Normal)) { it / 14 } +
@@ -126,11 +138,7 @@ internal fun AssistantScaffold(
             }
             composable(Routes.A_SETTINGS) {
                 AssistantSettingsScreen(
-                    onChangePassword = { changePasswordOpen = true },
-                    onOpenSecurity = { navController.navigate(Routes.A_SECURITY) },
                     onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
-                    onOpenForms = { navController.navigate(Routes.A_FORMS) },
-                    onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
                     onShowHelp = { helpInfo = it },
                 )
             }
@@ -154,6 +162,8 @@ internal fun AssistantScaffold(
                     onBack = { navController.popBackStack() },
                     onOpenAttendance = { navController.navigate(Routes.assistantSubjectAttendance(id, name)) },
                     onOpenScores = { navController.navigate(Routes.assistantSubjectScores(id, name)) },
+                    onOpenForms = { navController.navigate(Routes.A_FORMS) },
+                    onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
                     onOpenAnalytics = { navController.navigate(Routes.assistantSubjectAnalytics(id, name)) },
                     onAnalyticsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
                 )
@@ -215,10 +225,7 @@ internal fun AssistantScaffold(
             }
 
             slideComposable(Routes.A_ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
-
-            slideComposable(Routes.A_SECURITY) {
-                SecurityScreen(onBack = { navController.popBackStack() }, onDeactivated = onLoggedOut)
-            }
+            // (Security is now a bottom-sheet overlay opened from the Profile sheet.)
         }
 
         if (showBar) {
@@ -229,7 +236,8 @@ internal fun AssistantScaffold(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = 12.dp),
+                    .padding(bottom = 12.dp)
+                    .blur(backdropBlur),
             )
         }
 
@@ -240,12 +248,19 @@ internal fun AssistantScaffold(
             visible = profileOpen,
             displayName = displayName,
             onDismiss = { profileOpen = false },
-            onChangePassword = { changePasswordOpen = true },
-            onOpenSecurity = { navController.navigate(Routes.A_SECURITY) },
+            onChangePassword = { profileOpen = false; changePasswordOpen = true },
+            onOpenSecurity = { profileOpen = false; securityOpen = true },
             onLoggedOut = onLoggedOut,
         )
 
-        // Change-password bottom-sheet (from settings) + gated-feature upsell.
+        // Account-security bottom-sheet (2FA + danger zone), opened from Profile.
+        SecurityOverlay(
+            visible = securityOpen,
+            onDismiss = { securityOpen = false },
+            onDeactivated = onLoggedOut,
+        )
+
+        // Change-password bottom-sheet (from profile) + gated-feature upsell.
         ChangePasswordOverlay(visible = changePasswordOpen, onDismiss = { changePasswordOpen = false })
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
 

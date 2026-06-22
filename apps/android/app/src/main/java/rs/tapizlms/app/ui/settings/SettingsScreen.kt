@@ -6,11 +6,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Password
 import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.Security
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -28,8 +25,6 @@ import rs.tapizlms.app.ui.theme.ThemeViewModel
 @Composable
 fun SettingsScreen(
     onOpenAbout: () -> Unit,
-    onChangePassword: () -> Unit,
-    onOpenSecurity: () -> Unit,
     onScanLogin: () -> Unit,
     onShowHelp: (HelpInfo) -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
@@ -52,8 +47,8 @@ fun SettingsScreen(
                         onShowHelp(
                             HelpInfo(
                                 "Postavke",
-                                "Ovde menjaš temu (svetla/tamna/sistemska), lozinku i bezbednost naloga. " +
-                                    "Promene se primenjuju odmah.",
+                                "Ovde menjaš temu (svetla/tamna/sistemska) i prijavu QR kodom. " +
+                                    "Lozinku i bezbednost naloga menjaš na profilu (avatar gore).",
                             ),
                         )
                     })
@@ -77,24 +72,7 @@ fun SettingsScreen(
             )
         }
 
-        // Security
-        item { SectionHeader("Sigurnost", Icons.Outlined.Lock) }
-        item {
-            SettingsNavRow(
-                icon = Icons.Outlined.Password,
-                title = "Promena lozinke",
-                subtitle = "Ažuriraj lozinku svog naloga",
-                onClick = onChangePassword,
-            )
-        }
-        item {
-            SettingsNavRow(
-                icon = Icons.Outlined.Security,
-                title = "2FA i nalog",
-                subtitle = "Dvofaktorska zaštita i deaktivacija",
-                onClick = onOpenSecurity,
-            )
-        }
+        // (Security — password / 2FA / deactivate — now lives in the Profile sheet.)
 
         // About
         item { SectionHeader("Više", Icons.Outlined.Info) }
