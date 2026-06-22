@@ -1,5 +1,6 @@
 // API calls for attendance records, stats, and matrix data.
 import apiClient from "../../client/apiClient";
+import type { ApiSuccessBody } from "../../contracts/success/apiSuccess.types";
 import type { Attendance, MyAttendance } from "../../shared/models/Attendance";
 import type { AttendanceStats, AttendanceMatrix } from "../../shared/models/AttendanceStats";
 import type { PageResult } from "../../types/pagination";
@@ -45,7 +46,7 @@ export const attendanceService = {
   manualAdd: (subjectId: number, studentId: number, sessionId: number) =>
     apiClient.post<Attendance>("/attendance/manual", { subjectId, studentId, sessionId }),
   manualAddBulk: (subjectId: number, studentIds: number[], sessionId: number) =>
-    apiClient.post<{ added: Attendance[]; failed: number; message: string }>(
+    apiClient.post<ApiSuccessBody & { added: Attendance[]; duplicates: Attendance[] }>(
       "/attendance/manual-bulk", { subjectId, studentIds, sessionId }
     ),
   manualDelete: (attendanceId: number, subjectId: number) =>
