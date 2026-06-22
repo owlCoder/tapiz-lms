@@ -37,8 +37,6 @@ export class StudentAccountService implements IStudentAccountService {
     const currentYear = new Date().getFullYear();
     if (enrollmentYear < 2012 || enrollmentYear > currentYear)
       return ErrCode(MessageCode.ENROLLMENT_YEAR_INVALID, { maxYear: currentYear });
-    if (password.length < 8)
-      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
 
     // Resolve study program → smer shortName (new flow), or use direct smer string (admin flow)
     let smer = smerDirect ?? "PR";
@@ -101,8 +99,6 @@ export class StudentAccountService implements IStudentAccountService {
   }
 
   async changePassword(studentId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    if (dto.newPassword.length < 8)
-      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const studentResult = await this.studentRepo.findByIdFull(studentId);
     if (!studentResult.ok) return studentResult;
     const student = studentResult.value;
@@ -179,12 +175,16 @@ export class StudentAccountService implements IStudentAccountService {
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    if (newPassword.length < 8)
-      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return ErrCode(MessageCode.INVALID_TOKEN);
-    const { email, role } = JSON.parse(raw) as { email: string; role: string };
+    let email: string;
+    let role: string;
+    try {
+      ({ email, role } = JSON.parse(raw) as { email: string; role: string });
+    } catch {
+      return ErrCode(MessageCode.INVALID_TOKEN);
+    }
     // Check role BEFORE deleting — if this token belongs to another role,
     // return silently so the facade can pass it to the correct service.
     if (role !== "student") return ErrCode(MessageCode.INVALID_TOKEN_FOR_ACCOUNT);

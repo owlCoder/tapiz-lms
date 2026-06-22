@@ -18,8 +18,6 @@ export class AssistantAccountService implements IAssistantAccountService {
   ) {}
 
   async changePassword(assistantId: number, dto: ChangePasswordDto): Promise<Result<void>> {
-    if (dto.newPassword.length < 8)
-      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const assistantResult = await this.assistantRepo.findById(assistantId);
     if (!assistantResult.ok) return assistantResult;
     const assistant = assistantResult.value;
@@ -81,12 +79,16 @@ export class AssistantAccountService implements IAssistantAccountService {
   }
 
   async confirmPasswordReset(token: string, newPassword: string): Promise<Result<void>> {
-    if (newPassword.length < 8)
-      return ErrCode(MessageCode.PASSWORD_TOO_SHORT);
     const valkey = getValkeyClient();
     const raw = await valkey.get(`pwd-reset:${token}`);
     if (!raw) return ErrCode(MessageCode.INVALID_TOKEN);
-    const { email, role } = JSON.parse(raw) as { email: string; role: string };
+    let email: string;
+    let role: string;
+    try {
+      ({ email, role } = JSON.parse(raw) as { email: string; role: string });
+    } catch {
+      return ErrCode(MessageCode.INVALID_TOKEN);
+    }
     // Check role BEFORE deleting — if this token belongs to another role,
     // return silently so the facade can pass it to the correct service.
     if (role !== "assistant") return ErrCode(MessageCode.INVALID_TOKEN_FOR_ACCOUNT);

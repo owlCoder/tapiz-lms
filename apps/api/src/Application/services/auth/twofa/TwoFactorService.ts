@@ -191,21 +191,39 @@ export class TwoFactorService implements ITwoFactorService {
     }
 
     if (totpRecoveryCodes) {
-      const hashed: string[] = JSON.parse(totpRecoveryCodes);
+      let hashed: string[];
+      try {
+        hashed = JSON.parse(totpRecoveryCodes) as string[];
+      } catch {
+        return "invalid";
+      }
       const matches = await Promise.all(hashed.map(h => bcrypt.compare(code, h)));
       const matchIdx = matches.indexOf(true);
       if (matchIdx !== -1) {
         hashed.splice(matchIdx, 1);
-        if (identity.role === "assistant" && assistantRecord) {
-          assistantRecord.totpRecoveryCodes = JSON.stringify(hashed);
-          await this.assistantRepo.update(assistantRecord).catch(() => {});
-        } else if (identity.role === "super_admin" && this.superAdminRepo && totpSecret) {
-          await this.superAdminRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
-        } else if (identity.role === "faculty_manager" && this.facultyManagerRepo && totpSecret) {
-          await this.facultyManagerRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed)).catch(() => {});
-        } else if (studentRecord) {
-          studentRecord.totpRecoveryCodes = JSON.stringify(hashed);
-          await this.studentRepo.update(studentRecord).catch(() => {});
+        // Fail closed: the consumed recovery code must be invalidated in the DB
+        // before we accept it. If the write fails (or throws), do NOT return "ok"
+        // — otherwise the single-use code would remain valid and replayable.
+        let persisted = false;
+        try {
+          if (identity.role === "assistant" && assistantRecord) {
+            assistantRecord.totpRecoveryCodes = JSON.stringify(hashed);
+            persisted = (await this.assistantRepo.update(assistantRecord)).ok;
+          } else if (identity.role === "super_admin" && this.superAdminRepo && totpSecret) {
+            persisted = (await this.superAdminRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed))).ok;
+          } else if (identity.role === "faculty_manager" && this.facultyManagerRepo && totpSecret) {
+            persisted = (await this.facultyManagerRepo.updateTotp(identity.id, totpSecret, JSON.stringify(hashed))).ok;
+          } else if (studentRecord) {
+            studentRecord.totpRecoveryCodes = JSON.stringify(hashed);
+            persisted = (await this.studentRepo.update(studentRecord)).ok;
+          }
+        } catch (e) {
+          this.logger.error("Greška pri poništavanju iskorišćenog 2FA recovery koda", e);
+          persisted = false;
+        }
+        if (!persisted) {
+          this.logger.error("2FA recovery kod nije poništen u bazi — odbijam prijavu (fail-closed)");
+          return "invalid";
         }
         return "ok";
       }

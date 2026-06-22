@@ -62,7 +62,13 @@ export class TotpSetupService implements ITotpSetupService {
     const raw = await getValkeyClient().get(cacheKey("totp-setup", role, userId));
     if (!raw) return ErrCode(MessageCode.SETUP_SESSION_EXPIRED);
 
-    const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
+    let secret: string;
+    let plainCodes: string[];
+    try {
+      ({ secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] });
+    } catch {
+      return ErrCode(MessageCode.SETUP_SESSION_EXPIRED);
+    }
     const totp = buildTotp(secret);
     const delta = totp.validate({ token: totpCode, window: 1 });
     if (delta === null)
@@ -76,7 +82,13 @@ export class TotpSetupService implements ITotpSetupService {
     const raw = await getValkeyClient().get(cacheKey("totp-setup", role, userId));
     if (!raw) return ErrCode(MessageCode.SETUP_SESSION_EXPIRED);
 
-    const { secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] };
+    let secret: string;
+    let plainCodes: string[];
+    try {
+      ({ secret, plainCodes } = JSON.parse(raw) as { secret: string; plainCodes: string[] });
+    } catch {
+      return ErrCode(MessageCode.SETUP_SESSION_EXPIRED);
+    }
     const totp = buildTotp(secret);
     const delta = totp.validate({ token: totpCode, window: 1 });
     if (delta === null)
