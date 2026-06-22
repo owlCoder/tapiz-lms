@@ -322,6 +322,37 @@
     "UNKNOWN_PLAN": "Nepoznat plan.",
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "Izabrani smer nije pronađen ili nije aktivan.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "Repozitorijum smerova nije dostupan.",
-    "PLAN_SUBJECTS_LIMIT_REACHED": "Dostigli ste maksimalan broj od {{count}} aktivnih predmeta za vaš plan. Nadogradite plan za više predmeta."
+    "PLAN_SUBJECTS_LIMIT_REACHED": "Dostigli ste maksimalan broj od {{count}} aktivnih predmeta za vaš plan. Nadogradite plan za više predmeta.",
+    "UNSUPPORTED_ROLE": "Nepodržana uloga za ovu operaciju.",
+    "NO_FACULTY_ASSIGNED": "Nije dodeljen fakultet.",
+    "INVALID_JSON": "Neispravan JSON.",
+    "INVALID_MULTIPART": "Neispravan multipart/form-data zahtev.",
+    "FILE_FIELD_REQUIRED": "Polje 'file' je obavezno.",
+    "SERVICE_UNAVAILABLE": "Servis trenutno nije dostupan.",
+    "SERVICE_NOT_CONFIGURED": "Servis nije konfigurisan.",
+    "TOKEN_REQUIRED": "Token je obavezan.",
+    "REFRESH_TOKEN_REQUIRED": "Refresh token nije prosleđen.",
+    "INVALID_REQUEST": "Nevažeći zahtev.",
+    "QR_CODE_NOT_FOUND": "QR kod je istekao ili ne postoji.",
+    "QR_CODE_ALREADY_USED": "QR kod je već iskorišćen.",
+    "UNKNOWN_ENTITY_TYPE": "Nepoznat tip entiteta.",
+    "VERSION_NOT_FOUND": "Verzija nije pronađena.",
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "Odgovor nije pronađen ili nemate dozvolu."
+  },
+  "success": {
+    "REGISTRATION_SUCCESSFUL": "Registracija uspešna.",
+    "TWO_FA_ENABLED": "2FA je uključena.",
+    "TWO_FA_DISABLED": "2FA je isključena.",
+    "STUDENT_PASSWORD_RESET": "Lozinka je resetovana.",
+    "STUDENT_APPROVED": "Nalog studenta je odobren.",
+    "PASSWORD_CHANGED": "Lozinka je uspešno promenjena.",
+    "PROFILE_UPDATED": "Podaci su uspešno ažurirani.",
+    "ACCOUNT_DEACTIVATED": "Nalog je deaktiviran.",
+    "PASSWORD_RESET_LINK_SENT": "Ako email postoji, link za reset je poslat.",
+    "PASSWORD_RESET_SUCCESSFUL": "Lozinka je uspešno resetovana.",
+    "ATTENDANCES_BULK_ADDED": "Dodato {{added}} prisustva.",
+    "ATTENDANCES_BULK_ADDED_withDuplicates": "Dodato {{added}} prisustva, {{duplicates}} već evidentirano.",
+    "STUDENTS_BULK_ENROLLED": "Upisano {{enrolled}} studenata.",
+    "STUDENTS_BULK_ENROLLED_withDuplicates": "Upisano {{enrolled}} studenata, {{duplicates}} već upisano."
   }
 }

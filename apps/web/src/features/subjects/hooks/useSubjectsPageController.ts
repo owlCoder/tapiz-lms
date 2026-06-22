@@ -6,6 +6,7 @@ import { qk } from "../../../shared/queryKeys";
 import type { Subject } from "../../../shared/models/Subject";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { subjectService } from "@tapizlabs/sdk/subjects";
 import type { AvailableFilters, PanelTab, SubjectTab } from "../types";
@@ -34,6 +35,7 @@ export function useSubjectsPageController() {
   const { t } = useTranslation("subjects");
   const queryClient = useQueryClient();
   const { showToast } = useToast();
+  const { resolveApiSuccess } = useApiSuccess();
   const form = useSubjectForm();
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const { data: inactiveSubjects = [] } = useInactiveSubjects();
@@ -148,7 +150,7 @@ export function useSubjectsPageController() {
       const response = await subjectService.enrollStudentBulk(selectedSubject.id, studentIds);
       queryClient.invalidateQueries({ queryKey: qk.subjectStudents(selectedSubject.id) });
       invalidateAvailableStudents();
-      showToast(response.data.message, true);
+      showToast(resolveApiSuccess(response.data, t("toasts.bulkEnrolled", { defaultValue: "" })), true);
     } catch (error) {
       showToast(getErrorMessage(error, t("toasts.bulkEnrollError")), false);
     } finally {

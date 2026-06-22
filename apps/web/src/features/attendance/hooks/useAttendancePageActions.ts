@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
+import type { ApiSuccessBody } from "@tapizlabs/sdk/contracts";
 import { qk } from "../../../shared/queryKeys";
 import { attendanceService } from "@tapizlabs/sdk/attendance";
 
@@ -7,9 +8,10 @@ interface UseAttendancePageActionsParams {
   subjectId: number | null;
   t: TFunction<"attendance", undefined>;
   showToast: (message: string, success: boolean) => void;
+  resolveApiSuccess: (body: ApiSuccessBody | undefined, fallback?: string) => string;
 }
 
-export function useAttendancePageActions({ subjectId, t, showToast }: UseAttendancePageActionsParams) {
+export function useAttendancePageActions({ subjectId, t, showToast, resolveApiSuccess }: UseAttendancePageActionsParams) {
   const queryClient = useQueryClient();
 
   const invalidateAttendances = () => {
@@ -36,7 +38,7 @@ export function useAttendancePageActions({ subjectId, t, showToast }: UseAttenda
     try {
       const response = await attendanceService.manualAddBulk(subjectId, studentIds, sessionId);
       invalidateAttendances();
-      showToast(response.data.message, true);
+      showToast(resolveApiSuccess(response.data, t("toasts.added")), true);
     } catch (error: unknown) {
       const axiosError = error as import("axios").AxiosError<{ message?: string }>;
       showToast(axiosError.response?.data?.message ?? t("toasts.bulkAddError"), false);

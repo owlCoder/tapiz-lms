@@ -21,6 +21,7 @@ import { ConfirmDialog } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { usePdfExport } from "../../../features/analytics";
 import { useToast } from "../../../shared/hooks/useToast";
+import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import type { Attendance } from "../../../shared/models/Attendance";
 import { CheckSquare, Pdf, Trash } from "@tapizlabs/ui";
 import { SessionType } from "../../../constants/SessionTypes";
@@ -49,6 +50,7 @@ export default function AttendancesPage() {
   const [exporting, setExporting] = useState(false);
   const [showExportDialog, setShowExportDialog] = useState(false);
   const { showToast } = useToast();
+  const { resolveApiSuccess } = useApiSuccess();
   const { exportAttendances } = usePdfExport();
   const [serverPage, setServerPage] = useState(1);
   const [filterDate, setFilterDate] = useState<string>("");
@@ -64,6 +66,7 @@ export default function AttendancesPage() {
     subjectId: resolvedId,
     t,
     showToast,
+    resolveApiSuccess,
   });
 
   const attendances = useMemo(() => pageResult?.data ?? [], [pageResult]);

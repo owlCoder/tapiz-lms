@@ -322,6 +322,37 @@
     "UNKNOWN_PLAN": "Ismeretlen csomag.",
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE": "A kiválasztott program nem található vagy nem aktív.",
     "PROGRAM_REPOSITORY_UNAVAILABLE": "A programtár nem elérhető.",
-    "PLAN_SUBJECTS_LIMIT_REACHED": "Elérte a csomagjához tartozó {{count}} aktív tantárgy maximumát. Váltson magasabb csomagra a több tantárgyhoz."
+    "PLAN_SUBJECTS_LIMIT_REACHED": "Elérte a csomagjához tartozó {{count}} aktív tantárgy maximumát. Váltson magasabb csomagra a több tantárgyhoz.",
+    "UNSUPPORTED_ROLE": "Ez a szerepkör nem támogatott ehhez a művelethez.",
+    "NO_FACULTY_ASSIGNED": "Nincs kar hozzárendelve a fiókjához.",
+    "INVALID_JSON": "A kérés törzse nem érvényes JSON.",
+    "INVALID_MULTIPART": "Érvénytelen multipart/form-data kérés.",
+    "FILE_FIELD_REQUIRED": "A „file” mező kötelező.",
+    "SERVICE_UNAVAILABLE": "Ez a szolgáltatás jelenleg nem érhető el.",
+    "SERVICE_NOT_CONFIGURED": "Ez a szolgáltatás nincs beállítva.",
+    "TOKEN_REQUIRED": "Engedélyezési token szükséges.",
+    "REFRESH_TOKEN_REQUIRED": "A frissítési tokent nem adták meg.",
+    "INVALID_REQUEST": "Érvénytelen kérés.",
+    "QR_CODE_NOT_FOUND": "A QR-kód lejárt vagy nem létezik.",
+    "QR_CODE_ALREADY_USED": "Ezt a QR-kódot már felhasználták.",
+    "UNKNOWN_ENTITY_TYPE": "Ismeretlen entitástípus.",
+    "VERSION_NOT_FOUND": "A verzió nem található.",
+    "RESPONSE_NOT_FOUND_OR_FORBIDDEN": "A válasz nem található, vagy nincs jogosultsága."
+  },
+  "success": {
+    "REGISTRATION_SUCCESSFUL": "Sikeres regisztráció.",
+    "TWO_FA_ENABLED": "A kétlépcsős hitelesítés bekapcsolva.",
+    "TWO_FA_DISABLED": "A kétlépcsős hitelesítés kikapcsolva.",
+    "STUDENT_PASSWORD_RESET": "Jelszó visszaállítva.",
+    "STUDENT_APPROVED": "A hallgatói fiók jóváhagyva.",
+    "PASSWORD_CHANGED": "A jelszó sikeresen módosítva.",
+    "PROFILE_UPDATED": "Az adatok sikeresen frissítve.",
+    "ACCOUNT_DEACTIVATED": "A fiók deaktiválva.",
+    "PASSWORD_RESET_LINK_SENT": "Ha az e-mail létezik, a visszaállító linket elküldtük.",
+    "PASSWORD_RESET_SUCCESSFUL": "A jelszó sikeresen visszaállítva.",
+    "ATTENDANCES_BULK_ADDED": "{{added}} jelenlét hozzáadva.",
+    "ATTENDANCES_BULK_ADDED_withDuplicates": "{{added}} jelenlét hozzáadva, {{duplicates}} már rögzítve volt.",
+    "STUDENTS_BULK_ENROLLED": "{{enrolled}} hallgató beiratkozva.",
+    "STUDENTS_BULK_ENROLLED_withDuplicates": "{{enrolled}} hallgató beiratkozva, {{duplicates}} már beiratkozott."
   }
 }
