@@ -1,5 +1,7 @@
 import type { Context } from "hono";
 import { sendError } from "./errorHandler";
+import { structuredError } from "../../shared/result";
+import { MessageCode } from "../../shared/errorCode";
 
 /** Parse a Hono route param (always string) to int. Returns NaN on invalid input. */
 export function intParam(p: string): number {
@@ -28,7 +30,7 @@ export async function requireBody<T extends string>(
   try {
     body = await c.req.json();
   } catch {
-    sendError(c, "Neispravan JSON", 400);
+    sendError(c, structuredError(MessageCode.INVALID_JSON), 400);
     return null;
   }
   const missing = fields.filter((f) => body[f] === undefined || body[f] === null || body[f] === "");

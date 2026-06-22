@@ -4,6 +4,7 @@ import { reportError, flushTelemetry } from "../../Infrastructure/logging/teleme
 import { AppError } from "../../shared/errors";
 import { getAppLogger } from "../../Infrastructure/logging/appLogger";
 import { isStructuredError, type StructuredError } from "../../shared/result";
+import { DevHintBySuccessCode, type SuccessCode } from "../../shared/successCode";
 
 /** A statusCode outside the valid HTTP error range would crash response writing — clamp to 500. */
 function toErrorStatus(statusCode: number): Parameters<Context["json"]>[1] {
@@ -62,4 +63,33 @@ export function sendError(c: Context, error: string | StructuredError, statusCod
     return c.json({ code: error.code, params: error.params, message: error.message }, status);
   }
   return c.json({ message: error }, status);
+}
+
+/**
+ * Success-response helper mirroring `sendError` for the success i18n catalog.
+ *
+ * Emits `{ code, params?, message }` where `code` is a stable, locale-agnostic
+ * `SuccessCode`, `message` is an English developer hint (logs/Swagger — NOT shown
+ * to users), and `params` carries runtime interpolation values (e.g. counts).
+ * Extra response fields (e.g. `temporaryPassword`, `enrolled`) merge via `extra`.
+ */
+export function sendSuccess(
+  c: Context,
+  code: SuccessCode,
+  options?: {
+    status?: number;
+    params?: Record<string, string | number>;
+    extra?: Record<string, unknown>;
+  },
+): Response {
+  const status = (options?.status ?? 200) as Parameters<Context["json"]>[1];
+  return c.json(
+    {
+      code,
+      ...(options?.params ? { params: options.params } : {}),
+      message: DevHintBySuccessCode[code],
+      ...(options?.extra ?? {}),
+    },
+    status,
+  );
 }

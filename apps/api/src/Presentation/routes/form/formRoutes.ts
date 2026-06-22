@@ -3,6 +3,8 @@ import type { IFormService } from "../../../Domain/services/form/IFormService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseParams } from "../../middleware/validate";
 import {
   createFormSchema, formIdParamSchema, responseIdParamSchema, submitResponseSchema,
@@ -62,7 +64,7 @@ export function createFormRouter(formService: IFormService): Hono {
     const { id } = parseParams(c, formIdParamSchema);
     const result = await svc.findByIdForAssistant(id, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    if (!result.value) return sendError(c, "Forma nije pronađena ili nemate dozvolu", 403);
+    if (!result.value) return sendError(c, structuredError(MessageCode.FORM_NOT_FOUND_OR_FORBIDDEN), 403);
     return c.json(result.value);
   });
 
@@ -100,7 +102,7 @@ export function createFormRouter(formService: IFormService): Hono {
     const { responseId } = parseParams(c, responseIdParamSchema);
     const result = await svc.updateResponse(responseId, c.get("user").sub, body.answers);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
+    if (!result.value) return sendError(c, structuredError(MessageCode.RESPONSE_NOT_FOUND_OR_FORBIDDEN), 403);
     return c.json({ message: "Odgovor ažuriran" });
   });
 
@@ -108,7 +110,7 @@ export function createFormRouter(formService: IFormService): Hono {
     const { responseId } = parseParams(c, responseIdParamSchema);
     const result = await svc.deleteResponse(responseId, c.get("user").sub);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    if (!result.value) return sendError(c, "Odgovor nije pronađen ili nemate dozvolu", 403);
+    if (!result.value) return sendError(c, structuredError(MessageCode.RESPONSE_NOT_FOUND_OR_FORBIDDEN), 403);
     return c.json({ message: "Odgovor obrisan" });
   });
 

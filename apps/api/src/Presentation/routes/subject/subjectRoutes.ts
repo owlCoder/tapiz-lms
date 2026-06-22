@@ -1,7 +1,8 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
-import { sendError } from "../../middleware/errorHandler";
+import { sendError, sendSuccess } from "../../middleware/errorHandler";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
+import { SuccessCode } from "../../../shared/successCode";
 import { ISubjectService } from "../../../Domain/services/subject/ISubjectService";
 import {
   createSubjectSchema, updateSubjectSchema, reorderSchema,
@@ -130,7 +131,10 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
     const result = await svc.enrollStudentsBulk(c.get("user").sub, subjectId, ids);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     const { enrolled, duplicates } = result.value;
-    return c.json({ message: `Upisano ${enrolled.length} studenata${duplicates.length > 0 ? `, ${duplicates.length} već upisano` : ""}`, enrolled: enrolled.length, duplicates: duplicates.length });
+    return sendSuccess(c, SuccessCode.STUDENTS_BULK_ENROLLED, {
+      params: { enrolled: enrolled.length, duplicates: duplicates.length },
+      extra: { enrolled: enrolled.length, duplicates: duplicates.length },
+    });
   });
 
   r.delete("/:id/enroll/:studentId", authenticate, authorize("assistant"), async (c) => {

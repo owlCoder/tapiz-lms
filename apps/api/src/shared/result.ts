@@ -65,6 +65,19 @@ export function ErrCode(
   );
 }
 
+/**
+ * Build a bare `StructuredError` for the `sendError` inline-response helper in
+ * routes/middleware (plan 07). Same code/params/dev-hint contract as `ErrCode`,
+ * but returns the error payload directly (not wrapped in a `Result`) so it can be
+ * passed to `sendError(c, structuredError(MessageCode.X), status)`.
+ */
+export function structuredError(
+  code: MessageCode,
+  params?: Record<string, string | number>,
+): StructuredError {
+  return { code, params, message: DevHintByMessageCode[code] };
+}
+
 export function isOk<T, E>(result: Result<T, E>): result is { ok: true; value: T } {
   return result.ok === true;
 }

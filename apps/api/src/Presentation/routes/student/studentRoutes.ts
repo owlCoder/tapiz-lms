@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { IStudentBaseService } from "../../../Domain/services/student/IStudentBaseService";
 import { studentIdParamSchema, studentListQuerySchema, updateStudentBodySchema } from "../../schemas/studentSchemas";
@@ -11,7 +13,7 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
 
   r.get("/filter-options", authenticate, authorize("assistant"), async (c) => {
     const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
     const result = await svc.getFilterOptions(facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -32,7 +34,7 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
 
   r.get("/pending", authenticate, authorize("assistant"), async (c) => {
     const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
     const result = await svc.getPendingStudents(facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);

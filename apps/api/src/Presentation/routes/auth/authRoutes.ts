@@ -3,7 +3,10 @@ import type { IAuthService } from "../../../Domain/services/auth/IAuthService";
 import { TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate, authorize, optionalAuthenticate } from "../../middleware/auth";
-import { sendError } from "../../middleware/errorHandler";
+import { sendError, sendSuccess } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
+import { SuccessCode } from "../../../shared/successCode";
 import { parseBody, parseParams } from "../../middleware/validate";
 import { z } from "zod";
 import {
@@ -41,7 +44,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
       allowDuplicateIndex: isPrivileged ? body.allowDuplicateIndex : false,
     });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Registracija uspešna" }, 201);
+    return sendSuccess(c, SuccessCode.REGISTRATION_SUCCESSFUL, { status: 201 });
   });
 
   r.post("/login", async (c) => {
@@ -60,7 +63,7 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   r.get("/2fa-status", authenticate, async (c) => {
     const user = c.get("user");
-    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
     const result = await svc.get2FAStatus(user.sub, user.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -69,42 +72,42 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   r.post("/toggle-2fa", authenticate, async (c) => {
     const { enabled, method } = await parseBody(c, toggle2faSchema);
     const user = c.get("user");
-    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
     const result = await svc.toggle2FA(user.sub, user.role, enabled, method as TwoFactorMethod | undefined);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: enabled ? "2FA je uključena" : "2FA je isključena" });
+    return sendSuccess(c, enabled ? SuccessCode.TWO_FA_ENABLED : SuccessCode.TWO_FA_DISABLED);
   });
 
   r.post("/reset-student-password", authenticate, authorize("assistant"), async (c) => {
     const { studentId } = await parseBody(c, resetStudentPasswordSchema);
     const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
     const result = await svc.resetStudentPassword(Number(studentId), facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Lozinka je resetovana", temporaryPassword: result.value.temporaryPassword });
+    return sendSuccess(c, SuccessCode.STUDENT_PASSWORD_RESET, { extra: { temporaryPassword: result.value.temporaryPassword } });
   });
 
   r.patch("/approve-student/:id", authenticate, authorize("assistant", "faculty_manager"), async (c) => {
     const user = c.get("user");
-    if (!user.facultyId) return sendError(c, "Nije dodeljen fakultet", 400);
+    if (!user.facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
     const { id } = parseParams(c, z.object({ id: z.string().regex(/^\d+$/) }));
     const result = await svc.approveStudent(Number(id), user.facultyId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Nalog studenta je odobren" });
+    return sendSuccess(c, SuccessCode.STUDENT_APPROVED);
   });
 
   r.post("/change-password", authenticate, authorize("student"), async (c) => {
     const body = await parseBody(c, changePasswordSchema);
     const result = await svc.changeStudentPassword(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Lozinka je uspešno promenjena" });
+    return sendSuccess(c, SuccessCode.PASSWORD_CHANGED);
   });
 
   r.post("/change-password-assistant", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, changePasswordSchema);
     const result = await svc.changeAssistantPassword(c.get("user").sub, body);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Lozinka je uspešno promenjena" });
+    return sendSuccess(c, SuccessCode.PASSWORD_CHANGED);
   });
 
   r.get("/assistant-profile", authenticate, authorize("assistant"), async (c) => {
@@ -117,14 +120,14 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     const body = await parseBody(c, updateAssistantProfileSchema);
     const result = await svc.updateAssistantProfile(c.get("user").sub, { firstName: body.firstName, lastName: body.lastName, email: body.email, universityId: body.universityId, facultyId: body.facultyId });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Podaci su uspešno ažurirani" });
+    return sendSuccess(c, SuccessCode.PROFILE_UPDATED);
   });
 
   r.post("/deactivate-account", authenticate, authorize("assistant"), async (c) => {
     const body = await parseBody(c, deactivateSchema);
     const result = await svc.deactivateAssistant(c.get("user").sub, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Nalog je deaktiviran" });
+    return sendSuccess(c, SuccessCode.ACCOUNT_DEACTIVATED);
   });
 
   r.get("/student-profile", authenticate, authorize("student"), async (c) => {
@@ -137,14 +140,14 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     const body = await parseBody(c, updateStudentProfileSchema);
     const result = await svc.updateStudentProfile(c.get("user").sub, { firstName: body.firstName, lastName: body.lastName, grupa: body.grupa ?? null, universityId: body.universityId, facultyId: body.facultyId });
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Podaci su uspešno ažurirani" });
+    return sendSuccess(c, SuccessCode.PROFILE_UPDATED);
   });
 
   r.post("/deactivate-student-account", authenticate, authorize("student"), async (c) => {
     const body = await parseBody(c, deactivateSchema);
     const result = await svc.deactivateStudent(c.get("user").sub, body.password);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Nalog je deaktiviran" });
+    return sendSuccess(c, SuccessCode.ACCOUNT_DEACTIVATED);
   });
 
   r.post("/refresh", optionalAuthenticate, async (c) => {
@@ -155,8 +158,8 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
       return c.json(result.value);
     }
     const user = c.get("user");
-    if (!user) return sendError(c, "Refresh token nije prosleđen", 401);
-    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Refresh token nije podržan za ovu ulogu", 403);
+    if (!user) return sendError(c, structuredError(MessageCode.REFRESH_TOKEN_REQUIRED), 401);
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
     const result = await svc.refreshToken(user.sub, user.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -171,14 +174,14 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
   r.post("/request-password-reset", async (c) => {
     const body = await parseBody(c, requestPasswordResetSchema);
     await svc.requestPasswordReset(body.email);
-    return c.json({ message: "Ako email postoji, link za reset je poslat" });
+    return sendSuccess(c, SuccessCode.PASSWORD_RESET_LINK_SENT);
   });
 
   r.post("/confirm-password-reset", async (c) => {
     const body = await parseBody(c, confirmPasswordResetSchema);
     const result = await svc.confirmPasswordReset(body.token, body.newPassword);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Lozinka je uspešno resetovana" });
+    return sendSuccess(c, SuccessCode.PASSWORD_RESET_SUCCESSFUL);
   });
 
   // Mount TOTP + QR sub-router

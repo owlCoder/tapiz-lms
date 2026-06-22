@@ -232,6 +232,23 @@ export const MessageCode = {
   SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE: "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE",
   PROGRAM_REPOSITORY_UNAVAILABLE: "PROGRAM_REPOSITORY_UNAVAILABLE",
   PLAN_SUBJECTS_LIMIT_REACHED: "PLAN_SUBJECTS_LIMIT_REACHED",
+
+  // — Routing / request shape (Phase: route migration) ——————————————————————
+  UNSUPPORTED_ROLE: "UNSUPPORTED_ROLE",
+  NO_FACULTY_ASSIGNED: "NO_FACULTY_ASSIGNED",
+  INVALID_JSON: "INVALID_JSON",
+  INVALID_MULTIPART: "INVALID_MULTIPART",
+  FILE_FIELD_REQUIRED: "FILE_FIELD_REQUIRED",
+  SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
+  SERVICE_NOT_CONFIGURED: "SERVICE_NOT_CONFIGURED",
+  TOKEN_REQUIRED: "TOKEN_REQUIRED",
+  REFRESH_TOKEN_REQUIRED: "REFRESH_TOKEN_REQUIRED",
+  INVALID_REQUEST: "INVALID_REQUEST",
+  QR_CODE_NOT_FOUND: "QR_CODE_NOT_FOUND",
+  QR_CODE_ALREADY_USED: "QR_CODE_ALREADY_USED",
+  UNKNOWN_ENTITY_TYPE: "UNKNOWN_ENTITY_TYPE",
+  VERSION_NOT_FOUND: "VERSION_NOT_FOUND",
+  RESPONSE_NOT_FOUND_OR_FORBIDDEN: "RESPONSE_NOT_FOUND_OR_FORBIDDEN",
 } as const;
 
 export type MessageCode = (typeof MessageCode)[keyof typeof MessageCode];
@@ -420,6 +437,22 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE: 400,
   PROGRAM_REPOSITORY_UNAVAILABLE: 500,
   PLAN_SUBJECTS_LIMIT_REACHED: 403,
+  // Routing / request shape
+  UNSUPPORTED_ROLE: 403,
+  NO_FACULTY_ASSIGNED: 400,
+  INVALID_JSON: 400,
+  INVALID_MULTIPART: 400,
+  FILE_FIELD_REQUIRED: 400,
+  SERVICE_UNAVAILABLE: 503,
+  SERVICE_NOT_CONFIGURED: 500,
+  TOKEN_REQUIRED: 401,
+  REFRESH_TOKEN_REQUIRED: 401,
+  INVALID_REQUEST: 403,
+  QR_CODE_NOT_FOUND: 404,
+  QR_CODE_ALREADY_USED: 409,
+  UNKNOWN_ENTITY_TYPE: 400,
+  VERSION_NOT_FOUND: 404,
+  RESPONSE_NOT_FOUND_OR_FORBIDDEN: 403,
 };
 
 /** English developer hint per MessageCode — for logs/Swagger only, never shown to users. */
@@ -606,4 +639,20 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE: "Selected program not found or not active",
   PROGRAM_REPOSITORY_UNAVAILABLE: "Program repository is unavailable",
   PLAN_SUBJECTS_LIMIT_REACHED: "Plan subject limit reached",
+  // Routing / request shape
+  UNSUPPORTED_ROLE: "Role is not supported for this operation",
+  NO_FACULTY_ASSIGNED: "No faculty/institution assigned in token",
+  INVALID_JSON: "Request body is not valid JSON",
+  INVALID_MULTIPART: "Invalid multipart/form-data request",
+  FILE_FIELD_REQUIRED: "The 'file' field is required",
+  SERVICE_UNAVAILABLE: "Service is not available",
+  SERVICE_NOT_CONFIGURED: "Service is not configured",
+  TOKEN_REQUIRED: "Authorization token is required",
+  REFRESH_TOKEN_REQUIRED: "Refresh token was not provided",
+  INVALID_REQUEST: "Invalid request",
+  QR_CODE_NOT_FOUND: "QR code has expired or does not exist",
+  QR_CODE_ALREADY_USED: "QR code has already been used",
+  UNKNOWN_ENTITY_TYPE: "Unknown entity type",
+  VERSION_NOT_FOUND: "Version not found",
+  RESPONSE_NOT_FOUND_OR_FORBIDDEN: "Response not found or no permission",
 };

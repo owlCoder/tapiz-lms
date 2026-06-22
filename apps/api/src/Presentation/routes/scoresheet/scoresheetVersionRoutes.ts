@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { IScoresheetVersionService } from "../../../Domain/services/scoresheet/version/IScoresheetVersionService";
 import {
@@ -39,7 +41,7 @@ export function createSheetVersionRouter(versionService: IScoresheetVersionServi
     const result = await versionService.getVersionById(versionId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     if (result.value === null) {
-      return sendError(c, "Verzija nije pronađena", 404);
+      return sendError(c, structuredError(MessageCode.VERSION_NOT_FOUND), 404);
     }
     return c.json(result.value);
   });
