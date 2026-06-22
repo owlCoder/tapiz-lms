@@ -11,6 +11,7 @@ import {
   requestPasswordResetSchema, confirmPasswordResetSchema,
   updateAssistantProfileSchema, updateStudentProfileSchema, deactivateSchema, verify2faSchema,
   toggle2faSchema, resetStudentPasswordSchema,
+  refreshSessionSchema,
 } from "../../schemas/auth/authSchemas";
 import { createAuthTotpRouter } from "./authTotpRoutes";
 
@@ -146,8 +147,15 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
     return c.json({ message: "Nalog je deaktiviran" });
   });
 
-  r.post("/refresh", authenticate, async (c) => {
+  r.post("/refresh", optionalAuthenticate, async (c) => {
+    const body = await parseBody(c, refreshSessionSchema);
+    if (body.refreshToken) {
+      const result = await svc.refreshSession(body.refreshToken);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return c.json(result.value);
+    }
     const user = c.get("user");
+    if (!user) return sendError(c, "Refresh token nije prosleđen", 401);
     if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Refresh token nije podržan za ovu ulogu", 403);
     const result = await svc.refreshToken(user.sub, user.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

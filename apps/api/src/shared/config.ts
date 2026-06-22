@@ -12,6 +12,15 @@ function getIntEnv(name: string, fallback: number, min = 1): number {
 
 export const JWT_SECRET = getRequiredEnv("JWT_SECRET");
 export const JWT_EXPIRY = process.env.JWT_EXPIRY ?? "8h";
+// Access tokens stay short-lived. Mobile clients use the separately scoped
+// refresh token to keep a session alive without carrying a multi-day API bearer.
+export const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET ?? (() => {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Missing required env variable: JWT_REFRESH_SECRET");
+  }
+  return JWT_SECRET;
+})();
+export const JWT_REFRESH_EXPIRY = process.env.JWT_REFRESH_EXPIRY ?? "7d";
 // 10 rounds (OWASP minimum) keeps bcryptjs ~4x faster than 12. bcryptjs is synchronous and
 // blocks the event loop, so under a login burst (e.g. exam start) lower cost avoids stalling
 // all other requests. Existing $2a$12$ hashes stay valid — the cost is encoded per-hash.

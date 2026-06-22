@@ -41,6 +41,7 @@ export interface IAuthService {
   login(email: string, password: string): Promise<Result<LoginResult>>;
   verify2FA(email: string, code: string): Promise<Result<LoginResult>>;
   refreshToken(userId: number, role: "assistant" | "student"): Promise<Result<LoginResult>>;
+  refreshSession(refreshToken: string): Promise<Result<LoginResult>>;
 
   toggle2FA(userId: number, role: "assistant" | "student", enabled: boolean, method?: TwoFactorMethod): Promise<Result<void>>;
   get2FAStatus(userId: number, role: "assistant" | "student"): Promise<Result<{ enabled: boolean; method: TwoFactorMethod }>>;
