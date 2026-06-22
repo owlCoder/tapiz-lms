@@ -3,6 +3,8 @@ import type { IScoreSheetService } from "../../../Domain/services/scoresheet/ISc
 import type { IBulkGradeImportService } from "../../../Domain/services/scoresheet/IBulkGradeImportService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseParams, parseQuery, checkUploadMime, checkUploadSize } from "../../middleware/validate";
 import {
   createSheetSchema, renameSheetSchema, restoreSnapshotSchema,
@@ -52,9 +54,9 @@ export function createScoreSheetRouter(
   // Bulk grade import (named routes — must precede wildcard /:id)
   r.post("/bulk-grade-import/preview", authenticate, authorize("assistant"), async (c) => {
     let form: FormData;
-    try { form = await c.req.formData(); } catch { return sendError(c, "Neispravan multipart/form-data zahtev", 400); }
+    try { form = await c.req.formData(); } catch { return sendError(c, structuredError(MessageCode.INVALID_MULTIPART), 400); }
     const fileField = form.get("file");
-    if (!fileField || typeof fileField === "string") return sendError(c, "Polje 'file' je obavezno", 400);
+    if (!fileField || typeof fileField === "string") return sendError(c, structuredError(MessageCode.FILE_FIELD_REQUIRED), 400);
     const file = fileField as File;
     checkUploadSize(c, file);
     checkUploadMime(file);

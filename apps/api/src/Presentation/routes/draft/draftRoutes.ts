@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import type { IDraftService } from "../../../Domain/services/draft/IDraftService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseQuery } from "../../middleware/validate";
 import { saveDraftBodySchema, entityIdQuerySchema } from "../../schemas/draftSchemas";
 
@@ -40,7 +42,7 @@ export function createDraftRouter(draftService: IDraftService): Hono {
   // Get draft for a specific entity type (+ optional entityId query param)
   r.get("/:entityType", authenticate, authorize("assistant"), async (c) => {
     const entityType = c.req.param("entityType");
-    if (!isValidEntityType(entityType)) return sendError(c, "Nepoznat tip entiteta", 400);
+    if (!isValidEntityType(entityType)) return sendError(c, structuredError(MessageCode.UNKNOWN_ENTITY_TYPE), 400);
     const { entityId } = parseQuery(c, entityIdQuerySchema);
     const resolvedId = entityId > 0 ? entityId : null;
     const result = await draftService.get(c.get("user").sub, entityType, resolvedId);
@@ -51,7 +53,7 @@ export function createDraftRouter(draftService: IDraftService): Hono {
   // Delete a draft
   r.delete("/:entityType", authenticate, authorize("assistant"), async (c) => {
     const entityType = c.req.param("entityType");
-    if (!isValidEntityType(entityType)) return sendError(c, "Nepoznat tip entiteta", 400);
+    if (!isValidEntityType(entityType)) return sendError(c, structuredError(MessageCode.UNKNOWN_ENTITY_TYPE), 400);
     const { entityId } = parseQuery(c, entityIdQuerySchema);
     const resolvedId = entityId > 0 ? entityId : null;
     const result = await draftService.delete(c.get("user").sub, entityType, resolvedId);

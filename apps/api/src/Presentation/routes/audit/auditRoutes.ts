@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseQuery } from "../../middleware/validate";
 import { auditQuerySchema } from "../../schemas/auditSchemas";
 
@@ -19,7 +21,7 @@ export function createAuditRouter(auditService: IAuditService): Hono {
   // faculty_manager sees only their faculty's logs
   r.get("/my-faculty", authenticate, authorize("faculty_manager"), async (c) => {
     const user = c.get("user");
-    if (!user.facultyId) return sendError(c, "Menadžer nije vezan za fakultet", 403);
+    if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
     const query = parseQuery(c, auditQuerySchema);
     const result = await auditService.getForFaculty(user.facultyId, query);
     if (!result.ok) return sendError(c, result.error, result.statusCode);

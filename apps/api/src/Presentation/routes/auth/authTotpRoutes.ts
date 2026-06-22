@@ -3,6 +3,8 @@ import type { IAuthService } from "../../../Domain/services/auth/IAuthService";
 import type { ITwoFactorService } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import { authenticate } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseParams } from "../../middleware/validate";
 import {
   totpConfirmSchema, qrTokenSchema, qrPollTokenParamSchema,
@@ -37,7 +39,7 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
   // TOTP setup — step 1
   r.post("/2fa/totp/init", authenticate, async (c) => {
     const user = c.get("user");
-    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
     const result = await authService.initTotpSetup(user.sub, user.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value);
@@ -47,7 +49,7 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
   r.post("/2fa/totp/confirm", authenticate, async (c) => {
     const { totpCode } = await parseBody(c, totpConfirmSchema);
     const user = c.get("user");
-    if (user.role !== "assistant" && user.role !== "student") return sendError(c, "Nepodržana uloga", 403);
+    if (user.role !== "assistant" && user.role !== "student") return sendError(c, structuredError(MessageCode.UNSUPPORTED_ROLE), 403);
     const result = await authService.confirmTotpSetup(user.sub, user.role, totpCode);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ recoveryCodes: result.value, message: "TOTP autentifikacija je aktivirana" });
@@ -55,15 +57,15 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
 
   // Admin TOTP setup — step 1
   r.post("/admin/totp/init", async (c) => {
-    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
+    if (!twoFactorService) return sendError(c, structuredError(MessageCode.SERVICE_UNAVAILABLE), 503);
     const authHeader = c.req.header("authorization");
-    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
+    if (!authHeader?.startsWith("Bearer ")) return sendError(c, structuredError(MessageCode.TOKEN_REQUIRED), 401);
     let payload: AuthPayload;
     try { payload = verifyAuthPayload(authHeader.slice(7)); } catch {
-      return sendError(c, "Nevažeći ili istekao token", 401);
+      return sendError(c, structuredError(MessageCode.INVALID_TOKEN), 401);
     }
     if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
-      return sendError(c, "Nevažeći token", 403);
+      return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
     }
     const result = await authService.initAdminTotpSetup(payload.sub, payload.role);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
@@ -72,15 +74,15 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
 
   // Admin TOTP setup — step 2
   r.post("/admin/totp/confirm", async (c) => {
-    if (!twoFactorService) return sendError(c, "Nije dostupno", 503);
+    if (!twoFactorService) return sendError(c, structuredError(MessageCode.SERVICE_UNAVAILABLE), 503);
     const authHeader = c.req.header("authorization");
-    if (!authHeader?.startsWith("Bearer ")) return sendError(c, "Token je obavezan", 401);
+    if (!authHeader?.startsWith("Bearer ")) return sendError(c, structuredError(MessageCode.TOKEN_REQUIRED), 401);
     let payload: AuthPayload;
     try { payload = verifyAuthPayload(authHeader.slice(7)); } catch {
-      return sendError(c, "Nevažeći ili istekao token", 401);
+      return sendError(c, structuredError(MessageCode.INVALID_TOKEN), 401);
     }
     if (!payload.temp || (payload.role !== "super_admin" && payload.role !== "faculty_manager")) {
-      return sendError(c, "Nevažeći token", 403);
+      return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
     }
     const { totpCode } = await parseBody(c, totpConfirmSchema);
     const result = await authService.confirmAdminTotpSetup(payload.sub, payload.role, totpCode);
@@ -98,12 +100,12 @@ export function createAuthTotpRouter(authService: IAuthService, twoFactorService
 
   // QR login — confirm (mobile, must be authenticated)
   r.post("/qr/confirm", authenticate, async (c) => {
-    if (c.req.header("x-tapiz-client") !== "qr-confirm") return sendError(c, "Nevažeći zahtev", 403);
+    if (c.req.header("x-tapiz-client") !== "qr-confirm") return sendError(c, structuredError(MessageCode.INVALID_REQUEST), 403);
     const { token } = await parseBody(c, qrTokenSchema);
     const redis = getValkeyClient();
     const val = await redis.get(qrKey(token));
-    if (!val) return sendError(c, "QR kod je istekao ili ne postoji", 404);
-    if (val !== "pending") return sendError(c, "QR kod je već iskorišćen", 409);
+    if (!val) return sendError(c, structuredError(MessageCode.QR_CODE_NOT_FOUND), 404);
+    if (val !== "pending") return sendError(c, structuredError(MessageCode.QR_CODE_ALREADY_USED), 409);
 
     const user = c.get("user") as AuthPayload;
     const confirmPayload = {

@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import type { IOfficeHoursService } from "../../../Domain/services/officeHours/IOfficeHoursService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
+import { structuredError } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import {
   createSlotBodySchema,
@@ -64,7 +66,7 @@ export function createOfficeHoursRouter(service: IOfficeHoursService): Hono {
     const { slotId } = parseParams(c, slotIdParamSchema);
     const result = await service.deleteSlot(c.get("user").sub, slotId);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
-    if (!result.value) return sendError(c, "Termin nije pronađen", 404);
+    if (!result.value) return sendError(c, structuredError(MessageCode.SLOT_NOT_FOUND), 404);
     return c.json({ message: "Termin obrisan" });
   });
 

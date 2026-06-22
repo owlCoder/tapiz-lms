@@ -1,7 +1,8 @@
 import { timingSafeEqual } from "crypto";
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
-import { sendError } from "../../middleware/errorHandler";
+import { sendError, sendSuccess } from "../../middleware/errorHandler";
+import { SuccessCode } from "../../../shared/successCode";
 import { requireFeature } from "../../middleware/planGuard";
 import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { IAttendanceService } from "../../../Domain/services/attendance/IAttendanceService";
@@ -116,10 +117,11 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
     if (!result.ok) return sendError(c, result.error, result.statusCode);
 
     const { added, duplicates } = result.value;
-    return c.json(
-      { added, duplicates, message: `Dodato ${added.length} prisustva${duplicates.length > 0 ? `, ${duplicates.length} već evidentirano` : ""}` },
-      201,
-    );
+    return sendSuccess(c, SuccessCode.ATTENDANCES_BULK_ADDED, {
+      status: 201,
+      params: { added: added.length, duplicates: duplicates.length },
+      extra: { added, duplicates },
+    });
   });
 
   // DELETE /:id?subjectId=N
