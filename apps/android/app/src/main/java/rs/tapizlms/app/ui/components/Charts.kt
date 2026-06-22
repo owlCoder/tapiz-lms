@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -93,6 +96,67 @@ fun AttendanceDonut(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("$pct%", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
             Text(caption, style = MaterialTheme.typography.labelSmall, color = c.textMuted)
+        }
+    }
+}
+
+/**
+ * Animated 180° semicircle gauge for a single fill ratio (e.g. overall attendance
+ * turnout). The arc sweeps left→right over a subtle track and fills with a
+ * coral→primary→mint gradient so a higher percentage literally reads "greener".
+ * The big percentage + caption sit in the well under the arc.
+ *
+ * More legible than a donut for one "fill level" number — the eye reads it like a
+ * fuel gauge rather than a pie.
+ */
+@Composable
+fun AttendanceGauge(
+    ratio: Float,
+    modifier: Modifier = Modifier,
+    stroke: Dp = 16.dp,
+    caption: String = "popunjenost",
+) {
+    val c = AppColors
+    val clamped = ratio.coerceIn(0f, 1f)
+    val pct = (clamped * 100).toInt()
+    val animated by animateFloatAsState(targetValue = clamped, animationSpec = tween(900), label = "gauge")
+
+    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+        // 2:1 box holds the semicircle; the canvas height is half its width.
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(2f),
+        ) {
+            val s = stroke.toPx()
+            val inset = s / 2
+            // Full-width circle whose bottom half is clipped by the canvas height.
+            val diameter = this.size.width - s
+            val arcSize = Size(diameter, diameter)
+            val topLeft = Offset(inset, inset)
+
+            // Track (full 180°).
+            drawArc(
+                color = c.cardSubtle,
+                startAngle = 180f, sweepAngle = 180f, useCenter = false,
+                topLeft = topLeft, size = arcSize,
+                style = Stroke(width = s, cap = StrokeCap.Round),
+            )
+            if (animated > 0f) {
+                drawArc(
+                    brush = Brush.horizontalGradient(listOf(c.coral, c.primary, c.mint)),
+                    startAngle = 180f, sweepAngle = 180f * animated, useCenter = false,
+                    topLeft = topLeft, size = arcSize,
+                    style = Stroke(width = s, cap = StrokeCap.Round),
+                )
+            }
+        }
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(bottom = 4.dp),
+        ) {
+            Text("$pct%", style = MaterialTheme.typography.displaySmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
+            Text(caption, style = MaterialTheme.typography.labelMedium, color = c.textMuted)
         }
     }
 }
