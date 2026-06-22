@@ -58,11 +58,17 @@ fun LicenseCard(entitlements: Entitlements, modifier: Modifier = Modifier) {
                 if (snapshot?.isTrial == true) StatusChip("Probni", ChipTone.Info)
             }
 
-            // Status + validity.
-            val status = snapshot?.status ?: "none"
+            // Status + validity. Web parity: the expiry falls back to the JWT's
+            // planExpiresAt when the snapshot has none, and a non-starter plan with
+            // a (future) expiry but no snapshot still reads as an active license
+            // instead of "Nema licence".
+            val expiresIso = snapshot?.licenseExpiresAt ?: entitlements.planExpiresAt
+            val hasPaidPlan = entitlements.plan != "starter"
+            val status = snapshot?.status
+                ?: if (hasPaidPlan && expiresIso != null) "active" else "none"
             Row(verticalAlignment = Alignment.CenterVertically) {
                 StatusChip(statusLabel(status), statusTone(status))
-                val expires = snapshot?.licenseExpiresAt?.let { DateFormat.date(it) }
+                val expires = expiresIso?.let { DateFormat.date(it) }?.takeIf { it.isNotBlank() }
                 if (expires != null) {
                     Spacer(Modifier.size(8.dp))
                     Text("važi do $expires", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)

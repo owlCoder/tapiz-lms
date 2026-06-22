@@ -2,6 +2,7 @@ package rs.tapizlms.app.ui.assistant.subjects
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -81,14 +82,13 @@ fun AssistantStudentsScreen(
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
     BackHandler(enabled = detail != null) { detail = null }
-    BackHandler(enabled = state.openSheet != null) { vm.closeSheet() }
-    BackHandler(enabled = state.scoresOpen) { vm.closeScores() }
+    BackHandler(enabled = state.scoresStudent != null) { vm.closeStudentScores() }
 
     val enrolled = state.filteredEnrolled()
 
-    // Frosted backdrop while the Poeni overlay is open.
+    // Frosted backdrop while the per-student Poeni overlay is open.
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (state.scoresOpen) 14.dp else 0.dp,
+        targetValue = if (state.scoresStudent != null) 14.dp else 0.dp,
         animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
         label = "studentsBackdropBlur",
     )
@@ -115,31 +115,11 @@ fun AssistantStudentsScreen(
 
             if (tab == 0) {
                 item {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        InlineSearchField(
-                            value = state.enrolledQuery,
-                            onValueChange = vm::setEnrolledQuery,
-                            placeholder = "Pretraži upisane (ime ili indeks)",
-                            modifier = Modifier.weight(1f),
-                        )
-                        Spacer(Modifier.size(10.dp))
-                        // "Poeni" — opens the scores overlay (merged from the old route).
-                        Box(
-                            modifier = Modifier
-                                .height(48.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(AppColors.accentSoft)
-                                .clickableNoRipple { vm.openScores() }
-                                .padding(horizontal = 14.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.AutoMirrored.Outlined.Grading, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.size(6.dp))
-                                Text("Poeni", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                            }
-                        }
-                    }
+                    InlineSearchField(
+                        value = state.enrolledQuery,
+                        onValueChange = vm::setEnrolledQuery,
+                        placeholder = "Pretraži upisane (ime ili indeks)",
+                    )
                 }
                 // Sticky year-filter chips (only when more than one year is present).
                 val years = state.enrollmentYears()
@@ -164,6 +144,8 @@ fun AssistantStudentsScreen(
                             busy = state.busy,
                             onAction = { vm.unenroll(e.student.id) },
                             onOpen = { detail = e.student },
+                            // Poeni icon → per-student points overlay.
+                            onScores = { vm.openStudentScores(e.student) },
                             modifier = Modifier.animateItem(),
                         )
                     }
@@ -201,18 +183,12 @@ fun AssistantStudentsScreen(
         AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Studenti" }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
       }
 
-      // Poeni overlay (blurred backdrop above) — sheets list → sheet detail.
-      ScoresOverlay(
-          visible = state.scoresOpen,
+      // Per-student Poeni overlay (blurred backdrop above).
+      StudentScoresOverlay(
+          student = state.scoresStudent,
           loading = state.scoresLoading,
-          sheets = state.scoreSheets,
-          openSheet = state.openSheet,
-          sheetLoading = state.sheetLoading,
-          query = state.scoresQuery,
-          onQuery = vm::setScoresQuery,
-          onOpenSheet = vm::openSheet,
-          onBackToList = vm::closeSheet,
-          onDismiss = vm::closeScores,
+          scores = state.studentScores,
+          onDismiss = vm::closeStudentScores,
       )
     }
 
@@ -235,7 +211,10 @@ private fun FilterChip(label: String, active: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(if (active) AppColors.primary else AppColors.cardSubtle)
+            // Inactive chips sit on a solid (white on light) surface with a
+            // hairline border so they don't blend into the canvas.
+            .background(if (active) AppColors.primary else AppColors.surfaceSolid)
+            .then(if (active) Modifier else Modifier.border(1.dp, AppColors.stroke, RoundedCornerShape(50)))
             .clickableNoRipple(onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
@@ -262,6 +241,7 @@ private fun StudentRow(
     busy: Boolean,
     onAction: () -> Unit,
     onOpen: () -> Unit,
+    onScores: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val initials = student.fullName.split(" ").mapNotNull { it.firstOrNull()?.uppercaseChar() }.take(2).joinToString("").ifBlank { "?" }
@@ -292,6 +272,18 @@ private fun StudentRow(
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                 )
+            }
+            // Poeni — opens this student's points overlay directly (enrolled only).
+            if (onScores != null) {
+                Spacer(Modifier.size(10.dp))
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(AppColors.accentSoft)
+                        .clickableNoRipple { onScores() },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.AutoMirrored.Outlined.Grading, contentDescription = "Poeni", tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
             }
             Spacer(Modifier.size(10.dp))
             Box(

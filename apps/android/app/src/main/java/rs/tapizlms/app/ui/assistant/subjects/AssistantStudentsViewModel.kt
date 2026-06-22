@@ -12,12 +12,20 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.data.model.AssistantScoreSheet
-import rs.tapizlms.app.data.model.AssistantSheetView
 import rs.tapizlms.app.data.model.AvailableStudent
 import rs.tapizlms.app.data.model.EnrolledStudent
+import rs.tapizlms.app.data.model.StudentRef
 import rs.tapizlms.app.data.repository.AssistantReadRepository
 import rs.tapizlms.app.data.repository.AssistantSubjectsRepository
 import javax.inject.Inject
+
+/** One subject sheet's contribution to a single student's points. */
+data class StudentSheetScore(
+    val sheetId: Int,
+    val sheetName: String,
+    val columns: List<rs.tapizlms.app.data.model.ScoreColumn>,
+    val row: rs.tapizlms.app.data.model.AssistantScoreRow?,
+)
 
 data class StudentsUiState(
     val loading: Boolean = true,
@@ -34,13 +42,12 @@ data class StudentsUiState(
     val availableLoading: Boolean = false,
     val available: List<AvailableStudent> = emptyList(),
     val availableTotal: Int = 0,
-    // ── Poeni overlay (merged from the old standalone Poeni route) ────────────
-    val scoresOpen: Boolean = false,
+    // ── Per-student Poeni overlay (merged from the old standalone Poeni route) ──
+    /** The student whose points are shown in the overlay, or null when closed. */
+    val scoresStudent: StudentRef? = null,
     val scoresLoading: Boolean = false,
-    val scoreSheets: List<AssistantScoreSheet> = emptyList(),
-    val openSheet: AssistantSheetView? = null,
-    val sheetLoading: Boolean = false,
-    val scoresQuery: String = "",
+    /** This student's row from each subject sheet (sheet + its columns + the row). */
+    val studentScores: List<StudentSheetScore> = emptyList(),
 ) {
     /** Distinct enrollment years present in the roster, descending (newest first). */
     fun enrollmentYears(): List<Int> =
@@ -131,36 +138,39 @@ class AssistantStudentsViewModel @Inject constructor(
         searchAvailable(_state.value.availableQuery)
     }
 
-    // ── Poeni overlay ─────────────────────────────────────────────────────────
-    /** Opens the scores overlay and lazily loads the subject's score sheets. */
-    fun openScores() {
-        _state.update { it.copy(scoresOpen = true) }
-        if (_state.value.scoreSheets.isEmpty()) loadScoreSheets()
-    }
+    // ── Per-student Poeni overlay ─────────────────────────────────────────────
+    private var scoreSheetsCache: List<AssistantScoreSheet>? = null
 
-    fun closeScores() = _state.update { it.copy(scoresOpen = false, openSheet = null, scoresQuery = "") }
-    fun closeSheet() = _state.update { it.copy(openSheet = null, scoresQuery = "") }
-    fun setScoresQuery(q: String) = _state.update { it.copy(scoresQuery = q) }
-
-    private fun loadScoreSheets() {
-        _state.update { it.copy(scoresLoading = true) }
+    /**
+     * Opens the points overlay for one student: loads each subject sheet and pulls
+     * that student's row from it, so the assistant sees all the student's points
+     * in one place without first picking a sheet and re-searching.
+     */
+    fun openStudentScores(student: StudentRef) {
+        _state.update { it.copy(scoresStudent = student, scoresLoading = true, studentScores = emptyList()) }
         viewModelScope.launch {
-            when (val r = scoresRepo.scoreSheets(subjectId)) {
-                is Outcome.Success -> _state.update { it.copy(scoresLoading = false, scoreSheets = r.data) }
-                is Outcome.Failure -> _state.update { it.copy(scoresLoading = false, error = r.message) }
+            val sheets = scoreSheetsCache ?: when (val r = scoresRepo.scoreSheets(subjectId)) {
+                is Outcome.Success -> r.data.also { scoreSheetsCache = it }
+                is Outcome.Failure -> {
+                    _state.update { it.copy(scoresLoading = false, error = r.message) }
+                    return@launch
+                }
             }
+            val perSheet = sheets.map { sheet ->
+                val view = (scoresRepo.scoreSheet(sheet.id) as? Outcome.Success)?.data
+                StudentSheetScore(
+                    sheetId = sheet.id,
+                    sheetName = sheet.name,
+                    columns = view?.columns.orEmpty(),
+                    row = view?.rows?.firstOrNull { it.studentId == student.id },
+                )
+            }
+            // Only sheets that actually contain this student.
+            _state.update { it.copy(scoresLoading = false, studentScores = perSheet.filter { s -> s.row != null }) }
         }
     }
 
-    fun openSheet(sheetId: Int) {
-        _state.update { it.copy(sheetLoading = true, scoresQuery = "") }
-        viewModelScope.launch {
-            when (val r = scoresRepo.scoreSheet(sheetId)) {
-                is Outcome.Success -> _state.update { it.copy(sheetLoading = false, openSheet = r.data) }
-                is Outcome.Failure -> _state.update { it.copy(sheetLoading = false, error = r.message) }
-            }
-        }
-    }
+    fun closeStudentScores() = _state.update { it.copy(scoresStudent = null, studentScores = emptyList()) }
 
     private fun mutate(successText: String, block: suspend () -> Outcome<*>) {
         _state.update { it.copy(busy = true, error = null) }

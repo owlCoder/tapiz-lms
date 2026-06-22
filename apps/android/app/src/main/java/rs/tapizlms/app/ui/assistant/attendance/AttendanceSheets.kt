@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
@@ -23,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -109,7 +111,10 @@ fun QrDisplaySheet(
                 color = AppColors.textPrimary,
                 textAlign = TextAlign.Center,
             )
-            QrImage(dataUrl = qr.qrDataUrl, modifier = Modifier.padding(horizontal = 24.dp))
+            // Bigger QR: no extra horizontal inset so it fills the sheet width.
+            QrImage(dataUrl = qr.qrDataUrl)
+            // Live countdown to expiry (web parity), driven by expiresAt/expiresInSeconds.
+            QrCountdown(qr)
             Text(
                 "Studenti skeniraju ovaj kod da evidentiraju prisustvo.",
                 style = MaterialTheme.typography.bodyMedium,
@@ -132,6 +137,60 @@ fun QrDisplaySheet(
                     modifier = Modifier.weight(1f),
                 )
             }
+        }
+    }
+}
+
+/**
+ * Live countdown to the QR's expiry: "Ističe za M:SS" + a thin progress bar that
+ * drains as the window elapses. Prefers the absolute `expiresAt` (robust across
+ * recompositions) and falls back to `expiresInSeconds`. Shows an expired state
+ * once the window passes (the assistant rotates to refresh).
+ */
+@Composable
+private fun QrCountdown(qr: rs.tapizlms.app.data.model.QrSession) {
+    val total = qr.expiresInSeconds.coerceAtLeast(1)
+    val expiryMs = remember(qr.qrDataUrl) {
+        runCatching { java.time.Instant.parse(qr.expiresAt).toEpochMilli() }.getOrNull()
+            ?: (System.currentTimeMillis() + total * 1000L)
+    }
+    var remaining by remember(qr.qrDataUrl) {
+        mutableStateOf(((expiryMs - System.currentTimeMillis()) / 1000L).coerceAtLeast(0L))
+    }
+    LaunchedEffect(qr.qrDataUrl) {
+        while (remaining > 0) {
+            kotlinx.coroutines.delay(1000)
+            remaining = ((expiryMs - System.currentTimeMillis()) / 1000L).coerceAtLeast(0L)
+        }
+    }
+    val expired = remaining <= 0L
+    val fraction = (remaining.toFloat() / total).coerceIn(0f, 1f)
+    val barColor = if (expired) AppColors.coral else AppColors.primary
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            if (expired) "QR je istekao — rotiraj za novi" else "Ističe za ${remaining / 60}:${(remaining % 60).toString().padStart(2, '0')}",
+            style = MaterialTheme.typography.labelLarge,
+            color = if (expired) AppColors.coral else AppColors.textSecondary,
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(6.dp)
+                .clip(RoundedCornerShape(50))
+                .background(AppColors.cardSubtle),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(fraction)
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(barColor),
+            )
         }
     }
 }

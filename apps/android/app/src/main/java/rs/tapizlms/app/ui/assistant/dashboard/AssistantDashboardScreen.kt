@@ -50,6 +50,7 @@ import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
+import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.home.QuickAction
 import rs.tapizlms.app.ui.home.greetingEyebrow
 import rs.tapizlms.app.ui.home.todayLabel
@@ -116,9 +117,11 @@ fun AssistantDashboardScreen(
                 }
             }
 
-            // Quick actions — 2×2 grid (like the student dashboard).
+            // Quick actions — "Kreiraj QR" is the primary shortcut up top, then a
+            // 2×2 grid for the rest.
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CreateQrButton(onClick = vm::openQrCreate)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         QuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onOpenSubjects)
                         QuickAction("Prisustvo", Icons.Outlined.QrCode2, Modifier.weight(1f), onOpenAttendance)
@@ -164,6 +167,36 @@ fun AssistantDashboardScreen(
                     SubjectShortcut(subject, onClick = { onOpenSubject(subject) })
                 }
             }
+        }
+    }
+
+    // "Kreiraj QR" quick-create overlay: pick subject + type + number → QR.
+    CreateQrOverlay(
+        visible = state.qrCreateOpen,
+        subjects = state.active,
+        creating = state.qrCreating,
+        createdQr = state.createdQr,
+        onCreate = vm::createQr,
+        onDismiss = vm::closeQrCreate,
+    )
+}
+
+/** Prominent full-width "Kreiraj QR" shortcut for the dashboard. */
+@Composable
+private fun CreateQrButton(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(AppColors.primary)
+            .clickableNoRipple(onClick)
+            .padding(vertical = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.onPrimary, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.size(8.dp))
+            Text("Kreiraj QR", color = AppColors.onPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         }
     }
 }

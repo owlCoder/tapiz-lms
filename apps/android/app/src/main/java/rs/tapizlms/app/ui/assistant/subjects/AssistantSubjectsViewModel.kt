@@ -9,7 +9,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlms.app.core.Outcome
+import rs.tapizlms.app.data.model.QrSession
 import rs.tapizlms.app.data.model.Subject
+import rs.tapizlms.app.data.repository.AssistantAttendanceRepository
 import rs.tapizlms.app.data.repository.AssistantSubjectsRepository
 import javax.inject.Inject
 
@@ -19,6 +21,11 @@ data class AssistantSubjectsUiState(
     val active: List<Subject> = emptyList(),
     val archived: List<Subject> = emptyList(),
     val error: String? = null,
+    // ── "Kreiraj QR" quick-create overlay (dashboard shortcut) ────────────────
+    val qrCreateOpen: Boolean = false,
+    val qrCreating: Boolean = false,
+    /** The freshly-generated QR to display, or null while picking/closed. */
+    val createdQr: QrSession? = null,
 )
 
 /**
@@ -29,12 +36,28 @@ data class AssistantSubjectsUiState(
 @HiltViewModel
 class AssistantSubjectsViewModel @Inject constructor(
     private val repo: AssistantSubjectsRepository,
+    private val attendanceRepo: AssistantAttendanceRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AssistantSubjectsUiState())
     val state: StateFlow<AssistantSubjectsUiState> = _state.asStateFlow()
 
     init { load() }
+
+    // ── "Kreiraj QR" quick-create (dashboard) ─────────────────────────────────
+    fun openQrCreate() = _state.update { it.copy(qrCreateOpen = true, createdQr = null) }
+    fun closeQrCreate() = _state.update { it.copy(qrCreateOpen = false, createdQr = null, qrCreating = false) }
+
+    /** Generates a session QR for the chosen subject and shows it in the overlay. */
+    fun createQr(subjectId: Int, sessionNumber: Int?, sessionType: String?) {
+        _state.update { it.copy(qrCreating = true, error = null) }
+        viewModelScope.launch {
+            when (val r = attendanceRepo.generateSession(subjectId, sessionNumber, sessionType)) {
+                is Outcome.Success -> _state.update { it.copy(qrCreating = false, createdQr = r.data) }
+                is Outcome.Failure -> _state.update { it.copy(qrCreating = false, error = r.message) }
+            }
+        }
+    }
 
     fun load() {
         _state.update { it.copy(loading = true, error = null) }

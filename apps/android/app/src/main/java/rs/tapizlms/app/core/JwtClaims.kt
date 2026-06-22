@@ -20,6 +20,8 @@ data class JwtClaims(
     val role: String?,
     val facultyId: Int?,
     val universityId: Int?,
+    /** Plan/license expiry carried in the token (web's `user.planExpiresAt`). */
+    val planExpiresAt: String?,
 ) {
     /** Web parity: only bound, non-super-admin users get a license snapshot. */
     val canResolveLicense: Boolean
@@ -27,7 +29,7 @@ data class JwtClaims(
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
-        val EMPTY = JwtClaims(plan = null, role = null, facultyId = null, universityId = null)
+        val EMPTY = JwtClaims(plan = null, role = null, facultyId = null, universityId = null, planExpiresAt = null)
 
         fun decode(token: String?): JwtClaims {
             if (token.isNullOrBlank()) return EMPTY
@@ -40,6 +42,7 @@ data class JwtClaims(
                     role = obj["role"]?.jsonPrimitive?.contentOrNull(),
                     facultyId = obj["facultyId"]?.jsonPrimitive?.intOrNull,
                     universityId = obj["universityId"]?.jsonPrimitive?.intOrNull,
+                    planExpiresAt = obj["planExpiresAt"]?.jsonPrimitive?.contentOrNull(),
                 )
             } catch (_: Exception) {
                 EMPTY
