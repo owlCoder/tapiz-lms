@@ -30,11 +30,18 @@ class TokenStore @Inject constructor(
     private val nameKey = stringPreferencesKey("display_name")
     private val roleKey = stringPreferencesKey("role")
 
+    // `save`/`clear`/`current` share this mutex so a rapid logout→login can't
+    // interleave their DataStore writes (which would otherwise let a logout's
+    // async `clear()` land after a re-login's `save()` and wipe the fresh token,
+    // leaving the app showing a session whose token was erased — "invalid token").
     private val loadMutex = Mutex()
     @Volatile private var loaded = false
     @Volatile private var cachedToken: String? = null
     @Volatile private var cachedRefreshToken: String? = null
 
+    // DataStore-backed flows hydrate themselves on first collection and re-emit
+    // on every `edit`, so observers (RootViewModel) and these stay in sync with
+    // disk; the mutex below keeps the writes that feed them from interleaving.
     val token: Flow<String?> = context.dataStore.data.map { it[tokenKey] }.distinctUntilChanged()
     val displayName: Flow<String?> = context.dataStore.data.map { it[nameKey] }.distinctUntilChanged()
     /** The logged-in user's role (`student` / `assistant` / …). Drives role-aware navigation. */
@@ -59,7 +66,7 @@ class TokenStore @Inject constructor(
         return cachedRefreshToken
     }
 
-    suspend fun save(token: String, refreshToken: String?, displayName: String?, role: String? = null) {
+    suspend fun save(token: String, refreshToken: String?, displayName: String?, role: String? = null) = loadMutex.withLock {
         context.dataStore.edit { prefs ->
             prefs[tokenKey] = token
             if (refreshToken != null) prefs[refreshTokenKey] = refreshToken else prefs.remove(refreshTokenKey)
@@ -71,7 +78,7 @@ class TokenStore @Inject constructor(
         loaded = true
     }
 
-    suspend fun clear() {
+    suspend fun clear() = loadMutex.withLock {
         context.dataStore.edit { it.clear() }
         cachedToken = null
         cachedRefreshToken = null

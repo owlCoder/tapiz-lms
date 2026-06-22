@@ -39,14 +39,14 @@ suspend fun <T> apiCall(
 ): Outcome<T> = try {
     Outcome.Success(block())
 } catch (e: HttpException) {
-    Outcome.Failure(extractApiError(e) ?: defaultHttpMessage(e.code(), unauthorizedMessage), e.code())
+    Outcome.Failure(extractApiError(e, e.code()) ?: defaultHttpMessage(e.code(), unauthorizedMessage), e.code())
 } catch (e: IOException) {
     Outcome.Failure("Nema veze sa serverom. Proveri internet konekciju.")
 } catch (e: Exception) {
     Outcome.Failure("Došlo je do neočekivane greške. Pokušaj ponovo.")
 }
 
-private fun extractApiError(e: HttpException): String? = try {
+private fun extractApiError(e: HttpException, status: Int): String? = try {
     val raw = e.response()?.errorBody()?.string().orEmpty()
     if (raw.isBlank()) null
     else {
@@ -54,10 +54,11 @@ private fun extractApiError(e: HttpException): String? = try {
         // Prefer the stable `code` (locale-agnostic) over any prose `message`.
         val code = obj?.get("code")?.jsonPrimitive?.content
         friendlyForCode(code) ?: run {
-            // No known code: only surface server prose if it isn't the English
-            // dev-hint (i.e. legacy Serbian `error`/`message` bodies). Otherwise
-            // let the caller fall back to defaultHttpMessage(code).
-            if (code != null) null
+            // No known code. For 401 (auth/session) NEVER surface server prose —
+            // the dev-hint is English ("Invalid or expired token"). Let the caller
+            // fall back to the localized unauthorizedMessage instead.
+            if (code != null || status == 401) null
+            // Otherwise only surface legacy Serbian `error`/`message` bodies.
             else (obj?.get("error") ?: obj?.get("message"))?.jsonPrimitive?.content
         }
     }
@@ -87,6 +88,7 @@ private fun friendlyForCode(code: String?): String? = when (code) {
     "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE" -> "Izabrani smer nije pronađen ili nije aktivan."
     "INVALID_PASSWORD" -> "Pogrešna trenutna lozinka."
     "INVALID_TOKEN", "INVALID_TOKEN_FOR_ACCOUNT" -> "Link nije važeći ili je istekao."
+    "SESSION_EXPIRED", "TOKEN_EXPIRED" -> "Sesija je istekla. Prijavi se ponovo."
     "ACCESS_DENIED" -> "Nemaš pristup ovom resursu."
     else -> null
 }

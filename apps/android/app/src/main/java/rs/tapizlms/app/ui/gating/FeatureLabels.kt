@@ -36,3 +36,42 @@ fun planLabel(plan: String): String = when (plan) {
     "institution" -> "Campus"
     else -> plan.replaceFirstChar { it.uppercase() }
 }
+
+/**
+ * The marketing "what's included" bullet list per plan, mirroring the landing
+ * pricing section (`tapiz-reactjs-ui` → `i18n/locales/sr/landing.json`
+ * `pricing.plans.<type>.features`). Shown in the Settings license card so users
+ * see the same plan description as the website, not raw feature keys. Keep in
+ * sync with the landing copy when plans change.
+ */
+object PlanMarketing {
+    private val features = mapOf(
+        "starter" to listOf(
+            "Do 2 predmeta",
+            "QR evidencija prisustva",
+            "Bodovne tabele",
+            "PDF izvoz",
+            "2FA zaštita",
+        ),
+        "pro" to listOf(
+            "Neograničen broj predmeta",
+            "Nastavne objave i materijali",
+            "Upravljanje studentima i grupama",
+            "Kvizovi i provera znanja",
+            "Praktične aktivnosti",
+            "Obaveštenja",
+            "PDF izvoz",
+            "Prioritetna podrška",
+        ),
+        "institution" to listOf(
+            "Sve iz Pro plana",
+            "Kompletna analitika i napredni izveštaji",
+            "Session compare i poređenje predmeta",
+            "Tapiz Forms kroz departmane i timove",
+            "Tapiz Docs radni prostor za institucionalne materijale",
+            "CSV izvoz i izveštaji o izostancima",
+        ),
+    )
+
+    fun featuresFor(plan: String): List<String> = features[plan] ?: features.getValue("starter")
+}

@@ -21,8 +21,6 @@ import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.automirrored.outlined.Assignment
-import androidx.compose.material.icons.automirrored.outlined.Grading
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
@@ -70,11 +68,8 @@ fun AssistantSubjectDetailScreen(
     subjectId: Int,
     subjectName: String,
     onBack: () -> Unit,
-    onOpenStudents: () -> Unit,
-    onOpenAttendance: () -> Unit,
-    onOpenScores: () -> Unit,
-    onOpenForms: () -> Unit,
-    onFormsLocked: () -> Unit,
+    onOpenStudents: (year: String) -> Unit,
+    onOpenAttendance: (year: String) -> Unit,
     onOpenAnalytics: () -> Unit,
     onAnalyticsLocked: () -> Unit,
     vm: AssistantSubjectDetailViewModel = hiltViewModel(),
@@ -83,7 +78,6 @@ fun AssistantSubjectDetailScreen(
     val toast = LocalToast.current
     val entitlements = rs.tapizlms.app.ui.gating.LocalEntitlements.current
     val analyticsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS)
-    val formsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.FORMS)
     var editOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(subjectId) { vm.bind(subjectId, subjectName) }
@@ -97,6 +91,7 @@ fun AssistantSubjectDetailScreen(
 
     val subject = state.subject
     val archived = subject?.isActive == false
+    val year = subject?.academicYear.orEmpty()
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -106,6 +101,13 @@ fun AssistantSubjectDetailScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
+
+            // While the subject loads, show a skeleton rather than a card full of
+            // "—" placeholders.
+            if (state.subject == null && state.loading) {
+                item { SkeletonList(count = 4) }
+                return@LazyColumn
+            }
 
             // Detalji — subject info card + edit / archive actions.
             item { SectionHeader("Detalji", Icons.Outlined.Tune) }
@@ -173,17 +175,15 @@ fun AssistantSubjectDetailScreen(
             // Quick views: students, attendance, scores, forms, analytics.
             item { SectionHeader("Pregledi", Icons.Outlined.Dashboard) }
             item {
-                ViewRow(Icons.Outlined.Group, "Studenti (${state.roster.size})", "Upisani i dostupni studenti", unlocked = true, onClick = onOpenStudents, onLocked = {})
+                ViewRow(Icons.Outlined.Group, "Studenti (${state.roster.size})", "Upisani i dostupni studenti", unlocked = true, onClick = { onOpenStudents(year) }, onLocked = {})
             }
             item {
-                ViewRow(Icons.Outlined.QrCode2, "Prisustvo i QR", "Sesije, QR i ručni unos", unlocked = true, onClick = onOpenAttendance, onLocked = {})
+                // Poeni i roster su spojeni — "Prisustvo i QR" i "Studenti" su
+                // ulazi; poeni se otvaraju iz Studenti ekrana (dugme "Poeni").
+                ViewRow(Icons.Outlined.QrCode2, "Prisustvo i QR", "Sesije, QR i ručni unos", unlocked = true, onClick = { onOpenAttendance(year) }, onLocked = {})
             }
-            item {
-                ViewRow(Icons.AutoMirrored.Outlined.Grading, "Poeni", "Tabele poena (pregled)", unlocked = true, onClick = onOpenScores, onLocked = {})
-            }
-            item {
-                ViewRow(Icons.AutoMirrored.Outlined.Assignment, "Forme", "Pregled formi i statistike", unlocked = formsUnlocked, onClick = onOpenForms, onLocked = onFormsLocked)
-            }
+            // Forme aren't strictly subject-scoped — they live as a shortcut on the
+            // assistant home screen, not in the subject menu.
             item {
                 ViewRow(Icons.Outlined.BarChart, "Analitika", "Grafici prisustva", unlocked = analyticsUnlocked, onClick = onOpenAnalytics, onLocked = onAnalyticsLocked)
             }
@@ -193,7 +193,8 @@ fun AssistantSubjectDetailScreen(
         AppTopBar(
             onBack = onBack,
             title = subject?.name.orEmpty().ifBlank { subjectName },
-            subtitle = "Predmet",
+            // Subtitle shows the academic year (more useful than a static label).
+            subtitle = subject?.academicYear?.ifBlank { null } ?: "Predmet",
             insetTop = true,
             modifier = Modifier.padding(horizontal = 20.dp),
         )

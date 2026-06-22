@@ -32,10 +32,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /**
- * A soft top scrim that sits behind an overlaid [AppTopBar]: a vertical gradient
- * from the canvas colour (opaque) fading to transparent, so list content scrolling
- * up reads as fading *under* the header rather than colliding with a hard edge.
- * Cheap and device-safe (no RenderEffect/haze, which doesn't render here).
+ * A soft top scrim that sits behind an overlaid [AppTopBar]: a solid canvas band
+ * covering the status bar + header row, fading to transparent below it so list
+ * content scrolling up reads as sliding *under* a frosted header rather than
+ * bleeding through it. The top ~70% stays opaque (the header footprint) so titles
+ * and the back arrow never collide with scrolled content. Cheap and device-safe
+ * (no RenderEffect/haze — `Modifier.blur` does not render on this device).
  */
 @Composable
 fun TopBarScrim(modifier: Modifier = Modifier, height: androidx.compose.ui.unit.Dp = 132.dp) {
@@ -47,7 +49,10 @@ fun TopBarScrim(modifier: Modifier = Modifier, height: androidx.compose.ui.unit.
             .background(
                 androidx.compose.ui.graphics.Brush.verticalGradient(
                     0f to top,
-                    0.62f to top.copy(alpha = 0.86f),
+                    // Hold the canvas fully opaque across the header footprint so
+                    // scrolled rows disappear cleanly behind it, then fade out.
+                    0.70f to top,
+                    0.85f to top.copy(alpha = 0.92f),
                     1f to top.copy(alpha = 0f),
                 ),
             ),

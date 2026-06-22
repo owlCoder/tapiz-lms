@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Grading
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
@@ -34,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -67,6 +69,7 @@ import rs.tapizlms.app.ui.theme.AppColors
 fun AssistantStudentsScreen(
     subjectId: Int,
     subjectName: String,
+    academicYear: String = "",
     onBack: () -> Unit,
     vm: AssistantStudentsViewModel = hiltViewModel(),
 ) {
@@ -78,10 +81,20 @@ fun AssistantStudentsScreen(
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
     BackHandler(enabled = detail != null) { detail = null }
+    BackHandler(enabled = state.openSheet != null) { vm.closeSheet() }
+    BackHandler(enabled = state.scoresOpen) { vm.closeScores() }
 
     val enrolled = state.filteredEnrolled()
 
+    // Frosted backdrop while the Poeni overlay is open.
+    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (state.scoresOpen) 14.dp else 0.dp,
+        animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
+        label = "studentsBackdropBlur",
+    )
+
     Box(Modifier.fillMaxSize()) {
+      Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
@@ -102,11 +115,38 @@ fun AssistantStudentsScreen(
 
             if (tab == 0) {
                 item {
-                    InlineSearchField(
-                        value = state.enrolledQuery,
-                        onValueChange = vm::setEnrolledQuery,
-                        placeholder = "Pretraži upisane (ime ili indeks)",
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        InlineSearchField(
+                            value = state.enrolledQuery,
+                            onValueChange = vm::setEnrolledQuery,
+                            placeholder = "Pretraži upisane (ime ili indeks)",
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.size(10.dp))
+                        // "Poeni" — opens the scores overlay (merged from the old route).
+                        Box(
+                            modifier = Modifier
+                                .height(48.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(AppColors.accentSoft)
+                                .clickableNoRipple { vm.openScores() }
+                                .padding(horizontal = 14.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.AutoMirrored.Outlined.Grading, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.size(6.dp))
+                                Text("Poeni", color = AppColors.primary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
+                }
+                // Sticky year-filter chips (only when more than one year is present).
+                val years = state.enrollmentYears()
+                if (years.size > 1) {
+                    item {
+                        YearFilterChips(years = years, selected = state.yearFilter, onSelect = vm::setYearFilter)
+                    }
                 }
                 when {
                     state.loading -> item { SkeletonList(count = 5) }
@@ -124,6 +164,7 @@ fun AssistantStudentsScreen(
                             busy = state.busy,
                             onAction = { vm.unenroll(e.student.id) },
                             onOpen = { detail = e.student },
+                            modifier = Modifier.animateItem(),
                         )
                     }
                 }
@@ -149,6 +190,7 @@ fun AssistantStudentsScreen(
                             busy = state.busy,
                             onAction = { vm.enroll(a.id) },
                             onOpen = { detail = a.toRef(a.email) },
+                            modifier = Modifier.animateItem(),
                         )
                     }
                 }
@@ -156,10 +198,54 @@ fun AssistantStudentsScreen(
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter))
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Studenti", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Studenti" }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+      }
+
+      // Poeni overlay (blurred backdrop above) — sheets list → sheet detail.
+      ScoresOverlay(
+          visible = state.scoresOpen,
+          loading = state.scoresLoading,
+          sheets = state.scoreSheets,
+          openSheet = state.openSheet,
+          sheetLoading = state.sheetLoading,
+          query = state.scoresQuery,
+          onQuery = vm::setScoresQuery,
+          onOpenSheet = vm::openSheet,
+          onBackToList = vm::closeSheet,
+          onDismiss = vm::closeScores,
+      )
     }
 
     StudentDetailSheet(student = detail, onDismiss = { detail = null })
+}
+
+/** Sticky enrollment-year filter chips: "Sve godine" + one chip per year. */
+@Composable
+private fun YearFilterChips(years: List<Int>, selected: Int?, onSelect: (Int?) -> Unit) {
+    androidx.compose.foundation.lazy.LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item { FilterChip("Sve godine", active = selected == null, onClick = { onSelect(null) }) }
+        items(years) { y -> FilterChip(y.toString(), active = selected == y, onClick = { onSelect(y) }) }
+    }
+}
+
+@Composable
+private fun FilterChip(label: String, active: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (active) AppColors.primary else AppColors.cardSubtle)
+            .clickableNoRipple(onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (active) AppColors.onPrimary else AppColors.textSecondary,
+            fontWeight = FontWeight.SemiBold,
+        )
+    }
 }
 
 private fun AvailableStudent.toRef(email: String? = null) = StudentRef(
@@ -176,22 +262,38 @@ private fun StudentRow(
     busy: Boolean,
     onAction: () -> Unit,
     onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    GlassCard(Modifier.fillMaxWidth(), onClick = onOpen) {
+    val initials = student.fullName.split(" ").mapNotNull { it.firstOrNull()?.uppercaseChar() }.take(2).joinToString("").ifBlank { "?" }
+    GlassCard(modifier.fillMaxWidth(), onClick = onOpen) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
+            // Initial avatar — left of the identity, vertically centered. Square
+            // (same radius as the action button beside it), not a circle.
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    initials,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = AppColors.primary,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Column(Modifier.padding(start = 12.dp).weight(1f)) {
                 Text(student.fullName, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1, fontWeight = FontWeight.SemiBold)
                 Text(
-                    listOfNotNull(
-                        student.indexNumber.takeIf { it > 0 }?.let { "#$it" },
-                        student.smer.ifBlank { null },
-                        student.grupa?.let { "gr. $it" },
-                    ).joinToString(" · ").ifBlank { "—" },
+                    student.indexLabel ?: "—",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
+                    color = AppColors.primary,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 1,
                 )
             }
+            Spacer(Modifier.size(10.dp))
             Box(
                 modifier = Modifier
                     .size(40.dp)

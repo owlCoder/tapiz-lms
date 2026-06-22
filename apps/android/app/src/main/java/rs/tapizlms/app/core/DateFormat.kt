@@ -1,5 +1,6 @@
 package rs.tapizlms.app.core
 
+import java.time.Instant
 import java.time.LocalDate
 
 /**
@@ -27,6 +28,16 @@ object DateFormat {
         val d = date(iso)
         val t = time(iso)
         return if (t.isNotEmpty()) "$d $t" else d
+    }
+
+    /**
+     * True when [iso] is a parseable instant strictly in the future. Used to tell
+     * whether a QR/session is still live (a session can be flagged active but its
+     * QR window already elapsed). Blank/unparseable → false (treat as expired).
+     */
+    fun isFuture(iso: String?, now: Instant = Instant.now()): Boolean {
+        val t = iso?.takeIf { it.isNotBlank() } ?: return false
+        return runCatching { Instant.parse(t).isAfter(now) }.getOrDefault(false)
     }
 
     /** Parses the ISO date prefix into a [LocalDate], or null if it doesn't parse. */

@@ -7,8 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -143,7 +144,7 @@ fun ManualAttendanceSheet(
     onToggle: (Int) -> Unit,
     onMarkAll: () -> Unit,
 ) {
-    SheetOverlay(visible = state.sheetSessionId != null, title = "Ručno prisustvo", onDismiss = onDismiss, heightFraction = 0.85f) {
+    SheetOverlay(visible = state.sheetSessionId != null, title = "Ručno prisustvo", onDismiss = onDismiss, heightFraction = 0.9f) {
         // Reset the filter each time a sheet opens for a fresh session.
         var query by remember(state.sheetSessionId) { mutableStateOf("") }
         val roster = remember(state.roster, query) {
@@ -154,8 +155,11 @@ fun ManualAttendanceSheet(
             }
         }
 
+        // Fill the sheet so the roster takes the remaining height — no dead gap
+        // above a floating button. Header (count + "Svi prisutni") and search stay
+        // pinned at the top; the list scrolls beneath them.
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -170,7 +174,7 @@ fun ManualAttendanceSheet(
                     icon = Icons.Outlined.DoneAll,
                     enabled = !state.busy && state.roster.isNotEmpty(),
                     onClick = onMarkAll,
-                    modifier = Modifier.padding(start = 8.dp),
+                    modifier = Modifier.padding(start = 8.dp).widthIn(max = 160.dp),
                 )
             }
 
@@ -183,7 +187,7 @@ fun ManualAttendanceSheet(
                 )
             }
 
-            Box(Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 480.dp)) {
+            Box(Modifier.fillMaxWidth().weight(1f)) {
                 if (state.roster.isEmpty()) {
                     EmptyState("Nema upisanih studenata", "Upiši studente na predmet da bi vodio prisustvo.", icon = Icons.Outlined.Check)
                 } else if (roster.isEmpty()) {
@@ -206,6 +210,7 @@ fun ManualAttendanceSheet(
 
 @Composable
 private fun AttendanceRow(student: StudentRef, present: Boolean, onToggle: () -> Unit) {
+    val initials = student.fullName.split(" ").mapNotNull { it.firstOrNull()?.uppercaseChar() }.take(2).joinToString("").ifBlank { "?" }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -215,14 +220,16 @@ private fun AttendanceRow(student: StudentRef, present: Boolean, onToggle: () ->
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f)) {
+        Box(
+            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(initials, style = MaterialTheme.typography.labelLarge, color = AppColors.primary, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+        }
+        Column(Modifier.padding(start = 12.dp).weight(1f)) {
             Text(student.fullName, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
             Text(
-                listOfNotNull(
-                    student.indexNumber.takeIf { it > 0 }?.let { "#$it" },
-                    student.smer.ifBlank { null },
-                    student.grupa?.let { "gr. $it" },
-                ).joinToString(" · "),
+                student.indexLabel ?: "—",
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textMuted,
                 maxLines = 1,

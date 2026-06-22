@@ -39,6 +39,14 @@ data class StudentRef(
     val grupa: Int? = null,
 ) {
     val fullName: String get() = "$firstName $lastName".trim().ifBlank { "Student #$id" }
+
+    /**
+     * The index in the program form the roster shows, e.g. `PR 61/2022`
+     * (smer + indexNumber/enrollmentYear). Falls back to whatever parts exist
+     * (e.g. just `61` or `PR 61`) so a missing year/smer never shows a stray
+     * slash, and to `null` when there's no index at all.
+     */
+    val indexLabel: String? get() = formatStudentIndex(smer, indexNumber, enrollmentYear)
 }
 
 /**
@@ -57,6 +65,18 @@ data class AvailableStudent(
     val email: String = "",
 ) {
     val fullName: String get() = "$firstName $lastName".trim().ifBlank { "Student #$id" }
+    val indexLabel: String? get() = formatStudentIndex(smer, indexNumber, enrollmentYear)
+}
+
+/**
+ * Builds the roster index label `smer indexNumber/enrollmentYear` (e.g.
+ * `PR 61/2022`). Each part is optional: a missing year drops the `/2022`, a
+ * missing smer drops the `PR`, and no index at all yields `null`.
+ */
+internal fun formatStudentIndex(smer: String, indexNumber: Int, enrollmentYear: Int): String? {
+    val number = indexNumber.takeIf { it > 0 } ?: return null
+    val numberPart = enrollmentYear.takeIf { it > 0 }?.let { "$number/$it" } ?: "$number"
+    return smer.trim().ifBlank { null }?.let { "$it $numberPart" } ?: numberPart
 }
 
 @Serializable
