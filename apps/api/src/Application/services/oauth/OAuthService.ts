@@ -1,12 +1,9 @@
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import jwt from "jsonwebtoken";
-import { eq } from "drizzle-orm";
-import { db } from "../../../Infrastructure/db/index";
-import { students, assistants, facultyManagers, superAdmins } from "../../../Infrastructure/db/schema/auth.schema";
-import { faculties, universities } from "../../../Infrastructure/db/schema/institution.schema";
 import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { JWT_SECRET } from "../../../shared/config";
 import type { UserRole, PlanType } from "../../../Domain/types";
+import type { IOAuthProfileRepository } from "../../../Domain/repositories/oauth/IOAuthProfileRepository";
 import { effectivePlan, entitlementsForPlan, type BindingPlanSnapshot } from "./entitlementResolver";
 
 // OAuth 2.0 Authorization Code + PKCE — LMS as identity provider for trusted
@@ -131,43 +128,9 @@ export function verifyAccessToken(token: string, clientIds: string[]): { userId:
 
 export const ACCESS_TOKEN_EXPIRES_IN = ACCESS_TOKEN_TTL_S;
 
-type ProfileRow = {
-  email: string;
-  firstName: string;
-  lastName: string;
-  isActive: boolean | null;
-  universityId?: number | null;
-  facultyId?: number | null;
-};
-
-async function fetchProfile(role: UserRole, userId: number): Promise<(ProfileRow & { smer?: string; indexNumber?: number; enrollmentYear?: number }) | null> {
-  if (role === "student") {
-    const [row] = await db
-      .select({ email: students.email, firstName: students.firstName, lastName: students.lastName, isActive: students.isActive, smer: students.smer, indexNumber: students.indexNumber, enrollmentYear: students.enrollmentYear, universityId: students.universityId, facultyId: students.facultyId })
-      .from(students).where(eq(students.id, userId)).limit(1);
-    return row ?? null;
-  }
-  if (role === "assistant") {
-    const [row] = await db
-      .select({ email: assistants.email, firstName: assistants.firstName, lastName: assistants.lastName, isActive: assistants.isActive, universityId: assistants.universityId, facultyId: assistants.facultyId })
-      .from(assistants).where(eq(assistants.id, userId)).limit(1);
-    return row ?? null;
-  }
-  if (role === "faculty_manager") {
-    const [row] = await db
-      .select({ email: facultyManagers.email, firstName: facultyManagers.firstName, lastName: facultyManagers.lastName, isActive: facultyManagers.isActive })
-      .from(facultyManagers).where(eq(facultyManagers.id, userId)).limit(1);
-    return row ?? null;
-  }
-  const [row] = await db
-    .select({ email: superAdmins.email, firstName: superAdmins.firstName, lastName: superAdmins.lastName, isActive: superAdmins.isActive })
-    .from(superAdmins).where(eq(superAdmins.id, userId)).limit(1);
-  return row ?? null;
-}
-
 /** Profile-only claims — never expose password/2FA/TOTP material here. */
-export async function getUserInfo(role: UserRole, userId: number): Promise<OAuthUserInfo | null> {
-  const row = await fetchProfile(role, userId);
+export async function getUserInfo(profileRepo: IOAuthProfileRepository, role: UserRole, userId: number): Promise<OAuthUserInfo | null> {
+  const row = await profileRepo.getProfile(role, userId);
   if (!row || row.isActive === false) return null;
 
   // Pripadnost (kratka imena) + license snapshot (plan) — Boards koristi short name
@@ -178,20 +141,16 @@ export async function getUserInfo(role: UserRole, userId: number): Promise<OAuth
   const bindingSnapshots: BindingPlanSnapshot[] = [];
   let licenseUpdatedAt: Date | null = null;
   if (row.facultyId != null) {
-    const [fac] = await db
-      .select({ shortName: faculties.shortName, plan: faculties.plan, licenseActive: faculties.licenseActive, licenseExpiresAt: faculties.licenseExpiresAt, licenseUpdatedAt: faculties.licenseUpdatedAt })
-      .from(faculties).where(eq(faculties.id, row.facultyId)).limit(1);
-    facultyShort = fac?.shortName;
+    const fac = await profileRepo.getFacultyBinding(row.facultyId);
+    facultyShort = fac?.shortName ?? undefined;
     if (fac) {
       bindingSnapshots.push({ plan: fac.plan, licenseActive: fac.licenseActive, licenseExpiresAt: fac.licenseExpiresAt });
       if (fac.licenseUpdatedAt) licenseUpdatedAt = fac.licenseUpdatedAt;
     }
   }
   if (row.universityId != null) {
-    const [uni] = await db
-      .select({ shortName: universities.shortName, plan: universities.plan, licenseActive: universities.licenseActive, licenseExpiresAt: universities.licenseExpiresAt, licenseUpdatedAt: universities.licenseUpdatedAt })
-      .from(universities).where(eq(universities.id, row.universityId)).limit(1);
-    universityShort = uni?.shortName;
+    const uni = await profileRepo.getUniversityBinding(row.universityId);
+    universityShort = uni?.shortName ?? undefined;
     if (uni) {
       bindingSnapshots.push({ plan: uni.plan, licenseActive: uni.licenseActive, licenseExpiresAt: uni.licenseExpiresAt });
       if (uni.licenseUpdatedAt && (!licenseUpdatedAt || uni.licenseUpdatedAt > licenseUpdatedAt)) licenseUpdatedAt = uni.licenseUpdatedAt;
@@ -221,7 +180,7 @@ export async function getUserInfo(role: UserRole, userId: number): Promise<OAuth
 }
 
 /** `authorize` must refuse deactivated accounts before issuing a code. */
-export async function isUserActive(role: UserRole, userId: number): Promise<boolean> {
-  const row = await fetchProfile(role, userId);
+export async function isUserActive(profileRepo: IOAuthProfileRepository, role: UserRole, userId: number): Promise<boolean> {
+  const row = await profileRepo.getProfile(role, userId);
   return !!row && row.isActive !== false;
 }

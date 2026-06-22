@@ -7,7 +7,9 @@ import type { IOfficeHoursRepository } from "../../Domain/repositories/officeHou
 import type { IDraftRepository } from "../../Domain/repositories/draft/IDraftRepository";
 import type { IFacultyAnalyticsRepository } from "../../Domain/repositories/analytics/IFacultyAnalyticsRepository";
 import type { ILoginCandidateRepository } from "../../Domain/repositories/auth/ILoginCandidateRepository";
+import type { IOAuthProfileRepository } from "../../Domain/repositories/oauth/IOAuthProfileRepository";
 import { buildAuthRepositories } from "./repositories/buildAuthRepositories";
+import { buildOAuthRepositories } from "./repositories/buildOAuthRepositories";
 import { buildSubjectRepositories } from "./repositories/buildSubjectRepositories";
 import { buildAcademicRepositories } from "./repositories/buildAcademicRepositories";
 import { buildKnowledgeRepositories } from "./repositories/buildKnowledgeRepositories";
@@ -100,6 +102,7 @@ export interface AppRepositories {
   superAdminRepo:         SuperAdminRepository;
   facultyManagerRepo:     FacultyManagerRepository;
   loginCandidateRepo:     ILoginCandidateRepository;
+  oauthProfileRepo:       IOAuthProfileRepository;
   universityRepo:         UniversityRepository;
   facultyRepo:            FacultyRepository;
   departmentRepo:         DepartmentRepository;
@@ -124,6 +127,7 @@ export function buildRepositories(db: Db, logger: ILogger = getAppLogger()): App
 
   return {
     ...buildAuthRepositories(repoDb),
+    ...buildOAuthRepositories(repoDb),
     ...buildSubjectRepositories(repoDb),
     ...buildAcademicRepositories(repoDb),
     ...buildKnowledgeRepositories(repoDb, logger),

@@ -121,7 +121,7 @@ export function buildContainer(db: Db): AppContainer {
     institution:    createInstitutionRouter(services.institutionService, repos.studyProgramRepo, services.auditService),
     admin:          createAdminRouter(services.adminService, services.institutionService, services.auditService),
     facultyManager: createFacultyManagerRouter(services.fmService, services.auditService, services.facultyAnalyticsService),
-    oauth:          createOAuthRouter(),
+    oauth:          createOAuthRouter(repos.oauthProfileRepo),
     todos:          createTodoRouter(services.todoService),
     news:           createNewsRouter(services.newsService),
     audit:          createAuditRouter(services.auditService),

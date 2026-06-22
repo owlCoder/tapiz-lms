@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { authenticate } from "../../middleware/auth";
 import { parseBody } from "../../middleware/validate";
 import { oauthAuthorizeBodySchema, oauthTokenBodySchema } from "../../schemas/oauth/oauthSchemas";
+import type { IOAuthProfileRepository } from "../../../Domain/repositories/oauth/IOAuthProfileRepository";
 import {
   ACCESS_TOKEN_EXPIRES_IN,
   consumeAuthorizationCode,
@@ -34,7 +35,7 @@ function parseBasicAuth(header: string | undefined): { clientId: string; clientS
   }
 }
 
-export function createOAuthRouter(): Hono {
+export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
   const router = new Hono();
 
   // ── Authorize ────────────────────────────────────────────────────────────
@@ -54,7 +55,7 @@ export function createOAuthRouter(): Hono {
     }
 
     const user = c.get("user");
-    if (!(await isUserActive(user.role, user.sub))) {
+    if (!(await isUserActive(profileRepo, user.role, user.sub))) {
       const e = oauthError(400, "access_denied", "Nalog je deaktiviran");
       return c.json(e.body, e.status);
     }
@@ -130,7 +131,7 @@ export function createOAuthRouter(): Hono {
       return c.json(e.body, e.status, { "WWW-Authenticate": "Bearer" });
     }
 
-    const info = await getUserInfo(verified.role, verified.userId);
+    const info = await getUserInfo(profileRepo, verified.role, verified.userId);
     if (!info) {
       const e = oauthError(401, "invalid_token", "Nalog ne postoji ili je deaktiviran");
       return c.json(e.body, e.status, { "WWW-Authenticate": "Bearer" });
