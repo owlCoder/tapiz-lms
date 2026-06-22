@@ -88,23 +88,24 @@ fun AssistantSubjectAttendanceScreen(
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
+            // Extra top gap so content "breathes" below the floating header.
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
 
-            item {
-                GlassButton(
-                    text = "Generiši QR",
-                    icon = Icons.Outlined.QrCode2,
-                    enabled = !state.busy,
-                    onClick = { generateOpen = true },
-                )
-            }
-
             if (state.loading) {
                 item { SkeletonList(count = 4) }
             } else if (state.sessions.isEmpty()) {
+                // No sessions yet — the generate button is the primary action here.
+                item {
+                    GlassButton(
+                        text = "Generiši QR",
+                        icon = Icons.Outlined.QrCode2,
+                        enabled = !state.busy,
+                        onClick = { generateOpen = true },
+                    )
+                }
                 item {
                     EmptyState(
                         "Nema sesija",
@@ -113,8 +114,7 @@ fun AssistantSubjectAttendanceScreen(
                     )
                 }
             } else {
-                // Active / closed split so a subject with dozens of sessions stays
-                // navigable on mobile; search narrows within the selected tab.
+                // Tabs first, then the generate button beneath them, then search.
                 item {
                     SegmentedTabs(
                         tabs = listOf(
@@ -123,6 +123,14 @@ fun AssistantSubjectAttendanceScreen(
                         ),
                         selectedIndex = tab,
                         onSelect = { tab = it },
+                    )
+                }
+                item {
+                    GlassButton(
+                        text = "Generiši QR",
+                        icon = Icons.Outlined.QrCode2,
+                        enabled = !state.busy,
+                        onClick = { generateOpen = true },
                     )
                 }
                 if (state.sessions.size > 6) {

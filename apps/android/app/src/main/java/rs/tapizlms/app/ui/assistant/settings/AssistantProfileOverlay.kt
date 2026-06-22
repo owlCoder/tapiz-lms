@@ -33,7 +33,6 @@ import rs.tapizlms.app.data.repository.AuthRepository
 import rs.tapizlms.app.ui.components.GlassDangerButton
 import rs.tapizlms.app.ui.components.SettingsNavRow
 import rs.tapizlms.app.ui.components.SheetOverlay
-import rs.tapizlms.app.ui.gating.LocalEntitlements
 import rs.tapizlms.app.ui.theme.AppColors
 import javax.inject.Inject
 
@@ -68,7 +67,6 @@ fun AssistantProfileOverlay(
     onLoggedOut: () -> Unit,
     vm: AssistantAccountViewModel = hiltViewModel(),
 ) {
-    val entitlements = LocalEntitlements.current
     val initials = displayName.split(" ")
         .mapNotNull { it.firstOrNull()?.uppercaseChar() }
         .take(2)
@@ -103,10 +101,11 @@ fun AssistantProfileOverlay(
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(2.dp))
+            // Role only — no plan shown on the profile.
             Text(
-                "Asistent · plan ${entitlements.plan.replaceFirstChar { it.uppercase() }}",
+                "Asistent",
                 style = MaterialTheme.typography.bodyMedium,
-                color = AppColors.textSecondary,
+                color = AppColors.textMuted,
                 textAlign = TextAlign.Center,
             )
 

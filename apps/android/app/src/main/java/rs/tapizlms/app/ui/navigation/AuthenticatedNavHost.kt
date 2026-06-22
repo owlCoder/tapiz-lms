@@ -48,7 +48,6 @@ import rs.tapizlms.app.ui.quiz.QuizAttemptScreen
 import rs.tapizlms.app.ui.scores.ScoresScreen
 import rs.tapizlms.app.ui.search.SearchOverlay
 import rs.tapizlms.app.ui.settings.AboutScreen
-import rs.tapizlms.app.ui.settings.SecurityScreen
 import rs.tapizlms.app.ui.settings.SettingsScreen
 import rs.tapizlms.app.ui.subjects.SubjectDetailScreen
 import rs.tapizlms.app.ui.components.HelpInfo
@@ -66,10 +65,8 @@ internal fun AuthenticatedNavHost(
     onSelectTab: (String) -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenSearch: () -> Unit,
-    onChangePassword: () -> Unit,
     onOpenProfile: () -> Unit,
     onShowHelp: (HelpInfo) -> Unit,
-    onLoggedOut: () -> Unit,
 ) {
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
     NavHost(
@@ -104,8 +101,6 @@ internal fun AuthenticatedNavHost(
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
-                onChangePassword = onChangePassword,
-                onOpenSecurity = { navController.navigate(Routes.SECURITY) },
                 onScanLogin = onScan,
                 onShowHelp = onShowHelp,
             )
@@ -142,19 +137,8 @@ internal fun AuthenticatedNavHost(
             ScoresScreen(onBack = { navController.popBackStack() })
         }
 
-        // Account security — 2FA, TOTP, deactivate.
-        composable(
-            Routes.SECURITY,
-            enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-            exitTransition = { fadeOut(Motion.exitTween(180)) },
-            popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-            popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
-        ) {
-            SecurityScreen(
-                onBack = { navController.popBackStack() },
-                onDeactivated = onLoggedOut,
-            )
-        }
+        // (Account security — 2FA, TOTP, deactivate — is now a bottom-sheet overlay
+        // opened from the Profile sheet, see SecurityOverlay in MainScaffold.)
 
         composable(
             route = Routes.SUBJECT_DETAIL,

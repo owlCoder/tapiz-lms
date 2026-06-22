@@ -66,7 +66,7 @@ fun AssistantScoresScreen(
             // Sheet list.
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
@@ -93,7 +93,7 @@ fun AssistantScoresScreen(
             val rows = sheet.rows.filter { query.isBlank() || it.displayName.lowercase().contains(query) || (it.indexNumber ?: "").contains(query) }
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 104.dp, bottom = 120.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item {

@@ -55,6 +55,8 @@ fun GenerateQrSheet(
     SheetOverlay(visible = visible, title = "Generiši QR", onDismiss = onDismiss, heightFraction = null) {
         var number by remember(visible) { mutableStateOf("") }
         var type by remember(visible) { mutableStateOf<String?>(null) }
+        // Session number + type are required — no QR without both.
+        val valid = number.toIntOrNull() != null && !type.isNullOrBlank()
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -64,17 +66,18 @@ fun GenerateQrSheet(
                 selected = type,
                 onSelect = { type = it },
                 label = { it },
-                placeholder = "Tip sesije (opciono)",
+                placeholder = "Tip sesije",
             )
             GlassTextField(
                 value = number,
                 onValueChange = { v -> number = v.filter { it.isDigit() } },
-                label = "Broj sesije (opciono)",
+                label = "Broj sesije",
                 keyboardType = KeyboardType.Number,
             )
             GlassButton(
                 text = "Generiši",
                 icon = Icons.Outlined.QrCode2,
+                enabled = valid && !busy,
                 loading = busy,
                 loadingText = "Generisanje…",
                 onClick = { onGenerate(number.toIntOrNull(), type) },

@@ -20,6 +20,8 @@ import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.automirrored.outlined.Grading
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.PersonAdd
@@ -69,6 +71,8 @@ fun AssistantSubjectDetailScreen(
     onBack: () -> Unit,
     onOpenAttendance: () -> Unit,
     onOpenScores: () -> Unit,
+    onOpenForms: () -> Unit,
+    onFormsLocked: () -> Unit,
     onOpenAnalytics: () -> Unit,
     onAnalyticsLocked: () -> Unit,
     vm: AssistantSubjectDetailViewModel = hiltViewModel(),
@@ -77,6 +81,7 @@ fun AssistantSubjectDetailScreen(
     val toast = LocalToast.current
     val entitlements = rs.tapizlms.app.ui.gating.LocalEntitlements.current
     val analyticsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS)
+    val formsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.FORMS)
     var editOpen by remember { mutableStateOf(false) }
     var addOpen by remember { mutableStateOf(false) }
 
@@ -130,14 +135,8 @@ fun AssistantSubjectDetailScreen(
                 }
             }
 
-            // Attendance charts — present/absent donut + counts. Only when the
-            // analytics stats resolved (gated 'analytics'); otherwise hidden.
-            state.stats?.takeIf { it.totalSessions > 0 }?.let { stats ->
-                item { SectionHeader("Grafici", Icons.Outlined.BarChart) }
-                item { AttendanceSummaryCard(stats) }
-            }
-
-            // Actions.
+            // Detalji — edit / archive actions, right under the subject info.
+            item { SectionHeader("Detalji", Icons.Outlined.Tune) }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     GlassGhostButton(
@@ -166,13 +165,23 @@ fun AssistantSubjectDetailScreen(
                 }
             }
 
-            // Quick views: attendance, scores, analytics (analytics gated).
+            // Attendance charts — present/absent donut + counts. Only when the
+            // analytics stats resolved (gated 'analytics'); otherwise hidden.
+            state.stats?.takeIf { it.totalSessions > 0 }?.let { stats ->
+                item { SectionHeader("Grafici", Icons.Outlined.BarChart) }
+                item { AttendanceSummaryCard(stats) }
+            }
+
+            // Quick views: attendance, scores, forms, analytics (forms+analytics gated).
             item { SectionHeader("Pregledi", Icons.Outlined.Dashboard) }
             item {
                 ViewRow(Icons.Outlined.QrCode2, "Prisustvo i QR", "Sesije, QR i ručni unos", unlocked = true, onClick = onOpenAttendance, onLocked = {})
             }
             item {
                 ViewRow(Icons.AutoMirrored.Outlined.Grading, "Poeni", "Tabele poena (pregled)", unlocked = true, onClick = onOpenScores, onLocked = {})
+            }
+            item {
+                ViewRow(Icons.AutoMirrored.Outlined.Assignment, "Forme", "Pregled formi i statistike", unlocked = formsUnlocked, onClick = onOpenForms, onLocked = onFormsLocked)
             }
             item {
                 ViewRow(Icons.Outlined.BarChart, "Analitika", "Grafici prisustva", unlocked = analyticsUnlocked, onClick = onOpenAnalytics, onLocked = onAnalyticsLocked)
