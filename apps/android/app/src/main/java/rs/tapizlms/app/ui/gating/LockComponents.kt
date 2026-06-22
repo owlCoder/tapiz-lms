@@ -45,6 +45,40 @@ fun LockBadge(modifier: Modifier = Modifier) {
 }
 
 /**
+ * Inline locked panel for a gated area (e.g. a subject tab whose feature isn't in
+ * the plan). Shows a lock, an explanation, and an "učlani se" tap that opens the
+ * upsell. Visible-but-locked, never hidden — matches the web.
+ */
+@Composable
+fun LockedPanel(
+    title: String,
+    subtitle: String,
+    onUpsell: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    GlassCard(modifier = modifier.fillMaxWidth(), onClick = onUpsell) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+        ) {
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(AppColors.cardSubtle),
+                contentAlignment = androidx.compose.ui.Alignment.Center,
+            ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(26.dp)) }
+            Spacer(Modifier.size(12.dp))
+            Text(title, style = MaterialTheme.typography.titleMedium, color = AppColors.textSecondary)
+            Spacer(Modifier.size(4.dp))
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = AppColors.textMuted,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
+    }
+}
+
+/**
  * A nav row that gates on a feature: when unlocked it behaves like a normal row
  * ([onClick]); when locked it greys out (muted text + lock icon chip) and taps
  * route to [onLocked] (an upsell), never the destination. Mirrors the web

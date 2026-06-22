@@ -36,7 +36,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import rs.tapizlms.app.core.rememberIsOnline
+import rs.tapizlms.app.ui.gating.LocalEntitlements
 import rs.tapizlms.app.ui.gating.ProvideEntitlements
+import rs.tapizlms.app.ui.gating.UpsellSheet
 import rs.tapizlms.app.ui.attendance.AttendanceScreen
 import rs.tapizlms.app.ui.attendance.ScanSheetContent
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
@@ -111,6 +113,11 @@ private fun StudentScaffold(
     var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
     val onScan = { scanOpen = true }
 
+    // Notifications are plan-gated (web parity): on a plan without them the bell
+    // opens the upsell instead of the overlay.
+    val notificationsUnlocked = LocalEntitlements.current.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.NOTIFICATIONS)
+    var upsellFeature by remember { mutableStateOf<String?>(null) }
+
     // System back closes any open overlay first (in priority order) instead of
     // popping the nav back-stack, so back behaves as "dismiss this surface".
     BackHandler(enabled = scanOpen) { scanOpen = false }
@@ -119,6 +126,7 @@ private fun StudentScaffold(
     BackHandler(enabled = helpInfo != null) { helpInfo = null }
     BackHandler(enabled = notifOpen) { notifOpen = false }
     BackHandler(enabled = searchOpen) { searchOpen = false }
+    BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
 
     // Refresh the bell badge whenever we return to a tab so it reflects the
     // latest unread state, and again when the notifications sheet closes (the
@@ -145,7 +153,7 @@ private fun StudentScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || scanOpen || profileOpen || helpInfo != null) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || scanOpen || profileOpen || helpInfo != null || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -158,7 +166,10 @@ private fun StudentScaffold(
             backdropBlur = backdropBlur,
             onScan = onScan,
             onSelectTab = ::selectTab,
-            onOpenNotifications = { notifOpen = true },
+            onOpenNotifications = {
+                if (notificationsUnlocked) notifOpen = true
+                else upsellFeature = rs.tapizlms.app.data.model.FeatureKeys.NOTIFICATIONS
+            },
             onOpenSearch = { searchOpen = true },
             onChangePassword = { changePasswordOpen = true },
             onOpenProfile = { profileOpen = true },
@@ -226,6 +237,9 @@ private fun StudentScaffold(
         ) {
             ScanSheetContent(onDone = { scanOpen = false })
         }
+
+        // Upsell for a plan-gated quick action (e.g. notifications bell).
+        UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
 
         // Offline strip — slides down from the top edge only while there's no
         // internet, so reads silently degrade to cached data instead of failing.

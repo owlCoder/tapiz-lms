@@ -42,7 +42,18 @@ private data class Release(val version: String, val date: String, val current: B
 
 private val releases = listOf(
     Release(
-        version = "1.0.0", date = "2026-06", current = true,
+        version = "2.0.0", date = "2026-06", current = true,
+        changes = listOf(
+            "Spojena aplikacija za studente i asistente",
+            "Asistent: predmeti, upis studenata i upravljanje",
+            "Asistent: sesije, QR kod i ručno prisustvo",
+            "Asistent: pregled poena, formi i analitike prisustva",
+            "Licenca i plan u postavkama (asistenti)",
+            "Zaključavanje funkcionalnosti po planu (kao na vebu)",
+        ),
+    ),
+    Release(
+        version = "1.0.0", date = "2026-06", current = false,
         changes = listOf(
             "Prva verzija studentske aplikacije",
             "Prijava i registracija (LMS nalog)",
@@ -83,7 +94,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     TapizLogo(size = 64.dp, tile = true)
                     Text("Tapiz LMS", style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
                     Text(
-                        "Studentska aplikacija Tapiz LMS ekosistema — raspored, prisustvo, materijali i bodovi na jednom mestu.",
+                        "Aplikacija Tapiz LMS ekosistema za studente i asistente — raspored, prisustvo, materijali, bodovi i upravljanje predmetima na jednom mestu.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.textMuted,
                         textAlign = TextAlign.Center,
