@@ -1,4 +1,4 @@
-import type { AuditAction } from "../../../Infrastructure/db/schema/audit.schema";
+import type { AuditAction } from "../../models/AuditLog";
 import type { PageQuery } from "../../../shared/pagination";
 
 export interface CreateAuditDto {
