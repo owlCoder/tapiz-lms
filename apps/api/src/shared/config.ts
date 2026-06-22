@@ -36,3 +36,16 @@ export const ALLOWED_STUDENT_EMAIL_SUFFIXES = (process.env.ALLOWED_STUDENT_EMAIL
   .split(",")
   .map((s) => s.trim().toLowerCase())
   .filter(Boolean);
+
+/**
+ * CORS allowlist: the comma-separated CLIENT_URL origins plus the local dev
+ * origins (only outside production). Empty array => reject all (CORS callback
+ * returns null) so a missing CLIENT_URL never silently allows every origin.
+ */
+export function resolveAllowedOrigins(): string[] {
+  const configured = CLIENT_URL.split(",").map((url) => url.trim()).filter(Boolean);
+  const devOrigins = process.env.NODE_ENV !== "production"
+    ? ["http://localhost:3000", "http://localhost:5173"]
+    : [];
+  return [...configured, ...devOrigins];
+}
