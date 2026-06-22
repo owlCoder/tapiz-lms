@@ -36,4 +36,3 @@ export const ALLOWED_STUDENT_EMAIL_SUFFIXES = (process.env.ALLOWED_STUDENT_EMAIL
   .split(",")
   .map((s) => s.trim().toLowerCase())
   .filter(Boolean);
-export const DEFAULT_STUDENT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD ?? "";
