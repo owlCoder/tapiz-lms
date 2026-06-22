@@ -28,7 +28,7 @@ import javax.inject.Singleton
 class AssistantAttendanceRepository @Inject constructor(
     private val api: AssistantApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val sessionsCache = TtlCache<Int, List<ManagedSession>>(ttlMillis = 60_000)
     private val sessionAttendanceCache = TtlCache<Int, List<AssistantAttendanceRecord>>(ttlMillis = 60_000)
 
@@ -84,7 +84,7 @@ class AssistantAttendanceRepository @Inject constructor(
         offlineCache.invalidate("assistant:sessions:$subjectId")
     }
 
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         sessionsCache.clear()
         sessionAttendanceCache.clear()
     }

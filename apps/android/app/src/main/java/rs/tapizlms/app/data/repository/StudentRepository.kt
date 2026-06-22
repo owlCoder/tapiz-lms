@@ -26,7 +26,7 @@ import javax.inject.Singleton
 class StudentRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val subjectsCache = TtlCache<String, List<Subject>>(ttlMillis = 60_000)
     private val sessionsCache = TtlCache<Int, List<Session>>(ttlMillis = 60_000)
     private val materialsCache = TtlCache<Int, List<Material>>(ttlMillis = 60_000)
@@ -59,16 +59,14 @@ class StudentRepository @Inject constructor(
     }
 
     suspend fun selfEnroll(subjectId: Int): Outcome<Unit> =
-        when (val r = apiCall { api.selfEnroll(subjectId) }) {
-            is Outcome.Success -> {
+        apiCall { api.selfEnroll(subjectId) }
+            .onSuccess {
                 // Enrolment changes both lists — drop them so the next read refetches.
                 subjectsCache.invalidate("enrolled")
                 subjectsCache.invalidate("browsable")
                 offlineCache.invalidate("student:subjects:")
-                Outcome.Success(Unit)
             }
-            is Outcome.Failure -> r
-        }
+            .toUnit()
 
     suspend fun sessions(subjectId: Int): Outcome<List<Session>> =
         sessionsCache.getOrLoad(subjectId) {
@@ -96,18 +94,16 @@ class StudentRepository @Inject constructor(
         }
 
     suspend fun scan(sessionId: Int, token: String): Outcome<Unit> =
-        when (val r = apiCall { api.scanAttendance(ScanRequest(sessionId, token)) }) {
-            is Outcome.Success -> {
+        apiCall { api.scanAttendance(ScanRequest(sessionId, token)) }
+            .onSuccess {
                 // A successful check-in changes attendance everywhere; clear it.
                 attendanceCache.clear()
                 offlineCache.invalidate("student:attendance:")
-                Outcome.Success(Unit)
             }
-            is Outcome.Failure -> r
-        }
+            .toUnit()
 
     /** Clears all cached student data — call on logout. */
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         subjectsCache.clear()
         sessionsCache.clear()
         materialsCache.clear()

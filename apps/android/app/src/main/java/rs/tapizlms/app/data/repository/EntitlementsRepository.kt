@@ -52,7 +52,7 @@ class EntitlementsRepository @Inject constructor(
     private val api: TapizApi,
     private val tokenStore: TokenStore,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val catalogCache = TtlCache<String, PlanCatalog>(ttlMillis = 300_000)
     private val snapshotCache = TtlCache<String, EffectiveLicenseSnapshot?>(ttlMillis = 300_000)
     private val entitlementsCache = TtlCache<String, Entitlements>(ttlMillis = 300_000)
@@ -101,7 +101,7 @@ class EntitlementsRepository @Inject constructor(
         }
 
     /** Clears cached entitlements — call on logout. */
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         catalogCache.clear()
         snapshotCache.clear()
         entitlementsCache.clear()

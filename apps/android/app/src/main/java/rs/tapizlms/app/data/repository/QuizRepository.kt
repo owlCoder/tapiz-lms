@@ -24,7 +24,7 @@ import javax.inject.Singleton
 class QuizRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val listCache = TtlCache<Int, List<QuizSummary>>(ttlMillis = 30_000)
 
     suspend fun quizzes(subjectId: Int): Outcome<List<QuizSummary>> =
@@ -42,10 +42,7 @@ class QuizRepository @Inject constructor(
 
     /** Best-effort draft autosave; answers keyed by question id. */
     suspend fun saveDraft(attemptId: Int, answers: Map<Int, List<Int>>): Outcome<Unit> =
-        when (val r = apiCall { api.saveQuizDraft(attemptId, SaveDraftRequest(answers.mapKeys { it.key.toString() })) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
-            is Outcome.Failure -> r
-        }
+        apiCall { api.saveQuizDraft(attemptId, SaveDraftRequest(answers.mapKeys { it.key.toString() })) }.toUnit()
 
     suspend fun submit(attemptId: Int, answers: Map<Int, List<Int>>): Outcome<AttemptResult> {
         val body = QuizSubmitRequest(answers.map { SubmitAnswer(it.key, it.value) })
@@ -60,5 +57,5 @@ class QuizRepository @Inject constructor(
     suspend fun result(attemptId: Int): Outcome<AttemptResult> =
         apiCall { api.quizAttemptResult(attemptId) }
 
-    suspend fun clearCache() = listCache.clear()
+    override suspend fun clearCache() = listCache.clear()
 }

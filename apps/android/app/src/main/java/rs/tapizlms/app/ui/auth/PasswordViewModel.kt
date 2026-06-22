@@ -34,12 +34,12 @@ class PasswordViewModel @Inject constructor(
 
     fun changePassword(current: String, new: String, confirm: String) {
         validate(new, confirm)?.let { msg -> _state.update { it.copy(error = msg) }; return }
-        if (current.isBlank()) { _state.update { it.copy(error = "Unesite trenutnu lozinku.") }; return }
+        if (current.isBlank()) { _state.update { it.copy(error = "Unesi trenutnu lozinku.") }; return }
         run { repo.changePassword(current, new) }
     }
 
     fun requestReset(email: String) {
-        if (email.isBlank()) { _state.update { it.copy(error = "Unesite email.") }; return }
+        if (email.isBlank()) { _state.update { it.copy(error = "Unesi email.") }; return }
         run { repo.requestPasswordReset(email) }
     }
 

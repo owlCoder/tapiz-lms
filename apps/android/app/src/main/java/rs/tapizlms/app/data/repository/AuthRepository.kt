@@ -57,10 +57,7 @@ class AuthRepository @Inject constructor(
 
     /** Approve a web login from a scanned QR token (phone must be logged in). */
     suspend fun qrConfirm(token: String): Outcome<Unit> =
-        when (val r = apiCall { api.qrConfirm(QrConfirmRequest(token.trim())) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
-            is Outcome.Failure -> r
-        }
+        apiCall { api.qrConfirm(QrConfirmRequest(token.trim())) }.toUnit()
 
     /**
      * Persists the session for the roles this merged app serves (student +
@@ -78,10 +75,7 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun register(request: RegisterRequest): Outcome<Unit> =
-        when (val r = apiCall { api.register(request) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
-            is Outcome.Failure -> r
-        }
+        apiCall { api.register(request) }.toUnit()
 
     suspend fun profile(): Outcome<StudentProfile> =
         profileCache.getOrLoad("me") {
@@ -97,35 +91,24 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun updateProfile(firstName: String, lastName: String, grupa: Int?): Outcome<Unit> =
-        when (val r = apiCall { api.updateStudentProfile(UpdateStudentProfileRequest(firstName.trim(), lastName.trim(), grupa)) }) {
-            is Outcome.Success -> {
+        apiCall { api.updateStudentProfile(UpdateStudentProfileRequest(firstName.trim(), lastName.trim(), grupa)) }
+            .onSuccess {
                 profileCache.invalidate("me")
                 offlineCache.invalidate("auth:profile")
-                Outcome.Success(Unit)
             }
-            is Outcome.Failure -> r
-        }
+            .toUnit()
 
     suspend fun changePassword(current: String, new: String): Outcome<Unit> =
-        when (val r = apiCall { api.changePassword(ChangePasswordRequest(current, new)) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
-            is Outcome.Failure -> r
-        }
+        apiCall { api.changePassword(ChangePasswordRequest(current, new)) }.toUnit()
 
     suspend fun requestPasswordReset(email: String): Outcome<Unit> =
-        when (val r = apiCall { api.requestPasswordReset(RequestPasswordResetRequest(email.trim())) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
-            is Outcome.Failure -> r
-        }
+        apiCall { api.requestPasswordReset(RequestPasswordResetRequest(email.trim())) }.toUnit()
 
     // ── 2FA ──────────────────────────────────────────────────────────────────
     suspend fun twoFactorStatus(): Outcome<TwoFactorStatus> = apiCall { api.twoFactorStatus() }
 
     suspend fun toggle2fa(enabled: Boolean, method: String?): Outcome<Unit> =
-        when (val r = apiCall { api.toggle2fa(Toggle2faRequest(enabled, method)) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
-            is Outcome.Failure -> r
-        }
+        apiCall { api.toggle2fa(Toggle2faRequest(enabled, method)) }.toUnit()
 
     suspend fun initTotp(): Outcome<TotpSetup> = apiCall { api.initTotp() }
 
@@ -133,10 +116,7 @@ class AuthRepository @Inject constructor(
         apiCall { api.confirmTotp(TotpConfirmRequest(code.trim())) }
 
     suspend fun deactivateAccount(password: String): Outcome<Unit> =
-        when (val r = apiCall { api.deactivateAccount(DeactivateAccountRequest(password)) }) {
-            is Outcome.Success -> Outcome.Success(Unit)
-            is Outcome.Failure -> r
-        }
+        apiCall { api.deactivateAccount(DeactivateAccountRequest(password)) }.toUnit()
 
     suspend fun refresh(): Outcome<LoginResponse> {
         val refreshToken = tokenStore.currentRefreshToken()

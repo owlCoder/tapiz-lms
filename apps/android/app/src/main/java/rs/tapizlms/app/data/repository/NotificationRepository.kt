@@ -20,7 +20,7 @@ import javax.inject.Singleton
 class NotificationRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val listCache = TtlCache<Int, List<Notification>>(ttlMillis = 30_000)
     private val unreadCache = TtlCache<String, Int>(ttlMillis = 30_000)
 
@@ -40,16 +40,10 @@ class NotificationRepository @Inject constructor(
         }
 
     suspend fun markAllRead(): Outcome<Unit> =
-        when (val r = apiCall { api.markAllNotificationsRead() }) {
-            is Outcome.Success -> { invalidate(); Outcome.Success(Unit) }
-            is Outcome.Failure -> r
-        }
+        apiCall { api.markAllNotificationsRead() }.onSuccess { invalidate() }.toUnit()
 
     suspend fun markRead(id: Int): Outcome<Unit> =
-        when (val r = apiCall { api.markNotificationRead(id) }) {
-            is Outcome.Success -> { invalidate(); Outcome.Success(Unit) }
-            is Outcome.Failure -> r
-        }
+        apiCall { api.markNotificationRead(id) }.onSuccess { invalidate() }.toUnit()
 
     private suspend fun invalidate() {
         listCache.clear()
@@ -58,7 +52,7 @@ class NotificationRepository @Inject constructor(
     }
 
     /** Clears only memory so an explicit refresh can still fall back offline. */
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         listCache.clear()
         unreadCache.clear()
     }

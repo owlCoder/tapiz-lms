@@ -15,6 +15,7 @@ import rs.tapizlms.app.data.remote.AssistantApi
 import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
 @Module
@@ -46,6 +47,13 @@ object NetworkModule {
             redactHeader("Authorization")
         }
         return OkHttpClient.Builder()
+            // Bound every request so a stalled mobile connection fails fast instead of
+            // hanging the UI indefinitely. These are per-phase (read timeout resets on
+            // each received chunk) so they don't cap a long-but-progressing @Streaming
+            // attachment download — hence no global callTimeout, which would abort one.
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
             .addInterceptor(authInterceptor)
             .authenticator(sessionAuthenticator)
             .addInterceptor(logging)

@@ -1,9 +1,11 @@
 package rs.tapizlms.app.core
 
+import android.util.Log
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import retrofit2.HttpException
+import rs.tapizlms.app.BuildConfig
 import java.io.IOException
 
 /** Lightweight result type so the UI never deals with raw exceptions. */
@@ -43,6 +45,10 @@ suspend fun <T> apiCall(
 } catch (e: IOException) {
     Outcome.Failure("Nema veze sa serverom. Proveri internet konekciju.")
 } catch (e: Exception) {
+    // Unexpected (e.g. a serialization mismatch) — the student sees a generic
+    // message, but in debug we surface the real cause so it isn't silent. Guarded
+    // so it never affects production output or breaks JVM unit tests (Log is a stub).
+    if (BuildConfig.DEBUG) runCatching { Log.w("apiCall", "Unexpected error", e) }
     Outcome.Failure("Došlo je do neočekivane greške. Pokušaj ponovo.")
 }
 
@@ -95,8 +101,8 @@ private fun friendlyForCode(code: String?): String? = when (code) {
 
 private fun defaultHttpMessage(code: Int, unauthorizedMessage: String): String = when (code) {
     401 -> unauthorizedMessage
-    403 -> "Nemate pristup ovom resursu."
+    403 -> "Nemaš pristup ovom resursu."
     404 -> "Traženi podatak ne postoji."
-    in 500..599 -> "Greška na serveru. Pokušajte ponovo."
+    in 500..599 -> "Greška na serveru. Pokušaj ponovo."
     else -> "Zahtev nije uspeo ($code)."
 }

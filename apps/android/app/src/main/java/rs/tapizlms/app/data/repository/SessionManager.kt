@@ -10,30 +10,12 @@ import javax.inject.Singleton
 class SessionManager @Inject constructor(
     private val tokenStore: TokenStore,
     private val offlineCache: OfflineCache,
-    private val studentRepository: StudentRepository,
-    private val notificationRepository: NotificationRepository,
-    private val newsRepository: NewsRepository,
-    private val officeHoursRepository: OfficeHoursRepository,
-    private val quizRepository: QuizRepository,
-    private val scoreRepository: ScoreRepository,
-    private val institutionRepository: InstitutionRepository,
-    private val entitlementsRepository: EntitlementsRepository,
-    private val assistantSubjectsRepository: AssistantSubjectsRepository,
-    private val assistantAttendanceRepository: AssistantAttendanceRepository,
-    private val assistantReadRepository: AssistantReadRepository,
+    // Every cached repository enrolls itself via @IntoSet (see CacheModule), so a
+    // new cached repo is cleared on logout without editing this class.
+    private val clearableCaches: Set<@JvmSuppressWildcards ClearableCache>,
 ) {
     suspend fun clear() {
-        studentRepository.clearCache()
-        notificationRepository.clearCache()
-        newsRepository.clearCache()
-        officeHoursRepository.clearCache()
-        quizRepository.clearCache()
-        scoreRepository.clearCache()
-        institutionRepository.clearCache()
-        entitlementsRepository.clearCache()
-        assistantSubjectsRepository.clearCache()
-        assistantAttendanceRepository.clearCache()
-        assistantReadRepository.clearCache()
+        clearableCaches.forEach { it.clearCache() }
         offlineCache.clear()
         tokenStore.clear()
     }

@@ -20,7 +20,7 @@ import javax.inject.Singleton
 class InstitutionRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val universitiesCache = TtlCache<String, List<University>>(ttlMillis = 30 * 60_000)
     private val facultiesCache = TtlCache<Int, List<Faculty>>(ttlMillis = 30 * 60_000)
     private val programsCache = TtlCache<Int, List<StudyProgram>>(ttlMillis = 30 * 60_000)
@@ -47,7 +47,7 @@ class InstitutionRepository @Inject constructor(
         }
 
     /** Drop all cached reference data — called on logout. */
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         universitiesCache.clear()
         facultiesCache.clear()
         programsCache.clear()

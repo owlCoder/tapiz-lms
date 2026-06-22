@@ -24,7 +24,7 @@ import javax.inject.Singleton
 class AssistantReadRepository @Inject constructor(
     private val api: AssistantApi,
     private val offlineCache: OfflineCache,
-) {
+) : ClearableCache {
     private val sheetsCache = TtlCache<Int, List<AssistantScoreSheet>>(ttlMillis = 120_000)
     private val sheetCache = TtlCache<Int, AssistantSheetView>(ttlMillis = 120_000)
     private val formsCache = TtlCache<String, List<FormSummary>>(ttlMillis = 120_000)
@@ -58,7 +58,7 @@ class AssistantReadRepository @Inject constructor(
 
     suspend fun formResponseStats(formId: Int): Outcome<FormResponseStats> = apiCall { api.formResponseStats(formId) }
 
-    suspend fun clearCache() {
+    override suspend fun clearCache() {
         sheetsCache.clear()
         sheetCache.clear()
         formsCache.clear()

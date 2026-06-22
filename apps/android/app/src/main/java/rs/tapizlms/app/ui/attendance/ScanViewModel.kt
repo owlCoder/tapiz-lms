@@ -88,16 +88,20 @@ class ScanViewModel @Inject constructor(
 
     /**
      * Pulls the `token` out of a Tapiz web-login QR. Accepts a full
-     * `…/qr-confirm?token=<uuid>` URL; returns null for anything else so the
-     * attendance path can handle it.
+     * `https://<tapiz-host>/qr-confirm?token=<uuid>` URL; returns null for anything
+     * else (incl. a `qr-confirm` URL on a non-Tapiz host) so a crafted QR can't drive
+     * the approve-login sheet for someone else's site — the attendance path handles it.
      */
     private fun parseLoginToken(raw: String): String? {
-        val text = raw.trim()
-        if (!text.contains("qr-confirm", ignoreCase = true)) return null
-        val marker = "token="
-        val idx = text.indexOf(marker, ignoreCase = true)
-        if (idx < 0) return null
-        return text.substring(idx + marker.length).substringBefore('&').takeIf { it.isNotBlank() }
+        val uri = runCatching { java.net.URI(raw.trim()) }.getOrNull() ?: return null
+        val host = uri.host?.lowercase() ?: return null
+        if (host != "tapiz.site" && !host.endsWith(".tapiz.site")) return null
+        if (uri.path?.contains("qr-confirm", ignoreCase = true) != true) return null
+        val query = uri.query ?: return null
+        return query.split('&')
+            .firstOrNull { it.startsWith("token=", ignoreCase = true) }
+            ?.substringAfter('=')
+            ?.takeIf { it.isNotBlank() }
     }
 
     private fun parse(raw: String): Pair<Int, String>? {

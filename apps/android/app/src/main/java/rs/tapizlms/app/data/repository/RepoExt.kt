@@ -11,3 +11,13 @@ internal fun <T> Outcome<T>.toUnit(): Outcome<Unit> = when (this) {
     is Outcome.Success -> Outcome.Success(Unit)
     is Outcome.Failure -> this
 }
+
+/**
+ * Runs [block] only on success (e.g. cache invalidation after a mutation), then
+ * returns the outcome unchanged. Lets a repo mutation stay a one-liner:
+ * `apiCall { … }.onSuccess { cache.invalidate(key) }.toUnit()`.
+ */
+internal inline fun <T> Outcome<T>.onSuccess(block: (T) -> Unit): Outcome<T> {
+    if (this is Outcome.Success) block(data)
+    return this
+}

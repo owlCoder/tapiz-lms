@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -88,6 +89,37 @@ fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
         Text(
             message,
             color = AppColors.coral,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+/**
+ * Soft, non-blocking notice — for partial/degraded results where content still
+ * rendered (e.g. some data couldn't load). Uses the primary accent rather than the
+ * alarming coral [ErrorBanner], so a populated screen doesn't read as "broken".
+ */
+@Composable
+fun NoticeBanner(message: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(AppColors.primary.copy(alpha = 0.10f))
+            .border(1.dp, AppColors.primary.copy(alpha = 0.24f), RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            Icons.Outlined.Info,
+            contentDescription = null,
+            tint = AppColors.primary,
+            modifier = Modifier.size(20.dp),
+        )
+        Spacer(Modifier.size(10.dp))
+        Text(
+            message,
+            color = AppColors.textSecondary,
             style = MaterialTheme.typography.bodyMedium,
         )
     }
