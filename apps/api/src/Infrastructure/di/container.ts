@@ -104,7 +104,7 @@ export function buildContainer(db: Db): AppContainer {
     auth:            createAuthRouter(services.authService, services.twoFactorService),
     attendance:      createAttendanceRouter(services.attendanceService),
     assistant:      createAssistantRouter(services.assistantService),
-    form:           createFormRouter(services.formService),
+    form:           createFormRouter(services.formService, services.formStudentService),
     material:       createMaterialRouter(services.materialService, services.materialPublicTokenService),
     publicMaterial: createPublicMaterialRouter(services.materialPublicTokenService),
     notification:   createNotificationRouter(services.notificationService),

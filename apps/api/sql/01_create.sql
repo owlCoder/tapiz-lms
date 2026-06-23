@@ -371,6 +371,8 @@ CREATE TABLE form_questions (
 CREATE TABLE form_responses (
   id            SERIAL       PRIMARY KEY,
   form_id       INTEGER      NOT NULL REFERENCES forms(id) ON DELETE CASCADE,
+  -- Set for authenticated student submits (Google-Forms style); NULL for anonymous public-token submits.
+  student_id    INTEGER      REFERENCES students(id) ON DELETE SET NULL,
   answers       JSONB        NOT NULL DEFAULT '{}',
   "submittedAt" TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   ip            VARCHAR(45)

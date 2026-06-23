@@ -230,6 +230,11 @@ CREATE INDEX IF NOT EXISTS idx_form_responses_form
 CREATE INDEX IF NOT EXISTS idx_form_responses_form_submitted
   ON form_responses (form_id, "submittedAt" DESC);
 
+-- One authenticated response per (form, student); anonymous rows (student_id IS NULL) are unconstrained.
+CREATE UNIQUE INDEX IF NOT EXISTS form_responses_form_student_uniq
+  ON form_responses (form_id, student_id)
+  WHERE student_id IS NOT NULL;
+
 -- ── posts ────────────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_posts_subject         ON posts (subject_id);
 CREATE INDEX IF NOT EXISTS idx_posts_subject_created ON posts (subject_id, "createdAt" DESC);

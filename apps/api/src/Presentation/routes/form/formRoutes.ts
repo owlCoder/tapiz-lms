@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import type { IFormService } from "../../../Domain/services/form/IFormService";
+import type { IFormStudentService } from "../../../Domain/services/form/IFormStudentService";
 import { authenticate, authorize } from "../../middleware/auth";
 import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
@@ -7,14 +8,15 @@ import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import { parseBody, parseParams } from "../../middleware/validate";
 import {
-  createFormSchema, formIdParamSchema, responseIdParamSchema, submitResponseSchema,
+  createFormSchema, formIdParamSchema, formSubjectParamSchema, responseIdParamSchema, submitResponseSchema,
   tokenParamSchema, updateFormSchema, updateResponseSchema,
   shareFormSchema, shareAssistantParamSchema,
 } from "../../schemas/formSchemas";
 
-export function createFormRouter(formService: IFormService): Hono {
+export function createFormRouter(formService: IFormService, formStudentService: IFormStudentService): Hono {
   const r = new Hono();
   const svc = formService;
+  const studentSvc = formStudentService;
 
   // Public routes before authenticated /:id routes
   r.get("/public/:token", async (c) => {
@@ -43,6 +45,38 @@ export function createFormRouter(formService: IFormService): Hono {
     const result = await svc.submitResponse(token, body.answers, ip);
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json({ message: "Odgovor je sačuvan" }, 201);
+  });
+
+  // --- student routes (subject-linked forms) — must precede the assistant guard below ---
+  r.get("/subject/:subjectId/open", authenticate, authorize("student"), async (c) => {
+    const { subjectId } = parseParams(c, formSubjectParamSchema);
+    const result = await studentSvc.listOpenForSubject(subjectId, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.get("/:id/student-view", authenticate, authorize("student"), async (c) => {
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await studentSvc.getForFill(id, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    if (!result.value) return sendError(c, structuredError(MessageCode.FORM_NOT_AVAILABLE), 403);
+    return c.json(result.value);
+  });
+
+  r.get("/:id/my-response", authenticate, authorize("student"), async (c) => {
+    const { id } = parseParams(c, formIdParamSchema);
+    const result = await studentSvc.getMyResponse(id, c.get("user").sub);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json(result.value);
+  });
+
+  r.post("/:id/submit-auth", authenticate, authorize("student"), async (c) => {
+    const { id } = parseParams(c, formIdParamSchema);
+    const body = await parseBody(c, submitResponseSchema);
+    const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+    const result = await studentSvc.submitAsStudent(id, c.get("user").sub, body.answers, ip);
+    if (!result.ok) return sendError(c, result.error, result.statusCode);
+    return c.json({ message: "Odgovor je sačuvan", id: result.value.id }, 201);
   });
 
   r.use("*", authenticate, authorize("assistant"), requireFeature("forms"));

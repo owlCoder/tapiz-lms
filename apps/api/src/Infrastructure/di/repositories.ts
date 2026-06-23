@@ -31,6 +31,7 @@ import { EnrollmentChecker } from "../repositories/student_subject/EnrollmentChe
 import { FormBaseRepository } from "../repositories/form/FormBaseRepository";
 import { FormResponseRepository } from "../repositories/form/FormResponseRepository";
 import { FormPublicRepository } from "../repositories/form/FormPublicRepository";
+import { FormStudentRepository } from "../repositories/form/FormStudentRepository";
 import { ScoreSheetBaseRepository } from "../repositories/scoresheet/ScoreSheetBaseRepository";
 import { ScoreColumnRepository } from "../repositories/scoresheet/ScoreColumnRepository";
 import { ScoreRowRepository } from "../repositories/scoresheet/ScoreRowRepository";
@@ -79,6 +80,7 @@ export interface AppRepositories {
   formBaseRepo:           FormBaseRepository;
   formResponseRepo:       FormResponseRepository;
   formPublicRepo:         FormPublicRepository;
+  formStudentRepo:        FormStudentRepository;
   sheetBaseRepo:          ScoreSheetBaseRepository;
   columnRepo:             ScoreColumnRepository;
   rowRepo:                ScoreRowRepository;

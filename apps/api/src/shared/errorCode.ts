@@ -158,6 +158,7 @@ export const MessageCode = {
   FORM_NOT_OPEN_YET: "FORM_NOT_OPEN_YET",
   FORM_NOT_AVAILABLE: "FORM_NOT_AVAILABLE",
   FORM_NOT_LINKED: "FORM_NOT_LINKED",
+  FORM_ALREADY_RESPONDED: "FORM_ALREADY_RESPONDED",
 
   // — Files / uploads ——————————————————————————————————————————————————
   FILE_TOO_LARGE: "FILE_TOO_LARGE",
@@ -372,6 +373,7 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   FORM_NOT_OPEN_YET: 403,
   FORM_NOT_AVAILABLE: 403,
   FORM_NOT_LINKED: 400,
+  FORM_ALREADY_RESPONDED: 409,
   // Files / uploads
   FILE_TOO_LARGE: 400,
   FILE_WRONG_SUBMISSION: 400,
@@ -574,6 +576,7 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   FORM_NOT_OPEN_YET: "Form is not open yet",
   FORM_NOT_AVAILABLE: "Form is not available",
   FORM_NOT_LINKED: "Form is not linked to a subject and cannot be shared",
+  FORM_ALREADY_RESPONDED: "You have already responded to this form",
   // Files / uploads
   FILE_TOO_LARGE: "File exceeds maximum allowed size",
   FILE_WRONG_SUBMISSION: "File does not belong to your submission",
