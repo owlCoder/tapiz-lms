@@ -47,7 +47,8 @@
       "attendanceByType": "PRÉSENCE",
       "about": "À PROPOS DE L'APPLICATION",
       "officeHours": "HEURES DE CONSULTATION",
-      "overview": "APERÇU DU COURS"
+      "overview": "APERÇU DU COURS",
+      "forms": "FORMULAIRES"
     },
     "bento": {
       "status": "STATUT",

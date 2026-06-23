@@ -190,5 +190,25 @@
     "tooltip": "Podeli formu sa asistentima predmeta",
     "badgeView": "Pregled",
     "badgeEdit": "Izmena"
+  },
+  "student": {
+    "title": "Forme",
+    "empty": "Nema otvorenih formi za ovaj predmet.",
+    "openUntil": "Otvoreno do",
+    "fill": "Popuni",
+    "yourAnswer": "Tvoj odgovor",
+    "responded": "Popunjeno",
+    "notResponded": "Nije popunjeno",
+    "submit": "Pošalji",
+    "submitting": "Slanje…",
+    "submitError": "Nije moguće poslati formu.",
+    "alreadyResponded": "Već ste popunili ovu formu.",
+    "viewMyAnswer": "Pogledaj moj odgovor",
+    "backToList": "Nazad na forme",
+    "required": "Obavezno",
+    "textPlaceholder": "Tvoj odgovor",
+    "numberPlaceholder": "Unesi broj",
+    "selectPlaceholder": "Izaberi opciju",
+    "submittedThanks": "Hvala — tvoj odgovor je sačuvan."
   }
 }

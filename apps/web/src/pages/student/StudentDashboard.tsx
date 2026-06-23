@@ -12,12 +12,13 @@ import type { Subject } from "../../shared/models/Subject";
 import { useMyAttendance, useStudentSessions } from "../../features/attendance";
 import { useStudentMe } from "../../features/students";
 import { SelfEnrollmentPanel, useEnrolledSubjects } from "../../features/subjects";
-import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar } from "@tapizlabs/ui";
+import { Clipboard, Layers, CheckSquare, Book, FileUpload, Calendar, FileText } from "@tapizlabs/ui";
 import { AppInfoCard } from "../../features/dashboard";
 import type { SessionType } from "../../constants/SessionTypes";
 import { ALL_SESSION_TYPES } from "../../constants/SessionTypes";
 import { usePlan } from "../../features/plan";
 import { PostList } from "../../features/posts/components";
+import { StudentFormsView } from "../../features/forms";
 import { StudentMaterialView } from "../../features/materials/components";
 import { StudentQuizView } from "../../features/knowledge";
 import { StudentPracticalView } from "../../features/knowledge";
@@ -150,6 +151,7 @@ export default function StudentDashboard() {
   const hasPosts = hasFeature("posts");
   const hasMaterials = hasFeature("materials");
   const hasQuizzes = hasFeature("quizzes");
+  const hasForms = hasFeature("forms");
   const hasPractical = hasFeature("practical_activities");
 
   // ── Content tabs (replace the old vertical stack of sections) ──────────────
@@ -174,6 +176,11 @@ export default function StudentDashboard() {
       id: "practical", enabled: hasPractical, icon: <FileUpload size={14} />,
       label: t("student.sections.practical"),
       render: () => <div className="p-4.5"><StudentPracticalView subjectId={subjectId!} /></div>,
+    },
+    {
+      id: "forms", enabled: hasForms, icon: <FileText size={14} />,
+      label: t("student.sections.forms"),
+      render: () => <div className="p-4.5"><StudentFormsView subjectId={subjectId!} /></div>,
     },
     {
       id: "officeHours", enabled: true, icon: <Book size={14} />,

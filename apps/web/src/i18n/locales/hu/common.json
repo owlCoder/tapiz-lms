@@ -277,6 +277,7 @@
     "FORM_NOT_OPEN_YET": "Az űrlap még nem nyílt meg.",
     "FORM_NOT_AVAILABLE": "Az űrlap nem elérhető.",
     "FORM_NOT_LINKED": "Az űrlap nincs tantárgyhoz csatolva, és nem osztható meg.",
+    "FORM_ALREADY_RESPONDED": "Erre az űrlapra már válaszolt.",
     "FILE_TOO_LARGE": "A fájl nem lehet nagyobb {{maxMb}} MB-nál.",
     "FILE_WRONG_SUBMISSION": "A fájl nem az Ön beküldéséhez tartozik.",
     "FILE_WRONG_MATERIAL": "A fájl nem ehhez az anyaghoz tartozik.",
