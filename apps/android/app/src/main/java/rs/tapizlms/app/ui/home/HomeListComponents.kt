@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -75,14 +76,13 @@ import java.time.LocalDate
 
 @Composable
 internal fun QuickAction(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    GlassCard(modifier = modifier, onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 16.dp)) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    GlassCard(modifier = modifier, onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft),
                 contentAlignment = Alignment.Center,
-            ) { Icon(icon, contentDescription = label, tint = AppColors.primary) }
-            Spacer(Modifier.height(9.dp))
-            Text(label, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary)
+            ) { Icon(icon, contentDescription = label, tint = AppColors.primary, modifier = Modifier.size(18.dp)) }
+            Text(label, modifier = Modifier.padding(start = 10.dp), style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, maxLines = 1)
         }
     }
 }
@@ -120,12 +120,21 @@ fun SubjectRow(subject: Subject, onClick: () -> Unit) {
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                Text(
+                    subject.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Spacer(Modifier.height(2.dp))
                 Text(
                     listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Icon(

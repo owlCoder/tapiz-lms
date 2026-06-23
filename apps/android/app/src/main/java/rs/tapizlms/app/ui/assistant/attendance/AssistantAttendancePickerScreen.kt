@@ -38,7 +38,7 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.InlineSearchField
-import rs.tapizlms.app.ui.components.PageHeader
+import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.theme.AppColors
@@ -65,29 +65,12 @@ fun AssistantAttendancePickerScreen(
     }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+      Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 56.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item {
-                PageHeader(
-                    "Prisustvo",
-                    "Izaberi predmet za sesije i QR",
-                    trailing = {
-                        HelpButton(onClick = {
-                            onShowHelp(
-                                HelpInfo(
-                                    "Prisustvo",
-                                    "Izaberi predmet, pa generiši QR kod koji studenti skeniraju, ili ručno " +
-                                        "evidentiraj prisustvo po sesiji. Prisustvo se vodi po predmetu.",
-                                ),
-                            )
-                        })
-                    },
-                )
-            }
-
             state.error?.let { item { ErrorBanner(it) } }
 
             if (state.active.size > 4) {
@@ -141,5 +124,22 @@ fun AssistantAttendancePickerScreen(
                 }
             }
         }
+        StickyPageHeader(
+            title = "Prisustvo",
+            subtitle = "Izaberi predmet za sesije i QR",
+            modifier = Modifier.align(Alignment.TopCenter),
+            trailing = {
+                HelpButton(onClick = {
+                    onShowHelp(
+                        HelpInfo(
+                            "Prisustvo",
+                            "Izaberi predmet, pa generiši QR kod koji studenti skeniraju, ili ručno " +
+                                "evidentiraj prisustvo po sesiji. Prisustvo se vodi po predmetu.",
+                        ),
+                    )
+                })
+            },
+        )
+      }
     }
 }

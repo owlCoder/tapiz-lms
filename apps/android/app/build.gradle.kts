@@ -83,6 +83,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.navigation:navigation-compose:2.8.4")
+    // Selective iOS-style backdrop blur for pinned headers and bottom chrome.
+    implementation("dev.chrisbanes.haze:haze:1.2.2")
 
     // Hilt DI
     implementation("com.google.dagger:hilt-android:2.52")

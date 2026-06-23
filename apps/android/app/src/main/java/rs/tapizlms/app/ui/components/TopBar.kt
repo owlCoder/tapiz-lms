@@ -21,15 +21,23 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.hazeEffect
+
+val LocalChromeHazeState = staticCompositionLocalOf<HazeState?> { null }
 
 /**
  * A soft top scrim that sits behind an overlaid [AppTopBar]: a solid canvas band
@@ -40,22 +48,44 @@ import androidx.compose.ui.unit.dp
  * (no RenderEffect/haze — `Modifier.blur` does not render on this device).
  */
 @Composable
-fun TopBarScrim(modifier: Modifier = Modifier, height: androidx.compose.ui.unit.Dp = 132.dp) {
-    val top = AppColors.canvasTop
+fun TopBarScrim(
+    modifier: Modifier = Modifier,
+    height: androidx.compose.ui.unit.Dp = 100.dp,
+    hazeState: HazeState? = null,
+) {
+    val isDark = AppColors.isDark
+    val frost = AppColors.surfaceSolid
+    val frostTintAlpha = if (isDark) 0.24f else 0.30f
+    val frostBaseAlpha = if (isDark) 0.80f else 0.84f
+    val resolvedHazeState = hazeState ?: LocalChromeHazeState.current
+    val chrome = if (resolvedHazeState != null) {
+        Modifier.hazeEffect(resolvedHazeState) {
+            blurEnabled = true
+            backgroundColor = frost.copy(alpha = frostBaseAlpha)
+            // Strong enough that text/cards passing underneath lose all readable
+            // detail, while the low tint preserves the existing header look.
+            blurRadius = if (isDark) 56.dp else 40.dp
+            noiseFactor = 0.02f
+            tints = listOf(HazeTint(frost.copy(alpha = frostTintAlpha)))
+            fallbackTint = HazeTint(frost.copy(alpha = 0.88f))
+        }
+    } else {
+        Modifier.background(
+            Brush.verticalGradient(
+                0f to frost,
+                0.72f to frost,
+                0.86f to frost.copy(alpha = 0.96f),
+                1f to frost.copy(alpha = 0f),
+            ),
+        )
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(height)
-            .background(
-                androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to top,
-                    // Hold the canvas fully opaque across the header footprint so
-                    // scrolled rows disappear cleanly behind it, then fade out.
-                    0.70f to top,
-                    0.85f to top.copy(alpha = 0.92f),
-                    1f to top.copy(alpha = 0f),
-                ),
-            ),
+            // Haze only samples sources below the effect's render layer.
+            .zIndex(1f)
+            .then(chrome),
     )
 }
 
@@ -168,6 +198,7 @@ fun AppTopBar(
         modifier = modifier
             .fillMaxWidth()
             .then(if (insetTop) Modifier.statusBarsPadding() else Modifier)
+            .zIndex(2f)
             .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

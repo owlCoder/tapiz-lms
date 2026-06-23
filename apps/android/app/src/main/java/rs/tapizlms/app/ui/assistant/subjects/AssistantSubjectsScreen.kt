@@ -44,7 +44,7 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.InlineSearchField
-import rs.tapizlms.app.ui.components.PageHeader
+import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SegmentTab
 import rs.tapizlms.app.ui.components.SegmentedTabs
@@ -73,29 +73,12 @@ fun AssistantSubjectsScreen(
     }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+      Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 56.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item {
-                PageHeader(
-                    "Predmeti",
-                    "Tvoji predmeti i studenti",
-                    trailing = {
-                        HelpButton(onClick = {
-                            onShowHelp(
-                                HelpInfo(
-                                    "Predmeti",
-                                    "Prebacuj između aktivnih i arhiviranih predmeta. Dodirni predmet za " +
-                                        "roster, prisustvo, poene i analitiku. Koristi pretragu da brzo nađeš predmet.",
-                                ),
-                            )
-                        })
-                    },
-                )
-            }
-
             state.error?.let { item { ErrorBanner(it) } }
 
             item {
@@ -144,6 +127,23 @@ fun AssistantSubjectsScreen(
                 }
             }
         }
+        StickyPageHeader(
+            title = "Predmeti",
+            subtitle = "Tvoji predmeti i studenti",
+            modifier = Modifier.align(Alignment.TopCenter),
+            trailing = {
+                HelpButton(onClick = {
+                    onShowHelp(
+                        HelpInfo(
+                            "Predmeti",
+                            "Prebacuj između aktivnih i arhiviranih predmeta. Dodirni predmet za " +
+                                "roster, prisustvo, poene i analitiku. Koristi pretragu da brzo nađeš predmet.",
+                        ),
+                    )
+                })
+            },
+        )
+      }
     }
 }
 

@@ -48,7 +48,7 @@ import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
-import rs.tapizlms.app.ui.components.PageHeader
+import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StatusChip
@@ -69,31 +69,14 @@ fun SubjectsScreen(
     var tab by rememberSaveable { mutableStateOf(SubjectsTab.Enrolled) }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 56.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item {
-            PageHeader(
-                "Predmeti",
-                "Pregled podataka o predmetima",
-                trailing = {
-                    HelpButton(onClick = {
-                        onShowHelp(
-                            HelpInfo(
-                                "Kako se pojavljuju predmeti?",
-                                "Asistent te upisuje na predmet, pa se on automatski pojavi ovde. " +
-                                    "Otvori predmet za materijale, prisustvo i kvizove.",
-                            ),
-                        )
-                    })
-                },
-            )
-        }
-
         state.error?.let { item { ErrorBanner(it) } }
 
         // Two tabs with live counts; switching swaps the list below.
@@ -153,6 +136,23 @@ fun SubjectsScreen(
                 }
             }
         }
+    }
+    StickyPageHeader(
+        title = "Predmeti",
+        subtitle = "Pregled podataka o predmetima",
+        modifier = Modifier.align(Alignment.TopCenter),
+        trailing = {
+            HelpButton(onClick = {
+                onShowHelp(
+                    HelpInfo(
+                        "Kako se pojavljuju predmeti?",
+                        "Asistent te upisuje na predmet, pa se on automatski pojavi ovde. " +
+                            "Otvori predmet za materijale, prisustvo i kvizove.",
+                    ),
+                )
+            })
+        },
+    )
     }
     }
 }

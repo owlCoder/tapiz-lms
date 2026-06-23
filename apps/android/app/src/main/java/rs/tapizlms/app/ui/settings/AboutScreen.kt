@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,7 +36,10 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.StatusChip
 import rs.tapizlms.app.ui.components.TapizLogo
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.theme.AppColors
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 
 /** One released version with its highlights, newest first. */
 private data class Release(val version: String, val date: String, val current: Boolean, val changes: List<String>)
@@ -74,15 +78,15 @@ private val releases = listOf(
  */
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
+    val headerHazeState = remember { HazeState() }
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 52.dp, bottom = 40.dp,
+            start = 20.dp, end = 20.dp, top = 136.dp, bottom = 40.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item { AppTopBar(onBack = onBack, title = "O aplikaciji") }
-
         // App identity card.
         item {
             GlassCard(modifier = Modifier.fillMaxWidth()) {
@@ -165,6 +169,14 @@ fun AboutScreen(onBack: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
             )
         }
+    }
+    TopBarScrim(Modifier.align(Alignment.TopCenter), height = 120.dp, hazeState = headerHazeState)
+    AppTopBar(
+        onBack = onBack,
+        title = "O aplikaciji",
+        insetTop = true,
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+    )
     }
 }
 

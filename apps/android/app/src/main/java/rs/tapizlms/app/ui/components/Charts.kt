@@ -94,7 +94,7 @@ fun AttendanceDonut(
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("$pct%", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
+            Text("$pct%", style = MaterialTheme.typography.titleLarge, color = c.textPrimary, fontWeight = FontWeight.Bold)
             Text(caption, style = MaterialTheme.typography.labelSmall, color = c.textMuted)
         }
     }
@@ -115,6 +115,7 @@ fun AttendanceGauge(
     modifier: Modifier = Modifier,
     stroke: Dp = 16.dp,
     caption: String = "popunjenost",
+    compact: Boolean = false,
 ) {
     val c = AppColors
     val clamped = ratio.coerceIn(0f, 1f)
@@ -155,8 +156,17 @@ fun AttendanceGauge(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(bottom = 4.dp),
         ) {
-            Text("$pct%", style = MaterialTheme.typography.displaySmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
-            Text(caption, style = MaterialTheme.typography.labelMedium, color = c.textMuted)
+            Text(
+                "$pct%",
+                style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.displaySmall,
+                color = c.textPrimary,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                caption,
+                style = if (compact) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium,
+                color = c.textMuted,
+            )
         }
     }
 }
