@@ -46,7 +46,17 @@ private data class Release(val version: String, val date: String, val current: B
 
 private val releases = listOf(
     Release(
-        version = "2.0.0", date = "2026-06", current = true,
+        version = "2.5.3", date = "2026-06-23", current = true,
+        changes = listOf(
+            "Odgovori na forme direktno iz detalja forme",
+            "Akcije za dokumente i objave predmeta",
+            "Unapređen tajmer, izlazak i nastavak kviza",
+            "Pravi blur fiksnih headera pri skrolovanju",
+            "Kompaktniji headeri sa ujednačenim razmakom sadržaja",
+        ),
+    ),
+    Release(
+        version = "2.0.0", date = "2026-06", current = false,
         changes = listOf(
             "Spojena aplikacija za studente i asistente",
             "Asistent: predmeti, upis studenata i upravljanje",

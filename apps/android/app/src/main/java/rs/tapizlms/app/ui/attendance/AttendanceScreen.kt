@@ -42,25 +42,21 @@ import rs.tapizlms.app.ui.components.AttendanceDonut
 import rs.tapizlms.app.ui.components.ChartLegendRow
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.StackedAttendanceBar
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
-import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SkeletonList
+import rs.tapizlms.app.ui.components.stickyPageHeaderContentTopPadding
 
 @Composable
 fun AttendanceScreen(
     onScan: () -> Unit,
-    onShowHelp: (HelpInfo) -> Unit,
     vm: AttendanceOverviewViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
+    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
 
     // Refresh on resume so a check-in done via the scanner is reflected here.
     LifecycleResumeEffect(Unit) {
@@ -70,15 +66,10 @@ fun AttendanceScreen(
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     Box(Modifier.fillMaxSize()) {
-    // Own (screen-local) haze source so the sticky header can frost-blur the
-    // list: on these tab routes the scaffold already tags the NavHost as a
-    // source for the chrome state, and a header inside that subtree can't sample
-    // itself — a dedicated local state keeps the header a sibling of its source.
-    val hazeState = remember { HazeState() }
     LazyColumn(
-        modifier = Modifier.fillMaxSize().hazeSource(hazeState),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -147,23 +138,6 @@ fun AttendanceScreen(
             else -> items(state.rows, key = { it.subject.id }) { row -> AttendanceRow(row) }
         }
     }
-    StickyPageHeader(
-            hazeState = hazeState,
-        title = "Prisustvo",
-        subtitle = "Check-in i pregled dolazaka",
-        modifier = Modifier.align(Alignment.TopCenter),
-        trailing = {
-            HelpButton(onClick = {
-                onShowHelp(
-                    HelpInfo(
-                        "Prisustvo",
-                        "Skeniraj QR kod na času da evidentiraš dolazak. Ispod vidiš pregled " +
-                            "prisustva po predmetima i procenat dolazaka.",
-                    ),
-                )
-            })
-        },
-    )
     }
     }
 }

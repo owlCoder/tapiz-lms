@@ -11,18 +11,12 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.SectionHeader
-import rs.tapizlms.app.ui.components.StickyPageHeader
+import rs.tapizlms.app.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlms.app.ui.components.SettingsNavRow
 import rs.tapizlms.app.ui.components.ThemePickerCard
 import rs.tapizlms.app.ui.theme.ThemeViewModel
@@ -31,21 +25,16 @@ import rs.tapizlms.app.ui.theme.ThemeViewModel
 fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onScanLogin: () -> Unit,
-    onShowHelp: (HelpInfo) -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
-    // Own (screen-local) haze source so the sticky header can frost-blur the
-    // list: on these tab routes the scaffold already tags the NavHost as a
-    // source for the chrome state, and a header inside that subtree can't sample
-    // itself — a dedicated local state keeps the header a sibling of its source.
-    val hazeState = remember { HazeState() }
+    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize().hazeSource(hazeState),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -78,22 +67,5 @@ fun SettingsScreen(
             )
         }
     }
-    StickyPageHeader(
-        title = "Postavke",
-        subtitle = "Prilagodi aplikaciju svom ritmu",
-        modifier = Modifier.align(Alignment.TopCenter),
-        hazeState = hazeState,
-        trailing = {
-            HelpButton(onClick = {
-                onShowHelp(
-                    HelpInfo(
-                        "Postavke",
-                        "Ovde menjaš temu (svetla/tamna/sistemska) i prijavu QR kodom. " +
-                            "Lozinku i bezbednost naloga menjaš na profilu (avatar gore).",
-                    ),
-                )
-            })
-        },
-    )
     }
 }

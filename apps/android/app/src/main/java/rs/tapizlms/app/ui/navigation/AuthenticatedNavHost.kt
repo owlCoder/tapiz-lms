@@ -51,7 +51,6 @@ import rs.tapizlms.app.ui.search.SearchOverlay
 import rs.tapizlms.app.ui.settings.AboutScreen
 import rs.tapizlms.app.ui.settings.SettingsScreen
 import rs.tapizlms.app.ui.subjects.SubjectDetailScreen
-import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.subjects.SubjectsScreen
 import rs.tapizlms.app.ui.theme.Motion
 
@@ -69,7 +68,6 @@ internal fun AuthenticatedNavHost(
     onOpenNotifications: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenProfile: () -> Unit,
-    onShowHelp: (HelpInfo) -> Unit,
 ) {
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.subjectDetail(id, name))
     NavHost(
@@ -102,14 +100,13 @@ internal fun AuthenticatedNavHost(
             )
         }
         composable(Routes.SUBJECTS) {
-            SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) }, onShowHelp = onShowHelp)
+            SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
         }
-        composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan, onShowHelp = onShowHelp) }
+        composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan) }
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
                 onScanLogin = onScan,
-                onShowHelp = onShowHelp,
             )
         }
         composable(

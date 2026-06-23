@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -90,6 +93,15 @@ fun PageHeader(
  * The scrim is a little taller than the title block so the blur fades out with a
  * bottom gap rather than cutting hard at the first row of content.
  */
+private val StickyPageHeaderBodyHeight = 68.dp
+
+@Composable
+internal fun stickyPageHeaderHeight() =
+    WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + StickyPageHeaderBodyHeight
+
+@Composable
+internal fun stickyPageHeaderContentTopPadding() = stickyPageHeaderHeight() + 16.dp
+
 @Composable
 fun StickyPageHeader(
     title: String,
@@ -98,8 +110,9 @@ fun StickyPageHeader(
     trailing: (@Composable () -> Unit)? = null,
     hazeState: dev.chrisbanes.haze.HazeState? = null,
 ) {
-    Box(modifier = modifier.fillMaxWidth().height(148.dp)) {
-        TopBarScrim(modifier = Modifier.fillMaxWidth(), height = 148.dp, hazeState = hazeState)
+    val headerHeight = stickyPageHeaderHeight()
+    Box(modifier = modifier.fillMaxWidth().height(headerHeight)) {
+        TopBarScrim(modifier = Modifier.fillMaxWidth(), height = headerHeight, hazeState = hazeState)
         PageHeader(
             title = title,
             subtitle = subtitle,
@@ -107,7 +120,7 @@ fun StickyPageHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp)
+                .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp)
                 .zIndex(2f),
         )
     }

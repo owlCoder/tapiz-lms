@@ -1,6 +1,7 @@
 package rs.tapizlms.app.ui.components
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -19,7 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,6 +34,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import rs.tapizlms.app.ui.theme.AppColors
 
 /**
@@ -54,13 +58,14 @@ fun AttendanceDonut(
     val c = AppColors
     val total = (attended + missed).coerceAtLeast(0)
     val presentRatio = if (total <= 0) 0f else (attended.toFloat() / total).coerceIn(0f, 1f)
-    val pct = (presentRatio * 100).toInt()
-
-    val animatedPresent by animateFloatAsState(
-        targetValue = presentRatio,
-        animationSpec = tween(900),
-        label = "donutPresent",
-    )
+    val reveal = remember { Animatable(0f) }
+    LaunchedEffect(attended, missed) {
+        reveal.snapTo(0f)
+        if (total > 0) {
+            reveal.animateTo(1f, tween(durationMillis = 1_100, easing = FastOutSlowInEasing))
+        }
+    }
+    val pct = (presentRatio * 100 * reveal.value).roundToInt()
 
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -77,25 +82,30 @@ fun AttendanceDonut(
                 style = Stroke(width = s, cap = StrokeCap.Round),
             )
             if (total > 0) {
-                // Absent fills the remainder (coral), drawn first/underneath.
-                drawArc(
-                    color = c.coral,
-                    startAngle = -90f, sweepAngle = 360f, useCenter = false,
-                    topLeft = topLeft, size = arcSize,
-                    style = Stroke(width = s, cap = StrokeCap.Round),
-                )
-                // Present (mint) on top, animating its sweep.
+                val revealedSweep = 360f * reveal.value
+                val presentSweep = 360f * presentRatio
+                val animatedPresentSweep = revealedSweep.coerceAtMost(presentSweep)
+                val animatedAbsentSweep = (revealedSweep - presentSweep).coerceAtLeast(0f)
+
                 drawArc(
                     color = c.mint,
-                    startAngle = -90f, sweepAngle = 360f * animatedPresent, useCenter = false,
+                    startAngle = -90f, sweepAngle = animatedPresentSweep, useCenter = false,
                     topLeft = topLeft, size = arcSize,
                     style = Stroke(width = s, cap = StrokeCap.Round),
                 )
+                if (animatedAbsentSweep > 0f) {
+                    drawArc(
+                        color = c.coral,
+                        startAngle = -90f + presentSweep, sweepAngle = animatedAbsentSweep, useCenter = false,
+                        topLeft = topLeft, size = arcSize,
+                        style = Stroke(width = s, cap = StrokeCap.Round),
+                    )
+                }
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("$pct%", style = MaterialTheme.typography.titleLarge, color = c.textPrimary, fontWeight = FontWeight.Bold)
-            Text(caption, style = MaterialTheme.typography.labelSmall, color = c.textMuted)
+            Text("$pct%", style = MaterialTheme.typography.titleMedium, color = c.textPrimary, fontWeight = FontWeight.Bold)
+            Text(caption, style = MaterialTheme.typography.labelSmall, fontSize = 9.sp, color = c.textMuted, maxLines = 1)
         }
     }
 }
@@ -119,8 +129,15 @@ fun AttendanceGauge(
 ) {
     val c = AppColors
     val clamped = ratio.coerceIn(0f, 1f)
-    val pct = (clamped * 100).toInt()
-    val animated by animateFloatAsState(targetValue = clamped, animationSpec = tween(900), label = "gauge")
+    val reveal = remember { Animatable(0f) }
+    LaunchedEffect(clamped) {
+        reveal.snapTo(0f)
+        if (clamped > 0f) {
+            reveal.animateTo(1f, tween(durationMillis = 1_100, easing = FastOutSlowInEasing))
+        }
+    }
+    val animated = clamped * reveal.value
+    val pct = (clamped * 100 * reveal.value).roundToInt()
 
     Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
         // 2:1 box holds the semicircle; the canvas height is half its width.
@@ -198,8 +215,15 @@ fun StackedAttendanceBar(
     val presentRatio = if (total <= 0) 0f else (attended.toFloat() / total).coerceIn(0f, 1f)
     val missedRatio = if (total <= 0) 0f else (missed.toFloat() / total).coerceIn(0f, 1f)
 
-    val animPresent by animateFloatAsState(presentRatio, tween(700), label = "stackPresent")
-    val animMissed by animateFloatAsState(missedRatio, tween(700), label = "stackMissed")
+    val reveal = remember { Animatable(0f) }
+    LaunchedEffect(attended, missed) {
+        reveal.snapTo(0f)
+        if (total > 0) {
+            reveal.animateTo(1f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
+        }
+    }
+    val animPresent = presentRatio * reveal.value
+    val animMissed = missedRatio * reveal.value
 
     Box(
         modifier = modifier

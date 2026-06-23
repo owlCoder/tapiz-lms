@@ -35,14 +35,10 @@ import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsViewModel
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.InlineSearchField
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
-import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SkeletonList
+import rs.tapizlms.app.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlms.app.ui.theme.AppColors
 
 /**
@@ -54,10 +50,10 @@ import rs.tapizlms.app.ui.theme.AppColors
 @Composable
 fun AssistantAttendancePickerScreen(
     onOpenSubject: (Subject) -> Unit,
-    onShowHelp: (HelpInfo) -> Unit,
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     var query by remember { mutableStateOf("") }
     val filtered = remember(state.active, query) {
         if (query.isBlank()) state.active
@@ -68,14 +64,9 @@ fun AssistantAttendancePickerScreen(
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
       Box(Modifier.fillMaxSize()) {
-        // Own (screen-local) haze source so the sticky header can frost-blur the
-    // list: on these tab routes the scaffold already tags the NavHost as a
-    // source for the chrome state, and a header inside that subtree can't sample
-    // itself — a dedicated local state keeps the header a sibling of its source.
-    val hazeState = remember { HazeState() }
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(hazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -131,23 +122,6 @@ fun AssistantAttendancePickerScreen(
                 }
             }
         }
-        StickyPageHeader(
-            hazeState = hazeState,
-            title = "Prisustvo",
-            subtitle = "Izaberi predmet za sesije i QR",
-            modifier = Modifier.align(Alignment.TopCenter),
-            trailing = {
-                HelpButton(onClick = {
-                    onShowHelp(
-                        HelpInfo(
-                            "Prisustvo",
-                            "Izaberi predmet, pa generiši QR kod koji studenti skeniraju, ili ručno " +
-                                "evidentiraj prisustvo po sesiji. Prisustvo se vodi po predmetu.",
-                        ),
-                    )
-                })
-            },
-        )
       }
     }
 }
