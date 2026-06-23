@@ -37,27 +37,25 @@ import rs.tapizlms.app.ui.theme.Motion
 data class HelpInfo(val title: String, val message: String)
 
 /**
- * The "?" trigger — a transparent circle with a theme-aware neutral ring and
- * glyph (dark on light, light on dark; both [AppColors.textPrimary], not the
- * primary accent). Pair it with a [HelpTooltipOverlay] rendered above the
- * blurred content.
+ * The borderless "?" trigger. Its transparent circular touch target is larger
+ * than the glyph, so it stays easy to tap without competing with the page title.
+ * Pair it with a [HelpTooltipOverlay] rendered above the blurred content.
  */
 @Composable
 fun HelpButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(30.dp)
+            .size(40.dp)
             .pressScale()
             .clip(CircleShape)
-            .border(1.dp, AppColors.textPrimary, CircleShape)
             .clickableNoRipple(onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             Icons.Outlined.QuestionMark,
             contentDescription = "Pomoć",
-            tint = AppColors.textPrimary,
-            modifier = Modifier.size(15.dp),
+            tint = AppColors.textSecondary,
+            modifier = Modifier.size(18.dp),
         )
     }
 }

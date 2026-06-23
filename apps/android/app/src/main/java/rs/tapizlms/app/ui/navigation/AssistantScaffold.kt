@@ -71,6 +71,7 @@ internal fun AssistantScaffold(
     val tabs = remember { tabsFor(UserRole.Assistant) }
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
+    val pageHeader = assistantTabPageHeader(currentRoute)
     var dashboardOverlayOpen by remember { mutableStateOf(false) }
     val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
     val chromeHazeState = remember { HazeState() }
@@ -142,19 +143,16 @@ internal fun AssistantScaffold(
             composable(Routes.A_SUBJECTS) {
                 AssistantSubjectsScreen(
                     onOpenSubject = { openSubject(it.id, it.name) },
-                    onShowHelp = { helpInfo = it },
                 )
             }
             composable(Routes.A_ATTENDANCE) {
                 AssistantAttendancePickerScreen(
                     onOpenSubject = { navController.navigate(Routes.assistantSubjectAttendance(it.id, it.name)) },
-                    onShowHelp = { helpInfo = it },
                 )
             }
             composable(Routes.A_SETTINGS) {
                 AssistantSettingsScreen(
                     onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
-                    onShowHelp = { helpInfo = it },
                 )
             }
 
@@ -239,6 +237,15 @@ internal fun AssistantScaffold(
 
             slideComposable(Routes.A_ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
             // (Security is now a bottom-sheet overlay opened from the Profile sheet.)
+        }
+
+        pageHeader?.let {
+            ScaffoldTabPageHeader(
+                spec = it,
+                hazeState = chromeHazeState,
+                onShowHelp = { info -> helpInfo = info },
+                modifier = Modifier.align(Alignment.TopCenter).blur(backdropBlur),
+            )
         }
 
         if (showBar) {

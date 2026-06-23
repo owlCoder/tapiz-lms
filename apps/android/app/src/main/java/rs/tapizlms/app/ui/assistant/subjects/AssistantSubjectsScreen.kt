@@ -41,26 +41,22 @@ import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.InlineSearchField
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
-import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SegmentTab
 import rs.tapizlms.app.ui.components.SegmentedTabs
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StatusChip
+import rs.tapizlms.app.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlms.app.ui.theme.AppColors
 
 @Composable
 fun AssistantSubjectsScreen(
     onOpenSubject: (Subject) -> Unit,
-    onShowHelp: (HelpInfo) -> Unit,
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
     val showArchived = tab == 1
@@ -76,14 +72,9 @@ fun AssistantSubjectsScreen(
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
       Box(Modifier.fillMaxSize()) {
-        // Own (screen-local) haze source so the sticky header can frost-blur the
-    // list: on these tab routes the scaffold already tags the NavHost as a
-    // source for the chrome state, and a header inside that subtree can't sample
-    // itself — a dedicated local state keeps the header a sibling of its source.
-    val hazeState = remember { HazeState() }
         LazyColumn(
-            modifier = Modifier.fillMaxSize().hazeSource(hazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -134,23 +125,6 @@ fun AssistantSubjectsScreen(
                 }
             }
         }
-        StickyPageHeader(
-            hazeState = hazeState,
-            title = "Predmeti",
-            subtitle = "Tvoji predmeti i studenti",
-            modifier = Modifier.align(Alignment.TopCenter),
-            trailing = {
-                HelpButton(onClick = {
-                    onShowHelp(
-                        HelpInfo(
-                            "Predmeti",
-                            "Prebacuj između aktivnih i arhiviranih predmeta. Dodirni predmet za " +
-                                "roster, prisustvo, poene i analitiku. Koristi pretragu da brzo nađeš predmet.",
-                        ),
-                    )
-                })
-            },
-        )
       }
     }
 }

@@ -459,15 +459,24 @@ private fun SubjectTurnoutRow(t: SubjectTurnout, onClick: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                t.subject.name,
-                style = MaterialTheme.typography.titleMedium,
-                color = AppColors.textPrimary,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                modifier = Modifier.weight(1f),
-            )
-            Text("$pct%", style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    t.subject.name,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                )
+                if (t.subject.academicYear.isNotBlank()) {
+                    Text(
+                        t.subject.academicYear,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AppColors.textMuted,
+                        maxLines = 1,
+                    )
+                }
+            }
+            Text("$pct%", style = MaterialTheme.typography.titleSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
         }
         StackedAttendanceBar(attended = t.present, missed = t.absent)
     }

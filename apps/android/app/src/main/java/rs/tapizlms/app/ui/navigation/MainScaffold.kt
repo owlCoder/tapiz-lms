@@ -102,6 +102,7 @@ private fun StudentScaffold(
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in studentTabs.map { it.route }
+    val pageHeader = studentTabPageHeader(currentRoute)
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
 
@@ -182,8 +183,16 @@ private fun StudentScaffold(
             },
             onOpenSearch = { searchOpen = true },
             onOpenProfile = { profileOpen = true },
-            onShowHelp = { helpInfo = it },
         )
+
+        pageHeader?.let {
+            ScaffoldTabPageHeader(
+                spec = it,
+                hazeState = chromeHazeState,
+                onShowHelp = { info -> helpInfo = info },
+                modifier = Modifier.align(Alignment.TopCenter).blur(backdropBlur),
+            )
+        }
 
         if (showBar) {
             // Floating pill nav bar above the system gesture area.

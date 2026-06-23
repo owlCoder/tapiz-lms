@@ -10,21 +10,15 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpInfo
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeSource
-import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SettingsNavRow
 import rs.tapizlms.app.ui.components.ThemePickerCard
+import rs.tapizlms.app.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlms.app.ui.gating.LocalEntitlements
 import rs.tapizlms.app.ui.theme.ThemeViewModel
 
@@ -37,21 +31,16 @@ import rs.tapizlms.app.ui.theme.ThemeViewModel
 @Composable
 fun AssistantSettingsScreen(
     onOpenAbout: () -> Unit,
-    onShowHelp: (HelpInfo) -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
+    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     val entitlements = LocalEntitlements.current
 
     Box(Modifier.fillMaxSize()) {
-    // Own (screen-local) haze source so the sticky header can frost-blur the
-    // list: on these tab routes the scaffold already tags the NavHost as a
-    // source for the chrome state, and a header inside that subtree can't sample
-    // itself — a dedicated local state keeps the header a sibling of its source.
-    val hazeState = remember { HazeState() }
     LazyColumn(
-        modifier = Modifier.fillMaxSize().hazeSource(hazeState),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         // Appearance — shared theme picker (icon + label), identical to the student.
@@ -66,22 +55,5 @@ fun AssistantSettingsScreen(
         item { SectionHeader("Više", Icons.Outlined.Info) }
         item { SettingsNavRow(Icons.Outlined.Info, "O aplikaciji", "Verzija i informacije", onOpenAbout) }
     }
-    StickyPageHeader(
-            hazeState = hazeState,
-        title = "Postavke",
-        subtitle = "Izgled i licenca",
-        modifier = Modifier.align(Alignment.TopCenter),
-        trailing = {
-            HelpButton(onClick = {
-                onShowHelp(
-                    HelpInfo(
-                        "Postavke",
-                        "Menjaš temu (svetla/tamna/sistemska) i vidiš svoju licencu. Lozinku, 2FA i " +
-                            "odjavu otvaraš na profilu (avatar gore desno na početnoj).",
-                    ),
-                )
-            })
-        },
-    )
     }
 }
