@@ -107,7 +107,7 @@ fun AssistantSubjectDetailScreen(
     val archived = subject?.isActive == false
     val year = subject?.academicYear.orEmpty()
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (editOpen || archiveConfirmOpen) 14.dp else 0.dp,
+        targetValue = if (editOpen || archiveConfirmOpen || documentsOpen) 14.dp else 0.dp,
         animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
         label = "subjectEditBackdropBlur",
     )
@@ -237,6 +237,10 @@ fun AssistantSubjectDetailScreen(
         mine = state.documents?.mine,
         shared = state.documents?.shared,
         onDismiss = { documentsOpen = false },
+        onRenameDocument = vm::renameDocument,
+        onDeleteDocument = vm::deleteDocument,
+        onRenameFolder = vm::renameFolder,
+        onDeleteFolder = vm::deleteFolder,
     )
     EditSubjectSheet(
         visible = editOpen,

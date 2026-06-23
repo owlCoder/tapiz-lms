@@ -5,6 +5,8 @@ import rs.tapizlms.app.core.TtlCache
 import rs.tapizlms.app.core.apiCall
 import rs.tapizlms.app.data.local.OfflineCache
 import rs.tapizlms.app.data.model.DocumentTree
+import rs.tapizlms.app.data.model.RenameDocumentRequest
+import rs.tapizlms.app.data.model.RenameFolderRequest
 import rs.tapizlms.app.data.remote.TapizApi
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -40,6 +42,31 @@ class DocumentRepository @Inject constructor(
     /** Marks all shared documents as seen (clears the badge). */
     suspend fun markSeen(): Outcome<Unit> =
         apiCall { api.markSharedDocumentsSeen() }.toUnit()
+
+    /** Rename a document (only owner/edit permission); invalidates the subject tree. */
+    suspend fun renameDocument(subjectId: Int, documentId: Int, title: String): Outcome<Unit> =
+        apiCall { api.renameDocument(documentId, RenameDocumentRequest(title)) }.toUnit().alsoInvalidate(subjectId)
+
+    /** Delete a document (only owner); invalidates the subject tree. */
+    suspend fun deleteDocument(subjectId: Int, documentId: Int): Outcome<Unit> =
+        apiCall { api.deleteDocument(documentId) }.toUnit().alsoInvalidate(subjectId)
+
+    /** Rename a folder (only owner/edit permission); invalidates the subject tree. */
+    suspend fun renameFolder(subjectId: Int, folderId: Int, name: String): Outcome<Unit> =
+        apiCall { api.renameDocumentFolder(folderId, RenameFolderRequest(name)) }.toUnit().alsoInvalidate(subjectId)
+
+    /** Delete a folder and its contents (only owner); invalidates the subject tree. */
+    suspend fun deleteFolder(subjectId: Int, folderId: Int): Outcome<Unit> =
+        apiCall { api.deleteDocumentFolder(folderId) }.toUnit().alsoInvalidate(subjectId)
+
+    /** Drop the cached tree for a subject after a mutation so the next read refetches. */
+    private suspend fun <T> Outcome<T>.alsoInvalidate(subjectId: Int): Outcome<T> {
+        if (this is Outcome.Success) {
+            treeCache.invalidate(subjectId)
+            offlineCache.invalidate("documents:tree:$subjectId")
+        }
+        return this
+    }
 
     override suspend fun clearCache() = treeCache.clear()
 }

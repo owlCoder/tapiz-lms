@@ -11,13 +11,17 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.SettingsNavRow
@@ -32,10 +36,13 @@ fun SettingsScreen(
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
+    // Same haze pipeline as Home: the list is the blur source, the sticky header
+    // samples it (falls back to a local state if the scaffold didn't provide one).
+    val hazeState = LocalChromeHazeState.current ?: remember { HazeState() }
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp,
         ),
@@ -74,6 +81,7 @@ fun SettingsScreen(
         title = "Postavke",
         subtitle = "Prilagodi aplikaciju svom ritmu",
         modifier = Modifier.align(Alignment.TopCenter),
+        hazeState = hazeState,
         trailing = {
             HelpButton(onClick = {
                 onShowHelp(

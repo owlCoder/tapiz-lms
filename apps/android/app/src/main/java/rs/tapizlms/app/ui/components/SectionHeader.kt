@@ -82,16 +82,24 @@ fun PageHeader(
     }
 }
 
-/** Fixed blurred header for root tab pages. It intentionally has no back action. */
+/**
+ * Fixed blurred header for root tab pages. It intentionally has no back action.
+ * Pass [hazeState] (the same one the page's scroll list is tagged with via
+ * `hazeSource`) so the header frost-blurs the content scrolling underneath; when
+ * null it falls back to `LocalChromeHazeState`, then to a solid gradient scrim.
+ * The scrim is a little taller than the title block so the blur fades out with a
+ * bottom gap rather than cutting hard at the first row of content.
+ */
 @Composable
 fun StickyPageHeader(
     title: String,
     subtitle: String,
     modifier: Modifier = Modifier,
     trailing: (@Composable () -> Unit)? = null,
+    hazeState: dev.chrisbanes.haze.HazeState? = null,
 ) {
-    Box(modifier = modifier.fillMaxWidth().height(136.dp)) {
-        TopBarScrim(modifier = Modifier.fillMaxWidth(), height = 136.dp)
+    Box(modifier = modifier.fillMaxWidth().height(148.dp)) {
+        TopBarScrim(modifier = Modifier.fillMaxWidth(), height = 148.dp, hazeState = hazeState)
         PageHeader(
             title = title,
             subtitle = subtitle,
@@ -99,7 +107,7 @@ fun StickyPageHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp)
+                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp)
                 .zIndex(2f),
         )
     }

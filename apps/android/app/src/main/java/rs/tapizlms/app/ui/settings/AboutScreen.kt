@@ -83,7 +83,7 @@ fun AboutScreen(onBack: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 136.dp, bottom = 40.dp,
+            start = 20.dp, end = 20.dp, top = 116.dp, bottom = 40.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -170,12 +170,12 @@ fun AboutScreen(onBack: () -> Unit) {
             )
         }
     }
-    TopBarScrim(Modifier.align(Alignment.TopCenter), height = 120.dp, hazeState = headerHazeState)
+    TopBarScrim(Modifier.align(Alignment.TopCenter), height = 104.dp, hazeState = headerHazeState)
     AppTopBar(
         onBack = onBack,
         title = "O aplikaciji",
         insetTop = true,
-        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+        modifier = Modifier.padding(horizontal = 20.dp),
     )
     }
 }

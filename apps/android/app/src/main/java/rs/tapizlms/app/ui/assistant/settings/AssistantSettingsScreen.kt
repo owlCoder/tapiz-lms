@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
@@ -18,6 +19,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SettingsNavRow
@@ -41,8 +45,9 @@ fun AssistantSettingsScreen(
     val entitlements = LocalEntitlements.current
 
     Box(Modifier.fillMaxSize()) {
+    val hazeState = LocalChromeHazeState.current ?: remember { HazeState() }
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -59,6 +64,7 @@ fun AssistantSettingsScreen(
         item { SettingsNavRow(Icons.Outlined.Info, "O aplikaciji", "Verzija i informacije", onOpenAbout) }
     }
     StickyPageHeader(
+            hazeState = hazeState,
         title = "Postavke",
         subtitle = "Izgled i licenca",
         modifier = Modifier.align(Alignment.TopCenter),

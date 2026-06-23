@@ -18,6 +18,8 @@ import rs.tapizlms.app.data.model.LoginResponse
 import rs.tapizlms.app.data.model.PlanCatalog
 import rs.tapizlms.app.data.model.Material
 import rs.tapizlms.app.data.model.DocumentTree
+import rs.tapizlms.app.data.model.RenameDocumentRequest
+import rs.tapizlms.app.data.model.RenameFolderRequest
 import rs.tapizlms.app.data.model.PostAttachmentUrl
 import rs.tapizlms.app.data.model.PostSummary
 import rs.tapizlms.app.data.model.SharedUnseenCount
@@ -248,6 +250,18 @@ interface TapizApi {
 
     @POST("documents/shared/seen")
     suspend fun markSharedDocumentsSeen(): MessageResponse
+
+    @PATCH("documents/{id}")
+    suspend fun renameDocument(@Path("id") id: Int, @Body body: RenameDocumentRequest): MessageResponse
+
+    @DELETE("documents/{id}")
+    suspend fun deleteDocument(@Path("id") id: Int): MessageResponse
+
+    @PATCH("document-folders/{id}")
+    suspend fun renameDocumentFolder(@Path("id") id: Int, @Body body: RenameFolderRequest): MessageResponse
+
+    @DELETE("document-folders/{id}")
+    suspend fun deleteDocumentFolder(@Path("id") id: Int): MessageResponse
 
     // ---- Forms (subject-linked, student-facing) ----
     @GET("forms/subject/{subjectId}/open")

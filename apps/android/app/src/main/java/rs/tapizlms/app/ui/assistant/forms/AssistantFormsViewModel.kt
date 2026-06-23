@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.data.model.FormDetail
 import rs.tapizlms.app.data.model.FormResponseStats
+import rs.tapizlms.app.data.model.FormResponses
 import rs.tapizlms.app.data.model.FormSummary
 import rs.tapizlms.app.data.repository.AssistantReadRepository
 import javax.inject.Inject
@@ -50,8 +51,11 @@ data class FormDetailUiState(
     val locked: Boolean = false,    // plan doesn't include 'forms' (403)
     val error: String? = null,
     val form: FormDetail? = null,
+    val responses: FormResponses? = null,
     val stats: FormResponseStats? = null,
-)
+) {
+    val responseCount: Int get() = responses?.responses?.size ?: 0
+}
 
 @HiltViewModel
 class AssistantFormDetailViewModel @Inject constructor(
@@ -83,6 +87,9 @@ class AssistantFormDetailViewModel @Inject constructor(
                     } else {
                         _state.update { it.copy(loading = false, error = r.message) }
                     }
+            }
+            (repo.formResponses(formId) as? Outcome.Success)?.let { ok ->
+                _state.update { it.copy(responses = ok.data) }
             }
             (repo.formResponseStats(formId) as? Outcome.Success)?.let { ok ->
                 _state.update { it.copy(stats = ok.data) }
