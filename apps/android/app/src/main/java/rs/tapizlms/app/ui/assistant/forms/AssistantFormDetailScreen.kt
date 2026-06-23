@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
@@ -23,7 +24,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,16 +35,27 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 
+import androidx.compose.material.icons.automirrored.outlined.ListAlt
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Inbox
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import rs.tapizlms.app.core.DateFormat
+import rs.tapizlms.app.data.model.FormQuestion
 import rs.tapizlms.app.data.model.FormQuestionStat
+import rs.tapizlms.app.data.model.FormResponse
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
+import rs.tapizlms.app.ui.components.SegmentTab
+import rs.tapizlms.app.ui.components.SegmentedTabs
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.theme.AppColors
 
@@ -53,6 +68,8 @@ fun AssistantFormDetailScreen(
 ) {
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
+    // 0 = Odgovori (raw responses, default), 1 = Statistika (aggregates).
+    var tab by rememberSaveable(formId) { mutableIntStateOf(0) }
 
     LaunchedEffect(formId) { vm.bind(formId) }
 
@@ -79,18 +96,80 @@ fun AssistantFormDetailScreen(
                     )
                 }
             } else {
-                val stats = state.stats?.questions.orEmpty()
-                if (stats.isEmpty()) {
-                    item { EmptyState("Nema odgovora", "Statistika će se pojaviti kada stignu odgovori.", icon = Icons.AutoMirrored.Outlined.Assignment) }
+                item {
+                    SegmentedTabs(
+                        tabs = listOf(
+                            SegmentTab("Odgovori", Icons.AutoMirrored.Outlined.ListAlt, count = state.responseCount),
+                            SegmentTab("Statistika", Icons.Outlined.BarChart),
+                        ),
+                        selectedIndex = tab,
+                        onSelect = { tab = it },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                if (tab == 0) {
+                    val questions = state.responses?.questions.orEmpty()
+                    val responses = state.responses?.responses.orEmpty()
+                    if (responses.isEmpty()) {
+                        item { EmptyState("Nema odgovora", "Odgovori će se pojaviti kada studenti popune formu.", icon = Icons.Outlined.Inbox) }
+                    } else {
+                        itemsIndexed(responses, key = { _, r -> r.id }) { i, r ->
+                            ResponseCard(index = i, response = r, questions = questions)
+                        }
+                    }
                 } else {
-                    items(stats, key = { it.id }) { q -> QuestionStatCard(q) }
+                    val stats = state.stats?.questions.orEmpty()
+                    if (stats.isEmpty()) {
+                        item { EmptyState("Nema odgovora", "Statistika će se pojaviti kada stignu odgovori.", icon = Icons.AutoMirrored.Outlined.Assignment) }
+                    } else {
+                        items(stats, key = { it.id }) { q -> QuestionStatCard(q) }
+                    }
                 }
             }
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(onBack = onBack, title = state.form?.title ?: formTitle, subtitle = "Statistika", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        AppTopBar(
+            onBack = onBack,
+            title = state.form?.title ?: formTitle,
+            subtitle = if (tab == 0) "Odgovori" else "Statistika",
+            insetTop = true,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
     }
+}
+
+/** One submitted response: every question with this student's answer. */
+@Composable
+private fun ResponseCard(index: Int, response: FormResponse, questions: List<FormQuestion>) {
+    GlassCard(Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Odgovor #${index + 1}", style = MaterialTheme.typography.titleSmall, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                response.submittedAt?.let { Text(DateFormat.dateTime(it), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted) }
+            }
+            questions.forEach { q ->
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(q.label, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold)
+                    val values = answerStrings(response.answers[q.id.toString()])
+                    if (values.isEmpty()) {
+                        Text("Bez odgovora", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                    } else {
+                        Text(values.joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Flatten a dynamic stored answer (string or array) into display strings. */
+private fun answerStrings(value: JsonElement?): List<String> = when (value) {
+    null -> emptyList()
+    is JsonPrimitive -> value.content.takeIf { it.isNotBlank() }?.let { listOf(it) } ?: emptyList()
+    is JsonArray -> value.mapNotNull { (it as? JsonPrimitive)?.content?.takeIf { c -> c.isNotBlank() } }
+    else -> emptyList()
 }
 
 @Composable

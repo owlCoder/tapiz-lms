@@ -38,6 +38,9 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.InlineSearchField
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SkeletonList
@@ -66,8 +69,9 @@ fun AssistantAttendancePickerScreen(
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
       Box(Modifier.fillMaxSize()) {
+        val hazeState = LocalChromeHazeState.current ?: remember { HazeState() }
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().hazeSource(hazeState),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -125,6 +129,7 @@ fun AssistantAttendancePickerScreen(
             }
         }
         StickyPageHeader(
+            hazeState = hazeState,
             title = "Prisustvo",
             subtitle = "Izaberi predmet za sesije i QR",
             modifier = Modifier.align(Alignment.TopCenter),

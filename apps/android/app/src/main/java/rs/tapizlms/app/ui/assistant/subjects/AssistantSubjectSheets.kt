@@ -190,3 +190,38 @@ private fun AvailableStudentRow(student: AvailableStudent, selected: Boolean, on
         }
     }
 }
+
+/** Single-field rename sheet for a document or folder; save disabled until non-blank & changed. */
+@Composable
+fun RenameDocumentSheet(
+    visible: Boolean,
+    isFolder: Boolean,
+    current: String,
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit,
+) {
+    SheetOverlay(
+        visible = visible,
+        title = if (isFolder) "Preimenuj folder" else "Preimenuj dokument",
+        onDismiss = onDismiss,
+        heightFraction = null,
+    ) {
+        var name by remember(current) { mutableStateOf(current) }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            GlassTextField(
+                value = name,
+                onValueChange = { name = it },
+                label = if (isFolder) "Naziv foldera" else "Naziv dokumenta",
+            )
+            GlassButton(
+                text = "Sačuvaj",
+                icon = Icons.Outlined.Save,
+                enabled = name.trim().isNotBlank() && name.trim() != current.trim(),
+                onClick = { onConfirm(name.trim()) },
+            )
+        }
+    }
+}

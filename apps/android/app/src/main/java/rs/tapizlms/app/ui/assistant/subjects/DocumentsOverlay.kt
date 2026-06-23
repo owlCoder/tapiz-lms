@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,7 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.DriveFileRenameOutline
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Folder
@@ -33,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import rs.tapizlms.app.data.model.DocumentFolderNode
 import rs.tapizlms.app.data.model.DocumentNode
 import rs.tapizlms.app.data.model.DocumentTreeSide
+import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.SectionHeader
@@ -40,12 +44,23 @@ import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.AppColors
 
+/** A pending rename target (document or folder) driving the rename sheet. */
+private data class RenameTarget(val isFolder: Boolean, val id: Int, val current: String)
+/** A pending delete target driving the confirmation overlay. */
+private data class DeleteTarget(val isFolder: Boolean, val id: Int, val name: String)
+
+/** True when the caller may edit (rename) this node — owner or shared-edit. */
+private fun canEdit(permission: String?): Boolean = permission == "owner" || permission == "edit"
+/** Only the owner may delete. */
+private fun canDelete(permission: String?): Boolean = permission == "owner"
+
 /**
- * Read-only shared-documents browser for a subject. The backend returns a flat
+ * Shared-documents browser for a subject. The backend returns a flat
  * folder/document list per side (`mine` / `shared`); this overlay assembles a
  * collapsible tree (folders → nested folders → document leaves). Documents are
  * Tiptap rich-text docs edited on the web, so there is no file to download here —
- * the mobile view is a structured listing only.
+ * but owners/editors can rename, and owners can delete, straight from the phone
+ * (each action confirms first).
  */
 @Composable
 fun DocumentsOverlay(
@@ -53,7 +68,14 @@ fun DocumentsOverlay(
     mine: DocumentTreeSide?,
     shared: DocumentTreeSide?,
     onDismiss: () -> Unit,
+    onRenameDocument: (Int, String) -> Unit = { _, _ -> },
+    onDeleteDocument: (Int) -> Unit = {},
+    onRenameFolder: (Int, String) -> Unit = { _, _ -> },
+    onDeleteFolder: (Int) -> Unit = {},
 ) {
+    var renameTarget by remember { mutableStateOf<RenameTarget?>(null) }
+    var deleteTarget by remember { mutableStateOf<DeleteTarget?>(null) }
+
     SheetOverlay(visible = visible, title = "Dokumenti", onDismiss = onDismiss) {
         val isEmpty = (mine == null || (mine.folders.isEmpty() && mine.documents.isEmpty())) &&
             (shared == null || (shared.folders.isEmpty() && shared.documents.isEmpty()))
@@ -68,32 +90,80 @@ fun DocumentsOverlay(
         LazyColumn(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp),
+            contentPadding = PaddingValues(bottom = 24.dp),
         ) {
             mine?.takeIf { it.folders.isNotEmpty() || it.documents.isNotEmpty() }?.let { side ->
                 item { SectionHeader("Moji dokumenti", Icons.Outlined.Folder) }
-                item { DocumentTreeView(side) }
+                item {
+                    DocumentTreeView(
+                        side = side,
+                        onRename = { renameTarget = it },
+                        onDelete = { deleteTarget = it },
+                    )
+                }
             }
             shared?.takeIf { it.folders.isNotEmpty() || it.documents.isNotEmpty() }?.let { side ->
                 item { SectionHeader("Deljeno sa mnom", Icons.Outlined.Folder) }
-                item { DocumentTreeView(side) }
+                item {
+                    DocumentTreeView(
+                        side = side,
+                        onRename = { renameTarget = it },
+                        onDelete = { deleteTarget = it },
+                    )
+                }
             }
         }
+    }
+
+    // Rename sheet (overlay over the documents overlay).
+    renameTarget?.let { target ->
+        RenameDocumentSheet(
+            visible = true,
+            isFolder = target.isFolder,
+            current = target.current,
+            onDismiss = { renameTarget = null },
+            onConfirm = { newName ->
+                if (target.isFolder) onRenameFolder(target.id, newName) else onRenameDocument(target.id, newName)
+                renameTarget = null
+            },
+        )
+    }
+
+    // Delete confirmation (canonical destructive overlay).
+    deleteTarget?.let { target ->
+        DestructiveConfirmationOverlay(
+            visible = true,
+            title = if (target.isFolder) "Obriši folder" else "Obriši dokument",
+            message = if (target.isFolder)
+                "Folder „${target.name}\" i sav njegov sadržaj biće trajno obrisani. Ova akcija je nepovratna."
+            else
+                "Dokument „${target.name}\" biće trajno obrisan. Ova akcija je nepovratna.",
+            confirmText = "Obriši",
+            onConfirm = {
+                if (target.isFolder) onDeleteFolder(target.id) else onDeleteDocument(target.id)
+                deleteTarget = null
+            },
+            onDismiss = { deleteTarget = null },
+        )
     }
 }
 
 /** Renders one side of the tree (folders + documents), nested by parentId/folderId. */
 @Composable
-private fun DocumentTreeView(side: DocumentTreeSide) {
+private fun DocumentTreeView(
+    side: DocumentTreeSide,
+    onRename: (RenameTarget) -> Unit,
+    onDelete: (DeleteTarget) -> Unit,
+) {
     val foldersByParent = remember(side) { side.folders.sortedBy { it.sortOrder }.groupBy { it.parentId } }
     val docsByFolder = remember(side) { side.documents.sortedBy { it.sortOrder }.groupBy { it.folderId } }
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             // Root-level folders, then root-level (folderId == null) documents.
             foldersByParent[null].orEmpty().forEach { folder ->
-                FolderBranch(folder, foldersByParent, docsByFolder, depth = 0)
+                FolderBranch(folder, foldersByParent, docsByFolder, depth = 0, onRename, onDelete)
             }
-            docsByFolder[null].orEmpty().forEach { doc -> DocumentLeaf(doc, depth = 0) }
+            docsByFolder[null].orEmpty().forEach { doc -> DocumentLeaf(doc, depth = 0, onRename, onDelete) }
         }
     }
 }
@@ -104,6 +174,8 @@ private fun FolderBranch(
     foldersByParent: Map<Int?, List<DocumentFolderNode>>,
     docsByFolder: Map<Int?, List<DocumentNode>>,
     depth: Int,
+    onRename: (RenameTarget) -> Unit,
+    onDelete: (DeleteTarget) -> Unit,
 ) {
     var expanded by rememberSaveable(folder.id) { mutableStateOf(depth == 0) }
     val children = foldersByParent[folder.id].orEmpty()
@@ -129,6 +201,12 @@ private fun FolderBranch(
                 maxLines = 1,
                 modifier = Modifier.padding(start = 10.dp).weight(1f),
             )
+            NodeActions(
+                canEdit = canEdit(folder.permission),
+                canDelete = canDelete(folder.permission),
+                onRename = { onRename(RenameTarget(isFolder = true, id = folder.id, current = folder.name)) },
+                onDelete = { onDelete(DeleteTarget(isFolder = true, id = folder.id, name = folder.name.ifBlank { "Folder" })) },
+            )
             Icon(
                 if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
                 contentDescription = if (expanded) "Skupi" else "Proširi",
@@ -138,15 +216,20 @@ private fun FolderBranch(
         }
         AnimatedVisibility(visible = expanded) {
             Column {
-                children.forEach { child -> FolderBranch(child, foldersByParent, docsByFolder, depth + 1) }
-                docs.forEach { doc -> DocumentLeaf(doc, depth + 1) }
+                children.forEach { child -> FolderBranch(child, foldersByParent, docsByFolder, depth + 1, onRename, onDelete) }
+                docs.forEach { doc -> DocumentLeaf(doc, depth + 1, onRename, onDelete) }
             }
         }
     }
 }
 
 @Composable
-private fun DocumentLeaf(doc: DocumentNode, depth: Int) {
+private fun DocumentLeaf(
+    doc: DocumentNode,
+    depth: Int,
+    onRename: (RenameTarget) -> Unit,
+    onDelete: (DeleteTarget) -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -164,5 +247,36 @@ private fun DocumentLeaf(doc: DocumentNode, depth: Int) {
             maxLines = 1,
             modifier = Modifier.padding(start = 10.dp).weight(1f),
         )
+        NodeActions(
+            canEdit = canEdit(doc.permission),
+            canDelete = canDelete(doc.permission),
+            onRename = { onRename(RenameTarget(isFolder = false, id = doc.id, current = doc.title)) },
+            onDelete = { onDelete(DeleteTarget(isFolder = false, id = doc.id, name = doc.title.ifBlank { "Dokument" })) },
+        )
+    }
+}
+
+/** Trailing rename/delete icon buttons, shown only for permitted nodes. */
+@Composable
+private fun NodeActions(
+    canEdit: Boolean,
+    canDelete: Boolean,
+    onRename: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    if (!canEdit && !canDelete) return
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        if (canEdit) {
+            Box(
+                modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).clickableNoRipple(onRename),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.DriveFileRenameOutline, contentDescription = "Preimenuj", tint = AppColors.textMuted, modifier = Modifier.size(18.dp)) }
+        }
+        if (canDelete) {
+            Box(
+                modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).clickableNoRipple(onDelete),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.Delete, contentDescription = "Obriši", tint = AppColors.coral, modifier = Modifier.size(18.dp)) }
+        }
     }
 }

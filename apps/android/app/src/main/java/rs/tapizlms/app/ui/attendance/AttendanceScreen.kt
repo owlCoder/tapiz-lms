@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -46,6 +47,9 @@ import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.StackedAttendanceBar
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SkeletonList
@@ -67,8 +71,9 @@ fun AttendanceScreen(
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     Box(Modifier.fillMaxSize()) {
+    val hazeState = LocalChromeHazeState.current ?: remember { HazeState() }
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp,
         ),
@@ -140,6 +145,7 @@ fun AttendanceScreen(
         }
     }
     StickyPageHeader(
+            hazeState = hazeState,
         title = "Prisustvo",
         subtitle = "Check-in i pregled dolazaka",
         modifier = Modifier.align(Alignment.TopCenter),

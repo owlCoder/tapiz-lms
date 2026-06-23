@@ -53,3 +53,11 @@ data class DocumentNode(
 data class SharedUnseenCount(
     val count: Int = 0,
 )
+
+/** Body for `PATCH /documents/:id` — rename a document. */
+@Serializable
+data class RenameDocumentRequest(val title: String)
+
+/** Body for `PATCH /document-folders/:id` — rename a folder. */
+@Serializable
+data class RenameFolderRequest(val name: String)

@@ -112,6 +112,29 @@ class AssistantSubjectDetailViewModel @Inject constructor(
 
     fun consumeMessage() = _state.update { it.copy(message = null) }
 
+    // ── Shared-document mutations (rename / delete) ──────────────────────────
+    fun renameDocument(documentId: Int, title: String) = mutate("Dokument preimenovan") {
+        documentRepo.renameDocument(subjectId, documentId, title).also { if (it is Outcome.Success) reloadDocuments() }
+    }
+
+    fun deleteDocument(documentId: Int) = mutate("Dokument obrisan") {
+        documentRepo.deleteDocument(subjectId, documentId).also { if (it is Outcome.Success) reloadDocuments() }
+    }
+
+    fun renameFolder(folderId: Int, name: String) = mutate("Folder preimenovan") {
+        documentRepo.renameFolder(subjectId, folderId, name).also { if (it is Outcome.Success) reloadDocuments() }
+    }
+
+    fun deleteFolder(folderId: Int) = mutate("Folder obrisan") {
+        documentRepo.deleteFolder(subjectId, folderId).also { if (it is Outcome.Success) reloadDocuments() }
+    }
+
+    private suspend fun reloadDocuments() {
+        (documentRepo.tree(subjectId) as? Outcome.Success)?.let { ok ->
+            _state.update { it.copy(documents = ok.data) }
+        }
+    }
+
     fun save(req: UpdateSubjectRequest) = mutate("Predmet sačuvan") { repo.updateSubject(subjectId, req).toUnit() }
 
     fun archive(onArchived: () -> Unit) = mutate("Predmet arhiviran", onDone = onArchived) { repo.archiveSubject(subjectId) }
