@@ -17,6 +17,14 @@ import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
 import rs.tapizlms.app.data.model.PlanCatalog
 import rs.tapizlms.app.data.model.Material
+import rs.tapizlms.app.data.model.DocumentTree
+import rs.tapizlms.app.data.model.PostAttachmentUrl
+import rs.tapizlms.app.data.model.PostSummary
+import rs.tapizlms.app.data.model.SharedUnseenCount
+import rs.tapizlms.app.data.model.StudentFormResponse
+import rs.tapizlms.app.data.model.StudentFormSubmitRequest
+import rs.tapizlms.app.data.model.StudentFormSummary
+import rs.tapizlms.app.data.model.StudentFormView
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.MyAttendanceResponse
 import rs.tapizlms.app.data.model.BookSlotRequest
@@ -218,6 +226,42 @@ interface TapizApi {
 
     @GET("knowledge/attempts/{attemptId}/result")
     suspend fun quizAttemptResult(@Path("attemptId") attemptId: Int): AttemptResult
+
+    // ---- Posts (subject announcements) ----
+    @GET("posts/subject/{subjectId}")
+    suspend fun subjectPosts(
+        @Path("subjectId") subjectId: Int,
+        @Query("page") page: Int = 1,
+        @Query("limit") limit: Int = 50,
+    ): List<PostSummary>
+
+    /** Returns a signed `{ url }` to open the attachment (not a stream). */
+    @GET("posts/attachments/{attachmentId}/download")
+    suspend fun postAttachmentUrl(@Path("attachmentId") attachmentId: Int): PostAttachmentUrl
+
+    // ---- Documents (assistant shared docs, read-only on mobile) ----
+    @GET("documents/subject/{subjectId}/tree")
+    suspend fun documentTree(@Path("subjectId") subjectId: Int): DocumentTree
+
+    @GET("documents/shared/unseen-count")
+    suspend fun unseenSharedDocuments(): SharedUnseenCount
+
+    @POST("documents/shared/seen")
+    suspend fun markSharedDocumentsSeen(): MessageResponse
+
+    // ---- Forms (subject-linked, student-facing) ----
+    @GET("forms/subject/{subjectId}/open")
+    suspend fun openSubjectForms(@Path("subjectId") subjectId: Int): List<StudentFormSummary>
+
+    @GET("forms/{id}/student-view")
+    suspend fun studentFormView(@Path("id") id: Int): StudentFormView
+
+    /** The student's own response, or null when not yet submitted. */
+    @GET("forms/{id}/my-response")
+    suspend fun myFormResponse(@Path("id") id: Int): StudentFormResponse?
+
+    @POST("forms/{id}/submit-auth")
+    suspend fun submitFormAuth(@Path("id") id: Int, @Body body: StudentFormSubmitRequest): MessageResponse
 
     // ---- Plan / license (feature gating) ----
     @GET("plan/catalog")

@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Group
@@ -78,6 +79,7 @@ fun AssistantSubjectDetailScreen(
     onOpenAttendance: (year: String) -> Unit,
     onOpenAnalytics: () -> Unit,
     onAnalyticsLocked: () -> Unit,
+    onDocumentsLocked: () -> Unit,
     vm: AssistantSubjectDetailViewModel = hiltViewModel(),
 ) {
     val headerHazeState = remember { HazeState() }
@@ -87,6 +89,7 @@ fun AssistantSubjectDetailScreen(
     val analyticsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS)
     var editOpen by remember { mutableStateOf(false) }
     var archiveConfirmOpen by remember { mutableStateOf(false) }
+    var documentsOpen by remember { mutableStateOf(false) }
 
 
     LaunchedEffect(subjectId) { vm.bind(subjectId, subjectName) }
@@ -97,7 +100,8 @@ fun AssistantSubjectDetailScreen(
     }
 
     BackHandler(enabled = archiveConfirmOpen) { archiveConfirmOpen = false }
-    BackHandler(enabled = editOpen && !archiveConfirmOpen) { editOpen = false }
+    BackHandler(enabled = documentsOpen && !archiveConfirmOpen) { documentsOpen = false }
+    BackHandler(enabled = editOpen && !archiveConfirmOpen && !documentsOpen) { editOpen = false }
 
     val subject = state.subject
     val archived = subject?.isActive == false
@@ -202,6 +206,19 @@ fun AssistantSubjectDetailScreen(
             item {
                 ViewRow(Icons.Outlined.BarChart, "Analitika", "Grafici prisustva", unlocked = analyticsUnlocked, onClick = onOpenAnalytics, onLocked = onAnalyticsLocked)
             }
+            item {
+                // Read-only browser for the subject's shared documents (gated
+                // 'documents'); the badge counts documents newly shared with me.
+                ViewRow(
+                    Icons.Outlined.Description,
+                    "Dokumenti",
+                    "Deljeni dokumenti predmeta",
+                    unlocked = !state.documentsLocked,
+                    onClick = { vm.markDocumentsSeen(); documentsOpen = true },
+                    onLocked = onDocumentsLocked,
+                    count = state.unseenDocuments.takeIf { it > 0 },
+                )
+            }
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
@@ -215,6 +232,12 @@ fun AssistantSubjectDetailScreen(
         )
     }
 
+    DocumentsOverlay(
+        visible = documentsOpen,
+        mine = state.documents?.mine,
+        shared = state.documents?.shared,
+        onDismiss = { documentsOpen = false },
+    )
     EditSubjectSheet(
         visible = editOpen,
         subject = subject,

@@ -37,6 +37,23 @@ class AttachmentDownloader @Inject constructor(
         }
     }
 
+    /**
+     * Opens a remote [url] in an external viewer/browser. Used for resources the
+     * backend exposes as a signed URL (e.g. post attachments) rather than a
+     * streamed body. Returns false if nothing can open it.
+     */
+    fun openUrl(url: String): Boolean {
+        return try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     /** Opens [file] in an external viewer. Returns false if nothing can open it. */
     fun open(file: File, mimeType: String?): Boolean {
         return try {

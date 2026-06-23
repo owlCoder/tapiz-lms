@@ -14,6 +14,8 @@ import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.data.model.AttemptQuestion
 import rs.tapizlms.app.data.model.AttemptResult
 import rs.tapizlms.app.data.repository.QuizRepository
+import java.time.Instant
+import java.time.OffsetDateTime
 import javax.inject.Inject
 
 data class QuizAttemptUiState(
@@ -27,13 +29,18 @@ data class QuizAttemptUiState(
     val answers: Map<Int, List<Int>> = emptyMap(),
     val submitting: Boolean = false,
     val result: AttemptResult? = null,
+    // Countdown — null for untimed quizzes (no expiresAt). Recomputed from the
+    // server deadline each tick so it stays drift-safe across pauses/process gaps.
+    val totalSeconds: Long? = null,
+    val remainingSeconds: Long? = null,
 ) {
     val answeredCount: Int get() = answers.count { it.value.isNotEmpty() }
 }
 
 /**
- * Drives one quiz attempt: start → answer (with debounced draft autosave) →
- * submit → result. Single responsibility — owns only the attempt lifecycle.
+ * Drives one quiz attempt: start → answer (with debounced draft autosave + a
+ * crash-safe local mirror) → submit → result. Owns the attempt lifecycle and the
+ * countdown timer; auto-submits when the server deadline elapses.
  */
 @HiltViewModel
 class QuizAttemptViewModel @Inject constructor(
@@ -44,22 +51,38 @@ class QuizAttemptViewModel @Inject constructor(
     val state: StateFlow<QuizAttemptUiState> = _state.asStateFlow()
 
     private var draftJob: Job? = null
+    private var timerJob: Job? = null
+
+    /** Absolute deadline (epoch millis) parsed from `expiresAt`, null when untimed. */
+    private var deadlineMillis: Long? = null
 
     fun start(quizId: Int) {
         if (_state.value.attemptId != 0 || _state.value.starting) return
         _state.update { it.copy(loading = true, starting = true, error = null) }
         viewModelScope.launch {
             when (val r = repo.startAttempt(quizId)) {
-                is Outcome.Success -> _state.update {
-                    it.copy(
-                        loading = false, starting = false,
-                        attemptId = r.data.attemptId,
-                        title = r.data.title,
-                        questions = r.data.questions,
-                        // Resume any saved draft answers.
-                        answers = r.data.draftAnswers.mapKeys { e -> e.key.toIntOrNull() ?: -1 }
-                            .filterKeys { k -> k >= 0 },
-                    )
+                is Outcome.Success -> {
+                    val attemptId = r.data.attemptId
+                    // Merge server draft with the local crash-resume mirror. We take the
+                    // union of question ids; on a per-question conflict the server wins
+                    // (it's authoritative and already debounce-persisted). The local
+                    // mirror only fills gaps the last server save hadn't captured yet.
+                    val serverAnswers = r.data.draftAnswers.mapKeys { e -> e.key.toIntOrNull() ?: -1 }
+                        .filterKeys { k -> k >= 0 }
+                    val localAnswers = repo.loadLocalDraft(attemptId)
+                    val merged = (localAnswers + serverAnswers)
+
+                    deadlineMillis = parseEpochMillis(r.data.expiresAt)
+                    _state.update {
+                        it.copy(
+                            loading = false, starting = false,
+                            attemptId = attemptId,
+                            title = r.data.title,
+                            questions = r.data.questions,
+                            answers = merged,
+                        )
+                    }
+                    startTimer()
                 }
                 is Outcome.Failure -> _state.update { it.copy(loading = false, starting = false, error = r.message) }
             }
@@ -68,14 +91,20 @@ class QuizAttemptViewModel @Inject constructor(
 
     /** Toggle an option for a question (single/truefalse replace; multiple toggles). */
     fun selectOption(question: AttemptQuestion, optionId: Int) {
+        lateinit var nextAnswers: Map<Int, List<Int>>
         _state.update { s ->
             val current = s.answers[question.id].orEmpty()
             val next = when (question.type) {
                 "multiple" -> if (optionId in current) current - optionId else current + optionId
                 else -> listOf(optionId)
             }
-            s.copy(answers = s.answers + (question.id to next))
+            nextAnswers = s.answers + (question.id to next)
+            s.copy(answers = nextAnswers)
         }
+        // Crash-safe local mirror written immediately (survives a crash before the
+        // 1.5s server autosave), then the debounced server save.
+        val attemptId = _state.value.attemptId
+        viewModelScope.launch { repo.saveLocalDraft(attemptId, nextAnswers) }
         scheduleDraftSave()
     }
 
@@ -89,9 +118,30 @@ class QuizAttemptViewModel @Inject constructor(
         }
     }
 
+    /** Ticks once a second, recomputing remaining from the absolute deadline. */
+    private fun startTimer() {
+        val deadline = deadlineMillis ?: return
+        // Total is the full window at the moment we start observing (used by the UI
+        // for relative urgency); remaining is always recomputed from the deadline.
+        val total = ((deadline - System.currentTimeMillis()) / 1000).coerceAtLeast(0)
+        timerJob?.cancel()
+        timerJob = viewModelScope.launch {
+            while (true) {
+                val remaining = ((deadline - System.currentTimeMillis()) / 1000).coerceAtLeast(0)
+                _state.update { it.copy(remainingSeconds = remaining, totalSeconds = total) }
+                if (remaining <= 0L) {
+                    submit() // guarded against double-submit
+                    break
+                }
+                delay(1000)
+            }
+        }
+    }
+
     fun submit() {
         val s = _state.value
-        if (s.submitting || s.attemptId == 0) return
+        if (s.submitting || s.result != null || s.attemptId == 0) return
+        timerJob?.cancel()
         _state.update { it.copy(submitting = true, error = null) }
         viewModelScope.launch {
             draftJob?.cancel()
@@ -103,4 +153,21 @@ class QuizAttemptViewModel @Inject constructor(
     }
 
     fun clearError() = _state.update { it.copy(error = null) }
+
+    override fun onCleared() {
+        timerJob?.cancel()
+        draftJob?.cancel()
+        super.onCleared()
+    }
+
+    /**
+     * Parses an ISO date-time deadline into epoch millis. Handles the `Z` instant
+     * form the API normally returns and any explicit-offset form; returns null for
+     * blank/unparseable input so the attempt is treated as untimed.
+     */
+    private fun parseEpochMillis(iso: String?): Long? {
+        val t = iso?.takeIf { it.isNotBlank() } ?: return null
+        return runCatching { Instant.parse(t).toEpochMilli() }.getOrNull()
+            ?: runCatching { OffsetDateTime.parse(t).toInstant().toEpochMilli() }.getOrNull()
+    }
 }

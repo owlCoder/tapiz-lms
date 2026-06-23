@@ -179,6 +179,7 @@ internal fun AssistantScaffold(
                     onOpenAttendance = { year -> navController.navigate(Routes.assistantSubjectAttendance(id, name, year)) },
                     onOpenAnalytics = { navController.navigate(Routes.assistantSubjectAnalytics(id, name)) },
                     onAnalyticsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
+                    onDocumentsLocked = { upsellFeature = FeatureKeys.DOCUMENTS },
                 )
             }
 

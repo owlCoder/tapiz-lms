@@ -14,8 +14,13 @@ import rs.tapizlms.app.data.model.Material
 import rs.tapizlms.app.data.model.MaterialAttachment
 import rs.tapizlms.app.data.model.MyAttendanceResponse
 import rs.tapizlms.app.data.model.OfficeHoursSlot
+import rs.tapizlms.app.data.model.PostAttachment
+import rs.tapizlms.app.data.model.PostSummary
 import rs.tapizlms.app.data.model.QuizSummary
+import rs.tapizlms.app.data.model.StudentFormSummary
+import rs.tapizlms.app.data.repository.FormRepository
 import rs.tapizlms.app.data.repository.OfficeHoursRepository
+import rs.tapizlms.app.data.repository.PostRepository
 import rs.tapizlms.app.data.repository.QuizRepository
 import rs.tapizlms.app.data.repository.StudentRepository
 import javax.inject.Inject
@@ -56,6 +61,10 @@ data class SubjectDetailUiState(
     val bookingSlotIds: Set<Int> = emptySet(),  // in-flight book/cancel, for spinners
     // Quizzes.
     val quizzes: List<QuizSummary> = emptyList(),
+    // Posts (subject announcements).
+    val posts: List<PostSummary> = emptyList(),
+    // Open, subject-linked forms.
+    val forms: List<StudentFormSummary> = emptyList(),
     // Termini filters (multi-select: empty set = no constraint).
     /** Selected session types; empty = all types. */
     val typeFilters: Set<String> = emptySet(),
@@ -119,6 +128,8 @@ class SubjectDetailViewModel @Inject constructor(
     private val repo: StudentRepository,
     private val officeHoursRepo: OfficeHoursRepository,
     private val quizRepo: QuizRepository,
+    private val postRepo: PostRepository,
+    private val formRepo: FormRepository,
     private val downloader: AttachmentDownloader,
 ) : ViewModel() {
 
@@ -143,6 +154,21 @@ class SubjectDetailViewModel @Inject constructor(
                         else -> null
                     }
                 }
+                is Outcome.Failure -> r.message
+            }
+            _state.update { it.copy(downloading = it.downloading - att.id, message = msg) }
+        }
+    }
+
+    /** Resolve a post attachment's signed URL and open it in an external viewer. */
+    fun openPostAttachment(att: PostAttachment) {
+        if (att.id in _state.value.downloading) return
+        _state.update { it.copy(downloading = it.downloading + att.id) }
+        viewModelScope.launch {
+            val msg = when (val r = postRepo.attachmentUrl(att.id)) {
+                is Outcome.Success ->
+                    if (downloader.openUrl(r.data)) null
+                    else "Nema aplikacije za otvaranje priloga."
                 is Outcome.Failure -> r.message
             }
             _state.update { it.copy(downloading = it.downloading - att.id, message = msg) }
@@ -193,7 +219,22 @@ class SubjectDetailViewModel @Inject constructor(
             (quizRepo.quizzes(subjectId) as? Outcome.Success)?.let { q ->
                 _state.update { it.copy(quizzes = q.data) }
             }
+            (postRepo.posts(subjectId) as? Outcome.Success)?.let { p ->
+                _state.update { it.copy(posts = p.data) }
+            }
+            (formRepo.openForms(subjectId) as? Outcome.Success)?.let { f ->
+                _state.update { it.copy(forms = f.data) }
+            }
             _state.update { it.copy(loading = false) }
+        }
+    }
+
+    /** Re-fetch the subject's open forms (e.g. after submitting one) to refresh badges. */
+    fun refreshForms() {
+        viewModelScope.launch {
+            (formRepo.openForms(currentSubjectId) as? Outcome.Success)?.let { f ->
+                _state.update { it.copy(forms = f.data) }
+            }
         }
     }
 

@@ -83,6 +83,7 @@ import rs.tapizlms.app.ui.theme.AppColors
 internal fun SubjectTabBar(
     selected: SubjectTab,
     showQuizzes: Boolean,
+    showForms: Boolean,
     showSlots: Boolean,
     onSelect: (SubjectTab) -> Unit,
     modifier: Modifier = Modifier,
@@ -90,6 +91,7 @@ internal fun SubjectTabBar(
     val tabs = SubjectTab.entries.filter {
         when (it) {
             SubjectTab.Kvizovi -> showQuizzes
+            SubjectTab.Forme -> showForms
             SubjectTab.Konsultacije -> showSlots
             else -> true
         }
