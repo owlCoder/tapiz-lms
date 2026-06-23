@@ -13,6 +13,7 @@ export * from "./forms/models/FormQuestion";
 export * from "./forms/models/FormResponse";
 export * from "./forms/models/FormResponseStats";
 export * from "./forms/models/FormResponsesData";
+export * from "./forms/models/StudentForm";
 export * from "./grades/models/bulkGradeImport.helpers";
 export * from "./grades/models/bulkGradeImport.types";
 export * from "./knowledge/models/PracticalActivity";
