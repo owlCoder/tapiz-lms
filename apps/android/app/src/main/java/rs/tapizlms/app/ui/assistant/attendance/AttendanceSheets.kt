@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import rs.tapizlms.app.data.model.SESSION_TYPES
 import rs.tapizlms.app.data.model.StudentRef
 import rs.tapizlms.app.ui.components.EmptyState
+import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
@@ -203,6 +204,7 @@ fun ManualAttendanceSheet(
     onToggle: (Int) -> Unit,
     onMarkAll: () -> Unit,
 ) {
+    var pendingRemoval by remember(state.sheetSessionId) { mutableStateOf<StudentRef?>(null) }
     SheetOverlay(visible = state.sheetSessionId != null, title = "Ručno prisustvo", onDismiss = onDismiss, heightFraction = 0.9f) {
         // Reset the filter each time a sheet opens for a fresh session.
         var query by remember(state.sheetSessionId) { mutableStateOf("") }
@@ -257,7 +259,10 @@ fun ManualAttendanceSheet(
                             AttendanceRow(
                                 student = student,
                                 present = student.id in state.present,
-                                onToggle = { onToggle(student.id) },
+                                onToggle = {
+                                    if (student.id in state.present) pendingRemoval = student
+                                    else onToggle(student.id)
+                                },
                             )
                         }
                     }
@@ -265,6 +270,17 @@ fun ManualAttendanceSheet(
             }
         }
     }
+    DestructiveConfirmationOverlay(
+        visible = pendingRemoval != null,
+        title = "Ukloni prisustvo?",
+        message = pendingRemoval?.let { "Evidentirano prisustvo za ${it.fullName} biće uklonjeno iz ove sesije." }.orEmpty(),
+        confirmText = "Ukloni",
+        onDismiss = { pendingRemoval = null },
+        onConfirm = {
+            pendingRemoval?.let { onToggle(it.id) }
+            pendingRemoval = null
+        },
+    )
 }
 
 @Composable

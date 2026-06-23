@@ -1,6 +1,8 @@
 package rs.tapizlms.app.ui.assistant.subjects
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +22,8 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,7 +41,6 @@ import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassButton
-import rs.tapizlms.app.ui.components.GlassTextField
 import rs.tapizlms.app.ui.components.LoadingState
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.theme.AppColors
@@ -45,7 +49,7 @@ import rs.tapizlms.app.ui.theme.AppColors
  * One student's points across all of the subject's score sheets, shown as a
  * blurred bottom-sheet overlay opened straight from the roster row's Poeni icon
  * (no sheet picking / re-searching). Per sheet: a card with the headline value
- * and the full per-column breakdown. Read-only — editing stays web-only.
+ * and a compact editor for existing non-formula columns.
  */
 @Composable
 fun StudentScoresOverlay(
@@ -65,11 +69,21 @@ fun StudentScoresOverlay(
     ) {
         if (student == null) return@SheetOverlay
         Column(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 20.dp)) {
-            Text(student.fullName, style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-            student.indexLabel?.let {
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.primary, fontWeight = FontWeight.Medium)
-                Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(student.initials(), style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                }
+                Column(Modifier.padding(start = 12.dp)) {
+                    Text(student.fullName, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+                    student.indexLabel?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.primary, fontWeight = FontWeight.Medium)
+                    }
+                }
             }
+            Spacer(Modifier.height(14.dp))
             error?.let {
                 ErrorBanner(it)
                 Spacer(Modifier.height(12.dp))
@@ -123,7 +137,9 @@ private fun SheetScoreCard(
                 Text(score.sheetName, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1)
                 Box(
                     modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft).padding(horizontal = 12.dp, vertical = 6.dp),
-                ) { Text(headline, style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold) }
+                ) {
+                    Text(headline, style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                }
             }
             if (score.isLocked) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -133,19 +149,14 @@ private fun SheetScoreCard(
             }
             sortedCols.forEach { col ->
                 if (col.type.equals("formula", true)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(col.name, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, modifier = Modifier.weight(1f))
-                        Box(
-                            modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(AppColors.cardSubtle).padding(horizontal = 10.dp, vertical = 4.dp),
-                        ) { Text(formatScore(cells[col.id]), style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary) }
-                    }
+                    ComputedScoreRow(label = col.name, value = formatScore(cells[col.id]))
                 } else {
-                    val suffix = col.maxPoints?.let { " (maks. ${formatScore(it.toString())})" }.orEmpty()
-                    GlassTextField(
+                    EditableScoreRow(
+                        label = col.name,
+                        maxPoints = col.maxPoints,
+                        numeric = col.type.equals("number", true),
                         value = values[col.id].orEmpty(),
                         onValueChange = { value -> values = values + (col.id to value) },
-                        label = col.name + suffix,
-                        keyboardType = if (col.type.equals("number", true)) KeyboardType.Decimal else KeyboardType.Text,
                         enabled = !score.isLocked && !saving,
                     )
                 }
@@ -154,6 +165,7 @@ private fun SheetScoreCard(
                 GlassButton(
                     text = "Sačuvaj izmene",
                     onClick = { onSave(values) },
+                    modifier = Modifier.padding(top = 8.dp),
                     enabled = dirty,
                     loading = saving,
                     loadingText = "Čuvanje…",
@@ -163,6 +175,103 @@ private fun SheetScoreCard(
         }
     }
 }
+
+@Composable
+private fun EditableScoreRow(
+    label: String,
+    maxPoints: Double?,
+    numeric: Boolean,
+    value: String,
+    onValueChange: (String) -> Unit,
+    enabled: Boolean,
+) {
+    val labelBlock: @Composable () -> Unit = {
+        Column {
+            Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Medium)
+            maxPoints?.let {
+                Text("Maksimalno ${formatScore(it.toString())}", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+            }
+        }
+    }
+
+    if (numeric) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.weight(1f)) { labelBlock() }
+            CompactScoreInput(
+                value = value,
+                onValueChange = onValueChange,
+                keyboardType = KeyboardType.Decimal,
+                enabled = enabled,
+                modifier = Modifier.width(116.dp),
+            )
+        }
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            labelBlock()
+            CompactScoreInput(
+                value = value,
+                onValueChange = onValueChange,
+                keyboardType = KeyboardType.Text,
+                enabled = enabled,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun CompactScoreInput(
+    value: String,
+    onValueChange: (String) -> Unit,
+    keyboardType: KeyboardType,
+    enabled: Boolean,
+    modifier: Modifier,
+) {
+    val shape = RoundedCornerShape(12.dp)
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        enabled = enabled,
+        singleLine = true,
+        placeholder = { Text("—", color = AppColors.textMuted) },
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = AppColors.textPrimary, fontWeight = FontWeight.Medium),
+        shape = shape,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = AppColors.cardSubtle,
+            unfocusedContainerColor = AppColors.cardSubtle,
+            disabledContainerColor = AppColors.cardSubtle,
+            focusedBorderColor = AppColors.primary,
+            unfocusedBorderColor = AppColors.stroke,
+            disabledBorderColor = AppColors.stroke,
+            cursorColor = AppColors.primary,
+        ),
+        modifier = modifier.height(52.dp),
+    )
+}
+
+@Composable
+private fun ComputedScoreRow(label: String, value: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(AppColors.cardSubtle)
+            .border(1.dp, AppColors.stroke, RoundedCornerShape(12.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("fx", style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, modifier = Modifier.padding(start = 8.dp).weight(1f))
+        Text(value, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+private fun StudentRef.initials(): String =
+    fullName.split(" ").mapNotNull { it.firstOrNull()?.uppercaseChar() }.take(2).joinToString("").ifBlank { "?" }
 
 /** Rounds a computed score cell to ≤2 decimals, drops trailing ".0"; blanks → em dash. */
 private fun formatScore(raw: String?): String {

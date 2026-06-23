@@ -56,6 +56,7 @@ import rs.tapizlms.app.ui.components.AttendanceDonut
 import rs.tapizlms.app.ui.components.ChartLegendRow
 import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.EmptyState
+import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
@@ -85,6 +86,7 @@ fun AssistantSubjectDetailScreen(
     val entitlements = rs.tapizlms.app.ui.gating.LocalEntitlements.current
     val analyticsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS)
     var editOpen by remember { mutableStateOf(false) }
+    var archiveConfirmOpen by remember { mutableStateOf(false) }
 
 
     LaunchedEffect(subjectId) { vm.bind(subjectId, subjectName) }
@@ -94,13 +96,14 @@ fun AssistantSubjectDetailScreen(
         state.message?.let { toast.success(it); vm.consumeMessage() }
     }
 
-    BackHandler(enabled = editOpen) { editOpen = false }
+    BackHandler(enabled = archiveConfirmOpen) { archiveConfirmOpen = false }
+    BackHandler(enabled = editOpen && !archiveConfirmOpen) { editOpen = false }
 
     val subject = state.subject
     val archived = subject?.isActive == false
     val year = subject?.academicYear.orEmpty()
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (editOpen) 14.dp else 0.dp,
+        targetValue = if (editOpen || archiveConfirmOpen) 14.dp else 0.dp,
         animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
         label = "subjectEditBackdropBlur",
     )
@@ -169,7 +172,7 @@ fun AssistantSubjectDetailScreen(
                         GlassGhostButton(
                             text = "Arhiviraj",
                             icon = Icons.Outlined.Archive,
-                            onClick = { vm.archive(onArchived = onBack) },
+                            onClick = { archiveConfirmOpen = true },
                             enabled = !state.busy,
                             modifier = Modifier.weight(1f),
                         )
@@ -218,6 +221,17 @@ fun AssistantSubjectDetailScreen(
         busy = state.busy,
         onDismiss = { editOpen = false },
         onSave = { vm.save(it); editOpen = false },
+    )
+    DestructiveConfirmationOverlay(
+        visible = archiveConfirmOpen,
+        title = "Arhiviraj predmet?",
+        message = "Predmet će biti uklonjen iz aktivnih predmeta. Kasnije ga možeš ponovo aktivirati.",
+        confirmText = "Arhiviraj",
+        onDismiss = { archiveConfirmOpen = false },
+        onConfirm = {
+            archiveConfirmOpen = false
+            vm.archive(onArchived = onBack)
+        },
     )
 }
 
