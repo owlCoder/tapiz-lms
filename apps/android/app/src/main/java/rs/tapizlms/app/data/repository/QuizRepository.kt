@@ -11,6 +11,7 @@ import rs.tapizlms.app.data.model.SaveDraftRequest
 import rs.tapizlms.app.data.model.SubmitAnswer
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.app.data.local.OfflineCache
+import rs.tapizlms.app.data.local.QuizDraftStore
 import kotlinx.serialization.builtins.ListSerializer
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -24,6 +25,7 @@ import javax.inject.Singleton
 class QuizRepository @Inject constructor(
     private val api: TapizApi,
     private val offlineCache: OfflineCache,
+    private val draftStore: QuizDraftStore,
 ) : ClearableCache {
     private val listCache = TtlCache<Int, List<QuizSummary>>(ttlMillis = 30_000)
 
@@ -44,12 +46,22 @@ class QuizRepository @Inject constructor(
     suspend fun saveDraft(attemptId: Int, answers: Map<Int, List<Int>>): Outcome<Unit> =
         apiCall { api.saveQuizDraft(attemptId, SaveDraftRequest(answers.mapKeys { it.key.toString() })) }.toUnit()
 
+    /** Crash-safe local mirror of the answers, written on every change (cheap). */
+    suspend fun saveLocalDraft(attemptId: Int, answers: Map<Int, List<Int>>) =
+        draftStore.save(attemptId, answers)
+
+    /** Local answers persisted before the last server autosave (empty if none). */
+    suspend fun loadLocalDraft(attemptId: Int): Map<Int, List<Int>> =
+        draftStore.load(attemptId)
+
     suspend fun submit(attemptId: Int, answers: Map<Int, List<Int>>): Outcome<AttemptResult> {
         val body = QuizSubmitRequest(answers.map { SubmitAnswer(it.key, it.value) })
         val result = apiCall { api.submitQuizAttempt(attemptId, body) }
         if (result is Outcome.Success) {
             listCache.clear()
             offlineCache.invalidate("quizzes:list:")
+            // Attempt is finalised — drop its crash-resume mirror.
+            draftStore.clear(attemptId)
         }
         return result
     }
@@ -57,5 +69,8 @@ class QuizRepository @Inject constructor(
     suspend fun result(attemptId: Int): Outcome<AttemptResult> =
         apiCall { api.quizAttemptResult(attemptId) }
 
-    override suspend fun clearCache() = listCache.clear()
+    override suspend fun clearCache() {
+        listCache.clear()
+        draftStore.clearAll()
+    }
 }

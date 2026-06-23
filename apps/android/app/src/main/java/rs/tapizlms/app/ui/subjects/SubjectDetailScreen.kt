@@ -24,6 +24,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.EventNote
+import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
@@ -55,6 +57,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.data.model.QuizSummary
+import rs.tapizlms.app.data.model.StudentFormSummary
 import rs.tapizlms.app.ui.gating.LocalEntitlements
 import rs.tapizlms.app.ui.gating.LockedPanel
 import rs.tapizlms.app.ui.gating.UpsellSheet
@@ -93,6 +96,7 @@ fun SubjectDetailScreen(
 
     var tab by rememberSaveable(subjectId) { mutableStateOf(SubjectTab.Termini) }
     var pendingQuiz by remember { mutableStateOf<QuizSummary?>(null) }
+    var pendingForm by remember { mutableStateOf<StudentFormSummary?>(null) }
 
 
     // Feature gating (aligned with web): materials/quizzes are plan-gated. When the
@@ -105,7 +109,7 @@ fun SubjectDetailScreen(
     // Soft-blur the screen behind the quiz-start sheet, matching the overlay
     // backdrop language used across the app (no-op below API 31).
     val backdropBlur by animateDpAsState(
-        targetValue = if (pendingQuiz != null || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (pendingQuiz != null || pendingForm != null || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "subjectBackdropBlur",
     )
@@ -124,6 +128,7 @@ fun SubjectDetailScreen(
                     SubjectTabBar(
                         selected = tab,
                         showQuizzes = state.quizzes.isNotEmpty(),
+                        showForms = state.forms.isNotEmpty(),
                         showSlots = state.slots.isNotEmpty(),
                         onSelect = { tab = it },
                         modifier = Modifier.padding(horizontal = 20.dp),
@@ -204,6 +209,10 @@ fun SubjectDetailScreen(
                         ) { active ->
                             Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                                 when (active) {
+                                    SubjectTab.Objave -> when {
+                                        state.posts.isEmpty() -> EmptyState("Nema objava", "Asistent još nije objavio nijednu objavu za ovaj predmet.", icon = Icons.Outlined.Campaign)
+                                        else -> PostsContent(posts = state.posts, downloading = state.downloading, onOpenAttachment = vm::openPostAttachment)
+                                    }
                                     SubjectTab.Materijali -> when {
                                         !materialsUnlocked -> LockedPanel(
                                             "Materijali nisu u tvom planu",
@@ -221,6 +230,10 @@ fun SubjectDetailScreen(
                                         )
                                         state.quizzes.isEmpty() -> EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz)
                                         else -> state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
+                                    }
+                                    SubjectTab.Forme -> when {
+                                        state.forms.isEmpty() -> EmptyState("Nema formi", "Za ovaj predmet trenutno nema otvorenih formi.", icon = Icons.Outlined.Assignment)
+                                        else -> state.forms.forEach { form -> StudentFormRow(form = form, onClick = { pendingForm = form }) }
                                     }
                                     SubjectTab.Konsultacije -> {
                                         if (state.slots.isEmpty()) EmptyState("Nema konsultacija", "Trenutno nema otvorenih termina za konsultacije.", icon = Icons.Outlined.Schedule)
@@ -263,6 +276,22 @@ fun SubjectDetailScreen(
             }
         }
 
+        // ── Form fill / review sheet ──
+        SheetOverlay(
+            visible = pendingForm != null,
+            title = pendingForm?.title ?: "Forma",
+            onDismiss = { pendingForm = null },
+            heightFraction = 0.9f,
+        ) {
+            pendingForm?.let { form ->
+                StudentFormFillSheet(
+                    summary = form,
+                    onClose = { pendingForm = null },
+                    onSubmitted = { pendingForm = null; vm.refreshForms() },
+                )
+            }
+        }
+
         // Upsell for a tab whose feature isn't in the plan (materials/quizzes).
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
     }
@@ -271,8 +300,10 @@ fun SubjectDetailScreen(
 /** Sections of a subject, shown as an icon tab bar. */
 enum class SubjectTab(val label: String, val icon: ImageVector) {
     Termini("Termini", Icons.AutoMirrored.Outlined.EventNote),
+    Objave("Objave", Icons.Outlined.Campaign),
     Materijali("Materijali", Icons.Outlined.Description),
     Kvizovi("Kvizovi", Icons.Outlined.Quiz),
+    Forme("Forme", Icons.Outlined.Assignment),
     Konsultacije("Konsultacije", Icons.Outlined.Schedule),
 }
 

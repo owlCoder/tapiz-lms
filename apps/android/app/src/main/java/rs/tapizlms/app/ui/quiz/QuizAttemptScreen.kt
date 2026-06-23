@@ -1,5 +1,6 @@
 package rs.tapizlms.app.ui.quiz
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,6 +47,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.AttemptQuestion
 import rs.tapizlms.app.ui.components.AppTopBar
+import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
@@ -84,6 +87,12 @@ fun QuizAttemptScreen(
 @Composable
 private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, onBack: () -> Unit, headerHazeState: HazeState) {
     var showConfirm by remember { mutableStateOf(false) }
+    var showLeaveConfirm by remember { mutableStateOf(false) }
+
+    // Back-guard: while the attempt is unfinished, intercept back and warn that
+    // leaving won't submit. The server draft is already saved, so confirming just
+    // navigates away. Disabled once a result is shown (then back is normal).
+    BackHandler(enabled = state.result == null) { showLeaveConfirm = true }
 
     // Soft-blur the questions behind the confirmation sheet, matching the overlay
     // backdrop language used across the app (no-op below API 31).
@@ -101,6 +110,10 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
+
+            state.remainingSeconds?.let { remaining ->
+                item { CountdownBar(remainingSeconds = remaining) }
+            }
 
             item {
                 Text(
@@ -158,6 +171,52 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
                 onConfirm = { vm.submit(); showConfirm = false },
             )
         }
+
+        // Leave-guard confirmation (canonical destructive overlay, not a native dialog).
+        DestructiveConfirmationOverlay(
+            visible = showLeaveConfirm,
+            title = "Izlazak iz kviza",
+            message = "Napuštanjem se kviz ne predaje. Izaći?",
+            confirmText = "Izađi",
+            onConfirm = { showLeaveConfirm = false; onBack() },
+            onDismiss = { showLeaveConfirm = false },
+        )
+    }
+}
+
+/**
+ * Slim countdown bar (mm:ss). Calm primary tint normally; flips to the coral
+ * danger tone under a minute to signal the deadline is near.
+ */
+@Composable
+private fun CountdownBar(remainingSeconds: Long) {
+    val danger = remainingSeconds < 60
+    val tint = if (danger) AppColors.coral else AppColors.primary
+    val mm = remainingSeconds / 60
+    val ss = remainingSeconds % 60
+    val label = "%02d:%02d".format(mm, ss)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (danger) AppColors.coral.copy(alpha = 0.12f) else AppColors.accentSoft)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(Icons.Outlined.Timer, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+        Text(
+            "Preostalo vreme",
+            style = MaterialTheme.typography.bodyMedium,
+            color = AppColors.textSecondary,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = tint,
+        )
     }
 }
 

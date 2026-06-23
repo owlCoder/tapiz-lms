@@ -23,6 +23,9 @@ interface CacheModule {
     @Binds @IntoSet fun newsRepo(impl: NewsRepository): ClearableCache
     @Binds @IntoSet fun officeHoursRepo(impl: OfficeHoursRepository): ClearableCache
     @Binds @IntoSet fun quizRepo(impl: QuizRepository): ClearableCache
+    @Binds @IntoSet fun postRepo(impl: PostRepository): ClearableCache
+    @Binds @IntoSet fun documentRepo(impl: DocumentRepository): ClearableCache
+    @Binds @IntoSet fun formRepo(impl: FormRepository): ClearableCache
     @Binds @IntoSet fun scoreRepo(impl: ScoreRepository): ClearableCache
     @Binds @IntoSet fun institutionRepo(impl: InstitutionRepository): ClearableCache
     @Binds @IntoSet fun entitlementsRepo(impl: EntitlementsRepository): ClearableCache

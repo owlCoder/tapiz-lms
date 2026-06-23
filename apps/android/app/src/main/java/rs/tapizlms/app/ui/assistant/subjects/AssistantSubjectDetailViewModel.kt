@@ -13,11 +13,13 @@ import kotlinx.coroutines.launch
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.data.model.AttendanceStats
 import rs.tapizlms.app.data.model.AvailableStudent
+import rs.tapizlms.app.data.model.DocumentTree
 import rs.tapizlms.app.data.model.EnrolledStudent
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.model.UpdateSubjectRequest
 import rs.tapizlms.app.data.repository.AssistantAttendanceRepository
 import rs.tapizlms.app.data.repository.AssistantSubjectsRepository
+import rs.tapizlms.app.data.repository.DocumentRepository
 import rs.tapizlms.app.data.repository.toUnit
 import javax.inject.Inject
 
@@ -34,6 +36,11 @@ data class AssistantSubjectDetailUiState(
     val pickerLoading: Boolean = false,
     val pickerResults: List<AvailableStudent> = emptyList(),
     val selectedToEnroll: Set<Int> = emptySet(),
+    // ── Shared documents (read-only tree; gated 'documents') ─────────────────
+    val documents: DocumentTree? = null,
+    val documentsLocked: Boolean = false, // plan excludes 'documents' (403)
+    /** Count of newly-shared documents not yet seen (badge). */
+    val unseenDocuments: Int = 0,
 )
 
 /**
@@ -45,6 +52,7 @@ data class AssistantSubjectDetailUiState(
 class AssistantSubjectDetailViewModel @Inject constructor(
     private val repo: AssistantSubjectsRepository,
     private val attendanceRepo: AssistantAttendanceRepository,
+    private val documentRepo: DocumentRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AssistantSubjectDetailUiState())
@@ -77,6 +85,27 @@ class AssistantSubjectDetailViewModel @Inject constructor(
             // ('analytics'); a 403/failure just hides the card, never errors.
             (attendanceRepo.stats(subjectId) as? Outcome.Success)?.let { ok ->
                 _state.update { it.copy(stats = ok.data) }
+            }
+
+            // Shared documents tree — gated ('documents'). A 403 maps to a lock
+            // (visible-but-locked), any other failure just leaves the tree empty.
+            when (val docs = documentRepo.tree(subjectId)) {
+                is Outcome.Success -> _state.update { it.copy(documents = docs.data, documentsLocked = false) }
+                is Outcome.Failure -> if (docs.isFeatureLocked) _state.update { it.copy(documentsLocked = true) }
+            }
+            // Unseen-shared badge — best-effort; a lock/failure just shows no badge.
+            (documentRepo.unseenCount() as? Outcome.Success)?.let { ok ->
+                _state.update { it.copy(unseenDocuments = ok.data) }
+            }
+        }
+    }
+
+    /** Mark all shared documents seen, clearing the badge (best-effort). */
+    fun markDocumentsSeen() {
+        if (_state.value.unseenDocuments == 0) return
+        viewModelScope.launch {
+            if (documentRepo.markSeen() is Outcome.Success) {
+                _state.update { it.copy(unseenDocuments = 0) }
             }
         }
     }
