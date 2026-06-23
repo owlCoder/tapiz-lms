@@ -188,5 +188,25 @@
     "tooltip": "Partager le formulaire avec les assistants de la matière",
     "badgeView": "Lecture",
     "badgeEdit": "Édition"
+  },
+  "student": {
+    "title": "Formulaires",
+    "empty": "Aucun formulaire ouvert pour cette matière.",
+    "openUntil": "Ouvert jusqu'au",
+    "fill": "Remplir",
+    "yourAnswer": "Votre réponse",
+    "responded": "Envoyé",
+    "notResponded": "Non envoyé",
+    "submit": "Envoyer",
+    "submitting": "Envoi…",
+    "submitError": "Impossible d'envoyer le formulaire.",
+    "alreadyResponded": "Vous avez déjà répondu à ce formulaire.",
+    "viewMyAnswer": "Voir ma réponse",
+    "backToList": "Retour aux formulaires",
+    "required": "Requis",
+    "textPlaceholder": "Votre réponse",
+    "numberPlaceholder": "Saisir un nombre",
+    "selectPlaceholder": "Choisir une option",
+    "submittedThanks": "Merci — votre réponse a été enregistrée."
   }
 }

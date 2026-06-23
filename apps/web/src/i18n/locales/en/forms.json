@@ -185,5 +185,25 @@
     "tooltip": "Share form with the subject’s assistants",
     "badgeView": "View",
     "badgeEdit": "Edit"
+  },
+  "student": {
+    "title": "Forms",
+    "empty": "No open forms for this subject.",
+    "openUntil": "Open until",
+    "fill": "Fill out",
+    "yourAnswer": "Your answer",
+    "responded": "Submitted",
+    "notResponded": "Not submitted",
+    "submit": "Submit",
+    "submitting": "Submitting…",
+    "submitError": "Could not submit the form.",
+    "alreadyResponded": "You have already responded to this form.",
+    "viewMyAnswer": "View my answer",
+    "backToList": "Back to forms",
+    "required": "Required",
+    "textPlaceholder": "Your answer",
+    "numberPlaceholder": "Enter a number",
+    "selectPlaceholder": "Choose an option",
+    "submittedThanks": "Thank you — your answer has been recorded."
   }
 }

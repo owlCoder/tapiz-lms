@@ -277,6 +277,7 @@
     "FORM_NOT_OPEN_YET": "Forma još nije otvorena.",
     "FORM_NOT_AVAILABLE": "Forma nije dostupna.",
     "FORM_NOT_LINKED": "Forma nije vezana za predmet pa se ne može deliti.",
+    "FORM_ALREADY_RESPONDED": "Već ste popunili ovu formu.",
     "FILE_TOO_LARGE": "Fajl ne sme biti veći od {{maxMb}} MB.",
     "FILE_WRONG_SUBMISSION": "Fajl ne pripada vašoj predaji.",
     "FILE_WRONG_MATERIAL": "Fajl ne pripada ovom materijalu.",

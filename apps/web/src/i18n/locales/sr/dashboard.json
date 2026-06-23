@@ -47,7 +47,8 @@
       "attendanceByType": "PRISUSTVO",
       "about": "O APLIKACIJI",
       "officeHours": "KONSULTACIJE",
-      "overview": "PREGLED PREDMETA"
+      "overview": "PREGLED PREDMETA",
+      "forms": "FORME"
     },
     "bento": {
       "status": "STATUS",

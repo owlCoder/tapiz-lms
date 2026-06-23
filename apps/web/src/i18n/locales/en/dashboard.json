@@ -47,7 +47,8 @@
       "attendanceByType": "ATTENDANCE",
       "about": "ABOUT APP",
       "officeHours": "OFFICE HOURS",
-      "overview": "SUBJECT OVERVIEW"
+      "overview": "SUBJECT OVERVIEW",
+      "forms": "FORMS"
     },
     "bento": {
       "status": "STATUS",

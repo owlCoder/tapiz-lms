@@ -47,7 +47,8 @@
       "attendanceByType": "JELENLÉT",
       "about": "AZ ALKALMAZÁSRÓL",
       "officeHours": "FOGADÓÓRÁK",
-      "overview": "TÁRGY ÁTTEKINTÉS"
+      "overview": "TÁRGY ÁTTEKINTÉS",
+      "forms": "ŰRLAPOK"
     },
     "bento": {
       "status": "ÁLLAPOT",

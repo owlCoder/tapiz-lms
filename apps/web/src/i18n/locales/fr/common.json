@@ -277,6 +277,7 @@
     "FORM_NOT_OPEN_YET": "Le formulaire n'est pas encore ouvert.",
     "FORM_NOT_AVAILABLE": "Le formulaire n'est pas disponible.",
     "FORM_NOT_LINKED": "Le formulaire n'est pas lié à une matière et ne peut pas être partagé.",
+    "FORM_ALREADY_RESPONDED": "Vous avez déjà répondu à ce formulaire.",
     "FILE_TOO_LARGE": "Le fichier ne doit pas dépasser {{maxMb}} Mo.",
     "FILE_WRONG_SUBMISSION": "Le fichier n'appartient pas à votre soumission.",
     "FILE_WRONG_MATERIAL": "Le fichier n'appartient pas à ce support.",

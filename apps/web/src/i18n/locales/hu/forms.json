@@ -188,5 +188,25 @@
     "tooltip": "Űrlap megosztása a tárgy oktatóival",
     "badgeView": "Megtekintés",
     "badgeEdit": "Szerkesztés"
+  },
+  "student": {
+    "title": "Űrlapok",
+    "empty": "Nincs nyitott űrlap ehhez a tantárgyhoz.",
+    "openUntil": "Nyitva eddig",
+    "fill": "Kitöltés",
+    "yourAnswer": "Az Ön válasza",
+    "responded": "Elküldve",
+    "notResponded": "Nincs elküldve",
+    "submit": "Küldés",
+    "submitting": "Küldés…",
+    "submitError": "Az űrlapot nem sikerült elküldeni.",
+    "alreadyResponded": "Erre az űrlapra már válaszolt.",
+    "viewMyAnswer": "Válaszom megtekintése",
+    "backToList": "Vissza az űrlapokhoz",
+    "required": "Kötelező",
+    "textPlaceholder": "Az Ön válasza",
+    "numberPlaceholder": "Adjon meg egy számot",
+    "selectPlaceholder": "Válasszon egy lehetőséget",
+    "submittedThanks": "Köszönjük — válaszát rögzítettük."
   }
 }

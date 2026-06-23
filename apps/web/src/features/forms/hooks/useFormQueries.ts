@@ -43,3 +43,48 @@ export function useUnshareForm(formId: number) {
     },
   });
 }
+
+// ── Student-facing (subject-linked forms) ────────────────────────────────────
+
+/** Open, subject-linked forms for a subject the student is enrolled in. */
+export function useStudentForms(subjectId: number | null) {
+  return useQuery({
+    queryKey: qk.studentForms(subjectId ?? 0),
+    queryFn: () => formService.listOpenForSubject(subjectId!).then((r) => r.data),
+    enabled: subjectId != null,
+    staleTime: 60 * 1000,
+  });
+}
+
+/** The form a student fills (questions included). */
+export function useStudentFormView(formId: number | null) {
+  return useQuery({
+    queryKey: qk.studentFormView(formId ?? 0),
+    queryFn: () => formService.getStudentView(formId!).then((r) => r.data),
+    enabled: formId != null,
+    staleTime: 60 * 1000,
+  });
+}
+
+/** The student's own previously-submitted response, or null. */
+export function useMyFormResponse(formId: number | null) {
+  return useQuery({
+    queryKey: qk.studentFormMine(formId ?? 0),
+    queryFn: () => formService.getMyResponse(formId!).then((r) => r.data),
+    enabled: formId != null,
+    staleTime: 60 * 1000,
+  });
+}
+
+/** Submit an authenticated student response (tracked by student id). */
+export function useSubmitStudentForm(formId: number, subjectId: number | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (answers: Record<string, string | string[]>) =>
+      formService.submitAuth(formId, answers).then((r) => r.data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.studentFormMine(formId) });
+      if (subjectId != null) qc.invalidateQueries({ queryKey: qk.studentForms(subjectId) });
+    },
+  });
+}
