@@ -128,6 +128,7 @@ export type ApiMessageCode =
   | "FORM_NOT_OPEN_YET"
   | "FORM_NOT_AVAILABLE"
   | "FORM_NOT_LINKED"
+  | "FORM_ALREADY_RESPONDED"
   // Files / uploads
   | "FILE_TOO_LARGE"
   | "FILE_WRONG_SUBMISSION"
