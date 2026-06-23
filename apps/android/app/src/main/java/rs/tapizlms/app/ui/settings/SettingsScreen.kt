@@ -21,7 +21,6 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
-import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.SettingsNavRow
@@ -36,9 +35,11 @@ fun SettingsScreen(
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
-    // Same haze pipeline as Home: the list is the blur source, the sticky header
-    // samples it (falls back to a local state if the scaffold didn't provide one).
-    val hazeState = LocalChromeHazeState.current ?: remember { HazeState() }
+    // Own (screen-local) haze source so the sticky header can frost-blur the
+    // list: on these tab routes the scaffold already tags the NavHost as a
+    // source for the chrome state, and a header inside that subtree can't sample
+    // itself — a dedicated local state keeps the header a sibling of its source.
+    val hazeState = remember { HazeState() }
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(

@@ -21,7 +21,6 @@ import rs.tapizlms.app.ui.components.HelpButton
 import rs.tapizlms.app.ui.components.HelpInfo
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
-import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SettingsNavRow
@@ -45,7 +44,11 @@ fun AssistantSettingsScreen(
     val entitlements = LocalEntitlements.current
 
     Box(Modifier.fillMaxSize()) {
-    val hazeState = LocalChromeHazeState.current ?: remember { HazeState() }
+    // Own (screen-local) haze source so the sticky header can frost-blur the
+    // list: on these tab routes the scaffold already tags the NavHost as a
+    // source for the chrome state, and a header inside that subtree can't sample
+    // itself — a dedicated local state keeps the header a sibling of its source.
+    val hazeState = remember { HazeState() }
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(hazeState),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp),
