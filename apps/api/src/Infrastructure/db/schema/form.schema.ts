@@ -1,8 +1,9 @@
+import { sql } from "drizzle-orm";
 import {
   pgTable, serial, varchar, integer, boolean, text, jsonb, timestamp, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { subjects } from "./subject.schema";
-import { assistants } from "./auth.schema";
+import { assistants, students } from "./auth.schema";
 
 export const forms = pgTable("forms", {
   id:           serial("id").primaryKey(),
@@ -51,12 +52,18 @@ export const formQuestions = pgTable("form_questions", {
 export const formResponses = pgTable("form_responses", {
   id:          serial("id").primaryKey(),
   formId:      integer("form_id").notNull().references(() => forms.id, { onDelete: "cascade" }),
+  // Set when an authenticated student submits (Google-Forms style); null for anonymous public-token submits.
+  studentId:   integer("student_id").references(() => students.id, { onDelete: "set null" }),
   answers:     jsonb("answers").notNull().default({}),
   submittedAt: timestamp("submittedAt", { withTimezone: true }).notNull().defaultNow(),
   ip:          varchar("ip", { length: 45 }),
 }, (t) => [
   index("idx_form_responses_form").on(t.formId),
   index("idx_form_responses_form_submitted").on(t.formId, t.submittedAt),
+  // One authenticated response per (form, student); anonymous rows (student_id IS NULL) are unconstrained.
+  uniqueIndex("form_responses_form_student_uniq")
+    .on(t.formId, t.studentId)
+    .where(sql`${t.studentId} IS NOT NULL`),
 ]);
 
 export type FormRow         = typeof forms.$inferSelect;

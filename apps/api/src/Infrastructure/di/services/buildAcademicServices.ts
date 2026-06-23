@@ -6,6 +6,7 @@ import { FormBaseService } from "../../../Application/services/form/FormBaseServ
 import { FormResponseService } from "../../../Application/services/form/FormResponseService";
 import { FormPublicService } from "../../../Application/services/form/FormPublicService";
 import { FormService } from "../../../Application/services/form/FormService";
+import { FormStudentService } from "../../../Application/services/form/FormStudentService";
 import { AccessHelper } from "../../../Application/services/scoresheet/access_helper/AccessHelper";
 import { SheetService } from "../../../Application/services/scoresheet/SheetService";
 import { ColumnService } from "../../../Application/services/scoresheet/ColumnService";
@@ -31,6 +32,7 @@ export function buildAcademicServices(
   | "attendanceService"
   | "sessionService"
   | "formService"
+  | "formStudentService"
   | "scoreSheetService"
   | "bulkGradeImportService"
   | "sheetVersionService"
@@ -60,6 +62,7 @@ export function buildAcademicServices(
     new FormResponseService(r.formResponseRepo, r.formPublicRepo, r.formBaseRepo),
     new FormPublicService(r.formPublicRepo),
   );
+  const formStudentService = new FormStudentService(r.formStudentRepo, r.subjectEnrollmentRepo);
   const sheetSvc = new SheetService(r.sheetBaseRepo, r.subjectBaseRepo, r.assistantRepo, accessHelper, r.cellRepo, r.columnRepo, r.rowRepo);
   const columnSvc = new ColumnService(r.columnRepo, r.sheetBaseRepo, accessHelper);
   const rowSvc = new RowService(r.rowRepo, r.sheetBaseRepo, accessHelper);
@@ -75,6 +78,7 @@ export function buildAcademicServices(
     attendanceService,
     sessionService,
     formService,
+    formStudentService,
     scoreSheetService,
     bulkGradeImportService,
     sheetVersionService,

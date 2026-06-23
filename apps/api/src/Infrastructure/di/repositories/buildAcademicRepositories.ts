@@ -7,6 +7,7 @@ import { AttendanceStatisticsRepository } from "../../repositories/attendance/At
 import { FormBaseRepository } from "../../repositories/form/FormBaseRepository";
 import { FormResponseRepository } from "../../repositories/form/FormResponseRepository";
 import { FormPublicRepository } from "../../repositories/form/FormPublicRepository";
+import { FormStudentRepository } from "../../repositories/form/FormStudentRepository";
 import { ScoreSheetBaseRepository } from "../../repositories/scoresheet/ScoreSheetBaseRepository";
 import { ScoreColumnRepository } from "../../repositories/scoresheet/ScoreColumnRepository";
 import { ScoreRowRepository } from "../../repositories/scoresheet/ScoreRowRepository";
@@ -24,6 +25,7 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
   | "formBaseRepo"
   | "formResponseRepo"
   | "formPublicRepo"
+  | "formStudentRepo"
   | "sheetBaseRepo"
   | "columnRepo"
   | "rowRepo"
@@ -39,6 +41,7 @@ export function buildAcademicRepositories(repoDb: (name: string) => Db): Pick<
     formBaseRepo: new FormBaseRepository(repoDb("FormBaseRepository")),
     formResponseRepo: new FormResponseRepository(repoDb("FormResponseRepository")),
     formPublicRepo: new FormPublicRepository(repoDb("FormPublicRepository")),
+    formStudentRepo: new FormStudentRepository(repoDb("FormStudentRepository")),
     sheetBaseRepo: new ScoreSheetBaseRepository(repoDb("ScoreSheetBaseRepository")),
     columnRepo: new ScoreColumnRepository(repoDb("ScoreColumnRepository")),
     rowRepo: new ScoreRowRepository(repoDb("ScoreRowRepository")),

@@ -61,3 +61,7 @@ export const shareAssistantParamSchema = z.object({
 export const tokenParamSchema = z.object({
   token,
 });
+
+export const formSubjectParamSchema = z.object({
+  subjectId: id,
+});

@@ -14,6 +14,7 @@ import type { IFacultyAnalyticsService } from "../../Domain/services/analytics/I
 import type { IDraftService }            from "../../Domain/services/draft/IDraftService";
 import type { IFacultyManagerService }   from "../../Domain/services/facultyManager/IFacultyManagerService";
 import type { IFormService }             from "../../Domain/services/form/IFormService";
+import type { IFormStudentService }      from "../../Domain/services/form/IFormStudentService";
 import type { IInstitutionService }      from "../../Domain/services/institution/IInstitutionService";
 import type { IQuestionBankService }     from "../../Domain/services/knowledge/IQuestionBankService";
 import type { IQuestionTagService }      from "../../Domain/services/knowledge/IQuestionTagService";
@@ -63,6 +64,7 @@ export interface AppServices {
   attendanceService:       IAttendanceService;
   sessionService:          ISessionBaseService;
   formService:             IFormService;
+  formStudentService:      IFormStudentService;
   notificationService:     INotificationBaseService;
   scoreSheetService:       IScoreSheetService;
   bulkGradeImportService:  IBulkGradeImportService;
