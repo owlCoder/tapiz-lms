@@ -52,6 +52,7 @@ import rs.tapizlms.app.data.model.StudentRef
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.EmptyState
+import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.InlineSearchField
@@ -82,19 +83,21 @@ fun AssistantStudentsScreen(
     val toast = LocalToast.current
     var tab by remember { mutableIntStateOf(0) }
     var detail by remember { mutableStateOf<StudentRef?>(null) }
+    var pendingUnenroll by remember { mutableStateOf<StudentRef?>(null) }
     val headerHazeState = remember { HazeState() }
 
 
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
-    BackHandler(enabled = detail != null) { detail = null }
+    BackHandler(enabled = pendingUnenroll != null) { pendingUnenroll = null }
+    BackHandler(enabled = detail != null && pendingUnenroll == null) { detail = null }
     BackHandler(enabled = state.scoresStudent != null) { vm.closeStudentScores() }
 
     val enrolled = state.filteredEnrolled()
 
     // Frosted backdrop while either student overlay is open.
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (state.scoresStudent != null || detail != null) 14.dp else 0.dp,
+        targetValue = if (state.scoresStudent != null || detail != null || pendingUnenroll != null) 14.dp else 0.dp,
         animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
         label = "studentsBackdropBlur",
     )
@@ -148,7 +151,7 @@ fun AssistantStudentsScreen(
                             actionIcon = Icons.Outlined.PersonRemove,
                             actionTint = AppColors.coral,
                             busy = state.busy,
-                            onAction = { vm.unenroll(e.student.id) },
+                            onAction = { pendingUnenroll = e.student },
                             onOpen = { detail = e.student },
                             // Poeni icon → per-student points overlay.
                             onScores = { vm.openStudentScores(e.student) },
@@ -200,6 +203,17 @@ fun AssistantStudentsScreen(
           onDismiss = vm::closeStudentScores,
       )
       StudentDetailSheet(student = detail, onDismiss = { detail = null })
+      DestructiveConfirmationOverlay(
+          visible = pendingUnenroll != null,
+          title = "Otpiši studenta?",
+          message = pendingUnenroll?.let { "${it.fullName} će biti otpisan/a sa ovog predmeta." }.orEmpty(),
+          confirmText = "Otpiši",
+          onDismiss = { pendingUnenroll = null },
+          onConfirm = {
+              pendingUnenroll?.let { vm.unenroll(it.id) }
+              pendingUnenroll = null
+          },
+      )
     }
 }
 
