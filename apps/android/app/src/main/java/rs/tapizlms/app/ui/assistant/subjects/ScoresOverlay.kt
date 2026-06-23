@@ -15,18 +15,28 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Grading
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import rs.tapizlms.app.data.model.StudentRef
 import rs.tapizlms.app.ui.components.EmptyState
+import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
+import rs.tapizlms.app.ui.components.GlassButton
+import rs.tapizlms.app.ui.components.GlassTextField
 import rs.tapizlms.app.ui.components.LoadingState
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.theme.AppColors
@@ -42,18 +52,26 @@ fun StudentScoresOverlay(
     student: StudentRef?,
     loading: Boolean,
     scores: List<StudentSheetScore>,
+    savingSheetId: Int?,
+    error: String?,
+    onSave: (Int, Map<Int, String>) -> Unit,
     onDismiss: () -> Unit,
 ) {
     SheetOverlay(
         visible = student != null,
-        title = student?.fullName ?: "Poeni",
+        title = "Izmena poena studenta",
         onDismiss = onDismiss,
         heightFraction = 0.85f,
     ) {
         if (student == null) return@SheetOverlay
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+        Column(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 20.dp)) {
+            Text(student.fullName, style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
             student.indexLabel?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.primary, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(12.dp))
+            }
+            error?.let {
+                ErrorBanner(it)
                 Spacer(Modifier.height(12.dp))
             }
             when {
@@ -63,8 +81,17 @@ fun StudentScoresOverlay(
                     "Ovaj student nije u tabelama poena ovog predmeta.",
                     icon = Icons.AutoMirrored.Outlined.Grading,
                 )
-                else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    items(scores, key = { it.sheetId }) { s -> SheetScoreCard(s) }
+                else -> LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(scores, key = { it.sheetId }) { s ->
+                        SheetScoreCard(
+                            score = s,
+                            saving = savingSheetId == s.sheetId,
+                            onSave = { onSave(s.sheetId, it) },
+                        )
+                    }
                 }
             }
         }
@@ -73,13 +100,22 @@ fun StudentScoresOverlay(
 
 /** One sheet's contribution to the student: headline value + per-column breakdown. */
 @Composable
-private fun SheetScoreCard(score: StudentSheetScore) {
+private fun SheetScoreCard(
+    score: StudentSheetScore,
+    saving: Boolean,
+    onSave: (Map<Int, String>) -> Unit,
+) {
     val sortedCols = score.columns.sortedBy { it.position }
     val headlineCol = sortedCols.firstOrNull { it.name.equals("Ukupno", true) }
         ?: sortedCols.firstOrNull { it.name.equals("Ocena", true) }
         ?: sortedCols.lastOrNull()
     val cells = score.row?.computedCells.orEmpty()
     val headline = headlineCol?.let { formatScore(cells[it.id]) } ?: "—"
+    val editableColumns = remember(score.columns) { sortedCols.filterNot { it.type.equals("formula", true) } }
+    var values by remember(score.sheetId, cells) {
+        mutableStateOf(editableColumns.associate { it.id to cells[it.id].orEmpty() })
+    }
+    val dirty = editableColumns.any { values[it.id].orEmpty().trim() != cells[it.id].orEmpty().trim() }
 
     GlassCard(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -89,13 +125,40 @@ private fun SheetScoreCard(score: StudentSheetScore) {
                     modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft).padding(horizontal = 12.dp, vertical = 6.dp),
                 ) { Text(headline, style = MaterialTheme.typography.titleMedium, color = AppColors.primary, fontWeight = FontWeight.Bold) }
             }
-            sortedCols.forEach { col ->
+            if (score.isLocked) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(col.name, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, modifier = Modifier.weight(1f))
-                    Box(
-                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(AppColors.cardSubtle).padding(horizontal = 10.dp, vertical = 4.dp),
-                    ) { Text(formatScore(cells[col.id]), style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary) }
+                    Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(18.dp))
+                    Text("Tabela je zaključana", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, modifier = Modifier.padding(start = 8.dp))
                 }
+            }
+            sortedCols.forEach { col ->
+                if (col.type.equals("formula", true)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(col.name, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, modifier = Modifier.weight(1f))
+                        Box(
+                            modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(AppColors.cardSubtle).padding(horizontal = 10.dp, vertical = 4.dp),
+                        ) { Text(formatScore(cells[col.id]), style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary) }
+                    }
+                } else {
+                    val suffix = col.maxPoints?.let { " (maks. ${formatScore(it.toString())})" }.orEmpty()
+                    GlassTextField(
+                        value = values[col.id].orEmpty(),
+                        onValueChange = { value -> values = values + (col.id to value) },
+                        label = col.name + suffix,
+                        keyboardType = if (col.type.equals("number", true)) KeyboardType.Decimal else KeyboardType.Text,
+                        enabled = !score.isLocked && !saving,
+                    )
+                }
+            }
+            if (editableColumns.isNotEmpty() && !score.isLocked) {
+                GlassButton(
+                    text = "Sačuvaj izmene",
+                    onClick = { onSave(values) },
+                    enabled = dirty,
+                    loading = saving,
+                    loadingText = "Čuvanje…",
+                    icon = Icons.Outlined.Save,
+                )
             }
         }
     }

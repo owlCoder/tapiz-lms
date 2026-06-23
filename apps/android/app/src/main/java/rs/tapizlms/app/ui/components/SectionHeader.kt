@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 
 /** Section title with a small tinted icon chip on the left, for visual rhythm. */
 @Composable
@@ -74,5 +79,28 @@ fun PageHeader(
             Spacer(Modifier.width(12.dp))
             trailing()
         }
+    }
+}
+
+/** Fixed blurred header for root tab pages. It intentionally has no back action. */
+@Composable
+fun StickyPageHeader(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    Box(modifier = modifier.fillMaxWidth().height(136.dp)) {
+        TopBarScrim(modifier = Modifier.fillMaxWidth(), height = 136.dp)
+        PageHeader(
+            title = title,
+            subtitle = subtitle,
+            trailing = trailing,
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp)
+                .zIndex(2f),
+        )
     }
 }

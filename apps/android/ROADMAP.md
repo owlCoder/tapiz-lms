@@ -76,6 +76,8 @@ in this language: `GlassCard` for surfaces, `SectionHeader`, `PageHeader`,
 
 - [x] **Moji poeni** — score sheets per subject (read-only, server-computed
   cells); `GET /score-sheets/student/{subjects,sheet}`.
+- [x] **Izmena poena studenta (asistent)** — postojeći overlay omogućava izmenu
+  postojećih neformulskih kolona; zaključane tabele i formule ostaju read-only.
 - [x] **Attendance correctness** — calendar markers, Home agenda and subject
   **Termini** all derive from real attendance `recordedAt` + `sessionType` (there
   is no scheduled "date" in the LMS). Termini are filterable by type / status.

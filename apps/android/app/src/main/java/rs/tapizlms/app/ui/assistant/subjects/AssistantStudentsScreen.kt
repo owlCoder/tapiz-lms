@@ -41,6 +41,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+
+
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.AvailableStudent
@@ -78,6 +82,8 @@ fun AssistantStudentsScreen(
     val toast = LocalToast.current
     var tab by remember { mutableIntStateOf(0) }
     var detail by remember { mutableStateOf<StudentRef?>(null) }
+    val headerHazeState = remember { HazeState() }
+
 
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
@@ -86,9 +92,9 @@ fun AssistantStudentsScreen(
 
     val enrolled = state.filteredEnrolled()
 
-    // Frosted backdrop while the per-student Poeni overlay is open.
+    // Frosted backdrop while either student overlay is open.
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (state.scoresStudent != null) 14.dp else 0.dp,
+        targetValue = if (state.scoresStudent != null || detail != null) 14.dp else 0.dp,
         animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
         label = "studentsBackdropBlur",
     )
@@ -96,8 +102,8 @@ fun AssistantStudentsScreen(
     Box(Modifier.fillMaxSize()) {
       Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -179,7 +185,7 @@ fun AssistantStudentsScreen(
             }
         }
 
-        TopBarScrim(Modifier.align(Alignment.TopCenter))
+        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
         AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Studenti" }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
       }
 
@@ -188,11 +194,13 @@ fun AssistantStudentsScreen(
           student = state.scoresStudent,
           loading = state.scoresLoading,
           scores = state.studentScores,
+          savingSheetId = state.scoresSavingSheetId,
+          error = state.scoresError,
+          onSave = vm::saveStudentScores,
           onDismiss = vm::closeStudentScores,
       )
+      StudentDetailSheet(student = detail, onDismiss = { detail = null })
     }
-
-    StudentDetailSheet(student = detail, onDismiss = { detail = null })
 }
 
 /** Sticky enrollment-year filter chips: "Sve godine" + one chip per year. */

@@ -20,6 +20,8 @@ It talks to the public Tapiz REST API at **`https://api.tapiz.site/api`**.
   summary, **Termini** (filterable by session type / status, real recorded
   date-time), materials (download via FileProvider), quizzes, office hours.
 - **Moji poeni** — score sheets per subject (read-only, server-computed cells).
+- **Asistentski poeni** — izmena postojećih ćelija studenta direktno iz roster
+  overlaya; formule i zaključane tabele ostaju read-only.
 - **Attendance** — per-subject overview + **QR check-in** (CameraX + ML Kit).
 - **Notifications** — bottom-sheet overlay with unread badge + mark-read.
 - **Profile & settings** — inline profile edit, 2FA/TOTP/deactivate, theme,

@@ -231,6 +231,7 @@ fun GlassTextField(
     singleLine: Boolean = true,
     imeAction: ImeAction = ImeAction.Default,
     onImeAction: (() -> Unit)? = null,
+    enabled: Boolean = true,
 ) {
     var visible by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
@@ -250,6 +251,7 @@ fun GlassTextField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
+        enabled = enabled,
         placeholder = { Text(label, color = AppColors.textMuted) },
         singleLine = singleLine,
         textStyle = LocalTextStyle.current.copy(color = AppColors.textPrimary),

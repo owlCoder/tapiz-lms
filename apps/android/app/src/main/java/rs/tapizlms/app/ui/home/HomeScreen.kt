@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -50,6 +51,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.zIndex
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -67,10 +71,12 @@ import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.NoticeBanner
 import rs.tapizlms.app.ui.components.GlassCard
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StatusChip
+import rs.tapizlms.app.ui.components.TopBarScrim
 import java.time.LocalDate
 
 @Composable
@@ -88,14 +94,13 @@ fun HomeScreen(
     onSearch: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
     newsVm: rs.tapizlms.app.ui.news.NewsViewModel = hiltViewModel(),
-    scoresVm: rs.tapizlms.app.ui.scores.ScoresViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val newsState by newsVm.state.collectAsStateWithLifecycle()
-    val scoresState by scoresVm.state.collectAsStateWithLifecycle()
     var selectedDay by remember { mutableStateOf(LocalDate.now()) }
     var monthExpanded by remember { mutableStateOf(false) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
+    val dashboardHazeState = LocalChromeHazeState.current ?: remember { HazeState() }
 
     // Refresh whenever the screen comes back to the foreground (e.g. after a QR
     // check-in) so newly recorded attendance shows up without a manual reload.
@@ -105,33 +110,16 @@ fun HomeScreen(
     }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 50.dp, bottom = 116.dp,
+            start = 20.dp, end = 20.dp, top = 124.dp, bottom = 116.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item {
-            AppTopBar(
-                userName = displayName,
-                notificationCount = notificationCount,
-                onSearch = onSearch,
-                onNotifications = onNotifications,
-                onAvatar = onAvatar,
-            )
-        }
         state.error?.let { message -> item { ErrorBanner(message) } }
         state.notice?.let { message -> item { NoticeBanner(message) } }
-        item {
-            Column {
-                Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(3.dp))
-                Text(displayName, style = MaterialTheme.typography.headlineLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(2.dp))
-                Text(todayLabel(), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-            }
-        }
 
         // At-a-glance overview: attendance ring + key counts. Gives the dashboard
         // life and surfaces the student's standing without opening a subject.
@@ -172,22 +160,8 @@ fun HomeScreen(
             item { AttendanceBars(state.perSubjectAttendance) { onOpenSubject(it) } }
         }
 
-        // Scores preview — a compact tap-through to "Moji poeni" so grades are one
-        // tap from the dashboard. Uses the cached score-subjects list (no per-sheet
-        // fetch here), and only appears once there's something to show.
-        val scoreSubjects = scoresState.subjects
-        val sheetCount = scoreSubjects.sumOf { it.sheets.size }
-        if (!scoresState.loading && scoreSubjects.isNotEmpty()) {
-            item {
-                ScoresPreviewCard(
-                    subjects = scoreSubjects.size,
-                    sheets = sheetCount,
-                    onClick = onGoScores,
-                )
-            }
-        }
-
         // Quick shortcuts — Skener / Moji poeni / Predmeti / Prisustvo (2×2).
+        item { SectionHeader("Brze prečice", Icons.Outlined.QrCodeScanner) }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -284,6 +258,32 @@ fun HomeScreen(
                 rs.tapizlms.app.ui.news.NewsCard(latestNews, expanded = false, onClick = onOpenNews)
             }
         }
+    }
+
+    TopBarScrim(
+        modifier = Modifier.align(Alignment.TopCenter),
+        height = 116.dp,
+        hazeState = dashboardHazeState,
+    )
+    Box(
+        modifier = Modifier
+            .align(Alignment.TopStart)
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .statusBarsPadding()
+            .padding(vertical = 8.dp)
+            .zIndex(2f),
+    ) {
+        AppTopBar(
+            title = displayName,
+            subtitle = todayLabel(),
+            userName = displayName,
+            notificationCount = notificationCount,
+            onSearch = onSearch,
+            onNotifications = onNotifications,
+            onAvatar = onAvatar,
+        )
+    }
     }
     }
 }

@@ -34,8 +34,12 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+
+
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import rs.tapizlms.app.data.model.ManagedSession
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.TopBarScrim
@@ -63,6 +67,7 @@ fun AssistantSubjectAttendanceScreen(
     onBack: () -> Unit,
     vm: AssistantAttendanceViewModel = hiltViewModel(),
 ) {
+    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     var generateOpen by remember { mutableStateOf(false) }
@@ -79,6 +84,7 @@ fun AssistantSubjectAttendanceScreen(
     // Frosted backdrop while any sheet (generate QR / QR display / manual
     // attendance) is open — mirrors the command-palette overlay pattern.
     val anySheetOpen = generateOpen || state.activeQr != null || state.sheetSessionId != null
+
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
         targetValue = if (anySheetOpen) 14.dp else 0.dp,
         animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
@@ -99,9 +105,9 @@ fun AssistantSubjectAttendanceScreen(
 
     Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
             // Extra top gap so content "breathes" below the floating header.
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -176,7 +182,7 @@ fun AssistantSubjectAttendanceScreen(
             }
         }
 
-        TopBarScrim(Modifier.align(Alignment.TopCenter))
+        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
         AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Prisustvo" }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 

@@ -8,11 +8,13 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -45,7 +47,7 @@ fun SheetOverlay(
     onDismiss: () -> Unit,
     /** Fixed sheet height as a fraction of the screen, or null to wrap content. */
     heightFraction: Float? = 0.82f,
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -89,7 +91,10 @@ fun SheetOverlay(
                         )
                     }
                     content()
-                    Spacer(Modifier.navigationBarsPadding())
+                    // Keep the final action comfortably above both gesture and
+                    // three-button navigation. A fixed inset is still needed on
+                    // gesture devices where navigationBarsPadding can be tiny.
+                    Spacer(Modifier.height(16.dp).navigationBarsPadding())
                 }
             }
         }

@@ -7,6 +7,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.hazeEffect
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.Motion
 
@@ -41,37 +46,64 @@ fun GlassBottomBar(
     current: String,
     tabs: List<TabItem>,
     onSelect: (String) -> Unit,
+    hazeState: HazeState,
     modifier: Modifier = Modifier,
 ) {
     val c = AppColors
+    val chromeTintAlpha = if (c.isDark) 0.52f else 0.62f
+    val barAlpha = if (c.isDark) 0.74f else 0.80f
     val shape = RoundedCornerShape(30.dp)
-    Row(
-        modifier = modifier
+    Box(
+        modifier = modifier.fillMaxWidth().height(88.dp),
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        // Protective frost behind the floating pill. Content is still allowed
+        // to scroll beneath the navigation area, but fades before it reaches
+        // labels/icons instead of remaining legible through them.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(88.dp)
+                .hazeEffect(hazeState) {
+                    backgroundColor = c.canvasBottom
+                    blurRadius = 24.dp
+                    noiseFactor = 0.035f
+                    tints = listOf(HazeTint(c.canvasBottom.copy(alpha = chromeTintAlpha)))
+                    fallbackTint = HazeTint(c.canvasBottom.copy(alpha = 0.96f))
+                    mask = Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.38f to Color.Black.copy(alpha = 0.78f),
+                        1f to Color.Black,
+                    )
+                },
+        )
+        Row(
+            modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 22.dp)
             .shadow(elevation = 14.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
-            // Translucent so the backdrop tints through (frosted-glass feel).
-            .background(c.surfaceSolid.copy(alpha = 0.82f))
+            .background(c.surfaceSolid.copy(alpha = barAlpha))
             .border(1.dp, c.stroke, shape)
             .padding(horizontal = 6.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        tabs.forEach { tab ->
-            val selected = current == tab.route
-            // Animate the pill's share of the row so it grows/shrinks smoothly.
-            val weight by animateFloatAsState(
-                targetValue = if (selected) 1.75f else 1f,
-                animationSpec = Motion.tabPillSpring(),
-                label = "tabWeight",
-            )
-            TabPill(
-                tab = tab,
-                selected = selected,
-                onClick = { onSelect(tab.route) },
-                modifier = Modifier.weight(weight),
-            )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            tabs.forEach { tab ->
+                val selected = current == tab.route
+                // Animate the pill's share of the row so it grows/shrinks smoothly.
+                val weight by animateFloatAsState(
+                    targetValue = if (selected) 1.75f else 1f,
+                    animationSpec = Motion.tabPillSpring(),
+                    label = "tabWeight",
+                )
+                TabPill(
+                    tab = tab,
+                    selected = selected,
+                    onClick = { onSelect(tab.route) },
+                    modifier = Modifier.weight(weight),
+                )
+            }
         }
     }
 }

@@ -33,10 +33,8 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
@@ -87,7 +85,6 @@ internal fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
         }
     }
 }
-
 @Composable
 internal fun MiniStat(icon: ImageVector, value: String, label: String, tint: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -138,7 +135,12 @@ internal fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
                 val rel = DateFormat.relativeDay(item.recordedAt)
                 val time = DateFormat.time(item.recordedAt)
                 Text(
-                    listOfNotNull(item.sessionType, rel.takeIf { it.isNotBlank() }, time.takeIf { it.isNotBlank() })
+                    listOfNotNull(
+                        item.subject.academicYear.ifBlank { null },
+                        item.sessionType,
+                        rel.takeIf { it.isNotBlank() },
+                        time.takeIf { it.isNotBlank() },
+                    )
                         .joinToString(" · "),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
@@ -163,14 +165,23 @@ internal fun AttendanceBars(rows: List<SubjectAttendance>, onOpen: (Subject) -> 
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            row.subject.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = AppColors.textPrimary,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1,
-                            modifier = Modifier.weight(1f),
-                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                row.subject.name,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.textPrimary,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                            )
+                            if (row.subject.academicYear.isNotBlank()) {
+                                Text(
+                                    row.subject.academicYear,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = AppColors.textMuted,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
                         Spacer(Modifier.size(8.dp))
                         Text(
                             "${row.attended}/${row.total}",
@@ -199,34 +210,3 @@ internal fun AttendanceBars(rows: List<SubjectAttendance>, onOpen: (Subject) -> 
         }
     }
 }
-
-/** Compact scores preview → taps through to "Moji poeni". */
-@Composable
-internal fun ScoresPreviewCard(subjects: Int, sheets: Int, onClick: () -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.EmojiEvents, contentDescription = null, tint = AppColors.primary) }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text("Moji poeni", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    "$subjects ${pluralPredmet(subjects)} · $sheets ${pluralLista(sheets)}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                )
-            }
-            Icon(
-                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = null,
-                tint = AppColors.textMuted,
-                modifier = Modifier.size(22.dp),
-            )
-        }
-    }
-}
-
-internal fun pluralPredmet(n: Int) = if (n == 1) "predmet" else "predmeta"
-internal fun pluralLista(n: Int) = if (n == 1) "lista" else "lista"

@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,6 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -45,6 +47,7 @@ import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
 import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.HelpTooltipOverlay
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.ui.gating.UpsellSheet
@@ -68,7 +71,9 @@ internal fun AssistantScaffold(
     val tabs = remember { tabsFor(UserRole.Assistant) }
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
-    val showBar = currentRoute in tabs.map { it.route }
+    var dashboardOverlayOpen by remember { mutableStateOf(false) }
+    val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
+    val chromeHazeState = remember { HazeState() }
 
     // Change-password is a bottom-sheet overlay (matches the student flow); the
     // upsell sheet opens when a gated link (forms/analytics) is tapped on a plan
@@ -104,17 +109,22 @@ internal fun AssistantScaffold(
 
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.assistantSubjectDetail(id, name))
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    CompositionLocalProvider(LocalChromeHazeState provides chromeHazeState) {
+      Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
             startDestination = Routes.A_DASHBOARD,
-            modifier = Modifier.fillMaxSize().blur(backdropBlur),
+            modifier = Modifier
+                .fillMaxSize()
+                .blur(backdropBlur)
+                .then(if (showBar && currentRoute != Routes.A_DASHBOARD) Modifier.hazeSource(chromeHazeState) else Modifier),
             enterTransition = {
                 fadeIn(Motion.enterTween(Motion.Normal)) +
                     slideInVertically(Motion.enterTween(Motion.Normal)) { it / 14 } +
                     scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.985f)
             },
-            exitTransition = { fadeOut(Motion.exitTween(Motion.Fast)) },
+            // Hide the outgoing transparent screen before the new fade starts.
+            exitTransition = { fadeOut(Motion.exitTween(1)) },
         ) {
             composable(Routes.A_DASHBOARD) {
                 AssistantDashboardScreen(
@@ -126,6 +136,7 @@ internal fun AssistantScaffold(
                     onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
                     onOpenSettings = { selectTab(Routes.A_SETTINGS) },
                     onAvatar = { profileOpen = true },
+                    onOverlayVisibilityChanged = { dashboardOverlayOpen = it },
                 )
             }
             composable(Routes.A_SUBJECTS) {
@@ -154,9 +165,9 @@ internal fun AssistantScaffold(
                     navArgument("subjectName") { type = NavType.StringType },
                 ),
                 enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                exitTransition = { fadeOut(Motion.exitTween(1)) },
                 popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+                popExitTransition = { fadeOut(Motion.exitTween(1)) },
             ) { entry ->
                 val id = entry.arguments?.getInt("subjectId") ?: 0
                 val name = entry.arguments?.getString("subjectName").orEmpty()
@@ -175,9 +186,9 @@ internal fun AssistantScaffold(
                 route = Routes.A_SUBJECT_ATTENDANCE,
                 arguments = subjectYearArgs(),
                 enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(180)) },
+                exitTransition = { fadeOut(Motion.exitTween(1)) },
                 popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+                popExitTransition = { fadeOut(Motion.exitTween(1)) },
             ) { entry ->
                 AssistantSubjectAttendanceScreen(
                     subjectId = entry.arguments?.getInt("subjectId") ?: 0,
@@ -233,6 +244,7 @@ internal fun AssistantScaffold(
             GlassBottomBar(
                 current = currentRoute ?: Routes.A_DASHBOARD,
                 tabs = tabs,
+                hazeState = chromeHazeState,
                 onSelect = { route -> selectTab(route) },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -283,6 +295,7 @@ internal fun AssistantScaffold(
         ) {
             OfflineBanner()
         }
+      }
     }
 }
 
@@ -312,9 +325,9 @@ private fun androidx.navigation.NavGraphBuilder.slideComposable(
         route = route,
         arguments = arguments,
         enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-        exitTransition = { fadeOut(Motion.exitTween(180)) },
+        exitTransition = { fadeOut(Motion.exitTween(1)) },
         popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-        popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+        popExitTransition = { fadeOut(Motion.exitTween(1)) },
         content = content,
     )
 }

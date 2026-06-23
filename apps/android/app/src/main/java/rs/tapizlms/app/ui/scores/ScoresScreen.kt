@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,12 +41,14 @@ import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
-import rs.tapizlms.app.ui.components.PageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.clickableNoRipple
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.theme.AppColors
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 
 @Composable
 fun ScoresScreen(
@@ -53,18 +56,17 @@ fun ScoresScreen(
     vm: ScoresViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val headerHazeState = remember { HazeState() }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
+      Box(Modifier.fillMaxSize()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                start = 20.dp, end = 20.dp, top = 52.dp, bottom = 40.dp,
+                start = 20.dp, end = 20.dp, top = 132.dp, bottom = 40.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            item { AppTopBar(onBack = onBack, title = "Moji poeni") }
-            item { PageHeader("Bodovi", "Tvoji poeni po predmetima i listama") }
-
             state.error?.let { item { ErrorBanner(it) } }
 
             when {
@@ -88,6 +90,15 @@ fun ScoresScreen(
                 }
             }
         }
+        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
+        AppTopBar(
+            onBack = onBack,
+            title = "Moji poeni",
+            subtitle = "Bodovi po predmetima i listama",
+            insetTop = true,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
+      }
     }
 }
 

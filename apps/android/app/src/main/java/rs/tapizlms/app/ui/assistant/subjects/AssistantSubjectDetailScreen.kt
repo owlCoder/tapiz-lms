@@ -39,10 +39,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+
+
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import rs.tapizlms.app.data.model.AttendanceStats
 import rs.tapizlms.app.data.model.EnrolledStudent
 import rs.tapizlms.app.ui.components.AppTopBar
@@ -74,11 +79,13 @@ fun AssistantSubjectDetailScreen(
     onAnalyticsLocked: () -> Unit,
     vm: AssistantSubjectDetailViewModel = hiltViewModel(),
 ) {
+    val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     val entitlements = rs.tapizlms.app.ui.gating.LocalEntitlements.current
     val analyticsUnlocked = entitlements.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.ANALYTICS)
     var editOpen by remember { mutableStateOf(false) }
+
 
     LaunchedEffect(subjectId) { vm.bind(subjectId, subjectName) }
 
@@ -92,12 +99,17 @@ fun AssistantSubjectDetailScreen(
     val subject = state.subject
     val archived = subject?.isActive == false
     val year = subject?.academicYear.orEmpty()
+    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (editOpen) 14.dp else 0.dp,
+        animationSpec = rs.tapizlms.app.ui.theme.Motion.enterTween(200),
+        label = "subjectEditBackdropBlur",
+    )
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
             // Extra top gap so content sits clearly below the floating header.
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 120.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -189,7 +201,7 @@ fun AssistantSubjectDetailScreen(
             }
         }
 
-        TopBarScrim(Modifier.align(Alignment.TopCenter))
+        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
         AppTopBar(
             onBack = onBack,
             title = subject?.name.orEmpty().ifBlank { subjectName },

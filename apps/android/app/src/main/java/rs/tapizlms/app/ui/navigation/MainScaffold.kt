@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -45,6 +47,7 @@ import rs.tapizlms.app.ui.attendance.ScanSheetContent
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
 import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.HelpTooltipOverlay
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.home.HomeScreen
@@ -100,6 +103,7 @@ private fun StudentScaffold(
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in studentTabs.map { it.route }
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
+    val chromeHazeState = remember { HazeState() }
 
     // Command-palette search + notifications overlays (Home top-bar icons).
     var searchOpen by rememberSaveable { mutableStateOf(false) }
@@ -161,12 +165,15 @@ private fun StudentScaffold(
         label = "overlayBackdropBlur",
     )
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    CompositionLocalProvider(LocalChromeHazeState provides chromeHazeState) {
+      Box(modifier = Modifier.fillMaxSize()) {
         AuthenticatedNavHost(
             navController = navController,
             displayName = displayName,
             unreadCount = unreadCount,
             backdropBlur = backdropBlur,
+            chromeHazeState = chromeHazeState,
+            showBottomBar = showBar && currentRoute != Routes.HOME,
             onScan = onScan,
             onSelectTab = ::selectTab,
             onOpenNotifications = {
@@ -183,6 +190,7 @@ private fun StudentScaffold(
             GlassBottomBar(
                 current = currentRoute ?: Routes.HOME,
                 tabs = studentTabs,
+                hazeState = chromeHazeState,
                 onSelect = { route -> selectTab(route) },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -264,5 +272,6 @@ private fun StudentScaffold(
         ) {
             OfflineBanner()
         }
+      }
     }
 }

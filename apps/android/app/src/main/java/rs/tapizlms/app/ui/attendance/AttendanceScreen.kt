@@ -46,7 +46,7 @@ import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.StackedAttendanceBar
-import rs.tapizlms.app.ui.components.PageHeader
+import rs.tapizlms.app.ui.components.StickyPageHeader
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SkeletonList
 
@@ -66,30 +66,14 @@ fun AttendanceScreen(
     }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 56.dp, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = 148.dp, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item {
-            PageHeader(
-                "Prisustvo",
-                "Check-in i pregled dolazaka",
-                trailing = {
-                    HelpButton(onClick = {
-                        onShowHelp(
-                            HelpInfo(
-                                "Prisustvo",
-                                "Skeniraj QR kod na času da evidentiraš dolazak. Ispod vidiš pregled " +
-                                    "prisustva po predmetima i procenat dolazaka.",
-                            ),
-                        )
-                    })
-                },
-            )
-        }
         state.error?.let { message -> item { ErrorBanner(message) } }
 
         // Hero check-in card
@@ -155,6 +139,23 @@ fun AttendanceScreen(
             else -> items(state.rows, key = { it.subject.id }) { row -> AttendanceRow(row) }
         }
     }
+    StickyPageHeader(
+        title = "Prisustvo",
+        subtitle = "Check-in i pregled dolazaka",
+        modifier = Modifier.align(Alignment.TopCenter),
+        trailing = {
+            HelpButton(onClick = {
+                onShowHelp(
+                    HelpInfo(
+                        "Prisustvo",
+                        "Skeniraj QR kod na času da evidentiraš dolazak. Ispod vidiš pregled " +
+                            "prisustva po predmetima i procenat dolazaka.",
+                    ),
+                )
+            })
+        },
+    )
+    }
     }
 }
 
@@ -174,6 +175,14 @@ private fun AttendanceRow(row: SubjectAttendance) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(row.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
+                    if (row.subject.academicYear.isNotBlank()) {
+                        Text(
+                            row.subject.academicYear,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AppColors.textMuted,
+                            maxLines = 1,
+                        )
+                    }
                     // Two-tone counts so present/absent read distinctly (better
                     // contrast than a single muted line).
                     Row {

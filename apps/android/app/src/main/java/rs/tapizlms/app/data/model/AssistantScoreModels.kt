@@ -45,3 +45,10 @@ data class AssistantScoreRow(
 ) {
     val displayName: String get() = studentName?.takeIf { it.isNotBlank() } ?: "Red ${position + 1}"
 }
+
+@Serializable
+data class SetScoreCellRequest(
+    val rowId: Int,
+    val columnId: Int,
+    val value: String,
+)

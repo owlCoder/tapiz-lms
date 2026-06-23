@@ -7,6 +7,7 @@ import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.PUT
 import rs.tapizlms.app.data.model.AssistantScoreSheet
 import rs.tapizlms.app.data.model.AssistantSheetView
 import rs.tapizlms.app.data.model.AssistantAttendanceRecord
@@ -29,6 +30,7 @@ import rs.tapizlms.app.data.model.ManualAttendanceRequest
 import rs.tapizlms.app.data.model.ManualBulkAttendanceRequest
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.QrSession
+import rs.tapizlms.app.data.model.SetScoreCellRequest
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.model.UpdateSubjectRequest
 
@@ -127,12 +129,15 @@ interface AssistantApi {
     @POST("sessions/invalidate")
     suspend fun invalidateSession(@Body body: InvalidateSessionRequest): MessageResponse
 
-    // ---- Score sheets (read-only) ----
+    // ---- Score sheets ----
     @GET("score-sheets")
     suspend fun scoreSheets(@Query("subjectId") subjectId: Int): List<AssistantScoreSheet>
 
     @GET("score-sheets/{id}")
     suspend fun scoreSheet(@Path("id") sheetId: Int): AssistantSheetView
+
+    @PUT("score-sheets/cells")
+    suspend fun setScoreCell(@Body body: SetScoreCellRequest): MessageResponse
 
     // ---- Forms (read-only, gated 'forms') ----
     @GET("forms")

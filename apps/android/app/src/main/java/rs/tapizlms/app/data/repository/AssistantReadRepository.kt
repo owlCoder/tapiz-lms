@@ -11,6 +11,7 @@ import rs.tapizlms.app.data.model.FormDetail
 import rs.tapizlms.app.data.model.FormResponseStats
 import rs.tapizlms.app.data.model.FormResponses
 import rs.tapizlms.app.data.model.FormSummary
+import rs.tapizlms.app.data.model.SetScoreCellRequest
 import rs.tapizlms.app.data.remote.AssistantApi
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -43,6 +44,22 @@ class AssistantReadRepository @Inject constructor(
                 apiCall { api.scoreSheet(sheetId) }
             }
         }
+
+    suspend fun setScoreCells(
+        sheetId: Int,
+        rowId: Int,
+        values: Map<Int, String>,
+    ): Outcome<Unit> {
+        values.forEach { (columnId, value) ->
+            when (val result = apiCall { api.setScoreCell(SetScoreCellRequest(rowId, columnId, value)) }) {
+                is Outcome.Success -> Unit
+                is Outcome.Failure -> return result
+            }
+        }
+        sheetCache.invalidate(sheetId)
+        offlineCache.invalidate("assistant:sheet:$sheetId")
+        return Outcome.Success(Unit)
+    }
 
     suspend fun forms(): Outcome<List<FormSummary>> =
         formsCache.getOrLoad("all") {

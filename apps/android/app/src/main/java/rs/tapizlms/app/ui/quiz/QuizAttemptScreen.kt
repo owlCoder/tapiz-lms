@@ -52,10 +52,13 @@ import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.LoadingState
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.StatusChip
+import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.AppColors
 import rs.tapizlms.app.ui.theme.Motion
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 
 @Composable
 fun QuizAttemptScreen(
@@ -64,20 +67,22 @@ fun QuizAttemptScreen(
     vm: QuizAttemptViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val headerHazeState = remember { HazeState() }
     LaunchedEffect(quizId) { vm.start(quizId) }
 
     when {
-        state.loading -> Box(Modifier.fillMaxSize().padding(top = 52.dp)) {
-            AppTopBar(onBack = onBack, title = "Kviz", modifier = Modifier.padding(horizontal = 20.dp))
-            LoadingState()
+        state.loading -> Box(Modifier.fillMaxSize().hazeSource(headerHazeState)) {
+            LoadingState(Modifier.padding(top = 132.dp))
+            TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
+            AppTopBar(onBack = onBack, title = "Kviz", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
         }
-        state.result != null -> QuizResultView(result = state.result!!, title = state.title, onBack = onBack)
-        else -> QuizQuestions(state = state, vm = vm, onBack = onBack)
+        state.result != null -> QuizResultView(result = state.result!!, title = state.title, onBack = onBack, headerHazeState = headerHazeState)
+        else -> QuizQuestions(state = state, vm = vm, onBack = onBack, headerHazeState = headerHazeState)
     }
 }
 
 @Composable
-private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, onBack: () -> Unit) {
+private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, onBack: () -> Unit, headerHazeState: HazeState) {
     var showConfirm by remember { mutableStateOf(false) }
 
     // Soft-blur the questions behind the confirmation sheet, matching the overlay
@@ -91,12 +96,10 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
     Box(Modifier.fillMaxSize()) {
       Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 52.dp, bottom = 120.dp),
+            modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item { AppTopBar(onBack = onBack, title = state.title.ifBlank { "Kviz" }) }
-
             state.error?.let { item { ErrorBanner(it) } }
 
             item {
@@ -116,6 +119,14 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
                 )
             }
         }
+
+        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
+        AppTopBar(
+            onBack = onBack,
+            title = state.title.ifBlank { "Kviz" },
+            insetTop = true,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
 
         // Fixed submit button at bottom
         GlassButton(
@@ -254,14 +265,18 @@ private fun QuestionCard(index: Int, question: AttemptQuestion, selected: List<I
 }
 
 @Composable
-private fun QuizResultView(result: rs.tapizlms.app.data.model.AttemptResult, title: String, onBack: () -> Unit) {
+private fun QuizResultView(
+    result: rs.tapizlms.app.data.model.AttemptResult,
+    title: String,
+    onBack: () -> Unit,
+    headerHazeState: HazeState,
+) {
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 52.dp, bottom = 40.dp),
+        modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { AppTopBar(onBack = onBack, title = title.ifBlank { "Rezultat" }) }
-
         item {
             GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -301,6 +316,14 @@ private fun QuizResultView(result: rs.tapizlms.app.data.model.AttemptResult, tit
         item {
             GlassButton(text = "Završi", onClick = onBack, icon = Icons.Outlined.Check)
         }
+    }
+    TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
+    AppTopBar(
+        onBack = onBack,
+        title = title.ifBlank { "Rezultat" },
+        insetTop = true,
+        modifier = Modifier.padding(horizontal = 20.dp),
+    )
     }
 }
 

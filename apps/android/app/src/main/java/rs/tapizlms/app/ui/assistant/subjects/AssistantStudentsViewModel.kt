@@ -25,6 +25,7 @@ data class StudentSheetScore(
     val sheetName: String,
     val columns: List<rs.tapizlms.app.data.model.ScoreColumn>,
     val row: rs.tapizlms.app.data.model.AssistantScoreRow?,
+    val isLocked: Boolean = false,
 )
 
 data class StudentsUiState(
@@ -46,6 +47,8 @@ data class StudentsUiState(
     /** The student whose points are shown in the overlay, or null when closed. */
     val scoresStudent: StudentRef? = null,
     val scoresLoading: Boolean = false,
+    val scoresSavingSheetId: Int? = null,
+    val scoresError: String? = null,
     /** This student's row from each subject sheet (sheet + its columns + the row). */
     val studentScores: List<StudentSheetScore> = emptyList(),
 ) {
@@ -147,7 +150,7 @@ class AssistantStudentsViewModel @Inject constructor(
      * in one place without first picking a sheet and re-searching.
      */
     fun openStudentScores(student: StudentRef) {
-        _state.update { it.copy(scoresStudent = student, scoresLoading = true, studentScores = emptyList()) }
+        _state.update { it.copy(scoresStudent = student, scoresLoading = true, scoresError = null, studentScores = emptyList()) }
         viewModelScope.launch {
             val sheets = scoreSheetsCache ?: when (val r = scoresRepo.scoreSheets(subjectId)) {
                 is Outcome.Success -> r.data.also { scoreSheetsCache = it }
@@ -163,6 +166,7 @@ class AssistantStudentsViewModel @Inject constructor(
                     sheetName = sheet.name,
                     columns = view?.columns.orEmpty(),
                     row = view?.rows?.firstOrNull { it.studentId == student.id },
+                    isLocked = view?.isLocked == true,
                 )
             }
             // Only sheets that actually contain this student.
@@ -170,7 +174,43 @@ class AssistantStudentsViewModel @Inject constructor(
         }
     }
 
-    fun closeStudentScores() = _state.update { it.copy(scoresStudent = null, studentScores = emptyList()) }
+
+    fun saveStudentScores(sheetId: Int, values: Map<Int, String>) {
+        val score = _state.value.studentScores.firstOrNull { it.sheetId == sheetId } ?: return
+        val rowId = score.row?.id ?: return
+        val editableIds = score.columns.filterNot { it.type.equals("formula", true) }.map { it.id }.toSet()
+        val changed = values
+            .filterKeys { it in editableIds }
+            .filter { (columnId, value) -> value.trim() != score.row.computedCells[columnId].orEmpty().trim() }
+            .mapValues { it.value.trim() }
+        if (score.isLocked || changed.isEmpty()) return
+
+        _state.update { it.copy(scoresSavingSheetId = sheetId, scoresError = null) }
+        viewModelScope.launch {
+            when (val result = scoresRepo.setScoreCells(sheetId, rowId, changed)) {
+                is Outcome.Failure -> _state.update { it.copy(scoresSavingSheetId = null, scoresError = result.message) }
+                is Outcome.Success -> {
+                    val refreshed = (scoresRepo.scoreSheet(sheetId) as? Outcome.Success)?.data
+                    _state.update { current ->
+                        current.copy(
+                            scoresSavingSheetId = null,
+                            message = "Poeni su sačuvani",
+                            studentScores = current.studentScores.map { item ->
+                                if (item.sheetId != sheetId || refreshed == null) item
+                                else item.copy(
+                                    columns = refreshed.columns,
+                                    row = refreshed.rows.firstOrNull { it.studentId == current.scoresStudent?.id },
+                                    isLocked = refreshed.isLocked,
+                                )
+                            },
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun closeStudentScores() = _state.update { it.copy(scoresStudent = null, studentScores = emptyList(), scoresError = null) }
 
     private fun mutate(successText: String, block: suspend () -> Outcome<*>) {
         _state.update { it.copy(busy = true, error = null) }

@@ -9,7 +9,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -61,6 +62,8 @@ internal fun AuthenticatedNavHost(
     displayName: String,
     unreadCount: Int,
     backdropBlur: androidx.compose.ui.unit.Dp,
+    chromeHazeState: HazeState,
+    showBottomBar: Boolean,
     onScan: () -> Unit,
     onSelectTab: (String) -> Unit,
     onOpenNotifications: () -> Unit,
@@ -72,12 +75,16 @@ internal fun AuthenticatedNavHost(
     NavHost(
         navController = navController,
         startDestination = Routes.HOME,
-        modifier = Modifier.fillMaxSize().blur(backdropBlur),
+        modifier = Modifier
+            .fillMaxSize()
+            .blur(backdropBlur)
+            .then(if (showBottomBar) Modifier.hazeSource(chromeHazeState) else Modifier),
         // Smooth tab change: gentle fade + slight upward rise + scale-in.
         enterTransition = {
             fadeIn(Motion.enterTween(Motion.Normal)) + slideInVertically(Motion.enterTween(Motion.Normal)) { it / 14 } + scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.985f)
         },
-        exitTransition = { fadeOut(Motion.exitTween(Motion.Fast)) },
+        // Hide the outgoing transparent screen before the new fade starts.
+        exitTransition = { fadeOut(Motion.exitTween(1)) },
     ) {
         composable(Routes.HOME) {
             HomeScreen(
@@ -108,9 +115,9 @@ internal fun AuthenticatedNavHost(
         composable(
             Routes.ABOUT,
             enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-            exitTransition = { fadeOut(Motion.exitTween(180)) },
+            exitTransition = { fadeOut(Motion.exitTween(1)) },
             popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-            popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+            popExitTransition = { fadeOut(Motion.exitTween(1)) },
         ) {
             AboutScreen(onBack = { navController.popBackStack() })
         }
@@ -119,9 +126,9 @@ internal fun AuthenticatedNavHost(
         composable(
             Routes.NEWS,
             enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-            exitTransition = { fadeOut(Motion.exitTween(180)) },
+            exitTransition = { fadeOut(Motion.exitTween(1)) },
             popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-            popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+            popExitTransition = { fadeOut(Motion.exitTween(1)) },
         ) {
             NewsScreen(onBack = { navController.popBackStack() })
         }
@@ -130,9 +137,9 @@ internal fun AuthenticatedNavHost(
         composable(
             Routes.SCORES,
             enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-            exitTransition = { fadeOut(Motion.exitTween(180)) },
+            exitTransition = { fadeOut(Motion.exitTween(1)) },
             popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-            popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+            popExitTransition = { fadeOut(Motion.exitTween(1)) },
         ) {
             ScoresScreen(onBack = { navController.popBackStack() })
         }
@@ -150,11 +157,9 @@ internal fun AuthenticatedNavHost(
             enterTransition = {
                 slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280))
             },
-            exitTransition = { fadeOut(Motion.exitTween(180)) },
+            exitTransition = { fadeOut(Motion.exitTween(1)) },
             popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-            popExitTransition = {
-                slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260))
-            },
+            popExitTransition = { fadeOut(Motion.exitTween(1)) },
         ) { entry ->
             SubjectDetailScreen(
                 subjectId = entry.arguments?.getInt("subjectId") ?: 0,
@@ -168,9 +173,9 @@ internal fun AuthenticatedNavHost(
             route = Routes.QUIZ_ATTEMPT,
             arguments = listOf(navArgument("quizId") { type = NavType.IntType }),
             enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-            exitTransition = { fadeOut(Motion.exitTween(180)) },
+            exitTransition = { fadeOut(Motion.exitTween(1)) },
             popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-            popExitTransition = { slideOutHorizontally(Motion.exitTween(260)) { it } + fadeOut(Motion.exitTween(260)) },
+            popExitTransition = { fadeOut(Motion.exitTween(1)) },
         ) { entry ->
             QuizAttemptScreen(
                 quizId = entry.arguments?.getInt("quizId") ?: 0,
