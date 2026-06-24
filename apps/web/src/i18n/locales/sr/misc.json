@@ -1,0 +1,196 @@
+{
+  "scan": {
+    "page": {
+      "title": "Skenirajte QR kod",
+      "subtitle": "Usmerite kameru prema QR kodu na ekranu asistenta",
+      "info": "Skenirajte QR kod koji asistent prikazuje na projekciji ili monitoru da biste evidentirali prisustvo na terminu. Usmerite kameru prema kodu i sačekajte potvrdu."
+    },
+    "camera": {
+      "inactive": "Kamera nije aktivna",
+      "noAccess": "Nije moguće pristupiti kameri",
+      "starting": "Pokretanje kamere",
+      "retry": "Pokušajte ponovo",
+      "stopping": "Zaustavljanje",
+      "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
+    }
+  },
+  "status": {
+    "label": "// status sistema",
+    "loading": "Učitavanje…",
+    "unavailable": "Nedostupno",
+    "someDown": "Jedan ili više servisa nedostupno.",
+    "allOk": "Svi sistemi rade normalno.",
+    "path": "/status",
+    "operational": "Radi normalno",
+    "app": "Aplikacija",
+    "database": "Baza podataka",
+    "fullStatusLink": "Status svih Tapiz servisa →",
+    "sections": {
+      "services": "Servisi"
+    }
+  },
+  "attendance": {
+    "status": {
+      "Ispunio": "Ispunio",
+      "Rizik": "Rizik",
+      "Nedovoljno": "Nedovoljno"
+    }
+  },
+  "session": {
+    "comparisonPage": {
+      "title": "Poređenje termina",
+      "subtitle": "Uporedite prisustvo studenata između dva termina",
+      "info": "Presek prisustva između dva odabrana termina — koji studenti su bili na oba, samo na jednom ili ni na jednom. Korisno za otkrivanje neravnomernog pohađanja nastave.",
+      "selectorTitle": "Odaberite predmet i termine",
+      "selectorSubtitle": "Studenti će biti grupisani prema prisustvu u odabranim terminima",
+      "subjectLabel": "Predmet",
+      "termA": "Termin A",
+      "termB": "Termin B",
+      "tabBoth": "Oba termina",
+      "tabOnlyA": "Samo A",
+      "tabOnlyB": "Samo B",
+      "tabNeither": "Ni jedan",
+      "tooltipBoth": "Studenti koji su prisustvovali i terminu A i terminu B",
+      "tooltipOnlyA": "Studenti koji su bili na terminu A, ali nisu prisustvovali terminu B",
+      "tooltipOnlyB": "Studenti koji su bili na terminu B, ali nisu prisustvovali terminu A",
+      "tooltipNeither": "Studenti koji nisu prisustvovali ni terminu A ni terminu B",
+      "kpiBoth": "Oba termina",
+      "kpiOnlyA": "Samo termin A",
+      "kpiOnlyB": "Samo termin B",
+      "kpiNeither": "Ni jedan termin",
+      "searchPlaceholder": "Pretraži studente...",
+      "emptySearch": "Nema rezultata za unijetu pretragu",
+      "emptyGroup": "Nema studenata u ovoj grupi",
+      "selectBoth": "Odaberite predmet i dva termina da biste vidjeli poređenje"
+    }
+  },
+  "shared": {
+    "closeTitle": "Zatvori",
+    "userFallback": "Korisnik",
+    "managerFallback": "Menadžer",
+    "deviceTablet": "Tablet",
+    "deviceMobile": "Mobilni uređaj",
+    "roleAssistant": "Nastavno osoblje",
+    "roleStudent": "Student",
+    "maintenanceActive": "Sistem je u režimu održavanja",
+    "maintenanceInactive": "Režim održavanja sistema",
+    "sessionUnavailable": "Podaci o sesiji nisu dostupni.",
+    "sessionActive": "AKTIVNA",
+    "loginLabel": "Prijava",
+    "tokenExpiry": "Istek tokena",
+    "roleLabel": "Uloga",
+    "loginAs": "Prijavljeni ste kao",
+    "logoutTitle": "Odjava sa ovog uređaja",
+    "logoutDesc": "Lokalni token biće obrisan i bićete preusmereni na stranicu za prijavu.",
+    "logoutInProgress": "Odjava u toku...",
+    "logoutCancel": "Odustani",
+    "logoutConfirm": "Potvrda odjave",
+    "logout": "Odjava",
+    "securityHeader": "// BEZBEDNOST · AKTIVNA SESIJA",
+    "jwtDesc": "Tapiz koristi JSON Web Token za autentifikaciju. Token se čuva i važi do isteka prikazanog ispod.",
+    "timeJustNow": "Upravo",
+    "timeMinAgo": "Pre {{count}} min",
+    "timeHoursAgo": "Pre {{count}}h",
+    "timeDaysAgo": "Pre {{count}} dana",
+    "timeExpired": "Istekla",
+    "timeExpiringSoon": "Uskoro ističe",
+    "timeExpiresInHours": "Ističe za {{count}}h",
+    "timeExpiresInDays": "Ističe za {{count}} dana"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Stranica nije pronađena",
+    "subtitle": "Putanja koju ste otvorili ne postoji ili je uklonjena.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Nazad",
+    "home": "Početna"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Pristup zabranjen",
+    "subtitle": "Nemate dozvolu za pristup ovoj stranici.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Nazad",
+    "home": "Početna"
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// istorija izmena",
+    "title": "Istorija izmena",
+    "subtitle": "Sve promene, poboljšanja i ispravke — hronološkim redom.",
+    "badges": {
+      "new": "NOVO",
+      "improved": "POBOLJŠANO",
+      "fix": "ISPRAVKA"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "STABILNO",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "Istorija izmena nije dostupna.",
+    "back": "Nazad"
+  },
+  "maintenance": {
+    "title": "Nadogradnja Tapiz sistema",
+    "description": "Tapiz redovno dobija bezbednosne i funkcionalne nadogradnje. Povremeno je obim značajan pa je potrebno ponovo pokrenuti mikroservise.",
+    "redirect": "Bez brige, bićete automatski preusmereni čim nadogradnja bude gotova.",
+    "estimatedTime": "Procenjeno preostalo vreme",
+    "min": "min",
+    "sec": "sek"
+  },
+  "todos": {
+    "title": "Moje obaveze",
+    "subtitle": "Lična lista zadataka",
+    "subtitleProgress": "{{done}} / {{total}} završeno",
+    "placeholder": "Novi zadatak... (Enter za dodavanje)",
+    "add": "Dodaj",
+    "empty": "Nema zadataka. Dodaj prvi!",
+    "pending": "Na čekanju ({{count}})",
+    "done": "Završeno ({{count}})",
+    "ariaToggleOn": "Označi kao neriješeno",
+    "ariaToggleOff": "Označi kao riješeno",
+    "ariaEdit": "Izmeni",
+    "ariaDelete": "Obriši",
+    "successCreate": "Zadatak dodat.",
+    "successEdit": "Zadatak izmenjen.",
+    "successDelete": "Zadatak obrisan.",
+    "errorCreate": "Greška pri dodavanju zadatka.",
+    "errorUpdate": "Greška pri ažuriranju zadatka.",
+    "errorEdit": "Greška pri izmeni zadatka.",
+    "errorDelete": "Greška pri brisanju zadatka.",
+    "info": "Pratite svoje obaveze, beleške i zadatke na jednom mestu.",
+    "deleteTitle": "Obriši zadatak",
+    "deleteDesc": "Da li ste sigurni da želite da obrišete zadatak \"{{content}}\"?",
+    "save": "Sačuvaj",
+    "cancel": "Odustani"
+  },
+  "news": {
+    "metaTitle": "Vesti",
+    "metaDescription": "Tapiz najnovije vesti i najave održavanja.",
+    "label": "// newsroom",
+    "title": "Vesti i obaveštenja",
+    "listIntro": "Kratak pregled vesti. Klik na karticu otvara celu objavu.",
+    "detailIntro": "Detaljan prikaz objave.",
+    "loading": "Učitavanje...",
+    "empty": "Trenutno nema objavljenih vesti.",
+    "readMore": "Pročitaj vest",
+    "notFound": "Vest nije pronađena.",
+    "backToList": "Povratak na listu",
+    "types": {
+      "maintenance": "Održavanje",
+      "news": "Vesti",
+      "info": "Informacije"
+    },
+    "searchPlaceholder": "Pretraga vesti...",
+    "noResults": "Nema rezultata za ovu pretragu."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Greška na serveru",
+    "subtitle": "Došlo je do neočekivane greške. Pokušajte ponovo ili kontaktirajte podršku.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Nazad",
+    "home": "Početna"
+  }
+}

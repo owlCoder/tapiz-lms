@@ -1,0 +1,70 @@
+// Interactive formula input with column-reference buttons and operator palette.
+import { Column } from "../../../../shared/models/Column";
+import { FORMULA_OPERATORS } from "../../../../config/formulaOperators";
+
+interface FormulaBuilderProps {
+  numCols: Column[];
+  formula: string;
+  onChange: (formula: string) => void;
+}
+
+export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderProps) {
+  const insert = (text: string) => {
+    onChange(formula + text);
+  };
+
+  return (
+    <div className="space-y-2">
+      {numCols.length > 0 && (
+        <div>
+          <p className="text-[10px] font-medium text-txt-2 mb-1.5">
+            Klikni kolonu da je dodaš u formulu:
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {numCols.map((col) => (
+              <button
+                key={col.id}
+                type="button"
+                onClick={() => insert(`col${col.id}`)}
+                className={`px-2 py-1 rounded text-[11px] font-medium border transition-all hover:scale-105 active:scale-95 ${
+                  col.type === "formula"
+                    ? "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
+                    : "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
+                }`}
+                title={`Umetni col${col.id} (${col.name})`}
+              >
+                <span className="opacity-60 text-[9px] mr-0.5">
+                  {col.type === "formula" ? "fx" : "#"}
+                </span>
+                {col.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div>
+        <p className="text-[10px] font-medium text-txt-2 mb-1.5">Operatori:</p>
+        <div className="flex flex-wrap gap-1">
+          {FORMULA_OPERATORS.map((op) => (
+            <button
+              key={op.label}
+              type="button"
+              onClick={() => insert(op.insert)}
+              className="px-2 py-0.5 rounded text-[11px] font-mono bg-ink-100 border border-border text-txt-2 hover:bg-ink-200 transition-colors"
+            >
+              {op.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <input
+        className="input-field font-mono text-xs w-full"
+        placeholder={'npr. col7 + col8 ili IF(col7<>"", col7, "")'}
+        value={formula}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
+  );
+}

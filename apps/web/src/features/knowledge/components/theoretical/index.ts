@@ -1,0 +1,24 @@
+// Auto-generated feature barrel. Keep exports explicit to avoid TS2308 name collisions.
+export { BankTagsPanel } from "./BankTagsPanel";
+export { ExamDrawView } from "./ExamDrawView";
+export { NewScoreColumnForm } from "./NewScoreColumnForm";
+export { QuestionBankDetail } from "./QuestionBankDetail";
+export { QuestionBankList } from "./QuestionBankList";
+export { QuestionTagSelector } from "./QuestionTagSelector";
+export { QuizInlineForm } from "./QuizInlineForm";
+export type { FormMode, QuizFormState } from "./QuizInlineForm";
+export { QuizList } from "./QuizList";
+export { QuizQuestionStats } from "./QuizQuestionStats";
+export { QuizResults } from "./QuizResults";
+export { SkeletonQuizList } from "./SkeletonQuizList";
+export { StudentQuizView } from "./StudentQuizView";
+export { DrawnQuestionsList, ExamDrawControls, ExamDrawLoadingState, ExamDrawEmptyState, TagDistributionPanel, useExamDrawManager } from "./exam-draw-view";
+export { QuestionCard, QuestionInlineForm, TRUE_FALSE_OPTION_TEXT, createEmptyQuestionForm, resolveTrueFalseCorrect, useQuestionBankDetailManager } from "./question-bank-detail";
+export type { QuestionType, TrueFalseCorrect, QuestionFormState, QuestionWithTags } from "./question-bank-detail";
+export { QuestionBankImportSection } from "./question-bank-list";
+export { QuizGeneralSection, QuizQuestionSelectionSection, QuizScoreColumnSection, useQuizInlineFormManager } from "./quiz-inline-form";
+export type { QuizInlineFormProps, ScoreColumnOption } from "./quiz-inline-form";
+export { QuizListItem, useQuizListManager } from "./quiz-list";
+export { AttemptAnswerPanel, DistributionChart, QuizResultsSkeleton, SubmissionsTable, formatAttemptDate, formatScorePercent, groupByStudent } from "./quiz-results";
+export type { StudentGroup } from "./quiz-results";
+export { AttemptAnswersPanel, QuizAttemptHistory, QuizCard, StudentQuizViewEmpty, StudentQuizViewSkeleton, formatQuizDate } from "./student-quiz-view";

@@ -1,0 +1,193 @@
+{
+  "page": {
+    "title": "Prisustva",
+    "subtitle": "{{count}} evidentiranih prisustva",
+    "info": "Sva evidentirana prisustva za izabrani predmet.",
+    "empty": "Nema evidentiranih prisustva.",
+    "selectSubject": "Odaberite predmet"
+  },
+  "toasts": {
+    "added": "Prisustvo dodato",
+    "addError": "Greška pri dodavanju",
+    "bulkAddError": "Greška pri grupnom dodavanju",
+    "deleted": "Prisustvo obrisano",
+    "deleteError": "Greška pri brisanju",
+    "pdfError": "Greška pri generisanju PDF-a"
+  },
+  "confirm": {
+    "deleteTitle": "Brisanje prisustva",
+    "deleteDesc": "Prisustvo studenta {{name}} za Termin #{{number}} biće trajno obrisano."
+  },
+  "exportPdf": "Izvoz prisustva u PDF",
+  "exportDialog": {
+    "title": "Izvoz prisustva u PDF",
+    "scopeLabel": "Šta izvesti",
+    "scopeVisible": "Prikazano",
+    "scopeVisibleHint": "{{count}} zapisa na trenutnoj stranici",
+    "scopeAll": "Sve evidencije",
+    "scopeAllHint": "Ukupno {{count}} zapisa",
+    "scopeSession": "Po terminu",
+    "scopeSessionHint": "Samo prisustva za izabrani termin",
+    "sessionOption": "Termin #{{number}} · {{type}}",
+    "cancel": "Otkaži",
+    "confirm": "Izvezi PDF"
+  },
+  "modal": {
+    "tabAll": "Svi ({{count}})",
+    "tabAllTooltip": "Prikaži sve upisane studente sa statusom prisustva",
+    "tabPresent": "Prisutni ({{count}})",
+    "tabPresentTooltip": "Prikaži samo studente koji su prisustvovali ovom terminu",
+    "tabAbsent": "Odsutni ({{count}})",
+    "tabAbsentTooltip": "Prikaži samo studente koji nisu prisustvovali ovom terminu",
+    "presentBadge": "{{count}} prisutnih",
+    "absentBadge": "{{count}} odsutnih",
+    "allGroups": "Sve grupe",
+    "group": "Grupa {{number}}",
+    "searchPlaceholder": "Pretražite po imenu, smeru, indeksu..."
+  },
+  "panel": {
+    "presentHeader": "Prisutni ({{count}})",
+    "absentHeader": "Odsutni ({{count}})",
+    "tabPresent": "Prisutni ({{count}})",
+    "tabAbsent": "Odsutni ({{count}})",
+    "bulkAdd": "Upis ({{count}})",
+    "bulkAddTooltip": "Upisuje prisustvo za svih {{count}} odsutnih studenata odjednom",
+    "attendanceBtn": "Prisustvo",
+    "absenceBtn": "Odsustvo",
+    "noPresent": "Nema prisutnih studenata",
+    "allPresent": "Svi studenti su prisutni",
+    "panelTitle": "Prisustvo po terminu",
+    "panelSubtitle": "Pregled i dodavanje prisustva po terminu i tipu",
+    "selectSession": "— Izaberite termin —"
+  },
+  "filters": {
+    "allSessions": "Svi termini",
+    "sessionNumber": "Termin #{{number}}",
+    "searchPlaceholder": "Pretražite studente...",
+    "clearFilters": "Poništi filtere"
+  },
+  "attendanceTable": {
+    "colStudent": "Student",
+    "colSession": "Termin",
+    "colType": "Tip termina",
+    "colRecorded": "Evidentirano",
+    "colActions": "Akcije",
+    "markAbsent": "Odsustvo",
+    "deleting": "Brisanje...",
+    "empty": "Nema evidentiranih prisustava."
+  },
+  "sessionTable": {
+    "student": "Student",
+    "session": "Termin",
+    "colSession": "Termin",
+    "colType": "Tip",
+    "colStatus": "Status",
+    "colExpires": "Ističe",
+    "colCreated": "Kreiran",
+    "colAttendance": "Prisustvo",
+    "viewBtn": "Pregled prisustva",
+    "viewBtnShort": "Pregled",
+    "viewBtnTitle": "Prikaži listu studenata i njihovo prisustvo na ovom terminu",
+    "deleteTitle": "Obriši termin i sva prisustva vezana za njega — akcija je nepovratna"
+  },
+  "absences": {
+    "noSessions": "Ovaj predmet nema evidentiranih termina.",
+    "noResults": "Nema studenata koji odgovaraju ovom filteru.",
+    "filterZero": "Nula prisustva",
+    "filterLow": "Ispod 25%",
+    "filterAll": "Svi studenti",
+    "filterZeroTooltip": "Studenti koji nisu evidentirani ni na jednom terminu",
+    "filterLowTooltip": "Studenti čija je stopa prisustva ispod 25% od ukupnog broja termina",
+    "searchPlaceholder": "Pretraga po imenu, indeksu...",
+    "colStudent": "Student",
+    "colIndex": "Indeks",
+    "colAttendance": "Ukupno prisustvo",
+    "colByType": "Po tipu",
+    "kpiEnrolled": "Upisanih",
+    "kpiRegular": "Redovni studenti",
+    "kpiSessions": "Ukupno termina",
+    "kpiOfEnrolled": "% od upisanih"
+  },
+  "sessionCard": {
+    "active": "Aktivan",
+    "inactive": "Neaktivan",
+    "deleting": "Brisanje"
+  },
+  "donut": {
+    "present": "Prisutni",
+    "absent": "Odsutni"
+  },
+  "qrCard": {
+    "title": "Rotirajući QR",
+    "revokeBtn": "Poništi QR kod",
+    "rotateBtn": "Osveži QR kod",
+    "rotateTitle": "Ručno osveži QR kod",
+    "sessionExpired": "TERMIN JE ISTEKAO",
+    "sessionNumber": "Termin #{{number}}",
+    "sessionFallback": "Termin",
+    "refreshesIn": "osvežava se za",
+    "tokenTagline": "Jedinstven · Vremenski ograničen · Vezan za termin i studenta",
+    "rotateError": "Greška pri osvežavanju QR koda – pokušajte ručno.",
+    "revokeError": "Greška pri poništavanju QR koda."
+  },
+  "shared": {
+    "present": "Prisutan",
+    "absent": "Odsutan",
+    "allPresent": "Svi studenti su prisutni.",
+    "allPresentExcl": "Svi studenti su prisutni!",
+    "noStudents": "Nema studenata.",
+    "noResults": "Nema rezultata za \"{{search}}\".",
+    "noAttendanceForSession": "Nema evidentiranih prisustva za ovaj termin."
+  },
+  "sessions": {
+    "page": {
+      "title": "Termini",
+      "subtitle": "{{filtered}} / {{total}} termina",
+      "subtitleAll": "{{total}} termina",
+      "info": "Lista svih termina za izabrani predmet sa pregledom prisutnih studenata, ručnim unosom, brisanjem i PDF izvozom.",
+      "searchPlaceholder": "Pretražite termine...",
+      "emptySearch": "Nema termina za \"{{search}}\".",
+      "emptyType": "Nema termina tipa \"{{type}}\".",
+      "empty": "Nema kreiranih termina za ovaj predmet.",
+      "selectSubject": "Odaberite predmet",
+      "exportPdf": "Izvoz u PDF",
+      "refresh": "Osveži listu",
+      "deleteConfirmLabel": "Brisanje"
+    },
+    "toasts": {
+      "deleted": "Termin je uspešno obrisan",
+      "deleteError": "Greška pri brisanju termina",
+      "pdfError": "Greška pri generisanju PDF-a"
+    },
+    "confirm": {
+      "deleteTitle": "Brisanje termina",
+      "deleteDesc": "Ova akcija će trajno obrisati termin i sva evidentirana prisustva za njega. Radnja se ne može poništiti."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "Kreiranje QR koda",
+      "subtitle": "QR kod važi {{minutes}} minuta · Token se periodično menja",
+      "info": "Generišite QR kod za određeni termin — studenti ga skeniraju kamerom da evidentiraju prisustvo. Token se automatski menja radi bezbednosti.",
+      "subjectLabel": "Predmet",
+      "typeLabel": "Tip termina",
+      "numberLabel": "Broj termina",
+      "numberPlaceholder": "npr. 1, 2, 3...",
+      "creating": "Kreiranje...",
+      "createBtn": "Kreiraj QR kod",
+      "errInvalidNumber": "Unesite validan broj termina",
+      "errGenerate": "Greška pri kreiranju QR koda",
+      "activeQRs": "Aktivni QR kodovi ({{count}})",
+      "noActiveQRs": "Nema aktivnih QR kodova",
+      "noActiveQRsHint": "Kreirajte novi kod"
+    }
+  },
+  "sessionTypes": {
+    "Predavanja": "Predavanja",
+    "Računarske vežbe": "Računarske vežbe",
+    "Auditorne vežbe": "Auditorne vežbe",
+    "Laboratorijske vežbe": "Laboratorijske vežbe",
+    "Konsultacije": "Konsultacije",
+    "all": "Svi"
+  }
+}

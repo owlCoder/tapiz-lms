@@ -1,0 +1,30 @@
+{
+  "bell": {
+    "title": "Notifications",
+    "new": "nouvelle",
+    "markAll": "Tout marquer",
+    "empty": "Aucune nouvelle notification"
+  },
+  "modal": {
+    "title": "Envoyer une notification",
+    "noSubjects": "Aucune matière active.",
+    "subjectLabel": "Matière",
+    "recipientLabel": "Destinataire",
+    "allStudents": "Tous les étudiants inscrits",
+    "individual": "Individuel",
+    "searchStudents": "Rechercher des étudiants...",
+    "loadingStudents": "Chargement...",
+    "noStudents": "Aucun étudiant.",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Texte de la notification...",
+    "charCount": "{{count}} / 500",
+    "sendError": "Erreur d'envoi. Veuillez réessayer.",
+    "successTitle": "Notification envoyée",
+    "successMessage": "Reçu : {{count}} {{label}}",
+    "cancel": "Annuler",
+    "send": "Envoyer",
+    "close": "Fermer",
+    "studentLabel_one": "étudiant",
+    "studentLabel_other": "étudiants"
+  }
+}

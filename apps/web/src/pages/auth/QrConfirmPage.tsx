@@ -1,0 +1,68 @@
+import { useEffect, useState } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { authService } from "@tapizlabs/sdk/auth";
+import { useNamespace } from "../../i18n/useNamespace";
+
+export default function QrConfirmPage() {
+  const { t } = useNamespace("auth");
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const token = params.get("token") ?? "";
+  const [status, setStatus] = useState<"confirming" | "success" | "error">(() => token ? "confirming" : "error");
+  const [message, setMessage] = useState(() => token ? "" : t("login.qr.confirmError"));
+
+  useEffect(() => {
+    if (!token) return;
+    authService.qrConfirm(token)
+      .then(() => { setStatus("success"); setMessage(t("login.qr.confirmSuccess")); })
+      .catch((err) => {
+        const msg = err?.response?.data?.error;
+        setStatus("error");
+        if (msg === "QR kod je već iskorišćen") setMessage(t("login.qr.confirmUsed"));
+        else if (msg === "QR kod je istekao ili ne postoji") setMessage(t("login.qr.confirmExpired"));
+        else setMessage(t("login.qr.confirmError"));
+      });
+  }, [token, t]);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--color-ink-100)" }}>
+      <div className="w-full max-w-sm bg-ink-100 rounded-2xl shadow-lg border border-border p-8 flex flex-col items-center gap-5 text-center">
+        {status === "confirming" && (
+          <>
+            <div className="w-12 h-12 rounded-full border-4 border-primary-200 border-t-primary-700 animate-spin" />
+            <p className="text-txt-2 font-medium">{t("login.qr.confirming")}</p>
+          </>
+        )}
+        {status === "success" && (
+          <>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-success, #16a34a)" strokeWidth="2.5">
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+            <div>
+              <p className="text-lg font-bold text-txt-1">{t("login.qr.success")}</p>
+              <p className="text-sm text-txt-2 mt-1">{message}</p>
+            </div>
+            <p className="text-xs text-txt-3">{t("login.qr.openOnPhone")}</p>
+          </>
+        )}
+        {status === "error" && (
+          <>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-error, #dc2626)" strokeWidth="2.5">
+              <circle cx="12" cy="12" r="10" /><path d="M15 9l-6 6M9 9l6 6" />
+            </svg>
+            <div>
+              <p className="text-lg font-bold text-txt-1">{t("login.errors.loginError")}</p>
+              <p className="text-sm text-txt-2 mt-1">{message}</p>
+            </div>
+            <button
+              onClick={() => navigate(-1)}
+              className="text-sm font-medium text-primary-700 hover:text-primary-800 transition-colors"
+            >
+              {t("register.back")}
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

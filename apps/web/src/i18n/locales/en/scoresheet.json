@@ -1,0 +1,274 @@
+{
+  "page": {
+    "title": "Score sheets",
+    "subtitle": "Tabular visual editor for recording and analyzing scores",
+    "info": "Tabular editor for entering and tracking student scores by subject. Add columns, enter cell values and track change history by version.",
+    "empty": "No sheets for this subject",
+    "createFirst": "Create first sheet",
+    "transferDone": "Transfer complete"
+  },
+  "history": {
+    "title": "Change history",
+    "subtitle": "Saved sheet version history"
+  },
+  "newSheet": "New sheet",
+  "sheetTab": "Sheet",
+  "statsTab": "Statistics",
+  "exportExcel": "Excel Export",
+  "advanced": "Advanced",
+  "exportDropdown": "Export",
+  "exportPdf": "PDF Export",
+  "transferPoints": "Transfer points",
+  "transferTooltip": "Transfer points from a previous sheet version to the current one",
+  "historyTooltip": "View all previous versions and changes to this sheet",
+  "bulkImportTooltip": "Import grades for multiple students at once from a CSV file",
+  "changeLog": "Changelog",
+  "averagePerformance": "Average performance",
+  "grid": {
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right",
+    "emptyTitle": "Empty sheet",
+    "emptyDesc": "Add columns and students",
+    "footerRows": "{{count}} rows",
+    "footerRowsFiltered": "{{visible}} / {{total}} rows",
+    "footerCols": "{{count}} columns",
+    "footerHidden": "({{count}} hidden)"
+  },
+  "versionHistory": {
+    "restoring": "Restoring version...",
+    "restoreTitle": "Restore version",
+    "restoreLabel": "Restore",
+    "savedCount": "Saved versions: {{count}}/30",
+    "sheetLabel": "Sheet",
+    "compareBaseLabel": "Base:",
+    "compareHint": "pick another version to compare",
+    "emptyTitle": "No saved versions",
+    "emptyDesc": "A version will be created after the first change"
+  },
+  "pagination": {
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "toolbar": {
+    "filter": "Filter",
+    "searchPlaceholder": "Search table...",
+    "shiftEnterHint": "Shift+Enter to insert a new line in text columns",
+    "doubleClickHint": "Double-click a cell to edit",
+    "transferredPoints": "Transferred points",
+    "saving": "Saving...",
+    "unhideAll": "Show all ({{count}})",
+    "importStudents": "Import",
+    "addCol": "Column"
+  },
+  "colMenu": {
+    "rename": "Rename",
+    "edit": "Edit column",
+    "hide": "Hide column",
+    "delete": "Delete column"
+  },
+  "lock": "Lock",
+  "unlock": "Unlock",
+  "lockedBanner": "Sheet is locked. Edits are not allowed.",
+  "filter": {
+    "title": "Sheet filter",
+    "subtitle": "Build numeric conditions and preview matching rows",
+    "helper": "Add a condition first, then enable table view for filtered rows only.",
+    "empty": "Add your first condition to isolate students by values from numeric columns.",
+    "addCondition": "Add condition",
+    "columnLabel": "Column",
+    "operatorLabel": "Operator",
+    "valueLabel": "Value",
+    "operators": {
+      "gt": "greater than (>)",
+      "lt": "less than (<)",
+      "gte": "greater than or equal (>=)",
+      "lte": "less than or equal (<=)",
+      "eq": "equal (=)",
+      "neq": "not equal (!=)"
+    },
+    "logicAnd": "AND",
+    "logicOr": "OR",
+    "logicAndHint": "All conditions must be satisfied.",
+    "logicOrHint": "Any one of the conditions is enough.",
+    "matchCount": "Result: {{count}} students",
+    "matchCountZero": "No students match the condition",
+    "showInTable": "Show in table",
+    "reset": "Reset",
+    "activeModeBanner": "Filter active — only filtered rows are shown (read-only)"
+  },
+  "toasts": {
+    "columnDeleted": "Column deleted.",
+    "columnUpdated": "Column updated.",
+    "xlsxCreated": "Excel file created.",
+    "xlsxError": "Check connection to Tapiz Excel API service.",
+    "pdfCreated": "PDF file created.",
+    "pdfError": "Check connection to Tapiz PDF API service.",
+    "locked": "Sheet locked.",
+    "unlocked": "Sheet unlocked.",
+    "lockError": "Error locking sheet.",
+    "lockedAction": "Sheet is locked. Unlock it to make changes.",
+    "actionFailed": "Action failed. Please try again."
+  },
+  "confirm": {
+    "deleteColTitle": "Delete column",
+    "deleteColDesc": "This action is permanent.",
+    "deleteRowTitle": "Delete row",
+    "deleteRowDesc": "The row and all its values will be deleted.",
+    "deleteSheetTitle": "Delete sheet",
+    "deleteSheetDesc": "The entire sheet will be deleted. This action is permanent."
+  },
+  "transfer": {
+    "title": "Transfer points",
+    "subtitle": "Copy scores from a previous academic year",
+    "done": "Transfer complete",
+    "transferredCount": "Transferred <bold>{{count}}</bold> cell values",
+    "doneBtn": "Done",
+    "sourceLabel": "Source sheet",
+    "selectSource": "— Select —",
+    "mappingLabel": "Column mapping",
+    "noNumericCols": "No numeric columns.",
+    "skipCol": "— Skip —",
+    "btnLoading": "Transferring...",
+    "btnLabel": "Transfer points",
+    "cancelBtn": "Cancel",
+    "nextBtn": "Choose students",
+    "backBtn": "Back",
+    "studentsLabel": "Students",
+    "alreadyHasPoints": "Has points",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "noStudents": "No matching students found in both sheets."
+  },
+  "modal": {
+    "title": "New sheet",
+    "subtitle": "Create a new sheet with columns",
+    "nameLabel": "Sheet name",
+    "namePlaceholder": "e.g. Midterm 1",
+    "yearLabel": "Academic year",
+    "yearPlaceholder": "e.g. 2025-2026",
+    "create": "Create"
+  },
+  "diff": {
+    "title": "Comparative change view",
+    "subtitle": "Changes between sheet versions",
+    "noChanges": "No differences",
+    "identicalContent": "Both versions have identical content",
+    "badgeCells": "score changes",
+    "badgeRowAdded": "new students",
+    "badgeRowRemoved": "removed students",
+    "badgeCols": "column changes",
+    "listViewTitle": "List view",
+    "tableViewTitle": "Table view",
+    "colAdded": "Column {{name}} added",
+    "colRemoved": "Column {{name}} removed",
+    "rowAdded": "Added",
+    "rowRemoved": "Removed"
+  },
+  "versionTable": {
+    "colName": "Name",
+    "colAuthor": "Author",
+    "colCreated": "Created",
+    "colActions": "Actions",
+    "baseLabel": "Base",
+    "noVersions": "No versions on this page",
+    "compareBase": "Set as comparison base",
+    "cancelCompareBase": "Cancel base selection",
+    "compareWith": "Compare with this version",
+    "vsCurrentTitle": "Compare with current sheet",
+    "restoreTitle": "Restore",
+    "deleteTitle": "Delete"
+  },
+  "autoVersion": {
+    "title": "Automatic version saving",
+    "desc": "Versions are created automatically after changes in the table (grouping interval: 5 minutes). The last 30 versions are kept."
+  },
+  "colModal": {
+    "addTitle": "Add column",
+    "addSubtitle": "Create a new column in the table",
+    "editTitle": "Edit column",
+    "editSubtitle": "Edit column type in the table",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Grade",
+    "typeLabel": "Type",
+    "maxPointsLabel": "Max points (optional)",
+    "maxPointsPlaceholder": "e.g. 20",
+    "passThresholdLabel": "Pass threshold (optional)",
+    "passThresholdPlaceholder": "e.g. 11",
+    "passThresholdHint": "If empty, 51% of max points is used ({{value}}).",
+    "confirmBtn": "Confirm",
+    "cancelBtn": "Cancel",
+    "addBtn": "Add"
+  },
+  "exportDialog": {
+    "title": "Export to PDF",
+    "description": "Select the columns you want to include in the PDF.",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Document title",
+    "selectAll": "All columns",
+    "confirm": "Export PDF"
+  },
+  "bulkImport": {
+    "openButton": "Import grades from CSV",
+    "title": "Import grades from CSV",
+    "subtitle": "Upload a CSV, preview validated rows, then commit",
+    "formatHint": "CSV must have a header row with columns: indexNumber, value (any order, case-insensitive). Students are matched by their index number.",
+    "columnLabel": "Target column",
+    "targetColumn": "Target column: {{name}}",
+    "noColumns": "This sheet has no number columns to import into.",
+    "chooseFile": "Choose CSV file",
+    "noFile": "No file selected",
+    "preview": "Preview",
+    "commit": "Commit {{count}} rows",
+    "close": "Close",
+    "cancel": "Cancel",
+    "summary": {
+      "column": "Column: {{name}}",
+      "total": "Total: {{count}}",
+      "ok": "Valid: {{count}}",
+      "errors": "Errors: {{count}}"
+    },
+    "table": {
+      "row": "Row",
+      "indexNumber": "Index number",
+      "value": "Value",
+      "error": "Error",
+      "empty": "No rows"
+    },
+    "errorCodes": {
+      "MISSING_IDENTIFIER": "Missing student identifier",
+      "DUPLICATE_IN_FILE": "Duplicate student in file",
+      "STUDENT_NOT_FOUND": "Student not found or not enrolled",
+      "VALUE_REQUIRED": "Value is required",
+      "VALUE_NOT_A_NUMBER": "Value must be a number",
+      "VALUE_NEGATIVE": "Value cannot be negative",
+      "VALUE_EXCEEDS_MAX": "Value exceeds the maximum ({{max}})",
+      "STUDENT_UNRESOLVED": "Student could not be resolved",
+      "ROW_NOT_FOUND": "Row not found"
+    },
+    "result": {
+      "applied": "Applied: {{count}}",
+      "skipped": "Skipped: {{count}}"
+    },
+    "toasts": {
+      "committed": "Imported {{applied}} grades."
+    },
+    "errors": {
+      "sheetLocked": "Sheet is locked. Unlock it before importing grades.",
+      "generic": "Bulk grade import failed."
+    }
+  },
+  "stats": {
+    "noNumericCols": "No numeric columns to show statistics for.",
+    "maxPoints": "Maximum points",
+    "noMax": "No limit",
+    "avg": "Avg",
+    "max": "Max",
+    "min": "Min",
+    "passed": "Passed ≥{{threshold}}",
+    "distribution": "Distribution",
+    "range0": "0–25%",
+    "range1": "25–50%",
+    "range2": "50–75%",
+    "range3": "75–100%"
+  }
+}

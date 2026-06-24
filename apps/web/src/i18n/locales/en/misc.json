@@ -1,0 +1,196 @@
+{
+  "scan": {
+    "page": {
+      "title": "Scan QR code",
+      "subtitle": "Point your camera at the QR code on the assistant's screen",
+      "info": "Scan the QR code the assistant displays on the projector or monitor to record attendance. Point your camera at the code and wait for confirmation."
+    },
+    "camera": {
+      "inactive": "Camera not active",
+      "noAccess": "Unable to access camera",
+      "starting": "Starting camera",
+      "retry": "Try again",
+      "stopping": "Stopping",
+      "scanFailed": "Scan failed. Please try again."
+    }
+  },
+  "status": {
+    "label": "// system status",
+    "loading": "Loading…",
+    "unavailable": "Unavailable",
+    "someDown": "One or more services unavailable.",
+    "allOk": "All systems operational.",
+    "path": "/status",
+    "operational": "Operational",
+    "app": "Application",
+    "database": "Database",
+    "fullStatusLink": "All Tapiz services status →",
+    "sections": {
+      "services": "Services"
+    }
+  },
+  "attendance": {
+    "status": {
+      "Ispunio": "Met",
+      "Rizik": "At risk",
+      "Nedovoljno": "Insufficient"
+    }
+  },
+  "session": {
+    "comparisonPage": {
+      "title": "Session comparison",
+      "subtitle": "Compare student attendance between two sessions",
+      "info": "Attendance intersection between two selected sessions — which students attended both, only one, or neither. Useful for detecting uneven class attendance.",
+      "selectorTitle": "Select subject and sessions",
+      "selectorSubtitle": "Students will be grouped by attendance in the selected sessions",
+      "subjectLabel": "Subject",
+      "termA": "Session A",
+      "termB": "Session B",
+      "tabBoth": "Both sessions",
+      "tabOnlyA": "Only A",
+      "tabOnlyB": "Only B",
+      "tabNeither": "Neither",
+      "tooltipBoth": "Students who attended both session A and session B",
+      "tooltipOnlyA": "Students who were at session A but did not attend session B",
+      "tooltipOnlyB": "Students who were at session B but did not attend session A",
+      "tooltipNeither": "Students who did not attend either session A or session B",
+      "kpiBoth": "Both sessions",
+      "kpiOnlyA": "Only session A",
+      "kpiOnlyB": "Only session B",
+      "kpiNeither": "Neither session",
+      "searchPlaceholder": "Search students...",
+      "emptySearch": "No results for the entered search",
+      "emptyGroup": "No students in this group",
+      "selectBoth": "Select a subject and two sessions to see the comparison"
+    }
+  },
+  "shared": {
+    "closeTitle": "Close",
+    "userFallback": "User",
+    "managerFallback": "Manager",
+    "deviceTablet": "Tablet",
+    "deviceMobile": "Mobile device",
+    "roleAssistant": "Teaching staff",
+    "roleStudent": "Student",
+    "maintenanceActive": "System is in maintenance mode",
+    "maintenanceInactive": "System maintenance mode",
+    "sessionUnavailable": "Session data is not available.",
+    "sessionActive": "ACTIVE",
+    "loginLabel": "Login",
+    "tokenExpiry": "Token expiry",
+    "roleLabel": "Role",
+    "loginAs": "Logged in as",
+    "logoutTitle": "Sign out from this device",
+    "logoutDesc": "The local token will be deleted and you will be redirected to the login page.",
+    "logoutInProgress": "Signing out...",
+    "logoutCancel": "Cancel",
+    "logoutConfirm": "Confirm sign out",
+    "logout": "Sign out",
+    "securityHeader": "// SECURITY · ACTIVE SESSION",
+    "jwtDesc": "Tapiz uses JSON Web Token for authentication. The token is stored locally and valid until the expiry shown below.",
+    "timeJustNow": "Just now",
+    "timeMinAgo": "{{count}} min ago",
+    "timeHoursAgo": "{{count}}h ago",
+    "timeDaysAgo": "{{count}} days ago",
+    "timeExpired": "Expired",
+    "timeExpiringSoon": "Expiring soon",
+    "timeExpiresInHours": "Expires in {{count}}h",
+    "timeExpiresInDays": "Expires in {{count}} days"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "subtitle": "The path you opened does not exist or has been removed.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Back",
+    "home": "Home"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Access denied",
+    "subtitle": "You do not have permission to access this page.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Back",
+    "home": "Home"
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// changelog",
+    "title": "Changelog",
+    "subtitle": "All changes, improvements and fixes — in chronological order.",
+    "badges": {
+      "new": "NEW",
+      "improved": "IMPROVED",
+      "fix": "FIX"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "STABLE",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "Changelog unavailable.",
+    "back": "Back"
+  },
+  "maintenance": {
+    "title": "Tapiz system upgrade",
+    "description": "Tapiz regularly receives security and functional upgrades. Occasionally the scope is significant and microservices need to restart.",
+    "redirect": "Don't worry, you will be automatically redirected once the upgrade is complete.",
+    "estimatedTime": "Estimated remaining time",
+    "min": "min",
+    "sec": "sec"
+  },
+  "todos": {
+    "title": "My to-dos",
+    "subtitle": "Personal task list",
+    "subtitleProgress": "{{done}} / {{total}} completed",
+    "placeholder": "New task... (Enter to add)",
+    "add": "Add",
+    "empty": "No tasks yet. Add the first one!",
+    "pending": "Pending ({{count}})",
+    "done": "Done ({{count}})",
+    "ariaToggleOn": "Mark as incomplete",
+    "ariaToggleOff": "Mark as complete",
+    "ariaEdit": "Edit",
+    "ariaDelete": "Delete",
+    "successCreate": "Task added.",
+    "successEdit": "Task updated.",
+    "successDelete": "Task deleted.",
+    "errorCreate": "Failed to add task.",
+    "errorUpdate": "Failed to update task.",
+    "errorEdit": "Failed to edit task.",
+    "errorDelete": "Failed to delete task.",
+    "info": "Track your tasks, notes and assignments in one place.",
+    "deleteTitle": "Delete task",
+    "deleteDesc": "Are you sure you want to delete the task \"{{content}}\"?",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "news": {
+    "metaTitle": "News",
+    "metaDescription": "Tapiz latest news and maintenance announcements.",
+    "label": "// newsroom",
+    "title": "News and announcements",
+    "listIntro": "A quick overview of recent posts. Click a card to open the full article.",
+    "detailIntro": "Full post view.",
+    "loading": "Loading...",
+    "empty": "No published posts at the moment.",
+    "readMore": "Read post",
+    "notFound": "Post not found.",
+    "backToList": "Back to list",
+    "types": {
+      "maintenance": "Maintenance",
+      "news": "News",
+      "info": "Info"
+    },
+    "searchPlaceholder": "Search posts...",
+    "noResults": "No posts match your search."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Internal Server Error",
+    "subtitle": "An unexpected error occurred. Please try again or contact support.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Go back",
+    "home": "Home"
+  }
+}

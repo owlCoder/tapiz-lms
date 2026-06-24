@@ -1,0 +1,18 @@
+{
+  "pageTitle": "Evidencija aktivnosti",
+  "subtitle": "Istorija sistemskih akcija · {{count}} zapisa",
+  "subtitleFaculty": "Istorija akcija fakulteta · {{count}} zapisa",
+  "empty": "Nema audit zapisa.",
+  "columns": {
+    "time": "VREME",
+    "action": "AKCIJA",
+    "actor": "IZVRŠILAC",
+    "entity": "ENTITET",
+    "meta": "META"
+  },
+  "filter": {
+    "allActions": "Sve akcije",
+    "allUniversities": "Svi univerziteti",
+    "allFaculties": "Svi fakulteti"
+  }
+}

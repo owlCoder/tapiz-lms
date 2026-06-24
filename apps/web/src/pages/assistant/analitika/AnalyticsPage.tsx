@@ -1,0 +1,229 @@
+// Assistant analytics page — attendance charts and student details table.
+import { useState, useMemo, useEffect } from "react";
+import { PlanGate } from "../../../features/plan/PlanGate";
+import { resolveTotalStudents } from "../../../utils/math";
+import Layout from "../../../shared/components/layout/UILayout";
+import { SubjectSelector } from "../../../shared/components/ui/forms/SubjectSelector";
+import { PageHeader } from "@tapizlabs/ui";
+import { usePdfActions, AnalyticsKpiRow, AnalyticsOverviewTab, PerformerTable, StudentStatsTable, type AnalyticsTab } from "../../../features/analytics";
+import { Button } from "@tapizlabs/ui";
+import { Subject } from "../../../shared/models/Subject";
+import { useAttendanceStats, useAttendanceMatrix, useSessions, TypeFilterBar } from "../../../features/attendance";
+import { BarChart, Download, Eye, Table, Printer, Trophy } from "@tapizlabs/ui";
+import type { SessionType } from "../../../constants/SessionTypes";
+import type { AttendanceMatrix } from "../../../shared/models/AttendanceStats";
+import { SkeletonAnalyticsPage } from "../../../shared/components/ui/skeleton/AnalyticsSkeleton";
+import { SkeletonTable } from "@tapizlabs/ui";
+import { useNamespace } from "../../../i18n/useNamespace";
+import { InfoBanner } from "@tapizlabs/ui";
+import {
+  segmentedTabButtonClass,
+  segmentedTabContainerClass,
+  segmentedTabIconClass,
+} from "../../../shared/components/ui/segmentedTabStyles";
+
+export default function AnalyticsPage() {
+  const { t } = useNamespace('analytics');
+  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const [activeTab, setActiveTab] = useState<AnalyticsTab>("overview");
+  const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
+  const { exporting, printing, handleExportPdf, handlePrintPdf } = usePdfActions();
+
+  const INNER_TABS = [
+    { key: "overview" as AnalyticsTab, label: t("tabs.overview"), icon: Eye },
+    { key: "rang" as AnalyticsTab, label: t("tabs.ranking"), icon: Trophy },
+    { key: "detalji" as AnalyticsTab, label: t("tabs.table"), icon: Table },
+  ];
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { setSessionTypeFilter(null); }, [subjectId]);
+
+  const { data: statsRaw, isLoading: loadingStats } = useAttendanceStats(subjectId);
+  const { data: matrixRaw, isLoading: loadingMatrix } = useAttendanceMatrix(subjectId);
+  const { data: sessions = [] } = useSessions(subjectId);
+  const loading = loadingStats || loadingMatrix;
+
+  const [stableEnrolledCount, setStableEnrolledCount] = useState<number | null>(null);
+  if (matrixRaw && matrixRaw.enrolledCount !== stableEnrolledCount) {
+    setStableEnrolledCount(matrixRaw.enrolledCount);
+  }
+
+  const availableSessionTypes = useMemo(
+    () => new Set(sessions.map((s) => s.sessionType as SessionType)),
+    [sessions],
+  );
+
+  const { filteredStats, filteredMatrix } = useMemo(() => {
+    if (!statsRaw || !matrixRaw || !subjectId) return { filteredStats: null, filteredMatrix: null };
+    if (!sessionTypeFilter) return { filteredStats: statsRaw, filteredMatrix: matrixRaw };
+
+    const typedSessions = sessions.filter((s) => s.sessionType === sessionTypeFilter);
+    const typedSessionIds = new Set(typedSessions.map((s) => s.id));
+    const typedSessionNums = new Set(typedSessions.map((s) => s.sessionNumber));
+    if (typedSessionNums.size === 0) return { filteredStats: null, filteredMatrix: null };
+
+    const sessionNumToCount = new Map<number, number>();
+    for (const typedSession of typedSessions) {
+      const sid = typedSession.id;
+      let count = 0;
+      for (const row of matrixRaw.rows) {
+        if (row.sessions[sid]) count++;
+      }
+      sessionNumToCount.set(
+        typedSession.sessionNumber,
+        (sessionNumToCount.get(typedSession.sessionNumber) ?? 0) + count,
+      );
+    }
+
+    const seen = new Set<number>();
+    const filteredPerSession = Array.from(sessionNumToCount.entries())
+      .sort(([a], [b]) => a - b)
+      .map(([sessionNumber, count]) => ({ sessionNumber: String(sessionNumber), count: String(count) }))
+      .filter(({ sessionNumber }) => {
+        const num = Number(sessionNumber);
+        if (!seen.has(num)) { seen.add(num); return true; }
+        return false;
+      });
+
+    const indexToCount = new Map<string, number>();
+    for (const row of matrixRaw.rows) {
+      let count = 0;
+      for (const sid of typedSessionIds) { if (row.sessions[sid]) count++; }
+      indexToCount.set(row.indexNumber, count);
+    }
+
+    const filteredPerStudent = statsRaw.perStudent.map((s) => ({
+      ...s,
+      count: String(indexToCount.get(s.indexNumber) ?? 0),
+    }));
+
+    const totalSessions = filteredPerSession.length;
+    const totalAttendances = filteredPerStudent.reduce((a, s) => a + parseInt(s.count), 0);
+    const totalStudents = resolveTotalStudents(statsRaw.totalStudents);
+
+    const filteredStatsResult = {
+      ...statsRaw,
+      totalStudents,
+      totalSessions,
+      totalAttendances,
+      perSession: filteredPerSession,
+      perStudent: filteredPerStudent,
+    };
+
+    const filteredMatrixResult: AttendanceMatrix = {
+      ...matrixRaw,
+      totalSessions,
+      rows: matrixRaw.rows.map((row) => ({
+        ...row,
+        totalCount: indexToCount.get(row.indexNumber) ?? 0,
+      })),
+    };
+
+    return { filteredStats: filteredStatsResult, filteredMatrix: filteredMatrixResult };
+  }, [statsRaw, matrixRaw, sessions, sessionTypeFilter, subjectId]);
+
+  const stats = filteredStats;
+  const matrix = filteredMatrix;
+  const absenceThreshold = selectedSubject?.absenceThreshold ?? 5;
+
+  return (
+    <Layout wide>
+      <PlanGate feature="analytics">
+      <div className="space-y-5">
+
+        <PageHeader
+          icon={<BarChart size={18} className="text-primary-600 mt-1" />}
+          title={t("page.title")}
+          subtitle={t("page.subtitle")}
+        />
+
+        <InfoBanner text={t("page.info")} />
+
+        <div className="w-full">
+          <SubjectSelector
+            value={subjectId}
+            onChange={setSubjectId}
+            onSubjectChange={setSelectedSubject}
+            role="assistant"
+            className="w-full"
+          />
+        </div>
+
+        {!subjectId && (
+          <div className="text-center text-txt-3 py-16 card">
+            <BarChart size={40} className="mx-auto mb-3 opacity-30" />
+            {t("page.empty")}
+          </div>
+        )}
+
+        {subjectId && loading && <SkeletonAnalyticsPage />}
+
+        {subjectId && !loading && stats && (
+          <>
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+              <TypeFilterBar active={sessionTypeFilter} available={availableSessionTypes} onChange={setSessionTypeFilter} />
+
+              {statsRaw && selectedSubject ? (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:w-auto">
+                  <Button variant="secondary" onClick={() => handleExportPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={exporting} icon={<Download size={14} />} className="whitespace-nowrap">
+                    {exporting ? t("common.generating") : t("common.exportPdf")}
+                  </Button>
+                  <Button variant="secondary" onClick={() => handlePrintPdf(statsRaw, matrixRaw ?? null, selectedSubject)} loading={printing} icon={<Printer size={14} />} className="whitespace-nowrap">
+                    {printing ? t("common.preparing") : t("common.print")}
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+
+            <AnalyticsKpiRow stats={stats} matrix={matrix} stableEnrolledCount={stableEnrolledCount} absenceThreshold={absenceThreshold} />
+
+            <div className={segmentedTabContainerClass}>
+              {INNER_TABS.map(({ key, label, icon: Icon }) => (
+                <button key={key} onClick={() => setActiveTab(key)}
+                  className={segmentedTabButtonClass({ active: activeTab === key })}>
+                  <span className={segmentedTabIconClass(activeTab === key)}>
+                    <Icon size={14} />
+                  </span>
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {activeTab === "overview" && (
+              <AnalyticsOverviewTab stats={stats} matrix={matrix} absenceThreshold={absenceThreshold} />
+            )}
+
+            {activeTab === "rang" && (
+              <div className="animate-fade-in-up">
+                <PerformerTable stats={stats} absenceThreshold={absenceThreshold} />
+              </div>
+            )}
+
+            {activeTab === "detalji" && (
+              <div className="animate-fade-in-up">
+                <StudentStatsTable
+                  subjectId={subjectId}
+                  absenceThreshold={absenceThreshold}
+                  totalSessions={stats.totalSessions}
+                  filteredStats={sessionTypeFilter ? stats : undefined}
+                />
+              </div>
+            )}
+          </>
+        )}
+
+        {subjectId && !loading && !stats && sessionTypeFilter && (
+          <div className="card text-center py-12 text-txt-3">
+            {t("page.emptyType")}
+          </div>
+        )}
+
+        {subjectId && loading && <SkeletonTable rows={8} cols={5} />}
+      </div>
+      </PlanGate>
+    </Layout>
+  );
+}
+
+

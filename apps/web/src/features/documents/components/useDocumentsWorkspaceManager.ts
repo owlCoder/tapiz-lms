@@ -1,0 +1,282 @@
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useQueries, useQueryClient } from "@tanstack/react-query";
+import type { Subject } from "../../../shared/models/Subject";
+import { useToast } from "../../../shared/hooks/useToast";
+import { documentTreeKey } from "../hooks/useDocumentTree";
+import { useMarkSharedSeen } from "../hooks/useSharedBadge";
+import type { DocumentNodeDto, SharePermission } from "../models/DocumentDto";
+import type { DocumentTreeBucket, DocumentTreeDto } from "../models/DocumentTreeDto";
+import type { FolderNodeDto } from "../models/DocumentFolderDto";
+import { documentService } from "@tapizlabs/sdk/documents";
+import { downloadDocumentPdf } from "@tapizlabs/sdk/documents";
+import { folderService } from "@tapizlabs/sdk/documents";
+import type { DocumentsTab } from "./DocumentsTabs";
+import type { DocumentTreeActions } from "./DocumentTree";
+import type { DocumentConfirmDialogState, DocumentNameDialogState } from "./DocumentActionDialogs";
+
+/** Share dialog target: a document or a folder, both sharable by the owner. */
+export interface ShareTarget {
+  kind: "document" | "folder";
+  id: number;
+  subjectId: number;
+  ownerAssistantId: number;
+}
+
+const EMPTY_BUCKET: DocumentTreeBucket = { folders: [], documents: [] };
+
+/** Orchestrates the documents workspace: tabs, selection, subject-grouped trees and share dialog. */
+export function useDocumentsWorkspaceManager(subjects: Subject[]) {
+  const { t } = useTranslation("documents");
+  const { showToast } = useToast();
+  const qc = useQueryClient();
+  const markSeen = useMarkSharedSeen();
+  const treeQueries = useQueries({
+    queries: subjects.map((subject) => ({
+      queryKey: documentTreeKey(subject.id),
+      queryFn: () => documentService.tree(subject.id).then((r) => r.data as DocumentTreeDto),
+      staleTime: 15 * 1000,
+    })),
+  });
+
+  const [tab, setTab] = useState<DocumentsTab>("mine");
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [shareTarget, setShareTarget] = useState<ShareTarget | null>(null);
+  const [nameDialog, setNameDialog] = useState<DocumentNameDialogState | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<DocumentConfirmDialogState | null>(null);
+  const [dialogBusy, setDialogBusy] = useState(false);
+  const [pendingNameAction, setPendingNameAction] = useState<((value: string) => Promise<void>) | null>(null);
+  const [pendingConfirmAction, setPendingConfirmAction] = useState<(() => Promise<void>) | null>(null);
+
+  // Mark shared items as seen when the user opens the "Shared with me" tab.
+  useEffect(() => {
+    if (tab === "shared") void markSeen();
+  }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const treesBySubject = useMemo(() => {
+    const map = new Map<number, DocumentTreeDto>();
+    treeQueries.forEach((query, index) => {
+      const subject = subjects[index];
+      if (subject && query.data) map.set(subject.id, query.data);
+    });
+    return map;
+  }, [subjects, treeQueries]);
+
+  const sections = useMemo(() => subjects
+    .map((subject) => {
+      const tree = treesBySubject.get(subject.id);
+      const bucket = (tab === "mine" ? tree?.mine : tree?.shared) ?? EMPTY_BUCKET;
+      return { subject, bucket };
+    })
+    .filter(({ bucket }) => tab === "mine" || bucket.folders.length > 0 || bucket.documents.length > 0), [subjects, tab, treesBySubject]);
+
+  const visibleDocumentIds = useMemo(
+    () => new Set(sections.flatMap(({ bucket }) => bucket.documents.map((doc) => doc.id))),
+    [sections],
+  );
+
+  // Selection is derived instead of pruned in an effect: a document hidden by the
+  // current tab/tree state simply yields no selection.
+  const visibleSelectedId = selectedId != null && visibleDocumentIds.has(selectedId) ? selectedId : null;
+
+  const run = async (fn: () => Promise<unknown>, okMsg?: string) => {
+    try {
+      await fn();
+      if (okMsg) showToast(okMsg, true);
+    } catch {
+      showToast(t("errors.generic"), false);
+    }
+  };
+
+  const invalidate = async (subjectId: number) => {
+    await qc.invalidateQueries({ queryKey: documentTreeKey(subjectId) });
+  };
+
+  const closeNameDialog = () => {
+    if (dialogBusy) return;
+    setNameDialog(null);
+    setPendingNameAction(null);
+  };
+
+  const closeConfirmDialog = () => {
+    if (dialogBusy) return;
+    setConfirmDialog(null);
+    setPendingConfirmAction(null);
+  };
+
+  const openNameDialog = (state: DocumentNameDialogState, action: (value: string) => Promise<void>) => {
+    setNameDialog(state);
+    setPendingNameAction(() => action);
+  };
+
+  const openConfirmDialog = (state: DocumentConfirmDialogState, action: () => Promise<void>) => {
+    setConfirmDialog(state);
+    setPendingConfirmAction(() => action);
+  };
+
+  const submitNameDialog = async (value: string) => {
+    if (!pendingNameAction) return;
+    setDialogBusy(true);
+    try {
+      await pendingNameAction(value);
+      setNameDialog(null);
+      setPendingNameAction(null);
+    } catch {
+      showToast(t("errors.generic"), false);
+    } finally {
+      setDialogBusy(false);
+    }
+  };
+
+  const submitConfirmDialog = async () => {
+    if (!pendingConfirmAction) return;
+    setDialogBusy(true);
+    try {
+      await pendingConfirmAction();
+      setConfirmDialog(null);
+      setPendingConfirmAction(null);
+    } catch {
+      showToast(t("errors.generic"), false);
+    } finally {
+      setDialogBusy(false);
+    }
+  };
+
+  const createDocument = (subjectId: number, folderId: number | null) =>
+    openNameDialog(
+      { mode: "create-document", initialValue: "" },
+      async (title) => {
+        const doc = await documentService.create({ title, subjectId, folderId });
+        await invalidate(subjectId);
+        setSelectedId(doc.data.id);
+      },
+    );
+
+  const createFolder = (subjectId: number, parentId: number | null = null) =>
+    openNameDialog(
+      { mode: "create-folder", initialValue: "" },
+      async (name) => {
+        await folderService.create({ name, subjectId, parentId });
+        await invalidate(subjectId);
+        showToast(t("toasts.folderCreated"), true);
+      },
+    );
+
+  const getActions = (subjectId: number): DocumentTreeActions => ({
+    onSelect: setSelectedId,
+    onCreateDocumentInFolder: (folder: FolderNodeDto) => createDocument(subjectId, folder.id),
+    onRenameDocument: (doc: DocumentNodeDto) =>
+      openNameDialog(
+        { mode: "rename-document", initialValue: doc.title },
+        async (title) => {
+          if (title === doc.title) return;
+          await documentService.update(doc.id, { title });
+          await invalidate(subjectId);
+        },
+      ),
+    onDownloadDocumentPdf: (doc: DocumentNodeDto) =>
+      run(async () => {
+        const response = await documentService.get(doc.id);
+        const fullDoc = response.data;
+        await downloadDocumentPdf({
+          title: fullDoc.title,
+          content: fullDoc.content,
+          header: fullDoc.headerConfig,
+          footer: fullDoc.footerConfig,
+          pageConfig: fullDoc.pageConfig,
+        });
+      }),
+    onDuplicateDocument: (doc: DocumentNodeDto) =>
+      run(async () => {
+        const copy = await documentService.duplicate(doc.id);
+        await invalidate(subjectId);
+        setSelectedId(copy.data.id);
+      }, t("toasts.duplicated")),
+    onMoveDocument: (doc: DocumentNodeDto, targetFolder: FolderNodeDto) =>
+      run(async () => {
+        await documentService.move(doc.id, {
+          subjectId,
+          folderId: targetFolder.id,
+          sortOrder: doc.sortOrder,
+        });
+        await invalidate(subjectId);
+      }, t("toasts.moved")),
+    onMoveDocumentToRoot: (doc: DocumentNodeDto) =>
+      run(async () => {
+        await documentService.move(doc.id, {
+          subjectId,
+          folderId: null,
+          sortOrder: doc.sortOrder,
+        });
+        await invalidate(subjectId);
+      }, t("toasts.moved")),
+    onMoveFolder: (folder: FolderNodeDto, targetFolder: FolderNodeDto | null) =>
+      run(async () => {
+        await folderService.move(folder.id, {
+          subjectId,
+          parentId: targetFolder?.id ?? null,
+          sortOrder: folder.sortOrder,
+        });
+        await invalidate(subjectId);
+      }, t("toasts.moved")),
+    onDeleteDocument: (doc: DocumentNodeDto) =>
+      openConfirmDialog(
+        { kind: "delete-document" },
+        async () => {
+          await documentService.delete(doc.id);
+          await invalidate(subjectId);
+          if (selectedId === doc.id) setSelectedId(null);
+          showToast(t("toasts.deleted"), true);
+        },
+      ),
+    onShareDocument: (doc: DocumentNodeDto) =>
+      setShareTarget({ kind: "document", id: doc.id, subjectId, ownerAssistantId: doc.ownerAssistantId }),
+    onRenameFolder: (folder: FolderNodeDto) =>
+      openNameDialog(
+        { mode: "rename-folder", initialValue: folder.name },
+        async (name) => {
+          if (name === folder.name) return;
+          await folderService.update(folder.id, { name });
+          await invalidate(subjectId);
+        },
+      ),
+    onDeleteFolder: (folder: FolderNodeDto) =>
+      openConfirmDialog(
+        { kind: "delete-folder" },
+        async () => {
+          await folderService.delete(folder.id);
+          await invalidate(subjectId);
+          showToast(t("toasts.deleted"), true);
+        },
+      ),
+    onShareFolder: (folder: FolderNodeDto) =>
+      setShareTarget({ kind: "folder", id: folder.id, subjectId, ownerAssistantId: folder.assistantId }),
+  });
+
+  const submitShare = (assistantId: number, permission: SharePermission) => {
+    if (!shareTarget) return Promise.resolve();
+    return shareTarget.kind === "document"
+      ? documentService.share(shareTarget.id, assistantId, permission).then(() => invalidate(shareTarget.subjectId))
+      : folderService.share(shareTarget.id, assistantId, permission).then(() => invalidate(shareTarget.subjectId));
+  };
+
+  const submitUnshare = (assistantId: number) => {
+    if (!shareTarget) return Promise.resolve();
+    return shareTarget.kind === "document"
+      ? documentService.unshare(shareTarget.id, assistantId).then(() => invalidate(shareTarget.subjectId))
+      : folderService.unshare(shareTarget.id, assistantId).then(() => invalidate(shareTarget.subjectId));
+  };
+
+  return {
+    tab, setTab,
+    selectedId: visibleSelectedId, setSelectedId,
+    sections,
+    isLoading: treeQueries.some((query) => query.isLoading),
+    getActions,
+    createDocument, createFolder,
+    nameDialog, confirmDialog, dialogBusy,
+    closeNameDialog, closeConfirmDialog,
+    submitNameDialog, submitConfirmDialog,
+    shareTarget, setShareTarget, submitShare, submitUnshare,
+  };
+}

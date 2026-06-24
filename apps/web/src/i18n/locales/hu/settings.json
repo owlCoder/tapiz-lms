@@ -1,0 +1,101 @@
+{
+  "close": "Bezárás",
+  "sidebar": {
+    "settings": "Beállítások"
+  },
+  "nav": {
+    "account": "Fiók",
+    "update": "Frissítések",
+    "about": "Infó"
+  },
+  "sections": {
+    "account": "Fiók",
+    "update": "Frissítések",
+    "appInfo": "Alkalmazásinformáció"
+  },
+  "roles": {
+    "superAdmin": "Szuper Admin",
+    "facultyManager": "Kari Vezető",
+    "assistant": "Oktatói Személyzet",
+    "student": "Hallgató"
+  },
+  "account": {
+    "security": "Biztonság",
+    "changePassword": "Jelszó módosítása",
+    "changePasswordDesc": "Frissítse bejelentkezési jelszavát. Erős jelszó ajánlott.",
+    "activeSession": "Aktív munkamenet",
+    "activeSessionDesc": "Jelenlegi bejelentkezési adatok megtekintése.",
+    "qrLogin": "QR-bejelentkezés másik eszközön",
+    "qrLoginDesc": "Olvassa be a másik eszköz képernyőjén megjelenő QR-kódot jelszó nélküli bejelentkezéshez.",
+    "qrScanning": "QR-kód beolvasása",
+    "qrScanInstruction": "Irányítsa a kamerát a képernyőn megjelenő QR-kódra.",
+    "qrScanError": "Kamera-hozzáférés megtagadva. Engedélyezze a böngésző beállításaiban.",
+    "qrScanSuccess": "QR-kód megerősítve! A másik eszköz bejelentkezik...",
+    "qrScanUsed": "A QR-kód már fel lett használva.",
+    "qrScanExpired": "A QR-kód lejárt. Frissítse az oldalt a másik eszközön.",
+    "qrScanFail": "Megerősítési hiba. Kérjük, próbálja újra.",
+    "qrScanClose": "Szkenner bezárása",
+    "personalData": "Személyes adatok",
+    "editData": "Adatok szerkesztése",
+    "editDataDescAssistant": "Módosítsa keresztnevét, vezetéknevét vagy e-mail-címét.",
+    "editDataDescStudent": "Módosítsa keresztnevét, vezetéknevét vagy csoportszámát.",
+    "deactivate": "Fiók deaktiválása",
+    "deactivateDesc": "Véglegesen letiltja a hozzáférést. Az adatok megmaradnak."
+  },
+  "profile": {
+    "title": "Fiókadatok szerkesztése",
+    "descAssistant": "Frissítse keresztnevét, vezetéknevét vagy e-mail-címét.",
+    "descStudent": "Frissítse keresztnevét, vezetéknevét vagy csoportszámát.",
+    "firstName": "Keresztnév",
+    "firstNamePlaceholder": "Adja meg a keresztnevet",
+    "lastName": "Vezetéknév",
+    "lastNamePlaceholder": "Adja meg a vezetéknevet",
+    "email": "E-mail",
+    "emailPlaceholder": "Adja meg az e-mail-t",
+    "group": "Csoport (opcionális)",
+    "groupPlaceholder": "pl. 1",
+    "save": "Változtatások mentése",
+    "errors": {
+      "nameRequired": "A keresztnév és a vezetéknév kötelező",
+      "groupRange": "A csoportszámnak 1 és 100 közé kell esnie",
+      "updateError": "Hiba az adatok frissítésekor"
+    }
+  },
+  "deactivation": {
+    "title": "Fiók deaktiválása",
+    "description": "Ez a művelet végleges és nem vonható vissza. Adja meg jelenlegi jelszavát a deaktiválás megerősítéséhez.",
+    "currentPassword": "Jelenlegi jelszó",
+    "confirm": "Fiók deaktiválása",
+    "errors": {
+      "passwordRequired": "Adja meg a jelszót a megerősítéshez",
+      "deactivateError": "Hiba a fiók deaktiválásakor"
+    }
+  },
+  "password": {
+    "title": "Jelszó módosítása",
+    "description": "Adja meg jelenlegi jelszavát és válasszon újat.",
+    "currentPassword": "Jelenlegi jelszó",
+    "newPassword": "Új jelszó",
+    "minChars": "Legalább 8 karakter",
+    "confirmPassword": "Új jelszó megerősítése",
+    "errors": {
+      "minLength": "Az új jelszónak legalább 8 karakteresnek kell lennie",
+      "noMatch": "A jelszavak nem egyeznek",
+      "changeError": "Hiba a jelszó módosításakor"
+    }
+  },
+  "updates": {
+    "checking": "Ellenőrzés...",
+    "checkUpdates": "Frissítések keresése",
+    "upToDate": "Az alkalmazás naprakész",
+    "tagChecking": "// RENDSZER · FRISSÍTÉS",
+    "tagUpToDate": "// RENDSZER · NAPRAKÉSZ",
+    "descIdle": "A rendszeres frissítések biztosítják a legújabb biztonsági javításokat, teljesítményoptimalizálásokat és fejlesztéseket. Kattintson az új verzió ellenőrzéséhez.",
+    "descChecking": "A szerver ellenőrzése a legújabb verzióért...",
+    "descUpToDate": "Már a Tapiz rendszer legújabb elérhető verzióját használja.",
+    "latestRelease": "Verzió",
+    "whatsNew": "ÚJDONSÁGOK",
+    "loadingRelease": "Verzióinformációk betöltése...",
+    "releaseUnavailable": "A verzióinformációk nem elérhetők."
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "navbar": {
+    "product": "Product",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "docs": "Docs",
+    "login": "Sign in",
+    "register": "Sign up",
+    "dashboard": "Dashboard →",
+    "menu": "Menu",
+    "viewPlans": "View plans →",
+    "sections": {
+      "product": "PRODUCT",
+      "navigation": "NAVIGATION"
+    },
+    "features": "Features",
+    "newsroom": "Newsroom"
+  },
+  "hero": {
+    "badge": "ENTERPRISE READY",
+    "subtitle": "Campus operations · QR attendance · live analytics",
+    "headline": "A campus that runs its own records.",
+    "description": "Tapiz brings attendance, scoring, course materials, quizzes and analytics into one secure workspace for assistants, students and faculty teams.",
+    "goToDashboard": "Go to dashboard",
+    "createAccount": "Create account",
+    "haveAccount": "Sign in",
+    "chips": {
+      "qr": "QR Scanning",
+      "scoresheets": "Score Sheets",
+      "security": "2FA Security",
+      "analytics": "Analytics"
+    },
+    "metrics": [
+      {
+        "value": "<2s",
+        "label": "attendance per student"
+      },
+      {
+        "value": "500+",
+        "label": "users per session"
+      },
+      {
+        "value": "2FA",
+        "label": "account protection"
+      }
+    ],
+    "mockup": {
+      "days": [
+        "M",
+        "T",
+        "W",
+        "T",
+        "F",
+        "S",
+        "S"
+      ],
+      "nav": [
+        "Students",
+        "Courses",
+        "Analytics"
+      ],
+      "stats": [
+        {
+          "label": "Attendance",
+          "value": "92%"
+        },
+        {
+          "label": "Students",
+          "value": "234"
+        },
+        {
+          "label": "Points",
+          "value": "1,284"
+        }
+      ],
+      "attendanceTrend": "Attendance this week",
+      "qrSession": "QR session",
+      "scanReady": "Ready to scan",
+      "activity": "Live activity",
+      "activities": [
+        "Marko Petrović checked in for lab work",
+        "Scoresheet updated automatically",
+        "New quiz ready for group SI-2"
+      ],
+      "systemHealth": "service stability",
+      "commandCenter": "command center",
+      "workspace": "Teaching operations overview",
+      "live": "Live"
+    },
+    "trustPoints": {
+      "operations": "One workspace for teaching",
+      "security": "2FA, audit log and rolling QR",
+      "rollout": "Ready for faculty rollout"
+    }
+  },
+  "features": {
+    "kicker": "// features",
+    "headline": "A platform that covers the whole teaching workflow.",
+    "description": "From the first QR scan to the final report, Tapiz removes manual work and gives teams clear control over every course.",
+    "tabs": {
+      "assistants": "Assistants",
+      "students": "Students",
+      "security": "Security"
+    },
+    "assistants": {
+      "headline": "Manage courses without the hassle.",
+      "description": "QR attendance, score sheets and analytics — all in one place. Setup takes less than a minute.",
+      "qr": {
+        "label": "QR ATTENDANCE",
+        "title": "Scanning in 2 seconds",
+        "body": "Rolling QR code that refreshes every 30s."
+      },
+      "scores": {
+        "label": "SCORE SHEETS",
+        "title": "Direct entry, auto-scoring",
+        "body": "Auto sum, threshold and CSV/PDF export."
+      },
+      "analytics": {
+        "label": "ANALYTICS",
+        "title": "Real-time trends",
+        "body": "Dashboard per subject, group and student."
+      },
+      "calendar": {
+        "label": "CALENDAR",
+        "title": "Session overview",
+        "body": "Plan sessions, students always know the next one."
+      },
+      "status": {
+        "active": "ACTIVE",
+        "attendance": "ATTENDANCE · REAL TIME",
+        "present": "present",
+        "waiting": "waiting",
+        "refresh": "Refreshing code"
+      }
+    },
+    "students": {
+      "headline": "Track your own progress.",
+      "description": "All records and results always available, always accurate — from any device without installation.",
+      "progress": "Your progress · Semester 2",
+      "qr": {
+        "label": "QR ATTENDANCE",
+        "title": "Attendance in 2 seconds",
+        "body": "Open Tapiz, point camera — confirmed instantly."
+      },
+      "results": {
+        "label": "SCORE SHEETS",
+        "title": "Scores and attendance live",
+        "body": "See results as soon as entered."
+      },
+      "calendar": {
+        "label": "CALENDAR",
+        "title": "Session schedule",
+        "body": "All upcoming sessions in one place."
+      },
+      "notif": {
+        "label": "NOTIFICATIONS",
+        "title": "Session notifications",
+        "body": "Alerts about new sessions and scores."
+      }
+    },
+    "security": {
+      "headline": "Security first.",
+      "description": "Tapiz is designed with security at its core — from authentication to student data protection.",
+      "twofa": {
+        "label": "2FA",
+        "title": "Two-factor authentication",
+        "body": "TOTP via Google Authenticator."
+      },
+      "qr": {
+        "label": "ROLLING QR",
+        "title": "QR that can't be misused",
+        "body": "30s refresh, bound to student and session."
+      },
+      "audit": {
+        "label": "AUDIT LOG",
+        "title": "Action transparency",
+        "body": "Who, when and what changed — always visible."
+      },
+      "privacy": {
+        "label": "PRIVACY",
+        "title": "Roles and permissions",
+        "body": "Strict separation — assistants see only their students."
+      },
+      "twoFactor": "Two-factor protection",
+      "active": "ACTIVE",
+      "activeSessions": "ACTIVE SESSIONS",
+      "current": "CURRENT",
+      "logout": "Sign out",
+      "auditLog": "AUDIT LOG",
+      "events": {
+        "login": "Sign in",
+        "passwordChange": "Password change",
+        "twoFactor": "2FA enabled",
+        "today": "today",
+        "ago3": "3 days ago",
+        "ago7": "7 days ago"
+      }
+    }
+  },
+  "pricing": {
+    "badge": "PRICING",
+    "headline": "Plans that scale with the institution.",
+    "description": "Start with one course, expand to a team, then introduce Tapiz as a central system for the whole faculty without changing the workflow.",
+    "footer": "All plans include SSL encryption, automatic backups and priority security updates.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": "Free",
+        "badge": "ALWAYS FREE",
+        "description": "Everything you need for one subject or piloting the system.",
+        "features": [
+          "Up to 2 subjects",
+          "QR attendance tracking",
+          "Score sheets",
+          "PDF export",
+          "2FA protection"
+        ],
+        "cta": "Get started"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "39 EUR",
+        "period": "per month or 300 EUR yearly",
+        "badge": "MOST POPULAR",
+        "description": "Core teaching workspace for active assistants and teachers.",
+        "features": [
+          "Unlimited subjects",
+          "Teaching posts and materials",
+          "Student and group management",
+          "Quizzes and knowledge checks",
+          "Practical activities",
+          "Notifications",
+          "PDF export",
+          "Priority support"
+        ],
+        "cta": "Create Pro account"
+      },
+      "institution": {
+        "name": "Campus",
+        "price": "Custom pricing",
+        "description": "For faculties and universities that want centralized management.",
+        "features": [
+          "Everything in Pro",
+          "Full analytics suite and advanced reports",
+          "Session comparison and subject comparison",
+          "Tapiz Forms across departments and teams",
+          "Tapiz Docs workspace for institutional materials",
+          "CSV export and absence reports"
+        ],
+        "cta": "Contact us"
+      }
+    }
+  },
+  "modules": {
+    "kicker": "// modules",
+    "headline": "Extend the platform across the institution.",
+    "description": "Forms and Docs turn Tapiz from a record system into an operating layer for data collection, documentation and institutional knowledge.",
+    "forms": {
+      "badge": "TAPIZ FORMS",
+      "title": "Build forms, collect responses, publish results.",
+      "description": "Create surveys, evaluations and internal workflows without switching between multiple separate environments.",
+      "points": [
+        "Institution-grade form builder for surveys and workflows",
+        "Public response links and optional public results pages",
+        "Sharing, response review and export inside one workspace"
+      ],
+      "cta": "Start with Forms"
+    },
+    "docs": {
+      "badge": "TAPIZ DOCS",
+      "title": "Organize documentation in one workspace.",
+      "description": "Keep materials, notes and structured documents together with the rest of the teaching flow.",
+      "points": [
+        "Shared document tree for subjects, departments and teaching teams",
+        "Rich editing flow for handouts, notes and internal guides",
+        "Faster access to institutional knowledge without scattered files"
+      ],
+      "cta": "Start with Docs"
+    }
+  },
+  "whyTapiz": {
+    "kicker": "// comparison",
+    "headline": "Why institutions choose Tapiz?",
+    "description": "Tapiz is built for real academic operations: fast in class, clear for students, controlled for assistants and ready for faculty-level management.",
+    "columns": {
+      "tapiz": "Tapiz",
+      "old": "Old methods",
+      "others": "Others"
+    },
+    "legend": {
+      "yes": "Yes",
+      "partial": "Partial",
+      "no": "No"
+    },
+    "meta": {
+      "capability": "Capability",
+      "edge": "Edge",
+      "matchScore": "Match score",
+      "yesShort": "Yes",
+      "partialShort": "Part",
+      "noShort": "No"
+    },
+    "rows": [
+      {
+        "label": "Real-time QR attendance",
+        "note": "No one in the region has rolling QR bound to the student"
+      },
+      {
+        "label": "Score sheets with auto-formulas",
+        "note": "Automatic sum, threshold, CSV/PDF export with one click"
+      },
+      {
+        "label": "Advanced analytics and trends",
+        "note": "Dashboard by subject, group and student"
+      },
+      {
+        "label": "Two-factor authentication",
+        "note": "TOTP + recovery codes, no external services"
+      },
+      {
+        "label": "Score versioning",
+        "note": "Who, when and what was changed — always visible"
+      },
+      {
+        "label": "Mobile application",
+        "note": "QR scanning directly from the browser, no installation"
+      }
+    ]
+  },
+  "faq": {
+    "badge": "FAQ",
+    "headline": "Frequently asked questions",
+    "description": "Everything you need to know before you start.",
+    "items": [
+      {
+        "question": "Is Tapiz free?",
+        "answer": "Starter is free. Pro is 39 EUR per month or 300 EUR per year, while Campus is arranged directly with faculties and universities based on rollout scope."
+      },
+      {
+        "question": "How does QR attendance scanning work?",
+        "answer": "The assistant starts a session for the class and displays a QR code on the projector or monitor. Students scan the code with their mobile camera through the browser — no app installation needed. The code refreshes every 30 seconds, and the entire check-in process takes less than 2 seconds per student."
+      },
+      {
+        "question": "Can students fake attendance?",
+        "answer": "No. The QR code is unique for each session and refreshes every 30 seconds. Additionally, it is bound to the specific student and session — copying or sharing the code doesn't work."
+      },
+      {
+        "question": "Where is data stored?",
+        "answer": "All data is encrypted and stored on servers in the EU, in accordance with GDPR regulations. Data access is restricted exclusively to authorized institution users."
+      },
+      {
+        "question": "Does Tapiz work on mobile devices?",
+        "answer": "Yes. Tapiz is optimized for mobile devices — students use the browser for QR scanning, and assistants have full access to all features on both tablets and phones."
+      },
+      {
+        "question": "How are students added to the system?",
+        "answer": "Assistants can manually enroll students in subjects, or use bulk import. Students register with their academic email and are automatically verified through the institution's system."
+      },
+      {
+        "question": "Can I export data?",
+        "answer": "Yes. Attendance records and score sheets can be exported to PDF and CSV format with one click. Export is available by subject, group or for all students."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Digital attendance and score tracking for educational institutions. Fast, precise, secure.",
+    "status": "STATUS · OPERATIONAL",
+    "columns": {
+      "product": "Product",
+      "access": "Access",
+      "system": "System"
+    },
+    "links": {
+      "features": "Features",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "login": "Sign in",
+      "register": "Sign up",
+      "forgotPassword": "Forgot password",
+      "statusPage": "System status",
+      "changelog": "Changelog"
+    },
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "legalPrefix": "TAPIZ LMS · LEGAL",
+    "lastUpdated": "Last updated: June 8, 2026.",
+    "privacySections": [
+      {
+        "title": "1. Introduction and scope",
+        "text": "This Privacy Policy explains how Tapiz Labs processes data when you use Tapiz LMS, including the public landing site, the application, administration panels, QR attendance, score sheets, Tapiz Forms, Tapiz Docs and related services. It describes what we collect, why we process it, how long we keep it and what rights users have.\n\nTapiz LMS is built for educational institutions. In most deployments, the institution determines the purpose of academic processing, while Tapiz Labs provides the technical platform, security, hosting, support and product features needed to operate the teaching workflow."
+      },
+      {
+        "title": "2. Data we process",
+        "text": "We process data required for the service to work reliably: name, academic or work email, user role, department, group, course, student number or institutional identifier, teaching sessions, attendance records, score records, activity results, teaching-team comments and information needed to organize work inside an institution.\n\nWe also process technical data such as sign-in time, IP address, browser type, audit-log events, successful and failed authentication attempts, language and theme preferences and diagnostic logs required for security, stability and troubleshooting."
+      },
+      {
+        "title": "3. Purposes of processing",
+        "text": "Data is used for attendance tracking, scoring, course management, publishing learning materials, organizing groups and sessions, progress analytics, report exports, security checks and account administration. Tapiz does not use academic data for advertising, marketing profiling or sale to third parties.\n\nAnalytics are shown only to authorized users. For example, a student sees their own progress, an assistant sees courses and groups they manage, and institutional administrators may receive broader visibility based on assigned permissions."
+      },
+      {
+        "title": "4. Legal basis and processing roles",
+        "text": "Processing may be based on a contract with the institution, legitimate interests in operating a secure and reliable platform, legal obligations where applicable and consent where an institution or law requires it. The exact legal basis can depend on country, institution type and internal policy.\n\nWhen an institution uses Tapiz for teaching operations, the institution is usually the data controller and Tapiz Labs acts as processor. For support, platform security, service communications and the public website, Tapiz Labs may act as an independent controller where it determines the purpose and means of processing."
+      },
+      {
+        "title": "5. Sharing and subprocessors",
+        "text": "We do not sell data. Data is shared only when needed to provide the service, follow institution instructions, deliver technical support, operate hosting, maintain security, send service notifications, create backups or comply with legal obligations. Access is restricted to people and systems that need it.\n\nWhen we use subprocessors for infrastructure, monitoring, email delivery or storage, we select providers with appropriate technical and organizational safeguards. They are bound by confidentiality, security and purpose-limited processing obligations."
+      },
+      {
+        "title": "6. Security and access control",
+        "text": "Tapiz uses technical and organizational safeguards, including encryption in transit, role-based access control, two-factor authentication, audit logs, limited administrative privileges, backups and monitoring of critical service flows. These measures are designed to reduce the risk of unauthorized access, alteration, loss or misuse.\n\nNo system is risk-free. We regularly improve controls, monitor incident signals, limit data access and encourage institutions to use strong passwords, 2FA and clear internal procedures for granting and removing roles."
+      },
+      {
+        "title": "7. Retention, archiving and deletion",
+        "text": "We keep data for as long as necessary to provide the service, perform contractual obligations, maintain academic records, run security checks, resolve disputes and meet legal requirements. Retention periods may depend on institutional policy, data type and local law.\n\nUpon institutional request or account settings, data may be deleted, anonymized or exported. Backups may retain data for a limited period, but are used only for recovery, continuity and security purposes."
+      },
+      {
+        "title": "8. Cookies and local storage",
+        "text": "We use cookies and local storage required for sign-in, session continuity, abuse prevention, language preference, theme preference and basic application functionality. These mechanisms are not used to sell data or deliver third-party advertising.\n\nIf additional analytics or marketing tools are introduced in the future, they will be clearly identified and used only in accordance with applicable law and consent settings where required."
+      },
+      {
+        "title": "9. User rights",
+        "text": "Depending on applicable law, you may have the right to access, correct, delete, restrict processing, export data, object to processing and withdraw consent when consent is the legal basis. For academic data, the first point of contact is usually your institution administrator.\n\nWhen a request concerns data controlled by an institution, Tapiz Labs will provide reasonable technical assistance to that institution. When a request concerns data controlled by Tapiz Labs, we will handle it within a reasonable time and in accordance with applicable law."
+      },
+      {
+        "title": "10. International transfers and compliance",
+        "text": "Depending on infrastructure and institutional contract, data may be processed in different jurisdictions. Where data is transferred outside your country or region, we apply appropriate contractual, technical and organizational safeguards.\n\nTapiz is designed around data minimization, purpose limitation, controlled access and auditable activity. Institutions with specific requirements for data residency, DPA, SLA or additional security controls can define them in a separate agreement."
+      },
+      {
+        "title": "11. Policy changes and contact",
+        "text": "We may update this policy when we introduce new features, change processing activities, comply with legal requirements or improve security procedures. Material changes will be communicated through the application, email or a public website notice.\n\nFor questions about privacy, security or data requests, contact your institution administrator or the official Tapiz Labs support channel. Requests involving academic records may require institution verification."
+      }
+    ],
+    "termsSections": [
+      {
+        "title": "1. Acceptance of terms",
+        "text": "By using Tapiz LMS, creating an account, signing in or accessing features through an institution, you accept these Terms of Service. If you do not accept them, you should not use the platform.\n\nThese terms apply to the public website, application, administration panels, QR attendance, score sheets, reports, Tapiz Forms, Tapiz Docs and other related services made available by Tapiz Labs."
+      },
+      {
+        "title": "2. User roles and responsibilities",
+        "text": "Tapiz supports multiple roles, including students, assistants, instructors and institutional administrators. Each role has different permissions, and users must use the platform only within the authority assigned to them.\n\nThe institution is responsible for assigning roles correctly, verifying user identity, ensuring the accuracy of academic data it enters and making internal decisions based on information from the system."
+      },
+      {
+        "title": "3. Accounts, authentication and security",
+        "text": "Users are responsible for protecting credentials, using a strong password and enabling additional security measures where available. Account sharing, lending access or allowing third parties to use your account is not permitted.\n\nTapiz may temporarily restrict access if there is suspected misuse, unauthorized access, attempted circumvention, security risk or violation of these terms."
+      },
+      {
+        "title": "4. Permitted use",
+        "text": "The platform may be used for lawful educational, administrative and institutional purposes: attendance records, scoring, teaching-related communication, materials organization, report exports and analytics.\n\nYou may not use the platform to attack systems, extract data without authorization, disrupt other users, introduce malicious code, bypass permissions, impersonate another person or compromise the integrity of academic records."
+      },
+      {
+        "title": "5. Academic integrity",
+        "text": "Tapiz is designed to support accurate and verifiable records. False attendance, sharing QR codes, manipulating scores, unauthorized result entry or unauthorized data changes are prohibited.\n\nConsequences for academic misconduct are determined by the institution under its own policies. Tapiz Labs may provide technical logs to the institution when needed for event verification, security analysis or incident resolution."
+      },
+      {
+        "title": "6. User and institution content",
+        "text": "Users and institutions retain rights to learning materials, documents, forms, responses, comments and other data they add to the platform. Tapiz Labs does not take ownership of that content.\n\nYou grant Tapiz Labs a limited right to process that content only to provide the service, display it in the application, generate reports, maintain backups, provide support and perform technical maintenance."
+      },
+      {
+        "title": "7. Service availability and maintenance",
+        "text": "Tapiz Labs aims to keep the platform stable, fast and available. However, planned work, temporary downtime, network issues, third-party dependencies or other events may affect availability.\n\nPlanned maintenance will be announced in advance where practical through the status page, application or another appropriate channel. Separate SLA commitments apply only where agreed with an institution."
+      },
+      {
+        "title": "8. Subscriptions, plans and payment",
+        "text": "Some features may be available only through paid plans or institutional agreements. Plans, limits, prices, trial periods and cancellation rules are shown in the application, commercial offer or institution agreement.\n\nIf payment obligations are not met, Tapiz Labs may limit access to paid features, pause renewal or move the workspace to read-only mode until obligations are settled."
+      },
+      {
+        "title": "9. Integrations and third-party services",
+        "text": "Tapiz may support integrations such as SSO, SAML, API connections, PDF/CSV/Excel export or links to institutional systems. Use of integrations may depend on institution settings and third-party rules.\n\nTapiz Labs is not responsible for the availability, security or changes of third-party services it does not control, but will aim to keep integrations stable and clearly documented."
+      },
+      {
+        "title": "10. Intellectual property",
+        "text": "The software, design, user interface, brand assets, documentation, logos and technical solutions of Tapiz are owned by Tapiz Labs or its licensors. Copying, decompiling, reselling or creating a competing product from unauthorized platform access is not permitted.\n\nThese terms grant a limited, revocable and non-transferable right to use the platform according to your role, plan and institutional agreement."
+      },
+      {
+        "title": "11. Limitation of liability",
+        "text": "Tapiz is provided as a technical platform for teaching operations. The institution remains responsible for academic decisions, policy accuracy, final interpretation of scores, attendance decisions and communication with students.\n\nTo the extent permitted by law, Tapiz Labs is not liable for indirect damages, lost profit, data loss caused by misuse, institutional decisions or events outside the platform’s reasonable control."
+      },
+      {
+        "title": "12. Changes, termination and contact",
+        "text": "Tapiz Labs may update these terms when the product changes, new features are introduced, regulations change or security procedures are improved. Material changes will be announced through the application, email or public notice.\n\nA user or institution may stop using the platform according to the plan, agreement and data export rules. For questions about these terms, an account or an institutional agreement, contact the official Tapiz Labs support channel."
+      }
+    ],
+    "legalIntro": "These documents explain how Tapiz LMS processes data, how the platform may be used and which obligations apply to users, teaching teams and institutions.",
+    "backToLanding": "Back to landing",
+    "copyright": "© 2026 Tapiz LMS by Tapiz Labs | All rights reserved."
+  },
+  "workflow": {
+    "eyebrow": "How it works",
+    "title": "Less administration. More visibility.",
+    "description": "Tapiz connects the teaching day into one clear flow: schedule, attendance, scores, materials and reports stay in one system.",
+    "steps": [
+      {
+        "title": "The session opens",
+        "body": "The assistant chooses the course, group and activity type before class starts."
+      },
+      {
+        "title": "The QR signal starts",
+        "body": "The code is time-limited and tied to the session and user."
+      },
+      {
+        "title": "The student confirms attendance",
+        "body": "Scanning takes a few seconds while the system validates the action immediately."
+      },
+      {
+        "title": "Scores update",
+        "body": "Score tables and formulas remain aligned with the teaching flow."
+      },
+      {
+        "title": "Analytics show the trend",
+        "body": "Course, group and student views update in real time."
+      },
+      {
+        "title": "Audit keeps the trail",
+        "body": "Every change remains visible for reliable administration."
+      }
+    ]
+  },
+  "operations": {
+    "eyebrow": "Operational layer",
+    "title": "One LMS instead of five disconnected tools",
+    "description": "Tapiz removes manual work from everyday teaching operations: attendance, scores, materials and reports work as one system.",
+    "cards": [
+      {
+        "title": "Session plan",
+        "body": "Courses, groups and schedules are connected before class starts."
+      },
+      {
+        "title": "Attendance",
+        "body": "Rolling QR prevents link sharing and false check-ins."
+      },
+      {
+        "title": "Scoring",
+        "body": "Points, thresholds and formulas stay in the same workspace."
+      },
+      {
+        "title": "Trends",
+        "body": "Assistants see deviations while there is still time to react."
+      }
+    ]
+  },
+  "ctaScale": {
+    "eyebrow": "Scale plan",
+    "title": "Ready for departments, teams and campuses.",
+    "description": "Tapiz gives institutions a stable teaching workspace with clear roles, secure authentication, reliable exports and controlled rollout across teams.",
+    "pillars": [
+      "Pilot launch",
+      "Institution demo",
+      "Assistant workflow",
+      "Data room",
+      "Scale plan"
+    ]
+  }
+}
