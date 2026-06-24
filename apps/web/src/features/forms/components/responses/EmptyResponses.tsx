@@ -1,0 +1,24 @@
+import { useNamespace } from '../../../../i18n/useNamespace';
+import { Button } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
+
+interface EmptyResponsesProps {
+  onCopyLink: () => void;
+}
+
+export function EmptyResponses({ onCopyLink }: EmptyResponsesProps) {
+  const { t } = useNamespace('forms');
+  return (
+    <div className="card text-center py-16 text-txt-3">
+      <div className="mb-3 opacity-30 flex justify-center">
+        <Icon.FormIcon size={44} />
+      </div>
+      <p className="text-sm font-medium">{t("noResponses")}</p>
+      <p className="text-xs mt-1 mb-4">{t("noResponsesHint")}</p>
+      <Button variant="secondary" icon={<Icon.Copy size={14} />} onClick={onCopyLink}>
+        {t("copyPublicLink")}
+      </Button>
+    </div>
+  );
+}
+

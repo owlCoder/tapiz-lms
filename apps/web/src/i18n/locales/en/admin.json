@@ -1,0 +1,626 @@
+{
+  "universities": {
+    "title": "Universities",
+    "subtitle": "{{count}} {{label}} · License and plan management",
+    "toggleOpen": "New university",
+    "toggleClose": "Close",
+    "info": "Overview of all universities with data, plan and license management.",
+    "section": "UNIVERSITY LIST",
+    "columns": {
+      "name": "NAME",
+      "short": "SHORT",
+      "city": "CITY",
+      "plan": "PLAN",
+      "license": "LICENSE",
+      "actions": "ACTIONS"
+    },
+    "empty": "No universities",
+    "confirm": {
+      "deleteTitle": "Delete \"{{name}}\"?",
+      "deleteDesc": "This action is irreversible. All data associated with this university will be lost.",
+      "delete": "Delete"
+    }
+  },
+  "shared": {
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "licenseActive": "Active",
+      "archived": "Archived"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Campus"
+    },
+    "filters": {
+      "label": "Filters:",
+      "allUniversities": "All universities",
+      "allFaculties": "All faculties",
+      "majorPlaceholder": "Major (e.g. CS)"
+    },
+    "searchPlaceholder": "Search...",
+    "fields": {
+      "name": "Name",
+      "shortName": "Short name",
+      "city": "City (optional)",
+      "university": "University",
+      "faculty": "Faculty",
+      "plan": "Plan",
+      "planExpires": "Expires (optional)",
+      "licenseExpires": "License expires (optional)",
+      "licenseActive": "License active",
+      "email": "Email",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "password": "Password"
+    },
+    "placeholders": {
+      "university": "E.g. University of Novi Sad",
+      "universityShort": "E.g. UNS",
+      "city": "E.g. Novi Sad",
+      "faculty": "E.g. Faculty of Technical Sciences",
+      "facultyShort": "E.g. FTN"
+    },
+    "options": {
+      "noLink": "— No link —",
+      "noFaculty": "— No faculty —",
+      "selectUniversity": "— Select university —",
+      "selectFaculty": "— Select faculty —"
+    },
+    "actions": {
+      "edit": "Edit",
+      "license": "License",
+      "delete": "Delete",
+      "institution": "Institution",
+      "faculty": "Faculty",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "create": "Create",
+      "change": "Change"
+    },
+    "errors": {
+      "createError": "Error creating record.",
+      "createErrorCheck": "Error creating record. Check the data.",
+      "deleteDataLost": "This action is irreversible. All data associated with this record will be lost.",
+      "enrollmentWarn": "This action deletes the student's previous enrollment data."
+    },
+    "forms": {
+      "newUniversity": "NEW UNIVERSITY",
+      "newFaculty": "NEW FACULTY",
+      "newManager": "NEW FACULTY MANAGER"
+    }
+  },
+  "assistants": {
+    "title": "Assistants",
+    "subtitle": "Institutional link and activation · {{count}} teaching staff member(s)",
+    "section": "ASSISTANT LIST",
+    "columns": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "institution": "INSTITUTION",
+      "status": "STATUS",
+      "actions": "ACTIONS"
+    },
+    "empty": "No assistants",
+    "info": "Overview of all assistants with search, institution change and account activation. Plan is inherited from the faculty.",
+    "searchPlaceholder": "Search by name or email...",
+    "confirm": {
+      "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Assistant will not be able to sign in to the system.",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?",
+      "activateDesc": "Assistant will be able to sign in again.",
+      "deactivateLabel": "Deactivate",
+      "activateLabel": "Activate"
+    },
+    "toasts": {
+      "toggleError": "Failed to update assistant status"
+    }
+  },
+  "faculties": {
+    "title": "Faculties",
+    "subtitleSelected": "{{count}} faculties · {{name}}",
+    "subtitleEmpty": "Select a university to view faculties",
+    "sectionUniversity": "UNIVERSITY SELECTION",
+    "section": "FACULTY LIST",
+    "columns": {
+      "name": "NAME",
+      "short": "SHORT",
+      "plan": "PLAN",
+      "license": "LICENSE",
+      "actions": "ACTIONS"
+    },
+    "universityLabel": "University",
+    "empty": "No faculties",
+    "toggleOpen": "New faculty",
+    "toggleClose": "Close",
+    "info": "Manage faculties by university — edit data, plans and licenses.",
+    "confirm": {
+      "deleteTitle": "Delete \"{{name}}\"?",
+      "deleteDesc": "This action is irreversible. All data associated with this faculty will be lost.",
+      "deleteLabel": "Delete"
+    },
+    "logo": {
+      "section": "Branding — faculty logo",
+      "hint": "Click to select a PNG or JPG logo (max. 2 MB)",
+      "save": "Save logo",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "errorUpload": "Error uploading logo.",
+      "errorDelete": "Error deleting logo.",
+      "errorFormat": "Allowed formats: PNG and JPG/JPEG.",
+      "errorSize": "Maximum size: 2 MB.",
+      "toggleClose": "Close"
+    }
+  },
+  "departments": {
+    "title": "Departments and chairs",
+    "subtitle": "Hierarchy of organizational units",
+    "sectionContext": "CONTEXT SELECTION",
+    "sectionDepts": "DEPARTMENTS",
+    "sectionChairs": "CHAIRS",
+    "sectionSelectDept": "SELECT DEPARTMENT",
+    "universityLabel": "University",
+    "facultyLabel": "Faculty",
+    "newDept": "New department",
+    "newChair": "New chair",
+    "formNewDept": "NEW DEPARTMENT",
+    "formNewChair": "NEW CHAIR",
+    "formEditDept": "EDIT — {{name}}",
+    "formEditChair": "EDIT — {{name}}",
+    "emptyDepts": "No departments",
+    "emptyChairs": "Click on a department to view chairs",
+    "emptyChairsNone": "No chairs",
+    "info": "Manage departments and chairs. Deletion is not allowed — use archiving to preserve data consistency.",
+    "nameLabel": "Name",
+    "shortNameLabel": "Short name (optional)",
+    "cancelLabel": "Cancel",
+    "saveLabel": "Save",
+    "confirm": {
+      "archiveTitle": "Archive \"{{name}}\"?",
+      "restoreTitle": "Restore \"{{name}}\"?"
+    }
+  },
+  "students": {
+    "title": "Students",
+    "subtitle": "Activation and faculty · {{count}} students",
+    "section": "STUDENT LIST",
+    "columns": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "index": "INDEX",
+      "status": "STATUS",
+      "institution": "INSTITUTION",
+      "actions": "ACTIONS"
+    },
+    "empty": "No students",
+    "info": "Overview of all registered students with search, data editing and account status change.",
+    "searchPlaceholder": "Search by name or email...",
+    "confirm": {
+      "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Student will not be able to sign in to the system.",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?",
+      "activateDesc": "Student will be able to sign in again.",
+      "deactivateLabel": "Deactivate",
+      "activateLabel": "Activate"
+    }
+  },
+  "facultyManagers": {
+    "title": "Faculty responsible persons",
+    "subtitle": "Access management by faculty · {{count}} responsible persons",
+    "section": "MANAGER LIST",
+    "columns": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "institution": "INSTITUTION",
+      "status": "STATUS",
+      "actions": "ACTIONS"
+    },
+    "empty": "No managers",
+    "toggleOpen": "New manager",
+    "toggleClose": "Close",
+    "info": "Overview and management of faculty managers — account creation, data editing and access control.",
+    "confirm": {
+      "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Manager will not be able to sign in to the system.",
+      "activateTitle": "Activate {{firstName}} {{lastName}}?",
+      "activateDesc": "Manager will be able to sign in again.",
+      "deactivateLabel": "Deactivate",
+      "activateLabel": "Activate",
+      "deleteTitle": "Delete \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "The manager's account will be permanently deleted. This action is irreversible.",
+      "deleteLabel": "Delete",
+      "resetTitle": "Reset password?",
+      "resetDesc": "Password for {{firstName}} {{lastName}} will be reset. A temporary password will be shown.",
+      "resetLabel": "Reset password",
+      "resetSuccessTitle": "Password reset",
+      "resetSuccessDesc": "Temporary password for {{firstName}} {{lastName}}:",
+      "resetPasswordCopy": "Copy password",
+      "resetPasswordCopied": "Copied!",
+      "resetPasswordClose": "Close"
+    }
+  },
+  "billing": {
+    "title": "Invoices",
+    "subtitle": "Issuing VAT invoices to institutions · {{count}} records",
+    "info": "Invoices are issued to legal entities (faculty/university) bound to a license. Payment by bank transfer; when you mark an invoice paid, the bound license is activated automatically.",
+    "newSection": "New invoice (draft)",
+    "listSection": "All invoices",
+    "searchPlaceholder": "Search by number, buyer, status…",
+    "empty": "No invoices.",
+    "form": {
+      "boundType": "Institution type",
+      "faculty": "Faculty",
+      "university": "University",
+      "plan": "Plan",
+      "durationDays": "Duration (days)",
+      "buyerLegalName": "Buyer legal name",
+      "buyerName": "Buyer name",
+      "buyerPib": "Tax ID (PIB)",
+      "buyerPibPlaceholder": "digits only",
+      "buyerVatId": "VAT ID",
+      "buyerAddress": "Address",
+      "buyerCity": "City",
+      "buyerEmail": "Email (for delivery)",
+      "lines": "Line items",
+      "lineDescription": "Item description",
+      "quantity": "Qty",
+      "unitPriceMinor": "Price (minor)",
+      "addLine": "Add line",
+      "paymentRef": "Payment reference",
+      "paymentRefPlaceholder": "e.g. 97 or statement no.",
+      "voidReason": "Void reason",
+      "voidReasonPlaceholder": "Justification for the credit note",
+      "titleNew": "New invoice (draft)",
+      "titleEdit": "Edit draft",
+      "subtitleNew": "Create an invoice draft",
+      "subtitleEdit": "Edit draft details",
+      "unitPriceMajor": "Price (RSD)",
+      "subtotal": "Subtotal",
+      "vat": "VAT (20%)",
+      "total": "Total",
+      "sectionBuyer": "Institution & buyer",
+      "sectionLines": "Line items"
+    },
+    "errors": {
+      "pickInstitution": "Select an institution (faculty or university).",
+      "noLines": "Add at least one line item with a description.",
+      "generic": "Creating the draft failed.",
+      "taxFieldsRequired": "Buyer tax fields (legal name, address, PIB) are required to issue"
+    },
+    "columns": {
+      "number": "Number",
+      "buyer": "Buyer",
+      "status": "Status",
+      "total": "Total",
+      "issued": "Issued",
+      "due": "Due",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "paid": "Paid",
+      "void": "Void"
+    },
+    "actions": {
+      "createDraft": "Create draft",
+      "issue": "Issue",
+      "markPaid": "Mark paid",
+      "download": "Download PDF",
+      "void": "Void",
+      "paymentRefPrompt": "Enter payment reference:",
+      "voidPrompt": "Void reason:",
+      "edit": "Edit",
+      "saveDraft": "Save draft"
+    },
+    "toasts": {
+      "issued": "Invoice issued",
+      "paid": "Invoice marked as paid",
+      "voided": "Invoice voided",
+      "created": "Invoice draft created",
+      "updated": "Invoice draft updated",
+      "paidNoLicense": "Invoice paid, but it is not bound to an institution — license was NOT activated.",
+      "paidLicenseFailed": "Invoice paid, but license activation failed."
+    }
+  },
+  "licenses": {
+    "title": "Licenses",
+    "subtitle": "Issue, deliver and manage digital license keys · {{count}} record(s)",
+    "info": "Manage license issuance, delivery and lifecycle in one place. Plans are derived from active licenses, not toggled manually.",
+    "issueSection": "NEW LICENSE",
+    "listSection": "LICENSE LIST",
+    "searchPlaceholder": "Filter by status, plan, email or key...",
+    "empty": "No licenses",
+    "columns": {
+      "key": "KEY",
+      "plan": "PLAN",
+      "status": "STATUS",
+      "recipient": "RECIPIENT",
+      "binding": "BINDING",
+      "expires": "EXPIRES",
+      "actions": "ACTIONS"
+    },
+    "form": {
+      "plan": "Plan",
+      "durationDays": "Duration (days)",
+      "trialDays": "Trial duration (days)",
+      "email": "Recipient email",
+      "emailPlaceholder": "recipient@institution.edu",
+      "discountNote": "Discount / note",
+      "discountPlaceholder": "e.g. partner-50, demo, upgrade",
+      "isTrial": "Trial license",
+      "sendEmail": "Send by email"
+    },
+    "actions": {
+      "issue": "Issue",
+      "copy": "Copy",
+      "send": "Send",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "revoke": "Revoke",
+      "extend30": "+30d",
+      "upgrade": "Upgrade",
+      "details": "Details"
+    },
+    "labels": {
+      "trial": "trial"
+    },
+    "statuses": {
+      "unused": "Unused",
+      "active": "Active",
+      "revoked": "Revoked",
+      "expired": "Expired",
+      "deactivated": "Deactivated",
+      "none": "No license"
+    },
+    "binding": {
+      "faculty": "Faculty",
+      "university": "University"
+    },
+    "detailsSection": "License details",
+    "detailLabels": {
+      "issuedAt": "Issued",
+      "activatedAt": "Activated",
+      "discountNote": "Note"
+    }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "NEW ASSISTANT",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "department": "Department (optional)",
+      "chair": "Chair (optional)",
+      "noAssigned": "— not assigned —",
+      "createError": "Error creating record. Check the data.",
+      "cancel": "Cancel",
+      "create": "Create"
+    },
+    "assistants": {
+      "title": "Faculty assistants",
+      "section": "ASSISTANT LIST",
+      "columns": {
+        "name": "NAME",
+        "email": "EMAIL",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "subtitle": "Teaching staff · {{count}} assistants",
+      "info": "Overview and management of assistants — account creation, data editing and access control.",
+      "toggleOpen": "New assistant",
+      "toggleClose": "Close",
+      "confirm": {
+        "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Assistant will not be able to sign in to the system.",
+        "activateTitle": "Activate {{firstName}} {{lastName}}?",
+        "activateDesc": "Assistant will be able to sign in again.",
+        "deactivateLabel": "Deactivate",
+        "activateLabel": "Activate"
+      },
+      "toasts": {
+        "toggleError": "Failed to update assistant status"
+      }
+    },
+    "students": {
+      "title": "Faculty students",
+      "subtitle": "Overview and activation · {{count}} students",
+      "info": "Overview of all faculty students with search and account status change.",
+      "columns": {
+        "name": "NAME",
+        "email": "EMAIL",
+        "major": "MAJOR / INDEX",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "pending": {
+        "tab": "Pending",
+        "tabActive": "Active",
+        "title": "Pending accounts",
+        "subtitle": "New account approval · {{count}} pending",
+        "info": "New students who have registered and are awaiting approval. The student can sign in once their account is approved.",
+        "empty": "No pending accounts",
+        "approveLabel": "Approve",
+        "approving": "Approving...",
+        "approveSuccess": "Student account approved"
+      },
+      "confirm": {
+        "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Student will not be able to sign in to the system.",
+        "activateTitle": "Activate {{firstName}} {{lastName}}?",
+        "activateDesc": "Student will be able to sign in again.",
+        "deactivateLabel": "Deactivate",
+        "activateLabel": "Activate",
+        "approveTitle": "Approve account for {{firstName}} {{lastName}}?",
+        "approveDesc": "The student will be able to sign in after approval.",
+        "approveLabel": "Approve"
+      }
+    },
+    "license": {
+      "title": "License",
+      "subtitle": "Review the current faculty plan and activate a new license key when needed.",
+      "info": "The faculty plan is derived from the active license. Entering a valid key immediately refreshes the effective plan.",
+      "panelTitle": "Current license",
+      "panelSubtitle": "Plan and access are derived from the active license key.",
+      "fields": {
+        "plan": "Plan",
+        "status": "Status",
+        "expires": "Expires",
+        "graceUntil": "Grace until",
+        "currentKey": "Current license key",
+        "activationId": "Activation ID",
+        "key": "Enter license key"
+      },
+      "activate": "Activate license",
+      "activateError": "License activation failed.",
+      "activateSuccess": "License activated successfully."
+    },
+    "departments": {
+      "info": "Manage departments and chairs — create, view and delete organizational units of the faculty.",
+      "columns": {
+        "name": "NAME",
+        "short": "SHORT NAME",
+        "actions": "ACTIONS"
+      },
+      "toggleOpenDept": "New department",
+      "toggleCloseDept": "Close",
+      "toggleOpenChair": "New chair",
+      "toggleCloseChair": "Close",
+      "confirm": {
+        "deleteDesc_dept": "This action is irreversible. All data associated with this department will be lost.",
+        "deleteDesc_chair": "This action is irreversible. All data associated with this chair will be lost.",
+        "deleteLabel": "Delete"
+      },
+      "chairAssistants": {
+        "title": "Chair assistants",
+        "assign": "Assign assistant",
+        "unassign": "Remove",
+        "empty": "No assigned assistants",
+        "noOptions": "All assistants are already assigned",
+        "viewAll": "Staff",
+        "searchPlaceholder": "Search assistants..."
+      }
+    },
+    "studyPrograms": {
+      "title": "Study Programs",
+      "subtitle": "Manage faculty study programs",
+      "toggleOpen": "New study program",
+      "toggleClose": "Close",
+      "info": "Add and manage study programs. Deactivating a program hides it from registration — existing students remain unaffected.",
+      "newTitle": "New study program",
+      "section": "STUDY PROGRAMS",
+      "empty": "No study programs defined",
+      "fields": {
+        "name": "Program name",
+        "shortName": "Short name (code)",
+        "fullName": "Full name",
+        "englishName": "English name",
+        "optional": "(optional)"
+      },
+      "columns": {
+        "short": "CODE",
+        "name": "NAME",
+        "fullName": "FULL NAME",
+        "english": "ENGLISH",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "confirm": {
+        "deactivateTitle": "Deactivate \"{{name}}\"?",
+        "deactivateDesc": "The program will not be available for registration. Students already enrolled remain unaffected.",
+        "activateTitle": "Activate \"{{name}}\"?",
+        "activateDesc": "The program will be available for registration again."
+      }
+    }
+  },
+  "news": {
+    "pageTitle": "News management",
+    "subtitle": "Create and publish posts for the public /news page.",
+    "sectionKicker": "Public newsroom control",
+    "banner": "Overview of all public posts, scheduled maintenance updates, and service announcements.",
+    "openComposer": "New post",
+    "closeComposer": "Close editor",
+    "newPost": "New post",
+    "titlePlaceholder": "Title",
+    "summaryPlaceholder": "Short summary",
+    "contentPlaceholder": "Markdown content...",
+    "compressing": "Compressing...",
+    "addImage": "Add image",
+    "saving": "Saving...",
+    "saveDraft": "Save draft",
+    "postsTitle": "Posts",
+    "loading": "Loading...",
+    "empty": "No posts.",
+    "publish": "Publish",
+    "unpublish": "Remove from news",
+    "delete": "Delete",
+    "types": {
+      "maintenance": "Maintenance",
+      "news": "News",
+      "info": "Info"
+    },
+    "editPost": "Edit post",
+    "updatePost": "Update post",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "requiredError": "Title, summary and content are required.",
+    "toastCreated": "Post saved.",
+    "toastUpdated": "Post updated.",
+    "toastDeleted": "Post deleted.",
+    "toastDeleteError": "Failed to delete post.",
+    "toastPublished": "Post published.",
+    "toastUnpublished": "Post removed from public news.",
+    "toastPublishError": "Failed to update publish state.",
+    "toastCreateError": "Failed to save post.",
+    "toastUpdateError": "Failed to update post.",
+    "toastLoadError": "Failed to load posts.",
+    "create": "Create",
+    "searchPlaceholder": "Search posts...",
+    "noResults": "No posts match your search."
+  },
+  "plans": {
+    "title": "Plans",
+    "subtitle": "Manage subscription plans and features",
+    "info": "Here you can change a plan label and which features it includes. Changes apply immediately to all users on that plan.",
+    "columns": {
+      "name": "NAME",
+      "label": "DISPLAY LABEL",
+      "features": "FEATURES",
+      "maxSubjects": "MAX SUBJECTS",
+      "actions": "ACTIONS"
+    },
+    "unlimited": "Unlimited",
+    "editTitle": "Edit Plan",
+    "featureSection": "Included Features",
+    "labelField": "Plan label (display)",
+    "maxSubjectsField": "Max subjects (empty = unlimited)",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "empty": "No plans found",
+    "toastUpdated": "Plan updated successfully.",
+    "toastUpdateError": "Failed to update plan.",
+    "features": {
+      "qr_attendance": "QR Attendance",
+      "score_sheets": "Score Sheets",
+      "pdf_export": "PDF Export",
+      "two_fa": "Two-Factor Auth",
+      "materials": "Materials",
+      "posts": "Posts",
+      "notifications": "Notifications",
+      "analytics": "Analytics",
+      "quizzes": "Quizzes",
+      "practical_activities": "Practical Activities",
+      "forms": "Forms",
+      "csv_export": "CSV Export",
+      "documents": "Documents",
+      "absence_reports": "Absence Reports",
+      "admin_panel": "Admin Panel",
+      "sso": "SSO",
+      "sla": "SLA",
+      "all": "All (unlimited)"
+    }
+  }
+}

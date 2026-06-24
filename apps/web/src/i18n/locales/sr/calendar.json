@@ -1,0 +1,38 @@
+{
+  "page": {
+    "title": "Kalendar termina",
+    "subtitle": "Pregled svih termina po predmetima",
+    "info": "Pregled svih termina rasporedenih po datumu i predmetu.",
+    "empty": "Nema kreiranih termina"
+  },
+  "student": {
+    "title": "Kalendar prisustva",
+    "subtitle": "Pregled termina i vašeg prisustva po mesecu",
+    "selectSubject": "Odaberite predmet da vidite kalendar",
+    "noAttendance": "Nema evidentiranih prisustva za ovaj predmet."
+  },
+  "absences": {
+    "title": "Izostanci",
+    "subtitle": "Studenti koji su propustili prisustvo putem QR skeniranja ili održanog termina",
+    "selectSubject": "Odaberite predmet za prikaz QR izostanaka.",
+    "info": "Izveštaj prikazuje upisane studente koji nisu evidentirali prisustvo ni na jednom terminu (ili su ispod zadatog praga) — bez obzira da li je prisustvo evidentirano putem QR koda ili ručnog unosa. Koristite filtere za preciznije pretraživanje."
+  },
+  "export": {
+    "button": "Izvezi u kalendar",
+    "tooltip": "Preuzmite .ics datoteku za uvoz u Google, Apple ili Outlook kalendar"
+  },
+  "shared": {
+    "today": "Danas",
+    "loading": "Učitavanje...",
+    "noSessions": "Nema termina ovog meseca",
+    "session": "termin",
+    "sessions": "termina",
+    "present": "Prisutan",
+    "absent": "Odsutan",
+    "noDateSelected": "Nema odabranog datuma",
+    "clickDate": "Kliknite na datum sa terminima",
+    "sessionNumber": "Termin #{{number}}",
+    "attendanceRecorded": "Prisustvo evidentirano",
+    "noAttendance": "Nema prisustva"
+  }
+}

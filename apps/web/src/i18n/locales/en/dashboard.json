@@ -1,0 +1,386 @@
+{
+  "statusBar": {
+    "uptime": "UPTIME",
+    "api": "API",
+    "database": "DATABASE",
+    "infrastructure": "INFRASTRUCTURE",
+    "operational": "Operational",
+    "allOk": "All systems operational",
+    "issues": "Issues detected",
+    "unavailable": "Server unavailable",
+    "adminPanel": "ADMIN PANEL"
+  },
+  "greetings": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "managerFallback": "Manager",
+    "days": {
+      "0": "SUN",
+      "1": "MON",
+      "2": "TUE",
+      "3": "WED",
+      "4": "THU",
+      "5": "FRI",
+      "6": "SAT"
+    }
+  },
+  "student": {
+    "kpi": {
+      "attendanceRate": "ATTENDANCE RATE",
+      "present": "PRESENT",
+      "absent": "ABSENT",
+      "streak": "STREAK",
+      "sessions": "sessions",
+      "consecutive": "consecutive",
+      "requirementMet": "Requirement met",
+      "remainingAbsences": "{{count}} more allowed",
+      "thresholdExceeded": "Threshold exceeded!"
+    },
+    "sections": {
+      "enrollment": "COURSE ENROLLMENT",
+      "subject": "SUBJECT",
+      "announcements": "ANNOUNCEMENTS",
+      "materials": "MATERIALS",
+      "quizzes": "QUIZZES",
+      "practical": "PRACTICAL",
+      "attendanceByType": "ATTENDANCE",
+      "about": "ABOUT APP",
+      "officeHours": "OFFICE HOURS",
+      "overview": "SUBJECT OVERVIEW",
+      "forms": "FORMS"
+    },
+    "bento": {
+      "status": "STATUS",
+      "atRisk": "type(s) at risk",
+      "allGood": "all good"
+    },
+    "blocks": {
+      "enrollment": "COURSE ENROLLMENT",
+      "attendance": "ATTENDANCE",
+      "forSubject": "for selected subject",
+      "announcements": "ANNOUNCEMENTS",
+      "materials": "MATERIALS",
+      "quizzes": "QUIZZES",
+      "practical": "PRACTICAL ACTIVITIES",
+      "subjectSelection": "SUBJECT SELECTION",
+      "officeHours": "Office Hours"
+    },
+    "attendance": {
+      "attendanceCard": "ATTENDANCE",
+      "presentAbsent": "PRESENT / ABSENT",
+      "recordedSessions": "RECORDED SESSIONS",
+      "absent0": "0 abs.",
+      "threshold": "{{count}} abs. (threshold)",
+      "noAttendance": "No recorded attendance for this session type.",
+      "noSessions": "No sessions for this subject."
+    }
+  },
+  "atRiskCard": {
+    "title": "At-risk students",
+    "avgAttendance": "Avg attendance: {{pct}}%",
+    "monthlyData": "Monthly data",
+    "filterLabel": "SUBJECT",
+    "students": "students",
+    "allSubjects": "All subjects",
+    "emptyForSubject": "No at-risk students for this subject",
+    "empty": "No at-risk students",
+    "allInNorm": "All students are within the attendance threshold",
+    "remaining": "{{count}} more allowed"
+  },
+  "assistant": {
+    "heroFallback": "assistant",
+    "kpi": {
+      "registeredStudents": "REGISTERED STUDENTS",
+      "onSubjects": "on {{count}} subjects",
+      "activeSubjects": "ACTIVE SUBJECTS",
+      "inactive": "{{count}} inactive",
+      "allActive": "all active",
+      "avgAttendance": "AVERAGE ATTENDANCE",
+      "weeklyAvg": "weekly average",
+      "riskStudents": "AT-RISK STUDENTS",
+      "monthlyAvg": "{{pct}}% monthly average"
+    },
+    "sections": {
+      "licenseStatus": "LICENSE STATUS",
+      "institutionContext": "DEPARTMENT & CHAIR",
+      "shortcuts": "QUICK SHORTCUTS",
+      "kpi": "KEY INDICATORS",
+      "attendanceSubjects": "ATTENDANCE & SUBJECTS",
+      "monthly": "MONTHLY OVERVIEW & AT-RISK STUDENTS",
+      "about": "ABOUT APP"
+    },
+    "shortcuts": {
+      "qr": "QR attendance",
+      "qrMeta": "Start scanning",
+      "scoresheets": "Score sheets",
+      "scoresheetsMeta": "Enter and version scores",
+      "calendar": "Calendar",
+      "calendarMeta": "View sessions",
+      "students": "Students",
+      "attendance": "Attendance",
+      "atRisk": "At risk",
+      "time": "Time",
+      "notifications": "Notifications",
+      "notificationsMeta": "Send to students"
+    },
+    "charts": {
+      "subjectsByAttendance": "Subjects by attendance",
+      "weeklyReport": "Weekly report",
+      "noSubjectData": "No subject data for this period",
+      "subjectCol": "SUBJECT",
+      "sessionsCol": "SESSIONS",
+      "avgCol": "AVERAGE",
+      "monthlyHeadline": "Monthly subject overview",
+      "monthlyKicker": "Attendance by subjects",
+      "noMonthly": "No monthly data."
+    },
+    "institutionCard": {
+      "departmentLabel": "DEPARTMENT",
+      "chairLabel": "CHAIR",
+      "notAssigned": "Not assigned"
+    }
+  },
+  "activity": {
+    "title": "Recent activity",
+    "empty": "No activity yet",
+    "rangeDays": "{{count}}d",
+    "entities": {
+      "post": "Post",
+      "material": "Material",
+      "quiz": "Quiz",
+      "form": "Form",
+      "session": "Session",
+      "scoresheet": "Scoresheet",
+      "practical": "Activity"
+    },
+    "actions": {
+      "created": "created",
+      "updated": "updated",
+      "deleted": "deleted",
+      "published": "published",
+      "unpublished": "unpublished",
+      "locked": "locked",
+      "graded": "graded",
+      "submitted": "submitted"
+    }
+  },
+  "admin": {
+    "label": "SUPER ADMIN · TAPIZ LMS",
+    "description": "You manage the information system · Data correction and review",
+    "sections": {
+      "system": "SYSTEM STATUS",
+      "stats": "SYSTEM IN NUMBERS",
+      "modules": "MODULES",
+      "about": "ABOUT APP"
+    },
+    "kpi": {
+      "universities": "Universities",
+      "assistants": "Assistants",
+      "students": "Students",
+      "managers": "Managers",
+      "registered": "registered",
+      "facultyManagers": "faculty managers",
+      "active": "active"
+    },
+    "modules": {
+      "universities": "Universities",
+      "universitiesDesc": "Manage universities",
+      "faculties": "Faculties",
+      "facultiesDesc": "Manage faculties",
+      "departments": "Departments",
+      "departmentsDesc": "Manage departments and chairs",
+      "assistants": "Assistants",
+      "assistantsDesc": "Manage teaching staff",
+      "students": "Students",
+      "studentsDesc": "Manage students",
+      "managers": "Managers",
+      "managersDesc": "Faculty responsible persons"
+    }
+  },
+  "systemStatus": {
+    "title": "System status",
+    "subtitle": "Tapiz microservices · infrastructure",
+    "unavailable": "Server unavailable",
+    "checkConnection": "Check your internet connection",
+    "retry": "RETRY",
+    "allOk": "All systems operational",
+    "issues": "Issues detected",
+    "db": "Database",
+    "connected": "Connected",
+    "uptime": "Uptime",
+    "heapMemory": "Heap memory",
+    "cpuSystem": "CPU / System",
+    "free": "free",
+    "apiVersion": "API version",
+    "latency": "ms latency",
+    "infrastructure": "Tapiz Infrastructure",
+    "operational": "Operational",
+    "pool": "Pool"
+  },
+  "appInfo": {
+    "appDesc": "Attendance and score tracking\nfor educational institutions.",
+    "version": "Version",
+    "environment": "Environment",
+    "author": "Author",
+    "changelog": "Changelog",
+    "statusSystem": "System status",
+    "allOk": "All systems operational",
+    "incident": "Incident active",
+    "svcOperational": "Operational",
+    "svcOutage": "Unavailable"
+  },
+  "maintenance": {
+    "active": "Maintenance mode active",
+    "inactive": "System maintenance mode",
+    "remaining": "Remaining",
+    "duration": "Duration",
+    "stop": "Stop maintenance",
+    "start": "Start maintenance",
+    "confirm": "Confirm maintenance",
+    "confirmQuestion": "Start maintenance for {{duration}} min? All students will be logged out.",
+    "confirmBtn": "Confirm",
+    "cancelBtn": "Cancel"
+  },
+  "attendanceChart": {
+    "title": "Attendance by sessions",
+    "subtitle": "Weekly attendance chart",
+    "allSubjects": "All subjects",
+    "allTypes": "ALL",
+    "noData": "No data for this period.",
+    "sessions": "SESSIONS",
+    "average": "AVERAGE",
+    "maximum": "MAXIMUM"
+  },
+  "pagination": {
+    "showing": "Showing {{from}}–{{to}} of {{total}}",
+    "page": "Page {{page}} of {{totalPages}}",
+    "prev": "Previous",
+    "next": "Next",
+    "prevTitle": "Previous page",
+    "nextTitle": "Next page"
+  },
+  "profileCard": {
+    "account": "User account",
+    "copyEmail": "Copy email address",
+    "copied": "Copied!",
+    "lastLogin": "Last login:",
+    "created": "Account created:"
+  },
+  "aboutSection": {
+    "appDesc": "Digital attendance and score tracking for educational institutions. Fast, accurate, secure.",
+    "version": "Version",
+    "environment": "Environment",
+    "platform": "Platform",
+    "author": "Author",
+    "lastUpdate": "Last update",
+    "changelog": "Changelog",
+    "statusSystem": "System status",
+    "copyright": "© {{year}} Tapiz Labs · All rights reserved",
+    "terms": "terms of use"
+  },
+  "twoFactor": {
+    "label": "Two-factor authentication",
+    "totpActive": "Authenticator app is active. Click to disable.",
+    "emailActive": "Codes are sent to your registered email. Click to disable or set up an authenticator app.",
+    "disabled": "Enable 2FA for additional account protection. Available options: email or authenticator app.",
+    "setupAuthenticator": "Set up authenticator",
+    "settings": "Settings",
+    "errToggle": "Error changing settings",
+    "errSetup": "Error starting authenticator setup",
+    "errCode": "Wrong code! Check if the time on your device is correct",
+    "errDisable": "Error disabling 2FA"
+  },
+  "plan": {
+    "statusTitle": "License status",
+    "active": "ACTIVE",
+    "planLabel": "Plan",
+    "featuresLabel": "Included features",
+    "upgradeBtn": "Upgrade plan",
+    "expiry": "Expires: annual license",
+    "expiryDate": "Expires",
+    "graceUntil": "Grace until",
+    "starter": {
+      "price": "Free",
+      "period": "",
+      "badge": "ALWAYS FREE",
+      "desc": "Everything needed for one subject or piloting the system.",
+      "features": [
+        "Up to 2 subjects",
+        "QR attendance tracking",
+        "Score sheets",
+        "PDF export",
+        "2FA protection"
+      ],
+      "cta": "Get started"
+    },
+    "pro": {
+      "price": "0.00",
+      "period": "Annual license",
+      "badge": "MOST POPULAR",
+      "desc": "Full access to all features for active assistants and teachers.",
+      "features": [
+        "Unlimited subjects",
+        "Advanced analytics and trends",
+        "Student and group management",
+        "CSV + PDF export",
+        "Quizzes and knowledge assessment",
+        "Priority support"
+      ],
+      "cta": "Create Pro account"
+    },
+    "institution": {
+      "price": "Custom pricing",
+      "period": "",
+      "badge": "",
+      "desc": "For faculties and universities that want centralized management.",
+      "features": [
+        "Everything in Pro plan",
+        "Multi-user admin panel",
+        "SSO integration",
+        "Custom onboarding",
+        "SLA availability guarantee",
+        "Dedicated account manager"
+      ],
+      "cta": "Contact us"
+    },
+    "dialog": {
+      "title": "Upgrade your plan",
+      "subtitle": "Unlock more subjects and advanced features",
+      "contact": "For questions, contact"
+    },
+    "upgradePrompt": {
+      "title": "UPGRADE YOUR PLAN",
+      "subtitle": "This feature is not available in your current plan.",
+      "cta": "View plans"
+    }
+  },
+  "fm": {
+    "label": "FACULTY MANAGER · TAPIZ LMS",
+    "sections": {
+      "licenseStatus": "LICENSE STATUS",
+      "facultyOverview": "FACULTY OVERVIEW",
+      "modules": "MODULES",
+      "subjectAnalytics": "SUBJECT ANALYTICS",
+      "about": "ABOUT APP"
+    },
+    "kpi": {
+      "assistants": "Assistants",
+      "students": "Students",
+      "departments": "Departments",
+      "teachingStaff": "teaching staff",
+      "enrolledStudents": "enrolled students",
+      "orgUnits": "org. units"
+    },
+    "modules": {
+      "assistants": "Assistants",
+      "assistantsDesc": "Faculty teaching staff",
+      "students": "Students",
+      "studentsDesc": "Students enrolled in faculty",
+      "departments": "Departments",
+      "departmentsDesc": "Faculty departments and chairs",
+      "studyPrograms": "Study Programs",
+      "studyProgramsDesc": "Manage faculty study programs"
+    }
+  }
+}

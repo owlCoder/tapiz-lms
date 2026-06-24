@@ -1,0 +1,274 @@
+{
+  "page": {
+    "title": "Feuilles de notes",
+    "subtitle": "Éditeur visuel tabulaire pour enregistrer et analyser les notes",
+    "info": "Éditeur tabulaire pour saisir et suivre les notes des étudiants par matière. Ajoutez des colonnes, saisissez les valeurs et suivez l'historique des modifications par version.",
+    "empty": "Aucune feuille pour cette matière",
+    "createFirst": "Créer la première feuille",
+    "transferDone": "Transfert terminé"
+  },
+  "history": {
+    "title": "Historique des modifications",
+    "subtitle": "Historique des versions de la feuille enregistrées"
+  },
+  "newSheet": "Nouvelle feuille",
+  "sheetTab": "Feuille",
+  "statsTab": "Statistiques",
+  "advanced": "Avancé",
+  "exportDropdown": "Exporter",
+  "exportExcel": "Exporter en Excel",
+  "exportPdf": "Exporter en PDF",
+  "transferPoints": "Transférer les points",
+  "transferTooltip": "Transférer les points d'une version précédente vers la version actuelle",
+  "historyTooltip": "Voir toutes les versions précédentes et les modifications",
+  "bulkImportTooltip": "Importer les notes de plusieurs étudiants à la fois depuis un fichier CSV",
+  "changeLog": "Journal des modifications",
+  "averagePerformance": "Performance moyenne",
+  "grid": {
+    "scrollLeft": "Faire défiler à gauche",
+    "scrollRight": "Faire défiler à droite",
+    "emptyTitle": "Feuille vide",
+    "emptyDesc": "Ajoutez des colonnes et des étudiants",
+    "footerRows": "{{count}} lignes",
+    "footerRowsFiltered": "{{visible}} / {{total}} lignes",
+    "footerCols": "{{count}} colonnes",
+    "footerHidden": "({{count}} masquées)"
+  },
+  "versionHistory": {
+    "restoring": "Restauration en cours...",
+    "restoreTitle": "Restaurer la version",
+    "restoreLabel": "Restaurer",
+    "savedCount": "Versions sauvegardées: {{count}}/30",
+    "sheetLabel": "Feuille",
+    "compareBaseLabel": "Base :",
+    "compareHint": "choisissez une autre version à comparer",
+    "emptyTitle": "Aucune version sauvegardée",
+    "emptyDesc": "Une version sera créée après la première modification"
+  },
+  "pagination": {
+    "prev": "Précédent",
+    "next": "Suivant"
+  },
+  "toolbar": {
+    "filter": "Filtre",
+    "searchPlaceholder": "Rechercher dans le tableau...",
+    "shiftEnterHint": "Shift+Entrée pour insérer une nouvelle ligne dans les colonnes texte",
+    "doubleClickHint": "Double-cliquez sur une cellule pour la modifier",
+    "transferredPoints": "Points transférés",
+    "saving": "Enregistrement...",
+    "unhideAll": "Tout afficher ({{count}})",
+    "importStudents": "Importer",
+    "addCol": "Colonne"
+  },
+  "colMenu": {
+    "rename": "Renommer",
+    "edit": "Modifier la colonne",
+    "hide": "Masquer la colonne",
+    "delete": "Supprimer la colonne"
+  },
+  "lock": "Verrouiller",
+  "unlock": "Déverrouiller",
+  "lockedBanner": "La feuille est verrouillée — les modifications ne sont pas autorisées.",
+  "filter": {
+    "title": "Filtre de feuille",
+    "subtitle": "Composez des conditions numériques et prévisualisez les lignes correspondantes",
+    "helper": "Ajoutez d'abord une condition, puis activez l'affichage des seules lignes filtrées.",
+    "empty": "Ajoutez votre première condition pour isoler les étudiants selon les valeurs des colonnes numériques.",
+    "addCondition": "Ajouter une condition",
+    "columnLabel": "Colonne",
+    "operatorLabel": "Opérateur",
+    "valueLabel": "Valeur",
+    "operators": {
+      "gt": "supérieur à (>)",
+      "lt": "inférieur à (<)",
+      "gte": "supérieur ou égal (>=)",
+      "lte": "inférieur ou égal (<=)",
+      "eq": "égal (=)",
+      "neq": "différent (!=)"
+    },
+    "logicAnd": "AND",
+    "logicOr": "OR",
+    "logicAndHint": "Toutes les conditions doivent être remplies.",
+    "logicOrHint": "Une seule des conditions suffit.",
+    "matchCount": "Résultat : {{count}} étudiants",
+    "matchCountZero": "Aucun étudiant ne correspond à la condition",
+    "showInTable": "Afficher dans le tableau",
+    "reset": "Réinitialiser",
+    "activeModeBanner": "Filtre actif — seules les lignes filtrées sont affichées (lecture seule)"
+  },
+  "toasts": {
+    "columnDeleted": "Colonne supprimée.",
+    "columnUpdated": "Colonne mise à jour.",
+    "xlsxCreated": "Fichier Excel créé.",
+    "xlsxError": "Vérifiez la connexion au service Tapiz Excel API.",
+    "pdfCreated": "Fichier PDF créé.",
+    "pdfError": "Vérifiez la connexion au service Tapiz PDF API.",
+    "locked": "Feuille verrouillée.",
+    "unlocked": "Feuille déverrouillée.",
+    "lockError": "Erreur lors du verrouillage.",
+    "lockedAction": "La feuille est verrouillée. Déverrouillez-la pour la modifier.",
+    "actionFailed": "Échec de l’action. Veuillez réessayer."
+  },
+  "confirm": {
+    "deleteColTitle": "Supprimer la colonne",
+    "deleteColDesc": "Cette action est permanente.",
+    "deleteRowTitle": "Supprimer la ligne",
+    "deleteRowDesc": "La ligne et toutes ses valeurs seront supprimées.",
+    "deleteSheetTitle": "Supprimer la feuille",
+    "deleteSheetDesc": "Toute la feuille sera supprimée. Cette action est permanente."
+  },
+  "transfer": {
+    "title": "Transfert de points",
+    "subtitle": "Copier les points d'une année académique précédente",
+    "done": "Transfert terminé",
+    "transferredCount": "<bold>{{count}}</bold> valeurs de cellules transférées",
+    "doneBtn": "Terminé",
+    "sourceLabel": "Feuille source",
+    "selectSource": "— Sélectionner —",
+    "mappingLabel": "Correspondance des colonnes",
+    "noNumericCols": "Aucune colonne numérique.",
+    "skipCol": "— Ignorer —",
+    "btnLoading": "Transfert...",
+    "btnLabel": "Transférer les points",
+    "cancelBtn": "Annuler",
+    "nextBtn": "Choisir les étudiants",
+    "backBtn": "Retour",
+    "studentsLabel": "Étudiants",
+    "alreadyHasPoints": "A des points",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner",
+    "noStudents": "Aucun étudiant commun dans les deux feuilles."
+  },
+  "modal": {
+    "title": "Nouvelle feuille",
+    "subtitle": "Créer une nouvelle feuille avec des colonnes",
+    "nameLabel": "Nom de la feuille",
+    "namePlaceholder": "ex. Examen partiel 1",
+    "yearLabel": "Année académique",
+    "yearPlaceholder": "ex. 2025-2026",
+    "create": "Créer"
+  },
+  "diff": {
+    "title": "Vue comparative des modifications",
+    "subtitle": "Modifications entre les versions de la feuille",
+    "noChanges": "Aucune différence",
+    "identicalContent": "Les deux versions ont un contenu identique",
+    "badgeCells": "modifications de points",
+    "badgeRowAdded": "nouveaux étudiants",
+    "badgeRowRemoved": "étudiants supprimés",
+    "badgeCols": "modifications de colonnes",
+    "listViewTitle": "Vue liste",
+    "tableViewTitle": "Vue tableau",
+    "colAdded": "Colonne {{name}} ajoutée",
+    "colRemoved": "Colonne {{name}} supprimée",
+    "rowAdded": "Ajouté",
+    "rowRemoved": "Supprimé"
+  },
+  "versionTable": {
+    "colName": "Nom",
+    "colAuthor": "Auteur",
+    "colCreated": "Créé",
+    "colActions": "Actions",
+    "baseLabel": "Base",
+    "noVersions": "Aucune version sur cette page",
+    "compareBase": "Définir comme base de comparaison",
+    "cancelCompareBase": "Annuler la sélection de base",
+    "compareWith": "Comparer avec cette version",
+    "vsCurrentTitle": "Comparer avec la feuille actuelle",
+    "restoreTitle": "Restaurer",
+    "deleteTitle": "Supprimer"
+  },
+  "autoVersion": {
+    "title": "Sauvegarde automatique des versions",
+    "desc": "Les versions sont créées automatiquement après des modifications dans le tableau (intervalle de regroupement : 5 minutes). Les 30 dernières versions sont conservées."
+  },
+  "colModal": {
+    "addTitle": "Ajouter une colonne",
+    "addSubtitle": "Créer une nouvelle colonne dans le tableau",
+    "editTitle": "Modifier la colonne",
+    "editSubtitle": "Modifier le type de colonne dans le tableau",
+    "nameLabel": "Nom",
+    "namePlaceholder": "ex. Note",
+    "typeLabel": "Type",
+    "maxPointsLabel": "Points max (optionnel)",
+    "maxPointsPlaceholder": "ex. 20",
+    "passThresholdLabel": "Seuil de réussite (optionnel)",
+    "passThresholdPlaceholder": "ex. 11",
+    "passThresholdHint": "Si vide, 51% des points max est utilisé ({{value}}).",
+    "confirmBtn": "Confirmer",
+    "cancelBtn": "Annuler",
+    "addBtn": "Ajouter"
+  },
+  "exportDialog": {
+    "title": "Exporter en PDF",
+    "description": "Sélectionnez les colonnes à inclure dans le PDF.",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Titre du document",
+    "selectAll": "Toutes les colonnes",
+    "confirm": "Exporter PDF"
+  },
+  "bulkImport": {
+    "openButton": "Importer les notes depuis un CSV",
+    "title": "Importer les notes depuis un CSV",
+    "subtitle": "Téléversez un CSV, prévisualisez les lignes validées, puis confirmez",
+    "formatHint": "Le CSV doit comporter une ligne d'en-tête avec les colonnes : indexNumber, value (dans n'importe quel ordre, insensible à la casse). Les étudiants sont identifiés par leur numéro d'index.",
+    "columnLabel": "Colonne cible",
+    "targetColumn": "Colonne cible : {{name}}",
+    "noColumns": "Cette feuille n'a aucune colonne numérique pour l'import.",
+    "chooseFile": "Choisir un fichier CSV",
+    "noFile": "Aucun fichier sélectionné",
+    "preview": "Aperçu",
+    "commit": "Confirmer {{count}} lignes",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "summary": {
+      "column": "Colonne : {{name}}",
+      "total": "Total : {{count}}",
+      "ok": "Valides : {{count}}",
+      "errors": "Erreurs : {{count}}"
+    },
+    "table": {
+      "row": "Ligne",
+      "indexNumber": "Numéro d'index",
+      "value": "Valeur",
+      "error": "Erreur",
+      "empty": "Aucune ligne"
+    },
+    "errorCodes": {
+      "MISSING_IDENTIFIER": "Identifiant d'étudiant manquant",
+      "DUPLICATE_IN_FILE": "Étudiant en double dans le fichier",
+      "STUDENT_NOT_FOUND": "Étudiant introuvable ou non inscrit",
+      "VALUE_REQUIRED": "La valeur est obligatoire",
+      "VALUE_NOT_A_NUMBER": "La valeur doit être un nombre",
+      "VALUE_NEGATIVE": "La valeur ne peut pas être négative",
+      "VALUE_EXCEEDS_MAX": "La valeur dépasse le maximum ({{max}})",
+      "STUDENT_UNRESOLVED": "Étudiant non résolu",
+      "ROW_NOT_FOUND": "Ligne introuvable"
+    },
+    "result": {
+      "applied": "Appliquées : {{count}}",
+      "skipped": "Ignorées : {{count}}"
+    },
+    "toasts": {
+      "committed": "{{applied}} notes importées."
+    },
+    "errors": {
+      "sheetLocked": "La feuille est verrouillée. Déverrouillez-la avant d'importer les notes.",
+      "generic": "L'import groupé des notes a échoué."
+    }
+  },
+  "stats": {
+    "noNumericCols": "Aucune colonne numérique pour les statistiques.",
+    "maxPoints": "Points maximum",
+    "noMax": "Sans limite",
+    "avg": "Moy.",
+    "max": "Max",
+    "min": "Min",
+    "passed": "Passé ≥{{threshold}}",
+    "distribution": "Distribution",
+    "range0": "0–25%",
+    "range1": "25–50%",
+    "range2": "50–75%",
+    "range3": "75–100%"
+  }
+}

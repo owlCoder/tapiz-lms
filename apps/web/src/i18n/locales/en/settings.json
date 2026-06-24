@@ -1,0 +1,101 @@
+{
+  "close": "Close",
+  "sidebar": {
+    "settings": "Settings"
+  },
+  "nav": {
+    "account": "Account",
+    "update": "Updates",
+    "about": "Info"
+  },
+  "sections": {
+    "account": "Account",
+    "update": "Updates",
+    "appInfo": "Application information"
+  },
+  "roles": {
+    "superAdmin": "Super Admin",
+    "facultyManager": "Faculty Manager",
+    "assistant": "Teaching Staff",
+    "student": "Student"
+  },
+  "account": {
+    "security": "Security",
+    "changePassword": "Change password",
+    "changePasswordDesc": "Update your login password. A strong password is recommended.",
+    "activeSession": "Active session",
+    "activeSessionDesc": "View current login details.",
+    "qrLogin": "QR login on another device",
+    "qrLoginDesc": "Scan the QR code on another device's screen to log in without a password.",
+    "qrScanning": "Scan QR code",
+    "qrScanInstruction": "Point your camera at the QR code displayed on the screen.",
+    "qrScanError": "Camera access denied. Allow access in your browser settings.",
+    "qrScanSuccess": "QR code confirmed! The other device is logging in...",
+    "qrScanUsed": "QR code has already been used.",
+    "qrScanExpired": "QR code has expired. Refresh the page on the other device.",
+    "qrScanFail": "Confirmation error. Please try again.",
+    "qrScanClose": "Close scanner",
+    "personalData": "Personal data",
+    "editData": "Edit data",
+    "editDataDescAssistant": "Change your first name, last name or email address.",
+    "editDataDescStudent": "Change your first name, last name or group number.",
+    "deactivate": "Deactivate account",
+    "deactivateDesc": "Permanently disables access. Data remains saved."
+  },
+  "profile": {
+    "title": "Edit account data",
+    "descAssistant": "Update your first name, last name or email address.",
+    "descStudent": "Update your first name, last name or group number.",
+    "firstName": "First name",
+    "firstNamePlaceholder": "Enter first name",
+    "lastName": "Last name",
+    "lastNamePlaceholder": "Enter last name",
+    "email": "Email",
+    "emailPlaceholder": "Enter email",
+    "group": "Group (optional)",
+    "groupPlaceholder": "e.g. 1",
+    "save": "Save changes",
+    "errors": {
+      "nameRequired": "First name and last name are required",
+      "groupRange": "Group number must be between 1 and 100",
+      "updateError": "Error updating data"
+    }
+  },
+  "deactivation": {
+    "title": "Deactivate account",
+    "description": "This action is permanent and cannot be undone. Enter your current password to confirm deactivation.",
+    "currentPassword": "Current password",
+    "confirm": "Deactivate account",
+    "errors": {
+      "passwordRequired": "Enter password to confirm",
+      "deactivateError": "Error deactivating account"
+    }
+  },
+  "updates": {
+    "checking": "Checking...",
+    "checkUpdates": "Check for updates",
+    "upToDate": "Application is up to date",
+    "tagChecking": "// SYSTEM · CHECKING",
+    "tagUpToDate": "// SYSTEM · UP TO DATE",
+    "descIdle": "Regular updates ensure the latest security patches, performance optimizations and improvements. Click the button to check for a new version.",
+    "descChecking": "Checking server for the latest version...",
+    "descUpToDate": "You are already using the latest available version of Tapiz.",
+    "latestRelease": "Version",
+    "whatsNew": "WHAT'S NEW",
+    "loadingRelease": "Loading release info...",
+    "releaseUnavailable": "Release information unavailable."
+  },
+  "password": {
+    "title": "Change password",
+    "description": "Enter your current password and choose a new one.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "minChars": "Minimum 8 characters",
+    "confirmPassword": "Confirm new password",
+    "errors": {
+      "minLength": "New password must be at least 8 characters",
+      "noMatch": "Passwords don't match",
+      "changeError": "Error changing password"
+    }
+  }
+}

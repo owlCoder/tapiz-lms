@@ -1,0 +1,555 @@
+{
+  "navbar": {
+    "product": "Proizvod",
+    "pricing": "Planovi",
+    "faq": "FAQ",
+    "docs": "Dokumentacija",
+    "login": "Prijava",
+    "register": "Registracija",
+    "dashboard": "Dashboard →",
+    "menu": "Meni",
+    "viewPlans": "Pogledaj planove →",
+    "sections": {
+      "product": "PROIZVOD",
+      "navigation": "NAVIGACIJA"
+    },
+    "features": "Funkcionalnosti",
+    "newsroom": "Vesti"
+  },
+  "hero": {
+    "badge": "ENTERPRISE READY",
+    "subtitle": "Campus operacije · QR evidencija · analitika uživo",
+    "headline": "Campus koji sam vodi evidenciju.",
+    "description": "Tapiz objedinjuje prisustvo, bodovanje, nastavne materijale, kvizove i analitiku u jedan siguran radni prostor za asistente, studente i fakultetske timove.",
+    "goToDashboard": "Prelazak na dashboard",
+    "createAccount": "Kreirajte nalog",
+    "haveAccount": "Imam nalog",
+    "chips": {
+      "qr": "QR skeniranje",
+      "scoresheets": "Bodovne tabele",
+      "security": "2FA sigurnost",
+      "analytics": "Analitika"
+    },
+    "metrics": [
+      {
+        "value": "<2s",
+        "label": "evidencija po studentu"
+      },
+      {
+        "value": "500+",
+        "label": "korisnika po terminu"
+      },
+      {
+        "value": "2FA",
+        "label": "zaštita naloga"
+      }
+    ],
+    "mockup": {
+      "days": [
+        "P",
+        "U",
+        "S",
+        "Č",
+        "P",
+        "S",
+        "N"
+      ],
+      "nav": [
+        "Studenti",
+        "Predmeti",
+        "Analitika"
+      ],
+      "stats": [
+        {
+          "label": "Prisustvo",
+          "value": "92%"
+        },
+        {
+          "label": "Studenti",
+          "value": "234"
+        },
+        {
+          "label": "Poeni",
+          "value": "1.284"
+        }
+      ],
+      "attendanceTrend": "Prisustvo ove nedelje",
+      "qrSession": "QR sesija",
+      "scanReady": "Spremno za skeniranje",
+      "activity": "Aktivnost uživo",
+      "activities": [
+        "Marko Petrović evidentiran na vežbama",
+        "Bodovna tabela automatski ažurirana",
+        "Novi kviz spreman za grupu SI-2"
+      ],
+      "systemHealth": "stabilnost servisa",
+      "commandCenter": "operativni centar",
+      "workspace": "Pregled nastavnih tokova",
+      "live": "Uživo"
+    },
+    "trustPoints": {
+      "operations": "Jedan workspace za nastavu",
+      "security": "2FA, audit log i rolling QR",
+      "rollout": "Spremno za fakultetsko uvođenje"
+    }
+  },
+  "features": {
+    "kicker": "// funkcionalnosti",
+    "headline": "Platforma koja pokriva ceo nastavni tok.",
+    "description": "Od prvog skeniranja QR koda do završnog izveštaja — Tapiz uklanja ručni rad i daje timovima jasnu kontrolu nad svakim predmetom.",
+    "tabs": {
+      "assistants": "Asistenti",
+      "students": "Studenti",
+      "security": "Bezbednost"
+    },
+    "assistants": {
+      "headline": "Upravljajte predmetima bez frke.",
+      "description": "QR evidencija, bodovne tabele i analitika — sve na jednom mestu. Setup traje manje od minute.",
+      "qr": {
+        "label": "QR PRISUSTVO",
+        "title": "Skeniranje za 2 sekunde",
+        "body": "Rolling QR kod koji se osvežava svakih 30s."
+      },
+      "scores": {
+        "label": "BODOVNE TABELE",
+        "title": "Direktan unos, auto-sabiranje",
+        "body": "Automatski zbir, prag prolaznosti i CSV/PDF export."
+      },
+      "analytics": {
+        "label": "ANALITIKA",
+        "title": "Trendovi u realnom vremenu",
+        "body": "Pregled po predmetu, grupi i studentu."
+      },
+      "calendar": {
+        "label": "KALENDAR",
+        "title": "Pregled termina",
+        "body": "Planirajte termine — studenti uvek znaju sledeći."
+      },
+      "status": {
+        "active": "AKTIVAN",
+        "attendance": "PRISUSTVO · REALNO VREME",
+        "present": "prisutan",
+        "waiting": "čeka",
+        "refresh": "Osvežavanje koda"
+      }
+    },
+    "students": {
+      "headline": "Pratite sopstveni napredak.",
+      "description": "Sve evidencije i rezultati uvek dostupni, uvek tačni — s bilo kog uređaja bez instalacije.",
+      "progress": "Tvoj napredak · Semestar 2",
+      "qr": {
+        "label": "QR PRISUSTVO",
+        "title": "Prisustvo za 2 sekunde",
+        "body": "Otvorite Tapiz, usmerite kameru — potvrđeno odmah."
+      },
+      "results": {
+        "label": "BODOVNE TABELE",
+        "title": "Bodovi i prisustvo uživo",
+        "body": "Vidite rezultate čim se unesu."
+      },
+      "calendar": {
+        "label": "KALENDAR",
+        "title": "Raspored termina",
+        "body": "Svi nadolazeći termini na jednom mestu."
+      },
+      "notif": {
+        "label": "OBAVEŠTENJA",
+        "title": "Obaveštenja o terminima",
+        "body": "Upozorenja o novim terminima i bodovima."
+      }
+    },
+    "security": {
+      "headline": "Sigurnost na prvom mestu.",
+      "description": "Tapiz je dizajniran sa bezbednošću u osnovi — od autentikacije do zaštite podataka studenata.",
+      "twofa": {
+        "label": "2FA",
+        "title": "Dvofaktorska autentikacija",
+        "body": "TOTP putem Google Authenticator-a."
+      },
+      "qr": {
+        "label": "ROLLING QR",
+        "title": "QR koji se ne može zloupotrebiti",
+        "body": "Osvežava se svakih 30s, vezan za studenta i termin."
+      },
+      "audit": {
+        "label": "AUDIT LOG",
+        "title": "Transparentnost akcija",
+        "body": "Ko, kada i šta je promenio — uvek vidljivo."
+      },
+      "privacy": {
+        "label": "PRIVATNOST",
+        "title": "Uloge i dozvole",
+        "body": "Stroga separacija — asistenti vide samo svoje studente."
+      },
+      "twoFactor": "Dvofaktorska zaštita",
+      "active": "AKTIVNA",
+      "activeSessions": "AKTIVNE SESIJE",
+      "current": "TRENUTNA",
+      "logout": "Odjavi",
+      "auditLog": "AUDIT LOG",
+      "events": {
+        "login": "Prijava",
+        "passwordChange": "Promena lozinke",
+        "twoFactor": "2FA aktiviran",
+        "today": "danas",
+        "ago3": "pre 3 dana",
+        "ago7": "pre 7 dana"
+      }
+    }
+  },
+  "pricing": {
+    "badge": "CENOVNIK",
+    "headline": "Planovi koji skaliraju sa institucijom.",
+    "description": "Počnite sa jednim predmetom, proširite na tim, pa uvedite Tapiz kao centralni sistem za ceo fakultet bez promene radnog toka.",
+    "footer": "Svi planovi uključuju SSL enkripciju, automatske backup-ove i prioritetne sigurnosne nadogradnje.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": "Besplatno",
+        "badge": "UVEK BESPLATNO",
+        "description": "Sve što je potrebno za jedan predmet ili pilotiranje sistema.",
+        "features": [
+          "Do 2 predmeta",
+          "QR evidencija prisustva",
+          "Bodovne tabele",
+          "PDF izvoz",
+          "2FA zaštita"
+        ],
+        "cta": "Počni odmah"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "39 EUR",
+        "period": "mesečno ili 300 EUR godišnje",
+        "badge": "NAJPOPULARNIJI",
+        "description": "Osnovni nastavni radni prostor za aktivne asistente i nastavnike.",
+        "features": [
+          "Neograničen broj predmeta",
+          "Nastavne objave i materijali",
+          "Upravljanje studentima i grupama",
+          "Kvizovi i provera znanja",
+          "Praktične aktivnosti",
+          "Obaveštenja",
+          "PDF izvoz",
+          "Prioritetna podrška"
+        ],
+        "cta": "Kreirajte Pro nalog"
+      },
+      "institution": {
+        "name": "Campus",
+        "price": "Po dogovoru",
+        "description": "Za fakultete i univerzitete koji žele centralizovano upravljanje.",
+        "features": [
+          "Sve iz Pro plana",
+          "Kompletna analitika i napredni izveštaji",
+          "Session compare i poređenje predmeta",
+          "Tapiz Forms kroz departmane i timove",
+          "Tapiz Docs radni prostor za institucionalne materijale",
+          "CSV izvoz i izveštaji o izostancima"
+        ],
+        "cta": "Kontaktirajte nas"
+      }
+    }
+  },
+  "modules": {
+    "kicker": "// moduli",
+    "headline": "Proširite platformu preko cele institucije.",
+    "description": "Forms i Docs pretvaraju Tapiz iz evidencije u operativni sloj za prikupljanje podataka, dokumentaciju i institucionalno znanje.",
+    "forms": {
+      "badge": "TAPIZ FORMS",
+      "title": "Pravite forme, skupljajte odgovore, objavite rezultate.",
+      "description": "Kreirajte ankete, evaluacije i interne tokove rada bez prelaska u više različitih okruženja.",
+      "points": [
+        "Napredni builder za ankete, evaluacije i interne procese",
+        "Javni linkovi za odgovore i opciono javne stranice rezultata",
+        "Deljenje, pregled odgovora i izvoz u istom radnom prostoru"
+      ],
+      "cta": "Pokreni Forms"
+    },
+    "docs": {
+      "badge": "TAPIZ DOCS",
+      "title": "Organizujte dokumentaciju u jednom prostoru.",
+      "description": "Držite materijale, beleške i strukturirane dokumente zajedno sa ostatkom nastavnog toka.",
+      "points": [
+        "Zajedničko stablo dokumenata po predmetima, departmanima i timovima",
+        "Rich editing za skripte, beleške i interne vodiče",
+        "Brži pristup institucionalnom znanju bez rasutih fajlova"
+      ],
+      "cta": "Pokreni Docs"
+    }
+  },
+  "whyTapiz": {
+    "kicker": "// poređenje",
+    "headline": "Zašto institucije biraju Tapiz?",
+    "description": "Tapiz je napravljen za realne akademske procese: brz na času, jasan za studente, kontrolisan za asistente i spreman za upravljanje na nivou fakulteta.",
+    "columns": {
+      "tapiz": "Tapiz",
+      "old": "Stare metode",
+      "others": "Ostali"
+    },
+    "legend": {
+      "yes": "Da",
+      "partial": "Delimično",
+      "no": "Ne"
+    },
+    "meta": {
+      "capability": "Mogućnost",
+      "edge": "Prednost",
+      "matchScore": "Rezultat",
+      "yesShort": "Da",
+      "partialShort": "Del",
+      "noShort": "Ne"
+    },
+    "rows": [
+      {
+        "label": "QR prisustvo u realnom vremenu",
+        "note": "Niko u regionu nema rolling QR vezan za studenta"
+      },
+      {
+        "label": "Bodovne tabele sa auto-formulama",
+        "note": "Automatski zbir, prag, CSV/PDF export jednim klikom"
+      },
+      {
+        "label": "Napredna analitika i trendovi",
+        "note": "Dashboard po predmetu, grupi i studentu"
+      },
+      {
+        "label": "Dvofaktorska autentikacija",
+        "note": "TOTP + recovery kodovi, bez eksternih servisa"
+      },
+      {
+        "label": "Verzionisanje bodova",
+        "note": "Ko je, kada i šta promenio — uvek vidljivo"
+      },
+      {
+        "label": "Mobilna aplikacija",
+        "note": "QR skeniranje direktno iz pretraživača, bez instalacije"
+      }
+    ]
+  },
+  "faq": {
+    "badge": "FAQ",
+    "headline": "Često postavljana pitanja",
+    "description": "Sve što treba da znate pre nego što počnete.",
+    "items": [
+      {
+        "question": "Da li je Tapiz besplatan?",
+        "answer": "Starter plan je besplatan. Pro plan košta 39 EUR mesečno ili 300 EUR godišnje, dok se Campus plan ugovara direktno sa fakultetima i univerzitetima prema obimu uvođenja."
+      },
+      {
+        "question": "Kako funkcioniše QR skeniranje prisustva?",
+        "answer": "Asistent pokreće sesiju za termin i prikazuje QR kod na projektoru ili monitoru. Studenti skeniraju kod kamerom mobilnog uređaja kroz pretraživač — bez instalacije aplikacije. Kod se osvežava svakih 30 sekundi, a ceo proces evidentiranja traje manje od 2 sekunde po studentu."
+      },
+      {
+        "question": "Mogu li studenti lažirati prisustvo?",
+        "answer": "Ne. QR kod je jedinstven za svaki termin i osvežava se svakih 30 sekundi. Pored toga, vezan je za konkretnog studenta i termin — kopiranje ili deljenje koda ne funkcioniše."
+      },
+      {
+        "question": "Gde se čuvaju podaci?",
+        "answer": "Svi podaci su šifrovani i čuvaju se na serverima u EU, u skladu sa GDPR regulativom. Pristup podacima je ograničen isključivo na ovlašćene korisnike institucije."
+      },
+      {
+        "question": "Da li Tapiz radi na mobilnim uređajima?",
+        "answer": "Da. Tapiz je optimizovan za mobilne uređaje — studenti koriste pretraživač za skeniranje QR koda, a asistenti imaju potpun pristup svim funkcijama i na tabletu i na telefonu."
+      },
+      {
+        "question": "Kako se uvode studenti u sistem?",
+        "answer": "Asistenti mogu ručno upisivati studente na predmete, ili koristiti grupni uvoz. Studenti se registruju sa akademskom email adresom i automatski se verifikuju kroz sistem institucije."
+      },
+      {
+        "question": "Mogu li eksportovati podatke?",
+        "answer": "Da. Evidencija prisustva i bodovne tabele mogu se eksportovati u PDF i CSV format jednim klikom. Izvoz je dostupan po predmetu, grupi ili za sve studente."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Digitalna evidencija prisustva i bodova za obrazovne institucije. Brzo, precizno, bezbedno.",
+    "status": "STATUS · OPERATIONAL",
+    "columns": {
+      "product": "Proizvod",
+      "access": "Pristup",
+      "system": "Sistem"
+    },
+    "links": {
+      "features": "Funkcionalnosti",
+      "pricing": "Planovi",
+      "faq": "FAQ",
+      "login": "Prijava",
+      "register": "Registracija",
+      "forgotPassword": "Zaboravljena lozinka",
+      "statusPage": "Status sistema",
+      "changelog": "Istorija izmena"
+    },
+    "privacy": "Politika privatnosti",
+    "terms": "Uslovi korišćenja",
+    "privacyTitle": "Politika privatnosti",
+    "termsTitle": "Uslovi korišćenja",
+    "legalPrefix": "TAPIZ LMS · LEGAL",
+    "lastUpdated": "Poslednja izmena: 8. jun 2026.",
+    "privacySections": [
+      {
+        "title": "1. Uvod i obim politike",
+        "text": "Ova Politika privatnosti objašnjava kako Tapiz Labs obrađuje podatke kada koristite Tapiz LMS, uključujući javni landing, aplikaciju, administrativne panele, QR evidenciju prisustva, bodovne tabele, Tapiz Forms, Tapiz Docs i povezane servise. Cilj politike je da jasno prikaže koje podatke prikupljamo, zašto ih obrađujemo, koliko dugo ih čuvamo i koja prava imaju korisnici.\n\nTapiz LMS je namenjen obrazovnim institucijama. U praksi, institucija najčešće određuje svrhu obrade podataka, dok Tapiz Labs obezbeđuje tehničku platformu, sigurnost, hosting, podršku i funkcionalnosti potrebne za nastavni proces. Kada vaša institucija koristi Tapiz, dodatna interna pravila institucije takođe mogu važiti za obradu akademskih podataka."
+      },
+      {
+        "title": "2. Podaci koje obrađujemo",
+        "text": "Obrađujemo podatke potrebne da bi sistem radio pouzdano: ime i prezime, akademsku ili službenu email adresu, korisničku ulogu, smer, grupu, predmet, broj indeksa ili drugi institucionalni identifikator, termine nastave, prisustvo, bodove, rezultate aktivnosti, komentare nastavnog tima i podatke vezane za organizaciju rada u okviru institucije.\n\nTakođe obrađujemo tehničke podatke kao što su vreme prijave, IP adresa, tip pregledača, događaji iz audit log-a, podaci o uspešnim i neuspešnim pokušajima autentikacije, podešavanja jezika i teme, kao i osnovni dijagnostički zapisi potrebni za bezbednost, stabilnost i otklanjanje grešaka."
+      },
+      {
+        "title": "3. Svrhe obrade podataka",
+        "text": "Podaci se koriste za evidenciju prisustva, bodovanje, upravljanje predmetima, objavu nastavnih materijala, organizaciju grupa i termina, analitiku napretka, izvoz izveštaja, bezbednosne provere i administraciju naloga. Tapiz ne koristi akademske podatke za oglašavanje, profilisanje u marketinške svrhe niti prodaju trećim stranama.\n\nAnalitički prikazi služe obrazovnoj instituciji i korisnicima kojima je pristup odobren. Na primer, student vidi sopstveni napredak, asistent vidi podatke za predmete i grupe kojima upravlja, dok administratori institucije mogu imati širi pregled u skladu sa dodeljenim dozvolama."
+      },
+      {
+        "title": "4. Pravni osnov i uloge u obradi",
+        "text": "Obrada se zasniva na ugovoru sa institucijom, legitimnom interesu za bezbedno i pouzdano funkcionisanje platforme, zakonskim obavezama kada su primenljive i saglasnosti kada institucija ili propisi zahtevaju poseban pristanak. Tačan pravni osnov može zavisiti od države, tipa institucije i internog pravilnika.\n\nKada institucija koristi Tapiz za nastavni rad, institucija je obično rukovalac podacima, a Tapiz Labs obrađivač. Za podatke koji se odnose na korisničku podršku, sigurnost platforme, komunikaciju o servisu i održavanje javnog sajta, Tapiz Labs može delovati kao samostalni rukovalac u meri u kojoj sam određuje svrhu i način obrade."
+      },
+      {
+        "title": "5. Deljenje podataka i podizvođači",
+        "text": "Podatke ne prodajemo. Podaci se dele samo kada je to potrebno za pružanje usluge, po instrukciji institucije, radi tehničke podrške, sigurnosti, hostinga, slanja servisnih obaveštenja, izrade rezervnih kopija ili ispunjenja zakonskih obaveza. Pristup podacima je ograničen na osobe i sisteme kojima je pristup potreban.\n\nAko koristimo podizvođače za infrastrukturu, monitoring, email obaveštenja ili skladištenje, biramo provajdere koji nude odgovarajuće tehničke i organizacione mere zaštite. Sa njima se primenjuju ugovorne obaveze poverljivosti, sigurnosti i obrade podataka isključivo u dozvoljene svrhe."
+      },
+      {
+        "title": "6. Sigurnost i kontrola pristupa",
+        "text": "Tapiz primenjuje tehničke i organizacione mere zaštite, uključujući enkripciju u prenosu, kontrolu pristupa po ulozi, dvofaktorsku autentikaciju, audit log događaje, ograničavanje administratorskih privilegija, sigurnosne kopije i nadzor ključnih servisnih tokova. Cilj ovih mera je sprečavanje neovlašćenog pristupa, izmene, gubitka ili zloupotrebe podataka.\n\nNijedan sistem nije potpuno imun na rizik. Zbog toga redovno unapređujemo bezbednosne kontrole, pratimo greške i incidentne signale, ograničavamo pristup podacima i podstičemo institucije da koriste jake lozinke, 2FA i jasne interne procedure za dodelu i ukidanje uloga."
+      },
+      {
+        "title": "7. Čuvanje, arhiviranje i brisanje",
+        "text": "Podatke čuvamo onoliko dugo koliko je potrebno za pružanje usluge, izvršavanje ugovornih obaveza, vođenje akademske evidencije, sigurnosne provere, rešavanje sporova i ispunjenje zakonskih obaveza. Period čuvanja može zavisiti od pravila institucije, tipa podataka i lokalnih propisa.\n\nNa zahtev institucije ili u skladu sa podešavanjima naloga, podaci se mogu izbrisati, anonimizovati ili izvesti. Rezervne kopije mogu zadržati podatke ograničeno vreme, ali se koriste isključivo za oporavak sistema, kontinuitet rada i sigurnosne potrebe."
+      },
+      {
+        "title": "8. Kolačići i lokalno skladištenje",
+        "text": "Koristimo kolačiće i lokalno skladištenje koji su potrebni za prijavu, održavanje sesije, zaštitu od zloupotrebe, pamćenje jezika, pamćenje teme i osnovno funkcionisanje aplikacije. Ovi mehanizmi nisu namenjeni prodaji podataka niti oglašavanju trećih strana.\n\nAko se u budućnosti uvedu dodatni analitički ili marketinški alati, biće jasno označeni i korišćeni samo u skladu sa važećim propisima i podešavanjima pristanka gde je to potrebno."
+      },
+      {
+        "title": "9. Prava korisnika",
+        "text": "U zavisnosti od propisa koji se primenjuju, možete imati pravo na pristup podacima, ispravku, brisanje, ograničenje obrade, prenosivost podataka, prigovor na obradu i povlačenje saglasnosti kada je saglasnost osnov obrade. Za akademske podatke prvi kontakt je najčešće administrator vaše institucije.\n\nKada se zahtev odnosi na podatke kojima upravlja institucija, Tapiz Labs će instituciji pružiti razumnu tehničku pomoć. Ako se zahtev odnosi na podatke kojima Tapiz Labs samostalno upravlja, obradićemo ga u razumnom roku i u skladu sa primenljivim propisima."
+      },
+      {
+        "title": "10. Međunarodni prenos i usklađenost",
+        "text": "U zavisnosti od infrastrukture i ugovora sa institucijom, podaci mogu biti obrađivani u različitim jurisdikcijama. Kada se podaci prenose van države ili regiona u kojem se nalazite, primenjujemo odgovarajuće ugovorne, tehničke i organizacione mere zaštite.\n\nTapiz je projektovan sa principima minimizacije podataka, ograničenja svrhe, kontrolisanog pristupa i proverljivosti radnji. Institucije koje imaju posebne zahteve za rezidenciju podataka, DPA, SLA ili dodatne sigurnosne kontrole mogu ih definisati posebnim ugovorom."
+      },
+      {
+        "title": "11. Promene politike i kontakt",
+        "text": "Ovu politiku možemo ažurirati kada uvedemo nove funkcionalnosti, promenimo način obrade podataka, uskladimo se sa propisima ili unapredimo bezbednosne procedure. Značajne izmene biće prikazane kroz aplikaciju, email obaveštenje ili javnu objavu na sajtu.\n\nZa pitanja o privatnosti, sigurnosti ili zahtevima u vezi sa podacima možete se obratiti administratoru svoje institucije ili Tapiz Labs timu putem zvaničnog kanala podrške. Zahtevi koji se odnose na akademsku evidenciju mogu zahtevati potvrdu institucije."
+      }
+    ],
+    "termsSections": [
+      {
+        "title": "1. Prihvatanje uslova",
+        "text": "Korišćenjem Tapiz LMS platforme, kreiranjem naloga, prijavom u sistem ili pristupom funkcionalnostima preko institucije prihvatate ove Uslove korišćenja. Ako ne prihvatate uslove, ne treba da koristite platformu.\n\nOvi uslovi se primenjuju na javni sajt, aplikaciju, administratorske panele, QR evidenciju, bodovne tabele, izveštaje, Tapiz Forms, Tapiz Docs i druge povezane servise koje Tapiz Labs stavlja na raspolaganje."
+      },
+      {
+        "title": "2. Korisničke uloge i odgovornosti",
+        "text": "Tapiz podržava više uloga, uključujući studente, asistente, nastavnike i administratore institucije. Svaka uloga ima različite dozvole, a korisnik je dužan da platformu koristi samo u okviru ovlašćenja koja su mu dodeljena.\n\nInstitucija je odgovorna za pravilno dodeljivanje uloga, proveru identiteta korisnika, tačnost akademskih podataka koje unosi i interne odluke koje donosi na osnovu podataka iz sistema."
+      },
+      {
+        "title": "3. Nalozi, autentikacija i sigurnost",
+        "text": "Korisnik je odgovoran za čuvanje pristupnih podataka, korišćenje jake lozinke i aktiviranje dodatnih sigurnosnih mera kada su dostupne. Deljenje naloga, pozajmljivanje pristupa ili omogućavanje trećim licima da koriste vaš nalog nije dozvoljeno.\n\nTapiz može privremeno blokirati pristup ako postoji sumnja na zloupotrebu, neovlašćen pristup, pokušaj zaobilaženja sistema, narušavanje bezbednosti ili kršenje ovih uslova."
+      },
+      {
+        "title": "4. Dozvoljena upotreba platforme",
+        "text": "Platforma se sme koristiti za zakonite obrazovne, administrativne i institucionalne svrhe: evidenciju prisustva, bodovanje, komunikaciju vezanu za nastavu, organizaciju materijala, izvoz izveštaja i analitiku.\n\nZabranjeno je korišćenje platforme za napade na sistem, neovlašćeno preuzimanje podataka, ometanje rada drugih korisnika, ubacivanje zlonamernog koda, pokušaj zaobilaženja dozvola, lažno predstavljanje ili bilo koju aktivnost koja može ugroziti integritet akademske evidencije."
+      },
+      {
+        "title": "5. Akademski integritet",
+        "text": "Tapiz je napravljen da olakša tačnu i proverljivu evidenciju. Lažno evidentiranje prisustva, deljenje QR kodova, pokušaj manipulacije bodovima, neovlašćeni unos rezultata ili izmena podataka su zabranjeni.\n\nPosledice akademskih nepravilnosti određuje institucija u skladu sa svojim pravilnicima. Tapiz Labs može dostaviti tehničke zapise instituciji kada je to potrebno za proveru događaja, sigurnosnu analizu ili rešavanje incidenta."
+      },
+      {
+        "title": "6. Sadržaj korisnika i institucije",
+        "text": "Korisnici i institucije zadržavaju prava na nastavne materijale, dokumente, forme, odgovore, komentare i druge podatke koje unesu u platformu. Tapiz Labs ne stiče vlasništvo nad tim sadržajem.\n\nDajete Tapiz Labs-u ograničeno pravo da obrađuje taj sadržaj isključivo radi pružanja usluge, prikaza podataka u aplikaciji, izrade izveštaja, čuvanja sigurnosnih kopija, podrške i tehničkog održavanja."
+      },
+      {
+        "title": "7. Dostupnost i održavanje servisa",
+        "text": "Tapiz Labs nastoji da platforma bude stabilna, brza i dostupna. Ipak, moguće su planirane intervencije, privremeni prekidi, problemi sa mrežom, zavisnosti od eksternih provajdera ili drugi događaji koji mogu uticati na dostupnost.\n\nPlanirana održavanja se, kada je to moguće, najavljuju unapred kroz status stranicu, aplikaciju ili drugi odgovarajući kanal. Za institucije sa posebnim SLA obavezama primenjuju se uslovi iz posebnog ugovora."
+      },
+      {
+        "title": "8. Pretplate, planovi i plaćanje",
+        "text": "Određene funkcionalnosti mogu biti dostupne samo u okviru plaćenih planova ili institucionalnih ugovora. Planovi, ograničenja, cene, trajanje probnog perioda i uslovi otkazivanja prikazuju se u aplikaciji, ponudi ili ugovoru sa institucijom.\n\nAko institucija ili korisnik ne izmiri dospela plaćanja, Tapiz Labs može ograničiti pristup plaćenim funkcionalnostima, obustaviti obnovu plana ili preći na režim čitanja dok se obaveze ne izmire."
+      },
+      {
+        "title": "9. Integracije i servisi trećih strana",
+        "text": "Tapiz može podržati integracije kao što su SSO, SAML, API veze, izvoz u PDF/CSV/Excel ili povezivanje sa institucionalnim sistemima. Korišćenje takvih integracija može zavisiti od podešavanja institucije i pravila trećih strana.\n\nTapiz Labs nije odgovoran za dostupnost, bezbednost ili promene servisa trećih strana koje ne kontroliše, ali će nastojati da integracije održava stabilnim i jasno dokumentovanim."
+      },
+      {
+        "title": "10. Intelektualna svojina",
+        "text": "Softver, dizajn, korisnički interfejs, vizuelni identitet, dokumentacija, logotipi i tehnička rešenja platforme Tapiz vlasništvo su Tapiz Labs-a ili njegovih davalaca licenci. Nije dozvoljeno kopiranje, dekompajliranje, preprodaja ili izrada konkurentskog proizvoda na osnovu neovlašćenog pristupa platformi.\n\nOvi uslovi vam daju ograničeno, opozivo i neprenosivo pravo korišćenja platforme u skladu sa vašom ulogom, planom i ugovorom institucije."
+      },
+      {
+        "title": "11. Ograničenje odgovornosti",
+        "text": "Tapiz se pruža kao tehnička platforma za upravljanje nastavnim procesima. Institucija ostaje odgovorna za akademske odluke, tačnost pravilnika, konačno tumačenje bodova, odluke o prisustvu i komunikaciju sa studentima.\n\nU meri dozvoljenoj zakonom, Tapiz Labs ne odgovara za indirektnu štetu, izgubljenu dobit, gubitak podataka nastao usled pogrešnog korišćenja, odluke institucije ili događaje van razumne kontrole platforme."
+      },
+      {
+        "title": "12. Izmene uslova, raskid i kontakt",
+        "text": "Tapiz Labs može ažurirati ove uslove kada se promeni proizvod, uvedu nove funkcionalnosti, promene propisi ili unaprede sigurnosne procedure. Značajne izmene biće objavljene kroz aplikaciju, email ili javnu objavu.\n\nKorisnik ili institucija može prestati da koristi platformu u skladu sa planom, ugovorom i pravilima izvoza podataka. Za pitanja o ovim uslovima, nalogu ili institucionalnom ugovoru obratite se zvaničnom Tapiz Labs kanalu podrške."
+      }
+    ],
+    "legalIntro": "Ovi dokumenti opisuju kako Tapiz LMS obrađuje podatke, kako se koristi platforma i koje obaveze važe za korisnike, nastavni tim i instituciju.",
+    "backToLanding": "Nazad na landing",
+    "copyright": "© 2026 Tapiz LMS by Tapiz Labs | Sva prava zadržana."
+  },
+  "workflow": {
+    "eyebrow": "Kako radi",
+    "title": "Manje administracije. Više vidljivosti.",
+    "description": "Tapiz povezuje nastavni dan u jasan tok: termin, prisustvo, bodovi, materijali i izveštaji ostaju u jednom sistemu.",
+    "steps": [
+      {
+        "title": "Termin se otvara",
+        "body": "Asistent bira predmet, grupu i tip aktivnosti pre početka časa."
+      },
+      {
+        "title": "QR signal kreće",
+        "body": "Kod je vremenski ograničen i vezan za termin i korisnika."
+      },
+      {
+        "title": "Student potvrđuje prisustvo",
+        "body": "Skeniranje traje nekoliko sekundi, a sistem odmah proverava validnost."
+      },
+      {
+        "title": "Bodovi se ažuriraju",
+        "body": "Bodovne tabele i formule ostaju usklađene sa nastavnim tokom."
+      },
+      {
+        "title": "Analitika prikazuje trend",
+        "body": "Predmet, grupa i student imaju pregled koji se osvežava u realnom vremenu."
+      },
+      {
+        "title": "Audit čuva trag",
+        "body": "Svaka promena ostaje vidljiva za pouzdanu administraciju."
+      }
+    ]
+  },
+  "operations": {
+    "eyebrow": "Operativni sloj",
+    "title": "Jedan LMS umesto pet nepovezanih alata",
+    "description": "Tapiz uklanja ručni rad iz svakodnevnih nastavnih procesa: evidencija, bodovi, materijali i izveštaji rade kao jedan sistem.",
+    "cards": [
+      {
+        "title": "Plan termina",
+        "body": "Predmeti, grupe i raspored su povezani pre nego što čas počne."
+      },
+      {
+        "title": "Prisutnost",
+        "body": "Rolling QR sprečava deljenje linkova i lažno evidentiranje."
+      },
+      {
+        "title": "Bodovanje",
+        "body": "Poeni, pragovi i formule ostaju u istom radnom prostoru."
+      },
+      {
+        "title": "Trendovi",
+        "body": "Asistent vidi odstupanja dok još može da reaguje."
+      }
+    ]
+  },
+  "ctaScale": {
+    "eyebrow": "Plan skaliranja",
+    "title": "Spremno za smerove, timove i kampuse.",
+    "description": "Tapiz daje instituciji stabilan nastavni workspace sa jasnim ulogama, sigurnom autentikacijom, pouzdanim izvozima i kontrolisanim širenjem kroz timove.",
+    "pillars": [
+      "Pilot početak",
+      "Institucionalni demo",
+      "Tok asistenta",
+      "Prostor podataka",
+      "Plan skaliranja"
+    ]
+  }
+}

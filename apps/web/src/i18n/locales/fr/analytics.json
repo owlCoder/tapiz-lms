@@ -1,0 +1,236 @@
+{
+  "page": {
+    "title": "Analyse des présences",
+    "subtitle": "Analyse détaillée des présences et statistiques par matière",
+    "info": "Aperçu des présences pour la matière sélectionnée.",
+    "empty": "Sélectionnez une matière pour voir l'analytique",
+    "emptyType": "Aucune donnée pour le type de séance sélectionné."
+  },
+  "tabs": {
+    "overview": "Aperçu",
+    "ranking": "Classement",
+    "table": "Tableau",
+    "reports": "Rapports",
+    "compare": "Comparaison",
+    "studentTrend": "Tendances étudiantes"
+  },
+  "kpi": {
+    "enrolledStudents": "Étudiants inscrits",
+    "sessionCount": "Séances dispensées",
+    "avgAttendance": "Présence moyenne",
+    "total": "total",
+    "inNorm": "Dans la norme (≤{{threshold}} abs.)",
+    "outOf": "sur {{count}} étudiants"
+  },
+  "charts": {
+    "trend": {
+      "title": "Tendance des présences par séance",
+      "subtitle": "Tendance des présences totales enregistrées par séance",
+      "session": "S{{number}}",
+      "dataset": "Étudiants présents",
+      "movingAvg": "Moyenne mobile",
+      "yAxis": "Nombre de présences enregistrées",
+      "noData": "Aucune donnée de présence disponible"
+    },
+    "distribution": {
+      "title": "Répartition des présences étudiantes",
+      "subtitle": "Nombre d'étudiants par taux de présence — norme ≤{{threshold}} absences",
+      "dataset": "Étudiants",
+      "tooltip": "{{count}} étudiants",
+      "noData": "Aucune donnée de répartition disponible"
+    },
+    "cumulative": {
+      "title": "Progression cumulative des présences",
+      "subtitle": "Total des présences enregistrées sur toutes les séances",
+      "session": "Séance {{number}}",
+      "dataset": "Présence cumulative",
+      "tooltip": "Total des présences : {{count}}",
+      "yAxis": "Nombre de présences enregistrées",
+      "noData": "Aucune donnée de présence disponible"
+    },
+    "absenceSpikes": {
+      "title": "Tendance d'absences inhabituelle",
+      "subtitle": "Séances avec une absence inhabituellement élevée (barres rouges > 20%)",
+      "session": "Séance {{number}}",
+      "dataset": "Taux d'absence (%)",
+      "tooltipNoData": "Aucune donnée",
+      "tooltip": "{{pct}}% absent ({{count}} étudiants)",
+      "yAxis": "Absences (%)",
+      "noData": "Aucune donnée de présence disponible",
+      "noStudents": "Aucun étudiant inscrit"
+    },
+    "trendCompare": {
+      "noData": "Aucune donnée de répartition des présences disponible"
+    },
+    "distCompare": {
+      "noData": "Aucune donnée de répartition des présences disponible",
+      "tooltip": "{{label}} : {{count}} étudiants"
+    }
+  },
+  "table": {
+    "student": "Étudiant",
+    "index": "N° étudiant",
+    "attendance": "Présence",
+    "percent": "%",
+    "status": "Statut",
+    "searchPlaceholder": "Rechercher par nom / numéro étudiant...",
+    "noResults": "Aucun résultat pour le filtre saisi.",
+    "showing": "Affichage de {{shown}} sur {{total}} étudiants",
+    "noStudents": "Aucun étudiant ne correspond aux filtres"
+  },
+  "dotGrid": {
+    "kicker": "Présences par séance",
+    "present": "Présent",
+    "absent": "Absent",
+    "title": "Séance {{type}} {{number}} : {{status}}"
+  },
+  "atRisk": {
+    "allOk": "Tous les étudiants sont dans la norme",
+    "allOkSub": "Aucun étudiant n'a dépassé le seuil d'absence",
+    "absShort": "prés.",
+    "remaining": "{{count}} de plus autorisées"
+  },
+  "comparePage": {
+    "title": "Comparaison de matières",
+    "subtitle": "Comparaison de l'analyse des présences entre deux matières",
+    "info": "Comparez les présences, les tendances et les étudiants à risque entre deux matières. Utile pour identifier les différences de participation en cours.",
+    "selectTitle": "Sélectionner les matières",
+    "selectSubtitle": "Choisissez deux matières pour une comparaison détaillée",
+    "selectBoth": "Sélectionnez les deux matières pour voir la comparaison",
+    "conclusionTitle": "Conclusion de la comparaison",
+    "distTitle": "Répartition des présences",
+    "distSubtitle": "Nombre d'étudiants par taux de présence (groupé par 20 %)",
+    "trendTitle": "Tendance des présences",
+    "trendSubtitle": "Pourcentage de présents par séance",
+    "atRiskSubtitle": "Étudiants ayant dépassé le seuil d'absence",
+    "avgBetterA": "{{name}} a une meilleure présence moyenne ({{a}}% / {{b}}%).",
+    "avgBetterB": "{{name}} a une meilleure présence moyenne ({{b}}% / {{a}}%).",
+    "avgEqual": "Les deux matières ont une présence moyenne égale.",
+    "riskFewerA": "{{name}} a moins d'étudiants à risque ({{a}} / {{b}}).",
+    "riskFewerB": "{{name}} a moins d'étudiants à risque ({{b}} / {{a}}).",
+    "riskEqual": "Les deux matières ont le même nombre d'étudiants à risque."
+  },
+  "reportsPage": {
+    "title": "Rapports périodiques",
+    "subtitle": "Aperçu hebdomadaire et mensuel des présences et étudiants à risque pour toutes les matières",
+    "info": "Générez des rapports hebdomadaires ou mensuels pour toutes les matières — les matières avec des étudiants proches ou au-delà du seuil d'absence sont automatiquement mises en évidence."
+  },
+  "compare": {
+    "subjectA": "Matière A",
+    "subjectB": "Matière B",
+    "threshold": "Seuil : {{count}} absences",
+    "enrolled": "Inscrits",
+    "sessions": "Séances",
+    "avgAttendance": "Présence moyenne",
+    "enrolledStudents": "Étudiants inscrits",
+    "heldSessions": "Séances dispensées",
+    "atRiskStudents": "Étudiants à risque",
+    "totalPresences": "Total des présences",
+    "avgAbsences": "Absences moyennes",
+    "title": "Comparaison directe",
+    "subtitle": "Aperçu côte à côte des indicateurs clés",
+    "thresholds": "seuil {{a}} / {{b}}",
+    "more": "Plus",
+    "less": "Moins",
+    "equal": "égal",
+    "vs": "VS",
+    "selectSubject": "— Sélectionner une matière —",
+    "selectSession": "— Sélectionner une séance —",
+    "sessionOption": "n°{{number}} — {{type}}"
+  },
+  "subjectAttendance": {
+    "noData": "Étudiant non inscrit ou aucune donnée",
+    "threshold": "Seuil : {{count}}",
+    "atRisk": "À risque : {{absences}} absences (autorisées {{threshold}})",
+    "inNorm": "Dans la norme : {{absences}} absences",
+    "all": "TOUS",
+    "trendLabel": "Tendance des présences (groupes de 4 séances{{type}})",
+    "trendType": " · {{type}}",
+    "trendTooltipType": "Affiche les présences pour '{{type}}' en groupes de 4 séances consécutives",
+    "trendTooltipAll": "Affiche les présences totales en groupes de 4 séances consécutives (quel que soit le type)",
+    "present": "Présent"
+  },
+  "reports": {
+    "generate": "Générer le rapport",
+    "refresh": "Actualiser le rapport",
+    "loading": "Chargement...",
+    "hint": "Cliquez sur 'Générer le rapport' pour voir l'analyse",
+    "hintSub": "Hebdomadaire — 7 derniers jours · Mensuel — 30 derniers jours",
+    "weekly": "Hebdomadaire",
+    "monthly": "Mensuel",
+    "sessionType": "Type de séance :",
+    "allTypes": "Tous les types",
+    "collapseAll": "Tout réduire",
+    "expandAll": "Tout développer",
+    "atRiskAlert_one": "{{count}} étudiant est au seuil ou l'a dépassé !",
+    "atRiskAlert_other": "{{count}} étudiants sont au seuil ou l'ont dépassé !",
+    "atRiskSub": "Les matières avec des étudiants à risque s'affichent automatiquement ci-dessous.",
+    "emptyType": "Aucune donnée pour le type de séance \"{{type}}\".",
+    "emptyPeriod": "Aucune matière pour cette période.",
+    "countType_one": "{{count}} matière pour \"{{type}}\"",
+    "countType_other": "{{count}} matières pour \"{{type}}\""
+  },
+  "reportCard": {
+    "tabOverview": "Aperçu",
+    "tabAtRisk": "Étudiants à risque",
+    "avg": "moy.",
+    "edge": "au seuil",
+    "trendTitle": "Tendance des réponses par séance",
+    "trendDesc": "Au-dessus = 50 % de réponse - marqueur vert, en dessous 50 % marqueur jaune",
+    "noData": "Aucune donnée pour la matière sélectionnée",
+    "lowestSessions": "Séances avec le taux de réponse le plus bas",
+    "sessionLabel": "S{{number}}",
+    "sessionCount": "{{count}} sur {{total}} ({{pct}}%)",
+    "kpiAvg": "Présence moyenne",
+    "kpiEdge": "Au seuil",
+    "kpiExceeded": "Seuil dépassé",
+    "kpiTotal": "Total inscrits",
+    "atRiskTitle": "Étudiants au seuil ou au-delà",
+    "scopedNote": "— limité à \"{{type}}\"",
+    "colStudent": "Étudiant",
+    "colAttendance": "Présence",
+    "colStatus": "Statut",
+    "exceeded": "Dépassé",
+    "remaining": "{{count}} de plus autorisées",
+    "allOkType": "Personne n'est au seuil pour \"{{type}}\".",
+    "allOkAll": "Tous les étudiants sont dans la norme — personne n'est au seuil.",
+    "trendDataset": "Réponse (%)",
+    "sessionCountAll": "{{total}} séances",
+    "sessionCountFiltered": "{{filtered}} sur {{total}} séances",
+    "filterBanner": "Affiché pour : {{type}} · {{count}} séance(s)",
+    "enrolledCount": "{{count}} étudiants"
+  },
+  "performer": {
+    "topStudents": "Étudiants les plus présents",
+    "bottomStudents": "Étudiants fréquemment absents",
+    "noStudentsNorm": "Aucun étudiant respectant la norme (={{threshold}} abs.)",
+    "allPresentNorm": "Tous les étudiants respectent la norme (={{threshold}} abs.)"
+  },
+  "studentProgress": {
+    "session": "S{{number}}",
+    "scopedTo": "Trajectoire pour : {{subject}}",
+    "empty": "Aucune donnée de présence pour cet étudiant pour le moment",
+    "kpi": {
+      "rate": "Taux de présence",
+      "present": "Présences",
+      "absent": "Absences",
+      "ofSessions": "sur {{count}} séances"
+    },
+    "rateTrend": {
+      "title": "Taux de présence dans le temps",
+      "subtitle": "Taux de présence cumulé après chaque séance",
+      "dataset": "Taux cumulé",
+      "yAxis": "Taux de présence (%)",
+      "tooltip": "{{pct}} % cumulé",
+      "noData": "Aucune donnée de présence disponible"
+    },
+    "sessions": {
+      "title": "Présence séance par séance",
+      "subtitle": "Présence à chaque séance tenue",
+      "dataset": "Présence",
+      "present": "Présent",
+      "absent": "Absent",
+      "noData": "Aucune séance enregistrée"
+    }
+  }
+}

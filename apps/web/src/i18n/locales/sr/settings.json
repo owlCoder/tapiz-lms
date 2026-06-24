@@ -1,0 +1,101 @@
+{
+  "close": "Zatvori",
+  "sidebar": {
+    "settings": "Podešavanja"
+  },
+  "nav": {
+    "account": "Nalog",
+    "update": "Ažuriranja",
+    "about": "Info"
+  },
+  "sections": {
+    "account": "Nalog",
+    "update": "Ažuriranja",
+    "appInfo": "Informacije o aplikaciji"
+  },
+  "roles": {
+    "superAdmin": "Super Admin",
+    "facultyManager": "Faculty Manager",
+    "assistant": "Nastavno Osoblje",
+    "student": "Student"
+  },
+  "account": {
+    "security": "Bezbednost",
+    "changePassword": "Promena lozinke",
+    "changePasswordDesc": "Ažurirajte lozinku za prijavu. Preporučuje se jaka lozinka.",
+    "activeSession": "Aktivna sesija",
+    "activeSessionDesc": "Pregled podataka o trenutnoj prijavi.",
+    "qrLogin": "QR prijava na drugom uređaju",
+    "qrLoginDesc": "Skenirajte QR kod na ekranu drugog uređaja da biste se prijavili bez lozinke.",
+    "qrScanning": "Skenirajte QR kod",
+    "qrScanInstruction": "Usmerite kameru prema QR kodu koji se prikazuje na ekranu.",
+    "qrScanError": "Pristup kameri odbijen. Dozvolite pristup u podešavanjima pregledača.",
+    "qrScanSuccess": "QR kod uspešno potvrđen! Drugi uređaj se prijavljuje...",
+    "qrScanUsed": "QR kod je već iskorišćen.",
+    "qrScanExpired": "QR kod je istekao. Osvežite stranicu na drugom uređaju.",
+    "qrScanFail": "Greška pri potvrdi. Pokušajte ponovo.",
+    "qrScanClose": "Zatvori skener",
+    "personalData": "Lični podaci",
+    "editData": "Izmena podataka",
+    "editDataDescAssistant": "Promenite ime, prezime ili email adresu.",
+    "editDataDescStudent": "Promenite ime, prezime ili broj grupe.",
+    "deactivate": "Deaktiviranje naloga",
+    "deactivateDesc": "Trajno onemogućava pristup. Podaci ostaju sačuvani."
+  },
+  "profile": {
+    "title": "Izmena podataka naloga",
+    "descAssistant": "Ažurirajte ime, prezime ili email adresu Vašeg naloga.",
+    "descStudent": "Ažurirajte ime, prezime ili broj grupe Vašeg studentskog naloga.",
+    "firstName": "Ime",
+    "firstNamePlaceholder": "Unesite ime",
+    "lastName": "Prezime",
+    "lastNamePlaceholder": "Unesite prezime",
+    "email": "Email",
+    "emailPlaceholder": "Unesite email",
+    "group": "Grupa (opciono)",
+    "groupPlaceholder": "npr. 1",
+    "save": "Sačuvaj izmene",
+    "errors": {
+      "nameRequired": "Ime i prezime su obavezni",
+      "groupRange": "Broj grupe mora biti između 1 i 100",
+      "updateError": "Greška pri ažuriranju podataka"
+    }
+  },
+  "deactivation": {
+    "title": "Deaktivacija naloga",
+    "description": "Ova akcija je trajna i ne može se poništiti. Unesite trenutnu lozinku da potvrdite deaktivaciju.",
+    "currentPassword": "Trenutna lozinka",
+    "confirm": "Deaktiviraj nalog",
+    "errors": {
+      "passwordRequired": "Unesite lozinku za potvrdu",
+      "deactivateError": "Greška pri deaktivaciji"
+    }
+  },
+  "updates": {
+    "checking": "Provera u toku...",
+    "checkUpdates": "Provera ažuriranja",
+    "upToDate": "Aplikacija je ažurna",
+    "tagChecking": "// SISTEM · AŽURIRANJE",
+    "tagUpToDate": "// SISTEM · AŽURAN",
+    "descIdle": "Redovnim ažuriranjem Tapiz sistema obezbeđujete najnovije bezbednosne zakrpe, optimizacije performansi i poboljšanja korisničkog iskustva. Kliknite na dugme da proverite da li je dostupna nova verzija.",
+    "descChecking": "Provera servera za najnoviju verziju u toku...",
+    "descUpToDate": "Vec koristite poslednju dostupnu verziju Tapiz sistema.",
+    "latestRelease": "Verzija",
+    "whatsNew": "ŠTA JE NOVO",
+    "loadingRelease": "Učitavanje informacija o verziji...",
+    "releaseUnavailable": "Informacije o verziji nisu dostupne."
+  },
+  "password": {
+    "title": "Promena lozinke",
+    "description": "Unesite trenutnu lozinku i izaberite novu.",
+    "currentPassword": "Trenutna lozinka",
+    "newPassword": "Nova lozinka",
+    "minChars": "Minimum 8 karaktera",
+    "confirmPassword": "Potvrdi novu lozinku",
+    "errors": {
+      "minLength": "Nova lozinka mora imati najmanje 8 karaktera",
+      "noMatch": "Lozinke se ne poklapaju",
+      "changeError": "Greška pri promeni lozinke"
+    }
+  }
+}

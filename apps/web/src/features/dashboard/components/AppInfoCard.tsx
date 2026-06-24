@@ -1,0 +1,21 @@
+import { useTranslation } from "react-i18next";
+import { APP_VERSION } from "./app-info-card/constants";
+import { AppIdentityPanel, AppInfoHeader, type StatusConfig } from "./app-info-card";
+import { useHealthReadyQuery } from "../hooks";
+
+export function AppInfoCard() {
+  const { t } = useTranslation("dashboard");
+  const { data, isError } = useHealthReadyQuery();
+  const healthy = !isError && data?.status === "healthy" && data?.database.status === "connected";
+
+  const overallConfig: StatusConfig = healthy
+    ? { label: t("appInfo.svcOperational"), color: "text-good", dot: "bg-good" }
+    : { label: t("appInfo.svcOutage"), color: "text-bad", dot: "bg-bad" };
+
+  return (
+    <div className="border border-border bg-ink-200">
+      <AppInfoHeader healthy={healthy} overallConfig={overallConfig} />
+      <AppIdentityPanel version={APP_VERSION} />
+    </div>
+  );
+}

@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Allow: /forgot-password
+Allow: /changelog
+Allow: /status
+
+Disallow: /dashboard
+Disallow: /assistant
+Disallow: /super-admin
+Disallow: /faculty-manager
+Disallow: /forms/
+Disallow: /reset-password
+
+Sitemap: https://tapiz.site/sitemap.xml

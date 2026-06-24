@@ -1,0 +1,555 @@
+{
+  "navbar": {
+    "product": "Termék",
+    "pricing": "Árazás",
+    "faq": "GYIK",
+    "docs": "Dokumentáció",
+    "login": "Bejelentkezés",
+    "register": "Regisztráció",
+    "dashboard": "Irányítópult →",
+    "menu": "Menü",
+    "viewPlans": "Csomagok megtekintése →",
+    "sections": {
+      "product": "TERMÉK",
+      "navigation": "NAVIGÁCIÓ"
+    },
+    "features": "Funkciók",
+    "newsroom": "Hírek"
+  },
+  "hero": {
+    "badge": "ENTERPRISE KÉSZ",
+    "subtitle": "Campus műveletek · QR jelenlét · élő analitika",
+    "headline": "Egy campus, amely maga vezeti a nyilvántartást.",
+    "description": "A Tapiz egy biztonságos munkatérben egyesíti a jelenlétet, pontozást, tananyagokat, kvízeket és analitikát az asszisztensek, hallgatók és kari csapatok számára.",
+    "goToDashboard": "Ugrás az irányítópultra",
+    "createAccount": "Fiók létrehozása",
+    "haveAccount": "Bejelentkezés",
+    "chips": {
+      "qr": "QR szkennelés",
+      "scoresheets": "Pontozólapok",
+      "security": "2FA biztonság",
+      "analytics": "Analitika"
+    },
+    "metrics": [
+      {
+        "value": "<2s",
+        "label": "jelenlét hallgatónként"
+      },
+      {
+        "value": "500+",
+        "label": "felhasználó alkalmanként"
+      },
+      {
+        "value": "2FA",
+        "label": "fiókvédelem"
+      }
+    ],
+    "mockup": {
+      "days": [
+        "H",
+        "K",
+        "Sze",
+        "Cs",
+        "P",
+        "Szo",
+        "V"
+      ],
+      "nav": [
+        "Hallgatók",
+        "Tárgyak",
+        "Analitika"
+      ],
+      "stats": [
+        {
+          "label": "Jelenlét",
+          "value": "92%"
+        },
+        {
+          "label": "Hallgatók",
+          "value": "234"
+        },
+        {
+          "label": "Pontok",
+          "value": "1 284"
+        }
+      ],
+      "attendanceTrend": "Heti jelenlét",
+      "qrSession": "QR-munkamenet",
+      "scanReady": "Beolvasásra kész",
+      "activity": "Élő aktivitás",
+      "activities": [
+        "Marko Petrović jelenléte rögzítve a gyakorlaton",
+        "Ponttáblázat automatikusan frissítve",
+        "Új kvíz készen áll az SI-2 csoportnak"
+      ],
+      "systemHealth": "szolgáltatás stabilitása",
+      "commandCenter": "irányítóközpont",
+      "workspace": "Oktatási műveletek áttekintése",
+      "live": "Élő"
+    },
+    "trustPoints": {
+      "operations": "Egy munkatér az oktatáshoz",
+      "security": "2FA, audit napló és gördülő QR",
+      "rollout": "Kari bevezetésre kész"
+    }
+  },
+  "features": {
+    "kicker": "// funkciók",
+    "headline": "Platform a teljes oktatási folyamathoz.",
+    "description": "Az első QR-beolvasástól a záró jelentésig a Tapiz csökkenti a kézi munkát, és egyértelmű kontrollt ad minden tantárgy felett.",
+    "tabs": {
+      "assistants": "Oktatók",
+      "students": "Hallgatók",
+      "security": "Biztonság"
+    },
+    "assistants": {
+      "headline": "Kezelje kurzusait macera nélkül.",
+      "description": "QR jelenlét, pontozólapok és analitika — mind egy helyen. A beállítás kevesebb mint egy percet vesz igénybe.",
+      "qr": {
+        "label": "QR JELENLÉT",
+        "title": "Szkennelés 2 másodperc alatt",
+        "body": "Forgó QR-kód, amely 30 másodpercenként frissül."
+      },
+      "scores": {
+        "label": "PONTOZÓLAPOK",
+        "title": "Közvetlen bevitel, automatikus összesítés",
+        "body": "Automatikus összeg, küszöb és CSV/PDF export."
+      },
+      "analytics": {
+        "label": "ANALITIKA",
+        "title": "Valós idejű trendek",
+        "body": "Irányítópult tantárgy, csoport és hallgató szerint."
+      },
+      "calendar": {
+        "label": "NAPTÁR",
+        "title": "Foglalkozás áttekintése",
+        "body": "Tervezze az órákat — a hallgatók mindig tudják a következőt."
+      },
+      "status": {
+        "active": "AKTÍV",
+        "attendance": "JELENLÉT · VALÓS IDŐBEN",
+        "present": "jelen",
+        "waiting": "várakozik",
+        "refresh": "Kód frissítése"
+      }
+    },
+    "students": {
+      "headline": "Kövesse nyomon saját előrehaladását.",
+      "description": "Minden nyilvántartás és eredmény mindig elérhető, mindig pontos — bármilyen eszközről, telepítés nélkül.",
+      "progress": "Az Ön előrehaladása · 2. félév",
+      "qr": {
+        "label": "QR JELENLÉT",
+        "title": "Jelenlét 2 másodperc alatt",
+        "body": "Nyissa meg a Tapiz-t, irányítsa a kamerát — azonnal megerősítve."
+      },
+      "results": {
+        "label": "PONTOZÓLAPOK",
+        "title": "Pontszámok és jelenlét élőben",
+        "body": "Eredmények megtekintése bevitel után azonnal."
+      },
+      "calendar": {
+        "label": "NAPTÁR",
+        "title": "Foglalkozásbeosztás",
+        "body": "Minden közelgő foglalkozás egy helyen."
+      },
+      "notif": {
+        "label": "ÉRTESÍTÉSEK",
+        "title": "Foglalkozásértesítések",
+        "body": "Figyelmeztetések új foglalkozásokról és pontszámokról."
+      }
+    },
+    "security": {
+      "headline": "Első a biztonság.",
+      "description": "A Tapiz a biztonság középpontba állításával készült — a hitelesítéstől a hallgatói adatok védelméig.",
+      "twofa": {
+        "label": "2FA",
+        "title": "Kétfaktoros hitelesítés",
+        "body": "TOTP Google Authenticatoron keresztül."
+      },
+      "qr": {
+        "label": "FORGÓ QR",
+        "title": "Visszaélhetetlen QR",
+        "body": "30 mp-es frissítés, hallgatóhoz és foglalkozáshoz kötve."
+      },
+      "audit": {
+        "label": "AUDITNAPLÓ",
+        "title": "Műveletek átláthatósága",
+        "body": "Ki, mikor és mit változtatott — mindig látható."
+      },
+      "privacy": {
+        "label": "ADATVÉDELEM",
+        "title": "Szerepek és engedélyek",
+        "body": "Szigorú szétválasztás — az oktatók csak saját hallgatóikat látják."
+      },
+      "twoFactor": "Kétfaktoros védelem",
+      "active": "AKTÍV",
+      "activeSessions": "AKTÍV MUNKAMENETEK",
+      "current": "JELENLEGI",
+      "logout": "Kijelentkezés",
+      "auditLog": "AUDITNAPLÓ",
+      "events": {
+        "login": "Bejelentkezés",
+        "passwordChange": "Jelszóváltoztatás",
+        "twoFactor": "2FA engedélyezve",
+        "today": "ma",
+        "ago3": "3 napja",
+        "ago7": "7 napja"
+      }
+    }
+  },
+  "pricing": {
+    "badge": "ÁRAZÁS",
+    "headline": "Csomagok, amelyek az intézménnyel skálázódnak.",
+    "description": "Induljon egy tantárggyal, bővítse csapatra, majd vezesse be a Tapizt központi rendszerként az egész karon a munkafolyamat megváltoztatása nélkül.",
+    "footer": "Minden csomag tartalmaz SSL titkosítást, automatikus biztonsági mentéseket és prioritásos biztonsági frissítéseket.",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "price": "Ingyenes",
+        "badge": "MINDAIG INGYENES",
+        "description": "Minden, ami egy tárgyhoz vagy a rendszer kipróbálásához kell.",
+        "features": [
+          "Legfeljebb 2 tárgy",
+          "QR jelenlétkövetés",
+          "Pontozólapok",
+          "PDF export",
+          "2FA védelem"
+        ],
+        "cta": "Kezdés"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "39 EUR",
+        "period": "havonta vagy 300 EUR évente",
+        "badge": "LEGNÉPSZERŰBB",
+        "description": "Központi oktatási munkatér aktív oktatók és tanárok számára.",
+        "features": [
+          "Korlátlan tárgy",
+          "Oktatási bejegyzések és anyagok",
+          "Hallgatói és csoportkezelés",
+          "Kvízek és tudásellenőrzések",
+          "Gyakorlati aktivitások",
+          "Értesítések",
+          "PDF export",
+          "Prioritásos támogatás"
+        ],
+        "cta": "Pro fiók létrehozása"
+      },
+      "institution": {
+        "name": "Campus",
+        "price": "Egyedi árazás",
+        "description": "Karoknak és egyetemeknek, amelyek központosított kezelést szeretnének.",
+        "features": [
+          "Minden a Pro csomagban",
+          "Teljes analitikai csomag és haladó jelentések",
+          "Alkalom- és tantárgy-összehasonlítás",
+          "Tapiz Forms tanszéki és csapatszintű használatra",
+          "Tapiz Docs munkatér intézményi anyagokhoz",
+          "CSV export és hiányzási jelentések"
+        ],
+        "cta": "Kapcsolatfelvétel"
+      }
+    }
+  },
+  "modules": {
+    "kicker": "// modulok",
+    "headline": "Terjessze ki a platformot az egész intézményre.",
+    "description": "A Forms és a Docs a Tapizt nyilvántartásból operációs réteggé alakítja adatgyűjtéshez, dokumentációhoz és intézményi tudáshoz.",
+    "forms": {
+      "badge": "TAPIZ FORMS",
+      "title": "Készítsen űrlapokat, gyűjtsön válaszokat, tegye közzé az eredményeket.",
+      "description": "Hozzon létre kérdőíveket, értékeléseket és belső folyamatokat anélkül, hogy több külön környezet között kellene váltania.",
+      "points": [
+        "Haladó űrlapkészítő felmérésekhez, értékelésekhez és belső folyamatokhoz",
+        "Nyilvános válaszlinkek és opcionális nyilvános eredményoldalak",
+        "Megosztás, válaszáttekintés és export egyetlen munkatérben"
+      ],
+      "cta": "Forms kipróbálása"
+    },
+    "docs": {
+      "badge": "TAPIZ DOCS",
+      "title": "Rendezze a dokumentációt egy munkatérbe.",
+      "description": "Tartsa együtt az anyagokat, jegyzeteket és strukturált dokumentumokat az oktatási folyamattal.",
+      "points": [
+        "Megosztott dokumentumfa tantárgyak, tanszékek és oktatói csapatok szerint",
+        "Gazdag szerkesztés jegyzetekhez, segédanyagokhoz és belső útmutatókhoz",
+        "Gyorsabb hozzáférés az intézményi tudáshoz szétszórt fájlok nélkül"
+      ],
+      "cta": "Docs kipróbálása"
+    }
+  },
+  "whyTapiz": {
+    "kicker": "// összehasonlítás",
+    "headline": "Miért választják az intézmények a Tapizt?",
+    "description": "A Tapiz valós akadémiai működésre készült: gyors órán, átlátható a hallgatóknak, kontrollált az asszisztenseknek és kari szintre kész.",
+    "columns": {
+      "tapiz": "Tapiz",
+      "old": "Régi módszerek",
+      "others": "Mások"
+    },
+    "legend": {
+      "yes": "Igen",
+      "partial": "Részleges",
+      "no": "Nem"
+    },
+    "meta": {
+      "capability": "Képesség",
+      "edge": "Előny",
+      "matchScore": "Eredmény",
+      "yesShort": "Igen",
+      "partialShort": "Rész",
+      "noShort": "Nem"
+    },
+    "rows": [
+      {
+        "label": "Valós idejű QR jelenlét",
+        "note": "A régióban senkinek nincs forgó QR-kódja, amely a hallgatóhoz kötődik"
+      },
+      {
+        "label": "Pontozólapok automatikus képletekkel",
+        "note": "Automatikus összegzés, küszöb, CSV/PDF export egy kattintással"
+      },
+      {
+        "label": "Haladó analitika és trendek",
+        "note": "Irányítópult tárgy, csoport és hallgató szerint"
+      },
+      {
+        "label": "Kétfaktoros hitelesítés",
+        "note": "TOTP + helyreállítási kódok, külső szolgáltatások nélkül"
+      },
+      {
+        "label": "Pontszám-verziózás",
+        "note": "Ki, mikor és mit változtatott — mindig látható"
+      },
+      {
+        "label": "Mobilalkalmazás",
+        "note": "QR szkennelés közvetlenül a böngészőből, telepítés nélkül"
+      }
+    ]
+  },
+  "faq": {
+    "badge": "GYIK",
+    "headline": "Gyakran ismételt kérdések",
+    "description": "Minden, amit tudnia kell a kezdés előtt.",
+    "items": [
+      {
+        "question": "Ingyenes a Tapiz?",
+        "answer": "A Starter ingyenes. A Pro ára 39 EUR havonta vagy 300 EUR évente, míg a Campus csomag ára a karokkal és egyetemekkel közvetlenül, a bevezetés mérete alapján kerül meghatározásra."
+      },
+      {
+        "question": "Hogyan működik a QR jelenléti szkennelés?",
+        "answer": "Az oktató elindít egy alkalmat az órához, és megjelenít egy QR-kódot a projektoron vagy a monitoron. A hallgatók beolvassák a kódot a mobilkamerájukkal a böngészőn keresztül — nincs szükség alkalmazástelepítésre. A kód 30 másodpercenként frissül, és a teljes bejelentkezési folyamat kevesebb mint 2 másodpercet vesz igénybe hallgatónként."
+      },
+      {
+        "question": "Meg tudják-e hamisítani a hallgatók a jelenlétet?",
+        "answer": "Nem. A QR-kód minden alkalomhoz egyedi, és 30 másodpercenként frissül. Ezenkívül az adott hallgatóhoz és alkalomhoz kötődik — a kód másolása vagy megosztása nem működik."
+      },
+      {
+        "question": "Hol tárolódnak az adatok?",
+        "answer": "Minden adat titkosított és az EU-n belüli szervereken kerül tárolásra, a GDPR előírásainak megfelelően. Az adatokhoz való hozzáférés kizárólag az arra jogosult intézményi felhasználók számára biztosított."
+      },
+      {
+        "question": "Működik a Tapiz mobil eszközökön?",
+        "answer": "Igen. A Tapiz mobilra optimalizált — a hallgatók a böngészőt használják a QR szkenneléshez, az oktatók pedig teljes hozzáféréssel rendelkeznek az összes funkcióhoz mind táblagépen, mind telefonon."
+      },
+      {
+        "question": "Hogyan kerülnek be a hallgatók a rendszerbe?",
+        "answer": "Az oktatók manuálisan is beírathatják a hallgatókat a tárgyakra, vagy tömeges importálást használhatnak. A hallgatók az akadémiai e-mail címükkel regisztrálnak, és automatikusan hitelesítésre kerülnek az intézmény rendszerén keresztül."
+      },
+      {
+        "question": "Exportálhatom az adatokat?",
+        "answer": "Igen. A jelenléti nyilvántartások és pontozólapok egy kattintással exportálhatók PDF és CSV formátumba. Az exportálás elérhető tárgy, csoport vagy az összes hallgató szerint."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Digitális jelenléti és pontszámkövetés oktatási intézmények számára. Gyors, pontos, biztonságos.",
+    "status": "ÁLLAPOT · MŰKÖDIK",
+    "columns": {
+      "product": "Termék",
+      "access": "Hozzáférés",
+      "system": "Rendszer"
+    },
+    "links": {
+      "features": "Funkciók",
+      "pricing": "Árazás",
+      "faq": "GYIK",
+      "login": "Bejelentkezés",
+      "register": "Regisztráció",
+      "forgotPassword": "Elfelejtett jelszó",
+      "statusPage": "Rendszerállapot",
+      "changelog": "Változásnapló"
+    },
+    "privacy": "Adatvédelmi irányelvek",
+    "terms": "Felhasználási feltételek",
+    "privacyTitle": "Adatvédelmi irányelvek",
+    "termsTitle": "Felhasználási feltételek",
+    "legalPrefix": "TAPIZ LMS · JOGI INFORMÁCIÓK",
+    "lastUpdated": "Utolsó frissítés: 2026. június 8.",
+    "privacySections": [
+      {
+        "title": "1. Bevezetés és hatály",
+        "text": "Ez az Adatvédelmi irányelv bemutatja, hogyan kezeli a Tapiz Labs az adatokat a Tapiz LMS használata során, beleértve a nyilvános oldalt, az alkalmazást, az adminisztrációs felületeket, a QR-alapú jelenlétet, a ponttáblákat, a Tapiz Forms, a Tapiz Docs és a kapcsolódó szolgáltatásokat.\n\nA Tapiz LMS oktatási intézmények számára készült. A legtöbb esetben az intézmény határozza meg az akadémiai adatkezelés célját, a Tapiz Labs pedig a technikai platformot, biztonságot, tárhelyet, támogatást és működési funkciókat biztosítja."
+      },
+      {
+        "title": "2. Kezelt adatok",
+        "text": "A szolgáltatás működéséhez szükséges adatokat kezeljük: név, intézményi vagy munkahelyi email, szerepkör, szak, csoport, tantárgy, hallgatói azonosító vagy más intézményi azonosító, órák, jelenlét, pontszámok, tevékenységi eredmények, oktatói megjegyzések és intézményi munkaszervezési adatok.\n\nTechnikai adatokat is kezelünk, például bejelentkezési időt, IP-címet, böngészőtípust, auditnapló-eseményeket, hitelesítési kísérleteket, nyelvi és téma-beállításokat, valamint biztonsághoz és hibakereséshez szükséges diagnosztikai naplókat."
+      },
+      {
+        "title": "3. Az adatkezelés céljai",
+        "text": "Az adatokat jelenlétvezetésre, pontozásra, tantárgykezelésre, tananyagok közzétételére, csoportok és alkalmak szervezésére, előrehaladási elemzésekre, riportexportokra, biztonsági ellenőrzésekre és fiókadminisztrációra használjuk. A Tapiz nem használ akadémiai adatokat reklámra, marketingprofilozásra vagy értékesítésre.\n\nAz elemzések csak jogosult felhasználóknak láthatók. A hallgató a saját adatait látja, az asszisztens az általa kezelt csoportokat, az intézményi adminisztrátor pedig a jogosultságának megfelelő szélesebb képet."
+      },
+      {
+        "title": "4. Jogalap és szerepek",
+        "text": "Az adatkezelés alapja lehet az intézménnyel kötött szerződés, a biztonságos és megbízható platform működtetéséhez fűződő jogos érdek, jogi kötelezettség vagy hozzájárulás, ha azt jogszabály vagy intézményi szabály megköveteli.\n\nAz oktatási folyamatban az intézmény általában adatkezelő, a Tapiz Labs pedig adatfeldolgozó. Támogatás, platformbiztonság, szolgáltatási kommunikáció és a nyilvános weboldal esetében a Tapiz Labs önálló adatkezelőként járhat el."
+      },
+      {
+        "title": "5. Megosztás és alvállalkozók",
+        "text": "Az adatokat nem értékesítjük. Adatmegosztás csak a szolgáltatás nyújtásához, intézményi utasítás teljesítéséhez, támogatáshoz, tárhelyhez, biztonsághoz, szolgáltatási értesítésekhez, biztonsági mentéshez vagy jogi kötelezettséghez szükséges mértékben történik.\n\nInfrastruktúra, monitoring, emailküldés vagy tárolás esetén olyan alvállalkozókat választunk, amelyek megfelelő technikai és szervezési védelmet biztosítanak, és adatokat kizárólag engedélyezett célból kezelnek."
+      },
+      {
+        "title": "6. Biztonság és hozzáférés",
+        "text": "A Tapiz technikai és szervezési védelmi intézkedéseket alkalmaz: titkosítás átvitel közben, szerepköralapú hozzáférés, kétfaktoros hitelesítés, auditnapló, korlátozott adminjogok, biztonsági mentések és kritikus szolgáltatási folyamatok felügyelete.\n\nEgyetlen rendszer sem kockázatmentes. Folyamatosan fejlesztjük a kontrollokat, figyeljük az incidensjeleket, korlátozzuk az adathozzáférést, és javasoljuk az intézményeknek az erős jelszavak, a 2FA és a tiszta szerepkörkezelési folyamatok használatát."
+      },
+      {
+        "title": "7. Megőrzés, archiválás és törlés",
+        "text": "Az adatokat addig őrizzük meg, ameddig szükséges a szolgáltatáshoz, szerződéses kötelezettségekhez, akadémiai nyilvántartásokhoz, biztonsági ellenőrzésekhez, viták rendezéséhez és jogi kötelezettségekhez.\n\nIntézményi kérésre vagy fiókbeállítás szerint az adatok törölhetők, anonimizálhatók vagy exportálhatók. A biztonsági mentések korlátozott ideig tartalmazhatnak adatokat, kizárólag helyreállítási, folytonossági és biztonsági célból."
+      },
+      {
+        "title": "8. Sütik és helyi tárhely",
+        "text": "Olyan sütiket és helyi tárhelyet használunk, amelyek szükségesek a bejelentkezéshez, munkamenethez, visszaélés-megelőzéshez, nyelvi és téma-beállításokhoz, valamint az alkalmazás alapműködéséhez. Ezeket nem használjuk adateladásra vagy harmadik féltől származó hirdetésekre.\n\nHa később további analitikai vagy marketingeszközök jelennek meg, azokat egyértelműen jelezzük, és csak a vonatkozó jogszabályoknak és hozzájárulási beállításoknak megfelelően használjuk."
+      },
+      {
+        "title": "9. Felhasználói jogok",
+        "text": "A vonatkozó jogtól függően joga lehet hozzáféréshez, helyesbítéshez, törléshez, korlátozáshoz, adathordozhatósághoz, tiltakozáshoz és hozzájárulás visszavonásához. Akadémiai adatok esetén az első kapcsolattartó általában az intézményi adminisztrátor.\n\nHa a kérés intézmény által kezelt adatra vonatkozik, a Tapiz Labs ésszerű technikai segítséget nyújt az intézménynek. Ha a kérés Tapiz Labs által kezelt adatra vonatkozik, ésszerű határidőn belül, a jogszabályok szerint kezeljük."
+      },
+      {
+        "title": "10. Nemzetközi adattovábbítás és megfelelés",
+        "text": "Az infrastruktúrától és az intézményi szerződéstől függően adatok több joghatóságban is kezelhetők. Országon vagy régión kívüli adattovábbítás esetén megfelelő szerződéses, technikai és szervezési garanciákat alkalmazunk.\n\nA Tapiz adatminimalizálásra, célhoz kötöttségre, ellenőrzött hozzáférésre és auditálhatóságra épül. Egyedi adatrezidencia, DPA, SLA vagy biztonsági igények külön szerződésben rögzíthetők."
+      },
+      {
+        "title": "11. Változások és kapcsolat",
+        "text": "Az irányelvet frissíthetjük új funkciók, adatkezelési változások, jogszabályi megfelelés vagy biztonsági eljárások fejlesztése miatt. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nAdatvédelmi, biztonsági vagy adatkérési ügyekben forduljon intézménye adminisztrátorához vagy a Tapiz Labs hivatalos támogatási csatornájához."
+      }
+    ],
+    "termsSections": [
+      {
+        "title": "1. Feltételek elfogadása",
+        "text": "A Tapiz LMS használatával, fiók létrehozásával, bejelentkezéssel vagy intézményi hozzáféréssel elfogadja ezeket a Felhasználási feltételeket. Ha nem fogadja el őket, ne használja a platformot.\n\nA feltételek a nyilvános weboldalra, alkalmazásra, adminisztrációs felületekre, QR-jelenlétre, ponttáblákra, riportokra, Tapiz Forms, Tapiz Docs és kapcsolódó szolgáltatásokra vonatkoznak."
+      },
+      {
+        "title": "2. Szerepkörök és felelősségek",
+        "text": "A Tapiz több szerepkört támogat, például hallgatókat, asszisztenseket, oktatókat és intézményi adminisztrátorokat. Minden szerepkör eltérő jogosultságokkal rendelkezik, és a felhasználó csak a számára kijelölt keretek között használhatja a platformot.\n\nAz intézmény felelős a szerepkörök megfelelő kiosztásáért, az identitás ellenőrzéséért, a bevitt akadémiai adatok pontosságáért és a rendszerből származó adatok alapján hozott belső döntésekért."
+      },
+      {
+        "title": "3. Fiókok, hitelesítés és biztonság",
+        "text": "A felhasználó felelős a belépési adatok védelméért, erős jelszó használatáért és a rendelkezésre álló biztonsági intézkedések aktiválásáért. Fiók megosztása, hozzáférés kölcsönadása vagy harmadik személy beléptetése nem megengedett.\n\nA Tapiz ideiglenesen korlátozhatja a hozzáférést visszaélés, jogosulatlan hozzáférés, megkerülési kísérlet, biztonsági kockázat vagy feltételszegés gyanúja esetén."
+      },
+      {
+        "title": "4. Megengedett használat",
+        "text": "A platform jogszerű oktatási, adminisztratív és intézményi célokra használható: jelenlét, pontozás, oktatási kommunikáció, anyagok kezelése, riportexport és analitika.\n\nTilos rendszertámadás, jogosulatlan adatkinyerés, más felhasználók zavarása, rosszindulatú kód bevitele, jogosultságok megkerülése, személyazonosság hamisítása vagy az akadémiai nyilvántartás integritásának veszélyeztetése."
+      },
+      {
+        "title": "5. Akadémiai integritás",
+        "text": "A Tapiz pontos és ellenőrizhető nyilvántartások támogatására készült. Hamis jelenlét, QR-kód megosztása, pontszám manipulálása, jogosulatlan eredménybevitel vagy adatmódosítás tilos.\n\nAz akadémiai szabályszegés következményeit az intézmény határozza meg saját szabályzata szerint. A Tapiz Labs technikai naplókat adhat át az intézménynek eseményellenőrzéshez, biztonsági elemzéshez vagy incidenskezeléshez."
+      },
+      {
+        "title": "6. Felhasználói és intézményi tartalom",
+        "text": "A felhasználók és intézmények megtartják jogaikat a tananyagok, dokumentumok, űrlapok, válaszok, megjegyzések és más feltöltött adatok felett. A Tapiz Labs nem szerzi meg ezek tulajdonjogát.\n\nA Tapiz Labs korlátozott jogot kap arra, hogy ezt a tartalmat kizárólag a szolgáltatás nyújtásához, alkalmazásbeli megjelenítéshez, riportokhoz, mentésekhez, támogatáshoz és technikai karbantartáshoz kezelje."
+      },
+      {
+        "title": "7. Elérhetőség és karbantartás",
+        "text": "A Tapiz Labs stabil, gyors és elérhető platformra törekszik. Tervezett karbantartás, átmeneti leállás, hálózati hiba, harmadik fél függősége vagy más esemény azonban befolyásolhatja az elérhetőséget.\n\nA tervezett karbantartást lehetőség szerint előre jelezzük. Külön SLA-vállalások csak intézményi megállapodás esetén érvényesek."
+      },
+      {
+        "title": "8. Előfizetések, csomagok és fizetés",
+        "text": "Bizonyos funkciók csak fizetős csomagban vagy intézményi szerződésben érhetők el. A csomagok, limitek, árak, próbaidőszakok és lemondási szabályok az alkalmazásban, ajánlatban vagy szerződésben szerepelnek.\n\nNem teljesített fizetés esetén a Tapiz Labs korlátozhatja a fizetős funkciókat, felfüggesztheti a megújítást vagy olvasási módba helyezheti a munkaterületet."
+      },
+      {
+        "title": "9. Integrációk és harmadik felek",
+        "text": "A Tapiz támogathat SSO, SAML, API, PDF/CSV/Excel export és intézményi rendszerekkel való kapcsolatokat. Az integrációk használata függhet az intézményi beállításoktól és harmadik felek szabályaitól.\n\nA Tapiz Labs nem felel az általa nem kontrollált harmadik fél szolgáltatásainak elérhetőségéért, biztonságáért vagy változásaiért, de törekszik a stabil és jól dokumentált integrációkra."
+      },
+      {
+        "title": "10. Szellemi tulajdon",
+        "text": "A Tapiz szoftvere, dizájnja, felülete, márkaelemei, dokumentációja, logói és technikai megoldásai a Tapiz Labs vagy licencadói tulajdonát képezik. Másolás, visszafejtés, továbbértékesítés vagy versengő termék létrehozása jogosulatlan hozzáférés alapján tilos.\n\nA feltételek korlátozott, visszavonható és át nem ruházható használati jogot adnak a szerepkör, csomag és intézményi megállapodás szerint."
+      },
+      {
+        "title": "11. Felelősség korlátozása",
+        "text": "A Tapiz technikai platform az oktatási folyamatokhoz. Az intézmény felel az akadémiai döntésekért, szabályzatok pontosságáért, pontszámok végső értelmezéséért, jelenléti döntésekért és hallgatói kommunikációért.\n\nA jog által megengedett mértékben a Tapiz Labs nem felel közvetett károkért, elmaradt haszonért, helytelen használatból eredő adatvesztésért, intézményi döntésekért vagy ésszerű kontrollján kívüli eseményekért."
+      },
+      {
+        "title": "12. Változások, megszüntetés és kapcsolat",
+        "text": "A Tapiz Labs frissítheti a feltételeket termékváltozás, új funkció, jogszabályváltozás vagy biztonsági eljárás fejlesztése miatt. A lényeges változásokat az alkalmazásban, emailben vagy nyilvános értesítésben jelezzük.\n\nFelhasználó vagy intézmény a csomag, szerződés és adatexport szabályai szerint megszüntetheti a használatot. Kérdés esetén forduljon a Tapiz Labs hivatalos támogatási csatornájához."
+      }
+    ],
+    "legalIntro": "Ezek a dokumentumok bemutatják, hogyan kezeli a Tapiz LMS az adatokat, hogyan használható a platform, és milyen kötelezettségek vonatkoznak a felhasználókra, oktatói csapatokra és intézményekre.",
+    "backToLanding": "Vissza a landingre",
+    "copyright": "© 2026 Tapiz LMS by Tapiz Labs | Minden jog fenntartva."
+  },
+  "workflow": {
+    "eyebrow": "Működés",
+    "title": "Kevesebb adminisztráció. Több átláthatóság.",
+    "description": "A Tapiz egyértelmű folyamattá kapcsolja az oktatási napot: alkalmak, jelenlét, pontok, anyagok és jelentések egy rendszerben maradnak.",
+    "steps": [
+      {
+        "title": "Az alkalom megnyílik",
+        "body": "Az asszisztens kiválasztja a tantárgyat, csoportot és tevékenységtípust az óra előtt."
+      },
+      {
+        "title": "Elindul a QR jel",
+        "body": "A kód időkorlátos, és az alkalomhoz valamint a felhasználóhoz kötött."
+      },
+      {
+        "title": "A hallgató igazolja a jelenlétet",
+        "body": "A beolvasás pár másodperc, a rendszer azonnal ellenőrzi az érvényességet."
+      },
+      {
+        "title": "A pontok frissülnek",
+        "body": "A ponttáblák és képletek összhangban maradnak az oktatási folyamattal."
+      },
+      {
+        "title": "Az analitika trendet mutat",
+        "body": "A tantárgy, csoport és hallgató valós időben frissülő nézetet kap."
+      },
+      {
+        "title": "Az audit nyomot őriz",
+        "body": "Minden módosítás látható marad a megbízható adminisztrációhoz."
+      }
+    ]
+  },
+  "operations": {
+    "eyebrow": "Operatív réteg",
+    "title": "Egy LMS öt különálló eszköz helyett",
+    "description": "A Tapiz kiveszi a kézi munkát a mindennapi oktatási folyamatokból: jelenlét, pontok, anyagok és jelentések egy rendszerként működnek.",
+    "cards": [
+      {
+        "title": "Alkalomterv",
+        "body": "A tantárgyak, csoportok és időbeosztás már az óra előtt összekapcsolódnak."
+      },
+      {
+        "title": "Jelenlét",
+        "body": "A változó QR csökkenti a linkmegosztást és a hamis bejelentkezést."
+      },
+      {
+        "title": "Pontozás",
+        "body": "Pontok, küszöbök és képletek ugyanabban a munkatérben maradnak."
+      },
+      {
+        "title": "Trendek",
+        "body": "Az asszisztens időben látja az eltéréseket."
+      }
+    ]
+  },
+  "ctaScale": {
+    "eyebrow": "Skálázási terv",
+    "title": "Készen áll szakokra, csapatokra és campusokra.",
+    "description": "A Tapiz stabil oktatási munkateret ad az intézményeknek: egyértelmű szerepkörökkel, biztonságos hitelesítéssel, megbízható exportokkal és kontrollált csapatközi bevezetéssel.",
+    "pillars": [
+      "Pilot indítás",
+      "Intézményi demó",
+      "Asszisztensi folyamat",
+      "Adatszoba",
+      "Skálázási terv"
+    ]
+  }
+}

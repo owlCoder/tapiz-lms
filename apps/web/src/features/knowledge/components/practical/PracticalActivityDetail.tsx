@@ -1,0 +1,251 @@
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { qk } from "../../../../shared/queryKeys";
+import { practicalService } from "@tapizlabs/sdk/knowledge";
+import { Button } from "@tapizlabs/ui";
+import { ConfirmDialog } from "@tapizlabs/ui";
+import { SidePanel } from "@tapizlabs/ui";
+import { PostEditor } from "../../../posts/components/PostEditor";
+import { Skeleton } from "@tapizlabs/ui";
+import * as Icon from "@tapizlabs/ui";
+import { PracticalActivityDetailSkeleton, SubmissionRow, formatBytes, formatDate, isJsonContent } from "./practical-activity-detail";
+
+interface PracticalActivityDetailProps {
+  activityId: number;
+  subjectId: number;
+}
+
+export function PracticalActivityDetail({ activityId, subjectId }: PracticalActivityDetailProps) {
+  const { t } = useTranslation("knowledge");
+  const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [confirmDeleteAttId, setConfirmDeleteAttId] = useState<number | null>(null);
+  const [gradingId, setGradingId] = useState<number | null>(null);
+  const [submissionsOpen, setSubmissionsOpen] = useState(false);
+
+  const { data: activity, isLoading } = useQuery({
+    queryKey: qk.practicalActivity(activityId),
+    queryFn: () => practicalService.get(activityId).then((response) => response.data),
+  });
+
+  const { data: submissions = [], isLoading: subsLoading } = useQuery({
+    queryKey: qk.practicalSubmissions(activityId),
+    queryFn: () => practicalService.getAllSubmissions(activityId).then((response) => response.data),
+  });
+
+  const uploadMutation = useMutation({
+    mutationFn: (file: File) => practicalService.uploadAttachment(activityId, file),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivity(activityId) });
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+    },
+  });
+
+  const deleteAttachmentMutation = useMutation({
+    mutationFn: (attachmentId: number) => practicalService.deleteAttachment(activityId, attachmentId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivity(activityId) });
+      queryClient.invalidateQueries({ queryKey: qk.practicalActivities(subjectId) });
+      setConfirmDeleteAttId(null);
+    },
+  });
+
+  const downloadAttachmentMutation = useMutation({
+    mutationFn: (attachmentId: number) =>
+      practicalService.getAttachmentDownloadUrl(attachmentId).then((response) => response.data.url),
+    onSuccess: (url) => window.open(url, "_blank"),
+  });
+
+  const downloadSubmissionFileMutation = useMutation({
+    mutationFn: (fileId: number) => practicalService.getFileDownloadUrl(fileId).then((response) => response.data.url),
+    onSuccess: (url) => window.open(url, "_blank"),
+  });
+
+  if (isLoading) return <PracticalActivityDetailSkeleton />;
+  if (!activity) return null;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <div className="mb-1 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-txt-1">{activity.title}</h3>
+          <span className="border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
+            {activity.activityType}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-4 text-xs text-txt-4">
+          <span>
+            {t("practical.visibleFrom")} {formatDate(activity.visibleFrom)}
+          </span>
+          <span>
+            {t("practical.uploadRange", {
+              from: formatDate(activity.uploadsOpenAt),
+              to: formatDate(activity.uploadsCloseAt),
+            })}
+          </span>
+          <span>{t("practical.maxSize", { size: activity.maxFileSizeMb })}</span>
+        </div>
+        {activity.description &&
+          (isJsonContent(activity.description) ? (
+            <div className="mt-2">
+              <PostEditor content={activity.description} onChange={() => {}} readOnly />
+            </div>
+          ) : (
+            <p className="mt-2 whitespace-pre-wrap text-sm text-txt-2">{activity.description}</p>
+          ))}
+      </div>
+
+      <div>
+        <div className="mb-2 flex items-center justify-between">
+          <p className="text-xs font-semibold text-txt-3">
+            {t("practical.taskFiles", { count: activity.attachments.length })}
+          </p>
+          <div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              className="hidden"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) uploadMutation.mutate(file);
+                event.target.value = "";
+              }}
+            />
+            <Button
+              size="xs"
+              variant="ghost"
+              icon={<Icon.Plus size={12} />}
+              loading={uploadMutation.isPending}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {t("practical.addFile")}
+            </Button>
+          </div>
+        </div>
+
+        {activity.attachments.length === 0 ? (
+          <p className="border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
+            {t("practical.noAttachments")}
+          </p>
+        ) : (
+          <div className="space-y-1">
+            {activity.attachments.map((attachment) => (
+              <div
+                key={attachment.id}
+                className="flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
+              >
+                <div>
+                  <p className="text-xs font-medium text-txt-1">{attachment.fileName}</p>
+                  <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
+                </div>
+                <div className="flex gap-1.5">
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    icon={<Icon.Download size={12} />}
+                    loading={downloadAttachmentMutation.isPending}
+                    onClick={() => downloadAttachmentMutation.mutate(attachment.id)}
+                    title={t("practical.downloadTitle")}
+                  />
+                  <Button
+                    size="xs"
+                    variant="outline-danger"
+                    icon={<Icon.Trash size={12} />}
+                    onClick={() => setConfirmDeleteAttId(attachment.id)}
+                    title={t("practical.deleteFileTitle")}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between border border-border-hi bg-ink-300 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+            <Icon.FileText size={15} className="text-primary-300" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-txt-1">{t("practical.submissions", { count: submissions.length })}</p>
+            <p className="text-xs text-txt-4">{t("practical.submissionsTitle")}</p>
+          </div>
+        </div>
+        <Button
+          size="sm"
+          variant="secondary"
+          className="whitespace-nowrap"
+          icon={<Icon.ChevronRight size={13} />}
+          onClick={() => setSubmissionsOpen(true)}
+        >
+          {t("practical.open")}
+        </Button>
+      </div>
+
+      <SidePanel
+        isOpen={submissionsOpen}
+        onClose={() => setSubmissionsOpen(false)}
+        title={t("practical.submissionsTitle")}
+        subtitle={t("practical.submissions", { count: submissions.length })}
+        width="lg"
+        icon={<Icon.FileText size={18} className="text-primary-300" />}
+        closeLabel={t("practical.cancel")}
+      >
+        {subsLoading ? (
+          <div className="space-y-2 animate-pulse">
+            {[0, 1, 2].map((index) => (
+              <div
+                key={index}
+                className="border border-border-hi bg-ink-300 px-4 py-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="space-y-1.5">
+                    <Skeleton className="h-4 w-36" />
+                    <Skeleton className="h-3 w-20" />
+                  </div>
+                  <Skeleton className="h-6 w-14" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : submissions.length === 0 ? (
+          <p className="border border-dashed border-border-hi py-4 text-center text-xs text-txt-4">
+            {t("practical.noSubmissions")}
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {submissions.map((submission) => (
+              <SubmissionRow
+                key={submission.id}
+                submission={submission}
+                isGrading={gradingId === submission.id}
+                onStartGrade={() => setGradingId(submission.id)}
+                onCancelGrade={() => setGradingId(null)}
+                onGraded={() => {
+                  queryClient.invalidateQueries({ queryKey: qk.practicalSubmissions(activityId) });
+                  setGradingId(null);
+                }}
+                onDownloadFile={(fileId) => downloadSubmissionFileMutation.mutate(fileId)}
+              />
+            ))}
+          </div>
+        )}
+      </SidePanel>
+
+      {confirmDeleteAttId !== null && (
+        <ConfirmDialog
+          title={t("practical.deleteFileConfirmTitle")}
+          description={t("practical.deleteFileConfirmDesc")}
+          confirmLabel={t("practical.delete")}
+          danger
+          icon={<Icon.Trash size={16} />}
+          loading={deleteAttachmentMutation.isPending}
+          onConfirm={() => deleteAttachmentMutation.mutate(confirmDeleteAttId)}
+          onCancel={() => setConfirmDeleteAttId(null)}
+        />
+      )}
+    </div>
+  );
+}
+

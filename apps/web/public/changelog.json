@@ -1,0 +1,486 @@
+[
+  {
+    "version": "26.6.20",
+    "date": "2026-06-20",
+    "tag": "release",
+    "changes": [
+      {
+        "key": "v26_6_20_invoice_icon",
+        "type": "improved"
+      },
+      {
+        "key": "v26_6_20_license_institution_name",
+        "type": "improved"
+      },
+      {
+        "key": "v26_6_20_license_details",
+        "type": "new"
+      },
+      {
+        "key": "v26_6_20_invoice_license_feedback",
+        "type": "improved"
+      },
+      {
+        "key": "v26_6_20_invoice_pdf_totals",
+        "type": "fix"
+      }
+    ]
+  },
+  {
+    "version": "26.6.11",
+    "date": "2026-06-11",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_6_11_plan_definitions"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_11_plan_admin_ui"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_11_super_admin_nav"
+      }
+    ]
+  },
+  {
+    "version": "26.6.7",
+    "date": "2026-06-07",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_6_7_license_center"
+      },
+      {
+        "type": "new",
+        "key": "v26_6_7_license_activation"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_7_plan_catalog"
+      },
+      {
+        "type": "new",
+        "key": "v26_6_7_license_email"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_7_db_bootstrap"
+      }
+    ]
+  },
+  {
+    "version": "26.6.3",
+    "date": "2026-06-05",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_6_3_documents_rich_editor"
+      },
+      {
+        "type": "new",
+        "key": "v26_6_3_documents_pages"
+      },
+      {
+        "type": "new",
+        "key": "v26_6_3_documents_live_header_footer"
+      },
+      {
+        "type": "new",
+        "key": "v26_6_3_documents_table_picker"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_3_documents_white_page"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_3_documents_nav"
+      },
+      {
+        "type": "fix",
+        "key": "v26_6_3_documents_lease_refresh"
+      }
+    ]
+  },
+  {
+    "version": "26.6.2",
+    "date": "2026-06-02",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "improved",
+        "key": "v26_6_2_scoresheet_filter_redesign"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_2_form_panel_consistency"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_2_knowledge_action_menus"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_2_dashboard_polish"
+      },
+      {
+        "type": "fix",
+        "key": "v26_6_2_assistant_institution_routes"
+      },
+      {
+        "type": "fix",
+        "key": "v26_6_2_fm_module_grid"
+      }
+    ]
+  },
+  {
+    "version": "26.6.1",
+    "date": "2026-06-01",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "improved",
+        "key": "v26_6_1_attendance_pagination"
+      },
+      {
+        "type": "new",
+        "key": "v26_6_1_attendance_export_dialog"
+      },
+      {
+        "type": "improved",
+        "key": "v26_6_1_attendance_buffer_ttl"
+      },
+      {
+        "type": "fix",
+        "key": "v26_6_1_flush_protected"
+      }
+    ]
+  },
+  {
+    "version": "26.5.25",
+    "date": "2026-05-26",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "fix",
+        "key": "v26_5_25_faculty_logo_dashboard"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_25_logo_kpi_card"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_25_logo_responsive_text"
+      },
+      {
+        "type": "fix",
+        "key": "v26_5_25_auth_missing_translations"
+      }
+    ]
+  },
+  {
+    "version": "26.5.23",
+    "date": "2026-05-23",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_5_23_public_material_link"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_form_response_stats"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_sheet_lock"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_assistant_todos"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_student_progress"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_quiz_question_stats"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_question_tags"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_faculty_logo"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_23_uptime_graph"
+      }
+    ]
+  },
+  {
+    "version": "26.5.22",
+    "date": "2026-05-22",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_5_22_qr_login"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_22_qr_icons_tabs"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_22_navbar_icons"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_22_dark_tabs"
+      },
+      {
+        "type": "fix",
+        "key": "v26_5_22_mobile_drawer_icons"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_22_lang_short"
+      }
+    ]
+  },
+  {
+    "version": "26.5.18",
+    "date": "2026-05-18",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_5_18_about_section"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_18_mobile_menu_anim"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_18_nav_icons"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_18_pricing_order"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_18_hero_anim"
+      },
+      {
+        "type": "fix",
+        "key": "v26_5_18_long_subject_name"
+      },
+      {
+        "type": "fix",
+        "key": "v26_5_18_horizontal_scroll"
+      }
+    ]
+  },
+  {
+    "version": "26.5.16",
+    "date": "2026-05-16",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_5_16_landing_redesign"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_16_product_menu"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_16_status_page"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_16_changelog_page"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_16_legal_dialogs"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_16_mobile_menu"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_16_features_tabs"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_16_header_footer"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_16_scroll_reveal"
+      },
+      {
+        "type": "fix",
+        "key": "v26_5_16_serbian_chars"
+      }
+    ]
+  },
+  {
+    "version": "26.5.10",
+    "date": "2026-05-10",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_5_10_feature_cards"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_10_stats"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_10_card_hover"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_10_brand_name"
+      },
+      {
+        "type": "fix",
+        "key": "v26_5_10_logo_color"
+      }
+    ]
+  },
+  {
+    "version": "26.5.4",
+    "date": "2026-05-04",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_5_4_knowledge_quizzes"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_4_question_banks"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_4_practical_tasks"
+      },
+      {
+        "type": "new",
+        "key": "v26_5_4_posts"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_4_admin_confirm"
+      },
+      {
+        "type": "improved",
+        "key": "v26_5_4_archive_restore"
+      },
+      {
+        "type": "fix",
+        "key": "v26_5_4_quiz_answers"
+      }
+    ]
+  },
+  {
+    "version": "26.4.22",
+    "date": "2026-04-22",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_4_22_2fa"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_22_backup_codes"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_22_sessions"
+      },
+      {
+        "type": "improved",
+        "key": "v26_4_22_qr_refresh"
+      },
+      {
+        "type": "fix",
+        "key": "v26_4_22_2fa_feedback"
+      }
+    ]
+  },
+  {
+    "version": "26.4.15",
+    "date": "2026-04-15",
+    "tag": "release",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_4_15_session_compare"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_15_subject_compare"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_15_student_trend"
+      },
+      {
+        "type": "improved",
+        "key": "v26_4_15_absence_pdf"
+      },
+      {
+        "type": "fix",
+        "key": "v26_4_15_filters_persist"
+      }
+    ]
+  },
+  {
+    "version": "26.4.10",
+    "date": "2026-04-10",
+    "tag": "beta",
+    "changes": [
+      {
+        "type": "new",
+        "key": "v26_4_10_launch"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_10_qr_attendance"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_10_scoresheets"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_10_analytics"
+      },
+      {
+        "type": "new",
+        "key": "v26_4_10_roles"
+      }
+    ]
+  }
+]

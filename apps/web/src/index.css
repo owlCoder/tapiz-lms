@@ -1,0 +1,548 @@
+@import "tailwindcss";
+@import "@tapizlabs/ui/theme.css";
+@import "@tapizlabs/ui/tailwind-theme.css";
+@import "./css/login-form.css";
+@import "./css/news.css";
+@import "./css/admin-tables.css";
+@import "./features/landing/styles/effects.css";
+
+@source "./**/*.{ts,tsx}";
+
+/* Theme is toggled via the `dark` class on <html> (see theme.css token swaps),
+   so bind Tailwind's `dark:` variant to that class instead of the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+}
+
+.page-header:has(+ .app-info-banner) {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+:where(div:has(> .page-header):has(+ .app-info-banner)) > .page-header {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.page-header + .app-info-banner,
+:where(div:has(> .page-header)) + .app-info-banner {
+  margin-top: 0.5rem;
+}
+
+/* Tapiz UI framework polish overrides
+   Keep the local app theme as the source of truth while consuming @tapizlabs/ui. */
+:root {
+  --tapiz-bg-page: var(--color-ink-000);
+  --tapiz-bg-canvas: var(--color-ink-000);
+  --tapiz-bg-surface: var(--color-ink-100);
+  --tapiz-bg-surface-raised: var(--color-ink-200);
+  --tapiz-bg-surface-muted: var(--color-ink-100);
+  --tapiz-border-subtle: color-mix(in srgb, var(--color-border) 72%, transparent);
+  --tapiz-border-strong: var(--color-border-hi);
+  --tapiz-text-primary: var(--color-txt-1);
+  --tapiz-text-secondary: var(--color-txt-2);
+  --tapiz-text-muted: var(--color-txt-3);
+  --tapiz-accent: var(--color-primary-300);
+  --tapiz-accent-hover: var(--color-primary-400);
+  --tapiz-accent-soft: color-mix(in srgb, var(--color-primary-300) 13%, transparent);
+  --tapiz-accent-contrast: var(--color-ink-000);
+  --chart-grid-color: rgba(100, 116, 139, 0.16);
+  --chart-axis-color: rgba(71, 85, 105, 0.56);
+}
+
+html.dark {
+  --chart-grid-color: rgba(148, 163, 184, 0.12);
+  --chart-axis-color: rgba(148, 163, 184, 0.62);
+}
+
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+}
+
+/* The theme-switching transition guard now ships in @tapizlabs/ui >= 0.2.4 (theme.css). */
+
+/* Softer information banners. The previous border was too bright in dark mode and too weak in light mode. */
+.app-info-banner,
+[class*="InfoBanner"],
+:where(.tapiz-info-banner) {
+  border-color: color-mix(in srgb, var(--color-primary-300) 42%, var(--color-border)) !important;
+  background: color-mix(in srgb, var(--color-primary-300) 7%, var(--color-ink-100)) !important;
+  color: var(--color-primary-300) !important;
+}
+
+html:not(.dark) .app-info-banner,
+html:not(.dark) [class*="InfoBanner"],
+html:not(.dark) :where(.tapiz-info-banner) {
+  border-color: color-mix(in srgb, var(--color-primary-600, #0f7f98) 36%, var(--color-border-hi)) !important;
+  background: color-mix(in srgb, var(--color-primary-300) 10%, white) !important;
+  color: var(--color-primary-700, #075c70) !important;
+}
+
+.kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.faculty-logo {
+  opacity: 0.88;
+  filter: contrast(1.1);
+}
+
+html.dark .faculty-logo {
+  opacity: 0.9;
+  filter: invert(1) grayscale(1) contrast(1.2) brightness(1.15);
+}
+
+html:not(.dark) .faculty-logo {
+  opacity: 0.86;
+  filter: grayscale(1) contrast(1.15) brightness(0.9);
+}
+
+/* Toast iz @tapizlabs/ui je blizu ivice; lokalno ga odmičemo radi boljeg app layout-a. */
+.pointer-events-none.fixed.z-9999.flex.justify-center {
+  bottom: 28px !important;
+  left: 16px !important;
+  right: 16px !important;
+  top: auto !important;
+}
+
+@media (min-width: 768px) {
+  .pointer-events-none.fixed.z-9999.flex.justify-center {
+    bottom: auto !important;
+    left: auto !important;
+    right: 32px !important;
+    top: 32px !important;
+    justify-content: flex-end !important;
+  }
+}
+
+/* Brand button signature (cross-product standard, see DESIGN.md §7):
+   primary & secondary are FLAT at rest and reveal a signal-colored offset edge
+   on the bottom + right only on hover. No even ring, no glow, no translate lift.
+   Applies app-wide; landing (.lp-page) and auth (.auth-page) define identical
+   scoped rules of their own. */
+.btn-primary,
+button.btn-primary,
+a.btn-primary,
+.btn-secondary,
+button.btn-secondary,
+a.btn-secondary {
+  box-shadow: none;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.btn-primary:hover,
+button.btn-primary:hover,
+a.btn-primary:hover,
+.btn-secondary:hover,
+button.btn-secondary:hover,
+a.btn-secondary:hover {
+  transform: none;
+  box-shadow: 4px 4px 0 0 var(--color-signal-400);
+}
+
+.btn-primary:active,
+button.btn-primary:active,
+a.btn-primary:active {
+  transform: none;
+  box-shadow: 2px 2px 0 0 var(--color-signal-400);
+}
+
+/* Make scrollbars fit the brutal/enterprise UI instead of the browser default. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary-300) 72%, var(--color-txt-3)) var(--color-ink-100);
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-ink-100);
+  border-left: 1px solid var(--color-border);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary-300) 70%, var(--color-txt-3));
+  border: 3px solid var(--color-ink-100);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-300);
+}
+
+/* Slim, unobtrusive scrollbar for dense data grids (scoresheet): the floating
+   arrow buttons handle navigation, so the bar stays thin and only the thumb shows. */
+.sheet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary-300) 55%, transparent) transparent;
+}
+
+.sheet-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sheet-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border: none;
+}
+
+.sheet-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary-300) 45%, transparent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+.sheet-scroll:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary-300) 75%, transparent);
+  background-clip: padding-box;
+}
+
+/* Desktop sidebar nav: scrollable but no visible scrollbar (the cyan 12px bar
+   looks heavy against the nav). Scrolling still works via wheel/trackpad. */
+.nav-scroll {
+  scrollbar-width: none; /* Firefox */
+}
+
+.nav-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Landing readability fixes for both themes. */
+.tapiz-landing-shell {
+  background:
+    radial-gradient(circle at 16% 0%, color-mix(in srgb, var(--color-primary-300) 16%, transparent), transparent 32rem),
+    radial-gradient(circle at 86% 4%, color-mix(in srgb, var(--color-signal-400) 10%, transparent), transparent 28rem),
+    var(--color-ink-000);
+  color: var(--color-txt-1);
+}
+
+.tapiz-landing-shell :is(h1, h2, h3, h4, .tapiz-heading) {
+  color: var(--color-txt-1) !important;
+}
+
+.tapiz-landing-shell p,
+.tapiz-landing-shell .tapiz-description {
+  color: var(--color-txt-2);
+}
+
+.tapiz-landing-nav a {
+  color: inherit;
+}
+
+.tapiz-landing-shell .tapiz-hero,
+.tapiz-landing-shell [class*="hero"] {
+  color: var(--color-txt-1);
+}
+
+/* Sidebar brand title should stay readable on light theme. */
+html:not(.dark) aside .font-display,
+html:not(.dark) aside [class*="DesktopSidebarBrand"] {
+  color: var(--color-txt-1);
+}
+
+:root {
+  --tapiz-shadow-brutal: 4px 4px 0 var(--color-signal-400);
+  --tapiz-shadow-brutal-lg: 8px 8px 0 var(--color-signal-400);
+}
+
+html.dark {
+  --tapiz-shadow-brutal: 4px 4px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
+  --tapiz-shadow-brutal-lg: 8px 8px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
+}
+
+/* Additional UI polish after landing refresh */
+.tapiz-landing-shell {
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-primary-300) 14%, transparent), transparent 30rem),
+    radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--color-signal-400) 10%, transparent), transparent 28rem),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ink-100) 38%, transparent), transparent 14rem),
+    var(--color-ink-000);
+}
+
+html:not(.dark) .tapiz-landing-shell {
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-primary-300) 12%, white), transparent 28rem),
+    radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--color-signal-400) 8%, white), transparent 24rem),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-primary-300) 4%, white), white 14rem),
+    white;
+}
+
+.tapiz-landing-nav {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+.tapiz-landing-shell .kicker {
+  color: var(--color-primary-300);
+}
+
+.tapiz-landing-shell table th {
+  color: var(--color-txt-1);
+}
+
+.tapiz-landing-shell table td {
+  vertical-align: top;
+}
+
+.tapiz-landing-shell .tapiz-button,
+.tapiz-landing-shell .btn-primary {
+  box-shadow: var(--tapiz-shadow-brutal);
+}
+
+.skeleton,
+[aria-hidden="true"].skeleton {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) aside [class*="DesktopSidebarBrand"] .kicker,
+html:not(.dark) aside [class*="DesktopSidebarBrand"] [class*="text-txt-1"] {
+  color: var(--color-txt-1) !important;
+}
+
+/* Legacy utility compatibility layer
+   A lot of older screens still used Tailwind gray/white/primary utilities directly.
+   This maps the most common legacy utility classes back to Tapiz tokens so the whole app
+   stays consistent while the source components are gradually migrated. */
+html.dark .bg-white,
+html.dark .bg-gray-50,
+html.dark .bg-gray-100,
+html.dark [class*="bg-white/"],
+html.dark [class*="bg-gray-50"],
+html.dark [class*="bg-gray-100"] {
+  background-color: var(--color-ink-100) !important;
+}
+
+html.dark .bg-gray-200,
+html.dark .bg-gray-300,
+html.dark [class*="bg-gray-200"],
+html.dark [class*="bg-gray-300"] {
+  background-color: var(--color-ink-200) !important;
+}
+
+html.dark .border-white,
+html.dark .border-gray-50,
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark [class*="border-white"],
+html.dark [class*="border-gray-100"],
+html.dark [class*="border-gray-200"],
+html.dark [class*="border-gray-300"] {
+  border-color: var(--color-border) !important;
+}
+
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-gray-700,
+html.dark [class*="text-gray-900"],
+html.dark [class*="text-gray-800"],
+html.dark [class*="text-gray-700"] {
+  color: var(--color-txt-1) !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-500,
+html.dark [class*="text-gray-600"],
+html.dark [class*="text-gray-500"] {
+  color: var(--color-txt-2) !important;
+}
+
+html.dark .text-gray-400,
+html.dark .text-gray-300,
+html.dark [class*="text-gray-400"],
+html.dark [class*="text-gray-300"] {
+  color: var(--color-txt-3) !important;
+}
+
+html.dark .bg-primary-50,
+html.dark .bg-primary-100,
+html.dark [class*="bg-primary-50"],
+html.dark [class*="bg-primary-100"] {
+  background-color: color-mix(in srgb, var(--color-primary-300) 10%, var(--color-ink-100)) !important;
+}
+
+html.dark .border-primary-100,
+html.dark .border-primary-200,
+html.dark [class*="border-primary-100"],
+html.dark [class*="border-primary-200"] {
+  border-color: color-mix(in srgb, var(--color-primary-300) 28%, var(--color-border)) !important;
+}
+
+html.dark .text-primary-700,
+html.dark .text-primary-600,
+html.dark .text-primary-500,
+html.dark [class*="text-primary-700"],
+html.dark [class*="text-primary-600"],
+html.dark [class*="text-primary-500"] {
+  color: var(--color-primary-300) !important;
+}
+
+html:not(.dark) .bg-primary-50,
+html:not(.dark) [class*="bg-primary-50"] {
+  background-color: color-mix(in srgb, var(--color-primary-300) 8%, white) !important;
+}
+
+html:not(.dark) .bg-primary-100,
+html:not(.dark) [class*="bg-primary-100"] {
+  background-color: color-mix(in srgb, var(--color-primary-300) 14%, white) !important;
+}
+
+html:not(.dark) .border-primary-100,
+html:not(.dark) .border-primary-200,
+html:not(.dark) [class*="border-primary-100"],
+html:not(.dark) [class*="border-primary-200"] {
+  border-color: color-mix(in srgb, var(--color-primary-300) 28%, var(--color-border)) !important;
+}
+
+/* Standard tab styling for older custom tabs. */
+:is(.bg-gray-100, .dark\:bg-gray-800) > button {
+  border-radius: 0.5rem;
+}
+
+html.dark :is(.bg-gray-100, .dark\:bg-gray-800) > button[class*="shadow-sm"] {
+  background: var(--color-ink-200) !important;
+  color: var(--color-txt-1) !important;
+}
+
+/* Older white cards/rows inside data-heavy modules should feel like Tapiz surfaces in dark mode. */
+html.dark :is(.card, .modal-panel, .drawer-panel) .bg-white,
+html.dark :is(table, [role="table"]) .bg-white,
+html.dark :is(.overflow-x-auto, .overflow-y-auto) .bg-white {
+  background-color: var(--color-ink-100) !important;
+}
+
+/* Softer app-wide skeletons regardless of local implementation. */
+.animate-pulse :is(.bg-gray-100, .bg-gray-200, .bg-primary-50, .bg-primary-100),
+:is(.bg-gray-100, .bg-gray-200, .bg-primary-50, .bg-primary-100).animate-pulse {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--color-txt-3) 10%, var(--color-ink-100)) 25%,
+    color-mix(in srgb, var(--color-primary-300) 12%, var(--color-ink-200)) 50%,
+    color-mix(in srgb, var(--color-txt-3) 10%, var(--color-ink-100)) 75%) !important;
+  background-size: 800px 100% !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Inputs and select controls from older screens should keep the token surface. */
+html.dark input.bg-white,
+html.dark select.bg-white,
+html.dark textarea.bg-white,
+html.dark input[class*="bg-white"],
+html.dark select[class*="bg-white"],
+html.dark textarea[class*="bg-white"] {
+  background-color: var(--color-ink-100) !important;
+  color: var(--color-txt-1) !important;
+  border-color: var(--color-border) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.tapiz-faq-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  transition: transform 220ms ease, color 220ms ease;
+}
+
+.tapiz-faq-plus.is-open {
+  transform: rotate(45deg);
+  color: var(--color-primary-300);
+}
+
+.tapiz-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 260ms ease, opacity 220ms ease;
+}
+
+.tapiz-faq-answer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.tapiz-back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border: 1px solid var(--color-border-hi);
+  background: color-mix(in srgb, var(--color-ink-100) 82%, transparent);
+  color: var(--color-txt-1);
+  box-shadow: var(--tapiz-shadow-brutal);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
+  backdrop-filter: blur(12px);
+}
+
+.tapiz-back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tapiz-back-to-top:hover {
+  border-color: var(--color-primary-300);
+}
+
+.tapiz-step-card,
+.tapiz-faq-item {
+  transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
+}
+
+.tapiz-step-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-hi);
+}
+
+/* Landing v6 shared control sizing. */
+.tapiz-back-to-top {
+  width: 2.35rem !important;
+  height: 2.35rem !important;
+  right: 1.15rem !important;
+  bottom: 1.15rem !important;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--color-primary-300) 34%, var(--color-border-hi)) !important;
+}
+
+.tapiz-back-to-top svg {
+  width: 0.85rem !important;
+  height: 0.85rem !important;
+}

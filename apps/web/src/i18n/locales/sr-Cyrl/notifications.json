@@ -1,0 +1,30 @@
+{
+  "bell": {
+    "title": "Обавештења",
+    "new": "ново",
+    "markAll": "Означи све",
+    "empty": "Нема нових обавештења"
+  },
+  "modal": {
+    "title": "Слање обавештења",
+    "noSubjects": "Нема активних предмета.",
+    "subjectLabel": "Предмет",
+    "recipientLabel": "Прималац",
+    "allStudents": "Сви уписани студенти",
+    "individual": "Појединачно",
+    "searchStudents": "Претражи студенте...",
+    "loadingStudents": "Учитавање...",
+    "noStudents": "Нема студената.",
+    "messageLabel": "Порука",
+    "messagePlaceholder": "Текст обавештења...",
+    "charCount": "{{count}} / 500",
+    "sendError": "Грешка при слању. Покушајте поново.",
+    "successTitle": "Обавештење послато",
+    "successMessage": "Примљено: {{count}} {{label}}",
+    "cancel": "Одустани",
+    "send": "Пошаљи",
+    "close": "Затвори",
+    "studentLabel_one": "студент",
+    "studentLabel_other": "студената"
+  }
+}

@@ -1,0 +1,147 @@
+import type { TFunction } from "i18next";
+import type { NavEntry } from "../types/NavItem";
+import { Icons, SectionIcons } from "@tapizlabs/ui";
+import { LicenseIcon } from "../features/license/components/LicenseIcon";
+
+export function getStudentNav(t: TFunction): NavEntry[] {
+  return [
+    { kind: "item", item: { label: t("nav.overview"), to: "/dashboard", icon: Icons.home } },
+    {
+      kind: "group",
+      group: {
+        key: "nastava", label: t("nav.teaching"), icon: SectionIcons.nastavaS,
+        items: [
+          { label: t("nav.calendar"),  to: "/dashboard/calendar", icon: Icons.calendarAlt },
+          { label: t("nav.myPoints"), to: "/dashboard/grades",   icon: Icons.grades },
+        ],
+      },
+    },
+    {
+      kind: "group",
+      group: {
+        key: "evidencija", label: t("nav.attendance"), icon: SectionIcons.evidencijaS,
+        items: [
+          { label: t("nav.scanQr"), to: "/dashboard/scan", icon: Icons.scan },
+        ],
+      },
+    },
+  ];
+}
+
+export function getSuperAdminNav(t: TFunction): NavEntry[] {
+  return [
+    { kind: "item", item: { label: t("nav.home"), to: "/super-admin", icon: Icons.home } },
+    {
+      kind: "group",
+      group: {
+        key: "institucije", label: t("nav.universities"), icon: Icons.university,
+        items: [
+          { label: t("nav.universities"), to: "/super-admin/universities", icon: Icons.university },
+          { label: t("nav.faculties"),    to: "/super-admin/faculties",    icon: Icons.clipboard },
+          { label: t("nav.departments"),  to: "/super-admin/departments",  icon: Icons.grid },
+        ],
+      },
+    },
+    {
+      kind: "group",
+      group: {
+        key: "korisnici", label: t("nav.users"), icon: SectionIcons.studenti,
+        items: [
+          { label: t("nav.assistants"), to: "/super-admin/assistants", icon: Icons.users },
+          { label: t("nav.students"),   to: "/super-admin/students",   icon: Icons.userCheck },
+          { label: t("nav.managers"),   to: "/super-admin/managers",   icon: Icons.fm },
+        ],
+      },
+    },
+    {
+      kind: "group",
+      group: {
+        key: "pretplata", label: t("nav.licenses"), icon: LicenseIcon({ size: 13 }),
+        items: [
+          { label: t("nav.licenses"), to: "/super-admin/licenses", icon: LicenseIcon({ size: 16 }) },
+          { label: t("nav.plans"),    to: "/super-admin/plans",    icon: Icons.grid },
+          { label: t("nav.billing"),  to: "/super-admin/billing",  icon: Icons.receipt },
+        ],
+      },
+    },
+    { kind: "item", item: { label: t("nav.news"),  to: "/super-admin/news",  icon: Icons.fileText } },
+    { kind: "item", item: { label: t("nav.audit"), to: "/super-admin/audit", icon: Icons.history } },
+  ];
+}
+
+export function getFacultyManagerNav(t: TFunction): NavEntry[] {
+  return [
+    { kind: "item", item: { label: t("nav.home"),          to: "/faculty-manager",               icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.assistants"),    to: "/faculty-manager/assistants",    icon: Icons.users } },
+    { kind: "item", item: { label: t("nav.students"),      to: "/faculty-manager/students",      icon: Icons.userCheck } },
+    { kind: "item", item: { label: t("nav.departments"),   to: "/faculty-manager/departments",   icon: Icons.grid } },
+    { kind: "item", item: { label: t("nav.studyPrograms"), to: "/faculty-manager/study-programs", icon: Icons.book } },
+    { kind: "item", item: { label: t("nav.license", { defaultValue: "Licenca" }), to: "/faculty-manager/license", icon: LicenseIcon({ size: 16 }) } },
+    { kind: "item", item: { label: t("nav.audit"),         to: "/faculty-manager/audit",         icon: Icons.history } },
+  ];
+}
+
+export function getAssistantNav(t: TFunction): NavEntry[] {
+  return [
+    { kind: "item", item: { label: t("nav.home"),  to: "/assistant",       icon: Icons.home } },
+    { kind: "item", item: { label: t("nav.todos"), to: "/assistant/todos", icon: Icons.todos } },
+
+    {
+      kind: "group",
+      group: {
+        key: "studenti", label: t("nav.students"), icon: SectionIcons.studenti,
+        items: [
+          { label: t("nav.students"),  to: "/assistant/students",       icon: Icons.users },
+          { label: t("nav.activity"),  to: "/assistant/students/trend", icon: Icons.activity, requiredFeature: "analytics" },
+        ],
+      },
+    },
+
+    {
+      kind: "group",
+      group: {
+        key: "nastava", label: t("nav.teaching"), icon: SectionIcons.nastava,
+        items: [
+          { label: t("nav.subjects"),   to: "/assistant/subjects",     icon: Icons.book },
+          { label: t("nav.sessions"),   to: "/assistant/sessions",     icon: Icons.calendar },
+          { label: t("nav.scoresheets"), to: "/assistant/score-sheets", icon: Icons.table },
+          { label: t("nav.posts"),      to: "/assistant/posts",        icon: Icons.postClipboard, requiredFeature: "posts" },
+          { label: t("nav.materials"),  to: "/assistant/materials",    icon: Icons.layers,      requiredFeature: "materials" },
+          { label: t("nav.knowledge"),  to: "/assistant/knowledge",    icon: Icons.checkSquare, requiredFeature: "quizzes" },
+          { label: t("nav.officeHours"), to: "/assistant/office-hours", icon: Icons.officeHours },
+        ],
+      },
+    },
+
+    {
+      kind: "group",
+      group: {
+        key: "evidencija", label: t("nav.attendance"), icon: SectionIcons.evidencija,
+        items: [
+          { label: t("nav.attendances"), to: "/assistant/attendances",      icon: Icons.checkSquare },
+          { label: t("nav.absences"),    to: "/assistant/absences",         icon: Icons.userMinus, requiredFeature: "absence_reports" },
+          { label: t("nav.calendar"),    to: "/assistant/calendar",         icon: Icons.calendarAlt },
+          { label: t("nav.compare"),     to: "/assistant/sessions/compare", icon: Icons.intersect, requiredFeature: "analytics" },
+          { label: t("nav.qrCode"),      to: "/assistant/qr",               icon: Icons.qrCode },
+        ],
+      },
+    },
+
+    {
+      kind: "group",
+      group: {
+        key: "analitika", label: t("nav.analytics"), icon: Icons.barChart,
+        requiredFeature: "analytics",
+        items: [
+          { label: t("nav.analytics"),   to: "/assistant/analytics",         icon: Icons.barChart },
+          { label: t("nav.reports"),    to: "/assistant/reports",            icon: Icons.report },
+          { label: t("nav.comparison"), to: "/assistant/analytics/compare",  icon: Icons.compare },
+        ],
+      },
+    },
+
+    { kind: "item", item: { label: t("nav.documents"), to: "/assistant/documents", icon: Icons.fileText, requiredFeature: "documents" } },
+    { kind: "item", item: { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon, requiredFeature: "forms" } },
+
+  ];
+}

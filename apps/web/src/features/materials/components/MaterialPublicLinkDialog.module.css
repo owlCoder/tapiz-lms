@@ -1,0 +1,152 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.dialog {
+  background: var(--color-ink-200);
+  border: 1px solid var(--color-border);
+  width: min(440px, 95vw);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-txt-1);
+}
+
+.close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: var(--color-txt-3);
+  padding: 0 0.25rem;
+}
+
+.loading {
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-txt-4);
+}
+
+.body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.linkRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.linkInput {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.75rem;
+  font-family: var(--font-mono, monospace);
+  background: var(--color-ink-300);
+  border: 1px solid var(--color-border);
+  color: var(--color-txt-2);
+  min-width: 0;
+}
+
+.copyBtn {
+  padding: 0.4rem 0.75rem;
+  background: var(--color-ink-400);
+  border: 1px solid var(--color-border);
+  color: var(--color-txt-2);
+  font-size: 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.copyBtn:hover {
+  background: var(--color-ink-500);
+}
+
+.status {
+  font-size: 0.8125rem;
+}
+
+.statusActive {
+  color: #1D9E75;
+  font-weight: 600;
+}
+
+.statusExpired {
+  color: #D4537E;
+  font-weight: 600;
+}
+
+.expireRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: var(--color-txt-3);
+}
+
+.dateInput {
+  padding: 0.4rem 0.5rem;
+  background: var(--color-ink-300);
+  border: 1px solid var(--color-border);
+  color: var(--color-txt-1);
+  font-size: 0.875rem;
+  width: 160px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.generateBtn {
+  padding: 0.5rem 1rem;
+  background: var(--color-primary, #6366f1);
+  color: #fff;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.generateBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.revokeBtn {
+  padding: 0.5rem 1rem;
+  background: none;
+  border: 1px solid #D4537E;
+  color: #D4537E;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.revokeBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

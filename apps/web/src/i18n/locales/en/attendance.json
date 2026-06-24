@@ -1,0 +1,193 @@
+{
+  "page": {
+    "title": "Attendance",
+    "subtitle": "{{count}} recorded attendances",
+    "info": "All recorded attendances for the selected subject.",
+    "empty": "No recorded attendances.",
+    "selectSubject": "Select a subject"
+  },
+  "toasts": {
+    "added": "Attendance added",
+    "addError": "Error adding attendance",
+    "bulkAddError": "Error adding bulk attendance",
+    "deleted": "Attendance deleted",
+    "deleteError": "Error deleting attendance",
+    "pdfError": "Error generating PDF"
+  },
+  "confirm": {
+    "deleteTitle": "Delete attendance",
+    "deleteDesc": "Attendance for student {{name}} for Session #{{number}} will be permanently deleted."
+  },
+  "exportPdf": "Export attendance to PDF",
+  "exportDialog": {
+    "title": "Export attendance to PDF",
+    "scopeLabel": "What to export",
+    "scopeVisible": "Visible records",
+    "scopeVisibleHint": "{{count}} records on the current page",
+    "scopeAll": "All records",
+    "scopeAllHint": "{{count}} records in total",
+    "scopeSession": "By session",
+    "scopeSessionHint": "Only attendance for the selected session",
+    "sessionOption": "Session #{{number}} · {{type}}",
+    "cancel": "Cancel",
+    "confirm": "Export PDF"
+  },
+  "modal": {
+    "tabAll": "All ({{count}})",
+    "tabAllTooltip": "Show all enrolled students with their attendance status",
+    "tabPresent": "Present ({{count}})",
+    "tabPresentTooltip": "Show only students who attended this session",
+    "tabAbsent": "Absent ({{count}})",
+    "tabAbsentTooltip": "Show only students who did not attend this session",
+    "presentBadge": "{{count}} present",
+    "absentBadge": "{{count}} absent",
+    "allGroups": "All groups",
+    "group": "Group {{number}}",
+    "searchPlaceholder": "Search by name, major, student ID..."
+  },
+  "panel": {
+    "presentHeader": "Present ({{count}})",
+    "absentHeader": "Absent ({{count}})",
+    "tabPresent": "Present ({{count}})",
+    "tabAbsent": "Absent ({{count}})",
+    "bulkAdd": "Enroll ({{count}})",
+    "bulkAddTooltip": "Marks attendance for all {{count}} absent students at once",
+    "attendanceBtn": "Attendance",
+    "absenceBtn": "Absence",
+    "noPresent": "No present students",
+    "allPresent": "All students are present",
+    "panelTitle": "Attendance by session",
+    "panelSubtitle": "View and record attendance by session and type",
+    "selectSession": "— Select session —"
+  },
+  "filters": {
+    "allSessions": "All sessions",
+    "sessionNumber": "Session #{{number}}",
+    "searchPlaceholder": "Search students...",
+    "clearFilters": "Clear filters"
+  },
+  "attendanceTable": {
+    "colStudent": "Student",
+    "colSession": "Session",
+    "colType": "Session type",
+    "colRecorded": "Recorded",
+    "colActions": "Actions",
+    "markAbsent": "Absence",
+    "deleting": "Deleting...",
+    "empty": "No recorded attendances."
+  },
+  "sessionTable": {
+    "student": "Student",
+    "session": "Session",
+    "colSession": "Session",
+    "colType": "Type",
+    "colStatus": "Status",
+    "colExpires": "Expires",
+    "colCreated": "Created",
+    "colAttendance": "Attendance",
+    "viewBtn": "View attendance",
+    "viewBtnShort": "View",
+    "viewBtnTitle": "Show student list and their attendance for this session",
+    "deleteTitle": "Delete session and all linked attendance records — irreversible"
+  },
+  "absences": {
+    "noSessions": "This subject has no recorded sessions.",
+    "noResults": "No students match this filter.",
+    "filterZero": "Zero attendance",
+    "filterLow": "Below 25%",
+    "filterAll": "All students",
+    "filterZeroTooltip": "Students with no recorded sessions",
+    "filterLowTooltip": "Students with attendance below 25% of total sessions",
+    "searchPlaceholder": "Search by name, index...",
+    "colStudent": "Student",
+    "colIndex": "Index",
+    "colAttendance": "Total attendance",
+    "colByType": "By type",
+    "kpiEnrolled": "Enrolled",
+    "kpiRegular": "Regular students",
+    "kpiSessions": "Total sessions",
+    "kpiOfEnrolled": "% of enrolled"
+  },
+  "sessionCard": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "deleting": "Deleting"
+  },
+  "donut": {
+    "present": "Present",
+    "absent": "Absent"
+  },
+  "qrCard": {
+    "title": "Rolling QR",
+    "revokeBtn": "Revoke QR code",
+    "rotateBtn": "Rotate QR code",
+    "rotateTitle": "Manually refresh QR code",
+    "sessionExpired": "SESSION EXPIRED",
+    "sessionNumber": "Session #{{number}}",
+    "sessionFallback": "Session",
+    "refreshesIn": "refreshes in",
+    "tokenTagline": "Unique · Time-limited · Bound to session and student",
+    "rotateError": "Error rotating QR code – please try manually.",
+    "revokeError": "Error revoking QR code."
+  },
+  "shared": {
+    "present": "Present",
+    "absent": "Absent",
+    "allPresent": "All students are present.",
+    "allPresentExcl": "All students are present!",
+    "noStudents": "No students.",
+    "noResults": "No results for \"{{search}}\".",
+    "noAttendanceForSession": "No recorded attendance for this session."
+  },
+  "sessions": {
+    "page": {
+      "title": "Sessions",
+      "subtitle": "{{filtered}} / {{total}} sessions",
+      "subtitleAll": "{{total}} sessions",
+      "info": "List of all sessions for the selected subject with attendance view, manual entry, delete and PDF export.",
+      "searchPlaceholder": "Search sessions...",
+      "emptySearch": "No sessions for \"{{search}}\".",
+      "emptyType": "No sessions of type \"{{type}}\".",
+      "empty": "No sessions created for this subject.",
+      "selectSubject": "Select a subject",
+      "exportPdf": "Export to PDF",
+      "refresh": "Refresh list",
+      "deleteConfirmLabel": "Delete"
+    },
+    "toasts": {
+      "deleted": "Session successfully deleted",
+      "deleteError": "Error deleting session",
+      "pdfError": "Error generating PDF"
+    },
+    "confirm": {
+      "deleteTitle": "Delete session",
+      "deleteDesc": "This action will permanently delete the session and all recorded attendances for it. This cannot be undone."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "Create QR code",
+      "subtitle": "QR code valid for {{minutes}} minutes · Token rotates periodically",
+      "info": "Generate a QR code for a specific session — students scan it with their camera to record attendance. The token rotates automatically for security.",
+      "subjectLabel": "Subject",
+      "typeLabel": "Session type",
+      "numberLabel": "Session number",
+      "numberPlaceholder": "e.g. 1, 2, 3...",
+      "creating": "Creating...",
+      "createBtn": "Create QR code",
+      "errInvalidNumber": "Enter a valid session number",
+      "errGenerate": "Error creating QR code",
+      "activeQRs": "Active QR codes ({{count}})",
+      "noActiveQRs": "No active QR codes",
+      "noActiveQRsHint": "Create a new code"
+    }
+  },
+  "sessionTypes": {
+    "Predavanja": "Lectures",
+    "Računarske vežbe": "Computer Lab",
+    "Auditorne vežbe": "Auditory Exercises",
+    "Laboratorijske vežbe": "Lab Exercises",
+    "Konsultacije": "Consultations",
+    "all": "All"
+  }
+}

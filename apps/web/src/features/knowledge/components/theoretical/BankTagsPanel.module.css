@@ -1,0 +1,124 @@
+.panel {
+  border: 1px solid var(--color-border-hi);
+  background: var(--color-ink-300);
+  padding: 0.75rem 1rem;
+}
+
+.title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-txt-2);
+  margin-bottom: 0.75rem;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+  min-height: 1.5rem;
+}
+
+.empty {
+  font-size: 0.75rem;
+  color: var(--color-txt-4);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: transparent;
+}
+
+.tagEdit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.25rem;
+  border: 1px solid var(--color-border-hi);
+  background: var(--color-ink-400);
+}
+
+.editNameInput {
+  width: 100px;
+  padding: 0.125rem 0.25rem;
+  border: 1px solid var(--color-border-hi);
+  background: var(--color-ink-300);
+  color: var(--color-txt-1);
+  font-size: 0.75rem;
+  outline: none;
+}
+
+.tagAction {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  padding: 0;
+  line-height: 1;
+}
+
+.tagAction:hover {
+  opacity: 1;
+}
+
+.tagDelete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: inherit;
+  opacity: 0.6;
+  padding: 0;
+  line-height: 1;
+}
+
+.tagDelete:hover { opacity: 1; }
+
+.addRow {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.nameInput {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8125rem;
+  background: var(--color-ink-400);
+  border: 1px solid var(--color-border-hi);
+  color: var(--color-txt-1);
+  min-width: 0;
+  outline: none;
+}
+
+.colorPicker {
+  width: 32px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--color-border-hi);
+  background: var(--color-ink-400);
+  cursor: pointer;
+}
+
+.addBtn {
+  padding: 0.35rem 0.75rem;
+  background: var(--color-primary, #6366f1);
+  color: #fff;
+  border: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.addBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

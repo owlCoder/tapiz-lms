@@ -1,0 +1,102 @@
+// Desktop table for the sessions page.
+import { useNamespace } from "../../../../../i18n/useNamespace";
+import { DataTable, type Column } from "@tapizlabs/ui";
+import type { Session } from "../../../../../shared/models/Session";
+import { SessionType } from "../../../../../constants/SessionTypes";
+import { StatusBadge } from "../../../../../shared/components/ui/feedback/StatusBadge";
+import { TypeBadge } from "../TypeBadge";
+import { Users, Trash } from "@tapizlabs/ui";
+import { isActive, formatTime, formatDateLong, formatDate } from "../../../../../utils/date";
+import { Button } from "@tapizlabs/ui";
+
+interface TableProps {
+  sessions: Session[];
+  deletingId: number | null;
+  onOpen: (s: Session) => void;
+  onDelete: (id: number) => void;
+}
+
+export function SessionsDesktopTable({ sessions, deletingId, onOpen, onDelete }: TableProps) {
+  const { t } = useNamespace("attendance");
+
+  const columns: Column<Session>[] = [
+    {
+      id: "session",
+      header: t("sessionTable.colSession"),
+      cell: (s) => (
+        <div className="inline-flex items-center justify-center px-2.5 py-0.5 bg-primary-300/8 border border-primary-300/20">
+          <span className="font-mono text-[11px] font-bold text-primary-300">
+            {t("sessionTable.colSession")}&nbsp;{s.sessionNumber}
+          </span>
+        </div>
+      ),
+    },
+    {
+      id: "type",
+      header: t("sessionTable.colType"),
+      cell: (s) => <TypeBadge type={s.sessionType as SessionType} />,
+    },
+    {
+      id: "status",
+      header: t("sessionTable.colStatus"),
+      cell: (s) => {
+        const active = isActive(s);
+        return <StatusBadge variant={active ? "active" : "inactive"} label={active ? t("sessionCard.active") : t("sessionCard.inactive")} />;
+      },
+    },
+    {
+      id: "expires",
+      header: t("sessionTable.colExpires"),
+      cell: (s) => (
+        <span className="font-mono text-xs text-txt-2">
+          {formatDate(s.qrExpiresAt)}&nbsp;{formatTime(s.qrExpiresAt)}
+        </span>
+      ),
+    },
+    {
+      id: "created",
+      header: t("sessionTable.colCreated"),
+      cell: (s) => (
+        <span className="font-mono text-xs text-txt-3">{formatDateLong(s.createdAt)}</span>
+      ),
+    },
+  ];
+
+  return (
+    <div className="hidden md:block">
+      <DataTable<Session>
+        data={sessions}
+        columns={columns}
+        rowKey={(s) => String(s.id)}
+        rowActions={(s) => (
+          <div className="flex justify-end gap-2 flex-nowrap">
+            <Button
+              onClick={() => onOpen(s)}
+              title={t("sessionTable.viewBtnTitle")}
+              variant="muted-primary"
+              size="sm"
+              icon={<Users size={13} />}
+              className="whitespace-nowrap"
+            >
+              <span className="hidden sm:inline">{t("sessionTable.viewBtn")}</span>
+              <span className="sm:hidden">{t("sessionTable.viewBtnShort")}</span>
+            </Button>
+            <Button
+              onClick={() => onDelete(s.id)}
+              disabled={deletingId === s.id}
+              title={t("sessionTable.deleteTitle")}
+              variant="outline-danger"
+              size="sm"
+              icon={deletingId === s.id ? undefined : <Trash size={13} />}
+              loading={deletingId === s.id}
+              className="whitespace-nowrap"
+            >
+              <span>{t("sessionCard.deleting")}</span>
+            </Button>
+          </div>
+        )}
+      />
+    </div>
+  );
+}
+

@@ -1,0 +1,96 @@
+import { Button } from "@tapizlabs/ui";
+import { Edit, Trash } from "@tapizlabs/ui";
+import { QuestionTagSelector } from "../QuestionTagSelector";
+import type { QuestionWithTags } from "./types";
+
+interface QuestionCardProps {
+  question: QuestionWithTags;
+  index: number;
+  typeLabel: string;
+  pointLabel: string;
+  explanationPrefix: string;
+  onEdit: (question: QuestionWithTags) => void;
+  onDelete: (question: QuestionWithTags) => void;
+  editTitle: string;
+  deleteTitle: string;
+}
+
+export function QuestionCard({
+  question,
+  index,
+  typeLabel,
+  pointLabel,
+  explanationPrefix,
+  onEdit,
+  onDelete,
+  editTitle,
+  deleteTitle,
+}: QuestionCardProps) {
+  return (
+    <div className="rounded-xl border border-border bg-ink-200 px-4 py-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 font-mono text-[10px] text-txt-4">
+              #{index + 1}
+            </span>
+            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
+              {typeLabel}
+            </span>
+            <span className="border border-border-hi bg-ink-300 px-1.5 py-0.5 text-[10px] text-txt-3">
+              {question.points} {pointLabel}
+            </span>
+            <QuestionTagSelector questionTags={question.tags ?? []} />
+          </div>
+          <p className="text-base font-medium text-txt-1">{question.text}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Button
+            size="xs"
+            variant="secondary"
+            icon={<Edit size={12} />}
+            onClick={() => onEdit(question)}
+            title={editTitle}
+          />
+          <Button
+            size="xs"
+            variant="outline-danger"
+            icon={<Trash size={12} />}
+            onClick={() => onDelete(question)}
+            title={deleteTitle}
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        {question.options.map((option) => (
+          <div
+            key={option.id}
+            className={`flex items-start gap-2 border px-3 py-2 ${
+              option.is_correct
+                ? "border-good/30 bg-good/10"
+                : "border-border-hi bg-ink-300"
+            }`}
+          >
+            <span
+              className={`mt-0.5 h-3 w-3 shrink-0 border ${
+                option.is_correct ? "border-good bg-good" : "border-border-hi"
+              } ${question.type === "multiple" ? "rounded-sm" : "rounded-full"}`}
+            />
+            <span className={`text-sm ${option.is_correct ? "text-good" : "text-txt-3"}`}>{option.text}</span>
+          </div>
+        ))}
+      </div>
+
+      {question.explanation && (
+        <div className="border border-border-hi bg-ink-300 px-3 py-2">
+          <p className="text-xs italic text-txt-4">
+            {explanationPrefix}
+            {question.explanation}
+          </p>
+        </div>
+      )}
+
+    </div>
+  );
+}

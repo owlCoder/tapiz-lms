@@ -1,0 +1,627 @@
+{
+  "universities": {
+    "title": "Univerziteti",
+    "subtitle": "{{count}} {{label}} · Upravljanje licencama i planovima",
+    "toggleOpen": "Novi univerzitet",
+    "toggleClose": "Zatvori",
+    "info": "Pregled svih univerziteta sa upravljanjem podacima, planovima i licencama.",
+    "section": "LISTA UNIVERZITETA",
+    "columns": {
+      "name": "NAZIV",
+      "short": "KRATKO",
+      "city": "GRAD",
+      "plan": "PLAN",
+      "license": "LICENCA",
+      "actions": "AKCIJE"
+    },
+    "empty": "Nema univerziteta",
+    "confirm": {
+      "deleteTitle": "Obrisati \"{{name}}\"?",
+      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj univerzitet biće izgubljeni.",
+      "delete": "Obriši"
+    }
+  },
+  "shared": {
+    "status": {
+      "active": "Aktivan",
+      "inactive": "Neaktivan",
+      "licenseActive": "Aktivna",
+      "archived": "Arhivirano"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Campus"
+    },
+    "filters": {
+      "label": "Filteri:",
+      "allUniversities": "Svi univerziteti",
+      "allFaculties": "Svi fakulteti",
+      "majorPlaceholder": "Smer (npr. PR)"
+    },
+    "searchPlaceholder": "Pretraga...",
+    "fields": {
+      "name": "Naziv",
+      "shortName": "Kratko ime",
+      "city": "Grad (opciono)",
+      "university": "Univerzitet",
+      "faculty": "Fakultet",
+      "plan": "Plan",
+      "planExpires": "Ističe (opciono)",
+      "licenseExpires": "Licenca ističe (opciono)",
+      "licenseActive": "Licenca aktivna",
+      "email": "E-mail",
+      "firstName": "Ime",
+      "lastName": "Prezime",
+      "password": "Lozinka"
+    },
+    "placeholders": {
+      "university": "Npr. Univerzitet u Novom Sadu",
+      "universityShort": "Npr. UNS",
+      "city": "Npr. Novi Sad",
+      "faculty": "Npr. Fakultet tehničkih nauka",
+      "facultyShort": "Npr. FTN"
+    },
+    "options": {
+      "noLink": "— Bez veze —",
+      "noFaculty": "— Bez fakulteta —",
+      "selectUniversity": "— Odaberi univerzitet —",
+      "selectFaculty": "— Odaberi fakultet —"
+    },
+    "actions": {
+      "edit": "Izmeni",
+      "license": "Licenca",
+      "delete": "Obriši",
+      "institution": "Institucija",
+      "faculty": "Fakultet",
+      "deactivate": "Deaktiviraj",
+      "activate": "Aktiviraj",
+      "create": "Kreiraj",
+      "change": "Promeni"
+    },
+    "errors": {
+      "createError": "Greška pri kreiranju.",
+      "createErrorCheck": "Greška pri kreiranju. Proverite podatke.",
+      "deleteDataLost": "Ova akcija je nepovratna. Svi podaci vezani za ovaj zapis biće izgubljeni.",
+      "enrollmentWarn": "Ova akcija briše prethodne podatke o upisu studenta."
+    },
+    "forms": {
+      "newUniversity": "NOVI UNIVERZITET",
+      "newFaculty": "NOVI FAKULTET",
+      "newManager": "NOVI MENADŽER FAKULTETA"
+    }
+  },
+  "assistants": {
+    "title": "Asistenti",
+    "subtitle": "Institucionalna veza i aktivacija · {{count}} član/ova nastavnog osoblja",
+    "section": "LISTA ASISTENATA",
+    "empty": "Nema asistenata",
+    "info": "Pregled svih asistenata sa mogućnošću pretrage, izmene institucije i aktivacije naloga. Plan se nasleđuje od fakulteta.",
+    "searchPlaceholder": "Pretraga po imenu ili e-mail-u...",
+    "columns": {
+      "name": "IME I PREZIME",
+      "email": "E-MAIL",
+      "institution": "INSTITUCIJA",
+      "status": "STATUS",
+      "actions": "AKCIJE"
+    },
+    "confirm": {
+      "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+      "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
+      "deactivateLabel": "Deaktiviraj",
+      "activateLabel": "Aktiviraj"
+    },
+    "toasts": {
+      "toggleError": "Greška pri promeni statusa asistenta"
+    }
+  },
+  "faculties": {
+    "title": "Fakulteti",
+    "subtitleSelected": "{{count}} fakulteta · {{name}}",
+    "subtitleEmpty": "Odaberi univerzitet za prikaz fakulteta",
+    "sectionUniversity": "ODABIR UNIVERZITETA",
+    "section": "LISTA FAKULTETA",
+    "universityLabel": "Univerzitet",
+    "empty": "Nema fakulteta",
+    "toggleOpen": "Novi fakultet",
+    "toggleClose": "Zatvori",
+    "info": "Upravljanje fakultetima po univerzitetima — izmena podataka, planova i licenci.",
+    "columns": {
+      "name": "NAZIV",
+      "short": "KRATKO",
+      "plan": "PLAN",
+      "license": "LICENCA",
+      "actions": "AKCIJE"
+    },
+    "confirm": {
+      "deleteTitle": "Obrisati \"{{name}}\"?",
+      "deleteDesc": "Ova akcija je nepovratna. Svi podaci vezani za ovaj fakultet biće izgubljeni.",
+      "deleteLabel": "Obriši"
+    },
+    "logo": {
+      "section": "Branding — logo fakulteta",
+      "hint": "Kliknite za odabir PNG ili JPG loga (maks. 2 MB)",
+      "save": "Sačuvaj logo",
+      "cancel": "Otkaži",
+      "remove": "Ukloni",
+      "errorUpload": "Greška pri upload-u loga.",
+      "errorDelete": "Greška pri brisanju loga.",
+      "errorFormat": "Dozvoljeni formati: PNG i JPG/JPEG.",
+      "errorSize": "Maksimalna veličina: 2 MB.",
+      "toggleClose": "Zatvori"
+    }
+  },
+  "departments": {
+    "title": "Departmani i katedre",
+    "subtitle": "Hijerarhija organizacionih jedinica",
+    "sectionContext": "ODABIR KONTEKSTA",
+    "sectionDepts": "DEPARTMANI",
+    "sectionChairs": "KATEDRE",
+    "sectionSelectDept": "ODABERITE DEPARTMAN",
+    "universityLabel": "Univerzitet",
+    "facultyLabel": "Fakultet",
+    "newDept": "Novi departman",
+    "newChair": "Nova katedra",
+    "formNewDept": "NOVI DEPARTMAN",
+    "formNewChair": "NOVA KATEDRA",
+    "formEditDept": "IZMENA — {{name}}",
+    "formEditChair": "IZMENA — {{name}}",
+    "emptyDepts": "Nema departmana",
+    "emptyChairs": "Kliknite na departman za prikaz katedri",
+    "emptyChairsNone": "Nema katedri",
+    "info": "Upravljanje departmanima i katedrama. Brisanje nije moguće — koristite arhiviranje kako bi se sačuvala konzistentnost podataka.",
+    "nameLabel": "Naziv",
+    "shortNameLabel": "Kratko ime (opciono)",
+    "cancelLabel": "Odustani",
+    "saveLabel": "Sačuvaj",
+    "confirm": {
+      "archiveTitle": "Arhivirati \"{{name}}\"?",
+      "restoreTitle": "Obnoviti \"{{name}}\"?"
+    }
+  },
+  "students": {
+    "title": "Studenti",
+    "subtitle": "Aktivacija i fakultet · {{count}} studenata",
+    "section": "LISTA STUDENATA",
+    "empty": "Nema studenata",
+    "info": "Pregled svih registrovanih studenata sa mogućnošću pretrage, izmene podataka i promene statusa naloga.",
+    "searchPlaceholder": "Pretraga po imenu, e-mail-u ili broju indeksa...",
+    "columns": {
+      "name": "IME I PREZIME",
+      "email": "E-MAIL",
+      "index": "INDEKS",
+      "status": "STATUS",
+      "institution": "INSTITUCIJA",
+      "actions": "AKCIJE"
+    },
+    "confirm": {
+      "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Student neće moći da se prijavi na sistem.",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+      "activateDesc": "Student će ponovo moći da se prijavi na sistem.",
+      "deactivateLabel": "Deaktiviraj",
+      "activateLabel": "Aktiviraj"
+    }
+  },
+  "facultyManagers": {
+    "title": "Menadžeri fakulteta",
+    "subtitle": "Upravljanje pristupom po fakultetima · {{count}} menadžera",
+    "section": "LISTA MENADŽERA",
+    "empty": "Nema menadžera",
+    "toggleOpen": "Novi menadžer",
+    "toggleClose": "Zatvori",
+    "info": "Pregled i upravljanje menadžerima fakulteta — kreiranje naloga, izmena podataka i kontrola pristupa.",
+    "columns": {
+      "name": "IME",
+      "email": "E-MAIL",
+      "institution": "INSTITUCIJA",
+      "status": "STATUS",
+      "actions": "AKCIJE"
+    },
+    "confirm": {
+      "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Menadžer neće moći da se prijavi na sistem.",
+      "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+      "activateDesc": "Menadžer će ponovo moći da se prijavi na sistem.",
+      "deactivateLabel": "Deaktiviraj",
+      "activateLabel": "Aktiviraj",
+      "deleteTitle": "Obrisati \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "Nalog menadžera će biti trajno obrisan. Ova akcija je nepovratna.",
+      "deleteLabel": "Obriši",
+      "resetTitle": "Resetovati lozinku?",
+      "resetDesc": "Lozinka menadžera {{firstName}} {{lastName}} biće resetovana. Prikazaće se privremena lozinka.",
+      "resetLabel": "Resetuj lozinku",
+      "resetSuccessTitle": "Lozinka je resetovana",
+      "resetSuccessDesc": "Privremena lozinka za {{firstName}} {{lastName}}:",
+      "resetPasswordCopy": "Kopiraj lozinku",
+      "resetPasswordCopied": "Kopirano!",
+      "resetPasswordClose": "Zatvori"
+    }
+  },
+  "billing": {
+    "title": "Fakture",
+    "subtitle": "Izdavanje PDV faktura institucijama · {{count}} zapisa",
+    "info": "Fakture se izdaju pravnim licima (fakultet/univerzitet) vezanim za licencu. Plaćanje virmanom; kada označiš fakturu plaćenom, vezana licenca se automatski aktivira.",
+    "newSection": "Nova faktura (nacrt)",
+    "listSection": "Sve fakture",
+    "searchPlaceholder": "Pretraga po broju, kupcu, statusu…",
+    "empty": "Nema faktura.",
+    "form": {
+      "boundType": "Tip institucije",
+      "faculty": "Fakultet",
+      "university": "Univerzitet",
+      "plan": "Plan",
+      "durationDays": "Trajanje (dana)",
+      "buyerLegalName": "Pravno ime kupca",
+      "buyerName": "Naziv kupca",
+      "buyerPib": "PIB",
+      "buyerPibPlaceholder": "samo cifre",
+      "buyerVatId": "PDV broj",
+      "buyerAddress": "Adresa",
+      "buyerCity": "Grad",
+      "buyerEmail": "Email (za slanje)",
+      "lines": "Stavke",
+      "lineDescription": "Opis stavke",
+      "quantity": "Kol.",
+      "unitPriceMinor": "Cena (para)",
+      "addLine": "Dodaj stavku",
+      "paymentRef": "Poziv na broj / referenca uplate",
+      "paymentRefPlaceholder": "npr. 97 ili broj izvoda",
+      "voidReason": "Razlog storniranja",
+      "voidReasonPlaceholder": "Obrazloženje za knjižno odobrenje",
+      "titleNew": "Nova faktura (nacrt)",
+      "titleEdit": "Izmena nacrta",
+      "subtitleNew": "Kreiraj nacrt fakture",
+      "subtitleEdit": "Izmeni podatke nacrta",
+      "unitPriceMajor": "Cena (RSD)",
+      "subtotal": "Osnovica",
+      "vat": "PDV (20%)",
+      "total": "Ukupno",
+      "sectionBuyer": "Institucija i kupac",
+      "sectionLines": "Stavke"
+    },
+    "errors": {
+      "pickInstitution": "Izaberi instituciju (fakultet ili univerzitet).",
+      "noLines": "Dodaj bar jednu stavku sa opisom.",
+      "generic": "Kreiranje nacrta nije uspelo.",
+      "taxFieldsRequired": "Poreska polja kupca (pun naziv, adresa, PIB) su obavezna za izdavanje"
+    },
+    "columns": {
+      "number": "Broj",
+      "buyer": "Kupac",
+      "status": "Status",
+      "total": "Ukupno",
+      "issued": "Izdato",
+      "due": "Rok",
+      "actions": "Akcije"
+    },
+    "statuses": {
+      "draft": "Nacrt",
+      "issued": "Izdato",
+      "paid": "Plaćeno",
+      "void": "Stornirano"
+    },
+    "actions": {
+      "createDraft": "Kreiraj nacrt",
+      "issue": "Izdaj",
+      "markPaid": "Označi plaćeno",
+      "download": "Preuzmi PDF",
+      "void": "Storniraj",
+      "paymentRefPrompt": "Unesi poziv na broj / referencu uplate:",
+      "voidPrompt": "Razlog storniranja:",
+      "edit": "Izmeni",
+      "saveDraft": "Sačuvaj nacrt"
+    },
+    "toasts": {
+      "issued": "Faktura je izdata",
+      "paid": "Faktura je označena kao plaćena",
+      "voided": "Faktura je stornirana",
+      "created": "Nacrt fakture je kreiran",
+      "updated": "Nacrt fakture je izmenjen",
+      "paidNoLicense": "Faktura plaćena, ali nije vezana za instituciju — licenca NIJE aktivirana.",
+      "paidLicenseFailed": "Faktura plaćena, ali aktivacija licence nije uspela."
+    }
+  },
+  "licenses": {
+    "title": "Licence",
+    "subtitle": "Izdavanje, slanje i upravljanje digitalnim licencnim ključevima · {{count}} zapisa",
+    "info": "Upravljajte izdavanjem, slanjem i životnim ciklusom licenci na jednom mestu. Plan se izvodi iz aktivne licence, ne menja se ručno.",
+    "issueSection": "NOVA LICENCA",
+    "listSection": "LISTA LICENCI",
+    "searchPlaceholder": "Filtriraj po statusu, planu, e-mail-u ili ključu...",
+    "empty": "Nema licenci",
+    "columns": {
+      "key": "KLJUČ",
+      "plan": "PLAN",
+      "status": "STATUS",
+      "recipient": "PRIMALAC",
+      "binding": "VEZIVANJE",
+      "expires": "ISTEK",
+      "actions": "AKCIJE"
+    },
+    "form": {
+      "plan": "Plan",
+      "durationDays": "Trajanje (dani)",
+      "trialDays": "Trajanje trial-a (dani)",
+      "email": "E-mail primaoca",
+      "emailPlaceholder": "primalac@institucija.edu",
+      "discountNote": "Popust / napomena",
+      "discountPlaceholder": "npr. partner-50, demo, upgrade",
+      "isTrial": "Trial licenca",
+      "sendEmail": "Pošalji mejlom"
+    },
+    "actions": {
+      "issue": "Izdaj",
+      "copy": "Kopiraj",
+      "send": "Pošalji",
+      "deactivate": "Deaktiviraj",
+      "reactivate": "Reaktiviraj",
+      "revoke": "Poništi",
+      "extend30": "+30d",
+      "upgrade": "Upgrade",
+      "details": "Detalji"
+    },
+    "labels": {
+      "trial": "trial"
+    },
+    "statuses": {
+      "unused": "Neiskorišćena",
+      "active": "Aktivna",
+      "revoked": "Poništena",
+      "expired": "Istekla",
+      "deactivated": "Deaktivirana",
+      "none": "Nema licence"
+    },
+    "binding": {
+      "faculty": "Fakultet",
+      "university": "Univerzitet"
+    },
+    "detailsSection": "Detalji licence",
+    "detailLabels": {
+      "issuedAt": "Izdato",
+      "activatedAt": "Aktivirano",
+      "discountNote": "Napomena"
+    }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "NOVI ASISTENT",
+      "firstName": "Ime",
+      "lastName": "Prezime",
+      "email": "E-mail",
+      "password": "Lozinka",
+      "department": "Departman (opciono)",
+      "chair": "Katedra (opciono)",
+      "noAssigned": "— nije dodeljen —",
+      "createError": "Greška pri kreiranju. Proverite podatke.",
+      "cancel": "Odustani",
+      "create": "Kreiraj"
+    },
+    "assistants": {
+      "title": "Asistenti fakulteta",
+      "subtitle": "Nastavno osoblje · {{count}} asistenata",
+      "section": "LISTA ASISTENATA",
+      "info": "Pregled i upravljanje asistentima — kreiranje naloga, izmena podataka i kontrola pristupa.",
+      "toggleOpen": "Novi asistent",
+      "toggleClose": "Zatvori",
+      "columns": {
+        "name": "IME I PREZIME",
+        "email": "E-MAIL",
+        "status": "STATUS",
+        "actions": "AKCIJE"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Asistent neće moći da se prijavi na sistem.",
+        "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+        "activateDesc": "Asistent će ponovo moći da se prijavi na sistem.",
+        "deactivateLabel": "Deaktiviraj",
+        "activateLabel": "Aktiviraj"
+      },
+      "toasts": {
+        "toggleError": "Greška pri promeni statusa asistenta"
+      }
+    },
+    "students": {
+      "title": "Studenti fakulteta",
+      "subtitle": "Pregled i aktivacija · {{count}} studenata",
+      "info": "Pregled svih studenata fakulteta sa mogućnošću pretrage i promene statusa naloga.",
+      "columns": {
+        "name": "IME I PREZIME",
+        "email": "E-MAIL",
+        "major": "SMER / INDEKS",
+        "status": "STATUS",
+        "actions": "AKCIJE"
+      },
+      "pending": {
+        "tab": "Na čekanju",
+        "tabActive": "Aktivni",
+        "title": "Nalozi na čekanju",
+        "subtitle": "Odobrenje novih naloga · {{count}} na čekanju",
+        "info": "Novi studenti koji su se registrovali i čekaju odobrenje. Nakon odobrenja student se može prijaviti na sistem.",
+        "empty": "Nema naloga na čekanju",
+        "approveLabel": "Odobri",
+        "approving": "Odobravanje...",
+        "approveSuccess": "Nalog studenta je odobren"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Student neće moći da se prijavi na sistem.",
+        "activateTitle": "Aktivirati {{firstName}} {{lastName}}?",
+        "activateDesc": "Student će ponovo moći da se prijavi na sistem.",
+        "deactivateLabel": "Deaktiviraj",
+        "activateLabel": "Aktiviraj",
+        "approveTitle": "Odobriti nalog {{firstName}} {{lastName}}?",
+        "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja.",
+        "approveLabel": "Odobri"
+      }
+    },
+    "license": {
+      "title": "Licenca",
+      "subtitle": "Pregledajte trenutni plan fakulteta i aktivirajte novi licencni ključ kada je potrebno.",
+      "info": "Plan fakulteta se izvodi iz aktivne licence. Unos važećeg ključa odmah osvežava efektivni plan.",
+      "panelTitle": "Trenutna licenca",
+      "panelSubtitle": "Plan i pristup se izvode iz aktivnog licencnog ključa.",
+      "fields": {
+        "plan": "Plan",
+        "status": "Status",
+        "expires": "Istek",
+        "graceUntil": "Grace do",
+        "currentKey": "Trenutni licencni ključ",
+        "activationId": "ID aktivacije",
+        "key": "Unesi licencni ključ"
+      },
+      "activate": "Aktiviraj licencu",
+      "activateError": "Aktivacija licence nije uspela.",
+      "activateSuccess": "Licenca je uspešno aktivirana.",
+      "idActivationText": "ID aktivacije je jedinstveni identifikator upotrebljen u toku primene licence na Vaš nalog ili ustanovu. Activation ID priložite po potrebi korisničkoj podršci."
+    },
+    "departments": {
+      "info": "Upravljanje departmanima i katedrama — kreiranje, pregled i brisanje organizacionih jedinica fakulteta.",
+      "columns": {
+        "name": "NAZIV",
+        "short": "KRATKO IME",
+        "actions": "AKCIJE"
+      },
+      "toggleOpenDept": "Novi departman",
+      "toggleCloseDept": "Zatvori",
+      "toggleOpenChair": "Nova katedra",
+      "toggleCloseChair": "Zatvori",
+      "confirm": {
+        "deleteDesc_dept": "Ova akcija je nepovratna. Svi podaci vezani za ovaj departman biće izgubljeni.",
+        "deleteDesc_chair": "Ova akcija je nepovratna. Svi podaci vezani za ovu katedru biće izgubljeni.",
+        "deleteLabel": "Obriši"
+      },
+      "chairAssistants": {
+        "title": "Asistenti katedre",
+        "assign": "Dodeli asistenta",
+        "unassign": "Ukloni",
+        "empty": "Nema dodeljenih asistenata",
+        "noOptions": "Svi asistenti su već dodeljeni",
+        "viewAll": "Osoblje",
+        "searchPlaceholder": "Pretraži asistente..."
+      }
+    },
+    "studyPrograms": {
+      "title": "Smerovi",
+      "subtitle": "Upravljanje smerovima fakulteta",
+      "toggleOpen": "Novi smer",
+      "toggleClose": "Zatvori",
+      "info": "Dodajte i upravljajte smerovima. Deaktivacija smera onemogućava odabir pri registraciji — postojeći studenti ostaju nepromenjeni.",
+      "newTitle": "Novi smer",
+      "section": "LISTA SMEROVA",
+      "empty": "Nema definisanih smerova",
+      "fields": {
+        "name": "Naziv smera",
+        "shortName": "Kratko ime (šifra)",
+        "fullName": "Puni naziv",
+        "englishName": "Naziv na engleskom",
+        "optional": "(opciono)"
+      },
+      "columns": {
+        "short": "ŠIFRA",
+        "name": "NAZIV",
+        "fullName": "PUNI NAZIV",
+        "english": "ENGLESKI",
+        "status": "STATUS",
+        "actions": "AKCIJE"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktivirati \"{{name}}\"?",
+        "deactivateDesc": "Smer neće biti dostupan pri registraciji. Studenti upisani na ovaj smer i dalje mogu da se prijave.",
+        "activateTitle": "Aktivirati \"{{name}}\"?",
+        "activateDesc": "Smer će ponovo biti dostupan pri registraciji."
+      }
+    }
+  },
+  "news": {
+    "pageTitle": "Upravljanje vestima",
+    "subtitle": "Kreirajte i objavite vesti za javnu /news stranicu.",
+    "sectionKicker": "Kontrola javnog newsroom-a",
+    "banner": "Pregled svih javnih objava, planiranih održavanja i servisnih obaveštenja.",
+    "openComposer": "Nova vest",
+    "closeComposer": "Zatvori editor",
+    "newPost": "Nova objava",
+    "titlePlaceholder": "Naslov",
+    "summaryPlaceholder": "Kratak opis",
+    "contentPlaceholder": "Markdown sadržaj objave...",
+    "compressing": "Kompresujem...",
+    "addImage": "Dodaj sliku",
+    "saving": "Čuvam...",
+    "saveDraft": "Sačuvaj nacrt",
+    "postsTitle": "Objave",
+    "loading": "Učitavanje...",
+    "empty": "Nema objava.",
+    "publish": "Objavi",
+    "unpublish": "Skloni iz vesti",
+    "delete": "Obriši",
+    "types": {
+      "maintenance": "Održavanje",
+      "news": "Vest",
+      "info": "Informacija"
+    },
+    "editPost": "Izmena objave",
+    "updatePost": "Sačuvaj izmene",
+    "edit": "Izmeni",
+    "cancel": "Odustani",
+    "requiredError": "Naslov, kratak opis i sadržaj su obavezni.",
+    "toastCreated": "Vest je sačuvana.",
+    "toastUpdated": "Vest je uspešno izmenjena.",
+    "toastDeleted": "Vest je obrisana.",
+    "toastDeleteError": "Greška pri brisanju vesti.",
+    "toastPublished": "Vest je objavljena.",
+    "toastUnpublished": "Vest je uklonjena sa javne stranice.",
+    "toastPublishError": "Greška pri promeni statusa objave.",
+    "toastCreateError": "Greška pri čuvanju vesti.",
+    "toastUpdateError": "Greška pri izmeni vesti.",
+    "toastLoadError": "Greška pri učitavanju vesti.",
+    "create": "Kreiraj",
+    "searchPlaceholder": "Pretraga vesti...",
+    "noResults": "Nema rezultata za ovu pretragu."
+  },
+  "plans": {
+    "title": "Planovi",
+    "subtitle": "Upravljanje planovima pretplate i funkcionalnostima",
+    "info": "Ovde možete da menjate naziv plana i koje funkcionalnosti sadrži. Promene se odmah primenjuju na sve korisnike tog plana.",
+    "columns": {
+      "name": "NAZIV",
+      "label": "NAZIV (PRIKAZ)",
+      "features": "FUNKCIONALNOSTI",
+      "maxSubjects": "MAKS PREDMETA",
+      "actions": "AKCIJE"
+    },
+    "unlimited": "Neograničeno",
+    "editTitle": "Izmeni plan",
+    "featureSection": "Uključene funkcionalnosti",
+    "labelField": "Naziv plana (prikaz)",
+    "maxSubjectsField": "Maks predmeta (prazno = neograničeno)",
+    "save": "Sačuvaj",
+    "cancel": "Odustani",
+    "loading": "Učitavanje...",
+    "empty": "Nema planova",
+    "toastUpdated": "Plan je uspešno izmenjen.",
+    "toastUpdateError": "Greška pri izmeni plana.",
+    "features": {
+      "qr_attendance": "QR prisustvo",
+      "score_sheets": "Tabele ocena",
+      "pdf_export": "PDF izvoz",
+      "two_fa": "Dvofaktorska autentifikacija",
+      "materials": "Materijali",
+      "posts": "Objave",
+      "notifications": "Notifikacije",
+      "analytics": "Analitika",
+      "quizzes": "Kvizovi",
+      "practical_activities": "Praktične aktivnosti",
+      "forms": "Forme",
+      "csv_export": "CSV izvoz",
+      "documents": "Dokumenti",
+      "absence_reports": "Izveštaji odsustva",
+      "admin_panel": "Admin panel",
+      "sso": "SSO",
+      "sla": "SLA",
+      "all": "Sve (neograničeno)"
+    }
+  }
+}

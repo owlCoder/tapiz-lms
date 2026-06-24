@@ -1,0 +1,626 @@
+{
+  "universities": {
+    "title": "Egyetemek",
+    "subtitle": "{{count}} {{label}} · Licenc- és tervkezelés",
+    "toggleOpen": "Új egyetem",
+    "toggleClose": "Bezárás",
+    "info": "Az összes egyetem áttekintése adatokkal, tervvel és licenckezeléssel.",
+    "section": "EGYETEMI LISTA",
+    "columns": {
+      "name": "NÉV",
+      "short": "RÖVIDÍTÉS",
+      "city": "VÁROS",
+      "plan": "TERV",
+      "license": "LICENC",
+      "actions": "MŰVELETEK"
+    },
+    "empty": "Nincs egyetem",
+    "confirm": {
+      "deleteTitle": "\"{{name}}\" törlése?",
+      "deleteDesc": "Ez a művelet visszafordíthatatlan. Az egyetemhez kapcsolódó összes adat elvész.",
+      "delete": "Törlés"
+    }
+  },
+  "shared": {
+    "status": {
+      "active": "Aktív",
+      "inactive": "Inaktív",
+      "licenseActive": "Aktív",
+      "archived": "Archivált"
+    },
+    "plans": {
+      "starter": "Starter",
+      "pro": "Pro",
+      "institution": "Campus"
+    },
+    "filters": {
+      "label": "Szűrők:",
+      "allUniversities": "Összes egyetem",
+      "allFaculties": "Összes kar",
+      "majorPlaceholder": "Szak (pl. CS)"
+    },
+    "searchPlaceholder": "Keresés...",
+    "fields": {
+      "name": "Név",
+      "shortName": "Rövid név",
+      "city": "Város (opcionális)",
+      "university": "Egyetem",
+      "faculty": "Kar",
+      "plan": "Terv",
+      "planExpires": "Lejárat (opcionális)",
+      "licenseExpires": "Licenc lejárta (opcionális)",
+      "licenseActive": "Licenc aktív",
+      "email": "E-mail",
+      "firstName": "Keresztnév",
+      "lastName": "Vezetéknév",
+      "password": "Jelszó"
+    },
+    "placeholders": {
+      "university": "Pl. Újvidéki Egyetem",
+      "universityShort": "Pl. UNS",
+      "city": "Pl. Újvidék",
+      "faculty": "Pl. Műszaki Tudományok Kara",
+      "facultyShort": "Pl. FTN"
+    },
+    "options": {
+      "noLink": "— Nincs link —",
+      "noFaculty": "— Nincs kar —",
+      "selectUniversity": "— Válasszon egyetemet —",
+      "selectFaculty": "— Válasszon kart —"
+    },
+    "actions": {
+      "edit": "Szerkesztés",
+      "license": "Licenc",
+      "delete": "Törlés",
+      "institution": "Intézmény",
+      "faculty": "Kar",
+      "deactivate": "Deaktiválás",
+      "activate": "Aktiválás",
+      "create": "Létrehozás",
+      "change": "Módosítás"
+    },
+    "errors": {
+      "createError": "Hiba a rekord létrehozásakor.",
+      "createErrorCheck": "Hiba a rekord létrehozásakor. Ellenőrizze az adatokat.",
+      "deleteDataLost": "Ez a művelet visszafordíthatatlan. A rekordhoz kapcsolódó összes adat elvész.",
+      "enrollmentWarn": "Ez a művelet törli a hallgató korábbi beiratkozási adatait."
+    },
+    "forms": {
+      "newUniversity": "ÚJ EGYETEM",
+      "newFaculty": "ÚJ KAR",
+      "newManager": "ÚJ KARI MENEDZSER"
+    }
+  },
+  "assistants": {
+    "title": "Oktatók",
+    "subtitle": "Intézményi kapcsolat és aktiválás · {{count}} oktatói személyzet",
+    "info": "Az összes oktató áttekintése kereséssel, intézményváltással és fiókaktiválással. A terv a kartól öröklődik.",
+    "searchPlaceholder": "Keresés névvel vagy e-maillel...",
+    "section": "OKTATÓK LISTÁJA",
+    "columns": {
+      "name": "NÉV",
+      "email": "E-MAIL",
+      "institution": "INTÉZMÉNY",
+      "status": "STÁTUSZ",
+      "actions": "MŰVELETEK"
+    },
+    "empty": "Nincs oktató",
+    "confirm": {
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+      "deactivateDesc": "Az oktató nem tud majd bejelentkezni a rendszerbe.",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "Az oktató ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás"
+    },
+    "toasts": {
+      "toggleError": "Nem sikerült frissíteni az asszisztens állapotát"
+    }
+  },
+  "faculties": {
+    "title": "Karok",
+    "subtitleSelected": "{{count}} kar · {{name}}",
+    "subtitleEmpty": "Válasszon egyetemet a karok megtekintéséhez",
+    "toggleOpen": "Új kar",
+    "toggleClose": "Bezárás",
+    "info": "Karok kezelése egyetemenként — adatok, tervek és licencek szerkesztése.",
+    "sectionUniversity": "EGYETEM KIVÁLASZTÁSA",
+    "section": "KAROK LISTÁJA",
+    "columns": {
+      "name": "NÉV",
+      "short": "RÖVID",
+      "plan": "CSOMAG",
+      "license": "LICENC",
+      "actions": "MŰVELETEK"
+    },
+    "universityLabel": "Egyetem",
+    "empty": "Nincs kar",
+    "confirm": {
+      "deleteTitle": "Törli a \"{{name}}\"?",
+      "deleteDesc": "Ez a művelet visszafordíthatatlan. A karhoz tartozó összes adat elvész.",
+      "deleteLabel": "Törlés"
+    },
+    "logo": {
+      "section": "Branding — kar logója",
+      "hint": "Kattintson a PNG vagy JPG logó kiválasztásához (max. 2 MB)",
+      "save": "Logó mentése",
+      "cancel": "Mégse",
+      "remove": "Eltávolítás",
+      "errorUpload": "Hiba a logó feltöltésekor.",
+      "errorDelete": "Hiba a logó törlésekor.",
+      "errorFormat": "Engedélyezett formátumok: PNG és JPG/JPEG.",
+      "errorSize": "Maximális méret: 2 MB.",
+      "toggleClose": "Bezárás"
+    }
+  },
+  "departments": {
+    "title": "Tanszékek és székek",
+    "subtitle": "Szervezeti egységek hierarchiája",
+    "sectionContext": "KONTEXTUS KIVÁLASZTÁSA",
+    "sectionDepts": "TANSZÉKEK",
+    "sectionChairs": "SZÉKEK",
+    "sectionSelectDept": "VÁLASSZON TANSZÉKET",
+    "universityLabel": "Egyetem",
+    "facultyLabel": "Kar",
+    "newDept": "Új tanszék",
+    "newChair": "Új szék",
+    "formNewDept": "ÚJ TANSZÉK",
+    "formNewChair": "ÚJ SZÉK",
+    "formEditDept": "SZERKESZTÉS — {{name}}",
+    "formEditChair": "SZERKESZTÉS — {{name}}",
+    "emptyDepts": "Nincs tanszék",
+    "emptyChairs": "Kattintson egy tanszékre a székek megtekintéséhez",
+    "emptyChairsNone": "Nincs szék",
+    "info": "Tanszékek és székek kezelése. Törlés nem engedélyezett — az adatkohézió megőrzéséhez használja az archiválást.",
+    "nameLabel": "Név",
+    "shortNameLabel": "Rövid név (opcionális)",
+    "cancelLabel": "Mégse",
+    "saveLabel": "Mentés",
+    "confirm": {
+      "archiveTitle": "Archiválja a \"{{name}}\"?",
+      "restoreTitle": "Visszaállítja a \"{{name}}\"?"
+    }
+  },
+  "students": {
+    "title": "Hallgatók",
+    "subtitle": "Aktiválás és kar · {{count}} hallgató",
+    "info": "Az összes regisztrált hallgató áttekintése kereséssel, adatszerkesztéssel és fiókstátusz-változtatással.",
+    "searchPlaceholder": "Keresés névvel vagy e-maillel...",
+    "section": "HALLGATÓK LISTÁJA",
+    "columns": {
+      "name": "NÉV",
+      "email": "E-MAIL",
+      "index": "AZONOSÍTÓ",
+      "status": "STÁTUSZ",
+      "institution": "INTÉZMÉNY",
+      "actions": "MŰVELETEK"
+    },
+    "empty": "Nincs hallgató",
+    "confirm": {
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+      "deactivateDesc": "A hallgató nem tud majd bejelentkezni a rendszerbe.",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "A hallgató ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás"
+    }
+  },
+  "facultyManagers": {
+    "title": "Kari felelős személyek",
+    "subtitle": "Hozzáférés-kezelés karonként · {{count}} felelős személy",
+    "toggleOpen": "Új menedzser",
+    "toggleClose": "Bezárás",
+    "info": "Kari menedzserek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
+    "section": "MENEDZSEREK LISTÁJA",
+    "columns": {
+      "name": "NÉV",
+      "email": "E-MAIL",
+      "institution": "INTÉZMÉNY",
+      "status": "STÁTUSZ",
+      "actions": "MŰVELETEK"
+    },
+    "empty": "Nincs menedzser",
+    "confirm": {
+      "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+      "deactivateDesc": "A menedzser nem tud majd bejelentkezni a rendszerbe.",
+      "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+      "activateDesc": "A menedzser ismét be tud majd jelentkezni.",
+      "deactivateLabel": "Deaktiválás",
+      "activateLabel": "Aktiválás",
+      "deleteTitle": "Törli a \"{{firstName}} {{lastName}}\"?",
+      "deleteDesc": "A menedzser fiókja véglegesen törlésre kerül. Ez a művelet visszafordíthatatlan.",
+      "deleteLabel": "Törlés",
+      "resetTitle": "Jelszó visszaállítása?",
+      "resetDesc": "{{firstName}} {{lastName}} jelszava visszaállításra kerül. Egy ideiglenes jelszó jelenik meg.",
+      "resetLabel": "Jelszó visszaállítása",
+      "resetSuccessTitle": "Jelszó visszaállítva",
+      "resetSuccessDesc": "Ideiglenes jelszó {{firstName}} {{lastName}} számára:",
+      "resetPasswordCopy": "Jelszó másolása",
+      "resetPasswordCopied": "Másolva!",
+      "resetPasswordClose": "Bezárás"
+    }
+  },
+  "billing": {
+    "title": "Számlák",
+    "subtitle": "ÁFA-számlák kiállítása intézményeknek · {{count}} rekord",
+    "info": "A számlák licenchez kötött jogi személyeknek (kar/egyetem) kerülnek kiállításra. Fizetés átutalással; amikor a számlát fizetettnek jelölöd, a kapcsolt licenc automatikusan aktiválódik.",
+    "newSection": "Új számla (piszkozat)",
+    "listSection": "Összes számla",
+    "searchPlaceholder": "Keresés szám, vevő, állapot szerint…",
+    "empty": "Nincs számla.",
+    "form": {
+      "boundType": "Intézmény típusa",
+      "faculty": "Kar",
+      "university": "Egyetem",
+      "plan": "Csomag",
+      "durationDays": "Időtartam (nap)",
+      "buyerLegalName": "Vevő cégneve",
+      "buyerName": "Vevő neve",
+      "buyerPib": "Adószám (PIB)",
+      "buyerPibPlaceholder": "csak számjegyek",
+      "buyerVatId": "ÁFA-szám",
+      "buyerAddress": "Cím",
+      "buyerCity": "Város",
+      "buyerEmail": "E-mail (küldéshez)",
+      "lines": "Tételek",
+      "lineDescription": "Tétel leírása",
+      "quantity": "Menny.",
+      "unitPriceMinor": "Ár (alapegység)",
+      "addLine": "Tétel hozzáadása",
+      "paymentRef": "Fizetési hivatkozás",
+      "paymentRefPlaceholder": "pl. 97 vagy kivonatszám",
+      "voidReason": "Sztornó oka",
+      "voidReasonPlaceholder": "A jóváírás indoklása",
+      "titleNew": "Új számla (piszkozat)",
+      "titleEdit": "Piszkozat szerkesztése",
+      "subtitleNew": "Számlapiszkozat létrehozása",
+      "subtitleEdit": "Piszkozat adatainak szerkesztése",
+      "unitPriceMajor": "Ár (RSD)",
+      "subtotal": "Nettó",
+      "vat": "ÁFA (20%)",
+      "total": "Összesen",
+      "sectionBuyer": "Intézmény és vevő",
+      "sectionLines": "Tételek"
+    },
+    "errors": {
+      "pickInstitution": "Válassz intézményt (kar vagy egyetem).",
+      "noLines": "Adj hozzá legalább egy tételt leírással.",
+      "generic": "A piszkozat létrehozása sikertelen.",
+      "taxFieldsRequired": "A vevő adómezői (cégnév, cím, PIB) kötelezőek a kiállításhoz"
+    },
+    "columns": {
+      "number": "Szám",
+      "buyer": "Vevő",
+      "status": "Állapot",
+      "total": "Összesen",
+      "issued": "Kiállítva",
+      "due": "Esedékesség",
+      "actions": "Műveletek"
+    },
+    "statuses": {
+      "draft": "Piszkozat",
+      "issued": "Kiállítva",
+      "paid": "Fizetve",
+      "void": "Sztornózva"
+    },
+    "actions": {
+      "createDraft": "Piszkozat létrehozása",
+      "issue": "Kiállítás",
+      "markPaid": "Fizetettnek jelöl",
+      "download": "PDF letöltése",
+      "void": "Sztornó",
+      "paymentRefPrompt": "Add meg a fizetési hivatkozást:",
+      "voidPrompt": "Sztornó oka:",
+      "edit": "Szerkesztés",
+      "saveDraft": "Piszkozat mentése"
+    },
+    "toasts": {
+      "issued": "Számla kiállítva",
+      "paid": "Számla fizetettnek jelölve",
+      "voided": "Számla sztornózva",
+      "created": "Számlapiszkozat létrehozva",
+      "updated": "Számlapiszkozat frissítve",
+      "paidNoLicense": "A számla kifizetve, de nincs intézményhez kötve — a licenc NEM lett aktiválva.",
+      "paidLicenseFailed": "A számla kifizetve, de a licenc aktiválása sikertelen."
+    }
+  },
+  "licenses": {
+    "title": "Licencek",
+    "subtitle": "Digitális licenckulcsok kiadása, küldése és kezelése · {{count}} bejegyzés",
+    "info": "Kezelje egy helyről a licencek kiadását, kézbesítését és teljes életciklusát. A csomagok aktív licencekből származnak, nem kézzel állítódnak.",
+    "issueSection": "ÚJ LICENC",
+    "listSection": "LICENCLISTA",
+    "searchPlaceholder": "Szűrés státusz, csomag, e-mail vagy kulcs alapján...",
+    "empty": "Nincs licenc",
+    "columns": {
+      "key": "KULCS",
+      "plan": "CSOMAG",
+      "status": "STÁTUSZ",
+      "recipient": "CÍMZETT",
+      "binding": "HOZZÁRENDELÉS",
+      "expires": "LEJÁRAT",
+      "actions": "MŰVELETEK"
+    },
+    "form": {
+      "plan": "Csomag",
+      "durationDays": "Időtartam (nap)",
+      "trialDays": "Próbaidő (nap)",
+      "email": "Címzett e-mail-címe",
+      "emailPlaceholder": "cimzett@intezmeny.edu",
+      "discountNote": "Kedvezmény / megjegyzés",
+      "discountPlaceholder": "pl. partner-50, demo, upgrade",
+      "isTrial": "Próbalicenc",
+      "sendEmail": "Küldés e-mailben"
+    },
+    "actions": {
+      "issue": "Kiadás",
+      "copy": "Másolás",
+      "send": "Küldés",
+      "deactivate": "Deaktiválás",
+      "reactivate": "Újraaktiválás",
+      "revoke": "Visszavonás",
+      "extend30": "+30n",
+      "upgrade": "Frissítés",
+      "details": "Részletek"
+    },
+    "labels": {
+      "trial": "próba"
+    },
+    "statuses": {
+      "unused": "Felhasznalatlan",
+      "active": "Aktiv",
+      "revoked": "Visszavont",
+      "expired": "Lejart",
+      "deactivated": "Deaktivalt",
+      "none": "Nincs licenc"
+    },
+    "binding": {
+      "faculty": "Kar",
+      "university": "Egyetem"
+    },
+    "detailsSection": "Licenc részletei",
+    "detailLabels": {
+      "issuedAt": "Kiállítva",
+      "activatedAt": "Aktiválva",
+      "discountNote": "Megjegyzés"
+    }
+  },
+  "fm": {
+    "assistantForm": {
+      "sectionTitle": "ÚJ ASSZISZTENS",
+      "firstName": "Keresztnév",
+      "lastName": "Vezetéknév",
+      "email": "E-mail",
+      "password": "Jelszó",
+      "department": "Tanszék (opcionális)",
+      "chair": "Szék (opcionális)",
+      "noAssigned": "— nincs hozzárendelve —",
+      "createError": "Hiba a rekord létrehozásakor. Ellenőrizze az adatokat.",
+      "cancel": "Mégse",
+      "create": "Létrehozás"
+    },
+    "assistants": {
+      "title": "Kari asszisztensek",
+      "section": "OKTATÓK LISTÁJA",
+      "columns": {
+        "name": "NÉV",
+        "email": "E-MAIL",
+        "status": "STÁTUSZ",
+        "actions": "MŰVELETEK"
+      },
+      "subtitle": "Oktatói személyzet · {{count}} asszisztens",
+      "info": "Asszisztensek áttekintése és kezelése — fiók létrehozás, adatszerkesztés és hozzáférés-vezérlés.",
+      "toggleOpen": "Új asszisztens",
+      "toggleClose": "Bezárás",
+      "confirm": {
+        "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+        "deactivateDesc": "Az asszisztens nem tud majd bejelentkezni a rendszerbe.",
+        "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+        "activateDesc": "Az asszisztens ismét be tud majd jelentkezni.",
+        "deactivateLabel": "Deaktiválás",
+        "activateLabel": "Aktiválás"
+      },
+      "toasts": {
+        "toggleError": "Nem sikerült frissíteni az asszisztens állapotát"
+      }
+    },
+    "students": {
+      "title": "Kari hallgatók",
+      "subtitle": "Áttekintés és aktiválás · {{count}} hallgató",
+      "info": "Az összes kari hallgató áttekintése kereséssel és fiókstátusz-változtatással.",
+      "columns": {
+        "name": "NÉV",
+        "email": "E-MAIL",
+        "major": "SZAK / AZONOSÍTÓ",
+        "status": "STÁTUSZ",
+        "actions": "MŰVELETEK"
+      },
+      "pending": {
+        "tab": "Függőben",
+        "tabActive": "Aktív",
+        "title": "Függő fiókok",
+        "subtitle": "Új fiókok jóváhagyása · {{count}} függőben",
+        "info": "Regisztrált és jóváhagyásra váró új hallgatók. A hallgató bejelentkezhet, ha fiókját jóváhagyták.",
+        "empty": "Nincs függő fiók",
+        "approveLabel": "Jóváhagyás",
+        "approving": "Jóváhagyás...",
+        "approveSuccess": "A hallgató fiókja jóváhagyva"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
+        "deactivateDesc": "A hallgató nem tud majd bejelentkezni a rendszerbe.",
+        "activateTitle": "Aktiválja {{firstName}} {{lastName}}?",
+        "activateDesc": "A hallgató ismét be tud majd jelentkezni.",
+        "deactivateLabel": "Deaktiválás",
+        "activateLabel": "Aktiválás",
+        "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
+        "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni.",
+        "approveLabel": "Jóváhagyás"
+      }
+    },
+    "license": {
+      "title": "Licenc",
+      "subtitle": "Tekintse át a kar jelenlegi csomagját, és szükség esetén aktiváljon új licenckulcsot.",
+      "info": "A kari csomag az aktív licencből származik. Egy érvényes kulcs megadása azonnal frissíti a tényleges csomagot.",
+      "panelTitle": "Jelenlegi licenc",
+      "panelSubtitle": "A csomag és a hozzáférés az aktív licenckulcsból származik.",
+      "fields": {
+        "plan": "Csomag",
+        "status": "Státusz",
+        "expires": "Lejárat",
+        "graceUntil": "Türelmi idő vége",
+        "currentKey": "Jelenlegi licenckulcs",
+        "activationId": "Aktivációs ID",
+        "key": "Licenckulcs megadása"
+      },
+      "activate": "Licenc aktiválása",
+      "activateError": "A licenc aktiválása nem sikerült.",
+      "activateSuccess": "A licenc sikeresen aktiválva."
+    },
+    "departments": {
+      "info": "Kezelje a tanszékeket és székeket — hozzon létre, tekintsen meg és töröljön szervezeti egységeket.",
+      "columns": {
+        "name": "NÉV",
+        "short": "RÖVID NÉV",
+        "actions": "MŰVELETEK"
+      },
+      "toggleOpenDept": "Új tanszék",
+      "toggleCloseDept": "Bezárás",
+      "toggleOpenChair": "Új szék",
+      "toggleCloseChair": "Bezárás",
+      "confirm": {
+        "deleteDesc_dept": "Ez a művelet visszafordíthatatlan. Az ehhez a tanszékhez tartozó összes adat elvész.",
+        "deleteDesc_chair": "Ez a művelet visszafordíthatatlan. Az ehhez a székhez tartozó összes adat elvész.",
+        "deleteLabel": "Törlés"
+      },
+      "chairAssistants": {
+        "title": "Szék asszisztensei",
+        "assign": "Asszisztens hozzárendelése",
+        "unassign": "Eltávolítás",
+        "empty": "Nincs hozzárendelt asszisztens",
+        "noOptions": "Minden asszisztens már hozzá van rendelve",
+        "viewAll": "Személyzet",
+        "searchPlaceholder": "Asszisztensek keresése..."
+      }
+    },
+    "studyPrograms": {
+      "title": "Szakirányok",
+      "subtitle": "Kari szakirányok kezelése",
+      "toggleOpen": "Új szakirány",
+      "toggleClose": "Bezárás",
+      "info": "Szakirányok hozzáadása és kezelése. A deaktiválás elrejti a szakirányt a regisztrációból — a meglévő hallgatók nem érintettek.",
+      "newTitle": "Új szakirány",
+      "section": "SZAKIRÁNYOK",
+      "empty": "Nincs meghatározott szakirány",
+      "fields": {
+        "name": "Szakirány neve",
+        "shortName": "Rövid név (kód)",
+        "fullName": "Teljes név",
+        "englishName": "Angol név",
+        "optional": "(opcionális)"
+      },
+      "columns": {
+        "short": "KÓD",
+        "name": "NÉV",
+        "fullName": "TELJES NÉV",
+        "english": "ANGOL",
+        "status": "ÁLLAPOT",
+        "actions": "MŰVELETEK"
+      },
+      "confirm": {
+        "deactivateTitle": "Deaktiválja: \"{{name}}\"?",
+        "deactivateDesc": "A szakirány nem lesz elérhető regisztrációkor. A már beiratkozott hallgatók nem érintettek.",
+        "activateTitle": "Aktiválja: \"{{name}}\"?",
+        "activateDesc": "A szakirány ismét elérhető lesz regisztrációkor."
+      }
+    }
+  },
+  "news": {
+    "pageTitle": "Hírek kezelése",
+    "subtitle": "Hozzon létre és tegyen közzé híreket a nyilvános /news oldalon.",
+    "sectionKicker": "Nyilvános newsroom vezérlés",
+    "banner": "A nyilvános bejegyzések, tervezett karbantartások és szolgáltatási tájékoztatók áttekintése.",
+    "openComposer": "Új bejegyzés",
+    "closeComposer": "Szerkesztő bezárása",
+    "newPost": "Új bejegyzés",
+    "titlePlaceholder": "Cím",
+    "summaryPlaceholder": "Rövid összefoglaló",
+    "contentPlaceholder": "Markdown tartalom...",
+    "compressing": "Tömörítés...",
+    "addImage": "Kép hozzáadása",
+    "saving": "Mentés...",
+    "saveDraft": "Piszkozat mentése",
+    "postsTitle": "Bejegyzések",
+    "loading": "Betöltés...",
+    "empty": "Nincs bejegyzés.",
+    "publish": "Közzététel",
+    "unpublish": "Eltávolítás a news oldalról",
+    "delete": "Törlés",
+    "types": {
+      "maintenance": "Karbantartás",
+      "news": "Hír",
+      "info": "Információ"
+    },
+    "editPost": "Bejegyzés szerkesztése",
+    "updatePost": "Változtatások mentése",
+    "edit": "Szerkesztés",
+    "cancel": "Mégse",
+    "requiredError": "A cím, a rövid leírás és a tartalom kötelező.",
+    "toastCreated": "A bejegyzés mentve.",
+    "toastUpdated": "A bejegyzés frissítve.",
+    "toastDeleted": "A bejegyzés törölve.",
+    "toastDeleteError": "Nem sikerült törölni a bejegyzést.",
+    "toastPublished": "A bejegyzés közzétéve.",
+    "toastUnpublished": "A bejegyzés eltávolítva a nyilvános oldalról.",
+    "toastPublishError": "Nem sikerült frissíteni a közzétételi állapotot.",
+    "toastCreateError": "Nem sikerült menteni a bejegyzést.",
+    "toastUpdateError": "Nem sikerült frissíteni a bejegyzést.",
+    "toastLoadError": "Nem sikerült betölteni a bejegyzéseket.",
+    "create": "Létrehozás",
+    "searchPlaceholder": "Bejegyzések keresése...",
+    "noResults": "Nincs a keresésnek megfelelő bejegyzés."
+  },
+  "plans": {
+    "title": "Csomagok",
+    "subtitle": "Előfizetési csomagok és funkciók kezelése",
+    "info": "Itt módosíthatja a csomag nevét és a benne szereplő funkciókat. A változások azonnal érvényesek lesznek.",
+    "columns": {
+      "name": "NÉV",
+      "label": "MEGJELENÍTÉS",
+      "features": "FUNKCIÓK",
+      "maxSubjects": "MAX TÁRGY",
+      "actions": "MŰVELETEK"
+    },
+    "unlimited": "Korlátlan",
+    "editTitle": "Csomag szerkesztése",
+    "featureSection": "Tartalmazott funkciók",
+    "labelField": "Csomag neve (megjelenítés)",
+    "maxSubjectsField": "Max tantárgy (üres = korlátlan)",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "loading": "Betöltés...",
+    "empty": "Nincs csomag",
+    "toastUpdated": "Csomag frissítve.",
+    "toastUpdateError": "Hiba a frissítéskor.",
+    "features": {
+      "qr_attendance": "QR jelenlét",
+      "score_sheets": "Értékelési táblák",
+      "pdf_export": "PDF exportálás",
+      "two_fa": "Kétfaktoros hitelesítés",
+      "materials": "Anyagok",
+      "posts": "Bejegyzések",
+      "notifications": "Értesítések",
+      "analytics": "Analitika",
+      "quizzes": "Kvízek",
+      "practical_activities": "Gyakorlati tevékenységek",
+      "forms": "Űrlapok",
+      "csv_export": "CSV exportálás",
+      "documents": "Dokumentumok",
+      "absence_reports": "Hiányzási jelentések",
+      "admin_panel": "Admin panel",
+      "sso": "SSO",
+      "sla": "SLA",
+      "all": "Összes (korlátlan)"
+    }
+  }
+}

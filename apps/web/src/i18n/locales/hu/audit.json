@@ -1,0 +1,18 @@
+{
+  "pageTitle": "Audit napló",
+  "subtitle": "Rendszerműveletek előzményei · {{count}} rekord",
+  "subtitleFaculty": "Kari műveletek előzményei · {{count}} rekord",
+  "empty": "Nincs audit rekord.",
+  "columns": {
+    "time": "IDŐ",
+    "action": "MŰVELET",
+    "actor": "VÉGREHAJTÓ",
+    "entity": "ENTITÁS",
+    "meta": "META"
+  },
+  "filter": {
+    "allActions": "Összes művelet",
+    "allUniversities": "Összes egyetem",
+    "allFaculties": "Összes kar"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "page": {
+    "title": "Présences",
+    "subtitle": "{{count}} présences enregistrées",
+    "info": "Toutes les présences enregistrées pour la matière sélectionnée.",
+    "empty": "Aucune présence enregistrée.",
+    "selectSubject": "Sélectionnez une matière"
+  },
+  "toasts": {
+    "added": "Présence ajoutée",
+    "addError": "Erreur lors de l'ajout de la présence",
+    "bulkAddError": "Erreur lors de l'ajout groupé de présences",
+    "deleted": "Présence supprimée",
+    "deleteError": "Erreur lors de la suppression de la présence",
+    "pdfError": "Erreur lors de la génération du PDF"
+  },
+  "confirm": {
+    "deleteTitle": "Supprimer la présence",
+    "deleteDesc": "La présence de l'étudiant {{name}} pour la séance n°{{number}} sera définitivement supprimée."
+  },
+  "exportPdf": "Exporter les présences en PDF",
+  "exportDialog": {
+    "title": "Exporter les présences en PDF",
+    "scopeLabel": "Que faut-il exporter",
+    "scopeVisible": "Enregistrements visibles",
+    "scopeVisibleHint": "{{count}} enregistrements sur la page actuelle",
+    "scopeAll": "Tous les enregistrements",
+    "scopeAllHint": "{{count}} enregistrements au total",
+    "scopeSession": "Par séance",
+    "scopeSessionHint": "Uniquement les présences de la séance sélectionnée",
+    "sessionOption": "Séance #{{number}} · {{type}}",
+    "cancel": "Annuler",
+    "confirm": "Exporter PDF"
+  },
+  "modal": {
+    "tabAll": "Tous ({{count}})",
+    "tabAllTooltip": "Afficher tous les étudiants inscrits avec leur statut de présence",
+    "tabPresent": "Présents ({{count}})",
+    "tabPresentTooltip": "Afficher uniquement les étudiants présents à cette séance",
+    "tabAbsent": "Absents ({{count}})",
+    "tabAbsentTooltip": "Afficher uniquement les étudiants absents à cette séance",
+    "presentBadge": "{{count}} présents",
+    "absentBadge": "{{count}} absents",
+    "allGroups": "Tous les groupes",
+    "group": "Groupe {{number}}",
+    "searchPlaceholder": "Rechercher par nom, filière, numéro étudiant..."
+  },
+  "panel": {
+    "presentHeader": "Présents ({{count}})",
+    "absentHeader": "Absents ({{count}})",
+    "tabPresent": "Présents ({{count}})",
+    "tabAbsent": "Absents ({{count}})",
+    "bulkAdd": "Inscrire ({{count}})",
+    "bulkAddTooltip": "Marque la présence pour les {{count}} étudiants absents en une fois",
+    "attendanceBtn": "Présence",
+    "absenceBtn": "Absence",
+    "noPresent": "Aucun étudiant présent",
+    "allPresent": "Tous les étudiants sont présents",
+    "panelTitle": "Présence par séance",
+    "panelSubtitle": "Consulter et enregistrer les présences par séance et type",
+    "selectSession": "— Sélectionner une séance —"
+  },
+  "filters": {
+    "allSessions": "Toutes les séances",
+    "sessionNumber": "Séance n°{{number}}",
+    "searchPlaceholder": "Rechercher des étudiants...",
+    "clearFilters": "Effacer les filtres"
+  },
+  "attendanceTable": {
+    "colStudent": "Étudiant",
+    "colSession": "Séance",
+    "colType": "Type de séance",
+    "colRecorded": "Enregistré",
+    "colActions": "Actions",
+    "markAbsent": "Absence",
+    "deleting": "Suppression...",
+    "empty": "Aucune présence enregistrée."
+  },
+  "sessionTable": {
+    "student": "Étudiant",
+    "session": "Séance",
+    "colSession": "Séance",
+    "colType": "Type",
+    "colStatus": "Statut",
+    "colExpires": "Expire",
+    "colCreated": "Créé",
+    "colAttendance": "Présence",
+    "viewBtn": "Voir les présences",
+    "viewBtnShort": "Voir",
+    "viewBtnTitle": "Afficher la liste des étudiants et leur présence pour cette séance",
+    "deleteTitle": "Supprimer la séance et toutes les présences liées — action irréversible"
+  },
+  "absences": {
+    "noSessions": "Cette matière n'a aucune séance enregistrée.",
+    "noResults": "Aucun étudiant ne correspond à ce filtre.",
+    "filterZero": "Zéro présence",
+    "filterLow": "Moins de 25 %",
+    "filterAll": "Tous les étudiants",
+    "filterZeroTooltip": "Étudiants sans séances enregistrées",
+    "filterLowTooltip": "Étudiants avec un taux de présence inférieur à 25 % du total des séances",
+    "searchPlaceholder": "Rechercher par nom, identifiant...",
+    "colStudent": "Étudiant",
+    "colIndex": "Identifiant",
+    "colAttendance": "Présence totale",
+    "colByType": "Par type",
+    "kpiEnrolled": "Inscrits",
+    "kpiRegular": "Étudiants réguliers",
+    "kpiSessions": "Total des séances",
+    "kpiOfEnrolled": "% des inscrits"
+  },
+  "sessionCard": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "deleting": "Suppression"
+  },
+  "donut": {
+    "present": "Présents",
+    "absent": "Absents"
+  },
+  "qrCard": {
+    "title": "QR dynamique",
+    "revokeBtn": "Révoquer le code QR",
+    "rotateBtn": "Actualiser le code QR",
+    "rotateTitle": "Actualiser manuellement le code QR",
+    "sessionExpired": "SESSION EXPIRÉE",
+    "sessionNumber": "Séance n°{{number}}",
+    "sessionFallback": "Séance",
+    "refreshesIn": "se rafraîchit dans",
+    "tokenTagline": "Unique · Limité dans le temps · Lié à la séance et à l'étudiant",
+    "rotateError": "Erreur lors de l'actualisation du code QR – veuillez réessayer manuellement.",
+    "revokeError": "Erreur lors de la révocation du code QR."
+  },
+  "shared": {
+    "present": "Présent",
+    "absent": "Absent",
+    "allPresent": "Tous les étudiants sont présents.",
+    "allPresentExcl": "Tous les étudiants sont présents !",
+    "noStudents": "Aucun étudiant.",
+    "noResults": "Aucun résultat pour \"{{search}}\".",
+    "noAttendanceForSession": "Aucune présence enregistrée pour cette séance."
+  },
+  "sessions": {
+    "page": {
+      "title": "Séances",
+      "subtitle": "{{filtered}} / {{total}} séances",
+      "subtitleAll": "{{total}} séances",
+      "info": "Liste de toutes les séances pour la matière sélectionnée avec vue des présences, saisie manuelle, suppression et export PDF.",
+      "searchPlaceholder": "Rechercher des séances...",
+      "emptySearch": "Aucune séance pour \"{{search}}\".",
+      "emptyType": "Aucune séance de type \"{{type}}\".",
+      "empty": "Aucune séance créée pour cette matière.",
+      "selectSubject": "Sélectionnez une matière",
+      "exportPdf": "Exporter en PDF",
+      "refresh": "Actualiser la liste",
+      "deleteConfirmLabel": "Supprimer"
+    },
+    "toasts": {
+      "deleted": "Séance supprimée avec succès",
+      "deleteError": "Erreur lors de la suppression de la séance",
+      "pdfError": "Erreur lors de la génération du PDF"
+    },
+    "confirm": {
+      "deleteTitle": "Supprimer la séance",
+      "deleteDesc": "Cette action supprimera définitivement la séance et toutes les présences enregistrées. Cette action est irréversible."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "Créer un code QR",
+      "subtitle": "Code QR valable {{minutes}} minutes · Le jeton est renouvelé périodiquement",
+      "info": "Générez un code QR pour une séance spécifique — les étudiants le scannent avec leur caméra pour enregistrer leur présence. Le jeton se renouvelle automatiquement pour la sécurité.",
+      "subjectLabel": "Matière",
+      "typeLabel": "Type de séance",
+      "numberLabel": "Numéro de séance",
+      "numberPlaceholder": "ex. 1, 2, 3...",
+      "creating": "Création...",
+      "createBtn": "Créer le code QR",
+      "errInvalidNumber": "Saisissez un numéro de séance valide",
+      "errGenerate": "Erreur lors de la création du code QR",
+      "activeQRs": "Codes QR actifs ({{count}})",
+      "noActiveQRs": "Aucun code QR actif",
+      "noActiveQRsHint": "Créez un nouveau code"
+    }
+  },
+  "sessionTypes": {
+    "Predavanja": "Cours",
+    "Računarske vežbe": "Travaux informatiques",
+    "Auditorne vežbe": "Travaux dirigés",
+    "Laboratorijske vežbe": "Travaux pratiques",
+    "Konsultacije": "Consultations",
+    "all": "Tous"
+  }
+}

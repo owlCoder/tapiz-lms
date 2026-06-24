@@ -1,0 +1,196 @@
+{
+  "scan": {
+    "page": {
+      "title": "Scanner le code QR",
+      "subtitle": "Pointez votre caméra vers le code QR sur l'écran de l'enseignant",
+      "info": "Scannez le code QR que l'enseignant affiche sur le projecteur ou l'écran pour enregistrer votre présence. Pointez votre caméra vers le code et attendez la confirmation."
+    },
+    "camera": {
+      "inactive": "Caméra inactive",
+      "noAccess": "Impossible d'accéder à la caméra",
+      "starting": "Démarrage de la caméra",
+      "retry": "Réessayer",
+      "stopping": "Arrêt",
+      "scanFailed": "Échec du scan. Veuillez réessayer."
+    }
+  },
+  "status": {
+    "label": "// statut du système",
+    "loading": "Chargement...",
+    "unavailable": "Indisponible",
+    "someDown": "Un ou plusieurs services indisponibles.",
+    "allOk": "Tous les systèmes sont opérationnels.",
+    "path": "/status",
+    "operational": "Opérationnel",
+    "app": "Application",
+    "database": "Base de données",
+    "fullStatusLink": "Statut de tous les services Tapiz →",
+    "sections": {
+      "services": "Services"
+    }
+  },
+  "attendance": {
+    "status": {
+      "Ispunio": "Satisfait",
+      "Rizik": "À risque",
+      "Nedovoljno": "Insuffisant"
+    }
+  },
+  "session": {
+    "comparisonPage": {
+      "title": "Comparaison de séances",
+      "subtitle": "Comparez la présence des étudiants entre deux séances",
+      "info": "Intersection de présence entre deux séances sélectionnées : quels étudiants ont assisté aux deux, à une seule ou à aucune.",
+      "selectorTitle": "Sélectionner la matière et les séances",
+      "selectorSubtitle": "Les étudiants seront groupés selon leur présence aux séances choisies",
+      "subjectLabel": "Matière",
+      "termA": "Séance A",
+      "termB": "Séance B",
+      "tabBoth": "Les deux séances",
+      "tabOnlyA": "Seulement A",
+      "tabOnlyB": "Seulement B",
+      "tabNeither": "Aucune",
+      "tooltipBoth": "Étudiants présents aux séances A et B",
+      "tooltipOnlyA": "Étudiants présents à la séance A mais absents à la séance B",
+      "tooltipOnlyB": "Étudiants présents à la séance B mais absents à la séance A",
+      "tooltipNeither": "Étudiants absents aux séances A et B",
+      "kpiBoth": "Deux séances",
+      "kpiOnlyA": "Seulement séance A",
+      "kpiOnlyB": "Seulement séance B",
+      "kpiNeither": "Aucune séance",
+      "searchPlaceholder": "Rechercher des étudiants...",
+      "emptySearch": "Aucun résultat pour cette recherche",
+      "emptyGroup": "Aucun étudiant dans ce groupe",
+      "selectBoth": "Sélectionnez une matière et deux séances pour voir la comparaison"
+    }
+  },
+  "todos": {
+    "title": "Mes tâches",
+    "subtitle": "Liste de tâches personnelles",
+    "subtitleProgress": "{{done}} / {{total}} terminées",
+    "placeholder": "Nouvelle tâche... (Entrée pour ajouter)",
+    "add": "Ajouter",
+    "empty": "Aucune tâche. Ajoutez la première !",
+    "pending": "En attente ({{count}})",
+    "done": "Terminées ({{count}})",
+    "ariaToggleOn": "Marquer comme non terminée",
+    "ariaToggleOff": "Marquer comme terminée",
+    "ariaEdit": "Modifier",
+    "ariaDelete": "Supprimer",
+    "successCreate": "Tâche ajoutée.",
+    "successEdit": "Tâche mise à jour.",
+    "successDelete": "Tâche supprimée.",
+    "errorCreate": "Échec de l'ajout de la tâche.",
+    "errorUpdate": "Échec de la mise à jour de la tâche.",
+    "errorEdit": "Échec de la modification de la tâche.",
+    "errorDelete": "Échec de la suppression de la tâche.",
+    "info": "Suivez vos tâches, notes et devoirs en un seul endroit.",
+    "deleteTitle": "Supprimer la tâche",
+    "deleteDesc": "Êtes-vous sûr de vouloir supprimer la tâche \"{{content}}\" ?",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "shared": {
+    "closeTitle": "Fermer",
+    "userFallback": "Utilisateur",
+    "managerFallback": "Responsable",
+    "deviceTablet": "Tablette",
+    "deviceMobile": "Appareil mobile",
+    "roleAssistant": "Personnel enseignant",
+    "roleStudent": "Étudiant",
+    "maintenanceActive": "Le système est en mode maintenance",
+    "maintenanceInactive": "Mode maintenance du système",
+    "sessionUnavailable": "Les données de session ne sont pas disponibles.",
+    "sessionActive": "ACTIF",
+    "loginLabel": "Connexion",
+    "tokenExpiry": "Expiration du jeton",
+    "roleLabel": "Rôle",
+    "loginAs": "Connecté en tant que",
+    "logoutTitle": "Se déconnecter de cet appareil",
+    "logoutDesc": "Le jeton local sera supprimé et vous serez redirigé vers la page de connexion.",
+    "logoutInProgress": "Déconnexion en cours...",
+    "logoutCancel": "Annuler",
+    "logoutConfirm": "Confirmer la déconnexion",
+    "logout": "Se déconnecter",
+    "securityHeader": "// SÉCURITÉ · SESSION ACTIVE",
+    "jwtDesc": "Tapiz utilise JSON Web Token pour l'authentification. Le jeton est stocké localement et valide jusqu'à l'expiration affichée ci-dessous.",
+    "timeJustNow": "À l'instant",
+    "timeMinAgo": "Il y a {{count}} min",
+    "timeHoursAgo": "Il y a {{count}} h",
+    "timeDaysAgo": "Il y a {{count}} jours",
+    "timeExpired": "Expiré",
+    "timeExpiringSoon": "Expire bientôt",
+    "timeExpiresInHours": "Expire dans {{count}} h",
+    "timeExpiresInDays": "Expire dans {{count}} jours"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page introuvable",
+    "subtitle": "Le chemin que vous avez ouvert n'existe pas ou a été supprimé.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Retour",
+    "home": "Accueil"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Accès refusé",
+    "subtitle": "Vous n'avez pas la permission d'accéder à cette page.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Retour",
+    "home": "Accueil"
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// journal des modifications",
+    "title": "Journal des modifications",
+    "subtitle": "Toutes les modifications, améliorations et corrections — par ordre chronologique.",
+    "badges": {
+      "new": "NOUVEAU",
+      "improved": "AMÉLIORÉ",
+      "fix": "CORRECTION"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "STABLE",
+      "hotfix": "CORRECTIF"
+    },
+    "empty": "Journal des modifications indisponible.",
+    "back": "Retour"
+  },
+  "maintenance": {
+    "title": "Mise à jour du système Tapiz",
+    "description": "Tapiz reçoit régulièrement des mises à jour de sécurité et fonctionnelles. Parfois la portée est importante et les microservices doivent redémarrer.",
+    "redirect": "Ne vous inquiétez pas, vous serez automatiquement redirigé une fois la mise à jour terminée.",
+    "estimatedTime": "Temps restant estimé",
+    "min": "min",
+    "sec": "sec"
+  },
+  "news": {
+    "metaTitle": "Actualités",
+    "metaDescription": "Dernières actualités Tapiz et annonces de maintenance.",
+    "label": "// actualités",
+    "title": "Actualités et annonces",
+    "listIntro": "Aperçu rapide des actualités. Cliquez sur une carte pour ouvrir la publication complète.",
+    "detailIntro": "Affichage détaillé de la publication.",
+    "loading": "Chargement...",
+    "empty": "Aucune actualité publiée pour le moment.",
+    "readMore": "Lire la publication",
+    "notFound": "Publication introuvable.",
+    "backToList": "Retour à la liste",
+    "types": {
+      "maintenance": "Maintenance",
+      "news": "Actualités",
+      "info": "Informations"
+    },
+    "searchPlaceholder": "Rechercher des publications...",
+    "noResults": "Aucune publication ne correspond à la recherche."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Erreur interne du serveur",
+    "subtitle": "Une erreur inattendue est survenue. Veuillez réessayer ou contacter le support.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Retour",
+    "home": "Accueil"
+  }
+}

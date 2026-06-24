@@ -1,0 +1,386 @@
+{
+  "statusBar": {
+    "uptime": "ВРЕМЕ РАДА",
+    "api": "АПИ",
+    "database": "БАЗА",
+    "infrastructure": "ИНФРАСТРУКТУРА",
+    "operational": "Оперативно",
+    "allOk": "Сви системи раде исправно",
+    "issues": "Присутни проблеми",
+    "unavailable": "Сервер није доступан",
+    "adminPanel": "ОПЕРАТИВНИ ПАНЕЛ"
+  },
+  "greetings": {
+    "morning": "Добро јутро",
+    "afternoon": "Добар дан",
+    "evening": "Добро вече",
+    "managerFallback": "Менаџер",
+    "days": {
+      "0": "НЕД",
+      "1": "ПОН",
+      "2": "УТО",
+      "3": "СРЕ",
+      "4": "ЧЕТ",
+      "5": "ПЕТ",
+      "6": "СУБ"
+    }
+  },
+  "student": {
+    "kpi": {
+      "attendanceRate": "СТОПА ПРИСУСТВА",
+      "present": "ПРИСУТАН",
+      "absent": "ИЗОСТАО",
+      "streak": "НИЗ",
+      "sessions": "термина",
+      "consecutive": "узастопних",
+      "requirementMet": "Услов испуњен",
+      "remainingAbsences": "Још {{count}} дозвољених",
+      "thresholdExceeded": "Прекорачен праг!"
+    },
+    "sections": {
+      "enrollment": "УПИС НА ПРЕДМЕТЕ",
+      "subject": "ПРЕДМЕТ",
+      "announcements": "ОБЈАВЕ",
+      "materials": "МАТЕРИЈАЛИ",
+      "quizzes": "КВИЗОВИ",
+      "practical": "ПРАК. АКТИВ.",
+      "attendanceByType": "ПРИСУСТВО",
+      "about": "О АПЛИКАЦИЈИ",
+      "officeHours": "КОНСУЛТАЦИЈЕ",
+      "overview": "ПРЕГЛЕД ПРЕДМЕТА",
+      "forms": "ФОРМЕ"
+    },
+    "bento": {
+      "status": "СТАТУС",
+      "atRisk": "тип(ова) угрожено",
+      "allGood": "све у реду"
+    },
+    "blocks": {
+      "enrollment": "УПИС НА ПРЕДМЕТЕ",
+      "attendance": "ПРИСУСТВО",
+      "forSubject": "за изабрани предмет",
+      "announcements": "ОБЈАВЕ",
+      "materials": "МАТЕРИЈАЛИ",
+      "quizzes": "КВИЗОВИ",
+      "practical": "ПРАКТИЧНЕ АКТИВНОСТИ",
+      "subjectSelection": "ИЗБОР ПРЕДМЕТА",
+      "officeHours": "Консултације"
+    },
+    "attendance": {
+      "attendanceCard": "ПРИСУСТВО",
+      "presentAbsent": "ПРИСУТАН / ИЗОСТАО",
+      "recordedSessions": "ЕВИДЕНТИРАНИ ТЕРМИНИ",
+      "absent0": "0 изост.",
+      "threshold": "{{count}} изост. (праг)",
+      "noAttendance": "Немате евидентираних присустава за овај тип наставе.",
+      "noSessions": "Нема термина за овај предмет."
+    }
+  },
+  "atRiskCard": {
+    "title": "Студенти у ризику",
+    "avgAttendance": "Просек присуства: {{pct}}%",
+    "monthlyData": "Месечни подаци",
+    "filterLabel": "ПРЕДМЕТ",
+    "students": "студената",
+    "allSubjects": "Сви предмети",
+    "emptyForSubject": "Нема студената у ризику за овај предмет",
+    "empty": "Нема студената у ризику",
+    "allInNorm": "Сви студенти су у оквиру прага присуства",
+    "remaining": "још {{count}} дозвољено"
+  },
+  "assistant": {
+    "heroFallback": "асистент",
+    "kpi": {
+      "registeredStudents": "РЕГИСТРОВАНИ СТУДЕНТИ",
+      "onSubjects": "на {{count}} предмета",
+      "activeSubjects": "АКТИВНИХ ПРЕДМЕТА",
+      "inactive": "{{count}} неактивних",
+      "allActive": "сви активни",
+      "avgAttendance": "ПРОСЕЧНО ПРИСУСТВО",
+      "weeklyAvg": "седмични просек",
+      "riskStudents": "СТУДЕНТИ У РИЗИКУ",
+      "monthlyAvg": "{{pct}}% месечни просек"
+    },
+    "sections": {
+      "licenseStatus": "СТАТУС ЛИЦЕНЦЕ",
+      "institutionContext": "ДЕПАРТМАН И КАТЕДРА",
+      "shortcuts": "БРЗЕ ПРЕЧИЦЕ",
+      "kpi": "КЉУЧНИ ПОКАЗАТЕЉИ",
+      "attendanceSubjects": "ПРИСУСТВО И ПРЕДМЕТИ",
+      "monthly": "МЕСЕЧНИ ПРЕГЛЕД И СТУДЕНТИ У РИЗИКУ",
+      "about": "О АПЛИКАЦИЈИ"
+    },
+    "shortcuts": {
+      "qr": "QR присуство",
+      "qrMeta": "Покрени скенирање",
+      "scoresheets": "Бодовне табеле",
+      "scoresheetsMeta": "Унос и верзије поена",
+      "calendar": "Календар",
+      "calendarMeta": "Преглед термина",
+      "students": "Студенти",
+      "attendance": "Присуство",
+      "atRisk": "У ризику",
+      "time": "Време",
+      "notifications": "Обавештења",
+      "notificationsMeta": "Слање студентима"
+    },
+    "charts": {
+      "subjectsByAttendance": "Предмети по присуству",
+      "weeklyReport": "Седмични извештај",
+      "noSubjectData": "Нема података о предметима за овај период",
+      "subjectCol": "ПРЕДМЕТ",
+      "sessionsCol": "ТЕРМИНИ",
+      "avgCol": "ПРОСЕК",
+      "monthlyHeadline": "Месечни преглед предмета",
+      "monthlyKicker": "Присуство по предметима",
+      "noMonthly": "Нема месечних података."
+    },
+    "institutionCard": {
+      "departmentLabel": "ДЕПАРТМАН",
+      "chairLabel": "КАТЕДРА",
+      "notAssigned": "Није додељен"
+    }
+  },
+  "activity": {
+    "title": "Недавна активност",
+    "empty": "Нема активности",
+    "rangeDays": "{{count}}д",
+    "entities": {
+      "post": "Објава",
+      "material": "Материјал",
+      "quiz": "Квиз",
+      "form": "Форма",
+      "session": "Сеанса",
+      "scoresheet": "Таблица",
+      "practical": "Активност"
+    },
+    "actions": {
+      "created": "креирана",
+      "updated": "измењена",
+      "deleted": "обрисана",
+      "published": "објављена",
+      "unpublished": "повучена",
+      "locked": "закључана",
+      "graded": "оцењена",
+      "submitted": "предата"
+    }
+  },
+  "admin": {
+    "label": "СУПЕР АДМИН · TAPIZ LMS",
+    "description": "Управљате информационим системом · Корекција и преглед података",
+    "sections": {
+      "system": "СТАТУС СИСТЕМА",
+      "stats": "СИСТЕМ У БРОЈЕВИМА",
+      "modules": "МОДУЛИ",
+      "about": "О АПЛИКАЦИЈИ"
+    },
+    "kpi": {
+      "universities": "Универзитета",
+      "assistants": "Асистената",
+      "students": "Студената",
+      "managers": "Менаџера",
+      "registered": "регистрованих",
+      "facultyManagers": "менаџери факултета",
+      "active": "активних"
+    },
+    "modules": {
+      "universities": "Универзитети",
+      "universitiesDesc": "Управљање универзитетима",
+      "faculties": "Факултети",
+      "facultiesDesc": "Управљање факултетима",
+      "departments": "Департмани",
+      "departmentsDesc": "Управљање департманима и катедрама",
+      "assistants": "Асистенти",
+      "assistantsDesc": "Управљање наставним особљем",
+      "students": "Студенти",
+      "studentsDesc": "Управљање студентима",
+      "managers": "Менаџери",
+      "managersDesc": "Одговорна лица за факултет"
+    }
+  },
+  "systemStatus": {
+    "title": "Статус система",
+    "subtitle": "Tapiz микросервиси · инфраструктура",
+    "unavailable": "Сервер није доступан",
+    "checkConnection": "Проверите интернет конекцију",
+    "retry": "ПОКУШАЈ ПОВОНО",
+    "allOk": "Сви системи раде исправно",
+    "issues": "Присутни проблеми",
+    "db": "База података",
+    "connected": "Повезано",
+    "uptime": "Време рада",
+    "heapMemory": "Хееп меморија",
+    "cpuSystem": "ЦПУ / Систем",
+    "free": "слободно",
+    "apiVersion": "АПИ верзија",
+    "latency": "мс латенција",
+    "infrastructure": "Tapiz инфраструктура",
+    "operational": "Оперативно",
+    "pool": "Пул"
+  },
+  "appInfo": {
+    "appDesc": "Евиденција присуства и бодова за образовне институције.",
+    "version": "Верзија",
+    "environment": "Окружење",
+    "author": "Аутор",
+    "changelog": "Историја измена",
+    "statusSystem": "Статус система",
+    "allOk": "Сви системи раде",
+    "incident": "Инцидент активан",
+    "svcOperational": "Ради",
+    "svcOutage": "Недоступно"
+  },
+  "maintenance": {
+    "active": "Режим одржавања активан",
+    "inactive": "Режим одржавања система",
+    "remaining": "Преостало",
+    "duration": "Трајање",
+    "stop": "Заустави одржавање",
+    "start": "Покрени одржавање",
+    "confirm": "Потврди одржавање",
+    "confirmQuestion": "Покренути одржавање у трајању од {{duration}} мин? Сви студенти биће одјављени.",
+    "confirmBtn": "Потврди",
+    "cancelBtn": "Одустани"
+  },
+  "attendanceChart": {
+    "title": "Присуство по терминима",
+    "subtitle": "Седмични график присуства",
+    "allSubjects": "Сви предмети",
+    "allTypes": "СВЕ",
+    "noData": "Нема података за овај период.",
+    "sessions": "ТЕРМИНА",
+    "average": "ПРОСЕК",
+    "maximum": "МАКСИМУМ"
+  },
+  "pagination": {
+    "showing": "Приказано {{from}}–{{to}} од {{total}}",
+    "page": "Страна {{page}} од {{totalPages}}",
+    "prev": "Претходна",
+    "next": "Следећа",
+    "prevTitle": "Претходна страна",
+    "nextTitle": "Следећа страна"
+  },
+  "profileCard": {
+    "account": "Кориснички налог",
+    "copyEmail": "Копирање е-поште",
+    "copied": "Копирано!",
+    "lastLogin": "Последњи приступ:",
+    "created": "Налог креиран:"
+  },
+  "aboutSection": {
+    "appDesc": "Дигитална евиденција присуства и бодова за образовне институције. Брзо, прецизно, безбедно.",
+    "version": "Верзија",
+    "environment": "Окружење",
+    "platform": "Платформа",
+    "author": "Аутор",
+    "lastUpdate": "Последње ажурирање",
+    "changelog": "Историја измена",
+    "statusSystem": "Статус система",
+    "copyright": "© {{year}} Tapiz Labs · Сва права задржана",
+    "terms": "условима коришћења"
+  },
+  "twoFactor": {
+    "label": "Двофакторска аутентификација",
+    "totpActive": "Аутентификатор апликација је активна. Кликните за искључивање.",
+    "emailActive": "Кодови се шаљу на регистровану е-пошту. Кликните за искључивање или подесите аутентификатор апликацију.",
+    "disabled": "Укључите 2FA за додатну заштиту налога. Доступне опције: е-пошта или аутентификатор апликација.",
+    "setupAuthenticator": "Подешавање аутентификатора",
+    "settings": "Подешавања",
+    "errToggle": "Грешка при промени подешавања",
+    "errSetup": "Грешка при покретању подешавања аутентификатора",
+    "errCode": "Погрешан код! Проверите да ли је време на уређају исправно",
+    "errDisable": "Грешка при искључивању 2FA"
+  },
+  "plan": {
+    "statusTitle": "Статус лиценце",
+    "active": "АКТИВНА",
+    "planLabel": "План",
+    "featuresLabel": "Укључене функције",
+    "upgradeBtn": "Надоградите план",
+    "expiry": "Истек: годишња лиценца",
+    "expiryDate": "Истиче",
+    "graceUntil": "Grace до",
+    "starter": {
+      "price": "Бесплатно",
+      "period": "",
+      "badge": "УВЕК БЕСПЛАТНО",
+      "desc": "Све што је потребно за један предмет или пилотирање система.",
+      "features": [
+        "До 2 предмета",
+        "QR евиденција присуства",
+        "Бодовне табеле",
+        "PDF извоз",
+        "2FA заштита"
+      ],
+      "cta": "Почни одмах"
+    },
+    "pro": {
+      "price": "0,00",
+      "period": "Годишња лиценца",
+      "badge": "НАЈПОПУЛАРНИЈИ",
+      "desc": "Пун приступ свим функционалностима за активне асистенте и наставнике.",
+      "features": [
+        "Неограничен број предмета",
+        "Напредна аналитика и трендови",
+        "Управљање студентима и групама",
+        "CSV + PDF извоз",
+        "Квизови и провера знања",
+        "Приоритетна подршка"
+      ],
+      "cta": "Креирајте Pro налог"
+    },
+    "institution": {
+      "price": "По договору",
+      "period": "",
+      "badge": "",
+      "desc": "За факултете и универзитете који желе централизовано управљање.",
+      "features": [
+        "Све из Pro плана",
+        "Вишекориснички админ панел",
+        "ССО интеграција",
+        "Прилагођен упознавање са системом",
+        "СЛА гаранција доступности",
+        "Дедицирани менаџер налога"
+      ],
+      "cta": "Контактирајте нас"
+    },
+    "dialog": {
+      "title": "Надоградите план",
+      "subtitle": "Откључајте више предмета и напредних функционалности",
+      "contact": "За питања контактирајте"
+    },
+    "upgradePrompt": {
+      "title": "НАДОГРАДИТЕ ПЛАН",
+      "subtitle": "Ова функционалност није доступна у вашем плану.",
+      "cta": "Погледајте планове"
+    }
+  },
+  "fm": {
+    "label": "МЕНАЏЕР ФАКУЛТЕТА · TAPIZ LMS",
+    "sections": {
+      "licenseStatus": "СТАТУС ЛИЦЕНЦЕ",
+      "facultyOverview": "ПРЕГЛЕД ФАКУЛТЕТА",
+      "modules": "МОДУЛИ",
+      "subjectAnalytics": "АНАЛИТИКА ПО ПРЕДМЕТИМА",
+      "about": "О АПЛИКАЦИЈИ"
+    },
+    "kpi": {
+      "assistants": "Асистената",
+      "students": "Студената",
+      "departments": "Департмана",
+      "teachingStaff": "наставно особље",
+      "enrolledStudents": "уписани студенти",
+      "orgUnits": "орг. јединице"
+    },
+    "modules": {
+      "assistants": "Асистенти",
+      "assistantsDesc": "Наставно особље факултета",
+      "students": "Студенти",
+      "studentsDesc": "Студенти уписани на факултет",
+      "departments": "Департмани",
+      "departmentsDesc": "Департмани и катедре факултета",
+      "studyPrograms": "Смерови",
+      "studyProgramsDesc": "Управљање смеровима факултета"
+    }
+  }
+}

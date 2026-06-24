@@ -1,0 +1,196 @@
+{
+  "scan": {
+    "page": {
+      "title": "QR kód beolvasása",
+      "subtitle": "Irányítsa kameráját az oktató képernyőjén lévő QR kódra",
+      "info": "Olvassa be a QR kódot, amelyet az oktató a projektoron vagy a monitoron jelenít meg, a jelenlét rögzítéséhez. Irányítsa kameráját a kódra és várja meg a megerősítést."
+    },
+    "camera": {
+      "inactive": "Kamera nem aktív",
+      "noAccess": "Nem sikerült hozzáférni a kamerához",
+      "starting": "Kamera indítása",
+      "retry": "Újra próbálkozás",
+      "stopping": "Leállítás",
+      "scanFailed": "A beolvasás nem sikerült. Kérjük, próbálja újra."
+    }
+  },
+  "status": {
+    "label": "// rendszer állapota",
+    "loading": "Betöltés…",
+    "unavailable": "Nem elérhető",
+    "someDown": "Egy vagy több szolgáltatás nem elérhető.",
+    "allOk": "Minden rendszer működőképes.",
+    "path": "/status",
+    "operational": "Működőképes",
+    "app": "Alkalmazás",
+    "database": "Adatbázis",
+    "fullStatusLink": "Az összes Tapiz szolgáltatás állapota →",
+    "sections": {
+      "services": "Szolgáltatások"
+    }
+  },
+  "attendance": {
+    "status": {
+      "Ispunio": "Teljesítette",
+      "Rizik": "Veszélyzónában",
+      "Nedovoljno": "Elégtelen"
+    }
+  },
+  "session": {
+    "comparisonPage": {
+      "title": "Foglalkozások összehasonlítása",
+      "subtitle": "Hasonlítsa össze a hallgatók jelenlétét két foglalkozás között",
+      "info": "Két kiválasztott alkalom jelenléti metszete: mely hallgatók voltak mindkettőn, csak az egyiken, vagy egyiken sem.",
+      "selectorTitle": "Tárgy és alkalmak kiválasztása",
+      "selectorSubtitle": "A hallgatókat a választott alkalmak jelenléte alapján csoportosítjuk",
+      "subjectLabel": "Tárgy",
+      "termA": "A alkalom",
+      "termB": "B alkalom",
+      "tabBoth": "Mindkét alkalom",
+      "tabOnlyA": "Csak A",
+      "tabOnlyB": "Csak B",
+      "tabNeither": "Egyik sem",
+      "tooltipBoth": "Hallgatók, akik az A és B alkalmon is jelen voltak",
+      "tooltipOnlyA": "Hallgatók, akik A alkalmon jelen voltak, B alkalmon nem",
+      "tooltipOnlyB": "Hallgatók, akik B alkalmon jelen voltak, A alkalmon nem",
+      "tooltipNeither": "Hallgatók, akik sem A, sem B alkalmon nem voltak jelen",
+      "kpiBoth": "Mindkét alkalom",
+      "kpiOnlyA": "Csak A alkalom",
+      "kpiOnlyB": "Csak B alkalom",
+      "kpiNeither": "Egyik alkalom sem",
+      "searchPlaceholder": "Hallgatók keresése...",
+      "emptySearch": "Nincs találat a keresési feltételre",
+      "emptyGroup": "Nincs hallgató ebben a csoportban",
+      "selectBoth": "Válasszon tárgyat és két alkalmat az összehasonlításhoz"
+    }
+  },
+  "todos": {
+    "title": "Teendőim",
+    "subtitle": "Személyes feladatlista",
+    "subtitleProgress": "{{done}} / {{total}} kész",
+    "placeholder": "Új feladat... (Enter a hozzáadáshoz)",
+    "add": "Hozzáad",
+    "empty": "Még nincs feladat. Add hozzá az elsőt!",
+    "pending": "Függőben ({{count}})",
+    "done": "Kész ({{count}})",
+    "ariaToggleOn": "Jelöld befejezetlenként",
+    "ariaToggleOff": "Jelöld befejezettként",
+    "ariaEdit": "Szerkesztés",
+    "ariaDelete": "Törlés",
+    "successCreate": "Feladat hozzáadva.",
+    "successEdit": "Feladat frissítve.",
+    "successDelete": "Feladat törölve.",
+    "errorCreate": "Nem sikerült hozzáadni a feladatot.",
+    "errorUpdate": "Nem sikerült frissíteni a feladatot.",
+    "errorEdit": "Nem sikerült szerkeszteni a feladatot.",
+    "errorDelete": "Nem sikerült törölni a feladatot.",
+    "info": "Kövesse nyomon feladatait, jegyzeteit és teendőit egy helyen.",
+    "deleteTitle": "Feladat törlése",
+    "deleteDesc": "Biztosan törölni szeretné a(z) \"{{content}}\" feladatot?",
+    "save": "Mentés",
+    "cancel": "Mégse"
+  },
+  "shared": {
+    "closeTitle": "Bezárás",
+    "userFallback": "Felhasználó",
+    "managerFallback": "Vezető",
+    "deviceTablet": "Tablet",
+    "deviceMobile": "Mobileszköz",
+    "roleAssistant": "Oktatói személyzet",
+    "roleStudent": "Hallgató",
+    "maintenanceActive": "A rendszer karbantartási módban van",
+    "maintenanceInactive": "Rendszer karbantartási mód",
+    "sessionUnavailable": "A munkamenet adatai nem érhetők el.",
+    "sessionActive": "AKTÍV",
+    "loginLabel": "Bejelentkezés",
+    "tokenExpiry": "Token lejárata",
+    "roleLabel": "Szerep",
+    "loginAs": "Bejelentkezve mint",
+    "logoutTitle": "Kijelentkezés erről az eszközről",
+    "logoutDesc": "A helyi token törlésre kerül és átirányítjuk a bejelentkezési oldalra.",
+    "logoutInProgress": "Kijelentkezés folyamatban...",
+    "logoutCancel": "Mégse",
+    "logoutConfirm": "Kijelentkezés megerősítése",
+    "logout": "Kijelentkezés",
+    "securityHeader": "// BIZTONSÁG · AKTÍV MUNKAMENET",
+    "jwtDesc": "A Tapiz JSON Web Tokent használ hitelesítéshez. A token helyileg tárolódik és az alább látható lejáratig érvényes.",
+    "timeJustNow": "Éppen most",
+    "timeMinAgo": "{{count}} perce",
+    "timeHoursAgo": "{{count}} órája",
+    "timeDaysAgo": "{{count}} napja",
+    "timeExpired": "Lejárt",
+    "timeExpiringSoon": "Hamarosan lejár",
+    "timeExpiresInHours": "{{count}} óra múlva jár le",
+    "timeExpiresInDays": "{{count}} nap múlva jár le"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Az oldal nem található",
+    "subtitle": "A megnyitott útvonal nem létezik vagy el lett távolítva.",
+    "tag": "ERR_ROUTE_NOT_FOUND",
+    "back": "Vissza",
+    "home": "Főoldal"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Hozzáférés megtagadva",
+    "subtitle": "Nincs jogosultsága az oldal megtekintéséhez.",
+    "tag": "ERR_ACCESS_DENIED",
+    "back": "Vissza",
+    "home": "Főoldal"
+  },
+  "changelog": {
+    "path": "/changelog",
+    "label": "// változásnapló",
+    "title": "Változásnapló",
+    "subtitle": "Minden változás, fejlesztés és hibajavítás — időrendi sorrendben.",
+    "badges": {
+      "new": "ÚJ",
+      "improved": "FEJLESZTVE",
+      "fix": "JAVÍTÁS"
+    },
+    "tags": {
+      "release": "RELEASE",
+      "beta": "STABIL",
+      "hotfix": "HOTFIX"
+    },
+    "empty": "A változásnapló nem elérhető.",
+    "back": "Vissza"
+  },
+  "maintenance": {
+    "title": "Tapiz rendszerfrissítés",
+    "description": "A Tapiz rendszeresen kap biztonsági és funkcionális frissítéseket. Időnként a frissítés terjedelme jelentős, és a mikroszolgáltatásokat újra kell indítani.",
+    "redirect": "Ne aggódjon, automatikusan átirányítjuk, amint a frissítés befejeződik.",
+    "estimatedTime": "Becsült hátralévő idő",
+    "min": "perc",
+    "sec": "mp"
+  },
+  "news": {
+    "metaTitle": "Hírek",
+    "metaDescription": "Tapiz legfrissebb hírei és karbantartási bejelentései.",
+    "label": "// hírek",
+    "title": "Hírek és tájékoztatók",
+    "listIntro": "Rövid hírek áttekintése. Kattintson egy kártyára a teljes bejegyzés megnyitásához.",
+    "detailIntro": "Részletes bejegyzésnézet.",
+    "loading": "Betöltés...",
+    "empty": "Jelenleg nincs közzétett hír.",
+    "readMore": "Hír megnyitása",
+    "notFound": "A hír nem található.",
+    "backToList": "Vissza a listához",
+    "types": {
+      "maintenance": "Karbantartás",
+      "news": "Hírek",
+      "info": "Információk"
+    },
+    "searchPlaceholder": "Bejegyzések keresése...",
+    "noResults": "Nincs a keresésnek megfelelő bejegyzés."
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Belső szerverhiba",
+    "subtitle": "Váratlan hiba történt. Próbálja újra, vagy lépjen kapcsolatba az ügyfélszolgálattal.",
+    "tag": "ERR_INTERNAL_SERVER",
+    "back": "Vissza",
+    "home": "Főoldal"
+  }
+}

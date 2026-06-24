@@ -1,0 +1,193 @@
+{
+  "page": {
+    "title": "Jelenlét",
+    "subtitle": "{{count}} rögzített jelenlét",
+    "info": "Az összes rögzített jelenlét a kiválasztott tárgyhoz.",
+    "empty": "Nincs rögzített jelenlét.",
+    "selectSubject": "Válasszon tárgyat"
+  },
+  "toasts": {
+    "added": "Jelenlét hozzáadva",
+    "addError": "Hiba a jelenlét hozzáadásakor",
+    "bulkAddError": "Hiba a tömeges jelenlét hozzáadásakor",
+    "deleted": "Jelenlét törölve",
+    "deleteError": "Hiba a jelenlét törlésekor",
+    "pdfError": "Hiba a PDF generálásakor"
+  },
+  "confirm": {
+    "deleteTitle": "Jelenlét törlése",
+    "deleteDesc": "{{name}} hallgató jelenléte a #{{number}}. foglalkozáson véglegesen törlődik."
+  },
+  "exportPdf": "Jelenlét exportálása PDF-be",
+  "exportDialog": {
+    "title": "Jelenlét exportálása PDF-be",
+    "scopeLabel": "Mit exportáljon",
+    "scopeVisible": "Látható bejegyzések",
+    "scopeVisibleHint": "{{count}} bejegyzés az aktuális oldalon",
+    "scopeAll": "Összes bejegyzés",
+    "scopeAllHint": "Összesen {{count}} bejegyzés",
+    "scopeSession": "Foglalkozásonként",
+    "scopeSessionHint": "Csak a kiválasztott foglalkozás jelenlétei",
+    "sessionOption": "Foglalkozás #{{number}} · {{type}}",
+    "cancel": "Mégse",
+    "confirm": "PDF exportálása"
+  },
+  "modal": {
+    "tabAll": "Összes ({{count}})",
+    "tabAllTooltip": "Az összes beiratkozott hallgató megjelenítése jelenléti állapottal",
+    "tabPresent": "Jelen ({{count}})",
+    "tabPresentTooltip": "Csak az ezen az órán jelenlévő hallgatók megjelenítése",
+    "tabAbsent": "Hiányzó ({{count}})",
+    "tabAbsentTooltip": "Csak a hiányzó hallgatók megjelenítése",
+    "presentBadge": "{{count}} jelen",
+    "absentBadge": "{{count}} hiányzó",
+    "allGroups": "Összes csoport",
+    "group": "{{number}}. csoport",
+    "searchPlaceholder": "Keresés név, szak, azonosító alapján..."
+  },
+  "panel": {
+    "presentHeader": "Jelen ({{count}})",
+    "absentHeader": "Hiányzó ({{count}})",
+    "tabPresent": "Jelen ({{count}})",
+    "tabAbsent": "Hiányzó ({{count}})",
+    "bulkAdd": "Beiratkozás ({{count}})",
+    "bulkAddTooltip": "Egyszerre rögzíti a {{count}} hiányzó hallgató jelenlétét",
+    "attendanceBtn": "Jelenlét",
+    "absenceBtn": "Hiányzás",
+    "noPresent": "Nincs jelen lévő hallgató",
+    "allPresent": "Minden hallgató jelen van",
+    "panelTitle": "Jelenlét foglalkozásonként",
+    "panelSubtitle": "Jelenlét megtekintése és rögzítése foglalkozásonként",
+    "selectSession": "— Válasszon foglalkozást —"
+  },
+  "filters": {
+    "allSessions": "Összes foglalkozás",
+    "sessionNumber": "#{{number}}. foglalkozás",
+    "searchPlaceholder": "Hallgatók keresése...",
+    "clearFilters": "Szűrők törlése"
+  },
+  "attendanceTable": {
+    "colStudent": "Hallgató",
+    "colSession": "Foglalkozás",
+    "colType": "Foglalkozás típusa",
+    "colRecorded": "Rögzítve",
+    "colActions": "Műveletek",
+    "markAbsent": "Hiányzás",
+    "deleting": "Törlés...",
+    "empty": "Nincs rögzített jelenlét."
+  },
+  "sessionTable": {
+    "student": "Hallgató",
+    "session": "Foglalkozás",
+    "colSession": "Foglalkozás",
+    "colType": "Típus",
+    "colStatus": "Státusz",
+    "colExpires": "Lejár",
+    "colCreated": "Létrehozva",
+    "colAttendance": "Jelenlét",
+    "viewBtn": "Jelenlét megtekintése",
+    "viewBtnShort": "Megtekintés",
+    "viewBtnTitle": "Hallgatók listájának és jelenlétének megjelenítése ennél az alkalomnál",
+    "deleteTitle": "Alkalom és az összes kapcsolódó jelenlét törlése — visszavonhatatlan"
+  },
+  "absences": {
+    "noSessions": "Ehhez a tárgyhoz nincs rögzített foglalkozás.",
+    "noResults": "Egy hallgató sem felel meg ennek a szűrőnek.",
+    "filterZero": "Nulla jelenlét",
+    "filterLow": "25% alatt",
+    "filterAll": "Összes hallgató",
+    "filterZeroTooltip": "Hallgatók, akiknek nincs rögzített foglalkozásuk",
+    "filterLowTooltip": "Hallgatók, akiknek a jelenléti aránya 25% alatt van az összes foglalkozáshoz képest",
+    "searchPlaceholder": "Keresés név, azonosító alapján...",
+    "colStudent": "Hallgató",
+    "colIndex": "Azonosító",
+    "colAttendance": "Összes jelenlét",
+    "colByType": "Típus szerint",
+    "kpiEnrolled": "Beiratkozott",
+    "kpiRegular": "Rendszeres hallgatók",
+    "kpiSessions": "Összes foglalkozás",
+    "kpiOfEnrolled": "% a beiratkozottakból"
+  },
+  "sessionCard": {
+    "active": "Aktív",
+    "inactive": "Inaktív",
+    "deleting": "Törlés"
+  },
+  "donut": {
+    "present": "Jelen",
+    "absent": "Hiányzó"
+  },
+  "qrCard": {
+    "title": "Forgó QR",
+    "revokeBtn": "QR kód visszavonása",
+    "rotateBtn": "QR kód frissítése",
+    "rotateTitle": "QR kód manuális frissítése",
+    "sessionExpired": "FOGLALKOZÁS LEJÁRT",
+    "sessionNumber": "Foglalkozás #{{number}}",
+    "sessionFallback": "Foglalkozás",
+    "refreshesIn": "frissül",
+    "tokenTagline": "Egyedi · Időkorlátozott · Foglalkozáshoz és hallgatóhoz kötött",
+    "rotateError": "Hiba a QR kód frissítésekor – kérjük próbálja manuálisan.",
+    "revokeError": "Hiba a QR kód visszavonásakor."
+  },
+  "shared": {
+    "present": "Jelen",
+    "absent": "Hiányzó",
+    "allPresent": "Minden hallgató jelen van.",
+    "allPresentExcl": "Minden hallgató jelen van!",
+    "noStudents": "Nincs hallgató.",
+    "noResults": "Nincs találat a következőre: \"{{search}}\".",
+    "noAttendanceForSession": "Nincs rögzített jelenlét ennél a foglalkozásnál."
+  },
+  "sessions": {
+    "page": {
+      "title": "Foglalkozások",
+      "subtitle": "{{filtered}} / {{total}} foglalkozás",
+      "subtitleAll": "{{total}} foglalkozás",
+      "info": "Az összes foglalkozás listája a kiválasztott tárgyhoz, jelenlétnézettel, manuális bevitellel, törléssel és PDF exporttal.",
+      "searchPlaceholder": "Foglalkozások keresése...",
+      "emptySearch": "Nincs foglalkozás erre: \"{{search}}\".",
+      "emptyType": "Nincs foglalkozás \"{{type}}\" típusból.",
+      "empty": "Nincs létrehozott foglalkozás ehhez a tárgyhoz.",
+      "selectSubject": "Válasszon tárgyat",
+      "exportPdf": "Exportálás PDF-be",
+      "refresh": "Lista frissítése",
+      "deleteConfirmLabel": "Törlés"
+    },
+    "toasts": {
+      "deleted": "Foglalkozás sikeresen törölve",
+      "deleteError": "Hiba a foglalkozás törlésekor",
+      "pdfError": "Hiba a PDF generálásakor"
+    },
+    "confirm": {
+      "deleteTitle": "Foglalkozás törlése",
+      "deleteDesc": "Ez a művelet véglegesen törli a foglalkozást és az összes rögzített jelenlétet. Ez nem vonható vissza."
+    }
+  },
+  "qr": {
+    "page": {
+      "title": "QR kód létrehozása",
+      "subtitle": "QR kód {{minutes}} percig érvényes · Token rendszeresen frissül",
+      "info": "Hozzon létre QR kódot egy adott foglalkozáshoz — a hallgatók beolvassák a kamerájukkal a jelenlét rögzítéséhez. A token biztonsági okokból automatikusan frissül.",
+      "subjectLabel": "Tárgy",
+      "typeLabel": "Foglalkozás típusa",
+      "numberLabel": "Foglalkozás száma",
+      "numberPlaceholder": "pl. 1, 2, 3...",
+      "creating": "Létrehozás...",
+      "createBtn": "QR kód létrehozása",
+      "errInvalidNumber": "Adjon meg érvényes foglalkozásszámot",
+      "errGenerate": "Hiba a QR kód létrehozásakor",
+      "activeQRs": "Aktív QR kódok ({{count}})",
+      "noActiveQRs": "Nincs aktív QR kód",
+      "noActiveQRsHint": "Hozzon létre új kódot"
+    }
+  },
+  "sessionTypes": {
+    "Predavanja": "Előadások",
+    "Računarske vežbe": "Számítógépes gyakorlat",
+    "Auditorne vežbe": "Auditóriumi gyakorlat",
+    "Laboratorijske vežbe": "Laboratóriumi gyakorlat",
+    "Konsultacije": "Konzultációk",
+    "all": "Összes"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "page": {
+    "title": "Analitika prisustva",
+    "subtitle": "Detaljna analiza prisustva i statistike studenata po predmetu",
+    "info": "Pregled prisustva za izabrani predmet.",
+    "empty": "Odaberite predmet da vidite analitiku",
+    "emptyType": "Nema podataka za izabrani tip termina."
+  },
+  "tabs": {
+    "overview": "Pregled",
+    "ranking": "Rang lista",
+    "table": "Tabela",
+    "reports": "Izveštaji",
+    "compare": "Poređenje",
+    "studentTrend": "Trend studenata"
+  },
+  "kpi": {
+    "enrolledStudents": "Upisanih studenata",
+    "sessionCount": "Termina održano",
+    "avgAttendance": "Prosečno prisustvo",
+    "total": "ukupno",
+    "inNorm": "U normi (≤{{threshold}} izost.)",
+    "outOf": "od {{count}} studenata"
+  },
+  "charts": {
+    "trend": {
+      "title": "Trend prisustva po terminu",
+      "subtitle": "Trend ukupnog broja evidentiranih prisustva po terminima",
+      "session": "T{{number}}",
+      "dataset": "Prisutnih studenata",
+      "movingAvg": "Pokretni prosek",
+      "yAxis": "Broj evidentiranih prisustava",
+      "noData": "Nema dostupnih podataka za prisustva"
+    },
+    "distribution": {
+      "title": "Distribucija prisustva studenata",
+      "subtitle": "Broj studenata po procentu prisustva u normi ≤{{threshold}} izostanaka",
+      "dataset": "Studenti",
+      "tooltip": "{{count}} studenata",
+      "noData": "Nema dostupnih podataka za raspodelu"
+    },
+    "cumulative": {
+      "title": "Kumulativni napredak prisustva",
+      "subtitle": "Ukupno evidentiranih prisustava kroz termine",
+      "session": "Termin {{number}}",
+      "dataset": "Kumulativno prisustvo",
+      "tooltip": "Ukupno prisustava: {{count}}",
+      "yAxis": "Broj evidentiranih prisustava",
+      "noData": "Nema dostupnih podataka za prisustva"
+    },
+    "absenceSpikes": {
+      "title": "Neuobičajeni trend odsustva",
+      "subtitle": "Termini sa neuobičajeno visokim odsustvom (crveni stubici > 20%)",
+      "session": "Termin {{number}}",
+      "dataset": "Stopa odsustva (%)",
+      "tooltipNoData": "Nema podataka",
+      "tooltip": "{{pct}}% odsutnih ({{count}} studenta)",
+      "yAxis": "Odsustva (%)",
+      "noData": "Nema dostupnih podataka za prisustva",
+      "noStudents": "Nema upisanih studenata"
+    },
+    "trendCompare": {
+      "noData": "Nema dostupnih podataka za distribuciju prisustva"
+    },
+    "distCompare": {
+      "noData": "Nema dostupnih podataka za distribuciju prisustva",
+      "tooltip": "{{label}}: {{count}} studenata"
+    }
+  },
+  "table": {
+    "student": "Student",
+    "index": "Indeks",
+    "attendance": "Prisustvo",
+    "percent": "%",
+    "status": "Status",
+    "searchPlaceholder": "Pretraga po imenu / indeksu...",
+    "noResults": "Nema rezultata za uneti filter.",
+    "showing": "Prikazano {{shown}} od {{total}} studenata",
+    "noStudents": "Nema studenata koji zadovoljavaju filtere"
+  },
+  "dotGrid": {
+    "kicker": "Prisustvo po terminima",
+    "present": "Prisutan",
+    "absent": "Odsutan",
+    "title": "{{type}} termin {{number}}: {{status}}"
+  },
+  "atRisk": {
+    "allOk": "Svi studenti su u normi",
+    "allOkSub": "Nijedan student nije prekoračio prag izostanaka",
+    "absShort": "pris.",
+    "remaining": "još {{count}} dozvoljeno"
+  },
+  "comparePage": {
+    "title": "Komparacija predmeta",
+    "subtitle": "Poređenje analitike prisustva između dva predmeta",
+    "info": "Uporedite prisustvo, trend i rizične studente između dva predmeta. Korisno za otkrivanje razlika u pohađanju nastave.",
+    "selectTitle": "Odaberite predmete",
+    "selectSubtitle": "Izaberite dva predmeta za detaljno poređenje",
+    "selectBoth": "Odaberite oba predmeta da biste videli poređenje",
+    "conclusionTitle": "Zaključak poređenja",
+    "distTitle": "Distribucija prisustva",
+    "distSubtitle": "Broj studenata po procentu prisustva (grupisano po 20%)",
+    "trendTitle": "Trend prisustva",
+    "trendSubtitle": "Procenat prisutnih po terminu",
+    "atRiskSubtitle": "Studenti sa prekoračenjem praga izostanaka",
+    "avgBetterA": "{{name}} ima bolje prosečno prisustvo ({{a}}% / {{b}}%).",
+    "avgBetterB": "{{name}} ima bolje prosečno prisustvo ({{b}}% / {{a}}%).",
+    "avgEqual": "Oba predmeta imaju jednako prosečno prisustvo.",
+    "riskFewerA": "{{name}} ima manje rizičnih studenata ({{a}} / {{b}}).",
+    "riskFewerB": "{{name}} ima manje rizičnih studenata ({{b}} / {{a}}).",
+    "riskEqual": "Oba predmeta imaju jednak broj rizičnih studenata."
+  },
+  "reportsPage": {
+    "title": "Periodični izveštaji",
+    "subtitle": "Nedeljni i mesečni pregled prisustva i rizičnih studenata po svim predmetima",
+    "info": "Generišite nedeljni ili mesečni izveštaj za sve predmete — automatski su istaknuti predmeti sa studentima koji su na ivici dozvoljenog broja izostanaka ili su ga prekoračili."
+  },
+  "compare": {
+    "subjectA": "Predmet A",
+    "subjectB": "Predmet B",
+    "threshold": "Prag: {{count}} izostanka",
+    "enrolled": "Upisani",
+    "sessions": "Termina",
+    "avgAttendance": "Prosečno prisustvo",
+    "enrolledStudents": "Upisanih studenata",
+    "heldSessions": "Održanih termina",
+    "atRiskStudents": "At-risk studenti",
+    "totalPresences": "Ukupno prisustava",
+    "avgAbsences": "Prosečno izostanaka",
+    "title": "Direktno poređenje",
+    "subtitle": "Uporedni pregled ključnih pokazatelja",
+    "thresholds": "prag {{a}} / {{b}}",
+    "more": "Više",
+    "less": "Manje",
+    "equal": "izjednačeno",
+    "vs": "VS",
+    "selectSubject": "— Odaberite predmet —",
+    "selectSession": "— Odaberite termin —",
+    "sessionOption": "#{{number}} — {{type}}"
+  },
+  "subjectAttendance": {
+    "noData": "Student nije upisan ili nema podataka",
+    "threshold": "Prag: {{count}}",
+    "atRisk": "U riziku: {{absences}} izostanaka (dozvoljeno {{threshold}})",
+    "inNorm": "U normi: {{absences}} izostanaka",
+    "all": "SVE",
+    "trendLabel": "Trend prisustva (grupe od 4 termina{{type}})",
+    "trendType": " · {{type}}",
+    "trendTooltipType": "Prikazuje prisustvo za '{{type}}' u grupama od 4 uzastopne sesije",
+    "trendTooltipAll": "Prikazuje ukupno prisustvo u grupama od 4 uzastopne sesije (bez obzira na tip)",
+    "present": "Prisutan"
+  },
+  "reports": {
+    "generate": "Generisanje izveštaja",
+    "refresh": "Osvežavanje izveštaja",
+    "loading": "Učitavanje...",
+    "hint": "Kliknite 'Generisanje izveštaja' da vidite analizu",
+    "hintSub": "Nedeljni — poslednjih 7 dana · Mesečni — poslednjih 30 dana",
+    "weekly": "Nedeljni",
+    "monthly": "Mesečni",
+    "sessionType": "Tip termina:",
+    "allTypes": "Svi vidovi",
+    "collapseAll": "Skupi sve",
+    "expandAll": "Proširi sve",
+    "atRiskAlert": "{{count}} studenata je na ivici praga ili prekoračilo dozvoljeni broj izostanaka!",
+    "atRiskAlert_one": "{{count}} student je na ivici praga ili prekoračio dozvoljeni broj izostanaka!",
+    "atRiskAlert_other": "{{count}} studenata je na ivici praga ili prekoračilo dozvoljeni broj izostanaka!",
+    "atRiskSub": "Predmeti sa rizičnim studentima su automatski prikazani ispod.",
+    "emptyType": "Nema podataka za tip termina \"{{type}}\".",
+    "emptyPeriod": "Nemate predmeta za ovaj period.",
+    "countType_one": "{{count}} predmet za \"{{type}}\"",
+    "countType_other": "{{count}} predmeta za \"{{type}}\""
+  },
+  "reportCard": {
+    "tabOverview": "Pregled",
+    "tabAtRisk": "Rizični studenti",
+    "avg": "prosek",
+    "edge": "na ivici",
+    "trendTitle": "Trend odziva po terminu",
+    "trendDesc": "Preko = 50% odziva - zelena oznaka, ispod 50% žuta oznaka",
+    "noData": "Nema podataka za odabrani predmet",
+    "lowestSessions": "Termini sa najnižim odzivom",
+    "sessionLabel": "T{{number}}",
+    "sessionCount": "{{count}} od {{total}} ({{pct}}%)",
+    "kpiAvg": "Prosečno prisustvo",
+    "kpiEdge": "Na ivici praga",
+    "kpiExceeded": "Prekoračili prag",
+    "kpiTotal": "Ukupno upisanih",
+    "atRiskTitle": "Studenti na ivici praga ili prekoračili",
+    "scopedNote": "— skopovano na \"{{type}}\"",
+    "colStudent": "Student",
+    "colAttendance": "Prisustvo",
+    "colStatus": "Status",
+    "exceeded": "Prekoracio",
+    "remaining": "Još {{count}} dozvoljeno",
+    "allOkType": "Niko nije na ivici praga za \"{{type}}\".",
+    "allOkAll": "Svi studenti su na pozitivnom putu — niko nije na ivici praga.",
+    "trendDataset": "Odziv (%)",
+    "sessionCountAll": "{{total}} termina",
+    "sessionCountFiltered": "{{filtered}} od {{total}} termina",
+    "filterBanner": "Prikazano za: {{type}} · {{count}} {{count, plural, one{termin} other{termina}}}",
+    "enrolledCount": "{{count}} studenata"
+  },
+  "performer": {
+    "topStudents": "Najprisutniji studenti",
+    "bottomStudents": "Često odsutni studenti",
+    "noStudentsNorm": "Nema studenata koji ispunjavaju normu (={{threshold}} izost.)",
+    "allPresentNorm": "Svi studenti ispunjavaju normu (={{threshold}} izost.)"
+  },
+  "studentProgress": {
+    "session": "T{{number}}",
+    "scopedTo": "Putanja za: {{subject}}",
+    "empty": "Još nema podataka o prisustvu za ovog studenta",
+    "kpi": {
+      "rate": "Stopa prisustva",
+      "present": "Prisutan",
+      "absent": "Odsutan",
+      "ofSessions": "od {{count}} termina"
+    },
+    "rateTrend": {
+      "title": "Stopa prisustva kroz vreme",
+      "subtitle": "Kumulativna stopa prisustva posle svakog termina",
+      "dataset": "Kumulativna stopa",
+      "yAxis": "Stopa prisustva (%)",
+      "tooltip": "{{pct}}% kumulativno",
+      "noData": "Nema dostupnih podataka o prisustvu"
+    },
+    "sessions": {
+      "title": "Prisustvo po terminima",
+      "subtitle": "Prisustvo na svakom održanom terminu",
+      "dataset": "Prisustvo",
+      "present": "Prisutan",
+      "absent": "Odsutan",
+      "noData": "Nema zabeleženih termina"
+    }
+  }
+}

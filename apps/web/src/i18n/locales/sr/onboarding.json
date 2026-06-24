@@ -1,0 +1,145 @@
+{
+  "step": "Korak {{index}} od {{total}}",
+  "back": "Nazad",
+  "skip": "Preskočite vodič",
+  "welcome": {
+    "description": "Tapiz je platforma za evidenciju i analitiku prisustva studenata. Ovaj vodič provodi vas kroz osnovna podešavanja za prvi predmet.",
+    "features": {
+      "subjects": "Predmeti",
+      "subjectsDesc": "Organizujte nastavu po predmetima",
+      "students": "Studenti",
+      "studentsDesc": "Upravljajte studentima i upisom",
+      "sessions": "Termini i prisustvo",
+      "sessionsDesc": "Pratite prisustvo po terminima",
+      "qr": "QR skeniranje",
+      "qrDesc": "Brza evidencija prisustva"
+    },
+    "start": "Pokrenite Tapiz vodič"
+  },
+  "session": {
+    "infoText": "Kreiraćemo Termin #1 za predmet {{name}} sa tipom \"Računarske vežbe\". Više termina možete dodati naknadno u meniju Termini.",
+    "rowSubject": "Predmet",
+    "rowCount": "Broj termina",
+    "rowType": "Tip termina",
+    "rowTypeValue": "Računarske vežbe",
+    "create": "Kreiraj termin",
+    "creating": "Kreiranje...",
+    "errorDefault": "Greška pri kreiranju termina."
+  },
+  "subject": {
+    "alreadyExists": "Predmet već postoji",
+    "alreadyExistsDesc": "{{name}} — možete nastaviti sa njim ili kreirati novi.",
+    "nameLabel": "Naziv predmeta",
+    "namePlaceholder": "npr. Baze podataka",
+    "codeLabel": "Šifra",
+    "codePlaceholder": "npr. BP401",
+    "thresholdLabel": "Max izostanaka",
+    "create": "Kreiraj predmet",
+    "creating": "Kreiranje...",
+    "continueWith": "Nastavi sa: {{name}}",
+    "errorRequired": "Unesite naziv i šifru predmeta.",
+    "errorDefault": "Greška pri kreiranju predmeta."
+  },
+  "steps": {
+    "welcome": {
+      "title": "Uvod u Tapiz",
+      "subtitle": "Kratki pregled platforme i osnovnih koraka za početak rada."
+    },
+    "subject": {
+      "title": "Predmet",
+      "subtitle": "Predmet je osnova svega. Studenti se upisuju na predmet, a termini se kreiraju u okviru predmeta."
+    },
+    "students": {
+      "title": "Studenti",
+      "subtitle": "Upravljanje studentima i upisom na predmete."
+    },
+    "session": {
+      "title": "Termini",
+      "subtitle": "Kreirajte termin kako bi studenti mogli evidentirati prisustvo."
+    },
+    "qr": {
+      "title": "QR Kod",
+      "subtitle": "QR kod se automatski generiše za svaki termin i omogućava brzo skeniranje prisustva."
+    }
+  },
+  "students": {
+    "step1": "Student se registruje na <1>/register</1> stranici koristeći broj indeksa, smer i godinu upisa.",
+    "step2": "Otvorite <1>Predmeti → {{name}} → Upis studenta</1> i unesite studenta ručno.",
+    "step3": "Za pregled i upravljanje svim nalozima koristite <1>Studenti → Pregled</1>.",
+    "cardRegTitle": "Registracija studenta",
+    "cardRegRoute": "/register",
+    "cardEnrollTitle": "Upis na predmet",
+    "cardEnrollRoute": "Predmeti → Upis",
+    "continue": "Razumem, nastavi"
+  },
+  "qr": {
+    "doneTitle": "Podešavanje završeno",
+    "doneDesc": "Uspešno ste kreirali predmet, upoznali se s upisom studenata i kreirali prvi termin. QR kod je automatski generisan i dostupan na stranici QR Kod.",
+    "nextTitle": "Sledeći koraci",
+    "next1": "Otvorite <1>QR Kod</1> i podelite kod sa studentima.",
+    "next2": "Upišite studente na predmet putem <1>Predmeti → Upis</1>.",
+    "next3": "Pratite prisustvo u realnom vremenu na <1>Analitika</1>.",
+    "showQr": "Prikaz QR",
+    "close": "Zatvorite vodič"
+  },
+  "adminGuide": {
+    "badge": "TAPIZ LMS · SUPER ADMIN",
+    "title": "eUputstvo — Administratorski panel",
+    "intro": "Kao super administrator imate pun pristup svim modulima sistema. Ispod je kratak pregled ključnih sekcija.",
+    "note": "Napomena",
+    "noteText": "Brisanje univerziteta ili fakulteta može uticati na podatke asistenata i studenata koji su vezani za te institucije. Uvek proverite pre brisanja.",
+    "close": "Zatvori",
+    "sections": {
+      "universities": {
+        "title": "Univerziteti",
+        "desc": "Dodajte univerzitete, podesite plan (Starter/Pro/Campus) i upravljajte licencama."
+      },
+      "faculties": {
+        "title": "Fakulteti",
+        "desc": "Po svakom univerzitetu možete kreirati fakultete i dodeliti im plan i licencu."
+      },
+      "assistants": {
+        "title": "Asistenti",
+        "desc": "Pregledajte sve registrovane asistente, menjajte plan i institucionalnu vezu."
+      },
+      "students": {
+        "title": "Studenti",
+        "desc": "Aktivirajte ili deaktivirajte studente i menjajte njihov fakultet."
+      },
+      "managers": {
+        "title": "Menadžeri",
+        "desc": "Kreirajte naloge za faculty menadžere i dodeljujte ih fakultetima."
+      }
+    }
+  },
+  "fmGuide": {
+    "badge": "TAPIZ LMS · FACULTY MANAGER",
+    "title": "eUputstvo — Panel menadžera fakulteta",
+    "intro": "Kao menadžer fakulteta upravljate osobljem i studentima unutar vašeg fakulteta. Ispod je pregled ključnih funkcija.",
+    "note": "Napomena",
+    "noteText": "Akcije koje vršite primenjuju se isključivo na asistente i studente vašeg fakulteta. Za promene na nivou institucije obratite se super administratoru.",
+    "close": "Zatvori",
+    "sections": {
+      "assistants": {
+        "title": "Asistenti",
+        "desc": "Upravljajte nastavnim osobljem: dodajte nove asistente, uređujte podatke i aktivirajte/deaktivirajte naloge."
+      },
+      "students": {
+        "title": "Studenti",
+        "desc": "Pregledajte studente na vašem fakultetu, aktivirajte ih i deaktivirajte po potrebi."
+      },
+      "departments": {
+        "title": "Departmani i katedre",
+        "desc": "Organizujte strukturu fakulteta — kreirajte departmane i katedre kojima se dodeljuju asistenti."
+      },
+      "security": {
+        "title": "Bezbednost naloga",
+        "desc": "Vaš nalog zahteva dvofaktorsku autentifikaciju (TOTP). Čuvajte kôdove za oporavak na sigurnom mestu."
+      },
+      "settings": {
+        "title": "Podešavanja",
+        "desc": "Promenite lične podatke, lozinku ili pregledajte aktivne sesije u sekciji Podešavanja."
+      }
+    }
+  }
+}

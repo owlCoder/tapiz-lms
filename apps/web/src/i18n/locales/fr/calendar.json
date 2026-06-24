@@ -1,0 +1,38 @@
+{
+  "page": {
+    "title": "Calendrier des séances",
+    "subtitle": "Aperçu de toutes les séances par matière",
+    "info": "Aperçu de toutes les séances organisées par date et par matière.",
+    "empty": "Aucune séance créée"
+  },
+  "student": {
+    "title": "Calendrier de présence",
+    "subtitle": "Vue des séances et de votre présence par mois",
+    "selectSubject": "Sélectionnez une matière pour voir le calendrier",
+    "noAttendance": "Aucune présence enregistrée pour cette matière."
+  },
+  "absences": {
+    "title": "Absences",
+    "subtitle": "Étudiants ayant manqué la présence via scan QR ou séance tenue",
+    "selectSubject": "Sélectionnez une matière pour voir les absences QR.",
+    "info": "Ce rapport affiche les étudiants inscrits qui n'ont enregistré aucune présence (ou sont sous le seuil défini), que la présence soit saisie par QR ou manuellement. Utilisez les filtres pour affiner la recherche."
+  },
+  "export": {
+    "button": "Exporter vers le calendrier",
+    "tooltip": "Téléchargez un fichier .ics à importer dans Google, Apple ou Outlook Agenda"
+  },
+  "shared": {
+    "today": "Aujourd'hui",
+    "loading": "Chargement...",
+    "noSessions": "Aucune séance ce mois-ci",
+    "session": "séance",
+    "sessions": "séances",
+    "present": "Présent",
+    "absent": "Absent",
+    "noDateSelected": "Aucune date sélectionnée",
+    "clickDate": "Cliquez sur une date avec des séances",
+    "sessionNumber": "Séance n°{{number}}",
+    "attendanceRecorded": "Présence enregistrée",
+    "noAttendance": "Aucune présence"
+  }
+}

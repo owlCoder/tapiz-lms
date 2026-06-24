@@ -1,0 +1,205 @@
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
+import { languageSchema, type Lang } from './languageSchema'
+
+export type Namespace =
+  | 'common'
+  | 'landing'
+  | 'auth'
+  | 'dashboard'
+  | 'analytics'
+  | 'attendance'
+  | 'scoresheet'
+  | 'subjects'
+  | 'knowledge'
+  | 'forms'
+  | 'admin'
+  | 'settings'
+  | 'onboarding'
+  | 'notifications'
+  | 'calendar'
+  | 'misc'
+  | 'changelog'
+  | 'audit'
+  | 'documents'
+
+type NsLoaders = Record<Namespace, () => Promise<unknown>>
+
+const loaders: Record<Lang, NsLoaders> = {
+  sr: {
+    common:        () => import('./locales/sr/common.json'),
+    landing:       () => import('./locales/sr/landing.json'),
+    auth:          () => import('./locales/sr/auth.json'),
+    dashboard:     () => import('./locales/sr/dashboard.json'),
+    analytics:     () => import('./locales/sr/analytics.json'),
+    attendance:    () => import('./locales/sr/attendance.json'),
+    scoresheet:    () => import('./locales/sr/scoresheet.json'),
+    subjects:      () => import('./locales/sr/subjects.json'),
+    knowledge:     () => import('./locales/sr/knowledge.json'),
+    forms:         () => import('./locales/sr/forms.json'),
+    admin:         () => import('./locales/sr/admin.json'),
+    settings:      () => import('./locales/sr/settings.json'),
+    onboarding:    () => import('./locales/sr/onboarding.json'),
+    notifications: () => import('./locales/sr/notifications.json'),
+    calendar:      () => import('./locales/sr/calendar.json'),
+    misc:          () => import('./locales/sr/misc.json'),
+    changelog:     () => import('./locales/sr/changelog.json'),
+    audit:         () => import('./locales/sr/audit.json'),
+    documents:     () => import('./locales/sr/documents.json'),
+  },
+  'sr-Cyrl': {
+    common:        () => import('./locales/sr-Cyrl/common.json'),
+    landing:       () => import('./locales/sr-Cyrl/landing.json'),
+    auth:          () => import('./locales/sr-Cyrl/auth.json'),
+    dashboard:     () => import('./locales/sr-Cyrl/dashboard.json'),
+    analytics:     () => import('./locales/sr-Cyrl/analytics.json'),
+    attendance:    () => import('./locales/sr-Cyrl/attendance.json'),
+    scoresheet:    () => import('./locales/sr-Cyrl/scoresheet.json'),
+    subjects:      () => import('./locales/sr-Cyrl/subjects.json'),
+    knowledge:     () => import('./locales/sr-Cyrl/knowledge.json'),
+    forms:         () => import('./locales/sr-Cyrl/forms.json'),
+    admin:         () => import('./locales/sr-Cyrl/admin.json'),
+    settings:      () => import('./locales/sr-Cyrl/settings.json'),
+    onboarding:    () => import('./locales/sr-Cyrl/onboarding.json'),
+    notifications: () => import('./locales/sr-Cyrl/notifications.json'),
+    calendar:      () => import('./locales/sr-Cyrl/calendar.json'),
+    misc:          () => import('./locales/sr-Cyrl/misc.json'),
+    changelog:     () => import('./locales/sr-Cyrl/changelog.json'),
+    audit:         () => import('./locales/sr-Cyrl/audit.json'),
+    documents:     () => import('./locales/sr-Cyrl/documents.json'),
+  },
+  en: {
+    common:        () => import('./locales/en/common.json'),
+    landing:       () => import('./locales/en/landing.json'),
+    auth:          () => import('./locales/en/auth.json'),
+    dashboard:     () => import('./locales/en/dashboard.json'),
+    analytics:     () => import('./locales/en/analytics.json'),
+    attendance:    () => import('./locales/en/attendance.json'),
+    scoresheet:    () => import('./locales/en/scoresheet.json'),
+    subjects:      () => import('./locales/en/subjects.json'),
+    knowledge:     () => import('./locales/en/knowledge.json'),
+    forms:         () => import('./locales/en/forms.json'),
+    admin:         () => import('./locales/en/admin.json'),
+    settings:      () => import('./locales/en/settings.json'),
+    onboarding:    () => import('./locales/en/onboarding.json'),
+    notifications: () => import('./locales/en/notifications.json'),
+    calendar:      () => import('./locales/en/calendar.json'),
+    misc:          () => import('./locales/en/misc.json'),
+    changelog:     () => import('./locales/en/changelog.json'),
+    audit:         () => import('./locales/en/audit.json'),
+    documents:     () => import('./locales/en/documents.json'),
+  },
+  hu: {
+  common:        () => import('./locales/hu/common.json'),
+  landing:       () => import('./locales/hu/landing.json'),
+  auth:          () => import('./locales/hu/auth.json'),
+  dashboard:     () => import('./locales/hu/dashboard.json'),
+  analytics:     () => import('./locales/hu/analytics.json'),
+  attendance:    () => import('./locales/hu/attendance.json'),
+  scoresheet:    () => import('./locales/hu/scoresheet.json'),
+  subjects:      () => import('./locales/hu/subjects.json'),
+  knowledge:     () => import('./locales/hu/knowledge.json'),
+  forms:         () => import('./locales/hu/forms.json'),
+  admin:         () => import('./locales/hu/admin.json'),
+  settings:      () => import('./locales/hu/settings.json'),
+  onboarding:    () => import('./locales/hu/onboarding.json'),
+  notifications: () => import('./locales/hu/notifications.json'),
+  calendar:      () => import('./locales/hu/calendar.json'),
+  misc:          () => import('./locales/hu/misc.json'),
+  changelog:     () => import('./locales/hu/changelog.json'),
+  audit:         () => import('./locales/hu/audit.json'),
+  documents:     () => import('./locales/hu/documents.json'),
+},
+fr: {
+  common:        () => import('./locales/fr/common.json'),
+  landing:       () => import('./locales/fr/landing.json'),
+  auth:          () => import('./locales/fr/auth.json'),
+  dashboard:     () => import('./locales/fr/dashboard.json'),
+  analytics:     () => import('./locales/fr/analytics.json'),
+  attendance:    () => import('./locales/fr/attendance.json'),
+  scoresheet:    () => import('./locales/fr/scoresheet.json'),
+  subjects:      () => import('./locales/fr/subjects.json'),
+  knowledge:     () => import('./locales/fr/knowledge.json'),
+  forms:         () => import('./locales/fr/forms.json'),
+  admin:         () => import('./locales/fr/admin.json'),
+  settings:      () => import('./locales/fr/settings.json'),
+  onboarding:    () => import('./locales/fr/onboarding.json'),
+  notifications: () => import('./locales/fr/notifications.json'),
+  calendar:      () => import('./locales/fr/calendar.json'),
+  misc:          () => import('./locales/fr/misc.json'),
+  changelog:     () => import('./locales/fr/changelog.json'),
+  audit:         () => import('./locales/fr/audit.json'),
+  documents:     () => import('./locales/fr/documents.json'),
+},
+}
+
+const initialLang = languageSchema.catch('sr').parse(localStorage.getItem('ev-lang'))
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function mergeWithFallback<T>(fallback: T, current: T): T {
+  if (!isPlainObject(fallback) || !isPlainObject(current)) {
+    return current ?? fallback
+  }
+
+  const merged: Record<string, unknown> = { ...fallback }
+
+  for (const [key, value] of Object.entries(current)) {
+    const fallbackValue = merged[key]
+    merged[key] = isPlainObject(fallbackValue) && isPlainObject(value)
+      ? mergeWithFallback(fallbackValue, value)
+      : value
+  }
+
+  return merged as T
+}
+
+async function loadNamespace(lang: Lang, ns: Namespace) {
+  if (i18n.hasResourceBundle(lang, ns)) return
+
+  if (lang !== 'sr') {
+    await loadNamespace('sr', ns)
+  }
+
+  const mod = await loaders[lang][ns]()
+  const currentBundle = (mod as { default: unknown }).default ?? mod
+  const mergedBundle = lang === 'sr'
+    ? currentBundle
+    : mergeWithFallback(i18n.getResourceBundle('sr', ns), currentBundle)
+
+  i18n.addResourceBundle(lang, ns, mergedBundle, true, true)
+}
+
+const ALL_NAMESPACES: Namespace[] = [
+  'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
+  'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
+  'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents',
+]
+
+export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {
+  await Promise.all(namespaces.map(ns => loadNamespace(lang, ns)))
+  await i18n.changeLanguage(lang)
+}
+
+export async function ensureNamespace(ns: Namespace) {
+  const lang = i18n.language as Lang
+  await loadNamespace(lang, ns)
+}
+
+i18n.use(initReactI18next).init({
+  resources: {},
+  lng: initialLang,
+  fallbackLng: 'sr',
+  defaultNS: 'common',
+  fallbackNS: 'common',
+  ns: ['common'],
+  interpolation: { escapeValue: false },
+  react: { useSuspense: false },
+})
+
+// Load all namespaces for the initial language before announcing it
+loadAndSwitch(initialLang)
+
+export default i18n
