@@ -4,6 +4,7 @@ README.md
 api.ts
 api/auth-api.ts
 api/institutions-api.ts
+api/news-api.ts
 base.ts
 common.ts
 configuration.ts
@@ -42,6 +43,11 @@ docs/InstitutionListFacultiesByUniversity200ResponseInner.md
 docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md
 docs/InstitutionListUniversities200ResponseInner.md
 docs/InstitutionsApi.md
+docs/NewsApi.md
+docs/NewsCreateRequest.md
+docs/NewsDelete200Response.md
+docs/NewsListPublic200ResponseInner.md
+docs/NewsUpdateRequest.md
 git_push.sh
 index.ts
 model/auth-change-password-request.ts
@@ -78,6 +84,10 @@ model/institution-list-departments-by-faculty200-response-inner.ts
 model/institution-list-faculties-by-university200-response-inner.ts
 model/institution-list-study-programs-by-faculty200-response-inner.ts
 model/institution-list-universities200-response-inner.ts
+model/news-create-request.ts
+model/news-delete200-response.ts
+model/news-list-public200-response-inner.ts
+model/news-update-request.ts
 package.json
 tsconfig.esm.json
 tsconfig.json

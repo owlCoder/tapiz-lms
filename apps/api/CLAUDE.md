@@ -9,12 +9,12 @@ TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless*
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
 
-## RouteContract pattern (use for new domains; `auth`/`institution` are the pilot)
+## RouteContract pattern (use for new domains; `auth`/`institution`/`news` are migrated — see `MIGRATIONPLAN.md`)
 
 A domain's routing + OpenAPI doc come from **one** declarative source: a contract manifest, not a hand-written route file plus a hand-maintained OpenAPI doc.
 
 - Define each endpoint with `defineContract()` (`Presentation/contracts/defineContract.ts`): `operationId`, `method`, `path`, `security`, `requiredFeatures`, `clientTargets` (`x-tapiz-clients`, e.g. `["typescript", "android"]`), `request`/`responses` as Zod schemas.
-- Group a domain's contracts into a manifest and call `mountContractRouter()` (`Presentation/contracts/mountContractRouter.ts`) from inside that domain's existing `createXyzRouter()` factory (e.g. `createAuthRouter()`, `createInstitutionRouter()`) — DI keeps wiring the same factory it always did; only the factory's body changes from manual `r.get/post(...)` calls to `mountContractRouter(r, manifest, handlers)`. Do not register the same route both ways.
+- Group a domain's contracts into a manifest and call `mountContractRouter()` (`Presentation/contracts/mountContractRouter.ts`) from inside that domain's existing `createXyzRouter()` factory (e.g. `createAuthRouter()`, `createInstitutionRouter()`, `createNewsRouter()`) — DI keeps wiring the same factory it always did; only the factory's body changes from manual `r.get/post(...)` calls to `mountContractRouter(r, manifest, handlers)`. Do not register the same route both ways.
 - Route handlers must send success responses through `respond(c, contract, status, payload)` (`Presentation/contracts/respond.ts`), not a raw `c.json(...)` — `respond()` validates the payload against the contract's response schema and rejects (500) a shape that doesn't match, in production as well as dev/test. A raw `c.json()` bypasses that check entirely.
 - `Presentation/openapi/buildOpenApiDocument.ts` builds the OpenAPI 3.0 doc by reading **only** the `MANIFESTS` array of contract manifests. **Invariant: this file and everything it imports must never import the DB, `app.ts`, or any Infrastructure/DI code.** OpenAPI generation must work standalone (`npm run generate:openapi` from repo root) with no live server/DB needed.
 - `clientTargets`/`x-tapiz-clients` is how Android gets a trimmed SDK: `packages/sdk/generator/scripts/filterAndroidSpec.ts` keeps only operations tagged `"android"` (plus their transitively-referenced schemas) before Kotlin codegen. If you add a contract that the Android app should NOT see, omit `"android"` from `clientTargets`.

@@ -59,6 +59,7 @@ All URIs are relative to */api*
 | *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** institutions/universities/{univId}/faculties |  |
 | *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** institutions/faculties/{facId}/study-programs |  |
 | *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** institutions/universities |  |
+| *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** news/public |  |
 
 
 <a id="documentation-for-models"></a>
@@ -87,6 +88,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
 
 
 <a id="documentation-for-authorization"></a>

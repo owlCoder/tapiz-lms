@@ -3,7 +3,7 @@
 > Per-package navigation map. Read this before exploring.
 > A real `com.android.library` Gradle module (`:sdk-android`), included from
 > `apps/android/settings.gradle.kts` and depended on by `apps/android/app`.
-> Not yet called from any app screen — see `apps/android/MAP.md`.
+> Consumed so far by `NewsRepository` (news domain) — see `apps/android/MAP.md`.
 
 ## Structure
 
@@ -20,5 +20,6 @@ The `kotlin`/jvm-retrofit2 template emits a **full standalone Gradle project** (
 |---|---|
 | Regenerate the Kotlin SDK | from repo root: `npm run generate:sdk:android` (see `packages/sdk/generator/MAP.md`) |
 | Check what's actually generated | `src/main/kotlin/generated/src/main/kotlin/` (after a regen) |
-| Wire this module into the app | `apps/android/settings.gradle.kts` (`include(":sdk-android")` + `project(...).projectDir`), `apps/android/app/build.gradle.kts` (`implementation(project(":sdk-android"))`) — both already done; not yet consumed by any `data/remote` code |
+| Wire this module into the app | `apps/android/settings.gradle.kts` (`include(":sdk-android")` + `project(...).projectDir`), `apps/android/app/build.gradle.kts` (`implementation(project(":sdk-android"))`), provided via Hilt in `NetworkModule.kt` on the existing `Retrofit` instance — all already done |
+| See a real consumer | `apps/android/.../data/repository/NewsRepository.kt` (`NewsApi.newsListPublic()`, unwraps `Response<T>` and maps the strict generated DTO onto the app's tolerant `NewsPost`) |
 | Verify the module builds standalone | `unset ANDROID_HOME && ./gradlew :sdk-android:compileDebugKotlin --console=plain -q` (run from `apps/android/`) |

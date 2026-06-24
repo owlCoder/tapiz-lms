@@ -15,6 +15,7 @@ import rs.tapizlms.app.data.remote.AssistantApi
 import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
+import rs.tapizlms.sdk.generated.apis.NewsApi
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -76,4 +77,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideAssistantApi(retrofit: Retrofit): AssistantApi = retrofit.create(AssistantApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract pilot, news domain) — built on the exact
+    // same `Retrofit` instance as `TapizApi`/`AssistantApi`, so it shares auth/baseUrl/OkHttp.
+    @Provides
+    @Singleton
+    fun provideNewsApi(retrofit: Retrofit): NewsApi = retrofit.create(NewsApi::class.java)
 }

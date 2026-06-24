@@ -1,45 +1,50 @@
 import { Hono } from "hono";
 import type { INewsService } from "../../../Domain/services/news/INewsService";
-import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams } from "../../middleware/validate";
-import { createNewsSchema, updateNewsSchema, newsIdParamSchema } from "../../schemas/newsSchemas";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import {
+  createNewsContract,
+  deleteNewsContract,
+  listAllNewsContract,
+  listPublicNewsContract,
+  newsContractManifest,
+  updateNewsContract,
+} from "../../contracts/news/newsContracts";
 
 export function createNewsRouter(newsService: INewsService): Hono {
   const r = new Hono();
 
-  r.get("/public", async (c) => {
-    const result = await newsService.listPublic();
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, newsContractManifest, {
+    newsListPublic: async (c) => {
+      const result = await newsService.listPublic();
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listPublicNewsContract, 200, result.value);
+    },
 
-  r.get("/", authenticate, authorize("super_admin"), async (c) => {
-    const result = await newsService.listAll();
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    newsListAll: async (c) => {
+      const result = await newsService.listAll();
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listAllNewsContract, 200, result.value);
+    },
 
-  r.post("/", authenticate, authorize("super_admin"), async (c) => {
-    const body = await parseBody(c, createNewsSchema);
-    const result = await newsService.create(c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    newsCreate: async (c, { body }) => {
+      const result = await newsService.create(c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, createNewsContract, 201, result.value);
+    },
 
-  r.patch("/:id", authenticate, authorize("super_admin"), async (c) => {
-    const { id } = parseParams(c, newsIdParamSchema);
-    const body = await parseBody(c, updateNewsSchema);
-    const result = await newsService.update(id, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    newsUpdate: async (c, { params, body }) => {
+      const result = await newsService.update(params.id, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, updateNewsContract, 200, result.value);
+    },
 
-  r.delete("/:id", authenticate, authorize("super_admin"), async (c) => {
-    const { id } = parseParams(c, newsIdParamSchema);
-    const result = await newsService.delete(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
+    newsDelete: async (c, { params }) => {
+      const result = await newsService.delete(params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, deleteNewsContract, 200, { ok: true });
+    },
   });
 
   return r;

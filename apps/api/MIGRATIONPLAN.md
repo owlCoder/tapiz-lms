@@ -1,0 +1,29 @@
+# RouteContract migration plan
+
+> Tracks which `apps/api` domains are on the RouteContract pattern (`Presentation/contracts/`) vs
+> the legacy hand-written route pattern. See `MAP.md` for the pattern description and `CLAUDE.md`
+> for the migration recipe. Update this table when a domain moves.
+
+## Status
+
+| Domain | Status | Notes |
+|---|---|---|
+| `auth` | ✅ Migrated (Phase 0) | Pilot domain. TOTP/QR sub-routes (`authTotpRoutes.ts`) not yet migrated. |
+| `institution` | ✅ Migrated (Phase 0) | Pilot domain. |
+| `news` | ✅ Migrated (Phase 1) | 5 routes: `newsListPublic` (typescript+android), `newsListAll`/`newsCreate`/`newsUpdate`/`newsDelete` (typescript only, `super_admin`). TS SDK (`newsService.ts`) and Android (`NewsRepository.kt`) both consume the generated client; `TapizApi.publicNews()` removed. |
+| All other domains (26) | Not migrated | Legacy pattern: hand-written `Presentation/routes/<domain>/`, no generated OpenAPI coverage. Migrate one at a time per the `CLAUDE.md` recipe — do not big-bang. |
+
+## Migration recipe (per domain)
+
+1. Write `Presentation/contracts/<domain>/<domain>Contracts.ts` (+ `<domain>Responses.ts` for response Zod schemas) — one `defineContract()` per existing route, preserving method/path/security/status codes/response shape exactly.
+2. Group into a `defineContractRouter()` manifest.
+3. Inside the domain's existing `createXyzRouter()` factory, replace manual `r.get/post/...` registrations with `mountContractRouter(r, manifest, handlers)`. DI wiring (`container.ts`) does not change — same factory, same signature.
+4. Route success responses through `respond(c, contract, status, payload)`, not raw `c.json(...)`.
+5. Add the manifest to `MANIFESTS` in `Presentation/openapi/buildOpenApiDocument.ts`.
+6. Add request/response, auth/role, and invalid-response regression tests (`apps/api/tests/<domain>Contracts.test.ts`).
+7. `npm run generate:contracts` from repo root; verify the Android-filtered spec only contains operations tagged `"android"` in `clientTargets`.
+8. Wire the TS SDK resource (`packages/sdk/typescript/src/resources/<domain>/`) to delegate to the generated client (`client/generatedApi.ts`), preserving its existing public method names/signatures.
+9. If the domain has an Android consumer, wire it to the generated `:sdk-android` client on the **same** `Retrofit`/`OkHttpClient` instance (`NetworkModule.kt`) — do not introduce a second HTTP runtime. Map the generated (strict) wire DTO onto the app's existing (tolerant) domain model.
+10. Only after the generated path is verified working end-to-end, remove the now-redundant hand-written method from the legacy `TapizApi.kt` (or equivalent).
+11. Run the full acceptance sweep: API typecheck/build/test, `generate:contracts:check`, TS SDK typecheck/build/test, web typecheck/lint/build (expect zero source changes if the facade signature didn't change), Android `:sdk-android`+`:app` compile/test.
+12. Update this table and `MAP.md`.

@@ -1,5 +1,5 @@
-import apiClient from "../../client/apiClient";
 import type { NewsPost, NewsPostType } from "../../contracts/news/models/NewsPost";
+import { newsApi } from "../../client/generatedApi";
 
 type NewsPayload = {
   title: string;
@@ -25,24 +25,30 @@ function mapPost(row: {
   return row;
 }
 
+/**
+ * Delegates to the generated `NewsApi` client (`client/generatedApi.ts`), wired onto the same
+ * `apiClient` singleton as `auth`/`institution` — this domain is on the RouteContract pilot, see
+ * `apps/api/MIGRATIONPLAN.md`. Public method names/signatures are unchanged from the
+ * hand-written-only version so consumers (`apps/web`) need no changes.
+ */
 export const newsService = {
   async listAll(): Promise<NewsPost[]> {
-    const res = await apiClient.get<NewsPost[]>("/news");
+    const res = await newsApi.newsListAll();
     return res.data.map(mapPost);
   },
 
   async listPublic(): Promise<NewsPost[]> {
-    const res = await apiClient.get<NewsPost[]>("/news/public");
+    const res = await newsApi.newsListPublic();
     return res.data.map(mapPost);
   },
 
   async create(input: NewsPayload): Promise<NewsPost> {
-    const res = await apiClient.post<NewsPost>("/news", input);
+    const res = await newsApi.newsCreate(input);
     return mapPost(res.data);
   },
 
   async update(id: number, input: Partial<NewsPayload>): Promise<NewsPost> {
-    const res = await apiClient.patch<NewsPost>(`/news/${id}`, input);
+    const res = await newsApi.newsUpdate(id, input);
     return mapPost(res.data);
   },
 
@@ -51,6 +57,6 @@ export const newsService = {
   },
 
   async remove(id: number): Promise<void> {
-    await apiClient.delete(`/news/${id}`);
+    await newsApi.newsDelete(id);
   },
 };

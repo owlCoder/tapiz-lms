@@ -30,7 +30,6 @@ import rs.tapizlms.app.data.model.StudentFormView
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.MyAttendanceResponse
 import rs.tapizlms.app.data.model.BookSlotRequest
-import rs.tapizlms.app.data.model.NewsPost
 import rs.tapizlms.app.data.model.NotificationPage
 import rs.tapizlms.app.data.model.OfficeHoursBooking
 import rs.tapizlms.app.data.model.QrConfirmRequest
@@ -169,10 +168,6 @@ interface TapizApi {
 
     @PATCH("notifications/{id}/read")
     suspend fun markNotificationRead(@Path("id") id: Int): MessageResponse
-
-    // ---- News (ecosystem announcements, public) ----
-    @GET("news/public")
-    suspend fun publicNews(): List<NewsPost>
 
     // ---- Institutions (public lookups for registration) ----
     @GET("institutions/universities")
