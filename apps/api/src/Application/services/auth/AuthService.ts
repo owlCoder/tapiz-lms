@@ -13,7 +13,8 @@ import type { IStudentAccountService } from "../../../Domain/services/auth/accou
 import type { ITwoFactorService, TotpSetupResult, TwoFactorMethod } from "../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { IAdminAuthService } from "./AdminAuthService";
 import { RefreshTokenService } from "./token/RefreshTokenService";
-import { Err } from "../../../shared/result";
+import { ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 
 export class AuthService implements IAuthService {
   constructor(
@@ -38,7 +39,7 @@ export class AuthService implements IAuthService {
 
   async refreshSession(refreshToken: string): Promise<Result<LoginResult>> {
     const identity = this.refreshTokenService.verify(refreshToken);
-    if (!identity) return Err("Nevažeći ili istekao refresh token", 401);
+    if (!identity) return ErrCode(MessageCode.REFRESH_TOKEN_INVALID);
     return this.withRefreshToken(await this.loginService.refreshToken(identity.userId, identity.role));
   }
 

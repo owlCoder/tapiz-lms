@@ -20,4 +20,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Tapiz Student"
-include(":app")
+include(":app", ":sdk-android")
+project(":sdk-android").projectDir = file("../../packages/sdk/android")

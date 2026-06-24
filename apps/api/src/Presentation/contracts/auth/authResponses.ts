@@ -1,0 +1,94 @@
+import { z } from "zod";
+import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
+
+/**
+ * Wire shape is always an ISO string (`Date` fields serialize via `JSON.stringify`/Hono's
+ * `c.json`) — `z.date()` cannot be represented in JSON Schema/OpenAPI at all, so the schema
+ * stays `z.string()`. `respond()` serializes `Date` instances in the payload to ISO strings
+ * before validating against this schema, so handlers can keep passing DTOs with `Date` fields
+ * straight through without each one doing `.toISOString()` by hand.
+ */
+const dateLike = z.string();
+
+/**
+ * Mirrors `Domain/dto/auth/LoginResult.ts`, but as a discriminated union of the three shapes
+ * the login strategies (`Application/services/auth/login/strategies/*`) actually return — NOT
+ * a bag of optional fields, which would let `{}` validate as a "successful" response. Pick the
+ * branch by which discriminator field is present; `z.union` (not `oneOf`-via-`anyOf`) ensures
+ * a payload must satisfy at least one branch in full.
+ */
+const loginSuccessSchema = z.object({
+  token: z.string(),
+  refreshToken: z.string().optional(),
+  role: z.string(),
+  firstName: z.string().optional(),
+  lastName: z.string().optional(),
+  email: z.string().optional(),
+  createdAt: dateLike.optional(),
+  facultyLogoUrl: z.string().nullable().optional(),
+});
+
+const loginTwoFactorChallengeSchema = z.object({
+  twoFactorRequired: z.literal(true),
+  twoFactorMethod: z.enum(["email", "totp"]),
+  email: z.string(),
+});
+
+const loginTotpSetupRequiredSchema = z.object({
+  requiresTotpSetup: z.literal(true),
+  tempToken: z.string(),
+  role: z.string(),
+});
+
+export const loginResultSchema = z.union([
+  loginSuccessSchema,
+  loginTwoFactorChallengeSchema,
+  loginTotpSetupRequiredSchema,
+]);
+
+export type LoginResultPayload = z.infer<typeof loginResultSchema>;
+
+/**
+ * `Domain/dto/auth/LoginResult.ts` is an all-optional bag (shared by all 27 legacy-pattern call
+ * sites; not narrowed here to limit blast radius — see CLAUDE.md "no multi-domain refactors").
+ * This is the contract-boundary seam that actually proves a login strategy's result is one of
+ * the three valid shapes before `respond()` sends it — throws (caught by the global error
+ * handler as a 500) if a future strategy change produces something that satisfies none of them,
+ * which is exactly the gate the bag-of-optionals type could never enforce on its own.
+ */
+export function assertLoginResultShape(value: LoginResult): LoginResultPayload {
+  return loginResultSchema.parse(value);
+}
+
+/** Mirrors `Domain/dto/common/StudentProfileDto.ts`. */
+export const studentProfileSchema = z.object({
+  email: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  grupa: z.number().nullable(),
+  createdAt: dateLike,
+});
+
+/** Mirrors `Domain/dto/common/AssistantProfileDto.ts`. */
+export const assistantProfileSchema = z.object({
+  email: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  lastLoginAt: dateLike.nullable(),
+  createdAt: dateLike,
+});
+
+/** Mirrors `IAuthService.getAdminProfile` `AdminProfileDto` (open-ended index signature). */
+export const adminProfileSchema = z
+  .object({
+    id: z.number(),
+    email: z.string(),
+    firstName: z.string(),
+    lastName: z.string(),
+  })
+  .catchall(z.unknown());
+
+export const twoFAStatusSchema = z.object({
+  enabled: z.boolean(),
+  method: z.enum(["email", "totp"]),
+});

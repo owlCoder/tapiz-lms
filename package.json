@@ -4,8 +4,17 @@
   "workspaces": [
     "apps/api",
     "apps/web",
-    "packages/sdk/typescript"
+    "packages/sdk/typescript",
+    "packages/sdk/generator"
   ],
+  "scripts": {
+    "generate:openapi": "npm run generate:openapi --workspace=apps/api",
+    "generate:sdk:ts": "npm run generate:sdk:ts --workspace=packages/sdk/generator",
+    "generate:sdk:android": "npm run generate:sdk:android --workspace=packages/sdk/generator",
+    "generate:sdk": "npm run generate:sdk:ts && npm run generate:sdk:android",
+    "generate:contracts": "npm run generate:openapi && npm run generate:sdk",
+    "generate:contracts:check": "npm run generate:contracts && node scripts/checkContractsDrift.mjs"
+  },
   "overrides": {
     "@tiptap/core": "3.25.0",
     "@tiptap/pm": "3.25.0",

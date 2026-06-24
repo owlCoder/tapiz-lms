@@ -1,0 +1,12 @@
+{
+  "withSeparateModelsAndApi": true,
+  "apiPackage": "api",
+  "modelPackage": "model",
+  "supportsES6": true,
+  "withInterfaces": true,
+  "useSingleRequestParameter": false,
+  "modelPropertyNaming": "camelCase",
+  "enumPropertyNaming": "original",
+  "npmName": "@tapizlabs/sdk-generated-ts",
+  "npmVersion": "0.0.0"
+}

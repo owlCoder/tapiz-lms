@@ -85,3 +85,26 @@ export const authorize = (...roles: UserRole[]) =>
     }
     await next();
   });
+
+/** Gate on a required header's presence (and optional exact value). Used by `ContractSecurity { type: "requiredHeader" }`. */
+export const requireHeader = (name: string, value?: string) =>
+  createMiddleware(async (c, next) => {
+    const actual = c.req.header(name);
+    if (actual === undefined || (value !== undefined && actual !== value)) {
+      throw new HTTPException(403, { message: `Missing or invalid header: ${name}` });
+    }
+    await next();
+  });
+
+/**
+ * Gate on the presence/format of an HTTP Basic Authorization header (RFC 6749 §2.3.1
+ * client auth). Only validates that the header is well-formed; the handler/service owns
+ * credential validation (e.g. OAuth `clientId`/`clientSecret` lookup).
+ */
+export const requireBasicAuthHeader = createMiddleware(async (c, next) => {
+  const header = c.req.header("authorization");
+  if (!header?.startsWith("Basic ")) {
+    throw new HTTPException(401, { message: "Basic auth required" });
+  }
+  await next();
+});
