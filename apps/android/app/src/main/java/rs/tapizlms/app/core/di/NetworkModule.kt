@@ -15,6 +15,7 @@ import rs.tapizlms.app.data.remote.AssistantApi
 import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
+import rs.tapizlms.sdk.generated.apis.LicenseApi
 import rs.tapizlms.sdk.generated.apis.NewsApi
 import rs.tapizlms.sdk.generated.apis.NotificationsApi
 import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
@@ -106,4 +107,13 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideOfficeHoursApi(retrofit: Retrofit): OfficeHoursApi = retrofit.create(OfficeHoursApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract Phase 10, license domain — licenseCurrent
+    // only, the Android-filtered spec excludes the faculty_manager-only licenseActivate
+    // operation) — same Retrofit instance as the rest of the app, no second HTTP runtime.
+    // Replaces TapizApi.licenseCurrent(), which called the wrong path ("license/current"
+    // instead of the canonical "licenses/current").
+    @Provides
+    @Singleton
+    fun provideLicenseApi(retrofit: Retrofit): LicenseApi = retrofit.create(LicenseApi::class.java)
 }

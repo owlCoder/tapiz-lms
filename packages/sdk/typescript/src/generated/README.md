@@ -85,6 +85,8 @@ Class | Method | HTTP request | Description
 *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** /institutions/universities/{univId}/faculties | 
 *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** /institutions/faculties/{facId}/study-programs | 
 *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** /institutions/universities | 
+*LicenseApi* | [**licenseActivate**](docs/LicenseApi.md#licenseactivate) | **POST** /licenses/activate | 
+*LicenseApi* | [**licenseCurrent**](docs/LicenseApi.md#licensecurrent) | **GET** /licenses/current | 
 *NewsApi* | [**newsCreate**](docs/NewsApi.md#newscreate) | **POST** /news/ | 
 *NewsApi* | [**newsDelete**](docs/NewsApi.md#newsdelete) | **DELETE** /news/{id} | 
 *NewsApi* | [**newsListAll**](docs/NewsApi.md#newslistall) | **GET** /news/ | 
@@ -156,6 +158,10 @@ Class | Method | HTTP request | Description
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+ - [LicenseActivate200Response](docs/LicenseActivate200Response.md)
+ - [LicenseActivate200ResponseLicense](docs/LicenseActivate200ResponseLicense.md)
+ - [LicenseActivateRequest](docs/LicenseActivateRequest.md)
+ - [LicenseCurrent200Response](docs/LicenseCurrent200Response.md)
  - [NewsCreateRequest](docs/NewsCreateRequest.md)
  - [NewsDelete200Response](docs/NewsDelete200Response.md)
  - [NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)

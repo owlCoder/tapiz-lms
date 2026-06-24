@@ -1,4 +1,5 @@
 import apiClient from "../../client/apiClient";
+import { licenseApi } from "../../client/generatedApi";
 import type { EffectiveLicenseSnapshot, IssueLicensePayload, LicenseActionResult, LicenseDto, LicenseStatus } from "../../contracts/license/models/licenseModels";
 import type { PlanType } from "../../contracts/plan/models/planConfig";
 
@@ -21,7 +22,6 @@ export const licenseService = {
     apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/upgrade`, payload).then((r) => r.data),
   activateAsAdmin: (payload: { key: string; boundType: "faculty" | "university"; boundId: number }) =>
     apiClient.post<LicenseActionResult>("/admin/licenses/activate", payload).then((r) => r.data),
-  current: () => apiClient.get<EffectiveLicenseSnapshot>("/licenses/current").then((r) => r.data),
-  activateForFaculty: (key: string) =>
-    apiClient.post<LicenseActionResult>("/licenses/activate", { key }).then((r) => r.data),
+  current: () => licenseApi.licenseCurrent().then((r) => r.data as EffectiveLicenseSnapshot),
+  activateForFaculty: (key: string) => licenseApi.licenseActivate({ key }).then((r) => r.data as LicenseActionResult),
 };
