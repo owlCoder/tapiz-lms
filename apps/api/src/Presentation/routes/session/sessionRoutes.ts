@@ -1,73 +1,77 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../../middleware/auth";
-import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { ISessionBaseService } from "../../../Domain/services/session/ISessionBaseService";
 import { SessionType } from "../../../Domain/types";
-import { generateSessionSchema, invalidateSessionSchema, sessionIdParamSchema, subjectIdQuerySchema } from "../../schemas/sessionSchemas";
+import { sendError } from "../../middleware/errorHandler";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import {
+  activeSessionsContract,
+  deleteSessionContract,
+  generateSessionContract,
+  invalidateSessionContract,
+  rotateSessionContract,
+  sessionContractManifest,
+  sessionListContract,
+  studentSessionsContract,
+} from "../../contracts/session/sessionContracts";
 
 export function createSessionRouter(sessionService: ISessionBaseService): Hono {
   const r = new Hono();
   const svc = sessionService;
 
-  r.post("/rotate/:id", authenticate, authorize("assistant"), async (c) => {
-    const { id: sessionId } = parseParams(c, sessionIdParamSchema);
-    const result = await svc.rotateQR(c.get("user").sub, sessionId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, sessionContractManifest, {
+    sessionRotate: async (c, { params }) => {
+      const result = await svc.rotateQR(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, rotateSessionContract, 200, result.value);
+    },
 
-  r.post("/generate", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, generateSessionSchema);
-    const result = await svc.generateQR(
-      c.get("user").sub,
-      parseInt(String(body.subjectId)),
-      parseInt(String(body.sessionNumber ?? 1)),
-      (body.sessionType as SessionType) ?? "Računarske vežbe",
-    );
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    sessionGenerate: async (c, { body }) => {
+      const result = await svc.generateQR(
+        c.get("user").sub,
+        parseInt(String(body.subjectId)),
+        parseInt(String(body.sessionNumber ?? 1)),
+        (body.sessionType as SessionType) ?? "Računarske vežbe",
+      );
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, generateSessionContract, 200, result.value);
+    },
 
-  r.get("/active", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await svc.getActiveBySubject(c.get("user").sub, subjectId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    sessionActive: async (c, { query }) => {
+      const result = await svc.getActiveBySubject(c.get("user").sub, query.subjectId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, activeSessionsContract, 200, result.value);
+    },
 
-  r.get("/student", authenticate, authorize("student"), async (c) => {
-    const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await svc.getSessionsForStudent(c.get("user").sub, subjectId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value.map(s => ({
-      id: s.id,
-      sessionNumber: s.sessionNumber,
-      sessionType: s.sessionType,
-      isActive: s.isActive,
-      createdAt: s.createdAt,
-    })));
-  });
+    sessionStudent: async (c, { query }) => {
+      const result = await svc.getSessionsForStudent(c.get("user").sub, query.subjectId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, studentSessionsContract, 200, result.value.map(s => ({
+        id: s.id,
+        sessionNumber: s.sessionNumber,
+        sessionType: s.sessionType,
+        isActive: s.isActive,
+        createdAt: s.createdAt,
+      })));
+    },
 
-  r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId } = parseQuery(c, subjectIdQuerySchema);
-    const result = await svc.getAllBySubject(c.get("user").sub, subjectId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    sessionList: async (c, { query }) => {
+      const result = await svc.getAllBySubject(c.get("user").sub, query.subjectId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, sessionListContract, 200, result.value);
+    },
 
-  r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const { id: sessionId } = parseParams(c, sessionIdParamSchema);
-    const result = await svc.deleteSession(c.get("user").sub, sessionId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Termin je uspešno obrisan" });
-  });
+    sessionDelete: async (c, { params }) => {
+      const result = await svc.deleteSession(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, deleteSessionContract, 200, { message: "Termin je uspešno obrisan" });
+    },
 
-  r.post("/invalidate", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, invalidateSessionSchema);
-    const result = await svc.deactivateSession(c.get("user").sub, parseInt(String(body.sessionId)));
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "QR kod je poništen. Sesija je deaktivirana, prisustva su sačuvana." });
+    sessionInvalidate: async (c, { body }) => {
+      const result = await svc.deactivateSession(c.get("user").sub, parseInt(String(body.sessionId)));
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, invalidateSessionContract, 200, { message: "QR kod je poništen. Sesija je deaktivirana, prisustva su sačuvana." });
+    },
   });
 
   return r;
