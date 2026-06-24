@@ -1,0 +1,119 @@
+export type InvoiceStatus = "draft" | "issued" | "paid" | "void";
+export type InvoiceBoundType = "faculty" | "university";
+
+export interface InvoiceLineDto {
+  id: number;
+  invoiceId: number;
+  description: string;
+  quantity: number;
+  unitPriceMinor: number;
+  lineSubtotalMinor: number;
+  vatRateBps: number;
+  lineVatMinor: number;
+  lineTotalMinor: number;
+  sortOrder: number;
+}
+
+export interface InvoiceDto {
+  id: number;
+  number: string | null;
+  status: InvoiceStatus;
+  licenseId: number | null;
+  boundType: InvoiceBoundType | null;
+  boundId: number | null;
+  plan: string | null;
+  durationDays: number | null;
+  buyerName: string | null;
+  buyerLegalName: string | null;
+  buyerAddress: string | null;
+  buyerCity: string | null;
+  buyerCountry: string | null;
+  buyerPib: string | null;
+  buyerVatId: string | null;
+  buyerRegistrationNo: string | null;
+  buyerEmail: string | null;
+  currency: string;
+  subtotalMinor: number;
+  vatRateBps: number;
+  vatMinor: number;
+  totalMinor: number;
+  issueDate: string | null;
+  supplyDate: string | null;
+  dueDate: string | null;
+  pdfStorageKey: string | null;
+  paidAt: string | null;
+  paymentRef: string | null;
+  voidReason: string | null;
+  voidedAt: string | null;
+  creditNoteOfId: number | null;
+  notes: string | null;
+  issuedBy: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InvoiceWithLinesDto extends InvoiceDto {
+  lines: InvoiceLineDto[];
+}
+
+export interface InvoiceActionResult {
+  invoice: InvoiceDto;
+  message: string;
+  /**
+   * Ishod vezane licence kod markPaid:
+   * - "applied": licenca aktivirana za instituciju,
+   * - "skipped": faktura nema boundType/boundId/plan → ništa nije aktivirano,
+   * - "failed": izdavanje/aktivacija licence pala (faktura ostaje plaćena),
+   * - null/undefined: akcija ne dira licencu.
+   */
+  licenseResult?: "applied" | "skipped" | "failed" | null;
+}
+
+export interface CreateInvoiceLinePayload {
+  description: string;
+  quantity: number;
+  unitPriceMinor: number;
+  vatRateBps?: number;
+}
+
+export interface CreateInvoiceDraftPayload {
+  boundType: InvoiceBoundType;
+  boundId: number;
+  plan: "starter" | "pro" | "institution";
+  durationDays?: number | null;
+  licenseId?: number | null;
+  buyerName?: string | null;
+  buyerLegalName?: string | null;
+  buyerAddress?: string | null;
+  buyerCity?: string | null;
+  buyerCountry?: string | null;
+  buyerPib?: string | null;
+  buyerVatId?: string | null;
+  buyerRegistrationNo?: string | null;
+  buyerEmail?: string | null;
+  lines: CreateInvoiceLinePayload[];
+  dueDays?: number | null;
+  supplyDate?: string | null;
+  notes?: string | null;
+}
+
+/** Izmena nacrta — isti payload kao kreiranje (samo za status 'draft'). */
+export type UpdateInvoiceDraftPayload = CreateInvoiceDraftPayload;
+
+export interface MarkInvoicePaidPayload {
+  paymentRef: string;
+  paidAt?: string | null;
+}
+
+export interface VoidInvoicePayload {
+  reason: string;
+}
+
+export interface InvoiceListParams {
+  status?: InvoiceStatus;
+  licenseId?: number;
+  boundType?: InvoiceBoundType;
+  boundId?: number;
+  year?: number;
+  search?: string;
+}
