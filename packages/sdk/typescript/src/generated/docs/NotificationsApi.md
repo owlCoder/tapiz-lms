@@ -1,0 +1,270 @@
+# NotificationsApi
+
+All URIs are relative to */api*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**notificationList**](#notificationlist) | **GET** /notifications/ | |
+|[**notificationMarkAllRead**](#notificationmarkallread) | **POST** /notifications/read-all | |
+|[**notificationMarkOneRead**](#notificationmarkoneread) | **PATCH** /notifications/{id}/read | |
+|[**notificationSend**](#notificationsend) | **POST** /notifications/send | |
+|[**notificationUnreadCount**](#notificationunreadcount) | **GET** /notifications/unread-count | |
+
+# **notificationList**
+> NotificationList200Response notificationList()
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+let page: number; // (optional) (default to 1)
+let limit: number; // (optional) (default to 10)
+
+const { status, data } = await apiInstance.notificationList(
+    page,
+    limit
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **page** | [**number**] |  | (optional) defaults to 1|
+| **limit** | [**number**] |  | (optional) defaults to 10|
+
+
+### Return type
+
+**NotificationList200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **notificationMarkAllRead**
+> NotificationMarkAllRead200Response notificationMarkAllRead()
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+const { status, data } = await apiInstance.notificationMarkAllRead();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**NotificationMarkAllRead200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **notificationMarkOneRead**
+> NotificationMarkAllRead200Response notificationMarkOneRead()
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.notificationMarkOneRead(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**NotificationMarkAllRead200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **notificationSend**
+> NotificationSend200Response notificationSend(notificationSendRequest)
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration,
+    NotificationSendRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+let notificationSendRequest: NotificationSendRequest; //
+
+const { status, data } = await apiInstance.notificationSend(
+    notificationSendRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **notificationSendRequest** | **NotificationSendRequest**|  | |
+
+
+### Return type
+
+**NotificationSend200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **notificationUnreadCount**
+> NotificationUnreadCount200Response notificationUnreadCount()
+
+
+### Example
+
+```typescript
+import {
+    NotificationsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new NotificationsApi(configuration);
+
+const { status, data } = await apiInstance.notificationUnreadCount();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**NotificationUnreadCount200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

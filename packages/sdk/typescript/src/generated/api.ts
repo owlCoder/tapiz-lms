@@ -17,4 +17,5 @@
 export * from './api/auth-api';
 export * from './api/institutions-api';
 export * from './api/news-api';
+export * from './api/notifications-api';
 

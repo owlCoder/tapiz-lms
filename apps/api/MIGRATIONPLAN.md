@@ -11,7 +11,8 @@
 | `auth` | ✅ Migrated (Phase 0) | Pilot domain. TOTP/QR sub-routes (`authTotpRoutes.ts`) not yet migrated. |
 | `institution` | ✅ Migrated (Phase 0) | Pilot domain. |
 | `news` | ✅ Migrated (Phase 1) | 5 routes: `newsListPublic` (typescript+android), `newsListAll`/`newsCreate`/`newsUpdate`/`newsDelete` (typescript only, `super_admin`). TS SDK (`newsService.ts`) and Android (`NewsRepository.kt`) both consume the generated client; `TapizApi.publicNews()` removed. |
-| All other domains (26) | Not migrated | Legacy pattern: hand-written `Presentation/routes/<domain>/`, no generated OpenAPI coverage. Migrate one at a time per the `CLAUDE.md` recipe — do not big-bang. |
+| `notification` | ✅ Migrated (Phase 2) | 5 routes: `notificationList`/`notificationUnreadCount`/`notificationMarkAllRead`/`notificationMarkOneRead` (typescript+android), `notificationSend` (typescript only, `assistant` role + `requiredFeatures: ["notifications"]` — first contract using the feature gate). TS SDK (`notificationService.ts`) and Android (`NotificationRepository.kt`) both consume the generated client; `TapizApi`'s 4 hand-written notification methods removed. |
+| All other domains (25) | Not migrated | Legacy pattern: hand-written `Presentation/routes/<domain>/`, no generated OpenAPI coverage. Migrate one at a time per the `CLAUDE.md` recipe — do not big-bang. |
 
 ## Migration recipe (per domain)
 

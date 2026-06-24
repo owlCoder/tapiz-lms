@@ -60,6 +60,10 @@ All URIs are relative to */api*
 | *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** institutions/faculties/{facId}/study-programs |  |
 | *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** institutions/universities |  |
 | *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** news/public |  |
+| *NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** notifications/ |  |
+| *NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** notifications/read-all |  |
+| *NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** notifications/{id}/read |  |
+| *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** notifications/unread-count |  |
 
 
 <a id="documentation-for-models"></a>
@@ -89,6 +93,11 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationList200Response](docs/NotificationList200Response.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response](docs/NotificationMarkAllRead200Response.md)
+ - [rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
 
 
 <a id="documentation-for-authorization"></a>

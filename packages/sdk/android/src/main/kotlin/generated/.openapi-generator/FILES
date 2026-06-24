@@ -27,6 +27,12 @@ docs/InstitutionListUniversities200ResponseInner.md
 docs/InstitutionsApi.md
 docs/NewsApi.md
 docs/NewsListPublic200ResponseInner.md
+docs/NotificationList200Response.md
+docs/NotificationList200ResponseDataInner.md
+docs/NotificationList200ResponseDataInnerSubject.md
+docs/NotificationMarkAllRead200Response.md
+docs/NotificationUnreadCount200Response.md
+docs/NotificationsApi.md
 gradle/wrapper/gradle-wrapper.jar
 gradle/wrapper/gradle-wrapper.properties
 gradlew
@@ -36,6 +42,7 @@ settings.gradle
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AuthApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/NewsApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBasicAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBearerAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/infrastructure/ApiClient.kt
@@ -78,9 +85,15 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListFacultiesByUnive
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListStudyProgramsByFaculty200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListUniversities200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NewsListPublic200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerSubject.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationUnreadCount200Response.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuthApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/NewsApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthChangePasswordRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthDeactivateStudentAccountRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthGetStudentProfile200ResponseTest.kt
@@ -105,3 +118,8 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListFacultiesByUnive
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListStudyProgramsByFaculty200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListUniversities200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NewsListPublic200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerSubjectTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationUnreadCount200ResponseTest.kt

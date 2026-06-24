@@ -1,50 +1,55 @@
 import { Hono } from "hono";
 import type { INotificationBaseService } from "../../../Domain/services/notification/INotificationBaseService";
-import { authenticate, authorize } from "../../middleware/auth";
-import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
-import { notificationIdParamSchema, notificationListQuerySchema, sendNotificationBodySchema } from "../../schemas/notificationSchemas";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import {
+  listNotificationsContract,
+  markAllNotificationsReadContract,
+  markOneNotificationReadContract,
+  notificationContractManifest,
+  sendNotificationContract,
+  unreadCountNotificationsContract,
+} from "../../contracts/notification/notificationContracts";
 
 export function createNotificationRouter(notificationService: INotificationBaseService): Hono {
   const r = new Hono();
   const svc = notificationService;
 
-  r.get("/", authenticate, authorize("student"), async (c) => {
-    const query = parseQuery(c, notificationListQuerySchema);
-    const result = await svc.getAllPaged(c.get("user").sub, { page: query.page, limit: query.limit });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, notificationContractManifest, {
+    notificationList: async (c, parsed) => {
+      const result = await svc.getAllPaged(c.get("user").sub, { page: parsed.query.page, limit: parsed.query.limit });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listNotificationsContract, 200, result.value);
+    },
 
-  r.get("/unread-count", authenticate, authorize("student"), async (c) => {
-    const result = await svc.getUnreadCount(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ count: result.value });
-  });
+    notificationUnreadCount: async (c) => {
+      const result = await svc.getUnreadCount(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, unreadCountNotificationsContract, 200, { count: result.value });
+    },
 
-  r.post("/read-all", authenticate, authorize("student"), async (c) => {
-    const result = await svc.markAllRead(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Sve notifikacije označene kao pročitane" });
-  });
+    notificationMarkAllRead: async (c) => {
+      const result = await svc.markAllRead(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, markAllNotificationsReadContract, 200, { message: "Sve notifikacije označene kao pročitane" });
+    },
 
-  r.patch("/:id/read", authenticate, authorize("student"), async (c) => {
-    const { id } = parseParams(c, notificationIdParamSchema);
-    const result = await svc.markOneRead(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Notifikacija pročitana" });
-  });
+    notificationMarkOneRead: async (c, parsed) => {
+      const result = await svc.markOneRead(parsed.params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, markOneNotificationReadContract, 200, { message: "Notifikacija pročitana" });
+    },
 
-  r.post("/send", authenticate, authorize("assistant"), requireFeature("notifications"), async (c) => {
-    const body = await parseBody(c, sendNotificationBodySchema);
-    const result = await svc.send(c.get("user").sub, {
-      subjectId: body.subjectId,
-      message: body.message,
-      targetStudentId: body.targetStudentId,
-    });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ sent: result.value.sent });
+    notificationSend: async (c, parsed) => {
+      const result = await svc.send(c.get("user").sub, {
+        subjectId: parsed.body.subjectId,
+        message: parsed.body.message,
+        targetStudentId: parsed.body.targetStudentId,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, sendNotificationContract, 200, { sent: result.value.sent });
+    },
   });
 
   return r;

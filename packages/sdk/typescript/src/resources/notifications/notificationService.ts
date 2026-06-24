@@ -1,14 +1,18 @@
 // API calls for notification listing and unread count.
-import { AppNotification } from "../../models/notifications/AppNotification";
-import apiClient from "../../client/apiClient";
-import type { PageResult } from "../../types/pagination";
+import { notificationsApi } from "../../client/generatedApi";
 
+/**
+ * Delegates to the generated `NotificationsApi` client (`client/generatedApi.ts`), wired onto
+ * the same `apiClient` singleton as `auth`/`institution`/`news` — this domain is on the
+ * RouteContract pilot, see `apps/api/MIGRATIONPLAN.md`. Methods return the raw `AxiosResponse`
+ * promise (not unwrapped) because existing `apps/web` consumers call `.then(r => r.data)`
+ * themselves; public method names/signatures are unchanged so those consumers need no changes.
+ */
 export const notificationService = {
-  getAll: (page = 1, limit = 50) =>
-    apiClient.get<PageResult<AppNotification>>(`/notifications?page=${page}&limit=${limit}`),
-  getUnreadCount: () => apiClient.get<{ count: number }>("/notifications/unread-count"),
-  markAllRead: () => apiClient.post("/notifications/read-all", {}),
-  markOneRead: (id: number) => apiClient.patch(`/notifications/${id}/read`, {}),
+  getAll: (page = 1, limit = 50) => notificationsApi.notificationList(page, limit),
+  getUnreadCount: () => notificationsApi.notificationUnreadCount(),
+  markAllRead: () => notificationsApi.notificationMarkAllRead(),
+  markOneRead: (id: number) => notificationsApi.notificationMarkOneRead(id),
   send: (subjectId: number, message: string, targetStudentId?: number) =>
-    apiClient.post<{ sent: number }>("/notifications/send", { subjectId, message, targetStudentId }),
+    notificationsApi.notificationSend({ subjectId, message, targetStudentId }),
 };
