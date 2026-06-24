@@ -1,21 +1,36 @@
-# tapiz-rest-api Rules
+# tapiz-lms / apps/api Rules
 
-TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless**.
+TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless**. Part of the `tapiz-lms` monorepo (not the legacy `tapiz-rest-api` repo) — see root [`../../CLAUDE.md`](../../CLAUDE.md) if present, and [`MAP.md`](MAP.md) for navigation.
 
 ## Structure
 
-- `src/Presentation`: Hono routes, middleware, OpenAPI, request schemas.
+- `src/Presentation`: Hono routes (legacy), `contracts/` (RouteContract pattern, pilot), middleware, OpenAPI, request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
 
-## Rules
+## RouteContract pattern (use for new domains; `auth`/`institution` are the pilot)
+
+A domain's routing + OpenAPI doc come from **one** declarative source: a contract manifest, not a hand-written route file plus a hand-maintained OpenAPI doc.
+
+- Define each endpoint with `defineContract()` (`Presentation/contracts/defineContract.ts`): `operationId`, `method`, `path`, `security`, `requiredFeatures`, `clientTargets` (`x-tapiz-clients`, e.g. `["typescript", "android"]`), `request`/`responses` as Zod schemas.
+- Group a domain's contracts into a manifest and call `mountContractRouter()` (`Presentation/contracts/mountContractRouter.ts`) from inside that domain's existing `createXyzRouter()` factory (e.g. `createAuthRouter()`, `createInstitutionRouter()`) — DI keeps wiring the same factory it always did; only the factory's body changes from manual `r.get/post(...)` calls to `mountContractRouter(r, manifest, handlers)`. Do not register the same route both ways.
+- Route handlers must send success responses through `respond(c, contract, status, payload)` (`Presentation/contracts/respond.ts`), not a raw `c.json(...)` — `respond()` validates the payload against the contract's response schema and rejects (500) a shape that doesn't match, in production as well as dev/test. A raw `c.json()` bypasses that check entirely.
+- `Presentation/openapi/buildOpenApiDocument.ts` builds the OpenAPI 3.0 doc by reading **only** the `MANIFESTS` array of contract manifests. **Invariant: this file and everything it imports must never import the DB, `app.ts`, or any Infrastructure/DI code.** OpenAPI generation must work standalone (`npm run generate:openapi` from repo root) with no live server/DB needed.
+- `clientTargets`/`x-tapiz-clients` is how Android gets a trimmed SDK: `packages/sdk/generator/scripts/filterAndroidSpec.ts` keeps only operations tagged `"android"` (plus their transitively-referenced schemas) before Kotlin codegen. If you add a contract that the Android app should NOT see, omit `"android"` from `clientTargets`.
+- Migrate one domain at a time: write the contract file(s) + manifest, replace manual registrations inside the existing router factory with `mountContractRouter(r, manifest, handlers)`, regenerate OpenAPI + both SDKs, diff the generated SDK against the existing hand-written SDK resource/oracle before trusting it.
+
+## Legacy route pattern (everything not yet migrated)
 
 - Route validates `params`, `query`, and `body` with Zod, then calls service.
 - Route must not contain business logic, SQL/ORM details, or complex branching.
+- OpenAPI for these domains is hand-maintained / not generated — do not assume `buildOpenApiDocument.ts` covers them.
+
+## Rules (both patterns)
+
 - Service owns authorization, ownership, plan limits, state transitions, and orchestration.
 - Repository owns persistence and must not know HTTP/status/response details.
-- Keep DTO, schema, service interface, implementation, repository, and route aligned.
+- Keep DTO, schema, service interface, implementation, repository, and route/contract aligned.
 - Do not return raw database rows when DTO mapping exists or public API expects DTO.
 - Keep DI modular: add new repositories/services to the matching `src/Infrastructure/di/repositories/build*.ts` or `src/Infrastructure/di/services/build*.ts` domain module instead of expanding one giant wiring file.
 - When introducing a new domain area, create a new DI builder module for it rather than appending unrelated wiring into an existing catch-all block.

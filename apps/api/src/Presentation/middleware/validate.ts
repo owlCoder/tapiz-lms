@@ -1,6 +1,7 @@
 import type { ZodTypeAny, z } from "zod";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
+import { getCookie } from "hono/cookie";
 
 const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB
 
@@ -84,6 +85,56 @@ export function parseQuery<T extends ZodTypeAny>(
   const result = schema.safeParse(c.req.query());
   if (!result.success) {
     throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan query" });
+  }
+  return result.data;
+}
+
+/** Parse and validate a multipart/form-data or x-www-form-urlencoded body against a Zod schema.
+ *  Throws HTTPException(400) on invalid payload. */
+export async function parseFormBody<T extends ZodTypeAny>(
+  c: Context,
+  schema: T,
+): Promise<z.infer<T>> {
+  const form = await c.req.parseBody().catch(() => ({}));
+  const result = schema.safeParse(form);
+  if (!result.success) {
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravan zahtev" });
+  }
+  return result.data;
+}
+
+/** Parse and validate request headers against a Zod schema.
+ *  Throws HTTPException(400) on invalid headers. */
+export function parseHeaders<T extends ZodTypeAny>(
+  c: Context,
+  schema: T,
+): z.infer<T> {
+  const raw: Record<string, string> = {};
+  for (const key of Object.keys((schema as unknown as { shape?: Record<string, unknown> }).shape ?? {})) {
+    const value = c.req.header(key);
+    if (value !== undefined) raw[key] = value;
+  }
+  const result = schema.safeParse(raw);
+  if (!result.success) {
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni header-i" });
+  }
+  return result.data;
+}
+
+/** Parse and validate request cookies against a Zod schema.
+ *  Throws HTTPException(400) on invalid cookies. */
+export function parseCookies<T extends ZodTypeAny>(
+  c: Context,
+  schema: T,
+): z.infer<T> {
+  const raw: Record<string, string> = {};
+  for (const key of Object.keys((schema as unknown as { shape?: Record<string, unknown> }).shape ?? {})) {
+    const value = getCookie(c, key);
+    if (value !== undefined) raw[key] = value;
+  }
+  const result = schema.safeParse(raw);
+  if (!result.success) {
+    throw new HTTPException(400, { message: result.error.issues[0]?.message ?? "Neispravni kolačići" });
   }
   return result.data;
 }

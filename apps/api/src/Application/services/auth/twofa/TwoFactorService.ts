@@ -1,7 +1,7 @@
 import * as bcrypt from "bcryptjs";
 import * as crypto from "crypto";
-import { StatusByCode, ErrorCode, MessageCode } from "../../../../shared/errorCode";
-import { Result, Err, Ok, ErrCode } from "../../../../shared/result";
+import { MessageCode } from "../../../../shared/errorCode";
+import { Result, Ok, ErrCode } from "../../../../shared/result";
 import { IEmailService } from "../../../../Domain/ports/IEmailService";
 import { IAssistantRepository } from "../../../../Domain/repositories/assistant/IAssistantRepository";
 import { IStudentBaseRepository } from "../../../../Domain/repositories/student/IStudentBaseRepository";
@@ -54,7 +54,7 @@ export class TwoFactorService implements ITwoFactorService {
       await getValkeyClient().setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
       return Ok(undefined);
     } catch {
-      return Err("Greška pri čuvanju 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
     }
   }
 
@@ -66,7 +66,7 @@ export class TwoFactorService implements ITwoFactorService {
       const raw = await getValkeyClient().get(cacheKey("2fa", email));
       if (raw) cachedEntry = JSON.parse(raw);
     } catch {
-      return Err("Greška pri proveri 2FA koda", StatusByCode[ErrorCode.INTERNAL]);
+      return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
     }
 
     if (cachedEntry && cachedEntry.code !== "__totp__") {

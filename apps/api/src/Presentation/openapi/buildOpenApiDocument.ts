@@ -1,239 +1,203 @@
 import { z } from "zod";
 import type { ZodTypeAny } from "zod";
-import * as authSchemas from "../schemas/auth/authSchemas";
-import * as subjectSchemas from "../schemas/subjectSchemas";
-import * as sessionSchemas from "../schemas/sessionSchemas";
-import * as scoreSheetSchemas from "../schemas/scoresheet/scoreSheetSchemas";
-import * as formSchemas from "../schemas/formSchemas";
-import * as todoSchemas from "../schemas/todoSchemas";
-import * as adminSchemas from "../schemas/admin/adminSchemas";
-import * as facultyManagerSchemas from "../schemas/faculty-manager/facultyManagerSchemas";
-import * as newsSchemas from "../schemas/newsSchemas";
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
-import type { RouteDescriptor } from "../docs";
+import type { ContractManifest, ContractSecurity, RouteContract } from "../contracts/defineContract";
+import { authContractManifest } from "../contracts/auth/authContracts";
+import { institutionContractManifest } from "../contracts/institution/institutionContracts";
 
-const SCHEMA_MODULES: Record<string, Record<string, unknown>> = {
-  "../schemas/auth/authSchemas": authSchemas,
-  "../schemas/subjectSchemas": subjectSchemas,
-  "../schemas/sessionSchemas": sessionSchemas,
-  "../schemas/scoresheet/scoreSheetSchemas": scoreSheetSchemas,
-  "../schemas/formSchemas": formSchemas,
-  "../schemas/todoSchemas": todoSchemas,
-  "../schemas/admin/adminSchemas": adminSchemas,
-  "../schemas/faculty-manager/facultyManagerSchemas": facultyManagerSchemas,
-  "../schemas/newsSchemas": newsSchemas,
-};
+/**
+ * Source of truth = the list of imported contract manifests below. As more domains migrate
+ * to contracts (see MIGRATIONPLAN.md 0c), add their manifest here — nothing else changes.
+ * Routes not yet migrated to contracts simply do not appear in the generated OpenAPI document.
+ */
+const MANIFESTS: readonly ContractManifest[] = [authContractManifest, institutionContractManifest];
 
-type SchemaRef = {
-  source: string;
-  exportName: string;
-};
-
-const ROUTE_FILE_BASES: Record<string, string> = {
-  "authRoutes.ts": "/api/auth",
-  "subjectRoutes.ts": "/api/subjects",
-  "sessionRoutes.ts": "/api/sessions",
-  "scoreSheetRoutes.ts": "/api/score-sheets",
-  "formRoutes.ts": "/api/forms",
-  "todoRoutes.ts": "/api/todos",
-  "adminRoutes.ts": "/api/admin",
-  "facultyManagerRoutes.ts": "/api/faculty-manager",
-  "newsRoutes.ts": "/api/news",
-};
-
-let cachedBodySchemaMap: Map<string, SchemaRef> | null = null;
-
-function normalizePath(p: string): string {
-  const clean = p.startsWith("/") ? p : `/${p}`;
-  return clean.replace(/\/+/g, "/");
+/** Hono's `:param` path syntax → OpenAPI's `{param}`. */
+function toOpenApiPath(honoPath: string): string {
+  return honoPath.replace(/:([A-Za-z0-9_]+)/g, "{$1}");
 }
 
-function joinPath(base: string, local: string): string {
-  if (local === "/") return normalizePath(base);
-  return normalizePath(`${base}/${local.replace(/^\//, "")}`);
+function fullPath(manifest: ContractManifest, contract: RouteContract): string {
+  return `${manifest.prefix}${contract.path}`.replace(/\/+/g, "/");
 }
 
-function toRouteKey(method: string, pathValue: string): string {
-  return `${method.toUpperCase()} ${normalizePath(pathValue)}`;
+function pathParamNames(honoPath: string): string[] {
+  return [...honoPath.matchAll(/:([A-Za-z0-9_]+)/g)].map((m) => m[1]);
 }
 
-function extractSchemaImports(fileContent: string): Map<string, SchemaRef> {
-  const result = new Map<string, SchemaRef>();
-  const importRegex = /import\s*\{([\s\S]*?)\}\s*from\s*["']([^"']+)["'];/g;
-
-  for (const match of fileContent.matchAll(importRegex)) {
-    const rawSpecifiers = match[1] ?? "";
-    const source = match[2] ?? "";
-    if (!source.includes("/schemas/")) continue;
-
-    const specifiers = rawSpecifiers
-      .split(",")
-      .map((v) => v.trim())
-      .filter(Boolean);
-
-    for (const spec of specifiers) {
-      const asMatch = spec.match(/^(\w+)\s+as\s+(\w+)$/);
-      if (asMatch) {
-        const [, exportName, localName] = asMatch;
-        result.set(localName, { source, exportName });
-        continue;
-      }
-      const single = spec.match(/^(\w+)$/);
-      if (single) result.set(single[1], { source, exportName: single[1] });
-    }
+/**
+ * `z.toJSONSchema` emits `anyOf` for `z.union(...)`. Our unions (e.g. `loginResultSchema`) use
+ * mutually-exclusive discriminator literals per branch, so `oneOf` ("exactly one branch
+ * matches") is the accurate OpenAPI semantics — `anyOf` would also accept a payload matching
+ * zero or multiple branches under structurally permissive consumers. Rewrite top-level only;
+ * nested unions are rare in this codebase and can be addressed if/when they appear.
+ */
+function toJsonSchema(schema: ZodTypeAny): Record<string, unknown> {
+  const json = z.toJSONSchema(schema, { target: "openapi-3.0" }) as Record<string, unknown>;
+  if ("anyOf" in json) {
+    const { anyOf, ...rest } = json;
+    return { ...rest, oneOf: anyOf };
   }
-
-  return result;
+  return json;
 }
 
-function scanBodySchemas(): Map<string, SchemaRef> {
-  const map = new Map<string, SchemaRef>();
-
-  for (const [routeFile, basePath] of Object.entries(ROUTE_FILE_BASES)) {
-    const absPath = path.join(process.cwd(), "src", "Presentation", "routes", routeFile);
-    if (!existsSync(absPath)) continue;
-
-    const content = readFileSync(absPath, "utf8");
-    const imports = extractSchemaImports(content);
-
-    const routeRegex = /r\.(get|post|put|patch|delete)\(\s*["']([^"']+)["'][\s\S]*?async\s*\(\s*c\s*\)\s*=>\s*\{([\s\S]*?)\}\s*\);/g;
-
-    for (const routeMatch of content.matchAll(routeRegex)) {
-      const method = (routeMatch[1] ?? "get").toUpperCase();
-      const localPath = routeMatch[2] ?? "/";
-      const body = routeMatch[3] ?? "";
-
-      const parseBodyMatch = body.match(/parseBody\(\s*c\s*,\s*(\w+)\s*\)/);
-      if (!parseBodyMatch) continue;
-
-      const localSchemaName = parseBodyMatch[1];
-      const ref = imports.get(localSchemaName);
-      if (!ref) continue;
-
-      const fullPath = joinPath(basePath, localPath);
-      map.set(toRouteKey(method, fullPath), ref);
-    }
+function securityFor(security: ContractSecurity): { security?: unknown[]; "x-tapiz-roles"?: string[] } {
+  switch (security.type) {
+    case "none":
+      return {};
+    case "optionalBearer":
+      return { security: [{ bearerAuth: [] }, {}] };
+    case "bearer":
+      return { security: [{ bearerAuth: [] }], "x-tapiz-roles": security.roles };
+    case "basic":
+      return { security: [{ basicAuth: [] }] };
+    case "requiredHeader":
+      return { security: [{ [`header_${security.name}`]: [] }] };
   }
-
-  return map;
 }
 
-function resolveSchema(ref: SchemaRef): ZodTypeAny | null {
-  const sourceModule = SCHEMA_MODULES[ref.source];
-  if (!sourceModule) return null;
-  const candidate = sourceModule[ref.exportName];
-  if (!candidate || typeof candidate !== "object") return null;
-  if (typeof (candidate as ZodTypeAny).safeParse !== "function") return null;
-  return candidate as ZodTypeAny;
-}
+function buildParameters(contract: RouteContract): unknown[] {
+  const params: unknown[] = [];
 
-function buildPaths(
-  routes: ReadonlyArray<RouteDescriptor>,
-  bodySchemaMap: Map<string, SchemaRef>,
-): Record<string, Record<string, unknown>> {
-  const paths: Record<string, Record<string, unknown>> = {};
-
-  for (const r of routes) {
-    const method = (r.method ?? "GET").toLowerCase();
-    const methodUpper = method.toUpperCase();
-    const pathValue = normalizePath(r.path ?? "/");
-
-    if (pathValue === "/" || pathValue === "/api/docs" || pathValue === "/api/openapi.json" || pathValue === "/api/swagger") continue;
-    if (pathValue === "*" || pathValue === "/*") continue;
-
-    const key = toRouteKey(methodUpper, pathValue);
-    const schemaRef = bodySchemaMap.get(key);
-    const schema = schemaRef ? resolveSchema(schemaRef) : null;
-
-    if (!paths[pathValue]) paths[pathValue] = {};
-
-    const operation: Record<string, unknown> = {
-      operationId: `${method}_${pathValue.replace(/[^a-zA-Z0-9]/g, "_")}`,
-      tags: [pathValue.split("/").filter(Boolean)[1] ?? "api"],
-      responses: {
-        "200": {
-          description: "Success",
-          content: {
-            "application/json": {
-              schema: { $ref: "#/components/schemas/SuccessResponse" },
-            },
-          },
-        },
-        "400": { description: "Bad Request", content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } } },
-        "401": { description: "Unauthorized", content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } } },
-        "403": { description: "Forbidden", content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } } },
-        "404": { description: "Not Found", content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } } },
-        "500": { description: "Server Error", content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } } },
-      },
-    };
-
-    if (method === "post") {
-      (operation.responses as Record<string, unknown>)["201"] = {
-        description: "Created",
-        content: {
-          "application/json": {
-            schema: { $ref: "#/components/schemas/SuccessResponse" },
-          },
-        },
-      };
-    }
-
-    if (schema) {
-      operation.requestBody = {
+  if (contract.request.params) {
+    const names = pathParamNames(contract.path);
+    const shape = (contract.request.params as unknown as { shape?: Record<string, ZodTypeAny> }).shape ?? {};
+    for (const name of names) {
+      const fieldSchema = shape[name];
+      params.push({
+        name,
+        in: "path",
         required: true,
-        content: {
-          "application/json": {
-            schema: z.toJSONSchema(schema),
-          },
-        },
-      };
+        schema: fieldSchema ? toJsonSchema(fieldSchema) : { type: "string" },
+      });
     }
+  }
 
-    paths[pathValue][method] = operation;
+  if (contract.request.query) {
+    const shape = (contract.request.query as unknown as { shape?: Record<string, ZodTypeAny> }).shape ?? {};
+    for (const [name, fieldSchema] of Object.entries(shape)) {
+      params.push({ name, in: "query", required: !fieldSchema.isOptional(), schema: toJsonSchema(fieldSchema) });
+    }
+  }
+
+  if (contract.request.headers) {
+    const shape = (contract.request.headers as unknown as { shape?: Record<string, ZodTypeAny> }).shape ?? {};
+    for (const [name, fieldSchema] of Object.entries(shape)) {
+      params.push({ name, in: "header", required: !fieldSchema.isOptional(), schema: toJsonSchema(fieldSchema) });
+    }
+  }
+
+  if (contract.request.cookies) {
+    const shape = (contract.request.cookies as unknown as { shape?: Record<string, ZodTypeAny> }).shape ?? {};
+    for (const [name, fieldSchema] of Object.entries(shape)) {
+      params.push({ name, in: "cookie", required: !fieldSchema.isOptional(), schema: toJsonSchema(fieldSchema) });
+    }
+  }
+
+  return params;
+}
+
+function buildRequestBody(contract: RouteContract): unknown | undefined {
+  if (!contract.request.body) return undefined;
+  const contentType = contract.request.contentType ?? "application/json";
+  return {
+    required: true,
+    content: {
+      [contentType]: { schema: toJsonSchema(contract.request.body) },
+    },
+  };
+}
+
+function buildResponses(contract: RouteContract): Record<string, unknown> {
+  const responses: Record<string, unknown> = {};
+
+  for (const [status, descriptor] of Object.entries(contract.responses)) {
+    if ("json" in descriptor) {
+      responses[status] = {
+        description: status.startsWith("2") ? "Success" : "Error",
+        content: { "application/json": { schema: toJsonSchema(descriptor.json) } },
+      };
+    } else if ("binary" in descriptor) {
+      responses[status] = {
+        description: "Binary content",
+        content: { [descriptor.contentType ?? "application/octet-stream"]: { schema: { type: "string", format: "binary" } } },
+      };
+    } else if ("stream" in descriptor) {
+      responses[status] = {
+        description: "Streamed content",
+        content: { [descriptor.contentType ?? "application/octet-stream"]: { schema: { type: "string", format: "binary" } } },
+      };
+    } else if ("html" in descriptor) {
+      responses[status] = { description: "HTML content", content: { "text/html": { schema: { type: "string" } } } };
+    } else if ("redirect" in descriptor) {
+      responses[status] = { description: "Redirect" };
+    } else if ("headers" in descriptor) {
+      responses[status] = { description: "Headers-only response", content: { [descriptor.contentType ?? "application/json"]: { schema: toJsonSchema(descriptor.headers) } } };
+    } else if ("empty" in descriptor) {
+      responses[status] = { description: "No content" };
+    }
+  }
+
+  return responses;
+}
+
+function buildOperation(contract: RouteContract): Record<string, unknown> {
+  const parameters = buildParameters(contract);
+  const requestBody = buildRequestBody(contract);
+
+  return {
+    operationId: contract.operationId,
+    tags: contract.tags,
+    ...securityFor(contract.security),
+    "x-tapiz-clients": contract.clientTargets,
+    ...(parameters.length > 0 ? { parameters } : {}),
+    ...(requestBody ? { requestBody } : {}),
+    responses: buildResponses(contract),
+  };
+}
+
+function buildPaths(manifests: readonly ContractManifest[]): Record<string, Record<string, unknown>> {
+  const paths: Record<string, Record<string, unknown>> = {};
+  const seenRoutes = new Set<string>();
+  const seenOperationIds = new Set<string>();
+
+  for (const manifest of manifests) {
+    for (const contract of manifest.routes) {
+      const routeKey = `${contract.method.toUpperCase()} ${fullPath(manifest, contract)}`;
+      if (seenRoutes.has(routeKey)) {
+        throw new Error(`buildOpenApiDocument: duplicate method+path in contracts: ${routeKey}`);
+      }
+      seenRoutes.add(routeKey);
+
+      if (seenOperationIds.has(contract.operationId)) {
+        throw new Error(`buildOpenApiDocument: duplicate operationId in contracts: ${contract.operationId}`);
+      }
+      seenOperationIds.add(contract.operationId);
+
+      const openApiPath = toOpenApiPath(fullPath(manifest, contract));
+      if (!paths[openApiPath]) paths[openApiPath] = {};
+      paths[openApiPath][contract.method] = buildOperation(contract);
+    }
   }
 
   return paths;
 }
 
-export function buildOpenApiDocument(
-  routes: ReadonlyArray<RouteDescriptor>,
-  apiVersion: string,
-  serverUrl?: string,
-): Record<string, unknown> {
-  if (!cachedBodySchemaMap) cachedBodySchemaMap = scanBodySchemas();
-  const bodySchemaMap = cachedBodySchemaMap;
-  const paths = buildPaths(routes, bodySchemaMap);
+export function buildOpenApiDocument(apiVersion: string, serverUrl?: string): Record<string, unknown> {
+  const paths = buildPaths(MANIFESTS);
 
   return {
     openapi: "3.0.3",
     info: {
       title: "Tapiz REST API",
       version: apiVersion,
-      description: "Auto-generated OpenAPI from registered routes and Zod request schemas.",
+      description: "Auto-generated OpenAPI from contract manifests (apps/api/src/Presentation/contracts).",
     },
-    servers: serverUrl ? [{ url: serverUrl }] : undefined,
+    servers: [{ url: serverUrl ?? "/api" }],
     paths,
     components: {
       securitySchemes: {
-        bearerAuth: {
-          type: "http",
-          scheme: "bearer",
-          bearerFormat: "JWT",
-        },
-      },
-      schemas: {
-        ErrorResponse: {
-          type: "object",
-          properties: {
-            error: { type: "string" },
-          },
-          required: ["error"],
-        },
-        SuccessResponse: {
-          type: "object",
-          additionalProperties: true,
-        },
+        bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
+        basicAuth: { type: "http", scheme: "basic" },
       },
     },
   };

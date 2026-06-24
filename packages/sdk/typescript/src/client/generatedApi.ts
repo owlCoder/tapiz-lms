@@ -1,0 +1,11 @@
+import { AuthApi, InstitutionsApi } from "../generated/api";
+import apiClient from "./apiClient";
+
+/**
+ * Generated `typescript-axios` clients wired onto the existing `apiClient` singleton
+ * (its interceptors handle baseURL, bearer auth, and token refresh — see `apiClient.ts`).
+ * `Configuration` is omitted: bearer auth is already attached by `apiClient`'s request
+ * interceptor, not via the generated client's own auth config.
+ */
+export const authApi = new AuthApi(undefined, "", apiClient);
+export const institutionsApi = new InstitutionsApi(undefined, "", apiClient);

@@ -4,3 +4,11 @@ node_modules/
 .DS_Store
 Thumbs.db
 local.properties
+
+# Android/Gradle build output (apps/android, packages/sdk/android) — never the generated SDK
+# sources themselves, only compiler/AGP intermediates.
+build/
+.gradle/
+.kotlin/
+*.iml
+.idea/

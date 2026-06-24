@@ -1,61 +1,60 @@
 import { Hono } from "hono";
-import { authenticate } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import { parseParams } from "../../middleware/validate";
 import type { IInstitutionService } from "../../../Domain/services/institution/IInstitutionService";
 import type { IStudyProgramRepository } from "../../../Domain/repositories/institution/IStudyProgramRepository";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  departmentIdParamSchema,
-  facultyIdParamSchema,
-  universityIdParamSchema,
-} from "../../schemas/institutionSchemas";
+  institutionContractManifest,
+  listChairsByDepartmentContract,
+  listDepartmentsByFacultyContract,
+  listFacultiesByUniversityContract,
+  listStudyProgramsByFacultyContract,
+  listUniversitiesContract,
+} from "../../contracts/institution/institutionContracts";
 import { createAdminInstitutionRouter } from "../admin/adminInstitutionRoutes";
 
 export function createInstitutionRouter(institutionService: IInstitutionService, studyProgramRepo?: IStudyProgramRepository, auditService?: IAuditService): Hono {
   const r = new Hono();
   const svc = institutionService;
 
-  // ── Public browse (za registraciju / profil) ────────────────────────────────
+  // ── Public browse (za registraciju / profil) + admin CRUD ───────────────────
 
-  r.get("/universities", async (c) => {
-    const result = await svc.getAllUniversities();
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, institutionContractManifest, {
+    institutionListUniversities: async (c) => {
+      const result = await svc.getAllUniversities();
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listUniversitiesContract, 200, result.value);
+    },
 
-  r.get("/universities/:univId/faculties", async (c) => {
-    const { univId } = parseParams(c, universityIdParamSchema);
-    const result = await svc.getFacultiesByUniversity(univId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    institutionListFacultiesByUniversity: async (c, { params }) => {
+      const result = await svc.getFacultiesByUniversity(params.univId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listFacultiesByUniversityContract, 200, result.value);
+    },
 
-  r.get("/faculties/:facId/departments", authenticate, async (c) => {
-    const { facId } = parseParams(c, facultyIdParamSchema);
-    const result = await svc.getDepartmentsByFaculty(facId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    institutionListDepartmentsByFaculty: async (c, { params }) => {
+      const result = await svc.getDepartmentsByFaculty(params.facId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listDepartmentsByFacultyContract, 200, result.value);
+    },
 
-  r.get("/departments/:deptId/chairs", authenticate, async (c) => {
-    const { deptId } = parseParams(c, departmentIdParamSchema);
-    const result = await svc.getChairsByDepartment(deptId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    institutionListChairsByDepartment: async (c, { params }) => {
+      const result = await svc.getChairsByDepartment(params.deptId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listChairsByDepartmentContract, 200, result.value);
+    },
 
-  // ── Public: active study programs for a faculty (for registration) ──────────
-
-  r.get("/faculties/:facId/study-programs", async (c) => {
-    const { facId } = parseParams(c, facultyIdParamSchema);
-    // Missing repo is a DI/config error, not "no study programs" — fail loudly.
-    if (!studyProgramRepo) return sendError(c, structuredError(MessageCode.SERVICE_NOT_CONFIGURED), 500);
-    const result = await studyProgramRepo.findActiveByFaculty(facId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+    institutionListStudyProgramsByFaculty: async (c, { params }) => {
+      // Missing repo is a DI/config error, not "no study programs" — fail loudly.
+      if (!studyProgramRepo) return sendError(c, structuredError(MessageCode.SERVICE_NOT_CONFIGURED), 500);
+      const result = await studyProgramRepo.findActiveByFaculty(params.facId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listStudyProgramsByFacultyContract, 200, result.value);
+    },
   });
 
   // ── Admin CRUD (super_admin only) ───────────────────────────────────────────

@@ -1,6 +1,7 @@
 import { LoginResult } from "../../models/auth/LoginResult";
 import { RegisterDto } from "../../models/auth/RegisterDto";
 import apiClient from "../../client/apiClient";
+import { authApi, institutionsApi } from "../../client/generatedApi";
 
 export interface TwoFAStatus {
   enabled: boolean;
@@ -13,18 +14,25 @@ export interface TotpSetupResult {
   recoveryCodes: string[];
 }
 
+/**
+ * Contract-covered methods (`auth`/`institution` RouteContract pilot) delegate to the generated
+ * `AuthApi`/`InstitutionsApi` clients (`client/generatedApi.ts`) instead of raw `apiClient.*` —
+ * this is what actually proves the generator output against a real consumer, not just typecheck.
+ * Methods below this point (2FA TOTP, admin TOTP, QR) are not yet on the RouteContract pattern
+ * and stay hand-written until their backend routes migrate.
+ */
 export const authService = {
   login: (email: string, password: string) =>
-    apiClient.post<LoginResult>("/auth/login", { email, password }),
+    authApi.authLogin({ email, password }) as unknown as Promise<{ data: LoginResult }>,
 
   verify2FA: (email: string, code: string) =>
-    apiClient.post<LoginResult>("/auth/verify-2fa", { email, code }),
+    authApi.authVerify2fa({ email, code }) as unknown as Promise<{ data: LoginResult }>,
 
   get2FAStatus: () =>
-    apiClient.get<TwoFAStatus>("/auth/2fa-status"),
+    authApi.authTwoFAStatus() as unknown as Promise<{ data: TwoFAStatus }>,
 
   toggle2FA: (enabled: boolean, method?: "email" | "totp") =>
-    apiClient.post<{ message: string }>("/auth/toggle-2fa", { enabled, method }),
+    authApi.authToggle2fa({ enabled, method }),
 
   initTotpSetup: () =>
     apiClient.post<TotpSetupResult>("/auth/2fa/totp/init", {}),
@@ -41,46 +49,58 @@ export const authService = {
     ),
 
   register: (data: RegisterDto) =>
-    apiClient.post<{ message: string }>("/auth/register", data),
+    authApi.authRegister(data),
 
   resetStudentPassword: (studentId: number) =>
-    apiClient.post<{ message: string; temporaryPassword: string }>("/auth/reset-student-password", { studentId }),
+    authApi.authResetStudentPassword({ studentId }),
 
   changePassword: (currentPassword: string, newPassword: string) =>
-    apiClient.post<{ message: string }>("/auth/change-password", { currentPassword, newPassword }),
+    authApi.authChangePassword({ currentPassword, newPassword }),
 
   changePasswordAssistant: (currentPassword: string, newPassword: string) =>
-    apiClient.post<{ message: string }>("/auth/change-password-assistant", { currentPassword, newPassword }),
+    authApi.authChangePasswordAssistant({ currentPassword, newPassword }),
 
   requestPasswordReset: (email: string): Promise<{ data: { message: string } }> =>
-    apiClient.post<{ message: string }>("/auth/request-password-reset", { email }),
+    authApi.authRequestPasswordReset({ email }),
 
   confirmPasswordReset: (token: string, newPassword: string): Promise<{ data: { message: string } }> =>
-    apiClient.post<{ message: string }>("/auth/confirm-password-reset", { token, newPassword }),
+    authApi.authConfirmPasswordReset({ token, newPassword }),
 
-  updateStudentProfile: (data: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number | null; facultyId?: number | null }) =>
-    apiClient.patch<{ message: string }>("/auth/student-profile", data),
+  updateStudentProfile: (data: { firstName?: string; lastName?: string; grupa?: number | null; universityId?: number; facultyId?: number }) =>
+    authApi.authUpdateStudentProfile(data),
 
-  updateAssistantProfile: (data: { firstName?: string; lastName?: string; email?: string; universityId?: number | null; facultyId?: number | null }) =>
-    apiClient.patch<{ message: string }>("/auth/assistant-profile", data),
+  updateAssistantProfile: (data: { firstName?: string; lastName?: string; email?: string; universityId?: number; facultyId?: number }) =>
+    authApi.authUpdateAssistantProfile(data),
+
+  getStudentProfile: () =>
+    authApi.authGetStudentProfile(),
+
+  getAssistantProfile: () =>
+    authApi.authGetAssistantProfile(),
+
+  getAdminProfile: () =>
+    authApi.authGetAdminProfile(),
+
+  approveStudent: (id: number) =>
+    authApi.authApproveStudent(id),
 
   refreshToken: () =>
-    apiClient.post<{ token: string; role: string; firstName: string; lastName: string }>("/auth/refresh", {}),
+    authApi.authRefresh({}) as unknown as Promise<{ data: { token: string; role: string; firstName: string; lastName: string } }>,
 
   getUniversities: () =>
-    apiClient.get<{ id: number; name: string; shortName: string }[]>("/institutions/universities"),
+    institutionsApi.institutionListUniversities(),
 
   getFacultiesByUniversity: (universityId: number) =>
-    apiClient.get<{ id: number; name: string; shortName: string }[]>(`/institutions/universities/${universityId}/faculties`),
+    institutionsApi.institutionListFacultiesByUniversity(universityId),
 
   getStudyProgramsByFaculty: (facultyId: number) =>
-    apiClient.get<{ id: number; name: string; shortName: string; fullName: string | null; englishName: string | null }[]>(`/institutions/faculties/${facultyId}/study-programs`),
+    institutionsApi.institutionListStudyProgramsByFaculty(facultyId),
 
   deactivateAccount: (password: string) =>
-    apiClient.post("/auth/deactivate-account", { password }),
+    authApi.authDeactivateAccount({ password }),
 
   deactivateStudentAccount: (password: string) =>
-    apiClient.post("/auth/deactivate-student-account", { password }),
+    authApi.authDeactivateStudentAccount({ password }),
 
   qrGenerate: () =>
     apiClient.post<{ token: string; expiresIn: number }>("/auth/qr/generate", {}),

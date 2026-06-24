@@ -8,7 +8,6 @@ import { errorHandler } from "./Presentation/middleware/errorHandler";
 import { correlationId } from "./Presentation/middleware/correlationId";
 import { initTelemetry } from "./Infrastructure/logging/telemetry";
 import { swaggerUI } from "@hono/swagger-ui";
-import { RouteDescriptor } from "./Presentation/docs";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
 import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
 import { resolveAllowedOrigins } from "./shared/config";
@@ -66,14 +65,9 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
 
   app.get("/openapi.json", (c) => {
     const reqUrl = new URL(c.req.url);
+    const serverUrl = `${reqUrl.protocol}//${reqUrl.host}/api`;
 
-    const serverUrl = `${reqUrl.protocol}//${reqUrl.host}`;
-
-    const doc = buildOpenApiDocument(
-      app.routes as RouteDescriptor[],
-      API_VERSION,
-      `${serverUrl}/api`,
-    );
+    const doc = buildOpenApiDocument(API_VERSION, serverUrl);
 
     return c.json(doc);
   });
