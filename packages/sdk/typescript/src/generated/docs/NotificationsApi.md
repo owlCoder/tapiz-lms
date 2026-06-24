@@ -68,7 +68,7 @@ const { status, data } = await apiInstance.notificationList(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **notificationMarkAllRead**
-> NotificationMarkAllRead200Response notificationMarkAllRead()
+> DraftDelete200Response notificationMarkAllRead()
 
 
 ### Example
@@ -91,7 +91,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**NotificationMarkAllRead200Response**
+**DraftDelete200Response**
 
 ### Authorization
 
@@ -114,7 +114,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **notificationMarkOneRead**
-> NotificationMarkAllRead200Response notificationMarkOneRead()
+> DraftDelete200Response notificationMarkOneRead()
 
 
 ### Example
@@ -144,7 +144,7 @@ const { status, data } = await apiInstance.notificationMarkOneRead(
 
 ### Return type
 
-**NotificationMarkAllRead200Response**
+**DraftDelete200Response**
 
 ### Authorization
 

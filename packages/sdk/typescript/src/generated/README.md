@@ -70,6 +70,10 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | 
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
+*DraftsApi* | [**draftDelete**](docs/DraftsApi.md#draftdelete) | **DELETE** /drafts/{entityType} | 
+*DraftsApi* | [**draftGet**](docs/DraftsApi.md#draftget) | **GET** /drafts/{entityType} | 
+*DraftsApi* | [**draftList**](docs/DraftsApi.md#draftlist) | **GET** /drafts/ | 
+*DraftsApi* | [**draftSave**](docs/DraftsApi.md#draftsave) | **PUT** /drafts/ | 
 *InstitutionsApi* | [**institutionListChairsByDepartment**](docs/InstitutionsApi.md#institutionlistchairsbydepartment) | **GET** /institutions/departments/{deptId}/chairs | 
 *InstitutionsApi* | [**institutionListDepartmentsByFaculty**](docs/InstitutionsApi.md#institutionlistdepartmentsbyfaculty) | **GET** /institutions/faculties/{facId}/departments | 
 *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** /institutions/universities/{univId}/faculties | 
@@ -122,6 +126,10 @@ Class | Method | HTTP request | Description
  - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
  - [AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
  - [AuthVerify2faRequest](docs/AuthVerify2faRequest.md)
+ - [DraftDelete200Response](docs/DraftDelete200Response.md)
+ - [DraftList200ResponseInner](docs/DraftList200ResponseInner.md)
+ - [DraftSave200Response](docs/DraftSave200Response.md)
+ - [DraftSaveRequest](docs/DraftSaveRequest.md)
  - [InstitutionListChairsByDepartment200ResponseInner](docs/InstitutionListChairsByDepartment200ResponseInner.md)
  - [InstitutionListDepartmentsByFaculty200ResponseInner](docs/InstitutionListDepartmentsByFaculty200ResponseInner.md)
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
@@ -134,7 +142,6 @@ Class | Method | HTTP request | Description
  - [NotificationList200Response](docs/NotificationList200Response.md)
  - [NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
  - [NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
- - [NotificationMarkAllRead200Response](docs/NotificationMarkAllRead200Response.md)
  - [NotificationSend200Response](docs/NotificationSend200Response.md)
  - [NotificationSendRequest](docs/NotificationSendRequest.md)
  - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)

@@ -3,6 +3,7 @@
 README.md
 api.ts
 api/auth-api.ts
+api/drafts-api.ts
 api/institutions-api.ts
 api/news-api.ts
 api/notifications-api.ts
@@ -40,6 +41,11 @@ docs/AuthUpdateAssistantProfileRequest.md
 docs/AuthUpdateAssistantProfileRequestEmail.md
 docs/AuthUpdateStudentProfileRequest.md
 docs/AuthVerify2faRequest.md
+docs/DraftDelete200Response.md
+docs/DraftList200ResponseInner.md
+docs/DraftSave200Response.md
+docs/DraftSaveRequest.md
+docs/DraftsApi.md
 docs/InstitutionListChairsByDepartment200ResponseInner.md
 docs/InstitutionListDepartmentsByFaculty200ResponseInner.md
 docs/InstitutionListFacultiesByUniversity200ResponseInner.md
@@ -54,7 +60,6 @@ docs/NewsUpdateRequest.md
 docs/NotificationList200Response.md
 docs/NotificationList200ResponseDataInner.md
 docs/NotificationList200ResponseDataInnerSubject.md
-docs/NotificationMarkAllRead200Response.md
 docs/NotificationSend200Response.md
 docs/NotificationSendRequest.md
 docs/NotificationUnreadCount200Response.md
@@ -96,6 +101,10 @@ model/auth-update-assistant-profile-request-email.ts
 model/auth-update-assistant-profile-request.ts
 model/auth-update-student-profile-request.ts
 model/auth-verify2fa-request.ts
+model/draft-delete200-response.ts
+model/draft-list200-response-inner.ts
+model/draft-save-request.ts
+model/draft-save200-response.ts
 model/index.ts
 model/institution-list-chairs-by-department200-response-inner.ts
 model/institution-list-departments-by-faculty200-response-inner.ts
@@ -109,7 +118,6 @@ model/news-update-request.ts
 model/notification-list200-response-data-inner-subject.ts
 model/notification-list200-response-data-inner.ts
 model/notification-list200-response.ts
-model/notification-mark-all-read200-response.ts
 model/notification-send-request.ts
 model/notification-send200-response.ts
 model/notification-unread-count200-response.ts
