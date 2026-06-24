@@ -30,7 +30,6 @@ import rs.tapizlms.app.data.model.StudentFormView
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.MyAttendanceResponse
 import rs.tapizlms.app.data.model.BookSlotRequest
-import rs.tapizlms.app.data.model.NotificationPage
 import rs.tapizlms.app.data.model.OfficeHoursBooking
 import rs.tapizlms.app.data.model.QrConfirmRequest
 import rs.tapizlms.app.data.model.OfficeHoursSlot
@@ -39,7 +38,6 @@ import rs.tapizlms.app.data.model.QuizAttemptStart
 import rs.tapizlms.app.data.model.QuizPage
 import rs.tapizlms.app.data.model.QuizSubmitRequest
 import rs.tapizlms.app.data.model.SaveDraftRequest
-import rs.tapizlms.app.data.model.UnreadCountResponse
 import rs.tapizlms.app.data.model.Faculty
 import rs.tapizlms.app.data.model.RegisterRequest
 import rs.tapizlms.app.data.model.RefreshSessionRequest
@@ -152,22 +150,6 @@ interface TapizApi {
 
     @GET("score-sheets/student/sheet/{sheetId}")
     suspend fun studentScoreSheet(@Path("sheetId") sheetId: Int): StudentSheetView
-
-    // ---- Notifications ----
-    @GET("notifications")
-    suspend fun notifications(
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 50,
-    ): NotificationPage
-
-    @GET("notifications/unread-count")
-    suspend fun unreadNotificationCount(): UnreadCountResponse
-
-    @POST("notifications/read-all")
-    suspend fun markAllNotificationsRead(): MessageResponse
-
-    @PATCH("notifications/{id}/read")
-    suspend fun markNotificationRead(@Path("id") id: Int): MessageResponse
 
     // ---- Institutions (public lookups for registration) ----
     @GET("institutions/universities")

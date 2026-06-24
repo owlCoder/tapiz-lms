@@ -80,6 +80,11 @@ Class | Method | HTTP request | Description
 *NewsApi* | [**newsListAll**](docs/NewsApi.md#newslistall) | **GET** /news/ | 
 *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** /news/public | 
 *NewsApi* | [**newsUpdate**](docs/NewsApi.md#newsupdate) | **PATCH** /news/{id} | 
+*NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** /notifications/ | 
+*NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** /notifications/read-all | 
+*NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** /notifications/{id}/read | 
+*NotificationsApi* | [**notificationSend**](docs/NotificationsApi.md#notificationsend) | **POST** /notifications/send | 
+*NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count | 
 
 
 ### Documentation For Models
@@ -121,6 +126,13 @@ Class | Method | HTTP request | Description
  - [NewsDelete200Response](docs/NewsDelete200Response.md)
  - [NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
  - [NewsUpdateRequest](docs/NewsUpdateRequest.md)
+ - [NotificationList200Response](docs/NotificationList200Response.md)
+ - [NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
+ - [NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
+ - [NotificationMarkAllRead200Response](docs/NotificationMarkAllRead200Response.md)
+ - [NotificationSend200Response](docs/NotificationSend200Response.md)
+ - [NotificationSendRequest](docs/NotificationSendRequest.md)
+ - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
 
 
 <a id="documentation-for-authorization"></a>

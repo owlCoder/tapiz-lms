@@ -5,6 +5,7 @@ api.ts
 api/auth-api.ts
 api/institutions-api.ts
 api/news-api.ts
+api/notifications-api.ts
 base.ts
 common.ts
 configuration.ts
@@ -48,6 +49,14 @@ docs/NewsCreateRequest.md
 docs/NewsDelete200Response.md
 docs/NewsListPublic200ResponseInner.md
 docs/NewsUpdateRequest.md
+docs/NotificationList200Response.md
+docs/NotificationList200ResponseDataInner.md
+docs/NotificationList200ResponseDataInnerSubject.md
+docs/NotificationMarkAllRead200Response.md
+docs/NotificationSend200Response.md
+docs/NotificationSendRequest.md
+docs/NotificationUnreadCount200Response.md
+docs/NotificationsApi.md
 git_push.sh
 index.ts
 model/auth-change-password-request.ts
@@ -88,6 +97,13 @@ model/news-create-request.ts
 model/news-delete200-response.ts
 model/news-list-public200-response-inner.ts
 model/news-update-request.ts
+model/notification-list200-response-data-inner-subject.ts
+model/notification-list200-response-data-inner.ts
+model/notification-list200-response.ts
+model/notification-mark-all-read200-response.ts
+model/notification-send-request.ts
+model/notification-send200-response.ts
+model/notification-unread-count200-response.ts
 package.json
 tsconfig.esm.json
 tsconfig.json

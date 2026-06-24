@@ -15,6 +15,7 @@ export class Subject {
   allowSelfEnrollment!: boolean;
   smer!: string;
   createdAt!: Date;
+  assistant_id!: number;
   assistant!: Assistant;
   sessions?: Session[];
   studentSubjects?: StudentSubject[];
