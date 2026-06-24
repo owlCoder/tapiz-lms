@@ -1,37 +1,32 @@
 import { Hono } from "hono";
-import { z } from "zod";
 import type { IActivityLogService } from "../../../Domain/services/activityLog/IActivityLogService";
-import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
-import { parseQuery } from "../../middleware/validate";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-
-const daysQuerySchema = z.object({
-  days: z.coerce.number().int().min(1).max(30).optional().default(7),
-  page: z.coerce.number().int().min(1).optional().default(1),
-  limit: z.coerce.number().int().min(1).max(100).optional().default(5),
-});
-
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import { activityLogContractManifest, facultyActivityLogContract, myActivityLogContract } from "../../contracts/activityLog/activityLogContracts";
 
 export function createActivityLogRouter(service: IActivityLogService): Hono {
   const r = new Hono();
 
-  r.get("/my", authenticate, authorize("assistant"), async (c) => {
-    const { days, page, limit } = parseQuery(c, daysQuerySchema);
-    const result = await service.getByAssistant(c.get("user").sub, days, { page, limit });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, activityLogContractManifest, {
+    activityLogMy: async (c, parsed) => {
+      const { days, page, limit } = parsed.query;
+      const result = await service.getByAssistant(c.get("user").sub, days, { page, limit });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, myActivityLogContract, 200, result.value);
+    },
 
-  r.get("/faculty", authenticate, authorize("faculty_manager"), async (c) => {
-    const user = c.get("user");
-    const facultyId = user.facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const { days, page, limit } = parseQuery(c, daysQuerySchema);
-    const result = await service.getByFaculty(facultyId, days, { page, limit });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+    activityLogFaculty: async (c, parsed) => {
+      const user = c.get("user");
+      const facultyId = user.facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const { days, page, limit } = parsed.query;
+      const result = await service.getByFaculty(facultyId, days, { page, limit });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, facultyActivityLogContract, 200, result.value);
+    },
   });
 
   return r;

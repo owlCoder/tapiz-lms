@@ -8,11 +8,17 @@ import { newsContractManifest } from "../contracts/news/newsContracts";
 import { notificationContractManifest } from "../contracts/notification/notificationContracts";
 import { planContractManifest } from "../contracts/plan/planContracts";
 import { todoContractManifest } from "../contracts/todo/todoContracts";
+import { activityLogContractManifest } from "../contracts/activityLog/activityLogContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
  * to contracts (see ../../../MIGRATIONPLAN.md), add their manifest here — nothing else changes.
  * Routes not yet migrated to contracts simply do not appear in the generated OpenAPI document.
+ *
+ * APPEND-ONLY: openapi-generator names structurally-deduplicated shared schemas (e.g. a common
+ * error envelope) after the first operation it encounters them on. Inserting a manifest earlier
+ * in this list (e.g. alphabetically) renames those shared models across every domain that follows
+ * it, causing unrelated churn in already-generated SDK files. Always add new manifests at the end.
  */
 const MANIFESTS: readonly ContractManifest[] = [
   authContractManifest,
@@ -22,6 +28,7 @@ const MANIFESTS: readonly ContractManifest[] = [
   notificationContractManifest,
   planContractManifest,
   todoContractManifest,
+  activityLogContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */

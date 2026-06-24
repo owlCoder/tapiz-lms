@@ -9,7 +9,7 @@ TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless*
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
 
-## RouteContract pattern (use for new domains; `auth`/`institution`/`news`/`notification`/`plan`/`todo`/`draft` are migrated — see `MIGRATIONPLAN.md`)
+## RouteContract pattern (use for new domains; `auth`/`institution`/`news`/`notification`/`plan`/`todo`/`draft`/`activityLog` are migrated — see `MIGRATIONPLAN.md`)
 
 A domain's routing + OpenAPI doc come from **one** declarative source: a contract manifest, not a hand-written route file plus a hand-maintained OpenAPI doc.
 
