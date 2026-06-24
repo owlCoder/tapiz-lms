@@ -25,6 +25,8 @@ docs/InstitutionListFacultiesByUniversity200ResponseInner.md
 docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md
 docs/InstitutionListUniversities200ResponseInner.md
 docs/InstitutionsApi.md
+docs/LicenseApi.md
+docs/LicenseCurrent200Response.md
 docs/NewsApi.md
 docs/NewsListPublic200ResponseInner.md
 docs/NotificationList200Response.md
@@ -48,6 +50,7 @@ proguard-rules.pro
 settings.gradle
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AuthApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/LicenseApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/NewsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/OfficeHoursApi.kt
@@ -93,6 +96,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthVerify2faRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListFacultiesByUniversity200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListStudyProgramsByFaculty200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListUniversities200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/LicenseCurrent200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NewsListPublic200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInner.kt
@@ -106,6 +110,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsValue.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuthApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/LicenseApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/NewsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/OfficeHoursApiTest.kt
@@ -133,6 +138,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthVerify2faRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListFacultiesByUniversity200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListStudyProgramsByFaculty200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListUniversities200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/LicenseCurrent200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NewsListPublic200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerSubjectTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerTest.kt

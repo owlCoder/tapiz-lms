@@ -20,6 +20,7 @@ export * from './api/audit-api';
 export * from './api/auth-api';
 export * from './api/drafts-api';
 export * from './api/institutions-api';
+export * from './api/license-api';
 export * from './api/news-api';
 export * from './api/notifications-api';
 export * from './api/office-hours-api';

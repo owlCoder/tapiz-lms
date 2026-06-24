@@ -8,7 +8,7 @@
 - `app/src/main/java/rs/tapizlms/app/`
   - `core/` — `Outcome`, `TtlCache`, `DateFormat`, `AttachmentDownloader`, Hilt DI.
   - `data/model/` — kotlinx.serialization DTOs, the **only** contract-coupled layer (tolerant: `ignoreUnknownKeys`, optional fields, defaults).
-  - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. Still the oracle most repos call; `NewsRepository`/`NotificationRepository`/`EntitlementsRepository` call the generated `:sdk-android` `NewsApi`/`NotificationsApi`/`PlanApi` instead (same `Retrofit`/`OkHttpClient` instance, see `NetworkModule.kt`).
+  - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. Still the oracle most repos call; `NewsRepository`/`NotificationRepository`/`EntitlementsRepository` call the generated `:sdk-android` `NewsApi`/`NotificationsApi`/`PlanApi`/`LicenseApi` instead (same `Retrofit`/`OkHttpClient` instance, see `NetworkModule.kt`).
   - `data/repository/` — one repo per domain, `TtlCache`-backed, returns `Outcome<T>`.
   - `ui/<feature>/` — `auth`, `home`, `subjects`, `attendance`, `scores`, `quiz`, `news`, `notifications`, `profile`, `settings`, `search`, `assistant` (assistant-only screens), `gating` (feature gating/UpsellSheet), `components` (design-system primitives), `navigation` (Routes, `MainScaffold` dispatcher), `theme` (`TapizColors`/`AppColors`).
 - `docs/` (+ `docs/archive/`) — `ROADMAP.md`, `PROJECT_MEMORY.md`, etc.
@@ -17,7 +17,7 @@
 
 ## `:sdk-android` dependency
 
-`settings.gradle.kts` `include(":app", ":sdk-android")`, with `:sdk-android`'s `projectDir` pointed at `../../packages/sdk/android` (a real `com.android.library` module wrapping the generated Kotlin SDK — see `packages/sdk/android/MAP.md`). `app/build.gradle.kts` depends on it (`implementation(project(":sdk-android"))`), provided via Hilt in `NetworkModule.kt` on the same `Retrofit` instance as `TapizApi`/`AssistantApi` (no second HTTP runtime). `NewsRepository` (`NewsApi.newsListPublic()`, Phase 1), `NotificationRepository` (`NotificationsApi.notificationList/notificationUnreadCount/notificationMarkAllRead/notificationMarkOneRead`, Phase 2 — `notificationSend` is assistant-only and not exposed to Android), and `EntitlementsRepository` (`PlanApi.planCatalog()`, Phase 3 — replaced a hand-written `TapizApi.planCatalog()` that called the wrong path, `plan/catalog` instead of canonical `plans/catalog`) are the real consumers so far — see `apps/api/MIGRATIONPLAN.md`; `data/remote/TapizApi.kt` remains the hand-written oracle for all other domains until they migrate.
+`settings.gradle.kts` `include(":app", ":sdk-android")`, with `:sdk-android`'s `projectDir` pointed at `../../packages/sdk/android` (a real `com.android.library` module wrapping the generated Kotlin SDK — see `packages/sdk/android/MAP.md`). `app/build.gradle.kts` depends on it (`implementation(project(":sdk-android"))`), provided via Hilt in `NetworkModule.kt` on the same `Retrofit` instance as `TapizApi`/`AssistantApi` (no second HTTP runtime). `NewsRepository` (`NewsApi.newsListPublic()`, Phase 1), `NotificationRepository` (`NotificationsApi.notificationList/notificationUnreadCount/notificationMarkAllRead/notificationMarkOneRead`, Phase 2 — `notificationSend` is assistant-only and not exposed to Android), `EntitlementsRepository` (`PlanApi.planCatalog()`, Phase 3 — replaced a hand-written `TapizApi.planCatalog()` that called the wrong path, `plan/catalog` instead of canonical `plans/catalog`; also `LicenseApi.licenseCurrent()`, Phase 10 — same bug shape, replaced a hand-written `TapizApi.licenseCurrent()` that called `license/current` instead of canonical `licenses/current`) are the real consumers so far — see `apps/api/MIGRATIONPLAN.md`; `data/remote/TapizApi.kt` remains the hand-written oracle for all other domains until they migrate.
 
 ## Where to look (manual — keep terse)
 
@@ -25,7 +25,7 @@
 |---|---|
 | Add/change a screen | `ui/<feature>/<Feature>ViewModel.kt` + `<Feature>Screen.kt`; route → ViewModel → Repository → `TapizApi`, screens never call the API directly |
 | Add/change an API call (current oracle) | `data/remote/TapizApi.kt` + matching `data/model/` DTO; wrap in `apiCall { }` in the repository |
-| Use the generated SDK instead | `:sdk-android` module (`packages/sdk/android/MAP.md`) — only covers backend domains migrated to RouteContract (`auth`, `institution`, `news`, `notification`, `plan`); see `NewsRepository.kt`/`NotificationRepository.kt`/`EntitlementsRepository.kt` for the consumption pattern |
+| Use the generated SDK instead | `:sdk-android` module (`packages/sdk/android/MAP.md`) — only covers backend domains migrated to RouteContract with an Android-tagged route (`auth`, `institution`, `news`, `notification`, `plan`, `officeHours`, `license`); see `NewsRepository.kt`/`NotificationRepository.kt`/`EntitlementsRepository.kt`/`OfficeHoursRepository.kt` for the consumption pattern |
 | Feature gating / entitlements | `ui/gating/` (`LocalEntitlements`, `LockableNavRow`, `UpsellSheet`), `EntitlementsRepository` |
 | Design language (Soft/iOS, not glassmorphism) | `ui/components/` (`GlassCard`, `GradientBackground`, etc.) + `CLAUDE.md` "Design language" section |
 | Build/run gotchas (Windows) | `CLAUDE.md` "Build & run" section — `local.properties` forward slashes, `unset ANDROID_HOME` |

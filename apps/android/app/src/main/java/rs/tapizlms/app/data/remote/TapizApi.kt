@@ -12,7 +12,6 @@ import retrofit2.http.Query
 import retrofit2.http.Streaming
 import rs.tapizlms.app.data.model.ChangePasswordRequest
 import rs.tapizlms.app.data.model.DeactivateAccountRequest
-import rs.tapizlms.app.data.model.EffectiveLicenseSnapshot
 import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
 import rs.tapizlms.app.data.model.Material
@@ -234,8 +233,4 @@ interface TapizApi {
     @POST("forms/{id}/submit-auth")
     suspend fun submitFormAuth(@Path("id") id: Int, @Body body: StudentFormSubmitRequest): MessageResponse
 
-    // ---- Plan / license (feature gating) ----
-    /** Only resolvable for non-super-admins bound to a faculty/university (400 otherwise). */
-    @GET("license/current")
-    suspend fun licenseCurrent(): EffectiveLicenseSnapshot
 }

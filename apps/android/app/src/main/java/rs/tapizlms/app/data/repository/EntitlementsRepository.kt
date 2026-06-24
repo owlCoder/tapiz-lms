@@ -10,8 +10,8 @@ import rs.tapizlms.app.data.model.EffectiveLicenseSnapshot
 import rs.tapizlms.app.data.model.FALLBACK_PLAN_CATALOG
 import rs.tapizlms.app.data.model.PlanCatalog
 import rs.tapizlms.app.data.model.PlanLimits
-import rs.tapizlms.app.data.remote.TapizApi
 import retrofit2.HttpException
+import rs.tapizlms.sdk.generated.apis.LicenseApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -45,15 +45,16 @@ data class Entitlements(
  *
  *   effectivePlan = licenseSnapshot.plan ?? jwt.plan ?? "starter"
  *
- * The license snapshot (`GET /license/current`) is only fetched for bound,
- * non-super-admin users; the plan catalog (`GET /plans/catalog`, via the generated
- * `:sdk-android` `PlanApi` — RouteContract Phase 3) maps a plan to its features,
- * falling back to [FALLBACK_PLAN_CATALOG] when unreachable. Result is cached ~5min
- * (like the profile) and cleared on logout.
+ * The license snapshot (`GET /licenses/current`, via the generated `:sdk-android`
+ * `LicenseApi` — RouteContract Phase 10) is only fetched for bound, non-super-admin
+ * users; the plan catalog (`GET /plans/catalog`, via the generated `:sdk-android`
+ * `PlanApi` — RouteContract Phase 3) maps a plan to its features, falling back to
+ * [FALLBACK_PLAN_CATALOG] when unreachable. Result is cached ~5min (like the
+ * profile) and cleared on logout.
  */
 @Singleton
 class EntitlementsRepository @Inject constructor(
-    private val api: TapizApi,
+    private val licenseApi: LicenseApi,
     private val planApi: PlanApi,
     private val tokenStore: TokenStore,
     private val offlineCache: OfflineCache,
@@ -111,7 +112,21 @@ class EntitlementsRepository @Inject constructor(
         // falls through to the JWT plan rather than a stale disk grant. The 5-min
         // in-memory TtlCache still absorbs repeat reads.
         snapshotCache.getOrLoad("snapshot") {
-            apiCall { api.licenseCurrent() }
+            apiCall {
+                val response = licenseApi.licenseCurrent()
+                if (!response.isSuccessful) throw HttpException(response)
+                val body = requireNotNull(response.body()) { "licenseCurrent: successful response with null body" }
+                EffectiveLicenseSnapshot(
+                    plan = body.plan.value,
+                    licenseId = body.licenseId,
+                    licenseActive = body.licenseActive,
+                    licenseExpiresAt = body.licenseExpiresAt,
+                    status = body.status.value,
+                    isTrial = body.isTrial,
+                    graceUntil = body.graceUntil,
+                    licenseKey = body.licenseKey,
+                )
+            }
         }
 
     /** Clears cached entitlements — call on logout. */

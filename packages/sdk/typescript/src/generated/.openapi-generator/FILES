@@ -8,6 +8,7 @@ api/audit-api.ts
 api/auth-api.ts
 api/drafts-api.ts
 api/institutions-api.ts
+api/license-api.ts
 api/news-api.ts
 api/notifications-api.ts
 api/office-hours-api.ts
@@ -65,6 +66,11 @@ docs/InstitutionListFacultiesByUniversity200ResponseInner.md
 docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md
 docs/InstitutionListUniversities200ResponseInner.md
 docs/InstitutionsApi.md
+docs/LicenseActivate200Response.md
+docs/LicenseActivate200ResponseLicense.md
+docs/LicenseActivateRequest.md
+docs/LicenseApi.md
+docs/LicenseCurrent200Response.md
 docs/NewsApi.md
 docs/NewsCreateRequest.md
 docs/NewsDelete200Response.md
@@ -135,6 +141,10 @@ model/institution-list-departments-by-faculty200-response-inner.ts
 model/institution-list-faculties-by-university200-response-inner.ts
 model/institution-list-study-programs-by-faculty200-response-inner.ts
 model/institution-list-universities200-response-inner.ts
+model/license-activate-request.ts
+model/license-activate200-response-license.ts
+model/license-activate200-response.ts
+model/license-current200-response.ts
 model/news-create-request.ts
 model/news-delete200-response.ts
 model/news-list-public200-response-inner.ts
