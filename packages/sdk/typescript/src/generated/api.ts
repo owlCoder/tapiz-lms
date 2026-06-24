@@ -15,6 +15,7 @@
 
 
 export * from './api/activity-log-api';
+export * from './api/assistants-api';
 export * from './api/audit-api';
 export * from './api/auth-api';
 export * from './api/drafts-api';

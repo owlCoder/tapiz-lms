@@ -3,6 +3,7 @@
 README.md
 api.ts
 api/activity-log-api.ts
+api/assistants-api.ts
 api/audit-api.ts
 api/auth-api.ts
 api/drafts-api.ts
@@ -18,6 +19,9 @@ configuration.ts
 docs/ActivityLogApi.md
 docs/ActivityLogMy200Response.md
 docs/ActivityLogMy200ResponseDataInner.md
+docs/AssistantGetAll200ResponseInner.md
+docs/AssistantUpdateMyInstitutionRequest.md
+docs/AssistantsApi.md
 docs/AuditApi.md
 docs/AuditGetAll200Response.md
 docs/AuditGetAll200ResponseDataInner.md
@@ -89,6 +93,8 @@ git_push.sh
 index.ts
 model/activity-log-my200-response-data-inner.ts
 model/activity-log-my200-response.ts
+model/assistant-get-all200-response-inner.ts
+model/assistant-update-my-institution-request.ts
 model/audit-get-all200-response-data-inner.ts
 model/audit-get-all200-response.ts
 model/auth-change-password-request.ts
