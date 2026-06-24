@@ -9,7 +9,10 @@ import rs.tapizlms.app.data.local.TokenStore
 import rs.tapizlms.app.data.model.EffectiveLicenseSnapshot
 import rs.tapizlms.app.data.model.FALLBACK_PLAN_CATALOG
 import rs.tapizlms.app.data.model.PlanCatalog
+import rs.tapizlms.app.data.model.PlanLimits
 import rs.tapizlms.app.data.remote.TapizApi
+import retrofit2.HttpException
+import rs.tapizlms.sdk.generated.apis.PlanApi
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -43,13 +46,15 @@ data class Entitlements(
  *   effectivePlan = licenseSnapshot.plan ?? jwt.plan ?? "starter"
  *
  * The license snapshot (`GET /license/current`) is only fetched for bound,
- * non-super-admin users; the plan catalog (`GET /plan/catalog`) maps a plan to
- * its features, falling back to [FALLBACK_PLAN_CATALOG] when unreachable. Result
- * is cached ~5min (like the profile) and cleared on logout.
+ * non-super-admin users; the plan catalog (`GET /plans/catalog`, via the generated
+ * `:sdk-android` `PlanApi` — RouteContract Phase 3) maps a plan to its features,
+ * falling back to [FALLBACK_PLAN_CATALOG] when unreachable. Result is cached ~5min
+ * (like the profile) and cleared on logout.
  */
 @Singleton
 class EntitlementsRepository @Inject constructor(
     private val api: TapizApi,
+    private val planApi: PlanApi,
     private val tokenStore: TokenStore,
     private val offlineCache: OfflineCache,
 ) : ClearableCache {
@@ -86,7 +91,16 @@ class EntitlementsRepository @Inject constructor(
     private suspend fun loadCatalog(): Outcome<PlanCatalog> =
         catalogCache.getOrLoad("catalog") {
             offlineCache.getOrFetch("plan:catalog", PlanCatalog.serializer()) {
-                apiCall { api.planCatalog() }
+                apiCall {
+                    val response = planApi.planCatalog()
+                    if (!response.isSuccessful) throw HttpException(response)
+                    val body = requireNotNull(response.body()) { "planCatalog: successful response with null body" }
+                    PlanCatalog(
+                        plans = body.plans,
+                        features = body.features,
+                        limits = body.limits.mapValues { (_, v) -> PlanLimits(maxSubjects = v.maxSubjects, features = v.features) },
+                    )
+                }
             }
         }
 

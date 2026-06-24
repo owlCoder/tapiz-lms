@@ -15,7 +15,6 @@ import rs.tapizlms.app.data.model.DeactivateAccountRequest
 import rs.tapizlms.app.data.model.EffectiveLicenseSnapshot
 import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
-import rs.tapizlms.app.data.model.PlanCatalog
 import rs.tapizlms.app.data.model.Material
 import rs.tapizlms.app.data.model.DocumentTree
 import rs.tapizlms.app.data.model.RenameDocumentRequest
@@ -255,9 +254,6 @@ interface TapizApi {
     suspend fun submitFormAuth(@Path("id") id: Int, @Body body: StudentFormSubmitRequest): MessageResponse
 
     // ---- Plan / license (feature gating) ----
-    @GET("plan/catalog")
-    suspend fun planCatalog(): PlanCatalog
-
     /** Only resolvable for non-super-admins bound to a faculty/university (400 otherwise). */
     @GET("license/current")
     suspend fun licenseCurrent(): EffectiveLicenseSnapshot

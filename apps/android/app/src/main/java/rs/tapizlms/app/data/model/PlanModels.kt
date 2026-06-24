@@ -23,7 +23,7 @@ object FeatureKeys {
     const val PRACTICAL_ACTIVITIES = "practical_activities"
 }
 
-/** Response of `GET /plan/catalog`: each plan name → its limits (incl. features). */
+/** Response of `GET /plans/catalog`: each plan name → its limits (incl. features). */
 @Serializable
 data class PlanCatalog(
     val plans: List<String> = emptyList(),
@@ -44,7 +44,7 @@ data class PlanLimits(
 )
 
 /**
- * Hardcoded catalog used when `GET /plan/catalog` is unreachable, mirroring the
+ * Hardcoded catalog used when `GET /plans/catalog` is unreachable, mirroring the
  * web `FALLBACK_PLAN_CATALOG`. Keeps gating sensible offline / on transient API
  * failures instead of silently locking everything.
  */
