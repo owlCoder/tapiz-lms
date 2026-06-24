@@ -1,3 +1,5 @@
+export * from './activity-log-my200-response';
+export * from './activity-log-my200-response-data-inner';
 export * from './auth-change-password-request';
 export * from './auth-confirm-password-reset-request';
 export * from './auth-deactivate-account-request';

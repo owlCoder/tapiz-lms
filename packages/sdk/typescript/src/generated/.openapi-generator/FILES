@@ -2,6 +2,7 @@
 .npmignore
 README.md
 api.ts
+api/activity-log-api.ts
 api/auth-api.ts
 api/drafts-api.ts
 api/institutions-api.ts
@@ -12,6 +13,9 @@ api/todos-api.ts
 base.ts
 common.ts
 configuration.ts
+docs/ActivityLogApi.md
+docs/ActivityLogMy200Response.md
+docs/ActivityLogMy200ResponseDataInner.md
 docs/AuthApi.md
 docs/AuthChangePasswordRequest.md
 docs/AuthConfirmPasswordResetRequest.md
@@ -73,6 +77,8 @@ docs/TodoUpdateRequest.md
 docs/TodosApi.md
 git_push.sh
 index.ts
+model/activity-log-my200-response-data-inner.ts
+model/activity-log-my200-response.ts
 model/auth-change-password-request.ts
 model/auth-confirm-password-reset-request.ts
 model/auth-deactivate-account-request.ts

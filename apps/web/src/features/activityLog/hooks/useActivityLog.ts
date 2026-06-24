@@ -17,12 +17,3 @@ export function useFacultyActivity(days = 7, page = 1, limit = 5, enabled = true
     enabled,
   });
 }
-
-export function useSubjectActivity(subjectId: number, days = 7) {
-  return useQuery({
-    queryKey: ["activity-log", "subject", subjectId, days],
-    queryFn: () => activityLogService.getBySubject(subjectId, days).then((r) => r.data),
-    enabled: subjectId > 0,
-    staleTime: 30_000,
-  });
-}

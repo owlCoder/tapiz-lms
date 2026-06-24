@@ -1,4 +1,5 @@
-import apiClient from "../../client/apiClient";
+import type { AxiosResponse } from "axios";
+import { activityLogApi } from "../../client/generatedApi";
 import type { PageResult } from "../../shared/types/pagination";
 
 export type ActivityEntity = "post" | "material" | "quiz" | "form" | "session" | "scoresheet" | "practical";
@@ -16,13 +17,19 @@ export interface ActivityLogDto {
   createdAt:   string;
 }
 
+/**
+ * Delegates to the generated `ActivityLogApi` client (`client/generatedApi.ts`) — RouteContract
+ * Phase 6, see `apps/api/MIGRATIONPLAN.md`. Public method names/signatures are unchanged so
+ * existing `apps/web` consumers (`useMyActivity`, `useFacultyActivity`) need no changes; raw
+ * `AxiosResponse` is preserved (matching the `notificationService.ts`/`todoService.ts` idiom)
+ * since those hooks unwrap `.data` themselves. `getBySubject`/`useSubjectActivity` were removed
+ * as dead code during this migration: the backend never implemented a `subject/:id` route (only
+ * mentioned in a commit message, never built) and the web hook had zero call sites.
+ */
 export const activityLogService = {
   getMy: (days = 7, page = 1, limit = 5) =>
-    apiClient.get<PageResult<ActivityLogDto>>("/activity-log/my", { params: { days, page, limit } }),
+    activityLogApi.activityLogMy(days, page, limit) as unknown as Promise<AxiosResponse<PageResult<ActivityLogDto>>>,
 
   getFaculty: (days = 7, page = 1, limit = 5) =>
-    apiClient.get<PageResult<ActivityLogDto>>("/activity-log/faculty", { params: { days, page, limit } }),
-
-  getBySubject: (subjectId: number, days = 7) =>
-    apiClient.get<ActivityLogDto[]>(`/activity-log/subject/${subjectId}`, { params: { days } }),
+    activityLogApi.activityLogFaculty(days, page, limit) as unknown as Promise<AxiosResponse<PageResult<ActivityLogDto>>>,
 };

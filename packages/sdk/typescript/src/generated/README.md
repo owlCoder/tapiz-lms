@@ -51,6 +51,8 @@ All URIs are relative to */api*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*ActivityLogApi* | [**activityLogFaculty**](docs/ActivityLogApi.md#activitylogfaculty) | **GET** /activity-log/faculty | 
+*ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** /activity-log/my | 
 *AuthApi* | [**authApproveStudent**](docs/AuthApi.md#authapprovestudent) | **PATCH** /auth/approve-student/{id} | 
 *AuthApi* | [**authChangePassword**](docs/AuthApi.md#authchangepassword) | **POST** /auth/change-password | 
 *AuthApi* | [**authChangePasswordAssistant**](docs/AuthApi.md#authchangepasswordassistant) | **POST** /auth/change-password-assistant | 
@@ -98,6 +100,8 @@ Class | Method | HTTP request | Description
 
 ### Documentation For Models
 
+ - [ActivityLogMy200Response](docs/ActivityLogMy200Response.md)
+ - [ActivityLogMy200ResponseDataInner](docs/ActivityLogMy200ResponseDataInner.md)
  - [AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)
  - [AuthConfirmPasswordResetRequest](docs/AuthConfirmPasswordResetRequest.md)
  - [AuthDeactivateAccountRequest](docs/AuthDeactivateAccountRequest.md)
