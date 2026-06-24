@@ -1,0 +1,59 @@
+package rs.tapizlms.app.data.repository
+
+import rs.tapizlms.app.core.Outcome
+import rs.tapizlms.app.core.TtlCache
+import rs.tapizlms.app.core.apiCall
+import rs.tapizlms.app.data.model.Notification
+import rs.tapizlms.app.data.remote.TapizApi
+import rs.tapizlms.app.data.local.OfflineCache
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * Notifications for the logged-in student. The list and the unread count are
+ * cached briefly so the bell badge and the screen don't re-hit the API on every
+ * resume; any mark-read mutation clears both so the badge updates immediately.
+ */
+@Singleton
+class NotificationRepository @Inject constructor(
+    private val api: TapizApi,
+    private val offlineCache: OfflineCache,
+) : ClearableCache {
+    private val listCache = TtlCache<Int, List<Notification>>(ttlMillis = 30_000)
+    private val unreadCache = TtlCache<String, Int>(ttlMillis = 30_000)
+
+    /** First page of notifications (50). Pagination can be added when needed. */
+    suspend fun notifications(): Outcome<List<Notification>> =
+        listCache.getOrLoad(1) {
+            offlineCache.getOrFetch("notifications:list", ListSerializer(Notification.serializer())) {
+                apiCall { api.notifications(page = 1, limit = 50).data }
+            }
+        }
+
+    suspend fun unreadCount(): Outcome<Int> =
+        unreadCache.getOrLoad("unread") {
+            offlineCache.getOrFetch("notifications:unread", Int.serializer()) {
+                apiCall { api.unreadNotificationCount().count }
+            }
+        }
+
+    suspend fun markAllRead(): Outcome<Unit> =
+        apiCall { api.markAllNotificationsRead() }.onSuccess { invalidate() }.toUnit()
+
+    suspend fun markRead(id: Int): Outcome<Unit> =
+        apiCall { api.markNotificationRead(id) }.onSuccess { invalidate() }.toUnit()
+
+    private suspend fun invalidate() {
+        listCache.clear()
+        unreadCache.clear()
+        offlineCache.invalidate("notifications:")
+    }
+
+    /** Clears only memory so an explicit refresh can still fall back offline. */
+    override suspend fun clearCache() {
+        listCache.clear()
+        unreadCache.clear()
+    }
+}

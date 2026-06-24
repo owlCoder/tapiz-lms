@@ -1,0 +1,137 @@
+# Tapiz LMS (Android) — Claude Code Rules
+
+Native **role-aware** Android client (student + assistant) for the Tapiz LMS
+ecosystem. Kotlin + Jetpack Compose (Material3), Hilt, Retrofit +
+kotlinx.serialization, DataStore, CameraX + ML Kit. Talks to the public REST API
+at `https://api.tapiz.site/api`. Package `rs.tapizlms.app`, minSdk 26 / targetSdk
+35. After login the stored `role` (`student` / `assistant`) picks the navigation
+graph — see `ui/navigation/MainScaffold.kt` (dispatcher), `StudentScaffold`
+(in the same file) and `AssistantScaffold`. Managers/admins use the web console
+and are rejected at login. Heavy edit flows (quiz/forms builder, scoresheet grid,
+documents, reports/PDF) stay **web-only**; the app shows read-only views or
+omits them.
+
+## Build & run (Windows gotcha)
+
+- `local.properties` must use **forward slashes**: `sdk.dir=C\:/Users/.../Android/Sdk`.
+- Build with `ANDROID_HOME` unset or it breaks Gradle on Windows:
+  `unset ANDROID_HOME && ./gradlew :app:compileDebugKotlin` (or `:app:installDebug`).
+- Quick compile check: `./gradlew :app:compileDebugKotlin --console=plain -q`.
+- Emulator screenshot: `adb exec-out screencap -p > shot.png` (downscale with
+  Pillow if a tool rejects >2000px). For `adb shell input tap X Y`, screenshots
+  are ~320-wide but the device is 1280×2856 → multiply x by ~4, y by ~3.97.
+  Wake the device first (`adb shell input keyevent KEYCODE_WAKEUP`). **Delete
+  `*.png` before committing.**
+
+## Architecture (Clean-ish, one direction)
+
+```
+data/model       kotlinx.serialization DTOs — the ONLY contract-coupled layer
+                 (tolerant: ignoreUnknownKeys, optional fields, defaults)
+data/remote      TapizApi (Retrofit), AuthInterceptor
+data/repository  one repo per domain; in-memory TtlCache; Outcome<T> results
+core             Outcome, TtlCache, DateFormat, AttachmentDownloader, DI
+ui/<feature>     <Feature>ViewModel (Hilt) + <Feature>Screen/Overlay (Compose)
+ui/components    design-system primitives (see below)
+ui/navigation    Routes, UserRole, MainScaffold dispatcher → Student/Assistant
+                 scaffold, role-aware GlassBottomBar (takes a List<TabItem>)
+ui/assistant     assistant-only screens (dashboard, subjects, attendance, scores,
+                 forms, analytics, settings/license)
+ui/gating        feature gating: LocalEntitlements.hasFeature(key), LockableNavRow,
+                 LockedPanel, UpsellSheet (web usePlan() parity)
+ui/theme         TapizColors (light/dark), AppColors accessor
+
+Both roles share polish primitives — do NOT fork per-role visuals: ThemePickerCard
++ SettingsNavRow (SettingsComponents.kt), InlineSearchField (filter long lists),
+SegmentedTabs, HelpButton/HelpTooltipOverlay, AppTopBar(insetTop=true for overlaid
+bars so the title clears the status bar), and the chart primitives (AttendanceDonut,
+ChartLegendRow, StackedAttendanceBar) for attendance/analytics. The assistant
+dashboard mirrors the student HomeScreen (eyebrow greeting + avatar, no help button).
+Assistant profile/logout lives in the dashboard avatar → AssistantProfileOverlay
+(calls AuthRepository.logout). NOTE: `auth/student-profile` is student-only (403 for
+assistants), so the assistant profile sheet shows identity + account actions, not an
+editable form. RootNavigation's onLoggedOut is a no-op, so a logout button MUST clear
+the token itself first.
+
+Feature gating: EntitlementsRepository resolves effectivePlan =
+licenseSnapshot.plan ?? jwt.plan ?? "starter" → feature set via /plan/catalog
+(FALLBACK_PLAN_CATALOG offline). Gated student items (notifications/materials/
+quizzes) and assistant items (forms/analytics) show **visible-but-locked** with
+an UpsellSheet; a gated-endpoint 403 maps to a lock via Outcome.isFeatureLocked,
+never an error. Assistant QR is a backend-rendered base64 PNG (no client encode).
+```
+
+Rules:
+- Route/screen → ViewModel → Repository → `TapizApi`. Screens never call the API.
+- ViewModels expose a single `StateFlow<...UiState>`; UI is `collectAsStateWithLifecycle`.
+- Wrap API calls in `apiCall { }` → `Outcome.Success/Failure`; never throw to the UI.
+- **Cache reads** in the repo with `TtlCache` (data that changes rarely), and
+  invalidate on the matching mutation + on `logout` (`clearCache`). New repos:
+  `@Inject constructor` + `@Singleton` (Hilt auto-provides; no module needed).
+  When you add a repo with a cache, clear it in `AuthRepository.logout()`.
+- When the API shape differs, fix it in `data/model` — those are the only
+  contract-coupled files. (e.g. fractional `points` must be `Double`, not `Int`.)
+- Mirror the web student role: see `tapiz-reactjs-ui/src/pages/student/`. Do not
+  pull in assistant-only features (to-dos, analytics, score editing, etc.).
+
+## Design language — **Soft / iOS** (follow this exactly)
+
+Decided 2026-06-20. **Not** glassmorphism/liquid-glass (that was tried and
+rejected — translucent surfaces drowned into content). Component names keep the
+`Glass*` prefix for history but are solid. Build every new screen in this style:
+
+- **Surfaces:** `GlassCard` — solid rounded surface (`RoundedCornerShape(20.dp)`),
+  hairline `stroke` border, soft low elevation, light press-scale when tappable.
+  Inner chips/inputs use `cardSubtle`. Never hardcode card colours.
+- **Colour:** read everything from `AppColors.*` (semantic, theme-aware). Accent
+  is **primary (cyan)**; `mint`/`coral` only for success/danger. Dark theme is
+  **pitch black**; light is a neutral cool grey. Don't introduce new hex literals
+  in screens — add a token to `TapizColors` if you truly need one.
+- **Background:** `GradientBackground` = calm base + two faint primary radial
+  glows in opposite corners. Keep it subtle; don't turn it into a mesh-blob.
+- **Buttons/actions:** icon + label always; loading = small spinner + label
+  ("Prijavljivanje…"). Use the lime-ish accents sparingly.
+- **Icons:** every primary action and stat has a tinted icon chip
+  (`accentSoft`/colour-soft rounded square). `EmptyState(icon = ...)` for empty
+  screens. Bottom-bar + top-bar use `CircleIconButton`.
+- **Calendar selection:** selected day = soft `accentSoft` fill + primary text,
+  **no border**; today keeps a thin primary ring *only when not selected*.
+  Attendance markers are small primary dots driven by real `recordedAt`.
+- **Lists:** `SkeletonList` while loading, `EmptyState` when empty, `ErrorBanner`
+  on failure; `Refreshable` (pull-to-refresh) bypasses the cache.
+- **Text:** `PageHeader`/`SectionHeader`; long titles are single-line with
+  `TextOverflow.Ellipsis` (e.g. subject name in `AppTopBar`).
+
+### Overlays over full routes (the command-palette pattern)
+
+Lightweight, frequently-opened surfaces are **overlays with a blurred backdrop**,
+not new nav destinations:
+- **Search** = command palette (`SearchOverlay`): dimmed scrim, panel drops in
+  from the top, inline input, live debounced results. Opens from the Home
+  top-bar search icon.
+- **Notifications** = bottom-sheet (`NotificationsOverlay`): slides up, back
+  arrow + title header (no drag handle), tap-outside to dismiss.
+- Both are driven by `var open by rememberSaveable` in `MainScaffold`, and the
+  content behind them gets an animated `Modifier.blur(backdropBlur)` (≈14.dp,
+  no-op below API 31). Reuse this pattern for any new quick-access surface.
+
+Localisation: UI strings are Serbian (Latin, `sr-Latn`). Keep that voice.
+
+## Navigation
+
+- `MainScaffold` owns the authenticated `NavHost` (4 tabs + detail destinations)
+  **and** the search/notification overlays. Tabs switch via `selectTab` (single
+  `popUpTo(HOME)` so back-stack stays sane). Detail screens slide in from the
+  right; tab changes fade + rise.
+- The QR scanner is a top-level destination with its own back button.
+
+## Checks before committing
+
+```bash
+unset ANDROID_HOME && ./gradlew :app:compileDebugKotlin --console=plain   # 0 warnings
+unset ANDROID_HOME && ./gradlew :app:installDebug                          # smoke on emulator
+```
+
+Keep warnings at zero (prune unused imports). Commit per logical change with
+Conventional Commit messages; verify on the emulator before pushing to `main`.
+Update `ROADMAP.md` / `README.md` / `docs/PROJECT_MEMORY.md` when scope changes.
