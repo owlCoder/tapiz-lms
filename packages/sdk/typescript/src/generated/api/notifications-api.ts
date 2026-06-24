@@ -24,9 +24,9 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AuthRegister400Response } from '../model';
 // @ts-ignore
-import type { NotificationList200Response } from '../model';
+import type { DraftDelete200Response } from '../model';
 // @ts-ignore
-import type { NotificationMarkAllRead200Response } from '../model';
+import type { NotificationList200Response } from '../model';
 // @ts-ignore
 import type { NotificationSend200Response } from '../model';
 // @ts-ignore
@@ -249,7 +249,7 @@ export const NotificationsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async notificationMarkAllRead(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationMarkAllRead200Response>> {
+        async notificationMarkAllRead(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.notificationMarkAllRead(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotificationsApi.notificationMarkAllRead']?.[localVarOperationServerIndex]?.url;
@@ -261,7 +261,7 @@ export const NotificationsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async notificationMarkOneRead(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<NotificationMarkAllRead200Response>> {
+        async notificationMarkOneRead(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftDelete200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.notificationMarkOneRead(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotificationsApi.notificationMarkOneRead']?.[localVarOperationServerIndex]?.url;
@@ -314,7 +314,7 @@ export const NotificationsApiFactory = function (configuration?: Configuration, 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        notificationMarkAllRead(options?: RawAxiosRequestConfig): AxiosPromise<NotificationMarkAllRead200Response> {
+        notificationMarkAllRead(options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
             return localVarFp.notificationMarkAllRead(options).then((request) => request(axios, basePath));
         },
         /**
@@ -323,7 +323,7 @@ export const NotificationsApiFactory = function (configuration?: Configuration, 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        notificationMarkOneRead(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NotificationMarkAllRead200Response> {
+        notificationMarkOneRead(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response> {
             return localVarFp.notificationMarkOneRead(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -364,7 +364,7 @@ export interface NotificationsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    notificationMarkAllRead(options?: RawAxiosRequestConfig): AxiosPromise<NotificationMarkAllRead200Response>;
+    notificationMarkAllRead(options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 
@@ -372,7 +372,7 @@ export interface NotificationsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    notificationMarkOneRead(id: number, options?: RawAxiosRequestConfig): AxiosPromise<NotificationMarkAllRead200Response>;
+    notificationMarkOneRead(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftDelete200Response>;
 
     /**
      * 

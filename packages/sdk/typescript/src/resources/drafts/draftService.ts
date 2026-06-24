@@ -1,4 +1,5 @@
-import apiClient from "../../client/apiClient";
+import type { AxiosResponse } from "axios";
+import { draftsApi } from "../../client/generatedApi";
 
 export interface DraftContent {
   title?: string;
@@ -15,22 +16,31 @@ export interface DraftDto {
   expiresAt:  string;
 }
 
+/**
+ * Delegates to the generated `DraftsApi` client (`client/generatedApi.ts`) — RouteContract
+ * Phase 5, see `apps/api/MIGRATIONPLAN.md`. Public method names/signatures are unchanged so
+ * existing `apps/web` consumers (`useDraftAutosave`, `usePostFormManager`,
+ * `useMaterialFormManager`) need no changes; they call `.save`/`.delete` fire-and-forget and
+ * never read the response shape. `get`/`delete` cast the response to `DraftDto | null` because
+ * the generated client's response type (`DraftSave200Response`, non-nullable) does not reflect
+ * that `GET /drafts/:entityType` legitimately returns a `null` body when no draft exists — an
+ * openapi-generator limitation with OpenAPI 3.0 `nullable: true` on named object schemas, not a
+ * behavior change (the contract's Zod response schema, `draftOrNullSchema`, already models this).
+ */
 export const draftService = {
+  list: () => draftsApi.draftList() as unknown as Promise<AxiosResponse<DraftDto[]>>,
+
   save: (entityType: string, content: DraftContent, entityId?: number | null, subjectId?: number | null) =>
-    apiClient.put<DraftDto>("/drafts", {
-      entityType,
-      entityId:  entityId ?? null,
+    draftsApi.draftSave({
+      entityType: entityType as never,
+      entityId: entityId ?? null,
       subjectId: subjectId ?? null,
       content,
-    }),
+    }) as unknown as Promise<AxiosResponse<DraftDto>>,
 
   get: (entityType: string, entityId?: number | null) =>
-    apiClient.get<DraftDto | null>(`/drafts/${entityType}`, {
-      params: entityId ? { entityId } : {},
-    }),
+    draftsApi.draftGet(entityType, entityId ?? undefined) as unknown as Promise<AxiosResponse<DraftDto | null>>,
 
   delete: (entityType: string, entityId?: number | null) =>
-    apiClient.delete<{ message: string }>(`/drafts/${entityType}`, {
-      params: entityId ? { entityId } : {},
-    }),
+    draftsApi.draftDelete(entityType, entityId ?? undefined),
 };

@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ZodTypeAny } from "zod";
 import type { ContractManifest, ContractSecurity, RouteContract } from "../contracts/defineContract";
 import { authContractManifest } from "../contracts/auth/authContracts";
+import { draftContractManifest } from "../contracts/draft/draftContracts";
 import { institutionContractManifest } from "../contracts/institution/institutionContracts";
 import { newsContractManifest } from "../contracts/news/newsContracts";
 import { notificationContractManifest } from "../contracts/notification/notificationContracts";
@@ -15,6 +16,7 @@ import { todoContractManifest } from "../contracts/todo/todoContracts";
  */
 const MANIFESTS: readonly ContractManifest[] = [
   authContractManifest,
+  draftContractManifest,
   institutionContractManifest,
   newsContractManifest,
   notificationContractManifest,
