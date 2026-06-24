@@ -1,4 +1,4 @@
-import { ActivityLogApi, AuditApi, AuthApi, DraftsApi, InstitutionsApi, NewsApi, NotificationsApi, OfficeHoursApi, PlanApi, TodosApi } from "../generated/api";
+import { ActivityLogApi, AssistantsApi, AuditApi, AuthApi, DraftsApi, InstitutionsApi, NewsApi, NotificationsApi, OfficeHoursApi, PlanApi, TodosApi } from "../generated/api";
 import apiClient from "./apiClient";
 
 /**
@@ -17,3 +17,4 @@ export const draftsApi = new DraftsApi(undefined, "", apiClient);
 export const activityLogApi = new ActivityLogApi(undefined, "", apiClient);
 export const officeHoursApi = new OfficeHoursApi(undefined, "", apiClient);
 export const auditApi = new AuditApi(undefined, "", apiClient);
+export const assistantsApi = new AssistantsApi(undefined, "", apiClient);

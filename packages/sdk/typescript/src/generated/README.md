@@ -53,6 +53,8 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *ActivityLogApi* | [**activityLogFaculty**](docs/ActivityLogApi.md#activitylogfaculty) | **GET** /activity-log/faculty | 
 *ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** /activity-log/my | 
+*AssistantsApi* | [**assistantGetAll**](docs/AssistantsApi.md#assistantgetall) | **GET** /assistants/ | 
+*AssistantsApi* | [**assistantUpdateMyInstitution**](docs/AssistantsApi.md#assistantupdatemyinstitution) | **PATCH** /assistants/me/institution | 
 *AuditApi* | [**auditGetAll**](docs/AuditApi.md#auditgetall) | **GET** /audit/ | 
 *AuditApi* | [**auditGetForFaculty**](docs/AuditApi.md#auditgetforfaculty) | **GET** /audit/my-faculty | 
 *AuthApi* | [**authApproveStudent**](docs/AuthApi.md#authapprovestudent) | **PATCH** /auth/approve-student/{id} | 
@@ -113,6 +115,8 @@ Class | Method | HTTP request | Description
 
  - [ActivityLogMy200Response](docs/ActivityLogMy200Response.md)
  - [ActivityLogMy200ResponseDataInner](docs/ActivityLogMy200ResponseDataInner.md)
+ - [AssistantGetAll200ResponseInner](docs/AssistantGetAll200ResponseInner.md)
+ - [AssistantUpdateMyInstitutionRequest](docs/AssistantUpdateMyInstitutionRequest.md)
  - [AuditGetAll200Response](docs/AuditGetAll200Response.md)
  - [AuditGetAll200ResponseDataInner](docs/AuditGetAll200ResponseDataInner.md)
  - [AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)

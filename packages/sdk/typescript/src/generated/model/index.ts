@@ -1,5 +1,7 @@
 export * from './activity-log-my200-response';
 export * from './activity-log-my200-response-data-inner';
+export * from './assistant-get-all200-response-inner';
+export * from './assistant-update-my-institution-request';
 export * from './audit-get-all200-response';
 export * from './audit-get-all200-response-data-inner';
 export * from './auth-change-password-request';

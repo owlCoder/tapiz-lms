@@ -1,4 +1,5 @@
 import apiClient from "../../client/apiClient";
+import { assistantsApi } from "../../client/generatedApi";
 import type { ApiSuccessBody } from "../../contracts/success/apiSuccess.types";
 import type { Subject } from "../../shared/models/Subject";
 import { StudentSubject } from "../../shared/models/StudentSubject";
@@ -76,10 +77,10 @@ export const subjectService = {
   selfEnroll: (subjectId: number) => apiClient.post(`/subjects/${subjectId}/self-enroll`, {}),
   selfUnenroll: (subjectId: number) => apiClient.delete(`/subjects/${subjectId}/self-enroll`),
 
-  getAllAssistants: () => apiClient.get<AssistantSearchResult[]>("/assistants"),
+  getAllAssistants: () => assistantsApi.assistantGetAll(),
 
   searchAssistantByEmail: async (email: string): Promise<AssistantSearchResult | null> => {
-    const res = await apiClient.get<AssistantSearchResult[]>("/assistants");
+    const res = await assistantsApi.assistantGetAll();
     return res.data.find((a) => a.email.toLowerCase() === email.toLowerCase()) ?? null;
   },
 };

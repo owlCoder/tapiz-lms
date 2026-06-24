@@ -1,30 +1,31 @@
 import { Hono } from "hono";
 import type { IAssistantService } from "../../../Domain/services/assistant/IAssistantService";
-import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody } from "../../middleware/validate";
-import { updateInstitutionSchema } from "../../schemas/admin/adminSchemas";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { assistantContractManifest, assistantGetAllContract, assistantUpdateMyInstitutionContract } from "../../contracts/assistant/assistantContracts";
+import { respond } from "../../contracts/respond";
 
 export function createAssistantRouter(assistantService: IAssistantService): Hono {
   const r = new Hono();
 
-  r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const result = await assistantService.getAll();
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, assistantContractManifest, {
+    assistantGetAll: async (c) => {
+      const result = await assistantService.getAll();
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, assistantGetAllContract, 200, result.value);
+    },
 
-  r.patch("/me/institution", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, updateInstitutionSchema);
-    const data = {
-      universityId: body.universityId ?? null,
-      facultyId: body.facultyId ?? null,
-      departmentId: body.departmentId ?? null,
-      chairId: body.chairId ?? null,
-    };
-    const result = await assistantService.updateInstitution(c.get("user").sub, data);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Institucionalna veza ažurirana" });
+    assistantUpdateMyInstitution: async (c, { body }) => {
+      const data = {
+        universityId: body.universityId ?? null,
+        facultyId: body.facultyId ?? null,
+        departmentId: body.departmentId ?? null,
+        chairId: body.chairId ?? null,
+      };
+      const result = await assistantService.updateInstitution(c.get("user").sub, data);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, assistantUpdateMyInstitutionContract, 200, { message: "Institucionalna veza ažurirana" });
+    },
   });
 
   return r;
