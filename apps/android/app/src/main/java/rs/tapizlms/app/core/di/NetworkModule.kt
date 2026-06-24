@@ -17,6 +17,7 @@ import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.sdk.generated.apis.NewsApi
 import rs.tapizlms.sdk.generated.apis.NotificationsApi
+import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
@@ -98,4 +99,11 @@ object NetworkModule {
     @Provides
     @Singleton
     fun providePlanApi(retrofit: Retrofit): PlanApi = retrofit.create(PlanApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract Phase 7, officeHours domain — student
+    // routes only, the Android-filtered spec excludes the assistant-only operations) — same
+    // Retrofit instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideOfficeHoursApi(retrofit: Retrofit): OfficeHoursApi = retrofit.create(OfficeHoursApi::class.java)
 }

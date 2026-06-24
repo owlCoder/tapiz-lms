@@ -33,6 +33,10 @@ docs/NotificationList200ResponseDataInnerSubject.md
 docs/NotificationMarkAllRead200Response.md
 docs/NotificationUnreadCount200Response.md
 docs/NotificationsApi.md
+docs/OfficeHoursApi.md
+docs/OfficeHoursBookSlot201Response.md
+docs/OfficeHoursBookSlotRequest.md
+docs/OfficeHoursBySubject200ResponseInner.md
 docs/PlanApi.md
 docs/PlanCatalog200Response.md
 docs/PlanCatalog200ResponseLimitsValue.md
@@ -46,6 +50,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/apis/AuthApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/NewsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/OfficeHoursApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/PlanApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBasicAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBearerAuth.kt
@@ -94,12 +99,16 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseData
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerSubject.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationUnreadCount200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlot201Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlotRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBySubject200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsValue.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuthApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/NewsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/OfficeHoursApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/PlanApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthChangePasswordRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthDeactivateStudentAccountRequestTest.kt
@@ -130,5 +139,8 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseData
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationUnreadCount200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlot201ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlotRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBySubject200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsValueTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseTest.kt

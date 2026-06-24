@@ -3,11 +3,13 @@
 README.md
 api.ts
 api/activity-log-api.ts
+api/audit-api.ts
 api/auth-api.ts
 api/drafts-api.ts
 api/institutions-api.ts
 api/news-api.ts
 api/notifications-api.ts
+api/office-hours-api.ts
 api/plan-api.ts
 api/todos-api.ts
 base.ts
@@ -16,6 +18,9 @@ configuration.ts
 docs/ActivityLogApi.md
 docs/ActivityLogMy200Response.md
 docs/ActivityLogMy200ResponseDataInner.md
+docs/AuditApi.md
+docs/AuditGetAll200Response.md
+docs/AuditGetAll200ResponseDataInner.md
 docs/AuthApi.md
 docs/AuthChangePasswordRequest.md
 docs/AuthConfirmPasswordResetRequest.md
@@ -68,6 +73,11 @@ docs/NotificationSend200Response.md
 docs/NotificationSendRequest.md
 docs/NotificationUnreadCount200Response.md
 docs/NotificationsApi.md
+docs/OfficeHoursApi.md
+docs/OfficeHoursBookSlotRequest.md
+docs/OfficeHoursCreateSlotRequest.md
+docs/OfficeHoursListSlots200ResponseInner.md
+docs/OfficeHoursSlotBookings200ResponseInner.md
 docs/PlanApi.md
 docs/PlanCatalog200Response.md
 docs/PlanCatalog200ResponseLimitsValue.md
@@ -79,6 +89,8 @@ git_push.sh
 index.ts
 model/activity-log-my200-response-data-inner.ts
 model/activity-log-my200-response.ts
+model/audit-get-all200-response-data-inner.ts
+model/audit-get-all200-response.ts
 model/auth-change-password-request.ts
 model/auth-confirm-password-reset-request.ts
 model/auth-deactivate-account-request.ts
@@ -127,6 +139,10 @@ model/notification-list200-response.ts
 model/notification-send-request.ts
 model/notification-send200-response.ts
 model/notification-unread-count200-response.ts
+model/office-hours-book-slot-request.ts
+model/office-hours-create-slot-request.ts
+model/office-hours-list-slots200-response-inner.ts
+model/office-hours-slot-bookings200-response-inner.ts
 model/plan-catalog200-response-limits-value.ts
 model/plan-catalog200-response.ts
 model/todo-create-request.ts
