@@ -1,4 +1,4 @@
-import { AuthApi, InstitutionsApi, NewsApi, NotificationsApi, PlanApi } from "../generated/api";
+import { AuthApi, InstitutionsApi, NewsApi, NotificationsApi, PlanApi, TodosApi } from "../generated/api";
 import apiClient from "./apiClient";
 
 /**
@@ -12,3 +12,4 @@ export const institutionsApi = new InstitutionsApi(undefined, "", apiClient);
 export const newsApi = new NewsApi(undefined, "", apiClient);
 export const notificationsApi = new NotificationsApi(undefined, "", apiClient);
 export const planApi = new PlanApi(undefined, "", apiClient);
+export const todosApi = new TodosApi(undefined, "", apiClient);

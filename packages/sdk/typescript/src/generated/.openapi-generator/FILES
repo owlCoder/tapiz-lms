@@ -7,6 +7,7 @@ api/institutions-api.ts
 api/news-api.ts
 api/notifications-api.ts
 api/plan-api.ts
+api/todos-api.ts
 base.ts
 common.ts
 configuration.ts
@@ -61,6 +62,10 @@ docs/NotificationsApi.md
 docs/PlanApi.md
 docs/PlanCatalog200Response.md
 docs/PlanCatalog200ResponseLimitsValue.md
+docs/TodoCreateRequest.md
+docs/TodoList200ResponseInner.md
+docs/TodoUpdateRequest.md
+docs/TodosApi.md
 git_push.sh
 index.ts
 model/auth-change-password-request.ts
@@ -110,6 +115,9 @@ model/notification-send200-response.ts
 model/notification-unread-count200-response.ts
 model/plan-catalog200-response-limits-value.ts
 model/plan-catalog200-response.ts
+model/todo-create-request.ts
+model/todo-list200-response-inner.ts
+model/todo-update-request.ts
 package.json
 tsconfig.esm.json
 tsconfig.json

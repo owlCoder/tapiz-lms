@@ -86,6 +86,10 @@ Class | Method | HTTP request | Description
 *NotificationsApi* | [**notificationSend**](docs/NotificationsApi.md#notificationsend) | **POST** /notifications/send | 
 *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count | 
 *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** /plans/catalog | 
+*TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** /todos/ | 
+*TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** /todos/{id} | 
+*TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** /todos/ | 
+*TodosApi* | [**todoUpdate**](docs/TodosApi.md#todoupdate) | **PATCH** /todos/{id} | 
 
 
 ### Documentation For Models
@@ -136,6 +140,9 @@ Class | Method | HTTP request | Description
  - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
  - [PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
+ - [TodoCreateRequest](docs/TodoCreateRequest.md)
+ - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
+ - [TodoUpdateRequest](docs/TodoUpdateRequest.md)
 
 
 <a id="documentation-for-authorization"></a>

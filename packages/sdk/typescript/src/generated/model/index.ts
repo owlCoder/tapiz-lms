@@ -44,3 +44,6 @@ export * from './notification-send-request';
 export * from './notification-unread-count200-response';
 export * from './plan-catalog200-response';
 export * from './plan-catalog200-response-limits-value';
+export * from './todo-create-request';
+export * from './todo-list200-response-inner';
+export * from './todo-update-request';

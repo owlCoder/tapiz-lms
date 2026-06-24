@@ -1,39 +1,37 @@
 import { Hono } from "hono";
 import type { ITodoService } from "../../../Domain/services/todo/ITodoService";
-import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams } from "../../middleware/validate";
-import { createTodoSchema, todoIdParamSchema, updateTodoSchema } from "../../schemas/todoSchemas";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { createTodoContract, deleteTodoContract, listTodosContract, todoContractManifest, updateTodoContract } from "../../contracts/todo/todoContracts";
+import { respond } from "../../contracts/respond";
 
 export function createTodoRouter(todoService: ITodoService): Hono {
   const r = new Hono();
 
-  r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const result = await todoService.list(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, todoContractManifest, {
+    todoList: async (c) => {
+      const result = await todoService.list(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, listTodosContract, 200, result.value);
+    },
 
-  r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, createTodoSchema);
-    const result = await todoService.create(c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    todoCreate: async (c, { body }) => {
+      const result = await todoService.create(c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, createTodoContract, 201, result.value);
+    },
 
-  r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, updateTodoSchema);
-    const { id } = parseParams(c, todoIdParamSchema);
-    const result = await todoService.update(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    todoUpdate: async (c, { body, params }) => {
+      const result = await todoService.update(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, updateTodoContract, 200, result.value);
+    },
 
-  r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const { id } = parseParams(c, todoIdParamSchema);
-    const result = await todoService.delete(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
+    todoDelete: async (c, { params }) => {
+      const result = await todoService.delete(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, deleteTodoContract, 200, { ok: true });
+    },
   });
 
   return r;
