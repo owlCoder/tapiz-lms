@@ -1,0 +1,341 @@
+package rs.tapizlms.app.ui.navigation
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
+import rs.tapizlms.app.core.rememberIsOnline
+import rs.tapizlms.app.ui.assistant.analytics.AssistantAnalyticsScreen
+import rs.tapizlms.app.ui.assistant.attendance.AssistantAttendancePickerScreen
+import rs.tapizlms.app.ui.assistant.attendance.AssistantSubjectAttendanceScreen
+import rs.tapizlms.app.ui.assistant.dashboard.AssistantDashboardScreen
+import rs.tapizlms.app.ui.assistant.forms.AssistantFormDetailScreen
+import rs.tapizlms.app.ui.assistant.forms.AssistantFormsScreen
+import rs.tapizlms.app.ui.assistant.settings.AssistantProfileOverlay
+import rs.tapizlms.app.ui.assistant.settings.AssistantSettingsScreen
+import rs.tapizlms.app.ui.assistant.subjects.AssistantStudentsScreen
+import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
+import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
+import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
+import rs.tapizlms.app.ui.components.HelpInfo
+import rs.tapizlms.app.ui.components.HelpTooltipOverlay
+import rs.tapizlms.app.ui.components.LocalChromeHazeState
+import rs.tapizlms.app.ui.components.OfflineBanner
+import rs.tapizlms.app.data.model.FeatureKeys
+import rs.tapizlms.app.ui.gating.UpsellSheet
+import rs.tapizlms.app.ui.settings.AboutScreen
+import rs.tapizlms.app.ui.settings.SecurityOverlay
+import rs.tapizlms.app.ui.theme.Motion
+
+/**
+ * The assistant authenticated area: its own tab set + nav graph, mirroring the
+ * student scaffold's shape (floating bar, single back-stack root, offline strip)
+ * but with assistant destinations. Real screens land per phase (currently
+ * placeholders); keeping a separate scaffold means assistant navigation evolves
+ * without touching the student flow.
+ */
+@Composable
+internal fun AssistantScaffold(
+    displayName: String,
+    onLoggedOut: () -> Unit,
+    navController: NavHostController,
+) {
+    val tabs = remember { tabsFor(UserRole.Assistant) }
+    val backStack by navController.currentBackStackEntryAsState()
+    val currentRoute = backStack?.destination?.route
+    val pageHeader = assistantTabPageHeader(currentRoute)
+    var dashboardOverlayOpen by remember { mutableStateOf(false) }
+    val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
+    val chromeHazeState = remember { HazeState() }
+
+    // Change-password is a bottom-sheet overlay (matches the student flow); the
+    // upsell sheet opens when a gated link (forms/analytics) is tapped on a plan
+    // that doesn't include it. The profile sheet (avatar) holds the working
+    // logout, and the help tooltip backs the per-page "?" buttons.
+    var changePasswordOpen by remember { mutableStateOf(false) }
+    var securityOpen by remember { mutableStateOf(false) }
+    var profileOpen by remember { mutableStateOf(false) }
+    var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
+    var upsellFeature by remember { mutableStateOf<String?>(null) }
+
+    BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
+    BackHandler(enabled = securityOpen) { securityOpen = false }
+    BackHandler(enabled = profileOpen) { profileOpen = false }
+    BackHandler(enabled = helpInfo != null) { helpInfo = null }
+    BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
+
+    // Soft blur on the content behind any open overlay (student-parity), animated
+    // in/out so sheets float over a frosted backdrop (no-op below API 31).
+    val backdropBlur by animateDpAsState(
+        targetValue = if (changePasswordOpen || securityOpen || profileOpen || helpInfo != null || upsellFeature != null) 14.dp else 0.dp,
+        animationSpec = Motion.enterTween(200),
+        label = "assistantBackdropBlur",
+    )
+
+    fun selectTab(route: String) {
+        navController.navigate(route) {
+            popUpTo(Routes.A_DASHBOARD) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    fun openSubject(id: Int, name: String) = navController.navigate(Routes.assistantSubjectDetail(id, name))
+
+    CompositionLocalProvider(LocalChromeHazeState provides chromeHazeState) {
+      Box(modifier = Modifier.fillMaxSize()) {
+        NavHost(
+            navController = navController,
+            startDestination = Routes.A_DASHBOARD,
+            modifier = Modifier
+                .fillMaxSize()
+                .blur(backdropBlur)
+                .then(if (showBar && currentRoute != Routes.A_DASHBOARD) Modifier.hazeSource(chromeHazeState) else Modifier),
+            enterTransition = {
+                fadeIn(Motion.enterTween(Motion.Normal)) +
+                    slideInVertically(Motion.enterTween(Motion.Normal)) { it / 14 } +
+                    scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.985f)
+            },
+            // Hide the outgoing transparent screen before the new fade starts.
+            exitTransition = { fadeOut(Motion.exitTween(1)) },
+        ) {
+            composable(Routes.A_DASHBOARD) {
+                AssistantDashboardScreen(
+                    displayName = displayName,
+                    onOpenSubject = { openSubject(it.id, it.name) },
+                    onOpenSubjects = { selectTab(Routes.A_SUBJECTS) },
+                    onOpenAttendance = { selectTab(Routes.A_ATTENDANCE) },
+                    onOpenForms = { navController.navigate(Routes.A_FORMS) },
+                    onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
+                    onOpenSettings = { selectTab(Routes.A_SETTINGS) },
+                    onAvatar = { profileOpen = true },
+                    onOverlayVisibilityChanged = { dashboardOverlayOpen = it },
+                )
+            }
+            composable(Routes.A_SUBJECTS) {
+                AssistantSubjectsScreen(
+                    onOpenSubject = { openSubject(it.id, it.name) },
+                )
+            }
+            composable(Routes.A_ATTENDANCE) {
+                AssistantAttendancePickerScreen(
+                    onOpenSubject = { navController.navigate(Routes.assistantSubjectAttendance(it.id, it.name)) },
+                )
+            }
+            composable(Routes.A_SETTINGS) {
+                AssistantSettingsScreen(
+                    onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
+                )
+            }
+
+            composable(
+                route = Routes.A_SUBJECT_DETAIL,
+                arguments = listOf(
+                    navArgument("subjectId") { type = NavType.IntType },
+                    navArgument("subjectName") { type = NavType.StringType },
+                ),
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(1)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { fadeOut(Motion.exitTween(1)) },
+            ) { entry ->
+                val id = entry.arguments?.getInt("subjectId") ?: 0
+                val name = entry.arguments?.getString("subjectName").orEmpty()
+                AssistantSubjectDetailScreen(
+                    subjectId = id,
+                    subjectName = name,
+                    onBack = { navController.popBackStack() },
+                    onOpenStudents = { year -> navController.navigate(Routes.assistantSubjectStudents(id, name, year)) },
+                    onOpenAttendance = { year -> navController.navigate(Routes.assistantSubjectAttendance(id, name, year)) },
+                    onOpenAnalytics = { navController.navigate(Routes.assistantSubjectAnalytics(id, name)) },
+                    onAnalyticsLocked = { upsellFeature = FeatureKeys.ANALYTICS },
+                    onDocumentsLocked = { upsellFeature = FeatureKeys.DOCUMENTS },
+                )
+            }
+
+            composable(
+                route = Routes.A_SUBJECT_ATTENDANCE,
+                arguments = subjectYearArgs(),
+                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+                exitTransition = { fadeOut(Motion.exitTween(1)) },
+                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+                popExitTransition = { fadeOut(Motion.exitTween(1)) },
+            ) { entry ->
+                AssistantSubjectAttendanceScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    academicYear = entry.yearArg(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_SUBJECT_STUDENTS, subjectYearArgs()) { entry ->
+                AssistantStudentsScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    academicYear = entry.yearArg(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_SUBJECT_ANALYTICS, subjectArgs()) { entry ->
+                AssistantAnalyticsScreen(
+                    subjectId = entry.arguments?.getInt("subjectId") ?: 0,
+                    subjectName = entry.arguments?.getString("subjectName").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_FORMS) {
+                AssistantFormsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenForm = { id, title -> navController.navigate(Routes.assistantFormDetail(id, title)) },
+                )
+            }
+
+            slideComposable(
+                Routes.A_FORM_DETAIL,
+                listOf(
+                    navArgument("formId") { type = NavType.IntType },
+                    navArgument("formTitle") { type = NavType.StringType },
+                ),
+            ) { entry ->
+                AssistantFormDetailScreen(
+                    formId = entry.arguments?.getInt("formId") ?: 0,
+                    formTitle = entry.arguments?.getString("formTitle").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            slideComposable(Routes.A_ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
+            // (Security is now a bottom-sheet overlay opened from the Profile sheet.)
+        }
+
+        pageHeader?.let {
+            ScaffoldTabPageHeader(
+                spec = it,
+                hazeState = chromeHazeState,
+                onShowHelp = { info -> helpInfo = info },
+                modifier = Modifier.align(Alignment.TopCenter).blur(backdropBlur),
+            )
+        }
+
+        if (showBar) {
+            GlassBottomBar(
+                current = currentRoute ?: Routes.A_DASHBOARD,
+                tabs = tabs,
+                hazeState = chromeHazeState,
+                onSelect = { route -> selectTab(route) },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = 12.dp)
+                    .blur(backdropBlur),
+            )
+        }
+
+        // Profile sheet (from the dashboard avatar): identity + account actions +
+        // working logout. Sub-overlays render AFTER it so they stack on top and
+        // dismissing them returns to the profile sheet (not the dashboard).
+        AssistantProfileOverlay(
+            visible = profileOpen,
+            displayName = displayName,
+            onDismiss = { profileOpen = false },
+            onChangePassword = { changePasswordOpen = true },
+            onOpenSecurity = { securityOpen = true },
+            onLoggedOut = onLoggedOut,
+        )
+
+        // Change-password bottom-sheet (from profile, stacks above it).
+        ChangePasswordOverlay(visible = changePasswordOpen, onDismiss = { changePasswordOpen = false })
+
+        // Account-security bottom-sheet (2FA + danger zone), opened from Profile.
+        SecurityOverlay(
+            visible = securityOpen,
+            onDismiss = { securityOpen = false },
+            onDeactivated = onLoggedOut,
+        )
+
+        UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
+
+        // Page-help tooltip backing the per-page "?" buttons.
+        HelpTooltipOverlay(
+            visible = helpInfo != null,
+            title = helpInfo?.title.orEmpty(),
+            message = helpInfo?.message.orEmpty(),
+            onDismiss = { helpInfo = null },
+        )
+
+        val online by rememberIsOnline()
+        AnimatedVisibility(
+            visible = !online,
+            enter = slideInVertically(Motion.enterTween(Motion.Normal)) { -it } + fadeIn(Motion.enterTween(Motion.Normal)),
+            exit = slideOutVertically(Motion.exitTween(Motion.Fast)) { -it } + fadeOut(Motion.exitTween(Motion.Fast)),
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding(),
+        ) {
+            OfflineBanner()
+        }
+      }
+    }
+}
+
+/** Subject-route args shared by the per-subject assistant destinations. */
+private fun subjectArgs() = listOf(
+    navArgument("subjectId") { type = NavType.IntType },
+    navArgument("subjectName") { type = NavType.StringType },
+)
+
+/** Subject-route args + the academic year carried for the header subtitle. */
+private fun subjectYearArgs() = subjectArgs() + navArgument("year") { type = NavType.StringType }
+
+/** Decodes the academic-year nav arg ("-" placeholder → blank). */
+private fun androidx.navigation.NavBackStackEntry.yearArg(): String =
+    arguments?.getString("year").orEmpty().let { if (it == "-") "" else it }
+
+/**
+ * A detail destination with the standard slide-in-from-right transition, to keep
+ * the assistant graph's route declarations terse and consistent.
+ */
+private fun androidx.navigation.NavGraphBuilder.slideComposable(
+    route: String,
+    arguments: List<androidx.navigation.NamedNavArgument> = emptyList(),
+    content: @Composable androidx.compose.animation.AnimatedContentScope.(androidx.navigation.NavBackStackEntry) -> Unit,
+) {
+    composable(
+        route = route,
+        arguments = arguments,
+        enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
+        exitTransition = { fadeOut(Motion.exitTween(1)) },
+        popEnterTransition = { fadeIn(Motion.enterTween(180)) },
+        popExitTransition = { fadeOut(Motion.exitTween(1)) },
+        content = content,
+    )
+}

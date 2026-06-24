@@ -1,0 +1,90 @@
+package rs.tapizlms.app.ui.navigation
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Home
+import android.net.Uri
+import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.graphics.vector.ImageVector
+
+object Routes {
+    const val LOGIN = "login"
+    const val REGISTER = "register"
+
+    // ── Student ──────────────────────────────────────────────────────────────
+    const val HOME = "home"
+    const val SUBJECTS = "subjects"
+    const val ATTENDANCE = "attendance"
+    const val PROFILE = "profile"
+    const val SETTINGS = "settings"
+    const val ABOUT = "about"
+    const val NEWS = "news"
+    const val SECURITY = "security"
+    const val SCORES = "scores"
+
+    const val SUBJECT_DETAIL = "subject/{subjectId}/{subjectName}"
+    fun subjectDetail(id: Int, name: String) = "subject/$id/$name"
+
+    const val QUIZ_ATTEMPT = "quiz/{quizId}"
+    fun quizAttempt(id: Int) = "quiz/$id"
+
+    // ── Assistant ────────────────────────────────────────────────────────────
+    const val A_DASHBOARD = "a/dashboard"
+    const val A_SUBJECTS = "a/subjects"
+    const val A_ATTENDANCE = "a/attendance"
+    const val A_SETTINGS = "a/settings"
+
+    // Names are URL-encoded so a subject/form title containing "/" or spaces
+    // doesn't create extra path segments and break route matching.
+    const val A_SUBJECT_DETAIL = "a/subject/{subjectId}/{subjectName}"
+    fun assistantSubjectDetail(id: Int, name: String) = "a/subject/$id/${Uri.encode(name)}"
+
+    // The academic year rides along (URL-encoded; "-" placeholder when unknown) so
+    // each sub-screen's header subtitle can show it without an extra fetch.
+    const val A_SUBJECT_ATTENDANCE = "a/attendance/{subjectId}/{subjectName}/{year}"
+    fun assistantSubjectAttendance(id: Int, name: String, year: String = "") =
+        "a/attendance/$id/${Uri.encode(name)}/${Uri.encode(year.ifBlank { "-" })}"
+
+    const val A_SUBJECT_STUDENTS = "a/students/{subjectId}/{subjectName}/{year}"
+    fun assistantSubjectStudents(id: Int, name: String, year: String = "") =
+        "a/students/$id/${Uri.encode(name)}/${Uri.encode(year.ifBlank { "-" })}"
+
+    const val A_SUBJECT_ANALYTICS = "a/analytics/{subjectId}/{subjectName}"
+    fun assistantSubjectAnalytics(id: Int, name: String) = "a/analytics/$id/${Uri.encode(name)}"
+
+    const val A_FORMS = "a/forms"
+    const val A_FORM_DETAIL = "a/forms/{formId}/{formTitle}"
+    fun assistantFormDetail(id: Int, title: String) =
+        "a/forms/$id/${Uri.encode(title.ifBlank { "Forma" })}"
+
+    // Shared account screens reachable from the assistant settings tab.
+    const val A_ABOUT = "a/about"
+}
+
+/**
+ * A single bottom-bar tab. Both the student and assistant graphs build their bar
+ * from a list of these, so [GlassBottomBar] stays role-agnostic.
+ */
+data class TabItem(val route: String, val label: String, val icon: ImageVector)
+
+/** The bottom-bar tabs shown for a given [UserRole]. */
+fun tabsFor(role: UserRole): List<TabItem> = when (role) {
+    UserRole.Student -> StudentTabs
+    UserRole.Assistant -> AssistantTabs
+}
+
+private val StudentTabs = listOf(
+    TabItem(Routes.HOME, "Početna", Icons.Outlined.Home),
+    TabItem(Routes.SUBJECTS, "Predmeti", Icons.AutoMirrored.Outlined.MenuBook),
+    TabItem(Routes.ATTENDANCE, "Prisustvo", Icons.Outlined.CheckCircle),
+    TabItem(Routes.SETTINGS, "Postavke", Icons.Outlined.Settings),
+)
+
+private val AssistantTabs = listOf(
+    TabItem(Routes.A_DASHBOARD, "Pregled", Icons.Outlined.Home),
+    TabItem(Routes.A_SUBJECTS, "Predmeti", Icons.AutoMirrored.Outlined.MenuBook),
+    TabItem(Routes.A_ATTENDANCE, "Prisustvo", Icons.Outlined.QrCode2),
+    TabItem(Routes.A_SETTINGS, "Postavke", Icons.Outlined.Settings),
+)

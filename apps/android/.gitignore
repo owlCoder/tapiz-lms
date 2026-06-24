@@ -1,0 +1,23 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.keystore
+!debug.keystore
+
+# Signing secrets — never commit (release keystore + its passwords)
+*.jks
+keystore.properties
+
+# Kotlin compiler scratch dir (build artifacts, never versioned)
+/.kotlin
+
+# Local emulator screenshots (never commit)
+/*.png
