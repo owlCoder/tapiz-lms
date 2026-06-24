@@ -31,3 +31,7 @@ export * from './institution-list-departments-by-faculty200-response-inner';
 export * from './institution-list-faculties-by-university200-response-inner';
 export * from './institution-list-study-programs-by-faculty200-response-inner';
 export * from './institution-list-universities200-response-inner';
+export * from './news-create-request';
+export * from './news-delete200-response';
+export * from './news-list-public200-response-inner';
+export * from './news-update-request';

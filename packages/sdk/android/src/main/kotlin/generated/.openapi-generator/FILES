@@ -25,6 +25,8 @@ docs/InstitutionListFacultiesByUniversity200ResponseInner.md
 docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md
 docs/InstitutionListUniversities200ResponseInner.md
 docs/InstitutionsApi.md
+docs/NewsApi.md
+docs/NewsListPublic200ResponseInner.md
 gradle/wrapper/gradle-wrapper.jar
 gradle/wrapper/gradle-wrapper.properties
 gradlew
@@ -33,6 +35,7 @@ proguard-rules.pro
 settings.gradle
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/AuthApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/NewsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBasicAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBearerAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/infrastructure/ApiClient.kt
@@ -74,8 +77,10 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/AuthVerify2faRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListFacultiesByUniversity200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListStudyProgramsByFaculty200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListUniversities200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/NewsListPublic200ResponseInner.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuthApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/NewsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthChangePasswordRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthDeactivateStudentAccountRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthGetStudentProfile200ResponseTest.kt
@@ -99,3 +104,4 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthVerify2faRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListFacultiesByUniversity200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListStudyProgramsByFaculty200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/InstitutionListUniversities200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/NewsListPublic200ResponseInnerTest.kt

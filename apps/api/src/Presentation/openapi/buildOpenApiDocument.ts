@@ -3,13 +3,14 @@ import type { ZodTypeAny } from "zod";
 import type { ContractManifest, ContractSecurity, RouteContract } from "../contracts/defineContract";
 import { authContractManifest } from "../contracts/auth/authContracts";
 import { institutionContractManifest } from "../contracts/institution/institutionContracts";
+import { newsContractManifest } from "../contracts/news/newsContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
- * to contracts (see MIGRATIONPLAN.md 0c), add their manifest here — nothing else changes.
+ * to contracts (see ../../../MIGRATIONPLAN.md), add their manifest here — nothing else changes.
  * Routes not yet migrated to contracts simply do not appear in the generated OpenAPI document.
  */
-const MANIFESTS: readonly ContractManifest[] = [authContractManifest, institutionContractManifest];
+const MANIFESTS: readonly ContractManifest[] = [authContractManifest, institutionContractManifest, newsContractManifest];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */
 function toOpenApiPath(honoPath: string): string {
