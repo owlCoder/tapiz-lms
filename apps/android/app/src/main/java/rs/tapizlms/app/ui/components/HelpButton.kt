@@ -9,8 +9,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -18,6 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.QuestionMark
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,26 +41,36 @@ import rs.tapizlms.app.ui.theme.Motion
 data class HelpInfo(val title: String, val message: String)
 
 /**
- * The borderless "?" trigger. Its transparent circular touch target is larger
- * than the glyph, so it stays easy to tap without competing with the page title.
+ * The "?" trigger uses the same soft icon-chip language as section headings.
+ * Its transparent touch target is larger than the visible chip, so it stays easy
+ * to tap without competing with the page title.
  * Pair it with a [HelpTooltipOverlay] rendered above the blurred content.
  */
 @Composable
 fun HelpButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
+            .offset(y = 3.dp)
             .size(40.dp)
             .pressScale()
             .clip(CircleShape)
             .clickableNoRipple(onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            Icons.Outlined.QuestionMark,
-            contentDescription = "Pomoć",
-            tint = AppColors.textSecondary,
-            modifier = Modifier.size(18.dp),
-        )
+        Box(
+            modifier = Modifier
+                .size(30.dp)
+                .clip(CircleShape)
+                .background(AppColors.accentSoft),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                Icons.Outlined.QuestionMark,
+                contentDescription = "Pomoć",
+                tint = AppColors.primary,
+                modifier = Modifier.size(16.dp),
+            )
+        }
     }
 }
 
@@ -107,13 +121,36 @@ fun HelpTooltipOverlay(
                         .clickableNoRipple {}
                         .padding(16.dp),
                 ) {
-                    Text(
-                        title,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = AppColors.textPrimary,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Spacer(Modifier.size(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .pressScale()
+                                .clip(CircleShape)
+                                .background(AppColors.accentSoft)
+                                .clickableNoRipple(onDismiss),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Outlined.ArrowBack,
+                                contentDescription = "Zatvori pomoć",
+                                tint = AppColors.primary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                        Spacer(Modifier.size(10.dp))
+                        Text(
+                            title,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = AppColors.textPrimary,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    Spacer(Modifier.size(10.dp))
                     Text(
                         message,
                         style = MaterialTheme.typography.bodyMedium,

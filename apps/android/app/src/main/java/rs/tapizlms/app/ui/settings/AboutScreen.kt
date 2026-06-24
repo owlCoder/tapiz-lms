@@ -46,7 +46,7 @@ private data class Release(val version: String, val date: String, val current: B
 
 private val releases = listOf(
     Release(
-        version = "2.5.3", date = "2026-06-23", current = true,
+        version = "2.5.4", date = "2026-06-23", current = true,
         changes = listOf(
             "Odgovori na forme direktno iz detalja forme",
             "Akcije za dokumente i objave predmeta",

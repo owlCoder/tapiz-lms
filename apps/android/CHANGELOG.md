@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.5.3] — 2026-06-23
+## [2.5.4] — 2026-06-23
 
 ### Added
 - Odgovori na forme dostupni su direktno iz detalja forme.
@@ -85,8 +85,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   konsultacije, poeni, novosti, obaveštenja, profil i podešavanja.
 - Soft / iOS dizajn jezik, svetla i tamna (pitch-black) tema.
 
-[Unreleased]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v2.5.3...HEAD
-[2.5.3]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.2.0...v2.5.3
+[Unreleased]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v2.5.4...HEAD
+[2.5.4]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.2.0...v2.5.4
 [1.2.0]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/owlCoder/tapiz-lms-student-android/releases/tag/v1.0.0
