@@ -1,0 +1,4 @@
+apps/api/openapi/** -text eol=lf
+packages/sdk/typescript/src/generated/** -text eol=lf
+packages/sdk/android/src/main/kotlin/generated/** -text eol=lf
+packages/sdk/generator/generated/** -text eol=lf
