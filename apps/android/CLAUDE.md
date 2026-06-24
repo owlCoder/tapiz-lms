@@ -54,7 +54,7 @@ editable form. RootNavigation's onLoggedOut is a no-op, so a logout button MUST 
 the token itself first.
 
 Feature gating: EntitlementsRepository resolves effectivePlan =
-licenseSnapshot.plan ?? jwt.plan ?? "starter" → feature set via /plan/catalog
+licenseSnapshot.plan ?? jwt.plan ?? "starter" → feature set via /plans/catalog
 (FALLBACK_PLAN_CATALOG offline). Gated student items (notifications/materials/
 quizzes) and assistant items (forms/analytics) show **visible-but-locked** with
 an UpsellSheet; a gated-endpoint 403 maps to a lock via Outcome.isFeatureLocked,

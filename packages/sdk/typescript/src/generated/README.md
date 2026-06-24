@@ -85,6 +85,7 @@ Class | Method | HTTP request | Description
 *NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** /notifications/{id}/read | 
 *NotificationsApi* | [**notificationSend**](docs/NotificationsApi.md#notificationsend) | **POST** /notifications/send | 
 *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count | 
+*PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** /plans/catalog | 
 
 
 ### Documentation For Models
@@ -133,6 +134,8 @@ Class | Method | HTTP request | Description
  - [NotificationSend200Response](docs/NotificationSend200Response.md)
  - [NotificationSendRequest](docs/NotificationSendRequest.md)
  - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
+ - [PlanCatalog200Response](docs/PlanCatalog200Response.md)
+ - [PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
 
 
 <a id="documentation-for-authorization"></a>

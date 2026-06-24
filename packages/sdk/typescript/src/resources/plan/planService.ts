@@ -1,10 +1,11 @@
 import apiClient from "../../client/apiClient";
+import { planApi } from "../../client/generatedApi";
 import { FALLBACK_PLAN_CATALOG, type PlanCatalog, type PlanDefinitionDto, type UpdatePlanDefinitionPayload, type CreatePlanDefinitionPayload } from "../../contracts/plan/models/planConfig";
 import { PLAN_BASES } from "../../contracts/plan/models/planData";
 
 export const planService = {
   getPlanCatalog: async (): Promise<PlanCatalog> =>
-    apiClient.get<PlanCatalog>("/plans/catalog").then((res) => res.data),
+    planApi.planCatalog().then((res) => res.data as PlanCatalog),
   getFallbackPlanCatalog: () => FALLBACK_PLAN_CATALOG,
   getPlanTypes: () => FALLBACK_PLAN_CATALOG.plans,
   getPlanFeatures: () => ({

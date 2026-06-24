@@ -42,3 +42,5 @@ export * from './notification-mark-all-read200-response';
 export * from './notification-send200-response';
 export * from './notification-send-request';
 export * from './notification-unread-count200-response';
+export * from './plan-catalog200-response';
+export * from './plan-catalog200-response-limits-value';
