@@ -1,0 +1,1006 @@
+# AuthApi
+
+All URIs are relative to */api*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**authApproveStudent**](#authapprovestudent) | **PATCH** /auth/approve-student/{id} | |
+|[**authChangePassword**](#authchangepassword) | **POST** /auth/change-password | |
+|[**authChangePasswordAssistant**](#authchangepasswordassistant) | **POST** /auth/change-password-assistant | |
+|[**authConfirmPasswordReset**](#authconfirmpasswordreset) | **POST** /auth/confirm-password-reset | |
+|[**authDeactivateAccount**](#authdeactivateaccount) | **POST** /auth/deactivate-account | |
+|[**authDeactivateStudentAccount**](#authdeactivatestudentaccount) | **POST** /auth/deactivate-student-account | |
+|[**authGetAdminProfile**](#authgetadminprofile) | **GET** /auth/admin-profile | |
+|[**authGetAssistantProfile**](#authgetassistantprofile) | **GET** /auth/assistant-profile | |
+|[**authGetStudentProfile**](#authgetstudentprofile) | **GET** /auth/student-profile | |
+|[**authLogin**](#authlogin) | **POST** /auth/login | |
+|[**authRefresh**](#authrefresh) | **POST** /auth/refresh | |
+|[**authRegister**](#authregister) | **POST** /auth/register | |
+|[**authRequestPasswordReset**](#authrequestpasswordreset) | **POST** /auth/request-password-reset | |
+|[**authResetStudentPassword**](#authresetstudentpassword) | **POST** /auth/reset-student-password | |
+|[**authToggle2fa**](#authtoggle2fa) | **POST** /auth/toggle-2fa | |
+|[**authTwoFAStatus**](#authtwofastatus) | **GET** /auth/2fa-status | |
+|[**authUpdateAssistantProfile**](#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | |
+|[**authUpdateStudentProfile**](#authupdatestudentprofile) | **PATCH** /auth/student-profile | |
+|[**authVerify2fa**](#authverify2fa) | **POST** /auth/verify-2fa | |
+
+# **authApproveStudent**
+> AuthRegister201Response authApproveStudent()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.authApproveStudent(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authChangePassword**
+> AuthRegister201Response authChangePassword(authChangePasswordRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthChangePasswordRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authChangePasswordRequest: AuthChangePasswordRequest; //
+
+const { status, data } = await apiInstance.authChangePassword(
+    authChangePasswordRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authChangePasswordRequest** | **AuthChangePasswordRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authChangePasswordAssistant**
+> AuthRegister201Response authChangePasswordAssistant(authChangePasswordRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthChangePasswordRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authChangePasswordRequest: AuthChangePasswordRequest; //
+
+const { status, data } = await apiInstance.authChangePasswordAssistant(
+    authChangePasswordRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authChangePasswordRequest** | **AuthChangePasswordRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authConfirmPasswordReset**
+> AuthRegister201Response authConfirmPasswordReset(authConfirmPasswordResetRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthConfirmPasswordResetRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authConfirmPasswordResetRequest: AuthConfirmPasswordResetRequest; //
+
+const { status, data } = await apiInstance.authConfirmPasswordReset(
+    authConfirmPasswordResetRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authConfirmPasswordResetRequest** | **AuthConfirmPasswordResetRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authDeactivateAccount**
+> AuthRegister201Response authDeactivateAccount(authDeactivateAccountRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthDeactivateAccountRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authDeactivateAccountRequest: AuthDeactivateAccountRequest; //
+
+const { status, data } = await apiInstance.authDeactivateAccount(
+    authDeactivateAccountRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authDeactivateAccountRequest** | **AuthDeactivateAccountRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authDeactivateStudentAccount**
+> AuthRegister201Response authDeactivateStudentAccount(authDeactivateAccountRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthDeactivateAccountRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authDeactivateAccountRequest: AuthDeactivateAccountRequest; //
+
+const { status, data } = await apiInstance.authDeactivateStudentAccount(
+    authDeactivateAccountRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authDeactivateAccountRequest** | **AuthDeactivateAccountRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authGetAdminProfile**
+> AuthGetAdminProfile200Response authGetAdminProfile()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authGetAdminProfile();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AuthGetAdminProfile200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authGetAssistantProfile**
+> AuthGetAssistantProfile200Response authGetAssistantProfile()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authGetAssistantProfile();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AuthGetAssistantProfile200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authGetStudentProfile**
+> AuthGetStudentProfile200Response authGetStudentProfile()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authGetStudentProfile();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AuthGetStudentProfile200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authLogin**
+> AuthLogin200Response authLogin(authLoginRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthLoginRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authLoginRequest: AuthLoginRequest; //
+
+const { status, data } = await apiInstance.authLogin(
+    authLoginRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authLoginRequest** | **AuthLoginRequest**|  | |
+
+
+### Return type
+
+**AuthLogin200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authRefresh**
+> AuthLogin200Response authRefresh(authRefreshRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthRefreshRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authRefreshRequest: AuthRefreshRequest; //
+
+const { status, data } = await apiInstance.authRefresh(
+    authRefreshRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authRefreshRequest** | **AuthRefreshRequest**|  | |
+
+
+### Return type
+
+**AuthLogin200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authRegister**
+> AuthRegister201Response authRegister(authRegisterRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthRegisterRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authRegisterRequest: AuthRegisterRequest; //
+
+const { status, data } = await apiInstance.authRegister(
+    authRegisterRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authRegisterRequest** | **AuthRegisterRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**409** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authRequestPasswordReset**
+> AuthRegister201Response authRequestPasswordReset(authRequestPasswordResetRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthRequestPasswordResetRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authRequestPasswordResetRequest: AuthRequestPasswordResetRequest; //
+
+const { status, data } = await apiInstance.authRequestPasswordReset(
+    authRequestPasswordResetRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authRequestPasswordResetRequest** | **AuthRequestPasswordResetRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authResetStudentPassword**
+> AuthResetStudentPassword200Response authResetStudentPassword(authResetStudentPasswordRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthResetStudentPasswordRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authResetStudentPasswordRequest: AuthResetStudentPasswordRequest; //
+
+const { status, data } = await apiInstance.authResetStudentPassword(
+    authResetStudentPasswordRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authResetStudentPasswordRequest** | **AuthResetStudentPasswordRequest**|  | |
+
+
+### Return type
+
+**AuthResetStudentPassword200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authToggle2fa**
+> AuthRegister201Response authToggle2fa(authToggle2faRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthToggle2faRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authToggle2faRequest: AuthToggle2faRequest; //
+
+const { status, data } = await apiInstance.authToggle2fa(
+    authToggle2faRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authToggle2faRequest** | **AuthToggle2faRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authTwoFAStatus**
+> AuthTwoFAStatus200Response authTwoFAStatus()
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+const { status, data } = await apiInstance.authTwoFAStatus();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AuthTwoFAStatus200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authUpdateAssistantProfile**
+> AuthRegister201Response authUpdateAssistantProfile(authUpdateAssistantProfileRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthUpdateAssistantProfileRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authUpdateAssistantProfileRequest: AuthUpdateAssistantProfileRequest; //
+
+const { status, data } = await apiInstance.authUpdateAssistantProfile(
+    authUpdateAssistantProfileRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authUpdateAssistantProfileRequest** | **AuthUpdateAssistantProfileRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authUpdateStudentProfile**
+> AuthRegister201Response authUpdateStudentProfile(authUpdateStudentProfileRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthUpdateStudentProfileRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authUpdateStudentProfileRequest: AuthUpdateStudentProfileRequest; //
+
+const { status, data } = await apiInstance.authUpdateStudentProfile(
+    authUpdateStudentProfileRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authUpdateStudentProfileRequest** | **AuthUpdateStudentProfileRequest**|  | |
+
+
+### Return type
+
+**AuthRegister201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **authVerify2fa**
+> AuthLogin200Response authVerify2fa(authVerify2faRequest)
+
+
+### Example
+
+```typescript
+import {
+    AuthApi,
+    Configuration,
+    AuthVerify2faRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AuthApi(configuration);
+
+let authVerify2faRequest: AuthVerify2faRequest; //
+
+const { status, data } = await apiInstance.authVerify2fa(
+    authVerify2faRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authVerify2faRequest** | **AuthVerify2faRequest**|  | |
+
+
+### Return type
+
+**AuthLogin200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

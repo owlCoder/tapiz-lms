@@ -1,0 +1,131 @@
+## @tapizlabs/sdk-generated-ts@0.0.0
+
+This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
+
+Environment
+* Node.js
+* Webpack
+* Browserify
+
+Language level
+* ES5 - you must have a Promises/A+ library installed
+* ES6
+
+Module system
+* CommonJS
+* ES6 module system
+
+It can be used in both TypeScript and JavaScript. In TypeScript, the definition will be automatically resolved via `package.json`. ([Reference](https://www.typescriptlang.org/docs/handbook/declaration-files/consumption.html))
+
+### Building
+
+To build and compile the typescript sources to javascript use:
+```
+npm install
+npm run build
+```
+
+### Publishing
+
+First build the package then run `npm publish`
+
+### Consuming
+
+navigate to the folder of your consuming project and run one of the following commands.
+
+_published:_
+
+```
+npm install @tapizlabs/sdk-generated-ts@0.0.0 --save
+```
+
+_unPublished (not recommended):_
+
+```
+npm install PATH_TO_GENERATED_PACKAGE --save
+```
+
+### Documentation for API Endpoints
+
+All URIs are relative to */api*
+
+Class | Method | HTTP request | Description
+------------ | ------------- | ------------- | -------------
+*AuthApi* | [**authApproveStudent**](docs/AuthApi.md#authapprovestudent) | **PATCH** /auth/approve-student/{id} | 
+*AuthApi* | [**authChangePassword**](docs/AuthApi.md#authchangepassword) | **POST** /auth/change-password | 
+*AuthApi* | [**authChangePasswordAssistant**](docs/AuthApi.md#authchangepasswordassistant) | **POST** /auth/change-password-assistant | 
+*AuthApi* | [**authConfirmPasswordReset**](docs/AuthApi.md#authconfirmpasswordreset) | **POST** /auth/confirm-password-reset | 
+*AuthApi* | [**authDeactivateAccount**](docs/AuthApi.md#authdeactivateaccount) | **POST** /auth/deactivate-account | 
+*AuthApi* | [**authDeactivateStudentAccount**](docs/AuthApi.md#authdeactivatestudentaccount) | **POST** /auth/deactivate-student-account | 
+*AuthApi* | [**authGetAdminProfile**](docs/AuthApi.md#authgetadminprofile) | **GET** /auth/admin-profile | 
+*AuthApi* | [**authGetAssistantProfile**](docs/AuthApi.md#authgetassistantprofile) | **GET** /auth/assistant-profile | 
+*AuthApi* | [**authGetStudentProfile**](docs/AuthApi.md#authgetstudentprofile) | **GET** /auth/student-profile | 
+*AuthApi* | [**authLogin**](docs/AuthApi.md#authlogin) | **POST** /auth/login | 
+*AuthApi* | [**authRefresh**](docs/AuthApi.md#authrefresh) | **POST** /auth/refresh | 
+*AuthApi* | [**authRegister**](docs/AuthApi.md#authregister) | **POST** /auth/register | 
+*AuthApi* | [**authRequestPasswordReset**](docs/AuthApi.md#authrequestpasswordreset) | **POST** /auth/request-password-reset | 
+*AuthApi* | [**authResetStudentPassword**](docs/AuthApi.md#authresetstudentpassword) | **POST** /auth/reset-student-password | 
+*AuthApi* | [**authToggle2fa**](docs/AuthApi.md#authtoggle2fa) | **POST** /auth/toggle-2fa | 
+*AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** /auth/2fa-status | 
+*AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | 
+*AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
+*AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
+*InstitutionsApi* | [**institutionListChairsByDepartment**](docs/InstitutionsApi.md#institutionlistchairsbydepartment) | **GET** /institutions/departments/{deptId}/chairs | 
+*InstitutionsApi* | [**institutionListDepartmentsByFaculty**](docs/InstitutionsApi.md#institutionlistdepartmentsbyfaculty) | **GET** /institutions/faculties/{facId}/departments | 
+*InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** /institutions/universities/{univId}/faculties | 
+*InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** /institutions/faculties/{facId}/study-programs | 
+*InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** /institutions/universities | 
+
+
+### Documentation For Models
+
+ - [AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)
+ - [AuthConfirmPasswordResetRequest](docs/AuthConfirmPasswordResetRequest.md)
+ - [AuthDeactivateAccountRequest](docs/AuthDeactivateAccountRequest.md)
+ - [AuthGetAdminProfile200Response](docs/AuthGetAdminProfile200Response.md)
+ - [AuthGetAssistantProfile200Response](docs/AuthGetAssistantProfile200Response.md)
+ - [AuthGetStudentProfile200Response](docs/AuthGetStudentProfile200Response.md)
+ - [AuthLogin200Response](docs/AuthLogin200Response.md)
+ - [AuthLogin200ResponseOneOf](docs/AuthLogin200ResponseOneOf.md)
+ - [AuthLogin200ResponseOneOf1](docs/AuthLogin200ResponseOneOf1.md)
+ - [AuthLogin200ResponseOneOf2](docs/AuthLogin200ResponseOneOf2.md)
+ - [AuthLoginRequest](docs/AuthLoginRequest.md)
+ - [AuthRefreshRequest](docs/AuthRefreshRequest.md)
+ - [AuthRegister201Response](docs/AuthRegister201Response.md)
+ - [AuthRegister201ResponseParamsValue](docs/AuthRegister201ResponseParamsValue.md)
+ - [AuthRegister400Response](docs/AuthRegister400Response.md)
+ - [AuthRegisterRequest](docs/AuthRegisterRequest.md)
+ - [AuthRegisterRequestEnrollmentYear](docs/AuthRegisterRequestEnrollmentYear.md)
+ - [AuthRegisterRequestIndexNumber](docs/AuthRegisterRequestIndexNumber.md)
+ - [AuthRequestPasswordResetRequest](docs/AuthRequestPasswordResetRequest.md)
+ - [AuthResetStudentPassword200Response](docs/AuthResetStudentPassword200Response.md)
+ - [AuthResetStudentPasswordRequest](docs/AuthResetStudentPasswordRequest.md)
+ - [AuthResetStudentPasswordRequestStudentId](docs/AuthResetStudentPasswordRequestStudentId.md)
+ - [AuthToggle2faRequest](docs/AuthToggle2faRequest.md)
+ - [AuthTwoFAStatus200Response](docs/AuthTwoFAStatus200Response.md)
+ - [AuthUpdateAssistantProfileRequest](docs/AuthUpdateAssistantProfileRequest.md)
+ - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
+ - [AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
+ - [AuthVerify2faRequest](docs/AuthVerify2faRequest.md)
+ - [InstitutionListChairsByDepartment200ResponseInner](docs/InstitutionListChairsByDepartment200ResponseInner.md)
+ - [InstitutionListDepartmentsByFaculty200ResponseInner](docs/InstitutionListDepartmentsByFaculty200ResponseInner.md)
+ - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
+ - [InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
+ - [InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+
+
+<a id="documentation-for-authorization"></a>
+## Documentation For Authorization
+
+
+Authentication schemes defined for the API:
+<a id="bearerAuth"></a>
+### bearerAuth
+
+- **Type**: Bearer authentication (JWT)
+
+<a id="basicAuth"></a>
+### basicAuth
+
+- **Type**: HTTP basic authentication
+
