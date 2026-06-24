@@ -140,6 +140,12 @@ test("todoUpdate: a not-found service error surfaces as 404", async () => {
   assert.equal(res.status, 404);
 });
 
+test("todoUpdate: the contract declares a 404 response (matches the runtime TASK_NOT_FOUND behavior)", async () => {
+  const { updateTodoContract } = await import("../src/Presentation/contracts/todo/todoContracts");
+
+  assert.ok(updateTodoContract.responses[404], "updateTodoContract must declare a 404 response");
+});
+
 test("todoDelete: an invalid id param is rejected with 400", async () => {
   const app = await buildApp({ delete: async () => ({ ok: true, value: undefined }) });
 

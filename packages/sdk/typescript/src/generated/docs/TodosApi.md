@@ -218,6 +218,7 @@ const { status, data } = await apiInstance.todoUpdate(
 |**400** | Error |  -  |
 |**401** | Error |  -  |
 |**403** | Error |  -  |
+|**404** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -1,4 +1,4 @@
-# DraftSave200Response
+# DraftGet200Response
 
 
 ## Properties
@@ -17,9 +17,9 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DraftSave200Response } from '@tapizlabs/sdk-generated-ts';
+import { DraftGet200Response } from '@tapizlabs/sdk-generated-ts';
 
-const instance: DraftSave200Response = {
+const instance: DraftGet200Response = {
     id,
     entityType,
     entityId,

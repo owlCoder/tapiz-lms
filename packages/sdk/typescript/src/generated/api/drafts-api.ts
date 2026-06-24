@@ -26,9 +26,9 @@ import type { AuthRegister400Response } from '../model';
 // @ts-ignore
 import type { DraftDelete200Response } from '../model';
 // @ts-ignore
-import type { DraftList200ResponseInner } from '../model';
+import type { DraftGet200Response } from '../model';
 // @ts-ignore
-import type { DraftSave200Response } from '../model';
+import type { DraftList200ResponseInner } from '../model';
 // @ts-ignore
 import type { DraftSaveRequest } from '../model';
 /**
@@ -220,7 +220,7 @@ export const DraftsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async draftGet(entityType: string, entityId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftSave200Response>> {
+        async draftGet(entityType: string, entityId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftGet200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.draftGet(entityType, entityId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DraftsApi.draftGet']?.[localVarOperationServerIndex]?.url;
@@ -243,7 +243,7 @@ export const DraftsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async draftSave(draftSaveRequest: DraftSaveRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftSave200Response>> {
+        async draftSave(draftSaveRequest: DraftSaveRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DraftList200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.draftSave(draftSaveRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DraftsApi.draftSave']?.[localVarOperationServerIndex]?.url;
@@ -275,7 +275,7 @@ export const DraftsApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        draftGet(entityType: string, entityId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftSave200Response> {
+        draftGet(entityType: string, entityId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftGet200Response> {
             return localVarFp.draftGet(entityType, entityId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -292,7 +292,7 @@ export const DraftsApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        draftSave(draftSaveRequest: DraftSaveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftSave200Response> {
+        draftSave(draftSaveRequest: DraftSaveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftList200ResponseInner> {
             return localVarFp.draftSave(draftSaveRequest, options).then((request) => request(axios, basePath));
         },
     };
@@ -318,7 +318,7 @@ export interface DraftsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    draftGet(entityType: string, entityId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftSave200Response>;
+    draftGet(entityType: string, entityId?: number, options?: RawAxiosRequestConfig): AxiosPromise<DraftGet200Response>;
 
     /**
      * 
@@ -333,7 +333,7 @@ export interface DraftsApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    draftSave(draftSaveRequest: DraftSaveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftSave200Response>;
+    draftSave(draftSaveRequest: DraftSaveRequest, options?: RawAxiosRequestConfig): AxiosPromise<DraftList200ResponseInner>;
 
 }
 

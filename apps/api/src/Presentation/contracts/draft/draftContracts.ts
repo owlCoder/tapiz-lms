@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import { saveDraftBodySchema, entityIdQuerySchema } from "../../schemas/draftSchemas";
-import { draftDeleteResultSchema, draftListResultSchema, draftOrNullSchema } from "./draftResponses";
+import { draftDeleteResultSchema, draftListResultSchema, draftOrNullSchema, draftSchema } from "./draftResponses";
 
 /**
  * Loose string param schema on purpose: `entityType` validity (`post`/`material`/`form`) is
@@ -40,7 +40,7 @@ export const saveDraftContract = defineContract({
   clientTargets: ["typescript"],
   request: { body: saveDraftBodySchema, contentType: "application/json" },
   responses: {
-    200: { json: draftOrNullSchema },
+    200: { json: draftSchema },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },

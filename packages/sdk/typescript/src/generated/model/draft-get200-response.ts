@@ -14,7 +14,7 @@
 
 
 
-export interface DraftSave200Response {
+export interface DraftGet200Response {
     'id': number;
     'entityType': string;
     'entityId': number | null;
