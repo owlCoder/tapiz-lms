@@ -4,12 +4,15 @@ export type AuditAction =
   | "attendance_added" | "attendance_removed"
   | "student_activated" | "student_deactivated" | "student_approved" | "student_faculty_changed"
   | "assistant_activated" | "assistant_deactivated" | "assistant_institution_changed" | "assistant_plan_changed"
+  | "license_issued" | "license_activated" | "license_revoked" | "license_deactivated" | "license_reactivated"
+  | "license_extended" | "license_upgraded" | "license_expired" | "license_sent"
   | "sheet_created" | "sheet_deleted" | "sheet_locked" | "sheet_unlocked"
   | "form_created" | "form_deleted"
   | "quiz_created" | "quiz_deleted" | "quiz_published"
   | "assistant_created" | "department_created" | "department_archived" | "chair_created" | "chair_archived"
   | "faculty_created" | "faculty_deleted" | "university_created" | "university_deleted"
-  | "manager_created" | "manager_deleted";
+  | "manager_created" | "manager_deleted"
+  | "invoice_created" | "invoice_updated" | "invoice_issued" | "invoice_paid" | "invoice_voided";
 
 export interface AuditLogEntry {
   id: number;

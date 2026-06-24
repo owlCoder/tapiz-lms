@@ -64,6 +64,10 @@ All URIs are relative to */api*
 | *NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** notifications/read-all |  |
 | *NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** notifications/{id}/read |  |
 | *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** notifications/unread-count |  |
+| *OfficeHoursApi* | [**officeHoursBookSlot**](docs/OfficeHoursApi.md#officehoursbookslot) | **POST** office-hours/slots/{slotId}/book |  |
+| *OfficeHoursApi* | [**officeHoursBySubject**](docs/OfficeHoursApi.md#officehoursbysubject) | **GET** office-hours/subject/{subjectId} |  |
+| *OfficeHoursApi* | [**officeHoursCancelBooking**](docs/OfficeHoursApi.md#officehourscancelbooking) | **DELETE** office-hours/slots/{slotId}/book |  |
+| *OfficeHoursApi* | [**officeHoursMyBookings**](docs/OfficeHoursApi.md#officehoursmybookings) | **GET** office-hours/my-bookings |  |
 | *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** plans/catalog |  |
 
 
@@ -99,6 +103,9 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
  - [rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response](docs/NotificationMarkAllRead200Response.md)
  - [rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
+ - [rs.tapizlms.sdk.generated.models.OfficeHoursBookSlot201Response](docs/OfficeHoursBookSlot201Response.md)
+ - [rs.tapizlms.sdk.generated.models.OfficeHoursBookSlotRequest](docs/OfficeHoursBookSlotRequest.md)
+ - [rs.tapizlms.sdk.generated.models.OfficeHoursBySubject200ResponseInner](docs/OfficeHoursBySubject200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
 

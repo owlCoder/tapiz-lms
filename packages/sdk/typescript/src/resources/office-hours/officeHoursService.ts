@@ -1,4 +1,4 @@
-import apiClient from "../../client/apiClient";
+import { officeHoursApi } from "../../client/generatedApi";
 
 export interface SlotDto {
   id:           number;
@@ -27,6 +27,12 @@ export interface BookingDto {
   enrollmentYear: number | null;
 }
 
+/**
+ * Delegates to the generated `OfficeHoursApi` client (`client/generatedApi.ts`) — RouteContract
+ * Phase 7, see `apps/api/MIGRATIONPLAN.md`. Methods return the raw `AxiosResponse` promise
+ * (not unwrapped) because existing `apps/web` consumers call `.then(r => r.data)` themselves;
+ * public method names/signatures are unchanged so those consumers need no changes.
+ */
 export const officeHoursService = {
   createSlot: (data: {
     subjectId?:   number | null;
@@ -35,10 +41,15 @@ export const officeHoursService = {
     location?:    string;
     maxBookings?: number;
     notes?:       string;
-  }) => apiClient.post<SlotDto>("/office-hours/slots", data),
+  }) =>
+    officeHoursApi.officeHoursCreateSlot({
+      ...data,
+      location: data.location ?? "",
+      maxBookings: data.maxBookings ?? 1,
+      notes: data.notes ?? "",
+    }),
 
-  listSlots: (upcoming = true) =>
-    apiClient.get<SlotDto[]>("/office-hours/slots", { params: { upcoming: String(upcoming) } }),
+  listSlots: (upcoming = true) => officeHoursApi.officeHoursListSlots(upcoming ? "true" : "false"),
 
   updateSlot: (
     slotId: number,
@@ -50,23 +61,23 @@ export const officeHoursService = {
       maxBookings?: number;
       notes?: string;
     },
-  ) => apiClient.patch<SlotDto>(`/office-hours/slots/${slotId}`, data),
+  ) =>
+    officeHoursApi.officeHoursUpdateSlot(slotId, {
+      ...data,
+      location: data.location ?? "",
+      maxBookings: data.maxBookings ?? 1,
+      notes: data.notes ?? "",
+    }),
 
-  deleteSlot: (slotId: number) =>
-    apiClient.delete<{ message: string }>(`/office-hours/slots/${slotId}`),
+  deleteSlot: (slotId: number) => officeHoursApi.officeHoursDeleteSlot(slotId),
 
-  getSlotBookings: (slotId: number) =>
-    apiClient.get<BookingDto[]>(`/office-hours/slots/${slotId}/bookings`),
+  getSlotBookings: (slotId: number) => officeHoursApi.officeHoursSlotBookings(slotId),
 
-  listBySubject: (subjectId: number) =>
-    apiClient.get<SlotDto[]>(`/office-hours/subject/${subjectId}`),
+  listBySubject: (subjectId: number) => officeHoursApi.officeHoursBySubject(subjectId),
 
-  book: (slotId: number, note?: string) =>
-    apiClient.post<BookingDto>(`/office-hours/slots/${slotId}/book`, { note: note ?? "" }),
+  book: (slotId: number, note?: string) => officeHoursApi.officeHoursBookSlot(slotId, { note: note ?? "" }),
 
-  cancelBooking: (slotId: number) =>
-    apiClient.delete<{ message: string }>(`/office-hours/slots/${slotId}/book`),
+  cancelBooking: (slotId: number) => officeHoursApi.officeHoursCancelBooking(slotId),
 
-  getMyBookings: () =>
-    apiClient.get<BookingDto[]>("/office-hours/my-bookings"),
+  getMyBookings: () => officeHoursApi.officeHoursMyBookings(),
 };

@@ -28,10 +28,7 @@ import rs.tapizlms.app.data.model.StudentFormSummary
 import rs.tapizlms.app.data.model.StudentFormView
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.MyAttendanceResponse
-import rs.tapizlms.app.data.model.BookSlotRequest
-import rs.tapizlms.app.data.model.OfficeHoursBooking
 import rs.tapizlms.app.data.model.QrConfirmRequest
-import rs.tapizlms.app.data.model.OfficeHoursSlot
 import rs.tapizlms.app.data.model.AttemptResult
 import rs.tapizlms.app.data.model.QuizAttemptStart
 import rs.tapizlms.app.data.model.QuizPage
@@ -159,22 +156,6 @@ interface TapizApi {
 
     @GET("institutions/faculties/{facId}/study-programs")
     suspend fun studyPrograms(@Path("facId") facultyId: Int): List<StudyProgram>
-
-    // ---- Office hours (consultations) ----
-    @GET("office-hours/subject/{subjectId}")
-    suspend fun officeHoursSlots(@Path("subjectId") subjectId: Int): List<OfficeHoursSlot>
-
-    @GET("office-hours/my-bookings")
-    suspend fun myOfficeHoursBookings(): List<OfficeHoursBooking>
-
-    @POST("office-hours/slots/{slotId}/book")
-    suspend fun bookOfficeHoursSlot(
-        @Path("slotId") slotId: Int,
-        @Body body: BookSlotRequest,
-    ): OfficeHoursBooking
-
-    @DELETE("office-hours/slots/{slotId}/book")
-    suspend fun cancelOfficeHoursBooking(@Path("slotId") slotId: Int): MessageResponse
 
     // ---- Quizzes (knowledge) ----
     @GET("knowledge/quizzes/subject/{subjectId}")

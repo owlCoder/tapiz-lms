@@ -1,31 +1,29 @@
 import { Hono } from "hono";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
-import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import { parseQuery } from "../../middleware/validate";
-import { auditQuerySchema } from "../../schemas/auditSchemas";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import { auditContractManifest, auditGetAllContract, auditGetForFacultyContract } from "../../contracts/audit/auditContracts";
 
 export function createAuditRouter(auditService: IAuditService): Hono {
   const r = new Hono();
 
-  // super_admin sees all logs (optionally filtered by facultyId)
-  r.get("/", authenticate, authorize("super_admin"), async (c) => {
-    const query = parseQuery(c, auditQuerySchema);
-    const result = await auditService.getAll(query);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, auditContractManifest, {
+    auditGetAll: async (c, { query }) => {
+      const result = await auditService.getAll(query);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, auditGetAllContract, 200, result.value);
+    },
 
-  // faculty_manager sees only their faculty's logs
-  r.get("/my-faculty", authenticate, authorize("faculty_manager"), async (c) => {
-    const user = c.get("user");
-    if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
-    const query = parseQuery(c, auditQuerySchema);
-    const result = await auditService.getForFaculty(user.facultyId, query);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+    auditGetForFaculty: async (c, { query }) => {
+      const user = c.get("user");
+      if (!user.facultyId) return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
+      const result = await auditService.getForFaculty(user.facultyId, query);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, auditGetForFacultyContract, 200, result.value);
+    },
   });
 
   return r;

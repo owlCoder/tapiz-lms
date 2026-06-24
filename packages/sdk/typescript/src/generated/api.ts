@@ -15,11 +15,13 @@
 
 
 export * from './api/activity-log-api';
+export * from './api/audit-api';
 export * from './api/auth-api';
 export * from './api/drafts-api';
 export * from './api/institutions-api';
 export * from './api/news-api';
 export * from './api/notifications-api';
+export * from './api/office-hours-api';
 export * from './api/plan-api';
 export * from './api/todos-api';
 
