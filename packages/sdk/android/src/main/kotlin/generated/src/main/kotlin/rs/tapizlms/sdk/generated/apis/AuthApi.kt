@@ -1,0 +1,191 @@
+package rs.tapizlms.sdk.generated.apis
+
+import rs.tapizlms.sdk.generated.infrastructure.CollectionFormats.*
+import retrofit2.http.*
+import retrofit2.Response
+import okhttp3.RequestBody
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+import rs.tapizlms.sdk.generated.models.AuthChangePasswordRequest
+import rs.tapizlms.sdk.generated.models.AuthDeactivateStudentAccountRequest
+import rs.tapizlms.sdk.generated.models.AuthGetStudentProfile200Response
+import rs.tapizlms.sdk.generated.models.AuthLogin200Response
+import rs.tapizlms.sdk.generated.models.AuthLoginRequest
+import rs.tapizlms.sdk.generated.models.AuthRefreshRequest
+import rs.tapizlms.sdk.generated.models.AuthRegister201Response
+import rs.tapizlms.sdk.generated.models.AuthRegister400Response
+import rs.tapizlms.sdk.generated.models.AuthRegisterRequest
+import rs.tapizlms.sdk.generated.models.AuthRequestPasswordResetRequest
+import rs.tapizlms.sdk.generated.models.AuthToggle2faRequest
+import rs.tapizlms.sdk.generated.models.AuthTwoFAStatus200Response
+import rs.tapizlms.sdk.generated.models.AuthUpdateStudentProfileRequest
+import rs.tapizlms.sdk.generated.models.AuthVerify2faRequest
+
+interface AuthApi {
+    /**
+     * POST auth/change-password
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @param authChangePasswordRequest 
+     * @return [AuthRegister201Response]
+     */
+    @POST("auth/change-password")
+    suspend fun authChangePassword(@Body authChangePasswordRequest: AuthChangePasswordRequest): Response<AuthRegister201Response>
+
+    /**
+     * POST auth/deactivate-student-account
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @param authDeactivateStudentAccountRequest 
+     * @return [AuthRegister201Response]
+     */
+    @POST("auth/deactivate-student-account")
+    suspend fun authDeactivateStudentAccount(@Body authDeactivateStudentAccountRequest: AuthDeactivateStudentAccountRequest): Response<AuthRegister201Response>
+
+    /**
+     * GET auth/student-profile
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @return [AuthGetStudentProfile200Response]
+     */
+    @GET("auth/student-profile")
+    suspend fun authGetStudentProfile(): Response<AuthGetStudentProfile200Response>
+
+    /**
+     * POST auth/login
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *
+     * @param authLoginRequest 
+     * @return [AuthLogin200Response]
+     */
+    @POST("auth/login")
+    suspend fun authLogin(@Body authLoginRequest: AuthLoginRequest): Response<AuthLogin200Response>
+
+    /**
+     * POST auth/refresh
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @param authRefreshRequest 
+     * @return [AuthLogin200Response]
+     */
+    @POST("auth/refresh")
+    suspend fun authRefresh(@Body authRefreshRequest: AuthRefreshRequest): Response<AuthLogin200Response>
+
+    /**
+     * POST auth/register
+     * 
+     * 
+     * Responses:
+     *  - 201: Success
+     *  - 400: Error
+     *  - 409: Error
+     *
+     * @param authRegisterRequest 
+     * @return [AuthRegister201Response]
+     */
+    @POST("auth/register")
+    suspend fun authRegister(@Body authRegisterRequest: AuthRegisterRequest): Response<AuthRegister201Response>
+
+    /**
+     * POST auth/request-password-reset
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *
+     * @param authRequestPasswordResetRequest 
+     * @return [AuthRegister201Response]
+     */
+    @POST("auth/request-password-reset")
+    suspend fun authRequestPasswordReset(@Body authRequestPasswordResetRequest: AuthRequestPasswordResetRequest): Response<AuthRegister201Response>
+
+    /**
+     * POST auth/toggle-2fa
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @param authToggle2faRequest 
+     * @return [AuthRegister201Response]
+     */
+    @POST("auth/toggle-2fa")
+    suspend fun authToggle2fa(@Body authToggle2faRequest: AuthToggle2faRequest): Response<AuthRegister201Response>
+
+    /**
+     * GET auth/2fa-status
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @return [AuthTwoFAStatus200Response]
+     */
+    @GET("auth/2fa-status")
+    suspend fun authTwoFAStatus(): Response<AuthTwoFAStatus200Response>
+
+    /**
+     * PATCH auth/student-profile
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @param authUpdateStudentProfileRequest 
+     * @return [AuthRegister201Response]
+     */
+    @PATCH("auth/student-profile")
+    suspend fun authUpdateStudentProfile(@Body authUpdateStudentProfileRequest: AuthUpdateStudentProfileRequest): Response<AuthRegister201Response>
+
+    /**
+     * POST auth/verify-2fa
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *
+     * @param authVerify2faRequest 
+     * @return [AuthLogin200Response]
+     */
+    @POST("auth/verify-2fa")
+    suspend fun authVerify2fa(@Body authVerify2faRequest: AuthVerify2faRequest): Response<AuthLogin200Response>
+
+}
