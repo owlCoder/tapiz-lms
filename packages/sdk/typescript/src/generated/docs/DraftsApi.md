@@ -67,7 +67,7 @@ const { status, data } = await apiInstance.draftDelete(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **draftGet**
-> DraftSave200Response draftGet()
+> DraftGet200Response draftGet()
 
 
 ### Example
@@ -100,7 +100,7 @@ const { status, data } = await apiInstance.draftGet(
 
 ### Return type
 
-**DraftSave200Response**
+**DraftGet200Response**
 
 ### Authorization
 
@@ -170,7 +170,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **draftSave**
-> DraftSave200Response draftSave(draftSaveRequest)
+> DraftList200ResponseInner draftSave(draftSaveRequest)
 
 
 ### Example
@@ -201,7 +201,7 @@ const { status, data } = await apiInstance.draftSave(
 
 ### Return type
 
-**DraftSave200Response**
+**DraftList200ResponseInner**
 
 ### Authorization
 

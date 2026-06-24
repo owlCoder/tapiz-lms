@@ -52,6 +52,7 @@ export const updateTodoContract = defineContract({
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
     500: { json: errorEnvelopeSchema },
   },
 });
