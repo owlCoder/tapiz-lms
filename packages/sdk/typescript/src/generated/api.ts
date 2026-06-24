@@ -19,4 +19,5 @@ export * from './api/institutions-api';
 export * from './api/news-api';
 export * from './api/notifications-api';
 export * from './api/plan-api';
+export * from './api/todos-api';
 

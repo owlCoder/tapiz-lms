@@ -6,6 +6,7 @@ import { institutionContractManifest } from "../contracts/institution/institutio
 import { newsContractManifest } from "../contracts/news/newsContracts";
 import { notificationContractManifest } from "../contracts/notification/notificationContracts";
 import { planContractManifest } from "../contracts/plan/planContracts";
+import { todoContractManifest } from "../contracts/todo/todoContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -18,6 +19,7 @@ const MANIFESTS: readonly ContractManifest[] = [
   newsContractManifest,
   notificationContractManifest,
   planContractManifest,
+  todoContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */
