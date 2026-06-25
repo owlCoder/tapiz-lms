@@ -2,7 +2,6 @@ package rs.tapizlms.app.data.remote
 
 import okhttp3.ResponseBody
 import retrofit2.http.Body
-import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Headers
 import retrofit2.http.PATCH
@@ -14,10 +13,7 @@ import rs.tapizlms.app.data.model.ChangePasswordRequest
 import rs.tapizlms.app.data.model.DeactivateAccountRequest
 import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
-import rs.tapizlms.app.data.model.DocumentTree
 import rs.tapizlms.app.data.model.RenameDocumentRequest
-import rs.tapizlms.app.data.model.RenameFolderRequest
-import rs.tapizlms.app.data.model.SharedUnseenCount
 import rs.tapizlms.app.data.model.StudentFormResponse
 import rs.tapizlms.app.data.model.StudentFormSubmitRequest
 import rs.tapizlms.app.data.model.StudentFormView
@@ -28,17 +24,14 @@ import rs.tapizlms.app.data.model.QuizAttemptStart
 import rs.tapizlms.app.data.model.QuizPage
 import rs.tapizlms.app.data.model.QuizSubmitRequest
 import rs.tapizlms.app.data.model.SaveDraftRequest
-import rs.tapizlms.app.data.model.Faculty
 import rs.tapizlms.app.data.model.RegisterRequest
 import rs.tapizlms.app.data.model.RefreshSessionRequest
 import rs.tapizlms.app.data.model.RequestPasswordResetRequest
-import rs.tapizlms.app.data.model.StudyProgram
 import rs.tapizlms.app.data.model.Toggle2faRequest
 import rs.tapizlms.app.data.model.TotpConfirmRequest
 import rs.tapizlms.app.data.model.TotpConfirmResponse
 import rs.tapizlms.app.data.model.TotpSetup
 import rs.tapizlms.app.data.model.TwoFactorStatus
-import rs.tapizlms.app.data.model.University
 import rs.tapizlms.app.data.model.UpdateStudentProfileRequest
 import rs.tapizlms.app.data.model.StudentProfile
 import rs.tapizlms.app.data.model.Verify2faRequest
@@ -119,14 +112,8 @@ interface TapizApi {
     // ScoreRepository.
 
     // ---- Institutions (public lookups for registration) ----
-    @GET("institutions/universities")
-    suspend fun universities(): List<University>
-
-    @GET("institutions/universities/{univId}/faculties")
-    suspend fun faculties(@Path("univId") universityId: Int): List<Faculty>
-
-    @GET("institutions/faculties/{facId}/study-programs")
-    suspend fun studyPrograms(@Path("facId") facultyId: Int): List<StudyProgram>
+    // universities()/faculties()/studyPrograms() migrated to the generated InstitutionsApi — see
+    // InstitutionRepository.
 
     // ---- Quizzes (knowledge) ----
     @GET("knowledge/quizzes/subject/{subjectId}")
@@ -161,26 +148,12 @@ interface TapizApi {
     // subjectPosts()/postAttachmentUrl() migrated to the generated PostsApi — see PostRepository.
 
     // ---- Documents (assistant shared docs, read-only on mobile) ----
-    @GET("documents/subject/{subjectId}/tree")
-    suspend fun documentTree(@Path("subjectId") subjectId: Int): DocumentTree
-
-    @GET("documents/shared/unseen-count")
-    suspend fun unseenSharedDocuments(): SharedUnseenCount
-
-    @POST("documents/shared/seen")
-    suspend fun markSharedDocumentsSeen(): MessageResponse
-
+    // documentTree()/unseenSharedDocuments()/markSharedDocumentsSeen()/deleteDocument()/
+    // renameDocumentFolder()/deleteDocumentFolder() migrated to the generated DocumentsApi — see
+    // DocumentRepository. renameDocument (rename) stays here: documentUpdate is excluded from
+    // Android codegen (see documentsContracts.ts).
     @PATCH("documents/{id}")
     suspend fun renameDocument(@Path("id") id: Int, @Body body: RenameDocumentRequest): MessageResponse
-
-    @DELETE("documents/{id}")
-    suspend fun deleteDocument(@Path("id") id: Int): MessageResponse
-
-    @PATCH("document-folders/{id}")
-    suspend fun renameDocumentFolder(@Path("id") id: Int, @Body body: RenameFolderRequest): MessageResponse
-
-    @DELETE("document-folders/{id}")
-    suspend fun deleteDocumentFolder(@Path("id") id: Int): MessageResponse
 
     // ---- Forms (subject-linked, student-facing) ----
     // openSubjectForms() migrated to the generated FormsApi — see FormRepository.
