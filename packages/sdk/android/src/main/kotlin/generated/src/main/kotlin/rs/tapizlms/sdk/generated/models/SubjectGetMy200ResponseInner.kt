@@ -67,8 +67,8 @@ data class SubjectGetMy200ResponseInner (
     @SerialName(value = "absenceThreshold")
     val absenceThreshold: kotlin.Int,
 
-    @Contextual @SerialName(value = "sessionTypeLimits")
-    val sessionTypeLimits: kotlin.collections.Map<kotlin.String, java.math.BigDecimal>,
+    @SerialName(value = "sessionTypeLimits")
+    val sessionTypeLimits: kotlin.collections.Map<kotlin.String, kotlin.Int>,
 
     @SerialName(value = "isActive")
     val isActive: kotlin.Boolean,

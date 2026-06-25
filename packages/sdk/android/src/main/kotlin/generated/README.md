@@ -47,7 +47,6 @@ All URIs are relative to */api*
 | ------------ | ------------- | ------------- | ------------- |
 | *AttendanceApi* | [**attendanceBySession**](docs/AttendanceApi.md#attendancebysession) | **GET** attendance/by-session/{sessionId} |  |
 | *AttendanceApi* | [**attendanceDelete**](docs/AttendanceApi.md#attendancedelete) | **DELETE** attendance/{id} |  |
-| *AttendanceApi* | [**attendanceManualAdd**](docs/AttendanceApi.md#attendancemanualadd) | **POST** attendance/manual |  |
 | *AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** attendance/manual-bulk |  |
 | *AttendanceApi* | [**attendanceMy**](docs/AttendanceApi.md#attendancemy) | **GET** attendance/my |  |
 | *AttendanceApi* | [**attendanceScan**](docs/AttendanceApi.md#attendancescan) | **POST** attendance/scan |  |
@@ -69,7 +68,6 @@ All URIs are relative to */api*
 | *DocumentsApi* | [**documentMarkSharesSeen**](docs/DocumentsApi.md#documentmarksharesseen) | **POST** documents/shared/seen |  |
 | *DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** documents/subject/{subjectId}/tree |  |
 | *DocumentsApi* | [**documentUnseenCount**](docs/DocumentsApi.md#documentunseencount) | **GET** documents/shared/unseen-count |  |
-| *DocumentsApi* | [**documentUpdate**](docs/DocumentsApi.md#documentupdate) | **PATCH** documents/{id} |  |
 | *FormsApi* | [**formGetMyResponse**](docs/FormsApi.md#formgetmyresponse) | **GET** forms/{id}/my-response |  |
 | *FormsApi* | [**formGetStudentView**](docs/FormsApi.md#formgetstudentview) | **GET** forms/{id}/student-view |  |
 | *FormsApi* | [**formListOpenForSubject**](docs/FormsApi.md#formlistopenforsubject) | **GET** forms/subject/{subjectId}/open |  |
@@ -121,10 +119,6 @@ All URIs are relative to */api*
 
  - [rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInner](docs/AttendanceBySession200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInnerStudent](docs/AttendanceBySession200ResponseInnerStudent.md)
- - [rs.tapizlms.sdk.generated.models.AttendanceManualAdd201Response](docs/AttendanceManualAdd201Response.md)
- - [rs.tapizlms.sdk.generated.models.AttendanceManualAdd201ResponseSession](docs/AttendanceManualAdd201ResponseSession.md)
- - [rs.tapizlms.sdk.generated.models.AttendanceManualAdd201ResponseStudent](docs/AttendanceManualAdd201ResponseStudent.md)
- - [rs.tapizlms.sdk.generated.models.AttendanceManualAddRequest](docs/AttendanceManualAddRequest.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceManualBulkAdd201Response](docs/AttendanceManualBulkAdd201Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceManualBulkAddRequest](docs/AttendanceManualBulkAddRequest.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceMy200Response](docs/AttendanceMy200Response.md)
@@ -161,15 +155,6 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineFoldersInner](docs/DocumentTree200ResponseMineFoldersInner.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdate200Response](docs/DocumentUpdate200Response.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdate200ResponseContent](docs/DocumentUpdate200ResponseContent.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdate200ResponseFooterConfig](docs/DocumentUpdate200ResponseFooterConfig.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdate200ResponseHeaderConfig](docs/DocumentUpdate200ResponseHeaderConfig.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequest](docs/DocumentUpdateRequest.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestContent](docs/DocumentUpdateRequestContent.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestFooterConfig](docs/DocumentUpdateRequestFooterConfig.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestHeaderConfig](docs/DocumentUpdateRequestHeaderConfig.md)
- - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestPageConfig](docs/DocumentUpdateRequestPageConfig.md)
  - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200Response](docs/FormGetMyResponse200Response.md)
  - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200ResponseAnswersValue](docs/FormGetMyResponse200ResponseAnswersValue.md)
  - [rs.tapizlms.sdk.generated.models.FormGetStudentView200Response](docs/FormGetStudentView200Response.md)

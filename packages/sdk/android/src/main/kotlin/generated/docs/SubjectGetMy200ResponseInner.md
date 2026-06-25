@@ -10,7 +10,7 @@
 | **academicYear** | **kotlin.String** |  |  |
 | **sortOrder** | **kotlin.Int** |  |  |
 | **absenceThreshold** | **kotlin.Int** |  |  |
-| **sessionTypeLimits** | [**kotlin.collections.Map&lt;kotlin.String, java.math.BigDecimal&gt;**](java.math.BigDecimal.md) |  |  |
+| **sessionTypeLimits** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Int&gt;** |  |  |
 | **isActive** | **kotlin.Boolean** |  |  |
 | **allowSelfEnrollment** | **kotlin.Boolean** |  |  |
 | **smer** | **kotlin.String** |  |  |
