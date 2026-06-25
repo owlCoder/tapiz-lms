@@ -5,7 +5,7 @@ All URIs are relative to */api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**studentFilterOptions**](#studentfilteroptions) | **GET** /students/filter-options | |
-|[**studentList**](#studentlist) | **GET** /students/ | |
+|[**studentList**](#studentlist) | **GET** /students | |
 |[**studentMe**](#studentme) | **GET** /students/me | |
 |[**studentPending**](#studentpending) | **GET** /students/pending | |
 |[**studentUpdate**](#studentupdate) | **PUT** /students/{id} | |

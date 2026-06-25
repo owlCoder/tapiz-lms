@@ -4,10 +4,10 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**billingCreateDraft**](#billingcreatedraft) | **POST** /admin/billing/ | |
+|[**billingCreateDraft**](#billingcreatedraft) | **POST** /admin/billing | |
 |[**billingGet**](#billingget) | **GET** /admin/billing/{id} | |
 |[**billingIssue**](#billingissue) | **POST** /admin/billing/{id}/issue | |
-|[**billingList**](#billinglist) | **GET** /admin/billing/ | |
+|[**billingList**](#billinglist) | **GET** /admin/billing | |
 |[**billingMarkPaid**](#billingmarkpaid) | **POST** /admin/billing/{id}/mark-paid | |
 |[**billingPdf**](#billingpdf) | **GET** /admin/billing/{id}/pdf | |
 |[**billingRegeneratePdf**](#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | |

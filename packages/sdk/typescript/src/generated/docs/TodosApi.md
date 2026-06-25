@@ -4,9 +4,9 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**todoCreate**](#todocreate) | **POST** /todos/ | |
+|[**todoCreate**](#todocreate) | **POST** /todos | |
 |[**todoDelete**](#tododelete) | **DELETE** /todos/{id} | |
-|[**todoList**](#todolist) | **GET** /todos/ | |
+|[**todoList**](#todolist) | **GET** /todos | |
 |[**todoUpdate**](#todoupdate) | **PATCH** /todos/{id} | |
 
 # **todoCreate**

@@ -2466,7 +2466,7 @@
         }
       }
     },
-    "/notifications/": {
+    "/notifications": {
       "get": {
         "operationId": "notificationList",
         "tags": [
@@ -5444,7 +5444,7 @@
         }
       }
     },
-    "/sessions/": {
+    "/sessions": {
       "get": {
         "operationId": "sessionList",
         "tags": [
@@ -12759,7 +12759,7 @@
         }
       }
     },
-    "/score-sheets/": {
+    "/score-sheets": {
       "get": {
         "operationId": "scoreSheetList",
         "tags": [

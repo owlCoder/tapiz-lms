@@ -76,7 +76,7 @@ All URIs are relative to */api*
 | *MaterialsApi* | [**materialGetAttachmentDownloadUrl**](docs/MaterialsApi.md#materialgetattachmentdownloadurl) | **GET** materials/attachments/{attachmentId}/download |  |
 | *MaterialsApi* | [**materialGetBySubjectGrouped**](docs/MaterialsApi.md#materialgetbysubjectgrouped) | **GET** materials/subject/{subjectId}/grouped |  |
 | *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** news/public |  |
-| *NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** notifications/ |  |
+| *NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** notifications |  |
 | *NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** notifications/read-all |  |
 | *NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** notifications/{id}/read |  |
 | *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** notifications/unread-count |  |
@@ -88,12 +88,12 @@ All URIs are relative to */api*
 | *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** posts/attachments/{attachmentId}/download |  |
 | *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** posts/subject/{subjectId} |  |
 | *ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** score-sheets/{id} |  |
-| *ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** score-sheets/ |  |
+| *ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** score-sheets |  |
 | *ScoresheetApi* | [**scoreSheetSetCell**](docs/ScoresheetApi.md#scoresheetsetcell) | **PUT** score-sheets/cells |  |
 | *ScoresheetApi* | [**scoreSheetStudentSheet**](docs/ScoresheetApi.md#scoresheetstudentsheet) | **GET** score-sheets/student/sheet/{sheetId} |  |
 | *ScoresheetApi* | [**scoreSheetStudentSubjects**](docs/ScoresheetApi.md#scoresheetstudentsubjects) | **GET** score-sheets/student/subjects |  |
 | *SessionApi* | [**sessionActive**](docs/SessionApi.md#sessionactive) | **GET** sessions/active |  |
-| *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** sessions/ |  |
+| *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** sessions |  |
 | *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** sessions/rotate/{id} |  |
 | *SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** sessions/student |  |
 | *SubjectsApi* | [**subjectActivate**](docs/SubjectsApi.md#subjectactivate) | **PATCH** subjects/{id}/activate |  |

@@ -202,7 +202,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
         sessionList: async (subjectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'subjectId' is not null or undefined
             assertParamExists('sessionList', 'subjectId', subjectId)
-            const localVarPath = `/sessions/`;
+            const localVarPath = `/sessions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

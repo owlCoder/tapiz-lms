@@ -4,7 +4,7 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**notificationList**](#notificationlist) | **GET** /notifications/ | |
+|[**notificationList**](#notificationlist) | **GET** /notifications | |
 |[**notificationMarkAllRead**](#notificationmarkallread) | **POST** /notifications/read-all | |
 |[**notificationMarkOneRead**](#notificationmarkoneread) | **PATCH** /notifications/{id}/read | |
 |[**notificationSend**](#notificationsend) | **POST** /notifications/send | |

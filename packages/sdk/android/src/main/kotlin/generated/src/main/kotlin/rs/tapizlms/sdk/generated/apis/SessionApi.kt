@@ -32,7 +32,7 @@ interface SessionApi {
     suspend fun sessionActive(@Query("subjectId") subjectId: kotlin.Int): Response<kotlin.collections.List<SessionRotate200Response>>
 
     /**
-     * GET sessions/
+     * GET sessions
      * 
      * 
      * Responses:
@@ -46,7 +46,7 @@ interface SessionApi {
      * @param subjectId 
      * @return [kotlin.collections.List<SessionList200ResponseInner>]
      */
-    @GET("sessions/")
+    @GET("sessions")
     suspend fun sessionList(@Query("subjectId") subjectId: kotlin.Int): Response<kotlin.collections.List<SessionList200ResponseInner>>
 
     /**

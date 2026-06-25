@@ -4,9 +4,9 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**newsCreate**](#newscreate) | **POST** /news/ | |
+|[**newsCreate**](#newscreate) | **POST** /news | |
 |[**newsDelete**](#newsdelete) | **DELETE** /news/{id} | |
-|[**newsListAll**](#newslistall) | **GET** /news/ | |
+|[**newsListAll**](#newslistall) | **GET** /news | |
 |[**newsListPublic**](#newslistpublic) | **GET** /news/public | |
 |[**newsUpdate**](#newsupdate) | **PATCH** /news/{id} | |
 

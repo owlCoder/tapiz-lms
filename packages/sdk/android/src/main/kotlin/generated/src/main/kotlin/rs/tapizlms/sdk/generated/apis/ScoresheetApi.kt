@@ -35,7 +35,7 @@ interface ScoresheetApi {
     suspend fun scoreSheetGet(@Path("id") id: kotlin.Int): Response<ScoreSheetGet200Response>
 
     /**
-     * GET score-sheets/
+     * GET score-sheets
      * 
      * 
      * Responses:
@@ -49,7 +49,7 @@ interface ScoresheetApi {
      * @param subjectId 
      * @return [kotlin.collections.List<ScoreSheetList200ResponseInner>]
      */
-    @GET("score-sheets/")
+    @GET("score-sheets")
     suspend fun scoreSheetList(@Query("subjectId") subjectId: kotlin.Int): Response<kotlin.collections.List<ScoreSheetList200ResponseInner>>
 
     /**
