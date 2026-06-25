@@ -45,7 +45,7 @@ export const TodosApiAxiosParamCreator = function (configuration?: Configuration
         todoCreate: async (todoCreateRequest: TodoCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'todoCreateRequest' is not null or undefined
             assertParamExists('todoCreate', 'todoCreateRequest', todoCreateRequest)
-            const localVarPath = `/todos/`;
+            const localVarPath = `/todos`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -117,7 +117,7 @@ export const TodosApiAxiosParamCreator = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         todoList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/todos/`;
+            const localVarPath = `/todos`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

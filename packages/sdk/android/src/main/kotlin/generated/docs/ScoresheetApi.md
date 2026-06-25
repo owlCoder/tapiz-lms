@@ -5,7 +5,7 @@ All URIs are relative to */api*
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**scoreSheetGet**](ScoresheetApi.md#scoreSheetGet) | **GET** score-sheets/{id} |  |
-| [**scoreSheetList**](ScoresheetApi.md#scoreSheetList) | **GET** score-sheets/ |  |
+| [**scoreSheetList**](ScoresheetApi.md#scoreSheetList) | **GET** score-sheets |  |
 | [**scoreSheetSetCell**](ScoresheetApi.md#scoreSheetSetCell) | **PUT** score-sheets/cells |  |
 | [**scoreSheetStudentSheet**](ScoresheetApi.md#scoreSheetStudentSheet) | **GET** score-sheets/student/sheet/{sheetId} |  |
 | [**scoreSheetStudentSubjects**](ScoresheetApi.md#scoreSheetStudentSubjects) | **GET** score-sheets/student/subjects |  |

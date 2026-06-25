@@ -111,7 +111,7 @@ export const DocumentsApiAxiosParamCreator = function (configuration?: Configura
         documentCreate: async (documentCreateRequest: DocumentCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'documentCreateRequest' is not null or undefined
             assertParamExists('documentCreate', 'documentCreateRequest', documentCreateRequest)
-            const localVarPath = `/documents/`;
+            const localVarPath = `/documents`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -228,7 +228,7 @@ export const DocumentsApiAxiosParamCreator = function (configuration?: Configura
         documentFolderCreate: async (documentFolderCreateRequest: DocumentFolderCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'documentFolderCreateRequest' is not null or undefined
             assertParamExists('documentFolderCreate', 'documentFolderCreateRequest', documentFolderCreateRequest)
-            const localVarPath = `/document-folders/`;
+            const localVarPath = `/document-folders`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

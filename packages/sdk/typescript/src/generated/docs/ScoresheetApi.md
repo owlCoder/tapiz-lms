@@ -8,13 +8,13 @@ All URIs are relative to */api*
 |[**bulkGradeImportPreview**](#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview | |
 |[**scoreSheetAddColumn**](#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns | |
 |[**scoreSheetAddRow**](#scoresheetaddrow) | **POST** /score-sheets/{id}/rows | |
-|[**scoreSheetCreate**](#scoresheetcreate) | **POST** /score-sheets/ | |
+|[**scoreSheetCreate**](#scoresheetcreate) | **POST** /score-sheets | |
 |[**scoreSheetDelete**](#scoresheetdelete) | **DELETE** /score-sheets/{id} | |
 |[**scoreSheetDeleteColumn**](#scoresheetdeletecolumn) | **DELETE** /score-sheets/columns/{colId} | |
 |[**scoreSheetDeleteRow**](#scoresheetdeleterow) | **DELETE** /score-sheets/rows/{rowId} | |
 |[**scoreSheetGet**](#scoresheetget) | **GET** /score-sheets/{id} | |
 |[**scoreSheetImportStudents**](#scoresheetimportstudents) | **POST** /score-sheets/{id}/import-students | |
-|[**scoreSheetList**](#scoresheetlist) | **GET** /score-sheets/ | |
+|[**scoreSheetList**](#scoresheetlist) | **GET** /score-sheets | |
 |[**scoreSheetLock**](#scoresheetlock) | **PATCH** /score-sheets/{id}/lock | |
 |[**scoreSheetRename**](#scoresheetrename) | **PATCH** /score-sheets/{id}/rename | |
 |[**scoreSheetReorderColumns**](#scoresheetreordercolumns) | **POST** /score-sheets/{id}/columns/reorder | |
@@ -26,9 +26,9 @@ All URIs are relative to */api*
 |[**scoreSheetUnlock**](#scoresheetunlock) | **PATCH** /score-sheets/{id}/unlock | |
 |[**scoreSheetUpdateColumn**](#scoresheetupdatecolumn) | **PATCH** /score-sheets/columns/{colId} | |
 |[**scoreSheetUpdateRow**](#scoresheetupdaterow) | **PATCH** /score-sheets/rows/{rowId} | |
-|[**scoresheetVersionCreate**](#scoresheetversioncreate) | **POST** /versions/ | |
+|[**scoresheetVersionCreate**](#scoresheetversioncreate) | **POST** /versions | |
 |[**scoresheetVersionGet**](#scoresheetversionget) | **GET** /versions/{id} | |
-|[**scoresheetVersionList**](#scoresheetversionlist) | **GET** /versions/ | |
+|[**scoresheetVersionList**](#scoresheetversionlist) | **GET** /versions | |
 
 # **bulkGradeImportCommit**
 > BulkGradeImportCommit200Response bulkGradeImportCommit(bulkGradeImportCommitRequest)

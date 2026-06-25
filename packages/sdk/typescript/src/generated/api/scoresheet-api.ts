@@ -242,7 +242,7 @@ export const ScoresheetApiAxiosParamCreator = function (configuration?: Configur
         scoreSheetCreate: async (scoreSheetCreateRequest: ScoreSheetCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'scoreSheetCreateRequest' is not null or undefined
             assertParamExists('scoreSheetCreate', 'scoreSheetCreateRequest', scoreSheetCreateRequest)
-            const localVarPath = `/score-sheets/`;
+            const localVarPath = `/score-sheets`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -465,7 +465,7 @@ export const ScoresheetApiAxiosParamCreator = function (configuration?: Configur
         scoreSheetList: async (subjectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'subjectId' is not null or undefined
             assertParamExists('scoreSheetList', 'subjectId', subjectId)
-            const localVarPath = `/score-sheets/`;
+            const localVarPath = `/score-sheets`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -935,7 +935,7 @@ export const ScoresheetApiAxiosParamCreator = function (configuration?: Configur
         scoresheetVersionCreate: async (scoresheetVersionCreateRequest: ScoresheetVersionCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'scoresheetVersionCreateRequest' is not null or undefined
             assertParamExists('scoresheetVersionCreate', 'scoresheetVersionCreateRequest', scoresheetVersionCreateRequest)
-            const localVarPath = `/versions/`;
+            const localVarPath = `/versions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1010,7 +1010,7 @@ export const ScoresheetApiAxiosParamCreator = function (configuration?: Configur
         scoresheetVersionList: async (sheetId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sheetId' is not null or undefined
             assertParamExists('scoresheetVersionList', 'sheetId', sheetId)
-            const localVarPath = `/versions/`;
+            const localVarPath = `/versions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

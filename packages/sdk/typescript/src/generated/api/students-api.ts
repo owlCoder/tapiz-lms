@@ -84,7 +84,7 @@ export const StudentsApiAxiosParamCreator = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         studentList: async (page?: number, limit?: number, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: StudentListSortDirEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/students/`;
+            const localVarPath = `/students`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

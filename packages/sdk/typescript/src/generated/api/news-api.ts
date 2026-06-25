@@ -45,7 +45,7 @@ export const NewsApiAxiosParamCreator = function (configuration?: Configuration)
         newsCreate: async (newsCreateRequest: NewsCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'newsCreateRequest' is not null or undefined
             assertParamExists('newsCreate', 'newsCreateRequest', newsCreateRequest)
-            const localVarPath = `/news/`;
+            const localVarPath = `/news`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -117,7 +117,7 @@ export const NewsApiAxiosParamCreator = function (configuration?: Configuration)
          * @throws {RequiredError}
          */
         newsListAll: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/news/`;
+            const localVarPath = `/news`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

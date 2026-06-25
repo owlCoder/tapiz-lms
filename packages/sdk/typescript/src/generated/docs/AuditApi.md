@@ -4,7 +4,7 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**auditGetAll**](#auditgetall) | **GET** /audit/ | |
+|[**auditGetAll**](#auditgetall) | **GET** /audit | |
 |[**auditGetForFaculty**](#auditgetforfaculty) | **GET** /audit/my-faculty | |
 
 # **auditGetAll**

@@ -140,7 +140,7 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
         subjectCreate: async (subjectCreateRequest: SubjectCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'subjectCreateRequest' is not null or undefined
             assertParamExists('subjectCreate', 'subjectCreateRequest', subjectCreateRequest)
-            const localVarPath = `/subjects/`;
+            const localVarPath = `/subjects`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -296,7 +296,7 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         subjectGetAll: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/subjects/`;
+            const localVarPath = `/subjects`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

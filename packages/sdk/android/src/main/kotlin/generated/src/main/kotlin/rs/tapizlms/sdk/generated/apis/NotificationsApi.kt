@@ -14,7 +14,7 @@ import rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response
 
 interface NotificationsApi {
     /**
-     * GET notifications/
+     * GET notifications
      * 
      * 
      * Responses:
@@ -28,7 +28,7 @@ interface NotificationsApi {
      * @param limit  (optional, default to 10)
      * @return [NotificationList200Response]
      */
-    @GET("notifications/")
+    @GET("notifications")
     suspend fun notificationList(@Query("page") page: kotlin.Int? = 1, @Query("limit") limit: kotlin.Int? = 10): Response<NotificationList200Response>
 
     /**

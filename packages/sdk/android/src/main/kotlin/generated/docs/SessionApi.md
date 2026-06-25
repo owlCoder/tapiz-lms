@@ -5,7 +5,7 @@ All URIs are relative to */api*
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**sessionActive**](SessionApi.md#sessionActive) | **GET** sessions/active |  |
-| [**sessionList**](SessionApi.md#sessionList) | **GET** sessions/ |  |
+| [**sessionList**](SessionApi.md#sessionList) | **GET** sessions |  |
 | [**sessionRotate**](SessionApi.md#sessionRotate) | **POST** sessions/rotate/{id} |  |
 | [**sessionStudent**](SessionApi.md#sessionStudent) | **GET** sessions/student |  |
 

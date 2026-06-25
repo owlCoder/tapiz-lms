@@ -71,7 +71,7 @@ export const FormsApiAxiosParamCreator = function (configuration?: Configuration
         formCreate: async (formCreateRequest: FormCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'formCreateRequest' is not null or undefined
             assertParamExists('formCreate', 'formCreateRequest', formCreateRequest)
-            const localVarPath = `/forms/`;
+            const localVarPath = `/forms`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -435,7 +435,7 @@ export const FormsApiAxiosParamCreator = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         formListForAssistant: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/forms/`;
+            const localVarPath = `/forms`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

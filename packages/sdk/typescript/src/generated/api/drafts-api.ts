@@ -126,7 +126,7 @@ export const DraftsApiAxiosParamCreator = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         draftList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/drafts/`;
+            const localVarPath = `/drafts`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -162,7 +162,7 @@ export const DraftsApiAxiosParamCreator = function (configuration?: Configuratio
         draftSave: async (draftSaveRequest: DraftSaveRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'draftSaveRequest' is not null or undefined
             assertParamExists('draftSave', 'draftSaveRequest', draftSaveRequest)
-            const localVarPath = `/drafts/`;
+            const localVarPath = `/drafts`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

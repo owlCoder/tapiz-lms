@@ -6,11 +6,11 @@ All URIs are relative to */api*
 |------------- | ------------- | -------------|
 |[**subjectActivate**](#subjectactivate) | **PATCH** /subjects/{id}/activate | |
 |[**subjectAddAssistant**](#subjectaddassistant) | **POST** /subjects/{id}/assistants | |
-|[**subjectCreate**](#subjectcreate) | **POST** /subjects/ | |
+|[**subjectCreate**](#subjectcreate) | **POST** /subjects | |
 |[**subjectDeactivate**](#subjectdeactivate) | **DELETE** /subjects/{id} | |
 |[**subjectEnrollStudent**](#subjectenrollstudent) | **POST** /subjects/{id}/enroll | |
 |[**subjectEnrollStudentsBulk**](#subjectenrollstudentsbulk) | **POST** /subjects/{id}/enroll-bulk | |
-|[**subjectGetAll**](#subjectgetall) | **GET** /subjects/ | |
+|[**subjectGetAll**](#subjectgetall) | **GET** /subjects | |
 |[**subjectGetAssistants**](#subjectgetassistants) | **GET** /subjects/{id}/assistants | |
 |[**subjectGetAvailableStudents**](#subjectgetavailablestudents) | **GET** /subjects/{subjectId}/available-students | |
 |[**subjectGetBrowsable**](#subjectgetbrowsable) | **GET** /subjects/browsable | |

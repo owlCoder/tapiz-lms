@@ -41,7 +41,7 @@ export const AuditApiAxiosParamCreator = function (configuration?: Configuration
          * @throws {RequiredError}
          */
         auditGetAll: async (page?: number, limit?: number, action?: AuditGetAllActionEnum, universityId?: number, facultyId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/audit/`;
+            const localVarPath = `/audit`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

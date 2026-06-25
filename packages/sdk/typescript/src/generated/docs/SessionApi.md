@@ -8,7 +8,7 @@ All URIs are relative to */api*
 |[**sessionDelete**](#sessiondelete) | **DELETE** /sessions/{id} | |
 |[**sessionGenerate**](#sessiongenerate) | **POST** /sessions/generate | |
 |[**sessionInvalidate**](#sessioninvalidate) | **POST** /sessions/invalidate | |
-|[**sessionList**](#sessionlist) | **GET** /sessions/ | |
+|[**sessionList**](#sessionlist) | **GET** /sessions | |
 |[**sessionRotate**](#sessionrotate) | **POST** /sessions/rotate/{id} | |
 |[**sessionStudent**](#sessionstudent) | **GET** /sessions/student | |
 

@@ -49,7 +49,7 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
         billingCreateDraft: async (billingCreateDraftRequest: BillingCreateDraftRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'billingCreateDraftRequest' is not null or undefined
             assertParamExists('billingCreateDraft', 'billingCreateDraftRequest', billingCreateDraftRequest)
-            const localVarPath = `/admin/billing/`;
+            const localVarPath = `/admin/billing`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -164,7 +164,7 @@ export const BillingApiAxiosParamCreator = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         billingList: async (status?: BillingListStatusEnum, licenseId?: number, boundType?: BillingListBoundTypeEnum, boundId?: number, year?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/admin/billing/`;
+            const localVarPath = `/admin/billing`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

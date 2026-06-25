@@ -5,10 +5,10 @@ All URIs are relative to */api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**documentAcquireLease**](#documentacquirelease) | **POST** /documents/{id}/lease | |
-|[**documentCreate**](#documentcreate) | **POST** /documents/ | |
+|[**documentCreate**](#documentcreate) | **POST** /documents | |
 |[**documentDelete**](#documentdelete) | **DELETE** /documents/{id} | |
 |[**documentDuplicate**](#documentduplicate) | **POST** /documents/{id}/duplicate | |
-|[**documentFolderCreate**](#documentfoldercreate) | **POST** /document-folders/ | |
+|[**documentFolderCreate**](#documentfoldercreate) | **POST** /document-folders | |
 |[**documentFolderDelete**](#documentfolderdelete) | **DELETE** /document-folders/{id} | |
 |[**documentFolderMove**](#documentfoldermove) | **POST** /document-folders/{id}/move | |
 |[**documentFolderShare**](#documentfoldershare) | **POST** /document-folders/{id}/shares | |

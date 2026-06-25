@@ -6,8 +6,8 @@ All URIs are relative to */api*
 |------------- | ------------- | -------------|
 |[**draftDelete**](#draftdelete) | **DELETE** /drafts/{entityType} | |
 |[**draftGet**](#draftget) | **GET** /drafts/{entityType} | |
-|[**draftList**](#draftlist) | **GET** /drafts/ | |
-|[**draftSave**](#draftsave) | **PUT** /drafts/ | |
+|[**draftList**](#draftlist) | **GET** /drafts | |
+|[**draftSave**](#draftsave) | **PUT** /drafts | |
 
 # **draftDelete**
 > DraftDelete200Response draftDelete()

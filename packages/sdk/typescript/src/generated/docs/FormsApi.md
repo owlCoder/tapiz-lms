@@ -4,7 +4,7 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**formCreate**](#formcreate) | **POST** /forms/ | |
+|[**formCreate**](#formcreate) | **POST** /forms | |
 |[**formDelete**](#formdelete) | **DELETE** /forms/{id} | |
 |[**formDeleteResponse**](#formdeleteresponse) | **DELETE** /forms/{id}/responses/{responseId} | |
 |[**formGetForAssistant**](#formgetforassistant) | **GET** /forms/{id} | |
@@ -14,7 +14,7 @@ All URIs are relative to */api*
 |[**formGetResponseStats**](#formgetresponsestats) | **GET** /forms/{id}/response-stats | |
 |[**formGetResponses**](#formgetresponses) | **GET** /forms/{id}/responses | |
 |[**formGetStudentView**](#formgetstudentview) | **GET** /forms/{id}/student-view | |
-|[**formListForAssistant**](#formlistforassistant) | **GET** /forms/ | |
+|[**formListForAssistant**](#formlistforassistant) | **GET** /forms | |
 |[**formListOpenForSubject**](#formlistopenforsubject) | **GET** /forms/subject/{subjectId}/open | |
 |[**formListShares**](#formlistshares) | **GET** /forms/{id}/shares | |
 |[**formShare**](#formshare) | **POST** /forms/{id}/shares | |

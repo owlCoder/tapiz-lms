@@ -103,7 +103,11 @@ function toOpenApiPath(honoPath: string): string {
 }
 
 function fullPath(manifest: ContractManifest, contract: RouteContract): string {
-  return `${manifest.prefix}${contract.path}`.replace(/\/+/g, "/");
+  const joined = `${manifest.prefix}${contract.path}`.replace(/\/+/g, "/");
+  // Hono registers `app.route(prefix, router)` + `router.get("/", ...)` as exactly
+  // `prefix` (no trailing slash); the OpenAPI path must match what Hono actually
+  // serves, or generated SDK clients request a path Hono 404s on.
+  return joined.length > 1 && joined.endsWith("/") ? joined.slice(0, -1) : joined;
 }
 
 function pathParamNames(honoPath: string): string[] {
