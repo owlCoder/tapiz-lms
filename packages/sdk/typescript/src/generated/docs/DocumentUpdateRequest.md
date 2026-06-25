@@ -1,0 +1,30 @@
+# DocumentUpdateRequest
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**title** | **string** |  | [optional] [default to undefined]
+**content** | [**DocumentUpdateRequestContent**](DocumentUpdateRequestContent.md) |  | [optional] [default to undefined]
+**headerConfig** | [**DocumentUpdateRequestHeaderConfig**](DocumentUpdateRequestHeaderConfig.md) |  | [optional] [default to undefined]
+**footerConfig** | [**DocumentUpdateRequestFooterConfig**](DocumentUpdateRequestFooterConfig.md) |  | [optional] [default to undefined]
+**pageConfig** | [**DocumentCreate201ResponsePageConfig**](DocumentCreate201ResponsePageConfig.md) |  | [optional] [default to undefined]
+**editingSessionId** | **string** |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { DocumentUpdateRequest } from '@tapizlabs/sdk-generated-ts';
+
+const instance: DocumentUpdateRequest = {
+    title,
+    content,
+    headerConfig,
+    footerConfig,
+    pageConfig,
+    editingSessionId,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

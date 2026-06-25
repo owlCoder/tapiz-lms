@@ -63,6 +63,13 @@ All URIs are relative to */api*
 | *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** auth/2fa-status |  |
 | *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** auth/student-profile |  |
 | *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** auth/verify-2fa |  |
+| *DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** documents/{id} |  |
+| *DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** document-folders/{id} |  |
+| *DocumentsApi* | [**documentFolderUpdate**](docs/DocumentsApi.md#documentfolderupdate) | **PATCH** document-folders/{id} |  |
+| *DocumentsApi* | [**documentMarkSharesSeen**](docs/DocumentsApi.md#documentmarksharesseen) | **POST** documents/shared/seen |  |
+| *DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** documents/subject/{subjectId}/tree |  |
+| *DocumentsApi* | [**documentUnseenCount**](docs/DocumentsApi.md#documentunseencount) | **GET** documents/shared/unseen-count |  |
+| *DocumentsApi* | [**documentUpdate**](docs/DocumentsApi.md#documentupdate) | **PATCH** documents/{id} |  |
 | *FormsApi* | [**formGetMyResponse**](docs/FormsApi.md#formgetmyresponse) | **GET** forms/{id}/my-response |  |
 | *FormsApi* | [**formGetStudentView**](docs/FormsApi.md#formgetstudentview) | **GET** forms/{id}/student-view |  |
 | *FormsApi* | [**formListOpenForSubject**](docs/FormsApi.md#formlistopenforsubject) | **GET** forms/subject/{subjectId}/open |  |
@@ -148,6 +155,21 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AuthTwoFAStatus200Response](docs/AuthTwoFAStatus200Response.md)
  - [rs.tapizlms.sdk.generated.models.AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
  - [rs.tapizlms.sdk.generated.models.AuthVerify2faRequest](docs/AuthVerify2faRequest.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentFolderUpdate200Response](docs/DocumentFolderUpdate200Response.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentFolderUpdateRequest](docs/DocumentFolderUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentTree200Response](docs/DocumentTree200Response.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineFoldersInner](docs/DocumentTree200ResponseMineFoldersInner.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdate200Response](docs/DocumentUpdate200Response.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdate200ResponseContent](docs/DocumentUpdate200ResponseContent.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdate200ResponseFooterConfig](docs/DocumentUpdate200ResponseFooterConfig.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdate200ResponseHeaderConfig](docs/DocumentUpdate200ResponseHeaderConfig.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequest](docs/DocumentUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestContent](docs/DocumentUpdateRequestContent.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestFooterConfig](docs/DocumentUpdateRequestFooterConfig.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestHeaderConfig](docs/DocumentUpdateRequestHeaderConfig.md)
+ - [rs.tapizlms.sdk.generated.models.DocumentUpdateRequestPageConfig](docs/DocumentUpdateRequestPageConfig.md)
  - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200Response](docs/FormGetMyResponse200Response.md)
  - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200ResponseAnswersValue](docs/FormGetMyResponse200ResponseAnswersValue.md)
  - [rs.tapizlms.sdk.generated.models.FormGetStudentView200Response](docs/FormGetStudentView200Response.md)

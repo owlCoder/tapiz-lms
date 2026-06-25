@@ -1,0 +1,509 @@
+import { z } from "zod";
+import { defineContract, defineContractRouter } from "../defineContract";
+import { errorEnvelopeSchema } from "../envelopes";
+import {
+  activateSchema,
+  assignAssistantSchema,
+  createAssistantSchema,
+  createChairSchema,
+  createDepartmentSchema,
+  createStudyProgramSchema,
+  departmentIdParamSchema,
+  idParamSchema,
+  studyProgramActivateSchema,
+  unassignAssistantSchema,
+  updateAssistantSchema,
+  updateChairSchema,
+  updateDepartmentSchema,
+} from "../../schemas/faculty-manager/facultyManagerSchemas";
+import {
+  assistantDetailSchema,
+  assistantListItemSchema,
+  chairSchema,
+  departmentSchema,
+  facultyKpiSummarySchema,
+  facultyManagerProfileSchema,
+  messageOnlyResultSchema,
+  studentSchema,
+  studyProgramSchema,
+} from "./facultyManagerResponses";
+
+const commonErrorResponses = {
+  400: { json: errorEnvelopeSchema },
+  401: { json: errorEnvelopeSchema },
+  403: { json: errorEnvelopeSchema },
+  500: { json: errorEnvelopeSchema },
+} as const;
+
+// ── Profile ─────────────────────────────────────────────────────────────────
+
+export const fmGetProfileContract = defineContract({
+  operationId: "fmGetProfile",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/me",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: facultyManagerProfileSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Departments ─────────────────────────────────────────────────────────────
+
+export const fmGetDepartmentsContract = defineContract({
+  operationId: "fmGetDepartments",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/departments",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(departmentSchema) },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmCreateDepartmentContract = defineContract({
+  operationId: "fmCreateDepartment",
+  tags: ["faculty-manager"],
+  method: "post",
+  path: "/departments",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: createDepartmentSchema, contentType: "application/json" },
+  responses: {
+    201: { json: departmentSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmUpdateDepartmentContract = defineContract({
+  operationId: "fmUpdateDepartment",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/departments/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: updateDepartmentSchema, contentType: "application/json" },
+  responses: {
+    200: { json: departmentSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmDeleteDepartmentContract = defineContract({
+  operationId: "fmDeleteDepartment",
+  tags: ["faculty-manager"],
+  method: "delete",
+  path: "/departments/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Chairs ──────────────────────────────────────────────────────────────────
+
+export const fmGetChairsContract = defineContract({
+  operationId: "fmGetChairs",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/departments/:deptId/chairs",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: departmentIdParamSchema },
+  responses: {
+    200: { json: z.array(chairSchema) },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmCreateChairContract = defineContract({
+  operationId: "fmCreateChair",
+  tags: ["faculty-manager"],
+  method: "post",
+  path: "/chairs",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: createChairSchema, contentType: "application/json" },
+  responses: {
+    201: { json: chairSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmUpdateChairContract = defineContract({
+  operationId: "fmUpdateChair",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/chairs/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: updateChairSchema, contentType: "application/json" },
+  responses: {
+    200: { json: chairSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmDeleteChairContract = defineContract({
+  operationId: "fmDeleteChair",
+  tags: ["faculty-manager"],
+  method: "delete",
+  path: "/chairs/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmAssignAssistantToChairContract = defineContract({
+  operationId: "fmAssignAssistantToChair",
+  tags: ["faculty-manager"],
+  method: "post",
+  path: "/chairs/:id/assign-assistant",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: assignAssistantSchema, contentType: "application/json" },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmUnassignAssistantFromChairContract = defineContract({
+  operationId: "fmUnassignAssistantFromChair",
+  tags: ["faculty-manager"],
+  method: "post",
+  path: "/chairs/:id/unassign-assistant",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: unassignAssistantSchema, contentType: "application/json" },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Assistants ──────────────────────────────────────────────────────────────
+
+export const fmGetAssistantsContract = defineContract({
+  operationId: "fmGetAssistants",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/assistants",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(assistantListItemSchema) },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmGetAssistantByIdContract = defineContract({
+  operationId: "fmGetAssistantById",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/assistants/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: assistantDetailSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmCreateAssistantContract = defineContract({
+  operationId: "fmCreateAssistant",
+  tags: ["faculty-manager"],
+  method: "post",
+  path: "/assistants",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: createAssistantSchema, contentType: "application/json" },
+  responses: {
+    201: { json: assistantDetailSchema },
+    409: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmUpdateAssistantContract = defineContract({
+  operationId: "fmUpdateAssistant",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/assistants/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: updateAssistantSchema, contentType: "application/json" },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmActivateAssistantContract = defineContract({
+  operationId: "fmActivateAssistant",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/assistants/:id/activate",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Students ────────────────────────────────────────────────────────────────
+
+export const fmGetStudentsContract = defineContract({
+  operationId: "fmGetStudents",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/students",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(studentSchema) },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmGetPendingStudentsContract = defineContract({
+  operationId: "fmGetPendingStudents",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/students/pending",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(studentSchema) },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmGetStudentByIdContract = defineContract({
+  operationId: "fmGetStudentById",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/students/:id",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: studentSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmActivateStudentContract = defineContract({
+  operationId: "fmActivateStudent",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/students/:id/activate",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: activateSchema, contentType: "application/json" },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmApproveStudentContract = defineContract({
+  operationId: "fmApproveStudent",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/students/:id/approve",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema },
+  responses: {
+    200: { json: messageOnlyResultSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Study programs ────────────────────────────────────────────────────────────
+
+export const fmGetStudyProgramsContract = defineContract({
+  operationId: "fmGetStudyPrograms",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/study-programs",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: z.array(studyProgramSchema) },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmCreateStudyProgramContract = defineContract({
+  operationId: "fmCreateStudyProgram",
+  tags: ["faculty-manager"],
+  method: "post",
+  path: "/study-programs",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: createStudyProgramSchema, contentType: "application/json" },
+  responses: {
+    201: { json: studyProgramSchema },
+    ...commonErrorResponses,
+  },
+});
+
+export const fmSetStudyProgramActiveContract = defineContract({
+  operationId: "fmSetStudyProgramActive",
+  tags: ["faculty-manager"],
+  method: "patch",
+  path: "/study-programs/:id/activate",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, body: studyProgramActivateSchema, contentType: "application/json" },
+  responses: {
+    200: { json: studyProgramSchema },
+    404: { json: errorEnvelopeSchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Analytics ─────────────────────────────────────────────────────────────────
+// NOTE: owned by faculty-manager's own router (facultyManagerRoutes.ts), not a separate
+// "analytics" domain — mounted here, not under any analytics contract manifest.
+
+export const fmGetAnalyticsKpiContract = defineContract({
+  operationId: "fmGetAnalyticsKpi",
+  tags: ["faculty-manager"],
+  method: "get",
+  path: "/analytics/kpi",
+  security: { type: "bearer", roles: ["faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: facultyKpiSummarySchema },
+    ...commonErrorResponses,
+  },
+});
+
+// ── Per-sub-router manifests ─────────────────────────────────────────────────
+// The handwritten faculty-manager router was already split into 4 sub-router files
+// (department/chair, assistant, student, study-program) plus the top-level profile+analytics
+// routes, each mounted via `r.route("/", createFmXxxRouter(...))`. `mountContractRouter` requires
+// a full handler map per manifest, so each sub-router gets its own manifest + own
+// `mountContractRouter` call (same as every other migrated domain), rather than one combined
+// manifest that would force a single 25-handler god-file. `prefix` is identical (`/faculty-manager`)
+// on all five — they all mount under the same parent path, matching today's `r.route("/", ...)`.
+
+export const facultyManagerCoreContractManifest = defineContractRouter({
+  prefix: "/faculty-manager",
+  routes: [fmGetProfileContract, fmGetAnalyticsKpiContract],
+});
+
+export const fmDepartmentContractManifest = defineContractRouter({
+  prefix: "/faculty-manager",
+  routes: [
+    fmGetDepartmentsContract,
+    fmCreateDepartmentContract,
+    fmUpdateDepartmentContract,
+    fmDeleteDepartmentContract,
+    fmGetChairsContract,
+    fmCreateChairContract,
+    fmUpdateChairContract,
+    fmDeleteChairContract,
+    fmAssignAssistantToChairContract,
+    fmUnassignAssistantFromChairContract,
+  ],
+});
+
+export const fmAssistantContractManifest = defineContractRouter({
+  prefix: "/faculty-manager",
+  routes: [
+    fmGetAssistantsContract,
+    fmGetAssistantByIdContract,
+    fmCreateAssistantContract,
+    fmUpdateAssistantContract,
+    fmActivateAssistantContract,
+  ],
+});
+
+export const fmStudentContractManifest = defineContractRouter({
+  prefix: "/faculty-manager",
+  routes: [
+    fmGetStudentsContract,
+    fmGetPendingStudentsContract,
+    fmGetStudentByIdContract,
+    fmActivateStudentContract,
+    fmApproveStudentContract,
+  ],
+});
+
+export const fmStudyProgramContractManifest = defineContractRouter({
+  prefix: "/faculty-manager",
+  routes: [fmGetStudyProgramsContract, fmCreateStudyProgramContract, fmSetStudyProgramActiveContract],
+});
+
+/** Convenience aggregate (test-only / introspection) — NOT mounted as a single router; see the 5 manifests above for actual mounting. */
+export const facultyManagerAllContracts = [
+  ...facultyManagerCoreContractManifest.routes,
+  ...fmDepartmentContractManifest.routes,
+  ...fmAssistantContractManifest.routes,
+  ...fmStudentContractManifest.routes,
+  ...fmStudyProgramContractManifest.routes,
+];

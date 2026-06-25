@@ -1,66 +1,57 @@
 import { Hono } from "hono";
 import type { IDocumentFolderService } from "../../../Domain/services/documents/IDocumentFolderService";
-import { authenticate, authorize } from "../../middleware/auth";
-import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams } from "../../middleware/validate";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  createFolderSchema,
-  folderIdParamSchema,
-  folderShareParamSchema,
-  moveFolderSchema,
-  shareFolderSchema,
-  updateFolderSchema,
-} from "../../schemas/documentSchemas";
+  documentFolderCreateContract,
+  documentFolderDeleteContract,
+  documentFolderMoveContract,
+  documentFolderShareContract,
+  documentFolderUnshareContract,
+  documentFolderUpdateContract,
+  documentFoldersContractManifest,
+} from "../../contracts/documents/documentFoldersContracts";
 
 export function createDocumentFolderRouter(folderService: IDocumentFolderService): Hono {
   const r = new Hono();
 
-  r.use("*", authenticate, authorize("assistant"), requireFeature("documents"));
+  mountContractRouter(r, documentFoldersContractManifest, {
+    documentFolderCreate: async (c, { body }) => {
+      const result = await folderService.create(c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentFolderCreateContract, 201, result.value);
+    },
 
-  r.post("/", async (c) => {
-    const body = await parseBody(c, createFolderSchema);
-    const result = await folderService.create(c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    documentFolderUpdate: async (c, { params, body }) => {
+      const result = await folderService.update(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentFolderUpdateContract, 200, result.value);
+    },
 
-  r.patch("/:id", async (c) => {
-    const { id } = parseParams(c, folderIdParamSchema);
-    const body = await parseBody(c, updateFolderSchema);
-    const result = await folderService.update(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentFolderMove: async (c, { params, body }) => {
+      const result = await folderService.move(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentFolderMoveContract, 200, result.value);
+    },
 
-  r.post("/:id/move", async (c) => {
-    const { id } = parseParams(c, folderIdParamSchema);
-    const body = await parseBody(c, moveFolderSchema);
-    const result = await folderService.move(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentFolderDelete: async (c, { params }) => {
+      const result = await folderService.delete(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentFolderDeleteContract, 200, { ok: true });
+    },
 
-  r.delete("/:id", async (c) => {
-    const { id } = parseParams(c, folderIdParamSchema);
-    const result = await folderService.delete(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
-  });
+    documentFolderShare: async (c, { params, body }) => {
+      const result = await folderService.share(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentFolderShareContract, 201, { ok: true });
+    },
 
-  r.post("/:id/shares", async (c) => {
-    const { id } = parseParams(c, folderIdParamSchema);
-    const body = await parseBody(c, shareFolderSchema);
-    const result = await folderService.share(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true }, 201);
-  });
-
-  r.delete("/:id/shares/:assistantId", async (c) => {
-    const { id, assistantId } = parseParams(c, folderShareParamSchema);
-    const result = await folderService.unshare(id, c.get("user").sub, assistantId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
+    documentFolderUnshare: async (c, { params }) => {
+      const result = await folderService.unshare(params.id, c.get("user").sub, params.assistantId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentFolderUnshareContract, 200, { ok: true });
+    },
   });
 
   return r;

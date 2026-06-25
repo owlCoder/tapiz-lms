@@ -1,0 +1,329 @@
+import { defineContract, defineContractRouter } from "../defineContract";
+import { errorEnvelopeSchema } from "../envelopes";
+import {
+  acquireLeaseSchema,
+  createDocumentSchema,
+  documentIdParamSchema,
+  documentShareParamSchema,
+  duplicateDocumentSchema,
+  moveDocumentSchema,
+  refreshLeaseSchema,
+  releaseLeaseSchema,
+  shareDocumentSchema,
+  subjectIdParamSchema,
+  updateDocumentSchema,
+} from "../../schemas/documentSchemas";
+import {
+  documentLeaseSchema,
+  documentSchema,
+  documentShareListSchema,
+  documentTreeSchema,
+  okResultSchema,
+  sharedUnseenCountSchema,
+} from "./documentsResponses";
+
+// --- shared badge (static paths before :id) ---
+
+export const documentUnseenCountContract = defineContract({
+  operationId: "documentUnseenCount",
+  tags: ["documents"],
+  method: "get",
+  path: "/shared/unseen-count",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript", "android"],
+  request: {},
+  responses: {
+    200: { json: sharedUnseenCountSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentMarkSharesSeenContract = defineContract({
+  operationId: "documentMarkSharesSeen",
+  tags: ["documents"],
+  method: "post",
+  path: "/shared/seen",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript", "android"],
+  request: {},
+  responses: {
+    200: { json: okResultSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentTreeContract = defineContract({
+  operationId: "documentTree",
+  tags: ["documents"],
+  method: "get",
+  path: "/subject/:subjectId/tree",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript", "android"],
+  request: { params: subjectIdParamSchema },
+  responses: {
+    200: { json: documentTreeSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentCreateContract = defineContract({
+  operationId: "documentCreate",
+  tags: ["documents"],
+  method: "post",
+  path: "/",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { body: createDocumentSchema, contentType: "application/json" },
+  responses: {
+    201: { json: documentSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentGetByIdContract = defineContract({
+  operationId: "documentGetById",
+  tags: ["documents"],
+  method: "get",
+  path: "/:id",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema },
+  responses: {
+    200: { json: documentSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentUpdateContract = defineContract({
+  operationId: "documentUpdate",
+  tags: ["documents"],
+  method: "patch",
+  path: "/:id",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript", "android"],
+  request: { params: documentIdParamSchema, body: updateDocumentSchema, contentType: "application/json" },
+  responses: {
+    200: { json: documentSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentDeleteContract = defineContract({
+  operationId: "documentDelete",
+  tags: ["documents"],
+  method: "delete",
+  path: "/:id",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript", "android"],
+  request: { params: documentIdParamSchema },
+  responses: {
+    200: { json: okResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentDuplicateContract = defineContract({
+  operationId: "documentDuplicate",
+  tags: ["documents"],
+  method: "post",
+  path: "/:id/duplicate",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema, body: duplicateDocumentSchema, contentType: "application/json" },
+  responses: {
+    201: { json: documentSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentMoveContract = defineContract({
+  operationId: "documentMove",
+  tags: ["documents"],
+  method: "post",
+  path: "/:id/move",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema, body: moveDocumentSchema, contentType: "application/json" },
+  responses: {
+    200: { json: documentSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+// --- lease ---
+
+export const documentAcquireLeaseContract = defineContract({
+  operationId: "documentAcquireLease",
+  tags: ["documents"],
+  method: "post",
+  path: "/:id/lease",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema, body: acquireLeaseSchema, contentType: "application/json" },
+  responses: {
+    200: { json: documentLeaseSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentRefreshLeaseContract = defineContract({
+  operationId: "documentRefreshLease",
+  tags: ["documents"],
+  method: "patch",
+  path: "/:id/lease",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema, body: refreshLeaseSchema, contentType: "application/json" },
+  responses: {
+    200: { json: documentLeaseSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentReleaseLeaseContract = defineContract({
+  operationId: "documentReleaseLease",
+  tags: ["documents"],
+  method: "delete",
+  path: "/:id/lease",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema, body: releaseLeaseSchema, contentType: "application/json" },
+  responses: {
+    200: { json: okResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+// --- shares ---
+
+export const documentGetSharesContract = defineContract({
+  operationId: "documentGetShares",
+  tags: ["documents"],
+  method: "get",
+  path: "/:id/shares",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema },
+  responses: {
+    200: { json: documentShareListSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentShareContract = defineContract({
+  operationId: "documentShare",
+  tags: ["documents"],
+  method: "post",
+  path: "/:id/shares",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentIdParamSchema, body: shareDocumentSchema, contentType: "application/json" },
+  responses: {
+    201: { json: okResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentUnshareContract = defineContract({
+  operationId: "documentUnshare",
+  tags: ["documents"],
+  method: "delete",
+  path: "/:id/shares/:assistantId",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: ["documents"],
+  clientTargets: ["typescript"],
+  request: { params: documentShareParamSchema },
+  responses: {
+    200: { json: okResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+export const documentsContractManifest = defineContractRouter({
+  prefix: "/documents",
+  routes: [
+    documentUnseenCountContract,
+    documentMarkSharesSeenContract,
+    documentTreeContract,
+    documentCreateContract,
+    documentGetByIdContract,
+    documentUpdateContract,
+    documentDeleteContract,
+    documentDuplicateContract,
+    documentMoveContract,
+    documentAcquireLeaseContract,
+    documentRefreshLeaseContract,
+    documentReleaseLeaseContract,
+    documentGetSharesContract,
+    documentShareContract,
+    documentUnshareContract,
+  ],
+});
