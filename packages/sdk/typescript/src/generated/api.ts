@@ -15,6 +15,7 @@
 
 
 export * from './api/activity-log-api';
+export * from './api/admin-api';
 export * from './api/assistants-api';
 export * from './api/attendance-api';
 export * from './api/audit-api';
@@ -25,6 +26,7 @@ export * from './api/drafts-api';
 export * from './api/faculty-manager-api';
 export * from './api/forms-api';
 export * from './api/institutions-api';
+export * from './api/knowledge-api';
 export * from './api/license-api';
 export * from './api/materials-api';
 export * from './api/news-api';

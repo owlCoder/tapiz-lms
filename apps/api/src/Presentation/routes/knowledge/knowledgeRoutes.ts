@@ -13,8 +13,16 @@ import { sendError } from "../../middleware/errorHandler";
 import { parseParams } from "../../middleware/validate";
 import { parseBody } from "../../middleware/validate";
 import { attemptIdParamSchema, quizSubmitBodySchema, saveDraftBodySchema } from "../../schemas/knowledge/quizSchemas";
-import { tagIdParamSchema, questionIdParamSchema, setQuestionTagsBodySchema, bulkSetQuestionTagsBodySchema, updateTagBodySchema } from "../../schemas/knowledge/bankSchemas";
 import { flushQuizSubmissions } from "../../../Infrastructure/cache/quizSubmitFlush";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import {
+  questionBulkTagsSetContract,
+  questionTagsSetContract,
+  tagContractManifest,
+  tagDeleteContract,
+  tagUpdateContract,
+} from "../../contracts/knowledge/tagContracts";
 
 export function createKnowledgeRouter(
   quizService: IQuizService,
@@ -78,36 +86,36 @@ export function createKnowledgeRouter(
     return c.json(result.value);
   });
 
-  // Tag routes that sit at /knowledge/tags and /knowledge/questions (not under /banks)
+  // Tag routes that sit at /knowledge/tags and /knowledge/questions (not under /banks).
+  // Preserve the legacy `if (tagService)` gate exactly: when no `tagService` is supplied, none of
+  // these 4 routes are registered at all (404, not just unimplemented) — so the manifest is only
+  // mounted in that branch, same as the legacy router never calling `r.patch("/tags/:tagId", ...)`
+  // etc. otherwise.
   if (tagService) {
-    r.patch("/tags/:tagId", authenticate, authorize("assistant"), async (c) => {
-      const { tagId } = parseParams(c, tagIdParamSchema);
-      const body = await parseBody(c, updateTagBodySchema);
-      const result = await tagService.updateTag(tagId, c.get("user").sub, body.name.trim(), body.color);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json(result.value);
-    });
+    mountContractRouter(r, tagContractManifest, {
+      knowledgeTagUpdate: async (c, { params, body }) => {
+        const result = await tagService.updateTag(params.tagId, c.get("user").sub, body.name.trim(), body.color);
+        if (!result.ok) return sendError(c, result.error, result.statusCode);
+        return respond(c, tagUpdateContract, 200, result.value);
+      },
 
-    r.delete("/tags/:tagId", authenticate, authorize("assistant"), async (c) => {
-      const { tagId } = parseParams(c, tagIdParamSchema);
-      const result = await tagService.deleteTag(tagId, c.get("user").sub);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json({ message: "Tag obrisan" });
-    });
+      knowledgeTagDelete: async (c, { params }) => {
+        const result = await tagService.deleteTag(params.tagId, c.get("user").sub);
+        if (!result.ok) return sendError(c, result.error, result.statusCode);
+        return respond(c, tagDeleteContract, 200, { message: "Tag obrisan" });
+      },
 
-    r.put("/questions/bulk-tags", authenticate, authorize("assistant"), async (c) => {
-      const body = await parseBody(c, bulkSetQuestionTagsBodySchema);
-      const result = await tagService.setBulkQuestionTags(body.assignments);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json({ message: "Tagovi postavljeni" });
-    });
+      knowledgeQuestionBulkTagsSet: async (c, { body }) => {
+        const result = await tagService.setBulkQuestionTags(body.assignments);
+        if (!result.ok) return sendError(c, result.error, result.statusCode);
+        return respond(c, questionBulkTagsSetContract, 200, { message: "Tagovi postavljeni" });
+      },
 
-    r.put("/questions/:questionId/tags", authenticate, authorize("assistant"), async (c) => {
-      const { questionId } = parseParams(c, questionIdParamSchema);
-      const body = await parseBody(c, setQuestionTagsBodySchema);
-      const result = await tagService.setQuestionTags(questionId, c.get("user").sub, body.tagIds);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json({ message: "Tagovi postavljeni" });
+      knowledgeQuestionTagsSet: async (c, { params, body }) => {
+        const result = await tagService.setQuestionTags(params.questionId, c.get("user").sub, body.tagIds);
+        if (!result.ok) return sendError(c, result.error, result.statusCode);
+        return respond(c, questionTagsSetContract, 200, { message: "Tagovi postavljeni" });
+      },
     });
   }
 

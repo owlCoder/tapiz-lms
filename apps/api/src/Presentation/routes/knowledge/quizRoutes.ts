@@ -1,21 +1,32 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "../../middleware/auth";
-import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
+import { parseParams, parseQuery } from "../../middleware/validate";
 import type { IQuizService } from "../../../Domain/services/knowledge/IQuizService";
-import {
-  createQuizBodySchema,
-  quizIdParamSchema,
-  updateQuizBodySchema,
-} from "../../schemas/knowledge/quizSchemas";
+import { quizIdParamSchema } from "../../schemas/knowledge/quizSchemas";
 import { pageQuerySchema, subjectIdParamSchema } from "../../schemas/knowledge/bankSchemas";
 import { flushQuizSubmissions, backfillScoreCellsForQuiz } from "../../../Infrastructure/cache/quizSubmitFlush";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import {
+  quizContractManifest,
+  quizCreateContract,
+  quizDeleteContract,
+  quizDetailContract,
+  quizQuestionStatsContract,
+  quizResultsContract,
+  quizSyncGradesContract,
+  quizUpdateContract,
+} from "../../contracts/knowledge/quizContracts";
 
 export function createQuizRouter(quizService: IQuizService): Hono {
   const r = new Hono();
 
-  // GET /knowledge/quizzes/subject/:subjectId
+  // GET /knowledge/quizzes/subject/:subjectId — NOT migrated to the contract pattern: the
+  // response shape branches between a hand-rolled paged-and-filtered shape (student) and
+  // `quizService.getQuizzesPaged`'s `PageResult` shape (everyone else). A single `respond()`
+  // descriptor per status can't express that branch safely without risking a shape mismatch,
+  // so this stays on the legacy hand-written handler. See migration report for details.
   r.get("/subject/:subjectId", authenticate, async (c) => {
     const user = c.get("user");
     const { subjectId } = parseParams(c, subjectIdParamSchema);
@@ -47,49 +58,6 @@ export function createQuizRouter(quizService: IQuizService): Hono {
     return c.json(result.value);
   });
 
-  // GET /knowledge/quizzes/:quizId
-  r.get("/:quizId", authenticate, async (c) => {
-    const { quizId } = parseParams(c, quizIdParamSchema);
-    const result = await quizService.getQuizDetail(quizId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  // POST /knowledge/quizzes/subject/:subjectId
-  r.post("/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("quizzes"), async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const body = await parseBody(c, createQuizBodySchema);
-
-    const result = await quizService.createQuiz(c.get("user").sub, subjectId, {
-      ...body,
-      scoreColumnId: body.scoreColumnId ?? undefined,
-      penaltyPercent: body.penaltyPercent ?? undefined,
-      drawCount: body.drawCount ?? undefined,
-      showDetailedResults: body.showDetailedResults ?? undefined,
-    });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
-
-  // PATCH /knowledge/quizzes/:quizId
-  r.patch("/:quizId", authenticate, authorize("assistant"), async (c) => {
-    const { quizId } = parseParams(c, quizIdParamSchema);
-    const body = await parseBody(c, updateQuizBodySchema);
-
-    const result = await quizService.updateQuiz(c.get("user").sub, quizId, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  // DELETE /knowledge/quizzes/:quizId
-  r.delete("/:quizId", authenticate, authorize("assistant"), async (c) => {
-    const { quizId } = parseParams(c, quizIdParamSchema);
-
-    const result = await quizService.deleteQuiz(c.get("user").sub, quizId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Kviz obrisan" });
-  });
-
   // Drain the quiz-submit buffer on demand so the assistant sees just-submitted results without
   // waiting for the periodic cron. Global + lock-guarded (no-op if a flush is already running),
   // and best-effort: a flush failure must not block viewing results — the cron is the safety net.
@@ -97,42 +65,67 @@ export function createQuizRouter(quizService: IQuizService): Hono {
     try { await flushQuizSubmissions(true); } catch { /* cron will catch up */ }
   };
 
-  // GET /knowledge/quizzes/:quizId/results
-  r.get("/:quizId/results", authenticate, authorize("assistant"), async (c) => {
-    const { quizId } = parseParams(c, quizIdParamSchema);
-    await drainBufferBeforeRead();
-    const result = await quizService.getResults(quizId, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    // Ownership is enforced by getResults above. Now reconcile the score sheet from submitted
-    // attempts so grades land even for submissions that flushed before the score-cell write was
-    // correct, or students added to the sheet later. Idempotent, best-effort.
-    try { await backfillScoreCellsForQuiz(quizId); } catch { /* non-fatal */ }
-    return c.json(result.value);
+  mountContractRouter(r, quizContractManifest, {
+    knowledgeQuizDetail: async (c, { params }) => {
+      const result = await quizService.getQuizDetail(params.quizId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizDetailContract, 200, result.value);
+    },
+
+    knowledgeQuizCreate: async (c, { params, body }) => {
+      const result = await quizService.createQuiz(c.get("user").sub, params.subjectId, {
+        ...body,
+        scoreColumnId: body.scoreColumnId ?? undefined,
+        penaltyPercent: body.penaltyPercent ?? undefined,
+        drawCount: body.drawCount ?? undefined,
+        showDetailedResults: body.showDetailedResults ?? undefined,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizCreateContract, 201, result.value);
+    },
+
+    knowledgeQuizUpdate: async (c, { params, body }) => {
+      const result = await quizService.updateQuiz(c.get("user").sub, params.quizId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizUpdateContract, 200, result.value);
+    },
+
+    knowledgeQuizDelete: async (c, { params }) => {
+      const result = await quizService.deleteQuiz(c.get("user").sub, params.quizId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizDeleteContract, 200, { message: "Kviz obrisan" });
+    },
+
+    knowledgeQuizResults: async (c, { params }) => {
+      await drainBufferBeforeRead();
+      const result = await quizService.getResults(params.quizId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      // Ownership is enforced by getResults above. Now reconcile the score sheet from submitted
+      // attempts so grades land even for submissions that flushed before the score-cell write was
+      // correct, or students added to the sheet later. Idempotent, best-effort.
+      try { await backfillScoreCellsForQuiz(params.quizId); } catch { /* non-fatal */ }
+      return respond(c, quizResultsContract, 200, result.value);
+    },
+
+    knowledgeQuizSyncGrades: async (c, { params }) => {
+      // Ownership: getResults returns FORBIDDEN for non-owners; reuse it as the guard.
+      const owner = await quizService.getResults(params.quizId, c.get("user").sub);
+      if (!owner.ok) return sendError(c, owner.error, owner.statusCode);
+      await drainBufferBeforeRead();
+      const { written } = await backfillScoreCellsForQuiz(params.quizId);
+      return respond(c, quizSyncGradesContract, 200, { written });
+    },
+
+    knowledgeQuizQuestionStats: async (c, { params }) => {
+      await drainBufferBeforeRead();
+      const result = await quizService.getQuestionStats(params.quizId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, quizQuestionStatsContract, 200, result.value);
+    },
   });
 
-  // POST /knowledge/quizzes/:quizId/sync-grades
-  // Manually re-sync this quiz's submitted scores into the score sheet (drain buffer + backfill).
-  // Useful when an assistant wants grades in the sheet immediately without waiting for the cron.
-  r.post("/:quizId/sync-grades", authenticate, authorize("assistant"), async (c) => {
-    const { quizId } = parseParams(c, quizIdParamSchema);
-    // Ownership: getResults returns FORBIDDEN for non-owners; reuse it as the guard.
-    const owner = await quizService.getResults(quizId, c.get("user").sub);
-    if (!owner.ok) return sendError(c, owner.error, owner.statusCode);
-    await drainBufferBeforeRead();
-    const { written } = await backfillScoreCellsForQuiz(quizId);
-    return c.json({ written });
-  });
-
-  // GET /knowledge/quizzes/:quizId/question-stats
-  r.get("/:quizId/question-stats", authenticate, authorize("assistant"), async (c) => {
-    const { quizId } = parseParams(c, quizIdParamSchema);
-    await drainBufferBeforeRead();
-    const result = await quizService.getQuestionStats(quizId, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  // POST /knowledge/quizzes/:quizId/start
+  // POST /knowledge/quizzes/:quizId/start — NOT migrated: student attempt flow, directly
+  // consumed by the Android app (`TapizApi.kt:162` `POST knowledge/quizzes/{quizId}/start`).
   r.post("/:quizId/start", authenticate, authorize("student"), async (c) => {
     const { quizId } = parseParams(c, quizIdParamSchema);
     const result = await quizService.startAttempt(quizId, c.get("user").sub);
@@ -140,7 +133,8 @@ export function createQuizRouter(quizService: IQuizService): Hono {
     return c.json(result.value, 201);
   });
 
-  // GET /knowledge/quizzes/:quizId/my-attempts
+  // GET /knowledge/quizzes/:quizId/my-attempts — NOT migrated: student attempt flow, directly
+  // consumed by the Android app (`TapizApi.kt:165` `GET knowledge/quizzes/{quizId}/my-attempts`).
   r.get("/:quizId/my-attempts", authenticate, authorize("student"), async (c) => {
     const { quizId } = parseParams(c, quizIdParamSchema);
     const result = await quizService.getMyAttempts(quizId, c.get("user").sub);
