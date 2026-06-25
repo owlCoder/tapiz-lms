@@ -46,7 +46,6 @@ import rs.tapizlms.app.data.model.TwoFactorStatus
 import rs.tapizlms.app.data.model.University
 import rs.tapizlms.app.data.model.UpdateStudentProfileRequest
 import rs.tapizlms.app.data.model.StudentProfile
-import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.model.Verify2faRequest
 
 /**
@@ -107,14 +106,8 @@ interface TapizApi {
     suspend fun deactivateAccount(@Body body: DeactivateAccountRequest): MessageResponse
 
     // ---- Subjects ----
-    @GET("subjects/enrolled")
-    suspend fun enrolledSubjects(): List<Subject>
-
-    @GET("subjects/browsable")
-    suspend fun browsableSubjects(): List<Subject>
-
-    @POST("subjects/{id}/self-enroll")
-    suspend fun selfEnroll(@Path("id") subjectId: Int): MessageResponse
+    // enrolledSubjects()/browsableSubjects()/selfEnroll() migrated to the generated SubjectsApi —
+    // see StudentRepository.
 
     // ---- Materials ----
     // materials() (grouped list) migrated to the generated MaterialsApi — see StudentRepository.

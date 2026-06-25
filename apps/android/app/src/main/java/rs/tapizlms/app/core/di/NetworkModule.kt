@@ -23,6 +23,7 @@ import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
 import rs.tapizlms.sdk.generated.apis.PostsApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
+import rs.tapizlms.sdk.generated.apis.SubjectsApi
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -143,4 +144,12 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideMaterialsApi(retrofit: Retrofit): MaterialsApi = retrofit.create(MaterialsApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract subject domain — subjectGetEnrolled/
+    // subjectGetBrowsable/subjectSelfEnroll only, the assistant-management operations have no
+    // current Android consumer) — same Retrofit instance as the rest of the app, no second HTTP
+    // runtime.
+    @Provides
+    @Singleton
+    fun provideSubjectsApi(retrofit: Retrofit): SubjectsApi = retrofit.create(SubjectsApi::class.java)
 }
