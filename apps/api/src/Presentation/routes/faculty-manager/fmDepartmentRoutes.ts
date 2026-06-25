@@ -2,117 +2,109 @@ import { Hono } from "hono";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import { parseBody, parseParams } from "../../middleware/validate";
 import type { IFacultyManagerService } from "../../../Domain/services/facultyManager/IFacultyManagerService";
 import type { IAuditService } from "../../../Domain/services/audit/IAuditService";
 import { logRouteAudit } from "../shared/auditRouteHelper";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  createDepartmentSchema, updateDepartmentSchema,
-  createChairSchema, updateChairSchema,
-  assignAssistantSchema, unassignAssistantSchema,
-  idParamSchema, departmentIdParamSchema,
-} from "../../schemas/faculty-manager/facultyManagerSchemas";
+  fmAssignAssistantToChairContract,
+  fmCreateChairContract,
+  fmCreateDepartmentContract,
+  fmDeleteChairContract,
+  fmDeleteDepartmentContract,
+  fmDepartmentContractManifest,
+  fmGetChairsContract,
+  fmGetDepartmentsContract,
+  fmUnassignAssistantFromChairContract,
+  fmUpdateChairContract,
+  fmUpdateDepartmentContract,
+} from "../../contracts/facultyManager/facultyManagerContracts";
 
 export function createFmDepartmentRouter(fmService: IFacultyManagerService, auditService?: IAuditService): Hono {
   const r = new Hono();
 
-  // ── Departments ─────────────────────────────────────────────────────────────
+  mountContractRouter(r, fmDepartmentContractManifest, {
+    fmGetDepartments: async (c) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.getDepartments(facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmGetDepartmentsContract, 200, result.value);
+    },
 
-  r.get("/departments", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const result = await fmService.getDepartments(facultyId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    fmCreateDepartment: async (c, { body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.createDepartment(facultyId, body.name, body.shortName);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      await logRouteAudit(c, auditService, { facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
+      return respond(c, fmCreateDepartmentContract, 201, result.value);
+    },
 
-  r.post("/departments", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const body = await parseBody(c, createDepartmentSchema);
-    const result = await fmService.createDepartment(facultyId, body.name, body.shortName);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    await logRouteAudit(c, auditService, { facultyId, action: "department_created", entityType: "department", entityId: result.value.id });
-    return c.json(result.value, 201);
-  });
+    fmUpdateDepartment: async (c, { params, body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.updateDepartment(params.id, facultyId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmUpdateDepartmentContract, 200, result.value);
+    },
 
-  r.patch("/departments/:id", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const { id } = parseParams(c, idParamSchema);
-    const body = await parseBody(c, updateDepartmentSchema);
-    const result = await fmService.updateDepartment(id, facultyId, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    fmDeleteDepartment: async (c, { params }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.deleteDepartment(params.id, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmDeleteDepartmentContract, 200, { message: "Departman obrisan" });
+    },
 
-  r.delete("/departments/:id", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const { id } = parseParams(c, idParamSchema);
-    const result = await fmService.deleteDepartment(id, facultyId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Departman obrisan" });
-  });
+    fmGetChairs: async (c, { params }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.getChairs(params.deptId, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmGetChairsContract, 200, result.value);
+    },
 
-  // ── Chairs ──────────────────────────────────────────────────────────────────
+    fmCreateChair: async (c, { body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.createChair(body.departmentId, facultyId, body.name, body.shortName);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmCreateChairContract, 201, result.value);
+    },
 
-  r.get("/departments/:deptId/chairs", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const { deptId } = parseParams(c, departmentIdParamSchema);
-    const result = await fmService.getChairs(deptId, facultyId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    fmUpdateChair: async (c, { params, body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.updateChair(params.id, facultyId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmUpdateChairContract, 200, result.value);
+    },
 
-  r.post("/chairs", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const body = await parseBody(c, createChairSchema);
-    const result = await fmService.createChair(body.departmentId, facultyId, body.name, body.shortName);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    fmDeleteChair: async (c, { params }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.deleteChair(params.id, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmDeleteChairContract, 200, { message: "Katedra obrisana" });
+    },
 
-  r.patch("/chairs/:id", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const { id } = parseParams(c, idParamSchema);
-    const body = await parseBody(c, updateChairSchema);
-    const result = await fmService.updateChair(id, facultyId, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    fmAssignAssistantToChair: async (c, { params, body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.assignAssistantToChair(body.assistantId, facultyId, params.id, body.departmentId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmAssignAssistantToChairContract, 200, { message: "Asistent dodeljen katedri" });
+    },
 
-  r.delete("/chairs/:id", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const { id } = parseParams(c, idParamSchema);
-    const result = await fmService.deleteChair(id, facultyId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Katedra obrisana" });
-  });
-
-  // ── Chair assistant assignment ───────────────────────────────────────────────
-
-  r.post("/chairs/:id/assign-assistant", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const { id: chairId } = parseParams(c, idParamSchema);
-    const body = await parseBody(c, assignAssistantSchema);
-    const result = await fmService.assignAssistantToChair(body.assistantId, facultyId, chairId, body.departmentId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Asistent dodeljen katedri" });
-  });
-
-  r.post("/chairs/:id/unassign-assistant", async (c) => {
-    const facultyId = c.get("user").facultyId;
-    if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
-    const body = await parseBody(c, unassignAssistantSchema);
-    const result = await fmService.assignAssistantToChair(body.assistantId, facultyId, null, null);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Asistent uklonjen sa katedre" });
+    fmUnassignAssistantFromChair: async (c, { body }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await fmService.assignAssistantToChair(body.assistantId, facultyId, null, null);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, fmUnassignAssistantFromChairContract, 200, { message: "Asistent uklonjen sa katedre" });
+    },
   });
 
   return r;

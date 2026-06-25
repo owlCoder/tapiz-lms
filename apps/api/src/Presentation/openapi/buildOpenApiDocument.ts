@@ -27,6 +27,15 @@ import { attendanceContractManifest } from "../contracts/attendance/attendanceCo
 import { scoreSheetContractManifest } from "../contracts/scoresheet/scoreSheetContracts";
 import { bulkGradeImportContractManifest } from "../contracts/scoresheet/bulkGradeImportContracts";
 import { scoresheetVersionContractManifest } from "../contracts/scoresheet/scoresheetVersionContracts";
+import { documentsContractManifest } from "../contracts/documents/documentsContracts";
+import { documentFoldersContractManifest } from "../contracts/documents/documentFoldersContracts";
+import {
+  facultyManagerCoreContractManifest,
+  fmDepartmentContractManifest,
+  fmAssistantContractManifest,
+  fmStudentContractManifest,
+  fmStudyProgramContractManifest,
+} from "../contracts/facultyManager/facultyManagerContracts";
 
 /**
  * Source of truth = the list of imported contract manifests below. As more domains migrate
@@ -67,6 +76,13 @@ const MANIFESTS: readonly ContractManifest[] = [
   scoreSheetContractManifest,
   bulkGradeImportContractManifest,
   scoresheetVersionContractManifest,
+  documentsContractManifest,
+  documentFoldersContractManifest,
+  facultyManagerCoreContractManifest,
+  fmDepartmentContractManifest,
+  fmAssistantContractManifest,
+  fmStudentContractManifest,
+  fmStudyProgramContractManifest,
 ];
 
 /** Hono's `:param` path syntax → OpenAPI's `{param}`. */

@@ -1,139 +1,123 @@
 import { Hono } from "hono";
 import type { IDocumentService } from "../../../Domain/services/documents/IDocumentService";
-import { authenticate, authorize } from "../../middleware/auth";
-import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams } from "../../middleware/validate";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  acquireLeaseSchema,
-  createDocumentSchema,
-  documentIdParamSchema,
-  documentShareParamSchema,
-  duplicateDocumentSchema,
-  moveDocumentSchema,
-  refreshLeaseSchema,
-  releaseLeaseSchema,
-  shareDocumentSchema,
-  subjectIdParamSchema,
-  updateDocumentSchema,
-} from "../../schemas/documentSchemas";
+  documentAcquireLeaseContract,
+  documentCreateContract,
+  documentDeleteContract,
+  documentDuplicateContract,
+  documentGetByIdContract,
+  documentGetSharesContract,
+  documentMarkSharesSeenContract,
+  documentMoveContract,
+  documentRefreshLeaseContract,
+  documentReleaseLeaseContract,
+  documentShareContract,
+  documentTreeContract,
+  documentUnseenCountContract,
+  documentUnshareContract,
+  documentUpdateContract,
+  documentsContractManifest,
+} from "../../contracts/documents/documentsContracts";
 
 export function createDocumentRouter(documentService: IDocumentService): Hono {
   const r = new Hono();
 
-  r.use("*", authenticate, authorize("assistant"), requireFeature("documents"));
+  mountContractRouter(r, documentsContractManifest, {
+    // --- shared badge (static paths before :id) ---
+    documentUnseenCount: async (c) => {
+      const result = await documentService.countUnseenShares(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentUnseenCountContract, 200, result.value);
+    },
 
-  // --- shared badge (static paths before :id) ---
-  r.get("/shared/unseen-count", async (c) => {
-    const result = await documentService.countUnseenShares(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentMarkSharesSeen: async (c) => {
+      const result = await documentService.markSharesSeen(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentMarkSharesSeenContract, 200, { ok: true });
+    },
 
-  r.post("/shared/seen", async (c) => {
-    const result = await documentService.markSharesSeen(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
-  });
+    documentTree: async (c, { params }) => {
+      const result = await documentService.getTree(params.subjectId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentTreeContract, 200, result.value);
+    },
 
-  r.get("/subject/:subjectId/tree", async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const result = await documentService.getTree(subjectId, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentCreate: async (c, { body }) => {
+      const result = await documentService.create(c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentCreateContract, 201, result.value);
+    },
 
-  r.post("/", async (c) => {
-    const body = await parseBody(c, createDocumentSchema);
-    const result = await documentService.create(c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    documentGetById: async (c, { params }) => {
+      const result = await documentService.getById(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentGetByIdContract, 200, result.value);
+    },
 
-  r.get("/:id", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const result = await documentService.getById(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentUpdate: async (c, { params, body }) => {
+      const result = await documentService.update(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentUpdateContract, 200, result.value);
+    },
 
-  r.patch("/:id", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const body = await parseBody(c, updateDocumentSchema);
-    const result = await documentService.update(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentDelete: async (c, { params }) => {
+      const result = await documentService.delete(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentDeleteContract, 200, { ok: true });
+    },
 
-  r.delete("/:id", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const result = await documentService.delete(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
-  });
+    documentDuplicate: async (c, { params, body }) => {
+      const result = await documentService.duplicate(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentDuplicateContract, 201, result.value);
+    },
 
-  r.post("/:id/duplicate", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const body = await parseBody(c, duplicateDocumentSchema);
-    const result = await documentService.duplicate(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    documentMove: async (c, { params, body }) => {
+      const result = await documentService.move(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentMoveContract, 200, result.value);
+    },
 
-  r.post("/:id/move", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const body = await parseBody(c, moveDocumentSchema);
-    const result = await documentService.move(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    // --- lease ---
+    documentAcquireLease: async (c, { params, body }) => {
+      const result = await documentService.acquireLease(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentAcquireLeaseContract, 200, result.value);
+    },
 
-  // --- lease ---
-  r.post("/:id/lease", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const body = await parseBody(c, acquireLeaseSchema);
-    const result = await documentService.acquireLease(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentRefreshLease: async (c, { params, body }) => {
+      const result = await documentService.refreshLease(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentRefreshLeaseContract, 200, result.value);
+    },
 
-  r.patch("/:id/lease", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const body = await parseBody(c, refreshLeaseSchema);
-    const result = await documentService.refreshLease(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentReleaseLease: async (c, { params, body }) => {
+      const result = await documentService.releaseLease(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentReleaseLeaseContract, 200, { ok: true });
+    },
 
-  r.delete("/:id/lease", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const body = await parseBody(c, releaseLeaseSchema);
-    const result = await documentService.releaseLease(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
-  });
+    // --- shares ---
+    documentGetShares: async (c, { params }) => {
+      const result = await documentService.getShares(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentGetSharesContract, 200, result.value);
+    },
 
-  // --- shares ---
-  r.get("/:id/shares", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const result = await documentService.getShares(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    documentShare: async (c, { params, body }) => {
+      const result = await documentService.share(params.id, c.get("user").sub, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentShareContract, 201, { ok: true });
+    },
 
-  r.post("/:id/shares", async (c) => {
-    const { id } = parseParams(c, documentIdParamSchema);
-    const body = await parseBody(c, shareDocumentSchema);
-    const result = await documentService.share(id, c.get("user").sub, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true }, 201);
-  });
-
-  r.delete("/:id/shares/:assistantId", async (c) => {
-    const { id, assistantId } = parseParams(c, documentShareParamSchema);
-    const result = await documentService.unshare(id, c.get("user").sub, assistantId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ ok: true });
+    documentUnshare: async (c, { params }) => {
+      const result = await documentService.unshare(params.id, c.get("user").sub, params.assistantId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, documentUnshareContract, 200, { ok: true });
+    },
   });
 
   return r;

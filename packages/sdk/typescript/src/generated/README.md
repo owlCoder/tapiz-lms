@@ -95,10 +95,56 @@ Class | Method | HTTP request | Description
 *BillingApi* | [**billingRegeneratePdf**](docs/BillingApi.md#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | 
 *BillingApi* | [**billingUpdateDraft**](docs/BillingApi.md#billingupdatedraft) | **PUT** /admin/billing/{id} | 
 *BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void | 
+*DocumentsApi* | [**documentAcquireLease**](docs/DocumentsApi.md#documentacquirelease) | **POST** /documents/{id}/lease | 
+*DocumentsApi* | [**documentCreate**](docs/DocumentsApi.md#documentcreate) | **POST** /documents/ | 
+*DocumentsApi* | [**documentDelete**](docs/DocumentsApi.md#documentdelete) | **DELETE** /documents/{id} | 
+*DocumentsApi* | [**documentDuplicate**](docs/DocumentsApi.md#documentduplicate) | **POST** /documents/{id}/duplicate | 
+*DocumentsApi* | [**documentFolderCreate**](docs/DocumentsApi.md#documentfoldercreate) | **POST** /document-folders/ | 
+*DocumentsApi* | [**documentFolderDelete**](docs/DocumentsApi.md#documentfolderdelete) | **DELETE** /document-folders/{id} | 
+*DocumentsApi* | [**documentFolderMove**](docs/DocumentsApi.md#documentfoldermove) | **POST** /document-folders/{id}/move | 
+*DocumentsApi* | [**documentFolderShare**](docs/DocumentsApi.md#documentfoldershare) | **POST** /document-folders/{id}/shares | 
+*DocumentsApi* | [**documentFolderUnshare**](docs/DocumentsApi.md#documentfolderunshare) | **DELETE** /document-folders/{id}/shares/{assistantId} | 
+*DocumentsApi* | [**documentFolderUpdate**](docs/DocumentsApi.md#documentfolderupdate) | **PATCH** /document-folders/{id} | 
+*DocumentsApi* | [**documentGetById**](docs/DocumentsApi.md#documentgetbyid) | **GET** /documents/{id} | 
+*DocumentsApi* | [**documentGetShares**](docs/DocumentsApi.md#documentgetshares) | **GET** /documents/{id}/shares | 
+*DocumentsApi* | [**documentMarkSharesSeen**](docs/DocumentsApi.md#documentmarksharesseen) | **POST** /documents/shared/seen | 
+*DocumentsApi* | [**documentMove**](docs/DocumentsApi.md#documentmove) | **POST** /documents/{id}/move | 
+*DocumentsApi* | [**documentRefreshLease**](docs/DocumentsApi.md#documentrefreshlease) | **PATCH** /documents/{id}/lease | 
+*DocumentsApi* | [**documentReleaseLease**](docs/DocumentsApi.md#documentreleaselease) | **DELETE** /documents/{id}/lease | 
+*DocumentsApi* | [**documentShare**](docs/DocumentsApi.md#documentshare) | **POST** /documents/{id}/shares | 
+*DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** /documents/subject/{subjectId}/tree | 
+*DocumentsApi* | [**documentUnseenCount**](docs/DocumentsApi.md#documentunseencount) | **GET** /documents/shared/unseen-count | 
+*DocumentsApi* | [**documentUnshare**](docs/DocumentsApi.md#documentunshare) | **DELETE** /documents/{id}/shares/{assistantId} | 
+*DocumentsApi* | [**documentUpdate**](docs/DocumentsApi.md#documentupdate) | **PATCH** /documents/{id} | 
 *DraftsApi* | [**draftDelete**](docs/DraftsApi.md#draftdelete) | **DELETE** /drafts/{entityType} | 
 *DraftsApi* | [**draftGet**](docs/DraftsApi.md#draftget) | **GET** /drafts/{entityType} | 
 *DraftsApi* | [**draftList**](docs/DraftsApi.md#draftlist) | **GET** /drafts/ | 
 *DraftsApi* | [**draftSave**](docs/DraftsApi.md#draftsave) | **PUT** /drafts/ | 
+*FacultyManagerApi* | [**fmActivateAssistant**](docs/FacultyManagerApi.md#fmactivateassistant) | **PATCH** /faculty-manager/assistants/{id}/activate | 
+*FacultyManagerApi* | [**fmActivateStudent**](docs/FacultyManagerApi.md#fmactivatestudent) | **PATCH** /faculty-manager/students/{id}/activate | 
+*FacultyManagerApi* | [**fmApproveStudent**](docs/FacultyManagerApi.md#fmapprovestudent) | **PATCH** /faculty-manager/students/{id}/approve | 
+*FacultyManagerApi* | [**fmAssignAssistantToChair**](docs/FacultyManagerApi.md#fmassignassistanttochair) | **POST** /faculty-manager/chairs/{id}/assign-assistant | 
+*FacultyManagerApi* | [**fmCreateAssistant**](docs/FacultyManagerApi.md#fmcreateassistant) | **POST** /faculty-manager/assistants | 
+*FacultyManagerApi* | [**fmCreateChair**](docs/FacultyManagerApi.md#fmcreatechair) | **POST** /faculty-manager/chairs | 
+*FacultyManagerApi* | [**fmCreateDepartment**](docs/FacultyManagerApi.md#fmcreatedepartment) | **POST** /faculty-manager/departments | 
+*FacultyManagerApi* | [**fmCreateStudyProgram**](docs/FacultyManagerApi.md#fmcreatestudyprogram) | **POST** /faculty-manager/study-programs | 
+*FacultyManagerApi* | [**fmDeleteChair**](docs/FacultyManagerApi.md#fmdeletechair) | **DELETE** /faculty-manager/chairs/{id} | 
+*FacultyManagerApi* | [**fmDeleteDepartment**](docs/FacultyManagerApi.md#fmdeletedepartment) | **DELETE** /faculty-manager/departments/{id} | 
+*FacultyManagerApi* | [**fmGetAnalyticsKpi**](docs/FacultyManagerApi.md#fmgetanalyticskpi) | **GET** /faculty-manager/analytics/kpi | 
+*FacultyManagerApi* | [**fmGetAssistantById**](docs/FacultyManagerApi.md#fmgetassistantbyid) | **GET** /faculty-manager/assistants/{id} | 
+*FacultyManagerApi* | [**fmGetAssistants**](docs/FacultyManagerApi.md#fmgetassistants) | **GET** /faculty-manager/assistants | 
+*FacultyManagerApi* | [**fmGetChairs**](docs/FacultyManagerApi.md#fmgetchairs) | **GET** /faculty-manager/departments/{deptId}/chairs | 
+*FacultyManagerApi* | [**fmGetDepartments**](docs/FacultyManagerApi.md#fmgetdepartments) | **GET** /faculty-manager/departments | 
+*FacultyManagerApi* | [**fmGetPendingStudents**](docs/FacultyManagerApi.md#fmgetpendingstudents) | **GET** /faculty-manager/students/pending | 
+*FacultyManagerApi* | [**fmGetProfile**](docs/FacultyManagerApi.md#fmgetprofile) | **GET** /faculty-manager/me | 
+*FacultyManagerApi* | [**fmGetStudentById**](docs/FacultyManagerApi.md#fmgetstudentbyid) | **GET** /faculty-manager/students/{id} | 
+*FacultyManagerApi* | [**fmGetStudents**](docs/FacultyManagerApi.md#fmgetstudents) | **GET** /faculty-manager/students | 
+*FacultyManagerApi* | [**fmGetStudyPrograms**](docs/FacultyManagerApi.md#fmgetstudyprograms) | **GET** /faculty-manager/study-programs | 
+*FacultyManagerApi* | [**fmSetStudyProgramActive**](docs/FacultyManagerApi.md#fmsetstudyprogramactive) | **PATCH** /faculty-manager/study-programs/{id}/activate | 
+*FacultyManagerApi* | [**fmUnassignAssistantFromChair**](docs/FacultyManagerApi.md#fmunassignassistantfromchair) | **POST** /faculty-manager/chairs/{id}/unassign-assistant | 
+*FacultyManagerApi* | [**fmUpdateAssistant**](docs/FacultyManagerApi.md#fmupdateassistant) | **PATCH** /faculty-manager/assistants/{id} | 
+*FacultyManagerApi* | [**fmUpdateChair**](docs/FacultyManagerApi.md#fmupdatechair) | **PATCH** /faculty-manager/chairs/{id} | 
+*FacultyManagerApi* | [**fmUpdateDepartment**](docs/FacultyManagerApi.md#fmupdatedepartment) | **PATCH** /faculty-manager/departments/{id} | 
 *FormsApi* | [**formCreate**](docs/FormsApi.md#formcreate) | **POST** /forms/ | 
 *FormsApi* | [**formDelete**](docs/FormsApi.md#formdelete) | **DELETE** /forms/{id} | 
 *FormsApi* | [**formDeleteResponse**](docs/FormsApi.md#formdeleteresponse) | **DELETE** /forms/{id}/responses/{responseId} | 
@@ -314,10 +360,49 @@ Class | Method | HTTP request | Description
  - [BulkGradeImportCommitRequestRowsInner](docs/BulkGradeImportCommitRequestRowsInner.md)
  - [BulkGradeImportPreview200Response](docs/BulkGradeImportPreview200Response.md)
  - [BulkGradeImportPreview200ResponseRowsInner](docs/BulkGradeImportPreview200ResponseRowsInner.md)
+ - [DocumentAcquireLease200Response](docs/DocumentAcquireLease200Response.md)
+ - [DocumentAcquireLeaseRequest](docs/DocumentAcquireLeaseRequest.md)
+ - [DocumentCreate201Response](docs/DocumentCreate201Response.md)
+ - [DocumentCreate201ResponseContent](docs/DocumentCreate201ResponseContent.md)
+ - [DocumentCreate201ResponseFooterConfig](docs/DocumentCreate201ResponseFooterConfig.md)
+ - [DocumentCreate201ResponseHeaderConfig](docs/DocumentCreate201ResponseHeaderConfig.md)
+ - [DocumentCreate201ResponsePageConfig](docs/DocumentCreate201ResponsePageConfig.md)
+ - [DocumentCreateRequest](docs/DocumentCreateRequest.md)
+ - [DocumentDuplicateRequest](docs/DocumentDuplicateRequest.md)
+ - [DocumentFolderCreate201Response](docs/DocumentFolderCreate201Response.md)
+ - [DocumentFolderCreateRequest](docs/DocumentFolderCreateRequest.md)
+ - [DocumentFolderMoveRequest](docs/DocumentFolderMoveRequest.md)
+ - [DocumentFolderUpdateRequest](docs/DocumentFolderUpdateRequest.md)
+ - [DocumentMoveRequest](docs/DocumentMoveRequest.md)
+ - [DocumentTree200Response](docs/DocumentTree200Response.md)
+ - [DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
+ - [DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
+ - [DocumentTree200ResponseMineFoldersInner](docs/DocumentTree200ResponseMineFoldersInner.md)
+ - [DocumentUpdateRequest](docs/DocumentUpdateRequest.md)
+ - [DocumentUpdateRequestContent](docs/DocumentUpdateRequestContent.md)
+ - [DocumentUpdateRequestFooterConfig](docs/DocumentUpdateRequestFooterConfig.md)
+ - [DocumentUpdateRequestHeaderConfig](docs/DocumentUpdateRequestHeaderConfig.md)
  - [DraftDelete200Response](docs/DraftDelete200Response.md)
  - [DraftGet200Response](docs/DraftGet200Response.md)
  - [DraftList200ResponseInner](docs/DraftList200ResponseInner.md)
  - [DraftSaveRequest](docs/DraftSaveRequest.md)
+ - [FmAssignAssistantToChairRequest](docs/FmAssignAssistantToChairRequest.md)
+ - [FmCreateAssistant201Response](docs/FmCreateAssistant201Response.md)
+ - [FmCreateAssistantRequest](docs/FmCreateAssistantRequest.md)
+ - [FmCreateChairRequest](docs/FmCreateChairRequest.md)
+ - [FmCreateDepartmentRequest](docs/FmCreateDepartmentRequest.md)
+ - [FmCreateStudyProgramRequest](docs/FmCreateStudyProgramRequest.md)
+ - [FmGetAnalyticsKpi200Response](docs/FmGetAnalyticsKpi200Response.md)
+ - [FmGetAnalyticsKpi200ResponseAtRiskStudentsInner](docs/FmGetAnalyticsKpi200ResponseAtRiskStudentsInner.md)
+ - [FmGetAnalyticsKpi200ResponseSubjectActivityInner](docs/FmGetAnalyticsKpi200ResponseSubjectActivityInner.md)
+ - [FmGetAssistants200ResponseInner](docs/FmGetAssistants200ResponseInner.md)
+ - [FmGetChairs200ResponseInner](docs/FmGetChairs200ResponseInner.md)
+ - [FmGetDepartments200ResponseInner](docs/FmGetDepartments200ResponseInner.md)
+ - [FmGetProfile200Response](docs/FmGetProfile200Response.md)
+ - [FmGetStudyPrograms200ResponseInner](docs/FmGetStudyPrograms200ResponseInner.md)
+ - [FmUnassignAssistantFromChairRequest](docs/FmUnassignAssistantFromChairRequest.md)
+ - [FmUpdateAssistantRequest](docs/FmUpdateAssistantRequest.md)
+ - [FmUpdateDepartmentRequest](docs/FmUpdateDepartmentRequest.md)
  - [FormCreate201Response](docs/FormCreate201Response.md)
  - [FormCreateRequest](docs/FormCreateRequest.md)
  - [FormCreateRequestQuestionsInner](docs/FormCreateRequestQuestionsInner.md)
