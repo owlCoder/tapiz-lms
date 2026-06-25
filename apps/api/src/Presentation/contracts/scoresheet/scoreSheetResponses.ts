@@ -56,7 +56,7 @@ export const studentSheetViewSchema = z.object({
 
 /** Mirrors `Domain/dto/scoresheet/SubjectWithSheets.ts`. */
 export const subjectWithSheetsSchema = z.object({
-  subject: z.object({ id: z.int(), name: z.string(), code: z.string(), absenceThreshold: z.number() }),
+  subject: z.object({ id: z.int(), name: z.string(), code: z.string(), absenceThreshold: z.int() }),
   sheets: z.array(z.object({ id: z.int(), name: z.string(), academicYear: z.string() })),
 });
 

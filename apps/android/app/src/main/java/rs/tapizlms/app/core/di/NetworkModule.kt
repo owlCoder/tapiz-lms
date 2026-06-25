@@ -6,6 +6,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.contextual
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -16,6 +18,7 @@ import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
+import rs.tapizlms.sdk.generated.apis.FormsApi
 import rs.tapizlms.sdk.generated.apis.LicenseApi
 import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.NewsApi
@@ -23,8 +26,11 @@ import rs.tapizlms.sdk.generated.apis.NotificationsApi
 import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
 import rs.tapizlms.sdk.generated.apis.PostsApi
+import rs.tapizlms.sdk.generated.apis.ScoresheetApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
+import rs.tapizlms.sdk.generated.infrastructure.BigDecimalAdapter
+import java.math.BigDecimal
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -38,6 +44,12 @@ object NetworkModule {
         ignoreUnknownKeys = true   // tolerate fields the app doesn't model yet
         coerceInputValues = true
         explicitNulls = false
+        // Registers the generated `@Contextual BigDecimal` fields (scoresheet maxPoints/
+        // passThreshold/absenceThreshold) — without this kotlinx.serialization has no serializer
+        // for java.math.BigDecimal and decoding throws at runtime.
+        serializersModule = SerializersModule {
+            contextual(BigDecimal::class, BigDecimalAdapter)
+        }
     }
 
     @Provides
@@ -161,4 +173,18 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideAttendanceApi(retrofit: Retrofit): AttendanceApi = retrofit.create(AttendanceApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract forms domain — formListOpenForSubject only;
+    // formGetStudentView/formGetMyResponse/formSubmitAuth are excluded from Android codegen, see
+    // formContracts.ts, and stay on the hand-written TapizApi) — same Retrofit instance as the
+    // rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideFormsApi(retrofit: Retrofit): FormsApi = retrofit.create(FormsApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract scoresheet domain — student + assistant
+    // routes) — same Retrofit instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideScoresheetApi(retrofit: Retrofit): ScoresheetApi = retrofit.create(ScoresheetApi::class.java)
 }

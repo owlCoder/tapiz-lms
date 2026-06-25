@@ -109,7 +109,14 @@ export const getStudentFormViewContract = defineContract({
   path: "/:id/student-view",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
+  // Android-excluded (codegen limitation, not a behavior change): `formQuestionSchema.options`
+  // is `z.union([z.record(z.unknown()), z.array(z.unknown())])` (question options are
+  // intentionally dynamic — checkbox/radio/text shapes differ). The Kotlin generator can't
+  // represent this union and silently emits an empty placeholder class instead of failing the
+  // build, which would lose data at runtime. Android still calls this route via the
+  // hand-written TapizApi.studentFormView(); wiring it to a generated client is blocked until
+  // this is revisited.
+  clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
   responses: {
     200: { json: studentFormDetailSchema },
@@ -127,7 +134,12 @@ export const getMyFormResponseContract = defineContract({
   path: "/:id/my-response",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
+  // Android-excluded (codegen limitation, not a behavior change): `answersSchema` is
+  // `z.record(z.string(), z.union([z.string(), z.array(z.string())]))` — same union-value
+  // problem as `formSubmitAuth`'s request body (see below). Android still calls this route via
+  // the hand-written TapizApi.myFormResponse(); wiring it to a generated client is blocked
+  // until this is revisited.
+  clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
   responses: {
     200: { json: studentFormResponseOrNullSchema },
@@ -145,7 +157,15 @@ export const submitFormAsStudentContract = defineContract({
   path: "/:id/submit-auth",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
+  // Android-excluded (codegen limitation, not a behavior change): the request body's `answers`
+  // field (`answersSchema` in formResponses.ts) is `z.record(z.string(), z.union([z.string(),
+  // z.array(z.string())]))` (answers are intentionally dynamic — single vs. multi-choice
+  // questions differ in shape). The Kotlin generator can't represent this union and silently
+  // emits an empty placeholder class instead of failing the build, which would silently drop
+  // every submitted answer at runtime. Android still calls this route via the hand-written
+  // TapizApi.submitFormAuth(); wiring it to a generated client is blocked until this is
+  // revisited.
+  clientTargets: ["typescript"],
   request: { body: submitResponseSchema, contentType: "application/json", params: formIdParamSchema },
   responses: {
     201: { json: submitAuthResultSchema },

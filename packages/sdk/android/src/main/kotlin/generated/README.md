@@ -68,10 +68,7 @@ All URIs are relative to */api*
 | *DocumentsApi* | [**documentMarkSharesSeen**](docs/DocumentsApi.md#documentmarksharesseen) | **POST** documents/shared/seen |  |
 | *DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** documents/subject/{subjectId}/tree |  |
 | *DocumentsApi* | [**documentUnseenCount**](docs/DocumentsApi.md#documentunseencount) | **GET** documents/shared/unseen-count |  |
-| *FormsApi* | [**formGetMyResponse**](docs/FormsApi.md#formgetmyresponse) | **GET** forms/{id}/my-response |  |
-| *FormsApi* | [**formGetStudentView**](docs/FormsApi.md#formgetstudentview) | **GET** forms/{id}/student-view |  |
 | *FormsApi* | [**formListOpenForSubject**](docs/FormsApi.md#formlistopenforsubject) | **GET** forms/subject/{subjectId}/open |  |
-| *FormsApi* | [**formSubmitAuth**](docs/FormsApi.md#formsubmitauth) | **POST** forms/{id}/submit-auth |  |
 | *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** institutions/universities/{univId}/faculties |  |
 | *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** institutions/faculties/{facId}/study-programs |  |
 | *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** institutions/universities |  |
@@ -155,14 +152,7 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineFoldersInner](docs/DocumentTree200ResponseMineFoldersInner.md)
- - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200Response](docs/FormGetMyResponse200Response.md)
- - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200ResponseAnswersValue](docs/FormGetMyResponse200ResponseAnswersValue.md)
- - [rs.tapizlms.sdk.generated.models.FormGetStudentView200Response](docs/FormGetStudentView200Response.md)
- - [rs.tapizlms.sdk.generated.models.FormGetStudentView200ResponseQuestionsInner](docs/FormGetStudentView200ResponseQuestionsInner.md)
- - [rs.tapizlms.sdk.generated.models.FormGetStudentView200ResponseQuestionsInnerOptions](docs/FormGetStudentView200ResponseQuestionsInnerOptions.md)
  - [rs.tapizlms.sdk.generated.models.FormListOpenForSubject200ResponseInner](docs/FormListOpenForSubject200ResponseInner.md)
- - [rs.tapizlms.sdk.generated.models.FormSubmitAuth201Response](docs/FormSubmitAuth201Response.md)
- - [rs.tapizlms.sdk.generated.models.FormSubmitAuthRequest](docs/FormSubmitAuthRequest.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
