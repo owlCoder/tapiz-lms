@@ -18,6 +18,7 @@ import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
+import rs.tapizlms.sdk.generated.apis.AuthApi
 import rs.tapizlms.sdk.generated.apis.DocumentsApi
 import rs.tapizlms.sdk.generated.apis.FormsApi
 import rs.tapizlms.sdk.generated.apis.InstitutionsApi
@@ -101,6 +102,17 @@ object NetworkModule {
     @Singleton
     fun provideAssistantApi(retrofit: Retrofit): AssistantApi = retrofit.create(AssistantApi::class.java)
 
+    // Generated `:sdk-android` client (auth domain) — same Retrofit instance as the rest of the
+    // app. NOTE: only the lossless envelope/profile endpoints are wired through this client;
+    // login/verify2fa/refresh stay on TapizApi because the generated AuthLogin200Response model
+    // flattens the backend's 3-branch loginResultSchema union into one object with several
+    // non-nullable fields (role, email, twoFactorMethod, requiresTotpSetup, tempToken) that are
+    // only actually present in one branch each — deserializing a 2FA-challenge or
+    // TOTP-setup-required login response against it throws (missing required field).
+    @Provides
+    @Singleton
+    fun provideAuthApi(retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
+
     // Generated `:sdk-android` client (RouteContract pilot, news domain) — built on the exact
     // same `Retrofit` instance as `TapizApi`/`AssistantApi`, so it shares auth/baseUrl/OkHttp.
     @Provides
@@ -160,10 +172,15 @@ object NetworkModule {
     @Singleton
     fun provideMaterialsApi(retrofit: Retrofit): MaterialsApi = retrofit.create(MaterialsApi::class.java)
 
-    // Generated `:sdk-android` client (RouteContract subject domain — subjectGetEnrolled/
-    // subjectGetBrowsable/subjectSelfEnroll only, the assistant-management operations have no
-    // current Android consumer) — same Retrofit instance as the rest of the app, no second HTTP
-    // runtime.
+    // Generated `:sdk-android` client (RouteContract subject domain — student routes
+    // subjectGetEnrolled/subjectGetBrowsable/subjectSelfEnroll plus the assistant-management
+    // operations subjectGetMy/subjectGetMyInactive/subjectUpdate/subjectActivate/
+    // subjectDeactivate/subjectGetStudents/subjectGetAvailableStudents/subjectUnenrollStudent,
+    // wired into AssistantSubjectsRepository. subjectEnrollStudent/subjectEnrollStudentsBulk are
+    // also codegen'd but unusable: their body's `studentId`/`studentIds` is a Zod
+    // `z.union([number, numeric-string])`, which openapi-generator turns into an empty
+    // placeholder class — those two stay on the hand-written AssistantApi) — same Retrofit
+    // instance as the rest of the app, no second HTTP runtime.
     @Provides
     @Singleton
     fun provideSubjectsApi(retrofit: Retrofit): SubjectsApi = retrofit.create(SubjectsApi::class.java)

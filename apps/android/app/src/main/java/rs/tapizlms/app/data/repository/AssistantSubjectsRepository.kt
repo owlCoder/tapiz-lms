@@ -1,18 +1,27 @@
 package rs.tapizlms.app.data.repository
 
 import kotlinx.serialization.builtins.ListSerializer
+import retrofit2.HttpException
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.core.TtlCache
 import rs.tapizlms.app.core.apiCall
 import rs.tapizlms.app.data.local.OfflineCache
+import rs.tapizlms.app.data.model.AvailableStudent
 import rs.tapizlms.app.data.model.AvailableStudentPage
 import rs.tapizlms.app.data.model.EnrollBulkRequest
 import rs.tapizlms.app.data.model.EnrollBulkResponse
 import rs.tapizlms.app.data.model.EnrollStudentRequest
 import rs.tapizlms.app.data.model.EnrolledStudent
+import rs.tapizlms.app.data.model.StudentRef
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.model.UpdateSubjectRequest
 import rs.tapizlms.app.data.remote.AssistantApi
+import rs.tapizlms.sdk.generated.apis.SubjectsApi
+import rs.tapizlms.sdk.generated.models.SubjectGetAvailableStudents200ResponseDataInner
+import rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInner
+import rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInner
+import rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInnerStudent
+import rs.tapizlms.sdk.generated.models.SubjectUpdateRequest
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,10 +30,21 @@ import javax.inject.Singleton
  * change rarely between visits); every mutation invalidates the affected caches
  * so the next read reflects the change. Mirrors the student repos' conventions
  * (TtlCache, `apiCall`, offline fallback, `clearCache()` on logout).
+ *
+ * mySubjects/myInactiveSubjects/updateSubject/archiveSubject/activateSubject/
+ * enrolledStudents/availableStudents/unenrollStudent migrated to the generated
+ * SubjectsApi. enroll()/enrollBulk() stay on AssistantApi: their request bodies
+ * (`studentId`/`studentIds`) are typed `z.union([number, numeric-string])` in the
+ * Zod contract (subjectSchemas.ts) to preserve legacy behavior, which
+ * openapi-generator turns into an empty placeholder class
+ * (SubjectEnrollStudentRequestStudentId, zero properties) that can't carry an
+ * actual id — unusable until that schema/codegen gap is addressed (same issue as
+ * AssistantAttendanceRepository's generateSession/invalidateSession).
  */
 @Singleton
 class AssistantSubjectsRepository @Inject constructor(
     private val api: AssistantApi,
+    private val subjectsApi: SubjectsApi,
     private val offlineCache: OfflineCache,
 ) : ClearableCache {
     private val subjectsCache = TtlCache<Boolean, List<Subject>>(ttlMillis = 120_000)
@@ -35,30 +55,77 @@ class AssistantSubjectsRepository @Inject constructor(
         subjectsCache.getOrLoad(archived) {
             val key = if (archived) "assistant:subjects:inactive" else "assistant:subjects:active"
             offlineCache.getOrFetch(key, ListSerializer(Subject.serializer())) {
-                apiCall { if (archived) api.myInactiveSubjects() else api.mySubjects() }
+                apiCall {
+                    val response = if (archived) subjectsApi.subjectGetMyInactive() else subjectsApi.subjectGetMy()
+                    if (!response.isSuccessful) throw HttpException(response)
+                    val opName = if (archived) "subjectGetMyInactive" else "subjectGetMy"
+                    requireNotNull(response.body()) { "$opName: successful response with null body" }
+                        .map(::toSubject)
+                }
             }
         }
 
     suspend fun updateSubject(id: Int, body: UpdateSubjectRequest): Outcome<Subject> =
-        apiCall { api.updateSubject(id, body) }.also { if (it is Outcome.Success) invalidateSubjects() }
+        apiCall {
+            val response = subjectsApi.subjectUpdate(
+                id,
+                SubjectUpdateRequest(
+                    name = body.name,
+                    code = body.code,
+                    academicYear = body.academicYear,
+                    absenceThreshold = body.absenceThreshold,
+                    sessionTypeLimits = body.sessionTypeLimits,
+                    smer = body.smer,
+                    allowSelfEnrollment = body.allowSelfEnrollment,
+                ),
+            )
+            if (!response.isSuccessful) throw HttpException(response)
+            toSubject(requireNotNull(response.body()) { "subjectUpdate: successful response with null body" })
+        }.also { if (it is Outcome.Success) invalidateSubjects() }
 
     suspend fun archiveSubject(id: Int): Outcome<Unit> =
-        apiCall { api.archiveSubject(id) }.toUnit().also { if (it is Outcome.Success) invalidateSubjects() }
+        apiCall {
+            val response = subjectsApi.subjectDeactivate(id)
+            if (!response.isSuccessful) throw HttpException(response)
+        }.toUnit().also { if (it is Outcome.Success) invalidateSubjects() }
 
     suspend fun activateSubject(id: Int): Outcome<Unit> =
-        apiCall { api.activateSubject(id) }.toUnit().also { if (it is Outcome.Success) invalidateSubjects() }
+        apiCall {
+            val response = subjectsApi.subjectActivate(id)
+            if (!response.isSuccessful) throw HttpException(response)
+        }.toUnit().also { if (it is Outcome.Success) invalidateSubjects() }
 
     // ── Roster ──────────────────────────────────────────────────────────────
     suspend fun enrolledStudents(subjectId: Int): Outcome<List<EnrolledStudent>> =
         rosterCache.getOrLoad(subjectId) {
             offlineCache.getOrFetch("assistant:roster:$subjectId", ListSerializer(EnrolledStudent.serializer())) {
-                apiCall { api.enrolledStudents(subjectId) }
+                apiCall {
+                    val response = subjectsApi.subjectGetStudents(subjectId)
+                    if (!response.isSuccessful) throw HttpException(response)
+                    requireNotNull(response.body()) { "subjectGetStudents: successful response with null body" }
+                        .map(::toEnrolledStudent)
+                }
             }
         }
 
     /** Live picker search — not cached (query-dependent, must stay fresh). */
     suspend fun availableStudents(subjectId: Int, search: String?, page: Int = 1): Outcome<AvailableStudentPage> =
-        apiCall { api.availableStudents(subjectId, search?.takeIf { it.isNotBlank() }, page) }
+        apiCall {
+            val response = subjectsApi.subjectGetAvailableStudents(
+                subjectId = subjectId,
+                page = page,
+                search = search?.takeIf { it.isNotBlank() },
+            )
+            if (!response.isSuccessful) throw HttpException(response)
+            val body = requireNotNull(response.body()) { "subjectGetAvailableStudents: successful response with null body" }
+            AvailableStudentPage(
+                data = body.data.map(::toAvailableStudent),
+                total = body.total,
+                page = body.page,
+                limit = body.limit,
+                totalPages = body.totalPages,
+            )
+        }
 
     suspend fun enroll(subjectId: Int, studentId: Int): Outcome<Unit> =
         apiCall { api.enrollStudent(subjectId, EnrollStudentRequest(studentId)) }.toUnit()
@@ -69,8 +136,10 @@ class AssistantSubjectsRepository @Inject constructor(
             .also { if (it is Outcome.Success) invalidateRoster(subjectId) }
 
     suspend fun unenroll(subjectId: Int, studentId: Int): Outcome<Unit> =
-        apiCall { api.unenrollStudent(subjectId, studentId) }.toUnit()
-            .also { if (it is Outcome.Success) invalidateRoster(subjectId) }
+        apiCall {
+            val response = subjectsApi.subjectUnenrollStudent(subjectId, studentId)
+            if (!response.isSuccessful) throw HttpException(response)
+        }.toUnit().also { if (it is Outcome.Success) invalidateRoster(subjectId) }
 
     private suspend fun invalidateSubjects() {
         subjectsCache.clear()
@@ -87,3 +156,40 @@ class AssistantSubjectsRepository @Inject constructor(
         rosterCache.clear()
     }
 }
+
+private fun toSubject(row: SubjectGetMy200ResponseInner): Subject = Subject(
+    id = row.id,
+    name = row.name,
+    code = row.code,
+    academicYear = row.academicYear,
+    smer = row.smer,
+    isActive = row.isActive,
+    allowSelfEnrollment = row.allowSelfEnrollment,
+    absenceThreshold = row.absenceThreshold,
+    sessionTypeLimits = row.sessionTypeLimits,
+)
+
+private fun toEnrolledStudent(row: SubjectGetStudents200ResponseInner): EnrolledStudent = EnrolledStudent(
+    id = row.id,
+    enrolledAt = row.enrolledAt,
+    student = toStudentRef(row.student),
+)
+
+private fun toStudentRef(row: SubjectGetStudents200ResponseInnerStudent): StudentRef = StudentRef(
+    id = row.id,
+    firstName = row.firstName,
+    lastName = row.lastName,
+    indexNumber = row.indexNumber,
+    smer = row.smer,
+    enrollmentYear = row.enrollmentYear,
+    grupa = row.grupa,
+)
+
+private fun toAvailableStudent(row: SubjectGetAvailableStudents200ResponseDataInner): AvailableStudent = AvailableStudent(
+    id = row.id,
+    firstName = row.firstName,
+    lastName = row.lastName,
+    indexNumber = row.indexNumber,
+    smer = row.smer,
+    enrollmentYear = row.enrollmentYear,
+)

@@ -9,8 +9,6 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 import retrofit2.http.Streaming
-import rs.tapizlms.app.data.model.ChangePasswordRequest
-import rs.tapizlms.app.data.model.DeactivateAccountRequest
 import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
 import rs.tapizlms.app.data.model.RenameDocumentRequest
@@ -26,14 +24,11 @@ import rs.tapizlms.app.data.model.QuizSubmitRequest
 import rs.tapizlms.app.data.model.SaveDraftRequest
 import rs.tapizlms.app.data.model.RegisterRequest
 import rs.tapizlms.app.data.model.RefreshSessionRequest
-import rs.tapizlms.app.data.model.RequestPasswordResetRequest
 import rs.tapizlms.app.data.model.Toggle2faRequest
 import rs.tapizlms.app.data.model.TotpConfirmRequest
 import rs.tapizlms.app.data.model.TotpConfirmResponse
 import rs.tapizlms.app.data.model.TotpSetup
 import rs.tapizlms.app.data.model.TwoFactorStatus
-import rs.tapizlms.app.data.model.UpdateStudentProfileRequest
-import rs.tapizlms.app.data.model.StudentProfile
 import rs.tapizlms.app.data.model.Verify2faRequest
 
 /**
@@ -64,17 +59,8 @@ interface TapizApi {
     @POST("auth/refresh")
     suspend fun refresh(@Body body: RefreshSessionRequest): LoginResponse
 
-    @GET("auth/student-profile")
-    suspend fun studentProfile(): StudentProfile
-
-    @PATCH("auth/student-profile")
-    suspend fun updateStudentProfile(@Body body: UpdateStudentProfileRequest): MessageResponse
-
-    @POST("auth/change-password")
-    suspend fun changePassword(@Body body: ChangePasswordRequest): MessageResponse
-
-    @POST("auth/request-password-reset")
-    suspend fun requestPasswordReset(@Body body: RequestPasswordResetRequest): MessageResponse
+    // studentProfile()/updateStudentProfile()/changePassword()/requestPasswordReset() migrated to
+    // the generated AuthApi — see AuthRepository.
 
     // ---- 2FA / TOTP ----
     @GET("auth/2fa-status")
@@ -90,8 +76,7 @@ interface TapizApi {
     suspend fun confirmTotp(@Body body: TotpConfirmRequest): TotpConfirmResponse
 
     // ---- Account ----
-    @POST("auth/deactivate-student-account")
-    suspend fun deactivateAccount(@Body body: DeactivateAccountRequest): MessageResponse
+    // deactivateAccount() migrated to the generated AuthApi — see AuthRepository.
 
     // ---- Subjects ----
     // enrolledSubjects()/browsableSubjects()/selfEnroll() migrated to the generated SubjectsApi —
