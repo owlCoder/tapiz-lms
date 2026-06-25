@@ -26,3 +26,5 @@ Thumbs.db
 *.tsbuildinfo
 .vercel
 .env*
+
+.vercel

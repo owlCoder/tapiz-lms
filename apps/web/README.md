@@ -1,7 +1,7 @@
-# tapiz-reactjs-ui
+# tapiz-lms/apps/web
 
 Frontend za **Tapiz LMS** — platformu za praćenje prisustva i akademsko upravljanje na
-univerzitetskim kursevima. React/TypeScript klijent koji konzumira [`tapiz-rest-api`](https://github.com/owlCoder/tapiz-rest-api).
+univerzitetskim kursevima. React/TypeScript klijent koji konzumira `apps/api` (isti `tapiz-lms` monorepo; ranije zaseban repo [`tapiz-rest-api`](https://github.com/owlCoder/tapiz-rest-api)).
 
 🔗 [tapiz.site](https://tapiz.site)
 

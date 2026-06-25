@@ -4,11 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const backendCandidates = process.env.BACKEND_PLAN_CATALOG_PATH
   ? [path.resolve(process.env.BACKEND_PLAN_CATALOG_PATH)]
-  : [
-      path.resolve(root, "../tapiz-rest-api-main/src/Domain/plan/planCatalog.ts"),
-      path.resolve(root, "../tapiz-rest-api/src/Domain/plan/planCatalog.ts"),
-      path.resolve(root, "../../rest/tapiz-rest-api-main/src/Domain/plan/planCatalog.ts"),
-    ];
+  : [path.resolve(root, "../api/src/Domain/plan/planCatalog.ts")];
 const backendPath = backendCandidates.find((candidate) => fs.existsSync(candidate)) ?? backendCandidates[0];
 const frontendPath = path.resolve(root, "src/features/plan/models/planConfig.ts");
 
