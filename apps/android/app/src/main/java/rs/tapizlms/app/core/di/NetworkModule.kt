@@ -18,7 +18,9 @@ import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
+import rs.tapizlms.sdk.generated.apis.DocumentsApi
 import rs.tapizlms.sdk.generated.apis.FormsApi
+import rs.tapizlms.sdk.generated.apis.InstitutionsApi
 import rs.tapizlms.sdk.generated.apis.LicenseApi
 import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.NewsApi
@@ -187,4 +189,20 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideScoresheetApi(retrofit: Retrofit): ScoresheetApi = retrofit.create(ScoresheetApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract institution domain — universities/faculties/
+    // studyPrograms, the public registration lookups) — same Retrofit instance as the rest of the
+    // app, no second HTTP runtime. Replaces 3 hand-written TapizApi methods (see
+    // InstitutionRepository.kt).
+    @Provides
+    @Singleton
+    fun provideInstitutionsApi(retrofit: Retrofit): InstitutionsApi = retrofit.create(InstitutionsApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract documents domain — tree/unseenCount/
+    // markSharesSeen/delete/folderUpdate/folderDelete; documentUpdate (rename) is excluded from
+    // Android codegen, see documentsContracts.ts, and stays on the hand-written TapizApi) — same
+    // Retrofit instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideDocumentsApi(retrofit: Retrofit): DocumentsApi = retrofit.create(DocumentsApi::class.java)
 }
