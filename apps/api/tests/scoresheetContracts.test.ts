@@ -97,7 +97,7 @@ const sampleStudentSheetView = {
 };
 
 const sampleSubjectWithSheets = {
-  subject: { id: 3, name: "Math", code: "MTH101", absenceThreshold: 0.2 },
+  subject: { id: 3, name: "Math", code: "MTH101", absenceThreshold: 5 },
   sheets: [{ id: 5, name: "Sheet A", academicYear: "2025/2026" }],
 };
 

@@ -643,17 +643,17 @@ test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("attendanceContractManifest: 6 of 10 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix)", async () => {
+test("attendanceContractManifest: 6 of 10 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix, attendanceManualAdd)", async () => {
   const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
 
   const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
-  assert.equal(androidRoutes.length, 7);
-  assert.equal(tsOnlyRoutes.length, 3);
+  assert.equal(androidRoutes.length, 6);
+  assert.equal(tsOnlyRoutes.length, 4);
   assert.deepEqual(
     tsOnlyRoutes.map((c) => c.operationId).sort(),
-    ["attendanceAll", "attendanceMatrix", "attendanceStudentStats"],
+    ["attendanceAll", "attendanceManualAdd", "attendanceMatrix", "attendanceStudentStats"],
   );
 });
 

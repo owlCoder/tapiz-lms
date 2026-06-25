@@ -535,12 +535,13 @@ test("formUnshare: a successful unshare returns the preserved Serbian message as
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("formContractManifest: exactly 4 routes target android, all 4 are student routes", async () => {
+test("formContractManifest: exactly 1 route targets android (formListOpenForSubject; the other 3 student routes are excluded for dynamic-answer Kotlin codegen limitations)", async () => {
   const { formContractManifest } = await import("../src/Presentation/contracts/form/formContracts");
 
   const androidRoutes = formContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
 
-  assert.equal(androidRoutes.length, 4);
+  assert.equal(androidRoutes.length, 1);
+  assert.deepEqual(androidRoutes.map((c) => c.operationId), ["formListOpenForSubject"]);
   for (const route of androidRoutes) {
     assert.deepEqual(route.security, { type: "bearer", roles: ["student"] });
   }
