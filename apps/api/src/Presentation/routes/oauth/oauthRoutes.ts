@@ -1,7 +1,5 @@
 import { Hono } from "hono";
-import { authenticate } from "../../middleware/auth";
-import { parseBody } from "../../middleware/validate";
-import { oauthAuthorizeBodySchema, oauthTokenBodySchema } from "../../schemas/oauth/oauthSchemas";
+import { oauthTokenBodySchema } from "../../schemas/oauth/oauthSchemas";
 import type { IOAuthProfileRepository } from "../../../Domain/repositories/oauth/IOAuthProfileRepository";
 import {
   ACCESS_TOKEN_EXPIRES_IN,
@@ -17,6 +15,9 @@ import {
   verifyClientSecret,
   verifyPkce,
 } from "../../../Application/services/oauth/OAuthService";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
+import { oauthAuthorizeContract, oauthContractManifest, oauthTokenContract, oauthUserinfoContract } from "../../contracts/oauth/oauthContracts";
 
 // RFC 6749 error shape — consumed by Auth.js (oauth4webapi), not by our UI,
 // so errors here use the spec format instead of the app-wide sendError shape.
@@ -38,105 +39,111 @@ function parseBasicAuth(header: string | undefined): { clientId: string; clientS
 export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
   const router = new Hono();
 
-  // ── Authorize ────────────────────────────────────────────────────────────
-  // Called by the LMS UI consent screen (Bearer session) — the UI owns the
-  // browser redirect back to redirect_uri?code=...&state=....
-  router.post("/authorize", authenticate, async (c) => {
-    const body = await parseBody(c, oauthAuthorizeBodySchema);
+  mountContractRouter(router, oauthContractManifest, {
+    // ── Authorize ────────────────────────────────────────────────────────────
+    // Called by the LMS UI consent screen (Bearer session) — the UI owns the
+    // browser redirect back to redirect_uri?code=...&state=....
+    oauthAuthorize: async (c, { body }) => {
+      const client = findClient(body.client_id);
+      if (!client) {
+        const e = oauthError(400, "invalid_client", "Nepoznat client_id");
+        return respond(c, oauthAuthorizeContract, e.status, e.body);
+      }
+      if (!isAllowedRedirectUri(client, body.redirect_uri)) {
+        const e = oauthError(400, "invalid_request", "redirect_uri nije na listi dozvoljenih");
+        return respond(c, oauthAuthorizeContract, e.status, e.body);
+      }
 
-    const client = findClient(body.client_id);
-    if (!client) {
-      const e = oauthError(400, "invalid_client", "Nepoznat client_id");
-      return c.json(e.body, e.status);
-    }
-    if (!isAllowedRedirectUri(client, body.redirect_uri)) {
-      const e = oauthError(400, "invalid_request", "redirect_uri nije na listi dozvoljenih");
-      return c.json(e.body, e.status);
-    }
+      const user = c.get("user");
+      if (!(await isUserActive(profileRepo, user.role, user.sub))) {
+        const e = oauthError(400, "access_denied", "Nalog je deaktiviran");
+        return respond(c, oauthAuthorizeContract, e.status, e.body);
+      }
 
-    const user = c.get("user");
-    if (!(await isUserActive(profileRepo, user.role, user.sub))) {
-      const e = oauthError(400, "access_denied", "Nalog je deaktiviran");
-      return c.json(e.body, e.status);
-    }
+      const code = await createAuthorizationCode({
+        userId:        user.sub,
+        role:          user.role,
+        clientId:      client.client_id,
+        redirectUri:   body.redirect_uri,
+        codeChallenge: body.code_challenge,
+      });
 
-    const code = await createAuthorizationCode({
-      userId:        user.sub,
-      role:          user.role,
-      clientId:      client.client_id,
-      redirectUri:   body.redirect_uri,
-      codeChallenge: body.code_challenge,
-    });
+      return respond(c, oauthAuthorizeContract, 200, { code, state: body.state ?? null });
+    },
 
-    return c.json({ code, state: body.state ?? null });
-  });
+    // ── Token ────────────────────────────────────────────────────────────────
+    // Server-to-server (Boards backend). Accepts form-urlencoded (Auth.js
+    // default) or JSON; client auth via Basic header or body client_secret.
+    oauthToken: async (c) => {
+      const contentType = c.req.header("content-type") ?? "";
+      const raw: Record<string, unknown> = contentType.includes("application/json")
+        ? await c.req.json().catch(() => ({}))
+        : await c.req.parseBody().catch(() => ({}));
 
-  // ── Token ────────────────────────────────────────────────────────────────
-  // Server-to-server (Boards backend). Accepts form-urlencoded (Auth.js
-  // default) or JSON; client auth via Basic header or body client_secret.
-  router.post("/token", async (c) => {
-    const contentType = c.req.header("content-type") ?? "";
-    const raw: Record<string, unknown> = contentType.includes("application/json")
-      ? await c.req.json().catch(() => ({}))
-      : await c.req.parseBody().catch(() => ({}));
+      const basic = parseBasicAuth(c.req.header("authorization"));
+      if (basic) {
+        raw.client_id ??= basic.clientId;
+        raw.client_secret ??= basic.clientSecret;
+      }
 
-    const basic = parseBasicAuth(c.req.header("authorization"));
-    if (basic) {
-      raw.client_id ??= basic.clientId;
-      raw.client_secret ??= basic.clientSecret;
-    }
+      const parsed = oauthTokenBodySchema.safeParse(raw);
+      if (!parsed.success) {
+        const e = oauthError(400, "invalid_request", parsed.error.issues[0]?.message ?? "Neispravan zahtev");
+        return respond(c, oauthTokenContract, e.status, e.body);
+      }
+      const body = parsed.data;
+      const clientSecret = basic?.clientSecret ?? body.client_secret;
 
-    const parsed = oauthTokenBodySchema.safeParse(raw);
-    if (!parsed.success) {
-      const e = oauthError(400, "invalid_request", parsed.error.issues[0]?.message ?? "Neispravan zahtev");
-      return c.json(e.body, e.status);
-    }
-    const body = parsed.data;
-    const clientSecret = basic?.clientSecret ?? body.client_secret;
+      const client = findClient(body.client_id);
+      if (!client || !clientSecret || !verifyClientSecret(client, clientSecret)) {
+        const e = oauthError(401, "invalid_client", "Neispravni kredencijali klijenta");
+        c.header("WWW-Authenticate", "Basic");
+        return respond(c, oauthTokenContract, e.status, e.body);
+      }
 
-    const client = findClient(body.client_id);
-    if (!client || !clientSecret || !verifyClientSecret(client, clientSecret)) {
-      const e = oauthError(401, "invalid_client", "Neispravni kredencijali klijenta");
-      return c.json(e.body, e.status, { "WWW-Authenticate": "Basic" });
-    }
+      // Single-use: the code is atomically deleted on first read, so a replay
+      // (or a wrong verifier after consumption) always lands here.
+      const codePayload = await consumeAuthorizationCode(body.code);
+      if (
+        !codePayload ||
+        codePayload.clientId !== client.client_id ||
+        codePayload.redirectUri !== body.redirect_uri ||
+        !verifyPkce(body.code_verifier, codePayload.codeChallenge)
+      ) {
+        const e = oauthError(400, "invalid_grant", "Code je nevažeći, iskorišćen ili PKCE provera nije prošla");
+        return respond(c, oauthTokenContract, e.status, e.body);
+      }
 
-    // Single-use: the code is atomically deleted on first read, so a replay
-    // (or a wrong verifier after consumption) always lands here.
-    const codePayload = await consumeAuthorizationCode(body.code);
-    if (
-      !codePayload ||
-      codePayload.clientId !== client.client_id ||
-      codePayload.redirectUri !== body.redirect_uri ||
-      !verifyPkce(body.code_verifier, codePayload.codeChallenge)
-    ) {
-      const e = oauthError(400, "invalid_grant", "Code je nevažeći, iskorišćen ili PKCE provera nije prošla");
-      return c.json(e.body, e.status);
-    }
+      const accessToken = issueAccessToken(codePayload.userId, codePayload.role, client.client_id);
+      c.header("Cache-Control", "no-store");
+      c.header("Pragma", "no-cache");
+      return respond(c, oauthTokenContract, 200, {
+        access_token: accessToken,
+        token_type: "Bearer",
+        expires_in: ACCESS_TOKEN_EXPIRES_IN,
+        scope: "profile",
+      });
+    },
 
-    const accessToken = issueAccessToken(codePayload.userId, codePayload.role, client.client_id);
-    return c.json(
-      { access_token: accessToken, token_type: "Bearer", expires_in: ACCESS_TOKEN_EXPIRES_IN, scope: "profile" },
-      200,
-      { "Cache-Control": "no-store", "Pragma": "no-cache" },
-    );
-  });
+    // ── Userinfo ─────────────────────────────────────────────────────────────
+    oauthUserinfo: async (c) => {
+      const header = c.req.header("authorization");
+      const token = header?.startsWith("Bearer ") ? header.slice(7) : null;
+      const verified = token ? verifyAccessToken(token, loadClients().map(cl => cl.client_id)) : null;
+      if (!verified) {
+        const e = oauthError(401, "invalid_token", "Neispravan ili istekao access token");
+        c.header("WWW-Authenticate", "Bearer");
+        return respond(c, oauthUserinfoContract, 401, e.body);
+      }
 
-  // ── Userinfo ─────────────────────────────────────────────────────────────
-  router.get("/userinfo", async (c) => {
-    const header = c.req.header("authorization");
-    const token = header?.startsWith("Bearer ") ? header.slice(7) : null;
-    const verified = token ? verifyAccessToken(token, loadClients().map(cl => cl.client_id)) : null;
-    if (!verified) {
-      const e = oauthError(401, "invalid_token", "Neispravan ili istekao access token");
-      return c.json(e.body, e.status, { "WWW-Authenticate": "Bearer" });
-    }
-
-    const info = await getUserInfo(profileRepo, verified.role, verified.userId);
-    if (!info) {
-      const e = oauthError(401, "invalid_token", "Nalog ne postoji ili je deaktiviran");
-      return c.json(e.body, e.status, { "WWW-Authenticate": "Bearer" });
-    }
-    return c.json(info);
+      const info = await getUserInfo(profileRepo, verified.role, verified.userId);
+      if (!info) {
+        const e = oauthError(401, "invalid_token", "Nalog ne postoji ili je deaktiviran");
+        c.header("WWW-Authenticate", "Bearer");
+        return respond(c, oauthUserinfoContract, 401, e.body);
+      }
+      return respond(c, oauthUserinfoContract, 200, info);
+    },
   });
 
   return router;

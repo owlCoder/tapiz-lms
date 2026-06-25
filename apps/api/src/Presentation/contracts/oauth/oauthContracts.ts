@@ -1,0 +1,77 @@
+import { defineContract, defineContractRouter } from "../defineContract";
+import { oauthAuthorizeBodySchema } from "../../schemas/oauth/oauthSchemas";
+import { oauthAuthorizeResultSchema, oauthErrorSchema, oauthTokenResultSchema, oauthUserInfoResultSchema } from "./oauthResponses";
+
+/**
+ * Called by the LMS UI consent screen (Bearer session) — the UI owns the browser redirect
+ * back to `redirect_uri?code=...&state=...`. Any authenticated role may consent (the request
+ * is gated on the user's own account being active, checked inside the handler, not by role).
+ */
+export const oauthAuthorizeContract = defineContract({
+  operationId: "oauthAuthorize",
+  tags: ["oauth"],
+  method: "post",
+  path: "/authorize",
+  security: { type: "bearer", roles: ["student", "assistant", "faculty_manager", "super_admin"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { body: oauthAuthorizeBodySchema, contentType: "application/json" },
+  responses: {
+    200: { json: oauthAuthorizeResultSchema },
+    400: { json: oauthErrorSchema },
+    401: { json: oauthErrorSchema },
+  },
+});
+
+/**
+ * Server-to-server (Boards backend / Auth.js, RFC 6749 §3.2). `security: { type: "none" }`
+ * because client authentication here is NOT the app's bearer-JWT scheme — it's RFC 6749 §2.3.1
+ * client auth, optionally via HTTP Basic OR a `client_secret` body field, checked by hand inside
+ * the handler (`mountContractRouter`'s `ContractSecurity` has no "Basic-OR-body-field" variant,
+ * and `{ type: "basic" }` would hard-reject the equally valid body-secret form). The request body
+ * is also intentionally left undeclared here (no `request.body`/`contentType`): the legacy handler
+ * branches on the live `Content-Type` header to parse either JSON or form-urlencoded, which the
+ * contract's per-route static `contentType` cannot express — parsing stays manual in the handler,
+ * exactly as before. Response/error shapes are still contract-validated and OpenAPI-documented.
+ */
+export const oauthTokenContract = defineContract({
+  operationId: "oauthToken",
+  tags: ["oauth"],
+  method: "post",
+  path: "/token",
+  security: { type: "none" },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: oauthTokenResultSchema },
+    400: { json: oauthErrorSchema },
+    401: { json: oauthErrorSchema },
+  },
+});
+
+/**
+ * Server-to-server (Boards backend) token introspection. `security: { type: "none" }` because
+ * the Bearer token here is the short-lived OAuth access token minted by `issueAccessToken()`
+ * (verified via `verifyAccessToken()`), not an LMS session JWT — the app's `authenticate`
+ * middleware does not apply. Verification stays manual in the handler, exactly as before.
+ */
+export const oauthUserinfoContract = defineContract({
+  operationId: "oauthUserinfo",
+  tags: ["oauth"],
+  method: "get",
+  path: "/userinfo",
+  security: { type: "none" },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: {},
+  responses: {
+    200: { json: oauthUserInfoResultSchema },
+    401: { json: oauthErrorSchema },
+  },
+});
+
+export const oauthContractManifest = defineContractRouter({
+  prefix: "/oauth",
+  routes: [oauthAuthorizeContract, oauthTokenContract, oauthUserinfoContract],
+});
