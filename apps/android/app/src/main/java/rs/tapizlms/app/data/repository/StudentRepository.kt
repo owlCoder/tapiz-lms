@@ -4,18 +4,22 @@ import retrofit2.HttpException
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.core.TtlCache
 import rs.tapizlms.app.core.apiCall
+import rs.tapizlms.app.data.model.AttendanceRecord
 import rs.tapizlms.app.data.model.Material
 import rs.tapizlms.app.data.model.MyAttendanceResponse
-import rs.tapizlms.app.data.model.ScanRequest
 import rs.tapizlms.app.data.model.Session
+import rs.tapizlms.app.data.model.SessionRef
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.app.data.local.OfflineCache
 import kotlinx.serialization.builtins.ListSerializer
 import rs.tapizlms.app.data.model.MaterialAttachment
+import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
+import rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInner
+import rs.tapizlms.sdk.generated.models.AttendanceScanRequest
 import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInner
 import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner
 import rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInner
@@ -36,6 +40,7 @@ class StudentRepository @Inject constructor(
     private val sessionApi: SessionApi,
     private val materialsApi: MaterialsApi,
     private val subjectsApi: SubjectsApi,
+    private val attendanceApi: AttendanceApi,
     private val offlineCache: OfflineCache,
 ) : ClearableCache {
     private val subjectsCache = TtlCache<String, List<Subject>>(ttlMillis = 60_000)
@@ -127,15 +132,30 @@ class StudentRepository @Inject constructor(
     suspend fun downloadAttachment(attachmentId: Int): Outcome<okhttp3.ResponseBody> =
         apiCall { api.downloadAttachment(attachmentId) }
 
+    // Uses the generated `AttendanceApi` instead of the hand-written `TapizApi.myAttendance()`/
+    // `scanAttendance()`. The generated wire DTOs are strict; mapped onto the app's existing
+    // tolerant [MyAttendanceResponse] model so UI/domain code and the offline cache shape are
+    // unchanged.
     suspend fun attendance(subjectId: Int): Outcome<MyAttendanceResponse> =
         attendanceCache.getOrLoad(subjectId) {
             offlineCache.getOrFetch("student:attendance:$subjectId", MyAttendanceResponse.serializer()) {
-                apiCall { api.myAttendance(subjectId) }
+                apiCall {
+                    val response = attendanceApi.attendanceMy(subjectId)
+                    if (!response.isSuccessful) throw HttpException(response)
+                    val body = requireNotNull(response.body()) { "attendanceMy: successful response with null body" }
+                    MyAttendanceResponse(
+                        attendances = body.attendances.map(::toAttendanceRecord),
+                        totalSessions = body.totalSessions,
+                    )
+                }
             }
         }
 
     suspend fun scan(sessionId: Int, token: String): Outcome<Unit> =
-        apiCall { api.scanAttendance(ScanRequest(sessionId, token)) }
+        apiCall {
+            val response = attendanceApi.attendanceScan(AttendanceScanRequest(sessionId, token))
+            if (!response.isSuccessful) throw HttpException(response)
+        }
             .onSuccess {
                 // A successful check-in changes attendance everywhere; clear it.
                 attendanceCache.clear()
@@ -162,6 +182,11 @@ private fun toSubject(row: SubjectGetMy200ResponseInner): Subject = Subject(
     allowSelfEnrollment = row.allowSelfEnrollment,
     absenceThreshold = row.absenceThreshold,
     sessionTypeLimits = row.sessionTypeLimits,
+)
+
+private fun toAttendanceRecord(row: AttendanceMy200ResponseAttendancesInner): AttendanceRecord = AttendanceRecord(
+    recordedAt = row.recordedAt,
+    session = SessionRef(id = row.session.id, sessionNumber = row.session.sessionNumber, sessionType = row.session.sessionType.value),
 )
 
 private fun toMaterial(row: MaterialGetBySubjectGrouped200ResponseInner): Material = Material(

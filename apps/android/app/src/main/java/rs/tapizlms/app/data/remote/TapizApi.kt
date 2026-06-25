@@ -23,7 +23,6 @@ import rs.tapizlms.app.data.model.StudentFormSubmitRequest
 import rs.tapizlms.app.data.model.StudentFormSummary
 import rs.tapizlms.app.data.model.StudentFormView
 import rs.tapizlms.app.data.model.MessageResponse
-import rs.tapizlms.app.data.model.MyAttendanceResponse
 import rs.tapizlms.app.data.model.QrConfirmRequest
 import rs.tapizlms.app.data.model.AttemptResult
 import rs.tapizlms.app.data.model.QuizAttemptStart
@@ -34,7 +33,6 @@ import rs.tapizlms.app.data.model.Faculty
 import rs.tapizlms.app.data.model.RegisterRequest
 import rs.tapizlms.app.data.model.RefreshSessionRequest
 import rs.tapizlms.app.data.model.RequestPasswordResetRequest
-import rs.tapizlms.app.data.model.ScanRequest
 import rs.tapizlms.app.data.model.StudentScoreSubject
 import rs.tapizlms.app.data.model.StudentSheetView
 import rs.tapizlms.app.data.model.StudyProgram
@@ -116,11 +114,8 @@ interface TapizApi {
     suspend fun downloadAttachment(@Path("attachmentId") attachmentId: Int): ResponseBody
 
     // ---- Attendance ----
-    @GET("attendance/my")
-    suspend fun myAttendance(@Query("subjectId") subjectId: Int): MyAttendanceResponse
-
-    @POST("attendance/scan")
-    suspend fun scanAttendance(@Body body: ScanRequest): MessageResponse
+    // myAttendance()/scanAttendance() migrated to the generated AttendanceApi — see
+    // StudentRepository.
 
     // ---- Score sheets (Moji poeni) ----
     @GET("score-sheets/student/subjects")

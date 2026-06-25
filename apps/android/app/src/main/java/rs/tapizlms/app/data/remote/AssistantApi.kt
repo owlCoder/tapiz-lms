@@ -12,9 +12,7 @@ import rs.tapizlms.app.data.model.AssistantScoreSheet
 import rs.tapizlms.app.data.model.AssistantSheetView
 import rs.tapizlms.app.data.model.AssistantAttendanceRecord
 import rs.tapizlms.app.data.model.AttendanceRecordPage
-import rs.tapizlms.app.data.model.AttendanceStats
 import rs.tapizlms.app.data.model.AvailableStudentPage
-import rs.tapizlms.app.data.model.BulkAttendanceResponse
 import rs.tapizlms.app.data.model.EnrollBulkRequest
 import rs.tapizlms.app.data.model.EnrollBulkResponse
 import rs.tapizlms.app.data.model.EnrollStudentRequest
@@ -26,7 +24,6 @@ import rs.tapizlms.app.data.model.FormSummary
 import rs.tapizlms.app.data.model.GenerateSessionRequest
 import rs.tapizlms.app.data.model.InvalidateSessionRequest
 import rs.tapizlms.app.data.model.ManualAttendanceRequest
-import rs.tapizlms.app.data.model.ManualBulkAttendanceRequest
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.QrSession
 import rs.tapizlms.app.data.model.SetScoreCellRequest
@@ -86,14 +83,11 @@ interface AssistantApi {
     suspend fun unenrollStudent(@Path("id") subjectId: Int, @Path("studentId") studentId: Int): MessageResponse
 
     // ---- Attendance (manual) ----
+    // markAttendanceBulk/attendanceBySession/deleteAttendance/attendanceStats migrated to the
+    // generated AttendanceApi — see AssistantAttendanceRepository. markAttendance (single) stays
+    // here: attendanceManualAdd is excluded from Android codegen (see attendanceContracts.ts).
     @POST("attendance/manual")
     suspend fun markAttendance(@Body body: ManualAttendanceRequest): AssistantAttendanceRecord
-
-    @POST("attendance/manual-bulk")
-    suspend fun markAttendanceBulk(@Body body: ManualBulkAttendanceRequest): BulkAttendanceResponse
-
-    @GET("attendance/by-session/{id}")
-    suspend fun attendanceBySession(@Path("id") sessionId: Int): List<AssistantAttendanceRecord>
 
     @GET("attendance/all")
     suspend fun allAttendance(
@@ -101,16 +95,6 @@ interface AssistantApi {
         @Query("page") page: Int = 1,
         @Query("limit") limit: Int = 50,
     ): AttendanceRecordPage
-
-    @DELETE("attendance/{id}")
-    suspend fun deleteAttendance(
-        @Path("id") attendanceId: Int,
-        @Query("subjectId") subjectId: Int,
-    ): MessageResponse
-
-    /** Gated `analytics` — 403 when the plan doesn't include it. */
-    @GET("attendance/stats")
-    suspend fun attendanceStats(@Query("subjectId") subjectId: Int): AttendanceStats
 
     // ---- Sessions + QR ----
     // sessions/activeSessions/rotateSession migrated to the generated SessionApi (see
