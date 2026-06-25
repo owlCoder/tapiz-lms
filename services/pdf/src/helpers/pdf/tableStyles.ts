@@ -1,6 +1,8 @@
 import { C } from "../../core/colors";
+import { FONT } from "./fonts";
 
 export const tableHeadStyles = {
+  font: FONT,
   fillColor: C.gray50,
   textColor: C.gray700,
   fontStyle: "bold" as const,
@@ -12,6 +14,7 @@ export const tableHeadStyles = {
 };
 
 export const tableBodyStyles = {
+  font: FONT,
   fontSize: 8,
   textColor: C.gray700,
   lineColor: C.gray100,
