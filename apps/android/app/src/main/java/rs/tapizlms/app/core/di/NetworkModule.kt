@@ -15,6 +15,7 @@ import rs.tapizlms.app.data.remote.AssistantApi
 import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
+import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.LicenseApi
 import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.NewsApi
@@ -152,4 +153,12 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideSubjectsApi(retrofit: Retrofit): SubjectsApi = retrofit.create(SubjectsApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract attendance domain — scan/my/bySession/
+    // manualBulkAdd/delete/stats; attendanceManualAdd is excluded from Android codegen, see
+    // attendanceContracts.ts, and stays on the hand-written AssistantApi.markAttendance()) — same
+    // Retrofit instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideAttendanceApi(retrofit: Retrofit): AttendanceApi = retrofit.create(AttendanceApi::class.java)
 }
