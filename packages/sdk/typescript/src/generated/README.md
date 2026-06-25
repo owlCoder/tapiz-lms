@@ -89,6 +89,25 @@ Class | Method | HTTP request | Description
 *DraftsApi* | [**draftGet**](docs/DraftsApi.md#draftget) | **GET** /drafts/{entityType} | 
 *DraftsApi* | [**draftList**](docs/DraftsApi.md#draftlist) | **GET** /drafts/ | 
 *DraftsApi* | [**draftSave**](docs/DraftsApi.md#draftsave) | **PUT** /drafts/ | 
+*FormsApi* | [**formCreate**](docs/FormsApi.md#formcreate) | **POST** /forms/ | 
+*FormsApi* | [**formDelete**](docs/FormsApi.md#formdelete) | **DELETE** /forms/{id} | 
+*FormsApi* | [**formDeleteResponse**](docs/FormsApi.md#formdeleteresponse) | **DELETE** /forms/{id}/responses/{responseId} | 
+*FormsApi* | [**formGetForAssistant**](docs/FormsApi.md#formgetforassistant) | **GET** /forms/{id} | 
+*FormsApi* | [**formGetMyResponse**](docs/FormsApi.md#formgetmyresponse) | **GET** /forms/{id}/my-response | 
+*FormsApi* | [**formGetPublic**](docs/FormsApi.md#formgetpublic) | **GET** /forms/public/{token} | 
+*FormsApi* | [**formGetPublicResults**](docs/FormsApi.md#formgetpublicresults) | **GET** /forms/public/{token}/results | 
+*FormsApi* | [**formGetResponseStats**](docs/FormsApi.md#formgetresponsestats) | **GET** /forms/{id}/response-stats | 
+*FormsApi* | [**formGetResponses**](docs/FormsApi.md#formgetresponses) | **GET** /forms/{id}/responses | 
+*FormsApi* | [**formGetStudentView**](docs/FormsApi.md#formgetstudentview) | **GET** /forms/{id}/student-view | 
+*FormsApi* | [**formListForAssistant**](docs/FormsApi.md#formlistforassistant) | **GET** /forms/ | 
+*FormsApi* | [**formListOpenForSubject**](docs/FormsApi.md#formlistopenforsubject) | **GET** /forms/subject/{subjectId}/open | 
+*FormsApi* | [**formListShares**](docs/FormsApi.md#formlistshares) | **GET** /forms/{id}/shares | 
+*FormsApi* | [**formShare**](docs/FormsApi.md#formshare) | **POST** /forms/{id}/shares | 
+*FormsApi* | [**formSubmitAuth**](docs/FormsApi.md#formsubmitauth) | **POST** /forms/{id}/submit-auth | 
+*FormsApi* | [**formSubmitPublic**](docs/FormsApi.md#formsubmitpublic) | **POST** /forms/public/{token}/submit | 
+*FormsApi* | [**formUnshare**](docs/FormsApi.md#formunshare) | **DELETE** /forms/{id}/shares/{assistantId} | 
+*FormsApi* | [**formUpdate**](docs/FormsApi.md#formupdate) | **PUT** /forms/{id} | 
+*FormsApi* | [**formUpdateResponse**](docs/FormsApi.md#formupdateresponse) | **PUT** /forms/{id}/responses/{responseId} | 
 *InstitutionsApi* | [**institutionListChairsByDepartment**](docs/InstitutionsApi.md#institutionlistchairsbydepartment) | **GET** /institutions/departments/{deptId}/chairs | 
 *InstitutionsApi* | [**institutionListDepartmentsByFaculty**](docs/InstitutionsApi.md#institutionlistdepartmentsbyfaculty) | **GET** /institutions/faculties/{facId}/departments | 
 *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** /institutions/universities/{univId}/faculties | 
@@ -96,6 +115,20 @@ Class | Method | HTTP request | Description
 *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** /institutions/universities | 
 *LicenseApi* | [**licenseActivate**](docs/LicenseApi.md#licenseactivate) | **POST** /licenses/activate | 
 *LicenseApi* | [**licenseCurrent**](docs/LicenseApi.md#licensecurrent) | **GET** /licenses/current | 
+*MaterialsApi* | [**materialCreate**](docs/MaterialsApi.md#materialcreate) | **POST** /materials/subject/{subjectId} | 
+*MaterialsApi* | [**materialCreatePublicToken**](docs/MaterialsApi.md#materialcreatepublictoken) | **POST** /materials/{id}/public-token | 
+*MaterialsApi* | [**materialDelete**](docs/MaterialsApi.md#materialdelete) | **DELETE** /materials/{id} | 
+*MaterialsApi* | [**materialDeleteAttachment**](docs/MaterialsApi.md#materialdeleteattachment) | **DELETE** /materials/{id}/attachments/{attachmentId} | 
+*MaterialsApi* | [**materialGetAttachmentDownloadUrl**](docs/MaterialsApi.md#materialgetattachmentdownloadurl) | **GET** /materials/attachments/{attachmentId}/download | 
+*MaterialsApi* | [**materialGetById**](docs/MaterialsApi.md#materialgetbyid) | **GET** /materials/{id} | 
+*MaterialsApi* | [**materialGetBySubject**](docs/MaterialsApi.md#materialgetbysubject) | **GET** /materials/subject/{subjectId} | 
+*MaterialsApi* | [**materialGetBySubjectGrouped**](docs/MaterialsApi.md#materialgetbysubjectgrouped) | **GET** /materials/subject/{subjectId}/grouped | 
+*MaterialsApi* | [**materialGetPublicToken**](docs/MaterialsApi.md#materialgetpublictoken) | **GET** /materials/{id}/public-token | 
+*MaterialsApi* | [**materialReorder**](docs/MaterialsApi.md#materialreorder) | **POST** /materials/reorder | 
+*MaterialsApi* | [**materialRevokePublicToken**](docs/MaterialsApi.md#materialrevokepublictoken) | **DELETE** /materials/{id}/public-token | 
+*MaterialsApi* | [**materialSchedule**](docs/MaterialsApi.md#materialschedule) | **PATCH** /materials/{id}/schedule | 
+*MaterialsApi* | [**materialUpdate**](docs/MaterialsApi.md#materialupdate) | **PATCH** /materials/{id} | 
+*MaterialsApi* | [**publicMaterialGet**](docs/MaterialsApi.md#publicmaterialget) | **GET** /public/materials/{token} | 
 *NewsApi* | [**newsCreate**](docs/NewsApi.md#newscreate) | **POST** /news/ | 
 *NewsApi* | [**newsDelete**](docs/NewsApi.md#newsdelete) | **DELETE** /news/{id} | 
 *NewsApi* | [**newsListAll**](docs/NewsApi.md#newslistall) | **GET** /news/ | 
@@ -119,6 +152,15 @@ Class | Method | HTTP request | Description
 *OfficeHoursApi* | [**officeHoursSlotBookings**](docs/OfficeHoursApi.md#officehoursslotbookings) | **GET** /office-hours/slots/{slotId}/bookings | 
 *OfficeHoursApi* | [**officeHoursUpdateSlot**](docs/OfficeHoursApi.md#officehoursupdateslot) | **PATCH** /office-hours/slots/{slotId} | 
 *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** /plans/catalog | 
+*PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** /posts/attachments/{attachmentId}/download | 
+*PostsApi* | [**postCreate**](docs/PostsApi.md#postcreate) | **POST** /posts/subject/{subjectId} | 
+*PostsApi* | [**postDelete**](docs/PostsApi.md#postdelete) | **DELETE** /posts/{id} | 
+*PostsApi* | [**postDeleteAttachment**](docs/PostsApi.md#postdeleteattachment) | **DELETE** /posts/{id}/attachments/{attachmentId} | 
+*PostsApi* | [**postGetById**](docs/PostsApi.md#postgetbyid) | **GET** /posts/{id} | 
+*PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** /posts/subject/{subjectId} | 
+*PostsApi* | [**postSchedule**](docs/PostsApi.md#postschedule) | **PATCH** /posts/{id}/schedule | 
+*PostsApi* | [**postUpdate**](docs/PostsApi.md#postupdate) | **PATCH** /posts/{id} | 
+*PostsApi* | [**postUploadAttachment**](docs/PostsApi.md#postuploadattachment) | **POST** /posts/{id}/attachments | 
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly | 
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly | 
 *SessionApi* | [**sessionActive**](docs/SessionApi.md#sessionactive) | **GET** /sessions/active | 
@@ -193,6 +235,30 @@ Class | Method | HTTP request | Description
  - [DraftGet200Response](docs/DraftGet200Response.md)
  - [DraftList200ResponseInner](docs/DraftList200ResponseInner.md)
  - [DraftSaveRequest](docs/DraftSaveRequest.md)
+ - [FormCreate201Response](docs/FormCreate201Response.md)
+ - [FormCreateRequest](docs/FormCreateRequest.md)
+ - [FormCreateRequestQuestionsInner](docs/FormCreateRequestQuestionsInner.md)
+ - [FormGetForAssistant200Response](docs/FormGetForAssistant200Response.md)
+ - [FormGetMyResponse200Response](docs/FormGetMyResponse200Response.md)
+ - [FormGetPublic200Response](docs/FormGetPublic200Response.md)
+ - [FormGetPublic200ResponseQuestionsInner](docs/FormGetPublic200ResponseQuestionsInner.md)
+ - [FormGetPublic200ResponseQuestionsInnerOptions](docs/FormGetPublic200ResponseQuestionsInnerOptions.md)
+ - [FormGetPublicResults200Response](docs/FormGetPublicResults200Response.md)
+ - [FormGetPublicResults200ResponseData](docs/FormGetPublicResults200ResponseData.md)
+ - [FormGetPublicResults200ResponseDataResponsesInner](docs/FormGetPublicResults200ResponseDataResponsesInner.md)
+ - [FormGetPublicResults200ResponseDataResponsesInnerAnswersValue](docs/FormGetPublicResults200ResponseDataResponsesInnerAnswersValue.md)
+ - [FormGetPublicResults200ResponseStats](docs/FormGetPublicResults200ResponseStats.md)
+ - [FormGetPublicResults200ResponseStatsQuestionsInner](docs/FormGetPublicResults200ResponseStatsQuestionsInner.md)
+ - [FormGetPublicResults200ResponseStatsQuestionsInnerOptionsInner](docs/FormGetPublicResults200ResponseStatsQuestionsInnerOptionsInner.md)
+ - [FormGetResponseStats200Response](docs/FormGetResponseStats200Response.md)
+ - [FormGetStudentView200Response](docs/FormGetStudentView200Response.md)
+ - [FormListForAssistant200ResponseInner](docs/FormListForAssistant200ResponseInner.md)
+ - [FormListOpenForSubject200ResponseInner](docs/FormListOpenForSubject200ResponseInner.md)
+ - [FormListShares200ResponseInner](docs/FormListShares200ResponseInner.md)
+ - [FormShareRequest](docs/FormShareRequest.md)
+ - [FormSubmitAuth201Response](docs/FormSubmitAuth201Response.md)
+ - [FormSubmitPublicRequest](docs/FormSubmitPublicRequest.md)
+ - [FormUpdateRequest](docs/FormUpdateRequest.md)
  - [HealthLive200Response](docs/HealthLive200Response.md)
  - [HealthReady200Response](docs/HealthReady200Response.md)
  - [HealthReady200ResponseDatabase](docs/HealthReady200ResponseDatabase.md)
@@ -208,6 +274,18 @@ Class | Method | HTTP request | Description
  - [MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
  - [MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
  - [MaintenanceStop200Response](docs/MaintenanceStop200Response.md)
+ - [MaterialCreate201Response](docs/MaterialCreate201Response.md)
+ - [MaterialCreatePublicToken201Response](docs/MaterialCreatePublicToken201Response.md)
+ - [MaterialCreatePublicTokenRequest](docs/MaterialCreatePublicTokenRequest.md)
+ - [MaterialCreateRequest](docs/MaterialCreateRequest.md)
+ - [MaterialGetById200Response](docs/MaterialGetById200Response.md)
+ - [MaterialGetBySubject200Response](docs/MaterialGetBySubject200Response.md)
+ - [MaterialGetBySubjectGrouped200ResponseInner](docs/MaterialGetBySubjectGrouped200ResponseInner.md)
+ - [MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner](docs/MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner.md)
+ - [MaterialGetPublicToken200Response](docs/MaterialGetPublicToken200Response.md)
+ - [MaterialReorderRequest](docs/MaterialReorderRequest.md)
+ - [MaterialScheduleRequest](docs/MaterialScheduleRequest.md)
+ - [MaterialUpdateRequest](docs/MaterialUpdateRequest.md)
  - [NewsCreateRequest](docs/NewsCreateRequest.md)
  - [NewsDelete200Response](docs/NewsDelete200Response.md)
  - [NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
@@ -229,6 +307,17 @@ Class | Method | HTTP request | Description
  - [OfficeHoursSlotBookings200ResponseInner](docs/OfficeHoursSlotBookings200ResponseInner.md)
  - [PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
+ - [PostAttachmentDownload200Response](docs/PostAttachmentDownload200Response.md)
+ - [PostCreate201Response](docs/PostCreate201Response.md)
+ - [PostCreateRequest](docs/PostCreateRequest.md)
+ - [PostGetById200Response](docs/PostGetById200Response.md)
+ - [PostListBySubject200Response](docs/PostListBySubject200Response.md)
+ - [PostListBySubject200ResponseDataInner](docs/PostListBySubject200ResponseDataInner.md)
+ - [PostListBySubject200ResponseDataInnerAttachmentsInner](docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md)
+ - [PostScheduleRequest](docs/PostScheduleRequest.md)
+ - [PostUpdateRequest](docs/PostUpdateRequest.md)
+ - [PublicMaterialGet200Response](docs/PublicMaterialGet200Response.md)
+ - [PublicMaterialGet200ResponseAttachmentsInner](docs/PublicMaterialGet200ResponseAttachmentsInner.md)
  - [ReportMonthly200Response](docs/ReportMonthly200Response.md)
  - [ReportWeekly200Response](docs/ReportWeekly200Response.md)
  - [ReportWeekly200ResponseReportsInner](docs/ReportWeekly200ResponseReportsInner.md)
