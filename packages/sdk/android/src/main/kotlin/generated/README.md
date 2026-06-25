@@ -45,6 +45,13 @@ All URIs are relative to */api*
 
 | Class | Method | HTTP request | Description |
 | ------------ | ------------- | ------------- | ------------- |
+| *AttendanceApi* | [**attendanceBySession**](docs/AttendanceApi.md#attendancebysession) | **GET** attendance/by-session/{sessionId} |  |
+| *AttendanceApi* | [**attendanceDelete**](docs/AttendanceApi.md#attendancedelete) | **DELETE** attendance/{id} |  |
+| *AttendanceApi* | [**attendanceManualAdd**](docs/AttendanceApi.md#attendancemanualadd) | **POST** attendance/manual |  |
+| *AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** attendance/manual-bulk |  |
+| *AttendanceApi* | [**attendanceMy**](docs/AttendanceApi.md#attendancemy) | **GET** attendance/my |  |
+| *AttendanceApi* | [**attendanceScan**](docs/AttendanceApi.md#attendancescan) | **POST** attendance/scan |  |
+| *AttendanceApi* | [**attendanceStats**](docs/AttendanceApi.md#attendancestats) | **GET** attendance/stats |  |
 | *AuthApi* | [**authChangePassword**](docs/AuthApi.md#authchangepassword) | **POST** auth/change-password |  |
 | *AuthApi* | [**authDeactivateStudentAccount**](docs/AuthApi.md#authdeactivatestudentaccount) | **POST** auth/deactivate-student-account |  |
 | *AuthApi* | [**authGetStudentProfile**](docs/AuthApi.md#authgetstudentprofile) | **GET** auth/student-profile |  |
@@ -78,15 +85,49 @@ All URIs are relative to */api*
 | *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** plans/catalog |  |
 | *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** posts/attachments/{attachmentId}/download |  |
 | *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** posts/subject/{subjectId} |  |
+| *ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** score-sheets/{id} |  |
+| *ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** score-sheets/ |  |
+| *ScoresheetApi* | [**scoreSheetSetCell**](docs/ScoresheetApi.md#scoresheetsetcell) | **PUT** score-sheets/cells |  |
+| *ScoresheetApi* | [**scoreSheetStudentSheet**](docs/ScoresheetApi.md#scoresheetstudentsheet) | **GET** score-sheets/student/sheet/{sheetId} |  |
+| *ScoresheetApi* | [**scoreSheetStudentSubjects**](docs/ScoresheetApi.md#scoresheetstudentsubjects) | **GET** score-sheets/student/subjects |  |
 | *SessionApi* | [**sessionActive**](docs/SessionApi.md#sessionactive) | **GET** sessions/active |  |
 | *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** sessions/ |  |
 | *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** sessions/rotate/{id} |  |
 | *SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** sessions/student |  |
+| *SubjectsApi* | [**subjectActivate**](docs/SubjectsApi.md#subjectactivate) | **PATCH** subjects/{id}/activate |  |
+| *SubjectsApi* | [**subjectDeactivate**](docs/SubjectsApi.md#subjectdeactivate) | **DELETE** subjects/{id} |  |
+| *SubjectsApi* | [**subjectEnrollStudent**](docs/SubjectsApi.md#subjectenrollstudent) | **POST** subjects/{id}/enroll |  |
+| *SubjectsApi* | [**subjectEnrollStudentsBulk**](docs/SubjectsApi.md#subjectenrollstudentsbulk) | **POST** subjects/{id}/enroll-bulk |  |
+| *SubjectsApi* | [**subjectGetAvailableStudents**](docs/SubjectsApi.md#subjectgetavailablestudents) | **GET** subjects/{subjectId}/available-students |  |
+| *SubjectsApi* | [**subjectGetBrowsable**](docs/SubjectsApi.md#subjectgetbrowsable) | **GET** subjects/browsable |  |
+| *SubjectsApi* | [**subjectGetEnrolled**](docs/SubjectsApi.md#subjectgetenrolled) | **GET** subjects/enrolled |  |
+| *SubjectsApi* | [**subjectGetMy**](docs/SubjectsApi.md#subjectgetmy) | **GET** subjects/my |  |
+| *SubjectsApi* | [**subjectGetMyInactive**](docs/SubjectsApi.md#subjectgetmyinactive) | **GET** subjects/my/inactive |  |
+| *SubjectsApi* | [**subjectGetStudents**](docs/SubjectsApi.md#subjectgetstudents) | **GET** subjects/{id}/students |  |
+| *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** subjects/{id}/self-enroll |  |
+| *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** subjects/{id}/enroll/{studentId} |  |
+| *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** subjects/{id} |  |
 
 
 <a id="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInner](docs/AttendanceBySession200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInnerStudent](docs/AttendanceBySession200ResponseInnerStudent.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceManualAdd201Response](docs/AttendanceManualAdd201Response.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceManualAdd201ResponseSession](docs/AttendanceManualAdd201ResponseSession.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceManualAdd201ResponseStudent](docs/AttendanceManualAdd201ResponseStudent.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceManualAddRequest](docs/AttendanceManualAddRequest.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceManualBulkAdd201Response](docs/AttendanceManualBulkAdd201Response.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceManualBulkAddRequest](docs/AttendanceManualBulkAddRequest.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceMy200Response](docs/AttendanceMy200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInner](docs/AttendanceMy200ResponseAttendancesInner.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInnerSession](docs/AttendanceMy200ResponseAttendancesInnerSession.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceScan200Response](docs/AttendanceScan200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceScanRequest](docs/AttendanceScanRequest.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceStats200Response](docs/AttendanceStats200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceStats200ResponsePerSessionInner](docs/AttendanceStats200ResponsePerSessionInner.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceStats200ResponsePerStudentInner](docs/AttendanceStats200ResponsePerStudentInner.md)
  - [rs.tapizlms.sdk.generated.models.AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)
  - [rs.tapizlms.sdk.generated.models.AuthDeactivateStudentAccountRequest](docs/AuthDeactivateStudentAccountRequest.md)
  - [rs.tapizlms.sdk.generated.models.AuthGetStudentProfile200Response](docs/AuthGetStudentProfile200Response.md)
@@ -136,9 +177,33 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200Response](docs/PostListBySubject200Response.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInner](docs/PostListBySubject200ResponseDataInner.md)
  - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerAttachmentsInner](docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetList200ResponseInner](docs/ScoreSheetList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetList200ResponseInnerColumnsInner](docs/ScoreSheetList200ResponseInnerColumnsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetSetCell200Response](docs/ScoreSheetSetCell200Response.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetSetCellRequest](docs/ScoreSheetSetCellRequest.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200Response](docs/ScoreSheetStudentSheet200Response.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200ResponseColumnsInner](docs/ScoreSheetStudentSheet200ResponseColumnsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200ResponseRow](docs/ScoreSheetStudentSheet200ResponseRow.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSubjects200ResponseInner](docs/ScoreSheetStudentSubjects200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSubjects200ResponseInnerSheetsInner](docs/ScoreSheetStudentSubjects200ResponseInnerSheetsInner.md)
+ - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSubjects200ResponseInnerSubject](docs/ScoreSheetStudentSubjects200ResponseInnerSubject.md)
  - [rs.tapizlms.sdk.generated.models.SessionList200ResponseInner](docs/SessionList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.SessionRotate200Response](docs/SessionRotate200Response.md)
  - [rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInner](docs/SessionStudent200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequest](docs/SubjectEnrollStudentRequest.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentRequestStudentId](docs/SubjectEnrollStudentRequestStudentId.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentsBulk200Response](docs/SubjectEnrollStudentsBulk200Response.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectEnrollStudentsBulkRequest](docs/SubjectEnrollStudentsBulkRequest.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectGetAvailableStudents200Response](docs/SubjectGetAvailableStudents200Response.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectGetAvailableStudents200ResponseDataInner](docs/SubjectGetAvailableStudents200ResponseDataInner.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInner](docs/SubjectGetMy200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInnerAssistant](docs/SubjectGetMy200ResponseInnerAssistant.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInner](docs/SubjectGetStudents200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
+ - [rs.tapizlms.sdk.generated.models.SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
 
 
 <a id="documentation-for-authorization"></a>

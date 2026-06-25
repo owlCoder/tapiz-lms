@@ -55,6 +55,16 @@ Class | Method | HTTP request | Description
 *ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** /activity-log/my | 
 *AssistantsApi* | [**assistantGetAll**](docs/AssistantsApi.md#assistantgetall) | **GET** /assistants/ | 
 *AssistantsApi* | [**assistantUpdateMyInstitution**](docs/AssistantsApi.md#assistantupdatemyinstitution) | **PATCH** /assistants/me/institution | 
+*AttendanceApi* | [**attendanceAll**](docs/AttendanceApi.md#attendanceall) | **GET** /attendance/all | 
+*AttendanceApi* | [**attendanceBySession**](docs/AttendanceApi.md#attendancebysession) | **GET** /attendance/by-session/{sessionId} | 
+*AttendanceApi* | [**attendanceDelete**](docs/AttendanceApi.md#attendancedelete) | **DELETE** /attendance/{id} | 
+*AttendanceApi* | [**attendanceManualAdd**](docs/AttendanceApi.md#attendancemanualadd) | **POST** /attendance/manual | 
+*AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** /attendance/manual-bulk | 
+*AttendanceApi* | [**attendanceMatrix**](docs/AttendanceApi.md#attendancematrix) | **GET** /attendance/matrix | 
+*AttendanceApi* | [**attendanceMy**](docs/AttendanceApi.md#attendancemy) | **GET** /attendance/my | 
+*AttendanceApi* | [**attendanceScan**](docs/AttendanceApi.md#attendancescan) | **POST** /attendance/scan | 
+*AttendanceApi* | [**attendanceStats**](docs/AttendanceApi.md#attendancestats) | **GET** /attendance/stats | 
+*AttendanceApi* | [**attendanceStudentStats**](docs/AttendanceApi.md#attendancestudentstats) | **GET** /attendance/student-stats | 
 *AuditApi* | [**auditGetAll**](docs/AuditApi.md#auditgetall) | **GET** /audit/ | 
 *AuditApi* | [**auditGetForFaculty**](docs/AuditApi.md#auditgetforfaculty) | **GET** /audit/my-faculty | 
 *AuthApi* | [**authApproveStudent**](docs/AuthApi.md#authapprovestudent) | **PATCH** /auth/approve-student/{id} | 
@@ -163,6 +173,31 @@ Class | Method | HTTP request | Description
 *PostsApi* | [**postUploadAttachment**](docs/PostsApi.md#postuploadattachment) | **POST** /posts/{id}/attachments | 
 *ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly | 
 *ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly | 
+*ScoresheetApi* | [**bulkGradeImportCommit**](docs/ScoresheetApi.md#bulkgradeimportcommit) | **POST** /score-sheets/bulk-grade-import/commit | 
+*ScoresheetApi* | [**bulkGradeImportPreview**](docs/ScoresheetApi.md#bulkgradeimportpreview) | **POST** /score-sheets/bulk-grade-import/preview | 
+*ScoresheetApi* | [**scoreSheetAddColumn**](docs/ScoresheetApi.md#scoresheetaddcolumn) | **POST** /score-sheets/{id}/columns | 
+*ScoresheetApi* | [**scoreSheetAddRow**](docs/ScoresheetApi.md#scoresheetaddrow) | **POST** /score-sheets/{id}/rows | 
+*ScoresheetApi* | [**scoreSheetCreate**](docs/ScoresheetApi.md#scoresheetcreate) | **POST** /score-sheets/ | 
+*ScoresheetApi* | [**scoreSheetDelete**](docs/ScoresheetApi.md#scoresheetdelete) | **DELETE** /score-sheets/{id} | 
+*ScoresheetApi* | [**scoreSheetDeleteColumn**](docs/ScoresheetApi.md#scoresheetdeletecolumn) | **DELETE** /score-sheets/columns/{colId} | 
+*ScoresheetApi* | [**scoreSheetDeleteRow**](docs/ScoresheetApi.md#scoresheetdeleterow) | **DELETE** /score-sheets/rows/{rowId} | 
+*ScoresheetApi* | [**scoreSheetGet**](docs/ScoresheetApi.md#scoresheetget) | **GET** /score-sheets/{id} | 
+*ScoresheetApi* | [**scoreSheetImportStudents**](docs/ScoresheetApi.md#scoresheetimportstudents) | **POST** /score-sheets/{id}/import-students | 
+*ScoresheetApi* | [**scoreSheetList**](docs/ScoresheetApi.md#scoresheetlist) | **GET** /score-sheets/ | 
+*ScoresheetApi* | [**scoreSheetLock**](docs/ScoresheetApi.md#scoresheetlock) | **PATCH** /score-sheets/{id}/lock | 
+*ScoresheetApi* | [**scoreSheetRename**](docs/ScoresheetApi.md#scoresheetrename) | **PATCH** /score-sheets/{id}/rename | 
+*ScoresheetApi* | [**scoreSheetReorderColumns**](docs/ScoresheetApi.md#scoresheetreordercolumns) | **POST** /score-sheets/{id}/columns/reorder | 
+*ScoresheetApi* | [**scoreSheetRestoreSnapshot**](docs/ScoresheetApi.md#scoresheetrestoresnapshot) | **POST** /score-sheets/{id}/restore-snapshot | 
+*ScoresheetApi* | [**scoreSheetSetCell**](docs/ScoresheetApi.md#scoresheetsetcell) | **PUT** /score-sheets/cells | 
+*ScoresheetApi* | [**scoreSheetStudentSheet**](docs/ScoresheetApi.md#scoresheetstudentsheet) | **GET** /score-sheets/student/sheet/{sheetId} | 
+*ScoresheetApi* | [**scoreSheetStudentSubjects**](docs/ScoresheetApi.md#scoresheetstudentsubjects) | **GET** /score-sheets/student/subjects | 
+*ScoresheetApi* | [**scoreSheetTransfer**](docs/ScoresheetApi.md#scoresheettransfer) | **POST** /score-sheets/transfer | 
+*ScoresheetApi* | [**scoreSheetUnlock**](docs/ScoresheetApi.md#scoresheetunlock) | **PATCH** /score-sheets/{id}/unlock | 
+*ScoresheetApi* | [**scoreSheetUpdateColumn**](docs/ScoresheetApi.md#scoresheetupdatecolumn) | **PATCH** /score-sheets/columns/{colId} | 
+*ScoresheetApi* | [**scoreSheetUpdateRow**](docs/ScoresheetApi.md#scoresheetupdaterow) | **PATCH** /score-sheets/rows/{rowId} | 
+*ScoresheetApi* | [**scoresheetVersionCreate**](docs/ScoresheetApi.md#scoresheetversioncreate) | **POST** /versions/ | 
+*ScoresheetApi* | [**scoresheetVersionGet**](docs/ScoresheetApi.md#scoresheetversionget) | **GET** /versions/{id} | 
+*ScoresheetApi* | [**scoresheetVersionList**](docs/ScoresheetApi.md#scoresheetversionlist) | **GET** /versions/ | 
 *SessionApi* | [**sessionActive**](docs/SessionApi.md#sessionactive) | **GET** /sessions/active | 
 *SessionApi* | [**sessionDelete**](docs/SessionApi.md#sessiondelete) | **DELETE** /sessions/{id} | 
 *SessionApi* | [**sessionGenerate**](docs/SessionApi.md#sessiongenerate) | **POST** /sessions/generate | 
@@ -175,6 +210,26 @@ Class | Method | HTTP request | Description
 *StudentsApi* | [**studentMe**](docs/StudentsApi.md#studentme) | **GET** /students/me | 
 *StudentsApi* | [**studentPending**](docs/StudentsApi.md#studentpending) | **GET** /students/pending | 
 *StudentsApi* | [**studentUpdate**](docs/StudentsApi.md#studentupdate) | **PUT** /students/{id} | 
+*SubjectsApi* | [**subjectActivate**](docs/SubjectsApi.md#subjectactivate) | **PATCH** /subjects/{id}/activate | 
+*SubjectsApi* | [**subjectAddAssistant**](docs/SubjectsApi.md#subjectaddassistant) | **POST** /subjects/{id}/assistants | 
+*SubjectsApi* | [**subjectCreate**](docs/SubjectsApi.md#subjectcreate) | **POST** /subjects/ | 
+*SubjectsApi* | [**subjectDeactivate**](docs/SubjectsApi.md#subjectdeactivate) | **DELETE** /subjects/{id} | 
+*SubjectsApi* | [**subjectEnrollStudent**](docs/SubjectsApi.md#subjectenrollstudent) | **POST** /subjects/{id}/enroll | 
+*SubjectsApi* | [**subjectEnrollStudentsBulk**](docs/SubjectsApi.md#subjectenrollstudentsbulk) | **POST** /subjects/{id}/enroll-bulk | 
+*SubjectsApi* | [**subjectGetAll**](docs/SubjectsApi.md#subjectgetall) | **GET** /subjects/ | 
+*SubjectsApi* | [**subjectGetAssistants**](docs/SubjectsApi.md#subjectgetassistants) | **GET** /subjects/{id}/assistants | 
+*SubjectsApi* | [**subjectGetAvailableStudents**](docs/SubjectsApi.md#subjectgetavailablestudents) | **GET** /subjects/{subjectId}/available-students | 
+*SubjectsApi* | [**subjectGetBrowsable**](docs/SubjectsApi.md#subjectgetbrowsable) | **GET** /subjects/browsable | 
+*SubjectsApi* | [**subjectGetEnrolled**](docs/SubjectsApi.md#subjectgetenrolled) | **GET** /subjects/enrolled | 
+*SubjectsApi* | [**subjectGetMy**](docs/SubjectsApi.md#subjectgetmy) | **GET** /subjects/my | 
+*SubjectsApi* | [**subjectGetMyInactive**](docs/SubjectsApi.md#subjectgetmyinactive) | **GET** /subjects/my/inactive | 
+*SubjectsApi* | [**subjectGetStudents**](docs/SubjectsApi.md#subjectgetstudents) | **GET** /subjects/{id}/students | 
+*SubjectsApi* | [**subjectRemoveAssistant**](docs/SubjectsApi.md#subjectremoveassistant) | **DELETE** /subjects/{id}/assistants/{assistantId} | 
+*SubjectsApi* | [**subjectReorder**](docs/SubjectsApi.md#subjectreorder) | **PATCH** /subjects/reorder | 
+*SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** /subjects/{id}/self-enroll | 
+*SubjectsApi* | [**subjectSelfUnenroll**](docs/SubjectsApi.md#subjectselfunenroll) | **DELETE** /subjects/{id}/self-enroll | 
+*SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** /subjects/{id}/enroll/{studentId} | 
+*SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** /subjects/{id} | 
 *SystemApi* | [**healthLive**](docs/SystemApi.md#healthlive) | **GET** /health/live | 
 *SystemApi* | [**healthReady**](docs/SystemApi.md#healthready) | **GET** /health/ready | 
 *SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** /maintenance/start | 
@@ -192,6 +247,28 @@ Class | Method | HTTP request | Description
  - [ActivityLogMy200ResponseDataInner](docs/ActivityLogMy200ResponseDataInner.md)
  - [AssistantGetAll200ResponseInner](docs/AssistantGetAll200ResponseInner.md)
  - [AssistantUpdateMyInstitutionRequest](docs/AssistantUpdateMyInstitutionRequest.md)
+ - [AttendanceAll200Response](docs/AttendanceAll200Response.md)
+ - [AttendanceBySession200ResponseInner](docs/AttendanceBySession200ResponseInner.md)
+ - [AttendanceBySession200ResponseInnerStudent](docs/AttendanceBySession200ResponseInnerStudent.md)
+ - [AttendanceManualAdd201Response](docs/AttendanceManualAdd201Response.md)
+ - [AttendanceManualAdd201ResponseSession](docs/AttendanceManualAdd201ResponseSession.md)
+ - [AttendanceManualAdd201ResponseStudent](docs/AttendanceManualAdd201ResponseStudent.md)
+ - [AttendanceManualAddRequest](docs/AttendanceManualAddRequest.md)
+ - [AttendanceManualBulkAdd201Response](docs/AttendanceManualBulkAdd201Response.md)
+ - [AttendanceManualBulkAddRequest](docs/AttendanceManualBulkAddRequest.md)
+ - [AttendanceMatrix200Response](docs/AttendanceMatrix200Response.md)
+ - [AttendanceMatrix200ResponseRowsInner](docs/AttendanceMatrix200ResponseRowsInner.md)
+ - [AttendanceMy200Response](docs/AttendanceMy200Response.md)
+ - [AttendanceMy200ResponseAttendancesInner](docs/AttendanceMy200ResponseAttendancesInner.md)
+ - [AttendanceMy200ResponseAttendancesInnerSession](docs/AttendanceMy200ResponseAttendancesInnerSession.md)
+ - [AttendanceScan200Response](docs/AttendanceScan200Response.md)
+ - [AttendanceScanRequest](docs/AttendanceScanRequest.md)
+ - [AttendanceStats200Response](docs/AttendanceStats200Response.md)
+ - [AttendanceStats200ResponsePerSessionInner](docs/AttendanceStats200ResponsePerSessionInner.md)
+ - [AttendanceStats200ResponsePerStudentInner](docs/AttendanceStats200ResponsePerStudentInner.md)
+ - [AttendanceStudentStats200Response](docs/AttendanceStudentStats200Response.md)
+ - [AttendanceStudentStats200ResponseDataInner](docs/AttendanceStudentStats200ResponseDataInner.md)
+ - [AttendanceStudentStats200ResponseDataInnerEnrollmentYear](docs/AttendanceStudentStats200ResponseDataInnerEnrollmentYear.md)
  - [AuditGetAll200Response](docs/AuditGetAll200Response.md)
  - [AuditGetAll200ResponseDataInner](docs/AuditGetAll200ResponseDataInner.md)
  - [AuthChangePasswordRequest](docs/AuthChangePasswordRequest.md)
@@ -231,6 +308,12 @@ Class | Method | HTTP request | Description
  - [BillingList200ResponseInnerSellerSnapshot](docs/BillingList200ResponseInnerSellerSnapshot.md)
  - [BillingMarkPaidRequest](docs/BillingMarkPaidRequest.md)
  - [BillingVoidRequest](docs/BillingVoidRequest.md)
+ - [BulkGradeImportCommit200Response](docs/BulkGradeImportCommit200Response.md)
+ - [BulkGradeImportCommit200ResponseErrorsInner](docs/BulkGradeImportCommit200ResponseErrorsInner.md)
+ - [BulkGradeImportCommitRequest](docs/BulkGradeImportCommitRequest.md)
+ - [BulkGradeImportCommitRequestRowsInner](docs/BulkGradeImportCommitRequestRowsInner.md)
+ - [BulkGradeImportPreview200Response](docs/BulkGradeImportPreview200Response.md)
+ - [BulkGradeImportPreview200ResponseRowsInner](docs/BulkGradeImportPreview200ResponseRowsInner.md)
  - [DraftDelete200Response](docs/DraftDelete200Response.md)
  - [DraftGet200Response](docs/DraftGet200Response.md)
  - [DraftList200ResponseInner](docs/DraftList200ResponseInner.md)
@@ -324,6 +407,38 @@ Class | Method | HTTP request | Description
  - [ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
  - [ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
  - [ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
+ - [ScoreSheetAddColumnRequest](docs/ScoreSheetAddColumnRequest.md)
+ - [ScoreSheetAddRow201Response](docs/ScoreSheetAddRow201Response.md)
+ - [ScoreSheetAddRowRequest](docs/ScoreSheetAddRowRequest.md)
+ - [ScoreSheetCreate201Response](docs/ScoreSheetCreate201Response.md)
+ - [ScoreSheetCreate201ResponseRowsInner](docs/ScoreSheetCreate201ResponseRowsInner.md)
+ - [ScoreSheetCreate201ResponseRowsInnerCellsInner](docs/ScoreSheetCreate201ResponseRowsInnerCellsInner.md)
+ - [ScoreSheetCreateRequest](docs/ScoreSheetCreateRequest.md)
+ - [ScoreSheetGet200Response](docs/ScoreSheetGet200Response.md)
+ - [ScoreSheetGet200ResponseRowsInner](docs/ScoreSheetGet200ResponseRowsInner.md)
+ - [ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)
+ - [ScoreSheetImportStudents200Response](docs/ScoreSheetImportStudents200Response.md)
+ - [ScoreSheetList200ResponseInner](docs/ScoreSheetList200ResponseInner.md)
+ - [ScoreSheetList200ResponseInnerColumnsInner](docs/ScoreSheetList200ResponseInnerColumnsInner.md)
+ - [ScoreSheetRenameRequest](docs/ScoreSheetRenameRequest.md)
+ - [ScoreSheetReorderColumnsRequest](docs/ScoreSheetReorderColumnsRequest.md)
+ - [ScoreSheetRestoreSnapshotRequest](docs/ScoreSheetRestoreSnapshotRequest.md)
+ - [ScoreSheetRestoreSnapshotRequestSnapshot](docs/ScoreSheetRestoreSnapshotRequestSnapshot.md)
+ - [ScoreSheetRestoreSnapshotRequestSnapshotRowsInner](docs/ScoreSheetRestoreSnapshotRequestSnapshotRowsInner.md)
+ - [ScoreSheetSetCellRequest](docs/ScoreSheetSetCellRequest.md)
+ - [ScoreSheetStudentSheet200Response](docs/ScoreSheetStudentSheet200Response.md)
+ - [ScoreSheetStudentSheet200ResponseColumnsInner](docs/ScoreSheetStudentSheet200ResponseColumnsInner.md)
+ - [ScoreSheetStudentSheet200ResponseRow](docs/ScoreSheetStudentSheet200ResponseRow.md)
+ - [ScoreSheetStudentSubjects200ResponseInner](docs/ScoreSheetStudentSubjects200ResponseInner.md)
+ - [ScoreSheetStudentSubjects200ResponseInnerSheetsInner](docs/ScoreSheetStudentSubjects200ResponseInnerSheetsInner.md)
+ - [ScoreSheetStudentSubjects200ResponseInnerSubject](docs/ScoreSheetStudentSubjects200ResponseInnerSubject.md)
+ - [ScoreSheetTransfer200Response](docs/ScoreSheetTransfer200Response.md)
+ - [ScoreSheetTransferRequest](docs/ScoreSheetTransferRequest.md)
+ - [ScoreSheetTransferRequestColumnMappingInner](docs/ScoreSheetTransferRequestColumnMappingInner.md)
+ - [ScoreSheetUpdateColumnRequest](docs/ScoreSheetUpdateColumnRequest.md)
+ - [ScoreSheetUpdateRowRequest](docs/ScoreSheetUpdateRowRequest.md)
+ - [ScoresheetVersionCreateRequest](docs/ScoresheetVersionCreateRequest.md)
+ - [ScoresheetVersionList200ResponseInner](docs/ScoresheetVersionList200ResponseInner.md)
  - [SessionGenerateRequest](docs/SessionGenerateRequest.md)
  - [SessionGenerateRequestSessionNumber](docs/SessionGenerateRequestSessionNumber.md)
  - [SessionInvalidateRequest](docs/SessionInvalidateRequest.md)
@@ -335,6 +450,19 @@ Class | Method | HTTP request | Description
  - [StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)
  - [StudentUpdate200Response](docs/StudentUpdate200Response.md)
  - [StudentUpdateRequest](docs/StudentUpdateRequest.md)
+ - [SubjectAddAssistantRequest](docs/SubjectAddAssistantRequest.md)
+ - [SubjectCreateRequest](docs/SubjectCreateRequest.md)
+ - [SubjectEnrollStudentsBulk200Response](docs/SubjectEnrollStudentsBulk200Response.md)
+ - [SubjectEnrollStudentsBulkRequest](docs/SubjectEnrollStudentsBulkRequest.md)
+ - [SubjectGetAll200ResponseInner](docs/SubjectGetAll200ResponseInner.md)
+ - [SubjectGetAll200ResponseInnerAssistant](docs/SubjectGetAll200ResponseInnerAssistant.md)
+ - [SubjectGetAssistants200ResponseInner](docs/SubjectGetAssistants200ResponseInner.md)
+ - [SubjectGetAvailableStudents200Response](docs/SubjectGetAvailableStudents200Response.md)
+ - [SubjectGetAvailableStudents200ResponseDataInner](docs/SubjectGetAvailableStudents200ResponseDataInner.md)
+ - [SubjectGetStudents200ResponseInner](docs/SubjectGetStudents200ResponseInner.md)
+ - [SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
+ - [SubjectReorderRequest](docs/SubjectReorderRequest.md)
+ - [SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
  - [TodoCreateRequest](docs/TodoCreateRequest.md)
  - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [TodoUpdateRequest](docs/TodoUpdateRequest.md)

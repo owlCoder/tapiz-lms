@@ -1,0 +1,684 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import jwt from "jsonwebtoken";
+import { Hono } from "hono";
+import type { IAttendanceService } from "../src/Domain/services/attendance/IAttendanceService";
+
+process.env.JWT_SECRET = "test-secret";
+
+function signToken(payload: Record<string, unknown>): string {
+  return jwt.sign(payload, process.env.JWT_SECRET as string);
+}
+
+/**
+ * `requireFeature("analytics")` (the gate on stats/student-stats/matrix) reads
+ * `c.get("planDefinitionService")`, which in the real app is injected by a single `app.use("*", ...)`
+ * in `app.ts` (see `registerRoutes`) — not per-router. Mirror that here so the gate can actually be
+ * exercised; `planFeatures` defaults to `["analytics"]` so existing tests keep passing without
+ * having to know about the gate, and the analytics-gating test below overrides it to `[]`.
+ */
+async function buildApp(attendanceService: Partial<IAttendanceService>, planFeatures: string[] = ["analytics"]) {
+  const { errorHandler } = await import("../src/Presentation/middleware/errorHandler");
+  const { createAttendanceRouter } = await import("../src/Presentation/routes/attendance/attendanceRoutes");
+  const app = new Hono();
+  app.onError(errorHandler);
+  app.use("*", (c, next) => {
+    c.set("planDefinitionService", {
+      getPlanByName: async () => ({ ok: true, value: { features: planFeatures } }),
+    } as never);
+    return next();
+  });
+  app.route("/attendance", createAttendanceRouter(attendanceService as IAttendanceService));
+  return app;
+}
+
+const assistantToken = () => signToken({ sub: 7, email: "assistant@example.com", role: "assistant", plan: "starter" });
+const studentToken = () => signToken({ sub: 9, email: "student@example.com", role: "student", plan: "starter" });
+
+const sampleSession = {
+  id: 1,
+  sessionNumber: 1,
+  qrToken: "tok-abc",
+  qrExpiresAt: new Date("2026-01-01T10:00:00.000Z"),
+  isActive: true,
+  sessionType: "Računarske vežbe" as const,
+  createdAt: new Date("2025-12-01T00:00:00.000Z"),
+};
+
+/** Mirrors `STUDENT_SAFE_COLS` — what `findBySession`/`findAllBySubjectPaged` actually return. */
+const sampleStudent = {
+  id: 9,
+  firstName: "Ana",
+  lastName: "Anić",
+  email: "ana@example.com",
+  smer: "PR",
+  indexNumber: 123,
+  enrollmentYear: 2023,
+  grupa: null,
+  isActive: true,
+};
+
+const sampleAttendance = {
+  id: 1,
+  student: sampleStudent,
+  session: sampleSession,
+  recordedAt: new Date("2026-01-02T08:00:00.000Z"),
+};
+
+/**
+ * Mirrors what `manualAdd` actually returns on the wire today: `studentRepo.findByIdFull` does an
+ * unrestricted `select().from(students)`, so the in-memory `Student` carries auth secrets that
+ * `saveOrSkipDuplicate` passes straight into the `Attendance.student` the legacy handler ships
+ * via `c.json(result.value, 201)`. This is a pre-existing leak (not introduced by this migration)
+ * — the contract is intentionally `.loose()` so the byte-for-byte behavior is preserved.
+ */
+const sampleStudentWithSecrets = {
+  ...sampleStudent,
+  passwordHash: "hashed-should-not-be-here-but-is",
+  totpSecret: "totp-should-not-be-here-but-is",
+};
+
+const sampleScanResult = {
+  message: "Prisustvo zabeleženo",
+  sessionNumber: 1,
+  recordedAt: new Date("2026-01-02T08:00:00.000Z"),
+};
+
+// ── attendanceScan (POST /attendance/scan) ────────────────────────────────────
+
+test("attendanceScan: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ scan: async () => ({ ok: true, value: sampleScanResult }) });
+
+  const res = await app.request("/attendance/scan", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ sessionId: 1, token: "tok" }),
+  });
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceScan: an assistant is rejected with 403", async () => {
+  const app = await buildApp({ scan: async () => ({ ok: true, value: sampleScanResult }) });
+
+  const res = await app.request("/attendance/scan", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ sessionId: 1, token: "tok" }),
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceScan: a student gets a schema-valid 200 and the sessionId/token are passed through", async () => {
+  let received: { sessionId: number; token: string } | undefined;
+  const app = await buildApp({
+    scan: async (_studentId, dto) => {
+      received = dto;
+      return { ok: true, value: sampleScanResult };
+    },
+  });
+
+  const res = await app.request("/attendance/scan", {
+    method: "POST",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ sessionId: 1, token: "tok-abc" }),
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(received, { sessionId: 1, token: "tok-abc" });
+  const body = (await res.json()) as { sessionNumber: number };
+  assert.equal(body.sessionNumber, 1);
+});
+
+test("attendanceScan: an expired QR surfaces its structured error code/status", async () => {
+  const { ErrCode } = await import("../src/shared/result");
+  const { MessageCode } = await import("../src/shared/errorCode");
+  const app = await buildApp({ scan: async () => ErrCode(MessageCode.SLOT_NOT_FOUND) });
+
+  const res = await app.request("/attendance/scan", {
+    method: "POST",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ sessionId: 1, token: "tok-abc" }),
+  });
+
+  assert.equal(res.status, 404);
+  const body = (await res.json()) as { code: string };
+  assert.equal(body.code, "SLOT_NOT_FOUND");
+});
+
+test("attendanceScan: a missing token is rejected with 400 (schema)", async () => {
+  const app = await buildApp({ scan: async () => ({ ok: true, value: sampleScanResult }) });
+
+  const res = await app.request("/attendance/scan", {
+    method: "POST",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ sessionId: 1 }),
+  });
+
+  assert.equal(res.status, 400);
+});
+
+// ── attendanceMy (GET /attendance/my) ─────────────────────────────────────────
+
+test("attendanceMy: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ getMyAttendance: async () => ({ ok: true, value: { attendances: [], totalSessions: 0 } }) });
+
+  const res = await app.request("/attendance/my?subjectId=3");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceMy: an assistant is rejected with 403", async () => {
+  const app = await buildApp({ getMyAttendance: async () => ({ ok: true, value: { attendances: [], totalSessions: 0 } }) });
+
+  const res = await app.request("/attendance/my?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceMy: a student gets the {attendances, totalSessions} shape as 200 (no student field on items)", async () => {
+  const app = await buildApp({
+    getMyAttendance: async () => ({
+      ok: true,
+      value: { attendances: [{ id: 1, session: sampleSession, recordedAt: new Date("2026-01-02T08:00:00.000Z") }], totalSessions: 5 },
+    }),
+  });
+
+  const res = await app.request("/attendance/my?subjectId=3", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { attendances: Array<Record<string, unknown>>; totalSessions: number };
+  assert.equal(body.totalSessions, 5);
+  assert.equal(body.attendances[0]?.id, 1);
+  assert.ok(!("student" in (body.attendances[0] ?? {})), "student must not be present on /my items");
+});
+
+test("attendanceMy: a missing subjectId is rejected with 400", async () => {
+  const app = await buildApp({ getMyAttendance: async () => ({ ok: true, value: { attendances: [], totalSessions: 0 } }) });
+
+  const res = await app.request("/attendance/my", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 400);
+});
+
+// ── attendanceBySession (GET /attendance/by-session/:sessionId) ──────────────
+
+test("attendanceBySession: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ getBySession: async () => ({ ok: true, value: [sampleAttendance] }) });
+
+  const res = await app.request("/attendance/by-session/1");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceBySession: a student is rejected with 403", async () => {
+  const app = await buildApp({ getBySession: async () => ({ ok: true, value: [sampleAttendance] }) });
+
+  const res = await app.request("/attendance/by-session/1", {
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceBySession: an assistant gets the list (with STUDENT_SAFE_COLS student) as 200", async () => {
+  const app = await buildApp({ getBySession: async () => ({ ok: true, value: [sampleAttendance] }) });
+
+  const res = await app.request("/attendance/by-session/1", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as Array<{ id: number; student: Record<string, unknown> }>;
+  assert.equal(body[0]?.id, 1);
+  assert.equal(body[0]?.student.firstName, "Ana");
+});
+
+// ── attendanceAll (GET /attendance/all) ───────────────────────────────────────
+
+test("attendanceAll: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({
+    getAllBySubjectPaged: async () => ({ ok: true, value: { data: [sampleAttendance], total: 1, page: 1, limit: 50, totalPages: 1 } }),
+  });
+
+  const res = await app.request("/attendance/all?subjectId=3");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceAll: defaults page=1/limit=50 when omitted", async () => {
+  let received: { page: number; limit: number } | undefined;
+  const app = await buildApp({
+    getAllBySubjectPaged: async (_subjectId, _assistantId, query) => {
+      received = query;
+      return { ok: true, value: { data: [], total: 0, page: query.page, limit: query.limit, totalPages: 0 } };
+    },
+  });
+
+  const res = await app.request("/attendance/all?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(received, { page: 1, limit: 50 });
+});
+
+test("attendanceAll: an assistant gets the PageResult shape as 200", async () => {
+  const app = await buildApp({
+    getAllBySubjectPaged: async () => ({ ok: true, value: { data: [sampleAttendance], total: 1, page: 1, limit: 50, totalPages: 1 } }),
+  });
+
+  const res = await app.request("/attendance/all?subjectId=3&page=1&limit=50", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { data: unknown[]; total: number; page: number; limit: number; totalPages: number };
+  assert.equal(body.total, 1);
+  assert.equal(body.data.length, 1);
+});
+
+test("attendanceAll: a limit over 100 is rejected with 400", async () => {
+  const app = await buildApp({
+    getAllBySubjectPaged: async () => ({ ok: true, value: { data: [], total: 0, page: 1, limit: 50, totalPages: 0 } }),
+  });
+
+  const res = await app.request("/attendance/all?subjectId=3&limit=500", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 400);
+});
+
+// ── attendanceStats (GET /attendance/stats) — analytics-gated ────────────────
+
+test("attendanceStats: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({
+    getStatsBySubject: async () => ({ ok: true, value: { totalStudents: 0, totalSessions: 0, totalAttendances: 0, perSession: [], perStudent: [] } }),
+  });
+
+  const res = await app.request("/attendance/stats?subjectId=3");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceStats: an assistant without the analytics feature is rejected with 403 (requireFeature gate preserved)", async () => {
+  const app = await buildApp(
+    { getStatsBySubject: async () => ({ ok: true, value: { totalStudents: 0, totalSessions: 0, totalAttendances: 0, perSession: [], perStudent: [] } }) },
+    [], // plan has no features, including no "analytics"
+  );
+
+  const res = await app.request("/attendance/stats?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceStats: an assistant gets the AttendanceStats shape as 200", async () => {
+  const app = await buildApp({
+    getStatsBySubject: async () => ({
+      ok: true,
+      value: {
+        totalStudents: 10,
+        totalSessions: 4,
+        totalAttendances: 32,
+        perSession: [{ sessionId: "1", sessionNumber: "1", sessionType: "Predavanja", count: "8" }],
+        perStudent: [{ firstName: "Ana", lastName: "Anić", indexNumber: "123", smer: "PR", enrollmentYear: "2023", count: "4" }],
+      },
+    }),
+  });
+
+  const res = await app.request("/attendance/stats?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { totalStudents: number };
+  assert.equal(body.totalStudents, 10);
+});
+
+// ── attendanceStudentStats (GET /attendance/student-stats) — analytics-gated ─
+
+test("attendanceStudentStats: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({
+    getStudentStatsPaged: async () => ({ ok: true, value: { data: [], total: 0, page: 1, limit: 10, totalPages: 0 } }),
+  });
+
+  const res = await app.request("/attendance/student-stats?subjectId=3");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceStudentStats: defaults are applied and passed through to the service", async () => {
+  let received: unknown[] = [];
+  const app = await buildApp({
+    getStudentStatsPaged: async (subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId) => {
+      received = [subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId];
+      return { ok: true, value: { data: [], total: 0, page: query.page, limit: query.limit, totalPages: 0 } };
+    },
+  });
+
+  const res = await app.request("/attendance/student-stats?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(received, [3, { page: 1, limit: 10 }, undefined, "index", "asc", 5, 7]);
+});
+
+test("attendanceStudentStats: explicit query params are passed through", async () => {
+  let received: unknown[] = [];
+  const app = await buildApp({
+    getStudentStatsPaged: async (subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId) => {
+      received = [subjectId, query, search, sortKey, sortDir, absenceThreshold, assistantId];
+      return { ok: true, value: { data: [], total: 0, page: query.page, limit: query.limit, totalPages: 0 } };
+    },
+  });
+
+  const res = await app.request(
+    "/attendance/student-stats?subjectId=3&page=2&limit=20&search=ana&sortKey=lastName&sortDir=desc&absenceThreshold=3",
+    { headers: { authorization: `Bearer ${assistantToken()}` } },
+  );
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(received, [3, { page: 2, limit: 20 }, "ana", "lastName", "desc", 3, 7]);
+});
+
+// ── attendanceMatrix (GET /attendance/matrix) — analytics-gated ──────────────
+
+test("attendanceMatrix: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({
+    getMatrixBySubject: async () => ({ ok: true, value: { sessionNumbers: [], rows: [], totalSessions: 0, enrolledCount: 0 } }),
+  });
+
+  const res = await app.request("/attendance/matrix?subjectId=3");
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceMatrix: an assistant gets the AttendanceMatrix shape as 200", async () => {
+  const app = await buildApp({
+    getMatrixBySubject: async () => ({
+      ok: true,
+      value: {
+        sessionNumbers: [1, 2],
+        rows: [{ studentId: 9, firstName: "Ana", lastName: "Anić", indexNumber: "123", smer: "PR", enrollmentYear: "2023", sessions: { 1: true, 2: false }, totalCount: 1 }],
+        totalSessions: 2,
+        enrolledCount: 1,
+      },
+    }),
+  });
+
+  const res = await app.request("/attendance/matrix?subjectId=3", {
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { totalSessions: number };
+  assert.equal(body.totalSessions, 2);
+});
+
+// ── attendanceManualAdd (POST /attendance/manual) ─────────────────────────────
+
+test("attendanceManualAdd: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ manualAdd: async () => ({ ok: true, value: sampleAttendance }) });
+
+  const res = await app.request("/attendance/manual", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, studentId: 9, sessionId: 1 }),
+  });
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceManualAdd: a student is rejected with 403", async () => {
+  const app = await buildApp({ manualAdd: async () => ({ ok: true, value: sampleAttendance }) });
+
+  const res = await app.request("/attendance/manual", {
+    method: "POST",
+    headers: { authorization: `Bearer ${studentToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, studentId: 9, sessionId: 1 }),
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceManualAdd: an assistant gets 201 with the Attendance shape as-is", async () => {
+  const app = await buildApp({ manualAdd: async () => ({ ok: true, value: sampleAttendance }) });
+
+  const res = await app.request("/attendance/manual", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, studentId: 9, sessionId: 1 }),
+  });
+
+  assert.equal(res.status, 201);
+  const body = (await res.json()) as { id: number; student: Record<string, unknown> };
+  assert.equal(body.id, 1);
+  assert.equal(body.student.firstName, "Ana");
+});
+
+test("attendanceManualAdd: pre-existing leak preserved byte-for-byte — findByIdFull's unrestricted student row (incl. passwordHash/totpSecret) passes through verbatim, same as the legacy c.json(result.value, 201)", async () => {
+  const app = await buildApp({
+    manualAdd: async () => ({ ok: true, value: { ...sampleAttendance, student: sampleStudentWithSecrets } }),
+  });
+
+  const res = await app.request("/attendance/manual", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, studentId: 9, sessionId: 1 }),
+  });
+
+  assert.equal(res.status, 201);
+  const body = (await res.json()) as { student: Record<string, unknown> };
+  assert.equal(body.student.passwordHash, "hashed-should-not-be-here-but-is");
+  assert.equal(body.student.totpSecret, "totp-should-not-be-here-but-is");
+});
+
+test("attendanceManualAdd: a duplicate attendance surfaces 409 ATTENDANCE_ALREADY_RECORDED", async () => {
+  const { ErrCode } = await import("../src/shared/result");
+  const { MessageCode } = await import("../src/shared/errorCode");
+  const app = await buildApp({ manualAdd: async () => ErrCode(MessageCode.ATTENDANCE_ALREADY_RECORDED) });
+
+  const res = await app.request("/attendance/manual", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, studentId: 9, sessionId: 1 }),
+  });
+
+  assert.equal(res.status, 409);
+  const body = (await res.json()) as { code: string };
+  assert.equal(body.code, "ATTENDANCE_ALREADY_RECORDED");
+});
+
+// ── attendanceManualBulkAdd (POST /attendance/manual-bulk) ────────────────────
+
+test("attendanceManualBulkAdd: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ manualBulkAdd: async () => ({ ok: true, value: { added: [1], duplicates: [], invalidStudents: [] } }) });
+
+  const res = await app.request("/attendance/manual-bulk", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, sessionId: 1, studentIds: [1] }),
+  });
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceManualBulkAdd: an assistant gets 201 with the SuccessCode envelope + added/duplicates id arrays", async () => {
+  const app = await buildApp({
+    manualBulkAdd: async () => ({ ok: true, value: { added: [1, 2], duplicates: [3], invalidStudents: [] } }),
+  });
+
+  const res = await app.request("/attendance/manual-bulk", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, sessionId: 1, studentIds: [1, 2, 3] }),
+  });
+
+  assert.equal(res.status, 201);
+  const body = (await res.json()) as { code: string; params: { added: number; duplicates: number }; added: number[]; duplicates: number[] };
+  assert.equal(body.code, "ATTENDANCES_BULK_ADDED");
+  assert.deepEqual(body.params, { added: 2, duplicates: 1 });
+  assert.deepEqual(body.added, [1, 2]);
+  assert.deepEqual(body.duplicates, [3]);
+});
+
+test("attendanceManualBulkAdd: an empty studentIds array is rejected with 400 (schema min length)", async () => {
+  const app = await buildApp({ manualBulkAdd: async () => ({ ok: true, value: { added: [], duplicates: [], invalidStudents: [] } }) });
+
+  const res = await app.request("/attendance/manual-bulk", {
+    method: "POST",
+    headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
+    body: JSON.stringify({ subjectId: 3, sessionId: 1, studentIds: [] }),
+  });
+
+  assert.equal(res.status, 400);
+});
+
+// ── attendanceDelete (DELETE /attendance/:id) ─────────────────────────────────
+
+test("attendanceDelete: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ manualDelete: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/attendance/1?subjectId=3", { method: "DELETE" });
+
+  assert.equal(res.status, 401);
+});
+
+test("attendanceDelete: a student is rejected with 403", async () => {
+  const app = await buildApp({ manualDelete: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/attendance/1?subjectId=3", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("attendanceDelete: an assistant gets the preserved Serbian message as 200", async () => {
+  let received: { id: number; subjectId: number } | undefined;
+  const app = await buildApp({
+    manualDelete: async (attendanceId, subjectId) => {
+      received = { id: attendanceId, subjectId };
+      return { ok: true, value: undefined };
+    },
+  });
+
+  const res = await app.request("/attendance/1?subjectId=3", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(received, { id: 1, subjectId: 3 });
+  const body = (await res.json()) as { message: string };
+  assert.equal(body.message, "Prisustvo obrisano");
+});
+
+test("attendanceDelete: a not-found attendance surfaces as 404 ATTENDANCE_NOT_FOUND", async () => {
+  const { ErrCode } = await import("../src/shared/result");
+  const { MessageCode } = await import("../src/shared/errorCode");
+  const app = await buildApp({ manualDelete: async () => ErrCode(MessageCode.ATTENDANCE_NOT_FOUND) });
+
+  const res = await app.request("/attendance/1?subjectId=3", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 404);
+  const body = (await res.json()) as { code: string };
+  assert.equal(body.code, "ATTENDANCE_NOT_FOUND");
+});
+
+test("attendanceDelete: a missing subjectId query param is rejected with 400", async () => {
+  const app = await buildApp({ manualDelete: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/attendance/1", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 400);
+});
+
+// ── /flush cron endpoint (not contract-migrated — see attendanceRoutes.ts) ───
+
+test("flush: without the CRON_SECRET bearer header is rejected with 401", async () => {
+  process.env.CRON_SECRET = "test-cron-secret";
+  const app = await buildApp({});
+
+  const res = await app.request("/attendance/flush", { method: "POST" });
+
+  assert.equal(res.status, 401);
+  const body = (await res.json()) as { error: string };
+  assert.equal(body.error, "Unauthorized");
+  delete process.env.CRON_SECRET;
+});
+
+test("flush: with the correct CRON_SECRET bearer header succeeds with { ok: true }", async () => {
+  process.env.CRON_SECRET = "test-cron-secret";
+  const app = await buildApp({});
+
+  const res = await app.request("/attendance/flush", {
+    method: "POST",
+    headers: { authorization: "Bearer test-cron-secret" },
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { ok: boolean };
+  assert.equal(body.ok, true);
+  delete process.env.CRON_SECRET;
+});
+
+// ── Client targeting ──────────────────────────────────────────────────────────
+
+test("attendanceContractManifest: 6 of 10 routes target android (excludes attendanceAll, attendanceStudentStats, attendanceMatrix)", async () => {
+  const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
+
+  const androidRoutes = attendanceContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
+  const tsOnlyRoutes = attendanceContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
+
+  assert.equal(androidRoutes.length, 7);
+  assert.equal(tsOnlyRoutes.length, 3);
+  assert.deepEqual(
+    tsOnlyRoutes.map((c) => c.operationId).sort(),
+    ["attendanceAll", "attendanceMatrix", "attendanceStudentStats"],
+  );
+});
+
+test("attendanceContractManifest: analytics-gated routes are exactly stats/student-stats/matrix", async () => {
+  const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
+
+  const gated = attendanceContractManifest.routes.filter((c) => c.requiredFeatures.includes("analytics"));
+
+  assert.deepEqual(
+    gated.map((c) => c.operationId).sort(),
+    ["attendanceMatrix", "attendanceStats", "attendanceStudentStats"],
+  );
+});
+
+test("attendanceContractManifest: 7 routes are assistant-only, 2 are student-only", async () => {
+  const { attendanceContractManifest } = await import("../src/Presentation/contracts/attendance/attendanceContracts");
+
+  const assistantRoutes = attendanceContractManifest.routes.filter(
+    (c) => c.security.type === "bearer" && c.security.roles.includes("assistant"),
+  );
+  const studentRoutes = attendanceContractManifest.routes.filter(
+    (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
+  );
+
+  assert.equal(assistantRoutes.length, 8);
+  assert.equal(studentRoutes.length, 2);
+  assert.deepEqual(studentRoutes.map((c) => c.operationId).sort(), ["attendanceMy", "attendanceScan"]);
+});

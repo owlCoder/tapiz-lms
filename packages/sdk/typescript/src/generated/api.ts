@@ -16,6 +16,7 @@
 
 export * from './api/activity-log-api';
 export * from './api/assistants-api';
+export * from './api/attendance-api';
 export * from './api/audit-api';
 export * from './api/auth-api';
 export * from './api/billing-api';
@@ -31,8 +32,10 @@ export * from './api/office-hours-api';
 export * from './api/plan-api';
 export * from './api/posts-api';
 export * from './api/reports-api';
+export * from './api/scoresheet-api';
 export * from './api/session-api';
 export * from './api/students-api';
+export * from './api/subjects-api';
 export * from './api/system-api';
 export * from './api/todos-api';
 

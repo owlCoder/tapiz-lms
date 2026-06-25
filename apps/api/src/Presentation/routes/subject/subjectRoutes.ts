@@ -1,169 +1,167 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../../middleware/auth";
 import { sendError, sendSuccess } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { SuccessCode } from "../../../shared/successCode";
 import { ISubjectService } from "../../../Domain/services/subject/ISubjectService";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  createSubjectSchema, updateSubjectSchema, reorderSchema,
-  enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema,
-  subjectIdParamSchema, idParamSchema, subjectStudentParamSchema,
-  subjectAssistantParamSchema, availableStudentsQuerySchema,
-} from "../../schemas/subjectSchemas";
+  subjectContractManifest,
+  subjectGetAllContract,
+  subjectGetAvailableStudentsContract,
+  subjectGetMyContract,
+  subjectGetMyInactiveContract,
+  subjectGetEnrolledContract,
+  subjectGetBrowsableContract,
+  subjectSelfEnrollContract,
+  subjectSelfUnenrollContract,
+  subjectCreateContract,
+  subjectReorderContract,
+  subjectActivateContract,
+  subjectUpdateContract,
+  subjectDeactivateContract,
+  subjectGetStudentsContract,
+  subjectEnrollStudentContract,
+  subjectUnenrollStudentContract,
+  subjectGetAssistantsContract,
+  subjectAddAssistantContract,
+  subjectRemoveAssistantContract,
+} from "../../contracts/subject/subjectContracts";
 
 export function createSubjectRouter(subjectService: ISubjectService): Hono {
   const r = new Hono();
   const svc = subjectService;
 
-  r.get("/", authenticate, async (c) => {
-    const result = await svc.getAll();
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, subjectContractManifest, {
+    subjectGetAll: async (c) => {
+      const result = await svc.getAll();
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetAllContract, 200, result.value);
+    },
 
-  r.get("/:subjectId/available-students", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const query = parseQuery(c, availableStudentsQuerySchema);
-    const result = await subjectService.getAvailableStudents(
-      subjectId,
-      { page: query.page, limit: query.limit },
-      { smer: query.smer, enrollmentYear: query.enrollmentYear, search: query.search },
-    );
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectGetAvailableStudents: async (c, { params, query }) => {
+      const result = await svc.getAvailableStudents(
+        params.subjectId,
+        { page: query.page, limit: query.limit },
+        { smer: query.smer, enrollmentYear: query.enrollmentYear, search: query.search },
+      );
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetAvailableStudentsContract, 200, result.value);
+    },
 
-  r.get("/my", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getMySubjects(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectGetMy: async (c) => {
+      const result = await svc.getMySubjects(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetMyContract, 200, result.value);
+    },
 
-  r.get("/my/inactive", authenticate, authorize("assistant"), async (c) => {
-    const result = await svc.getInactiveSubjects(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectGetMyInactive: async (c) => {
+      const result = await svc.getInactiveSubjects(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetMyInactiveContract, 200, result.value);
+    },
 
-  r.get("/enrolled", authenticate, authorize("student", "assistant"), async (c) => {
-    const result = await svc.getStudentSubjects(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectGetEnrolled: async (c) => {
+      const result = await svc.getStudentSubjects(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetEnrolledContract, 200, result.value);
+    },
 
-  r.get("/browsable", authenticate, authorize("student"), async (c) => {
-    const result = await svc.getBrowsableSubjects(c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectGetBrowsable: async (c) => {
+      const result = await svc.getBrowsableSubjects(c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetBrowsableContract, 200, result.value);
+    },
 
-  r.post("/:id/self-enroll", authenticate, authorize("student"), async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.selfEnrollStudent(c.get("user").sub, id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Uspešno ste se upisali na predmet" });
-  });
+    subjectSelfEnroll: async (c, { params }) => {
+      const result = await svc.selfEnrollStudent(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectSelfEnrollContract, 200, { message: "Uspešno ste se upisali na predmet" });
+    },
 
-  r.delete("/:id/self-enroll", authenticate, authorize("student"), async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.selfUnenrollStudent(c.get("user").sub, id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Uspešno ste se odjavili sa predmeta" });
-  });
+    subjectSelfUnenroll: async (c, { params }) => {
+      const result = await svc.selfUnenrollStudent(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectSelfUnenrollContract, 200, { message: "Uspešno ste se odjavili sa predmeta" });
+    },
 
-  r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const user = c.get("user");
-    const body = await parseBody(c, createSubjectSchema);
-    const result = await svc.create(user.sub, body, user.plan);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    subjectCreate: async (c, { body }) => {
+      const user = c.get("user");
+      const result = await svc.create(user.sub, body, user.plan);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectCreateContract, 201, result.value);
+    },
 
-  r.patch("/reorder", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, reorderSchema);
-    const result = await svc.reorder(c.get("user").sub, body.orderedIds);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Redosled predmeta sačuvan" });
-  });
+    subjectReorder: async (c, { body }) => {
+      const result = await svc.reorder(c.get("user").sub, body.orderedIds);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectReorderContract, 200, { message: "Redosled predmeta sačuvan" });
+    },
 
-  r.patch("/:id/activate", authenticate, authorize("assistant"), async (c) => {
-    const user = c.get("user");
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.activate(user.sub, id, user.plan);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Predmet aktiviran" });
-  });
+    subjectActivate: async (c, { params }) => {
+      const user = c.get("user");
+      const result = await svc.activate(user.sub, params.id, user.plan);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectActivateContract, 200, { message: "Predmet aktiviran" });
+    },
 
-  r.patch("/:id", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, updateSubjectSchema);
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.update(c.get("user").sub, id, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectUpdate: async (c, { params, body }) => {
+      const result = await svc.update(c.get("user").sub, params.id, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectUpdateContract, 200, result.value);
+    },
 
-  r.delete("/:id", authenticate, authorize("assistant"), async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.deactivate(c.get("user").sub, id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Predmet deaktiviran" });
-  });
+    subjectDeactivate: async (c, { params }) => {
+      const result = await svc.deactivate(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectDeactivateContract, 200, { message: "Predmet deaktiviran" });
+    },
 
-  r.get("/:id/students", authenticate, authorize("assistant"), async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.getSubjectStudents(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectGetStudents: async (c, { params }) => {
+      const result = await svc.getSubjectStudents(params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetStudentsContract, 200, result.value);
+    },
 
-  r.post("/:id/enroll", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, enrollStudentSchema);
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.enrollStudent(c.get("user").sub, id, parseInt(String(body.studentId)));
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Student upisan na predmet" });
-  });
+    subjectEnrollStudent: async (c, { params, body }) => {
+      const result = await svc.enrollStudent(c.get("user").sub, params.id, parseInt(String(body.studentId)));
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectEnrollStudentContract, 200, { message: "Student upisan na predmet" });
+    },
 
-  r.post("/:id/enroll-bulk", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, enrollStudentsBulkSchema);
-    const { id: subjectId } = parseParams(c, idParamSchema);
-    const ids = body.studentIds.map(id => parseInt(String(id)));
-    const result = await svc.enrollStudentsBulk(c.get("user").sub, subjectId, ids);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const { enrolled, duplicates } = result.value;
-    return sendSuccess(c, SuccessCode.STUDENTS_BULK_ENROLLED, {
-      params: { enrolled: enrolled.length, duplicates: duplicates.length },
-      extra: { enrolled: enrolled.length, duplicates: duplicates.length },
-    });
-  });
+    subjectEnrollStudentsBulk: async (c, { params, body }) => {
+      const ids = body.studentIds.map((id) => parseInt(String(id)));
+      const result = await svc.enrollStudentsBulk(c.get("user").sub, params.id, ids);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      const { enrolled, duplicates } = result.value;
+      return sendSuccess(c, SuccessCode.STUDENTS_BULK_ENROLLED, {
+        params: { enrolled: enrolled.length, duplicates: duplicates.length },
+        extra: { enrolled: enrolled.length, duplicates: duplicates.length },
+      });
+    },
 
-  r.delete("/:id/enroll/:studentId", authenticate, authorize("assistant"), async (c) => {
-    const { id, studentId } = parseParams(c, subjectStudentParamSchema);
-    const result = await svc.unenrollStudent(c.get("user").sub, id, studentId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Student otpisan sa predmeta" });
-  });
+    subjectUnenrollStudent: async (c, { params }) => {
+      const result = await svc.unenrollStudent(c.get("user").sub, params.id, params.studentId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectUnenrollStudentContract, 200, { message: "Student otpisan sa predmeta" });
+    },
 
-  r.get("/:id/assistants", authenticate, authorize("assistant"), async (c) => {
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.getSubjectAssistants(c.get("user").sub, id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    subjectGetAssistants: async (c, { params }) => {
+      const result = await svc.getSubjectAssistants(c.get("user").sub, params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetAssistantsContract, 200, result.value);
+    },
 
-  r.post("/:id/assistants", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, addAssistantSchema);
-    const { id } = parseParams(c, idParamSchema);
-    const result = await svc.addAssistant(c.get("user").sub, id, parseInt(String(body.assistantId)));
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Asistent dodat na predmet" }, 201);
-  });
+    subjectAddAssistant: async (c, { params, body }) => {
+      const result = await svc.addAssistant(c.get("user").sub, params.id, parseInt(String(body.assistantId)));
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectAddAssistantContract, 201, { message: "Asistent dodat na predmet" });
+    },
 
-  r.delete("/:id/assistants/:assistantId", authenticate, authorize("assistant"), async (c) => {
-    const { id, assistantId } = parseParams(c, subjectAssistantParamSchema);
-    const result = await svc.removeAssistant(c.get("user").sub, id, assistantId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Asistent uklonjen sa predmeta" });
+    subjectRemoveAssistant: async (c, { params }) => {
+      const result = await svc.removeAssistant(c.get("user").sub, params.id, params.assistantId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectRemoveAssistantContract, 200, { message: "Asistent uklonjen sa predmeta" });
+    },
   });
 
   return r;
