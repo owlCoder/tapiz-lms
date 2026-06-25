@@ -13,7 +13,6 @@ import rs.tapizlms.app.data.model.GenerateSessionRequest
 import rs.tapizlms.app.data.model.InvalidateSessionRequest
 import rs.tapizlms.app.data.model.ManagedSession
 import rs.tapizlms.app.data.model.ManualAttendanceRequest
-import rs.tapizlms.app.data.model.ManualBulkAttendanceRequest
 import rs.tapizlms.app.data.model.QrSession
 import rs.tapizlms.app.data.model.SessionAttendanceCount
 import rs.tapizlms.app.data.model.StudentAttendanceCount

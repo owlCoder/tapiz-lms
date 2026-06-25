@@ -14,28 +14,11 @@ data class AssistantAttendanceRecord(
     val student: StudentRef,
 )
 
-/** Paged attendance — `GET /attendance/all?subjectId&page&limit`. */
-@Serializable
-data class AttendanceRecordPage(
-    val data: List<AssistantAttendanceRecord> = emptyList(),
-    val total: Int = 0,
-    val page: Int = 1,
-    val limit: Int = 0,
-    val totalPages: Int = 0,
-)
-
 @Serializable
 data class ManualAttendanceRequest(
     val subjectId: Int,
     val studentId: Int,
     val sessionId: Int,
-)
-
-@Serializable
-data class ManualBulkAttendanceRequest(
-    val subjectId: Int,
-    val sessionId: Int,
-    val studentIds: List<Int>,
 )
 
 /** Response of `POST /attendance/manual-bulk`. */

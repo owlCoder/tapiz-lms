@@ -8,7 +8,6 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 import rs.tapizlms.app.data.model.AssistantAttendanceRecord
-import rs.tapizlms.app.data.model.AttendanceRecordPage
 import rs.tapizlms.app.data.model.AvailableStudentPage
 import rs.tapizlms.app.data.model.EnrollBulkRequest
 import rs.tapizlms.app.data.model.EnrollBulkResponse
@@ -84,13 +83,6 @@ interface AssistantApi {
     // here: attendanceManualAdd is excluded from Android codegen (see attendanceContracts.ts).
     @POST("attendance/manual")
     suspend fun markAttendance(@Body body: ManualAttendanceRequest): AssistantAttendanceRecord
-
-    @GET("attendance/all")
-    suspend fun allAttendance(
-        @Query("subjectId") subjectId: Int,
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 50,
-    ): AttendanceRecordPage
 
     // ---- Sessions + QR ----
     // sessions/activeSessions/rotateSession migrated to the generated SessionApi (see
