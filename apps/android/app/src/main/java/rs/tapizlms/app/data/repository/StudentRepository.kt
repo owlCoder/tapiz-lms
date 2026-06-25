@@ -12,7 +12,11 @@ import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.app.data.local.OfflineCache
 import kotlinx.serialization.builtins.ListSerializer
+import rs.tapizlms.app.data.model.MaterialAttachment
+import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
+import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInner
+import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -28,6 +32,7 @@ import javax.inject.Singleton
 class StudentRepository @Inject constructor(
     private val api: TapizApi,
     private val sessionApi: SessionApi,
+    private val materialsApi: MaterialsApi,
     private val offlineCache: OfflineCache,
 ) : ClearableCache {
     private val subjectsCache = TtlCache<String, List<Subject>>(ttlMillis = 60_000)
@@ -83,10 +88,19 @@ class StudentRepository @Inject constructor(
             }
         }
 
+    // Uses the generated `MaterialsApi` (RouteContract Phase 18 — see
+    // `apps/api/MIGRATIONPLAN.md`) instead of the hand-written `TapizApi.materials()`. The
+    // generated wire DTO is strict; it's mapped onto the app's existing tolerant [Material]
+    // model so UI/domain code and the offline cache shape are unchanged.
     suspend fun materials(subjectId: Int): Outcome<List<Material>> =
         materialsCache.getOrLoad(subjectId) {
             offlineCache.getOrFetch("student:materials:$subjectId", ListSerializer(Material.serializer())) {
-                apiCall { api.materials(subjectId) }
+                apiCall {
+                    val response = materialsApi.materialGetBySubjectGrouped(subjectId)
+                    if (!response.isSuccessful) throw HttpException(response)
+                    requireNotNull(response.body()) { "materialGetBySubjectGrouped: successful response with null body" }
+                        .map(::toMaterial)
+                }
             }
         }
 
@@ -118,3 +132,20 @@ class StudentRepository @Inject constructor(
         attendanceCache.clear()
     }
 }
+
+private fun toMaterial(row: MaterialGetBySubjectGrouped200ResponseInner): Material = Material(
+    id = row.id,
+    title = row.title,
+    description = row.description,
+    category = row.folder,
+    isVisible = row.isPublished,
+    createdAt = row.createdAt,
+    attachments = row.attachments.map(::toMaterialAttachment),
+)
+
+private fun toMaterialAttachment(row: MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner): MaterialAttachment = MaterialAttachment(
+    id = row.id,
+    fileName = row.fileName,
+    mimeType = row.mimeType,
+    sizeBytes = row.propertySize.toLong(),
+)
