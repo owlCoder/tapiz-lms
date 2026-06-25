@@ -1,0 +1,334 @@
+import { z } from "zod";
+
+/**
+ * Response shapes mirror `Domain/dto/knowledge/*.ts` + the model classes returned directly
+ * by some service methods (`QuestionBank`, `QuestionTag`, `Quiz`, `PracticalActivity`,
+ * `ActivityAttachment`). All integer id/count/position fields use `z.int()` (never
+ * `z.number()`) per the Phase 9/13 precedent — an unformatted `z.number()` crashes the
+ * Kotlin/Android codegen with an unregistered BigDecimal serializer.
+ */
+
+// ── Banks / Questions / Tags ──────────────────────────────────────────────────
+
+export const questionTypeSchema = z.enum(["single", "multiple", "truefalse"]);
+
+const questionOptionSchema = z.object({
+  id: z.int(),
+  text: z.string(),
+  position: z.int(),
+});
+
+const questionOptionWithCorrectSchema = questionOptionSchema.extend({
+  is_correct: z.boolean(),
+});
+
+export const questionSummarySchema = z.object({
+  id: z.int(),
+  text: z.string(),
+  type: questionTypeSchema,
+  points: z.number(),
+  position: z.int(),
+});
+
+export const questionDetailSchema = questionSummarySchema.extend({
+  explanation: z.string().nullable(),
+  options: z.array(questionOptionWithCorrectSchema),
+});
+
+export const questionDetailListSchema = z.array(questionDetailSchema);
+
+export const questionBankSummarySchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  subject_id: z.int(),
+  questionCount: z.int(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+export const questionBankSummaryListSchema = z.array(questionBankSummarySchema);
+
+export const questionBankPagedSchema = z.object({
+  data: questionBankSummaryListSchema,
+  total: z.int(),
+  page: z.int(),
+  limit: z.int(),
+  totalPages: z.int(),
+});
+
+export const questionDetailPagedSchema = z.object({
+  data: questionDetailListSchema,
+  total: z.int(),
+  page: z.int(),
+  limit: z.int(),
+  totalPages: z.int(),
+});
+
+export const questionBankDetailSchema = questionBankSummarySchema.extend({
+  questions: questionDetailListSchema,
+});
+
+/** `createBank`/`updateBank` return the `QuestionBank` model directly (not the summary/detail DTO). */
+export const questionBankModelSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  subject_id: z.int(),
+  assistant_id: z.int(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+export const questionDrawEntrySchema = z.object({
+  id: z.int(),
+  text: z.string(),
+  type: questionTypeSchema,
+  points: z.number(),
+  tags: z
+    .array(
+      z.object({
+        id: z.int(),
+        name: z.string(),
+        color: z.string(),
+      }),
+    )
+    .optional(),
+});
+
+export const questionDrawListSchema = z.array(questionDrawEntrySchema);
+
+export const importBankResultSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  questionCount: z.int(),
+});
+
+export const bankDeleteSummarySchema = z.object({
+  hasCompletedAttempts: z.boolean(),
+  hasUnscoredAttempts: z.boolean(),
+  totalAttempts: z.int(),
+});
+
+export const bankAttemptExportRowSchema = z.object({
+  quizTitle: z.string(),
+  studentIndex: z.int(),
+  smer: z.string(),
+  enrollmentYear: z.int(),
+  firstName: z.string(),
+  lastName: z.string(),
+  score: z.number(),
+  maxScore: z.number(),
+  submittedAt: z.string(),
+});
+
+export const bankAttemptExportListSchema = z.array(bankAttemptExportRowSchema);
+
+/** `QuestionTag` model — returned directly by `listTags`/`createTag`/`updateTag`. */
+export const questionTagSchema = z.object({
+  id: z.int(),
+  bank_id: z.int(),
+  name: z.string(),
+  color: z.string(),
+});
+
+export const questionTagListSchema = z.array(questionTagSchema);
+
+export const messageResultSchema = z.object({
+  message: z.string(),
+});
+
+// ── Quizzes ────────────────────────────────────────────────────────────────
+
+export const showResultsAfterSchema = z.enum(["submission", "closing"]);
+
+export const quizSummarySchema = z.object({
+  id: z.int(),
+  title: z.string(),
+  subject_id: z.int(),
+  opensAt: z.string().nullable(),
+  closesAt: z.string().nullable(),
+  durationMinutes: z.int().nullable(),
+  maxAttempts: z.int(),
+  showResultsAfter: showResultsAfterSchema,
+  showDetailedResults: z.boolean(),
+  status: z.enum(["draft", "open", "closed"]),
+  questionCount: z.int(),
+  drawCount: z.int().nullable(),
+  createdAt: z.string(),
+});
+
+export const quizSummaryListSchema = z.array(quizSummarySchema);
+
+export const quizSummaryPagedSchema = z.object({
+  data: quizSummaryListSchema,
+  total: z.int(),
+  page: z.int(),
+  limit: z.int(),
+  totalPages: z.int(),
+});
+
+export const quizDetailSchema = quizSummarySchema.extend({
+  shuffleQuestions: z.boolean(),
+  shuffleOptions: z.boolean(),
+  scoreColumnId: z.int().nullable(),
+  penaltyPercent: z.number().nullable(),
+  drawCount: z.int().nullable(),
+  questionIds: z.array(z.int()),
+  updatedAt: z.string(),
+});
+
+/** `createQuiz`/`updateQuiz` return the `Quiz` model directly (not the summary/detail DTO). */
+export const quizModelSchema = z.object({
+  id: z.int(),
+  title: z.string(),
+  subject_id: z.int(),
+  assistant_id: z.int(),
+  opensAt: z.string().nullable(),
+  closesAt: z.string().nullable(),
+  durationMinutes: z.int().nullable(),
+  maxAttempts: z.int(),
+  shuffleQuestions: z.boolean(),
+  shuffleOptions: z.boolean(),
+  showResultsAfter: showResultsAfterSchema,
+  showDetailedResults: z.boolean(),
+  scoreColumnId: z.int().nullable(),
+  penaltyPercent: z.number().nullable(),
+  drawCount: z.int().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+const studentAttemptRowSchema = z.object({
+  attemptId: z.int(),
+  studentId: z.int(),
+  studentName: z.string(),
+  indexNumber: z.string(),
+  smer: z.string(),
+  enrollmentYear: z.int(),
+  score: z.number().nullable(),
+  maxScore: z.number().nullable(),
+  submittedAt: z.string().nullable(),
+  startedAt: z.string(),
+});
+
+export const quizResultsSummarySchema = z.object({
+  quizId: z.int(),
+  title: z.string(),
+  totalSubmissions: z.int(),
+  avgScore: z.number().nullable(),
+  maxPossible: z.number(),
+  distribution: z.array(z.object({ range: z.string(), count: z.int() })),
+  submissions: z.array(studentAttemptRowSchema),
+});
+
+export const syncGradesResultSchema = z.object({
+  written: z.int(),
+});
+
+export const questionStatEntrySchema = z.object({
+  questionId: z.int(),
+  questionText: z.string(),
+  totalAnswers: z.int(),
+  correctCount: z.int(),
+  incorrectCount: z.int(),
+  correctPercentage: z.number(),
+  difficulty: z.enum(["easy", "medium", "hard"]),
+  discrimination: z.number().nullable(),
+  discriminationLabel: z.enum(["good", "fair", "poor"]).nullable(),
+  suspectFlag: z.boolean(),
+});
+
+export const questionStatsSchema = z.object({
+  quizId: z.int(),
+  totalAttempts: z.int(),
+  questions: z.array(questionStatEntrySchema),
+});
+
+// ── Practical activities ────────────────────────────────────────────────────
+
+const activityAttachmentSchema = z.object({
+  id: z.int(),
+  fileName: z.string(),
+  mimeType: z.string(),
+  size: z.int(),
+  uploadedAt: z.string(),
+});
+
+export const practicalActivitySummarySchema = z.object({
+  id: z.int(),
+  title: z.string(),
+  activityType: z.string(),
+  visibleFrom: z.string().nullable(),
+  uploadsOpenAt: z.string().nullable(),
+  uploadsCloseAt: z.string().nullable(),
+  maxFileSizeMb: z.int(),
+  attachmentCount: z.int(),
+  submissionCount: z.int(),
+  createdAt: z.string(),
+});
+
+export const practicalActivitySummaryListSchema = z.array(practicalActivitySummarySchema);
+
+export const practicalActivityDetailSchema = practicalActivitySummarySchema.extend({
+  description: z.string(),
+  allowedMimeTypes: z.array(z.string()),
+  scoreColumnId: z.int().nullable(),
+  attachments: z.array(activityAttachmentSchema),
+});
+
+/** `createActivity`/`updateActivity` return the `PracticalActivity` model directly. */
+export const practicalActivityModelSchema = z.object({
+  id: z.int(),
+  subject_id: z.int(),
+  assistant_id: z.int(),
+  title: z.string(),
+  activityType: z.string(),
+  description: z.string(),
+  visibleFrom: z.string().nullable(),
+  uploadsOpenAt: z.string().nullable(),
+  uploadsCloseAt: z.string().nullable(),
+  allowedMimeTypes: z.array(z.string()),
+  maxFileSizeMb: z.int(),
+  scoreColumnId: z.int().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+export const downloadUrlSchema = z.object({
+  url: z.string(),
+});
+
+// ── Submissions / grading ───────────────────────────────────────────────────
+
+const submissionFileSchema = z.object({
+  id: z.int(),
+  fileName: z.string(),
+  mimeType: z.string(),
+  size: z.int(),
+  uploadedAt: z.string(),
+});
+
+export const submissionSchema = z.object({
+  id: z.int(),
+  studentId: z.int(),
+  studentName: z.string(),
+  indexNumber: z.string(),
+  smer: z.string(),
+  enrollmentYear: z.int(),
+  score: z.number().nullable(),
+  comment: z.string().nullable(),
+  submittedAt: z.string(),
+  files: z.array(submissionFileSchema),
+});
+
+export const submissionListSchema = z.array(submissionSchema);
+
+export const mySubmissionSchema = z.object({
+  id: z.int(),
+  score: z.number().nullable(),
+  comment: z.string().nullable(),
+  submittedAt: z.string(),
+  files: z.array(submissionFileSchema),
+});
+
+/** `getMySubmission` returns `null` when the student has not submitted yet (preserved as-is). */
+export const mySubmissionOrNullSchema = mySubmissionSchema.nullable();

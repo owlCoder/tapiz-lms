@@ -53,6 +53,22 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *ActivityLogApi* | [**activityLogFaculty**](docs/ActivityLogApi.md#activitylogfaculty) | **GET** /activity-log/faculty | 
 *ActivityLogApi* | [**activityLogMy**](docs/ActivityLogApi.md#activitylogmy) | **GET** /activity-log/my | 
+*AdminApi* | [**adminInstitutionCreateChair**](docs/AdminApi.md#admininstitutioncreatechair) | **POST** /institutions/admin/chairs | 
+*AdminApi* | [**adminInstitutionCreateDepartment**](docs/AdminApi.md#admininstitutioncreatedepartment) | **POST** /institutions/admin/departments | 
+*AdminApi* | [**adminInstitutionCreateFaculty**](docs/AdminApi.md#admininstitutioncreatefaculty) | **POST** /institutions/admin/faculties | 
+*AdminApi* | [**adminInstitutionCreateUniversity**](docs/AdminApi.md#admininstitutioncreateuniversity) | **POST** /institutions/admin/universities | 
+*AdminApi* | [**adminInstitutionDeleteChair**](docs/AdminApi.md#admininstitutiondeletechair) | **DELETE** /institutions/admin/chairs/{id} | 
+*AdminApi* | [**adminInstitutionDeleteDepartment**](docs/AdminApi.md#admininstitutiondeletedepartment) | **DELETE** /institutions/admin/departments/{id} | 
+*AdminApi* | [**adminInstitutionDeleteFaculty**](docs/AdminApi.md#admininstitutiondeletefaculty) | **DELETE** /institutions/admin/faculties/{id} | 
+*AdminApi* | [**adminInstitutionDeleteUniversity**](docs/AdminApi.md#admininstitutiondeleteuniversity) | **DELETE** /institutions/admin/universities/{id} | 
+*AdminApi* | [**adminInstitutionListChairsByDepartment**](docs/AdminApi.md#admininstitutionlistchairsbydepartment) | **GET** /institutions/admin/departments/{deptId}/chairs | 
+*AdminApi* | [**adminInstitutionListDepartmentsByFaculty**](docs/AdminApi.md#admininstitutionlistdepartmentsbyfaculty) | **GET** /institutions/admin/faculties/{facId}/departments | 
+*AdminApi* | [**adminInstitutionSetFacultyLicense**](docs/AdminApi.md#admininstitutionsetfacultylicense) | **PATCH** /institutions/admin/faculties/{id}/license | 
+*AdminApi* | [**adminInstitutionSetUniversityLicense**](docs/AdminApi.md#admininstitutionsetuniversitylicense) | **PATCH** /institutions/admin/universities/{id}/license | 
+*AdminApi* | [**adminInstitutionUpdateChair**](docs/AdminApi.md#admininstitutionupdatechair) | **PATCH** /institutions/admin/chairs/{id} | 
+*AdminApi* | [**adminInstitutionUpdateDepartment**](docs/AdminApi.md#admininstitutionupdatedepartment) | **PATCH** /institutions/admin/departments/{id} | 
+*AdminApi* | [**adminInstitutionUpdateFaculty**](docs/AdminApi.md#admininstitutionupdatefaculty) | **PATCH** /institutions/admin/faculties/{id} | 
+*AdminApi* | [**adminInstitutionUpdateUniversity**](docs/AdminApi.md#admininstitutionupdateuniversity) | **PATCH** /institutions/admin/universities/{id} | 
 *AssistantsApi* | [**assistantGetAll**](docs/AssistantsApi.md#assistantgetall) | **GET** /assistants/ | 
 *AssistantsApi* | [**assistantUpdateMyInstitution**](docs/AssistantsApi.md#assistantupdatemyinstitution) | **PATCH** /assistants/me/institution | 
 *AttendanceApi* | [**attendanceAll**](docs/AttendanceApi.md#attendanceall) | **GET** /attendance/all | 
@@ -164,11 +180,67 @@ Class | Method | HTTP request | Description
 *FormsApi* | [**formUnshare**](docs/FormsApi.md#formunshare) | **DELETE** /forms/{id}/shares/{assistantId} | 
 *FormsApi* | [**formUpdate**](docs/FormsApi.md#formupdate) | **PUT** /forms/{id} | 
 *FormsApi* | [**formUpdateResponse**](docs/FormsApi.md#formupdateresponse) | **PUT** /forms/{id}/responses/{responseId} | 
+*InstitutionsApi* | [**adminInstitutionCreateChair**](docs/InstitutionsApi.md#admininstitutioncreatechair) | **POST** /institutions/admin/chairs | 
+*InstitutionsApi* | [**adminInstitutionCreateDepartment**](docs/InstitutionsApi.md#admininstitutioncreatedepartment) | **POST** /institutions/admin/departments | 
+*InstitutionsApi* | [**adminInstitutionCreateFaculty**](docs/InstitutionsApi.md#admininstitutioncreatefaculty) | **POST** /institutions/admin/faculties | 
+*InstitutionsApi* | [**adminInstitutionCreateUniversity**](docs/InstitutionsApi.md#admininstitutioncreateuniversity) | **POST** /institutions/admin/universities | 
+*InstitutionsApi* | [**adminInstitutionDeleteChair**](docs/InstitutionsApi.md#admininstitutiondeletechair) | **DELETE** /institutions/admin/chairs/{id} | 
+*InstitutionsApi* | [**adminInstitutionDeleteDepartment**](docs/InstitutionsApi.md#admininstitutiondeletedepartment) | **DELETE** /institutions/admin/departments/{id} | 
+*InstitutionsApi* | [**adminInstitutionDeleteFaculty**](docs/InstitutionsApi.md#admininstitutiondeletefaculty) | **DELETE** /institutions/admin/faculties/{id} | 
+*InstitutionsApi* | [**adminInstitutionDeleteUniversity**](docs/InstitutionsApi.md#admininstitutiondeleteuniversity) | **DELETE** /institutions/admin/universities/{id} | 
+*InstitutionsApi* | [**adminInstitutionListChairsByDepartment**](docs/InstitutionsApi.md#admininstitutionlistchairsbydepartment) | **GET** /institutions/admin/departments/{deptId}/chairs | 
+*InstitutionsApi* | [**adminInstitutionListDepartmentsByFaculty**](docs/InstitutionsApi.md#admininstitutionlistdepartmentsbyfaculty) | **GET** /institutions/admin/faculties/{facId}/departments | 
+*InstitutionsApi* | [**adminInstitutionSetFacultyLicense**](docs/InstitutionsApi.md#admininstitutionsetfacultylicense) | **PATCH** /institutions/admin/faculties/{id}/license | 
+*InstitutionsApi* | [**adminInstitutionSetUniversityLicense**](docs/InstitutionsApi.md#admininstitutionsetuniversitylicense) | **PATCH** /institutions/admin/universities/{id}/license | 
+*InstitutionsApi* | [**adminInstitutionUpdateChair**](docs/InstitutionsApi.md#admininstitutionupdatechair) | **PATCH** /institutions/admin/chairs/{id} | 
+*InstitutionsApi* | [**adminInstitutionUpdateDepartment**](docs/InstitutionsApi.md#admininstitutionupdatedepartment) | **PATCH** /institutions/admin/departments/{id} | 
+*InstitutionsApi* | [**adminInstitutionUpdateFaculty**](docs/InstitutionsApi.md#admininstitutionupdatefaculty) | **PATCH** /institutions/admin/faculties/{id} | 
+*InstitutionsApi* | [**adminInstitutionUpdateUniversity**](docs/InstitutionsApi.md#admininstitutionupdateuniversity) | **PATCH** /institutions/admin/universities/{id} | 
 *InstitutionsApi* | [**institutionListChairsByDepartment**](docs/InstitutionsApi.md#institutionlistchairsbydepartment) | **GET** /institutions/departments/{deptId}/chairs | 
 *InstitutionsApi* | [**institutionListDepartmentsByFaculty**](docs/InstitutionsApi.md#institutionlistdepartmentsbyfaculty) | **GET** /institutions/faculties/{facId}/departments | 
 *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** /institutions/universities/{univId}/faculties | 
 *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** /institutions/faculties/{facId}/study-programs | 
 *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** /institutions/universities | 
+*KnowledgeApi* | [**knowledgeBankAttemptsExport**](docs/KnowledgeApi.md#knowledgebankattemptsexport) | **GET** /knowledge/banks/{bankId}/attempts-export | 
+*KnowledgeApi* | [**knowledgeBankCreate**](docs/KnowledgeApi.md#knowledgebankcreate) | **POST** /knowledge/banks/subject/{subjectId} | 
+*KnowledgeApi* | [**knowledgeBankDelete**](docs/KnowledgeApi.md#knowledgebankdelete) | **DELETE** /knowledge/banks/{bankId} | 
+*KnowledgeApi* | [**knowledgeBankDeleteSummary**](docs/KnowledgeApi.md#knowledgebankdeletesummary) | **GET** /knowledge/banks/{bankId}/delete-summary | 
+*KnowledgeApi* | [**knowledgeBankDetail**](docs/KnowledgeApi.md#knowledgebankdetail) | **GET** /knowledge/banks/{bankId} | 
+*KnowledgeApi* | [**knowledgeBankDrawByDistribution**](docs/KnowledgeApi.md#knowledgebankdrawbydistribution) | **POST** /knowledge/banks/{bankId}/draw-by-distribution | 
+*KnowledgeApi* | [**knowledgeBankDrawRandom**](docs/KnowledgeApi.md#knowledgebankdrawrandom) | **GET** /knowledge/banks/{bankId}/random | 
+*KnowledgeApi* | [**knowledgeBankImport**](docs/KnowledgeApi.md#knowledgebankimport) | **POST** /knowledge/banks/subject/{subjectId}/import | 
+*KnowledgeApi* | [**knowledgeBankQuestionBulkCreate**](docs/KnowledgeApi.md#knowledgebankquestionbulkcreate) | **POST** /knowledge/banks/{bankId}/questions/bulk | 
+*KnowledgeApi* | [**knowledgeBankQuestionCreate**](docs/KnowledgeApi.md#knowledgebankquestioncreate) | **POST** /knowledge/banks/{bankId}/questions | 
+*KnowledgeApi* | [**knowledgeBankQuestionDelete**](docs/KnowledgeApi.md#knowledgebankquestiondelete) | **DELETE** /knowledge/banks/{bankId}/questions/{questionId} | 
+*KnowledgeApi* | [**knowledgeBankQuestionUpdate**](docs/KnowledgeApi.md#knowledgebankquestionupdate) | **PATCH** /knowledge/banks/{bankId}/questions/{questionId} | 
+*KnowledgeApi* | [**knowledgeBankQuestionsPaged**](docs/KnowledgeApi.md#knowledgebankquestionspaged) | **GET** /knowledge/banks/{bankId}/questions | 
+*KnowledgeApi* | [**knowledgeBankTagCreate**](docs/KnowledgeApi.md#knowledgebanktagcreate) | **POST** /knowledge/banks/{bankId}/tags | 
+*KnowledgeApi* | [**knowledgeBankTagsList**](docs/KnowledgeApi.md#knowledgebanktagslist) | **GET** /knowledge/banks/{bankId}/tags | 
+*KnowledgeApi* | [**knowledgeBankUpdate**](docs/KnowledgeApi.md#knowledgebankupdate) | **PATCH** /knowledge/banks/{bankId} | 
+*KnowledgeApi* | [**knowledgeBanksBySubject**](docs/KnowledgeApi.md#knowledgebanksbysubject) | **GET** /knowledge/banks/subject/{subjectId} | 
+*KnowledgeApi* | [**knowledgeMySubmission**](docs/KnowledgeApi.md#knowledgemysubmission) | **GET** /knowledge/practical/{activityId}/my-submission | 
+*KnowledgeApi* | [**knowledgePracticalAttachmentDelete**](docs/KnowledgeApi.md#knowledgepracticalattachmentdelete) | **DELETE** /knowledge/practical/{activityId}/attachments/{attachmentId} | 
+*KnowledgeApi* | [**knowledgePracticalAttachmentDownload**](docs/KnowledgeApi.md#knowledgepracticalattachmentdownload) | **GET** /knowledge/practical/attachments/{attachmentId}/download | 
+*KnowledgeApi* | [**knowledgePracticalBySubject**](docs/KnowledgeApi.md#knowledgepracticalbysubject) | **GET** /knowledge/practical/subject/{subjectId} | 
+*KnowledgeApi* | [**knowledgePracticalCreate**](docs/KnowledgeApi.md#knowledgepracticalcreate) | **POST** /knowledge/practical/subject/{subjectId} | 
+*KnowledgeApi* | [**knowledgePracticalDelete**](docs/KnowledgeApi.md#knowledgepracticaldelete) | **DELETE** /knowledge/practical/{activityId} | 
+*KnowledgeApi* | [**knowledgePracticalDetail**](docs/KnowledgeApi.md#knowledgepracticaldetail) | **GET** /knowledge/practical/{activityId} | 
+*KnowledgeApi* | [**knowledgePracticalUpdate**](docs/KnowledgeApi.md#knowledgepracticalupdate) | **PATCH** /knowledge/practical/{activityId} | 
+*KnowledgeApi* | [**knowledgeQuestionBulkTagsSet**](docs/KnowledgeApi.md#knowledgequestionbulktagsset) | **PUT** /knowledge/questions/bulk-tags | 
+*KnowledgeApi* | [**knowledgeQuestionTagsSet**](docs/KnowledgeApi.md#knowledgequestiontagsset) | **PUT** /knowledge/questions/{questionId}/tags | 
+*KnowledgeApi* | [**knowledgeQuizCreate**](docs/KnowledgeApi.md#knowledgequizcreate) | **POST** /knowledge/quizzes/subject/{subjectId} | 
+*KnowledgeApi* | [**knowledgeQuizDelete**](docs/KnowledgeApi.md#knowledgequizdelete) | **DELETE** /knowledge/quizzes/{quizId} | 
+*KnowledgeApi* | [**knowledgeQuizDetail**](docs/KnowledgeApi.md#knowledgequizdetail) | **GET** /knowledge/quizzes/{quizId} | 
+*KnowledgeApi* | [**knowledgeQuizQuestionStats**](docs/KnowledgeApi.md#knowledgequizquestionstats) | **GET** /knowledge/quizzes/{quizId}/question-stats | 
+*KnowledgeApi* | [**knowledgeQuizResults**](docs/KnowledgeApi.md#knowledgequizresults) | **GET** /knowledge/quizzes/{quizId}/results | 
+*KnowledgeApi* | [**knowledgeQuizSyncGrades**](docs/KnowledgeApi.md#knowledgequizsyncgrades) | **POST** /knowledge/quizzes/{quizId}/sync-grades | 
+*KnowledgeApi* | [**knowledgeQuizUpdate**](docs/KnowledgeApi.md#knowledgequizupdate) | **PATCH** /knowledge/quizzes/{quizId} | 
+*KnowledgeApi* | [**knowledgeSubmissionFileDelete**](docs/KnowledgeApi.md#knowledgesubmissionfiledelete) | **DELETE** /knowledge/practical/{activityId}/submit/{fileId} | 
+*KnowledgeApi* | [**knowledgeSubmissionFileDownload**](docs/KnowledgeApi.md#knowledgesubmissionfiledownload) | **GET** /knowledge/practical/submission-files/{fileId}/download | 
+*KnowledgeApi* | [**knowledgeSubmissionGrade**](docs/KnowledgeApi.md#knowledgesubmissiongrade) | **PATCH** /knowledge/practical/submissions/{submissionId}/grade | 
+*KnowledgeApi* | [**knowledgeSubmissionsList**](docs/KnowledgeApi.md#knowledgesubmissionslist) | **GET** /knowledge/practical/{activityId}/submissions | 
+*KnowledgeApi* | [**knowledgeTagDelete**](docs/KnowledgeApi.md#knowledgetagdelete) | **DELETE** /knowledge/tags/{tagId} | 
+*KnowledgeApi* | [**knowledgeTagUpdate**](docs/KnowledgeApi.md#knowledgetagupdate) | **PATCH** /knowledge/tags/{tagId} | 
 *LicenseApi* | [**licenseActivate**](docs/LicenseApi.md#licenseactivate) | **POST** /licenses/activate | 
 *LicenseApi* | [**licenseCurrent**](docs/LicenseApi.md#licensecurrent) | **GET** /licenses/current | 
 *MaterialsApi* | [**materialCreate**](docs/MaterialsApi.md#materialcreate) | **POST** /materials/subject/{subjectId} | 
@@ -291,6 +363,14 @@ Class | Method | HTTP request | Description
 
  - [ActivityLogMy200Response](docs/ActivityLogMy200Response.md)
  - [ActivityLogMy200ResponseDataInner](docs/ActivityLogMy200ResponseDataInner.md)
+ - [AdminInstitutionCreateChairRequest](docs/AdminInstitutionCreateChairRequest.md)
+ - [AdminInstitutionCreateDepartmentRequest](docs/AdminInstitutionCreateDepartmentRequest.md)
+ - [AdminInstitutionCreateFacultyRequest](docs/AdminInstitutionCreateFacultyRequest.md)
+ - [AdminInstitutionCreateUniversityRequest](docs/AdminInstitutionCreateUniversityRequest.md)
+ - [AdminInstitutionUpdateChairRequest](docs/AdminInstitutionUpdateChairRequest.md)
+ - [AdminInstitutionUpdateDepartmentRequest](docs/AdminInstitutionUpdateDepartmentRequest.md)
+ - [AdminInstitutionUpdateFacultyRequest](docs/AdminInstitutionUpdateFacultyRequest.md)
+ - [AdminInstitutionUpdateUniversityRequest](docs/AdminInstitutionUpdateUniversityRequest.md)
  - [AssistantGetAll200ResponseInner](docs/AssistantGetAll200ResponseInner.md)
  - [AssistantUpdateMyInstitutionRequest](docs/AssistantUpdateMyInstitutionRequest.md)
  - [AttendanceAll200Response](docs/AttendanceAll200Response.md)
@@ -435,6 +515,53 @@ Class | Method | HTTP request | Description
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
+ - [KnowledgeBankAttemptsExport200ResponseInner](docs/KnowledgeBankAttemptsExport200ResponseInner.md)
+ - [KnowledgeBankCreate201Response](docs/KnowledgeBankCreate201Response.md)
+ - [KnowledgeBankCreateRequest](docs/KnowledgeBankCreateRequest.md)
+ - [KnowledgeBankDeleteSummary200Response](docs/KnowledgeBankDeleteSummary200Response.md)
+ - [KnowledgeBankDetail200Response](docs/KnowledgeBankDetail200Response.md)
+ - [KnowledgeBankDetail200ResponseQuestionsInner](docs/KnowledgeBankDetail200ResponseQuestionsInner.md)
+ - [KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner](docs/KnowledgeBankDetail200ResponseQuestionsInnerOptionsInner.md)
+ - [KnowledgeBankDrawByDistributionRequest](docs/KnowledgeBankDrawByDistributionRequest.md)
+ - [KnowledgeBankDrawByDistributionRequestDistributionInner](docs/KnowledgeBankDrawByDistributionRequestDistributionInner.md)
+ - [KnowledgeBankDrawRandom200ResponseInner](docs/KnowledgeBankDrawRandom200ResponseInner.md)
+ - [KnowledgeBankDrawRandom200ResponseInnerTagsInner](docs/KnowledgeBankDrawRandom200ResponseInnerTagsInner.md)
+ - [KnowledgeBankImport201Response](docs/KnowledgeBankImport201Response.md)
+ - [KnowledgeBankImportRequest](docs/KnowledgeBankImportRequest.md)
+ - [KnowledgeBankImportRequestQuestionsInner](docs/KnowledgeBankImportRequestQuestionsInner.md)
+ - [KnowledgeBankImportRequestQuestionsInnerTagsInner](docs/KnowledgeBankImportRequestQuestionsInnerTagsInner.md)
+ - [KnowledgeBankQuestionBulkCreateRequest](docs/KnowledgeBankQuestionBulkCreateRequest.md)
+ - [KnowledgeBankQuestionCreateRequest](docs/KnowledgeBankQuestionCreateRequest.md)
+ - [KnowledgeBankQuestionCreateRequestOptionsInner](docs/KnowledgeBankQuestionCreateRequestOptionsInner.md)
+ - [KnowledgeBankQuestionUpdateRequest](docs/KnowledgeBankQuestionUpdateRequest.md)
+ - [KnowledgeBankQuestionsPaged200Response](docs/KnowledgeBankQuestionsPaged200Response.md)
+ - [KnowledgeBankTagCreateRequest](docs/KnowledgeBankTagCreateRequest.md)
+ - [KnowledgeBankTagsList200ResponseInner](docs/KnowledgeBankTagsList200ResponseInner.md)
+ - [KnowledgeBanksBySubject200Response](docs/KnowledgeBanksBySubject200Response.md)
+ - [KnowledgeBanksBySubject200ResponseDataInner](docs/KnowledgeBanksBySubject200ResponseDataInner.md)
+ - [KnowledgeMySubmission200Response](docs/KnowledgeMySubmission200Response.md)
+ - [KnowledgePracticalBySubject200ResponseInner](docs/KnowledgePracticalBySubject200ResponseInner.md)
+ - [KnowledgePracticalCreate201Response](docs/KnowledgePracticalCreate201Response.md)
+ - [KnowledgePracticalCreateRequest](docs/KnowledgePracticalCreateRequest.md)
+ - [KnowledgePracticalDetail200Response](docs/KnowledgePracticalDetail200Response.md)
+ - [KnowledgePracticalDetail200ResponseAttachmentsInner](docs/KnowledgePracticalDetail200ResponseAttachmentsInner.md)
+ - [KnowledgePracticalUpdateRequest](docs/KnowledgePracticalUpdateRequest.md)
+ - [KnowledgeQuestionBulkTagsSetRequest](docs/KnowledgeQuestionBulkTagsSetRequest.md)
+ - [KnowledgeQuestionBulkTagsSetRequestAssignmentsInner](docs/KnowledgeQuestionBulkTagsSetRequestAssignmentsInner.md)
+ - [KnowledgeQuestionTagsSetRequest](docs/KnowledgeQuestionTagsSetRequest.md)
+ - [KnowledgeQuizCreateRequest](docs/KnowledgeQuizCreateRequest.md)
+ - [KnowledgeQuizDetail200Response](docs/KnowledgeQuizDetail200Response.md)
+ - [KnowledgeQuizQuestionStats200Response](docs/KnowledgeQuizQuestionStats200Response.md)
+ - [KnowledgeQuizQuestionStats200ResponseQuestionsInner](docs/KnowledgeQuizQuestionStats200ResponseQuestionsInner.md)
+ - [KnowledgeQuizResults200Response](docs/KnowledgeQuizResults200Response.md)
+ - [KnowledgeQuizResults200ResponseDistributionInner](docs/KnowledgeQuizResults200ResponseDistributionInner.md)
+ - [KnowledgeQuizResults200ResponseSubmissionsInner](docs/KnowledgeQuizResults200ResponseSubmissionsInner.md)
+ - [KnowledgeQuizSyncGrades200Response](docs/KnowledgeQuizSyncGrades200Response.md)
+ - [KnowledgeQuizUpdate200Response](docs/KnowledgeQuizUpdate200Response.md)
+ - [KnowledgeQuizUpdateRequest](docs/KnowledgeQuizUpdateRequest.md)
+ - [KnowledgeSubmissionGradeRequest](docs/KnowledgeSubmissionGradeRequest.md)
+ - [KnowledgeSubmissionsList200ResponseInner](docs/KnowledgeSubmissionsList200ResponseInner.md)
+ - [KnowledgeTagUpdateRequest](docs/KnowledgeTagUpdateRequest.md)
  - [LicenseActivate200Response](docs/LicenseActivate200Response.md)
  - [LicenseActivate200ResponseLicense](docs/LicenseActivate200ResponseLicense.md)
  - [LicenseActivateRequest](docs/LicenseActivateRequest.md)

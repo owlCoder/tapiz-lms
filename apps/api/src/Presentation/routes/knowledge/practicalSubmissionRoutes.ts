@@ -3,35 +3,58 @@ import { authenticate, authorize } from "../../middleware/auth";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import { parseBody, parseParams, checkUploadSize, checkUploadMime } from "../../middleware/validate";
+import { parseParams, checkUploadSize, checkUploadMime } from "../../middleware/validate";
 import type { ISubmissionGradingService } from "../../../Domain/services/knowledge/ISubmissionGradingService";
+import { activityIdParamSchema } from "../../schemas/knowledge/practicalSchemas";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  activityIdParamSchema,
-  fileIdParamSchema,
-  gradeSubmissionBodySchema,
-  submissionIdParamSchema,
-} from "../../schemas/knowledge/practicalSchemas";
+  mySubmissionContract,
+  submissionContractManifest,
+  submissionFileDeleteContract,
+  submissionFileDownloadContract,
+  submissionGradeContract,
+  submissionsListContract,
+} from "../../contracts/knowledge/submissionContracts";
 
 export function createPracticalSubmissionRouter(submissionService: ISubmissionGradingService): Hono {
   const r = new Hono();
 
-  // GET /knowledge/practical/:activityId/submissions
-  r.get("/:activityId/submissions", authenticate, authorize("assistant"), async (c) => {
-    const { activityId } = parseParams(c, activityIdParamSchema);
-    const result = await submissionService.getAllSubmissions(c.get("user").sub, activityId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
+  mountContractRouter(r, submissionContractManifest, {
+    knowledgeSubmissionsList: async (c, { params }) => {
+      const result = await submissionService.getAllSubmissions(c.get("user").sub, params.activityId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, submissionsListContract, 200, result.value);
+    },
+
+    knowledgeMySubmission: async (c, { params }) => {
+      const result = await submissionService.getMySubmission(params.activityId, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, mySubmissionContract, 200, result.value ?? null);
+    },
+
+    knowledgeSubmissionFileDelete: async (c, { params }) => {
+      const result = await submissionService.deleteSubmissionFile(c.get("user").sub, params.activityId, params.fileId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, submissionFileDeleteContract, 200, { message: "Fajl obrisan" });
+    },
+
+    knowledgeSubmissionFileDownload: async (c, { params }) => {
+      const user = c.get("user");
+      const result = await submissionService.getSubmissionFileDownloadUrl(params.fileId, user.sub, user.role as "student" | "assistant");
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, submissionFileDownloadContract, 200, { url: result.value });
+    },
+
+    knowledgeSubmissionGrade: async (c, { params, body }) => {
+      const result = await submissionService.gradeSubmission(c.get("user").sub, params.submissionId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, submissionGradeContract, 200, { message: "Ocena sačuvana" });
+    },
   });
 
-  // GET /knowledge/practical/:activityId/my-submission
-  r.get("/:activityId/my-submission", authenticate, authorize("student"), async (c) => {
-    const { activityId } = parseParams(c, activityIdParamSchema);
-    const result = await submissionService.getMySubmission(activityId, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value ?? null);
-  });
-
-  // POST /knowledge/practical/:activityId/submit
+  // POST /knowledge/practical/:activityId/submit — NOT migrated: multipart file upload
+  // (`formData()` + MIME/size checks), same reasoning as the practical attachment upload route.
   r.post("/:activityId/submit", authenticate, authorize("student"), async (c) => {
     const { activityId } = parseParams(c, activityIdParamSchema);
 
@@ -51,35 +74,6 @@ export function createPracticalSubmissionRouter(submissionService: ISubmissionGr
     );
     if (!result.ok) return sendError(c, result.error, result.statusCode);
     return c.json(result.value, 201);
-  });
-
-  // DELETE /knowledge/practical/:activityId/submit/:fileId
-  r.delete("/:activityId/submit/:fileId", authenticate, authorize("student"), async (c) => {
-    const { activityId } = parseParams(c, activityIdParamSchema);
-    const { fileId } = parseParams(c, fileIdParamSchema);
-
-    const result = await submissionService.deleteSubmissionFile(c.get("user").sub, activityId, fileId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Fajl obrisan" });
-  });
-
-  // GET /knowledge/practical/submission-files/:fileId/download
-  r.get("/submission-files/:fileId/download", authenticate, async (c) => {
-    const { fileId } = parseParams(c, fileIdParamSchema);
-    const user = c.get("user");
-    const result = await submissionService.getSubmissionFileDownloadUrl(fileId, user.sub, user.role as "student" | "assistant");
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ url: result.value });
-  });
-
-  // PATCH /knowledge/practical/submissions/:submissionId/grade
-  r.patch("/submissions/:submissionId/grade", authenticate, authorize("assistant"), async (c) => {
-    const { submissionId } = parseParams(c, submissionIdParamSchema);
-    const body = await parseBody(c, gradeSubmissionBodySchema);
-
-    const result = await submissionService.gradeSubmission(c.get("user").sub, submissionId, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Ocena sačuvana" });
   });
 
   return r;

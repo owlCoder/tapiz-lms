@@ -1,25 +1,30 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../../middleware/auth";
-import { requireFeature } from "../../middleware/planGuard";
 import { sendError } from "../../middleware/errorHandler";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import type { IQuestionBankService } from "../../../Domain/services/knowledge/IQuestionBankService";
 import type { IQuestionTagService } from "../../../Domain/services/knowledge/IQuestionTagService";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  bankIdParamSchema,
-  bankNameBodySchema,
-  bulkQuestionsBodySchema,
-  createQuestionBodySchema,
-  createTagBodySchema,
-  drawByDistributionBodySchema,
-  drawRandomQuerySchema,
-  importBankBodySchema,
-  pageQuerySchema,
-  questionsPageQuerySchema,
-  questionIdParamSchema,
-  subjectIdParamSchema,
-  updateQuestionBodySchema,
-} from "../../schemas/knowledge/bankSchemas";
+  bankAttemptsExportContract,
+  bankContractManifest,
+  bankCreateContract,
+  bankDeleteContract,
+  bankDeleteSummaryContract,
+  bankDetailContract,
+  bankDrawByDistributionContract,
+  bankDrawRandomContract,
+  bankImportContract,
+  bankQuestionBulkCreateContract,
+  bankQuestionCreateContract,
+  bankQuestionDeleteContract,
+  bankQuestionUpdateContract,
+  bankQuestionsPagedContract,
+  bankTagCreateContract,
+  bankTagsListContract,
+  bankUpdateContract,
+  banksBySubjectContract,
+} from "../../contracts/knowledge/bankContracts";
+import type { ContractHandlers, ContractManifest } from "../../contracts/defineContract";
 
 export function createBankRouter(
   bankService: IQuestionBankService,
@@ -27,166 +32,133 @@ export function createBankRouter(
 ): Hono {
   const r = new Hono();
 
-  // ── Banks ──────────────────────────────────────────────────────────────────
+  const handlers: Partial<ContractHandlers<typeof bankContractManifest>> = {
+    knowledgeBanksBySubject: async (c, { params, query }) => {
+      const result = await bankService.getBanksPaged(params.subjectId, { page: query.page, limit: query.limit });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, banksBySubjectContract, 200, result.value);
+    },
 
-  // GET /knowledge/banks/subject/:subjectId
-  r.get("/subject/:subjectId", authenticate, authorize("assistant"), async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const { page, limit } = parseQuery(c, pageQuerySchema);
-    const result = await bankService.getBanksPaged(subjectId, { page, limit });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    knowledgeBankDeleteSummary: async (c, { params }) => {
+      const result = await bankService.getDeleteSummary(c.get("user").sub, params.bankId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankDeleteSummaryContract, 200, result.value);
+    },
 
-  // GET /knowledge/banks/:bankId/delete-summary
-  r.get("/:bankId/delete-summary", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const result = await bankService.getDeleteSummary(c.get("user").sub, bankId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    knowledgeBankAttemptsExport: async (c, { params }) => {
+      const result = await bankService.getAttemptsExport(c.get("user").sub, params.bankId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankAttemptsExportContract, 200, result.value);
+    },
 
-  // GET /knowledge/banks/:bankId/attempts-export
-  r.get("/:bankId/attempts-export", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const result = await bankService.getAttemptsExport(c.get("user").sub, bankId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    knowledgeBankDetail: async (c, { params }) => {
+      const result = await bankService.getBankDetail(params.bankId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankDetailContract, 200, result.value);
+    },
 
-  // GET /knowledge/banks/:bankId
-  r.get("/:bankId", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const result = await bankService.getBankDetail(bankId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    knowledgeBankQuestionsPaged: async (c, { params, query }) => {
+      const result = await bankService.getQuestionsPaged(params.bankId, {
+        page: query.page,
+        limit: query.limit,
+        search: query.search,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankQuestionsPagedContract, 200, result.value);
+    },
 
-  // GET /knowledge/banks/:bankId/questions?page=1&limit=10&search=...
-  r.get("/:bankId/questions", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const { page, limit, search } = parseQuery(c, questionsPageQuerySchema);
-    const result = await bankService.getQuestionsPaged(bankId, { page, limit, search });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    knowledgeBankDrawRandom: async (c, { params, query }) => {
+      const result = await bankService.drawRandomQuestions(params.bankId, query.count);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankDrawRandomContract, 200, result.value);
+    },
 
-  // GET /knowledge/banks/:bankId/random?count=N
-  r.get("/:bankId/random", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const { count } = parseQuery(c, drawRandomQuerySchema);
-    const result = await bankService.drawRandomQuestions(bankId, count);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    knowledgeBankImport: async (c, { params, body }) => {
+      const result = await bankService.importBank(c.get("user").sub, params.subjectId, body.name, body.questions);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankImportContract, 201, result.value);
+    },
 
-  // POST /knowledge/banks/subject/:subjectId/import
-  r.post("/subject/:subjectId/import", authenticate, authorize("assistant"), requireFeature("quizzes"), async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const body = await parseBody(c, importBankBodySchema);
-    const result = await bankService.importBank(c.get("user").sub, subjectId, body.name, body.questions);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    knowledgeBankCreate: async (c, { params, body }) => {
+      const result = await bankService.createBank(c.get("user").sub, params.subjectId, { name: body.name });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankCreateContract, 201, result.value);
+    },
 
-  // POST /knowledge/banks/subject/:subjectId
-  r.post("/subject/:subjectId", authenticate, authorize("assistant"), requireFeature("quizzes"), async (c) => {
-    const { subjectId } = parseParams(c, subjectIdParamSchema);
-    const body = await parseBody(c, bankNameBodySchema);
+    knowledgeBankUpdate: async (c, { params, body }) => {
+      const result = await bankService.updateBank(c.get("user").sub, params.bankId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankUpdateContract, 200, result.value);
+    },
 
-    const result = await bankService.createBank(c.get("user").sub, subjectId, { name: body.name });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    knowledgeBankDelete: async (c, { params }) => {
+      const result = await bankService.deleteBank(c.get("user").sub, params.bankId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankDeleteContract, 200, { message: "Banka pitanja obrisana" });
+    },
 
-  // PATCH /knowledge/banks/:bankId
-  r.patch("/:bankId", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const body = await parseBody(c, bankNameBodySchema);
+    knowledgeBankQuestionCreate: async (c, { params, body }) => {
+      const result = await bankService.addQuestion(c.get("user").sub, params.bankId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankQuestionCreateContract, 201, result.value);
+    },
 
-    const result = await bankService.updateBank(c.get("user").sub, bankId, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    knowledgeBankQuestionBulkCreate: async (c, { params, body }) => {
+      const result = await bankService.addQuestionsBulk(c.get("user").sub, params.bankId, body.questions);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankQuestionBulkCreateContract, 201, result.value);
+    },
 
-  // DELETE /knowledge/banks/:bankId
-  r.delete("/:bankId", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
+    knowledgeBankQuestionUpdate: async (c, { params, body }) => {
+      const result = await bankService.updateQuestion(c.get("user").sub, params.bankId, params.questionId, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankQuestionUpdateContract, 200, result.value);
+    },
 
-    const result = await bankService.deleteBank(c.get("user").sub, bankId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Banka pitanja obrisana" });
-  });
-
-  // ── Questions ──────────────────────────────────────────────────────────────
-
-  // POST /knowledge/banks/:bankId/questions
-  r.post("/:bankId/questions", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const body = await parseBody(c, createQuestionBodySchema);
-
-    const result = await bankService.addQuestion(c.get("user").sub, bankId, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
-
-  // POST /knowledge/banks/:bankId/questions/bulk
-  r.post("/:bankId/questions/bulk", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const body = await parseBody(c, bulkQuestionsBodySchema);
-
-    const result = await bankService.addQuestionsBulk(c.get("user").sub, bankId, body.questions);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
-
-  // PATCH /knowledge/banks/:bankId/questions/:questionId
-  r.patch("/:bankId/questions/:questionId", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const { questionId } = parseParams(c, questionIdParamSchema);
-    const body = await parseBody(c, updateQuestionBodySchema);
-
-    const result = await bankService.updateQuestion(c.get("user").sub, bankId, questionId, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  // DELETE /knowledge/banks/:bankId/questions/:questionId
-  r.delete("/:bankId/questions/:questionId", authenticate, authorize("assistant"), async (c) => {
-    const { bankId } = parseParams(c, bankIdParamSchema);
-    const { questionId } = parseParams(c, questionIdParamSchema);
-
-    const result = await bankService.deleteQuestion(c.get("user").sub, bankId, questionId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json({ message: "Pitanje obrisano" });
-  });
-
-  // ── Tags ───────────────────────────────────────────────────────────────────
+    knowledgeBankQuestionDelete: async (c, { params }) => {
+      const result = await bankService.deleteQuestion(c.get("user").sub, params.bankId, params.questionId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, bankQuestionDeleteContract, 200, { message: "Pitanje obrisano" });
+    },
+  };
 
   if (tagService) {
-    r.get("/:bankId/tags", authenticate, authorize("assistant"), async (c) => {
-      const { bankId } = parseParams(c, bankIdParamSchema);
-      const result = await tagService.listTags(bankId, c.get("user").sub);
+    handlers.knowledgeBankTagsList = async (c, { params }) => {
+      const result = await tagService.listTags(params.bankId, c.get("user").sub);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json(result.value);
-    });
+      return respond(c, bankTagsListContract, 200, result.value);
+    };
 
-    r.post("/:bankId/tags", authenticate, authorize("assistant"), async (c) => {
-      const { bankId } = parseParams(c, bankIdParamSchema);
-      const body = await parseBody(c, createTagBodySchema);
-      const result = await tagService.createTag(bankId, c.get("user").sub, body.name.trim(), body.color);
+    handlers.knowledgeBankTagCreate = async (c, { params, body }) => {
+      const result = await tagService.createTag(params.bankId, c.get("user").sub, body.name.trim(), body.color);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json(result.value, 201);
-    });
+      return respond(c, bankTagCreateContract, 201, result.value);
+    };
 
-    r.post("/:bankId/draw-by-distribution", authenticate, authorize("assistant"), async (c) => {
-      const { bankId } = parseParams(c, bankIdParamSchema);
-      const body = await parseBody(c, drawByDistributionBodySchema);
-      const result = await tagService.drawByDistribution(bankId, c.get("user").sub, body.distribution);
+    handlers.knowledgeBankDrawByDistribution = async (c, { params, body }) => {
+      const result = await tagService.drawByDistribution(params.bankId, c.get("user").sub, body.distribution);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return c.json(result.value);
-    });
+      return respond(c, bankDrawByDistributionContract, 200, result.value);
+    };
   }
+
+  // Preserve the legacy `if (tagService)` gate exactly: when no `tagService` is supplied, the
+  // three tag routes are never registered at all (404, not just unimplemented) — same as the
+  // legacy router never calling `r.get("/:bankId/tags", ...)` etc. in that branch. We filter the
+  // manifest's routes down to only the operationIds we actually have handlers for before mounting.
+  const manifest: ContractManifest = tagService
+    ? bankContractManifest
+    : {
+        ...bankContractManifest,
+        routes: bankContractManifest.routes.filter(
+          (route) =>
+            route.operationId !== "knowledgeBankTagsList" &&
+            route.operationId !== "knowledgeBankTagCreate" &&
+            route.operationId !== "knowledgeBankDrawByDistribution",
+        ),
+      };
+
+  mountContractRouter(r, manifest as typeof bankContractManifest, handlers as ContractHandlers<typeof bankContractManifest>);
 
   return r;
 }

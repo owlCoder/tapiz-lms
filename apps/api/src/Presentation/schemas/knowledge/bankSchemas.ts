@@ -13,6 +13,8 @@ export const subjectIdParamSchema = z.object({ subjectId: id });
 export const bankIdParamSchema    = z.object({ bankId: id });
 export const questionIdParamSchema = z.object({ questionId: id });
 export const tagIdParamSchema     = z.object({ tagId: id });
+/** Combined params for `/:bankId/questions/:questionId` routes (contract `request.params` must validate both segments at once). */
+export const bankQuestionIdParamSchema = z.object({ bankId: id, questionId: id });
 
 export const bankNameBodySchema = z.object({
   name: nonEmptyString.max(200),
