@@ -56,10 +56,16 @@ All URIs are relative to */api*
 | *AuthApi* | [**authTwoFAStatus**](docs/AuthApi.md#authtwofastatus) | **GET** auth/2fa-status |  |
 | *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** auth/student-profile |  |
 | *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** auth/verify-2fa |  |
+| *FormsApi* | [**formGetMyResponse**](docs/FormsApi.md#formgetmyresponse) | **GET** forms/{id}/my-response |  |
+| *FormsApi* | [**formGetStudentView**](docs/FormsApi.md#formgetstudentview) | **GET** forms/{id}/student-view |  |
+| *FormsApi* | [**formListOpenForSubject**](docs/FormsApi.md#formlistopenforsubject) | **GET** forms/subject/{subjectId}/open |  |
+| *FormsApi* | [**formSubmitAuth**](docs/FormsApi.md#formsubmitauth) | **POST** forms/{id}/submit-auth |  |
 | *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** institutions/universities/{univId}/faculties |  |
 | *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** institutions/faculties/{facId}/study-programs |  |
 | *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** institutions/universities |  |
 | *LicenseApi* | [**licenseCurrent**](docs/LicenseApi.md#licensecurrent) | **GET** licenses/current |  |
+| *MaterialsApi* | [**materialGetAttachmentDownloadUrl**](docs/MaterialsApi.md#materialgetattachmentdownloadurl) | **GET** materials/attachments/{attachmentId}/download |  |
+| *MaterialsApi* | [**materialGetBySubjectGrouped**](docs/MaterialsApi.md#materialgetbysubjectgrouped) | **GET** materials/subject/{subjectId}/grouped |  |
 | *NewsApi* | [**newsListPublic**](docs/NewsApi.md#newslistpublic) | **GET** news/public |  |
 | *NotificationsApi* | [**notificationList**](docs/NotificationsApi.md#notificationlist) | **GET** notifications/ |  |
 | *NotificationsApi* | [**notificationMarkAllRead**](docs/NotificationsApi.md#notificationmarkallread) | **POST** notifications/read-all |  |
@@ -70,6 +76,8 @@ All URIs are relative to */api*
 | *OfficeHoursApi* | [**officeHoursCancelBooking**](docs/OfficeHoursApi.md#officehourscancelbooking) | **DELETE** office-hours/slots/{slotId}/book |  |
 | *OfficeHoursApi* | [**officeHoursMyBookings**](docs/OfficeHoursApi.md#officehoursmybookings) | **GET** office-hours/my-bookings |  |
 | *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** plans/catalog |  |
+| *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** posts/attachments/{attachmentId}/download |  |
+| *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** posts/subject/{subjectId} |  |
 | *SessionApi* | [**sessionActive**](docs/SessionApi.md#sessionactive) | **GET** sessions/active |  |
 | *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** sessions/ |  |
 | *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** sessions/rotate/{id} |  |
@@ -99,10 +107,20 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AuthTwoFAStatus200Response](docs/AuthTwoFAStatus200Response.md)
  - [rs.tapizlms.sdk.generated.models.AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
  - [rs.tapizlms.sdk.generated.models.AuthVerify2faRequest](docs/AuthVerify2faRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200Response](docs/FormGetMyResponse200Response.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetMyResponse200ResponseAnswersValue](docs/FormGetMyResponse200ResponseAnswersValue.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetStudentView200Response](docs/FormGetStudentView200Response.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetStudentView200ResponseQuestionsInner](docs/FormGetStudentView200ResponseQuestionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetStudentView200ResponseQuestionsInnerOptions](docs/FormGetStudentView200ResponseQuestionsInnerOptions.md)
+ - [rs.tapizlms.sdk.generated.models.FormListOpenForSubject200ResponseInner](docs/FormListOpenForSubject200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormSubmitAuth201Response](docs/FormSubmitAuth201Response.md)
+ - [rs.tapizlms.sdk.generated.models.FormSubmitAuthRequest](docs/FormSubmitAuthRequest.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.LicenseCurrent200Response](docs/LicenseCurrent200Response.md)
+ - [rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInner](docs/MaterialGetBySubjectGrouped200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner](docs/MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner.md)
  - [rs.tapizlms.sdk.generated.models.NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200Response](docs/NotificationList200Response.md)
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInner](docs/NotificationList200ResponseDataInner.md)
@@ -114,6 +132,10 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.OfficeHoursBySubject200ResponseInner](docs/OfficeHoursBySubject200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
+ - [rs.tapizlms.sdk.generated.models.PostAttachmentDownload200Response](docs/PostAttachmentDownload200Response.md)
+ - [rs.tapizlms.sdk.generated.models.PostListBySubject200Response](docs/PostListBySubject200Response.md)
+ - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInner](docs/PostListBySubject200ResponseDataInner.md)
+ - [rs.tapizlms.sdk.generated.models.PostListBySubject200ResponseDataInnerAttachmentsInner](docs/PostListBySubject200ResponseDataInnerAttachmentsInner.md)
  - [rs.tapizlms.sdk.generated.models.SessionList200ResponseInner](docs/SessionList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.SessionRotate200Response](docs/SessionRotate200Response.md)
  - [rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInner](docs/SessionStudent200ResponseInner.md)
