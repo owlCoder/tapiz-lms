@@ -25,5 +25,8 @@ export * from './api/news-api';
 export * from './api/notifications-api';
 export * from './api/office-hours-api';
 export * from './api/plan-api';
+export * from './api/reports-api';
+export * from './api/session-api';
+export * from './api/students-api';
 export * from './api/todos-api';
 

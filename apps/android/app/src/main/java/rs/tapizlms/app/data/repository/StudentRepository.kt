@@ -1,5 +1,6 @@
 package rs.tapizlms.app.data.repository
 
+import retrofit2.HttpException
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.core.TtlCache
 import rs.tapizlms.app.core.apiCall
@@ -11,6 +12,7 @@ import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.app.data.local.OfflineCache
 import kotlinx.serialization.builtins.ListSerializer
+import rs.tapizlms.sdk.generated.apis.SessionApi
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -25,6 +27,7 @@ import javax.inject.Singleton
 @Singleton
 class StudentRepository @Inject constructor(
     private val api: TapizApi,
+    private val sessionApi: SessionApi,
     private val offlineCache: OfflineCache,
 ) : ClearableCache {
     private val subjectsCache = TtlCache<String, List<Subject>>(ttlMillis = 60_000)
@@ -71,7 +74,12 @@ class StudentRepository @Inject constructor(
     suspend fun sessions(subjectId: Int): Outcome<List<Session>> =
         sessionsCache.getOrLoad(subjectId) {
             offlineCache.getOrFetch("student:sessions:$subjectId", ListSerializer(Session.serializer())) {
-                apiCall { api.studentSessions(subjectId) }
+                apiCall {
+                    val response = sessionApi.sessionStudent(subjectId)
+                    if (!response.isSuccessful) throw HttpException(response)
+                    val body = requireNotNull(response.body()) { "sessionStudent: successful response with null body" }
+                    body.map { Session(id = it.id, sessionNumber = it.sessionNumber, sessionType = it.sessionType.value, createdAt = it.createdAt) }
+                }
             }
         }
 

@@ -37,7 +37,11 @@ export const generateSessionContract = defineContract({
   path: "/generate",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
+  // Android-excluded: subjectId/sessionNumber are `z.union([number, numeric-string])` (legacy
+  // body-shape compat), which openapi-generator turns into empty placeholder classes that always
+  // serialize to `{}` on Kotlin — unusable until that schema/codegen gap has a real fix. Android
+  // keeps calling this through the hand-written AssistantApi (see AssistantAttendanceRepository.kt).
+  clientTargets: ["typescript"],
   request: { body: generateSessionSchema, contentType: "application/json" },
   responses: {
     200: { json: qrSessionSchema },
@@ -113,7 +117,10 @@ export const invalidateSessionContract = defineContract({
   path: "/invalidate",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
+  // Android-excluded: sessionId is `z.union([number, numeric-string])` (legacy body-shape
+  // compat), same empty-placeholder-class codegen gap as sessionGenerate above. Android keeps
+  // calling this through the hand-written AssistantApi.
+  clientTargets: ["typescript"],
   request: { body: invalidateSessionSchema, contentType: "application/json" },
   responses: {
     200: { json: messageResultSchema },

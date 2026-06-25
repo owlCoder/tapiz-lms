@@ -107,6 +107,20 @@ Class | Method | HTTP request | Description
 *OfficeHoursApi* | [**officeHoursSlotBookings**](docs/OfficeHoursApi.md#officehoursslotbookings) | **GET** /office-hours/slots/{slotId}/bookings | 
 *OfficeHoursApi* | [**officeHoursUpdateSlot**](docs/OfficeHoursApi.md#officehoursupdateslot) | **PATCH** /office-hours/slots/{slotId} | 
 *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** /plans/catalog | 
+*ReportsApi* | [**reportMonthly**](docs/ReportsApi.md#reportmonthly) | **GET** /reports/monthly | 
+*ReportsApi* | [**reportWeekly**](docs/ReportsApi.md#reportweekly) | **GET** /reports/weekly | 
+*SessionApi* | [**sessionActive**](docs/SessionApi.md#sessionactive) | **GET** /sessions/active | 
+*SessionApi* | [**sessionDelete**](docs/SessionApi.md#sessiondelete) | **DELETE** /sessions/{id} | 
+*SessionApi* | [**sessionGenerate**](docs/SessionApi.md#sessiongenerate) | **POST** /sessions/generate | 
+*SessionApi* | [**sessionInvalidate**](docs/SessionApi.md#sessioninvalidate) | **POST** /sessions/invalidate | 
+*SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** /sessions/ | 
+*SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** /sessions/rotate/{id} | 
+*SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** /sessions/student | 
+*StudentsApi* | [**studentFilterOptions**](docs/StudentsApi.md#studentfilteroptions) | **GET** /students/filter-options | 
+*StudentsApi* | [**studentList**](docs/StudentsApi.md#studentlist) | **GET** /students/ | 
+*StudentsApi* | [**studentMe**](docs/StudentsApi.md#studentme) | **GET** /students/me | 
+*StudentsApi* | [**studentPending**](docs/StudentsApi.md#studentpending) | **GET** /students/pending | 
+*StudentsApi* | [**studentUpdate**](docs/StudentsApi.md#studentupdate) | **PUT** /students/{id} | 
 *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** /todos/ | 
 *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** /todos/{id} | 
 *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** /todos/ | 
@@ -178,6 +192,23 @@ Class | Method | HTTP request | Description
  - [OfficeHoursSlotBookings200ResponseInner](docs/OfficeHoursSlotBookings200ResponseInner.md)
  - [PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
+ - [ReportMonthly200Response](docs/ReportMonthly200Response.md)
+ - [ReportWeekly200Response](docs/ReportWeekly200Response.md)
+ - [ReportWeekly200ResponseReportsInner](docs/ReportWeekly200ResponseReportsInner.md)
+ - [ReportWeekly200ResponseReportsInnerLowestSessionsInner](docs/ReportWeekly200ResponseReportsInnerLowestSessionsInner.md)
+ - [ReportWeekly200ResponseReportsInnerSessionAttendanceInner](docs/ReportWeekly200ResponseReportsInnerSessionAttendanceInner.md)
+ - [ReportWeekly200ResponseReportsInnerStudentsAtRiskInner](docs/ReportWeekly200ResponseReportsInnerStudentsAtRiskInner.md)
+ - [SessionGenerateRequest](docs/SessionGenerateRequest.md)
+ - [SessionGenerateRequestSessionNumber](docs/SessionGenerateRequestSessionNumber.md)
+ - [SessionInvalidateRequest](docs/SessionInvalidateRequest.md)
+ - [SessionList200ResponseInner](docs/SessionList200ResponseInner.md)
+ - [SessionRotate200Response](docs/SessionRotate200Response.md)
+ - [SessionStudent200ResponseInner](docs/SessionStudent200ResponseInner.md)
+ - [StudentFilterOptions200Response](docs/StudentFilterOptions200Response.md)
+ - [StudentList200Response](docs/StudentList200Response.md)
+ - [StudentList200ResponseDataInner](docs/StudentList200ResponseDataInner.md)
+ - [StudentUpdate200Response](docs/StudentUpdate200Response.md)
+ - [StudentUpdateRequest](docs/StudentUpdateRequest.md)
  - [TodoCreateRequest](docs/TodoCreateRequest.md)
  - [TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
  - [TodoUpdateRequest](docs/TodoUpdateRequest.md)

@@ -48,7 +48,6 @@ import rs.tapizlms.app.data.model.TotpSetup
 import rs.tapizlms.app.data.model.TwoFactorStatus
 import rs.tapizlms.app.data.model.University
 import rs.tapizlms.app.data.model.UpdateStudentProfileRequest
-import rs.tapizlms.app.data.model.Session
 import rs.tapizlms.app.data.model.StudentProfile
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.data.model.Verify2faRequest
@@ -119,10 +118,6 @@ interface TapizApi {
 
     @POST("subjects/{id}/self-enroll")
     suspend fun selfEnroll(@Path("id") subjectId: Int): MessageResponse
-
-    // ---- Sessions ----
-    @GET("sessions/student")
-    suspend fun studentSessions(@Query("subjectId") subjectId: Int): List<Session>
 
     // ---- Materials ----
     @GET("materials/subject/{subjectId}/grouped")

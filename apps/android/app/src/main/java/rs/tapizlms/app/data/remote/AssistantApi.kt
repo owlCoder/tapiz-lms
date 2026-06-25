@@ -25,7 +25,6 @@ import rs.tapizlms.app.data.model.FormResponses
 import rs.tapizlms.app.data.model.FormSummary
 import rs.tapizlms.app.data.model.GenerateSessionRequest
 import rs.tapizlms.app.data.model.InvalidateSessionRequest
-import rs.tapizlms.app.data.model.ManagedSession
 import rs.tapizlms.app.data.model.ManualAttendanceRequest
 import rs.tapizlms.app.data.model.ManualBulkAttendanceRequest
 import rs.tapizlms.app.data.model.MessageResponse
@@ -114,17 +113,12 @@ interface AssistantApi {
     suspend fun attendanceStats(@Query("subjectId") subjectId: Int): AttendanceStats
 
     // ---- Sessions + QR ----
+    // sessions/activeSessions/rotateSession migrated to the generated SessionApi (see
+    // AssistantAttendanceRepository.kt). generateSession/invalidateSession stay here: their
+    // request bodies use a legacy number-or-numeric-string shape that the Android codegen can't
+    // represent, so they're excluded from the Android-filtered OpenAPI spec.
     @POST("sessions/generate")
     suspend fun generateSession(@Body body: GenerateSessionRequest): QrSession
-
-    @POST("sessions/rotate/{id}")
-    suspend fun rotateSession(@Path("id") sessionId: Int): QrSession
-
-    @GET("sessions/active")
-    suspend fun activeSessions(@Query("subjectId") subjectId: Int): List<QrSession>
-
-    @GET("sessions")
-    suspend fun sessions(@Query("subjectId") subjectId: Int): List<ManagedSession>
 
     @POST("sessions/invalidate")
     suspend fun invalidateSession(@Body body: InvalidateSessionRequest): MessageResponse

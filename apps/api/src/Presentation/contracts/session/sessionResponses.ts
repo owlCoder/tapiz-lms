@@ -35,7 +35,7 @@ export const sessionSubjectSchema = z.object({
   academicYear: z.string(),
   sortOrder: z.int(),
   absenceThreshold: z.int(),
-  sessionTypeLimits: z.record(z.string(), z.number()),
+  sessionTypeLimits: z.record(z.string(), z.int()),
   isActive: z.boolean(),
   allowSelfEnrollment: z.boolean(),
   smer: z.string(),

@@ -1,0 +1,283 @@
+# StudentsApi
+
+All URIs are relative to */api*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**studentFilterOptions**](#studentfilteroptions) | **GET** /students/filter-options | |
+|[**studentList**](#studentlist) | **GET** /students/ | |
+|[**studentMe**](#studentme) | **GET** /students/me | |
+|[**studentPending**](#studentpending) | **GET** /students/pending | |
+|[**studentUpdate**](#studentupdate) | **PUT** /students/{id} | |
+
+# **studentFilterOptions**
+> StudentFilterOptions200Response studentFilterOptions()
+
+
+### Example
+
+```typescript
+import {
+    StudentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new StudentsApi(configuration);
+
+const { status, data } = await apiInstance.studentFilterOptions();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**StudentFilterOptions200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentList**
+> StudentList200Response studentList()
+
+
+### Example
+
+```typescript
+import {
+    StudentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new StudentsApi(configuration);
+
+let page: number; // (optional) (default to 1)
+let limit: number; // (optional) (default to 20)
+let search: string; // (optional) (default to undefined)
+let smer: string; // (optional) (default to undefined)
+let enrollmentYear: number; // (optional) (default to undefined)
+let sortField: string; // (optional) (default to undefined)
+let sortDir: 'asc' | 'desc'; // (optional) (default to 'asc')
+
+const { status, data } = await apiInstance.studentList(
+    page,
+    limit,
+    search,
+    smer,
+    enrollmentYear,
+    sortField,
+    sortDir
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **page** | [**number**] |  | (optional) defaults to 1|
+| **limit** | [**number**] |  | (optional) defaults to 20|
+| **search** | [**string**] |  | (optional) defaults to undefined|
+| **smer** | [**string**] |  | (optional) defaults to undefined|
+| **enrollmentYear** | [**number**] |  | (optional) defaults to undefined|
+| **sortField** | [**string**] |  | (optional) defaults to undefined|
+| **sortDir** | [**&#39;asc&#39; | &#39;desc&#39;**]**Array<&#39;asc&#39; &#124; &#39;desc&#39;>** |  | (optional) defaults to 'asc'|
+
+
+### Return type
+
+**StudentList200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentMe**
+> StudentList200ResponseDataInner studentMe()
+
+
+### Example
+
+```typescript
+import {
+    StudentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new StudentsApi(configuration);
+
+const { status, data } = await apiInstance.studentMe();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**StudentList200ResponseDataInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentPending**
+> Array<StudentList200ResponseDataInner> studentPending()
+
+
+### Example
+
+```typescript
+import {
+    StudentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new StudentsApi(configuration);
+
+const { status, data } = await apiInstance.studentPending();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**Array<StudentList200ResponseDataInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **studentUpdate**
+> StudentUpdate200Response studentUpdate(studentUpdateRequest)
+
+
+### Example
+
+```typescript
+import {
+    StudentsApi,
+    Configuration,
+    StudentUpdateRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new StudentsApi(configuration);
+
+let id: number; // (default to undefined)
+let studentUpdateRequest: StudentUpdateRequest; //
+
+const { status, data } = await apiInstance.studentUpdate(
+    id,
+    studentUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **studentUpdateRequest** | **StudentUpdateRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**StudentUpdate200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
