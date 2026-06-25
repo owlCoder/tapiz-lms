@@ -15,8 +15,10 @@ import kotlinx.serialization.builtins.ListSerializer
 import rs.tapizlms.app.data.model.MaterialAttachment
 import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
+import rs.tapizlms.sdk.generated.apis.SubjectsApi
 import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInner
 import rs.tapizlms.sdk.generated.models.MaterialGetBySubjectGrouped200ResponseInnerAttachmentsInner
+import rs.tapizlms.sdk.generated.models.SubjectGetMy200ResponseInner
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,6 +35,7 @@ class StudentRepository @Inject constructor(
     private val api: TapizApi,
     private val sessionApi: SessionApi,
     private val materialsApi: MaterialsApi,
+    private val subjectsApi: SubjectsApi,
     private val offlineCache: OfflineCache,
 ) : ClearableCache {
     private val subjectsCache = TtlCache<String, List<Subject>>(ttlMillis = 60_000)
@@ -40,17 +43,30 @@ class StudentRepository @Inject constructor(
     private val materialsCache = TtlCache<Int, List<Material>>(ttlMillis = 60_000)
     private val attendanceCache = TtlCache<Int, MyAttendanceResponse>(ttlMillis = 30_000)
 
+    // Uses the generated `SubjectsApi` instead of the hand-written `TapizApi.enrolledSubjects()`/
+    // `browsableSubjects()`. The generated wire DTO is strict; mapped onto the app's existing
+    // tolerant [Subject] model so UI/domain code and the offline cache shape are unchanged.
     suspend fun enrolledSubjects(): Outcome<List<Subject>> =
         subjectsCache.getOrLoad("enrolled") {
             offlineCache.getOrFetch("student:subjects:enrolled", ListSerializer(Subject.serializer())) {
-                apiCall { api.enrolledSubjects() }
+                apiCall {
+                    val response = subjectsApi.subjectGetEnrolled()
+                    if (!response.isSuccessful) throw HttpException(response)
+                    requireNotNull(response.body()) { "subjectGetEnrolled: successful response with null body" }
+                        .map(::toSubject)
+                }
             }
         }
 
     suspend fun browsableSubjects(): Outcome<List<Subject>> =
         subjectsCache.getOrLoad("browsable") {
             offlineCache.getOrFetch("student:subjects:browsable", ListSerializer(Subject.serializer())) {
-                apiCall { api.browsableSubjects() }
+                apiCall {
+                    val response = subjectsApi.subjectGetBrowsable()
+                    if (!response.isSuccessful) throw HttpException(response)
+                    requireNotNull(response.body()) { "subjectGetBrowsable: successful response with null body" }
+                        .map(::toSubject)
+                }
             }
         }
 
@@ -67,7 +83,10 @@ class StudentRepository @Inject constructor(
     }
 
     suspend fun selfEnroll(subjectId: Int): Outcome<Unit> =
-        apiCall { api.selfEnroll(subjectId) }
+        apiCall {
+            val response = subjectsApi.subjectSelfEnroll(subjectId)
+            if (!response.isSuccessful) throw HttpException(response)
+        }
             .onSuccess {
                 // Enrolment changes both lists — drop them so the next read refetches.
                 subjectsCache.invalidate("enrolled")
@@ -132,6 +151,18 @@ class StudentRepository @Inject constructor(
         attendanceCache.clear()
     }
 }
+
+private fun toSubject(row: SubjectGetMy200ResponseInner): Subject = Subject(
+    id = row.id,
+    name = row.name,
+    code = row.code,
+    academicYear = row.academicYear,
+    smer = row.smer,
+    isActive = row.isActive,
+    allowSelfEnrollment = row.allowSelfEnrollment,
+    absenceThreshold = row.absenceThreshold,
+    sessionTypeLimits = row.sessionTypeLimits,
+)
 
 private fun toMaterial(row: MaterialGetBySubjectGrouped200ResponseInner): Material = Material(
     id = row.id,
