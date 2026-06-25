@@ -80,30 +80,9 @@ data class StudentProfile(
         get() = listOfNotNull(firstName, lastName).joinToString(" ").ifBlank { email ?: "Student" }
 }
 
-/** Body for `PATCH /auth/student-profile`. All fields optional (partial update). */
-@Serializable
-data class UpdateStudentProfileRequest(
-    val firstName: String? = null,
-    val lastName: String? = null,
-    val grupa: Int? = null,
-)
-
-/** Body for `POST /auth/change-password` (authenticated student). */
-@Serializable
-data class ChangePasswordRequest(
-    val currentPassword: String,
-    val newPassword: String,
-)
-
-/**
- * Body for `POST /auth/request-password-reset` (no auth; always neutral 200).
- * The reset itself is completed on the web client (tapiz.site) — the app only
- * triggers the email.
- */
-@Serializable
-data class RequestPasswordResetRequest(
-    val email: String,
-)
+// UpdateStudentProfileRequest/ChangePasswordRequest/RequestPasswordResetRequest migrated to the
+// generated AuthApi models (AuthUpdateStudentProfileRequest/AuthChangePasswordRequest/
+// AuthRequestPasswordResetRequest) — see AuthRepository.
 
 /** `GET /auth/2fa-status`. */
 @Serializable
@@ -140,11 +119,8 @@ data class TotpConfirmResponse(
     val message: String? = null,
 )
 
-/** Body for `POST /auth/deactivate-student-account`. */
-@Serializable
-data class DeactivateAccountRequest(
-    val password: String,
-)
+// DeactivateAccountRequest migrated to the generated AuthApi model
+// (AuthDeactivateStudentAccountRequest) — see AuthRepository.
 
 @Serializable
 data class MessageResponse(val message: String? = null)

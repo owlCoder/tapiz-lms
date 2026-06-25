@@ -1,33 +1,37 @@
 package rs.tapizlms.app.data.repository
 
 import kotlinx.coroutines.flow.Flow
+import retrofit2.HttpException
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.core.apiCall
 import rs.tapizlms.app.data.local.TokenStore
 import rs.tapizlms.app.data.local.OfflineCache
-import rs.tapizlms.app.data.model.ChangePasswordRequest
 import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
 import rs.tapizlms.app.data.model.QrConfirmRequest
-import rs.tapizlms.app.data.model.DeactivateAccountRequest
 import rs.tapizlms.app.data.model.RegisterRequest
 import rs.tapizlms.app.data.model.RefreshSessionRequest
-import rs.tapizlms.app.data.model.RequestPasswordResetRequest
 import rs.tapizlms.app.data.model.Toggle2faRequest
 import rs.tapizlms.app.data.model.TotpConfirmRequest
 import rs.tapizlms.app.data.model.TotpConfirmResponse
 import rs.tapizlms.app.data.model.TotpSetup
 import rs.tapizlms.app.data.model.TwoFactorStatus
-import rs.tapizlms.app.data.model.UpdateStudentProfileRequest
 import rs.tapizlms.app.data.model.StudentProfile
 import rs.tapizlms.app.data.model.Verify2faRequest
 import rs.tapizlms.app.data.remote.TapizApi
+import rs.tapizlms.sdk.generated.apis.AuthApi
+import rs.tapizlms.sdk.generated.models.AuthChangePasswordRequest as GeneratedChangePasswordRequest
+import rs.tapizlms.sdk.generated.models.AuthDeactivateStudentAccountRequest as GeneratedDeactivateAccountRequest
+import rs.tapizlms.sdk.generated.models.AuthGetStudentProfile200Response
+import rs.tapizlms.sdk.generated.models.AuthRequestPasswordResetRequest as GeneratedRequestPasswordResetRequest
+import rs.tapizlms.sdk.generated.models.AuthUpdateStudentProfileRequest as GeneratedUpdateStudentProfileRequest
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class AuthRepository @Inject constructor(
     private val api: TapizApi,
+    private val authApi: AuthApi,
     private val tokenStore: TokenStore,
     private val offlineCache: OfflineCache,
     private val sessionManager: SessionManager,
@@ -74,13 +78,22 @@ class AuthRepository @Inject constructor(
         return null
     }
 
+    // Register stays on TapizApi: the generated `AuthRegisterRequest.indexNumber`/
+    // `enrollmentYear` are `z.union([string, number])` on the backend, but the OpenAPI generator
+    // emitted them as empty placeholder classes (no fields at all) — there is no lossless way to
+    // serialize a real value through them.
     suspend fun register(request: RegisterRequest): Outcome<Unit> =
         apiCall { api.register(request) }.toUnit()
 
     suspend fun profile(): Outcome<StudentProfile> =
         profileCache.getOrLoad("me") {
             offlineCache.getOrFetch("auth:profile", StudentProfile.serializer()) {
-                apiCall { api.studentProfile() }
+                apiCall {
+                    val response = authApi.authGetStudentProfile()
+                    if (!response.isSuccessful) throw HttpException(response)
+                    val body = requireNotNull(response.body()) { "authGetStudentProfile: successful response with null body" }
+                    toStudentProfile(body)
+                }
             }
         }
 
@@ -91,7 +104,13 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun updateProfile(firstName: String, lastName: String, grupa: Int?): Outcome<Unit> =
-        apiCall { api.updateStudentProfile(UpdateStudentProfileRequest(firstName.trim(), lastName.trim(), grupa)) }
+        apiCall {
+            val response = authApi.authUpdateStudentProfile(
+                GeneratedUpdateStudentProfileRequest(firstName = firstName.trim(), lastName = lastName.trim(), grupa = grupa),
+            )
+            if (!response.isSuccessful) throw HttpException(response)
+            requireNotNull(response.body()) { "authUpdateStudentProfile: successful response with null body" }
+        }
             .onSuccess {
                 profileCache.invalidate("me")
                 offlineCache.invalidate("auth:profile")
@@ -99,10 +118,26 @@ class AuthRepository @Inject constructor(
             .toUnit()
 
     suspend fun changePassword(current: String, new: String): Outcome<Unit> =
-        apiCall { api.changePassword(ChangePasswordRequest(current, new)) }.toUnit()
+        apiCall {
+            val response = authApi.authChangePassword(GeneratedChangePasswordRequest(currentPassword = current, newPassword = new))
+            if (!response.isSuccessful) throw HttpException(response)
+            requireNotNull(response.body()) { "authChangePassword: successful response with null body" }
+        }.toUnit()
 
     suspend fun requestPasswordReset(email: String): Outcome<Unit> =
-        apiCall { api.requestPasswordReset(RequestPasswordResetRequest(email.trim())) }.toUnit()
+        apiCall {
+            val response = authApi.authRequestPasswordReset(GeneratedRequestPasswordResetRequest(email = email.trim()))
+            if (!response.isSuccessful) throw HttpException(response)
+            requireNotNull(response.body()) { "authRequestPasswordReset: successful response with null body" }
+        }.toUnit()
+
+    private fun toStudentProfile(row: AuthGetStudentProfile200Response): StudentProfile = StudentProfile(
+        email = row.email,
+        firstName = row.firstName,
+        lastName = row.lastName,
+        grupa = row.grupa?.toInt(),
+        createdAt = row.createdAt,
+    )
 
     // ── 2FA ──────────────────────────────────────────────────────────────────
     suspend fun twoFactorStatus(): Outcome<TwoFactorStatus> = apiCall { api.twoFactorStatus() }
@@ -116,7 +151,11 @@ class AuthRepository @Inject constructor(
         apiCall { api.confirmTotp(TotpConfirmRequest(code.trim())) }
 
     suspend fun deactivateAccount(password: String): Outcome<Unit> =
-        apiCall { api.deactivateAccount(DeactivateAccountRequest(password)) }.toUnit()
+        apiCall {
+            val response = authApi.authDeactivateStudentAccount(GeneratedDeactivateAccountRequest(password = password))
+            if (!response.isSuccessful) throw HttpException(response)
+            requireNotNull(response.body()) { "authDeactivateStudentAccount: successful response with null body" }
+        }.toUnit()
 
     suspend fun refresh(): Outcome<LoginResponse> {
         val refreshToken = tokenStore.currentRefreshToken()
