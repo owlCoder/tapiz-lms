@@ -16,10 +16,12 @@ import rs.tapizlms.app.data.remote.AuthInterceptor
 import rs.tapizlms.app.data.remote.SessionAuthenticator
 import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.sdk.generated.apis.LicenseApi
+import rs.tapizlms.sdk.generated.apis.MaterialsApi
 import rs.tapizlms.sdk.generated.apis.NewsApi
 import rs.tapizlms.sdk.generated.apis.NotificationsApi
 import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
+import rs.tapizlms.sdk.generated.apis.PostsApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
@@ -126,4 +128,19 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideSessionApi(retrofit: Retrofit): SessionApi = retrofit.create(SessionApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract Phase 17, post domain — subjectPosts/
+    // attachmentUrl only, the Android-filtered spec excludes the 7 typescript-only assistant
+    // routes) — same Retrofit instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun providePostsApi(retrofit: Retrofit): PostsApi = retrofit.create(PostsApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract Phase 18, material domain —
+    // materialGetBySubjectGrouped only; materialGetAttachmentDownloadUrl is also Android-
+    // targeted but has no current consumer, see MaterialRepository note) — same Retrofit
+    // instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideMaterialsApi(retrofit: Retrofit): MaterialsApi = retrofit.create(MaterialsApi::class.java)
 }

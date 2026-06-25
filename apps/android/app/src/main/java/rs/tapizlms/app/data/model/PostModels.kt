@@ -41,9 +41,3 @@ data class PostAttachment(
     val size: Long? = null,
     val uploadedAt: String? = null,
 )
-
-/** `GET /posts/attachments/:attachmentId/download` → `{ "url": "https://…" }`. */
-@Serializable
-data class PostAttachmentUrl(
-    val url: String = "",
-)

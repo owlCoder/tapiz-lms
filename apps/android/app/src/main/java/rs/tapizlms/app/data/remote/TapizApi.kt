@@ -14,12 +14,9 @@ import rs.tapizlms.app.data.model.ChangePasswordRequest
 import rs.tapizlms.app.data.model.DeactivateAccountRequest
 import rs.tapizlms.app.data.model.LoginRequest
 import rs.tapizlms.app.data.model.LoginResponse
-import rs.tapizlms.app.data.model.Material
 import rs.tapizlms.app.data.model.DocumentTree
 import rs.tapizlms.app.data.model.RenameDocumentRequest
 import rs.tapizlms.app.data.model.RenameFolderRequest
-import rs.tapizlms.app.data.model.PostAttachmentUrl
-import rs.tapizlms.app.data.model.PostSummary
 import rs.tapizlms.app.data.model.SharedUnseenCount
 import rs.tapizlms.app.data.model.StudentFormResponse
 import rs.tapizlms.app.data.model.StudentFormSubmitRequest
@@ -120,9 +117,7 @@ interface TapizApi {
     suspend fun selfEnroll(@Path("id") subjectId: Int): MessageResponse
 
     // ---- Materials ----
-    @GET("materials/subject/{subjectId}/grouped")
-    suspend fun materials(@Path("subjectId") subjectId: Int): List<Material>
-
+    // materials() (grouped list) migrated to the generated MaterialsApi — see StudentRepository.
     @GET("materials/attachments/{attachmentId}/download")
     @Streaming
     suspend fun downloadAttachment(@Path("attachmentId") attachmentId: Int): ResponseBody
@@ -181,16 +176,7 @@ interface TapizApi {
     suspend fun quizAttemptResult(@Path("attemptId") attemptId: Int): AttemptResult
 
     // ---- Posts (subject announcements) ----
-    @GET("posts/subject/{subjectId}")
-    suspend fun subjectPosts(
-        @Path("subjectId") subjectId: Int,
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 50,
-    ): List<PostSummary>
-
-    /** Returns a signed `{ url }` to open the attachment (not a stream). */
-    @GET("posts/attachments/{attachmentId}/download")
-    suspend fun postAttachmentUrl(@Path("attachmentId") attachmentId: Int): PostAttachmentUrl
+    // subjectPosts()/postAttachmentUrl() migrated to the generated PostsApi — see PostRepository.
 
     // ---- Documents (assistant shared docs, read-only on mobile) ----
     @GET("documents/subject/{subjectId}/tree")
