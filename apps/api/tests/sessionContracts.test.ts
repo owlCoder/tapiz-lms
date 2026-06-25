@@ -465,15 +465,22 @@ test("sessionInvalidate: a not-found/not-owned session surfaces as 404 SLOT_NOT_
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("sessionContractManifest: 6 of 7 routes target android (all except sessionDelete)", async () => {
+test("sessionContractManifest: 4 of 7 routes target android (excludes sessionDelete, sessionGenerate, sessionInvalidate)", async () => {
   const { sessionContractManifest } = await import("../src/Presentation/contracts/session/sessionContracts");
 
   const androidRoutes = sessionContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
   const tsOnlyRoutes = sessionContractManifest.routes.filter((c) => !c.clientTargets.includes("android"));
 
-  assert.equal(androidRoutes.length, 6);
-  assert.equal(tsOnlyRoutes.length, 1);
-  assert.equal(tsOnlyRoutes[0]?.operationId, "sessionDelete");
+  // sessionGenerate/sessionInvalidate are TS-only: their request bodies (subjectId/sessionNumber/
+  // sessionId) are `z.union([number, numeric-string])` for legacy compat, which openapi-generator
+  // turns into empty placeholder classes that always serialize to `{}` on Kotlin. Android keeps
+  // calling these through the hand-written AssistantApi until that schema/codegen gap is fixed.
+  assert.equal(androidRoutes.length, 4);
+  assert.equal(tsOnlyRoutes.length, 3);
+  assert.deepEqual(
+    tsOnlyRoutes.map((c) => c.operationId).sort(),
+    ["sessionDelete", "sessionGenerate", "sessionInvalidate"],
+  );
 });
 
 test("sessionContractManifest: 6 routes are assistant-only, 1 (sessionStudent) is student-only", async () => {

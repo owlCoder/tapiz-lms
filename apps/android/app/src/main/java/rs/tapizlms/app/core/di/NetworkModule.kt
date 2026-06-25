@@ -20,6 +20,7 @@ import rs.tapizlms.sdk.generated.apis.NewsApi
 import rs.tapizlms.sdk.generated.apis.NotificationsApi
 import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
+import rs.tapizlms.sdk.generated.apis.SessionApi
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -116,4 +117,13 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideLicenseApi(retrofit: Retrofit): LicenseApi = retrofit.create(LicenseApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract Phase 13, session domain — rotate/generate/
+    // active/student/list/invalidate; sessionDelete is typescript-only, excluded from the
+    // Android-filtered spec) — same Retrofit instance as the rest of the app, no second HTTP
+    // runtime. Replaces 5 hand-written AssistantApi methods + 1 TapizApi method (see
+    // AssistantAttendanceRepository.kt / StudentRepository.kt).
+    @Provides
+    @Singleton
+    fun provideSessionApi(retrofit: Retrofit): SessionApi = retrofit.create(SessionApi::class.java)
 }

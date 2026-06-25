@@ -70,6 +70,10 @@ All URIs are relative to */api*
 | *OfficeHoursApi* | [**officeHoursCancelBooking**](docs/OfficeHoursApi.md#officehourscancelbooking) | **DELETE** office-hours/slots/{slotId}/book |  |
 | *OfficeHoursApi* | [**officeHoursMyBookings**](docs/OfficeHoursApi.md#officehoursmybookings) | **GET** office-hours/my-bookings |  |
 | *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** plans/catalog |  |
+| *SessionApi* | [**sessionActive**](docs/SessionApi.md#sessionactive) | **GET** sessions/active |  |
+| *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** sessions/ |  |
+| *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** sessions/rotate/{id} |  |
+| *SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** sessions/student |  |
 
 
 <a id="documentation-for-models"></a>
@@ -110,6 +114,9 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.OfficeHoursBySubject200ResponseInner](docs/OfficeHoursBySubject200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
+ - [rs.tapizlms.sdk.generated.models.SessionList200ResponseInner](docs/SessionList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.SessionRotate200Response](docs/SessionRotate200Response.md)
+ - [rs.tapizlms.sdk.generated.models.SessionStudent200ResponseInner](docs/SessionStudent200ResponseInner.md)
 
 
 <a id="documentation-for-authorization"></a>

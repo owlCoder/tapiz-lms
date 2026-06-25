@@ -42,6 +42,10 @@ docs/OfficeHoursBySubject200ResponseInner.md
 docs/PlanApi.md
 docs/PlanCatalog200Response.md
 docs/PlanCatalog200ResponseLimitsValue.md
+docs/SessionApi.md
+docs/SessionList200ResponseInner.md
+docs/SessionRotate200Response.md
+docs/SessionStudent200ResponseInner.md
 gradle/wrapper/gradle-wrapper.jar
 gradle/wrapper/gradle-wrapper.properties
 gradlew
@@ -55,6 +59,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/apis/NewsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/OfficeHoursApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/PlanApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/SessionApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBasicAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBearerAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/infrastructure/ApiClient.kt
@@ -108,6 +113,9 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlotRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBySubject200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsValue.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionList200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionRotate200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInner.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuthApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/InstitutionsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/LicenseApiTest.kt
@@ -115,6 +123,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/apis/NewsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/NotificationsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/OfficeHoursApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/PlanApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/SessionApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthChangePasswordRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthDeactivateStudentAccountRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AuthGetStudentProfile200ResponseTest.kt
@@ -150,3 +159,6 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlotRequestTest.
 src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBySubject200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsValueTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionList200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionRotate200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/SessionStudent200ResponseInnerTest.kt
