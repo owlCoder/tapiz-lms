@@ -1,90 +1,77 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../../middleware/auth";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { sendError } from "../../middleware/errorHandler";
 import type { IInvoiceService } from "../../../Domain/services/billing/IInvoiceService";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
-  createInvoiceDraftSchema, invoiceIdParamSchema, invoiceListQuerySchema,
-  markInvoicePaidSchema, voidInvoiceSchema,
-} from "../../schemas/billingSchemas";
+  billingContractManifest, billingCreateDraftContract, billingGetContract, billingIssueContract,
+  billingListContract, billingMarkPaidContract, billingPdfContract, billingRegeneratePdfContract,
+  billingUpdateDraftContract, billingVoidContract,
+} from "../../contracts/billing/billingContracts";
+import { respond } from "../../contracts/respond";
 
 export function createBillingRouter(invoiceService: IInvoiceService): Hono {
   const r = new Hono();
-  r.use("*", authenticate);
-  r.use("*", authorize("super_admin"));
 
-  r.get("/", async (c) => {
-    const query = parseQuery(c, invoiceListQuerySchema);
-    const result = await invoiceService.listInvoices(query);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+  mountContractRouter(r, billingContractManifest, {
+    billingList: async (c, { query }) => {
+      const result = await invoiceService.listInvoices(query);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingListContract, 200, result.value);
+    },
 
-  r.post("/", async (c) => {
-    const body = await parseBody(c, createInvoiceDraftSchema);
-    const result = await invoiceService.createDraft(body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    billingCreateDraft: async (c, { body }) => {
+      const result = await invoiceService.createDraft(body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingCreateDraftContract, 201, result.value);
+    },
 
-  r.get("/:id", async (c) => {
-    const { id } = parseParams(c, invoiceIdParamSchema);
-    const result = await invoiceService.getInvoice(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    billingGet: async (c, { params }) => {
+      const result = await invoiceService.getInvoice(params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingGetContract, 200, result.value);
+    },
 
-  r.put("/:id", async (c) => {
-    const { id } = parseParams(c, invoiceIdParamSchema);
-    const body = await parseBody(c, createInvoiceDraftSchema);
-    const result = await invoiceService.updateDraft(id, body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    billingUpdateDraft: async (c, { params, body }) => {
+      const result = await invoiceService.updateDraft(params.id, body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingUpdateDraftContract, 200, result.value);
+    },
 
-  r.post("/:id/issue", async (c) => {
-    const { id } = parseParams(c, invoiceIdParamSchema);
-    const result = await invoiceService.issueInvoice(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    billingIssue: async (c, { params }) => {
+      const result = await invoiceService.issueInvoice(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingIssueContract, 200, result.value);
+    },
 
-  r.post("/:id/mark-paid", async (c) => {
-    const { id } = parseParams(c, invoiceIdParamSchema);
-    const body = await parseBody(c, markInvoicePaidSchema);
-    const result = await invoiceService.markPaid(id, body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    billingMarkPaid: async (c, { params, body }) => {
+      const result = await invoiceService.markPaid(params.id, body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingMarkPaidContract, 200, result.value);
+    },
 
-  r.post("/:id/void", async (c) => {
-    const { id } = parseParams(c, invoiceIdParamSchema);
-    const body = await parseBody(c, voidInvoiceSchema);
-    const result = await invoiceService.voidInvoice(id, body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    billingVoid: async (c, { params, body }) => {
+      const result = await invoiceService.voidInvoice(params.id, body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingVoidContract, 200, result.value);
+    },
 
-  r.post("/:id/regenerate-pdf", async (c) => {
-    const { id } = parseParams(c, invoiceIdParamSchema);
-    const result = await invoiceService.regeneratePdf(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    billingRegeneratePdf: async (c, { params }) => {
+      const result = await invoiceService.regeneratePdf(params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingRegeneratePdfContract, 200, result.value);
+    },
 
-  // Stream sačuvanog PDF-a (bez re-rendera — nepromenljiv dokument).
-  r.get("/:id/pdf", async (c) => {
-    const { id } = parseParams(c, invoiceIdParamSchema);
-    const result = await invoiceService.getPdfForDownload(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    const { body, contentType } = result.value;
-    return new Response(body as unknown as BodyInit, {
-      headers: {
-        "Content-Type": contentType ?? "application/pdf",
-        "Content-Disposition": `attachment; filename="faktura-${id}.pdf"`,
-        "Cache-Control": "private, no-store",
-      },
-    });
+    // Stream re-rendered PDF (nepromenljiv dokument — generiše se on-demand iz snapshot-a).
+    // `contentType` from the service is always "application/pdf" in practice (set literally by
+    // `InvoiceService.getPdfForDownload`); the contract's binary descriptor fixes the same value.
+    billingPdf: async (c, { params }) => {
+      const result = await invoiceService.getPdfForDownload(params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      const { body } = result.value;
+      c.header("Content-Disposition", `attachment; filename="faktura-${params.id}.pdf"`);
+      c.header("Cache-Control", "private, no-store");
+      return respond(c, billingPdfContract, 200, body as unknown as BodyInit);
+    },
   });
 
   return r;
