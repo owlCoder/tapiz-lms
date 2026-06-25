@@ -1,49 +1,52 @@
 import { Hono } from "hono";
-import { authenticate, authorize } from "../../middleware/auth";
+import type { z } from "zod";
 import { sendError } from "../../middleware/errorHandler";
 import { structuredError } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { IScoresheetVersionService } from "../../../Domain/services/scoresheet/version/IScoresheetVersionService";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { respond } from "../../contracts/respond";
 import {
-  createScoresheetVersionBodySchema, scoresheetVersionIdParamSchema, scoresheetVersionQuerySchema,
-} from "../../schemas/scoresheet/scoresheetVersionSchemas";
+  scoresheetVersionContractManifest,
+  scoresheetVersionCreateContract,
+  scoresheetVersionGetContract,
+  scoresheetVersionListContract,
+} from "../../contracts/scoresheet/scoresheetVersionContracts";
+import { sheetVersionListSchema, sheetVersionSchema } from "../../contracts/scoresheet/scoreSheetResponses";
 
 export function createSheetVersionRouter(versionService: IScoresheetVersionService): Hono {
   const r = new Hono();
 
-  // POST / – create a new version snapshot
-  r.post("/", authenticate, authorize("assistant"), async (c) => {
-    const body = await parseBody(c, createScoresheetVersionBodySchema);
+  mountContractRouter(r, scoresheetVersionContractManifest, {
+    // POST / – create a new version snapshot
+    scoresheetVersionCreate: async (c, { body }) => {
+      const assistantId = c.get("user").sub;
+      const result = await versionService.createVersion({
+        sheetId: body.sheetId,
+        assistantId,
+        label: body.label,
+        snapshot: body.snapshot,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, scoresheetVersionCreateContract, 201, result.value as unknown as z.infer<typeof sheetVersionSchema>);
+    },
 
-    const assistantId = c.get("user").sub;
-    const result = await versionService.createVersion({
-      sheetId: body.sheetId,
-      assistantId,
-      label: body.label,
-      snapshot: body.snapshot,
-    });
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    // GET /?sheetId=N – list all versions of a sheet (newest first)
+    scoresheetVersionList: async (c, { query }) => {
+      const result = await versionService.getVersionsBySheet(query.sheetId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, scoresheetVersionListContract, 200, result.value as unknown as z.infer<typeof sheetVersionListSchema>);
+    },
 
-  // GET /?sheetId=N – list all versions of a sheet (newest first)
-  r.get("/", authenticate, authorize("assistant"), async (c) => {
-    const { sheetId } = parseQuery(c, scoresheetVersionQuerySchema);
-    const result = await versionService.getVersionsBySheet(sheetId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  // GET /:id – get a single version by ID
-  r.get("/:id", authenticate, authorize("assistant"), async (c) => {
-    const { id: versionId } = parseParams(c, scoresheetVersionIdParamSchema);
-    const result = await versionService.getVersionById(versionId);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    if (result.value === null) {
-      return sendError(c, structuredError(MessageCode.VERSION_NOT_FOUND), 404);
-    }
-    return c.json(result.value);
+    // GET /:id – get a single version by ID
+    scoresheetVersionGet: async (c, { params }) => {
+      const result = await versionService.getVersionById(params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      if (result.value === null) {
+        return sendError(c, structuredError(MessageCode.VERSION_NOT_FOUND), 404);
+      }
+      return respond(c, scoresheetVersionGetContract, 200, result.value as unknown as z.infer<typeof sheetVersionSchema>);
+    },
   });
 
   return r;

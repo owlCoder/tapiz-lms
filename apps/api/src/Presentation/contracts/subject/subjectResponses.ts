@@ -1,0 +1,90 @@
+import { z } from "zod";
+
+/** Safe subset of `Domain/models/Assistant` as selected by `ASSISTANT_SAFE_COLS` in `SubjectBaseRepository` — never leaks passwordHash/totpSecret. */
+const subjectAssistantSummarySchema = z.object({
+  id: z.int(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string(),
+  isActive: z.boolean(),
+});
+
+/**
+ * Mirrors `Domain/models/Subject` as actually populated by `SubjectBaseRepository.rowToSubject`.
+ * `assistant` is only populated by `findAll`/`findById` (left-joined); routes backed by
+ * `findAllByAssistant`/`findStudentSubjects`/`findBrowsableSubjects`/`findSubjectsByAssistant`/
+ * `findInactiveByAssistant` build the model via `Object.assign(new Subject(), row)` without the
+ * join, so `assistant` is legitimately absent there — kept optional to match both call paths
+ * exactly rather than forcing a join that doesn't exist on the legacy handler.
+ */
+export const subjectSchema = z.object({
+  id: z.int(),
+  name: z.string(),
+  code: z.string(),
+  academicYear: z.string(),
+  sortOrder: z.int(),
+  absenceThreshold: z.int(),
+  sessionTypeLimits: z.record(z.string(), z.number()),
+  isActive: z.boolean(),
+  allowSelfEnrollment: z.boolean(),
+  smer: z.string(),
+  createdAt: z.string(),
+  assistant: subjectAssistantSummarySchema.optional(),
+});
+
+export const subjectListSchema = z.array(subjectSchema);
+
+/** Mirrors `Student` projection assembled by `SubjectEnrollmentRepository.findSubjectStudents`. */
+const subjectStudentSummarySchema = z.object({
+  id: z.int(),
+  smer: z.string(),
+  indexNumber: z.int(),
+  enrollmentYear: z.int(),
+  lastName: z.string(),
+  firstName: z.string(),
+  grupa: z.int().nullable(),
+});
+
+/** Mirrors `Domain/models/StudentSubject` as returned by `getSubjectStudents`. */
+export const subjectStudentEnrollmentSchema = z.object({
+  id: z.int(),
+  enrolledAt: z.string(),
+  student: subjectStudentSummarySchema,
+});
+
+export const subjectStudentEnrollmentListSchema = z.array(subjectStudentEnrollmentSchema);
+
+/** Mirrors `Student` projection selected by `findAvailableStudentsPaged` (no email/isActive/isApproved — narrower than `studentPublicSchema`). */
+const availableStudentSchema = z.object({
+  id: z.int(),
+  smer: z.string(),
+  indexNumber: z.int(),
+  enrollmentYear: z.int(),
+  lastName: z.string(),
+  firstName: z.string(),
+});
+
+/** Mirrors the `PageResult<Student>` shape returned by `getAvailableStudents`. */
+export const availableStudentsPageSchema = z.object({
+  data: z.array(availableStudentSchema),
+  total: z.int(),
+  page: z.int(),
+  limit: z.int(),
+  totalPages: z.int(),
+});
+
+/** Mirrors `Domain/dto/subject/SubjectAssistantDto` as returned by `getSubjectAssistants`. */
+export const subjectAssistantDtoSchema = z.object({
+  id: z.int(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string(),
+  isOwner: z.boolean(),
+});
+
+export const subjectAssistantDtoListSchema = z.array(subjectAssistantDtoSchema);
+
+/** Mirrors the legacy handlers' plain `{ message: "..." }` bodies (Serbian, developer-authored, not yet on the success-i18n catalog). */
+export const subjectMessageSchema = z.object({
+  message: z.string(),
+});
