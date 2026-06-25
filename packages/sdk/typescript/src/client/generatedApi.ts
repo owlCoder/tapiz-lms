@@ -1,4 +1,4 @@
-import { ActivityLogApi, AssistantsApi, AuditApi, AuthApi, DraftsApi, InstitutionsApi, LicenseApi, NewsApi, NotificationsApi, OfficeHoursApi, PlanApi, ReportsApi, SessionApi, StudentsApi, TodosApi } from "../generated/api";
+import { ActivityLogApi, AssistantsApi, AuditApi, AuthApi, DraftsApi, InstitutionsApi, LicenseApi, NewsApi, NotificationsApi, OauthApi, OfficeHoursApi, PlanApi, ReportsApi, SessionApi, StudentsApi, TodosApi } from "../generated/api";
 import apiClient from "./apiClient";
 
 /**
@@ -22,3 +22,4 @@ export const licenseApi = new LicenseApi(undefined, "", apiClient);
 export const reportsApi = new ReportsApi(undefined, "", apiClient);
 export const studentsApi = new StudentsApi(undefined, "", apiClient);
 export const sessionApi = new SessionApi(undefined, "", apiClient);
+export const oauthApi = new OauthApi(undefined, "", apiClient);
