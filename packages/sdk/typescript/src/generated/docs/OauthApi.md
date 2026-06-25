@@ -1,0 +1,152 @@
+# OauthApi
+
+All URIs are relative to */api*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**oauthAuthorize**](#oauthauthorize) | **POST** /oauth/authorize | |
+|[**oauthToken**](#oauthtoken) | **POST** /oauth/token | |
+|[**oauthUserinfo**](#oauthuserinfo) | **GET** /oauth/userinfo | |
+
+# **oauthAuthorize**
+> OauthAuthorize200Response oauthAuthorize(oauthAuthorizeRequest)
+
+
+### Example
+
+```typescript
+import {
+    OauthApi,
+    Configuration,
+    OauthAuthorizeRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new OauthApi(configuration);
+
+let oauthAuthorizeRequest: OauthAuthorizeRequest; //
+
+const { status, data } = await apiInstance.oauthAuthorize(
+    oauthAuthorizeRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **oauthAuthorizeRequest** | **OauthAuthorizeRequest**|  | |
+
+
+### Return type
+
+**OauthAuthorize200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **oauthToken**
+> OauthToken200Response oauthToken()
+
+
+### Example
+
+```typescript
+import {
+    OauthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new OauthApi(configuration);
+
+const { status, data } = await apiInstance.oauthToken();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**OauthToken200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **oauthUserinfo**
+> OauthUserinfo200Response oauthUserinfo()
+
+
+### Example
+
+```typescript
+import {
+    OauthApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new OauthApi(configuration);
+
+const { status, data } = await apiInstance.oauthUserinfo();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**OauthUserinfo200Response**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

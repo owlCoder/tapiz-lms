@@ -1,0 +1,542 @@
+# BillingApi
+
+All URIs are relative to */api*
+
+|Method | HTTP request | Description|
+|------------- | ------------- | -------------|
+|[**billingCreateDraft**](#billingcreatedraft) | **POST** /admin/billing/ | |
+|[**billingGet**](#billingget) | **GET** /admin/billing/{id} | |
+|[**billingIssue**](#billingissue) | **POST** /admin/billing/{id}/issue | |
+|[**billingList**](#billinglist) | **GET** /admin/billing/ | |
+|[**billingMarkPaid**](#billingmarkpaid) | **POST** /admin/billing/{id}/mark-paid | |
+|[**billingPdf**](#billingpdf) | **GET** /admin/billing/{id}/pdf | |
+|[**billingRegeneratePdf**](#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | |
+|[**billingUpdateDraft**](#billingupdatedraft) | **PUT** /admin/billing/{id} | |
+|[**billingVoid**](#billingvoid) | **POST** /admin/billing/{id}/void | |
+
+# **billingCreateDraft**
+> BillingCreateDraft201Response billingCreateDraft(billingCreateDraftRequest)
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration,
+    BillingCreateDraftRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let billingCreateDraftRequest: BillingCreateDraftRequest; //
+
+const { status, data } = await apiInstance.billingCreateDraft(
+    billingCreateDraftRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **billingCreateDraftRequest** | **BillingCreateDraftRequest**|  | |
+
+
+### Return type
+
+**BillingCreateDraft201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingGet**
+> BillingGet200Response billingGet()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.billingGet(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**BillingGet200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingIssue**
+> BillingCreateDraft201Response billingIssue()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.billingIssue(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**BillingCreateDraft201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingList**
+> Array<BillingList200ResponseInner> billingList()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let status: 'draft' | 'issued' | 'paid' | 'void'; // (optional) (default to undefined)
+let licenseId: number; // (optional) (default to undefined)
+let boundType: 'faculty' | 'university'; // (optional) (default to undefined)
+let boundId: number; // (optional) (default to undefined)
+let year: number; // (optional) (default to undefined)
+let search: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.billingList(
+    status,
+    licenseId,
+    boundType,
+    boundId,
+    year,
+    search
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **status** | [**&#39;draft&#39; | &#39;issued&#39; | &#39;paid&#39; | &#39;void&#39;**]**Array<&#39;draft&#39; &#124; &#39;issued&#39; &#124; &#39;paid&#39; &#124; &#39;void&#39;>** |  | (optional) defaults to undefined|
+| **licenseId** | [**number**] |  | (optional) defaults to undefined|
+| **boundType** | [**&#39;faculty&#39; | &#39;university&#39;**]**Array<&#39;faculty&#39; &#124; &#39;university&#39;>** |  | (optional) defaults to undefined|
+| **boundId** | [**number**] |  | (optional) defaults to undefined|
+| **year** | [**number**] |  | (optional) defaults to undefined|
+| **search** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array<BillingList200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingMarkPaid**
+> BillingCreateDraft201Response billingMarkPaid(billingMarkPaidRequest)
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration,
+    BillingMarkPaidRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let id: number; // (default to undefined)
+let billingMarkPaidRequest: BillingMarkPaidRequest; //
+
+const { status, data } = await apiInstance.billingMarkPaid(
+    id,
+    billingMarkPaidRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **billingMarkPaidRequest** | **BillingMarkPaidRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**BillingCreateDraft201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingPdf**
+> File billingPdf()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.billingPdf(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/pdf, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Binary content |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingRegeneratePdf**
+> BillingList200ResponseInner billingRegeneratePdf()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.billingRegeneratePdf(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**BillingList200ResponseInner**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingUpdateDraft**
+> BillingCreateDraft201Response billingUpdateDraft(billingCreateDraftRequest)
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration,
+    BillingCreateDraftRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let id: number; // (default to undefined)
+let billingCreateDraftRequest: BillingCreateDraftRequest; //
+
+const { status, data } = await apiInstance.billingUpdateDraft(
+    id,
+    billingCreateDraftRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **billingCreateDraftRequest** | **BillingCreateDraftRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**BillingCreateDraft201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **billingVoid**
+> BillingCreateDraft201Response billingVoid(billingVoidRequest)
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration,
+    BillingVoidRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let id: number; // (default to undefined)
+let billingVoidRequest: BillingVoidRequest; //
+
+const { status, data } = await apiInstance.billingVoid(
+    id,
+    billingVoidRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **billingVoidRequest** | **BillingVoidRequest**|  | |
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**BillingCreateDraft201Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
