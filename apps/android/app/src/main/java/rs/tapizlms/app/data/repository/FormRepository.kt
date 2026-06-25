@@ -1,6 +1,7 @@
 package rs.tapizlms.app.data.repository
 
 import kotlinx.serialization.json.JsonElement
+import retrofit2.HttpException
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.core.TtlCache
 import rs.tapizlms.app.core.apiCall
@@ -9,6 +10,8 @@ import rs.tapizlms.app.data.model.StudentFormSubmitRequest
 import rs.tapizlms.app.data.model.StudentFormSummary
 import rs.tapizlms.app.data.model.StudentFormView
 import rs.tapizlms.app.data.remote.TapizApi
+import rs.tapizlms.sdk.generated.apis.FormsApi
+import rs.tapizlms.sdk.generated.models.FormListOpenForSubject200ResponseInner
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,11 +24,22 @@ import javax.inject.Singleton
 @Singleton
 class FormRepository @Inject constructor(
     private val api: TapizApi,
+    private val formsApi: FormsApi,
 ) : ClearableCache {
     private val listCache = TtlCache<Int, List<StudentFormSummary>>(ttlMillis = 60_000)
 
+    // Uses the generated `FormsApi` instead of the hand-written `TapizApi.openSubjectForms()`.
+    // formView/myResponse/submit stay on TapizApi: their payloads carry dynamic per-question
+    // answer/option shapes that are excluded from Android codegen (see formContracts.ts).
     suspend fun openForms(subjectId: Int): Outcome<List<StudentFormSummary>> =
-        listCache.getOrLoad(subjectId) { apiCall { api.openSubjectForms(subjectId) } }
+        listCache.getOrLoad(subjectId) {
+            apiCall {
+                val response = formsApi.formListOpenForSubject(subjectId)
+                if (!response.isSuccessful) throw HttpException(response)
+                requireNotNull(response.body()) { "formListOpenForSubject: successful response with null body" }
+                    .map(::toStudentFormSummary)
+            }
+        }
 
     suspend fun formView(formId: Int): Outcome<StudentFormView> =
         apiCall { api.studentFormView(formId) }
@@ -41,3 +55,15 @@ class FormRepository @Inject constructor(
 
     override suspend fun clearCache() = listCache.clear()
 }
+
+private fun toStudentFormSummary(row: FormListOpenForSubject200ResponseInner): StudentFormSummary = StudentFormSummary(
+    id = row.id,
+    title = row.title,
+    description = row.description,
+    subjectId = row.subjectId,
+    openAt = row.openAt,
+    closeAt = row.closeAt,
+    createdAt = row.createdAt,
+    hasResponded = row.hasResponded,
+    responseId = row.responseId,
+)
