@@ -76,6 +76,15 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | 
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
+*BillingApi* | [**billingCreateDraft**](docs/BillingApi.md#billingcreatedraft) | **POST** /admin/billing/ | 
+*BillingApi* | [**billingGet**](docs/BillingApi.md#billingget) | **GET** /admin/billing/{id} | 
+*BillingApi* | [**billingIssue**](docs/BillingApi.md#billingissue) | **POST** /admin/billing/{id}/issue | 
+*BillingApi* | [**billingList**](docs/BillingApi.md#billinglist) | **GET** /admin/billing/ | 
+*BillingApi* | [**billingMarkPaid**](docs/BillingApi.md#billingmarkpaid) | **POST** /admin/billing/{id}/mark-paid | 
+*BillingApi* | [**billingPdf**](docs/BillingApi.md#billingpdf) | **GET** /admin/billing/{id}/pdf | 
+*BillingApi* | [**billingRegeneratePdf**](docs/BillingApi.md#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | 
+*BillingApi* | [**billingUpdateDraft**](docs/BillingApi.md#billingupdatedraft) | **PUT** /admin/billing/{id} | 
+*BillingApi* | [**billingVoid**](docs/BillingApi.md#billingvoid) | **POST** /admin/billing/{id}/void | 
 *DraftsApi* | [**draftDelete**](docs/DraftsApi.md#draftdelete) | **DELETE** /drafts/{entityType} | 
 *DraftsApi* | [**draftGet**](docs/DraftsApi.md#draftget) | **GET** /drafts/{entityType} | 
 *DraftsApi* | [**draftList**](docs/DraftsApi.md#draftlist) | **GET** /drafts/ | 
@@ -97,6 +106,9 @@ Class | Method | HTTP request | Description
 *NotificationsApi* | [**notificationMarkOneRead**](docs/NotificationsApi.md#notificationmarkoneread) | **PATCH** /notifications/{id}/read | 
 *NotificationsApi* | [**notificationSend**](docs/NotificationsApi.md#notificationsend) | **POST** /notifications/send | 
 *NotificationsApi* | [**notificationUnreadCount**](docs/NotificationsApi.md#notificationunreadcount) | **GET** /notifications/unread-count | 
+*OauthApi* | [**oauthAuthorize**](docs/OauthApi.md#oauthauthorize) | **POST** /oauth/authorize | 
+*OauthApi* | [**oauthToken**](docs/OauthApi.md#oauthtoken) | **POST** /oauth/token | 
+*OauthApi* | [**oauthUserinfo**](docs/OauthApi.md#oauthuserinfo) | **GET** /oauth/userinfo | 
 *OfficeHoursApi* | [**officeHoursBookSlot**](docs/OfficeHoursApi.md#officehoursbookslot) | **POST** /office-hours/slots/{slotId}/book | 
 *OfficeHoursApi* | [**officeHoursBySubject**](docs/OfficeHoursApi.md#officehoursbysubject) | **GET** /office-hours/subject/{subjectId} | 
 *OfficeHoursApi* | [**officeHoursCancelBooking**](docs/OfficeHoursApi.md#officehourscancelbooking) | **DELETE** /office-hours/slots/{slotId}/book | 
@@ -121,6 +133,11 @@ Class | Method | HTTP request | Description
 *StudentsApi* | [**studentMe**](docs/StudentsApi.md#studentme) | **GET** /students/me | 
 *StudentsApi* | [**studentPending**](docs/StudentsApi.md#studentpending) | **GET** /students/pending | 
 *StudentsApi* | [**studentUpdate**](docs/StudentsApi.md#studentupdate) | **PUT** /students/{id} | 
+*SystemApi* | [**healthLive**](docs/SystemApi.md#healthlive) | **GET** /health/live | 
+*SystemApi* | [**healthReady**](docs/SystemApi.md#healthready) | **GET** /health/ready | 
+*SystemApi* | [**maintenanceStart**](docs/SystemApi.md#maintenancestart) | **POST** /maintenance/start | 
+*SystemApi* | [**maintenanceStatus**](docs/SystemApi.md#maintenancestatus) | **GET** /maintenance/status | 
+*SystemApi* | [**maintenanceStop**](docs/SystemApi.md#maintenancestop) | **POST** /maintenance/stop | 
 *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** /todos/ | 
 *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** /todos/{id} | 
 *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** /todos/ | 
@@ -163,10 +180,22 @@ Class | Method | HTTP request | Description
  - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
  - [AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
  - [AuthVerify2faRequest](docs/AuthVerify2faRequest.md)
+ - [BillingCreateDraft201Response](docs/BillingCreateDraft201Response.md)
+ - [BillingCreateDraftRequest](docs/BillingCreateDraftRequest.md)
+ - [BillingCreateDraftRequestLinesInner](docs/BillingCreateDraftRequestLinesInner.md)
+ - [BillingGet200Response](docs/BillingGet200Response.md)
+ - [BillingGet200ResponseLinesInner](docs/BillingGet200ResponseLinesInner.md)
+ - [BillingList200ResponseInner](docs/BillingList200ResponseInner.md)
+ - [BillingList200ResponseInnerSellerSnapshot](docs/BillingList200ResponseInnerSellerSnapshot.md)
+ - [BillingMarkPaidRequest](docs/BillingMarkPaidRequest.md)
+ - [BillingVoidRequest](docs/BillingVoidRequest.md)
  - [DraftDelete200Response](docs/DraftDelete200Response.md)
  - [DraftGet200Response](docs/DraftGet200Response.md)
  - [DraftList200ResponseInner](docs/DraftList200ResponseInner.md)
  - [DraftSaveRequest](docs/DraftSaveRequest.md)
+ - [HealthLive200Response](docs/HealthLive200Response.md)
+ - [HealthReady200Response](docs/HealthReady200Response.md)
+ - [HealthReady200ResponseDatabase](docs/HealthReady200ResponseDatabase.md)
  - [InstitutionListChairsByDepartment200ResponseInner](docs/InstitutionListChairsByDepartment200ResponseInner.md)
  - [InstitutionListDepartmentsByFaculty200ResponseInner](docs/InstitutionListDepartmentsByFaculty200ResponseInner.md)
  - [InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
@@ -176,6 +205,9 @@ Class | Method | HTTP request | Description
  - [LicenseActivate200ResponseLicense](docs/LicenseActivate200ResponseLicense.md)
  - [LicenseActivateRequest](docs/LicenseActivateRequest.md)
  - [LicenseCurrent200Response](docs/LicenseCurrent200Response.md)
+ - [MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
+ - [MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
+ - [MaintenanceStop200Response](docs/MaintenanceStop200Response.md)
  - [NewsCreateRequest](docs/NewsCreateRequest.md)
  - [NewsDelete200Response](docs/NewsDelete200Response.md)
  - [NewsListPublic200ResponseInner](docs/NewsListPublic200ResponseInner.md)
@@ -186,6 +218,11 @@ Class | Method | HTTP request | Description
  - [NotificationSend200Response](docs/NotificationSend200Response.md)
  - [NotificationSendRequest](docs/NotificationSendRequest.md)
  - [NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
+ - [OauthAuthorize200Response](docs/OauthAuthorize200Response.md)
+ - [OauthAuthorize400Response](docs/OauthAuthorize400Response.md)
+ - [OauthAuthorizeRequest](docs/OauthAuthorizeRequest.md)
+ - [OauthToken200Response](docs/OauthToken200Response.md)
+ - [OauthUserinfo200Response](docs/OauthUserinfo200Response.md)
  - [OfficeHoursBookSlotRequest](docs/OfficeHoursBookSlotRequest.md)
  - [OfficeHoursCreateSlotRequest](docs/OfficeHoursCreateSlotRequest.md)
  - [OfficeHoursListSlots200ResponseInner](docs/OfficeHoursListSlots200ResponseInner.md)

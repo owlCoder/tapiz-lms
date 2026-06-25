@@ -4,6 +4,7 @@
 > A real `com.android.library` Gradle module (`:sdk-android`), included from
 > `apps/android/settings.gradle.kts` and depended on by `apps/android/app`.
 > Consumed so far by `NewsRepository` (news domain), `NotificationRepository` (notification domain), and `EntitlementsRepository` (plan + license domains) — see `apps/android/MAP.md`.
+> `oauth`/`system`/`billing` (apps/api Phase 14–16) added zero new generated APIs here — none of those contracts declare `clientTargets: [..., "android"]`, so the Android-filtered OpenAPI spec is unchanged and no `OauthApi.kt`/`SystemApi.kt`/`BillingApi.kt` exists.
 
 ## Structure
 
