@@ -22,8 +22,8 @@ android {
         applicationId = "rs.tapizlms.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "2.6.1"
+        versionCode = 9
+        versionName = "2.6.2"
 
         // API base URL — points at the Tapiz REST API.
         buildConfigField("String", "API_BASE_URL", "\"https://api.tapiz.site/api/\"")
