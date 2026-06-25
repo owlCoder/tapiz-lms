@@ -49,8 +49,8 @@ data class ScoreSheetStudentSubjects200ResponseInnerSubject (
     @SerialName(value = "code")
     val code: kotlin.String,
 
-    @Contextual @SerialName(value = "absenceThreshold")
-    val absenceThreshold: java.math.BigDecimal
+    @SerialName(value = "absenceThreshold")
+    val absenceThreshold: kotlin.Int
 
 ) {
 

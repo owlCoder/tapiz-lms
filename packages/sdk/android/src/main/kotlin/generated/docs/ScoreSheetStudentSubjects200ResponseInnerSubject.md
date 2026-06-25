@@ -7,7 +7,7 @@
 | **id** | **kotlin.Int** |  |  |
 | **name** | **kotlin.String** |  |  |
 | **code** | **kotlin.String** |  |  |
-| **absenceThreshold** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
+| **absenceThreshold** | **kotlin.Int** |  |  |
 
 
 
