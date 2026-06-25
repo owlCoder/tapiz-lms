@@ -20,7 +20,6 @@ import rs.tapizlms.app.data.model.RenameFolderRequest
 import rs.tapizlms.app.data.model.SharedUnseenCount
 import rs.tapizlms.app.data.model.StudentFormResponse
 import rs.tapizlms.app.data.model.StudentFormSubmitRequest
-import rs.tapizlms.app.data.model.StudentFormSummary
 import rs.tapizlms.app.data.model.StudentFormView
 import rs.tapizlms.app.data.model.MessageResponse
 import rs.tapizlms.app.data.model.QrConfirmRequest
@@ -33,8 +32,6 @@ import rs.tapizlms.app.data.model.Faculty
 import rs.tapizlms.app.data.model.RegisterRequest
 import rs.tapizlms.app.data.model.RefreshSessionRequest
 import rs.tapizlms.app.data.model.RequestPasswordResetRequest
-import rs.tapizlms.app.data.model.StudentScoreSubject
-import rs.tapizlms.app.data.model.StudentSheetView
 import rs.tapizlms.app.data.model.StudyProgram
 import rs.tapizlms.app.data.model.Toggle2faRequest
 import rs.tapizlms.app.data.model.TotpConfirmRequest
@@ -118,11 +115,8 @@ interface TapizApi {
     // StudentRepository.
 
     // ---- Score sheets (Moji poeni) ----
-    @GET("score-sheets/student/subjects")
-    suspend fun studentScoreSubjects(): List<StudentScoreSubject>
-
-    @GET("score-sheets/student/sheet/{sheetId}")
-    suspend fun studentScoreSheet(@Path("sheetId") sheetId: Int): StudentSheetView
+    // studentScoreSubjects()/studentScoreSheet() migrated to the generated ScoresheetApi — see
+    // ScoreRepository.
 
     // ---- Institutions (public lookups for registration) ----
     @GET("institutions/universities")
@@ -189,9 +183,7 @@ interface TapizApi {
     suspend fun deleteDocumentFolder(@Path("id") id: Int): MessageResponse
 
     // ---- Forms (subject-linked, student-facing) ----
-    @GET("forms/subject/{subjectId}/open")
-    suspend fun openSubjectForms(@Path("subjectId") subjectId: Int): List<StudentFormSummary>
-
+    // openSubjectForms() migrated to the generated FormsApi — see FormRepository.
     @GET("forms/{id}/student-view")
     suspend fun studentFormView(@Path("id") id: Int): StudentFormView
 
