@@ -39,6 +39,25 @@ test("authLogin: success response satisfies loginResultSchema (token+role presen
   assert.equal(body.role, "student");
 });
 
+test("authLogin: a raw Date createdAt (as login strategies return) is serialized before validation, not rejected as a 500 — regression for student login bug", async () => {
+  const app = await buildApp({
+    login: async () => ({
+      ok: true,
+      value: { token: "jwt-token", role: "student", firstName: "Ana", lastName: "Test", email: "ana@example.com", createdAt: new Date("2024-01-01T00:00:00.000Z") },
+    }),
+  });
+
+  const res = await app.request("/auth/login", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: "ana@example.com", password: "secret123" }),
+  });
+
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as { createdAt: string };
+  assert.equal(body.createdAt, "2024-01-01T00:00:00.000Z");
+});
+
 test("authLogin: 2FA-challenge response satisfies the discriminated union (no token/role required)", async () => {
   const app = await buildApp({
     login: async () => ({

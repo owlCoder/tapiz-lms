@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { LoginResult } from "../../../Domain/dto/auth/LoginResult";
+import { serializeDates } from "../respond";
 
 /**
  * Wire shape is always an ISO string (`Date` fields serialize via `JSON.stringify`/Hono's
@@ -55,9 +56,12 @@ export type LoginResultPayload = z.infer<typeof loginResultSchema>;
  * the three valid shapes before `respond()` sends it — throws (caught by the global error
  * handler as a 500) if a future strategy change produces something that satisfies none of them,
  * which is exactly the gate the bag-of-optionals type could never enforce on its own.
+ *
+ * Runs before `respond()`, so it must serialize `Date` fields itself — it cannot rely on
+ * `respond()`'s own `serializeDates()` step, which only runs after this returns.
  */
 export function assertLoginResultShape(value: LoginResult): LoginResultPayload {
-  return loginResultSchema.parse(value);
+  return loginResultSchema.parse(serializeDates(value));
 }
 
 /** Mirrors `Domain/dto/common/StudentProfileDto.ts`. */

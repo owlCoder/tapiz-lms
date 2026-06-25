@@ -41,7 +41,7 @@ type PayloadOf<D extends ContractResponseDescriptor> = D extends { json: infer S
             : never;
 
 /** Recursively converts `Date` instances to ISO strings so the payload matches the wire/schema shape before validation. */
-function serializeDates<T>(value: T): T {
+export function serializeDates<T>(value: T): T {
   if (value instanceof Date) return value.toISOString() as unknown as T;
   if (Array.isArray(value)) return value.map(serializeDates) as unknown as T;
   if (value && typeof value === "object") {
