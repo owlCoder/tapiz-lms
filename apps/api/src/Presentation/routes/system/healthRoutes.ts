@@ -9,6 +9,9 @@ import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { getFlushHeartbeats } from "../../../Infrastructure/cache/flushHeartbeat";
 import { cacheKey } from "../../../shared/cacheKey";
 import { authenticate, authorize } from "../../middleware/auth";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import { healthContractManifest, healthFullContract, healthLiveContract, healthReadyContract } from "../../contracts/system/systemContracts";
+import { respond } from "../../contracts/respond";
 
 // Short TTL: a 30-min cache reported "healthy" long after an outage started.
 // The check is one SELECT 1 + one PING — cheap enough to refresh every 2 min.
@@ -44,7 +47,13 @@ async function flushHealth(): Promise<Record<string, { lastRun: string | null; s
 export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
   const router = new Hono();
 
-  // Full health — detailed system info, restricted to super_admin.
+  // Full health — detailed system info, restricted to super_admin. Registered directly
+  // (NOT via mountContractRouter/healthContractManifest): `healthFullContract` is deliberately
+  // excluded from the manifest because `app.ts` registers a public alias at the same real path
+  // (`GET /api/health`) before this router is mounted, shadowing this route in production — see
+  // `healthFullContract`'s doc comment in systemContracts.ts. The handler still validates its
+  // response shape via `respond()` against that contract for internal consistency; it is simply
+  // never reachable through the exported manifest that later gets OpenAPI-registered.
   router.get("/", authenticate, authorize("super_admin"), async (c) => {
     const cached = await getOrSet(HEALTH_CACHE_KEY, HEALTH_CACHE_TTL, async () => {
       let dbStatus = "disconnected";
@@ -95,7 +104,7 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
     const [valkey, flush] = await Promise.all([checkValkey(), flushHealth()]);
 
     const healthy = cached.dbStatus === "connected";
-    return c.json({
+    return respond(c, healthFullContract, 200, {
       status: healthy ? "healthy" : "unhealthy",
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
@@ -125,38 +134,43 @@ export function createHealthRouter(logger: ILogger = getAppLogger()): Hono {
     });
   });
 
-  // Liveness probe — no DB, safe to call frequently.
-  router.get("/live", (c) => c.json({ status: "ok", timestamp: new Date().toISOString() }));
+  mountContractRouter(router, healthContractManifest, {
+    // Liveness probe — no DB, safe to call frequently.
+    healthLive: (c) => respond(c, healthLiveContract, 200, { status: "ok", timestamp: new Date().toISOString() }),
 
-  // Readiness probe — lightweight DB ping. Public. Used by dashboard StatusBar.
-  router.get("/ready", async (c) => {
-    let dbStatus = "disconnected";
-    let dbLatencyMs: number | null = null;
-    const [, valkey] = await Promise.all([
-      (async () => {
-        try {
-          const start = Date.now();
-          await db.execute(sql`SELECT 1`);
-          dbLatencyMs = Date.now() - start;
-          dbStatus = "connected";
-        } catch (err) {
-          dbStatus = "error";
-          logger.error("[Health] DB check failed", err);
-        }
-      })(),
-      checkValkey(),
-    ]);
-    // Readiness is DB-only: with Valkey down the app degrades to DB reads, so
-    // we report cache status without failing the probe.
-    const healthy = dbStatus === "connected";
-    return c.json({
-      status: healthy ? "healthy" : "unhealthy",
-      timestamp: new Date().toISOString(),
-      uptime: process.uptime(),
-      version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
-      database: { status: dbStatus, latency_ms: dbLatencyMs },
-      cache: { status: valkey.status, latency_ms: valkey.latencyMs },
-    }, healthy ? 200 : 503);
+    // Readiness probe — lightweight DB ping. Public. Used by dashboard StatusBar.
+    healthReady: async (c) => {
+      let dbStatus = "disconnected";
+      let dbLatencyMs: number | null = null;
+      const [, valkey] = await Promise.all([
+        (async () => {
+          try {
+            const start = Date.now();
+            await db.execute(sql`SELECT 1`);
+            dbLatencyMs = Date.now() - start;
+            dbStatus = "connected";
+          } catch (err) {
+            dbStatus = "error";
+            logger.error("[Health] DB check failed", err);
+          }
+        })(),
+        checkValkey(),
+      ]);
+      // Readiness is DB-only: with Valkey down the app degrades to DB reads, so
+      // we report cache status without failing the probe.
+      const healthy = dbStatus === "connected";
+      const payload = {
+        status: healthy ? ("healthy" as const) : ("unhealthy" as const),
+        timestamp: new Date().toISOString(),
+        uptime: process.uptime(),
+        version: process.env.npm_package_version ?? process.env.API_VERSION ?? "1.0.0",
+        database: { status: dbStatus, latency_ms: dbLatencyMs },
+        cache: { status: valkey.status, latency_ms: valkey.latencyMs },
+      };
+      return healthy
+        ? respond(c, healthReadyContract, 200, payload)
+        : respond(c, healthReadyContract, 503, payload);
+    },
   });
 
   return router;
