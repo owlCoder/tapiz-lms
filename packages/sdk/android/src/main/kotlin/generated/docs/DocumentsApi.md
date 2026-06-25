@@ -10,7 +10,6 @@ All URIs are relative to */api*
 | [**documentMarkSharesSeen**](DocumentsApi.md#documentMarkSharesSeen) | **POST** documents/shared/seen |  |
 | [**documentTree**](DocumentsApi.md#documentTree) | **GET** documents/subject/{subjectId}/tree |  |
 | [**documentUnseenCount**](DocumentsApi.md#documentUnseenCount) | **GET** documents/shared/unseen-count |  |
-| [**documentUpdate**](DocumentsApi.md#documentUpdate) | **PATCH** documents/{id} |  |
 
 
 
@@ -247,47 +246,5 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-
-
-### Example
-```kotlin
-// Import classes:
-//import rs.tapizlms.sdk.generated.*
-//import rs.tapizlms.sdk.generated.infrastructure.*
-//import rs.tapizlms.sdk.generated.models.*
-
-val apiClient = ApiClient()
-apiClient.setBearerToken("TOKEN")
-val webService = apiClient.createWebservice(DocumentsApi::class.java)
-val id : kotlin.Int = 56 // kotlin.Int | 
-val documentUpdateRequest : DocumentUpdateRequest =  // DocumentUpdateRequest | 
-
-launch(Dispatchers.IO) {
-    val result : DocumentUpdate200Response = webService.documentUpdate(id, documentUpdateRequest)
-}
-```
-
-### Parameters
-| **id** | **kotlin.Int**|  | |
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **documentUpdateRequest** | [**DocumentUpdateRequest**](DocumentUpdateRequest.md)|  | |
-
-### Return type
-
-[**DocumentUpdate200Response**](DocumentUpdate200Response.md)
-
-### Authorization
-
-
-Configure bearerAuth:
-    ApiClient().setBearerToken("TOKEN")
-
-### HTTP request headers
-
- - **Content-Type**: application/json
  - **Accept**: application/json
 

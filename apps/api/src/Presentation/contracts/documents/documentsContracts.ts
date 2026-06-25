@@ -120,7 +120,15 @@ export const documentUpdateContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["documents"],
-  clientTargets: ["typescript", "android"],
+  // Android-excluded (codegen limitation, not a behavior change): the request body's `content`
+  // field (`tiptapDoc` in documentSchemas.ts) is `.passthrough()` (intentional — Tiptap JSON docs
+  // carry arbitrary node-specific keys) combined with a literal-typed `type: "doc"` field, which
+  // the OpenAPI/Kotlin generator treats like a nested enum. Same "additionalProperties + nested
+  // enum" combination that breaks Kotlin codegen as attendanceManualAdd (see attendanceContracts.ts)
+  // — it emits a malformed double `HashMap<...>()()` superclass that fails to compile. Android
+  // still calls this route via the hand-written TapizApi.renameDocument(); wiring it to a
+  // generated client is blocked until this is revisited.
+  clientTargets: ["typescript"],
   request: { params: documentIdParamSchema, body: updateDocumentSchema, contentType: "application/json" },
   responses: {
     200: { json: documentSchema },

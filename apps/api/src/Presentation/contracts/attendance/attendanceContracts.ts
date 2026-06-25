@@ -170,7 +170,16 @@ export const manualAttendanceContract = defineContract({
   path: "/manual",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript", "android"],
+  // Android-excluded (codegen limitation, not a behavior change): the 201 response's
+  // `student`/`session` fields are `.loose()` (intentional — preserves the documented
+  // leaky-row behavior, see attendanceResponses.ts) and each also has a nested enum
+  // sub-schema (attendanceSessionSchema.sessionType). The Kotlin (jvm-retrofit2) generator
+  // can't represent "additionalProperties + nested enum" together — it emits a malformed
+  // double `HashMap<...>()()` superclass that fails to compile. Same failure class as
+  // session's sessionGenerate/sessionInvalidate (see MIGRATIONPLAN.md). Android still calls
+  // this route via the hand-written AssistantApi.manualAttendance(); wiring it to a generated
+  // client is blocked until this is revisited.
+  clientTargets: ["typescript"],
   request: { body: manualAttendanceBodySchema, contentType: "application/json" },
   responses: {
     201: { json: manualAttendanceResultSchema },

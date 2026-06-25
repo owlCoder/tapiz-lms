@@ -11,8 +11,6 @@ import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.DocumentFolderUpdate200Response
 import rs.tapizlms.sdk.generated.models.DocumentFolderUpdateRequest
 import rs.tapizlms.sdk.generated.models.DocumentTree200Response
-import rs.tapizlms.sdk.generated.models.DocumentUpdate200Response
-import rs.tapizlms.sdk.generated.models.DocumentUpdateRequest
 import rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response
 import rs.tapizlms.sdk.generated.models.ScoreSheetSetCell200Response
 
@@ -118,24 +116,5 @@ interface DocumentsApi {
      */
     @GET("documents/shared/unseen-count")
     suspend fun documentUnseenCount(): Response<NotificationUnreadCount200Response>
-
-    /**
-     * PATCH documents/{id}
-     * 
-     * 
-     * Responses:
-     *  - 200: Success
-     *  - 400: Error
-     *  - 401: Error
-     *  - 403: Error
-     *  - 404: Error
-     *  - 500: Error
-     *
-     * @param id 
-     * @param documentUpdateRequest 
-     * @return [DocumentUpdate200Response]
-     */
-    @PATCH("documents/{id}")
-    suspend fun documentUpdate(@Path("id") id: kotlin.Int, @Body documentUpdateRequest: DocumentUpdateRequest): Response<DocumentUpdate200Response>
 
 }

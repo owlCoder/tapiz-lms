@@ -6,7 +6,6 @@ All URIs are relative to */api*
 | ------------- | ------------- | ------------- |
 | [**attendanceBySession**](AttendanceApi.md#attendanceBySession) | **GET** attendance/by-session/{sessionId} |  |
 | [**attendanceDelete**](AttendanceApi.md#attendanceDelete) | **DELETE** attendance/{id} |  |
-| [**attendanceManualAdd**](AttendanceApi.md#attendanceManualAdd) | **POST** attendance/manual |  |
 | [**attendanceManualBulkAdd**](AttendanceApi.md#attendanceManualBulkAdd) | **POST** attendance/manual-bulk |  |
 | [**attendanceMy**](AttendanceApi.md#attendanceMy) | **GET** attendance/my |  |
 | [**attendanceScan**](AttendanceApi.md#attendanceScan) | **POST** attendance/scan |  |
@@ -93,46 +92,6 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-
-
-### Example
-```kotlin
-// Import classes:
-//import rs.tapizlms.sdk.generated.*
-//import rs.tapizlms.sdk.generated.infrastructure.*
-//import rs.tapizlms.sdk.generated.models.*
-
-val apiClient = ApiClient()
-apiClient.setBearerToken("TOKEN")
-val webService = apiClient.createWebservice(AttendanceApi::class.java)
-val attendanceManualAddRequest : AttendanceManualAddRequest =  // AttendanceManualAddRequest | 
-
-launch(Dispatchers.IO) {
-    val result : AttendanceManualAdd201Response = webService.attendanceManualAdd(attendanceManualAddRequest)
-}
-```
-
-### Parameters
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **attendanceManualAddRequest** | [**AttendanceManualAddRequest**](AttendanceManualAddRequest.md)|  | |
-
-### Return type
-
-[**AttendanceManualAdd201Response**](AttendanceManualAdd201Response.md)
-
-### Authorization
-
-
-Configure bearerAuth:
-    ApiClient().setBearerToken("TOKEN")
-
-### HTTP request headers
-
- - **Content-Type**: application/json
  - **Accept**: application/json
 
 
