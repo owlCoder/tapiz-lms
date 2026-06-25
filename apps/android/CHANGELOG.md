@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.2] — 2026-06-26
+
+### Fixed
+- Prijava studenta i učitavanje poena/ocena ponovo radi — backend je vraćao 500
+  pri prijavi zbog neserijalizovanog datuma u odgovoru.
+
+## [2.6.1] — 2026-06-25
+
+### Fixed
+- Otklonjena greška 404 na nekim listing rutama izazvana zaostalom kosom
+  crtom u putanji.
+
+## [2.6.0] — 2026-06-25
+
+### Changed
+- Predmeti, prijava, institucije, dokumenti, prisustvo, forme i poeni sada
+  koriste generisani SDK klijent (interna migracija, bez vidljivih promena u
+  ponašanju).
+
 ## [2.5.4] — 2026-06-23
 
 ### Added
@@ -85,7 +104,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   konsultacije, poeni, novosti, obaveštenja, profil i podešavanja.
 - Soft / iOS dizajn jezik, svetla i tamna (pitch-black) tema.
 
-[Unreleased]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v2.5.4...HEAD
+[Unreleased]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v2.6.2...HEAD
+[2.6.2]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v2.6.1...v2.6.2
+[2.6.1]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v2.6.0...v2.6.1
+[2.6.0]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v2.5.4...v2.6.0
 [2.5.4]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.2.0...v2.5.4
 [1.2.0]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/owlCoder/tapiz-lms-student-android/compare/v1.0.0...v1.1.0

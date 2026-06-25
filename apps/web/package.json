@@ -1,7 +1,7 @@
 {
   "name": "tapiz-client",
   "private": true,
-  "version": "26.6.20",
+  "version": "26.6.26",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,10 +14,7 @@
     "test:watch": "vitest",
     "audit:locales": "node scripts/audit-locales.mjs",
     "audit:cycles": "madge --extensions ts,tsx --circular src",
-    "audit:plan-catalog": "node scripts/audit-plan-catalog.mjs",
-    "sdk:use-local": "node scripts/use-sdk-local.mjs",
-    "sdk:use-registry": "node scripts/use-sdk-registry.mjs",
-    "sdk:version": "node scripts/show-sdk-mode.mjs"
+    "audit:plan-catalog": "node scripts/audit-plan-catalog.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
