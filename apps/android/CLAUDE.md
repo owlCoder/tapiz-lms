@@ -71,7 +71,7 @@ Rules:
   When you add a repo with a cache, clear it in `AuthRepository.logout()`.
 - When the API shape differs, fix it in `data/model` — those are the only
   contract-coupled files. (e.g. fractional `points` must be `Double`, not `Int`.)
-- Mirror the web student role: see `tapiz-reactjs-ui/src/pages/student/`. Do not
+- Mirror the web student role: see `../web/src/pages/student/`. Do not
   pull in assistant-only features (to-dos, analytics, score editing, etc.).
 
 ## Design language — **Soft / iOS** (follow this exactly)

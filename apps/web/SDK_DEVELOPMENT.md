@@ -1,40 +1,14 @@
 # SDK development mode
 
-`tapiz-reactjs-ui` is configured to use your local SDK checkout by default:
-
-```json
-{
-  "@tapizlabs/sdk": "file:../tapiz-sdk"
-}
-```
-
-This is the preferred local development mode because every app install uses your current local SDK version, not the published npm package.
-
-## Local SDK mode
-
-```bash
-npm run sdk:use-local
-npm install
-```
+`@tapizlabs/sdk` lives in this monorepo at `packages/sdk/typescript` and is wired to `apps/web` via npm workspaces — no separate checkout or local-file linking is needed.
 
 While editing SDK source, keep the SDK build watcher running:
 
 ```bash
-cd ../tapiz-sdk
+cd ../../packages/sdk/typescript
 npm run dev:watch
 ```
 
-## Registry SDK mode
+`apps/web`'s `prebuild` script (`npm run build --workspace=@tapizlabs/sdk`) rebuilds the workspace SDK before `vite build`, so a plain `npm run build` always picks up local SDK changes.
 
-Use this only when you want to test the published package exactly as production consumers will receive it:
-
-```bash
-npm run sdk:use-registry
-npm install
-```
-
-To check which mode is active:
-
-```bash
-npm run sdk:version
-```
+To test against the published npm package instead of the workspace build, bump the version pin in `apps/web/package.json`'s `@tapizlabs/sdk` dependency and run `npm install` from the `tapiz-lms` root.

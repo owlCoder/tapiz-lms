@@ -15,16 +15,7 @@ The SDK contains API clients, contracts, error handling and runtime configuratio
 npm install @tapizlabs/sdk
 ```
 
-For local development next to `tapiz-reactjs-ui`:
-
-```json
-{
-  "dependencies": {
-    "@tapizlabs/sdk": "file:../tapiz-sdk"
-  }
-}
-```
-
+This package now lives in the `tapiz-lms` monorepo at `packages/sdk/typescript` and is linked into `apps/web` via npm workspaces automatically — no local `file:` dependency needed for in-monorepo development.
 
 ## Publish workflow
 
@@ -59,30 +50,16 @@ npm run release:major
 
 Then push the tag and publish through GitHub Releases or run `npm publish --access public` locally.
 
-## Local development with tapiz-reactjs-ui
+## Local development with apps/web
 
-For day-to-day development, `tapiz-reactjs-ui` can use your local SDK checkout instead of the published npm version:
-
-```bash
-cd ../tapiz-reactjs-ui
-npm run sdk:use-local
-npm install
-```
-
-Because a `file:../tapiz-sdk` dependency reads the built SDK output, keep this running in a second terminal while editing SDK source:
+For day-to-day development, `apps/web` consumes this package directly via the npm workspace link — editing source here is picked up immediately. Keep the build watcher running in a second terminal while editing SDK source, since `apps/web` imports the built `dist/` output:
 
 ```bash
-cd ../tapiz-sdk
+cd packages/sdk/typescript
 npm run dev:watch
 ```
 
-When you want `tapiz-reactjs-ui` to consume the published package again:
-
-```bash
-cd ../tapiz-reactjs-ui
-npm run sdk:use-registry
-npm install
-```
+`apps/web`'s `prebuild` script also rebuilds this workspace before every `vite build`, so a plain build always picks up local changes.
 
 ## Configure
 
@@ -155,6 +132,8 @@ Available resource entrypoints include:
 @tapizlabs/sdk/attendance
 @tapizlabs/sdk/audit
 @tapizlabs/sdk/auth
+@tapizlabs/sdk/billing
+@tapizlabs/sdk/contracts
 @tapizlabs/sdk/dashboard
 @tapizlabs/sdk/documents
 @tapizlabs/sdk/drafts
@@ -166,6 +145,7 @@ Available resource entrypoints include:
 @tapizlabs/sdk/materials
 @tapizlabs/sdk/news
 @tapizlabs/sdk/notifications
+@tapizlabs/sdk/oauth
 @tapizlabs/sdk/office-hours
 @tapizlabs/sdk/plan
 @tapizlabs/sdk/posts

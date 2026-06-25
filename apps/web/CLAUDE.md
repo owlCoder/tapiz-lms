@@ -1,4 +1,4 @@
-# tapiz-reactjs-ui Rules
+# tapiz-lms/apps/web Rules
 
 React + TypeScript UI with feature-based architecture.
 
