@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **label** | **string** |  | [default to undefined]
 **type** | **string** |  | [default to undefined]
 **required** | **boolean** |  | [default to undefined]
-**_options** | [**FormGetPublic200ResponseQuestionsInnerOptions**](FormGetPublic200ResponseQuestionsInnerOptions.md) |  | [optional] [default to undefined]
+**_options** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **position** | **number** |  | [optional] [default to undefined]
 
 ## Example

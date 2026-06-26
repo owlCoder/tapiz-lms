@@ -13,16 +13,13 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { FormGetPublic200ResponseQuestionsInnerOptions } from './form-get-public200-response-questions-inner-options';
 
 export interface FormGetPublic200ResponseQuestionsInner {
     'id': number;
     'label': string;
     'type': string;
     'required': boolean;
-    'options': FormGetPublic200ResponseQuestionsInnerOptions;
+    'options': Array<string>;
     'position': number;
 }
 

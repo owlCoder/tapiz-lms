@@ -115,6 +115,15 @@ fun AssistantDashboardScreen(
     }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
+    // While any session is live, tick once a second and drop expired ones so the
+    // "Aktivne sesije" count/strip/list update the moment a QR window elapses.
+    LaunchedEffect(state.liveSessionCount > 0) {
+        while (state.liveSessionCount > 0) {
+            kotlinx.coroutines.delay(1000)
+            vm.pruneExpiredLiveSessions()
+        }
+    }
+
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
         targetValue = if (anyOverlayOpen) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
@@ -251,10 +260,11 @@ fun AssistantDashboardScreen(
         creating = state.qrCreating,
         createdQr = state.createdQr,
         busy = state.qrBusy,
+        qrSubject = state.createdQrSubject,
         onCreate = vm::createQr,
         onRotate = vm::rotateQr,
         onInvalidate = vm::closeQrSession,
-        onDismiss = vm::closeQrCreate,
+        onDismiss = vm::backFromQr,
     )
 
     // Live-sessions picker: tap a subject to open its rotating QR right here.
@@ -302,15 +312,20 @@ private fun LiveSessionsOverlay(
                                 contentAlignment = Alignment.Center,
                             ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.mint, modifier = Modifier.size(20.dp)) }
                             Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                                // Session type leads so a subject running several types at once
+                                // (Predavanja, Auditorne vežbe…) reads as distinct rows.
                                 Text(
-                                    session.subject.name,
+                                    session.qr.sessionType.ifBlank { "Sesija ${session.qr.sessionNumber}" },
                                     style = MaterialTheme.typography.titleMedium,
                                     color = AppColors.textPrimary,
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                 )
                                 Text(
-                                    session.qr.sessionType.ifBlank { "Sesija ${session.qr.sessionNumber}" },
+                                    listOfNotNull(
+                                        session.subject.name.ifBlank { null },
+                                        "Sesija ${session.qr.sessionNumber}".takeIf { session.qr.sessionNumber > 0 },
+                                    ).joinToString(" · "),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = AppColors.textMuted,
                                     maxLines = 1,

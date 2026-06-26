@@ -42,7 +42,7 @@ export const formQuestions = pgTable("form_questions", {
   label:     varchar("label", { length: 300 }).notNull(),
   type:      varchar("type", { length: 20 }).notNull().default("text"),
   required:  boolean("required").notNull().default(false),
-  options:   jsonb("options").default({}),
+  options:   jsonb("options").$type<string[]>().default([]),
   position:  integer("position").notNull().default(0),
   createdAt: timestamp("createdAt", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [

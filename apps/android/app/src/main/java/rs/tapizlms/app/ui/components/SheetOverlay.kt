@@ -45,6 +45,8 @@ fun SheetOverlay(
     visible: Boolean,
     title: String,
     onDismiss: () -> Unit,
+    /** Optional secondary line under the title (e.g. session type · number). */
+    subtitle: String? = null,
     /** Fixed sheet height as a fraction of the screen, or null to wrap content. */
     heightFraction: Float? = 0.82f,
     content: @Composable ColumnScope.() -> Unit,
@@ -82,13 +84,21 @@ fun SheetOverlay(
                     ) {
                         CircleIconButton(Icons.Outlined.ChevronLeft, onDismiss, contentDescription = "Nazad")
                         Spacer(Modifier.size(12.dp))
-                        Text(
-                            title,
-                            style = MaterialTheme.typography.titleLarge,
-                            color = AppColors.textPrimary,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.weight(1f),
-                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                title,
+                                style = MaterialTheme.typography.titleLarge,
+                                color = AppColors.textPrimary,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            if (subtitle != null) {
+                                Text(
+                                    subtitle,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = AppColors.textMuted,
+                                )
+                            }
+                        }
                     }
                     content()
                     // Keep the final action comfortably above both gesture and

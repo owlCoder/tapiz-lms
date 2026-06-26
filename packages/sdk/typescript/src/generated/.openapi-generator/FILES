@@ -172,7 +172,6 @@ docs/FormGetForAssistant200Response.md
 docs/FormGetMyResponse200Response.md
 docs/FormGetPublic200Response.md
 docs/FormGetPublic200ResponseQuestionsInner.md
-docs/FormGetPublic200ResponseQuestionsInnerOptions.md
 docs/FormGetPublicResults200Response.md
 docs/FormGetPublicResults200ResponseData.md
 docs/FormGetPublicResults200ResponseDataResponsesInner.md
@@ -346,6 +345,7 @@ docs/ScoreSheetUpdateRowRequest.md
 docs/ScoresheetApi.md
 docs/ScoresheetVersionCreateRequest.md
 docs/ScoresheetVersionList200ResponseInner.md
+docs/ScoresheetVersionList200ResponseInnerSnapshot.md
 docs/SessionApi.md
 docs/SessionGenerateRequest.md
 docs/SessionGenerateRequestSessionNumber.md
@@ -514,7 +514,6 @@ model/form-get-public-results200-response-stats-questions-inner-options-inner.ts
 model/form-get-public-results200-response-stats-questions-inner.ts
 model/form-get-public-results200-response-stats.ts
 model/form-get-public-results200-response.ts
-model/form-get-public200-response-questions-inner-options.ts
 model/form-get-public200-response-questions-inner.ts
 model/form-get-public200-response.ts
 model/form-get-response-stats200-response.ts
@@ -670,6 +669,7 @@ model/score-sheet-transfer200-response.ts
 model/score-sheet-update-column-request.ts
 model/score-sheet-update-row-request.ts
 model/scoresheet-version-create-request.ts
+model/scoresheet-version-list200-response-inner-snapshot.ts
 model/scoresheet-version-list200-response-inner.ts
 model/session-generate-request-session-number.ts
 model/session-generate-request.ts

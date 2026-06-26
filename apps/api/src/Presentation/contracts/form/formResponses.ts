@@ -4,7 +4,9 @@ const formPermissionSchema = z.enum(["owner", "edit", "view"]);
 const formSharePermissionSchema = z.enum(["view", "edit"]);
 const answerValueSchema = z.union([z.string(), z.array(z.string())]);
 const answersSchema = z.record(z.string(), answerValueSchema);
-const questionOptionsSchema = z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]);
+// Options are a plain list of choice labels (see formSchemas.ts for why this is an
+// array, not a record|array union).
+const questionOptionsSchema = z.array(z.string());
 
 /** Mirrors `Domain/dto/forms/FormQuestionDto.ts`. */
 export const formQuestionSchema = z.object({

@@ -15,12 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { FormGetPublic200ResponseQuestionsInnerOptions } from './form-get-public200-response-questions-inner-options';
+import type { ScoresheetVersionList200ResponseInnerSnapshot } from './scoresheet-version-list200-response-inner-snapshot';
 
 export interface ScoresheetVersionList200ResponseInner {
     'id': number;
     'label': string;
-    'snapshot': FormGetPublic200ResponseQuestionsInnerOptions;
+    'snapshot': ScoresheetVersionList200ResponseInnerSnapshot;
     'parentVersionId'?: number | null;
     'isFullSnapshot': boolean;
     'createdAt': string;

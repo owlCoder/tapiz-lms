@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] — 2026-06-26
+
+### Added
+- Asistenti sada mogu da kreiraju, izmene i obrišu forme direktno iz aplikacije
+  (do sada samo pregled). Builder ima naziv, opis, predmet, period otvaranja,
+  i dinamička pitanja (kratak/dugačak odgovor, broj, padajući izbor sa opcijama).
+- Forme imaju tabove „Aktivne“ / „Zatvorene“ za jasniji pregled.
+
+### Changed
+- Ceo forms domen (lista, detalj, statistika, izmene) ide kroz generisani SDK
+  klijent; samo sirovi odgovori po studentu ostaju na ručnom klijentu (dinamičan
+  oblik odgovora). Opcije pitanja su sada uvek lista stringova.
+- „Aktivne sesije“ na početnom ekranu razlikuju sesije po tipu (Predavanja,
+  Auditorne/Laboratorijske vežbe, Konsultacije…) — predmet sa više paralelnih
+  sesija prikazuje svaku posebno.
+- QR overlay (i na početnom ekranu i na stranici predmeta) sada u zaglavlju
+  prikazuje naziv predmeta + akademsku godinu, a tip i redni broj sesije kao
+  podnaslov. „Nazad“ iz QR-a otvorenog iz liste vraća na listu aktivnih sesija.
+- Doteran splash logo (centriran sa više prostora).
+
+### Fixed
+- Broj aktivnih sesija na početnom ekranu se osvežava odmah po kreiranju QR-a.
+- Istekao QR se automatski uklanja iz liste aktivnih sesija (početni ekran i
+  stranica prisustva) bez ručnog osvežavanja.
+- Dugi nazivi predmeta se više ne seku — prelamaju se u dva reda.
+- Builder formi je sada skrolabilan i ograničene visine (dugme „Sačuvaj“ uvek
+  dostupno i sa više pitanja).
+
 ## [2.6.2] — 2026-06-26
 
 ### Fixed

@@ -122,7 +122,7 @@ export class FormBaseRepository implements IFormBaseRepository {
         subjectId: form.subject_id, permission,
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
-          options: (q.options as unknown[]) ?? [], position: q.position,
+          options: (q.options as string[]) ?? [], position: q.position,
         })),
       });
     } catch {
