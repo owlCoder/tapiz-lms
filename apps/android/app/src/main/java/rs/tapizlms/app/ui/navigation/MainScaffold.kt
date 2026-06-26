@@ -172,7 +172,6 @@ private fun StudentScaffold(
                 navController = navController,
                 displayName = displayName,
                 unreadCount = unreadCount,
-                backdropBlur = 0.dp,
                 chromeHazeState = chromeHazeState,
                 showBottomBar = showBar && currentRoute != Routes.HOME,
                 onScan = onScan,

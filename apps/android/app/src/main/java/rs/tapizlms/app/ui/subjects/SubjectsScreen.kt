@@ -53,6 +53,7 @@ import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlms.app.ui.components.StatusChip
 import rs.tapizlms.app.ui.components.clickableNoRipple
+import rs.tapizlms.app.ui.components.ConfirmActionOverlay
 import rs.tapizlms.app.ui.theme.AppColors
 import rs.tapizlms.app.ui.theme.Motion
 
@@ -67,6 +68,8 @@ fun SubjectsScreen(
     val available = state.browsable.filter { it.allowSelfEnrollment }
     var tab by rememberSaveable { mutableStateOf(SubjectsTab.Enrolled) }
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
+    // Self-enroll asks for confirmation first (the subject the student tapped).
+    var pendingEnroll by remember { mutableStateOf<Subject?>(null) }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     Box(Modifier.fillMaxSize()) {
@@ -129,7 +132,7 @@ fun SubjectsScreen(
                                     icon = Icons.Outlined.Info,
                                 )
                             else -> available.forEach { subject ->
-                                EnrollableRow(subject) { vm.selfEnroll(subject.id) }
+                                EnrollableRow(subject) { pendingEnroll = subject }
                             }
                         }
                     }
@@ -137,6 +140,20 @@ fun SubjectsScreen(
             }
         }
     }
+
+    val enrolling = pendingEnroll
+    ConfirmActionOverlay(
+        visible = enrolling != null,
+        title = "Upiši se na predmet",
+        message = enrolling?.let { "Da li želiš da se upišeš na „${it.name}“?" } ?: "",
+        confirmText = "Upiši se",
+        icon = Icons.Outlined.Add,
+        onConfirm = {
+            enrolling?.let { vm.selfEnroll(it.id) }
+            pendingEnroll = null
+        },
+        onDismiss = { pendingEnroll = null },
+    )
     }
     }
 }
@@ -256,10 +273,9 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.SemiBold,
                 )
-                // Richer subtitle: code · year · smer when present.
+                // Subtitle: year · smer (subject code intentionally omitted).
                 Text(
                     listOfNotNull(
-                        subject.code.ifBlank { null },
                         subject.academicYear.ifBlank { null },
                         subject.smer.ifBlank { null },
                     ).joinToString(" · "),
@@ -289,7 +305,7 @@ private fun EnrollableRow(subject: Subject, onEnroll: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
                 Text(
-                    listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
+                    subject.academicYear.ifBlank { "" },
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                 )

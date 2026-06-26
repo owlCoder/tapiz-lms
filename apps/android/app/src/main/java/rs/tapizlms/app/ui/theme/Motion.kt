@@ -17,11 +17,13 @@ import androidx.compose.ui.unit.IntOffset
  * starts fast and settles gently (no flat linear feel).
  */
 object Motion {
-    // Durations (ms).
-    const val Fast = 150
-    const val Normal = 250
-    const val Slow = 350
-    const val Emphasis = 500
+    // Durations (ms). Tuned a touch slower/softer than Material defaults so motion
+    // settles gently (iOS-ish) rather than snapping — raise these to slow the whole
+    // app's feel in one place.
+    const val Fast = 200
+    const val Normal = 320
+    const val Slow = 440
+    const val Emphasis = 560
 
     /** Emphasized "decelerate" — quick out, soft settle. Good for entering content. */
     val EmphasizedEasing: Easing = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)

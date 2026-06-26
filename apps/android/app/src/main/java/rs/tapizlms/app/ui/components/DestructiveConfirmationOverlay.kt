@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -75,6 +77,66 @@ fun DestructiveConfirmationOverlay(
                 GlassDangerButton(
                     text = confirmText,
                     icon = Icons.Outlined.WarningAmber,
+                    onClick = onConfirm,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Neutral, non-destructive confirmation (e.g. self-enrolling into a subject). Same
+ * bottom-sheet shape as [DestructiveConfirmationOverlay] but primary-tinted with a
+ * positive confirm button, so a benign action doesn't read as a warning.
+ */
+@Composable
+fun ConfirmActionOverlay(
+    visible: Boolean,
+    title: String,
+    message: String,
+    confirmText: String,
+    icon: ImageVector = Icons.Outlined.Check,
+    loading: Boolean = false,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    BackHandler(enabled = visible) { onDismiss() }
+    SheetOverlay(
+        visible = visible,
+        title = title,
+        onDismiss = onDismiss,
+        heightFraction = null,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp))
+                }
+                Text(
+                    message,
+                    modifier = Modifier.padding(start = 12.dp).weight(1f),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textSecondary,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                GlassGhostButton(
+                    text = "Odustani",
+                    icon = Icons.Outlined.Close,
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f),
+                )
+                GlassButton(
+                    text = confirmText,
+                    icon = Icons.Outlined.Check,
+                    loading = loading,
                     onClick = onConfirm,
                     modifier = Modifier.weight(1f),
                 )
