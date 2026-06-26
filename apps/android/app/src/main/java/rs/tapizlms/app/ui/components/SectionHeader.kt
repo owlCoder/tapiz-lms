@@ -93,7 +93,9 @@ fun PageHeader(
  * The scrim is a little taller than the title block so the blur fades out with a
  * bottom gap rather than cutting hard at the first row of content.
  */
-private val StickyPageHeaderBodyHeight = 68.dp
+// +2dp over the old 68 so a two-line subtitle isn't clipped on denser screens
+// (e.g. 392dpi). The dashboard uses its own AppTopBar, so it's unaffected.
+private val StickyPageHeaderBodyHeight = 70.dp
 
 @Composable
 internal fun stickyPageHeaderHeight() =

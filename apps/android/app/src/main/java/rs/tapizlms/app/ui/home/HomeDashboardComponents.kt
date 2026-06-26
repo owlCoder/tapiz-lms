@@ -6,8 +6,10 @@ import rs.tapizlms.app.ui.theme.AppColors
 import rs.tapizlms.app.ui.theme.Motion
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -129,9 +131,7 @@ internal fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Schedule, contentDescription = null, tint = AppColors.primary) }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text("NAJNOVIJA AKTIVNOST", style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(2.dp))
-                Text(item.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(item.subject.name, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 val rel = DateFormat.relativeDay(item.recordedAt)
                 val time = DateFormat.time(item.recordedAt)
                 Text(
@@ -155,56 +155,64 @@ internal fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
 /** Per-subject attendance progress bars; at-risk subjects warm to coral. */
 @Composable
 internal fun AttendanceBars(rows: List<SubjectAttendance>, onOpen: (Subject) -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
+        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
             rows.forEach { row ->
                 val tint = if (row.atRisk) AppColors.coral else AppColors.primary
-                val animated by animateFloatAsState(targetValue = row.ratio, animationSpec = tween(700), label = "attBar")
+                val pct = (row.ratio * 100).toInt()
+                // Animate the fill from 0 → ratio when it first appears (and on change),
+                // so each bar visibly "fills up" rather than snapping to its width.
+                val fill = remember(row.subject.id) { Animatable(0f) }
+                LaunchedEffect(row.subject.id, row.ratio) {
+                    fill.animateTo(row.ratio, tween(durationMillis = 900, easing = FastOutSlowInEasing))
+                }
+                val animated = fill.value
                 Column(
                     modifier = Modifier.fillMaxWidth().clickableNoRipple { onOpen(row.subject) },
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                row.subject.name,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = AppColors.textPrimary,
-                                fontWeight = FontWeight.Medium,
-                                maxLines = 1,
-                            )
-                            if (row.subject.academicYear.isNotBlank()) {
-                                Text(
-                                    row.subject.academicYear,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = AppColors.textMuted,
-                                    maxLines = 1,
-                                )
-                            }
-                        }
-                        Spacer(Modifier.size(8.dp))
                         Text(
-                            "${row.attended}/${row.total}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = tint,
+                            row.subject.name,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = AppColors.textPrimary,
                             fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            "$pct%",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = tint,
+                            fontWeight = FontWeight.Bold,
                         )
                     }
+                    // Track + animated fill (gradient for a touch more depth).
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(7.dp)
+                            .height(9.dp)
                             .clip(RoundedCornerShape(50))
                             .background(AppColors.cardSubtle),
                     ) {
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth(animated)
-                                .height(7.dp)
+                                .fillMaxWidth(animated.coerceAtLeast(0.02f))
+                                .height(9.dp)
                                 .clip(RoundedCornerShape(50))
-                                .background(tint),
+                                .background(
+                                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                        listOf(tint.copy(alpha = 0.7f), tint),
+                                    ),
+                                ),
                         )
                     }
+                    Text(
+                        "Prisutan ${row.attended} / ${row.total}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AppColors.textMuted,
+                    )
                 }
             }
         }

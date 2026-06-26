@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Schedule
@@ -63,7 +64,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.core.DateFormat
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.ui.components.AppTopBar
-import rs.tapizlms.app.ui.components.AttendanceDonut
 import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
@@ -109,42 +109,32 @@ fun HomeScreen(
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 124.dp, bottom = 116.dp,
+            start = 20.dp, end = 20.dp, top = 132.dp, bottom = 116.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         state.error?.let { message -> item { ErrorBanner(message) } }
         state.notice?.let { message -> item { NoticeBanner(message) } }
 
-        // At-a-glance overview: attendance ring + key counts. Gives the dashboard
-        // life and surfaces the student's standing without opening a subject.
-        item {
-            // Cross-fade the skeleton into the live overview so the dashboard's
-            // focal card settles in rather than popping.
-            Crossfade(targetState = state.loading, animationSpec = tween(Motion.Normal), label = "overviewSwap") { loading ->
-                if (loading) {
-                    SkeletonList(count = 1)
-                } else {
-                    OverviewCard(
-                        attended = state.attendedTotal,
-                        sessions = state.sessionsTotal,
-                        subjects = state.subjects.size,
-                    )
-                }
-            }
+        // While the dashboard's data loads, show one full-page skeleton (not a
+        // half-built layout) so the whole screen settles in together.
+        if (state.loading) {
+            item { SkeletonList(count = 6) }
+            return@LazyColumn
         }
 
-        // Latest recorded activity — the most recent session, with a relative day
+        // Recent activity — the most recent session, with a relative day
         // ("danas" / "pre 3 dana") so the dashboard always shows what just happened.
-        if (!state.loading) {
-            state.latestActivity?.let { latest ->
-                item { LatestActivityCard(latest) { onOpenSubject(latest.subject) } }
-            }
+        state.latestActivity?.let { latest ->
+            item { SectionHeader("Aktivnosti", Icons.Outlined.History) }
+            item { LatestActivityCard(latest) { onOpenSubject(latest.subject) } }
         }
 
-        // Per-subject attendance bars with a low-attendance warning, so the student
-        // can spot a subject approaching the absence limit at a glance.
-        if (!state.loading && state.perSubjectAttendance.any { it.total > 0 }) {
+        // Per-subject attendance — horizontal progress bars are the dashboard's main
+        // chart (the donut overview lives on the Prisustvo tab, so the two screens
+        // don't repeat the same graphic).
+        val withData = state.perSubjectAttendance.filter { it.total > 0 }
+        if (withData.isNotEmpty()) {
             item {
                 SectionHeader("Prisustvo po predmetu", Icons.Outlined.CheckCircle, modifier = Modifier.fillMaxWidth()) {
                     if (state.atRiskCount > 0) {
@@ -152,7 +142,7 @@ fun HomeScreen(
                     }
                 }
             }
-            item { AttendanceBars(state.perSubjectAttendance) { onOpenSubject(it) } }
+            item { AttendanceBars(withData) { onOpenSubject(it) } }
         }
 
         // Quick shortcuts — Skener / Moji poeni / Predmeti / Prisustvo (2×2).
@@ -199,9 +189,7 @@ fun HomeScreen(
             }
         }
 
-        when {
-            state.loading -> item { SkeletonList(count = 2) }
-            else -> {
+        run {
                 val dayAgenda = state.agenda.filter { sameDay(it.recordedAt, selectedDay) }
                 if (dayAgenda.isEmpty()) {
                     item {
@@ -220,7 +208,6 @@ fun HomeScreen(
                         }
                     }
                 }
-            }
         }
 
     }

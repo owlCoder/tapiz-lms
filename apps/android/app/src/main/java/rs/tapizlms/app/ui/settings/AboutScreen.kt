@@ -46,7 +46,27 @@ private data class Release(val version: String, val date: String, val current: B
 
 private val releases = listOf(
     Release(
-        version = "2.5.4", date = "2026-06-23", current = true,
+        version = "3.0.3", date = "2026-06-26", current = true,
+        changes = listOf(
+            "Prisustvo: novi izgled sa Skeniraj i Pregled tabovima",
+            "Početna: prisustvo po predmetu sa animiranim trakama",
+            "Animirani vodič za QR check-in i saveti za skeniranje",
+            "Skeleton učitavanje za celu početnu stranicu",
+            "Asistent: prijava QR kodom i sažeta kartica licence",
+        ),
+    ),
+    Release(
+        version = "3.0.0", date = "2026-06-26", current = false,
+        changes = listOf(
+            "Redizajn prijave i registracije (hero + animacije)",
+            "Glatke iOS-stil tranzicije i animacija povratka",
+            "Skeleton učitavanja umesto kružnih indikatora",
+            "Kopiranje koda za authenticator i rezervnih kodova",
+            "Potvrda pri samostalnom upisu na predmet",
+        ),
+    ),
+    Release(
+        version = "2.5.4", date = "2026-06-23", current = false,
         changes = listOf(
             "Odgovori na forme direktno iz detalja forme",
             "Akcije za dokumente i objave predmeta",
