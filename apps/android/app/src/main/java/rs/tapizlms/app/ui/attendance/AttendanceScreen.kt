@@ -4,6 +4,7 @@ import rs.tapizlms.app.ui.theme.AppColors
 import rs.tapizlms.app.ui.theme.Motion
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -22,12 +23,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CenterFocusStrong
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.InsertChartOutlined
+import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.WifiTethering
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
@@ -187,33 +190,26 @@ private fun ScanHero(onScan: () -> Unit) {
     var activeStep by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
-            delay(1400)
+            delay(2200)
             activeStep = (activeStep + 1) % SCAN_STEPS.size
         }
     }
 
+    Column {
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // Static QR badge — a soft halo ring + gradient tile (no pulsing).
-            Box(contentAlignment = Alignment.Center) {
-                Box(
-                    modifier = Modifier
-                        .size(112.dp)
-                        .clip(CircleShape)
-                        .background(c.primary.copy(alpha = if (c.isDark) 0.14f else 0.10f)),
-                )
-                Box(
-                    modifier = Modifier
-                        .size(86.dp)
-                        .clip(RoundedCornerShape(26.dp))
-                        .background(Brush.linearGradient(listOf(c.primaryBright, c.primary))),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = Color.White, modifier = Modifier.size(42.dp))
-                }
+            // Clean gradient QR tile (no halo ring behind it).
+            Box(
+                modifier = Modifier
+                    .size(88.dp)
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(Brush.linearGradient(listOf(c.primaryBright, c.primary))),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = Color.White, modifier = Modifier.size(44.dp))
             }
 
             Spacer(Modifier.height(22.dp))
@@ -245,32 +241,83 @@ private fun ScanHero(onScan: () -> Unit) {
             GlassButton(text = "Otvori skener", onClick = onScan, icon = Icons.Outlined.QrCodeScanner, modifier = Modifier.fillMaxWidth())
         }
     }
+
+    Spacer(Modifier.height(14.dp))
+
+    // Helpful notes — fills the space below the hero and answers the common
+    // "why isn't it working" questions before they're asked.
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            ScanTip(
+                icon = Icons.Outlined.Schedule,
+                title = "Kod važi kratko",
+                body = "Svaki QR ističe za nekoliko sekundi i osvežava se — skeniraj dok je na ekranu.",
+            )
+            ScanTip(
+                icon = Icons.Outlined.WifiTethering,
+                title = "Jedan check-in po terminu",
+                body = "Dovoljno je da skeniraš jednom; ponovni pokušaji za isti čas se ignorišu.",
+            )
+            ScanTip(
+                icon = Icons.Outlined.LightMode,
+                title = "Loše svetlo?",
+                body = "Primakni telefon i drži ga mirno — skener uhvati kod čim je u fokusu.",
+            )
+        }
+    }
+    }
+}
+
+@Composable
+private fun ScanTip(icon: ImageVector, title: String, body: String) {
+    Row(verticalAlignment = Alignment.Top) {
+        Box(
+            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
+        }
+        Column(Modifier.padding(start = 12.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+            Text(body, style = MaterialTheme.typography.bodySmall, color = AppColors.textMuted)
+        }
+    }
 }
 
 @Composable
 private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = Modifier) {
     val c = AppColors
-    // Smoothly cross-fade the active highlight on the chip + label.
+    // Slow, soft cross-fade of the active highlight on the chip + label.
     val chipColor by animateColorAsState(
         targetValue = if (active) c.primary else c.cardSubtle,
-        animationSpec = Motion.enterTween(Motion.Normal),
+        animationSpec = Motion.enterTween(Motion.Slow),
         label = "stepChip",
     )
     val iconTint by animateColorAsState(
         targetValue = if (active) Color.White else c.textMuted,
-        animationSpec = Motion.enterTween(Motion.Normal),
+        animationSpec = Motion.enterTween(Motion.Slow),
         label = "stepIcon",
     )
     val labelColor by animateColorAsState(
         targetValue = if (active) c.textPrimary else c.textMuted,
-        animationSpec = Motion.enterTween(Motion.Normal),
+        animationSpec = Motion.enterTween(Motion.Slow),
         label = "stepLabel",
     )
-    val scale by animateFloatAsState(
+    val chipScale by animateFloatAsState(
         targetValue = if (active) 1f else 0.9f,
         animationSpec = Motion.spatialSpring(),
         label = "stepScale",
     )
+
+    // Re-draw the icon with a bouncy scale-in every time this step becomes active,
+    // so the glyph (especially the final check) "pops" in rather than just tinting.
+    val iconPop = remember { Animatable(1f) }
+    LaunchedEffect(active) {
+        if (active) {
+            iconPop.snapTo(0.4f)
+            iconPop.animateTo(1f, Motion.pressSpring())
+        }
+    }
 
     Column(
         modifier = modifier,
@@ -279,13 +326,25 @@ private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = M
     ) {
         Box(
             modifier = Modifier
-                .size(38.dp)
-                .graphicsLayer { scaleX = scale; scaleY = scale }
+                .size(40.dp)
+                .graphicsLayer { scaleX = chipScale; scaleY = chipScale }
                 .clip(RoundedCornerShape(13.dp))
                 .background(chipColor),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(step.icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
+            Icon(
+                step.icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier
+                    .size(21.dp)
+                    .graphicsLayer {
+                        if (active) {
+                            scaleX = iconPop.value
+                            scaleY = iconPop.value
+                        }
+                    },
+            )
         }
         Text(
             step.label,
@@ -303,7 +362,7 @@ private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = M
 private fun StepConnector(active: Boolean) {
     val color by animateColorAsState(
         targetValue = if (active) AppColors.primary else AppColors.stroke,
-        animationSpec = Motion.enterTween(Motion.Normal),
+        animationSpec = Motion.enterTween(Motion.Slow),
         label = "stepConnector",
     )
     Box(
