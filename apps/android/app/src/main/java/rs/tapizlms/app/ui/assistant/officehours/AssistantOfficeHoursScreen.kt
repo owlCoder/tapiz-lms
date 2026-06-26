@@ -38,7 +38,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,7 +53,6 @@ import rs.tapizlms.app.data.model.SlotFormInput
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.CircleIconButton
-import rs.tapizlms.app.ui.components.DismissibleNoticeBanner
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
@@ -84,7 +82,6 @@ fun AssistantOfficeHoursScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     var pendingDelete by remember { mutableStateOf<OfficeHoursSlot?>(null) }
-    var helpDismissed by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
@@ -96,16 +93,6 @@ fun AssistantOfficeHoursScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
-
-                if (!helpDismissed) {
-                    item("help") {
-                        DismissibleNoticeBanner(
-                            message = "Zakazuj termine konsultacija za studente. Dodirni termin da vidiš ko se prijavio, ili ga izmeni/obriši ikonicama.",
-                            onDismiss = { helpDismissed = true },
-                            modifier = Modifier.animateItem(),
-                        )
-                    }
-                }
 
                 when {
                     state.loading -> item { SkeletonList(count = 4) }

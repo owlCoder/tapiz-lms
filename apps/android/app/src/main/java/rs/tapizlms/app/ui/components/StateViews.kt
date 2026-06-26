@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.CircularProgressIndicator
@@ -123,57 +122,6 @@ fun NoticeBanner(message: String, modifier: Modifier = Modifier) {
             color = AppColors.textSecondary,
             style = MaterialTheme.typography.bodyMedium,
         )
-    }
-}
-
-/**
- * A [NoticeBanner] with a trailing close button — for one-time, page-level hints
- * that should be dismissible (e.g. a "what is this screen" intro). The caller
- * owns the dismissed flag (ideally `rememberSaveable`) and gates visibility.
- */
-@Composable
-fun DismissibleNoticeBanner(
-    message: String,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(AppColors.primary.copy(alpha = 0.10f))
-            .border(1.dp, AppColors.primary.copy(alpha = 0.24f), RoundedCornerShape(16.dp))
-            .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            Icons.Outlined.Info,
-            contentDescription = null,
-            tint = AppColors.primary,
-            modifier = Modifier.size(20.dp),
-        )
-        Spacer(Modifier.size(10.dp))
-        Text(
-            message,
-            color = AppColors.textSecondary,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.size(8.dp))
-        Box(
-            modifier = Modifier
-                .size(28.dp)
-                .clip(RoundedCornerShape(50))
-                .clickableNoRipple(onDismiss),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                Icons.Outlined.Close,
-                contentDescription = "Sakrij",
-                tint = AppColors.textMuted,
-                modifier = Modifier.size(18.dp),
-            )
-        }
     }
 }
 

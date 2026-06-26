@@ -47,8 +47,6 @@ import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlms.app.ui.assistant.todos.AssistantTodosScreen
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
-import rs.tapizlms.app.ui.components.HelpInfo
-import rs.tapizlms.app.ui.components.HelpTooltipOverlay
 import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.data.model.FeatureKeys
@@ -85,19 +83,17 @@ internal fun AssistantScaffold(
     var changePasswordOpen by remember { mutableStateOf(false) }
     var securityOpen by remember { mutableStateOf(false) }
     var profileOpen by remember { mutableStateOf(false) }
-    var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
     BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
-    BackHandler(enabled = helpInfo != null) { helpInfo = null }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
 
     // Soft blur on the content behind any open overlay (student-parity), animated
     // in/out so sheets float over a frosted backdrop (no-op below API 31).
     val backdropBlur by animateDpAsState(
-        targetValue = if (changePasswordOpen || securityOpen || profileOpen || helpInfo != null || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (changePasswordOpen || securityOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "assistantBackdropBlur",
     )
@@ -255,7 +251,6 @@ internal fun AssistantScaffold(
             ScaffoldTabPageHeader(
                 spec = it,
                 hazeState = chromeHazeState,
-                onShowHelp = { info -> helpInfo = info },
                 modifier = Modifier.align(Alignment.TopCenter).blur(backdropBlur),
             )
         }
@@ -297,14 +292,6 @@ internal fun AssistantScaffold(
         )
 
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
-
-        // Page-help tooltip backing the per-page "?" buttons.
-        HelpTooltipOverlay(
-            visible = helpInfo != null,
-            title = helpInfo?.title.orEmpty(),
-            message = helpInfo?.message.orEmpty(),
-            onDismiss = { helpInfo = null },
-        )
 
         val online by rememberIsOnline()
         AnimatedVisibility(
