@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -247,7 +248,14 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
                 )
             }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1, fontWeight = FontWeight.SemiBold)
+                Text(
+                    subject.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.SemiBold,
+                )
                 // Richer subtitle: code · year · smer when present.
                 Text(
                     listOfNotNull(
@@ -258,6 +266,7 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Spacer(Modifier.size(8.dp))
