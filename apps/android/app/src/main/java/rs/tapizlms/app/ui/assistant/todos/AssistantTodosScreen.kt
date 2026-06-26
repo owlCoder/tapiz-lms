@@ -35,6 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -61,6 +62,7 @@ import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.AppColors
+import rs.tapizlms.app.ui.theme.Motion
 
 @Composable
 fun AssistantTodosScreen(
@@ -78,7 +80,14 @@ fun AssistantTodosScreen(
     val done = state.todos.filter { it.isDone }
     val shown = if (tab == 0) active else done
 
-    Box(Modifier.fillMaxSize()) {
+    // Frost the screen behind the create sheet — same overlay language as search.
+    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (state.createOpen) 14.dp else 0.dp,
+        animationSpec = Motion.enterTween(200),
+        label = "todosBackdropBlur",
+    )
+
+    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
