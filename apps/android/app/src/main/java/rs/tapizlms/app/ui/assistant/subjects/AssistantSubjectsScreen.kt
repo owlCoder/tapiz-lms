@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -149,7 +150,8 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
                     subject.name,
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
-                    maxLines = 1,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
@@ -161,6 +163,7 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Spacer(Modifier.size(8.dp))
