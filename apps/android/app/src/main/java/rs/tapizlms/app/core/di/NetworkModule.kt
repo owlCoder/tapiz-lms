@@ -32,8 +32,11 @@ import rs.tapizlms.sdk.generated.apis.PostsApi
 import rs.tapizlms.sdk.generated.apis.ScoresheetApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
 import rs.tapizlms.sdk.generated.apis.SubjectsApi
+import rs.tapizlms.sdk.generated.apis.TodosApi
 import rs.tapizlms.sdk.generated.infrastructure.BigDecimalAdapter
+import rs.tapizlms.sdk.generated.infrastructure.OffsetDateTimeAdapter
 import java.math.BigDecimal
+import java.time.OffsetDateTime
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -47,11 +50,13 @@ object NetworkModule {
         ignoreUnknownKeys = true   // tolerate fields the app doesn't model yet
         coerceInputValues = true
         explicitNulls = false
-        // Registers the generated `@Contextual BigDecimal` fields (scoresheet maxPoints/
-        // passThreshold/absenceThreshold) — without this kotlinx.serialization has no serializer
-        // for java.math.BigDecimal and decoding throws at runtime.
+        // Registers the generated `@Contextual` fields — without this kotlinx.serialization has no
+        // serializer for the wrapped type and encoding/decoding throws at runtime. BigDecimal:
+        // scoresheet maxPoints/passThreshold/absenceThreshold. OffsetDateTime: office-hours
+        // create/update slot request bodies (startsAt/endsAt).
         serializersModule = SerializersModule {
             contextual(BigDecimal::class, BigDecimalAdapter)
+            contextual(OffsetDateTime::class, OffsetDateTimeAdapter)
         }
     }
 
@@ -132,12 +137,18 @@ object NetworkModule {
     @Singleton
     fun providePlanApi(retrofit: Retrofit): PlanApi = retrofit.create(PlanApi::class.java)
 
-    // Generated `:sdk-android` client (RouteContract Phase 7, officeHours domain — student
-    // routes only, the Android-filtered spec excludes the assistant-only operations) — same
-    // Retrofit instance as the rest of the app, no second HTTP runtime.
+    // Generated `:sdk-android` client (RouteContract Phase 7, officeHours domain — covers both
+    // the student routes and the 5 assistant slot-management routes, now also Android-targeted)
+    // — same Retrofit instance as the rest of the app, no second HTTP runtime.
     @Provides
     @Singleton
     fun provideOfficeHoursApi(retrofit: Retrofit): OfficeHoursApi = retrofit.create(OfficeHoursApi::class.java)
+
+    // Generated `:sdk-android` client (RouteContract Phase 4, todo domain — assistant-only) —
+    // same Retrofit instance as the rest of the app, no second HTTP runtime.
+    @Provides
+    @Singleton
+    fun provideTodosApi(retrofit: Retrofit): TodosApi = retrofit.create(TodosApi::class.java)
 
     // Generated `:sdk-android` client (RouteContract Phase 10, license domain — licenseCurrent
     // only, the Android-filtered spec excludes the faculty_manager-only licenseActivate

@@ -83,7 +83,12 @@ All URIs are relative to */api*
 | *OfficeHoursApi* | [**officeHoursBookSlot**](docs/OfficeHoursApi.md#officehoursbookslot) | **POST** office-hours/slots/{slotId}/book |  |
 | *OfficeHoursApi* | [**officeHoursBySubject**](docs/OfficeHoursApi.md#officehoursbysubject) | **GET** office-hours/subject/{subjectId} |  |
 | *OfficeHoursApi* | [**officeHoursCancelBooking**](docs/OfficeHoursApi.md#officehourscancelbooking) | **DELETE** office-hours/slots/{slotId}/book |  |
+| *OfficeHoursApi* | [**officeHoursCreateSlot**](docs/OfficeHoursApi.md#officehourscreateslot) | **POST** office-hours/slots |  |
+| *OfficeHoursApi* | [**officeHoursDeleteSlot**](docs/OfficeHoursApi.md#officehoursdeleteslot) | **DELETE** office-hours/slots/{slotId} |  |
+| *OfficeHoursApi* | [**officeHoursListSlots**](docs/OfficeHoursApi.md#officehourslistslots) | **GET** office-hours/slots |  |
 | *OfficeHoursApi* | [**officeHoursMyBookings**](docs/OfficeHoursApi.md#officehoursmybookings) | **GET** office-hours/my-bookings |  |
+| *OfficeHoursApi* | [**officeHoursSlotBookings**](docs/OfficeHoursApi.md#officehoursslotbookings) | **GET** office-hours/slots/{slotId}/bookings |  |
+| *OfficeHoursApi* | [**officeHoursUpdateSlot**](docs/OfficeHoursApi.md#officehoursupdateslot) | **PATCH** office-hours/slots/{slotId} |  |
 | *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** plans/catalog |  |
 | *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** posts/attachments/{attachmentId}/download |  |
 | *PostsApi* | [**postListBySubject**](docs/PostsApi.md#postlistbysubject) | **GET** posts/subject/{subjectId} |  |
@@ -109,6 +114,10 @@ All URIs are relative to */api*
 | *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** subjects/{id}/self-enroll |  |
 | *SubjectsApi* | [**subjectUnenrollStudent**](docs/SubjectsApi.md#subjectunenrollstudent) | **DELETE** subjects/{id}/enroll/{studentId} |  |
 | *SubjectsApi* | [**subjectUpdate**](docs/SubjectsApi.md#subjectupdate) | **PATCH** subjects/{id} |  |
+| *TodosApi* | [**todoCreate**](docs/TodosApi.md#todocreate) | **POST** todos |  |
+| *TodosApi* | [**todoDelete**](docs/TodosApi.md#tododelete) | **DELETE** todos/{id} |  |
+| *TodosApi* | [**todoList**](docs/TodosApi.md#todolist) | **GET** todos |  |
+| *TodosApi* | [**todoUpdate**](docs/TodosApi.md#todoupdate) | **PATCH** todos/{id} |  |
 
 
 <a id="documentation-for-models"></a>
@@ -165,9 +174,10 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.NotificationList200ResponseDataInnerSubject](docs/NotificationList200ResponseDataInnerSubject.md)
  - [rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response](docs/NotificationMarkAllRead200Response.md)
  - [rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response](docs/NotificationUnreadCount200Response.md)
- - [rs.tapizlms.sdk.generated.models.OfficeHoursBookSlot201Response](docs/OfficeHoursBookSlot201Response.md)
  - [rs.tapizlms.sdk.generated.models.OfficeHoursBookSlotRequest](docs/OfficeHoursBookSlotRequest.md)
- - [rs.tapizlms.sdk.generated.models.OfficeHoursBySubject200ResponseInner](docs/OfficeHoursBySubject200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.OfficeHoursCreateSlotRequest](docs/OfficeHoursCreateSlotRequest.md)
+ - [rs.tapizlms.sdk.generated.models.OfficeHoursListSlots200ResponseInner](docs/OfficeHoursListSlots200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.OfficeHoursSlotBookings200ResponseInner](docs/OfficeHoursSlotBookings200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [rs.tapizlms.sdk.generated.models.PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
  - [rs.tapizlms.sdk.generated.models.PostAttachmentDownload200Response](docs/PostAttachmentDownload200Response.md)
@@ -179,7 +189,6 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.ScoreSheetGet200ResponseSubject](docs/ScoreSheetGet200ResponseSubject.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetList200ResponseInner](docs/ScoreSheetList200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetList200ResponseInnerColumnsInner](docs/ScoreSheetList200ResponseInnerColumnsInner.md)
- - [rs.tapizlms.sdk.generated.models.ScoreSheetSetCell200Response](docs/ScoreSheetSetCell200Response.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetSetCellRequest](docs/ScoreSheetSetCellRequest.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200Response](docs/ScoreSheetStudentSheet200Response.md)
  - [rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200ResponseColumnsInner](docs/ScoreSheetStudentSheet200ResponseColumnsInner.md)
@@ -201,6 +210,10 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInner](docs/SubjectGetStudents200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
  - [rs.tapizlms.sdk.generated.models.SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TodoCreateRequest](docs/TodoCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.TodoDelete200Response](docs/TodoDelete200Response.md)
+ - [rs.tapizlms.sdk.generated.models.TodoList200ResponseInner](docs/TodoList200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.TodoUpdateRequest](docs/TodoUpdateRequest.md)
 
 
 <a id="documentation-for-authorization"></a>

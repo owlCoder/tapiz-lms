@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Insights
@@ -91,6 +92,8 @@ fun AssistantDashboardScreen(
     onOpenAttendance: () -> Unit,
     onOpenForms: () -> Unit,
     onFormsLocked: () -> Unit,
+    onOpenTodos: () -> Unit,
+    onOpenOfficeHours: () -> Unit,
     onOpenSettings: () -> Unit,
     onAvatar: () -> Unit,
     onOverlayVisibilityChanged: (Boolean) -> Unit = {},
@@ -188,6 +191,10 @@ fun AssistantDashboardScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CompactQuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onOpenSubjects)
                         CompactQuickAction("Kreiraj QR", Icons.Outlined.QrCode2, Modifier.weight(1f), vm::openQrCreate)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CompactQuickAction("Zadaci", Icons.Outlined.CheckCircle, Modifier.weight(1f), onOpenTodos)
+                        CompactQuickAction("Konsultacije", Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f), onOpenOfficeHours)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CompactQuickAction("Forme", Icons.AutoMirrored.Outlined.Assignment, Modifier.weight(1f)) {

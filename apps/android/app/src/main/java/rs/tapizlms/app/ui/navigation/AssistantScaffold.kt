@@ -39,11 +39,13 @@ import rs.tapizlms.app.ui.assistant.attendance.AssistantSubjectAttendanceScreen
 import rs.tapizlms.app.ui.assistant.dashboard.AssistantDashboardScreen
 import rs.tapizlms.app.ui.assistant.forms.AssistantFormDetailScreen
 import rs.tapizlms.app.ui.assistant.forms.AssistantFormsScreen
+import rs.tapizlms.app.ui.assistant.officehours.AssistantOfficeHoursScreen
 import rs.tapizlms.app.ui.assistant.settings.AssistantProfileOverlay
 import rs.tapizlms.app.ui.assistant.settings.AssistantSettingsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantStudentsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
+import rs.tapizlms.app.ui.assistant.todos.AssistantTodosScreen
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
 import rs.tapizlms.app.ui.components.HelpInfo
 import rs.tapizlms.app.ui.components.HelpTooltipOverlay
@@ -135,6 +137,8 @@ internal fun AssistantScaffold(
                     onOpenAttendance = { selectTab(Routes.A_ATTENDANCE) },
                     onOpenForms = { navController.navigate(Routes.A_FORMS) },
                     onFormsLocked = { upsellFeature = FeatureKeys.FORMS },
+                    onOpenTodos = { navController.navigate(Routes.A_TODOS) },
+                    onOpenOfficeHours = { navController.navigate(Routes.A_OFFICE_HOURS) },
                     onOpenSettings = { selectTab(Routes.A_SETTINGS) },
                     onAvatar = { profileOpen = true },
                     onOverlayVisibilityChanged = { dashboardOverlayOpen = it },
@@ -233,6 +237,14 @@ internal fun AssistantScaffold(
                     formTitle = entry.arguments?.getString("formTitle").orEmpty(),
                     onBack = { navController.popBackStack() },
                 )
+            }
+
+            slideComposable(Routes.A_TODOS) {
+                AssistantTodosScreen(onBack = { navController.popBackStack() })
+            }
+
+            slideComposable(Routes.A_OFFICE_HOURS) {
+                AssistantOfficeHoursScreen(onBack = { navController.popBackStack() })
             }
 
             slideComposable(Routes.A_ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }

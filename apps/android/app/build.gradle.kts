@@ -25,8 +25,10 @@ android {
         versionCode = 9
         versionName = "2.6.2"
 
-        // API base URL — points at the Tapiz REST API.
-        buildConfigField("String", "API_BASE_URL", "\"https://api.tapiz.site/api/\"")
+        // API base URL — TEMPORARILY pointed at the dev API to test the
+        // todo/office-hours assistant CRUD before switching back. Revert to
+        // "https://api.tapiz.site/api/" when done.
+        buildConfigField("String", "API_BASE_URL", "\"https://tapiz-api-dev.vercel.app/api/\"")
     }
 
     signingConfigs {

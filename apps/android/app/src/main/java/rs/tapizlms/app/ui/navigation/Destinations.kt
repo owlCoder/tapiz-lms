@@ -59,6 +59,9 @@ object Routes {
     fun assistantFormDetail(id: Int, title: String) =
         "a/forms/$id/${Uri.encode(title.ifBlank { "Forma" })}"
 
+    const val A_TODOS = "a/todos"
+    const val A_OFFICE_HOURS = "a/office-hours"
+
     // Shared account screens reachable from the assistant settings tab.
     const val A_ABOUT = "a/about"
 }
