@@ -61,9 +61,10 @@ docs/NotificationMarkAllRead200Response.md
 docs/NotificationUnreadCount200Response.md
 docs/NotificationsApi.md
 docs/OfficeHoursApi.md
-docs/OfficeHoursBookSlot201Response.md
 docs/OfficeHoursBookSlotRequest.md
-docs/OfficeHoursBySubject200ResponseInner.md
+docs/OfficeHoursCreateSlotRequest.md
+docs/OfficeHoursListSlots200ResponseInner.md
+docs/OfficeHoursSlotBookings200ResponseInner.md
 docs/PlanApi.md
 docs/PlanCatalog200Response.md
 docs/PlanCatalog200ResponseLimitsValue.md
@@ -77,7 +78,6 @@ docs/ScoreSheetGet200ResponseRowsInner.md
 docs/ScoreSheetGet200ResponseSubject.md
 docs/ScoreSheetList200ResponseInner.md
 docs/ScoreSheetList200ResponseInnerColumnsInner.md
-docs/ScoreSheetSetCell200Response.md
 docs/ScoreSheetSetCellRequest.md
 docs/ScoreSheetStudentSheet200Response.md
 docs/ScoreSheetStudentSheet200ResponseColumnsInner.md
@@ -102,6 +102,11 @@ docs/SubjectGetStudents200ResponseInner.md
 docs/SubjectGetStudents200ResponseInnerStudent.md
 docs/SubjectUpdateRequest.md
 docs/SubjectsApi.md
+docs/TodoCreateRequest.md
+docs/TodoDelete200Response.md
+docs/TodoList200ResponseInner.md
+docs/TodoUpdateRequest.md
+docs/TodosApi.md
 gradle/wrapper/gradle-wrapper.jar
 gradle/wrapper/gradle-wrapper.properties
 gradlew
@@ -123,6 +128,7 @@ src/main/kotlin/rs/tapizlms/sdk/generated/apis/PostsApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/ScoresheetApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/SessionApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/apis/SubjectsApi.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/apis/TodosApi.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBasicAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/auth/HttpBearerAuth.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/infrastructure/ApiClient.kt
@@ -192,9 +198,10 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseData
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseDataInnerSubject.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/NotificationUnreadCount200Response.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlot201Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlotRequest.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBySubject200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursCreateSlotRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursListSlots200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursSlotBookings200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsValue.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/PostAttachmentDownload200Response.kt
@@ -206,7 +213,6 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseRowsInn
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseSubject.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetList200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetList200ResponseInnerColumnsInner.kt
-src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetSetCell200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetSetCellRequest.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetStudentSheet200Response.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetStudentSheet200ResponseColumnsInner.kt
@@ -228,6 +234,10 @@ src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetMy200ResponseInnerAss
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInner.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInnerStudent.kt
 src/main/kotlin/rs/tapizlms/sdk/generated/models/SubjectUpdateRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/TodoCreateRequest.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/TodoDelete200Response.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/TodoList200ResponseInner.kt
+src/main/kotlin/rs/tapizlms/sdk/generated/models/TodoUpdateRequest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AttendanceApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/AuthApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/DocumentsApiTest.kt
@@ -243,6 +253,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/apis/PostsApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/ScoresheetApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/SessionApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/apis/SubjectsApiTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/apis/TodosApiTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceBySession200ResponseInnerStudentTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceBySession200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/AttendanceManualBulkAdd201ResponseTest.kt
@@ -294,9 +305,10 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseData
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationList200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationMarkAllRead200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/NotificationUnreadCount200ResponseTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlot201ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBookSlotRequestTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursBySubject200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursCreateSlotRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursListSlots200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/OfficeHoursSlotBookings200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseLimitsValueTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PlanCatalog200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/PostAttachmentDownload200ResponseTest.kt
@@ -308,7 +320,6 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseSubject
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetGet200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetList200ResponseInnerColumnsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetList200ResponseInnerTest.kt
-src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetSetCell200ResponseTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetSetCellRequestTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetStudentSheet200ResponseColumnsInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/ScoreSheetStudentSheet200ResponseRowTest.kt
@@ -330,3 +341,7 @@ src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetMy200ResponseInnerTes
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInnerStudentTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectGetStudents200ResponseInnerTest.kt
 src/test/kotlin/rs/tapizlms/sdk/generated/models/SubjectUpdateRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/TodoCreateRequestTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/TodoDelete200ResponseTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/TodoList200ResponseInnerTest.kt
+src/test/kotlin/rs/tapizlms/sdk/generated/models/TodoUpdateRequestTest.kt

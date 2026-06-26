@@ -19,7 +19,7 @@ export const createSlotContract = defineContract({
   path: "/slots",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createSlotBodySchema, contentType: "application/json" },
   responses: {
     201: { json: slotSchema },
@@ -37,7 +37,7 @@ export const listSlotsContract = defineContract({
   path: "/slots",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { query: upcomingQuerySchema },
   responses: {
     200: { json: slotListSchema },
@@ -54,7 +54,7 @@ export const getSlotBookingsContract = defineContract({
   path: "/slots/:slotId/bookings",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: slotIdParamSchema },
   responses: {
     200: { json: bookingListSchema },
@@ -73,7 +73,7 @@ export const updateSlotContract = defineContract({
   path: "/slots/:slotId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: updateSlotBodySchema, contentType: "application/json", params: slotIdParamSchema },
   responses: {
     200: { json: slotSchema },
@@ -92,7 +92,7 @@ export const deleteSlotContract = defineContract({
   path: "/slots/:slotId",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: slotIdParamSchema },
   responses: {
     200: { json: messageResultSchema },
