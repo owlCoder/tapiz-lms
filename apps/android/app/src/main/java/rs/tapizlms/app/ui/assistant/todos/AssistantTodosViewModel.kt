@@ -20,9 +20,14 @@ data class AssistantTodosUiState(
     val error: String? = null,
     val busy: Boolean = false,
     val createOpen: Boolean = false,
+    /** The todo being edited in the sheet, or null when the sheet is for creating. */
+    val editingTodo: Todo? = null,
     /** One-shot success message surfaced as a toast, then cleared. */
     val message: String? = null,
-)
+) {
+    /** The create/edit sheet is open either for a new todo or to edit an existing one. */
+    val sheetOpen: Boolean get() = createOpen || editingTodo != null
+}
 
 @HiltViewModel
 class AssistantTodosViewModel @Inject constructor(
@@ -51,8 +56,11 @@ class AssistantTodosViewModel @Inject constructor(
         }
     }
 
-    fun openCreate() = _state.update { it.copy(createOpen = true) }
+    fun openCreate() = _state.update { it.copy(createOpen = true, editingTodo = null) }
     fun closeCreate() = _state.update { it.copy(createOpen = false) }
+
+    fun openEdit(todo: Todo) = _state.update { it.copy(editingTodo = todo, createOpen = false) }
+    fun closeEdit() = _state.update { it.copy(editingTodo = null) }
 
     fun consumeMessage() = _state.update { it.copy(message = null) }
 
@@ -83,10 +91,13 @@ class AssistantTodosViewModel @Inject constructor(
 
     fun editContent(id: Int, content: String) {
         if (content.isBlank()) return
+        _state.update { it.copy(busy = true) }
         viewModelScope.launch {
             when (val r = repo.update(id, content = content.trim())) {
-                is Outcome.Success -> _state.update { s -> s.copy(todos = s.todos.map { if (it.id == id) r.data else it }, message = "Zadatak izmenjen") }
-                is Outcome.Failure -> _state.update { it.copy(error = r.message) }
+                is Outcome.Success -> _state.update { s ->
+                    s.copy(busy = false, editingTodo = null, todos = s.todos.map { if (it.id == id) r.data else it }, message = "Zadatak izmenjen")
+                }
+                is Outcome.Failure -> _state.update { it.copy(busy = false, error = r.message) }
             }
         }
     }

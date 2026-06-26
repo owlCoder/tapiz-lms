@@ -159,9 +159,13 @@ fun AssistantDashboardScreen(
                 }
             }
 
-            // Live QR sessions strip — only when something is happening right now.
+            // Live QR sessions strip when something is happening right now; otherwise
+            // a "start a session" CTA so the dashboard always offers the next action
+            // instead of leaving an empty gap below the KPIs.
             if (state.liveSessionCount > 0) {
                 item { LiveSessionsStrip(state.liveSessionCount, onClick = vm::openLiveSessions) }
+            } else if (!state.loading) {
+                item { StartSessionCta(onClick = vm::openQrCreate) }
             }
 
             // Aggregated attendance overview — the graphics hero (gauge + legend).
@@ -517,6 +521,33 @@ private fun LiveSessionsStrip(count: Int, onClick: () -> Unit) {
                 Text("QR je trenutno aktivan — otvori prisustvo.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             Box(modifier = Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(AppColors.mint))
+        }
+    }
+}
+
+/**
+ * Shown when no QR session is live: a friendly call-to-action that opens the
+ * "Kreiraj QR" sheet, so the space under the KPIs invites the next action rather
+ * than sitting empty.
+ */
+@Composable
+private fun StartSessionCta(onClick: () -> Unit) {
+    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
+            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                Text(
+                    "Pokreni sesiju",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text("Generiši QR kod koji studenti skeniraju za prisustvo.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+            }
+            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted)
         }
     }
 }

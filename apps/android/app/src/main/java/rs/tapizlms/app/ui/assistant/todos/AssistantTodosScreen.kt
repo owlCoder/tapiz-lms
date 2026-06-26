@@ -18,12 +18,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -80,9 +79,9 @@ fun AssistantTodosScreen(
     val done = state.todos.filter { it.isDone }
     val shown = if (tab == 0) active else done
 
-    // Frost the screen behind the create sheet — same overlay language as search.
+    // Frost the screen behind the create/edit sheet — same overlay language as search.
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (state.createOpen) 14.dp else 0.dp,
+        targetValue = if (state.sheetOpen) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "todosBackdropBlur",
     )
@@ -123,7 +122,7 @@ fun AssistantTodosScreen(
                         TodoRow(
                             todo = todo,
                             onToggle = { vm.toggleDone(todo) },
-                            onEdit = { content -> vm.editContent(todo.id, content) },
+                            onEdit = { vm.openEdit(todo) },
                             onDelete = { vm.delete(todo.id) },
                             modifier = Modifier.animateItem(),
                         )
@@ -142,11 +141,13 @@ fun AssistantTodosScreen(
         }
     }
 
-    CreateTodoSheet(
-        visible = state.createOpen,
+    TodoSheet(
+        visible = state.sheetOpen,
+        editing = state.editingTodo,
         busy = state.busy,
-        onDismiss = vm::closeCreate,
-        onSave = vm::create,
+        onDismiss = { if (state.editingTodo != null) vm.closeEdit() else vm.closeCreate() },
+        onCreate = vm::create,
+        onSave = { content -> state.editingTodo?.let { vm.editContent(it.id, content) } },
     )
 }
 
@@ -154,64 +155,55 @@ fun AssistantTodosScreen(
 private fun TodoRow(
     todo: Todo,
     onToggle: () -> Unit,
-    onEdit: (String) -> Unit,
+    onEdit: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var editing by remember(todo.id) { mutableStateOf(false) }
-    var draft by remember(todo.id) { mutableStateOf(todo.content) }
-
     GlassCard(modifier = modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
-        if (editing) {
-            Column {
-                GlassTextField(value = draft, onValueChange = { draft = it }, label = "Sadržaj zadatka")
-                Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    IconButton(onClick = { editing = false; draft = todo.content }) {
-                        Icon(Icons.Outlined.Close, contentDescription = "Otkaži", tint = AppColors.textMuted)
-                    }
-                    IconButton(onClick = { editing = false; onEdit(draft) }) {
-                        Icon(Icons.Outlined.Save, contentDescription = "Sačuvaj", tint = AppColors.primary)
-                    }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(26.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(if (todo.isDone) AppColors.primary else AppColors.cardSubtle)
+                    .clickableNoRipple(onToggle),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (todo.isDone) {
+                    Icon(Icons.Outlined.Check, contentDescription = "Završeno", tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
                 }
             }
-        } else {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(26.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (todo.isDone) AppColors.primary else AppColors.cardSubtle)
-                        .clickableNoRipple(onToggle),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (todo.isDone) {
-                        Icon(Icons.Outlined.Check, contentDescription = "Završeno", tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
-                    }
-                }
-                Text(
-                    todo.content,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = if (todo.isDone) AppColors.textMuted else AppColors.textPrimary,
-                    textDecoration = if (todo.isDone) TextDecoration.LineThrough else TextDecoration.None,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 3,
-                    modifier = Modifier.weight(1f).padding(start = 12.dp).clickableNoRipple { editing = true },
-                )
-                CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = "Obriši")
-            }
+            Text(
+                todo.content,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (todo.isDone) AppColors.textMuted else AppColors.textPrimary,
+                textDecoration = if (todo.isDone) TextDecoration.LineThrough else TextDecoration.None,
+                fontWeight = FontWeight.Medium,
+                maxLines = 3,
+                modifier = Modifier.weight(1f).padding(start = 12.dp),
+            )
+            CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = "Izmeni")
+            CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = "Obriši")
         }
     }
 }
 
 @Composable
-private fun CreateTodoSheet(
+private fun TodoSheet(
     visible: Boolean,
+    editing: Todo?,
     busy: Boolean,
     onDismiss: () -> Unit,
+    onCreate: (String) -> Unit,
     onSave: (String) -> Unit,
 ) {
-    SheetOverlay(visible = visible, title = "Novi zadatak", onDismiss = onDismiss, heightFraction = null) {
-        var content by remember(visible) { mutableStateOf("") }
+    SheetOverlay(
+        visible = visible,
+        title = if (editing != null) "Izmeni zadatak" else "Novi zadatak",
+        onDismiss = onDismiss,
+        heightFraction = null,
+    ) {
+        var content by remember(editing?.id, visible) { mutableStateOf(editing?.content.orEmpty()) }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -223,7 +215,7 @@ private fun CreateTodoSheet(
                 enabled = content.isNotBlank() && !busy,
                 loading = busy,
                 loadingText = "Čuvanje…",
-                onClick = { onSave(content) },
+                onClick = { if (editing != null) onSave(content) else onCreate(content) },
             )
         }
     }
