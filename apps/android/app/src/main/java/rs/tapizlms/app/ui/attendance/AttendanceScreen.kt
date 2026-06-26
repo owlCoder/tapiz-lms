@@ -4,7 +4,6 @@ import rs.tapizlms.app.ui.theme.AppColors
 import rs.tapizlms.app.ui.theme.Motion
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -57,8 +56,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import rs.tapizlms.app.ui.components.AttendanceDonut
-import rs.tapizlms.app.ui.components.AttendanceTrendChart
+import rs.tapizlms.app.ui.home.OverviewCard
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.ErrorBanner
@@ -90,7 +88,6 @@ fun AttendanceScreen(
     val missed = rowsWithData.sumOf { it.missed }
     val total = rowsWithData.sumOf { it.total }
     val atRisk = rowsWithData.filter { it.ratio < RISK_THRESHOLD }
-    val trend = rowsWithData.map { it.ratio }
 
     var tab by rememberSaveable { mutableStateOf(AttendanceTab.Skener) }
 
@@ -136,13 +133,10 @@ fun AttendanceScreen(
                     AttendanceTab.Skener -> ScanHero(onScan = onScan)
                     AttendanceTab.Pregled -> Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         SectionHeader("Detalji", Icons.Outlined.InsertChartOutlined)
-                        OverviewSummaryCard(
-                            attended = attended,
-                            missed = missed,
-                            total = total,
-                            trend = trend,
-                        )
+                        // Warning sits inside the Detalji section, above the donut.
                         if (atRisk.isNotEmpty()) RiskCallout(count = atRisk.size)
+                        // Same donut overview style as the dashboard.
+                        OverviewCard(attended = attended, sessions = total, subjects = state.rows.size)
                         SectionHeader("Pregled po predmetu", Icons.Outlined.CheckCircle)
                         when {
                             state.loading -> SkeletonList(count = 3)
@@ -190,12 +184,13 @@ private fun ScanHero(onScan: () -> Unit) {
     var activeStep by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
-            delay(2200)
+            delay(2800)
             activeStep = (activeStep + 1) % SCAN_STEPS.size
         }
     }
 
     Column {
+    // QR check-in hero on top.
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
@@ -244,8 +239,7 @@ private fun ScanHero(onScan: () -> Unit) {
 
     Spacer(Modifier.height(14.dp))
 
-    // Helpful notes — fills the space below the hero and answers the common
-    // "why isn't it working" questions before they're asked.
+    // Helpful notes below the hero.
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             ScanTip(
@@ -256,7 +250,7 @@ private fun ScanHero(onScan: () -> Unit) {
             ScanTip(
                 icon = Icons.Outlined.WifiTethering,
                 title = "Jedan check-in po terminu",
-                body = "Dovoljno je da skeniraš jednom; ponovni pokušaji za isti čas se ignorišu.",
+                body = "Dovoljno je da skeniraš jednom, ponovni pokušaji za isti čas se ignorišu.",
             )
             ScanTip(
                 icon = Icons.Outlined.LightMode,
@@ -287,37 +281,29 @@ private fun ScanTip(icon: ImageVector, title: String, body: String) {
 @Composable
 private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = Modifier) {
     val c = AppColors
-    // Slow, soft cross-fade of the active highlight on the chip + label.
+    // Very soft, slow cross-fade of the active highlight on the chip + label.
     val chipColor by animateColorAsState(
         targetValue = if (active) c.primary else c.cardSubtle,
-        animationSpec = Motion.enterTween(Motion.Slow),
+        animationSpec = Motion.enterTween(Motion.Emphasis),
         label = "stepChip",
     )
     val iconTint by animateColorAsState(
         targetValue = if (active) Color.White else c.textMuted,
-        animationSpec = Motion.enterTween(Motion.Slow),
+        animationSpec = Motion.enterTween(Motion.Emphasis),
         label = "stepIcon",
     )
     val labelColor by animateColorAsState(
         targetValue = if (active) c.textPrimary else c.textMuted,
-        animationSpec = Motion.enterTween(Motion.Slow),
+        animationSpec = Motion.enterTween(Motion.Emphasis),
         label = "stepLabel",
     )
+    // Smoothly grow/shrink the chip with the same slow tween as the colours, so the
+    // whole change between steps is one continuous, lagano crossfade (no pop/bounce).
     val chipScale by animateFloatAsState(
-        targetValue = if (active) 1f else 0.9f,
-        animationSpec = Motion.spatialSpring(),
+        targetValue = if (active) 1f else 0.92f,
+        animationSpec = Motion.enterTween(Motion.Emphasis),
         label = "stepScale",
     )
-
-    // Re-draw the icon with a bouncy scale-in every time this step becomes active,
-    // so the glyph (especially the final check) "pops" in rather than just tinting.
-    val iconPop = remember { Animatable(1f) }
-    LaunchedEffect(active) {
-        if (active) {
-            iconPop.snapTo(0.4f)
-            iconPop.animateTo(1f, Motion.pressSpring())
-        }
-    }
 
     Column(
         modifier = modifier,
@@ -336,14 +322,7 @@ private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = M
                 step.icon,
                 contentDescription = null,
                 tint = iconTint,
-                modifier = Modifier
-                    .size(21.dp)
-                    .graphicsLayer {
-                        if (active) {
-                            scaleX = iconPop.value
-                            scaleY = iconPop.value
-                        }
-                    },
+                modifier = Modifier.size(21.dp),
             )
         }
         Text(
@@ -362,7 +341,7 @@ private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = M
 private fun StepConnector(active: Boolean) {
     val color by animateColorAsState(
         targetValue = if (active) AppColors.primary else AppColors.stroke,
-        animationSpec = Motion.enterTween(Motion.Slow),
+        animationSpec = Motion.enterTween(Motion.Emphasis),
         label = "stepConnector",
     )
     Box(
@@ -372,36 +351,6 @@ private fun StepConnector(active: Boolean) {
             .clip(RoundedCornerShape(50))
             .background(color),
     )
-}
-
-/** Tab-2 header: overall ring + counts on top, trend chart below. */
-@Composable
-private fun OverviewSummaryCard(attended: Int, missed: Int, total: Int, trend: List<Float>) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                AttendanceDonut(attended = attended, missed = missed, size = 84.dp, stroke = 10.dp)
-                Column(
-                    Modifier.padding(start = 18.dp).weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text("Ukupno prisustvo", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.Medium)
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text("$attended", style = MaterialTheme.typography.headlineSmall, color = AppColors.mint, fontWeight = FontWeight.Bold)
-                        Text(" / $total termina", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, modifier = Modifier.padding(bottom = 2.dp))
-                    }
-                    Text("$missed izostanaka", style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
-                }
-            }
-            // Fancy trend line across subjects' attendance ratios.
-            if (trend.size >= 2) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Trend po predmetima", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.Medium)
-                    AttendanceTrendChart(values = trend)
-                }
-            }
-        }
-    }
 }
 
 @Composable
@@ -428,10 +377,11 @@ private fun RiskCallout(count: Int) {
                 color = AppColors.coral,
                 fontWeight = FontWeight.SemiBold,
             )
+            Spacer(Modifier.size(2.dp))
             Text(
                 "Prisustvo je ispod 50% — pazi na naredne termine.",
-                style = MaterialTheme.typography.labelSmall,
-                color = AppColors.textSecondary,
+                style = MaterialTheme.typography.bodySmall,
+                color = AppColors.textPrimary,
             )
         }
     }
