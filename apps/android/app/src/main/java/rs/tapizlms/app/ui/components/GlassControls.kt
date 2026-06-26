@@ -149,19 +149,22 @@ fun GlassDangerButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
     val shape = RoundedCornerShape(14.dp)
+    val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(46.dp)
+            .alpha(if (enabled) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
             .background(c.coral.copy(alpha = 0.14f))
             .border(1.dp, c.coral.copy(alpha = 0.30f), shape)
-            .clickableNoRipple(onClick),
+            .then(clickable),
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

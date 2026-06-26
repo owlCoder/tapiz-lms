@@ -20,6 +20,8 @@ data class AssistantTodosUiState(
     val error: String? = null,
     val busy: Boolean = false,
     val createOpen: Boolean = false,
+    /** One-shot success message surfaced as a toast, then cleared. */
+    val message: String? = null,
 )
 
 @HiltViewModel
@@ -52,13 +54,15 @@ class AssistantTodosViewModel @Inject constructor(
     fun openCreate() = _state.update { it.copy(createOpen = true) }
     fun closeCreate() = _state.update { it.copy(createOpen = false) }
 
+    fun consumeMessage() = _state.update { it.copy(message = null) }
+
     fun create(content: String) {
         if (content.isBlank()) return
         _state.update { it.copy(busy = true) }
         viewModelScope.launch {
             when (val r = repo.create(content.trim())) {
                 is Outcome.Success -> _state.update {
-                    it.copy(busy = false, createOpen = false, todos = it.todos + r.data)
+                    it.copy(busy = false, createOpen = false, todos = it.todos + r.data, message = "Zadatak dodat")
                 }
                 is Outcome.Failure -> _state.update { it.copy(busy = false, error = r.message) }
             }
@@ -81,7 +85,7 @@ class AssistantTodosViewModel @Inject constructor(
         if (content.isBlank()) return
         viewModelScope.launch {
             when (val r = repo.update(id, content = content.trim())) {
-                is Outcome.Success -> _state.update { s -> s.copy(todos = s.todos.map { if (it.id == id) r.data else it }) }
+                is Outcome.Success -> _state.update { s -> s.copy(todos = s.todos.map { if (it.id == id) r.data else it }, message = "Zadatak izmenjen") }
                 is Outcome.Failure -> _state.update { it.copy(error = r.message) }
             }
         }
@@ -91,6 +95,7 @@ class AssistantTodosViewModel @Inject constructor(
         _state.update { s -> s.copy(todos = s.todos.filterNot { it.id == id }) }
         viewModelScope.launch {
             if (repo.delete(id) is Outcome.Failure) load()
+            else _state.update { it.copy(message = "Zadatak obrisan") }
         }
     }
 }

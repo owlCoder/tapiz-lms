@@ -2,9 +2,12 @@ package rs.tapizlms.app.ui.assistant.dashboard
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -15,15 +18,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import rs.tapizlms.app.data.model.QrSession
 import rs.tapizlms.app.data.model.SESSION_TYPES
 import rs.tapizlms.app.data.model.Subject
+import rs.tapizlms.app.ui.assistant.attendance.QrCountdown
 import rs.tapizlms.app.ui.assistant.attendance.QrImage
+import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.GlassButton
+import rs.tapizlms.app.ui.components.GlassDangerButton
 import rs.tapizlms.app.ui.components.GlassDropdown
+import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.theme.AppColors
@@ -39,10 +48,16 @@ fun CreateQrOverlay(
     subjects: List<Subject>,
     creating: Boolean,
     createdQr: QrSession?,
+    busy: Boolean = false,
     onCreate: (subjectId: Int, sessionNumber: Int?, sessionType: String?) -> Unit,
+    onRotate: () -> Unit = {},
+    onInvalidate: () -> Unit = {},
     onDismiss: () -> Unit,
 ) {
+    var pendingClose by remember { mutableStateOf(false) }
     SheetOverlay(visible = visible, title = "Kreiraj QR", onDismiss = onDismiss, heightFraction = null) {
+        val focus = LocalFocusManager.current
+        val keyboard = LocalSoftwareKeyboardController.current
         var subject by remember(visible) { mutableStateOf<Subject?>(null) }
         var type by remember(visible) { mutableStateOf<String?>(null) }
         var number by remember(visible) { mutableStateOf("") }
@@ -50,10 +65,9 @@ fun CreateQrOverlay(
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (createdQr != null) {
-                // Generated — show the QR (the live countdown lives in the per-subject
-                // attendance screen; here it's a quick "start now" confirmation).
                 Text(
                     type ?: subject?.name.orEmpty(),
                     style = MaterialTheme.typography.titleMedium,
@@ -62,6 +76,7 @@ fun CreateQrOverlay(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 QrImage(dataUrl = createdQr.qrDataUrl)
+                QrCountdown(createdQr)
                 Text(
                     "Studenti skeniraju ovaj kod da evidentiraju prisustvo.",
                     style = MaterialTheme.typography.bodyMedium,
@@ -69,6 +84,25 @@ fun CreateQrOverlay(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    GlassGhostButton(
+                        text = "Rotiraj",
+                        icon = Icons.Outlined.Autorenew,
+                        enabled = !busy,
+                        onClick = onRotate,
+                        modifier = Modifier.weight(1f),
+                    )
+                    GlassDangerButton(
+                        text = "Zatvori sesiju",
+                        icon = Icons.Outlined.Close,
+                        enabled = !busy,
+                        onClick = { pendingClose = true },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             } else {
                 GlassDropdown(
                     options = subjects,
@@ -97,9 +131,26 @@ fun CreateQrOverlay(
                     enabled = valid && !creating,
                     loading = creating,
                     loadingText = "Generisanje…",
-                    onClick = { subject?.let { onCreate(it.id, number.toIntOrNull(), type) } },
+                    onClick = {
+                        // Drop keyboard focus first so the IME collapsing doesn't
+                        // swallow this tap (it otherwise needs a second press).
+                        keyboard?.hide()
+                        focus.clearFocus()
+                        subject?.let { onCreate(it.id, number.toIntOrNull(), type) }
+                    },
                 )
             }
         }
     }
+    DestructiveConfirmationOverlay(
+        visible = pendingClose,
+        title = "Zatvoriti sesiju?",
+        message = "QR kod više neće važiti i studenti ga neće moći skenirati za evidentiranje prisustva.",
+        confirmText = "Zatvori sesiju",
+        onDismiss = { pendingClose = false },
+        onConfirm = {
+            pendingClose = false
+            onInvalidate()
+        },
+    )
 }

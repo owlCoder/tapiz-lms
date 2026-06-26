@@ -5,9 +5,9 @@ import android.util.Base64
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -29,11 +29,10 @@ fun QrImage(dataUrl: String, modifier: Modifier = Modifier) {
     val bitmap = remember(dataUrl) { decodeDataUrl(dataUrl) }
     Box(
         modifier = modifier
-            .fillMaxWidth()
-            .aspectRatio(1f)
+            .size(300.dp)
             .clip(RoundedCornerShape(20.dp))
             .background(Color.White)
-            .padding(16.dp),
+            .padding(12.dp),
         contentAlignment = Alignment.Center,
     ) {
         if (bitmap != null) {
@@ -41,7 +40,7 @@ fun QrImage(dataUrl: String, modifier: Modifier = Modifier) {
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = "QR kod za prisustvo",
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxSize(),
             )
         }
     }

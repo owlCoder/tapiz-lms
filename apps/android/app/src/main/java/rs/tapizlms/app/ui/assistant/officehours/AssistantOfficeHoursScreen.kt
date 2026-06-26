@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -19,6 +21,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.EventNote
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -31,6 +34,7 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
@@ -55,7 +60,10 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
+import rs.tapizlms.app.ui.components.HelpButton
+import rs.tapizlms.app.ui.components.HelpTooltipOverlay
 import rs.tapizlms.app.ui.components.LoadingState
+import rs.tapizlms.app.ui.components.LocalToast
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.SkeletonList
@@ -74,7 +82,11 @@ fun AssistantOfficeHoursScreen(
 ) {
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
+    val toast = LocalToast.current
     var pendingDelete by remember { mutableStateOf<OfficeHoursSlot?>(null) }
+    var showHelp by remember { mutableStateOf(false) }
+
+    LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
     Box(Modifier.fillMaxSize()) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
@@ -112,7 +124,21 @@ fun AssistantOfficeHoursScreen(
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(onBack = onBack, title = "Konsultacije", subtitle = "Termini i prijave", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        Row(
+            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppTopBar(onBack = onBack, title = "Konsultacije", subtitle = "Termini i prijave", modifier = Modifier.weight(1f))
+            HelpButton(onClick = { showHelp = true })
+        }
+
+        HelpTooltipOverlay(
+            visible = showHelp,
+            title = "Konsultacije",
+            message = "Zakazujte termine konsultacija za studente. Dodirnite termin da vidite ko se prijavio, ili ga izmenite/obrišite pomoću ikonica.",
+            onDismiss = { showHelp = false },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 
     SlotFormSheet(
@@ -120,6 +146,7 @@ fun AssistantOfficeHoursScreen(
         editing = state.editingSlot,
         subjects = state.subjects,
         busy = state.busy,
+        error = if (state.createOpen) state.error else null,
         onDismiss = vm::closeCreate,
         onSave = vm::save,
     )
@@ -184,6 +211,12 @@ private fun SlotCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (slot.isFull) AppColors.coral else AppColors.textSecondary,
                 )
+                Icon(
+                    Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = AppColors.textMuted,
+                    modifier = Modifier.padding(start = 2.dp).size(18.dp),
+                )
             }
         }
     }
@@ -196,6 +229,7 @@ private fun SlotFormSheet(
     editing: OfficeHoursSlot?,
     subjects: List<Subject>,
     busy: Boolean,
+    error: String?,
     onDismiss: () -> Unit,
     onSave: (SlotFormInput) -> Unit,
 ) {
@@ -237,6 +271,7 @@ private fun SlotFormSheet(
                 label = "Maksimalan broj prijava",
             )
             GlassTextField(value = notes, onValueChange = { notes = it }, label = "Napomena (opciono)")
+            error?.let { ErrorBanner(it) }
             GlassButton(
                 text = "Sačuvaj",
                 icon = Icons.Outlined.Save,

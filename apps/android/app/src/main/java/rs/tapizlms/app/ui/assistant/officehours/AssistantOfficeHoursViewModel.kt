@@ -29,6 +29,8 @@ data class AssistantOfficeHoursUiState(
     val selectedSlotForBookings: OfficeHoursSlot? = null,
     val bookings: List<OfficeHoursBooking> = emptyList(),
     val bookingsLoading: Boolean = false,
+    /** One-shot success message surfaced as a toast, then cleared. */
+    val message: String? = null,
 )
 
 @HiltViewModel
@@ -64,9 +66,11 @@ class AssistantOfficeHoursViewModel @Inject constructor(
         }
     }
 
-    fun openCreate() = _state.update { it.copy(createOpen = true, editingSlot = null) }
-    fun openEdit(slot: OfficeHoursSlot) = _state.update { it.copy(createOpen = true, editingSlot = slot) }
-    fun closeCreate() = _state.update { it.copy(createOpen = false, editingSlot = null) }
+    fun consumeMessage() = _state.update { it.copy(message = null) }
+
+    fun openCreate() = _state.update { it.copy(createOpen = true, editingSlot = null, error = null) }
+    fun openEdit(slot: OfficeHoursSlot) = _state.update { it.copy(createOpen = true, editingSlot = slot, error = null) }
+    fun closeCreate() = _state.update { it.copy(createOpen = false, editingSlot = null, error = null) }
 
     fun save(input: SlotFormInput) {
         val editing = _state.value.editingSlot
@@ -75,7 +79,12 @@ class AssistantOfficeHoursViewModel @Inject constructor(
             val result = if (editing != null) repo.updateSlot(editing.id, input) else repo.createSlot(input)
             when (result) {
                 is Outcome.Success -> {
-                    _state.update { it.copy(busy = false, createOpen = false, editingSlot = null) }
+                    _state.update {
+                        it.copy(
+                            busy = false, createOpen = false, editingSlot = null,
+                            message = if (editing != null) "Termin izmenjen" else "Termin kreiran",
+                        )
+                    }
                     fetchSlots()
                 }
                 is Outcome.Failure -> _state.update { it.copy(busy = false, error = result.message) }
@@ -87,6 +96,7 @@ class AssistantOfficeHoursViewModel @Inject constructor(
         _state.update { s -> s.copy(slots = s.slots.filterNot { it.id == slot.id }) }
         viewModelScope.launch {
             if (repo.deleteSlot(slot.id) is Outcome.Failure) fetchSlots()
+            else _state.update { it.copy(message = "Termin obrisan") }
         }
     }
 
