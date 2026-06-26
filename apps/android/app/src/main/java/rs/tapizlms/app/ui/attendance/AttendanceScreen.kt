@@ -14,10 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,16 +30,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.ui.components.AttendanceDonut
-import rs.tapizlms.app.ui.components.ChartLegendRow
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.ErrorBanner
@@ -64,6 +60,12 @@ fun AttendanceScreen(
         onPauseOrDispose { }
     }
 
+    val rowsWithData = state.rows.filter { it.total > 0 }
+    val attended = rowsWithData.sumOf { it.attended }
+    val missed = rowsWithData.sumOf { it.missed }
+    val total = rowsWithData.sumOf { it.total }
+    val atRisk = rowsWithData.filter { it.ratio < RISK_THRESHOLD }
+
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
@@ -71,57 +73,39 @@ fun AttendanceScreen(
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp,
         ),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         state.error?.let { message -> item { ErrorBanner(message) } }
 
-        // Hero check-in card
+        // Compact summary band: overall standing ring on the left, scan CTA on the
+        // right — replaces the tall scan hero + separate donut card (less dead space,
+        // useful content sooner).
         item {
             GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    Box(
-                        modifier = Modifier
-                            .size(76.dp)
-                            .clip(CircleShape)
-                            .background(Brush.linearGradient(listOf(AppColors.primaryBright, AppColors.primary))),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = Color.White, modifier = Modifier.size(36.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AttendanceDonut(attended = attended, missed = missed, size = 84.dp, stroke = 10.dp)
+                        Column(
+                            Modifier.padding(start = 18.dp).weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text("Ukupno prisustvo", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.Medium)
+                            Row(verticalAlignment = Alignment.Bottom) {
+                                Text("$attended", style = MaterialTheme.typography.headlineSmall, color = AppColors.mint, fontWeight = FontWeight.Bold)
+                                Text(" / $total termina", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, modifier = Modifier.padding(bottom = 2.dp))
+                            }
+                            Text("$missed izostanaka", style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
+                        }
                     }
-                    Spacer(Modifier.height(14.dp))
-                    Text("Check-in QR kodom", style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        "Skeniraj kod koji asistent prikaže na času da bi se zabeležilo tvoje prisustvo.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = AppColors.textSecondary,
-                        textAlign = TextAlign.Center,
-                    )
-                    Spacer(Modifier.height(18.dp))
                     GlassButton(text = "Otvori skener", onClick = onScan, icon = Icons.Outlined.QrCodeScanner)
                 }
             }
         }
 
-        // Aggregate donut hero — present vs absent across all enrolled subjects.
-        if (!state.loading && state.rows.any { it.total > 0 }) {
+        // At-risk callout — one glance tells the student which subjects are slipping.
+        if (atRisk.isNotEmpty()) {
             item {
-                val attended = state.rows.sumOf { it.attended }
-                val missed = state.rows.sumOf { it.missed }
-                val total = state.rows.sumOf { it.total }
-                GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        AttendanceDonut(attended = attended, missed = missed)
-                        Column(
-                            Modifier.padding(start = 18.dp).weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            ChartLegendRow(AppColors.mint, "Prisutan", attended.toString())
-                            ChartLegendRow(AppColors.coral, "Izostao", missed.toString())
-                            ChartLegendRow(AppColors.primary, "Ukupno", total.toString())
-                        }
-                    }
-                }
+                RiskCallout(count = atRisk.size)
             }
         }
 
@@ -144,6 +128,42 @@ fun AttendanceScreen(
     }
 }
 
+/** Attendance ratio below this reads as "at risk" (coral) across the screen. */
+private const val RISK_THRESHOLD = 0.5f
+
+@Composable
+private fun RiskCallout(count: Int) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .background(AppColors.coral.copy(alpha = 0.12f))
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier.size(34.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(11.dp)).background(AppColors.coral.copy(alpha = 0.16f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AppColors.coral, modifier = Modifier.size(19.dp))
+        }
+        Spacer(Modifier.size(12.dp))
+        Column {
+            Text(
+                if (count == 1) "1 predmet u riziku" else "$count predmeta u riziku",
+                style = MaterialTheme.typography.bodyMedium,
+                color = AppColors.coral,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                "Prisustvo je ispod 50% — pazi na naredne termine.",
+                style = MaterialTheme.typography.labelSmall,
+                color = AppColors.textSecondary,
+            )
+        }
+    }
+}
+
 @Composable
 private fun AttendanceRow(row: SubjectAttendance) {
     val pct = (row.ratio * 100).toInt()
@@ -157,20 +177,24 @@ private fun AttendanceRow(row: SubjectAttendance) {
 
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f)) {
-                    Text(row.subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1)
-                    if (row.subject.academicYear.isNotBlank()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            row.subject.academicYear,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = AppColors.textMuted,
+                            row.subject.name,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = AppColors.textPrimary,
+                            fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
+                        if (row.total > 0 && row.ratio < RISK_THRESHOLD) {
+                            Spacer(Modifier.size(8.dp))
+                            RiskChip()
+                        }
                     }
-                    // Two-tone counts so present/absent read distinctly (better
-                    // contrast than a single muted line).
-                    Row {
+                    // Two-tone counts so present/absent read distinctly.
+                    Row(modifier = Modifier.padding(top = 2.dp)) {
                         Text("Prisutan ${row.attended}", style = MaterialTheme.typography.bodyMedium, color = AppColors.mint, fontWeight = FontWeight.Medium)
                         Text(" · ", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                         Text("izostao ${row.missed}", style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
@@ -181,5 +205,20 @@ private fun AttendanceRow(row: SubjectAttendance) {
             Spacer(Modifier.height(12.dp))
             StackedAttendanceBar(attended = row.attended, missed = row.missed)
         }
+    }
+}
+
+@Composable
+private fun RiskChip() {
+    Row(
+        modifier = Modifier
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
+            .background(AppColors.coral.copy(alpha = 0.14f))
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AppColors.coral, modifier = Modifier.size(12.dp))
+        Spacer(Modifier.size(4.dp))
+        Text("rizik", style = MaterialTheme.typography.labelSmall, color = AppColors.coral, fontWeight = FontWeight.SemiBold)
     }
 }

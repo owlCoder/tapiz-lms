@@ -5,9 +5,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.WorkspacePremium
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,11 +36,14 @@ import rs.tapizlms.app.ui.theme.ThemeViewModel
 @Composable
 fun AssistantSettingsScreen(
     onOpenAbout: () -> Unit,
+    onScanLogin: () -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     val entitlements = LocalEntitlements.current
+    // License detail lives in a bottom-sheet (less clutter on the settings page).
+    var licenseDetailOpen by remember { mutableStateOf(false) }
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
@@ -47,13 +55,30 @@ fun AssistantSettingsScreen(
         item { SectionHeader("Izgled", Icons.Outlined.Palette) }
         item { ThemePickerCard(selected = theme, onSelect = themeVm::setTheme) }
 
-        // License (assistant-only).
+        // Account — QR login to tapiz.site, mirroring the student settings.
+        item { SectionHeader("Nalog", Icons.Outlined.AccountCircle) }
+        item {
+            SettingsNavRow(
+                icon = Icons.Outlined.QrCodeScanner,
+                title = "Skeniraj QR kod za prijavu",
+                subtitle = "Prijavi se na tapiz.site skeniranjem koda",
+                onClick = onScanLogin,
+            )
+        }
+
+        // License (assistant-only) — summary row; full details open in a sheet.
         item { SectionHeader("Licenca", Icons.Outlined.WorkspacePremium) }
-        item { LicenseCard(entitlements) }
+        item { LicenseSummaryCard(entitlements, onClick = { licenseDetailOpen = true }) }
 
         // More.
         item { SectionHeader("Više", Icons.Outlined.Info) }
         item { SettingsNavRow(Icons.Outlined.Info, "O aplikaciji", "Verzija i informacije", onOpenAbout) }
     }
+
+    LicenseDetailOverlay(
+        entitlements = entitlements,
+        visible = licenseDetailOpen,
+        onDismiss = { licenseDetailOpen = false },
+    )
     }
 }
