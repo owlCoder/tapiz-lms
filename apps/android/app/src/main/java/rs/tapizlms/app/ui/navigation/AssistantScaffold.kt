@@ -4,8 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
@@ -120,13 +118,8 @@ internal fun AssistantScaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .then(if (showBar && currentRoute != Routes.A_DASHBOARD) Modifier.hazeSource(chromeHazeState) else Modifier),
-            enterTransition = {
-                fadeIn(Motion.enterTween(Motion.Normal)) +
-                    slideInVertically(Motion.enterTween(Motion.Normal)) { it / 14 } +
-                    scaleIn(Motion.enterTween(Motion.Normal), initialScale = 0.985f)
-            },
-            // Hide the outgoing transparent screen before the new fade starts.
-            exitTransition = { fadeOut(Motion.exitTween(1)) },
+            enterTransition = { tabEnter() },
+            exitTransition = { tabExit() },
         ) {
             composable(Routes.A_DASHBOARD) {
                 AssistantDashboardScreen(
@@ -165,10 +158,10 @@ internal fun AssistantScaffold(
                     navArgument("subjectId") { type = NavType.IntType },
                     navArgument("subjectName") { type = NavType.StringType },
                 ),
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(1)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { fadeOut(Motion.exitTween(1)) },
+                enterTransition = { detailEnter() },
+                exitTransition = { detailExit() },
+                popEnterTransition = { detailPopEnter() },
+                popExitTransition = { detailPopExit() },
             ) { entry ->
                 val id = entry.arguments?.getInt("subjectId") ?: 0
                 val name = entry.arguments?.getString("subjectName").orEmpty()
@@ -187,10 +180,10 @@ internal fun AssistantScaffold(
             composable(
                 route = Routes.A_SUBJECT_ATTENDANCE,
                 arguments = subjectYearArgs(),
-                enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-                exitTransition = { fadeOut(Motion.exitTween(1)) },
-                popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-                popExitTransition = { fadeOut(Motion.exitTween(1)) },
+                enterTransition = { detailEnter() },
+                exitTransition = { detailExit() },
+                popEnterTransition = { detailPopEnter() },
+                popExitTransition = { detailPopExit() },
             ) { entry ->
                 AssistantSubjectAttendanceScreen(
                     subjectId = entry.arguments?.getInt("subjectId") ?: 0,
@@ -334,10 +327,10 @@ private fun androidx.navigation.NavGraphBuilder.slideComposable(
     composable(
         route = route,
         arguments = arguments,
-        enterTransition = { slideInHorizontally(Motion.enterTween(280)) { it } + fadeIn(Motion.enterTween(280)) },
-        exitTransition = { fadeOut(Motion.exitTween(1)) },
-        popEnterTransition = { fadeIn(Motion.enterTween(180)) },
-        popExitTransition = { fadeOut(Motion.exitTween(1)) },
+        enterTransition = { detailEnter() },
+        exitTransition = { detailExit() },
+        popEnterTransition = { detailPopEnter() },
+        popExitTransition = { detailPopExit() },
         content = content,
     )
 }

@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.QrCode2
@@ -33,6 +35,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -45,6 +49,7 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
 import rs.tapizlms.app.ui.components.LocalToast
+import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.components.SegmentTab
 import rs.tapizlms.app.ui.components.SegmentedTabs
 import rs.tapizlms.app.ui.components.SheetOverlay
@@ -186,17 +191,32 @@ private fun methodLabel(method: String): String = when (method) {
 
 @Composable
 private fun SelectableMono(text: String) {
-    Box(
+    val clipboard = LocalClipboardManager.current
+    val toast = LocalToast.current
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(AppColors.cardSubtle)
+            .clickableNoRipple {
+                clipboard.setText(AnnotatedString(text))
+                toast.success("Kopirano")
+            }
             .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text,
             style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
             color = AppColors.textPrimary,
+            modifier = Modifier.weight(1f),
+        )
+        Spacer(Modifier.padding(start = 10.dp))
+        Icon(
+            Icons.Outlined.ContentCopy,
+            contentDescription = "Kopiraj",
+            tint = AppColors.primary,
+            modifier = Modifier.size(18.dp),
         )
     }
 }

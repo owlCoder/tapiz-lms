@@ -31,7 +31,6 @@ import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.ExpandLess
@@ -66,7 +65,6 @@ import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.AttendanceDonut
 import rs.tapizlms.app.ui.components.ChipTone
-import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.NoticeBanner
@@ -89,14 +87,11 @@ fun HomeScreen(
     onGoAttendance: () -> Unit,
     onNotifications: () -> Unit,
     onAvatar: () -> Unit,
-    onOpenNews: () -> Unit,
     onGoScores: () -> Unit,
     onSearch: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
-    newsVm: rs.tapizlms.app.ui.news.NewsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val newsState by newsVm.state.collectAsStateWithLifecycle()
     var selectedDay by remember { mutableStateOf(LocalDate.now()) }
     var monthExpanded by remember { mutableStateOf(false) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
@@ -228,26 +223,6 @@ fun HomeScreen(
             }
         }
 
-        // Ecosystem news — latest post as a preview, tap-through to the full list.
-        val latestNews = newsState.items.firstOrNull()
-        if (latestNews != null) {
-            item {
-                SectionHeader("Novosti", Icons.Outlined.Campaign, modifier = Modifier.fillMaxWidth()) {
-                    if (newsState.items.size > 1) {
-                        Text(
-                            "Sve",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = AppColors.primary,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.clickableNoRipple(onOpenNews),
-                        )
-                    }
-                }
-            }
-            item {
-                rs.tapizlms.app.ui.news.NewsCard(latestNews, expanded = false, onClick = onOpenNews)
-            }
-        }
     }
 
     TopBarScrim(
