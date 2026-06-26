@@ -122,7 +122,9 @@ fun AssistantSubjectsScreen(
                 }
             } else {
                 items(filtered, key = { it.id }) { subject ->
-                    AssistantSubjectCard(subject) { onOpenSubject(subject) }
+                    Box(Modifier.animateItem()) {
+                        AssistantSubjectCard(subject) { onOpenSubject(subject) }
+                    }
                 }
             }
         }

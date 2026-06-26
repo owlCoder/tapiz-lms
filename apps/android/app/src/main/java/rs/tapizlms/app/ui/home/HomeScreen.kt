@@ -220,7 +220,9 @@ fun HomeScreen(
                     }
                 } else {
                     items(dayAgenda, key = { "${it.subject.id}-${it.sessionId}" }) { item ->
-                        AgendaCard(item) { onOpenSubject(item.subject) }
+                        Box(Modifier.animateItem()) {
+                            AgendaCard(item) { onOpenSubject(item.subject) }
+                        }
                     }
                 }
             }

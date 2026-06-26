@@ -11,19 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -37,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -47,12 +34,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.ui.components.ErrorBanner
-import rs.tapizlms.app.ui.components.TapizLogo
 import rs.tapizlms.app.ui.components.GlassButton
-import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
-import rs.tapizlms.app.ui.components.GlassSurface
 import rs.tapizlms.app.ui.components.GlassTextField
 import rs.tapizlms.app.ui.components.PasswordStrengthMeter
 import rs.tapizlms.app.ui.components.Stepper
@@ -81,39 +65,12 @@ fun RegisterScreen(
     // After a successful register, drop back to the login screen.
     LaunchedEffect(state.done) { if (state.done) onRegistered() }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding()
-            .padding(horizontal = 24.dp, vertical = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+    AuthScaffold(
+        title = "Napravi nalog",
+        subtitle = "Par koraka do tvog studentskog prostora.",
+        heroCompact = true,
     ) {
-        Column(
-            modifier = Modifier.widthIn(max = 520.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            GlassSurface(modifier = Modifier.size(64.dp), shape = CircleShape) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    TapizLogo(size = 34.dp, tile = false)
-                }
-            }
-            Spacer(Modifier.height(16.dp))
-            Text(
-                "Napravi studentski nalog",
-                style = MaterialTheme.typography.headlineSmall,
-                color = AppColors.textPrimary,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(20.dp))
-
-            GlassCard(
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(24.dp),
-            ) {
+            AuthFormCard {
                 Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Stepper(
                         current = step,
@@ -195,7 +152,6 @@ fun RegisterScreen(
                     )
                 }
             }
-        }
     }
 }
 

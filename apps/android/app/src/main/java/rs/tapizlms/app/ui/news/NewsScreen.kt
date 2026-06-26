@@ -60,7 +60,7 @@ fun NewsScreen(
                 EmptyState("Nema novosti", "Ovde će se pojaviti vesti i obaveštenja Tapiz platforme.")
             }
             else -> items(state.items, key = { it.id }) { post ->
-                NewsCard(post, expanded = true)
+                Box(Modifier.animateItem()) { NewsCard(post, expanded = true) }
             }
         }
     }

@@ -162,44 +162,50 @@ private fun StudentScaffold(
 
     CompositionLocalProvider(LocalChromeHazeState provides chromeHazeState) {
       Box(modifier = Modifier.fillMaxSize()) {
-        AuthenticatedNavHost(
-            navController = navController,
-            displayName = displayName,
-            unreadCount = unreadCount,
-            backdropBlur = backdropBlur,
-            chromeHazeState = chromeHazeState,
-            showBottomBar = showBar && currentRoute != Routes.HOME,
-            onScan = onScan,
-            onSelectTab = ::selectTab,
-            onOpenNotifications = {
-                if (notificationsUnlocked) notifOpen = true
-                else upsellFeature = FeatureKeys.NOTIFICATIONS
-            },
-            onOpenSearch = { searchOpen = true },
-            onOpenProfile = { profileOpen = true },
-        )
-
-        pageHeader?.let {
-            ScaffoldTabPageHeader(
-                spec = it,
-                hazeState = chromeHazeState,
-                modifier = Modifier.align(Alignment.TopCenter).blur(backdropBlur),
+        // Everything *behind* an overlay — content, sticky header and the floating
+        // nav bar — is wrapped in ONE blurred layer so the backdrop blurs together
+        // as a single, smooth pass (instead of three independent `blur` modifiers,
+        // which is what made opening an overlay stutter). Overlays render after
+        // this box, outside the blur, so they stay crisp on a frosted backdrop.
+        Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
+            AuthenticatedNavHost(
+                navController = navController,
+                displayName = displayName,
+                unreadCount = unreadCount,
+                backdropBlur = 0.dp,
+                chromeHazeState = chromeHazeState,
+                showBottomBar = showBar && currentRoute != Routes.HOME,
+                onScan = onScan,
+                onSelectTab = ::selectTab,
+                onOpenNotifications = {
+                    if (notificationsUnlocked) notifOpen = true
+                    else upsellFeature = FeatureKeys.NOTIFICATIONS
+                },
+                onOpenSearch = { searchOpen = true },
+                onOpenProfile = { profileOpen = true },
             )
-        }
 
-        if (showBar) {
-            // Floating pill nav bar above the system gesture area.
-            GlassBottomBar(
-                current = currentRoute ?: Routes.HOME,
-                tabs = studentTabs,
-                hazeState = chromeHazeState,
-                onSelect = { route -> selectTab(route) },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(bottom = 12.dp)
-                    .blur(backdropBlur),
-            )
+            pageHeader?.let {
+                ScaffoldTabPageHeader(
+                    spec = it,
+                    hazeState = chromeHazeState,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                )
+            }
+
+            if (showBar) {
+                // Floating pill nav bar above the system gesture area.
+                GlassBottomBar(
+                    current = currentRoute ?: Routes.HOME,
+                    tabs = studentTabs,
+                    hazeState = chromeHazeState,
+                    onSelect = { route -> selectTab(route) },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .padding(bottom = 12.dp),
+                )
+            }
         }
 
         // Command-palette search — drops over everything, dims the background.

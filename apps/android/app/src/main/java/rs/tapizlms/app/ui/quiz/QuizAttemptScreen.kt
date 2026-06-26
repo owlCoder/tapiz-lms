@@ -52,7 +52,7 @@ import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassGhostButton
-import rs.tapizlms.app.ui.components.LoadingState
+import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.StatusChip
 import rs.tapizlms.app.ui.components.TopBarScrim
@@ -75,7 +75,7 @@ fun QuizAttemptScreen(
 
     when {
         state.loading -> Box(Modifier.fillMaxSize().hazeSource(headerHazeState)) {
-            LoadingState(Modifier.padding(top = 132.dp))
+            SkeletonList(count = 4, modifier = Modifier.padding(top = 132.dp, start = 20.dp, end = 20.dp))
             TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
             AppTopBar(onBack = onBack, title = "Kviz", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
         }
@@ -123,7 +123,7 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
                 )
             }
 
-            itemsIndexed(state.questions) { index, q ->
+            itemsIndexed(state.questions, key = { _, q -> q.id }) { index, q ->
                 QuestionCard(
                     index = index + 1,
                     question = q,

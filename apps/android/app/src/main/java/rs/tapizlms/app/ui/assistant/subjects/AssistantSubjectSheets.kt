@@ -37,7 +37,7 @@ import rs.tapizlms.app.data.model.UpdateSubjectRequest
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassTextField
-import rs.tapizlms.app.ui.components.LoadingState
+import rs.tapizlms.app.ui.components.SkeletonLines
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.AppColors
@@ -124,7 +124,7 @@ fun AddStudentsSheet(
 
             Box(Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 360.dp)) {
                 when {
-                    state.pickerLoading -> LoadingState()
+                    state.pickerLoading -> SkeletonLines(lines = 5, modifier = Modifier.padding(vertical = 8.dp))
                     state.pickerResults.isEmpty() -> EmptyState(
                         "Nema rezultata",
                         if (state.pickerQuery.isBlank()) "Počni da kucaš da pronađeš studente." else "Nijedan student ne odgovara pretrazi.",

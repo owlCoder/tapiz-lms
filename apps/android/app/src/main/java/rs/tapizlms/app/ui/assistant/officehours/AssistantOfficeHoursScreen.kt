@@ -62,7 +62,7 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
-import rs.tapizlms.app.ui.components.LoadingState
+import rs.tapizlms.app.ui.components.SkeletonLines
 import rs.tapizlms.app.ui.components.LocalToast
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SheetOverlay
@@ -358,7 +358,7 @@ private fun BookingsSheet(
     SheetOverlay(visible = slot != null, title = "Prijave", onDismiss = onDismiss, heightFraction = 0.7f) {
         Box(Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 420.dp).padding(horizontal = 20.dp)) {
             when {
-                loading -> LoadingState()
+                loading -> SkeletonLines(lines = 4, modifier = Modifier.padding(vertical = 8.dp))
                 bookings.isEmpty() -> EmptyState("Nema prijava", "Niko se još nije prijavio za ovaj termin.", icon = Icons.Outlined.Groups)
                 else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(bookings, key = { it.id }) { booking -> BookingRow(booking) }

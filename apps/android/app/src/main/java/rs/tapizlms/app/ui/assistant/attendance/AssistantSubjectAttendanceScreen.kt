@@ -170,6 +170,7 @@ fun AssistantSubjectAttendanceScreen(
                         SessionCard(
                             session = session,
                             busy = state.busy,
+                            modifier = Modifier.animateItem(),
                             onShowQr = { vm.rotate(session.id) },
                             onManual = { vm.openManual(session.id) },
                             onInvalidate = { vm.invalidate(session.id) },
@@ -224,8 +225,9 @@ private fun SessionCard(
     onShowQr: () -> Unit,
     onManual: () -> Unit,
     onInvalidate: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
+    GlassCard(modifier = modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(

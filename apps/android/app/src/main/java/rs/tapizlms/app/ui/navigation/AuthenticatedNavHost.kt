@@ -60,7 +60,7 @@ internal fun AuthenticatedNavHost(
     navController: NavHostController,
     displayName: String,
     unreadCount: Int,
-    backdropBlur: androidx.compose.ui.unit.Dp,
+    backdropBlur: androidx.compose.ui.unit.Dp = 0.dp,
     chromeHazeState: HazeState,
     showBottomBar: Boolean,
     onScan: () -> Unit,
@@ -73,9 +73,10 @@ internal fun AuthenticatedNavHost(
     NavHost(
         navController = navController,
         startDestination = Routes.HOME,
+        // Blur is applied once by the scaffold's wrapper Box (smooth single pass),
+        // so the host itself doesn't blur — it only feeds the chrome haze source.
         modifier = Modifier
             .fillMaxSize()
-            .blur(backdropBlur)
             .then(if (showBottomBar) Modifier.hazeSource(chromeHazeState) else Modifier),
         // Smooth tab change: gentle fade + slight upward rise + scale-in.
         enterTransition = {
