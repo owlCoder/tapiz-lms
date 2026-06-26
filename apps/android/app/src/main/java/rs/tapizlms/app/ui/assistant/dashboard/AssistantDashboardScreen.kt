@@ -66,7 +66,6 @@ import rs.tapizlms.app.ui.components.CircleIconButton
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
-import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.InitialsAvatar
 import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.LocalToast
@@ -106,7 +105,6 @@ fun AssistantDashboardScreen(
     val toast = LocalToast.current
     val dashboardHazeState = LocalChromeHazeState.current ?: remember { HazeState() }
     val formsUnlocked = rs.tapizlms.app.ui.gating.LocalEntitlements.current.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.FORMS)
-    var query by remember { mutableStateOf("") }
     var searchOpen by remember { mutableStateOf(false) }
 
     androidx.activity.compose.BackHandler(enabled = searchOpen) { searchOpen = false }
@@ -116,15 +114,6 @@ fun AssistantDashboardScreen(
         onOverlayVisibilityChanged(anyOverlayOpen)
     }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
-
-    val filtered = remember(state.active, query) {
-        if (query.isBlank()) state.active
-        else state.active.filter {
-            it.name.contains(query, ignoreCase = true) ||
-                it.code.contains(query, ignoreCase = true) ||
-                it.smer.contains(query, ignoreCase = true)
-        }
-    }
 
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
         targetValue = if (anyOverlayOpen) 14.dp else 0.dp,
@@ -214,38 +203,6 @@ fun AssistantDashboardScreen(
                 }
             }
 
-            item { SectionHeader("Moji predmeti", Icons.Outlined.Group, modifier = Modifier.fillMaxWidth()) }
-
-            if (state.active.size > 4) {
-                item {
-                    InlineSearchField(
-                        value = query,
-                        onValueChange = { query = it },
-                        placeholder = "Pretraži predmete",
-                    )
-                }
-            }
-
-                when {
-                state.loading -> item { SkeletonList(count = 3) }
-                state.active.isEmpty() -> item {
-                    EmptyState(
-                        "Nema aktivnih predmeta",
-                        "Predmeti koje vodiš pojaviće se ovde.",
-                        icon = Icons.AutoMirrored.Outlined.MenuBook,
-                    )
-                }
-                filtered.isEmpty() -> item {
-                    EmptyState(
-                        "Nema rezultata",
-                        "Nijedan predmet ne odgovara pretrazi „$query“.",
-                        icon = Icons.AutoMirrored.Outlined.MenuBook,
-                    )
-                }
-                else -> items(filtered, key = { it.id }) { subject ->
-                    SubjectShortcut(subject, onClick = { onOpenSubject(subject) })
-                }
-                }
             }
 
             TopBarScrim(
@@ -393,35 +350,6 @@ private fun CompactQuickAction(
                 color = AppColors.textPrimary,
                 maxLines = 1,
             )
-        }
-    }
-}
-
-@Composable
-private fun SubjectShortcut(subject: Subject, onClick: () -> Unit) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    subject.code.take(2).uppercase().ifBlank { "PR" },
-                    style = MaterialTheme.typography.titleMedium,
-                    color = AppColors.primary,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-            Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text(subject.name, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, maxLines = 1, fontWeight = FontWeight.SemiBold)
-                Text(
-                    listOfNotNull(subject.code.ifBlank { null }, subject.smer.ifBlank { null }).joinToString(" · ").ifBlank { "—" },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                    maxLines = 1,
-                )
-            }
-            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted)
         }
     }
 }

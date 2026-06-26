@@ -45,8 +45,6 @@ import rs.tapizlms.app.ui.gating.UpsellSheet
 import rs.tapizlms.app.ui.attendance.AttendanceScreen
 import rs.tapizlms.app.ui.attendance.ScanSheetContent
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
-import rs.tapizlms.app.ui.components.HelpInfo
-import rs.tapizlms.app.ui.components.HelpTooltipOverlay
 import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.ui.components.SheetOverlay
@@ -115,9 +113,6 @@ private fun StudentScaffold(
     var changePasswordOpen by rememberSaveable { mutableStateOf(false) }
     var profileOpen by rememberSaveable { mutableStateOf(false) }
     var securityOpen by rememberSaveable { mutableStateOf(false) }
-    // Page-help tooltip (the top-right "?" on each page). Lifted here so the blur
-    // covers the whole scaffold including the bottom nav bar.
-    var helpInfo by remember { mutableStateOf<HelpInfo?>(null) }
     val onScan = { scanOpen = true }
 
     // Notifications are plan-gated (web parity): on a plan without them the bell
@@ -131,7 +126,6 @@ private fun StudentScaffold(
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
     BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
-    BackHandler(enabled = helpInfo != null) { helpInfo = null }
     BackHandler(enabled = notifOpen) { notifOpen = false }
     BackHandler(enabled = searchOpen) { searchOpen = false }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
@@ -161,7 +155,7 @@ private fun StudentScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || scanOpen || profileOpen || helpInfo != null || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || scanOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -189,7 +183,6 @@ private fun StudentScaffold(
             ScaffoldTabPageHeader(
                 spec = it,
                 hazeState = chromeHazeState,
-                onShowHelp = { info -> helpInfo = info },
                 modifier = Modifier.align(Alignment.TopCenter).blur(backdropBlur),
             )
         }
@@ -244,15 +237,6 @@ private fun StudentScaffold(
             visible = securityOpen,
             onDismiss = { securityOpen = false },
             onDeactivated = onLoggedOut,
-        )
-
-        // Page-help tooltip — drawn above everything (incl. the nav bar) so only
-        // it stays sharp while the rest is blurred + dimmed.
-        HelpTooltipOverlay(
-            visible = helpInfo != null,
-            title = helpInfo?.title.orEmpty(),
-            message = helpInfo?.message.orEmpty(),
-            onDismiss = { helpInfo = null },
         )
 
         // QR scanner — a bottom-sheet overlay (bounded camera + status cards),

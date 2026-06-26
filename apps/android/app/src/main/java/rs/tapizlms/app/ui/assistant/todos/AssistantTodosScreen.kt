@@ -47,7 +47,6 @@ import dev.chrisbanes.haze.hazeSource
 import rs.tapizlms.app.data.model.Todo
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.CircleIconButton
-import rs.tapizlms.app.ui.components.DismissibleNoticeBanner
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
@@ -71,7 +70,6 @@ fun AssistantTodosScreen(
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
-    var helpDismissed by rememberSaveable { mutableStateOf(false) }
     var tab by rememberSaveable { mutableStateOf(0) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
@@ -98,16 +96,6 @@ fun AssistantTodosScreen(
                             ),
                             selectedIndex = tab,
                             onSelect = { tab = it },
-                            modifier = Modifier.animateItem(),
-                        )
-                    }
-                }
-
-                if (!helpDismissed) {
-                    item("help") {
-                        DismissibleNoticeBanner(
-                            message = "Tvoja lična lista obaveza. Dodirni kvadratić da označiš zadatak završenim, ili tekst da ga izmeniš.",
-                            onDismiss = { helpDismissed = true },
                             modifier = Modifier.animateItem(),
                         )
                     }

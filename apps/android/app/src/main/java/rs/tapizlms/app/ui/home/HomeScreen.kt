@@ -226,18 +226,6 @@ fun HomeScreen(
             }
         }
 
-        // Enrolled subjects shortcut list
-        item {
-            SectionHeader("Moji predmeti", Icons.AutoMirrored.Outlined.MenuBook)
-        }
-        when {
-            state.loading -> item { SkeletonList(count = 3) }
-            state.subjects.isEmpty() -> item { EmptyState("Nema upisanih predmeta") }
-            else -> items(state.subjects, key = { it.id }) { subject ->
-                SubjectRow(subject) { onOpenSubject(subject) }
-            }
-        }
-
         // Ecosystem news — latest post as a preview, tap-through to the full list.
         val latestNews = newsState.items.firstOrNull()
         if (latestNews != null) {

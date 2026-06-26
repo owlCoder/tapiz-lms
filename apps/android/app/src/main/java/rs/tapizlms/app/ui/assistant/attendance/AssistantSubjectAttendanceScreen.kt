@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.QrCode2
@@ -34,6 +36,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 
 
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -44,9 +47,9 @@ import rs.tapizlms.app.data.model.ManagedSession
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.ChipTone
+import rs.tapizlms.app.ui.components.CircleIconButton
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
-import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.LocalToast
@@ -115,24 +118,15 @@ fun AssistantSubjectAttendanceScreen(
             if (state.loading) {
                 item { SkeletonList(count = 4) }
             } else if (state.sessions.isEmpty()) {
-                // No sessions yet — the generate button is the primary action here.
-                item {
-                    GlassButton(
-                        text = "Generiši QR",
-                        icon = Icons.Outlined.QrCode2,
-                        enabled = !state.busy,
-                        onClick = { generateOpen = true },
-                    )
-                }
                 item {
                     EmptyState(
                         "Nema sesija",
-                        "Generiši QR da pokreneš prvu sesiju.",
+                        "Generiši QR dugmetom u zaglavlju da pokreneš prvu sesiju.",
                         icon = Icons.Outlined.QrCode2,
                     )
                 }
             } else {
-                // Tabs first, then the generate button beneath them, then search.
+                // Tabs first, then search.
                 item {
                     SegmentedTabs(
                         tabs = listOf(
@@ -141,14 +135,6 @@ fun AssistantSubjectAttendanceScreen(
                         ),
                         selectedIndex = tab,
                         onSelect = { tab = it },
-                    )
-                }
-                item {
-                    GlassButton(
-                        text = "Generiši QR",
-                        icon = Icons.Outlined.QrCode2,
-                        enabled = !state.busy,
-                        onClick = { generateOpen = true },
                     )
                 }
                 if (state.sessions.size > 6) {
@@ -183,7 +169,13 @@ fun AssistantSubjectAttendanceScreen(
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Prisustvo" }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        Row(
+            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Prisustvo" }, modifier = Modifier.weight(1f))
+            CircleIconButton(Icons.Outlined.Add, onClick = { generateOpen = true }, contentDescription = "Generiši QR")
+        }
     }
 
     GenerateQrSheet(
