@@ -109,13 +109,10 @@ export const getStudentFormViewContract = defineContract({
   path: "/:id/student-view",
   security: { type: "bearer", roles: ["student"] },
   requiredFeatures: [],
-  // Android-excluded (codegen limitation, not a behavior change): `formQuestionSchema.options`
-  // is `z.union([z.record(z.unknown()), z.array(z.unknown())])` (question options are
-  // intentionally dynamic — checkbox/radio/text shapes differ). The Kotlin generator can't
-  // represent this union and silently emits an empty placeholder class instead of failing the
-  // build, which would lose data at runtime. Android still calls this route via the
-  // hand-written TapizApi.studentFormView(); wiring it to a generated client is blocked until
-  // this is revisited.
+  // Student-only and not migrated to the generated client. Android already calls this via the
+  // hand-written TapizApi.studentFormView(); the assistant forms domain (this PR's scope) is on
+  // the SDK, the student fill-flow stays on TapizApi. (The old options-union codegen blocker is
+  // gone — options are now `string[]` — but migrating the student routes is out of scope here.)
   clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
   responses: {
@@ -185,7 +182,7 @@ export const listFormsForAssistantContract = defineContract({
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["forms"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: {
     200: { json: formSummaryListSchema },
@@ -202,7 +199,7 @@ export const createFormContract = defineContract({
   path: "/",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["forms"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createFormSchema, contentType: "application/json" },
   responses: {
     201: { json: createFormResultSchema },
@@ -220,7 +217,7 @@ export const getFormForAssistantContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["forms"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
   responses: {
     200: { json: formDetailSchema },
@@ -238,7 +235,7 @@ export const updateFormContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["forms"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: updateFormSchema, contentType: "application/json", params: formIdParamSchema },
   responses: {
     200: { json: formMessageResultSchema },
@@ -256,7 +253,7 @@ export const deleteFormContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["forms"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
   responses: {
     200: { json: formMessageResultSchema },
@@ -274,6 +271,10 @@ export const getFormResponsesContract = defineContract({
   path: "/:id/responses",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["forms"],
+  // Android-excluded by design (not the options union — that's fixed). The per-response
+  // `answers` map is `record<string, string | string[]>` (single- vs multi-choice answers
+  // genuinely differ in shape), which the Kotlin generator can't represent. Android reads
+  // raw responses via the hand-written TapizApi with a tolerant JsonElement model instead.
   clientTargets: ["typescript"],
   request: { params: formIdParamSchema },
   responses: {
@@ -292,7 +293,7 @@ export const getFormResponseStatsContract = defineContract({
   path: "/:id/response-stats",
   security: { type: "bearer", roles: ["assistant"] },
   requiredFeatures: ["forms"],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: formIdParamSchema },
   responses: {
     200: { json: formResponseStatsOrNullSchema },

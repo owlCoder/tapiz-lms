@@ -9,10 +9,7 @@ import rs.tapizlms.app.data.model.AssistantAttendanceRecord
 import rs.tapizlms.app.data.model.EnrollBulkRequest
 import rs.tapizlms.app.data.model.EnrollBulkResponse
 import rs.tapizlms.app.data.model.EnrollStudentRequest
-import rs.tapizlms.app.data.model.FormDetail
-import rs.tapizlms.app.data.model.FormResponseStats
 import rs.tapizlms.app.data.model.FormResponses
-import rs.tapizlms.app.data.model.FormSummary
 import rs.tapizlms.app.data.model.GenerateSessionRequest
 import rs.tapizlms.app.data.model.InvalidateSessionRequest
 import rs.tapizlms.app.data.model.ManualAttendanceRequest
@@ -68,16 +65,10 @@ interface AssistantApi {
     // scoreSheets()/scoreSheet()/setScoreCell() migrated to the generated ScoresheetApi — see
     // AssistantReadRepository.
 
-    // ---- Forms (read-only, gated 'forms') ----
-    @GET("forms")
-    suspend fun forms(): List<FormSummary>
-
-    @GET("forms/{id}")
-    suspend fun form(@Path("id") formId: Int): FormDetail
-
+    // ---- Forms (gated 'forms') ----
+    // Only the raw per-student responses stay here: their `answers` map is a genuine
+    // `string | string[]` union the generated client can't model. List/detail/stats/CRUD
+    // all go through the generated FormsApi (see AssistantReadRepository).
     @GET("forms/{id}/responses")
     suspend fun formResponses(@Path("id") formId: Int): FormResponses
-
-    @GET("forms/{id}/response-stats")
-    suspend fun formResponseStats(@Path("id") formId: Int): FormResponseStats
 }

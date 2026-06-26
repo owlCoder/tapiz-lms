@@ -94,9 +94,20 @@ fun AssistantSubjectAttendanceScreen(
         label = "attendanceBackdropBlur",
     )
 
-    val activeCount = remember(state.sessions) { state.sessions.count { it.isLive } }
+    // Ticking clock so a session that crosses its QR-expiry re-splits from "Aktivne" to
+    // "Zatvorene" in real time (isLive depends on the wall clock, not on state.sessions).
+    var nowTick by remember { mutableStateOf(0L) }
+    val anyLive = remember(state.sessions, nowTick) { state.sessions.any { it.isLive } }
+    LaunchedEffect(anyLive) {
+        while (anyLive) {
+            kotlinx.coroutines.delay(1000)
+            nowTick = System.currentTimeMillis()
+        }
+    }
+
+    val activeCount = remember(state.sessions, nowTick) { state.sessions.count { it.isLive } }
     val closedCount = state.sessions.size - activeCount
-    val visible = remember(state.sessions, tab, query) {
+    val visible = remember(state.sessions, tab, query, nowTick) {
         state.sessions
             .filter { (tab == 0) == it.isLive }
             .filter { s ->
@@ -191,6 +202,8 @@ fun AssistantSubjectAttendanceScreen(
     QrDisplaySheet(
         qr = state.activeQr,
         busy = state.busy,
+        subjectName = subjectName,
+        academicYear = academicYear,
         onDismiss = { vm.dismissQr() },
         onRotate = { vm.activeQrSessionId()?.let(vm::rotate) },
         onInvalidate = { vm.activeQrSessionId()?.let(vm::invalidate) },

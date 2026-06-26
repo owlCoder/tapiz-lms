@@ -68,7 +68,13 @@ All URIs are relative to */api*
 | *DocumentsApi* | [**documentMarkSharesSeen**](docs/DocumentsApi.md#documentmarksharesseen) | **POST** documents/shared/seen |  |
 | *DocumentsApi* | [**documentTree**](docs/DocumentsApi.md#documenttree) | **GET** documents/subject/{subjectId}/tree |  |
 | *DocumentsApi* | [**documentUnseenCount**](docs/DocumentsApi.md#documentunseencount) | **GET** documents/shared/unseen-count |  |
+| *FormsApi* | [**formCreate**](docs/FormsApi.md#formcreate) | **POST** forms |  |
+| *FormsApi* | [**formDelete**](docs/FormsApi.md#formdelete) | **DELETE** forms/{id} |  |
+| *FormsApi* | [**formGetForAssistant**](docs/FormsApi.md#formgetforassistant) | **GET** forms/{id} |  |
+| *FormsApi* | [**formGetResponseStats**](docs/FormsApi.md#formgetresponsestats) | **GET** forms/{id}/response-stats |  |
+| *FormsApi* | [**formListForAssistant**](docs/FormsApi.md#formlistforassistant) | **GET** forms |  |
 | *FormsApi* | [**formListOpenForSubject**](docs/FormsApi.md#formlistopenforsubject) | **GET** forms/subject/{subjectId}/open |  |
+| *FormsApi* | [**formUpdate**](docs/FormsApi.md#formupdate) | **PUT** forms/{id} |  |
 | *InstitutionsApi* | [**institutionListFacultiesByUniversity**](docs/InstitutionsApi.md#institutionlistfacultiesbyuniversity) | **GET** institutions/universities/{univId}/faculties |  |
 | *InstitutionsApi* | [**institutionListStudyProgramsByFaculty**](docs/InstitutionsApi.md#institutionliststudyprogramsbyfaculty) | **GET** institutions/faculties/{facId}/study-programs |  |
 | *InstitutionsApi* | [**institutionListUniversities**](docs/InstitutionsApi.md#institutionlistuniversities) | **GET** institutions/universities |  |
@@ -161,7 +167,17 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMine](docs/DocumentTree200ResponseMine.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineDocumentsInner](docs/DocumentTree200ResponseMineDocumentsInner.md)
  - [rs.tapizlms.sdk.generated.models.DocumentTree200ResponseMineFoldersInner](docs/DocumentTree200ResponseMineFoldersInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormCreate201Response](docs/FormCreate201Response.md)
+ - [rs.tapizlms.sdk.generated.models.FormCreateRequest](docs/FormCreateRequest.md)
+ - [rs.tapizlms.sdk.generated.models.FormCreateRequestQuestionsInner](docs/FormCreateRequestQuestionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetForAssistant200Response](docs/FormGetForAssistant200Response.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetForAssistant200ResponseQuestionsInner](docs/FormGetForAssistant200ResponseQuestionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetResponseStats200Response](docs/FormGetResponseStats200Response.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetResponseStats200ResponseQuestionsInner](docs/FormGetResponseStats200ResponseQuestionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormGetResponseStats200ResponseQuestionsInnerOptionsInner](docs/FormGetResponseStats200ResponseQuestionsInnerOptionsInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormListForAssistant200ResponseInner](docs/FormListForAssistant200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.FormListOpenForSubject200ResponseInner](docs/FormListOpenForSubject200ResponseInner.md)
+ - [rs.tapizlms.sdk.generated.models.FormUpdateRequest](docs/FormUpdateRequest.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListFacultiesByUniversity200ResponseInner](docs/InstitutionListFacultiesByUniversity200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListStudyProgramsByFaculty200ResponseInner](docs/InstitutionListStudyProgramsByFaculty200ResponseInner.md)
  - [rs.tapizlms.sdk.generated.models.InstitutionListUniversities200ResponseInner](docs/InstitutionListUniversities200ResponseInner.md)

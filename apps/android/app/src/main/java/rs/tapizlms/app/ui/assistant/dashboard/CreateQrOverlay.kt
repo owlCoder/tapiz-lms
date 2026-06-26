@@ -49,13 +49,31 @@ fun CreateQrOverlay(
     creating: Boolean,
     createdQr: QrSession?,
     busy: Boolean = false,
+    /** Subject whose QR is shown — drives the header title (predmet + akademska godina). */
+    qrSubject: Subject? = null,
     onCreate: (subjectId: Int, sessionNumber: Int?, sessionType: String?) -> Unit,
     onRotate: () -> Unit = {},
     onInvalidate: () -> Unit = {},
     onDismiss: () -> Unit,
 ) {
     var pendingClose by remember { mutableStateOf(false) }
-    SheetOverlay(visible = visible, title = "Kreiraj QR", onDismiss = onDismiss, heightFraction = null) {
+    // While a QR is on display, title the sheet with the subject + year and put the session
+    // type · number as the subtitle; otherwise it's the picker ("Kreiraj QR", no subtitle).
+    val showingQr = createdQr != null
+    val headerTitle = if (showingQr && qrSubject != null) {
+        listOfNotNull(qrSubject.name.ifBlank { null }, qrSubject.academicYear.ifBlank { null }).joinToString(" · ").ifBlank { "Sesija" }
+    } else {
+        "Kreiraj QR"
+    }
+    val headerSubtitle = if (showingQr) {
+        listOfNotNull(
+            createdQr?.sessionType?.ifBlank { null },
+            "Sesija ${createdQr?.sessionNumber}".takeIf { (createdQr?.sessionNumber ?: 0) > 0 },
+        ).joinToString(" · ").ifBlank { null }
+    } else {
+        null
+    }
+    SheetOverlay(visible = visible, title = headerTitle, subtitle = headerSubtitle, onDismiss = onDismiss, heightFraction = null) {
         val focus = LocalFocusManager.current
         val keyboard = LocalSoftwareKeyboardController.current
         var subject by remember(visible) { mutableStateOf<Subject?>(null) }
@@ -68,13 +86,6 @@ fun CreateQrOverlay(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (createdQr != null) {
-                Text(
-                    type ?: subject?.name.orEmpty(),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = AppColors.textPrimary,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
                 QrImage(dataUrl = createdQr.qrDataUrl)
                 QrCountdown(createdQr)
                 Text(

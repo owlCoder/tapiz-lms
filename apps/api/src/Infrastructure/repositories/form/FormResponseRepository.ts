@@ -37,7 +37,7 @@ export class FormResponseRepository implements IFormResponseRepository {
       return Ok({
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
-          options: (q.options as unknown[]) ?? [], position: q.position,
+          options: (q.options as string[]) ?? [], position: q.position,
         })),
         responses: responses.map(r => ({
           id: r.id, answers: normalizeAnswers(r.answers), submittedAt: r.submittedAt,

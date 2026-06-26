@@ -1,6 +1,7 @@
 
 
-export type QuestionOptions = Record<string, unknown> | unknown[];
+/** Choice labels for select/radio/checkbox questions; empty for free-text types. */
+export type QuestionOptions = string[];
 
 export interface FormQuestionDto {
   id: number;

@@ -10,7 +10,10 @@ const questionSchema = z.object({
   label: z.string().min(1),
   type: z.string().min(1),
   required: z.boolean(),
-  options: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown())]).optional(),
+  // Options are a plain list of choice labels (only select/radio/checkbox use them).
+  // Historically typed as a record|array union to match the jsonb default `{}`, but
+  // every stored value is a string array and the web client already types it `string[]`.
+  options: z.array(z.string()).optional(),
   position: z.number().int().optional(),
 });
 

@@ -30,7 +30,7 @@ export class FormPublicRepository implements IFormPublicRepository {
         subjectId: form.subject_id, permission: "view",
         questions: questions.map(q => ({
           id: q.id, label: q.label, type: q.type, required: q.required,
-          options: (q.options as unknown[]) ?? [], position: q.position,
+          options: (q.options as string[]) ?? [], position: q.position,
         })),
       });
     } catch {

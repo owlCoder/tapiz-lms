@@ -41,6 +41,8 @@ data class FormQuestion(
     val label: String = "",
     val type: String = "",
     val required: Boolean = false,
+    /** Choice labels for select/radio/checkbox; empty for free-text question types. */
+    val options: List<String> = emptyList(),
     val position: Int = 0,
 )
 

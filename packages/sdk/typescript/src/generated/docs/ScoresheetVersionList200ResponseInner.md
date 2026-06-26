@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [default to undefined]
 **label** | **string** |  | [default to undefined]
-**snapshot** | [**FormGetPublic200ResponseQuestionsInnerOptions**](FormGetPublic200ResponseQuestionsInnerOptions.md) |  | [default to undefined]
+**snapshot** | [**ScoresheetVersionList200ResponseInnerSnapshot**](ScoresheetVersionList200ResponseInnerSnapshot.md) |  | [default to undefined]
 **parentVersionId** | **number** |  | [optional] [default to undefined]
 **isFullSnapshot** | **boolean** |  | [default to undefined]
 **createdAt** | **string** |  | [default to undefined]

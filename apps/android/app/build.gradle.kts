@@ -22,13 +22,14 @@ android {
         applicationId = "rs.tapizlms.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "2.6.2"
+        versionCode = 10
+        versionName = "3.0.1"
 
-        // API base URL — TEMPORARILY pointed at the dev API to test the
-        // todo/office-hours assistant CRUD before switching back. Revert to
-        // "https://api.tapiz.site/api/" when done.
-        buildConfigField("String", "API_BASE_URL", "\"https://tapiz-api-dev.vercel.app/api/\"")
+        // API base URL — INTENTIONALLY pointed at the dev API for the internal test
+        // track (forms CRUD, sessions-by-type, QR overlay polish). This build is NOT
+        // for production. Switch back to "https://api.tapiz.site/api/" only when
+        // promoting a build to the public/production track.
+        buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
     }
 
     signingConfigs {

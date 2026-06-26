@@ -97,25 +97,28 @@ fun GenerateQrSheet(
 fun QrDisplaySheet(
     qr: rs.tapizlms.app.data.model.QrSession?,
     busy: Boolean,
+    subjectName: String = "",
+    academicYear: String = "",
     onDismiss: () -> Unit,
     onRotate: () -> Unit,
     onInvalidate: () -> Unit,
 ) {
     var pendingClose by remember { mutableStateOf(false) }
-    SheetOverlay(visible = qr != null, title = "QR kod", onDismiss = onDismiss, heightFraction = null) {
+    val headerTitle = listOfNotNull(subjectName.ifBlank { null }, academicYear.ifBlank { null })
+        .joinToString(" · ").ifBlank { "QR kod" }
+    val headerSubtitle = qr?.let {
+        listOfNotNull(
+            it.sessionType.ifBlank { null },
+            "Sesija ${it.sessionNumber}".takeIf { _ -> it.sessionNumber > 0 },
+        ).joinToString(" · ").ifBlank { null }
+    }
+    SheetOverlay(visible = qr != null, title = headerTitle, subtitle = headerSubtitle, onDismiss = onDismiss, heightFraction = null) {
         if (qr == null) return@SheetOverlay
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(
-                qr.sessionType.ifBlank { "Sesija ${qr.sessionNumber}" },
-                style = MaterialTheme.typography.titleMedium,
-                color = AppColors.textPrimary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-            )
             // Bigger QR: no extra horizontal inset so it fills the sheet width.
             QrImage(dataUrl = qr.qrDataUrl, modifier = Modifier.padding(horizontal = 20.dp))
             // Live countdown to expiry (web parity), driven by expiresAt/expiresInSeconds.

@@ -80,6 +80,10 @@ data class AssistantSubjectsUiState(
     val createdQr: QrSession? = null,
     /** Subject the active [createdQr] belongs to — needed for rotate/close. */
     val createdQrSubjectId: Int? = null,
+    /** Subject whose QR is on display, for the QR overlay's title (predmet + godina). */
+    val createdQrSubject: Subject? = null,
+    /** True when the QR overlay was opened from the live-sessions list, so Back returns there. */
+    val qrFromLiveList: Boolean = false,
     val qrBusy: Boolean = false,
     /** One-shot success message surfaced as a toast, then cleared. */
     val message: String? = null,
@@ -107,9 +111,31 @@ class AssistantSubjectsViewModel @Inject constructor(
     fun consumeMessage() = _state.update { it.copy(message = null) }
 
     // ── "Kreiraj QR" quick-create (dashboard) ─────────────────────────────────
-    fun openQrCreate() = _state.update { it.copy(qrCreateOpen = true, createdQr = null, createdQrSubjectId = null) }
+    fun openQrCreate() = _state.update {
+        it.copy(qrCreateOpen = true, createdQr = null, createdQrSubjectId = null, createdQrSubject = null, qrFromLiveList = false)
+    }
     fun closeQrCreate() = _state.update {
-        it.copy(qrCreateOpen = false, createdQr = null, createdQrSubjectId = null, qrCreating = false, qrBusy = false)
+        it.copy(
+            qrCreateOpen = false, createdQr = null, createdQrSubjectId = null, createdQrSubject = null,
+            qrFromLiveList = false, qrCreating = false, qrBusy = false,
+        )
+    }
+
+    /**
+     * Back from the QR overlay: if it was opened by tapping a live session, return to the
+     * live-sessions list instead of dismissing everything; otherwise just close.
+     */
+    fun backFromQr() {
+        if (_state.value.qrFromLiveList) {
+            _state.update {
+                it.copy(
+                    qrCreateOpen = false, createdQr = null, createdQrSubjectId = null, createdQrSubject = null,
+                    qrFromLiveList = false, qrBusy = false, liveSessionsOpen = true,
+                )
+            }
+        } else {
+            closeQrCreate()
+        }
     }
 
     /** Generates a session QR for the chosen subject and shows it in the overlay. */
@@ -117,7 +143,24 @@ class AssistantSubjectsViewModel @Inject constructor(
         _state.update { it.copy(qrCreating = true, error = null) }
         viewModelScope.launch {
             when (val r = attendanceRepo.generateSession(subjectId, sessionNumber, sessionType)) {
-                is Outcome.Success -> _state.update { it.copy(qrCreating = false, createdQr = r.data, createdQrSubjectId = subjectId, message = "QR kod kreiran") }
+                is Outcome.Success -> _state.update { s ->
+                    // Add the new session to the live list right away so the dashboard
+                    // count/strip reflect it without waiting for a manual refresh.
+                    val subject = s.active.firstOrNull { it.id == subjectId }
+                    val nextLive = if (subject != null && s.liveSessions.none { it.qr.sessionId == r.data.sessionId }) {
+                        s.liveSessions + LiveSession(subject, r.data)
+                    } else {
+                        s.liveSessions
+                    }
+                    s.copy(
+                        qrCreating = false,
+                        createdQr = r.data,
+                        createdQrSubjectId = subjectId,
+                        createdQrSubject = subject,
+                        liveSessions = nextLive,
+                        message = "QR kod kreiran",
+                    )
+                }
                 is Outcome.Failure -> _state.update { it.copy(qrCreating = false, error = r.message) }
             }
         }
@@ -230,9 +273,9 @@ class AssistantSubjectsViewModel @Inject constructor(
     }
 
     /**
-     * Resolves each subject's live QR session (best-effort) and keeps the first
-     * live one per subject, so the dashboard can both count them and let the
-     * assistant open any live QR without navigating into the subject.
+     * Resolves ALL live QR sessions per subject (best-effort) and flattens them, so a
+     * subject running several session types at once (e.g. Predavanja + Auditorne vežbe)
+     * shows one row per live session — the dashboard counts and lists each distinctly.
      */
     private suspend fun loadLiveSessions(subjects: List<Subject>) {
         if (subjects.isEmpty()) {
@@ -243,12 +286,27 @@ class AssistantSubjectsViewModel @Inject constructor(
             subjects.map { subject ->
                 async {
                     (attendanceRepo.activeSessions(subject.id) as? Outcome.Success)?.data
-                        ?.firstOrNull()
-                        ?.let { LiveSession(subject, it) }
+                        // Drop sessions whose QR window already elapsed — an expired QR isn't
+                        // scannable, so it shouldn't count as a live session (matches the web).
+                        ?.filter { rs.tapizlms.app.core.DateFormat.isFuture(it.expiresAt) }
+                        ?.map { LiveSession(subject, it) }
+                        .orEmpty()
                 }
             }.awaitAll()
-        }.filterNotNull()
+        }.flatten()
         _state.update { it.copy(liveSessions = live) }
+    }
+
+    /**
+     * Drops any live session whose QR window has elapsed. Called on a ticking clock from the
+     * dashboard so an expiring QR disappears from the count/strip/list in real time, without
+     * waiting for a manual refresh. No-op (no state churn) when nothing has expired.
+     */
+    fun pruneExpiredLiveSessions() {
+        _state.update { s ->
+            val kept = s.liveSessions.filter { rs.tapizlms.app.core.DateFormat.isFuture(it.qr.expiresAt) }
+            if (kept.size == s.liveSessions.size) s else s.copy(liveSessions = kept)
+        }
     }
 
     // ── Live-sessions picker (dashboard "N aktivnih sesija") ───────────────────
@@ -266,6 +324,8 @@ class AssistantSubjectsViewModel @Inject constructor(
             qrCreateOpen = true,
             createdQr = session.qr,
             createdQrSubjectId = session.subject.id,
+            createdQrSubject = session.subject,
+            qrFromLiveList = true,
         )
     }
 }
