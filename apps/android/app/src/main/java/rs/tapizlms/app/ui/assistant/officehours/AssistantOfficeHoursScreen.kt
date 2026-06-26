@@ -41,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -53,6 +54,7 @@ import rs.tapizlms.app.data.model.SlotFormInput
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.CircleIconButton
+import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
@@ -67,6 +69,7 @@ import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.theme.AppColors
+import rs.tapizlms.app.ui.theme.Motion
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -85,7 +88,16 @@ fun AssistantOfficeHoursScreen(
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
-    Box(Modifier.fillMaxSize()) {
+    // Frost the screen behind any open sheet — matches the command-palette /
+    // attendance overlay language so sheets don't float over sharp content.
+    val anySheetOpen = state.createOpen || state.selectedSlotForBookings != null || pendingDelete != null
+    val backdropBlur by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (anySheetOpen) 14.dp else 0.dp,
+        animationSpec = Motion.enterTween(200),
+        label = "officeHoursBackdropBlur",
+    )
+
+    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
@@ -140,19 +152,14 @@ fun AssistantOfficeHoursScreen(
         onDismiss = vm::closeBookings,
     )
 
-    pendingDelete?.let { slot ->
-        AlertDialog(
-            onDismissRequest = { pendingDelete = null },
-            title = { Text("Obriši termin?") },
-            text = { Text("Ova radnja se ne može opozvati. Studenti koji su prijavljeni gube rezervaciju.") },
-            confirmButton = {
-                TextButton(onClick = { vm.delete(slot); pendingDelete = null }) { Text("Obriši", color = AppColors.coral) }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Otkaži") }
-            },
-        )
-    }
+    DestructiveConfirmationOverlay(
+        visible = pendingDelete != null,
+        title = "Obriši termin?",
+        message = "Ova radnja se ne može opozvati. Studenti koji su prijavljeni gube rezervaciju.",
+        confirmText = "Obriši",
+        onConfirm = { pendingDelete?.let { vm.delete(it) }; pendingDelete = null },
+        onDismiss = { pendingDelete = null },
+    )
 }
 
 @Composable
@@ -216,7 +223,7 @@ private fun SlotFormSheet(
     onDismiss: () -> Unit,
     onSave: (SlotFormInput) -> Unit,
 ) {
-    SheetOverlay(visible = visible, title = if (editing != null) "Izmeni termin" else "Novi termin", onDismiss = onDismiss, heightFraction = 0.82f) {
+    SheetOverlay(visible = visible, title = if (editing != null) "Izmeni termin" else "Novi termin", onDismiss = onDismiss, heightFraction = null) {
         var subject by remember(editing?.id) { mutableStateOf(subjects.firstOrNull { it.id == editing?.subjectId }) }
         var startsAt by remember(editing?.id) { mutableStateOf<OffsetDateTime?>(editing?.startsAt?.let(::parseIso)) }
         var endsAt by remember(editing?.id) { mutableStateOf<OffsetDateTime?>(editing?.endsAt?.let(::parseIso)) }
