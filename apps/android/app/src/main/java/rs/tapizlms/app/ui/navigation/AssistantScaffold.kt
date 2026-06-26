@@ -110,12 +110,15 @@ internal fun AssistantScaffold(
 
     CompositionLocalProvider(LocalChromeHazeState provides chromeHazeState) {
       Box(modifier = Modifier.fillMaxSize()) {
+       // One blurred layer for the whole backdrop (content + header + nav bar) so
+       // opening an overlay blurs everything in a single smooth pass. Overlays
+       // render after this Box, outside the blur, staying crisp on the frosting.
+       Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
         NavHost(
             navController = navController,
             startDestination = Routes.A_DASHBOARD,
             modifier = Modifier
                 .fillMaxSize()
-                .blur(backdropBlur)
                 .then(if (showBar && currentRoute != Routes.A_DASHBOARD) Modifier.hazeSource(chromeHazeState) else Modifier),
             enterTransition = {
                 fadeIn(Motion.enterTween(Motion.Normal)) +
@@ -251,7 +254,7 @@ internal fun AssistantScaffold(
             ScaffoldTabPageHeader(
                 spec = it,
                 hazeState = chromeHazeState,
-                modifier = Modifier.align(Alignment.TopCenter).blur(backdropBlur),
+                modifier = Modifier.align(Alignment.TopCenter),
             )
         }
 
@@ -264,10 +267,10 @@ internal fun AssistantScaffold(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = 12.dp)
-                    .blur(backdropBlur),
+                    .padding(bottom = 12.dp),
             )
         }
+       }
 
         // Profile sheet (from the dashboard avatar): identity + account actions +
         // working logout. Sub-overlays render AFTER it so they stack on top and

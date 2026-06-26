@@ -135,7 +135,9 @@ fun AttendanceScreen(
                     Text("Nema podataka o prisustvu.", color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            else -> items(state.rows, key = { it.subject.id }) { row -> AttendanceRow(row) }
+            else -> items(state.rows, key = { it.subject.id }) { row ->
+                Box(Modifier.animateItem()) { AttendanceRow(row) }
+            }
         }
     }
     }

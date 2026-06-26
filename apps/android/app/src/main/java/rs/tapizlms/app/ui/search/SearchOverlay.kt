@@ -33,7 +33,7 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.CircularProgressIndicator
+import rs.tapizlms.app.ui.components.SkeletonList
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -174,9 +174,7 @@ fun SearchOverlay(
                                 }
                             }
                             state.loading && state.isEmpty -> item {
-                                Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
-                                    CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
-                                }
+                                SkeletonList(count = 4, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
                             }
                             state.error != null && state.isEmpty -> Unit
                             state.isEmpty -> item {
@@ -193,6 +191,7 @@ fun SearchOverlay(
                                             title = subject.name,
                                             subtitle = listOfNotNull(subject.code.ifBlank { null }, subject.academicYear.ifBlank { null }).joinToString(" · "),
                                             onClick = { keyboard?.hide(); onDismiss(); onOpenSubject(subject) },
+                                            modifier = Modifier.animateItem(),
                                         )
                                     }
                                 }
@@ -204,6 +203,7 @@ fun SearchOverlay(
                                             title = hit.title,
                                             subtitle = hit.subtitle,
                                             onClick = { keyboard?.hide(); onDismiss(); onOpenSubject(hit.subject) },
+                                            modifier = Modifier.animateItem(),
                                         )
                                     }
                                 }
@@ -233,9 +233,10 @@ private fun ResultRow(
     title: String,
     subtitle: String?,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickableNoRipple(onClick).padding(horizontal = 16.dp, vertical = 11.dp),
+        modifier = modifier.fillMaxWidth().clickableNoRipple(onClick).padding(horizontal = 16.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

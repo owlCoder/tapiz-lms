@@ -41,7 +41,7 @@ import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassButton
-import rs.tapizlms.app.ui.components.LoadingState
+import rs.tapizlms.app.ui.components.SkeletonLines
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.theme.AppColors
 
@@ -89,7 +89,7 @@ fun StudentScoresOverlay(
                 Spacer(Modifier.height(12.dp))
             }
             when {
-                loading -> LoadingState(Modifier.height(160.dp))
+                loading -> SkeletonLines(lines = 4, modifier = Modifier.padding(vertical = 8.dp))
                 scores.isEmpty() -> EmptyState(
                     "Nema poena",
                     "Ovaj student nije u tabelama poena ovog predmeta.",

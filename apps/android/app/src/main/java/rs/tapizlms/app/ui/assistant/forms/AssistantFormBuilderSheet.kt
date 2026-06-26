@@ -53,7 +53,7 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
-import rs.tapizlms.app.ui.components.LoadingState
+import rs.tapizlms.app.ui.components.SkeletonLines
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.theme.AppColors
 import java.time.Instant
@@ -107,7 +107,7 @@ fun FormBuilderSheet(
         heightFraction = null,
     ) {
         if (loadingDetail) {
-            Box(Modifier.fillMaxWidth().heightIn(min = 160.dp)) { LoadingState() }
+            SkeletonLines(lines = 5, modifier = Modifier.padding(vertical = 8.dp))
             return@SheetOverlay
         }
 

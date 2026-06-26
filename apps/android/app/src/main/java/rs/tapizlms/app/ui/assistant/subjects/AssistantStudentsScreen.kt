@@ -224,7 +224,7 @@ private fun YearFilterChips(years: List<Int>, selected: Int?, onSelect: (Int?) -
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item { FilterChip("Sve godine", active = selected == null, onClick = { onSelect(null) }) }
-        items(years) { y -> FilterChip(y.toString(), active = selected == y, onClick = { onSelect(y) }) }
+        items(years, key = { it }) { y -> FilterChip(y.toString(), active = selected == y, onClick = { onSelect(y) }) }
     }
 }
 

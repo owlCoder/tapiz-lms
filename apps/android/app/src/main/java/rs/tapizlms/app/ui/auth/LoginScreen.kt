@@ -10,19 +10,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +20,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.text.font.FontWeight
@@ -42,11 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.ui.components.ErrorBanner
-import rs.tapizlms.app.ui.components.TapizLogo
 import rs.tapizlms.app.ui.components.GlassButton
-import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassGhostButton
-import rs.tapizlms.app.ui.components.GlassSurface
 import rs.tapizlms.app.ui.components.GlassTextField
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import androidx.compose.material.icons.Icons
@@ -84,43 +69,12 @@ fun LoginScreen(
     )
 
   Box(Modifier.fillMaxSize()) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .blur(backdropBlur)
-            .verticalScroll(rememberScrollState())
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding()
-            .padding(horizontal = 24.dp, vertical = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Column(
-            modifier = Modifier.widthIn(max = 480.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+    Box(Modifier.fillMaxSize().blur(backdropBlur)) {
+        AuthScaffold(
+            title = "Tapiz",
+            subtitle = "Tvoj studentski prostor, na jednom mestu.",
         ) {
-            GlassSurface(modifier = Modifier.size(72.dp), shape = CircleShape) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    TapizLogo(size = 38.dp, tile = false)
-                }
-            }
-            Spacer(Modifier.height(18.dp))
-            Text(
-                "Tapiz",
-                style = MaterialTheme.typography.headlineLarge,
-                color = AppColors.textPrimary,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                "Tvoj studentski prostor, na jednom mestu.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = AppColors.textSecondary,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(32.dp))
-
-            GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(24.dp)) {
+            AuthFormCard {
                 if (state.twoFactorRequired) {
                     TwoFactorStep(
                         code = code,
