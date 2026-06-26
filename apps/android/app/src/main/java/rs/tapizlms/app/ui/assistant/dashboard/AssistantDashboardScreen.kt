@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,12 +62,14 @@ import rs.tapizlms.app.ui.assistant.subjects.DashboardOverview
 import rs.tapizlms.app.ui.assistant.subjects.SubjectTurnout
 import rs.tapizlms.app.ui.components.AttendanceGauge
 import rs.tapizlms.app.ui.components.ChartLegendRow
+import rs.tapizlms.app.ui.components.CircleIconButton
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.InlineSearchField
 import rs.tapizlms.app.ui.components.InitialsAvatar
 import rs.tapizlms.app.ui.components.LocalChromeHazeState
+import rs.tapizlms.app.ui.components.LocalToast
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
@@ -100,13 +103,19 @@ fun AssistantDashboardScreen(
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val toast = LocalToast.current
     val dashboardHazeState = LocalChromeHazeState.current ?: remember { HazeState() }
     val formsUnlocked = rs.tapizlms.app.ui.gating.LocalEntitlements.current.hasFeature(rs.tapizlms.app.data.model.FeatureKeys.FORMS)
     var query by remember { mutableStateOf("") }
+    var searchOpen by remember { mutableStateOf(false) }
 
-    LaunchedEffect(state.qrCreateOpen) {
-        onOverlayVisibilityChanged(state.qrCreateOpen)
+    androidx.activity.compose.BackHandler(enabled = searchOpen) { searchOpen = false }
+
+    val anyOverlayOpen = state.qrCreateOpen || state.liveSessionsOpen || searchOpen
+    LaunchedEffect(anyOverlayOpen) {
+        onOverlayVisibilityChanged(anyOverlayOpen)
     }
+    LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
     val filtered = remember(state.active, query) {
         if (query.isBlank()) state.active
@@ -118,7 +127,7 @@ fun AssistantDashboardScreen(
     }
 
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
-        targetValue = if (state.qrCreateOpen) 14.dp else 0.dp,
+        targetValue = if (anyOverlayOpen) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "dashboardOverlayBlur",
     )
@@ -156,14 +165,14 @@ fun AssistantDashboardScreen(
                         label = "Aktivne sesije",
                         accent = if (state.liveSessionCount > 0) AppColors.mint else AppColors.primary,
                         modifier = Modifier.weight(1f),
-                        onClick = onOpenAttendance.takeIf { state.liveSessionCount > 0 },
+                        onClick = vm::openLiveSessions.takeIf { state.liveSessionCount > 0 },
                     )
                 }
             }
 
             // Live QR sessions strip — only when something is happening right now.
             if (state.liveSessionCount > 0) {
-                item { LiveSessionsStrip(state.liveSessionCount, onClick = onOpenAttendance) }
+                item { LiveSessionsStrip(state.liveSessionCount, onClick = vm::openLiveSessions) }
             }
 
             // Aggregated attendance overview — the graphics hero (gauge + legend).
@@ -265,6 +274,8 @@ fun AssistantDashboardScreen(
                         maxLines = 1,
                     )
                     Spacer(Modifier.size(12.dp))
+                    CircleIconButton(Icons.Outlined.Search, onClick = { searchOpen = true }, contentDescription = "Pretraga")
+                    Spacer(Modifier.size(10.dp))
                     InitialsAvatar(name = displayName, onClick = onAvatar, size = 44.dp)
                 }
                 Text(todayLabel(), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
@@ -278,9 +289,79 @@ fun AssistantDashboardScreen(
         subjects = state.active,
         creating = state.qrCreating,
         createdQr = state.createdQr,
+        busy = state.qrBusy,
         onCreate = vm::createQr,
+        onRotate = vm::rotateQr,
+        onInvalidate = vm::closeQrSession,
         onDismiss = vm::closeQrCreate,
     )
+
+    // Live-sessions picker: tap a subject to open its rotating QR right here.
+    LiveSessionsOverlay(
+        visible = state.liveSessionsOpen,
+        sessions = state.liveSessions,
+        onPick = vm::showLiveSession,
+        onDismiss = vm::closeLiveSessions,
+    )
+
+    // Command-palette search over the assistant's subjects (student-parity look).
+    AssistantSearchOverlay(
+        visible = searchOpen,
+        subjects = state.active,
+        onOpenSubject = { searchOpen = false; onOpenSubject(it) },
+        onDismiss = { searchOpen = false },
+    )
+}
+
+@Composable
+private fun LiveSessionsOverlay(
+    visible: Boolean,
+    sessions: List<rs.tapizlms.app.ui.assistant.subjects.LiveSession>,
+    onPick: (rs.tapizlms.app.ui.assistant.subjects.LiveSession) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    rs.tapizlms.app.ui.components.SheetOverlay(
+        visible = visible,
+        title = "Aktivne sesije",
+        onDismiss = onDismiss,
+        heightFraction = null,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            if (sessions.isEmpty()) {
+                EmptyState("Nema aktivnih sesija", "Kreiraj QR da pokreneš sesiju.", icon = Icons.Outlined.QrCode2)
+            } else {
+                sessions.forEach { session ->
+                    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = { onPick(session) }) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.mint.copy(alpha = 0.16f)),
+                                contentAlignment = Alignment.Center,
+                            ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.mint, modifier = Modifier.size(20.dp)) }
+                            Column(Modifier.padding(start = 14.dp).weight(1f)) {
+                                Text(
+                                    session.subject.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = AppColors.textPrimary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                )
+                                Text(
+                                    session.qr.sessionType.ifBlank { "Sesija ${session.qr.sessionNumber}" },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = AppColors.textMuted,
+                                    maxLines = 1,
+                                )
+                            }
+                            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted)
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

@@ -205,9 +205,9 @@ fun AssistantStudentsScreen(
       StudentDetailSheet(student = detail, onDismiss = { detail = null })
       DestructiveConfirmationOverlay(
           visible = pendingUnenroll != null,
-          title = "Otpiši studenta?",
-          message = pendingUnenroll?.let { "${it.fullName} će biti otpisan/a sa ovog predmeta." }.orEmpty(),
-          confirmText = "Otpiši",
+          title = "Ispiši studenta?",
+          message = pendingUnenroll?.let { "${it.fullName} će biti ispisan/a sa ovog predmeta." }.orEmpty(),
+          confirmText = "Ispiši",
           onDismiss = { pendingUnenroll = null },
           onConfirm = {
               pendingUnenroll?.let { vm.unenroll(it.id) }

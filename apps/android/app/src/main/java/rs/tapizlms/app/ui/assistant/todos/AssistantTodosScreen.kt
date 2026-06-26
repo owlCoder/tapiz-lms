@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,6 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
@@ -47,6 +50,9 @@ import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassTextField
+import rs.tapizlms.app.ui.components.HelpButton
+import rs.tapizlms.app.ui.components.HelpTooltipOverlay
+import rs.tapizlms.app.ui.components.LocalToast
 import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.SkeletonList
@@ -61,6 +67,10 @@ fun AssistantTodosScreen(
 ) {
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
+    val toast = LocalToast.current
+    var showHelp by remember { mutableStateOf(false) }
+
+    LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
     Box(Modifier.fillMaxSize()) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
@@ -97,7 +107,21 @@ fun AssistantTodosScreen(
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(onBack = onBack, title = "Zadaci", subtitle = "Tvoja lična lista", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        Row(
+            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppTopBar(onBack = onBack, title = "Zadaci", subtitle = "Tvoja lična lista", modifier = Modifier.weight(1f))
+            HelpButton(onClick = { showHelp = true })
+        }
+
+        HelpTooltipOverlay(
+            visible = showHelp,
+            title = "Zadaci",
+            message = "Tvoja lična lista obaveza. Dodaj zadatak dugmetom ispod, dodirni kvadratić da ga označiš kao završen, ili tekst da ga izmeniš.",
+            onDismiss = { showHelp = false },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 
     CreateTodoSheet(

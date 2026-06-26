@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material3.Icon
@@ -40,6 +41,7 @@ import rs.tapizlms.app.data.model.StudentRef
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlms.app.ui.components.GlassButton
+import rs.tapizlms.app.ui.components.GlassDangerButton
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
@@ -99,10 +101,11 @@ fun QrDisplaySheet(
     onRotate: () -> Unit,
     onInvalidate: () -> Unit,
 ) {
+    var pendingClose by remember { mutableStateOf(false) }
     SheetOverlay(visible = qr != null, title = "QR kod", onDismiss = onDismiss, heightFraction = null) {
         if (qr == null) return@SheetOverlay
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -111,9 +114,10 @@ fun QrDisplaySheet(
                 style = MaterialTheme.typography.titleMedium,
                 color = AppColors.textPrimary,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             )
             // Bigger QR: no extra horizontal inset so it fills the sheet width.
-            QrImage(dataUrl = qr.qrDataUrl)
+            QrImage(dataUrl = qr.qrDataUrl, modifier = Modifier.padding(horizontal = 20.dp))
             // Live countdown to expiry (web parity), driven by expiresAt/expiresInSeconds.
             QrCountdown(qr)
             Text(
@@ -121,8 +125,12 @@ fun QrDisplaySheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textMuted,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            ) {
                 GlassGhostButton(
                     text = "Rotiraj",
                     icon = Icons.Outlined.Autorenew,
@@ -130,16 +138,27 @@ fun QrDisplaySheet(
                     onClick = onRotate,
                     modifier = Modifier.weight(1f),
                 )
-                GlassGhostButton(
+                GlassDangerButton(
                     text = "Zatvori sesiju",
-                    icon = Icons.Outlined.QrCode2,
+                    icon = Icons.Outlined.Close,
                     enabled = !busy,
-                    onClick = onInvalidate,
+                    onClick = { pendingClose = true },
                     modifier = Modifier.weight(1f),
                 )
             }
         }
     }
+    DestructiveConfirmationOverlay(
+        visible = pendingClose,
+        title = "Zatvoriti sesiju?",
+        message = "QR kod više neće važiti i studenti ga neće moći skenirati za evidentiranje prisustva.",
+        confirmText = "Zatvori sesiju",
+        onDismiss = { pendingClose = false },
+        onConfirm = {
+            pendingClose = false
+            onInvalidate()
+        },
+    )
 }
 
 /**
@@ -149,7 +168,7 @@ fun QrDisplaySheet(
  * once the window passes (the assistant rotates to refresh).
  */
 @Composable
-private fun QrCountdown(qr: rs.tapizlms.app.data.model.QrSession) {
+internal fun QrCountdown(qr: rs.tapizlms.app.data.model.QrSession) {
     val total = qr.expiresInSeconds.coerceAtLeast(1)
     val expiryMs = remember(qr.qrDataUrl) {
         runCatching { java.time.Instant.parse(qr.expiresAt).toEpochMilli() }.getOrNull()
@@ -169,7 +188,7 @@ private fun QrCountdown(qr: rs.tapizlms.app.data.model.QrSession) {
     val barColor = if (expired) AppColors.coral else AppColors.primary
 
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
