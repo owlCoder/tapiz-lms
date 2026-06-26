@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,15 +47,16 @@ import dev.chrisbanes.haze.hazeSource
 import rs.tapizlms.app.data.model.Todo
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.CircleIconButton
+import rs.tapizlms.app.ui.components.DismissibleNoticeBanner
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassTextField
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpTooltipOverlay
 import rs.tapizlms.app.ui.components.LocalToast
 import rs.tapizlms.app.ui.components.Refreshable
+import rs.tapizlms.app.ui.components.SegmentTab
+import rs.tapizlms.app.ui.components.SegmentedTabs
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.TopBarScrim
@@ -68,9 +71,14 @@ fun AssistantTodosScreen(
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
-    var showHelp by remember { mutableStateOf(false) }
+    var helpDismissed by rememberSaveable { mutableStateOf(false) }
+    var tab by rememberSaveable { mutableStateOf(0) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
+
+    val active = state.todos.filterNot { it.isDone }
+    val done = state.todos.filter { it.isDone }
+    val shown = if (tab == 0) active else done
 
     Box(Modifier.fillMaxSize()) {
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
@@ -81,27 +89,48 @@ fun AssistantTodosScreen(
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
 
+                if (!state.loading) {
+                    item("tabs") {
+                        SegmentedTabs(
+                            tabs = listOf(
+                                SegmentTab("U toku", Icons.Outlined.RadioButtonUnchecked, count = active.size),
+                                SegmentTab("Završeno", Icons.Outlined.CheckCircle, count = done.size),
+                            ),
+                            selectedIndex = tab,
+                            onSelect = { tab = it },
+                            modifier = Modifier.animateItem(),
+                        )
+                    }
+                }
+
+                if (!helpDismissed) {
+                    item("help") {
+                        DismissibleNoticeBanner(
+                            message = "Tvoja lična lista obaveza. Dodirni kvadratić da označiš zadatak završenim, ili tekst da ga izmeniš.",
+                            onDismiss = { helpDismissed = true },
+                            modifier = Modifier.animateItem(),
+                        )
+                    }
+                }
+
                 when {
                     state.loading -> item { SkeletonList(count = 4) }
-                    state.todos.isEmpty() -> item {
-                        EmptyState("Nema zadataka", "Dodaj prvi zadatak pomoću dugmeta ispod.", icon = Icons.Outlined.CheckCircle)
+                    shown.isEmpty() -> item("empty") {
+                        if (tab == 0) {
+                            EmptyState("Nema zadataka u toku", "Dodaj zadatak dugmetom u zaglavlju.", icon = Icons.Outlined.CheckCircle)
+                        } else {
+                            EmptyState("Nema završenih", "Završeni zadaci se pojavljuju ovde.", icon = Icons.Outlined.CheckCircle)
+                        }
                     }
-                    else -> items(state.todos, key = { it.id }) { todo ->
+                    else -> items(shown, key = { it.id }) { todo ->
                         TodoRow(
                             todo = todo,
                             onToggle = { vm.toggleDone(todo) },
                             onEdit = { content -> vm.editContent(todo.id, content) },
                             onDelete = { vm.delete(todo.id) },
+                            modifier = Modifier.animateItem(),
                         )
                     }
-                }
-
-                item {
-                    GlassButton(
-                        text = "Novi zadatak",
-                        icon = Icons.Outlined.Add,
-                        onClick = vm::openCreate,
-                    )
                 }
             }
         }
@@ -112,16 +141,8 @@ fun AssistantTodosScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppTopBar(onBack = onBack, title = "Zadaci", subtitle = "Tvoja lična lista", modifier = Modifier.weight(1f))
-            HelpButton(onClick = { showHelp = true })
+            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = "Novi zadatak")
         }
-
-        HelpTooltipOverlay(
-            visible = showHelp,
-            title = "Zadaci",
-            message = "Tvoja lična lista obaveza. Dodaj zadatak dugmetom ispod, dodirni kvadratić da ga označiš kao završen, ili tekst da ga izmeniš.",
-            onDismiss = { showHelp = false },
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
     }
 
     CreateTodoSheet(
@@ -138,11 +159,12 @@ private fun TodoRow(
     onToggle: () -> Unit,
     onEdit: (String) -> Unit,
     onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var editing by remember(todo.id) { mutableStateOf(false) }
     var draft by remember(todo.id) { mutableStateOf(todo.content) }
 
-    GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
+    GlassCard(modifier = modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
         if (editing) {
             Column {
                 GlassTextField(value = draft, onValueChange = { draft = it }, label = "Sadržaj zadatka")
