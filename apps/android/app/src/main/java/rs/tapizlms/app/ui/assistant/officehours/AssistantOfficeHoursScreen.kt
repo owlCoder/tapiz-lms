@@ -38,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +54,7 @@ import rs.tapizlms.app.data.model.SlotFormInput
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.ui.components.AppTopBar
 import rs.tapizlms.app.ui.components.CircleIconButton
+import rs.tapizlms.app.ui.components.DismissibleNoticeBanner
 import rs.tapizlms.app.ui.components.EmptyState
 import rs.tapizlms.app.ui.components.ErrorBanner
 import rs.tapizlms.app.ui.components.GlassButton
@@ -60,8 +62,6 @@ import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.GlassDropdown
 import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.GlassTextField
-import rs.tapizlms.app.ui.components.HelpButton
-import rs.tapizlms.app.ui.components.HelpTooltipOverlay
 import rs.tapizlms.app.ui.components.LoadingState
 import rs.tapizlms.app.ui.components.LocalToast
 import rs.tapizlms.app.ui.components.Refreshable
@@ -84,7 +84,7 @@ fun AssistantOfficeHoursScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
     var pendingDelete by remember { mutableStateOf<OfficeHoursSlot?>(null) }
-    var showHelp by remember { mutableStateOf(false) }
+    var helpDismissed by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
@@ -97,10 +97,20 @@ fun AssistantOfficeHoursScreen(
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
 
+                if (!helpDismissed) {
+                    item("help") {
+                        DismissibleNoticeBanner(
+                            message = "Zakazuj termine konsultacija za studente. Dodirni termin da vidiš ko se prijavio, ili ga izmeni/obriši ikonicama.",
+                            onDismiss = { helpDismissed = true },
+                            modifier = Modifier.animateItem(),
+                        )
+                    }
+                }
+
                 when {
                     state.loading -> item { SkeletonList(count = 4) }
                     state.slots.isEmpty() -> item {
-                        EmptyState("Nema termina", "Zakaži prvi termin konsultacija pomoću dugmeta ispod.", icon = Icons.Outlined.EventNote)
+                        EmptyState("Nema termina", "Zakaži prvi termin konsultacija dugmetom u zaglavlju.", icon = Icons.Outlined.EventNote)
                     }
                     else -> items(state.slots, key = { it.id }) { slot ->
                         SlotCard(
@@ -109,16 +119,9 @@ fun AssistantOfficeHoursScreen(
                             onClick = { vm.openBookings(slot) },
                             onEdit = { vm.openEdit(slot) },
                             onDelete = { pendingDelete = slot },
+                            modifier = Modifier.animateItem(),
                         )
                     }
-                }
-
-                item {
-                    GlassButton(
-                        text = "Novi termin",
-                        icon = Icons.Outlined.Add,
-                        onClick = vm::openCreate,
-                    )
                 }
             }
         }
@@ -129,16 +132,8 @@ fun AssistantOfficeHoursScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppTopBar(onBack = onBack, title = "Konsultacije", subtitle = "Termini i prijave", modifier = Modifier.weight(1f))
-            HelpButton(onClick = { showHelp = true })
+            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = "Novi termin")
         }
-
-        HelpTooltipOverlay(
-            visible = showHelp,
-            title = "Konsultacije",
-            message = "Zakazujte termine konsultacija za studente. Dodirnite termin da vidite ko se prijavio, ili ga izmenite/obrišite pomoću ikonica.",
-            onDismiss = { showHelp = false },
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
     }
 
     SlotFormSheet(
@@ -180,8 +175,9 @@ private fun SlotCard(
     onClick: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
+    GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
