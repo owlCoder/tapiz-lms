@@ -1,5 +1,6 @@
 package rs.tapizlms.app.ui.auth
 
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -27,8 +29,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -38,16 +42,20 @@ import androidx.compose.ui.Alignment
 import rs.tapizlms.app.ui.components.GlassCard
 import rs.tapizlms.app.ui.components.TapizLogo
 import rs.tapizlms.app.ui.theme.AppColors
+import rs.tapizlms.app.ui.theme.TapizColors
 
 /**
- * Shared auth page shell — the "split hero + form" layout: a branded hero panel
- * with a softly drifting accent glow on top, and the actual form on a card below.
- * Both login and register compose into this so the brand surface stays identical.
+ * Shared auth page shell — the "split hero + form" layout: a branded hero panel up
+ * top and the form on a card below, both floating over one full-screen **ambient**
+ * layer of softly drifting accent glows (top *and* bottom of the screen, so the
+ * space under the form isn't dead).
  *
- * The hero animation is a single, GPU-cheap radial gradient whose center drifts on
- * one infinite transition (no per-frame allocations beyond the brush) — deliberately
- * slow and subtle so it reads as "alive" without ever competing with the form or
- * tripping the `prefers-reduced-motion` spirit of the Soft / iOS language.
+ * Two design notes that matter:
+ *  - The glows use a **multi-stop** radial falloff (many low-alpha stops, not a hard
+ *    `color → transparent`), which kills the visible banding "stair-steps" that a
+ *    2-stop gradient shows on the pitch-black dark theme.
+ *  - It all animates on a **single** infinite transition (one phase value), so it's
+ *    "alive" without per-frame allocation churn — true to the Soft / iOS feel.
  */
 @Composable
 internal fun AuthScaffold(
@@ -56,81 +64,95 @@ internal fun AuthScaffold(
     heroCompact: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .imePadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        AuthHero(title = title, subtitle = subtitle, compact = heroCompact)
+    val c = AppColors
+    val transition = rememberInfiniteTransition(label = "authAmbient")
+    val drift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(9000, easing = LinearEasing), RepeatMode.Reverse),
+        label = "authDrift",
+    )
+
+    Box(modifier = Modifier.fillMaxSize().drawBehind { drawAuthAmbient(c, drift) }) {
         Column(
             modifier = Modifier
-                .widthIn(max = 520.dp)
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 24.dp)
-                .padding(top = 24.dp, bottom = 32.dp),
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .imePadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            content()
+            AuthHero(title = title, subtitle = subtitle, compact = heroCompact)
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 520.dp)
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 24.dp)
+                    .padding(top = 24.dp, bottom = 40.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                content()
+            }
         }
     }
+}
+
+/**
+ * Full-screen drifting brand glows. A soft top glow anchors the hero and a fainter
+ * bottom glow fills the space under the form. Each is a smooth many-stop radial so
+ * the falloff is gradient-clean on the dark theme.
+ */
+private fun DrawScope.drawAuthAmbient(c: TapizColors, drift: Float) {
+    val dark = c.isDark
+    val topAlpha = if (dark) 0.40f else 0.26f
+    val bottomAlpha = if (dark) 0.22f else 0.16f
+
+    // Top glow — slides gently across the upper third, behind the hero.
+    softGlow(
+        color = c.primaryBright,
+        center = Offset(size.width * (0.34f + 0.34f * drift), size.height * (0.12f + 0.05f * drift)),
+        radius = size.width * 0.95f,
+        peakAlpha = topAlpha,
+    )
+    // Bottom glow — opposite drift, fills under the form so it's not empty.
+    softGlow(
+        color = c.primary,
+        center = Offset(size.width * (0.74f - 0.40f * drift), size.height * (0.88f - 0.04f * drift)),
+        radius = size.width * 1.05f,
+        peakAlpha = bottomAlpha,
+    )
+}
+
+/**
+ * A banding-free radial glow: instead of two stops, ramp the alpha down across many
+ * stops with an ease-out shape so neighbouring bands differ by a tiny amount and the
+ * eye reads a smooth wash even on pure black.
+ */
+private fun DrawScope.softGlow(color: Color, center: Offset, radius: Float, peakAlpha: Float) {
+    val stops = arrayOf(
+        0.00f to color.copy(alpha = peakAlpha),
+        0.16f to color.copy(alpha = peakAlpha * 0.74f),
+        0.32f to color.copy(alpha = peakAlpha * 0.50f),
+        0.48f to color.copy(alpha = peakAlpha * 0.31f),
+        0.64f to color.copy(alpha = peakAlpha * 0.16f),
+        0.80f to color.copy(alpha = peakAlpha * 0.06f),
+        1.00f to Color.Transparent,
+    )
+    drawRect(
+        brush = Brush.radialGradient(colorStops = stops, center = center, radius = radius),
+        topLeft = Offset(center.x - radius, center.y - radius),
+        size = Size(radius * 2, radius * 2),
+    )
 }
 
 @Composable
 private fun AuthHero(title: String, subtitle: String, compact: Boolean) {
     val c = AppColors
-    // Slow drift of the glow center, looping smoothly back and forth.
-    val transition = rememberInfiniteTransition(label = "authHero")
-    val drift by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(7000, easing = androidx.compose.animation.core.LinearEasing), RepeatMode.Reverse),
-        label = "authHeroDrift",
-    )
-
-    val heroHeight = if (compact) 232.dp else 300.dp
-    val glowAlpha = if (c.isDark) 0.42f else 0.30f
+    val heroHeight = if (compact) 236.dp else 304.dp
+    val tileSize = if (compact) 60.dp else 74.dp
 
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(heroHeight)
-            .drawBehind {
-                // Base brand wash.
-                drawRect(
-                    Brush.verticalGradient(
-                        listOf(
-                            c.primary.copy(alpha = if (c.isDark) 0.16f else 0.12f),
-                            Color.Transparent,
-                        )
-                    )
-                )
-                // Drifting accent glow — center slides across the top third.
-                val cx = size.width * (0.30f + 0.40f * drift)
-                val cy = size.height * (0.34f + 0.10f * drift)
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(c.primaryBright.copy(alpha = glowAlpha), Color.Transparent),
-                        center = Offset(cx, cy),
-                        radius = size.width * 0.7f,
-                    ),
-                    radius = size.width * 0.7f,
-                    center = Offset(cx, cy),
-                )
-                // Faint second glow, opposite drift, for depth.
-                val cx2 = size.width * (0.78f - 0.34f * drift)
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(c.primary.copy(alpha = glowAlpha * 0.55f), Color.Transparent),
-                        center = Offset(cx2, size.height * 0.62f),
-                        radius = size.width * 0.55f,
-                    ),
-                    radius = size.width * 0.55f,
-                    center = Offset(cx2, size.height * 0.62f),
-                )
-            },
+        modifier = Modifier.fillMaxWidth().height(heroHeight),
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
@@ -143,14 +165,34 @@ private fun AuthHero(title: String, subtitle: String, compact: Boolean) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            // Brand glyph tile — the launcher-style cyan tile, given a soft ring.
-            Box(
-                modifier = Modifier
-                    .size(if (compact) 60.dp else 72.dp)
-                    .clip(RoundedCornerShape(if (compact) 18.dp else 22.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                TapizLogo(size = if (compact) 60.dp else 72.dp, tile = true)
+            // Brand glyph tile, lifted off the background by a soft halo behind it
+            // and finished with a hairline accent ring for a crisp, modern edge.
+            Box(contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .size(tileSize + 56.dp)
+                        .drawBehind {
+                            softGlow(
+                                color = c.primaryBright,
+                                center = Offset(size.width / 2f, size.height / 2f),
+                                radius = size.minDimension * 0.62f,
+                                peakAlpha = if (c.isDark) 0.55f else 0.34f,
+                            )
+                        },
+                )
+                Box(
+                    modifier = Modifier
+                        .size(tileSize)
+                        .clip(RoundedCornerShape(if (compact) 18.dp else 22.dp))
+                        .border(
+                            width = 1.dp,
+                            color = c.primary.copy(alpha = 0.45f),
+                            shape = RoundedCornerShape(if (compact) 18.dp else 22.dp),
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    TapizLogo(size = tileSize, tile = true)
+                }
             }
             Spacer(Modifier.height(20.dp))
             Text(
