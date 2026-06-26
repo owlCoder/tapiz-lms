@@ -44,9 +44,11 @@ import rs.tapizlms.app.ui.assistant.subjects.AssistantStudentsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
 import rs.tapizlms.app.ui.assistant.todos.AssistantTodosScreen
+import rs.tapizlms.app.ui.attendance.ScanSheetContent
 import rs.tapizlms.app.ui.auth.ChangePasswordOverlay
 import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.OfflineBanner
+import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.data.model.FeatureKeys
 import rs.tapizlms.app.ui.gating.UpsellSheet
 import rs.tapizlms.app.ui.settings.AboutScreen
@@ -81,17 +83,19 @@ internal fun AssistantScaffold(
     var changePasswordOpen by remember { mutableStateOf(false) }
     var securityOpen by remember { mutableStateOf(false) }
     var profileOpen by remember { mutableStateOf(false) }
+    var scanOpen by remember { mutableStateOf(false) }
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
     BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
+    BackHandler(enabled = scanOpen) { scanOpen = false }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
 
     // Soft blur on the content behind any open overlay (student-parity), animated
     // in/out so sheets float over a frosted backdrop (no-op below API 31).
     val backdropBlur by animateDpAsState(
-        targetValue = if (changePasswordOpen || securityOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "assistantBackdropBlur",
     )
@@ -149,6 +153,7 @@ internal fun AssistantScaffold(
             composable(Routes.A_SETTINGS) {
                 AssistantSettingsScreen(
                     onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
+                    onScanLogin = { scanOpen = true },
                 )
             }
 
@@ -288,6 +293,17 @@ internal fun AssistantScaffold(
         )
 
         UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
+
+        // QR scanner — bottom-sheet (shared with the student flow), used here for
+        // the tapiz.site web-login QR opened from Postavke.
+        SheetOverlay(
+            visible = scanOpen,
+            title = "QR skener",
+            onDismiss = { scanOpen = false },
+            heightFraction = null,
+        ) {
+            ScanSheetContent(onDone = { scanOpen = false })
+        }
 
         val online by rememberIsOnline()
         AnimatedVisibility(

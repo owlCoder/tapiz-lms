@@ -7,11 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.Icon
@@ -27,45 +27,77 @@ import rs.tapizlms.app.core.DateFormat
 import rs.tapizlms.app.data.repository.Entitlements
 import rs.tapizlms.app.ui.components.ChipTone
 import rs.tapizlms.app.ui.components.GlassCard
+import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.StatusChip
 import rs.tapizlms.app.ui.gating.planLabel
 import rs.tapizlms.app.ui.theme.AppColors
 
+/** Effective license status, derived once from [Entitlements] (web parity). */
+private fun effectiveStatus(entitlements: Entitlements): String {
+    val snapshot = entitlements.snapshot
+    val expiresIso = snapshot?.licenseExpiresAt ?: entitlements.planExpiresAt
+    val hasPaidPlan = entitlements.plan != "starter"
+    return snapshot?.status ?: if (hasPaidPlan && expiresIso != null) "active" else "none"
+}
+
 /**
- * Assistant-only license card: plan, status/validity, and the included features
- * for the effective plan — rendered entirely from already-resolved
- * [Entitlements] (no extra fetch). Mirrors §Faza 5 of the plan and the web
- * license summary.
+ * Compact license row for the settings list: plan + status chip + chevron. The full
+ * breakdown (validity, grace period, included features) opens in [LicenseDetailOverlay]
+ * so the settings page stays uncluttered.
  */
 @Composable
-fun LicenseCard(entitlements: Entitlements, modifier: Modifier = Modifier) {
+fun LicenseSummaryCard(entitlements: Entitlements, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val snapshot = entitlements.snapshot
-    // The "what's included" list mirrors the website's pricing copy for the
-    // effective plan (see PlanMarketing) rather than raw backend feature keys.
-    val features = rs.tapizlms.app.ui.gating.PlanMarketing.featuresFor(entitlements.plan)
+    val status = effectiveStatus(entitlements)
+    GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
+            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                Text(planLabel(entitlements.plan) + " plan", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
+                Text("Detalji licence", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+            }
+            if (snapshot?.isTrial == true) {
+                StatusChip("Probni", ChipTone.Info)
+                Spacer(Modifier.size(8.dp))
+            }
+            StatusChip(statusLabel(status), statusTone(status))
+            Icon(
+                Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = AppColors.textMuted,
+                modifier = Modifier.padding(start = 6.dp).size(20.dp),
+            )
+        }
+    }
+}
 
-    GlassCard(modifier = modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+/** Full license breakdown in a bottom-sheet — opened from [LicenseSummaryCard]. */
+@Composable
+fun LicenseDetailOverlay(entitlements: Entitlements, visible: Boolean, onDismiss: () -> Unit) {
+    val snapshot = entitlements.snapshot
+    val features = rs.tapizlms.app.ui.gating.PlanMarketing.featuresFor(entitlements.plan)
+    val status = effectiveStatus(entitlements)
+    val expiresIso = snapshot?.licenseExpiresAt ?: entitlements.planExpiresAt
+
+    SheetOverlay(visible = visible, title = "Licenca", onDismiss = onDismiss, heightFraction = null) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
                 Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                    Text("Licenca", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                    Text(planLabel(entitlements.plan) + " plan", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                    Text(planLabel(entitlements.plan) + " plan", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
                 }
                 if (snapshot?.isTrial == true) StatusChip("Probni", ChipTone.Info)
             }
 
-            // Status + validity. Web parity: the expiry falls back to the JWT's
-            // planExpiresAt when the snapshot has none, and a non-starter plan with
-            // a (future) expiry but no snapshot still reads as an active license
-            // instead of "Nema licence".
-            val expiresIso = snapshot?.licenseExpiresAt ?: entitlements.planExpiresAt
-            val hasPaidPlan = entitlements.plan != "starter"
-            val status = snapshot?.status
-                ?: if (hasPaidPlan && expiresIso != null) "active" else "none"
             Row(verticalAlignment = Alignment.CenterVertically) {
                 StatusChip(statusLabel(status), statusTone(status))
                 val expires = expiresIso?.let { DateFormat.date(it) }?.takeIf { it.isNotBlank() }
@@ -82,7 +114,6 @@ fun LicenseCard(entitlements: Entitlements, modifier: Modifier = Modifier) {
                 )
             }
 
-            // What's included — the marketing bullet list for this plan.
             Text("Uključeno", style = MaterialTheme.typography.titleSmall, color = AppColors.textSecondary, fontWeight = FontWeight.SemiBold)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 features.forEach { FeatureRow(it) }
