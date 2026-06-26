@@ -3,12 +3,8 @@ package rs.tapizlms.app.ui.attendance
 import rs.tapizlms.app.ui.theme.AppColors
 import rs.tapizlms.app.ui.theme.Motion
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -29,13 +25,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CenterFocusStrong
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.InsertChartOutlined
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,10 +46,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import kotlinx.coroutines.delay
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.ui.components.AttendanceDonut
@@ -131,6 +132,7 @@ fun AttendanceScreen(
                 when (current) {
                     AttendanceTab.Skener -> ScanHero(onScan = onScan)
                     AttendanceTab.Pregled -> Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        SectionHeader("Detalji", Icons.Outlined.InsertChartOutlined)
                         OverviewSummaryCard(
                             attended = attended,
                             missed = missed,
@@ -163,52 +165,49 @@ private enum class AttendanceTab { Skener, Pregled }
 /** Attendance ratio below this reads as "at risk" (coral) across the screen. */
 private const val RISK_THRESHOLD = 0.5f
 
+/** One step of the check-in walkthrough: an icon + a short label. */
+private data class ScanStep(val icon: ImageVector, val label: String)
+
+private val SCAN_STEPS = listOf(
+    ScanStep(Icons.Outlined.QrCodeScanner, "Otvori skener"),
+    ScanStep(Icons.Outlined.CenterFocusStrong, "Uperi na kod"),
+    ScanStep(Icons.Outlined.CheckCircle, "Zabeleženo"),
+)
+
 /**
- * Premium check-in hero (tab 1): a large gradient QR badge with a softly pulsing
- * halo ring, a bold heading, a 3-step "how it works" strip, and the prominent scan
- * CTA. This is the focal action of the screen, so it's given room to breathe.
+ * Check-in hero (tab 1): a clean static gradient QR badge, a bold heading, and an
+ * **animated** 3-step walkthrough that auto-advances through "Otvori skener →
+ * Uperi na kod → Zabeleženo" (each step lights up in turn), then the scan CTA.
  */
 @Composable
 private fun ScanHero(onScan: () -> Unit) {
     val c = AppColors
-    // Slow breathing pulse for the halo behind the QR badge.
-    val pulse = rememberInfiniteTransition(label = "scanPulse")
-    val scale by pulse.animateFloat(
-        initialValue = 0.92f,
-        targetValue = 1.12f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "scanPulseScale",
-    )
-    val glowAlpha by pulse.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.12f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "scanPulseAlpha",
-    )
+    // Auto-advance the highlighted step on a loop, so the row reads as a little
+    // walkthrough of how check-in works without the user touching anything.
+    var activeStep by remember { mutableStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1400)
+            activeStep = (activeStep + 1) % SCAN_STEPS.size
+        }
+    }
 
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // QR badge with a pulsing halo.
+            // Static QR badge — a soft halo ring + gradient tile (no pulsing).
             Box(contentAlignment = Alignment.Center) {
                 Box(
                     modifier = Modifier
-                        .size(150.dp)
-                        .graphicsLayer { scaleX = scale; scaleY = scale }
+                        .size(112.dp)
                         .clip(CircleShape)
-                        .background(c.primary.copy(alpha = glowAlpha)),
+                        .background(c.primary.copy(alpha = if (c.isDark) 0.14f else 0.10f)),
                 )
                 Box(
                     modifier = Modifier
-                        .size(108.dp)
-                        .clip(CircleShape)
-                        .background(c.primary.copy(alpha = if (c.isDark) 0.16f else 0.12f)),
-                )
-                Box(
-                    modifier = Modifier
-                        .size(84.dp)
+                        .size(86.dp)
                         .clip(RoundedCornerShape(26.dp))
                         .background(Brush.linearGradient(listOf(c.primaryBright, c.primary))),
                     contentAlignment = Alignment.Center,
@@ -228,14 +227,18 @@ private fun ScanHero(onScan: () -> Unit) {
             )
 
             Spacer(Modifier.height(20.dp))
-            // Three-step "how it works" strip.
+            // Animated 3-step walkthrough.
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                HowToStep("1", "Otvori skener", Modifier.weight(1f))
-                HowToStep("2", "Uperi na kod", Modifier.weight(1f))
-                HowToStep("3", "Gotovo ✓", Modifier.weight(1f))
+                SCAN_STEPS.forEachIndexed { i, step ->
+                    ScanStepCell(step = step, active = i == activeStep, modifier = Modifier.weight(1f))
+                    if (i < SCAN_STEPS.lastIndex) {
+                        StepConnector(active = activeStep > i)
+                    }
+                }
             }
 
             Spacer(Modifier.height(20.dp))
@@ -245,23 +248,71 @@ private fun ScanHero(onScan: () -> Unit) {
 }
 
 @Composable
-private fun HowToStep(num: String, label: String, modifier: Modifier = Modifier) {
+private fun ScanStepCell(step: ScanStep, active: Boolean, modifier: Modifier = Modifier) {
+    val c = AppColors
+    // Smoothly cross-fade the active highlight on the chip + label.
+    val chipColor by animateColorAsState(
+        targetValue = if (active) c.primary else c.cardSubtle,
+        animationSpec = Motion.enterTween(Motion.Normal),
+        label = "stepChip",
+    )
+    val iconTint by animateColorAsState(
+        targetValue = if (active) Color.White else c.textMuted,
+        animationSpec = Motion.enterTween(Motion.Normal),
+        label = "stepIcon",
+    )
+    val labelColor by animateColorAsState(
+        targetValue = if (active) c.textPrimary else c.textMuted,
+        animationSpec = Motion.enterTween(Motion.Normal),
+        label = "stepLabel",
+    )
+    val scale by animateFloatAsState(
+        targetValue = if (active) 1f else 0.9f,
+        animationSpec = Motion.spatialSpring(),
+        label = "stepScale",
+    )
+
     Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
-            .background(AppColors.cardSubtle)
-            .padding(vertical = 12.dp, horizontal = 8.dp),
+        modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         Box(
-            modifier = Modifier.size(26.dp).clip(CircleShape).background(AppColors.accentSoft),
+            modifier = Modifier
+                .size(38.dp)
+                .graphicsLayer { scaleX = scale; scaleY = scale }
+                .clip(RoundedCornerShape(13.dp))
+                .background(chipColor),
             contentAlignment = Alignment.Center,
         ) {
-            Text(num, style = MaterialTheme.typography.labelMedium, color = AppColors.primary, fontWeight = FontWeight.Bold)
+            Icon(step.icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
         }
-        Text(label, style = MaterialTheme.typography.labelSmall, color = AppColors.textSecondary, textAlign = TextAlign.Center, maxLines = 2)
+        Text(
+            step.label,
+            style = MaterialTheme.typography.labelSmall,
+            color = labelColor,
+            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+        )
     }
+}
+
+/** A short bar between two steps that fills with accent once the step is passed. */
+@Composable
+private fun StepConnector(active: Boolean) {
+    val color by animateColorAsState(
+        targetValue = if (active) AppColors.primary else AppColors.stroke,
+        animationSpec = Motion.enterTween(Motion.Normal),
+        label = "stepConnector",
+    )
+    Box(
+        modifier = Modifier
+            .padding(bottom = 22.dp)
+            .size(width = 14.dp, height = 2.dp)
+            .clip(RoundedCornerShape(50))
+            .background(color),
+    )
 }
 
 /** Tab-2 header: overall ring + counts on top, trend chart below. */
