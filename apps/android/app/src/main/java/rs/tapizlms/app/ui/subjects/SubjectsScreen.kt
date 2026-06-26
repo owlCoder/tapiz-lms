@@ -267,23 +267,22 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(
                     subject.name,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = AppColors.textPrimary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.SemiBold,
                 )
-                // Subtitle: year · smer (subject code intentionally omitted).
-                Text(
-                    listOfNotNull(
-                        subject.academicYear.ifBlank { null },
-                        subject.smer.ifBlank { null },
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                // Subtitle: academic year only (subject code & smer intentionally omitted).
+                subject.academicYear.ifBlank { null }?.let { year ->
+                    Text(
+                        year,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = AppColors.textMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             Spacer(Modifier.size(8.dp))
             if (subject.isActive) StatusChip("Aktivan", ChipTone.Success)

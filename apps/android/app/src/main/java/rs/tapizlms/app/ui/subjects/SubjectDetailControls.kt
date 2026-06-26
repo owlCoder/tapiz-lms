@@ -3,7 +3,9 @@
 package rs.tapizlms.app.ui.subjects
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -77,6 +79,7 @@ import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StatusChip
 import rs.tapizlms.app.ui.components.clickableNoRipple
 import rs.tapizlms.app.ui.theme.AppColors
+import rs.tapizlms.app.ui.theme.Motion
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
 @Composable
@@ -108,10 +111,19 @@ internal fun SubjectTabBar(
         tabs.forEach { t ->
             val active = t == selected
             val content = if (active) AppColors.primary else AppColors.textSecondary
-            // Icon inline with the label (same row), with breathing room between.
+            // The active tab expands to show its label; inactive tabs are icon-only.
+            // This is the same pattern as the bottom nav pill, and it guarantees the
+            // label never clips regardless of tab count or screen density (the old
+            // "icon + label in every cell" overflowed "Materijali"/"Konsultacije" on
+            // narrow / high-dpi devices).
+            val weight by animateFloatAsState(
+                targetValue = if (active) 1.7f else 1f,
+                animationSpec = Motion.tabPillSpring(),
+                label = "subjectTabWeight",
+            )
             Row(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(weight)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (active) AppColors.accentSoft else Color.Transparent)
                     .border(
@@ -130,14 +142,19 @@ internal fun SubjectTabBar(
                     tint = content,
                     modifier = Modifier.size(16.dp),
                 )
-                Spacer(Modifier.size(6.dp))
-                Text(
-                    t.label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = content,
-                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                    maxLines = 1,
-                )
+                AnimatedVisibility(visible = active) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Spacer(Modifier.size(6.dp))
+                        Text(
+                            t.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = content,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                }
             }
         }
     }

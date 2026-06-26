@@ -72,6 +72,7 @@ import rs.tapizlms.app.ui.components.GlassGhostButton
 import rs.tapizlms.app.ui.components.LocalToast
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.ui.components.SkeletonList
+import rs.tapizlms.app.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.theme.AppColors
 import rs.tapizlms.app.ui.theme.Motion
@@ -120,7 +121,9 @@ fun SubjectDetailScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .hazeSource(headerHazeState),
-            contentPadding = PaddingValues(top = 148.dp, bottom = 40.dp),
+            // Match the spacing under the sticky header used by the tab pages, so
+            // the gap between header and content is consistent across screens.
+            contentPadding = PaddingValues(top = stickyPageHeaderContentTopPadding(), bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (!state.loading) {

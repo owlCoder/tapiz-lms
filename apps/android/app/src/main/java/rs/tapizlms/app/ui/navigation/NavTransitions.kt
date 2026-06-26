@@ -16,32 +16,34 @@ import rs.tapizlms.app.ui.theme.Motion
  * so navigation feels identical everywhere — and, crucially, so **going back**
  * actually animates: the screen slides back off to the right instead of cutting.
  *
- * Forward (push): incoming slides in from the right while the screen underneath
- * parallaxes slightly left. Back (pop): the mirror — the top screen slides out to
- * the right and the one underneath eases back from its parallax. All on the slower
- * emphasized curves so it reads soft, not snappy.
+ * Important nuance: these screens are **translucent** (they share one
+ * [GradientBackground] underneath rather than painting an opaque surface). A long
+ * slide would let the outgoing screen's text show *through* the incoming one for a
+ * moment ("ghosting" on back). So the OUTGOING screen always **fades out quickly**
+ * (it's gone before it has slid far), while the INCOMING screen leads with its own
+ * fade — the slide is just flavour on top, not what hides the old content.
  */
-private const val ParallaxDivisor = 5  // how far the underlying screen drifts (1/5 of width)
+private const val ParallaxDivisor = 6  // how far the underlying screen drifts (1/6 of width)
 
-/** Push: detail enters from the right. */
+/** Push: detail enters from the right and fades in. */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailEnter(): EnterTransition =
-    slideInHorizontally(Motion.enterTween(Motion.Slow)) { it } +
-        fadeIn(Motion.enterTween(Motion.Slow))
+    slideInHorizontally(Motion.enterTween(Motion.Normal)) { it } +
+        fadeIn(Motion.enterTween(Motion.Fast))
 
-/** Push: the screen left behind drifts left a touch (parallax depth). */
+/** Push: the screen left behind drifts left a touch and fades out fast. */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailExit(): ExitTransition =
-    slideOutHorizontally(Motion.enterTween(Motion.Slow)) { -it / ParallaxDivisor } +
-        fadeOut(Motion.exitTween(Motion.Normal))
+    slideOutHorizontally(Motion.enterTween(Motion.Normal)) { -it / ParallaxDivisor } +
+        fadeOut(Motion.exitTween(Motion.Fast))
 
-/** Pop: the revealed screen eases back from its parallax offset. */
+/** Pop: the revealed screen eases back from its parallax offset, leading with a fade. */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailPopEnter(): EnterTransition =
-    slideInHorizontally(Motion.enterTween(Motion.Slow)) { -it / ParallaxDivisor } +
-        fadeIn(Motion.enterTween(Motion.Slow))
+    slideInHorizontally(Motion.enterTween(Motion.Normal)) { -it / ParallaxDivisor } +
+        fadeIn(Motion.enterTween(Motion.Fast))
 
-/** Pop: the top screen slides back out to the right — the back animation. */
+/** Pop: the top screen slides back out to the right and fades out fast (no ghosting). */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.detailPopExit(): ExitTransition =
-    slideOutHorizontally(Motion.exitTween(Motion.Slow)) { it } +
-        fadeOut(Motion.exitTween(Motion.Slow))
+    slideOutHorizontally(Motion.exitTween(Motion.Normal)) { it } +
+        fadeOut(Motion.exitTween(Motion.Fast))
 
 /** Tab switch: gentle cross-fade + slight upward rise (no horizontal slide). */
 fun AnimatedContentTransitionScope<NavBackStackEntry>.tabEnter(): EnterTransition =
