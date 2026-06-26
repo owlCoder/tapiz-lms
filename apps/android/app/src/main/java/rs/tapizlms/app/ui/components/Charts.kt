@@ -29,7 +29,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -251,6 +253,100 @@ fun StackedAttendanceBar(
                         .clip(RoundedCornerShape(50))
                         .background(c.coral),
                 )
+            }
+        }
+    }
+}
+
+/**
+ * Smooth animated area + line "trend" chart over a series of 0..1 values (e.g. each
+ * subject's attendance ratio). Draws a Catmull-Rom-smoothed primary stroke with a
+ * soft gradient fill underneath, a faint baseline grid, and a dot on each point —
+ * the "fancy" header for the per-subject attendance overview. Animates from a flat
+ * baseline on first composition / data change.
+ */
+@Composable
+fun AttendanceTrendChart(
+    values: List<Float>,
+    modifier: Modifier = Modifier,
+    height: Dp = 132.dp,
+) {
+    val c = AppColors
+    val pts = values.map { it.coerceIn(0f, 1f) }
+    val reveal = remember(pts) { Animatable(0f) }
+    LaunchedEffect(pts) {
+        reveal.snapTo(0f)
+        if (pts.isNotEmpty()) reveal.animateTo(1f, tween(durationMillis = 1000, easing = FastOutSlowInEasing))
+    }
+
+    Canvas(modifier = modifier.fillMaxWidth().height(height)) {
+        if (pts.isEmpty()) return@Canvas
+        val w = size.width
+        val h = size.height
+        val padTop = 10f
+        val padBottom = 8f
+        val usableH = h - padTop - padBottom
+
+        // Faint horizontal grid lines (0 / 50 / 100%).
+        listOf(0f, 0.5f, 1f).forEach { g ->
+            val y = padTop + usableH * (1f - g)
+            drawLine(
+                color = c.stroke.copy(alpha = 0.5f),
+                start = Offset(0f, y),
+                end = Offset(w, y),
+                strokeWidth = 1f,
+            )
+        }
+
+        // X positions: spread points across the width (single point centres).
+        val n = pts.size
+        fun px(i: Int): Float = if (n == 1) w / 2f else w * (i / (n - 1f))
+        fun py(v: Float): Float = padTop + usableH * (1f - v * reveal.value)
+
+        val points = pts.mapIndexed { i, v -> Offset(px(i), py(v)) }
+
+        // Build a smoothed path (Catmull-Rom → cubic bezier) for the line.
+        val linePath = Path().apply {
+            moveTo(points.first().x, points.first().y)
+            for (i in 0 until points.size - 1) {
+                val p0 = points[if (i == 0) i else i - 1]
+                val p1 = points[i]
+                val p2 = points[i + 1]
+                val p3 = points[if (i + 2 < points.size) i + 2 else i + 1]
+                val c1 = Offset(p1.x + (p2.x - p0.x) / 6f, p1.y + (p2.y - p0.y) / 6f)
+                val c2 = Offset(p2.x - (p3.x - p1.x) / 6f, p2.y - (p3.y - p1.y) / 6f)
+                cubicTo(c1.x, c1.y, c2.x, c2.y, p2.x, p2.y)
+            }
+        }
+
+        // Area fill under the line (gradient fading to transparent).
+        val areaPath = Path().apply {
+            addPath(linePath)
+            lineTo(points.last().x, h)
+            lineTo(points.first().x, h)
+            close()
+        }
+        drawPath(
+            path = areaPath,
+            brush = Brush.verticalGradient(
+                colors = listOf(c.primary.copy(alpha = 0.28f), c.primary.copy(alpha = 0.02f)),
+                startY = padTop,
+                endY = h,
+            ),
+        )
+
+        // The line itself.
+        drawPath(
+            path = linePath,
+            color = c.primary,
+            style = Stroke(width = 3f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+        )
+
+        // Point dots (filled with a ring) — only when there's room (≤ ~8 points).
+        if (n <= 8) {
+            points.forEach { p ->
+                drawCircle(color = c.surfaceSolid, radius = 5f, center = p)
+                drawCircle(color = c.primary, radius = 3f, center = p)
             }
         }
     }
