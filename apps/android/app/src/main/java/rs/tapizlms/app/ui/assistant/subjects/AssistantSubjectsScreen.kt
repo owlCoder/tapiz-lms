@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlms.app.data.model.Subject
 import rs.tapizlms.app.ui.components.ChipTone
@@ -59,6 +60,14 @@ fun AssistantSubjectsScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var handledInitialResume by rememberSaveable { mutableStateOf(false) }
+
+    // Refresh on return so an archive/activate done in the detail screen is
+    // reflected here immediately (the list otherwise only loads once on init).
+    LifecycleResumeEffect(Unit) {
+        if (handledInitialResume) vm.refresh() else handledInitialResume = true
+        onPauseOrDispose { }
+    }
     var query by remember { mutableStateOf("") }
     val showArchived = tab == 1
     val list = if (showArchived) state.archived else state.active

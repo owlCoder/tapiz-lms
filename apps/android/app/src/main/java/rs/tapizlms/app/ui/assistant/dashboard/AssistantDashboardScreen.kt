@@ -144,6 +144,13 @@ fun AssistantDashboardScreen(
 
             state.error?.let { item { ErrorBanner(it) } }
 
+            // While the dashboard loads, show one full-page skeleton (not a
+            // half-built layout) so the whole screen settles in together.
+            if (state.loading) {
+                item { SkeletonList(count = 6) }
+                return@LazyColumn
+            }
+
             // Attendance KPI pills — headline turnout + live sessions, both tied to
             // the real stats (replace the old subject-count cards up top).
             item {
@@ -173,30 +180,13 @@ fun AssistantDashboardScreen(
             // instead of leaving an empty gap below the KPIs.
             if (state.liveSessionCount > 0) {
                 item { LiveSessionsStrip(state.liveSessionCount, onClick = vm::openLiveSessions) }
-            } else if (!state.loading) {
+            } else {
                 item { StartSessionCta(onClick = vm::openQrCreate) }
             }
 
-            // Aggregated attendance overview — the graphics hero (gauge + legend).
-            item { OverviewSection(state.overview) }
-
-            // Top subjects by turnout — per-subject comparison bars.
-            val top = state.overview.topSubjects
-            if (!state.overview.loading && !state.overview.locked && top.isNotEmpty()) {
-                item { SectionHeader("Najaktivniji predmeti", Icons.Outlined.Insights, modifier = Modifier.fillMaxWidth()) }
-                item {
-                    GlassCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            top.forEach { t -> SubjectTurnoutRow(t, onClick = { onOpenSubject(t.subject) }) }
-                        }
-                    }
-                }
-            }
-
+            // Quick actions first — the assistant's main tools sit right under the
+            // live-session row rather than below the stats.
             item { SectionHeader("Brze prečice", Icons.Outlined.Bolt, modifier = Modifier.fillMaxWidth()) }
-
-            // Compact 2×2 shortcuts keep labels readable while taking roughly a
-            // third of the vertical space used by the former icon-over-text tiles.
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -212,6 +202,23 @@ fun AssistantDashboardScreen(
                             if (formsUnlocked) onOpenForms() else onFormsLocked()
                         }
                         CompactQuickAction("Postavke", Icons.Outlined.Settings, Modifier.weight(1f), onOpenSettings)
+                    }
+                }
+            }
+
+            // Aggregated attendance overview — the graphics hero (gauge + legend).
+            item { SectionHeader("Pregled", Icons.Outlined.Insights, modifier = Modifier.fillMaxWidth()) }
+            item { OverviewSection(state.overview) }
+
+            // Top subjects by turnout — per-subject comparison bars.
+            val top = state.overview.topSubjects
+            if (!state.overview.loading && !state.overview.locked && top.isNotEmpty()) {
+                item { SectionHeader("Najaktivniji predmeti", Icons.Outlined.BarChart, modifier = Modifier.fillMaxWidth()) }
+                item {
+                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            top.forEach { t -> SubjectTurnoutRow(t, onClick = { onOpenSubject(t.subject) }) }
+                        }
                     }
                 }
             }

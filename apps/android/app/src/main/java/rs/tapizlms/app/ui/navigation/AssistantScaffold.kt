@@ -40,6 +40,7 @@ import rs.tapizlms.app.ui.assistant.forms.AssistantFormsScreen
 import rs.tapizlms.app.ui.assistant.officehours.AssistantOfficeHoursScreen
 import rs.tapizlms.app.ui.assistant.settings.AssistantProfileOverlay
 import rs.tapizlms.app.ui.assistant.settings.AssistantSettingsScreen
+import rs.tapizlms.app.ui.assistant.settings.LicenseDetailOverlay
 import rs.tapizlms.app.ui.assistant.subjects.AssistantStudentsScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectDetailScreen
 import rs.tapizlms.app.ui.assistant.subjects.AssistantSubjectsScreen
@@ -50,6 +51,7 @@ import rs.tapizlms.app.ui.components.LocalChromeHazeState
 import rs.tapizlms.app.ui.components.OfflineBanner
 import rs.tapizlms.app.ui.components.SheetOverlay
 import rs.tapizlms.app.data.model.FeatureKeys
+import rs.tapizlms.app.ui.gating.LocalEntitlements
 import rs.tapizlms.app.ui.gating.UpsellSheet
 import rs.tapizlms.app.ui.settings.AboutScreen
 import rs.tapizlms.app.ui.settings.SecurityOverlay
@@ -84,18 +86,20 @@ internal fun AssistantScaffold(
     var securityOpen by remember { mutableStateOf(false) }
     var profileOpen by remember { mutableStateOf(false) }
     var scanOpen by remember { mutableStateOf(false) }
+    var licenseOpen by remember { mutableStateOf(false) }
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
     BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
     BackHandler(enabled = scanOpen) { scanOpen = false }
+    BackHandler(enabled = licenseOpen) { licenseOpen = false }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
 
     // Soft blur on the content behind any open overlay (student-parity), animated
     // in/out so sheets float over a frosted backdrop (no-op below API 31).
     val backdropBlur by animateDpAsState(
-        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || licenseOpen || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "assistantBackdropBlur",
     )
@@ -154,6 +158,7 @@ internal fun AssistantScaffold(
                 AssistantSettingsScreen(
                     onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
                     onScanLogin = { scanOpen = true },
+                    onOpenLicense = { licenseOpen = true },
                 )
             }
 
@@ -304,6 +309,14 @@ internal fun AssistantScaffold(
         ) {
             ScanSheetContent(onDone = { scanOpen = false })
         }
+
+        // License detail bottom-sheet (opened from Postavke) — rendered here so it
+        // floats over the shared blurred backdrop like the other overlays.
+        LicenseDetailOverlay(
+            entitlements = LocalEntitlements.current,
+            visible = licenseOpen,
+            onDismiss = { licenseOpen = false },
+        )
 
         val online by rememberIsOnline()
         AnimatedVisibility(
