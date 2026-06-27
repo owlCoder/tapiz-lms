@@ -46,7 +46,16 @@ private data class Release(val version: String, val date: String, val current: B
 
 private val releases = listOf(
     Release(
-        version = "3.0.3", date = "2026-06-26", current = true,
+        version = "3.0.4", date = "2026-06-26", current = true,
+        changes = listOf(
+            "Asistent: detalji licence kao zatamnjeni panel",
+            "Asistent: lista predmeta se osvežava po povratku",
+            "Asistent: preuređena početna sa brzim akcijama na vrhu",
+            "Skeleton učitavanje za celu početnu asistenta",
+        ),
+    ),
+    Release(
+        version = "3.0.3", date = "2026-06-26", current = false,
         changes = listOf(
             "Prisustvo: novi izgled sa Skeniraj i Pregled tabovima",
             "Početna: prisustvo po predmetu sa animiranim trakama",
