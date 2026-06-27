@@ -248,5 +248,3 @@ export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
     </>
   );
 }
-
-
