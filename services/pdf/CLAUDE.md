@@ -6,7 +6,7 @@ Small TypeScript Hono service.
 - Validate external input with Zod where schemas exist; add route-local schema if input is unsafe and missing validation.
 - Keep generators/templates/helpers focused and named by output/use case.
 - No `any` for request payloads.
-- Do not change request/response contract without checking callers in `tapiz-rest-api` and `tapiz-reactjs-ui`.
+- Do not change request/response contract without checking callers in `tapiz-lms/apps/api` and `tapiz-lms/apps/web`.
 - Do not expose technical error details to users.
 - Prefer small targeted edits over broad rewrites.
 
