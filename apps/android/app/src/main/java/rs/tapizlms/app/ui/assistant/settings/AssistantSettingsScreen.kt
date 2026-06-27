@@ -10,9 +10,6 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.WorkspacePremium
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,13 +34,12 @@ import rs.tapizlms.app.ui.theme.ThemeViewModel
 fun AssistantSettingsScreen(
     onOpenAbout: () -> Unit,
     onScanLogin: () -> Unit,
+    onOpenLicense: () -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     val entitlements = LocalEntitlements.current
-    // License detail lives in a bottom-sheet (less clutter on the settings page).
-    var licenseDetailOpen by remember { mutableStateOf(false) }
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
@@ -66,19 +62,14 @@ fun AssistantSettingsScreen(
             )
         }
 
-        // License (assistant-only) — summary row; full details open in a sheet.
+        // License (assistant-only) — summary row; full details open in a sheet
+        // (rendered by the scaffold so it gets the shared blurred backdrop).
         item { SectionHeader("Licenca", Icons.Outlined.WorkspacePremium) }
-        item { LicenseSummaryCard(entitlements, onClick = { licenseDetailOpen = true }) }
+        item { LicenseSummaryCard(entitlements, onClick = onOpenLicense) }
 
         // More.
         item { SectionHeader("Više", Icons.Outlined.Info) }
         item { SettingsNavRow(Icons.Outlined.Info, "O aplikaciji", "Verzija i informacije", onOpenAbout) }
     }
-
-    LicenseDetailOverlay(
-        entitlements = entitlements,
-        visible = licenseDetailOpen,
-        onDismiss = { licenseDetailOpen = false },
-    )
     }
 }
