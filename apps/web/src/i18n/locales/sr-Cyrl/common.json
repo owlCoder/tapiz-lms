@@ -57,9 +57,9 @@
     "super_admin": "Супер Админ",
     "faculty_manager": "Менаџер",
     "badge_student": "СТУДЕНТ",
-    "badge_assistant": "АСИСТЕНТ",
+    "badge_assistant": "НАСТАВНО ОСОБЉЕ",
     "badge_manager": "МЕНАЏЕР",
-    "badge_super_admin": "СУПЕР АДМИН"
+    "badge_super_admin": "АДМИНИСТРАТОР"
   },
   "sidebar": {
     "logout": "Одјава",
