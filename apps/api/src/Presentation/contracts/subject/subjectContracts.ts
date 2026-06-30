@@ -5,11 +5,11 @@ import {
   createSubjectSchema, updateSubjectSchema, reorderSchema,
   enrollStudentSchema, enrollStudentsBulkSchema, addAssistantSchema,
   subjectIdParamSchema, idParamSchema, subjectStudentParamSchema,
-  subjectAssistantParamSchema, availableStudentsQuerySchema,
+  subjectAssistantParamSchema, availableStudentsQuerySchema, enrolledStudentsQuerySchema,
 } from "../../schemas/subjectSchemas";
 import {
   subjectListSchema, subjectSchema, subjectStudentEnrollmentListSchema,
-  availableStudentsPageSchema, subjectAssistantDtoListSchema, subjectMessageSchema,
+  availableStudentsPageSchema, enrolledStudentsPageSchema, subjectAssistantDtoListSchema, subjectMessageSchema,
 } from "./subjectResponses";
 
 export const subjectGetAllContract = defineContract({
@@ -270,6 +270,23 @@ export const subjectGetStudentsContract = defineContract({
   },
 });
 
+export const subjectGetStudentsPagedContract = defineContract({
+  operationId: "subjectGetStudentsPaged",
+  tags: ["subjects"],
+  method: "get",
+  path: "/:id/students/paged",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: idParamSchema, query: enrolledStudentsQuerySchema },
+  responses: {
+    200: { json: enrolledStudentsPageSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const subjectEnrollStudentContract = defineContract({
   operationId: "subjectEnrollStudent",
   tags: ["subjects"],
@@ -401,6 +418,7 @@ export const subjectContractManifest = defineContractRouter({
     subjectUpdateContract,
     subjectDeactivateContract,
     subjectGetStudentsContract,
+    subjectGetStudentsPagedContract,
     subjectEnrollStudentContract,
     subjectEnrollStudentsBulkContract,
     subjectUnenrollStudentContract,

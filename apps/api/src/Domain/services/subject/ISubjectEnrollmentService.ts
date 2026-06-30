@@ -8,6 +8,7 @@ import { StudentAvailabilityFiltersDto } from "../../dto/subject/StudentAvailabi
 export interface ISubjectEnrollmentService {
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>>;
   getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>>;
+  getSubjectStudentsPaged(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>>;
   getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>>;
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>>;
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>>;

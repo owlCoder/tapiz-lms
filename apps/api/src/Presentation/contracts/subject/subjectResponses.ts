@@ -73,6 +73,15 @@ export const availableStudentsPageSchema = z.object({
   totalPages: z.int(),
 });
 
+/** Mirrors `PageResult<StudentSubject>` returned by `getSubjectStudentsPaged`. */
+export const enrolledStudentsPageSchema = z.object({
+  data: z.array(subjectStudentEnrollmentSchema),
+  total: z.int(),
+  page: z.int(),
+  limit: z.int(),
+  totalPages: z.int(),
+});
+
 /** Mirrors `Domain/dto/subject/SubjectAssistantDto` as returned by `getSubjectAssistants`. */
 export const subjectAssistantDtoSchema = z.object({
   id: z.int(),

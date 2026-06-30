@@ -65,3 +65,11 @@ export const availableStudentsQuerySchema = z.object({
   enrollmentYear: z.coerce.number().int().positive().optional(),
   search: z.string().trim().optional(),
 });
+
+export const enrolledStudentsQuerySchema = z.object({
+  page: z.coerce.number().int().positive().optional().default(1),
+  limit: z.coerce.number().int().positive().max(100).optional().default(10),
+  smer: z.string().trim().optional(),
+  enrollmentYear: z.coerce.number().int().positive().optional(),
+  search: z.string().trim().optional(),
+});

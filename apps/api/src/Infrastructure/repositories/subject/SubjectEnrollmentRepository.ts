@@ -70,6 +70,64 @@ export class SubjectEnrollmentRepository implements ISubjectEnrollmentRepository
     }
   }
 
+  async findSubjectStudentsPaged(
+    subjectId: number,
+    query: PageQuery,
+    { smer, enrollmentYear, search }: StudentAvailabilityFiltersDto,
+  ): Promise<Result<PageResult<StudentSubject>>> {
+    try {
+      const conditions: SQL[] = [eq(studentSubjects.subject_id, subjectId)];
+      if (smer) conditions.push(eq(students.smer, smer));
+      if (enrollmentYear) conditions.push(eq(students.enrollmentYear, enrollmentYear));
+      if (search?.trim()) {
+        const term = `%${search.toLowerCase()}%`;
+        conditions.push(or(ilike(students.lastName, term), ilike(students.firstName, term))!);
+      }
+      const where = and(...conditions)!;
+
+      const [[{ total }], rows] = await Promise.all([
+        this.db.select({ total: count() })
+          .from(studentSubjects)
+          .innerJoin(students, eq(studentSubjects.student_id, students.id))
+          .where(where),
+        this.db.select({
+          id: studentSubjects.id,
+          enrolledAt: studentSubjects.enrolledAt,
+          studentId: students.id,
+          studentSmer: students.smer,
+          studentIndexNumber: students.indexNumber,
+          studentEnrollmentYear: students.enrollmentYear,
+          studentLastName: students.lastName,
+          studentFirstName: students.firstName,
+          studentGrupa: students.grupa,
+        })
+          .from(studentSubjects)
+          .innerJoin(students, eq(studentSubjects.student_id, students.id))
+          .where(where)
+          .orderBy(asc(students.lastName), asc(students.firstName), asc(students.indexNumber))
+          .limit(query.limit).offset((query.page - 1) * query.limit),
+      ]);
+
+      return Ok({
+        data: rows.map(r => {
+          const ss = new StudentSubject();
+          ss.id = r.id;
+          ss.enrolledAt = r.enrolledAt;
+          const st = new Student();
+          st.id = r.studentId; st.smer = r.studentSmer; st.indexNumber = r.studentIndexNumber;
+          st.enrollmentYear = r.studentEnrollmentYear; st.lastName = r.studentLastName;
+          st.firstName = r.studentFirstName; st.grupa = r.studentGrupa ?? null;
+          ss.student = st;
+          return ss;
+        }),
+        total: Number(total), page: query.page, limit: query.limit,
+        totalPages: Math.ceil(Number(total) / query.limit),
+      });
+    } catch {
+      return Err("Greška pri učitavanju studenata predmeta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async findAvailableStudentsPaged(
     subjectId: number,
     query: PageQuery,

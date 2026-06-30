@@ -20,6 +20,7 @@ import {
   subjectUpdateContract,
   subjectDeactivateContract,
   subjectGetStudentsContract,
+  subjectGetStudentsPagedContract,
   subjectEnrollStudentContract,
   subjectUnenrollStudentContract,
   subjectGetAssistantsContract,
@@ -120,6 +121,16 @@ export function createSubjectRouter(subjectService: ISubjectService): Hono {
       const result = await svc.getSubjectStudents(params.id);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, subjectGetStudentsContract, 200, result.value);
+    },
+
+    subjectGetStudentsPaged: async (c, { params, query }) => {
+      const result = await svc.getSubjectStudentsPaged(params.id, { page: query.page, limit: query.limit }, {
+        smer: query.smer,
+        enrollmentYear: query.enrollmentYear,
+        search: query.search,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, subjectGetStudentsPagedContract, 200, result.value);
     },
 
     subjectEnrollStudent: async (c, { params, body }) => {
