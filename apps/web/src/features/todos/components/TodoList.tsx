@@ -39,13 +39,13 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
         items={[
           {
             id: "pending",
-            label: t("todos.pending", { count: pending.length }),
+            label: t("todos.pending"),
             icon: <CheckSquare size={14} />,
             badge: pending.length > 0 ? pending.length : undefined,
           },
           {
             id: "done",
-            label: t("todos.done", { count: done.length }),
+            label: t("todos.done"),
             icon: <Check size={14} />,
             badge: done.length > 0 ? done.length : undefined,
           },
