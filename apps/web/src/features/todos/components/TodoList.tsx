@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TodoSummaryDto } from "../models/TodoDto";
 import { TodoItem } from "./TodoItem";
-import { CheckSquare } from "@tapizlabs/ui";
+import { CheckSquare, CheckCheck } from "@tapizlabs/ui";
+import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
+
+type TodoTab = "pending" | "done";
 
 interface Props {
   todos: TodoSummaryDto[];
@@ -12,8 +16,9 @@ interface Props {
 
 export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
   const { t } = useTranslation("misc");
-  const pending = todos.filter((t) => !t.is_done);
-  const done = todos.filter((t) => t.is_done);
+  const [tab, setTab] = useState<TodoTab>("pending");
+  const pending = todos.filter((todo) => !todo.is_done);
+  const done = todos.filter((todo) => todo.is_done);
 
   if (todos.length === 0) {
     return (
@@ -24,34 +29,43 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
     );
   }
 
-  return (
-    <div className="flex flex-col gap-5">
-      {pending.length > 0 && (
-        <div>
-          <p className="kicker text-txt-4 mb-2">
-            {t("todos.pending", { count: pending.length })}
-          </p>
-          <div className="border border-border overflow-hidden">
-            {pending.map((todo) => (
-              <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onUpdate={onUpdate} onDelete={onDelete} />
-            ))}
-          </div>
-        </div>
-      )}
+  const activeList = tab === "pending" ? pending : done;
 
-      {done.length > 0 && (
-        <div>
-          <p className="kicker text-txt-4 mb-2">
-            {t("todos.done", { count: done.length })}
+  return (
+    <div className="flex flex-col gap-3">
+      <SegmentedTabs<TodoTab>
+        activeId={tab}
+        onChange={setTab}
+        items={[
+          {
+            id: "pending",
+            label: t("todos.pending", { count: pending.length }),
+            icon: <CheckSquare size={14} />,
+            badge: pending.length > 0 ? pending.length : undefined,
+          },
+          {
+            id: "done",
+            label: t("todos.done", { count: done.length }),
+            icon: <CheckCheck size={14} />,
+            badge: done.length > 0 ? done.length : undefined,
+          },
+        ]}
+      />
+
+      {activeList.length === 0 ? (
+        <div className="card flex flex-col items-center justify-center py-10 text-center gap-2">
+          <CheckSquare size={24} className="text-txt-4 opacity-40" />
+          <p className="text-sm text-txt-3">
+            {tab === "pending" ? t("todos.emptyPending") : t("todos.emptyDone")}
           </p>
-          <div className="border border-border overflow-hidden">
-            {done.map((todo) => (
-              <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onUpdate={onUpdate} onDelete={onDelete} />
-            ))}
-          </div>
+        </div>
+      ) : (
+        <div className="border border-border overflow-hidden">
+          {activeList.map((todo) => (
+            <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onUpdate={onUpdate} onDelete={onDelete} />
+          ))}
         </div>
       )}
     </div>
   );
 }
-

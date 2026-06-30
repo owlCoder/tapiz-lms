@@ -8,6 +8,10 @@ export const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  // Force UTF-8 so Serbian characters (ž, č, š …) round-trip correctly.
+  // Without this, `pg` may negotiate a Windows-1252 client encoding when the
+  // OS locale is non-UTF-8, causing Zod enum validation to fail on sessionType.
+  client_encoding: "UTF8",
   ssl: process.env.DB_SSL === "true"
     ? { rejectUnauthorized: process.env.DB_SSL_CA ? true : false, ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA.replace(/\\n/g, "\n") } : {}) }
     : false,
