@@ -47,6 +47,14 @@ function makeFakeRedis(): Redis {
   return fake as unknown as Redis;
 }
 
+function makeClosedRedis(): Redis {
+  return {
+    status: "ready",
+    set: async () => { throw new Error("Connection is closed."); },
+    call: async () => { throw new Error("Connection is closed."); },
+  } as unknown as Redis;
+}
+
 const silentLogger = { info: () => {}, warn: () => {}, error: () => {}, debug: () => {} };
 
 async function buildApp(profileRepo: Partial<IOAuthProfileRepository>) {
@@ -223,6 +231,28 @@ test("oauthAuthorize: omitted state echoes back as null", async () => {
   assert.equal(body.state, null);
 });
 
+test("oauthAuthorize: Redis outage returns OAuth temporarily_unavailable instead of an unhandled 500", async () => {
+  const app = await buildApp({ getProfile: async () => activeStudentRow });
+  const { setValkeyClient } = await import("../src/Infrastructure/cache/valkeyClient");
+  setValkeyClient(makeClosedRedis());
+  const token = signToken({ sub: 1, role: "student" });
+
+  const res = await app.request("/oauth/authorize", {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      client_id: "boards",
+      redirect_uri: "https://boards.example.com/callback",
+      code_challenge: CODE_CHALLENGE,
+      code_challenge_method: "S256",
+    }),
+  });
+
+  assert.equal(res.status, 400);
+  const body = (await res.json()) as { error: string };
+  assert.equal(body.error, "temporarily_unavailable");
+});
+
 // ── /oauth/token ───────────────────────────────────────────────────────────
 
 async function getAuthorizationCode(app: Hono, profileRepo: Partial<IOAuthProfileRepository>): Promise<string> {
@@ -380,6 +410,29 @@ test("oauthToken: a malformed body is rejected with 400 invalid_request before r
   assert.equal(res.status, 400);
   const body = (await res.json()) as { error: string };
   assert.equal(body.error, "invalid_request");
+});
+
+test("oauthToken: Redis outage while consuming code returns OAuth temporarily_unavailable", async () => {
+  const app = await buildApp({ getProfile: async () => activeStudentRow });
+  const { setValkeyClient } = await import("../src/Infrastructure/cache/valkeyClient");
+  setValkeyClient(makeClosedRedis());
+
+  const res = await app.request("/oauth/token", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      grant_type: "authorization_code",
+      code: "stale-code",
+      code_verifier: CODE_VERIFIER,
+      client_id: "boards",
+      client_secret: "boards-secret",
+      redirect_uri: "https://boards.example.com/callback",
+    }),
+  });
+
+  assert.equal(res.status, 400);
+  const body = (await res.json()) as { error: string };
+  assert.equal(body.error, "temporarily_unavailable");
 });
 
 // ── /oauth/userinfo ────────────────────────────────────────────────────────

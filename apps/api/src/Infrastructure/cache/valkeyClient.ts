@@ -17,7 +17,35 @@ export function setValkeyClient(instance: Redis | null): void {
   client = instance;
 }
 
+/**
+ * Ensures the client has initiated its connection. Required when
+ * `lazyConnect: true` + `enableOfflineQueue: false` are both set: without
+ * an explicit connect(), the very first command after a cold/recycled
+ * serverless instance throws "Connection is closed." before the retry
+ * strategy fires. The connect() call is idempotent — ioredis ignores it
+ * if the client is already connecting or connected.
+ */
+async function ensureConnected(c: Redis): Promise<void> {
+  if (c.status === "wait" || c.status === "end") {
+    await c.connect().catch(() => {
+      // Swallow "Redis is already connecting/connected" and other non-fatal
+      // errors; if the connection truly fails the subsequent command will
+      // propagate the real error via the retry strategy.
+    });
+  }
+}
+
+export async function getReadyValkeyClient(): Promise<Redis> {
+  const c = getValkeyClient();
+  await ensureConnected(c);
+  return c;
+}
+
 export function getValkeyClient(): Redis {
+  if (client && client.status === "end") {
+    client = null;
+  }
+
   if (!client) {
     client = new Redis(process.env.VALKEY_URL!, {
       tls: { rejectUnauthorized: true },
