@@ -116,7 +116,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
           onClose={() => setIsFilterOpen(false)}
           title={t("filter.title")}
           subtitle={t("filter.subtitle")}
-          width="xl"
+          width="lg"
           icon={<Intersect size={18} className="text-primary-300" />}
           closeLabel={t("filter.reset")}
         >

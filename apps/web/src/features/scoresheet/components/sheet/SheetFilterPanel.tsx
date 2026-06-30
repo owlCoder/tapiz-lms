@@ -44,67 +44,61 @@ function ConditionCard({
 }: ConditionCardProps) {
   return (
     <div
-      className="space-y-3 border border-border-hi bg-ink-100 p-3 sm:p-3.5"
+      className="flex flex-wrap items-end gap-2 border border-border-hi bg-ink-100 p-2.5 sm:flex-nowrap"
       style={{
         animation: "var(--animate-slide-up-fade)",
         animationDelay: `${delayMs}ms`,
       }}
     >
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(180px,0.85fr)]">
-        <label className="space-y-1">
-          <span className="label mb-0 block text-[13px]">{t("filter.columnLabel")}</span>
-          <select
-            value={condition.columnId}
-            onChange={(e) => onUpdate(condition.id, { columnId: Number(e.target.value) })}
-            className="input-field w-full"
-          >
-            {columns.map((column) => (
-              <option key={column.id} value={column.id}>
-                {column.name}
-              </option>
-            ))}
-          </select>
-        </label>
+      <label className="min-w-0 flex-1 space-y-1">
+        <span className="label mb-0 block text-[11px]">{t("filter.columnLabel")}</span>
+        <select
+          value={condition.columnId}
+          onChange={(e) => onUpdate(condition.id, { columnId: Number(e.target.value) })}
+          className="input-field w-full"
+        >
+          {columns.map((column) => (
+            <option key={column.id} value={column.id}>
+              {column.name}
+            </option>
+          ))}
+        </select>
+      </label>
 
-        <label className="space-y-1">
-          <span className="label mb-0 block text-[13px]">{t("filter.operatorLabel")}</span>
-          <select
-            value={condition.operator}
-            onChange={(e) => onUpdate(condition.id, { operator: e.target.value as FilterCondition["operator"] })}
-            className="input-field w-full"
-          >
-            {OPERATOR_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {t(`filter.operators.${option.labelKey}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+      <label className="w-24 shrink-0 space-y-1">
+        <span className="label mb-0 block text-[11px]">{t("filter.operatorLabel")}</span>
+        <select
+          value={condition.operator}
+          onChange={(e) => onUpdate(condition.id, { operator: e.target.value as FilterCondition["operator"] })}
+          className="input-field w-full"
+        >
+          {OPERATOR_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {t(`filter.operators.${option.labelKey}`)}
+            </option>
+          ))}
+        </select>
+      </label>
 
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_44px]">
-        <label className="space-y-1">
-          <span className="label mb-0 block text-[13px]">{t("filter.valueLabel")}</span>
-          <input
-            type="number"
-            step="any"
-            value={condition.value}
-            onChange={(e) => onUpdate(condition.id, { value: e.target.value })}
-            className="input-field w-full"
-          />
-        </label>
+      <label className="w-20 shrink-0 space-y-1">
+        <span className="label mb-0 block text-[11px]">{t("filter.valueLabel")}</span>
+        <input
+          type="number"
+          step="any"
+          value={condition.value}
+          onChange={(e) => onUpdate(condition.id, { value: e.target.value })}
+          className="input-field w-full"
+        />
+      </label>
 
-        <div className="flex items-end">
-          <button
-            type="button"
-            onClick={() => onRemove(condition.id)}
-            className="h-10.5 w-full border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-warn/30 hover:bg-warn/8 hover:text-warn sm:w-11"
-            aria-label={t("filter.reset")}
-          >
-            ×
-          </button>
-        </div>
-      </div>
+      <button
+        type="button"
+        onClick={() => onRemove(condition.id)}
+        className="h-10 w-9 shrink-0 border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-warn/30 hover:bg-warn/8 hover:text-warn"
+        aria-label={t("filter.reset")}
+      >
+        ×
+      </button>
     </div>
   );
 }
@@ -204,7 +198,7 @@ export function SheetFilterPanel({
           </div>
         )}
 
-        <div className="grid gap-3 2xl:grid-cols-3">
+        <div className="flex flex-col gap-2">
           {filterState.conditions.map((condition, index) => (
             <ConditionCard
               key={condition.id}
