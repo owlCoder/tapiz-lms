@@ -1,6 +1,8 @@
 package rs.tapizlms.app.ui.settings
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,16 +18,21 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -46,7 +53,16 @@ private data class Release(val version: String, val date: String, val current: B
 
 private val releases = listOf(
     Release(
-        version = "3.0.4", date = "2026-06-26", current = true,
+        version = "3.0.5", date = "2026-06-30", current = true,
+        changes = listOf(
+            "Asistent: forme zaključane za Starter plan (upsell sheet)",
+            "Asistent: početna — top predmeti iznad brzih akcija",
+            "O aplikaciji: verzije kao sklopivi akordeon",
+            "Ispravke grešaka i poboljšanja stabilnosti",
+        ),
+    ),
+    Release(
+        version = "3.0.4", date = "2026-06-26", current = false,
         changes = listOf(
             "Asistent: detalji licence kao zatamnjeni panel",
             "Asistent: lista predmeta se osvežava po povratku",
@@ -169,34 +185,10 @@ fun AboutScreen(onBack: () -> Unit) {
             }
         }
 
-        // What's new.
+        // What's new — accordion: current version expanded, older collapsed.
         item { SectionHeader("Šta je novo", Icons.Outlined.History) }
         items(releases, key = { it.version }) { release ->
-            GlassCard(modifier = Modifier.fillMaxWidth()) {
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("v${release.version}", style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.size(10.dp))
-                        if (release.current) StatusChip("Trenutna", ChipTone.Success)
-                        Spacer(Modifier.weight(1f))
-                        Text(release.date, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    release.changes.forEach { change ->
-                        Row(modifier = Modifier.padding(vertical = 4.dp)) {
-                            Box(
-                                modifier = Modifier.padding(top = 7.dp).size(6.dp).clip(CircleShape).background(AppColors.primary),
-                            )
-                            Text(
-                                change,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = AppColors.textSecondary,
-                                modifier = Modifier.padding(start = 12.dp),
-                            )
-                        }
-                    }
-                }
-            }
+            ReleaseAccordionCard(release = release)
         }
 
         item {
@@ -216,6 +208,50 @@ fun AboutScreen(onBack: () -> Unit) {
         insetTop = true,
         modifier = Modifier.padding(horizontal = 20.dp),
     )
+    }
+}
+
+@Composable
+private fun ReleaseAccordionCard(release: Release) {
+    var expanded by rememberSaveable { mutableStateOf(release.current) }
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded }
+                    .padding(bottom = if (expanded) 12.dp else 0.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("v${release.version}", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.size(8.dp))
+                if (release.current) StatusChip("Trenutna", ChipTone.Success)
+                Spacer(Modifier.weight(1f))
+                Text(release.date, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+                Spacer(Modifier.size(6.dp))
+                Icon(
+                    if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                    contentDescription = if (expanded) "Skupi" else "Proširi",
+                    tint = AppColors.textMuted,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            AnimatedVisibility(visible = expanded) {
+                Column {
+                    release.changes.forEach { change ->
+                        Row(modifier = Modifier.padding(vertical = 4.dp)) {
+                            Box(modifier = Modifier.padding(top = 7.dp).size(6.dp).clip(CircleShape).background(AppColors.primary))
+                            Text(
+                                change,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.textSecondary,
+                                modifier = Modifier.padding(start = 12.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

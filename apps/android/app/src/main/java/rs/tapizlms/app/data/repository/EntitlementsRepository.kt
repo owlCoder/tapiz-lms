@@ -13,6 +13,7 @@ import rs.tapizlms.app.data.model.PlanLimits
 import retrofit2.HttpException
 import rs.tapizlms.sdk.generated.apis.LicenseApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
+import java.security.MessageDigest
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -63,24 +64,27 @@ class EntitlementsRepository @Inject constructor(
     private val snapshotCache = TtlCache<String, EffectiveLicenseSnapshot?>(ttlMillis = 300_000)
     private val entitlementsCache = TtlCache<String, Entitlements>(ttlMillis = 300_000)
 
-    suspend fun entitlements(): Outcome<Entitlements> =
-        entitlementsCache.getOrLoad("me") { resolve() }
+    suspend fun entitlements(): Outcome<Entitlements> {
+        val token = tokenStore.current()
+        return entitlementsCache.getOrLoad(sessionKey(token)) { resolve(token) }
+    }
 
     /** Force a fresh resolve (e.g. after the license card refresh). */
     suspend fun refresh(): Outcome<Entitlements> {
+        val token = tokenStore.current()
         catalogCache.invalidate("catalog")
-        snapshotCache.invalidate("snapshot")
-        entitlementsCache.invalidate("me")
+        snapshotCache.invalidate(snapshotKey(token))
+        entitlementsCache.invalidate(sessionKey(token))
         return entitlements()
     }
 
-    private suspend fun resolve(): Outcome<Entitlements> {
-        val claims = JwtClaims.decode(tokenStore.current())
+    private suspend fun resolve(token: String?): Outcome<Entitlements> {
+        val claims = JwtClaims.decode(token)
 
         // The license snapshot is best-effort: a failure (incl. 400 for unbound
         // users) must not break gating — we just fall back to the JWT plan.
         val snapshot: EffectiveLicenseSnapshot? =
-            if (claims.canResolveLicense) (loadSnapshot() as? Outcome.Success)?.data else null
+            if (claims.canResolveLicense) (loadSnapshot(token) as? Outcome.Success)?.data else null
 
         val catalog = (loadCatalog() as? Outcome.Success)?.data ?: FALLBACK_PLAN_CATALOG
         val plan = snapshot?.plan ?: claims.plan ?: "starter"
@@ -105,13 +109,13 @@ class EntitlementsRepository @Inject constructor(
             }
         }
 
-    private suspend fun loadSnapshot(): Outcome<EffectiveLicenseSnapshot?> =
+    private suspend fun loadSnapshot(token: String?): Outcome<EffectiveLicenseSnapshot?> =
         // No persistent offline cache here on purpose: the license snapshot is a
         // per-user entitlement grant. Serving a week-old snapshot could keep a
         // downgraded plan unlocked, so entitlements fail CLOSED — a failed fetch
         // falls through to the JWT plan rather than a stale disk grant. The 5-min
         // in-memory TtlCache still absorbs repeat reads.
-        snapshotCache.getOrLoad("snapshot") {
+        snapshotCache.getOrLoad(snapshotKey(token)) {
             apiCall {
                 val response = licenseApi.licenseCurrent()
                 if (!response.isSuccessful) throw HttpException(response)
@@ -128,6 +132,16 @@ class EntitlementsRepository @Inject constructor(
                 )
             }
         }
+
+    private fun sessionKey(token: String?): String = "me:${tokenFingerprint(token)}"
+
+    private fun snapshotKey(token: String?): String = "snapshot:${tokenFingerprint(token)}"
+
+    private fun tokenFingerprint(token: String?): String {
+        if (token.isNullOrBlank()) return "anonymous"
+        val digest = MessageDigest.getInstance("SHA-256").digest(token.toByteArray(Charsets.UTF_8))
+        return digest.take(8).joinToString("") { "%02x".format(it) }
+    }
 
     /** Clears cached entitlements — call on logout. */
     override suspend fun clearCache() {

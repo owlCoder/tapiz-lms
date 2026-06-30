@@ -30,6 +30,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import rs.tapizlms.app.data.model.FeatureKeys
+import rs.tapizlms.app.ui.gating.LocalEntitlements
+import rs.tapizlms.app.ui.gating.UpsellSheet
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -66,6 +69,8 @@ fun AssistantFormsScreen(
     val toast = LocalToast.current
     var pendingDelete by remember { mutableStateOf<FormSummary?>(null) }
     var tab by rememberSaveable { mutableStateOf(0) }
+    val formsUnlocked = LocalEntitlements.current.hasFeature(FeatureKeys.FORMS)
+    var upsellFeature by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
@@ -124,7 +129,7 @@ fun AssistantFormsScreen(
                     FormCard(
                         form = form,
                         onClick = { onOpenForm(form.id, form.title) },
-                        onEdit = { vm.openEdit(form.id) },
+                        onEdit = if (formsUnlocked) ({ vm.openEdit(form.id) }) else ({ upsellFeature = FeatureKeys.FORMS }),
                         onDelete = { pendingDelete = form },
                         modifier = Modifier.animateItem(),
                     )
@@ -138,9 +143,13 @@ fun AssistantFormsScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppTopBar(onBack = onBack, title = "Forme", subtitle = "Pregled i statistika", modifier = Modifier.weight(1f))
-            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = "Nova forma")
+            if (formsUnlocked) {
+                CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = "Nova forma")
+            }
         }
     }
+
+    UpsellSheet(featureKey = upsellFeature, onDismiss = { upsellFeature = null })
 
     FormBuilderSheet(
         visible = state.sheetOpen,
