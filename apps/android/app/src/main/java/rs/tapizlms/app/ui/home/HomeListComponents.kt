@@ -72,17 +72,40 @@ import rs.tapizlms.app.ui.components.Refreshable
 import rs.tapizlms.app.ui.components.SectionHeader
 import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StatusChip
+import rs.tapizlms.app.ui.gating.LockBadge
 import java.time.LocalDate
 
 @Composable
-internal fun QuickAction(label: String, icon: ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    GlassCard(modifier = modifier, onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)) {
+internal fun QuickAction(
+    label: String,
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    locked: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val iconTint = if (locked) AppColors.textMuted else AppColors.primary
+    val iconBg = if (locked) AppColors.cardSubtle else AppColors.accentSoft
+    val labelColor = if (locked) AppColors.textMuted else AppColors.textPrimary
+    GlassCard(
+        modifier = modifier,
+        onClick = onClick,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft),
+                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
                 contentAlignment = Alignment.Center,
-            ) { Icon(icon, contentDescription = label, tint = AppColors.primary, modifier = Modifier.size(18.dp)) }
-            Text(label, modifier = Modifier.padding(start = 10.dp), style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, maxLines = 1)
+            ) { Icon(icon, contentDescription = label, tint = iconTint, modifier = Modifier.size(18.dp)) }
+            Text(
+                label,
+                modifier = Modifier.padding(start = 10.dp).weight(1f),
+                style = MaterialTheme.typography.labelLarge,
+                color = labelColor,
+                maxLines = 1,
+            )
+            if (locked) {
+                LockBadge()
+            }
         }
     }
 }

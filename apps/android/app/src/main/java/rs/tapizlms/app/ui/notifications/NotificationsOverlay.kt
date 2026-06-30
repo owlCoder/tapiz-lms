@@ -24,12 +24,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.DoneAll
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.NotificationsNone
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -146,8 +150,29 @@ fun NotificationsOverlay(
                                     )
                                 }
                             }
-                            else -> items(state.items, key = { it.id }) { n ->
-                                NotificationCard(n, onClick = { if (!n.isRead) vm.markRead(n.id) })
+                            else -> {
+                                items(state.items, key = { it.id }) { n ->
+                                    NotificationCard(n, onClick = { if (!n.isRead) vm.markRead(n.id) })
+                                }
+                                item {
+                                    AnimatedVisibility(visible = state.hasMore) {
+                                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                            TextButton(onClick = vm::loadMore) {
+                                                if (state.loadingMore) {
+                                                    CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                                                } else {
+                                                    Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
+                                                }
+                                                Spacer(Modifier.size(6.dp))
+                                                Text(
+                                                    if (state.loadingMore) "Učitavam…" else "Učitaj još",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = AppColors.primary,
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

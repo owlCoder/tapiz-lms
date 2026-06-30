@@ -21,12 +21,21 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Grading
 import androidx.compose.material.icons.outlined.Group
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.PersonSearch
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -172,17 +181,28 @@ fun AssistantStudentsScreen(
                     state.available.isEmpty() -> item {
                         EmptyState("Nema dostupnih", "Svi studenti su upisani ili nema rezultata pretrage.", icon = Icons.Outlined.PersonSearch)
                     }
-                    else -> items(state.available, key = { it.id }) { a ->
-                        StudentRow(
-                            student = a.toRef(),
-                            email = a.email.ifBlank { null },
-                            actionIcon = Icons.Outlined.PersonAdd,
-                            actionTint = AppColors.primary,
-                            busy = state.busy,
-                            onAction = { vm.enroll(a.id) },
-                            onOpen = { detail = a.toRef(a.email) },
-                            modifier = Modifier.animateItem(),
-                        )
+                    else -> {
+                        items(state.available, key = { it.id }) { a ->
+                            StudentRow(
+                                student = a.toRef(),
+                                email = a.email.ifBlank { null },
+                                actionIcon = Icons.Outlined.PersonAdd,
+                                actionTint = AppColors.primary,
+                                busy = state.busy,
+                                onAction = { vm.enroll(a.id) },
+                                onOpen = { detail = a.toRef(a.email) },
+                                modifier = Modifier.animateItem(),
+                            )
+                        }
+                        item {
+                            AnimatedVisibility(
+                                visible = state.availableHasMore,
+                                enter = fadeIn(tween(180)),
+                                exit = fadeOut(tween(120)),
+                            ) {
+                                LoadMoreButton(loading = state.availableLoadingMore, onClick = vm::loadMoreAvailable)
+                            }
+                        }
                     }
                 }
             }
@@ -359,5 +379,28 @@ private fun DetailRow(label: String, value: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, modifier = Modifier.weight(1f))
         Text(value, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun LoadMoreButton(loading: Boolean, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        TextButton(onClick = { if (!loading) onClick() }) {
+            if (loading) {
+                CircularProgressIndicator(
+                    color = AppColors.primary,
+                    strokeWidth = 2.dp,
+                    modifier = Modifier.size(16.dp),
+                )
+            } else {
+                Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
+            }
+            Spacer(Modifier.size(6.dp))
+            Text(
+                if (loading) "Učitavam…" else "Učitaj još",
+                style = MaterialTheme.typography.labelMedium,
+                color = AppColors.primary,
+            )
+        }
     }
 }

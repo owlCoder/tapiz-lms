@@ -43,6 +43,9 @@ data class StudentsUiState(
     val availableLoading: Boolean = false,
     val available: List<AvailableStudent> = emptyList(),
     val availableTotal: Int = 0,
+    val availablePage: Int = 1,
+    val availableHasMore: Boolean = false,
+    val availableLoadingMore: Boolean = false,
     // ── Per-student Poeni overlay (merged from the old standalone Poeni route) ──
     /** The student whose points are shown in the overlay, or null when closed. */
     val scoresStudent: StudentRef? = null,
@@ -119,11 +122,40 @@ class AssistantStudentsViewModel @Inject constructor(
     }
 
     private fun searchAvailable(q: String) {
-        _state.update { it.copy(availableLoading = true) }
+        _state.update { it.copy(availableLoading = true, available = emptyList(), availablePage = 1, availableHasMore = false) }
         viewModelScope.launch {
-            when (val r = repo.availableStudents(subjectId, q)) {
-                is Outcome.Success -> _state.update { it.copy(availableLoading = false, available = r.data.data, availableTotal = r.data.total) }
+            when (val r = repo.availableStudents(subjectId, q, page = 1)) {
+                is Outcome.Success -> _state.update {
+                    it.copy(
+                        availableLoading = false,
+                        available = r.data.data,
+                        availableTotal = r.data.total,
+                        availablePage = r.data.page,
+                        availableHasMore = r.data.page < r.data.totalPages,
+                    )
+                }
                 is Outcome.Failure -> _state.update { it.copy(availableLoading = false, error = r.message) }
+            }
+        }
+    }
+
+    fun loadMoreAvailable() {
+        val s = _state.value
+        if (!s.availableHasMore || s.availableLoadingMore) return
+        val nextPage = s.availablePage + 1
+        _state.update { it.copy(availableLoadingMore = true) }
+        viewModelScope.launch {
+            when (val r = repo.availableStudents(subjectId, s.availableQuery, page = nextPage)) {
+                is Outcome.Success -> _state.update {
+                    it.copy(
+                        availableLoadingMore = false,
+                        available = it.available + r.data.data,
+                        availableTotal = r.data.total,
+                        availablePage = r.data.page,
+                        availableHasMore = r.data.page < r.data.totalPages,
+                    )
+                }
+                is Outcome.Failure -> _state.update { it.copy(availableLoadingMore = false, error = r.message) }
             }
         }
     }

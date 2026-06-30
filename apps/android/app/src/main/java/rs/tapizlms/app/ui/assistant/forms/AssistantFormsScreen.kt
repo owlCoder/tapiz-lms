@@ -18,7 +18,6 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -111,13 +110,6 @@ fun AssistantFormsScreen(
 
             when {
                 state.loading -> item { SkeletonList(count = 4) }
-                state.locked -> item {
-                    EmptyState(
-                        "Forme nisu u tvom planu",
-                        "Nadogradnja se obavlja na tapiz.site.",
-                        icon = Icons.Outlined.Lock,
-                    )
-                }
                 shown.isEmpty() -> item("empty") {
                     if (tab == 0) {
                         EmptyState("Nema aktivnih formi", "Dodaj formu dugmetom u zaglavlju.", icon = Icons.AutoMirrored.Outlined.Assignment)

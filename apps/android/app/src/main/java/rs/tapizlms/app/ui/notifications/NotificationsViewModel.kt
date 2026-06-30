@@ -18,6 +18,9 @@ data class NotificationsState(
     val refreshing: Boolean = false,
     val items: List<Notification> = emptyList(),
     val error: String? = null,
+    val page: Int = 1,
+    val hasMore: Boolean = false,
+    val loadingMore: Boolean = false,
 ) {
     val unread: Int get() = items.count { !it.isRead }
 }
@@ -33,24 +36,46 @@ class NotificationsViewModel @Inject constructor(
     init { load() }
 
     fun load() {
-        _state.update { it.copy(loading = true, error = null) }
-        viewModelScope.launch { fetch() }
+        _state.update { it.copy(loading = true, error = null, items = emptyList(), page = 1, hasMore = false) }
+        viewModelScope.launch {
+            when (val r = repo.notifications(page = 1)) {
+                is Outcome.Success -> _state.update {
+                    it.copy(loading = false, items = r.data.items, page = r.data.page, hasMore = r.data.hasMore)
+                }
+                is Outcome.Failure -> _state.update { it.copy(loading = false, error = r.message) }
+            }
+        }
     }
 
     fun refresh() {
         _state.update { it.copy(refreshing = true, error = null) }
-        viewModelScope.launch { repo.clearCache(); fetch() }
+        viewModelScope.launch {
+            repo.clearCache()
+            when (val r = repo.notifications(page = 1)) {
+                is Outcome.Success -> _state.update {
+                    it.copy(refreshing = false, items = r.data.items, page = r.data.page, hasMore = r.data.hasMore)
+                }
+                is Outcome.Failure -> _state.update { it.copy(refreshing = false, error = r.message) }
+            }
+        }
     }
 
-    private suspend fun fetch() {
-        when (val r = repo.notifications()) {
-            is Outcome.Success -> _state.update { it.copy(loading = false, refreshing = false, items = r.data) }
-            is Outcome.Failure -> _state.update { it.copy(loading = false, refreshing = false, error = r.message) }
+    fun loadMore() {
+        val s = _state.value
+        if (!s.hasMore || s.loadingMore) return
+        val nextPage = s.page + 1
+        _state.update { it.copy(loadingMore = true) }
+        viewModelScope.launch {
+            when (val r = repo.notifications(page = nextPage)) {
+                is Outcome.Success -> _state.update {
+                    it.copy(loadingMore = false, items = it.items + r.data.items, page = r.data.page, hasMore = r.data.hasMore)
+                }
+                is Outcome.Failure -> _state.update { it.copy(loadingMore = false, error = r.message) }
+            }
         }
     }
 
     fun markRead(id: Int) {
-        // Optimistic: flip locally, then persist; reload on failure to resync.
         _state.update { s -> s.copy(items = s.items.map { if (it.id == id) it.copy(isRead = true) else it }) }
         viewModelScope.launch {
             if (repo.markRead(id) is Outcome.Failure) load()

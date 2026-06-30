@@ -30,11 +30,17 @@ data class PlanCatalog(
     val features: List<String> = emptyList(),
     val limits: Map<String, PlanLimits> = emptyMap(),
 ) {
-    /** Feature list for [plan], falling back to starter when the plan is unknown. */
+    /**
+     * Feature list for [plan]. Falls back to the fallback catalog, and if the plan
+     * is still unknown (e.g. a custom plan like "campus" not in the catalog), treats
+     * it as institution-level (["*"]) so custom/enterprise plans don't silently
+     * degrade to starter.
+     */
     fun featuresFor(plan: String): List<String> =
         limits[plan]?.features
             ?: FALLBACK_PLAN_CATALOG.limits[plan]?.features
-            ?: FALLBACK_PLAN_CATALOG.limits.getValue("starter").features
+            ?: if (plan == "starter") FALLBACK_PLAN_CATALOG.limits.getValue("starter").features
+            else listOf("*")
 }
 
 @Serializable
@@ -88,4 +94,12 @@ data class EffectiveLicenseSnapshot(
     val isTrial: Boolean = false,
     val graceUntil: String? = null,
     val licenseKey: String? = null,
-)
+) {
+    /** True when the license has a known expiry date that is in the past. */
+    fun isExpired(): Boolean {
+        val iso = licenseExpiresAt ?: return false
+        return try {
+            java.time.Instant.parse(iso) < java.time.Instant.now()
+        } catch (_: Exception) { false }
+    }
+}
