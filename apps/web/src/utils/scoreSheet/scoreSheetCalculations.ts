@@ -34,10 +34,10 @@ export function sortRows(
       };
       const ap = parse(a.indexNumber);
       const bp = parse(b.indexNumber);
-      const nc = ap.num - bp.num;
-      if (nc !== 0) return sortConfig.dir === "asc" ? nc : -nc;
       const yc = ap.year - bp.year;
-      return sortConfig.dir === "asc" ? yc : -yc;
+      if (yc !== 0) return sortConfig.dir === "asc" ? yc : -yc;
+      const nc = ap.num - bp.num;
+      return sortConfig.dir === "asc" ? nc : -nc;
     } else {
 
       aVal = a.computedCells[sortConfig.colId] ?? "";
