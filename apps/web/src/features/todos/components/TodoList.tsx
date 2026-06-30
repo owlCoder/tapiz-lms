@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TodoSummaryDto } from "../models/TodoDto";
 import { TodoItem } from "./TodoItem";
-import { CheckSquare, CheckCheck } from "@tapizlabs/ui";
+import { CheckSquare, Check } from "@tapizlabs/ui";
 import { SegmentedTabs } from "../../../shared/components/ui/segmentedTabs";
 
 type TodoTab = "pending" | "done";
@@ -46,7 +46,7 @@ export function TodoList({ todos, onToggle, onUpdate, onDelete }: Props) {
           {
             id: "done",
             label: t("todos.done", { count: done.length }),
-            icon: <CheckCheck size={14} />,
+            icon: <Check size={14} />,
             badge: done.length > 0 ? done.length : undefined,
           },
         ]}
