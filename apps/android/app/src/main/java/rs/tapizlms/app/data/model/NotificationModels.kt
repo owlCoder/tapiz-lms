@@ -7,6 +7,12 @@ import kotlinx.serialization.Serializable
  * DTO (`GET /notifications`). Tolerant: only `id` is required, the rest default so
  * a shape change on the API never crashes deserialization.
  */
+data class NotificationPage(
+    val items: List<Notification>,
+    val page: Int,
+    val hasMore: Boolean,
+)
+
 @Serializable
 data class Notification(
     val id: Int,

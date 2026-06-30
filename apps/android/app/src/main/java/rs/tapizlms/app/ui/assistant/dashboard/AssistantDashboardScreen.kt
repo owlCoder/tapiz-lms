@@ -75,6 +75,7 @@ import rs.tapizlms.app.ui.components.SkeletonList
 import rs.tapizlms.app.ui.components.StackedAttendanceBar
 import rs.tapizlms.app.ui.components.TopBarScrim
 import rs.tapizlms.app.ui.components.clickableNoRipple
+import rs.tapizlms.app.ui.gating.LockBadge
 import rs.tapizlms.app.ui.home.greetingEyebrow
 import rs.tapizlms.app.ui.home.todayLabel
 import rs.tapizlms.app.ui.theme.AppColors
@@ -203,18 +204,19 @@ fun AssistantDashboardScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onOpenSubjects)
-                        CompactQuickAction("Kreiraj QR", Icons.Outlined.QrCode2, Modifier.weight(1f), vm::openQrCreate)
+                        CompactQuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onOpenSubjects)
+                        CompactQuickAction("Kreiraj QR", Icons.Outlined.QrCode2, Modifier.weight(1f), onClick = vm::openQrCreate)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction("Zadaci", Icons.Outlined.CheckCircle, Modifier.weight(1f), onOpenTodos)
-                        CompactQuickAction("Konsultacije", Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f), onOpenOfficeHours)
+                        CompactQuickAction("Zadaci", Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onOpenTodos)
+                        CompactQuickAction("Konsultacije", Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f), onClick = onOpenOfficeHours)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction("Forme", Icons.AutoMirrored.Outlined.Assignment, Modifier.weight(1f)) {
-                            if (formsUnlocked) onOpenForms() else onFormsLocked()
-                        }
-                        CompactQuickAction("Postavke", Icons.Outlined.Settings, Modifier.weight(1f), onOpenSettings)
+                        CompactQuickAction(
+                            "Forme", Icons.AutoMirrored.Outlined.Assignment, Modifier.weight(1f),
+                            locked = !formsUnlocked,
+                        ) { if (formsUnlocked) onOpenForms() else onFormsLocked() }
+                        CompactQuickAction("Postavke", Icons.Outlined.Settings, Modifier.weight(1f), onClick = onOpenSettings)
                     }
                 }
             }
@@ -352,8 +354,12 @@ private fun CompactQuickAction(
     label: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
+    locked: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val iconTint = if (locked) AppColors.textMuted else AppColors.primary
+    val iconBg = if (locked) AppColors.cardSubtle else AppColors.accentSoft
+    val labelColor = if (locked) AppColors.textMuted else AppColors.textPrimary
     GlassCard(
         modifier = modifier,
         onClick = onClick,
@@ -361,21 +367,19 @@ private fun CompactQuickAction(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(AppColors.accentSoft),
+                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
+                Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
             }
             Text(
                 text = label,
-                modifier = Modifier.padding(start = 10.dp),
+                modifier = Modifier.padding(start = 10.dp).weight(1f),
                 style = MaterialTheme.typography.labelLarge,
-                color = AppColors.textPrimary,
+                color = labelColor,
                 maxLines = 1,
             )
+            if (locked) LockBadge()
         }
     }
 }

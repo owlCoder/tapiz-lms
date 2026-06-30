@@ -59,6 +59,12 @@ interface TapizApi {
     @POST("auth/refresh")
     suspend fun refresh(@Body body: RefreshSessionRequest): LoginResponse
 
+    /** Raw license snapshot — returns ResponseBody to avoid enum deserialization
+     *  failures when the backend uses a plan name (e.g. "campus") not in the
+     *  generated Plan enum (starter/pro/institution). */
+    @GET("licenses/current")
+    suspend fun licenseCurrentRaw(): retrofit2.Response<ResponseBody>
+
     // studentProfile()/updateStudentProfile()/changePassword()/requestPasswordReset() migrated to
     // the generated AuthApi — see AuthRepository.
 

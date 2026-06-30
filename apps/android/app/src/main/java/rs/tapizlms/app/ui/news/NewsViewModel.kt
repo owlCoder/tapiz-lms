@@ -31,7 +31,7 @@ class NewsViewModel @Inject constructor(
     init { load() }
 
     fun load() {
-        _state.update { it.copy(loading = true, error = null) }
+        _state.update { it.copy(loading = true, error = null, items = emptyList()) }
         viewModelScope.launch { fetch() }
     }
 

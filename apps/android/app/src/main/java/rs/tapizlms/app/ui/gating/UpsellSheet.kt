@@ -37,7 +37,7 @@ fun UpsellSheet(
 ) {
     SheetOverlay(
         visible = featureKey != null,
-        title = "Nije u tvom planu",
+        title = "Nadogradnja",
         onDismiss = onDismiss,
         heightFraction = null,
     ) {

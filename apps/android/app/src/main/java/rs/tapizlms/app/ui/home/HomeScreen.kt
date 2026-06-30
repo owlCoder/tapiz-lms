@@ -150,12 +150,12 @@ fun HomeScreen(
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction("Skener", Icons.Outlined.QrCodeScanner, Modifier.weight(1f), onScan)
-                    QuickAction("Moji poeni", Icons.Outlined.EmojiEvents, Modifier.weight(1f), onGoScores)
+                    QuickAction("Skener", Icons.Outlined.QrCodeScanner, Modifier.weight(1f), onClick = onScan)
+                    QuickAction("Moji poeni", Icons.Outlined.EmojiEvents, Modifier.weight(1f), onClick = onGoScores)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onGoSubjects)
-                    QuickAction("Prisustvo", Icons.Outlined.CheckCircle, Modifier.weight(1f), onGoAttendance)
+                    QuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onGoSubjects)
+                    QuickAction("Prisustvo", Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onGoAttendance)
                 }
             }
         }

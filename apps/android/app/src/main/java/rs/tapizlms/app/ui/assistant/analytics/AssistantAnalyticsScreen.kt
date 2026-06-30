@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Groups
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,9 +71,6 @@ fun AssistantAnalyticsScreen(
 
             when {
                 state.loading -> item { SkeletonList(count = 3) }
-                state.locked -> item {
-                    EmptyState("Analitika nije u tvom planu", "Nadogradnja se obavlja na tapiz.site.", icon = Icons.Outlined.Lock)
-                }
                 state.stats == null || state.stats!!.totalSessions == 0 -> item {
                     EmptyState("Nema podataka", "Analitika će se pojaviti kada bude prisustva.", icon = Icons.Outlined.BarChart)
                 }

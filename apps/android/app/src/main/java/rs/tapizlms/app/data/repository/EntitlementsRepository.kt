@@ -1,5 +1,10 @@
 package rs.tapizlms.app.data.repository
 
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.jsonPrimitive
 import rs.tapizlms.app.core.JwtClaims
 import rs.tapizlms.app.core.Outcome
 import rs.tapizlms.app.core.TtlCache
@@ -11,7 +16,7 @@ import rs.tapizlms.app.data.model.FALLBACK_PLAN_CATALOG
 import rs.tapizlms.app.data.model.PlanCatalog
 import rs.tapizlms.app.data.model.PlanLimits
 import retrofit2.HttpException
-import rs.tapizlms.sdk.generated.apis.LicenseApi
+import rs.tapizlms.app.data.remote.TapizApi
 import rs.tapizlms.sdk.generated.apis.PlanApi
 import java.security.MessageDigest
 import javax.inject.Inject
@@ -55,7 +60,7 @@ data class Entitlements(
  */
 @Singleton
 class EntitlementsRepository @Inject constructor(
-    private val licenseApi: LicenseApi,
+    private val api: TapizApi,
     private val planApi: PlanApi,
     private val tokenStore: TokenStore,
     private val offlineCache: OfflineCache,
@@ -63,13 +68,14 @@ class EntitlementsRepository @Inject constructor(
     private val catalogCache = TtlCache<String, PlanCatalog>(ttlMillis = 300_000)
     private val snapshotCache = TtlCache<String, EffectiveLicenseSnapshot?>(ttlMillis = 300_000)
     private val entitlementsCache = TtlCache<String, Entitlements>(ttlMillis = 300_000)
+    private val rawJson = Json { ignoreUnknownKeys = true }
 
     suspend fun entitlements(): Outcome<Entitlements> {
         val token = tokenStore.current()
         return entitlementsCache.getOrLoad(sessionKey(token)) { resolve(token) }
     }
 
-    /** Force a fresh resolve (e.g. after the license card refresh). */
+    /** Force a fresh resolve — clears all caches so the next read hits the API. */
     suspend fun refresh(): Outcome<Entitlements> {
         val token = tokenStore.current()
         catalogCache.invalidate("catalog")
@@ -81,13 +87,22 @@ class EntitlementsRepository @Inject constructor(
     private suspend fun resolve(token: String?): Outcome<Entitlements> {
         val claims = JwtClaims.decode(token)
 
-        // The license snapshot is best-effort: a failure (incl. 400 for unbound
-        // users) must not break gating — we just fall back to the JWT plan.
+        // Fetch the license snapshot for the LicenseDetailOverlay display (status,
+        // expiry, grace period). Not used for plan resolution — the JWT plan claim
+        // is authoritative (backend embeds the effective plan on every token issue).
         val snapshot: EffectiveLicenseSnapshot? =
             if (claims.canResolveLicense) (loadSnapshot(token) as? Outcome.Success)?.data else null
 
         val catalog = (loadCatalog() as? Outcome.Success)?.data ?: FALLBACK_PLAN_CATALOG
-        val plan = snapshot?.plan ?: claims.plan ?: "starter"
+        // If we have a snapshot and the license is NOT active/expired, force starter
+        // regardless of what the JWT says (the JWT may be stale from before revocation).
+        // If the snapshot shows an active license, use its plan (most accurate).
+        // Fall back to the JWT plan only when the snapshot is unavailable.
+        val plan = when {
+            snapshot != null && (!snapshot.licenseActive || snapshot.isExpired()) -> "starter"
+            snapshot?.plan != null -> snapshot.plan
+            else -> claims.plan ?: "starter"
+        }
         val features = catalog.featuresFor(plan).toSet()
 
         return Outcome.Success(Entitlements(plan = plan, features = features, snapshot = snapshot, planExpiresAt = claims.planExpiresAt))
@@ -110,26 +125,31 @@ class EntitlementsRepository @Inject constructor(
         }
 
     private suspend fun loadSnapshot(token: String?): Outcome<EffectiveLicenseSnapshot?> =
-        // No persistent offline cache here on purpose: the license snapshot is a
-        // per-user entitlement grant. Serving a week-old snapshot could keep a
-        // downgraded plan unlocked, so entitlements fail CLOSED — a failed fetch
-        // falls through to the JWT plan rather than a stale disk grant. The 5-min
-        // in-memory TtlCache still absorbs repeat reads.
+        // No persistent offline cache: a week-old snapshot could keep a revoked license
+        // unlocked. The 5-min in-memory TtlCache absorbs repeat reads.
+        // Parse raw JSON so the `plan` field accepts any string (e.g. "campus") without
+        // failing — the generated model's Plan enum only knows starter/pro/institution.
         snapshotCache.getOrLoad(snapshotKey(token)) {
-            apiCall {
-                val response = licenseApi.licenseCurrent()
+            try {
+                val response = api.licenseCurrentRaw()
                 if (!response.isSuccessful) throw HttpException(response)
-                val body = requireNotNull(response.body()) { "licenseCurrent: successful response with null body" }
-                EffectiveLicenseSnapshot(
-                    plan = body.plan.value,
-                    licenseId = body.licenseId,
-                    licenseActive = body.licenseActive,
-                    licenseExpiresAt = body.licenseExpiresAt,
-                    status = body.status.value,
-                    isTrial = body.isTrial,
-                    graceUntil = body.graceUntil,
-                    licenseKey = body.licenseKey,
-                )
+                val raw = response.body()?.string() ?: return@getOrLoad Outcome.Failure("empty body")
+                val obj = rawJson.parseToJsonElement(raw) as? JsonObject
+                    ?: return@getOrLoad Outcome.Failure("malformed body")
+                Outcome.Success(EffectiveLicenseSnapshot(
+                    plan = obj["plan"]?.jsonPrimitive?.content,
+                    licenseId = obj["licenseId"]?.jsonPrimitive?.content?.toIntOrNull(),
+                    licenseActive = obj["licenseActive"]?.jsonPrimitive?.booleanOrNull ?: false,
+                    licenseExpiresAt = obj["licenseExpiresAt"]?.jsonPrimitive?.content?.takeIf { it != "null" },
+                    status = obj["status"]?.jsonPrimitive?.content ?: "none",
+                    isTrial = obj["isTrial"]?.jsonPrimitive?.booleanOrNull ?: false,
+                    graceUntil = obj["graceUntil"]?.jsonPrimitive?.content?.takeIf { it != "null" },
+                    licenseKey = obj["licenseKey"]?.jsonPrimitive?.content?.takeIf { it != "null" },
+                ))
+            } catch (e: HttpException) {
+                Outcome.Failure("license: ${e.code()}", e.code())
+            } catch (e: Exception) {
+                Outcome.Failure("license fetch failed")
             }
         }
 
