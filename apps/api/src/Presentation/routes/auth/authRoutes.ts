@@ -27,11 +27,26 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
 
   mountContractRouter(r, authContractManifest, {
     authRegister: async (c, { body }) => {
-      // The duplicate-index override is privileged: honor it only for authenticated
-      // admin-type callers, never for public/self-registration. A student can request
-      // the flag but it is silently ignored.
-      const role = c.get("user")?.role;
+      const user = c.get("user");
+      const role = user?.role;
       const isPrivileged = role === "assistant" || role === "faculty_manager" || role === "super_admin";
+
+      // Assistants and faculty managers create students on behalf of their faculty:
+      // inherit binding from JWT and auto-approve/activate so the student can log in
+      // immediately without a manual approval step.
+      let universityId: number | null = body.universityId ?? null;
+      let facultyId: number | null = body.facultyId ?? null;
+      let isApproved: boolean | undefined;
+      let isActive: boolean | undefined;
+
+      if (role === "assistant" || role === "faculty_manager") {
+        if (!user.facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 403);
+        universityId = user.universityId ?? null;
+        facultyId = user.facultyId;
+        isApproved = true;
+        isActive = true;
+      }
+
       const result = await svc.registerStudent({
         studyProgramId: body.studyProgramId,
         smer: body.smer,
@@ -42,9 +57,11 @@ export function createAuthRouter(authService: IAuthService, twoFactorService?: I
         email: body.email,
         password: body.password,
         grupa: body.grupa ?? null,
-        universityId: body.universityId ?? null,
-        facultyId: body.facultyId ?? null,
+        universityId,
+        facultyId,
         allowDuplicateIndex: isPrivileged ? body.allowDuplicateIndex : false,
+        isApproved,
+        isActive,
       });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return sendSuccess(c, SuccessCode.REGISTRATION_SUCCESSFUL, { status: 201 });

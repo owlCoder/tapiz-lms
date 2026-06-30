@@ -26,7 +26,7 @@ export class StudentAccountService implements IStudentAccountService {
   ) {}
 
   async register(dto: RegisterStudentDto): Promise<Result<void>> {
-    const { studyProgramId, smer: smerDirect, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId, allowDuplicateIndex } = dto;
+    const { studyProgramId, smer: smerDirect, indexNumber, enrollmentYear, lastName, firstName, email, password, grupa, universityId, facultyId, allowDuplicateIndex, isApproved, isActive } = dto;
     const emailLower = email.trim().toLowerCase();
     const isAcademicEmail = ALLOWED_STUDENT_EMAIL_SUFFIXES.some((suffix) => emailLower.endsWith(`.${suffix}`) || emailLower.endsWith(`@${suffix}`));
     if (!isAcademicEmail) {
@@ -73,6 +73,8 @@ export class StudentAccountService implements IStudentAccountService {
       universityId: universityId ?? null,
       facultyId: facultyId ?? null,
       allowDuplicateIndex: allowDuplicateIndex ?? false,
+      ...(isApproved !== undefined && { isApproved }),
+      ...(isActive !== undefined && { isActive }),
     });
     if (!saveResult.ok) return saveResult;
     return Ok(undefined);
