@@ -25,6 +25,10 @@ function oauthError(status: 400 | 401, error: string, description: string) {
   return { status, body: { error, error_description: description } } as const;
 }
 
+function oauthTemporaryUnavailable() {
+  return oauthError(400, "temporarily_unavailable", "OAuth skladište trenutno nije dostupno");
+}
+
 /** Basic auth per RFC 6749 §2.3.1 (credentials are form-urlencoded inside base64). */
 function parseBasicAuth(header: string | undefined): { clientId: string; clientSecret: string } | null {
   if (!header?.startsWith("Basic ")) return null;
@@ -60,13 +64,19 @@ export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
         return respond(c, oauthAuthorizeContract, e.status, e.body);
       }
 
-      const code = await createAuthorizationCode({
-        userId:        user.sub,
-        role:          user.role,
-        clientId:      client.client_id,
-        redirectUri:   body.redirect_uri,
-        codeChallenge: body.code_challenge,
-      });
+      let code: string;
+      try {
+        code = await createAuthorizationCode({
+          userId:        user.sub,
+          role:          user.role,
+          clientId:      client.client_id,
+          redirectUri:   body.redirect_uri,
+          codeChallenge: body.code_challenge,
+        });
+      } catch {
+        const e = oauthTemporaryUnavailable();
+        return respond(c, oauthAuthorizeContract, e.status, e.body);
+      }
 
       return respond(c, oauthAuthorizeContract, 200, { code, state: body.state ?? null });
     },
@@ -103,7 +113,13 @@ export function createOAuthRouter(profileRepo: IOAuthProfileRepository): Hono {
 
       // Single-use: the code is atomically deleted on first read, so a replay
       // (or a wrong verifier after consumption) always lands here.
-      const codePayload = await consumeAuthorizationCode(body.code);
+      let codePayload;
+      try {
+        codePayload = await consumeAuthorizationCode(body.code);
+      } catch {
+        const e = oauthTemporaryUnavailable();
+        return respond(c, oauthTokenContract, e.status, e.body);
+      }
       if (
         !codePayload ||
         codePayload.clientId !== client.client_id ||

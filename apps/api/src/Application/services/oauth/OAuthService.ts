@@ -1,6 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import jwt from "jsonwebtoken";
-import { getValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
+import { getReadyValkeyClient } from "../../../Infrastructure/cache/valkeyClient";
 import { JWT_SECRET } from "../../../shared/config";
 import type { UserRole, PlanType } from "../../../Domain/types";
 import type { IOAuthProfileRepository } from "../../../Domain/repositories/oauth/IOAuthProfileRepository";
@@ -83,13 +83,15 @@ export function verifyPkce(codeVerifier: string, codeChallenge: string): boolean
 
 export async function createAuthorizationCode(payload: AuthorizationCodePayload): Promise<string> {
   const code = randomBytes(32).toString("base64url");
-  await getValkeyClient().set(CODE_KEY_PREFIX + code, JSON.stringify(payload), "EX", CODE_TTL_S);
+  const valkey = await getReadyValkeyClient();
+  await valkey.set(CODE_KEY_PREFIX + code, JSON.stringify(payload), "EX", CODE_TTL_S);
   return code;
 }
 
 /** Atomic single-use read: GETDEL guarantees a replayed code sees nothing. */
 export async function consumeAuthorizationCode(code: string): Promise<AuthorizationCodePayload | null> {
-  const raw = (await getValkeyClient().call("GETDEL", CODE_KEY_PREFIX + code)) as string | null;
+  const valkey = await getReadyValkeyClient();
+  const raw = (await valkey.call("GETDEL", CODE_KEY_PREFIX + code)) as string | null;
   if (!raw) return null;
   try {
     return JSON.parse(raw) as AuthorizationCodePayload;

@@ -9,7 +9,7 @@ export class TokenService implements ITokenService {
     role: "assistant" | "student" | "super_admin" | "faculty_manager",
     firstName: string,
     lastName: string,
-    plan: import("../../../../Domain/types").PlanType = "pro",
+    plan: import("../../../../Domain/types").PlanType = "starter",
     institutionalContext?: import("../../../../Domain/services/auth/token/ITokenService").InstitutionalContext,
   ): string {
     const payload = {
