@@ -18,9 +18,6 @@ export const scoreSheetService = {
   rename: (sheetId: number, name: string) =>
     apiClient.patch(`/score-sheets/${sheetId}/rename`, { name }),
 
-  delete: (sheetId: number) =>
-    apiClient.delete(`/score-sheets/${sheetId}`),
-
   addColumn: (sheetId: number, name: string, type: string, maxPoints?: number | null, passThreshold?: number | null, formula?: string | null) =>
     apiClient.post<Column>(`/score-sheets/${sheetId}/columns`, { name, type, maxPoints, passThreshold, formula }),
 

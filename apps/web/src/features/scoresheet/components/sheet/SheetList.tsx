@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
-import { Table, X, Plus } from "@tapizlabs/ui";
+import { Table, Plus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
 
@@ -8,12 +8,11 @@ interface SheetListProps {
   sheets: SheetSummary[];
   activeSheetId: number | null;
   onSelectSheet: (id: number) => void;
-  onDeleteSheet: (id: number) => void;
   onNewSheet: () => void;
   loading: boolean;
 }
 
-export function SheetList({ sheets, activeSheetId, onSelectSheet, onDeleteSheet, onNewSheet, loading }: SheetListProps) {
+export function SheetList({ sheets, activeSheetId, onSelectSheet, onNewSheet, loading }: SheetListProps) {
   const { t } = useNamespace('scoresheet');
   if (loading) {
     return (
@@ -35,16 +34,9 @@ export function SheetList({ sheets, activeSheetId, onSelectSheet, onDeleteSheet,
         >
           <Table size={13} />{s.name}
           <span className="text-[10px] text-txt-3">{s.academicYear}</span>
-          <button
-            onClick={(e) => { e.stopPropagation(); onDeleteSheet(s.id); }}
-            className="hidden group-hover:flex w-4 h-4 items-center justify-center rounded text-txt-3 hover:text-red-500 hover:bg-red-50"
-          >
-            <X size={10} />
-          </button>
         </div>
       ))}
       <Button variant="primary" onClick={onNewSheet}><Plus size={14} />{t("newSheet")}</Button>
     </div>
   );
 }
-

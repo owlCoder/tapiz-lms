@@ -19,7 +19,6 @@ interface SheetMutationsOptions {
   activeSheetId: number | null;
   subjectId: number | null;
   sheet: SheetFull | null;
-  sheets: SheetSummary[];
   setActiveSheetId: (id: number | null) => void;
   setConfirm: (c: Confirm | null) => void;
   setEditingCol: (col: Column | null) => void;
@@ -34,7 +33,6 @@ export function useSheetMutations({
   activeSheetId,
   subjectId,
   sheet,
-  sheets,
   setActiveSheetId,
   setConfirm,
   setEditingCol,
@@ -157,20 +155,6 @@ export function useSheetMutations({
     } catch { showToast("Greška pri uvozu studenata.", false); }
   }, [qc, activeSheetId, showToast]);
 
-  const handleDeleteSheet = useCallback((sheetId: number) => {
-    setConfirm({
-      title: t("confirm.deleteSheetTitle"), description: t("confirm.deleteSheetDesc"),
-      icon: <Trash size={18} className="text-red-600" />, danger: true,
-      onConfirm: async () => {
-        setConfirm(null);
-        await scoreSheetService.delete(sheetId);
-        qc.setQueryData<SheetSummary[]>(qk.sheets(subjectId!), (p) => p?.filter((x) => x.id !== sheetId));
-        if (activeSheetId === sheetId)
-          setActiveSheetId(sheets.find((x) => x.id !== sheetId)?.id ?? null);
-      },
-    });
-  }, [t, qc, subjectId, activeSheetId, setActiveSheetId, sheets, setConfirm]);
-
   const handleCreateSheet = useCallback(async (name: string, year: string) => {
     if (!subjectId) return;
     setShowNewSheet(false);
@@ -241,7 +225,7 @@ export function useSheetMutations({
     handleRenameCol, handleToggleHide,
     handleDeleteCol, handleDeleteRow, handleEditCol,
     handleAddColumn, handleUnhideAll, handleImportStudents,
-    handleDeleteSheet, handleCreateSheet,
+    handleCreateSheet,
     handleExcelExport, handlePdfExport, handlePdfExportConfirm, handleRefetchSheet, handleLockToggle,
   };
 }

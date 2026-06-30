@@ -85,7 +85,7 @@ export default function ScoreSheetsPage() {
 
   const { dragOverColId, setDragColId, setDragOverColId, handleColDrop } = useColumnDragDrop(sheet, activeSheetId);
 
-  const actions = useSheetActions(activeSheetId, subjectId, sheet, sheets, setActiveSheetId);
+  const actions = useSheetActions(activeSheetId, subjectId, sheet, setActiveSheetId);
 
   const handleSubjectChange = (id: number | null) => {
     reset();
@@ -159,7 +159,6 @@ export default function ScoreSheetsPage() {
                 sheets={sheets}
                 activeSheetId={activeSheetId}
                 onSelectSheet={setActiveSheetId}
-                onDeleteSheet={actions.handleDeleteSheet}
                 onNewSheet={() => actions.setShowNewSheet(true)}
                 loading={loadingSheets}
               />
@@ -273,5 +272,4 @@ export default function ScoreSheetsPage() {
     </Layout>
   );
 }
-
 

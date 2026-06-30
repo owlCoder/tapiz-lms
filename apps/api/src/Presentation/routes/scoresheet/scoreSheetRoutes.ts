@@ -20,7 +20,6 @@ import {
   scoreSheetContractManifest,
   scoreSheetCreateContract,
   scoreSheetDeleteColumnContract,
-  scoreSheetDeleteContract,
   scoreSheetDeleteRowContract,
   scoreSheetGetContract,
   scoreSheetImportStudentsContract,
@@ -129,9 +128,8 @@ export function createScoreSheetRouter(
     },
 
     scoreSheetDelete: async (c, { params }) => {
-      const result = await svc.deleteSheet(c.get("user").sub, params.id);
-      if (!result.ok) return sendError(c, result.error, result.statusCode);
-      return respond(c, scoreSheetDeleteContract, 200, { ok: true });
+      void params;
+      return sendError(c, structuredError(MessageCode.ACCESS_DENIED), 403);
     },
 
     scoreSheetAddColumn: async (c, { body, params }) => {
