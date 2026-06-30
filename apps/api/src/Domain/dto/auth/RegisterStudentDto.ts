@@ -12,4 +12,7 @@ export interface RegisterStudentDto {
   facultyId?: number | null;
   /** Admin override: register this student even though (smer, indexNumber, enrollmentYear) already exists. */
   allowDuplicateIndex?: boolean;
+  /** Privileged override: assistant/faculty_manager manually creating a student → auto-approve and activate. */
+  isApproved?: boolean;
+  isActive?: boolean;
 }
