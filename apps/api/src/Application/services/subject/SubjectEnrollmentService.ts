@@ -39,6 +39,10 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     return this.subjectEnrollmentRepo.findSubjectStudents(subjectId);
   }
 
+  async getSubjectStudentsPaged(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>> {
+    return this.subjectEnrollmentRepo.findSubjectStudentsPaged(subjectId, query, filters);
+  }
+
   async getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> {
     return this.subjectEnrollmentRepo.findAvailableStudentsPaged(subjectId, query, filters);
   }

@@ -28,6 +28,15 @@ export const subjectService = {
   getInactive: () => apiClient.get<Subject[]>("/subjects/my/inactive"),
   getStudents: (subjectId: number) =>
     apiClient.get<StudentSubject[]>(`/subjects/${subjectId}/students`),
+  getStudentsPaged: (
+    subjectId: number,
+    page: number,
+    limit: number,
+    filters?: { smer?: string; enrollmentYear?: number; search?: string },
+  ) =>
+    apiClient
+      .get<PageResult<StudentSubject>>(`/subjects/${subjectId}/students/paged`, { params: { page, limit, ...filters } })
+      .then((r) => r.data),
   getAvailableStudents: (
     subjectId: number,
     page: number,

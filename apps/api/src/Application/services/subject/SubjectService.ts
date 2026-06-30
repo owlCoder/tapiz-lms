@@ -36,6 +36,7 @@ export class SubjectService implements ISubjectService {
 
   getStudentSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentSvc.getStudentSubjects(studentId); }
   getSubjectStudents(subjectId: number): Promise<Result<StudentSubject[]>> { return this.enrollmentSvc.getSubjectStudents(subjectId); }
+  getSubjectStudentsPaged(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<StudentSubject>>> { return this.enrollmentSvc.getSubjectStudentsPaged(subjectId, query, filters); }
   getAvailableStudents(subjectId: number, query: PageQuery, filters: StudentAvailabilityFiltersDto): Promise<Result<PageResult<Student>>> { return this.enrollmentSvc.getAvailableStudents(subjectId, query, filters); }
   getBrowsableSubjects(studentId: number): Promise<Result<Subject[]>> { return this.enrollmentSvc.getBrowsableSubjects(studentId); }
   enrollStudent(assistantId: number, subjectId: number, studentId: number): Promise<Result<void>> { return this.enrollmentSvc.enrollStudent(assistantId, subjectId, studentId); }
