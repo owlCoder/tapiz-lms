@@ -184,8 +184,21 @@ fun AssistantDashboardScreen(
                 item { StartSessionCta(onClick = vm::openQrCreate) }
             }
 
-            // Quick actions first — the assistant's main tools sit right under the
-            // live-session row rather than below the stats.
+            // Top subjects by turnout — per-subject comparison bars, before quick actions
+            // so the most relevant analytics are visible without scrolling past the grid.
+            val top = state.overview.topSubjects
+            if (!state.overview.loading && !state.overview.locked && top.isNotEmpty()) {
+                item { SectionHeader("Najaktivniji predmeti", Icons.Outlined.BarChart, modifier = Modifier.fillMaxWidth()) }
+                item {
+                    GlassCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            top.forEach { t -> SubjectTurnoutRow(t, onClick = { onOpenSubject(t.subject) }) }
+                        }
+                    }
+                }
+            }
+
+            // Quick actions grid — assistant's main tools below the per-subject stats.
             item { SectionHeader("Brze prečice", Icons.Outlined.Bolt, modifier = Modifier.fillMaxWidth()) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -209,19 +222,6 @@ fun AssistantDashboardScreen(
             // Aggregated attendance overview — the graphics hero (gauge + legend).
             item { SectionHeader("Pregled", Icons.Outlined.Insights, modifier = Modifier.fillMaxWidth()) }
             item { OverviewSection(state.overview) }
-
-            // Top subjects by turnout — per-subject comparison bars.
-            val top = state.overview.topSubjects
-            if (!state.overview.loading && !state.overview.locked && top.isNotEmpty()) {
-                item { SectionHeader("Najaktivniji predmeti", Icons.Outlined.BarChart, modifier = Modifier.fillMaxWidth()) }
-                item {
-                    GlassCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            top.forEach { t -> SubjectTurnoutRow(t, onClick = { onOpenSubject(t.subject) }) }
-                        }
-                    }
-                }
-            }
 
             }
 
