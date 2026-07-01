@@ -32,52 +32,53 @@ data class TapizColors(
     val mint: Color,
 )
 
+// Palette aligned with Tapiz Boards (the shared reference across all three
+// Tapiz Android apps): a soft navy-tinted dark canvas instead of pitch black,
+// and the same cyan accent family. Keep values byte-for-byte in sync with
+// `tapiz-boards`' TapizColors.kt when either changes.
 val LightColors = TapizColors(
     isDark = false,
-    // Neutral, very slightly cool grey (was faintly green) so the canvas reads
-    // clean and lets the primary edge-glow provide the only colour cast.
-    canvasTop = Color(0xFFF4F5F7),
-    canvasBottom = Color(0xFFEDEFF2),
-    card = Color(0xD9FFFFFF),
-    surfaceSolid = Color(0xFFFFFFFF),
-    cardSubtle = Color(0xBFE8ECEA),
-    stroke = Color(0x100B1711),
-    shadow = Color(0x1215221B),
-    primary = Color(0xFF13839C),          // slightly deeper cyan for stronger contrast
-    primaryBright = Color(0xFF1EB5D4),
+    canvasTop = Color(0xFFE8F4F8),
+    canvasBottom = Color(0xFFEDF2F7),
+    card = Color(0xFFFAFDFF),
+    surfaceSolid = Color(0xFFF0F6FA),
+    cardSubtle = Color(0xFFF4F8FC),
+    stroke = Color(0xFFBFCFDE),
+    shadow = Color(0x22638FAD),
+    primary = Color(0xFF0891B2),
+    primaryBright = Color(0xFF0E7490),
     onPrimary = Color.White,
-    accentSoft = Color(0x261496B3),       // more visible soft accent
+    accentSoft = Color(0x200891B2),
     coral = Color(0xFFF26B5E),
-    selectedDay = Color(0xFF5EE7FF),   // light primary (primary-300)
-    onSelectedDay = Color(0xFF06303B),
-    textPrimary = Color(0xFF11151E),
-    textSecondary = Color(0xB311151E),
-    textMuted = Color(0x8011151E),
-    mint = Color(0xFF1F8A53),
+    selectedDay = Color(0xFFB6E8F0),
+    onSelectedDay = Color(0xFF0D1117),
+    textPrimary = Color(0xFF0D1117),
+    textSecondary = Color(0xFF374151),
+    textMuted = Color(0xFF6B7A8D),
+    mint = Color(0xFF059669),
 )
 
 val DarkColors = TapizColors(
     isDark = true,
-    // Pitch black canvas.
-    canvasTop = Color(0xFF000000),
-    canvasBottom = Color(0xFF000000),
-    card = Color(0xCC15171B),
-    surfaceSolid = Color(0xFF15171B),
-    cardSubtle = Color(0xB31D2025),
-    stroke = Color(0x14FFFFFF),
-    shadow = Color(0x59000000),
-    // Moderated cyan — clearly visible on black but not glaring/electric.
-    primary = Color(0xFF1FA3C0),
-    primaryBright = Color(0xFF2BBBD8),
-    onPrimary = Color.Black,
-    accentSoft = Color(0x261FA3C0),
+    // Soft navy gradient instead of pitch black — matches Boards' calmer canvas.
+    canvasTop = Color(0xFF0A0E14),
+    canvasBottom = Color(0xFF0D1117),
+    card = Color(0xFF161B24),
+    surfaceSolid = Color(0xFF1C2333),
+    cardSubtle = Color(0xFF131820),
+    stroke = Color(0xFF2A3344),
+    shadow = Color(0x661A1F2B),
+    primary = Color(0xFF22D3EE),
+    primaryBright = Color(0xFF67E8F9),
+    onPrimary = Color(0xFF003344),
+    accentSoft = Color(0x1A22D3EE),
     coral = Color(0xFFE0655A),
-    selectedDay = Color(0xFF1FA3C0),
-    onSelectedDay = Color(0xFFFFFFFF),
-    textPrimary = Color(0xFFF1F4F9),
-    textSecondary = Color(0xB3F1F4F9),
-    textMuted = Color(0x80F1F4F9),
-    mint = Color(0xFF2BB673),
+    selectedDay = Color(0xFF22D3EE),
+    onSelectedDay = Color(0xFF003344),
+    textPrimary = Color(0xFFF0F6FC),
+    textSecondary = Color(0xFFB0BEC5),
+    textMuted = Color(0xFF6B7A8D),
+    mint = Color(0xFF34D399),
 )
 
 val LocalTapizColors = compositionLocalOf { LightColors }

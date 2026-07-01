@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
                     android.content.res.Configuration.UI_MODE_NIGHT_YES
         }
         window.setBackgroundDrawable(
-            ColorDrawable(if (dark) AndroidColor.BLACK else AndroidColor.parseColor("#F3F5F1")),
+            ColorDrawable(if (dark) AndroidColor.parseColor("#0A0E14") else AndroidColor.parseColor("#E8F4F8")),
         )
         enableEdgeToEdge()
         // Request the highest available refresh rate on 90/120 Hz displays.
