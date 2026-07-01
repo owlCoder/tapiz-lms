@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -17,6 +18,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import rs.tapizlabs.lms.data.local.ThemePref
 import rs.tapizlabs.lms.data.local.ThemeStore
 import rs.tapizlabs.lms.ui.RootNavigation
+import rs.tapizlabs.lms.ui.i18n.LanguageViewModel
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.stringsFor
 import rs.tapizlabs.lms.ui.theme.TapizStudentTheme
 import rs.tapizlabs.lms.ui.theme.ThemeViewModel
 import javax.inject.Inject
@@ -63,8 +67,12 @@ class MainActivity : ComponentActivity() {
             val appNavController = rememberNavController()
             val themeVm: ThemeViewModel = hiltViewModel()
             val pref by themeVm.theme.collectAsStateWithLifecycle()
+            val languageVm: LanguageViewModel = hiltViewModel()
+            val language by languageVm.language.collectAsStateWithLifecycle()
             TapizStudentTheme(pref = pref) {
-                RootNavigation(appNavController = appNavController)
+                CompositionLocalProvider(LocalStrings provides stringsFor(language)) {
+                    RootNavigation(appNavController = appNavController)
+                }
             }
         }
     }

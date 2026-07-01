@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.WorkspacePremium
@@ -17,11 +18,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.ui.components.LanguagePickerCard
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SettingsNavRow
 import rs.tapizlabs.lms.ui.components.ThemePickerCard
 import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
+import rs.tapizlabs.lms.ui.i18n.LANGUAGE_SELECTION_ENABLED
+import rs.tapizlabs.lms.ui.i18n.LanguageViewModel
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.ThemeViewModel
 
 /**
@@ -36,8 +41,11 @@ fun AssistantSettingsScreen(
     onScanLogin: () -> Unit,
     onOpenLicense: () -> Unit,
     themeVm: ThemeViewModel = hiltViewModel(),
+    languageVm: LanguageViewModel = hiltViewModel(),
 ) {
     val theme by themeVm.theme.collectAsStateWithLifecycle()
+    val language by languageVm.language.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     val entitlements = LocalEntitlements.current
 
@@ -48,8 +56,15 @@ fun AssistantSettingsScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         // Appearance — shared theme picker (icon + label), identical to the student.
-        item { SectionHeader("Izgled", Icons.Outlined.Palette) }
+        item { SectionHeader(strings.sectionAppearance, Icons.Outlined.Palette) }
         item { ThemePickerCard(selected = theme, onSelect = themeVm::setTheme) }
+
+        // Language — wired end-to-end but hidden until the English dictionary is
+        // complete (LANGUAGE_SELECTION_ENABLED).
+        if (LANGUAGE_SELECTION_ENABLED) {
+            item { SectionHeader(strings.sectionLanguage, Icons.Outlined.Language) }
+            item { LanguagePickerCard(selected = language, onSelect = languageVm::setLanguage) }
+        }
 
         // Account — QR login to tapiz.site, mirroring the student settings.
         item { SectionHeader("Nalog", Icons.Outlined.AccountCircle) }

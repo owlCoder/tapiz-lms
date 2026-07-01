@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +28,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.data.local.ThemePref
+import rs.tapizlabs.lms.ui.i18n.AppLanguage
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -85,6 +88,39 @@ private fun ThemeOption(
         Spacer(Modifier.height(8.dp))
         Text(
             mode.label,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) AppColors.primary else AppColors.textPrimary,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+        )
+    }
+}
+
+/** Two-up language picker card (Serbian / English), shared by both settings screens. */
+@Composable
+fun LanguagePickerCard(selected: AppLanguage, onSelect: (AppLanguage) -> Unit, modifier: Modifier = Modifier) {
+    val strings = LocalStrings.current
+    GlassCard(modifier = modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            LanguageOption(strings.languageSerbian, selected == AppLanguage.SR, Modifier.weight(1f)) { onSelect(AppLanguage.SR) }
+            LanguageOption(strings.languageEnglish, selected == AppLanguage.EN, Modifier.weight(1f)) { onSelect(AppLanguage.EN) }
+        }
+    }
+}
+
+@Composable
+private fun LanguageOption(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(if (selected) AppColors.accentSoft else AppColors.cardSubtle)
+            .clickableNoRipple(onClick)
+            .padding(vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(Icons.Outlined.Language, contentDescription = label, tint = if (selected) AppColors.primary else AppColors.textMuted)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            label,
             style = MaterialTheme.typography.labelLarge,
             color = if (selected) AppColors.primary else AppColors.textPrimary,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,

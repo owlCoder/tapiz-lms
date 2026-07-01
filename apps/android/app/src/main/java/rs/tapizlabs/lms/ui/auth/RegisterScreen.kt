@@ -68,7 +68,6 @@ fun RegisterScreen(
     AuthScaffold(
         title = "Napravi nalog",
         subtitle = "Par koraka do tvog studentskog prostora.",
-        heroCompact = true,
     ) {
             AuthFormCard {
                 Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
