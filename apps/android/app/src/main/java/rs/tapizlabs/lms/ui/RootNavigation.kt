@@ -14,6 +14,8 @@ import rs.tapizlabs.lms.ui.components.GradientBackground
 import rs.tapizlabs.lms.ui.components.LoadingState
 import rs.tapizlabs.lms.ui.navigation.MainScaffold
 import rs.tapizlabs.lms.ui.navigation.Routes
+import rs.tapizlabs.lms.ui.onboarding.OnboardingScreen
+import rs.tapizlabs.lms.ui.onboarding.OnboardingViewModel
 
 /**
  * Top-level router. Swaps between the auth graph and the main app graph based on
@@ -23,7 +25,15 @@ import rs.tapizlabs.lms.ui.navigation.Routes
 fun RootNavigation(
     appNavController: NavHostController,
     vm: RootViewModel = hiltViewModel(),
+    onboardingVm: OnboardingViewModel = hiltViewModel(),
 ) {
+    val onboardingDone by onboardingVm.onboardingDone.collectAsStateWithLifecycle()
+
+    if (!onboardingDone) {
+        OnboardingScreen(vm = onboardingVm, onFinished = {})
+        return
+    }
+
     val session by vm.session.collectAsStateWithLifecycle()
 
     GradientBackground {

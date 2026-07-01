@@ -17,13 +17,13 @@ import androidx.compose.ui.unit.IntOffset
  * starts fast and settles gently (no flat linear feel).
  */
 object Motion {
-    // Durations (ms). Tuned a touch slower/softer than Material defaults so motion
-    // settles gently (iOS-ish) rather than snapping — raise these to slow the whole
-    // app's feel in one place.
-    const val Fast = 200
-    const val Normal = 320
-    const val Slow = 440
-    const val Emphasis = 560
+    // Durations (ms). Matched to Tapiz Boards' snappier feel — quick enough to
+    // read as fluid/responsive rather than soft-and-slow. Raise these to slow the
+    // whole app's feel in one place.
+    const val Fast = 120
+    const val Normal = 220
+    const val Slow = 380
+    const val Emphasis = 480
 
     /** Emphasized "decelerate" — quick out, soft settle. Good for entering content. */
     val EmphasizedEasing: Easing = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
@@ -44,7 +44,7 @@ object Motion {
 
     /** Lively press-feedback spring — low damping, high stiffness for a quick scale pop. */
     fun <T> pressSpring(): FiniteAnimationSpec<T> =
-        spring(dampingRatio = 0.45f, stiffness = 600f)
+        spring(dampingRatio = 0.45f, stiffness = 700f)
 
     /** Weighty spring for the bottom-bar active pill growing/shrinking its row share. */
     fun <T> tabPillSpring(): FiniteAnimationSpec<T> =
