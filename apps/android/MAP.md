@@ -1,11 +1,11 @@
 # tapiz-lms / apps/android — Map
 
 > Per-app navigation map. Read this before exploring. See [`CLAUDE.md`](CLAUDE.md) for rules.
-> Native Kotlin/Compose student + assistant client. Package `rs.tapizlms.app`.
+> Native Kotlin/Compose student + assistant client. Package `rs.tapizlabs.lms`.
 
 ## Structure
 
-- `app/src/main/java/rs/tapizlms/app/`
+- `app/src/main/java/rs/tapizlabs/lms/`
   - `core/` — `Outcome`, `TtlCache`, `DateFormat`, `AttachmentDownloader`, Hilt DI.
   - `data/model/` — kotlinx.serialization DTOs, the **only** contract-coupled layer (tolerant: `ignoreUnknownKeys`, optional fields, defaults).
   - `data/remote/` — hand-written `TapizApi` (Retrofit) + `AuthInterceptor`. Still the oracle most repos call; `NewsRepository`/`NotificationRepository`/`EntitlementsRepository`/`StudentRepository`/`AssistantAttendanceRepository` call the generated `:sdk-android` `NewsApi`/`NotificationsApi`/`PlanApi`/`LicenseApi`/`SessionApi` instead (same `Retrofit`/`OkHttpClient` instance, see `NetworkModule.kt`). `AssistantApi.generateSession`/`invalidateSession` stay hand-written — their request bodies aren't representable in the generated Android client (see `:sdk-android` dependency section below). `student` domain (Phase 12) is RouteContract-migrated but `typescript`-only — no generated Android `StudentsApi` exists and no Android consumer is wired — `apps/android` had no pre-existing student-CRUD repository method to migrate.
