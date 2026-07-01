@@ -1,0 +1,303 @@
+package rs.tapizlabs.lms.ui.components
+
+import rs.tapizlabs.lms.ui.theme.AppColors
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.unit.dp
+
+/**
+ * Primary action — solid Tapiz-cyan pill. Always pairs a leading [icon] with the
+ * label (brand convention: no text-only buttons). Defaults to an arrow so callers
+ * that don't pass one still get an icon.
+ */
+@Composable
+fun GlassButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    loadingText: String = "Sačekaj…",
+    icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
+) {
+    val c = AppColors
+    // Shared, slimmer button geometry (see GlassGhostButton): height 46, radius 14.
+    val shape = RoundedCornerShape(14.dp)
+    // On the bright dark-theme cyan, black text reads far better than white.
+    val onPrimary = c.onPrimary
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .pressScale(0.985f)
+            .shadow(3.dp, shape, spotColor = c.primary.copy(alpha = 0.22f))
+            .clip(shape)
+            .alpha(if (enabled && !loading) 1f else 0.55f)
+            .background(c.primary)
+            .let { if (enabled && !loading) it.clickableNoRipple(onClick) else it },
+        contentAlignment = Alignment.Center,
+    ) {
+        // Loading and idle share the same icon+label layout, so the button keeps
+        // its size; only the leading glyph swaps to a small spinner.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (loading) {
+                CircularProgressIndicator(color = onPrimary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            } else {
+                Icon(icon, contentDescription = null, tint = onPrimary, modifier = Modifier.size(18.dp))
+            }
+            Spacer(Modifier.width(8.dp))
+            Text(
+                if (loading) loadingText else text,
+                color = onPrimary,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+    }
+}
+
+/** Secondary action — neutral frosted pill with a leading [icon] + label. */
+@Composable
+fun GlassGhostButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
+) {
+    // Match GlassButton's slimmer geometry for a consistent button language.
+    val shape = RoundedCornerShape(14.dp)
+    val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
+    // Solid surface + a slightly stronger border so the button stays distinct on
+    // the light canvas (the subtle fill used to wash out against it).
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .alpha(if (enabled) 1f else 0.55f)
+            .pressScale(0.985f)
+            .clip(shape)
+            .background(AppColors.surfaceSolid)
+            .border(1.dp, AppColors.stroke, shape)
+            .then(clickable),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+/**
+ * Destructive action — soft coral pill with a leading [icon] + label. Same slim
+ * geometry as the other buttons; tinted coral (the danger token) so actions like
+ * "Odjavi se" read clearly as a step away from the happy path without shouting.
+ */
+@Composable
+fun GlassDangerButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
+) {
+    val c = AppColors
+    val shape = RoundedCornerShape(14.dp)
+    val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .alpha(if (enabled) 1f else 0.55f)
+            .pressScale(0.985f)
+            .clip(shape)
+            .background(c.coral.copy(alpha = 0.14f))
+            .border(1.dp, c.coral.copy(alpha = 0.30f), shape)
+            .then(clickable),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, tint = c.coral, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(text, color = c.coral, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+/**
+ * A small 3-segment password-strength meter (0 = empty, 1 weak … 3 strong).
+ * Segments fill and warm from coral → primary as the score rises.
+ */
+@Composable
+fun PasswordStrengthMeter(strength: Int, modifier: Modifier = Modifier) {
+    val label = when (strength) {
+        0 -> ""
+        1 -> "Slaba"
+        2 -> "Solidna"
+        else -> "Jaka"
+    }
+    val tint = when (strength) {
+        0, 1 -> AppColors.coral
+        2 -> AppColors.primary.copy(alpha = 0.7f)
+        else -> AppColors.primary
+    }
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            repeat(3) { i ->
+                val filled = i < strength
+                val c by animateColorAsState(if (filled) tint else AppColors.stroke, label = "pwSeg")
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(c),
+                )
+            }
+        }
+        if (label.isNotEmpty()) {
+            Spacer(Modifier.width(10.dp))
+            Text(label, style = MaterialTheme.typography.labelSmall, color = tint, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+/**
+ * Frosted input field on the light canvas.
+ *
+ * Interactivity: a roomier min height, a focus border that animates thicker +
+ * to primary, and IME-action wiring ([imeAction] + [onImeAction]) so callers
+ * can chain fields with "Next" and submit with "Done" for a fluid keyboard flow.
+ */
+@Composable
+fun GlassTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    isPassword: Boolean = false,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    singleLine: Boolean = true,
+    imeAction: ImeAction = ImeAction.Default,
+    onImeAction: (() -> Unit)? = null,
+    enabled: Boolean = true,
+) {
+    var visible by remember { mutableStateOf(false) }
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(18.dp)
+    val focus = LocalFocusManager.current
+
+    // Animate the focus affordance: border thickens and warms to primary, so the
+    // active field reads clearly without a jarring snap.
+    val borderWidth by animateDpAsState(if (focused) 1.8.dp else 1.dp, label = "fieldBorder")
+    val borderColor by animateColorAsState(
+        if (focused) AppColors.primary else AppColors.stroke,
+        label = "fieldBorderColor",
+    )
+
+    // Use a placeholder instead of a floating label so there's no white "notch"
+    // cut into the border on focus — just the text on the field's surface.
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        enabled = enabled,
+        placeholder = { Text(label, color = AppColors.textMuted) },
+        singleLine = singleLine,
+        textStyle = LocalTextStyle.current.copy(color = AppColors.textPrimary),
+        visualTransformation = if (isPassword && !visible) PasswordVisualTransformation() else VisualTransformation.None,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
+            imeAction = imeAction,
+        ),
+        keyboardActions = KeyboardActions(
+            onNext = { focus.moveFocus(FocusDirection.Down) },
+            onDone = { focus.clearFocus(); onImeAction?.invoke() },
+            onGo = { onImeAction?.invoke() },
+            onSend = { onImeAction?.invoke() },
+        ),
+        trailingIcon = if (isPassword) {
+            {
+                IconButton(onClick = { visible = !visible }) {
+                    Icon(
+                        imageVector = if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                        contentDescription = null,
+                        tint = AppColors.textMuted,
+                    )
+                }
+            }
+        } else null,
+        shape = shape,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = AppColors.cardSubtle,
+            unfocusedContainerColor = AppColors.cardSubtle,
+            // Border is drawn by our animated overlay; keep the field's own
+            // border transparent so the two don't double up.
+            focusedBorderColor = Color.Transparent,
+            unfocusedBorderColor = Color.Transparent,
+            cursorColor = AppColors.primary,
+            focusedTextColor = AppColors.textPrimary,
+            unfocusedTextColor = AppColors.textPrimary,
+            focusedPlaceholderColor = AppColors.textMuted,
+            unfocusedPlaceholderColor = AppColors.textMuted,
+        ),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 58.dp)
+            .border(borderWidth, borderColor, shape)
+            .onFocusChanged { focused = it.isFocused },
+    )
+}

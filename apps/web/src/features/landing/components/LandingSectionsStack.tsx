@@ -17,7 +17,7 @@ export function LandingSectionsStack() {
       <WorkflowSection />
       <ModulesSection />
       <ComparisonSection />
-      <PricingSection />
+      {/* <PricingSection /> */}
       <FAQ />
       <CTA />
     </>

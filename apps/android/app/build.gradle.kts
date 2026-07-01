@@ -15,11 +15,11 @@ val keystoreProps = Properties().also { props ->
 }
 
 android {
-    namespace = "rs.tapizlms.app"
+    namespace = "rs.tapizlabs.lms"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "rs.tapizlms.app"
+        applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 35
         versionCode = 15
