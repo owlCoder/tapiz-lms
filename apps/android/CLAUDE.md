@@ -3,7 +3,7 @@
 Native **role-aware** Android client (student + assistant) for the Tapiz LMS
 ecosystem. Kotlin + Jetpack Compose (Material3), Hilt, Retrofit +
 kotlinx.serialization, DataStore, CameraX + ML Kit. Talks to the public REST API
-at `https://api.tapiz.site/api`. Package `rs.tapizlms.app`, minSdk 26 / targetSdk
+at `https://api.tapiz.site/api`. Package `rs.tapizlabs.lms`, minSdk 26 / targetSdk
 35. After login the stored `role` (`student` / `assistant`) picks the navigation
 graph — see `ui/navigation/MainScaffold.kt` (dispatcher), `StudentScaffold`
 (in the same file) and `AssistantScaffold`. Managers/admins use the web console
