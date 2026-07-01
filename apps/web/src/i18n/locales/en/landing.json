@@ -24,6 +24,7 @@
     "goToDashboard": "Go to dashboard",
     "createAccount": "Create account",
     "haveAccount": "Sign in",
+    "ctaPlayStore": "Get it on Google Play",
     "chips": {
       "qr": "QR Scanning",
       "scoresheets": "Score Sheets",
