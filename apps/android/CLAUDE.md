@@ -89,6 +89,10 @@ rejected — translucent surfaces drowned into content). Component names keep th
   in screens — add a token to `TapizColors` if you truly need one.
 - **Background:** `GradientBackground` = calm base + two faint primary radial
   glows in opposite corners. Keep it subtle; don't turn it into a mesh-blob.
+- **Auth:** `AuthScaffold` is the shared boards-style centered-card layout —
+  `GradientBackground` + a vertically-centered logo/title/subtitle above an
+  `AuthFormCard`. (This replaced the previous animated hero + drifting
+  ambient-glow auth scaffold; don't reintroduce that.)
 - **Buttons/actions:** icon + label always; loading = small spinner + label
   ("Prijavljivanje…"). Use the lime-ish accents sparingly.
 - **Icons:** every primary action and stat has a tinted icon chip
@@ -115,7 +119,13 @@ not new nav destinations:
   content behind them gets an animated `Modifier.blur(backdropBlur)` (≈14.dp,
   no-op below API 31). Reuse this pattern for any new quick-access surface.
 
-Localisation: UI strings are Serbian (Latin, `sr-Latn`). Keep that voice.
+Localisation: UI strings are Serbian (Latin, `sr-Latn`) — keep that voice. There
+is now an i18n scaffold in `ui/i18n/` (`AppLanguage` SR/EN, `Strings` +
+`SrStrings`/`EnStrings`, `LocalStrings`, `stringsFor`, `const
+LANGUAGE_SELECTION_ENABLED = false`), a `LanguageStore` pref (DataStore), and
+`LocalStrings` is provided in `MainActivity`. A language picker exists in both
+student & assistant Settings but stays hidden behind `LANGUAGE_SELECTION_ENABLED`.
+SR ships as default; EN is scaffolded/translated incrementally and revealed later.
 
 ## Navigation
 
