@@ -13,7 +13,7 @@ omits them.
 
 ## Build & run (Windows gotcha)
 
-- `local.properties` must use **forward slashes**: `sdk.dir=C\:/Users/.../Android/Sdk`.
+- `local.properties` must use **forward slashes**: `sdk.dir=C\:/Users/.../Android/Sdk`. The file keeps two `sdk.dir` lines (Danijel / owl) — only one active (uncommented). Before building, check the active line matches the current OS user (Claude Code runs as `owl`); the wrong user produces `AccessDeniedException` on SDK jar files, not a "SDK not found" error.
 - Build with `ANDROID_HOME` unset or it breaks Gradle on Windows:
   `unset ANDROID_HOME && ./gradlew :app:compileDebugKotlin` (or `:app:installDebug`).
 - Quick compile check: `./gradlew :app:compileDebugKotlin --console=plain -q`.

@@ -37,7 +37,7 @@ data class Strings(
  * Reveal the in-app language picker once [EnStrings] is fully translated.
  * Until then the mechanism is wired but the UI stays hidden (ships Serbian).
  */
-const val LANGUAGE_SELECTION_ENABLED = false
+const val LANGUAGE_SELECTION_ENABLED = true
 
 val SrStrings = Strings(
     settingsTitle = "Podešavanja",
