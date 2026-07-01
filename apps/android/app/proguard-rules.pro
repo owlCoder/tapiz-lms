@@ -5,7 +5,7 @@
 -keepclasseswithmembers class * {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class rs.tapizlms.app.**$$serializer { *; }
--keepclassmembers class rs.tapizlms.app.** {
+-keep,includedescriptorclasses class rs.tapizlabs.lms.**$$serializer { *; }
+-keepclassmembers class rs.tapizlabs.lms.** {
     *** Companion;
 }
