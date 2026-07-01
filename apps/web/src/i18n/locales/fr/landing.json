@@ -24,6 +24,7 @@
     "goToDashboard": "Aller au tableau de bord",
     "createAccount": "Créer un compte",
     "haveAccount": "Se connecter",
+    "ctaPlayStore": "Disponible sur Google Play",
     "chips": {
       "qr": "Scan QR",
       "scoresheets": "Feuilles de notes",

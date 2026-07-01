@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Check, CheckCircle, QrCode, Shield } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { LandingButton } from "../primitives/LandingButton";
+import { GooglePlayButton } from "../primitives/GooglePlayButton";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
 
 type Metric = { value: string; label: string };
@@ -84,6 +85,7 @@ export function Hero() {
           <div className="lp-hero-actions">
             <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
             <LandingButton href="#product" variant="secondary">{t("navbar.product")}</LandingButton>
+            <GooglePlayButton label={t("hero.ctaPlayStore")} />
           </div>
 
           <div className="lp-hero-stats">
