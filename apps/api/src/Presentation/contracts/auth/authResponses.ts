@@ -82,15 +82,20 @@ export const assistantProfileSchema = z.object({
   createdAt: dateLike,
 });
 
-/** Mirrors `IAuthService.getAdminProfile` `AdminProfileDto` (open-ended index signature). */
-export const adminProfileSchema = z
-  .object({
-    id: z.number(),
-    email: z.string(),
-    firstName: z.string(),
-    lastName: z.string(),
-  })
-  .catchall(z.unknown());
+/**
+ * Mirrors `IAuthService.getAdminProfile`'s `AdminProfileDto` fixed fields. The DTO's TS type has
+ * an open-ended `[key: string]: unknown` index signature, but `AuthService.getAdminProfile` only
+ * ever populates these four — modeled as a closed object (no `.catchall()`) since `.catchall()`
+ * compiles to an unusable `HashMap<String, Any>` supertype in the generated Kotlin model (same
+ * codegen trap as the `z.record`/`BigDecimal` issues documented elsewhere in this codebase).
+ * `id` is `z.int()`, never `z.number()`, for the same reason.
+ */
+export const adminProfileSchema = z.object({
+  id: z.int(),
+  email: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+});
 
 export const twoFAStatusSchema = z.object({
   enabled: z.boolean(),

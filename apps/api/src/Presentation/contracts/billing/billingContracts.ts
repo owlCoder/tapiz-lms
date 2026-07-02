@@ -5,7 +5,9 @@ import {
   createInvoiceDraftSchema, invoiceIdParamSchema, invoiceListQuerySchema,
   markInvoicePaidSchema, voidInvoiceSchema,
 } from "../../schemas/billingSchemas";
-import { invoiceActionResultSchema, invoiceListResultSchema, invoiceSchema, invoiceWithLinesSchema } from "./billingResponses";
+import {
+  billingAnalyticsResultSchema, invoiceActionResultSchema, invoiceListResultSchema, invoiceSchema, invoiceWithLinesSchema,
+} from "./billingResponses";
 
 /** All billing routes are `super_admin`-only — mirrors the legacy router's `r.use("*", authorize("super_admin"))`. */
 const billingSecurity = { type: "bearer" as const, roles: ["super_admin" as const] };
@@ -17,7 +19,7 @@ export const billingListContract = defineContract({
   path: "/",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { query: invoiceListQuerySchema },
   responses: {
     200: { json: invoiceListResultSchema },
@@ -35,10 +37,33 @@ export const billingCreateDraftContract = defineContract({
   path: "/",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createInvoiceDraftSchema, contentType: "application/json" },
   responses: {
     201: { json: invoiceActionResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
+/**
+ * Registered before `billingGetContract` — its `path: "/:id"` param uses `z.coerce.number().int().positive()`,
+ * so the literal `"analytics"` segment would 400 if the param route matched first. Route array order
+ * (not router matching magic) is what guarantees `/analytics` resolves here.
+ */
+export const billingAnalyticsContract = defineContract({
+  operationId: "billingAnalytics",
+  tags: ["billing"],
+  method: "get",
+  path: "/analytics",
+  security: billingSecurity,
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { query: z.object({ months: z.coerce.number().int().min(1).max(36).optional() }) },
+  responses: {
+    200: { json: billingAnalyticsResultSchema },
     400: { json: errorEnvelopeSchema },
     401: { json: errorEnvelopeSchema },
     403: { json: errorEnvelopeSchema },
@@ -53,7 +78,7 @@ export const billingGetContract = defineContract({
   path: "/:id",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema },
   responses: {
     200: { json: invoiceWithLinesSchema },
@@ -72,7 +97,7 @@ export const billingUpdateDraftContract = defineContract({
   path: "/:id",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema, body: createInvoiceDraftSchema, contentType: "application/json" },
   responses: {
     200: { json: invoiceActionResultSchema },
@@ -92,7 +117,7 @@ export const billingIssueContract = defineContract({
   path: "/:id/issue",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema },
   responses: {
     200: { json: invoiceActionResultSchema },
@@ -112,7 +137,7 @@ export const billingMarkPaidContract = defineContract({
   path: "/:id/mark-paid",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema, body: markInvoicePaidSchema, contentType: "application/json" },
   responses: {
     200: { json: invoiceActionResultSchema },
@@ -132,7 +157,7 @@ export const billingVoidContract = defineContract({
   path: "/:id/void",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema, body: voidInvoiceSchema, contentType: "application/json" },
   responses: {
     200: { json: invoiceActionResultSchema },
@@ -151,7 +176,7 @@ export const billingRegeneratePdfContract = defineContract({
   path: "/:id/regenerate-pdf",
   security: billingSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: invoiceIdParamSchema },
   responses: {
     200: { json: invoiceSchema },
@@ -178,6 +203,8 @@ export const billingPdfContract = defineContract({
   path: "/:id/pdf",
   security: billingSecurity,
   requiredFeatures: [],
+  // Stays typescript-only: the Android app downloads the PDF via a hand-written OkHttp call
+  // (binary streaming with an Authorization header) rather than the generated Retrofit client.
   clientTargets: ["typescript"],
   request: { params: invoiceIdParamSchema },
   responses: {
@@ -196,6 +223,7 @@ export const billingContractManifest = defineContractRouter({
   routes: [
     billingListContract,
     billingCreateDraftContract,
+    billingAnalyticsContract,
     billingGetContract,
     billingUpdateDraftContract,
     billingIssueContract,

@@ -28,7 +28,7 @@ val webService = apiClient.createWebservice(DocumentsApi::class.java)
 val id : kotlin.Int = 56 // kotlin.Int | 
 
 launch(Dispatchers.IO) {
-    val result : TodoDelete200Response = webService.documentDelete(id)
+    val result : NewsDelete200Response = webService.documentDelete(id)
 }
 ```
 
@@ -39,7 +39,7 @@ launch(Dispatchers.IO) {
 
 ### Return type
 
-[**TodoDelete200Response**](TodoDelete200Response.md)
+[**NewsDelete200Response**](NewsDelete200Response.md)
 
 ### Authorization
 
@@ -68,7 +68,7 @@ val webService = apiClient.createWebservice(DocumentsApi::class.java)
 val id : kotlin.Int = 56 // kotlin.Int | 
 
 launch(Dispatchers.IO) {
-    val result : TodoDelete200Response = webService.documentFolderDelete(id)
+    val result : NewsDelete200Response = webService.documentFolderDelete(id)
 }
 ```
 
@@ -79,7 +79,7 @@ launch(Dispatchers.IO) {
 
 ### Return type
 
-[**TodoDelete200Response**](TodoDelete200Response.md)
+[**NewsDelete200Response**](NewsDelete200Response.md)
 
 ### Authorization
 
@@ -149,7 +149,7 @@ apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(DocumentsApi::class.java)
 
 launch(Dispatchers.IO) {
-    val result : TodoDelete200Response = webService.documentMarkSharesSeen()
+    val result : NewsDelete200Response = webService.documentMarkSharesSeen()
 }
 ```
 
@@ -158,7 +158,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**TodoDelete200Response**](TodoDelete200Response.md)
+[**NewsDelete200Response**](NewsDelete200Response.md)
 
 ### Authorization
 

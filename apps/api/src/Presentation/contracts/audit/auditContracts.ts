@@ -10,7 +10,7 @@ export const auditGetAllContract = defineContract({
   path: "/",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { query: auditQuerySchema },
   responses: {
     200: { json: auditPageSchema },

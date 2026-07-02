@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronLeft
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
@@ -33,10 +33,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
 
 val LocalChromeHazeState = staticCompositionLocalOf<HazeState?> { null }
 
@@ -54,40 +53,57 @@ fun TopBarScrim(
     height: androidx.compose.ui.unit.Dp = 100.dp,
     hazeState: HazeState? = null,
 ) {
-    val isDark = AppColors.isDark
-    val frost = AppColors.surfaceSolid
-    val frostTintAlpha = if (isDark) 0.24f else 0.30f
-    val frostBaseAlpha = if (isDark) 0.80f else 0.84f
-    val resolvedHazeState = hazeState ?: LocalChromeHazeState.current
-    val chrome = if (resolvedHazeState != null) {
-        Modifier.hazeEffect(resolvedHazeState) {
-            blurEnabled = true
-            backgroundColor = frost.copy(alpha = frostBaseAlpha)
-            // Strong enough that text/cards passing underneath lose all readable
-            // detail, while the low tint preserves the existing header look.
-            blurRadius = if (isDark) 56.dp else 40.dp
-            noiseFactor = 0.02f
-            tints = listOf(HazeTint(frost.copy(alpha = frostTintAlpha)))
-            fallbackTint = HazeTint(frost.copy(alpha = 0.88f))
-        }
-    } else {
-        Modifier.background(
-            Brush.verticalGradient(
-                0f to frost,
-                0.72f to frost,
-                0.86f to frost.copy(alpha = 0.96f),
-                1f to frost.copy(alpha = 0f),
-            ),
-        )
-    }
+    // Boards' top bars are transparent over the gradient canvas — no frosted
+    // band. The scrim therefore paints the canvas colour itself: opaque over the
+    // header footprint (so content scrolling under the title fades out cleanly)
+    // and dissolving into the page below. No haze/blur — plain canvas.
+    //
+    // [height] is the header's own footprint (status bar + title block) and is
+    // meant to be fully opaque — callers position scrolling content well below
+    // it. The fade-to-transparent tail is therefore drawn in an *extra* band
+    // appended after [height], not carved out of it: on devices where
+    // Modifier.blur/haze doesn't render (RenderEffect unsupported), a fade
+    // starting inside the declared height left part of the header itself only
+    // partially opaque, so list text scrolling under the title showed through
+    // instead of being fully hidden.
+    val frost = AppColors.canvasTop
+    val fadeTail = 32.dp
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(height)
-            // Haze only samples sources below the effect's render layer.
+            .height(height + fadeTail)
             .zIndex(1f)
-            .then(chrome),
+            .background(
+                Brush.verticalGradient(
+                    0f to frost,
+                    (height / (height + fadeTail)) to frost,
+                    1f to frost.copy(alpha = 0f),
+                ),
+            ),
     )
+}
+
+/**
+ * Plain back arrow without a chip background — the Boards-style top-bar back
+ * button, shared by [AppTopBar] and the overlay headers so navigation reads the
+ * same across the ecosystem's Android apps.
+ */
+@Composable
+fun BackArrowButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = AppColors.textPrimary,
+) {
+    Box(
+        modifier = modifier
+            .size(42.dp)
+            .pressScale()
+            .clip(CircleShape)
+            .clickableNoRipple(onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Nazad", tint = tint)
+    }
 }
 
 /** Round glass icon button with a soft edge highlight (back / notifications / delete). */
@@ -107,7 +123,7 @@ fun CircleIconButton(
                 .pressScale()
                 .shadow(elevation = 2.dp, shape = CircleShape, spotColor = AppColors.shadow, ambientColor = AppColors.shadow)
                 .clip(CircleShape)
-                .background(AppColors.surfaceSolid)
+                .background(AppColors.cardSubtle)
                 .border(1.dp, AppColors.stroke, CircleShape)
                 .clickableNoRipple(onClick),
             contentAlignment = Alignment.Center,
@@ -204,14 +220,17 @@ fun AppTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {
-            CircleIconButton(Icons.Outlined.ChevronLeft, onBack, contentDescription = "Nazad")
+            BackArrowButton(onBack)
         }
         if (title != null) {
             Spacer(Modifier.size(12.dp))
             androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
                 Text(
                     title,
+                    // Boards top-bar title scale (titleLarge, 22sp SemiBold).
                     style = MaterialTheme.typography.titleLarge.copy(
+                        fontSize = 22.sp,
+                        lineHeight = 28.sp,
                         // Keep descenders (g, p, j) from being clipped on this
                         // single-line title: don't trim the last line's bottom.
                         lineHeightStyle = LineHeightStyle(
@@ -220,7 +239,7 @@ fun AppTopBar(
                         ),
                     ),
                     color = AppColors.textPrimary,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     // Single line; ellipsize long subject names instead of clipping.
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

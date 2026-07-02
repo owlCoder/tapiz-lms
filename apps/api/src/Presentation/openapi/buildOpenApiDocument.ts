@@ -37,6 +37,9 @@ import {
   fmStudyProgramContractManifest,
 } from "../contracts/facultyManager/facultyManagerContracts";
 import { adminInstitutionContractManifest } from "../contracts/admin/adminInstitutionContracts";
+import { adminUserContractManifest } from "../contracts/adminUser/adminUserContracts";
+import { licenseAdminContractManifest } from "../contracts/license/licenseAdminContracts";
+import { planAdminContractManifest } from "../contracts/plan/planAdminContracts";
 import { bankContractManifest } from "../contracts/knowledge/bankContracts";
 import { quizContractManifest } from "../contracts/knowledge/quizContracts";
 import { practicalContractManifest } from "../contracts/knowledge/practicalContracts";
@@ -90,6 +93,9 @@ const MANIFESTS: readonly ContractManifest[] = [
   fmStudentContractManifest,
   fmStudyProgramContractManifest,
   adminInstitutionContractManifest,
+  adminUserContractManifest,
+  licenseAdminContractManifest,
+  planAdminContractManifest,
   bankContractManifest,
   quizContractManifest,
   practicalContractManifest,

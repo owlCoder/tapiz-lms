@@ -44,6 +44,8 @@ import type { SubjectGetAvailableStudents200Response } from '../model';
 // @ts-ignore
 import type { SubjectGetStudents200ResponseInner } from '../model';
 // @ts-ignore
+import type { SubjectGetStudentsPaged200Response } from '../model';
+// @ts-ignore
 import type { SubjectReorderRequest } from '../model';
 // @ts-ignore
 import type { SubjectUpdateRequest } from '../model';
@@ -594,6 +596,68 @@ export const SubjectsApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @param {number} id 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {string} [smer] 
+         * @param {number} [enrollmentYear] 
+         * @param {string} [search] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectGetStudentsPaged: async (id: number, page?: number, limit?: number, smer?: string, enrollmentYear?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('subjectGetStudentsPaged', 'id', id)
+            const localVarPath = `/subjects/{id}/students/paged`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (smer !== undefined) {
+                localVarQueryParameter['smer'] = smer;
+            }
+
+            if (enrollmentYear !== undefined) {
+                localVarQueryParameter['enrollmentYear'] = enrollmentYear;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} assistantId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1010,6 +1074,23 @@ export const SubjectsApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @param {number} id 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {string} [smer] 
+         * @param {number} [enrollmentYear] 
+         * @param {string} [search] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async subjectGetStudentsPaged(id: number, page?: number, limit?: number, smer?: string, enrollmentYear?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SubjectGetStudentsPaged200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.subjectGetStudentsPaged(id, page, limit, smer, enrollmentYear, search, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SubjectsApi.subjectGetStudentsPaged']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} assistantId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1223,6 +1304,20 @@ export const SubjectsApiFactory = function (configuration?: Configuration, baseP
         /**
          * 
          * @param {number} id 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {string} [smer] 
+         * @param {number} [enrollmentYear] 
+         * @param {string} [search] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subjectGetStudentsPaged(id: number, page?: number, limit?: number, smer?: string, enrollmentYear?: number, search?: string, options?: RawAxiosRequestConfig): AxiosPromise<SubjectGetStudentsPaged200Response> {
+            return localVarFp.subjectGetStudentsPaged(id, page, limit, smer, enrollmentYear, search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
          * @param {number} assistantId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1398,6 +1493,19 @@ export interface SubjectsApiInterface {
      * @throws {RequiredError}
      */
     subjectGetStudents(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<SubjectGetStudents200ResponseInner>>;
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [page] 
+     * @param {number} [limit] 
+     * @param {string} [smer] 
+     * @param {number} [enrollmentYear] 
+     * @param {string} [search] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    subjectGetStudentsPaged(id: number, page?: number, limit?: number, smer?: string, enrollmentYear?: number, search?: string, options?: RawAxiosRequestConfig): AxiosPromise<SubjectGetStudentsPaged200Response>;
 
     /**
      * 
@@ -1597,6 +1705,21 @@ export class SubjectsApi extends BaseAPI implements SubjectsApiInterface {
      */
     public subjectGetStudents(id: number, options?: RawAxiosRequestConfig) {
         return SubjectsApiFp(this.configuration).subjectGetStudents(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {number} [page] 
+     * @param {number} [limit] 
+     * @param {string} [smer] 
+     * @param {number} [enrollmentYear] 
+     * @param {string} [search] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public subjectGetStudentsPaged(id: number, page?: number, limit?: number, smer?: string, enrollmentYear?: number, search?: string, options?: RawAxiosRequestConfig) {
+        return SubjectsApiFp(this.configuration).subjectGetStudentsPaged(id, page, limit, smer, enrollmentYear, search, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

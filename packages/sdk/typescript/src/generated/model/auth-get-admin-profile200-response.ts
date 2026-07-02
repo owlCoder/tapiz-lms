@@ -15,8 +15,6 @@
 
 
 export interface AuthGetAdminProfile200Response {
-    [key: string]: any;
-
     'id': number;
     'email': string;
     'firstName': string;

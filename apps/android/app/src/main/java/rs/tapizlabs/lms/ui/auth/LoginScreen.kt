@@ -71,7 +71,7 @@ fun LoginScreen(
   Box(Modifier.fillMaxSize()) {
     Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         AuthScaffold(
-            title = "Tapiz",
+            title = "Tapiz LMS",
             subtitle = "Tvoj studentski prostor, na jednom mestu.",
         ) {
             AuthFormCard {

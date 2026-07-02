@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Pitch-black dark canvas (matches DarkColors.canvasTop). -->
-    <color name="window_background">#000000</color>
+    <!-- Soft navy dark canvas (matches DarkColors.canvasTop / Boards palette). -->
+    <color name="window_background">#0A0E14</color>
+
+    <!-- Dark splash: navy brand canvas + cyan glyph. -->
+    <color name="splash_background">#0A0E14</color>
+    <color name="splash_glyph">#22D3EE</color>
 </resources>

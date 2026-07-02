@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">Tapiz Admin</string>
+
+    <!-- Auth: login -->
+    <string name="auth_title">Tapiz Admin</string>
+    <string name="auth_login_subtitle">Prijavi se na administratorski nalog</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Lozinka</string>
+    <string name="auth_login_button">Prijavi se</string>
+    <string name="auth_error_missing_credentials">Unesi email i lozinku.</string>
+    <string name="auth_error_role_rejected">Ova aplikacija je namenjena isključivo super administratorima.</string>
+    <string name="auth_error_network">Nema veze sa serverom. Proveri internet konekciju.</string>
+    <string name="auth_error_unexpected">Došlo je do neočekivane greške. Pokušaj ponovo.</string>
+    <string name="auth_error_unexpected_response">Neočekivan odgovor servera.</string>
+    <string name="auth_error_401">Pogrešan email ili lozinka.</string>
+    <string name="auth_error_403">Nemaš pristup ovom resursu.</string>
+    <string name="auth_error_404">Nalog sa tim podacima ne postoji.</string>
+    <string name="auth_error_409">Kod je netačan ili je istekao. Zatraži novi i pokušaj ponovo.</string>
+    <string name="auth_error_5xx">Greška na serveru. Pokušaj ponovo.</string>
+    <string name="auth_error_generic_code">Zahtev nije uspeo (%1$d).</string>
+
+    <!-- Auth: TOTP verify -->
+    <string name="auth_totp_verify_title">Dvofaktorska prijava</string>
+    <string name="auth_totp_verify_subtitle">Unesi kod iz aplikacije za autentifikaciju.</string>
+    <string name="auth_totp_code_label">Kod</string>
+    <string name="auth_totp_confirm_button">Potvrdi</string>
+    <string name="auth_error_missing_totp_code">Unesi kod iz aplikacije za autentifikaciju.</string>
+
+    <!-- Auth: TOTP setup -->
+    <string name="auth_totp_setup_title">Podešavanje dvofaktorske prijave</string>
+    <string name="auth_totp_setup_subtitle">Ovo je obavezno pri prvoj prijavi. Skeniraj QR kod aplikacijom za autentifikaciju (npr. Google Authenticator).</string>
+    <string name="auth_totp_setup_qr_description">QR kod za podešavanje dvofaktorske prijave</string>
+    <string name="auth_totp_setup_manual_key_hint">Ili unesi ključ ručno:</string>
+    <string name="auth_totp_setup_code_label">Unesi kod iz aplikacije za autentifikaciju</string>
+    <string name="auth_error_session_expired">Sesija je istekla. Pokreni postupak ponovo.</string>
+
+    <!-- Auth: recovery codes -->
+    <string name="auth_recovery_title">Rezervni kodovi</string>
+    <string name="auth_recovery_subtitle">Sačuvaj ove kodove na bezbedno mesto. Svaki se može iskoristiti jednom umesto koda iz aplikacije, ako izgubiš pristup uređaju. Neće biti ponovo prikazani.</string>
+    <string name="auth_recovery_copy_all">Kopiraj sve</string>
+    <string name="auth_recovery_saved_checkbox">Sačuvao sam kodove</string>
+    <string name="auth_recovery_continue_button">Nastavi</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_page1_title">Analitika i prihodi</string>
+    <string name="onboarding_page1_description">Prati mesečni priliv, izdate i naplaćene fakture na jednom mestu.</string>
+    <string name="onboarding_page2_title">Licence i fakture</string>
+    <string name="onboarding_page2_description">Izdaj, produži ili opozovi licence i upravljaj fakturisanjem.</string>
+    <string name="onboarding_page3_title">Upravljanje platformom</string>
+    <string name="onboarding_page3_description">Institucije, korisnici, vesti i sistemsko održavanje — sve na dohvat ruke.</string>
+    <string name="onboarding_skip">Preskoči</string>
+    <string name="onboarding_next">Dalje</string>
+    <string name="onboarding_start">Započni</string>
+    <string name="onboarding_tag_analytics">Analitika</string>
+    <string name="onboarding_tag_licenses">Licence</string>
+    <string name="onboarding_tag_control">Kontrola</string>
+    <string name="onboarding_lang_sr">SRP</string>
+    <string name="onboarding_lang_en">ENG</string>
+    <string name="onboarding_language_label">Jezik</string>
+    <string name="onboarding_language_title">Izaberi jezik</string>
+    <string name="onboarding_language_subtitle">Aplikacija je dostupna na srpskom i engleskom. Izbor kasnije možeš promeniti u Profilu.</string>
+    <string name="onboarding_language_continue">Nastavi</string>
+    <string name="onboarding_terms_back">Nazad</string>
+    <string name="onboarding_terms_accept">Prihvatam</string>
+    <string name="onboarding_privacy_link">Politika privatnosti</string>
+</resources>

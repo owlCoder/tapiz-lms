@@ -1,0 +1,12 @@
+
+# MaintenanceStatus200Response
+
+## Properties
+| Name | Type | Description | Notes |
+| ------------ | ------------- | ------------- | ------------- |
+| **isActive** | **kotlin.Boolean** |  |  |
+| **expiresAt** | **kotlin.Int** |  |  |
+| **activatedBy** | **kotlin.Int** |  |  |
+
+
+

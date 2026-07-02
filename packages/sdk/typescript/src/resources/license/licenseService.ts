@@ -1,27 +1,35 @@
-import apiClient from "../../client/apiClient";
-import { licenseApi } from "../../client/generatedApi";
+import { licenseAdminApi, licenseApi } from "../../client/generatedApi";
 import type { EffectiveLicenseSnapshot, IssueLicensePayload, LicenseActionResult, LicenseDto, LicenseStatus } from "../../contracts/license/models/licenseModels";
 import type { PlanType } from "../../contracts/plan/models/planConfig";
 
+/**
+ * Admin methods delegate to the generated `LicenseAdminApi` client (RouteContract migration —
+ * see `apps/api/src/Presentation/contracts/license/licenseAdminContracts.ts`), unwrapping `.data`
+ * since these historically returned the bare payload, not the raw AxiosResponse. Public method
+ * names/signatures are unchanged so existing `apps/web` consumers need no changes.
+ */
 export const licenseService = {
   list: (params?: { status?: LicenseStatus; plan?: PlanType; isTrial?: boolean; search?: string }) =>
-    apiClient.get<LicenseDto[]>("/admin/licenses", { params }).then((r) => r.data),
+    licenseAdminApi.licenseAdminList(params?.status, params?.plan, params?.isTrial, params?.search)
+      .then((r) => r.data as unknown as LicenseDto[]),
   issue: (payload: IssueLicensePayload) =>
-    apiClient.post<LicenseActionResult>("/admin/licenses", payload).then((r) => r.data),
+    licenseAdminApi.licenseAdminIssue(payload as Parameters<typeof licenseAdminApi.licenseAdminIssue>[0])
+      .then((r) => r.data as unknown as LicenseActionResult),
   send: (id: number, to?: string | null) =>
-    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/send`, { to: to ?? null }).then((r) => r.data),
+    licenseAdminApi.licenseAdminSend(id, { to: to ?? null }).then((r) => r.data as unknown as LicenseActionResult),
   revoke: (id: number, reason?: string | null) =>
-    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/revoke`, { reason: reason ?? null }).then((r) => r.data),
+    licenseAdminApi.licenseAdminRevoke(id, { reason: reason ?? null }).then((r) => r.data as unknown as LicenseActionResult),
   deactivate: (id: number) =>
-    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/deactivate`, {}).then((r) => r.data),
+    licenseAdminApi.licenseAdminDeactivate(id).then((r) => r.data as unknown as LicenseActionResult),
   reactivate: (id: number) =>
-    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/reactivate`, {}).then((r) => r.data),
+    licenseAdminApi.licenseAdminReactivate(id).then((r) => r.data as unknown as LicenseActionResult),
   extend: (id: number, payload: { expiresAt?: string | null; addDays?: number | null }) =>
-    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/extend`, payload).then((r) => r.data),
+    licenseAdminApi.licenseAdminExtend(id, payload).then((r) => r.data as unknown as LicenseActionResult),
   upgrade: (id: number, payload: IssueLicensePayload) =>
-    apiClient.post<LicenseActionResult>(`/admin/licenses/${id}/upgrade`, payload).then((r) => r.data),
+    licenseAdminApi.licenseAdminUpgrade(id, payload as Parameters<typeof licenseAdminApi.licenseAdminUpgrade>[1])
+      .then((r) => r.data as unknown as LicenseActionResult),
   activateAsAdmin: (payload: { key: string; boundType: "faculty" | "university"; boundId: number }) =>
-    apiClient.post<LicenseActionResult>("/admin/licenses/activate", payload).then((r) => r.data),
+    licenseAdminApi.licenseAdminActivate(payload).then((r) => r.data as unknown as LicenseActionResult),
   current: () => licenseApi.licenseCurrent().then((r) => r.data as EffectiveLicenseSnapshot),
   activateForFaculty: (key: string) => licenseApi.licenseActivate({ key }).then((r) => r.data as LicenseActionResult),
 };

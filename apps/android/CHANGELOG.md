@@ -7,6 +7,86 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.12] — 2026-07-02
+
+### Fixed
+- Top-bar scrim (TopBarScrim, koristi ga AppTopBar i StickyPageHeader) je fade-ovao
+  ka providnom *unutar* svoje deklarisane visine — na uređajima gde
+  Modifier.blur/haze ne renderuje (RenderEffect nepodržan), deo zaglavlja je
+  ostajao delimično proziran i tekst liste koji se skroluje ispod naslova se
+  probijao kroz njega (vidljivo na asistentskom dashboard-u, prvi red ispod
+  "Predmetni"). Scrim sada ostaje potpuno neproziran preko cele prosleđene
+  visine i dodaje sopstveni fade-tail (32dp) POSLE nje, umesto da izjeda iz nje.
+
+### Changed
+- "Skeniraj QR kod za prijavu" (Podešavanja) i potvrda prijave na Scan ekranu
+  više ne pominju domen ("tapiz.site") — tekst je sada "Prijavi se na drugi
+  uređaj" (ne otkrivamo interne URL-ove korisniku).
+
+## [3.0.10] — 2026-07-02
+
+### Added
+- Predictive back gesture (Android 14+): enableOnBackInvokedCallback=true.
+- Per-app jezik u sistemskim podešavanjima (Settings → App languages) preko
+  android:localeConfig / locales_config.xml (SR/EN).
+
+### Changed
+- Release build: isShrinkResources=true (manji APK uz postojeći minify).
+- Compose BOM 2024.10.01 → 2025.06.01 (+ activity-compose, navigation-compose
+  bump) u sve tri Tapiz Android aplikacije.
+- Tema/jezik picker u Podešavanjima: manji vertikalni padding oko kartice —
+  manje praznine oko tabova.
+- PageHeader je sada uvek jednolinijski (ellipsize) — sprečava da drugi red
+  dugog naslova upadne u providnu zonu scrim-a i preklopi se sa sadržajem.
+
+## [3.0.9] — 2026-07-01
+
+### Changed
+- Splash ekran sada prati sistemsku svetlu/tamnu temu (isti recept u sve tri
+  Tapiz Android aplikacije): svetla tema = svetli canvas #E8F4F8 + glif u
+  #0891B2; tamna tema = navy #0A0E14 + cyan #22D3EE (preko
+  @color/splash_background / @color/splash_glyph sa values-night varijantama).
+- Svetla pozadina prozora usklađena sa LightColors.canvasTop (#E8F4F8,
+  ranije #F3F5F1) — bez blica pogrešne nijanse pri pokretanju.
+
+## [3.0.8] — 2026-07-01
+
+### Changed
+- Vizuelno usklađivanje sa Tapiz Boards (referentni stil svih Tapiz Android
+  aplikacija): tamna tema više nije potpuno crna — koristi meku „navy" podlogu
+  (`#0A0E14 → #0D1117`) sa cyan radijalnim sjajem vidljivim i u tamnoj temi
+  (geometrija sjaja preuzeta iz Boards `GradientBackground`).
+- `values-night` pozadina prozora promenjena sa `#000000` na `#0A0E14` (bez
+  crnog blica pri pokretanju u tamnoj temi).
+- Dugme „Nazad" u zaglavljima je sada obična strelica bez kružne pločice
+  (novi deljeni `BackArrowButton`, kao u Boards top baru) — važi za sve ekrane,
+  sheet overlaye i obaveštenja.
+- „O aplikaciji": logo se crta kao cyan glif (bez pločice, kao Boards);
+  „Okruženje" i „API" se izvode iz stvarnog `BuildConfig.API_BASE_URL` (dev
+  build više ne tvrdi da je Production).
+- Header stranica (`PageHeader`/`StickyPageHeader`) je Boards-style: kompaktan
+  52dp bar sa naslovom 22sp SemiBold, bez podnaslova; isti scale važi i za
+  `AppTopBar` naslov na detalj ekranima.
+- In-app „Šta je novo" changelog uklonjen iz „O aplikaciji" (LMS i Boards) —
+  changelog živi na Play Store listingu i u `CHANGELOG.md`.
+- Headeri su potpuno transparentni preko kanvasa (Boards struktura): `TopBarScrim`
+  boji kanvas umesto svetlije frost trake; „O aplikaciji" je direktan port
+  Boards `Scaffold`+`TopAppBar` rasporeda.
+- Površine preslikane na Boards tokene: `GlassCard` = `card` boja + 16dp radius
+  (umesto sive `surfaceSolid` + 20dp); paneli/overlayi/toast = `card`;
+  chipovi/inputi/kontrole = `cardSubtle`; `surfaceSolid` se više ne koristi u UI.
+
+### Added
+- Onboarding sada počinje izborom jezika (SR/EN) pa uslovima korišćenja —
+  dalje se ide tek posle „Prihvatam" (tekst uslova preuzet iz web landing i18n,
+  `ui/onboarding/TermsContent.kt`, generiše ga `apps/web/gen-terms.cjs`).
+  Isti tok dodat i u Boards i Cloud Status Android aplikacije.
+- Tema/jezik pickeri: ikonica i tekst u istom redu, sa animiranim klizanjem
+  akcentnog pill-a između opcija (`SegmentedPickerCard`) — primenjeno u sve tri
+  Android aplikacije.
+- „O aplikaciji" ujednačen u sve tri aplikacije: Verzija / Okruženje /
+  Platforma / Autor (API host se više ne prikazuje nigde).
+
 ## [3.0.1] — 2026-06-26
 
 ### Added

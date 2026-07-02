@@ -37,7 +37,7 @@ export const adminInstitutionCreateUniversityContract = defineContract({
   path: "/universities",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createUniversityBodySchema, contentType: "application/json" },
   responses: {
     201: { json: universitySchema },
@@ -55,7 +55,7 @@ export const adminInstitutionUpdateUniversityContract = defineContract({
   path: "/universities/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateUniversityBodySchema, contentType: "application/json" },
   responses: {
     200: { json: universitySchema },
@@ -78,7 +78,7 @@ export const adminInstitutionSetUniversityLicenseContract = defineContract({
   path: "/universities/:id/license",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: {
     410: { json: adminInstitutionMessageResultSchema },
@@ -95,7 +95,7 @@ export const adminInstitutionDeleteUniversityContract = defineContract({
   path: "/universities/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: {
     200: { json: adminInstitutionMessageResultSchema },
@@ -116,7 +116,7 @@ export const adminInstitutionCreateFacultyContract = defineContract({
   path: "/faculties",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createFacultyBodySchema, contentType: "application/json" },
   responses: {
     201: { json: facultySchema },
@@ -134,7 +134,7 @@ export const adminInstitutionUpdateFacultyContract = defineContract({
   path: "/faculties/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateFacultyBodySchema, contentType: "application/json" },
   responses: {
     200: { json: facultySchema },
@@ -154,7 +154,7 @@ export const adminInstitutionSetFacultyLicenseContract = defineContract({
   path: "/faculties/:id/license",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: {
     410: { json: adminInstitutionMessageResultSchema },
@@ -171,7 +171,7 @@ export const adminInstitutionDeleteFacultyContract = defineContract({
   path: "/faculties/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: {
     200: { json: adminInstitutionMessageResultSchema },
@@ -192,7 +192,7 @@ export const adminInstitutionListDepartmentsByFacultyContract = defineContract({
   path: "/faculties/:facId/departments",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: facultyIdParamSchema },
   responses: {
     200: { json: departmentSchema.array() },
@@ -210,7 +210,7 @@ export const adminInstitutionCreateDepartmentContract = defineContract({
   path: "/departments",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createDepartmentBodySchema, contentType: "application/json" },
   responses: {
     201: { json: departmentSchema },
@@ -228,7 +228,7 @@ export const adminInstitutionUpdateDepartmentContract = defineContract({
   path: "/departments/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateDepartmentBodySchema, contentType: "application/json" },
   responses: {
     200: { json: departmentSchema },
@@ -247,7 +247,7 @@ export const adminInstitutionDeleteDepartmentContract = defineContract({
   path: "/departments/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: {
     200: { json: adminInstitutionMessageResultSchema },
@@ -268,7 +268,7 @@ export const adminInstitutionListChairsByDepartmentContract = defineContract({
   path: "/departments/:deptId/chairs",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: departmentIdParamSchema },
   responses: {
     200: { json: chairSchema.array() },
@@ -286,7 +286,7 @@ export const adminInstitutionCreateChairContract = defineContract({
   path: "/chairs",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createChairBodySchema, contentType: "application/json" },
   responses: {
     201: { json: chairSchema },
@@ -304,7 +304,7 @@ export const adminInstitutionUpdateChairContract = defineContract({
   path: "/chairs/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema, body: updateChairBodySchema, contentType: "application/json" },
   responses: {
     200: { json: chairSchema },
@@ -323,7 +323,7 @@ export const adminInstitutionDeleteChairContract = defineContract({
   path: "/chairs/:id",
   security: adminInstitutionSecurity,
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: entityIdParamSchema },
   responses: {
     200: { json: adminInstitutionMessageResultSchema },

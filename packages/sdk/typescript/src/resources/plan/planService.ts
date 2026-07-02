@@ -1,5 +1,4 @@
-import apiClient from "../../client/apiClient";
-import { planApi } from "../../client/generatedApi";
+import { planApi, planAdminApi } from "../../client/generatedApi";
 import { FALLBACK_PLAN_CATALOG, type PlanCatalog, type PlanDefinitionDto, type UpdatePlanDefinitionPayload, type CreatePlanDefinitionPayload } from "../../contracts/plan/models/planConfig";
 import { PLAN_BASES } from "../../contracts/plan/models/planData";
 
@@ -15,13 +14,15 @@ export const planService = {
   }),
   getPlanBases: () => PLAN_BASES,
 
-  // Admin-only methods
+  // Admin-only methods — delegate to the generated `PlanAdminApi` client (RouteContract
+  // migration), unwrapping `.data` since these historically returned the bare DTO, not the
+  // raw AxiosResponse (unlike `notificationService`'s pass-through convention).
   adminListPlans: async (): Promise<PlanDefinitionDto[]> =>
-    apiClient.get<PlanDefinitionDto[]>("/admin/plans").then((res) => res.data),
+    planAdminApi.planAdminList().then((res) => res.data as PlanDefinitionDto[]),
   adminGetPlan: async (id: number): Promise<PlanDefinitionDto> =>
-    apiClient.get<PlanDefinitionDto>(`/admin/plans/${id}`).then((res) => res.data),
+    planAdminApi.planAdminGet(id).then((res) => res.data as PlanDefinitionDto),
   adminUpdatePlan: async (id: number, payload: UpdatePlanDefinitionPayload): Promise<PlanDefinitionDto> =>
-    apiClient.put<PlanDefinitionDto>(`/admin/plans/${id}`, payload).then((res) => res.data),
+    planAdminApi.planAdminUpdate(id, payload).then((res) => res.data as PlanDefinitionDto),
   adminCreatePlan: async (payload: CreatePlanDefinitionPayload): Promise<PlanDefinitionDto> =>
-    apiClient.post<PlanDefinitionDto>("/admin/plans", payload).then((res) => res.data),
+    planAdminApi.planAdminCreate(payload as Parameters<typeof planAdminApi.planAdminCreate>[0]).then((res) => res.data as PlanDefinitionDto),
 };

@@ -11,7 +11,6 @@ import kotlinx.serialization.builtins.ListSerializer
 import retrofit2.HttpException
 import rs.tapizlms.sdk.generated.apis.OfficeHoursApi
 import rs.tapizlms.sdk.generated.models.OfficeHoursBookSlotRequest
-import rs.tapizlms.sdk.generated.models.OfficeHoursBySubject200ResponseInner
 import rs.tapizlms.sdk.generated.models.OfficeHoursCreateSlotRequest
 import rs.tapizlms.sdk.generated.models.OfficeHoursListSlots200ResponseInner
 import rs.tapizlms.sdk.generated.models.OfficeHoursSlotBookings200ResponseInner
@@ -126,17 +125,6 @@ class OfficeHoursRepository @Inject constructor(
         bookingsCache.clear()
     }
 }
-
-private fun toSlot(row: OfficeHoursBySubject200ResponseInner): OfficeHoursSlot = OfficeHoursSlot(
-    id = row.id,
-    subjectId = row.subjectId,
-    startsAt = row.startsAt,
-    endsAt = row.endsAt,
-    location = row.location,
-    maxBookings = row.maxBookings,
-    isActive = row.isActive,
-    bookingCount = row.bookingCount,
-)
 
 private fun toSlot(row: OfficeHoursListSlots200ResponseInner): OfficeHoursSlot = OfficeHoursSlot(
     id = row.id,

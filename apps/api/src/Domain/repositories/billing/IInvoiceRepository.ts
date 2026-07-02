@@ -48,8 +48,36 @@ export interface CreditNoteData extends CreateInvoiceData {
   sellerSnapshot: SellerSnapshot;
 }
 
+export interface MonthlyRevenueBucket {
+  month: string; // "YYYY-MM"
+  paidTotalMinor: number;
+  paidCount: number;
+  issuedTotalMinor: number;
+  issuedCount: number;
+}
+
+export interface RevenueBreakdownRow {
+  key: string | null;
+  paidTotalMinor: number;
+  paidCount: number;
+}
+
+export interface RevenueAnalyticsRaw {
+  months: MonthlyRevenueBucket[];
+  byPlan: RevenueBreakdownRow[];
+  byBoundType: RevenueBreakdownRow[];
+  outstandingTotalMinor: number;
+  outstandingCount: number;
+  overdueTotalMinor: number;
+  overdueCount: number;
+  allTimePaidTotalMinor: number;
+  recentPaid: Invoice[];
+}
+
 export interface IInvoiceRepository {
   list(query?: InvoiceListQueryDto): Promise<Result<Invoice[]>>;
+  /** Raw grouped aggregates for the `billingAnalytics` route — `fromMonth` is inclusive, `"YYYY-MM-01"`. */
+  getRevenueAnalytics(fromMonth: string, recentLimit: number): Promise<Result<RevenueAnalyticsRaw>>;
   findById(id: number): Promise<Result<Invoice | null>>;
   findByIdWithLines(id: number): Promise<Result<InvoiceWithLines | null>>;
   createDraft(data: CreateInvoiceData): Promise<Result<InvoiceWithLines>>;

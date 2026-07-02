@@ -26,7 +26,7 @@ export const listAllNewsContract = defineContract({
   path: "/",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: {
     200: { json: z.array(newsPostSchema) },
@@ -43,7 +43,7 @@ export const createNewsContract = defineContract({
   path: "/",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: createNewsSchema, contentType: "application/json" },
   responses: {
     201: { json: newsPostSchema },
@@ -61,7 +61,7 @@ export const updateNewsContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: newsIdParamSchema, body: updateNewsSchema, contentType: "application/json" },
   responses: {
     200: { json: newsPostSchema },
@@ -80,7 +80,7 @@ export const deleteNewsContract = defineContract({
   path: "/:id",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { params: newsIdParamSchema },
   responses: {
     200: { json: newsDeleteResultSchema },

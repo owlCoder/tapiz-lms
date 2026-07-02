@@ -86,7 +86,7 @@ export const maintenanceStatusContract = defineContract({
   path: "/status",
   security: { type: "none" },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: {
     200: { json: maintenanceStateResultSchema },
@@ -100,7 +100,7 @@ export const maintenanceStartContract = defineContract({
   path: "/start",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: { body: maintenanceStartBodySchema },
   responses: {
     201: { json: maintenanceStateResultSchema },
@@ -118,7 +118,7 @@ export const maintenanceStopContract = defineContract({
   path: "/stop",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: {
     200: { json: maintenanceStoppedResultSchema },

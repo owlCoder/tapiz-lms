@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,14 +73,14 @@ fun SheetOverlay(
                         // scanner sheet) when heightFraction is null.
                         .then(if (heightFraction != null) Modifier.fillMaxHeight(heightFraction) else Modifier)
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                        .background(AppColors.surfaceSolid)
+                        .background(AppColors.card)
                         .clickableNoRipple { /* consume taps inside the sheet */ },
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        CircleIconButton(Icons.Outlined.ChevronLeft, onDismiss, contentDescription = "Nazad")
+                        BackArrowButton(onDismiss)
                         Spacer(Modifier.size(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(

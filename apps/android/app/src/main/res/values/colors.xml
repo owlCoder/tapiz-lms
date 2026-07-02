@@ -3,9 +3,10 @@
     <!-- Native window background, used only for the brief moment before Compose
          draws. Mirrors AppColors.canvasTop so there is no flash on launch.
          Light here; values-night overrides to the pitch-black dark canvas. -->
-    <color name="window_background">#F3F5F1</color>
+    <color name="window_background">#E8F4F8</color>
 
-    <!-- Splash brand colour (primary cyan) — theme-independent, so the launch
-         surface looks intentional in both light and dark and never flashes. -->
-    <color name="splash_background">#1496B3</color>
+    <!-- Splash follows the system light/dark theme (values-night overrides):
+         light = light canvas + light primary glyph, dark = navy + cyan glyph. -->
+    <color name="splash_background">#E8F4F8</color>
+    <color name="splash_glyph">#0891B2</color>
 </resources>

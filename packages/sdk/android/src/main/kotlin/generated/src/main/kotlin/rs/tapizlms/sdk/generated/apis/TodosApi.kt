@@ -8,8 +8,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
+import rs.tapizlms.sdk.generated.models.NewsDelete200Response
 import rs.tapizlms.sdk.generated.models.TodoCreateRequest
-import rs.tapizlms.sdk.generated.models.TodoDelete200Response
 import rs.tapizlms.sdk.generated.models.TodoList200ResponseInner
 import rs.tapizlms.sdk.generated.models.TodoUpdateRequest
 
@@ -43,10 +43,10 @@ interface TodosApi {
      *  - 500: Error
      *
      * @param id 
-     * @return [TodoDelete200Response]
+     * @return [NewsDelete200Response]
      */
     @DELETE("todos/{id}")
-    suspend fun todoDelete(@Path("id") id: kotlin.Int): Response<TodoDelete200Response>
+    suspend fun todoDelete(@Path("id") id: kotlin.Int): Response<NewsDelete200Response>
 
     /**
      * GET todos

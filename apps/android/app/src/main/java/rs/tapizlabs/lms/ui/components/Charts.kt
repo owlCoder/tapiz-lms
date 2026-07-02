@@ -345,7 +345,7 @@ fun AttendanceTrendChart(
         // Point dots (filled with a ring) — only when there's room (≤ ~8 points).
         if (n <= 8) {
             points.forEach { p ->
-                drawCircle(color = c.surfaceSolid, radius = 5f, center = p)
+                drawCircle(color = c.card, radius = 5f, center = p)
                 drawCircle(color = c.primary, radius = 3f, center = p)
             }
         }

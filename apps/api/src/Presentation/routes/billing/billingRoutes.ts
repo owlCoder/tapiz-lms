@@ -3,7 +3,7 @@ import { sendError } from "../../middleware/errorHandler";
 import type { IInvoiceService } from "../../../Domain/services/billing/IInvoiceService";
 import { mountContractRouter } from "../../contracts/mountContractRouter";
 import {
-  billingContractManifest, billingCreateDraftContract, billingGetContract, billingIssueContract,
+  billingAnalyticsContract, billingContractManifest, billingCreateDraftContract, billingGetContract, billingIssueContract,
   billingListContract, billingMarkPaidContract, billingPdfContract, billingRegeneratePdfContract,
   billingUpdateDraftContract, billingVoidContract,
 } from "../../contracts/billing/billingContracts";
@@ -17,6 +17,12 @@ export function createBillingRouter(invoiceService: IInvoiceService): Hono {
       const result = await invoiceService.listInvoices(query);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, billingListContract, 200, result.value);
+    },
+
+    billingAnalytics: async (c, { query }) => {
+      const result = await invoiceService.getBillingAnalytics(query.months ?? 12);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, billingAnalyticsContract, 200, result.value);
     },
 
     billingCreateDraft: async (c, { body }) => {

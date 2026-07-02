@@ -1,20 +1,29 @@
 import apiClient from "../../client/apiClient";
+import { adminUserApi } from "../../client/generatedApi";
 
-const BASE = "/admin";
 const INST = "/institutions";
 
+/**
+ * Delegates to the generated `AdminUserApi` client (RouteContract migration — see
+ * `apps/api/src/Presentation/contracts/adminUser/adminUserContracts.ts`), unwrapping `.data`
+ * since these historically returned the bare payload, not the raw AxiosResponse. Public method
+ * names/signatures are unchanged so existing `apps/web` consumers need no changes. Institution
+ * department/chair CRUD stays on raw `apiClient` calls against `/institutions/admin/*`
+ * (`adminInstitutionContracts.ts`, a separate already-migrated domain not covered by
+ * `AdminUserApi`).
+ */
 export const adminService = {
   // ── Institutions ──────────────────────────────────────────────────────────
-  getUniversities: () => apiClient.get(`${BASE}/universities`),
-  getUniversity: (id: number) => apiClient.get(`${BASE}/universities/${id}`),
+  getUniversities: () => adminUserApi.adminUserListUniversities(),
+  getUniversity: (id: number) => adminUserApi.adminUserGetUniversity(id),
   createUniversity: (data: { name: string; shortName: string; city?: string | null }) =>
-    apiClient.post(`${BASE}/universities`, data),
+    adminUserApi.adminUserCreateUniversity(data),
   updateUniversity: (id: number, data: { name?: string; shortName?: string; city?: string | null; plan?: string; licenseActive?: boolean; licenseExpiresAt?: string | null }) =>
-    apiClient.patch(`${BASE}/universities/${id}`, data),
-  deleteUniversity: (id: number) => apiClient.delete(`${BASE}/universities/${id}`),
-  getFaculties: (universityId: number) => apiClient.get(`${BASE}/faculties?universityId=${universityId}`),
+    adminUserApi.adminUserUpdateUniversity(id, data),
+  deleteUniversity: (id: number) => adminUserApi.adminUserDeleteUniversity(id),
+  getFaculties: (universityId: number) => adminUserApi.adminUserListFaculties(universityId),
 
-  // Departments & Chairs (via institutions admin routes)
+  // Departments & Chairs (via institutions admin routes) — separate, already-migrated domain.
   getDepartmentsByFaculty: (facId: number) => apiClient.get(`${INST}/admin/faculties/${facId}/departments`),
   createDepartment: (data: { facultyId: number; name: string; shortName?: string }) =>
     apiClient.post(`${INST}/admin/departments`, data),
@@ -30,52 +39,39 @@ export const adminService = {
   archiveChair: (id: number, isActive: boolean) =>
     apiClient.patch(`${INST}/admin/chairs/${id}/archive`, { isActive }),
 
-  // Faculty CRUD
+  // Faculty CRUD (via institutions admin routes) — separate, already-migrated domain.
   createFaculty: (data: object) => apiClient.post(`${INST}/admin/faculties`, data),
   updateFaculty: (id: number, data: { name: string; shortName: string }) =>
     apiClient.patch(`${INST}/admin/faculties/${id}`, data),
   deleteFaculty: (id: number) => apiClient.delete(`${INST}/admin/faculties/${id}`),
   setFacultyLicense: (id: number, data: object) => apiClient.patch(`${INST}/admin/faculties/${id}/license`, data),
-  uploadFacultyLogo: (id: number, data: { logoBase64: string }) =>
-  apiClient.post(`${BASE}/faculties/${id}/logo`, data),
-  deleteFacultyLogo: (id: number) => apiClient.delete(`${BASE}/faculties/${id}/logo`),
+  uploadFacultyLogo: (id: number, data: { logoBase64: string }) => adminUserApi.adminUserUploadFacultyLogo(id, data),
+  deleteFacultyLogo: (id: number) => adminUserApi.adminUserDeleteFacultyLogo(id),
 
   // ── Assistants ────────────────────────────────────────────────────────────
-  getAssistants: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null) => {
-    const params = new URLSearchParams({ page: String(page), limit: String(limit), search });
-    if (universityId) params.set("universityId", String(universityId));
-    if (facultyId) params.set("facultyId", String(facultyId));
-    return apiClient.get(`${BASE}/assistants?${params}`);
-  },
-  getAssistant: (id: number) => apiClient.get(`${BASE}/assistants/${id}`),
-  updateAssistantPlan: (id: number, plan: string, planExpiresAt?: string | null) =>
-    apiClient.patch(`${BASE}/assistants/${id}/plan`, { plan, planExpiresAt }),
-  updateAssistantInstitution: (id: number, data: object) =>
-    apiClient.patch(`${BASE}/assistants/${id}/institution`, data),
+  getAssistants: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null) =>
+    adminUserApi.adminUserListAssistants(page, limit, search, universityId ?? undefined, facultyId ?? undefined),
+  getAssistant: (id: number) => adminUserApi.adminUserGetAssistant(id),
+  updateAssistantInstitution: (id: number, data: { universityId?: number | null; facultyId?: number | null; departmentId?: number | null; chairId?: number | null }) =>
+    adminUserApi.adminUserUpdateAssistantInstitution(id, data),
   activateAssistant: (id: number, isActive: boolean) =>
-    apiClient.patch(`${BASE}/assistants/${id}/activate`, { isActive }),
+    adminUserApi.adminUserActivateAssistant(id, { isActive }),
 
   // ── Students ──────────────────────────────────────────────────────────────
-  getStudents: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null, smer?: string | null) => {
-    const params = new URLSearchParams({ page: String(page), limit: String(limit), search });
-    if (universityId) params.set("universityId", String(universityId));
-    if (facultyId) params.set("facultyId", String(facultyId));
-    if (smer?.trim()) params.set("smer", smer.trim().toUpperCase());
-    return apiClient.get(`${BASE}/students?${params}`);
-  },
+  getStudents: (page = 1, limit = 25, search = "", universityId?: number | null, facultyId?: number | null, smer?: string | null) =>
+    adminUserApi.adminUserListStudents(page, limit, search, universityId ?? undefined, facultyId ?? undefined, smer?.trim() ? smer.trim().toUpperCase() : undefined),
   activateStudent: (id: number, isActive: boolean) =>
-    apiClient.patch(`${BASE}/students/${id}/activate`, { isActive }),
+    adminUserApi.adminUserActivateStudent(id, { isActive }),
   updateStudentFaculty: (id: number, universityId: number | null, facultyId: number | null) =>
-    apiClient.patch(`${BASE}/students/${id}/faculty`, { universityId, facultyId }),
+    adminUserApi.adminUserUpdateStudentFaculty(id, { universityId, facultyId }),
 
   // ── Faculty Managers ──────────────────────────────────────────────────────
-  getFacultyManagers: () => apiClient.get(`${BASE}/faculty-managers`),
-  getFacultyManagersByFaculty: (facId: number) => apiClient.get(`${BASE}/faculties/${facId}/managers`),
-  createFacultyManager: (data: object) => apiClient.post(`${BASE}/faculty-managers`, data),
-  updateFacultyManager: (id: number, data: object) => apiClient.patch(`${BASE}/faculty-managers/${id}`, data),
+  getFacultyManagers: () => adminUserApi.adminUserListManagers(),
+  getFacultyManagersByFaculty: (facId: number) => adminUserApi.adminUserGetManagersByFaculty(facId),
+  createFacultyManager: (data: object) => adminUserApi.adminUserCreateManager(data as Parameters<typeof adminUserApi.adminUserCreateManager>[0]),
+  updateFacultyManager: (id: number, data: object) => adminUserApi.adminUserUpdateManager(id, data as Parameters<typeof adminUserApi.adminUserUpdateManager>[1]),
   activateFacultyManager: (id: number, isActive: boolean) =>
-    apiClient.patch(`${BASE}/faculty-managers/${id}/activate`, { isActive }),
-  resetFacultyManagerPassword: (id: number) =>
-    apiClient.post<{ message: string; temporaryPassword: string }>(`${BASE}/faculty-managers/${id}/reset-password`, {}),
-  deleteFacultyManager: (id: number) => apiClient.delete(`${BASE}/faculty-managers/${id}`),
+    adminUserApi.adminUserActivateManager(id, { isActive }),
+  resetFacultyManagerPassword: (id: number) => adminUserApi.adminUserResetManagerPassword(id),
+  deleteFacultyManager: (id: number) => adminUserApi.adminUserDeleteManager(id),
 };

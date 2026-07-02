@@ -5,7 +5,7 @@ import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBad
 
 export interface AssistantRow {
   id: number; firstName: string; lastName: string; email: string;
-  isActive: boolean; plan: string; facultyId: number | null; universityId: number | null;
+  isActive: boolean; facultyId: number | null; universityId: number | null;
   facultyName?: string | null; facultyShortName?: string | null;
   universityName?: string | null; universityShortName?: string | null;
   departmentName?: string | null; chairName?: string | null;

@@ -222,7 +222,7 @@ internal fun ToggleChip(label: String, selected: Boolean, isClear: Boolean = fal
     val bg = when {
         isClear -> Color.Transparent
         selected -> c.primary
-        else -> c.surfaceSolid
+        else -> c.cardSubtle
     }
     val fg = when {
         isClear -> c.textMuted
@@ -253,7 +253,7 @@ internal fun SearchField(value: String, onValueChange: (String) -> Unit, placeho
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(AppColors.surfaceSolid)
+            .background(AppColors.cardSubtle)
             .border(1.dp, AppColors.stroke, RoundedCornerShape(14.dp))
             .padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -117,7 +117,7 @@ fun SearchOverlay(
                         .padding(horizontal = 14.dp, vertical = 14.dp)
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(24.dp))
-                        .background(AppColors.surfaceSolid)
+                        .background(AppColors.card)
                         .border(1.dp, AppColors.stroke, RoundedCornerShape(24.dp))
                         .clickableNoRipple { /* consume */ },
                 ) {

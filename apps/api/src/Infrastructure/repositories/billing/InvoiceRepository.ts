@@ -4,6 +4,7 @@ import { invoices, invoiceLines, invoiceNumberSeq } from "../../db/schema";
 import type { Invoice, InvoiceLine, InvoiceWithLines, SellerSnapshot } from "../../../Domain/models/Invoice";
 import type {
   IInvoiceRepository, CreateInvoiceData, IssueInvoiceData, CreditNoteData,
+  RevenueAnalyticsRaw, MonthlyRevenueBucket, RevenueBreakdownRow,
 } from "../../../Domain/repositories/billing/IInvoiceRepository";
 import type { InvoiceListQueryDto } from "../../../Domain/dto/billing/invoiceDtos";
 import { Err, Ok, ErrCode, type Result } from "../../../shared/result";
@@ -94,6 +95,87 @@ export class InvoiceRepository implements IInvoiceRepository {
     } catch (err) {
       this.logger.error("Greška pri učitavanju faktura", err);
       return Err("Greška pri učitavanju faktura", intern);
+    }
+  }
+
+  async getRevenueAnalytics(fromMonth: string, recentLimit: number): Promise<Result<RevenueAnalyticsRaw>> {
+    try {
+      const monthResult = await this.db.execute<{
+        month: string; paid_total_minor: string | null; paid_count: string;
+        issued_total_minor: string | null; issued_count: string;
+      }>(sql`
+        select
+          to_char(m.month, 'YYYY-MM') as month,
+          sum(case when i.status = 'paid' and date_trunc('month', i.paid_at) = m.month then i.total_minor else 0 end)::bigint as paid_total_minor,
+          count(*) filter (where i.status = 'paid' and date_trunc('month', i.paid_at) = m.month) as paid_count,
+          sum(case when i.status in ('issued', 'paid') and date_trunc('month', i.issue_date) = m.month then i.total_minor else 0 end)::bigint as issued_total_minor,
+          count(*) filter (where i.status in ('issued', 'paid') and date_trunc('month', i.issue_date) = m.month) as issued_count
+        from generate_series(date_trunc('month', ${fromMonth}::date), date_trunc('month', now()), interval '1 month') as m(month)
+        left join ${invoices} as i
+          on date_trunc('month', i.paid_at) = m.month or date_trunc('month', i.issue_date) = m.month
+        group by m.month
+        order by m.month asc
+      `);
+      const months: MonthlyRevenueBucket[] = monthResult.rows.map((r) => ({
+        month: r.month,
+        paidTotalMinor: Number(r.paid_total_minor ?? 0),
+        paidCount: Number(r.paid_count),
+        issuedTotalMinor: Number(r.issued_total_minor ?? 0),
+        issuedCount: Number(r.issued_count),
+      }));
+
+      const planResult = await this.db.execute<{ plan: string | null; paid_total_minor: string; paid_count: string }>(sql`
+        select plan, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
+        from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
+        group by plan
+      `);
+      const byPlan: RevenueBreakdownRow[] = planResult.rows.map((r) => ({
+        key: r.plan, paidTotalMinor: Number(r.paid_total_minor), paidCount: Number(r.paid_count),
+      }));
+
+      const boundResult = await this.db.execute<{ bound_type: string | null; paid_total_minor: string; paid_count: string }>(sql`
+        select bound_type, sum(total_minor)::bigint as paid_total_minor, count(*) as paid_count
+        from ${invoices} where status = 'paid' and paid_at >= ${fromMonth}::date
+        group by bound_type
+      `);
+      const byBoundType: RevenueBreakdownRow[] = boundResult.rows.map((r) => ({
+        key: r.bound_type, paidTotalMinor: Number(r.paid_total_minor), paidCount: Number(r.paid_count),
+      }));
+
+      const outstandingResult = await this.db.execute<{ total_minor: string; cnt: string }>(sql`
+        select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
+        from ${invoices} where status = 'issued' and paid_at is null
+      `);
+      const overdueResult = await this.db.execute<{ total_minor: string; cnt: string }>(sql`
+        select coalesce(sum(total_minor), 0)::bigint as total_minor, count(*) as cnt
+        from ${invoices} where status = 'issued' and paid_at is null and due_date < current_date
+      `);
+      const allTimeResult = await this.db.execute<{ total_minor: string }>(sql`
+        select coalesce(sum(total_minor), 0)::bigint as total_minor from ${invoices} where status = 'paid'
+      `);
+      const outstandingRow = outstandingResult.rows[0];
+      const overdueRow = overdueResult.rows[0];
+      const allTimeRow = allTimeResult.rows[0];
+
+      const recentRows = await this.db.select().from(invoices)
+        .where(eq(invoices.status, "paid"))
+        .orderBy(desc(invoices.paidAt))
+        .limit(recentLimit);
+
+      return Ok({
+        months,
+        byPlan,
+        byBoundType,
+        outstandingTotalMinor: Number(outstandingRow.total_minor),
+        outstandingCount: Number(outstandingRow.cnt),
+        overdueTotalMinor: Number(overdueRow.total_minor),
+        overdueCount: Number(overdueRow.cnt),
+        allTimePaidTotalMinor: Number(allTimeRow.total_minor),
+        recentPaid: recentRows.map(rowToInvoice),
+      });
+    } catch (err) {
+      this.logger.error("Greška pri učitavanju analitike prihoda", err);
+      return Err("Greška pri učitavanju analitike prihoda", intern);
     }
   }
 

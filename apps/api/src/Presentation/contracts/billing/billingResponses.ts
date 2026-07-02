@@ -99,3 +99,54 @@ export const invoiceActionResultSchema = z.object({
   message: z.string(),
   licenseResult: z.enum(["applied", "skipped", "failed"]).nullable().optional(),
 });
+
+/** Mirrors `Domain/dto/billing/billingAnalyticsDtos.ts`. All money/count fields are `z.int()` — never `z.record`. */
+const monthlyRevenueBucketSchema = z.object({
+  month: z.string(),
+  paidTotalMinor: z.int(),
+  paidCount: z.int(),
+  issuedTotalMinor: z.int(),
+  issuedCount: z.int(),
+});
+
+const planBreakdownSchema = z.object({
+  plan: z.string().nullable(),
+  paidTotalMinor: z.int(),
+  paidCount: z.int(),
+});
+
+const boundTypeBreakdownSchema = z.object({
+  boundType: invoiceBoundTypeSchema.nullable(),
+  paidTotalMinor: z.int(),
+  paidCount: z.int(),
+});
+
+const recentPaidInvoiceSchema = z.object({
+  id: z.int(),
+  number: z.string().nullable(),
+  buyerName: z.string().nullable(),
+  plan: z.string().nullable(),
+  boundType: invoiceBoundTypeSchema.nullable(),
+  totalMinor: z.int(),
+  currency: z.string(),
+  paidAt: z.string(),
+});
+
+export const billingAnalyticsResultSchema = z.object({
+  currency: z.string(),
+  months: z.array(monthlyRevenueBucketSchema),
+  byPlan: z.array(planBreakdownSchema),
+  byBoundType: z.array(boundTypeBreakdownSchema),
+  kpis: z.object({
+    currentMonthPaidMinor: z.int(),
+    previousMonthPaidMinor: z.int(),
+    momGrowthBps: z.int().nullable(),
+    ytdPaidTotalMinor: z.int(),
+    ytdPaidCount: z.int(),
+    outstandingTotalMinor: z.int(),
+    outstandingCount: z.int(),
+    overdueTotalMinor: z.int(),
+    allTimePaidTotalMinor: z.int(),
+  }),
+  recentPaid: z.array(recentPaidInvoiceSchema),
+});

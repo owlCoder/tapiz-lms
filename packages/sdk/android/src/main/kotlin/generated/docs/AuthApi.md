@@ -6,6 +6,7 @@ All URIs are relative to */api*
 | ------------- | ------------- | ------------- |
 | [**authChangePassword**](AuthApi.md#authChangePassword) | **POST** auth/change-password |  |
 | [**authDeactivateStudentAccount**](AuthApi.md#authDeactivateStudentAccount) | **POST** auth/deactivate-student-account |  |
+| [**authGetAdminProfile**](AuthApi.md#authGetAdminProfile) | **GET** auth/admin-profile |  |
 | [**authGetStudentProfile**](AuthApi.md#authGetStudentProfile) | **GET** auth/student-profile |  |
 | [**authLogin**](AuthApi.md#authLogin) | **POST** auth/login |  |
 | [**authRefresh**](AuthApi.md#authRefresh) | **POST** auth/refresh |  |
@@ -95,6 +96,43 @@ Configure bearerAuth:
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AuthApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : AuthGetAdminProfile200Response = webService.authGetAdminProfile()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AuthGetAdminProfile200Response**](AuthGetAdminProfile200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

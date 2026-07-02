@@ -239,11 +239,15 @@ test("auditGetForFaculty: a service error surfaces with its mapped status code",
   assert.equal(res.status, 500);
 });
 
-test("auditContractManifest: both routes are typescript-only (no android target)", async () => {
+test("auditContractManifest: auditGetAll is now Android-targeted, auditGetForFaculty stays typescript-only", async () => {
   const { auditContractManifest } = await import("../src/Presentation/contracts/audit/auditContracts");
 
   assert.equal(auditContractManifest.routes.length, 2);
   for (const route of auditContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
+    if (route.operationId === "auditGetAll") {
+      assert.deepEqual(route.clientTargets, ["typescript", "android"]);
+    } else {
+      assert.deepEqual(route.clientTargets, ["typescript"]);
+    }
   }
 });
