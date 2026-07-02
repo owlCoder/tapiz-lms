@@ -23,7 +23,6 @@ import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Brightness6
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Shield
@@ -54,7 +53,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.data.local.ThemePref
-import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -84,7 +83,12 @@ fun ProfileScreen(
             if (state.isLoading) {
                 SkeletonBox(modifier = Modifier.fillMaxWidth().height(176.dp), cornerRadius = 24.dp)
             } else {
-                IdentityHeroCard(firstName = state.firstName, lastName = state.lastName, email = state.email)
+                IdentityHeroCard(
+                    firstName = state.firstName,
+                    lastName = state.lastName,
+                    email = state.email,
+                    onLogoutClick = { confirmLogoutVisible = true },
+                )
                 if (state.error != null) {
                     Spacer(Modifier.height(Spacing.md))
                     Text(state.error.orEmpty(), color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
@@ -101,37 +105,22 @@ fun ProfileScreen(
             }
 
             Spacer(Modifier.height(Spacing.lg))
-            SectionCard(title = "Informacije", icon = Icons.Filled.Info) {
-                IdentityCard()
-                Spacer(Modifier.height(Spacing.md))
-                BuildInfoCard()
-                Spacer(Modifier.height(Spacing.sm))
-                Text(
-                    "© ${java.time.Year.now().value} Tapiz Labs. Sva prava zadržana.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = AppColors.textSecondary,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            Spacer(Modifier.height(Spacing.xxxl))
-            OutlinedButton(
-                onClick = { confirmLogoutVisible = true },
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().height(54.dp),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.danger),
-                border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.danger.copy(alpha = 0.4f)),
-            ) {
-                Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.size(Spacing.sm))
-                Text("Odjava", fontWeight = FontWeight.Bold)
-            }
+            IdentityCard()
+            Spacer(Modifier.height(Spacing.md))
+            BuildInfoCard()
+            Spacer(Modifier.height(Spacing.sm))
+            Text(
+                "© ${java.time.Year.now().value} Tapiz Labs. Sva prava zadržana.",
+                style = MaterialTheme.typography.labelSmall,
+                color = AppColors.textSecondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
             Spacer(Modifier.height(Spacing.lg))
         }
     }
 
-    AdminBottomSheet(visible = confirmLogoutVisible, onDismissRequest = { confirmLogoutVisible = false }) {
+    AdminConfirmDialog(visible = confirmLogoutVisible, onDismissRequest = { confirmLogoutVisible = false }) {
         LogoutConfirmSheet(
             onConfirm = {
                 confirmLogoutVisible = false
@@ -174,7 +163,7 @@ fun ProfileAvatarButton(firstName: String?, lastName: String?, onClick: () -> Un
  * has no editable profile fields today, so no "Uredi profil" action.
  */
 @Composable
-private fun IdentityHeroCard(firstName: String?, lastName: String?, email: String?) {
+private fun IdentityHeroCard(firstName: String?, lastName: String?, email: String?, onLogoutClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -244,7 +233,18 @@ private fun IdentityHeroCard(firstName: String?, lastName: String?, email: Strin
             }
             Spacer(Modifier.height(Spacing.sm))
             RolePill()
-            Spacer(Modifier.height(Spacing.xs))
+            Spacer(Modifier.height(Spacing.lg))
+            OutlinedButton(
+                onClick = onLogoutClick,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.danger),
+                border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.danger.copy(alpha = 0.4f)),
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(Spacing.sm))
+                Text("Odjava", fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
@@ -307,7 +307,7 @@ private fun SectionCard(title: String, icon: ImageVector, content: @Composable (
 /** Sheet content for the logout confirmation — a deliberate stop before ending a super_admin session. */
 @Composable
 private fun LogoutConfirmSheet(onConfirm: () -> Unit, onCancel: () -> Unit) {
-    Column(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.xxl)) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Box(
             modifier = Modifier
                 .size(48.dp)
@@ -381,35 +381,26 @@ private fun ThemeChoiceChip(
     }
 }
 
-/** App identity card — was `AboutScreen`'s `IdentityCard`, now inlined directly into the profile sheet's "Informacije" section instead of a separate pushed screen. */
+/** App identity card — mirrors Boards' `AboutScreen.IdentityCard` (own bordered card, no duplicated version pill since [BuildInfoCard] already states the version). */
 @Composable
 private fun IdentityCard() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(AppColors.cardAlt)
+            .background(AppColors.card)
+            .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
             .padding(Spacing.xxl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        rs.tapizlabs.lms.admin.ui.theme.TapizLogo(size = 48.dp)
+        rs.tapizlabs.lms.admin.ui.theme.TapizLogo(size = 48.dp, tile = false)
         Text("Tapiz Admin", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
         Text(
             "Administracija Tapiz LMS platforme — institucije, korisnici, licence i fakturisanje na jednom mestu.",
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
             textAlign = TextAlign.Center,
-        )
-        Text(
-            "v${rs.tapizlabs.lms.admin.BuildConfig.VERSION_NAME}",
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = AppColors.hero,
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .background(AppColors.hero.copy(alpha = 0.14f))
-                .padding(horizontal = Spacing.md, vertical = Spacing.xs),
         )
     }
 }
@@ -421,7 +412,8 @@ private fun BuildInfoCard() {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(AppColors.cardAlt)
+            .background(AppColors.card)
+            .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
             .padding(Spacing.lg),
     ) {
         InfoLine("Verzija", "v${rs.tapizlabs.lms.admin.BuildConfig.VERSION_NAME} (${rs.tapizlabs.lms.admin.BuildConfig.VERSION_CODE})")

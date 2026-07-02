@@ -14,11 +14,9 @@ import androidx.compose.ui.graphics.Color
  * magenta + violet-cyan secondary accents. Screens read colours via
  * [AppColors] instead of fixed top-level vals, so the whole UI reacts when
  * the theme changes. Dark is the reference/primary theme; light is a derived
- * counterpart — critically, [onHero] flips per-theme (near-black text reads
- * on the brighter dark-mode indigo; white text reads on the deeper light-mode
- * indigo), unlike the prior emerald palette which kept a single near-black
- * onHero in both themes. (Superseded neon-lime, then cyan, then emerald, on
- * 2026-07-02.)
+ * counterpart — [onHero] is white in both themes (indigo at both themes'
+ * brightness levels doesn't give near-black text enough contrast to read
+ * well). (Superseded neon-lime, then cyan, then emerald, on 2026-07-02.)
  */
 data class AdminColors(
     val isDark: Boolean,
@@ -33,8 +31,8 @@ data class AdminColors(
      *  for the foreground (icon/text) use case, since [hero] itself is too low-contrast against
      *  a light card. */
     val hero: Color,
-    /** Text/icon colour on top of [hero] — near-black in dark mode (bright indigo hero),
-     *  white in light mode (deeper indigo hero) since [hero] itself changes shade per theme. */
+    /** Text/icon colour on top of [hero] — white in both themes; indigo at either
+     *  theme's brightness doesn't give near-black text enough contrast to read well. */
     val onHero: Color,
     /** Accent colour for icons/text drawn directly on [card]/[canvas] (not on a [hero] fill).
      *  Same bright indigo as [hero] in dark mode (already high-contrast against the near-black
@@ -63,7 +61,10 @@ val AdminDarkColors = AdminColors(
     cardAlt = Color(0xFF1E1D2E),
     primary = Color(0xFF6366F1),
     hero = Color(0xFF6366F1),
-    onHero = Color(0xFF0B0A1F),
+    // White reads more reliably here than near-black — #6366F1 is a mid-brightness
+    // indigo, not bright enough for dark text to pop the way it would against a
+    // lime/yellow hero (previous palette iteration).
+    onHero = Color(0xFFFFFFFF),
     accentOnSurface = Color(0xFF818CF8),
     // Cyan-violet — a cool complement to the indigo hero.
     variant = Color(0xFF67E8F9),

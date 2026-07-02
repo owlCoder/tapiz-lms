@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -188,6 +189,11 @@ fun BillingFormSheetContent(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
+        rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+            icon = Icons.Filled.Receipt,
+            title = if (state.invoiceId != null) "Izmena nacrta" else "Nova faktura",
+            subtitle = "Kupac, stavke i ukupan iznos",
+        )
         BoundSection(state, vm)
         BuyerSection(state, vm)
         LinesSection(state, vm)

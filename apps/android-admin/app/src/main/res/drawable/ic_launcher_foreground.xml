@@ -7,10 +7,11 @@
       Tapiz Admin mark: a hexagon "control boundary" with a diamond "node"
       pulse at its centre, connected by a short stem — its own identity,
       distinct from the ecosystem LogoMark "T" used by the other Tapiz
-      products. Indigo glyph (enterprise-console palette, superseded emerald
-      on 2026-07-02). Design grid 64 units, scaled x1.15 and centred in the
-      adaptive-icon safe zone, matching the LMS launcher's convention.
-      A faint dark drop-shadow layer sits under the glyph for depth.
+      products. White glyph on the brand-indigo background tile, matching
+      tapiz-boards android's white-on-brand-color launcher convention.
+      Design grid 64 units, scaled x1.15 and centred in the adaptive-icon
+      safe zone, matching the LMS launcher's convention. A faint dark
+      drop-shadow layer sits under the glyph for depth.
     -->
     <!-- Shadow layer: same glyph, dark + translucent, nudged down-right ~1u. -->
     <group android:scaleX="1.15" android:scaleY="1.15" android:translateX="18.4" android:translateY="18.6">
@@ -28,20 +29,20 @@
             android:fillColor="#4D000000"
             android:pathData="M32,24 L40,32 L32,40 L24,32 Z" />
     </group>
-    <!-- Indigo glyph (admin variant). -->
+    <!-- White glyph (admin variant). -->
     <group android:scaleX="1.15" android:scaleY="1.15" android:translateX="17.2" android:translateY="17.2">
         <path
             android:fillColor="#00000000"
-            android:strokeColor="#6366F1"
+            android:strokeColor="#FFFFFF"
             android:strokeWidth="5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
             android:pathData="M32,10 L49.05,20 L49.05,40 L32,50 L14.95,40 L14.95,20 Z" />
         <path
-            android:fillColor="#6366F1"
+            android:fillColor="#FFFFFF"
             android:pathData="M29,14 h6 a3,3 0 0 1 3,3 v6 a3,3 0 0 1 -3,3 h-6 a3,3 0 0 1 -3,-3 v-6 a3,3 0 0 1 3,-3 z" />
         <path
-            android:fillColor="#6366F1"
+            android:fillColor="#FFFFFF"
             android:pathData="M32,24 L40,32 L32,40 L24,32 Z" />
     </group>
 </vector>

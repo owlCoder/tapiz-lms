@@ -12,6 +12,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -25,6 +28,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -35,11 +39,50 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+
+/**
+ * With `usePlatformDefaultWidth = false` a Popup's content measures against the FULL display
+ * size, but the popup window itself is clamped by Android to the app's visible frame (it
+ * starts below the status bar and cannot extend past the physical screen bottom). The
+ * content is therefore taller than the window by exactly the status-bar height, and its
+ * bottom edge — where a bottom-aligned sheet's Save button lives — is silently cut off,
+ * while scroll state thinks everything fits (scrollMax = 0). This measures how much of the
+ * [content]'s bottom is actually outside the window (`boundsInWindow` vs measured size) and
+ * exposes it so the sheet can pad itself back into the visible area. Device-independent:
+ * whatever the status bar / cutout size, the measured shortfall is exact.
+ */
+@Composable
+private fun PopupVisibleArea(content: @Composable (bottomCut: Dp) -> Unit) {
+    val density = LocalDensity.current
+    val view = LocalView.current
+    var bottomCutPx by remember { mutableIntStateOf(0) }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .onGloballyPositioned { coords ->
+                // boundsInWindow() can't detect the overflow — the popup's View is laid out
+                // at the full content height, only the *window frame* clips it. The visible
+                // display frame is the real screen-clamped rect of this window.
+                val frame = android.graphics.Rect()
+                view.getWindowVisibleDisplayFrame(frame)
+                bottomCutPx = (coords.size.height - frame.height()).coerceAtLeast(0)
+            },
+    ) {
+        content(with(density) { bottomCutPx.toDp() })
+    }
+}
 
 /**
  * Blurs the wrapped [content] when [blurred] is true — the "backdrop" half of the
@@ -85,19 +128,38 @@ fun AdminBottomSheet(
     // extra scroll container, so the hosted screen's own LazyColumn gets a real bounded
     // height to measure against and does its own scrolling.
     scrollable: Boolean = true,
+    // True when this sheet is hosting a screen that can itself open a nested
+    // AdminBottomSheet/AdminConfirmDialog (e.g. ManagementHubScreen hosting
+    // InstitutionsScreen, which opens its own "Novi univerzitet" form). A nested
+    // sheet renders in its own Popup stacked on top of this one, so this sheet's
+    // own drag handle/scrim/border would show through as a second, confusing
+    // "half a sheet" behind the real one — fade them out while dimmed so only the
+    // top (nested) sheet reads as the active surface, without tearing this one
+    // down (its state/scroll position must survive the child closing).
+    dimmed: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // Kept mounted for one extra frame past visible=false so the exit animation can play
     // before the Popup (and its window) is torn down.
     val transitionState = remember { MutableTransitionState(false) }
     transitionState.targetState = visible
+    val chromeAlpha by animateFloatAsState(if (dimmed) 0f else 1f, tween(150), label = "sheetChromeAlpha")
     if (transitionState.currentState || transitionState.targetState) {
         Popup(
+            // usePlatformDefaultWidth = false keeps the window's measure at the real screen
+            // size instead of WRAP_CONTENT defaults; PopupVisibleArea then compensates for
+            // the window being clamped below the status bar (see its doc).
             onDismissRequest = onDismissRequest,
-            properties = PopupProperties(focusable = true, dismissOnBackPress = true, dismissOnClickOutside = false),
+            properties = PopupProperties(
+                focusable = true,
+                dismissOnBackPress = true,
+                dismissOnClickOutside = false,
+                usePlatformDefaultWidth = false,
+            ),
         ) {
+            PopupVisibleArea { bottomCut ->
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                val maxSheetHeight = maxHeight * 0.8f
+                val maxSheetHeight = (maxHeight - bottomCut) * 0.8f
                 val sheetShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
 
                 AnimatedVisibility(
@@ -109,8 +171,9 @@ fun AdminBottomSheet(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(Color.Black.copy(alpha = 0.32f))
+                            .background(Color.Black.copy(alpha = 0.32f * chromeAlpha))
                             .clickable(
+                                enabled = !dimmed,
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
                                 onClick = onDismissRequest,
@@ -124,15 +187,29 @@ fun AdminBottomSheet(
                     exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(180)),
                     modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
                 ) {
+                    // Boards' exact GlassSheetOverlay structure: the max-height cap lives on
+                    // the OUTER column (the one that owns clip/background), and the inner
+                    // content Column carries only verticalScroll. A Column measures each
+                    // child against the remaining bounded space, so the scroll Column gets a
+                    // genuine finite max (= maxSheetHeight - handle) on every device: short
+                    // sheets wrap and hug their content (no dead whitespace), tall sheets cap
+                    // at 80% and scroll (trailing Save button always reachable).
                     Column(
                         modifier = modifier
                             .fillMaxWidth()
-                            .heightIn(max = maxSheetHeight)
+                            // + bottomCut: the sheet's bottom edge sits past the window's
+                            // visible frame by exactly bottomCut px (see PopupVisibleArea);
+                            // the extra INNER bottom padding lifts the content back into
+                            // view while the card background still runs to the very bottom
+                            // of the screen — padding it on the outside instead left a
+                            // scrim-colored gap under the sheet.
+                            .heightIn(max = maxSheetHeight + bottomCut)
                             .clip(sheetShape)
                             .background(AppColors.card)
-                            .border(1.dp, AppColors.border, sheetShape)
+                            .border(1.dp, AppColors.border.copy(alpha = AppColors.border.alpha * chromeAlpha), sheetShape)
                             .imePadding()
                             .navigationBarsPadding()
+                            .padding(bottom = bottomCut)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
@@ -144,25 +221,103 @@ fun AdminBottomSheet(
                                 modifier = Modifier
                                     .size(width = 36.dp, height = 4.dp)
                                     .clip(RoundedCornerShape(999.dp))
-                                    .background(AppColors.border),
+                                    .background(AppColors.border.copy(alpha = AppColors.border.alpha * chromeAlpha)),
                             )
                         }
                         Column(
-                            modifier = if (scrollable) {
-                                Modifier
-                                    .verticalScroll(rememberScrollState())
-                                    .padding(horizontal = 20.dp)
-                            } else {
-                                Modifier
-                                    .weight(1f, fill = false)
-                                    .padding(horizontal = 20.dp)
-                            },
+                            modifier = Modifier
+                                .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                                .padding(horizontal = 20.dp)
+                                .graphicsLayer { alpha = chromeAlpha },
                         ) {
                             Spacer(Modifier.height(16.dp))
                             content()
                         }
                     }
                 }
+            }
+            }
+        }
+    }
+}
+
+/**
+ * Compact centered confirm dialog — for destructive/confirm actions raised *from inside*
+ * an already-open [AdminBottomSheet] (e.g. deleting a row in a Management sub-screen sheet).
+ * Reusing the full-height [AdminBottomSheet] shell for these stacked a second 0.8f-height
+ * sheet (with its own drag handle) directly on top of the first, which read as a broken/
+ * duplicated overlay rather than a lightweight confirm. This is content-sized instead
+ * (`wrapContentSize`, capped at `heightIn(max = ...)` only as a safety net for long
+ * messages), scale+fade animated, and centered — same Popup/scrim mechanism as
+ * [AdminBottomSheet] for correct Z-order, but visually a dialog, not a second sheet.
+ */
+@Composable
+fun AdminConfirmDialog(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val transitionState = remember { MutableTransitionState(false) }
+    transitionState.targetState = visible
+    if (transitionState.currentState || transitionState.targetState) {
+        Popup(
+            onDismissRequest = onDismissRequest,
+            properties = PopupProperties(
+                focusable = true,
+                dismissOnBackPress = true,
+                dismissOnClickOutside = false,
+                usePlatformDefaultWidth = false,
+            ),
+        ) {
+            // Same visible-area compensation as AdminBottomSheet — without it the dialog's
+            // centering is offset downward by the status-bar height (see PopupVisibleArea).
+            PopupVisibleArea { bottomCut ->
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                val maxDialogHeight = (maxHeight - bottomCut) * 0.7f
+                val dialogShape = RoundedCornerShape(24.dp)
+
+                AnimatedVisibility(
+                    visibleState = transitionState,
+                    enter = fadeIn(tween(200)),
+                    exit = fadeOut(tween(150)),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.Black.copy(alpha = 0.4f))
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = onDismissRequest,
+                            ),
+                    )
+                }
+
+                AnimatedVisibility(
+                    visibleState = transitionState,
+                    enter = fadeIn(tween(200)) + scaleIn(tween(200), initialScale = 0.92f),
+                    exit = fadeOut(tween(150)) + scaleOut(tween(150), targetScale = 0.92f),
+                    modifier = Modifier.align(Alignment.Center).padding(horizontal = 32.dp).padding(bottom = bottomCut),
+                ) {
+                    Column(
+                        modifier = modifier
+                            .wrapContentSize()
+                            .heightIn(max = maxDialogHeight)
+                            .clip(dialogShape)
+                            .background(AppColors.card)
+                            .border(1.dp, AppColors.border, dialogShape)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = {}, // consume taps inside the dialog so they don't dismiss it
+                            )
+                            .padding(20.dp),
+                        content = content,
+                    )
+                }
+            }
             }
         }
     }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -96,13 +97,13 @@ fun PlanFormDialog(
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(
-                if (existing == null) "Novi plan" else "Izmeni plan",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = AppColors.textPrimary,
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.Filled.Star,
+                title = if (existing == null) "Novi plan" else "Izmeni plan",
+                subtitle = "Naziv, limiti i uključene funkcije",
+
             )
-            Spacer(Modifier.height(Spacing.md))
+            Spacer(Modifier.height(16.dp))
             if (existing == null) {
                 OutlinedTextField(
                     value = name,
@@ -171,53 +172,46 @@ fun PlanFormDialog(
                 Text(saveError, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(Spacing.md))
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                TextButton(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-                    modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
-                Button(
-                    enabled = !inProgress && label.isNotBlank() && nameValid,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(2f),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = AppColors.hero,
-                        contentColor = AppColors.onHero,
-                        disabledContainerColor = AppColors.cardAlt,
-                        disabledContentColor = AppColors.textSecondary,
-                    ),
-                    onClick = {
-                        if (existing == null) {
-                            onCreate(
-                                PlanAdminCreateRequest(
-                                    name = name,
-                                    label = label,
-                                    features = selectedFeatures.toList(),
-                                    maxSubjects = maxSubjects.toIntOrNull(),
-                                    sortOrder = sortOrder.toIntOrNull(),
-                                ),
-                            )
-                        } else {
-                            onUpdate(
-                                existing.id,
-                                PlanAdminUpdateRequest(
-                                    label = label,
-                                    features = selectedFeatures.toList(),
-                                    maxSubjects = maxSubjects.toIntOrNull(),
-                                    sortOrder = sortOrder.toIntOrNull(),
-                                ),
-                            )
-                        }
-                    },
-                ) {
-                    if (inProgress) {
-                        CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+            Button(
+                enabled = !inProgress && label.isNotBlank() && nameValid,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppColors.hero,
+                    contentColor = AppColors.onHero,
+                    disabledContainerColor = AppColors.cardAlt,
+                    disabledContentColor = AppColors.textSecondary,
+                ),
+                onClick = {
+                    if (existing == null) {
+                        onCreate(
+                            PlanAdminCreateRequest(
+                                name = name,
+                                label = label,
+                                features = selectedFeatures.toList(),
+                                maxSubjects = maxSubjects.toIntOrNull(),
+                                sortOrder = sortOrder.toIntOrNull(),
+                            ),
+                        )
                     } else {
-                        Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                        onUpdate(
+                            existing.id,
+                            PlanAdminUpdateRequest(
+                                label = label,
+                                features = selectedFeatures.toList(),
+                                maxSubjects = maxSubjects.toIntOrNull(),
+                                sortOrder = sortOrder.toIntOrNull(),
+                            ),
+                        )
                     }
+                },
+            ) {
+                if (inProgress) {
+                    CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                } else {
+                    Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
                 }
             }
         }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -47,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -486,14 +488,28 @@ private fun OverviewSection(overview: DashboardOverview) {
 private fun MiniStat(icon: ImageVector, label: String, value: Int, modifier: Modifier = Modifier) {
     val animated by animateIntAsState(targetValue = value, animationSpec = tween(700), label = "miniStat")
     GlassCard(modifier) {
-        Column {
-            Box(
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft),
-                contentAlignment = Alignment.Center,
-            ) { Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp)) }
-            Spacer(Modifier.height(8.dp))
-            Text(animated.toString(), style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.bodySmall, color = AppColors.textMuted)
+        Box {
+            // Oversized decorative doodle bleeding off the bottom-right corner — low-alpha,
+            // clipped to the card, well behind the Column content below it.
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = AppColors.primary.copy(alpha = 0.08f),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .offset(x = 10.dp, y = 12.dp)
+                    .size(52.dp)
+                    .rotate(-10f),
+            )
+            Column {
+                Box(
+                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.accentSoft),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(icon, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp)) }
+                Spacer(Modifier.height(8.dp))
+                Text(animated.toString(), style = MaterialTheme.typography.titleLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+                Text(label, style = MaterialTheme.typography.bodySmall, color = AppColors.textMuted)
+            }
         }
     }
 }

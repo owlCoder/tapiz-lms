@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.HideImage
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Button
@@ -44,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -102,11 +104,15 @@ private fun adminSwitchColors() = SwitchDefaults.colors(
 private data class PendingDelete(val id: Int, val label: String, val kind: String)
 
 @Composable
-fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -> Unit = {}) {
+fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -> Unit = {}, onOverlayVisibleChange: (Boolean) -> Unit = {}) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     var showCreateDialog by rememberSaveable { mutableStateOf(false) }
     var pendingDelete by remember { mutableStateOf<PendingDelete?>(null) }
     var deleteInProgress by remember { mutableStateOf(false) }
+
+    LaunchedEffect(showCreateDialog, pendingDelete) {
+        onOverlayVisibleChange(showCreateDialog || pendingDelete != null)
+    }
 
     val title = when (val level = state.level) {
         is InstitutionsLevel.Universities -> "Univerziteti"
@@ -115,19 +121,16 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
         is InstitutionsLevel.Chairs -> level.department.name
     }
 
+    // No visible back arrow in sheet headers (design decision) — system back steps one
+    // drill level up instead of dismissing the whole sheet while inside the hierarchy.
+    androidx.activity.compose.BackHandler(enabled = state.level !is InstitutionsLevel.Universities) { vm.back() }
+
     BlurredBackdrop(blurred = showCreateDialog || pendingDelete != null) {
         Column(
             modifier = Modifier
                 .wrapContentHeight()
-                .padding(horizontal = Spacing.xxl),
+                ,
         ) {
-            if (state.level !is InstitutionsLevel.Universities) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = Spacing.xs)) {
-                    IconButton(onClick = { vm.back() }, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Nazad", tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
-                    }
-                }
-            }
             SheetHeader(icon = Icons.Filled.AccountBalance, title = title)
             Spacer(Modifier.height(Spacing.md))
             Button(
@@ -175,7 +178,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
         }
     }
 
-    AdminBottomSheet(
+    rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog(
         visible = pendingDelete != null,
         onDismissRequest = { if (!deleteInProgress) pendingDelete = null },
     ) {
@@ -315,39 +318,32 @@ private fun FacultyList(
 
     LazyColumn(contentPadding = PaddingValues(top = Spacing.sm, bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
         items(items, key = { it.id }) { faculty ->
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
                     .background(AppColors.card)
                     .border(1.dp, AppColors.border, RoundedCornerShape(16.dp))
-                    .padding(Spacing.lg),
+                    .clickable { onClick(faculty) }
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.md),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(modifier = Modifier.fillMaxWidth().clickable { onClick(faculty) }, verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(faculty.name, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(faculty.shortName, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = AppColors.textSecondary)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(faculty.name, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(faculty.shortName, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Spacer(Modifier.height(Spacing.sm))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    TextButton(onClick = { pendingLogoTarget = faculty; pickMedia.launch("image/*") }, modifier = Modifier.weight(1f)) {
-                        Icon(Icons.Filled.Image, contentDescription = null, tint = AppColors.hero, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text("Postavi logo", color = AppColors.hero, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    if (faculty.logoUrl != null) {
-                        TextButton(onClick = { onDeleteLogo(faculty) }, modifier = Modifier.weight(1f)) {
-                            Text("Obriši logo", color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                    TextButton(onClick = { onDelete(faculty) }, modifier = Modifier.weight(1f)) {
-                        Icon(Icons.Filled.Delete, contentDescription = null, tint = AppColors.danger, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text("Obriši", color = AppColors.danger, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                IconButton(onClick = { pendingLogoTarget = faculty; pickMedia.launch("image/*") }) {
+                    Icon(Icons.Filled.Image, contentDescription = "Postavi logo", tint = AppColors.hero, modifier = Modifier.size(20.dp))
+                }
+                if (faculty.logoUrl != null) {
+                    IconButton(onClick = { onDeleteLogo(faculty) }) {
+                        Icon(Icons.Filled.HideImage, contentDescription = "Obriši logo", tint = AppColors.textSecondary, modifier = Modifier.size(20.dp))
                     }
                 }
+                IconButton(onClick = { onDelete(faculty) }) {
+                    Icon(Icons.Filled.Delete, contentDescription = "Obriši", tint = AppColors.danger, modifier = Modifier.size(20.dp))
+                }
+                Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = AppColors.textSecondary)
             }
         }
     }
@@ -392,27 +388,24 @@ private fun ChairList(
 
 @Composable
 private fun RowCard(title: String, subtitle: String?, onClick: () -> Unit, onDelete: () -> Unit) {
-    Column(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(AppColors.card)
             .border(1.dp, AppColors.border, RoundedCornerShape(16.dp))
-            .padding(Spacing.lg),
+            .clickable(onClick = onClick)
+            .padding(horizontal = Spacing.lg, vertical = Spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = AppColors.textSecondary)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Spacer(Modifier.height(Spacing.sm))
-        TextButton(onClick = onDelete, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Filled.Delete, contentDescription = null, tint = AppColors.danger, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.size(6.dp))
-            Text("Obriši", color = AppColors.danger, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        IconButton(onClick = onDelete) {
+            Icon(Icons.Filled.Delete, contentDescription = "Obriši", tint = AppColors.danger, modifier = Modifier.size(20.dp))
         }
+        Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = AppColors.textSecondary)
     }
 }
 
@@ -459,8 +452,13 @@ private fun NameShortNameCityDialog(visible: Boolean, title: String, onDismiss: 
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-            Spacer(Modifier.height(Spacing.md))
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.Filled.AccountBalance,
+                title = title,
+                subtitle = "Naziv, skraćenica i grad ustanove",
+
+            )
+            Spacer(Modifier.height(16.dp))
             OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Naziv") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
             OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text("Skraćeni naziv") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
@@ -471,26 +469,19 @@ private fun NameShortNameCityDialog(visible: Boolean, title: String, onDismiss: 
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(Spacing.md))
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                TextButton(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-                    modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
-                Button(
-                    enabled = !inProgress && name.isNotBlank() && shortName.isNotBlank(),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(2f),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
-                    onClick = { onSave(name, shortName, city.ifBlank { null }) },
-                ) {
-                    if (inProgress) {
-                        CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                    } else {
-                        Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Sačuvaj", fontWeight = FontWeight.Bold)
-                    }
+            Button(
+                enabled = !inProgress && name.isNotBlank() && shortName.isNotBlank(),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
+                onClick = { onSave(name, shortName, city.ifBlank { null }) },
+            ) {
+                if (inProgress) {
+                    CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                } else {
+                    Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -507,8 +498,13 @@ private fun NameFormDialog(visible: Boolean, title: String, onDismiss: () -> Uni
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-            Spacer(Modifier.height(Spacing.md))
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.Filled.AccountBalance,
+                title = title,
+                subtitle = "Naziv i skraćenica jedinice",
+
+            )
+            Spacer(Modifier.height(16.dp))
             OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Naziv") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
             OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text("Skraćeni naziv (opciono)") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
@@ -517,26 +513,19 @@ private fun NameFormDialog(visible: Boolean, title: String, onDismiss: () -> Uni
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(Spacing.md))
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                TextButton(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-                    modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
-                Button(
-                    enabled = !inProgress && name.isNotBlank(),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(2f),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
-                    onClick = { onSave(name, shortName.ifBlank { null }) },
-                ) {
-                    if (inProgress) {
-                        CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                    } else {
-                        Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Sačuvaj", fontWeight = FontWeight.Bold)
-                    }
+            Button(
+                enabled = !inProgress && name.isNotBlank(),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
+                onClick = { onSave(name, shortName.ifBlank { null }) },
+            ) {
+                if (inProgress) {
+                    CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                } else {
+                    Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
                 }
             }
         }

@@ -6,9 +6,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import dagger.hilt.android.AndroidEntryPoint
 import rs.tapizlabs.lms.admin.data.local.LocaleStore
@@ -25,6 +26,15 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var themeStore: ThemeStore
 
+    // android:configChanges="uiMode|..." on this Activity (manifest) means Android
+    // won't recreate it on a system dark/light switch — but that also means nothing
+    // automatically pokes Compose to recompose off the new Configuration unless this
+    // override explicitly re-publishes it. Backed by mutableIntStateOf (not a plain
+    // var) so writing it here is what actually triggers Compose to re-read the current
+    // night-mode bit below, instead of "Sistem" silently keeping whatever theme was
+    // live when the app was last opened until the process restarts.
+    private val uiModeState = mutableIntStateOf(Configuration.UI_MODE_NIGHT_UNDEFINED)
+
     // attachBaseContext runs before Hilt injection, so read the saved language
     // directly here and wrap the context with that locale (API 26+, no appcompat).
     override fun attachBaseContext(newBase: Context) {
@@ -40,21 +50,28 @@ class MainActivity : ComponentActivity() {
         super.attachBaseContext(newBase.createConfigurationContext(config))
     }
 
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        uiModeState.intValue = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // Must be installed before super.onCreate() — covers the cold-start
         // window so there's no flash between the splash and Compose painting.
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        uiModeState.intValue = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         // Seed synchronously so the very first frame already renders the
         // saved preference instead of always following the system theme.
         val initialThemePref = themeStore.themeBlocking()
         setContent {
             val themePref by themeStore.theme.collectAsState(initial = initialThemePref)
+            val uiMode = uiModeState.intValue
             val darkTheme = when (themePref) {
                 ThemePref.Light -> false
                 ThemePref.Dark -> true
-                ThemePref.System -> isSystemInDarkTheme()
+                ThemePref.System -> uiMode == Configuration.UI_MODE_NIGHT_YES
             }
             AdminTheme(darkTheme = darkTheme) {
                 RootNavigation()

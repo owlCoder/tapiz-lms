@@ -84,9 +84,9 @@ fun ScreenHeader(
  * never pushed as a full-screen route) — compact circular icon-chip + title/subtitle row, matching
  * `tapiz-boards/android`'s `SheetHeader` shape. Deliberately has **no** back arrow and **no** trailing
  * slot: exiting the whole sheet is handled generically by the sheet's own scrim-tap/swipe-down/system
- * back, and any "add new" action belongs in the screen's content area instead of being stretched into
- * this header row. Use [ScreenHeader] instead for the five real root bottom-tab screens that still own
- * a full screen.
+ * back (a header arrow was tried 2026-07-02 and looked wrong), and any "add new" action belongs in the
+ * screen's content area instead of being stretched into this header row. Use [ScreenHeader] instead for
+ * the five real root bottom-tab screens that still own a full screen.
  */
 @Composable
 fun SheetHeader(

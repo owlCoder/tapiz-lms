@@ -22,6 +22,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -55,7 +57,7 @@ import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.data.remote.PdfDownloader
-import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.components.StatusBadge
@@ -90,6 +92,7 @@ fun BillingDetailScreen(
 
     var showMarkPaidDialog by remember { mutableStateOf(false) }
     var showVoidDialog by remember { mutableStateOf(false) }
+    var pdfError by remember { mutableStateOf<String?>(null) }
 
     BlurredBackdrop(blurred = showMarkPaidDialog || showVoidDialog) {
         Scaffold(
@@ -115,23 +118,50 @@ fun BillingDetailScreen(
                     },
                     actions = {
                         val invoice = state.invoice
-                        if (invoice != null && invoice.status != BillingGet200Response.Status.draft) {
-                            IconButton(
-                                onClick = {
-                                    scope.launch {
-                                        val fileName = "${invoice.number ?: "faktura-${invoice.id}"}.pdf"
-                                        when (val result = pdfDownloader.download(context, invoice.id, fileName)) {
-                                            is PdfDownloader.Result.Success -> pdfDownloader.openFile(context, result.file)
-                                            is PdfDownloader.Result.Failure -> { /* surfaced via actionError */ }
-                                        }
+                        if (invoice != null) {
+                            val isBusy = state.isActionInProgress
+                            when (invoice.status) {
+                                BillingGet200Response.Status.draft -> {
+                                    IconButton(onClick = { onEditDraft(invoice.id) }, enabled = !isBusy) {
+                                        Icon(Icons.Filled.Edit, contentDescription = "Izmeni", tint = AppColors.textPrimary)
                                     }
-                                },
-                            ) {
-                                Icon(
-                                    Icons.Filled.Download,
-                                    contentDescription = "Preuzmi PDF",
-                                    tint = AppColors.textPrimary,
-                                )
+                                    IconButton(onClick = vm::issue, enabled = !isBusy) {
+                                        Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Izdaj", tint = AppColors.hero)
+                                    }
+                                }
+                                BillingGet200Response.Status.issued -> {
+                                    IconButton(onClick = { showVoidDialog = true }, enabled = !isBusy) {
+                                        Icon(Icons.Filled.Block, contentDescription = "Storniraj", tint = AppColors.danger)
+                                    }
+                                    IconButton(onClick = { showMarkPaidDialog = true }, enabled = !isBusy) {
+                                        Icon(Icons.Filled.Check, contentDescription = "Označi plaćenim", tint = AppColors.hero)
+                                    }
+                                }
+                                else -> {}
+                            }
+                            if (invoice.status != BillingGet200Response.Status.draft) {
+                                IconButton(
+                                    onClick = {
+                                        pdfError = null
+                                        scope.launch {
+                                            val fileName = "${invoice.number ?: "faktura-${invoice.id}"}.pdf"
+                                            when (val result = pdfDownloader.download(context, invoice.id, fileName)) {
+                                                is PdfDownloader.Result.Success -> {
+                                                    if (!pdfDownloader.openFile(context, result.uri)) {
+                                                        pdfError = "PDF je sačuvan u Downloads (${result.displayName}), ali nema instalirane aplikacije za pregled PDF fajlova."
+                                                    }
+                                                }
+                                                is PdfDownloader.Result.Failure -> pdfError = result.message
+                                            }
+                                        }
+                                    },
+                                ) {
+                                    Icon(
+                                        Icons.Filled.Download,
+                                        contentDescription = "Preuzmi PDF",
+                                        tint = AppColors.textPrimary,
+                                    )
+                                }
                             }
                         }
                     },
@@ -164,34 +194,32 @@ fun BillingDetailScreen(
                     }
                     state.invoice != null -> {
                         val invoice = state.invoice!!
-                        Column(modifier = Modifier.fillMaxSize()) {
-                            LazyColumn(
-                                modifier = Modifier.weight(1f),
-                                contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.lg),
-                                verticalArrangement = Arrangement.spacedBy(Spacing.lg),
-                            ) {
-                                item { InvoiceHeaderCard(invoice) }
-                                item { BuyerCard(invoice) }
-                                item { LinesCard(invoice) }
-                                if (state.actionError != null) {
-                                    item {
-                                        Text(
-                                            state.actionError.orEmpty(),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = AppColors.danger,
-                                        )
-                                    }
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.lg),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+                        ) {
+                            item { InvoiceHeaderCard(invoice) }
+                            item { BuyerCard(invoice) }
+                            item { LinesCard(invoice) }
+                            if (state.actionError != null) {
+                                item {
+                                    Text(
+                                        state.actionError.orEmpty(),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = AppColors.danger,
+                                    )
                                 }
                             }
-
-                            InvoiceActionsBar(
-                                invoice = invoice,
-                                isBusy = state.isActionInProgress,
-                                onIssue = vm::issue,
-                                onEdit = { onEditDraft(invoice.id) },
-                                onMarkPaid = { showMarkPaidDialog = true },
-                                onVoid = { showVoidDialog = true },
-                            )
+                            if (pdfError != null) {
+                                item {
+                                    Text(
+                                        pdfError.orEmpty(),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = AppColors.danger,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -344,106 +372,10 @@ private fun InvoiceLineRow(line: BillingGet200ResponseLinesInner, currency: Stri
 }
 
 @Composable
-private fun InvoiceActionsBar(
-    invoice: BillingGet200Response,
-    isBusy: Boolean,
-    onIssue: () -> Unit,
-    onEdit: () -> Unit,
-    onMarkPaid: () -> Unit,
-    onVoid: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(AppColors.card)
-            .border(1.dp, AppColors.border)
-            .padding(Spacing.lg),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-    ) {
-        when (invoice.status) {
-            BillingGet200Response.Status.draft -> {
-                SecondaryAction("Izmeni", onEdit, !isBusy, Modifier.weight(1f))
-                PrimaryAction("Izdaj", onIssue, !isBusy, Modifier.weight(1f))
-            }
-            BillingGet200Response.Status.issued -> {
-                DangerAction("Storniraj", onVoid, !isBusy, Modifier.weight(1f))
-                PrimaryAction("Označi plaćenim", onMarkPaid, !isBusy, Modifier.weight(1f))
-            }
-            else -> {}
-        }
-    }
-}
-
-@Composable
-private fun PrimaryAction(label: String, onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.height(48.dp),
-        shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = AppColors.hero,
-            contentColor = AppColors.onHero,
-            disabledContainerColor = AppColors.cardAlt,
-            disabledContentColor = AppColors.textSecondary,
-        ),
-    ) {
-        Text(
-            label,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-        )
-    }
-}
-
-@Composable
-private fun SecondaryAction(label: String, onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
-    OutlinedButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.height(48.dp),
-        shape = RoundedCornerShape(14.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.border),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textPrimary),
-    ) {
-        Text(
-            label,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-        )
-    }
-}
-
-@Composable
-private fun DangerAction(label: String, onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
-    OutlinedButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.height(48.dp),
-        shape = RoundedCornerShape(14.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.danger),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.danger),
-    ) {
-        Text(
-            label,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-        )
-    }
-}
-
-@Composable
 private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var paymentRef by remember { mutableStateOf("") }
-    AdminBottomSheet(visible = visible, onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 12.dp),
-        ) {
+    AdminConfirmDialog(visible = visible, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text("Označi kao plaćeno", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
@@ -480,12 +412,8 @@ private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (
 @Composable
 private fun VoidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var reason by remember { mutableStateOf("") }
-    AdminBottomSheet(visible = visible, onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 12.dp),
-        ) {
+    AdminConfirmDialog(visible = visible, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text("Storniraj fakturu", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(

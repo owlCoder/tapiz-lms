@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.ManageAccounts
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -66,6 +67,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -101,7 +103,7 @@ private fun adminSwitchColors() = SwitchDefaults.colors(
 )
 
 @Composable
-fun UsersScreen(vm: UsersViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
+fun UsersScreen(vm: UsersViewModel = hiltViewModel(), onBack: () -> Unit = {}, onOverlayVisibleChange: (Boolean) -> Unit = {}) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     var showCreateManager by rememberSaveable { mutableStateOf(false) }
     var assistantsOverlay by rememberSaveable { mutableStateOf(false) }
@@ -114,11 +116,13 @@ fun UsersScreen(vm: UsersViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
         managersOverlay ||
         state.resetPasswordResult != null
 
+    LaunchedEffect(anyOverlayOpen) { onOverlayVisibleChange(anyOverlayOpen) }
+
     BlurredBackdrop(blurred = anyOverlayOpen) {
         Column(
             modifier = Modifier
                 .wrapContentHeight()
-                .padding(horizontal = Spacing.xxl),
+                ,
         ) {
             SheetHeader(icon = Icons.Filled.Group, title = "Korisnici")
             Spacer(Modifier.height(Spacing.md))
@@ -362,8 +366,8 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
         },
     )
 
-    AdminBottomSheet(visible = pendingDelete != null, onDismissRequest = { pendingDelete = null }) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+    AdminConfirmDialog(visible = pendingDelete != null, onDismissRequest = { pendingDelete = null }) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text("Obriši menadžera", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.sm))
             Text(
@@ -452,8 +456,13 @@ private fun InstitutionReassignDialog(
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-            Spacer(Modifier.height(Spacing.md))
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.Filled.SwapHoriz,
+                title = title,
+                subtitle = "Premesti korisnika u drugu ustanovu",
+
+            )
+            Spacer(Modifier.height(16.dp))
             Text("Univerzitet", style = MaterialTheme.typography.labelMedium, color = AppColors.textSecondary)
             Column {
                 universities.forEach { uni ->
@@ -484,26 +493,19 @@ private fun InstitutionReassignDialog(
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(Spacing.md))
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                TextButton(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-                    modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
-                Button(
-                    enabled = !inProgress,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(2f),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
-                    onClick = { onSave(universityId, facultyIdText.toIntOrNull()) },
-                ) {
-                    if (inProgress) {
-                        CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                    } else {
-                        Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text("Sačuvaj", fontWeight = FontWeight.Bold)
-                    }
+            Button(
+                enabled = !inProgress,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
+                onClick = { onSave(universityId, facultyIdText.toIntOrNull()) },
+            ) {
+                if (inProgress) {
+                    CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                } else {
+                    Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -532,8 +534,13 @@ private fun ManagerFormDialog(
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-            Spacer(Modifier.height(Spacing.md))
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.Filled.ManageAccounts,
+                title = title,
+                subtitle = "Podaci menadžera fakulteta",
+
+            )
+            Spacer(Modifier.height(16.dp))
             if (initial == null) {
                 OutlinedTextField(value = facultyId, onValueChange = { facultyId = it.filter(Char::isDigit) }, label = { Text("ID fakulteta") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(Spacing.sm))
@@ -552,26 +559,19 @@ private fun ManagerFormDialog(
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(Spacing.md))
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                TextButton(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-                    modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
-                Button(
-                    enabled = !inProgress && email.isNotBlank() && firstName.isNotBlank() && lastName.isNotBlank() && (initial != null || facultyId.isNotBlank()),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(2f),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
-                    onClick = { onSave(facultyId.toIntOrNull() ?: 0, email, firstName, lastName, password) },
-                ) {
-                    if (inProgress) {
-                        CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                    } else {
-                        Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text("Sačuvaj", fontWeight = FontWeight.Bold)
-                    }
+            Button(
+                enabled = !inProgress && email.isNotBlank() && firstName.isNotBlank() && lastName.isNotBlank() && (initial != null || facultyId.isNotBlank()),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
+                onClick = { onSave(facultyId.toIntOrNull() ?: 0, email, firstName, lastName, password) },
+            ) {
+                if (inProgress) {
+                    CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                } else {
+                    Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -581,8 +581,8 @@ private fun ManagerFormDialog(
 @Composable
 private fun TemporaryPasswordDialog(visible: Boolean, password: String, onDismiss: () -> Unit) {
     val clipboard = LocalClipboardManager.current
-    AdminBottomSheet(visible = visible, onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+    AdminConfirmDialog(visible = visible, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text("Privremena lozinka", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             Row(verticalAlignment = Alignment.CenterVertically) {

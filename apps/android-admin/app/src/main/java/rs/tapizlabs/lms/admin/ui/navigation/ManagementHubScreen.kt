@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -76,6 +77,11 @@ private val hubItems = listOf(
 @Composable
 fun ManagementHubScreen() {
     var openSheet by rememberSaveable { mutableStateOf<String?>(null) }
+    var childOverlayOpen by remember { mutableStateOf(false) }
+
+    // Reset whenever the hosted sub-screen changes (or closes) so a stale
+    // dimmed state from the previous sub-screen can't leak into the next one.
+    LaunchedEffect(openSheet) { childOverlayOpen = false }
 
     BlurredBackdrop(blurred = openSheet != null) {
         LazyColumn(
@@ -101,13 +107,18 @@ fun ManagementHubScreen() {
     // verticalScroll Column would be a same-direction nested-scroll violation (crash at
     // layout: "vertically scrollable component was measured with an infinity maximum
     // height"). See the scrollable param doc on AdminBottomSheet for the full rationale.
-    AdminBottomSheet(visible = openSheet != null, onDismissRequest = { openSheet = null }, scrollable = false) {
+    AdminBottomSheet(
+        visible = openSheet != null,
+        onDismissRequest = { openSheet = null },
+        scrollable = false,
+        dimmed = childOverlayOpen,
+    ) {
         when (openSheet) {
-            "institutions" -> InstitutionsScreen(onExit = { openSheet = null })
-            "users" -> UsersScreen(onBack = { openSheet = null })
-            "news" -> NewsScreen(onBack = { openSheet = null })
-            "audit" -> AuditScreen(onBack = { openSheet = null })
-            "maintenance" -> MaintenanceScreen(onBack = { openSheet = null })
+            "institutions" -> InstitutionsScreen(onExit = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+            "users" -> UsersScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+            "news" -> NewsScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+            "audit" -> AuditScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+            "maintenance" -> MaintenanceScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
         }
     }
 }
