@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -51,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -81,11 +83,25 @@ internal fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
     val strings = LocalStrings.current
     val missed = (sessions - attended).coerceAtLeast(0)
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AttendanceDonut(attended = attended, missed = missed)
-            Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                MiniStat(Icons.Outlined.CheckCircle, "$attended / $sessions", strings.homeRecordedLabel, c.primary)
-                MiniStat(Icons.AutoMirrored.Outlined.MenuBook, subjects.toString(), strings.homeSubjectsCountLabel, c.mint)
+        Box {
+            // Oversized decorative doodle bleeding off the bottom-right corner — low-alpha,
+            // clipped to the card, well behind the Row content below it.
+            Icon(
+                Icons.Outlined.CheckCircle,
+                contentDescription = null,
+                tint = c.primary.copy(alpha = 0.08f),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .offset(x = 16.dp, y = 18.dp)
+                    .size(84.dp)
+                    .rotate(-12f),
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AttendanceDonut(attended = attended, missed = missed)
+                Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    MiniStat(Icons.Outlined.CheckCircle, "$attended / $sessions", strings.homeRecordedLabel, c.primary)
+                    MiniStat(Icons.AutoMirrored.Outlined.MenuBook, subjects.toString(), strings.homeSubjectsCountLabel, c.mint)
+                }
             }
         }
     }

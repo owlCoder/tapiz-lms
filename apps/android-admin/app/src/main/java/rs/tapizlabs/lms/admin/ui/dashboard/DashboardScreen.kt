@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -20,11 +21,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.DonutLarge
 import androidx.compose.material.icons.filled.PieChart
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -161,12 +165,12 @@ private fun DashboardContent(
         HeroBalanceCard(kpis.currentMonthPaidMinor, kpis.momGrowthBps, currency)
 
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            StatTile("YTD ukupno", formatMinor(kpis.ytdPaidTotalMinor, currency), modifier = Modifier.weight(1f))
-            StatTile("Nenaplaćeno", formatMinor(kpis.outstandingTotalMinor, currency), modifier = Modifier.weight(1f))
+            StatTile("YTD ukupno", formatMinor(kpis.ytdPaidTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.AutoMirrored.Filled.TrendingUp)
+            StatTile("Nenaplaćeno", formatMinor(kpis.outstandingTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.Filled.Receipt)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            StatTile("Dospelo", formatMinor(kpis.overdueTotalMinor, currency), modifier = Modifier.weight(1f))
-            StatTile("Sve vreme", formatMinor(kpis.allTimePaidTotalMinor, currency), modifier = Modifier.weight(1f))
+            StatTile("Dospelo", formatMinor(kpis.overdueTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.Filled.Schedule)
+            StatTile("Sve vreme", formatMinor(kpis.allTimePaidTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.Filled.AccountBalanceWallet)
         }
 
         if (data.months.isNotEmpty()) {
@@ -273,7 +277,7 @@ private fun DashboardContent(
 @Composable
 private fun HeroBalanceCard(currentMonthPaidMinor: Int, momGrowthBps: Int?, currency: String) {
     val hero = AppColors.hero
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
@@ -282,23 +286,47 @@ private fun HeroBalanceCard(currentMonthPaidMinor: Int, momGrowthBps: Int?, curr
                 Brush.linearGradient(
                     listOf(Color.Transparent, AppColors.onHero.copy(alpha = 0.08f)),
                 ),
-            )
-            .padding(Spacing.xxl),
+            ),
     ) {
-        Text(
-            "Priliv ovog meseca",
-            style = MaterialTheme.typography.labelLarge,
-            color = AppColors.onHero.copy(alpha = 0.7f),
+        // Oversized decorative doodles bleeding off the top/bottom-right corners —
+        // low-alpha, well behind the text, purely for a "premium" textured feel
+        // (same treatment as StatTile's decorationIcon, scaled up for the hero card).
+        Icon(
+            Icons.Filled.AccountBalanceWallet,
+            contentDescription = null,
+            tint = AppColors.onHero.copy(alpha = 0.12f),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .offset(x = 18.dp, y = (-18).dp)
+                .size(96.dp)
+                .rotate(14f),
         )
-        Text(
-            formatMinor(currentMonthPaidMinor, currency),
-            style = MaterialTheme.typography.displayMedium,
-            fontWeight = FontWeight.Bold,
-            color = AppColors.onHero,
-            modifier = Modifier.padding(top = Spacing.xs),
+        Icon(
+            Icons.AutoMirrored.Filled.TrendingUp,
+            contentDescription = null,
+            tint = AppColors.onHero.copy(alpha = 0.10f),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .offset(x = 12.dp, y = 20.dp)
+                .size(72.dp)
+                .rotate(-8f),
         )
-        Spacer(Modifier.height(Spacing.md))
-        MomGrowthChip(momGrowthBps)
+        Column(modifier = Modifier.padding(Spacing.xxl)) {
+            Text(
+                "Priliv ovog meseca",
+                style = MaterialTheme.typography.labelLarge,
+                color = AppColors.onHero.copy(alpha = 0.7f),
+            )
+            Text(
+                formatMinor(currentMonthPaidMinor, currency),
+                style = MaterialTheme.typography.displayMedium,
+                fontWeight = FontWeight.Bold,
+                color = AppColors.onHero,
+                modifier = Modifier.padding(top = Spacing.xs),
+            )
+            Spacer(Modifier.height(Spacing.md))
+            MomGrowthChip(momGrowthBps)
+        }
     }
 }
 

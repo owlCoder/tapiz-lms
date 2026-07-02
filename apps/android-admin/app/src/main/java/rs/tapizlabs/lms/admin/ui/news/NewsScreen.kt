@@ -29,6 +29,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -36,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -50,6 +52,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -72,15 +75,17 @@ private fun adminTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.
 )
 
 @Composable
-fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
+fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onOverlayVisibleChange: (Boolean) -> Unit = {}) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     val anyOverlayOpen = state.showCreate || state.editing != null || state.pendingDelete != null
+
+    LaunchedEffect(anyOverlayOpen) { onOverlayVisibleChange(anyOverlayOpen) }
 
     BlurredBackdrop(blurred = anyOverlayOpen) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = Spacing.xxl),
+                ,
         ) {
             SheetHeader(icon = Icons.AutoMirrored.Filled.Article, title = "Vesti")
             Spacer(Modifier.height(Spacing.md))
@@ -125,8 +130,8 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
         onUpdate = vm::update,
     )
 
-    AdminBottomSheet(visible = state.pendingDelete != null, onDismissRequest = { vm.requestDelete(null) }) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+    AdminConfirmDialog(visible = state.pendingDelete != null, onDismissRequest = { vm.requestDelete(null) }) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text("Obriši vest", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.sm))
             Text(
@@ -177,7 +182,9 @@ private fun NewsCard(news: NewsListPublic200ResponseInner, onEdit: () -> Unit, o
         Spacer(Modifier.height(Spacing.sm))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text(DateFormat.dateTime(news.createdAt), style = MaterialTheme.typography.labelSmall, color = AppColors.textSecondary)
-            TextButton(onClick = onDelete) { Text("Obriši", color = AppColors.danger) }
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Filled.Delete, contentDescription = "Obriši", tint = AppColors.danger, modifier = Modifier.size(20.dp))
+            }
         }
     }
 }
@@ -221,13 +228,13 @@ private fun NewsFormDialog(
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(
-                if (existing == null) "Nova vest" else "Izmeni vest",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = AppColors.textPrimary,
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.AutoMirrored.Filled.Article,
+                title = if (existing == null) "Nova vest" else "Izmeni vest",
+                subtitle = "Naslov, opis i sadržaj obaveštenja",
+
             )
-            Spacer(Modifier.height(Spacing.md))
+            Spacer(Modifier.height(16.dp))
             OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Naslov") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
             OutlinedTextField(value = summary, onValueChange = { summary = it }, label = { Text("Kratak opis") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
@@ -247,28 +254,21 @@ private fun NewsFormDialog(
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
             }
             Spacer(Modifier.height(Spacing.md))
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                TextButton(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-                    modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
-                Button(
-                    enabled = !inProgress && title.isNotBlank() && summary.isNotBlank() && body.isNotBlank(),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(2f),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
-                    onClick = {
-                        if (existing == null) onCreate(title, summary, body, published) else onUpdate(existing.id, title, summary, body, published)
-                    },
-                ) {
-                    if (inProgress) {
-                        CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                    } else {
-                        Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.size(6.dp))
-                        Text("Sačuvaj", fontWeight = FontWeight.Bold)
-                    }
+            Button(
+                enabled = !inProgress && title.isNotBlank() && summary.isNotBlank() && body.isNotBlank(),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero, disabledContainerColor = AppColors.cardAlt, disabledContentColor = AppColors.textSecondary),
+                onClick = {
+                    if (existing == null) onCreate(title, summary, body, published) else onUpdate(existing.id, title, summary, body, published)
+                },
+            ) {
+                if (inProgress) {
+                    CircularProgressIndicator(color = AppColors.onHero, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                } else {
+                    Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
                 }
             }
         }

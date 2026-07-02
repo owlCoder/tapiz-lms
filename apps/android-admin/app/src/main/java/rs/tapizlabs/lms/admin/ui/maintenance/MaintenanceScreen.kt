@@ -45,7 +45,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -71,17 +71,21 @@ private fun adminTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.
  * a destructive-styled confirm dialog rather than a stray tap.
  */
 @Composable
-fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
+fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> Unit = {}, onOverlayVisibleChange: (Boolean) -> Unit = {}) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     var showStartDialog by remember { mutableStateOf(false) }
     var showStopDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(showStartDialog, showStopDialog) {
+        onOverlayVisibleChange(showStartDialog || showStopDialog)
+    }
 
     BlurredBackdrop(blurred = showStartDialog || showStopDialog) {
         Column(
             modifier = Modifier
                 .wrapContentHeight()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.xxl),
+                ,
         ) {
             SheetHeader(icon = Icons.Filled.Build, title = "Održavanje")
             Spacer(Modifier.height(Spacing.xl))
@@ -194,12 +198,8 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
         LaunchedEffect(inProgress) {
             if (actionFired && !inProgress) showStartDialog = false
         }
-        AdminBottomSheet(visible = showStartDialog, onDismissRequest = { if (!inProgress) showStartDialog = false }) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 12.dp),
-            ) {
+        AdminConfirmDialog(visible = showStartDialog, onDismissRequest = { if (!inProgress) showStartDialog = false }) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text("Pokreni održavanje?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
                 Spacer(Modifier.height(Spacing.md))
                 Text(
@@ -262,8 +262,8 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
         LaunchedEffect(inProgress) {
             if (actionFired && !inProgress) showStopDialog = false
         }
-        AdminBottomSheet(visible = showStopDialog, onDismissRequest = { if (!inProgress) showStopDialog = false }) {
-            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+        AdminConfirmDialog(visible = showStopDialog, onDismissRequest = { if (!inProgress) showStopDialog = false }) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text("Zaustavi održavanje?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
                 Spacer(Modifier.height(Spacing.md))
                 Text(

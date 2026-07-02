@@ -73,13 +73,13 @@ private fun actionLabel(action: AuditGetAll200ResponseDataInner.Action): String 
 }
 
 @Composable
-fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
+fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}, onOverlayVisibleChange: (Boolean) -> Unit = {}) {
     val state by vm.uiState.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = Spacing.xxl),
+            ,
     ) {
         SheetHeader(icon = Icons.Filled.History, title = "Audit log")
         Spacer(Modifier.height(Spacing.lg))

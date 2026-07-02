@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.models.LicenseAdminIssueRequest
@@ -203,8 +204,8 @@ private fun SimpleInputDialog(
     onConfirm: (String) -> Unit,
 ) {
     var value by rememberSaveable { mutableStateOf("") }
-    AdminBottomSheet(visible = true, onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+    AdminConfirmDialog(visible = true, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
@@ -237,8 +238,8 @@ private fun SimpleInputDialog(
 
 @Composable
 private fun ConfirmDialog(title: String, message: String, confirmLabel: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    AdminBottomSheet(visible = true, onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+    AdminConfirmDialog(visible = true, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.sm))
             Text(message, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
@@ -261,8 +262,8 @@ private fun ConfirmDialog(title: String, message: String, confirmLabel: String, 
 @Composable
 private fun ExtendDialog(onDismiss: () -> Unit, onConfirm: (Int?) -> Unit) {
     var days by rememberSaveable { mutableStateOf("30") }
-    AdminBottomSheet(visible = true, onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+    AdminConfirmDialog(visible = true, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text("Produži licencu", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
@@ -478,8 +479,13 @@ fun LicenseIssueDialog(
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-            Spacer(Modifier.height(12.dp))
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.Filled.Autorenew,
+                title = title,
+                subtitle = "Promeni plan i trajanje licence",
+
+            )
+            Spacer(Modifier.height(16.dp))
             LicenseIssueFormFields(
                 initialPlan = initialPlan,
                 error = error,
@@ -536,13 +542,13 @@ fun LicenseIssueSheet(
                 .fillMaxWidth()
                 .padding(vertical = 12.dp),
         ) {
-            Text(
-                title,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = AppColors.textPrimary,
+            rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
+                icon = Icons.Filled.Autorenew,
+                title = title,
+                subtitle = "Definiši plan, trajanje i primaoca",
+
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(16.dp))
             LicenseIssueFormFields(
                 initialPlan = null,
                 error = error,
