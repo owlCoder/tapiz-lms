@@ -51,6 +51,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -68,6 +69,7 @@ fun NotificationsOverlay(
     vm: NotificationsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
 
     // Reload each time it opens so the list (and the bell badge) are fresh.
     LaunchedEffect(visible) { if (visible) vm.load() }
@@ -110,7 +112,7 @@ fun NotificationsOverlay(
                         BackArrowButton(onDismiss)
                         Spacer(Modifier.size(12.dp))
                         Text(
-                            "Obaveštenja",
+                            strings.notificationsTitle,
                             style = MaterialTheme.typography.titleLarge,
                             color = AppColors.textPrimary,
                             fontWeight = FontWeight.Bold,
@@ -127,7 +129,7 @@ fun NotificationsOverlay(
                             ) {
                                 Icon(Icons.Outlined.DoneAll, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.size(6.dp))
-                                Text("Pročitaj sve", style = MaterialTheme.typography.labelLarge, color = AppColors.primary, fontWeight = FontWeight.SemiBold)
+                                Text(strings.notificationsMarkAllReadAction, style = MaterialTheme.typography.labelLarge, color = AppColors.primary, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -143,8 +145,8 @@ fun NotificationsOverlay(
                             state.items.isEmpty() && state.error == null -> item {
                                 Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
                                     EmptyState(
-                                        "Nema obaveštenja",
-                                        "Ovde će se pojaviti poruke sa tvojih predmeta.",
+                                        strings.notificationsEmptyTitle,
+                                        strings.notificationsEmptySubtitle,
                                         icon = Icons.Outlined.NotificationsNone,
                                     )
                                 }
@@ -164,7 +166,7 @@ fun NotificationsOverlay(
                                                 }
                                                 Spacer(Modifier.size(6.dp))
                                                 Text(
-                                                    if (state.loadingMore) "Učitavam…" else "Učitaj još",
+                                                    if (state.loadingMore) strings.notificationsLoadingMoreLabel else strings.notificationsLoadMoreAction,
                                                     style = MaterialTheme.typography.labelMedium,
                                                     color = AppColors.primary,
                                                 )

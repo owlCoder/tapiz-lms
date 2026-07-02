@@ -78,6 +78,7 @@ import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.gating.LockBadge
 import rs.tapizlabs.lms.ui.home.greetingEyebrow
 import rs.tapizlabs.lms.ui.home.todayLabel
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -103,6 +104,7 @@ fun AssistantDashboardScreen(
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     val toast = LocalToast.current
     val dashboardHazeState = LocalChromeHazeState.current ?: remember { HazeState() }
     val formsUnlocked = rs.tapizlabs.lms.ui.gating.LocalEntitlements.current.hasFeature(rs.tapizlabs.lms.data.model.FeatureKeys.FORMS)
@@ -161,14 +163,14 @@ fun AssistantDashboardScreen(
                     KpiPill(
                         icon = Icons.AutoMirrored.Outlined.TrendingUp,
                         value = if (o.hasData && !o.locked) "$turnout%" else "—",
-                        label = "Popunjenost",
+                        label = strings.assistantOccupancyLabel,
                         accent = AppColors.mint,
                         modifier = Modifier.weight(1f),
                     )
                     KpiPill(
                         icon = Icons.Outlined.QrCode2,
                         value = state.liveSessionCount.toString(),
-                        label = "Aktivne sesije",
+                        label = strings.assistantActiveSessionsLabel,
                         accent = if (state.liveSessionCount > 0) AppColors.mint else AppColors.primary,
                         modifier = Modifier.weight(1f),
                         onClick = vm::openLiveSessions.takeIf { state.liveSessionCount > 0 },
@@ -189,7 +191,7 @@ fun AssistantDashboardScreen(
             // so the most relevant analytics are visible without scrolling past the grid.
             val top = state.overview.topSubjects
             if (!state.overview.loading && !state.overview.locked && top.isNotEmpty()) {
-                item { SectionHeader("Najaktivniji predmeti", Icons.Outlined.BarChart, modifier = Modifier.fillMaxWidth()) }
+                item { SectionHeader(strings.assistantTopSubjectsHeader, Icons.Outlined.BarChart, modifier = Modifier.fillMaxWidth()) }
                 item {
                     GlassCard(modifier = Modifier.fillMaxWidth()) {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -200,29 +202,29 @@ fun AssistantDashboardScreen(
             }
 
             // Quick actions grid — assistant's main tools below the per-subject stats.
-            item { SectionHeader("Brze prečice", Icons.Outlined.Bolt, modifier = Modifier.fillMaxWidth()) }
+            item { SectionHeader(strings.homeSectionQuickActions, Icons.Outlined.Bolt, modifier = Modifier.fillMaxWidth()) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onOpenSubjects)
-                        CompactQuickAction("Kreiraj QR", Icons.Outlined.QrCode2, Modifier.weight(1f), onClick = vm::openQrCreate)
+                        CompactQuickAction(strings.homeQuickActionSubjects, Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onOpenSubjects)
+                        CompactQuickAction(strings.assistantQuickActionCreateQr, Icons.Outlined.QrCode2, Modifier.weight(1f), onClick = vm::openQrCreate)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CompactQuickAction("Zadaci", Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onOpenTodos)
-                        CompactQuickAction("Konsultacije", Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f), onClick = onOpenOfficeHours)
+                        CompactQuickAction(strings.assistantQuickActionTodos, Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onOpenTodos)
+                        CompactQuickAction(strings.assistantQuickActionOfficeHours, Icons.AutoMirrored.Outlined.EventNote, Modifier.weight(1f), onClick = onOpenOfficeHours)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CompactQuickAction(
-                            "Forme", Icons.AutoMirrored.Outlined.Assignment, Modifier.weight(1f),
+                            strings.subjectTabForms, Icons.AutoMirrored.Outlined.Assignment, Modifier.weight(1f),
                             locked = !formsUnlocked,
                         ) { if (formsUnlocked) onOpenForms() else onFormsLocked() }
-                        CompactQuickAction("Postavke", Icons.Outlined.Settings, Modifier.weight(1f), onClick = onOpenSettings)
+                        CompactQuickAction(strings.navSettingsTitle, Icons.Outlined.Settings, Modifier.weight(1f), onClick = onOpenSettings)
                     }
                 }
             }
 
             // Aggregated attendance overview — the graphics hero (gauge + legend).
-            item { SectionHeader("Pregled", Icons.Outlined.Insights, modifier = Modifier.fillMaxWidth()) }
+            item { SectionHeader(strings.attendanceTabOverview, Icons.Outlined.Insights, modifier = Modifier.fillMaxWidth()) }
             item { OverviewSection(state.overview) }
 
             }
@@ -253,7 +255,7 @@ fun AssistantDashboardScreen(
                         maxLines = 1,
                     )
                     Spacer(Modifier.size(12.dp))
-                    CircleIconButton(Icons.Outlined.Search, onClick = { searchOpen = true }, contentDescription = "Pretraga")
+                    CircleIconButton(Icons.Outlined.Search, onClick = { searchOpen = true }, contentDescription = strings.searchDescription)
                     Spacer(Modifier.size(10.dp))
                     InitialsAvatar(name = displayName, onClick = onAvatar, size = 44.dp)
                 }

@@ -239,6 +239,7 @@
     "makeDraft": "Draft",
     "new": "New post",
     "count_one": "{{count}} post",
+    "count_few": "{{count}} posts",
     "count_other": "{{count}} posts",
     "emptyAssistant": "No posts. Create the first post.",
     "emptyStudent": "No posts for this subject.",
@@ -325,6 +326,7 @@
     "emptyInactive": "You have no inactive subjects.",
     "dragTooltip": "Drag to reorder",
     "hiddenSubjects_one": "+{{count}} hidden subject",
+    "hiddenSubjects_few": "+{{count}} hidden subjects",
     "hiddenSubjects_other": "+{{count}} hidden subjects",
     "upgradeForAccess": "Upgrade for full access"
   },
@@ -373,6 +375,7 @@
   "officeHours": {
     "title": "Consultation Slots",
     "count_one": "{{count}} slot",
+    "count_few": "{{count}} slots",
     "count_other": "{{count}} slots",
     "newSlot": "New slot",
     "loading": "Loading consultation slots...",
@@ -402,6 +405,7 @@
     "noAttendees": "No bookings for this slot.",
     "attendeesTitle": "Registered students",
     "attendeesSubtitle_one": "{{count}} confirmed booking for this slot",
+    "attendeesSubtitle_few": "{{count}} confirmed bookings for this slot",
     "attendeesSubtitle_other": "{{count}} confirmed bookings for this slot",
     "attendeeLabel": "Booking {{index}}",
     "form": {

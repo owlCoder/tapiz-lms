@@ -19,10 +19,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,8 +55,10 @@ import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.data.remote.PdfDownloader
+import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.components.StatusBadge
-import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.models.BillingGet200Response
@@ -88,7 +91,7 @@ fun BillingDetailScreen(
     var showMarkPaidDialog by remember { mutableStateOf(false) }
     var showVoidDialog by remember { mutableStateOf(false) }
 
-    AdminGlowBackground {
+    BlurredBackdrop(blurred = showMarkPaidDialog || showVoidDialog) {
         Scaffold(
             containerColor = Color.Transparent,
             topBar = {
@@ -110,6 +113,28 @@ fun BillingDetailScreen(
                             )
                         }
                     },
+                    actions = {
+                        val invoice = state.invoice
+                        if (invoice != null && invoice.status != BillingGet200Response.Status.draft) {
+                            IconButton(
+                                onClick = {
+                                    scope.launch {
+                                        val fileName = "${invoice.number ?: "faktura-${invoice.id}"}.pdf"
+                                        when (val result = pdfDownloader.download(context, invoice.id, fileName)) {
+                                            is PdfDownloader.Result.Success -> pdfDownloader.openFile(context, result.file)
+                                            is PdfDownloader.Result.Failure -> { /* surfaced via actionError */ }
+                                        }
+                                    }
+                                },
+                            ) {
+                                Icon(
+                                    Icons.Filled.Download,
+                                    contentDescription = "Preuzmi PDF",
+                                    tint = AppColors.textPrimary,
+                                )
+                            }
+                        }
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
                         titleContentColor = AppColors.textPrimary,
@@ -120,13 +145,21 @@ fun BillingDetailScreen(
             Box(modifier = Modifier.fillMaxSize().padding(padding)) {
                 when {
                     state.isLoading && state.invoice == null -> {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator(color = AppColors.hero)
+                        Box(modifier = Modifier.fillMaxSize().padding(horizontal = Spacing.xxl, vertical = Spacing.lg)) {
+                            SkeletonList()
                         }
                     }
                     state.error != null && state.invoice == null -> {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(state.error.orEmpty(), color = AppColors.textSecondary)
+                        Box(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = Spacing.xxl),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                state.error.orEmpty(),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.textSecondary,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            )
                         }
                     }
                     state.invoice != null -> {
@@ -142,7 +175,11 @@ fun BillingDetailScreen(
                                 item { LinesCard(invoice) }
                                 if (state.actionError != null) {
                                     item {
-                                        Text(state.actionError.orEmpty(), color = AppColors.danger)
+                                        Text(
+                                            state.actionError.orEmpty(),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = AppColors.danger,
+                                        )
                                     }
                                 }
                             }
@@ -154,15 +191,6 @@ fun BillingDetailScreen(
                                 onEdit = { onEditDraft(invoice.id) },
                                 onMarkPaid = { showMarkPaidDialog = true },
                                 onVoid = { showVoidDialog = true },
-                                onDownloadPdf = {
-                                    scope.launch {
-                                        val fileName = "${invoice.number ?: "faktura-${invoice.id}"}.pdf"
-                                        when (val result = pdfDownloader.download(context, invoice.id, fileName)) {
-                                            is PdfDownloader.Result.Success -> pdfDownloader.openFile(context, result.file)
-                                            is PdfDownloader.Result.Failure -> { /* surfaced via actionError */ }
-                                        }
-                                    }
-                                },
                             )
                         }
                     }
@@ -171,24 +199,22 @@ fun BillingDetailScreen(
         }
     }
 
-    if (showMarkPaidDialog) {
-        MarkPaidDialog(
-            onDismiss = { showMarkPaidDialog = false },
-            onConfirm = { ref ->
-                vm.markPaid(ref)
-                showMarkPaidDialog = false
-            },
-        )
-    }
-    if (showVoidDialog) {
-        VoidDialog(
-            onDismiss = { showVoidDialog = false },
-            onConfirm = { reason ->
-                vm.void(reason)
-                showVoidDialog = false
-            },
-        )
-    }
+    MarkPaidDialog(
+        visible = showMarkPaidDialog,
+        onDismiss = { showMarkPaidDialog = false },
+        onConfirm = { ref ->
+            vm.markPaid(ref)
+            showMarkPaidDialog = false
+        },
+    )
+    VoidDialog(
+        visible = showVoidDialog,
+        onDismiss = { showVoidDialog = false },
+        onConfirm = { reason ->
+            vm.void(reason)
+            showVoidDialog = false
+        },
+    )
 }
 
 @Composable
@@ -213,17 +239,20 @@ private fun InvoiceHeaderCard(invoice: BillingGet200Response) {
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.textSecondary,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(end = Spacing.sm),
             )
             StatusBadge(invoice.status.toListStatus())
         }
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         Text(
             formatMinor(invoice.totalMinor, invoice.currency),
             style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Bold,
             color = AppColors.textPrimary,
         )
-        Spacer(Modifier.padding(top = Spacing.xs))
+        Spacer(Modifier.height(Spacing.xs))
         Text(
             "Osnovica ${formatMinor(invoice.subtotalMinor, invoice.currency)} · PDV ${formatMinor(invoice.vatMinor, invoice.currency)} (${invoice.vatRateBps / 100}%)",
             style = MaterialTheme.typography.bodyMedium,
@@ -264,7 +293,7 @@ private fun InvoiceHeaderCard(invoice: BillingGet200Response) {
 private fun BuyerCard(invoice: BillingGet200Response) {
     DetailCard {
         Text("Kupac", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         listOfNotNull(
             invoice.buyerName,
             invoice.buyerLegalName,
@@ -284,7 +313,7 @@ private fun BuyerCard(invoice: BillingGet200Response) {
 private fun LinesCard(invoice: BillingGet200Response) {
     DetailCard {
         Text("Stavke", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         invoice.lines.sortedBy { it.sortOrder }.forEachIndexed { index, line ->
             InvoiceLineRow(line, invoice.currency)
             if (index != invoice.lines.lastIndex) {
@@ -322,13 +351,7 @@ private fun InvoiceActionsBar(
     onEdit: () -> Unit,
     onMarkPaid: () -> Unit,
     onVoid: () -> Unit,
-    onDownloadPdf: () -> Unit,
 ) {
-    val hasActions = invoice.status == BillingGet200Response.Status.draft ||
-        invoice.status == BillingGet200Response.Status.issued ||
-        invoice.status != BillingGet200Response.Status.draft
-    if (!hasActions) return
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -348,9 +371,6 @@ private fun InvoiceActionsBar(
             }
             else -> {}
         }
-        if (invoice.status != BillingGet200Response.Status.draft) {
-            SecondaryAction("Preuzmi PDF", onDownloadPdf, !isBusy, Modifier.weight(1f))
-        }
     }
 }
 
@@ -367,7 +387,14 @@ private fun PrimaryAction(label: String, onClick: () -> Unit, enabled: Boolean, 
             disabledContainerColor = AppColors.cardAlt,
             disabledContentColor = AppColors.textSecondary,
         ),
-    ) { Text(label, fontWeight = FontWeight.Bold) }
+    ) {
+        Text(
+            label,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable
@@ -379,7 +406,14 @@ private fun SecondaryAction(label: String, onClick: () -> Unit, enabled: Boolean
         shape = RoundedCornerShape(14.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.border),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textPrimary),
-    ) { Text(label, fontWeight = FontWeight.SemiBold) }
+    ) {
+        Text(
+            label,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable
@@ -391,18 +425,27 @@ private fun DangerAction(label: String, onClick: () -> Unit, enabled: Boolean, m
         shape = RoundedCornerShape(14.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.danger),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.danger),
-    ) { Text(label, fontWeight = FontWeight.SemiBold) }
+    ) {
+        Text(
+            label,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable
-private fun MarkPaidDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var paymentRef by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = AppColors.card,
-        shape = RoundedCornerShape(24.dp),
-        title = { Text("Označi kao plaćeno", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary) },
-        text = {
+    AdminBottomSheet(visible = visible, onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+        ) {
+            Text("Označi kao plaćeno", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
                 value = paymentRef,
                 onValueChange = { paymentRef = it },
@@ -410,32 +453,41 @@ private fun MarkPaidDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
+                modifier = Modifier.fillMaxWidth(),
             )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { if (paymentRef.isNotBlank()) onConfirm(paymentRef) },
-                colors = ButtonDefaults.textButtonColors(contentColor = AppColors.hero),
-            ) { Text("Potvrdi", fontWeight = FontWeight.Bold) }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-            ) { Text("Otkaži") }
-        },
-    )
+            Spacer(Modifier.height(Spacing.md))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                TextButton(
+                    onClick = onDismiss,
+                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
+                    modifier = Modifier.weight(1f),
+                ) { Text("Otkaži") }
+                Button(
+                    onClick = { if (paymentRef.isNotBlank()) onConfirm(paymentRef) },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(2f),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
+                ) {
+                    Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Potvrdi", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
 }
 
 @Composable
-private fun VoidDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+private fun VoidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var reason by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = AppColors.card,
-        shape = RoundedCornerShape(24.dp),
-        title = { Text("Storniraj fakturu", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary) },
-        text = {
+    AdminBottomSheet(visible = visible, onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+        ) {
+            Text("Storniraj fakturu", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
                 value = reason,
                 onValueChange = { reason = it },
@@ -443,21 +495,28 @@ private fun VoidDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
+                modifier = Modifier.fillMaxWidth(),
             )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { if (reason.isNotBlank()) onConfirm(reason) },
-                colors = ButtonDefaults.textButtonColors(contentColor = AppColors.danger),
-            ) { Text("Potvrdi", fontWeight = FontWeight.Bold) }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
-            ) { Text("Otkaži") }
-        },
-    )
+            Spacer(Modifier.height(Spacing.md))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                TextButton(
+                    onClick = onDismiss,
+                    colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
+                    modifier = Modifier.weight(1f),
+                ) { Text("Otkaži") }
+                Button(
+                    onClick = { if (reason.isNotBlank()) onConfirm(reason) },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(2f),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
+                ) {
+                    Icon(Icons.Filled.Block, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Potvrdi", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
 }
 
 private fun BillingGet200Response.Status.toListStatus(): rs.tapizlms.sdk.generated.models.BillingList200ResponseInner.Status =

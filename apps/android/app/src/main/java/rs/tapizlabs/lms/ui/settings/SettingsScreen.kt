@@ -59,12 +59,12 @@ fun SettingsScreen(
 
         // Account — login via QR (scan the code shown on tapiz.site to log the
         // web session in with this account).
-        item { SectionHeader("Nalog", Icons.Outlined.AccountCircle) }
+        item { SectionHeader(strings.sectionAccount, Icons.Outlined.AccountCircle) }
         item {
             SettingsNavRow(
                 icon = Icons.Outlined.QrCodeScanner,
-                title = "Skeniraj QR kod za prijavu",
-                subtitle = "Prijavi se na drugi uređaj",
+                title = strings.scanQrLoginTitle,
+                subtitle = strings.scanQrLoginSubtitle,
                 onClick = onScanLogin,
             )
         }
@@ -72,12 +72,12 @@ fun SettingsScreen(
         // (Security — password / 2FA / deactivate — now lives in the Profile sheet.)
 
         // About
-        item { SectionHeader("Više", Icons.Outlined.Info) }
+        item { SectionHeader(strings.sectionMore, Icons.Outlined.Info) }
         item {
             SettingsNavRow(
                 icon = Icons.Outlined.Info,
-                title = "O aplikaciji",
-                subtitle = "Verzija, informacije i šta je novo",
+                title = strings.aboutAppTitle,
+                subtitle = strings.aboutAppSubtitle,
                 onClick = onOpenAbout,
             )
         }

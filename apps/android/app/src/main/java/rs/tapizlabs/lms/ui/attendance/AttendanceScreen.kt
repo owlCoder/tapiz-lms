@@ -67,6 +67,7 @@ import rs.tapizlabs.lms.ui.components.StackedAttendanceBar
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 @Composable
 fun AttendanceScreen(
@@ -74,6 +75,7 @@ fun AttendanceScreen(
     vm: AttendanceOverviewViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
 
@@ -105,8 +107,8 @@ fun AttendanceScreen(
         item {
             SegmentedTabs(
                 tabs = listOf(
-                    SegmentTab("Skeniraj", Icons.Outlined.QrCodeScanner),
-                    SegmentTab("Pregled", Icons.Outlined.CheckCircle),
+                    SegmentTab(strings.attendanceTabScan, Icons.Outlined.QrCodeScanner),
+                    SegmentTab(strings.attendanceTabOverview, Icons.Outlined.CheckCircle),
                 ),
                 selectedIndex = tab.ordinal,
                 onSelect = { tab = AttendanceTab.entries[it] },
@@ -132,16 +134,16 @@ fun AttendanceScreen(
                 when (current) {
                     AttendanceTab.Skener -> ScanHero(onScan = onScan)
                     AttendanceTab.Pregled -> Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        SectionHeader("Detalji", Icons.Outlined.InsertChartOutlined)
+                        SectionHeader(strings.attendanceSectionDetails, Icons.Outlined.InsertChartOutlined)
                         // Warning sits inside the Detalji section, above the donut.
                         if (atRisk.isNotEmpty()) RiskCallout(count = atRisk.size)
                         // Same donut overview style as the dashboard.
                         OverviewCard(attended = attended, sessions = total, subjects = state.rows.size)
-                        SectionHeader("Pregled po predmetu", Icons.Outlined.CheckCircle)
+                        SectionHeader(strings.attendanceSectionBySubject, Icons.Outlined.CheckCircle)
                         when {
                             state.loading -> SkeletonList(count = 3)
                             state.rows.isEmpty() -> GlassCard(modifier = Modifier.fillMaxWidth()) {
-                                Text("Nema podataka o prisustvu.", color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium)
+                                Text(strings.attendanceNoData, color = AppColors.textMuted, style = MaterialTheme.typography.bodyMedium)
                             }
                             else -> Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                                 state.rows.forEach { row -> AttendanceRow(row) }
@@ -165,12 +167,6 @@ private const val RISK_THRESHOLD = 0.5f
 /** One step of the check-in walkthrough: an icon + a short label. */
 private data class ScanStep(val icon: ImageVector, val label: String)
 
-private val SCAN_STEPS = listOf(
-    ScanStep(Icons.Outlined.QrCodeScanner, "Otvori skener"),
-    ScanStep(Icons.Outlined.CenterFocusStrong, "Uperi na kod"),
-    ScanStep(Icons.Outlined.CheckCircle, "Zabeleženo"),
-)
-
 /**
  * Check-in hero (tab 1): a clean static gradient QR badge, a bold heading, and an
  * **animated** 3-step walkthrough that auto-advances through "Otvori skener →
@@ -179,13 +175,21 @@ private val SCAN_STEPS = listOf(
 @Composable
 private fun ScanHero(onScan: () -> Unit) {
     val c = AppColors
+    val strings = LocalStrings.current
+    val scanSteps = remember(strings) {
+        listOf(
+            ScanStep(Icons.Outlined.QrCodeScanner, strings.attendanceScanStepOpen),
+            ScanStep(Icons.Outlined.CenterFocusStrong, strings.attendanceScanStepAim),
+            ScanStep(Icons.Outlined.CheckCircle, strings.attendanceScanStepRecorded),
+        )
+    }
     // Auto-advance the highlighted step on a loop, so the row reads as a little
     // walkthrough of how check-in works without the user touching anything.
     var activeStep by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) {
         while (true) {
             delay(2800)
-            activeStep = (activeStep + 1) % SCAN_STEPS.size
+            activeStep = (activeStep + 1) % scanSteps.size
         }
     }
 
@@ -208,10 +212,10 @@ private fun ScanHero(onScan: () -> Unit) {
             }
 
             Spacer(Modifier.height(22.dp))
-            Text("Check-in QR kodom", style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
+            Text(strings.attendanceCheckInTitle, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             Text(
-                "Skeniraj kod koji asistent prikaže na času\ni tvoje prisustvo se beleži istog trenutka.",
+                strings.attendanceCheckInSubtitle,
                 style = MaterialTheme.typography.bodyMedium,
                 color = c.textSecondary,
                 textAlign = TextAlign.Center,
@@ -224,16 +228,16 @@ private fun ScanHero(onScan: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SCAN_STEPS.forEachIndexed { i, step ->
+                scanSteps.forEachIndexed { i, step ->
                     ScanStepCell(step = step, active = i == activeStep, modifier = Modifier.weight(1f))
-                    if (i < SCAN_STEPS.lastIndex) {
+                    if (i < scanSteps.lastIndex) {
                         StepConnector(active = activeStep > i)
                     }
                 }
             }
 
             Spacer(Modifier.height(20.dp))
-            GlassButton(text = "Otvori skener", onClick = onScan, icon = Icons.Outlined.QrCodeScanner, modifier = Modifier.fillMaxWidth())
+            GlassButton(text = strings.attendanceOpenScannerAction, onClick = onScan, icon = Icons.Outlined.QrCodeScanner, modifier = Modifier.fillMaxWidth())
         }
     }
 
@@ -244,18 +248,18 @@ private fun ScanHero(onScan: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             ScanTip(
                 icon = Icons.Outlined.Schedule,
-                title = "Kod važi kratko",
-                body = "Svaki QR ističe za nekoliko sekundi i osvežava se — skeniraj dok je na ekranu.",
+                title = strings.attendanceTipShortLivedTitle,
+                body = strings.attendanceTipShortLivedBody,
             )
             ScanTip(
                 icon = Icons.Outlined.WifiTethering,
-                title = "Jedan check-in po terminu",
-                body = "Dovoljno je da skeniraš jednom, ponovni pokušaji za isti čas se ignorišu.",
+                title = strings.attendanceTipOneCheckInTitle,
+                body = strings.attendanceTipOneCheckInBody,
             )
             ScanTip(
                 icon = Icons.Outlined.LightMode,
-                title = "Loše svetlo?",
-                body = "Primakni telefon i drži ga mirno — skener uhvati kod čim je u fokusu.",
+                title = strings.attendanceTipLowLightTitle,
+                body = strings.attendanceTipLowLightBody,
             )
         }
     }
@@ -355,6 +359,7 @@ private fun StepConnector(active: Boolean) {
 
 @Composable
 private fun RiskCallout(count: Int) {
+    val strings = LocalStrings.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -372,14 +377,14 @@ private fun RiskCallout(count: Int) {
         Spacer(Modifier.size(12.dp))
         Column {
             Text(
-                if (count == 1) "1 predmet u riziku" else "$count predmeta u riziku",
+                strings.attendanceRiskCountFormat(count),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.coral,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.size(2.dp))
             Text(
-                "Prisustvo je ispod 50% — pazi na naredne termine.",
+                strings.attendanceRiskWarningBody,
                 style = MaterialTheme.typography.bodySmall,
                 color = AppColors.textPrimary,
             )
@@ -418,9 +423,10 @@ private fun AttendanceRow(row: SubjectAttendance) {
                     }
                     // Two-tone counts so present/absent read distinctly.
                     Row(modifier = Modifier.padding(top = 2.dp)) {
-                        Text("Prisutan ${row.attended}", style = MaterialTheme.typography.bodyMedium, color = AppColors.mint, fontWeight = FontWeight.Medium)
+                        val strings = LocalStrings.current
+                        Text(strings.attendancePresentCountFormat(row.attended), style = MaterialTheme.typography.bodyMedium, color = AppColors.mint, fontWeight = FontWeight.Medium)
                         Text(" · ", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                        Text("izostao ${row.missed}", style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
+                        Text(strings.attendanceMissedCountFormat(row.missed), style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
                     }
                 }
                 Text("$pct%", style = MaterialTheme.typography.titleLarge, color = pctColor, fontWeight = FontWeight.Bold)
@@ -442,6 +448,6 @@ private fun RiskChip() {
     ) {
         Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AppColors.coral, modifier = Modifier.size(12.dp))
         Spacer(Modifier.size(4.dp))
-        Text("rizik", style = MaterialTheme.typography.labelSmall, color = AppColors.coral, fontWeight = FontWeight.SemiBold)
+        Text(LocalStrings.current.attendanceRiskChipLabel, style = MaterialTheme.typography.labelSmall, color = AppColors.coral, fontWeight = FontWeight.SemiBold)
     }
 }

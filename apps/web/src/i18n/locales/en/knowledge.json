@@ -223,7 +223,10 @@
       "discrimPoor": "Poor / review",
       "empty": "Not enough data for question statistics yet.",
       "suspect_one": "{{count}} question has suspicious quality — review its wording.",
-      "suspect_other": "{{count}} questions have suspicious quality — review their wording."
+      "suspect_other": "{{count}} questions have suspicious quality — review their wording.",
+      "colSuspect": "Quality",
+      "suspectTitle": "Suspicious question wording",
+      "suspectBadge": "suspect"
     },
     "byTags": "By tags",
     "tagDistribTitle": "Balanced selection by tags",
@@ -292,7 +295,12 @@
     "commentLabel": "Comment",
     "visibleFrom": "Visible from:",
     "uploadRange": "Upload: {{from}} — {{to}}",
-    "maxSize": "Max {{size}} MB"
+    "maxSize": "Max {{size}} MB",
+    "taskDescription": "Task description",
+    "yourSubmission": "Your submission",
+    "noFilesSubmitted": "You haven't submitted any files.",
+    "submissionClosed": "Submission is closed.",
+    "gradeScore": "Grade: {{score}} pts"
   },
   "attempt": {
     "loading": "Loading quiz...",

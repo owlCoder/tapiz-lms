@@ -42,19 +42,19 @@ import type { FmGetAnalyticsKpi200Response } from '../model';
 // @ts-ignore
 import type { FmGetAssistants200ResponseInner } from '../model';
 // @ts-ignore
-import type { FmGetChairs200ResponseInner } from '../model';
-// @ts-ignore
-import type { FmGetDepartments200ResponseInner } from '../model';
-// @ts-ignore
 import type { FmGetProfile200Response } from '../model';
-// @ts-ignore
-import type { FmGetStudyPrograms200ResponseInner } from '../model';
 // @ts-ignore
 import type { FmUnassignAssistantFromChairRequest } from '../model';
 // @ts-ignore
 import type { FmUpdateAssistantRequest } from '../model';
 // @ts-ignore
 import type { FmUpdateDepartmentRequest } from '../model';
+// @ts-ignore
+import type { InstitutionListChairsByDepartment200ResponseInner } from '../model';
+// @ts-ignore
+import type { InstitutionListDepartmentsByFaculty200ResponseInner } from '../model';
+// @ts-ignore
+import type { InstitutionListStudyProgramsByFaculty200ResponseInner } from '../model';
 // @ts-ignore
 import type { MaintenanceStop200Response } from '../model';
 // @ts-ignore
@@ -1083,7 +1083,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmCreateChair(fmCreateChairRequest: FmCreateChairRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetChairs200ResponseInner>> {
+        async fmCreateChair(fmCreateChairRequest: FmCreateChairRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListChairsByDepartment200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmCreateChair(fmCreateChairRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmCreateChair']?.[localVarOperationServerIndex]?.url;
@@ -1095,7 +1095,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmCreateDepartment(fmCreateDepartmentRequest: FmCreateDepartmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetDepartments200ResponseInner>> {
+        async fmCreateDepartment(fmCreateDepartmentRequest: FmCreateDepartmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmCreateDepartment(fmCreateDepartmentRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmCreateDepartment']?.[localVarOperationServerIndex]?.url;
@@ -1107,7 +1107,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmCreateStudyProgram(fmCreateStudyProgramRequest: FmCreateStudyProgramRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetStudyPrograms200ResponseInner>> {
+        async fmCreateStudyProgram(fmCreateStudyProgramRequest: FmCreateStudyProgramRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmCreateStudyProgram(fmCreateStudyProgramRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmCreateStudyProgram']?.[localVarOperationServerIndex]?.url;
@@ -1177,7 +1177,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetChairs200ResponseInner>>> {
+        async fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<InstitutionListChairsByDepartment200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetChairs(deptId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetChairs']?.[localVarOperationServerIndex]?.url;
@@ -1188,7 +1188,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmGetDepartments(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetDepartments200ResponseInner>>> {
+        async fmGetDepartments(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<InstitutionListDepartmentsByFaculty200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetDepartments(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetDepartments']?.[localVarOperationServerIndex]?.url;
@@ -1244,7 +1244,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmGetStudyPrograms(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<FmGetStudyPrograms200ResponseInner>>> {
+        async fmGetStudyPrograms(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<InstitutionListStudyProgramsByFaculty200ResponseInner>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmGetStudyPrograms(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmGetStudyPrograms']?.[localVarOperationServerIndex]?.url;
@@ -1257,7 +1257,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetStudyPrograms200ResponseInner>> {
+        async fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmSetStudyProgramActive(id, maintenanceStop200Response, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmSetStudyProgramActive']?.[localVarOperationServerIndex]?.url;
@@ -1296,7 +1296,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmUpdateChair(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetChairs200ResponseInner>> {
+        async fmUpdateChair(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListChairsByDepartment200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmUpdateChair(id, fmUpdateDepartmentRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmUpdateChair']?.[localVarOperationServerIndex]?.url;
@@ -1309,7 +1309,7 @@ export const FacultyManagerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FmGetDepartments200ResponseInner>> {
+        async fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fmUpdateDepartment(id, fmUpdateDepartmentRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FacultyManagerApi.fmUpdateDepartment']?.[localVarOperationServerIndex]?.url;
@@ -1378,7 +1378,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmCreateChair(fmCreateChairRequest: FmCreateChairRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetChairs200ResponseInner> {
+        fmCreateChair(fmCreateChairRequest: FmCreateChairRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListChairsByDepartment200ResponseInner> {
             return localVarFp.fmCreateChair(fmCreateChairRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1387,7 +1387,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmCreateDepartment(fmCreateDepartmentRequest: FmCreateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetDepartments200ResponseInner> {
+        fmCreateDepartment(fmCreateDepartmentRequest: FmCreateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner> {
             return localVarFp.fmCreateDepartment(fmCreateDepartmentRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1396,7 +1396,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmCreateStudyProgram(fmCreateStudyProgramRequest: FmCreateStudyProgramRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetStudyPrograms200ResponseInner> {
+        fmCreateStudyProgram(fmCreateStudyProgramRequest: FmCreateStudyProgramRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner> {
             return localVarFp.fmCreateStudyProgram(fmCreateStudyProgramRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1448,7 +1448,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetChairs200ResponseInner>> {
+        fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListChairsByDepartment200ResponseInner>> {
             return localVarFp.fmGetChairs(deptId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1456,7 +1456,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmGetDepartments(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartments200ResponseInner>> {
+        fmGetDepartments(options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListDepartmentsByFaculty200ResponseInner>> {
             return localVarFp.fmGetDepartments(options).then((request) => request(axios, basePath));
         },
         /**
@@ -1497,7 +1497,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmGetStudyPrograms(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetStudyPrograms200ResponseInner>> {
+        fmGetStudyPrograms(options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListStudyProgramsByFaculty200ResponseInner>> {
             return localVarFp.fmGetStudyPrograms(options).then((request) => request(axios, basePath));
         },
         /**
@@ -1507,7 +1507,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<FmGetStudyPrograms200ResponseInner> {
+        fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner> {
             return localVarFp.fmSetStudyProgramActive(id, maintenanceStop200Response, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1537,7 +1537,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmUpdateChair(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetChairs200ResponseInner> {
+        fmUpdateChair(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListChairsByDepartment200ResponseInner> {
             return localVarFp.fmUpdateChair(id, fmUpdateDepartmentRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1547,7 +1547,7 @@ export const FacultyManagerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetDepartments200ResponseInner> {
+        fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner> {
             return localVarFp.fmUpdateDepartment(id, fmUpdateDepartmentRequest, options).then((request) => request(axios, basePath));
         },
     };
@@ -1606,7 +1606,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmCreateChair(fmCreateChairRequest: FmCreateChairRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetChairs200ResponseInner>;
+    fmCreateChair(fmCreateChairRequest: FmCreateChairRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListChairsByDepartment200ResponseInner>;
 
     /**
      * 
@@ -1614,7 +1614,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmCreateDepartment(fmCreateDepartmentRequest: FmCreateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetDepartments200ResponseInner>;
+    fmCreateDepartment(fmCreateDepartmentRequest: FmCreateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner>;
 
     /**
      * 
@@ -1622,7 +1622,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmCreateStudyProgram(fmCreateStudyProgramRequest: FmCreateStudyProgramRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetStudyPrograms200ResponseInner>;
+    fmCreateStudyProgram(fmCreateStudyProgramRequest: FmCreateStudyProgramRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>;
 
     /**
      * 
@@ -1668,14 +1668,14 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetChairs200ResponseInner>>;
+    fmGetChairs(deptId: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListChairsByDepartment200ResponseInner>>;
 
     /**
      * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmGetDepartments(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetDepartments200ResponseInner>>;
+    fmGetDepartments(options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListDepartmentsByFaculty200ResponseInner>>;
 
     /**
      * 
@@ -1711,7 +1711,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmGetStudyPrograms(options?: RawAxiosRequestConfig): AxiosPromise<Array<FmGetStudyPrograms200ResponseInner>>;
+    fmGetStudyPrograms(options?: RawAxiosRequestConfig): AxiosPromise<Array<InstitutionListStudyProgramsByFaculty200ResponseInner>>;
 
     /**
      * 
@@ -1720,7 +1720,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<FmGetStudyPrograms200ResponseInner>;
+    fmSetStudyProgramActive(id: number, maintenanceStop200Response: MaintenanceStop200Response, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListStudyProgramsByFaculty200ResponseInner>;
 
     /**
      * 
@@ -1747,7 +1747,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmUpdateChair(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetChairs200ResponseInner>;
+    fmUpdateChair(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListChairsByDepartment200ResponseInner>;
 
     /**
      * 
@@ -1756,7 +1756,7 @@ export interface FacultyManagerApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<FmGetDepartments200ResponseInner>;
+    fmUpdateDepartment(id: number, fmUpdateDepartmentRequest: FmUpdateDepartmentRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstitutionListDepartmentsByFaculty200ResponseInner>;
 
 }
 

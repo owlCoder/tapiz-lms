@@ -76,12 +76,14 @@ import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
 @Composable
 internal fun QuizRow(quiz: rs.tapizlabs.lms.data.model.QuizSummary, onClick: () -> Unit) {
     val open = quiz.status == "open"
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = if (open) onClick else null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -91,12 +93,12 @@ internal fun QuizRow(quiz: rs.tapizlabs.lms.data.model.QuizSummary, onClick: () 
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(quiz.title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 Text(
-                    "${quiz.questionCount} pitanja" + (quiz.durationMinutes?.let { " · $it min" } ?: ""),
+                    strings.quizQuestionsCountFormat(quiz.questionCount) + (quiz.durationMinutes?.let { " · ${strings.quizMinutesFormat(it)}" } ?: ""),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                 )
             }
-            StatusChip(if (open) "Otvoren" else "Zatvoren", if (open) ChipTone.Success else ChipTone.Muted)
+            StatusChip(if (open) strings.quizOpenStatus else strings.quizClosedStatus, if (open) ChipTone.Success else ChipTone.Muted)
         }
     }
 }
@@ -108,6 +110,7 @@ internal fun SlotRow(
     busy: Boolean,
     onToggle: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -115,10 +118,10 @@ internal fun SlotRow(
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Schedule, contentDescription = null, tint = AppColors.primary) }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                Text(formatSlotTime(slot.startsAt, slot.endsAt), style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                Text(formatSlotTime(slot.startsAt, slot.endsAt, strings.officeHoursSlotDefault), style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
                 val sub = listOfNotNull(
                     slot.location.takeIf { it.isNotBlank() },
-                    "${slot.bookingCount}/${slot.maxBookings} mesta".takeIf { slot.maxBookings > 0 },
+                    strings.officeHoursSeatsFormat(slot.bookingCount, slot.maxBookings).takeIf { slot.maxBookings > 0 },
                 ).joinToString(" · ")
                 if (sub.isNotBlank()) {
                     Text(sub, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, maxLines = 1)
@@ -126,9 +129,9 @@ internal fun SlotRow(
             }
             when {
                 busy -> CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                booked -> SlotAction("Otkaži", Icons.Outlined.Close, AppColors.coral, onToggle)
-                slot.isFull -> StatusChip("Popunjeno", ChipTone.Muted)
-                else -> SlotAction("Prijavi se", Icons.Outlined.Check, AppColors.primary, onToggle)
+                booked -> SlotAction(strings.officeHoursCancelAction, Icons.Outlined.Close, AppColors.coral, onToggle)
+                slot.isFull -> StatusChip(strings.officeHoursFullStatus, ChipTone.Muted)
+                else -> SlotAction(strings.officeHoursBookAction, Icons.Outlined.Check, AppColors.primary, onToggle)
             }
         }
     }
@@ -151,8 +154,8 @@ internal fun SlotAction(text: String, icon: ImageVector, color: Color, onClick: 
 }
 
 /** "Pon 21.06. 10:00–11:00" from ISO timestamps; tolerant of missing time. */
-internal fun formatSlotTime(startsAt: String?, endsAt: String?): String {
-    val start = startsAt ?: return "Termin"
+internal fun formatSlotTime(startsAt: String?, endsAt: String?, unknownLabel: String = "Termin"): String {
+    val start = startsAt ?: return unknownLabel
     val date = start.take(10).split("-").let { if (it.size == 3) "${it[2]}.${it[1]}." else start.take(10) }
     val from = start.drop(11).take(5)
     val to = endsAt?.drop(11)?.take(5)
@@ -193,6 +196,7 @@ internal fun MaterialRow(
 
 @Composable
 internal fun AttachmentRow(att: MaterialAttachment, isDownloading: Boolean, onClick: () -> Unit) {
+    val strings = LocalStrings.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -206,7 +210,7 @@ internal fun AttachmentRow(att: MaterialAttachment, isDownloading: Boolean, onCl
         Icon(Icons.Outlined.AttachFile, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
         Column(Modifier.padding(start = 10.dp).weight(1f)) {
             Text(
-                att.fileName.ifBlank { "Prilog" },
+                att.fileName.ifBlank { strings.attachmentDefaultName },
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textPrimary,
                 maxLines = 1,
@@ -218,7 +222,7 @@ internal fun AttachmentRow(att: MaterialAttachment, isDownloading: Boolean, onCl
         if (isDownloading) {
             CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
         } else {
-            Icon(Icons.Outlined.Download, contentDescription = "Preuzmi", tint = AppColors.textMuted, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.Download, contentDescription = strings.attachmentDownloadDescription, tint = AppColors.textMuted, modifier = Modifier.size(20.dp))
         }
     }
 }

@@ -46,6 +46,7 @@ import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -57,6 +58,7 @@ fun ScoresScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val headerHazeState = remember { HazeState() }
+    val strings = LocalStrings.current
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
       Box(Modifier.fillMaxSize()) {
@@ -72,7 +74,7 @@ fun ScoresScreen(
             when {
                 state.loading -> item { SkeletonList(count = 3) }
                 state.subjects.isEmpty() -> item {
-                    EmptyState("Još nema bodova", "Poeni će se pojaviti čim ih asistent unese.")
+                    EmptyState(strings.scoresEmptyTitle, strings.scoresEmptySubtitle)
                 }
                 else -> state.subjects.forEach { group ->
                     item(key = "subj-${group.subject.id}") {
@@ -93,8 +95,8 @@ fun ScoresScreen(
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
         AppTopBar(
             onBack = onBack,
-            title = "Moji poeni",
-            subtitle = "Bodovi po predmetima i listama",
+            title = strings.scoresTitle,
+            subtitle = strings.scoresSubtitle,
             insetTop = true,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
@@ -110,6 +112,7 @@ private fun SheetCard(
     detail: StudentSheetView?,
     onToggle: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onToggle) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -141,13 +144,13 @@ private fun SheetCard(
                         loading -> SkeletonLines(lines = 3, modifier = Modifier.padding(vertical = 4.dp))
 
                         detail == null -> Text(
-                            "Nije moguće učitati bodove.",
+                            strings.scoresLoadErrorFallback,
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textMuted,
                         )
 
                         detail.columns.isEmpty() -> Text(
-                            "Lista još nema kolone.",
+                            strings.scoresNoColumnsYet,
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textMuted,
                         )

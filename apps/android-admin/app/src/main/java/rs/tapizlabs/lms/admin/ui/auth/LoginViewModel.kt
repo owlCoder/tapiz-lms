@@ -102,6 +102,17 @@ class LoginViewModel @Inject constructor(
         _uiState.update { it.copy(recoveryCodesSaved = value) }
     }
 
+    /**
+     * Returns from the TOTP verify step back to credentials — e.g. the admin
+     * typed the wrong account and wants to correct it instead of being stuck
+     * with no way out of the 2FA step.
+     */
+    fun cancelTotpVerify() {
+        _uiState.update {
+            it.copy(step = AuthStep.CREDENTIALS, verifyCode = "", verifyError = null, isVerifying = false)
+        }
+    }
+
     /** Checks the role and, if acceptable, persists the token and marks login complete. */
     private fun finishLogin(token: String, displayName: String?, role: String?) {
         if (role != null && role != SUPER_ADMIN_ROLE) {
@@ -166,6 +177,27 @@ class LoginViewModel @Inject constructor(
             else -> {
                 _uiState.update { it.copy(isLoading = false, error = string(R.string.auth_error_unexpected_response)) }
             }
+        }
+    }
+
+    /** Retries the initial TOTP-setup fetch after a failure (e.g. network error). */
+    fun retryTotpSetup() {
+        val tempToken = _uiState.value.tempToken ?: return
+        startTotpSetup(tempToken)
+    }
+
+    /** Abandons a forced first-time TOTP setup and returns to credentials (e.g. after a fetch failure). */
+    fun cancelTotpSetup() {
+        _uiState.update {
+            it.copy(
+                step = AuthStep.CREDENTIALS,
+                tempToken = null,
+                otpauthUrl = null,
+                secret = null,
+                setupCode = "",
+                setupError = null,
+                isSettingUp = false,
+            )
         }
     }
 

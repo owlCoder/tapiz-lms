@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -40,16 +41,18 @@ import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.PasswordStrengthMeter
 import rs.tapizlabs.lms.ui.components.Stepper
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.Strings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
 private data class RegisterStepInfo(val label: String, val desc: String)
 
-private val REGISTER_STEPS = listOf(
-    RegisterStepInfo("Institucija", "Univerzitet, fakultet i smer"),
-    RegisterStepInfo("Studije", "Indeks i godina upisa"),
-    RegisterStepInfo("Lični podaci", "Ime i kontakt"),
-    RegisterStepInfo("Lozinka", "Pristup nalogu"),
+private fun registerSteps(strings: Strings) = listOf(
+    RegisterStepInfo(strings.registerStepInstitutionLabel, strings.registerStepInstitutionDesc),
+    RegisterStepInfo(strings.registerStepStudiesLabel, strings.registerStepStudiesDesc),
+    RegisterStepInfo(strings.registerStepPersonalLabel, strings.registerStepPersonalDesc),
+    RegisterStepInfo(strings.registerStepPasswordLabel, strings.registerStepPasswordDesc),
 )
 
 @Composable
@@ -58,24 +61,26 @@ fun RegisterScreen(
     onBackToLogin: () -> Unit,
     vm: RegisterViewModel = hiltViewModel(),
 ) {
+    val strings = LocalStrings.current
+    val registerSteps = remember(strings) { registerSteps(strings) }
     val state by vm.state.collectAsStateWithLifecycle()
     var step by rememberSaveable { mutableIntStateOf(0) }
-    val lastStep = REGISTER_STEPS.lastIndex
+    val lastStep = registerSteps.lastIndex
 
     // After a successful register, drop back to the login screen.
     LaunchedEffect(state.done) { if (state.done) onRegistered() }
 
     AuthScaffold(
-        title = "Napravi nalog",
-        subtitle = "Par koraka do tvog studentskog prostora.",
+        title = strings.registerTitle,
+        subtitle = strings.registerSubtitle,
     ) {
             AuthFormCard {
                 Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Stepper(
                         current = step,
-                        total = REGISTER_STEPS.size,
-                        label = REGISTER_STEPS[step].label,
-                        desc = REGISTER_STEPS[step].desc,
+                        total = registerSteps.size,
+                        label = registerSteps[step].label,
+                        desc = registerSteps[step].desc,
                     )
 
                     AnimatedContent(
@@ -109,7 +114,7 @@ fun RegisterScreen(
                         if (step > 0) {
                             Box(Modifier.weight(1f)) {
                                 GlassGhostButton(
-                                    text = "Nazad",
+                                    text = strings.actionBack,
                                     onClick = { vm.clearError(); step-- },
                                     icon = Icons.AutoMirrored.Filled.ArrowBack,
                                 )
@@ -118,16 +123,16 @@ fun RegisterScreen(
                         Box(Modifier.weight(1f)) {
                             if (step < lastStep) {
                                 GlassButton(
-                                    text = "Dalje",
+                                    text = strings.actionNext,
                                     icon = Icons.AutoMirrored.Filled.ArrowForward,
                                     onClick = { if (vm.validateStep(step) == null) step++ },
                                 )
                             } else {
                                 GlassButton(
-                                    text = "Kreiraj nalog",
+                                    text = strings.actionCreateAccount,
                                     icon = Icons.Outlined.PersonAdd,
                                     loading = state.loading,
-                                    loadingText = "Kreiranje…",
+                                    loadingText = strings.registerCreatingLabel,
                                     onClick = vm::submit,
                                 )
                             }
@@ -136,7 +141,7 @@ fun RegisterScreen(
 
                     if (step == lastStep) {
                         Text(
-                            "Nakon registracije, fakultet potvrđuje nalog pre prve prijave.",
+                            strings.registerPendingApprovalNote,
                             style = MaterialTheme.typography.bodySmall,
                             color = AppColors.textMuted,
                             textAlign = TextAlign.Center,
@@ -145,7 +150,7 @@ fun RegisterScreen(
                     }
 
                     GlassGhostButton(
-                        text = "Nazad na prijavu",
+                        text = strings.backToLoginAction,
                         onClick = onBackToLogin,
                         icon = Icons.AutoMirrored.Outlined.ArrowBack,
                     )
@@ -156,32 +161,33 @@ fun RegisterScreen(
 
 @Composable
 private fun StepInstitution(state: RegisterUiState, vm: RegisterViewModel) {
-    Field("Univerzitet") {
+    val strings = LocalStrings.current
+    Field(strings.universityLabel) {
         GlassDropdown(
             options = state.universities,
             selected = state.university,
             onSelect = vm::selectUniversity,
             label = { "${it.name} (${it.shortName})" },
-            placeholder = "Izaberi univerzitet",
+            placeholder = strings.universityPlaceholder,
         )
     }
-    Field("Fakultet") {
+    Field(strings.facultyLabel) {
         GlassDropdown(
             options = state.faculties,
             selected = state.faculty,
             onSelect = vm::selectFaculty,
             label = { "${it.name} (${it.shortName})" },
-            placeholder = if (state.loadingFaculties) "Učitavanje…" else "Izaberi fakultet",
+            placeholder = if (state.loadingFaculties) strings.loadingLabel else strings.facultyPlaceholder,
             enabled = state.university != null && !state.loadingFaculties,
         )
     }
-    Field("Smer") {
+    Field(strings.studyProgramLabel) {
         GlassDropdown(
             options = state.studyPrograms,
             selected = state.studyProgram,
             onSelect = vm::selectStudyProgram,
             label = { sp -> sp.shortName + (sp.name.takeIf { it.isNotBlank() }?.let { " — $it" } ?: "") },
-            placeholder = if (state.loadingPrograms) "Učitavanje…" else "Izaberi smer",
+            placeholder = if (state.loadingPrograms) strings.loadingLabel else strings.studyProgramPlaceholder,
             enabled = state.faculty != null && !state.loadingPrograms,
         )
     }
@@ -189,51 +195,54 @@ private fun StepInstitution(state: RegisterUiState, vm: RegisterViewModel) {
 
 @Composable
 private fun StepStudies(state: RegisterUiState, vm: RegisterViewModel) {
+    val strings = LocalStrings.current
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Field("Broj indeksa", Modifier.weight(1f)) {
-            GlassTextField(state.indexNumber, vm::setIndexNumber, "npr. 55", keyboardType = KeyboardType.Number)
+        Field(strings.indexNumberLabel, Modifier.weight(1f)) {
+            GlassTextField(state.indexNumber, vm::setIndexNumber, strings.indexNumberPlaceholder, keyboardType = KeyboardType.Number)
         }
-        Field("Godina upisa", Modifier.weight(1f)) {
+        Field(strings.enrollmentYearLabel, Modifier.weight(1f)) {
             GlassDropdown(
                 options = state.enrollmentYears,
                 selected = state.enrollmentYear,
                 onSelect = vm::setEnrollmentYear,
                 label = { it },
-                placeholder = "Godina",
+                placeholder = strings.enrollmentYearPlaceholder,
             )
         }
     }
-    Field("Grupa (opciono)") {
-        GlassTextField(state.grupa, vm::setGrupa, "npr. 1", keyboardType = KeyboardType.Number)
+    Field(strings.groupOptionalLabel) {
+        GlassTextField(state.grupa, vm::setGrupa, strings.groupPlaceholder, keyboardType = KeyboardType.Number)
     }
 }
 
 @Composable
 private fun StepPersonal(state: RegisterUiState, vm: RegisterViewModel) {
+    val strings = LocalStrings.current
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Field("Ime", Modifier.weight(1f)) {
-            GlassTextField(state.firstName, vm::setFirstName, "Ime", imeAction = ImeAction.Next)
+        Field(strings.firstNameLabel, Modifier.weight(1f)) {
+            GlassTextField(state.firstName, vm::setFirstName, strings.firstNamePlaceholder, imeAction = ImeAction.Next)
         }
-        Field("Prezime", Modifier.weight(1f)) {
-            GlassTextField(state.lastName, vm::setLastName, "Prezime", imeAction = ImeAction.Next)
+        Field(strings.lastNameLabel, Modifier.weight(1f)) {
+            GlassTextField(state.lastName, vm::setLastName, strings.lastNamePlaceholder, imeAction = ImeAction.Next)
         }
     }
-    Field("Email (generisan, možeš izmeniti)") {
+    Field(strings.emailGeneratedLabel) {
         GlassTextField(state.email, vm::setEmail, "ime.smer.godina@uns.ac.rs", keyboardType = KeyboardType.Email)
     }
 }
 
 @Composable
 private fun StepPassword(state: RegisterUiState, vm: RegisterViewModel) {
-    Field("Lozinka") {
-        GlassTextField(state.password, vm::setPassword, "Lozinka (min 8)", isPassword = true)
+    val strings = LocalStrings.current
+    Field(strings.passwordLabel) {
+        GlassTextField(state.password, vm::setPassword, strings.passwordMinCharsPlaceholder, isPassword = true)
     }
     PasswordStrengthMeter(strength = passwordStrength(state.password))
-    Field("Potvrdi lozinku") {
+    Field(strings.confirmPasswordLabel) {
         GlassTextField(
             state.confirmPassword,
             vm::setConfirmPassword,
-            "Ponovi lozinku",
+            strings.repeatPasswordPlaceholder,
             isPassword = true,
             imeAction = ImeAction.Done,
             onImeAction = vm::submit,

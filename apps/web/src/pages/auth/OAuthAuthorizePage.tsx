@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { AxiosError } from "axios";
+import { useTranslation } from "react-i18next";
 import { oauthService } from "@tapizlabs/sdk/oauth";
 import { Button, Check, FormError, LogoMark, Mail, Moon, Hash, Shield, Sun, User, X } from "@tapizlabs/ui";
 import { useTheme } from "../../shared/hooks/useTheme";
@@ -27,6 +28,7 @@ const CLIENT_NAMES: Record<string, string> = {
 
 export default function OAuthAuthorizePage() {
   const { t } = useNamespace("auth");
+  const { t: tCommon } = useTranslation("common");
   const { theme, setTheme } = useTheme();
   const { isAuthenticated, isLoading, user } = useAuth();
   const navigate = useNavigate();
@@ -97,7 +99,7 @@ export default function OAuthAuthorizePage() {
         <button
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           className="absolute top-4 right-4 bg-transparent p-2 text-txt-4 transition-colors duration-150 hover:text-txt-1"
-          aria-label="Toggle theme"
+          aria-label={tCommon("a11y.toggleTheme")}
         >
           {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>

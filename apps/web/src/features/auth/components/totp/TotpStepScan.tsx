@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import QRCode from "qrcode-generator";
 import { Check, Shield, X, ArrowRight } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface Props {
   otpauthUrl: string;
@@ -14,6 +15,7 @@ interface Props {
 
 export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
   const { t } = useTranslation("common");
+  const { t: tAuth } = useNamespace("auth");
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [qrError, setQrError] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -51,19 +53,19 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
       <div>
         <div className="flex items-center gap-2 mb-1">
           <Shield size={18} className="text-primary-600" />
-          <h2 className="text-lg font-bold text-txt-1">Skenirajte QR kod</h2>
+          <h2 className="text-lg font-bold text-txt-1">{tAuth("login.totpSetup.scanTitle")}</h2>
         </div>
-        <p className="text-sm text-txt-2">Otvorite <strong>Google Authenticator</strong>, <strong>Authy</strong> ili drugu Auth aplikaciju i skenirajte QR kod ispod:</p>
+        <p className="text-sm text-txt-2">{tAuth("login.totpSetup.scanInstructionsPre")} <strong>Google Authenticator</strong>, <strong>Authy</strong> {tAuth("login.totpSetup.scanInstructionsPost")}</p>
       </div>
       <div className="flex justify-center">
         <div className="p-4 bg-white rounded-2xl shadow-md border border-gray-100">
           {qrDataUrl && !qrError
-            ? <img src={qrDataUrl} alt="QR kod za 2FA" className="w-48 h-48 rounded-lg" />
+            ? <img src={qrDataUrl} alt={tAuth("login.totpSetup.scanAlt")} className="w-48 h-48 rounded-lg" />
             : <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />}
         </div>
       </div>
       <div className="text-sm">
-        <p className="text-txt-2 pl-1 select-none">Ne možete skenirati QR kod? Unesite kod ručno u auth aplikaciju:</p>
+        <p className="text-txt-2 pl-1 select-none">{tAuth("login.totpSetup.manualEntryHint")}</p>
         <div className="mt-3 p-3 bg-ink-100 rounded-xl flex items-center gap-2">
           <code className="flex-1 font-mono text-xs text-txt-1 break-all">{secret}</code>
           <button onClick={copySecret} className="shrink-0 p-1.5 rounded-lg hover:bg-ink-200 transition-colors" title={t("common.copy")}>
@@ -74,11 +76,11 @@ export function TotpStepScan({ otpauthUrl, secret, onNext, onCancel }: Props) {
             )}
           </button>
         </div>
-        <p className="text-xs text-emerald-600 pl-1 mt-2">U aplikaciji odaberite "Ručni unos" i unesite kod. Tip: Time-based (TOTP).</p>
+        <p className="text-xs text-emerald-600 pl-1 mt-2">{tAuth("login.totpSetup.manualEntryTip")}</p>
       </div>
       <div className="flex gap-2 pt-1">
-        <Button variant="primary" className="w-1/2 sm:w-auto" icon={<ArrowRight size={16} />} onClick={onNext}>Sledeći korak</Button>
-        <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>Odustani</Button>
+        <Button variant="primary" className="w-1/2 sm:w-auto" icon={<ArrowRight size={16} />} onClick={onNext}>{tAuth("login.totpSetup.nextStep")}</Button>
+        <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<X size={16} />} onClick={onCancel}>{t("common.cancel")}</Button>
       </div>
     </div>
   );

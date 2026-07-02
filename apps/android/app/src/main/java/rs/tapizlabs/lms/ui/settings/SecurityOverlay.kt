@@ -54,6 +54,7 @@ import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -72,12 +73,13 @@ fun SecurityOverlay(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
+    val strings = LocalStrings.current
     var tab by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
     LaunchedEffect(state.deactivated) { if (state.deactivated) vm.logout(onDeactivated) }
 
-    SheetOverlay(visible = visible, title = "Bezbednost", onDismiss = onDismiss, heightFraction = 0.86f) {
+    SheetOverlay(visible = visible, title = strings.securityTitle, onDismiss = onDismiss, heightFraction = 0.86f) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -88,8 +90,8 @@ fun SecurityOverlay(
         ) {
             SegmentedTabs(
                 tabs = listOf(
-                    SegmentTab("2FA", Icons.Outlined.Security),
-                    SegmentTab("Nalog", Icons.Outlined.ManageAccounts),
+                    SegmentTab(strings.securityTab2fa, Icons.Outlined.Security),
+                    SegmentTab(strings.securityTabAccount, Icons.Outlined.ManageAccounts),
                 ),
                 selectedIndex = tab,
                 onSelect = { tab = it },
@@ -107,17 +109,18 @@ fun SecurityOverlay(
 
 @Composable
 private fun TwoFactorTab(state: SecurityUiState, vm: SecurityViewModel) {
+    val strings = LocalStrings.current
     // Email 2FA on/off.
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    if (state.twoFactorEnabled) "Uključena" + (state.method?.let { " (${methodLabel(it)})" } ?: "") else "Isključena",
+                    if (state.twoFactorEnabled) strings.securityEmail2faOn + (state.method?.let { strings.securityEmail2faMethodFormat(methodLabel(it, strings)) } ?: "") else strings.securityEmail2faOff,
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold,
                 )
-                Text("Email kod uz lozinku pri prijavi.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                Text(strings.securityEmail2faDescription, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             Switch(
                 checked = state.twoFactorEnabled,
@@ -134,19 +137,19 @@ private fun TwoFactorTab(state: SecurityUiState, vm: SecurityViewModel) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary)
                 Spacer(Modifier.padding(start = 8.dp))
-                Text("Authenticator app (TOTP)", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                Text(strings.securityTotpTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
             }
             if (state.totpSecret != null) {
-                Text("Unesi ovaj ključ u svoju authenticator aplikaciju, pa potvrdi kodom:", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                Text(strings.securityTotpSetupInstructions, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                 SelectableMono(state.totpSecret!!)
-                GlassTextField(state.totpCode, vm::setTotpCode, "6-cifreni kod", keyboardType = KeyboardType.Number)
+                GlassTextField(state.totpCode, vm::setTotpCode, strings.securityTotpCodeLabel, keyboardType = KeyboardType.Number)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    GlassGhostButton("Otkaži", onClick = vm::cancelTotpSetup, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
-                    GlassButton("Potvrdi", onClick = vm::confirmTotpSetup, loading = state.working, loadingText = "Provera…", icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
+                    GlassGhostButton(strings.actionCancel, onClick = vm::cancelTotpSetup, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
+                    GlassButton(strings.securityTotpConfirmAction, onClick = vm::confirmTotpSetup, loading = state.working, loadingText = strings.securityTotpCheckingLabel, icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
                 }
             } else {
-                Text("Sigurnije od email koda — kodovi se generišu u aplikaciji.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                GlassButton("Podesi authenticator", onClick = vm::startTotpSetup, loading = state.working, loadingText = "Učitavanje…", icon = Icons.Outlined.QrCode2)
+                Text(strings.securityTotpDescription, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                GlassButton(strings.securityTotpSetupAction, onClick = vm::startTotpSetup, loading = state.working, loadingText = strings.securityTotpLoadingLabel, icon = Icons.Outlined.QrCode2)
             }
         }
     }
@@ -154,8 +157,8 @@ private fun TwoFactorTab(state: SecurityUiState, vm: SecurityViewModel) {
     if (state.recoveryCodes.isNotEmpty()) {
         GlassCard(modifier = Modifier.fillMaxWidth()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Rezervni kodovi", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                Text("Sačuvaj ih na sigurno — svaki radi jednom ako izgubiš pristup.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                Text(strings.securityRecoveryCodesTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                Text(strings.securityRecoveryCodesDescription, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                 state.recoveryCodes.forEach { SelectableMono(it) }
             }
         }
@@ -164,27 +167,28 @@ private fun TwoFactorTab(state: SecurityUiState, vm: SecurityViewModel) {
 
 @Composable
 private fun AccountTab(state: SecurityUiState, vm: SecurityViewModel) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (state.showDeactivate) {
-                Text("Deaktivacija naloga", style = MaterialTheme.typography.titleMedium, color = AppColors.coral, fontWeight = FontWeight.Bold)
-                Text("Potvrdi lozinkom. Nakon deaktivacije bićeš odjavljen.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                GlassTextField(state.deactivatePassword, vm::setDeactivatePassword, "Lozinka", isPassword = true)
+                Text(strings.securityDeactivateTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.coral, fontWeight = FontWeight.Bold)
+                Text(strings.securityDeactivateConfirmDescription, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                GlassTextField(state.deactivatePassword, vm::setDeactivatePassword, strings.securityPasswordLabel, isPassword = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    GlassGhostButton("Odustani", onClick = vm::closeDeactivate, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
-                    GlassButton("Deaktiviraj", onClick = vm::confirmDeactivate, loading = state.working, loadingText = "Slanje…", icon = Icons.Outlined.PersonRemove, modifier = Modifier.weight(1f))
+                    GlassGhostButton(strings.actionCancel, onClick = vm::closeDeactivate, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
+                    GlassButton(strings.securityDeactivateAction, onClick = vm::confirmDeactivate, loading = state.working, loadingText = strings.securityDeactivateSendingLabel, icon = Icons.Outlined.PersonRemove, modifier = Modifier.weight(1f))
                 }
             } else {
-                Text("Deaktiviraj nalog", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                Text("Tvoji podaci se zadržavaju, ali se ne možeš prijaviti dok ga fakultet ponovo ne aktivira.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                GlassGhostButton("Deaktiviraj nalog", onClick = vm::openDeactivate, icon = Icons.Outlined.PersonRemove)
+                Text(strings.securityDeactivateSectionTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                Text(strings.securityDeactivateSectionDescription, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                GlassGhostButton(strings.securityDeactivateSectionTitle, onClick = vm::openDeactivate, icon = Icons.Outlined.PersonRemove)
             }
         }
     }
 }
 
-private fun methodLabel(method: String): String = when (method) {
-    "totp" -> "authenticator"
+private fun methodLabel(method: String, strings: rs.tapizlabs.lms.ui.i18n.Strings): String = when (method) {
+    "totp" -> strings.securityMethodAuthenticator
     "email" -> "email"
     else -> method
 }
@@ -193,6 +197,7 @@ private fun methodLabel(method: String): String = when (method) {
 private fun SelectableMono(text: String) {
     val clipboard = LocalClipboardManager.current
     val toast = LocalToast.current
+    val strings = LocalStrings.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -200,7 +205,7 @@ private fun SelectableMono(text: String) {
             .background(AppColors.cardSubtle)
             .clickableNoRipple {
                 clipboard.setText(AnnotatedString(text))
-                toast.success("Kopirano")
+                toast.success(strings.securityCopiedToast)
             }
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -214,7 +219,7 @@ private fun SelectableMono(text: String) {
         Spacer(Modifier.padding(start = 10.dp))
         Icon(
             Icons.Outlined.ContentCopy,
-            contentDescription = "Kopiraj",
+            contentDescription = strings.securityCopyDescription,
             tint = AppColors.primary,
             modifier = Modifier.size(18.dp),
         )

@@ -27,6 +27,7 @@ import rs.tapizlabs.lms.core.DateFormat
 import rs.tapizlabs.lms.data.model.PostAttachment
 import rs.tapizlabs.lms.data.model.PostSummary
 import rs.tapizlabs.lms.ui.components.GlassCard
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 
@@ -41,6 +42,7 @@ internal fun PostRow(
     downloading: Set<Int>,
     onOpenAttachment: (PostAttachment) -> Unit,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -49,7 +51,7 @@ internal fun PostRow(
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Outlined.Campaign, contentDescription = null, tint = AppColors.primary) }
                 Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                    Text(post.title.ifBlank { "Objava" }, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 2)
+                    Text(post.title.ifBlank { strings.postDefaultTitle }, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 2)
                     val date = DateFormat.dateTime(post.publishAt ?: post.createdAt)
                     if (date.isNotBlank()) {
                         Text(date, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
@@ -77,6 +79,7 @@ internal fun PostRow(
 
 @Composable
 private fun PostAttachmentRow(att: PostAttachment, isDownloading: Boolean, onClick: () -> Unit) {
+    val strings = LocalStrings.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -90,7 +93,7 @@ private fun PostAttachmentRow(att: PostAttachment, isDownloading: Boolean, onCli
         Icon(Icons.Outlined.AttachFile, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
         Column(Modifier.padding(start = 10.dp).weight(1f)) {
             Text(
-                att.fileName.ifBlank { "Prilog" },
+                att.fileName.ifBlank { strings.attachmentDefaultName },
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textPrimary,
                 maxLines = 1,
@@ -102,7 +105,7 @@ private fun PostAttachmentRow(att: PostAttachment, isDownloading: Boolean, onCli
         if (isDownloading) {
             CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
         } else {
-            Icon(Icons.Outlined.Download, contentDescription = "Otvori", tint = AppColors.textMuted, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.Download, contentDescription = strings.attachmentOpenDescription, tint = AppColors.textMuted, modifier = Modifier.size(20.dp))
         }
     }
 }

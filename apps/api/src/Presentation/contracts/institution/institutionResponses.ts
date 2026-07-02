@@ -4,7 +4,7 @@ const planSchema = z.enum(["starter", "pro", "institution"]);
 
 /** Mirrors `Domain/models/University.ts`. */
 export const universitySchema = z.object({
-  id: z.number(),
+  id: z.int(),
   name: z.string(),
   shortName: z.string(),
   city: z.string().nullable(),
@@ -13,7 +13,7 @@ export const universitySchema = z.object({
   website: z.string().nullable(),
   plan: planSchema,
   licenseActive: z.boolean().nullable(),
-  licenseId: z.number().nullable().optional(),
+  licenseId: z.int().nullable().optional(),
   licenseExpiresAt: z.string().nullable(),
   licenseUpdatedAt: z.string().nullable(),
   isActive: z.boolean().nullable(),
@@ -22,8 +22,8 @@ export const universitySchema = z.object({
 
 /** Mirrors `Domain/models/Faculty.ts`. */
 export const facultySchema = z.object({
-  id: z.number(),
-  universityId: z.number(),
+  id: z.int(),
+  universityId: z.int(),
   name: z.string(),
   shortName: z.string(),
   city: z.string().nullable(),
@@ -31,7 +31,7 @@ export const facultySchema = z.object({
   website: z.string().nullable(),
   plan: planSchema,
   licenseActive: z.boolean().nullable(),
-  licenseId: z.number().nullable().optional(),
+  licenseId: z.int().nullable().optional(),
   licenseExpiresAt: z.string().nullable(),
   licenseUpdatedAt: z.string().nullable(),
   isActive: z.boolean().nullable(),
@@ -41,8 +41,8 @@ export const facultySchema = z.object({
 
 /** Mirrors `Domain/models/Department.ts`. */
 export const departmentSchema = z.object({
-  id: z.number(),
-  facultyId: z.number(),
+  id: z.int(),
+  facultyId: z.int(),
   name: z.string(),
   shortName: z.string().nullable(),
   isActive: z.boolean().nullable(),
@@ -51,8 +51,8 @@ export const departmentSchema = z.object({
 
 /** Mirrors `Domain/models/Chair.ts`. */
 export const chairSchema = z.object({
-  id: z.number(),
-  departmentId: z.number(),
+  id: z.int(),
+  departmentId: z.int(),
   name: z.string(),
   shortName: z.string().nullable(),
   isActive: z.boolean().nullable(),
@@ -61,8 +61,8 @@ export const chairSchema = z.object({
 
 /** Mirrors `Domain/models/StudyProgram.ts`. */
 export const studyProgramSchema = z.object({
-  id: z.number(),
-  facultyId: z.number(),
+  id: z.int(),
+  facultyId: z.int(),
   name: z.string(),
   shortName: z.string(),
   fullName: z.string().nullable(),

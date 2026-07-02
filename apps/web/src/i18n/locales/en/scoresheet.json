@@ -162,7 +162,12 @@
     "colAdded": "Column {{name}} added",
     "colRemoved": "Column {{name}} removed",
     "rowAdded": "Added",
-    "rowRemoved": "Removed"
+    "rowRemoved": "Removed",
+    "tableSummary": "Tabular diff view • {{rows}} rows, {{cols}} columns",
+    "legendAdded": "Added",
+    "legendRemoved": "Removed",
+    "legendChanged": "Changed",
+    "legendUnchanged": "Unchanged"
   },
   "versionTable": {
     "colName": "Name",
@@ -198,6 +203,18 @@
     "confirmBtn": "Confirm",
     "cancelBtn": "Cancel",
     "addBtn": "Add"
+  },
+  "formula": {
+    "label": "Formula",
+    "clickColumnHint": "Click a column to add it to the formula:",
+    "insertColumnTitle": "Insert col{{id}} ({{name}})",
+    "operatorsLabel": "Operators:",
+    "placeholder": "e.g. col7 + col8 or IF(col7<>\"\", col7, \"\")",
+    "validFormula": "Formula is valid",
+    "syntaxExamples": "Syntax examples ?",
+    "exampleSum": "addition",
+    "exampleSumFn": "same, sum",
+    "exampleGrades": "grades"
   },
   "exportDialog": {
     "title": "Export to PDF",

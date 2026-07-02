@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -55,7 +56,7 @@ fun AttendanceDonut(
     modifier: Modifier = Modifier,
     size: Dp = 108.dp,
     stroke: Dp = 12.dp,
-    caption: String = "prisustvo",
+    caption: String = LocalStrings.current.chartAttendanceCaption,
 ) {
     val c = AppColors
     val total = (attended + missed).coerceAtLeast(0)
@@ -126,7 +127,7 @@ fun AttendanceGauge(
     ratio: Float,
     modifier: Modifier = Modifier,
     stroke: Dp = 16.dp,
-    caption: String = "popunjenost",
+    caption: String = LocalStrings.current.chartOccupancyCaption,
     compact: Boolean = false,
 ) {
     val c = AppColors

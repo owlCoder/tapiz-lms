@@ -193,15 +193,15 @@ export function StudentStatsTable({ subjectId, absenceThreshold, totalSessions, 
                 </div>
                 <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
                   <div>
-                    <div className="text-txt-3">Prisustva</div>
+                    <div className="text-txt-3">{t("table.attendance")}</div>
                     <div className="font-mono text-txt-2">{row.count}/{totalSessions}</div>
                   </div>
                   <div>
-                    <div className="text-txt-3">Procenat</div>
+                    <div className="text-txt-3">{t("table.percentLabel")}</div>
                     <div className="font-semibold font-mono" style={{ color: ratioColor }}>{row.ratio}%</div>
                   </div>
                   <div>
-                    <div className="text-txt-3">Status</div>
+                    <div className="text-txt-3">{t("table.status")}</div>
                     <StatusBadge status={row.status} />
                   </div>
                 </div>

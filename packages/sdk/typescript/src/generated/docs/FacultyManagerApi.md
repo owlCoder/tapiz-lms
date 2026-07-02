@@ -319,7 +319,7 @@ const { status, data } = await apiInstance.fmCreateAssistant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmCreateChair**
-> FmGetChairs200ResponseInner fmCreateChair(fmCreateChairRequest)
+> InstitutionListChairsByDepartment200ResponseInner fmCreateChair(fmCreateChairRequest)
 
 
 ### Example
@@ -350,7 +350,7 @@ const { status, data } = await apiInstance.fmCreateChair(
 
 ### Return type
 
-**FmGetChairs200ResponseInner**
+**InstitutionListChairsByDepartment200ResponseInner**
 
 ### Authorization
 
@@ -374,7 +374,7 @@ const { status, data } = await apiInstance.fmCreateChair(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmCreateDepartment**
-> FmGetDepartments200ResponseInner fmCreateDepartment(fmCreateDepartmentRequest)
+> InstitutionListDepartmentsByFaculty200ResponseInner fmCreateDepartment(fmCreateDepartmentRequest)
 
 
 ### Example
@@ -405,7 +405,7 @@ const { status, data } = await apiInstance.fmCreateDepartment(
 
 ### Return type
 
-**FmGetDepartments200ResponseInner**
+**InstitutionListDepartmentsByFaculty200ResponseInner**
 
 ### Authorization
 
@@ -429,7 +429,7 @@ const { status, data } = await apiInstance.fmCreateDepartment(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmCreateStudyProgram**
-> FmGetStudyPrograms200ResponseInner fmCreateStudyProgram(fmCreateStudyProgramRequest)
+> InstitutionListStudyProgramsByFaculty200ResponseInner fmCreateStudyProgram(fmCreateStudyProgramRequest)
 
 
 ### Example
@@ -460,7 +460,7 @@ const { status, data } = await apiInstance.fmCreateStudyProgram(
 
 ### Return type
 
-**FmGetStudyPrograms200ResponseInner**
+**InstitutionListStudyProgramsByFaculty200ResponseInner**
 
 ### Authorization
 
@@ -743,7 +743,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmGetChairs**
-> Array<FmGetChairs200ResponseInner> fmGetChairs()
+> Array<InstitutionListChairsByDepartment200ResponseInner> fmGetChairs()
 
 
 ### Example
@@ -773,7 +773,7 @@ const { status, data } = await apiInstance.fmGetChairs(
 
 ### Return type
 
-**Array<FmGetChairs200ResponseInner>**
+**Array<InstitutionListChairsByDepartment200ResponseInner>**
 
 ### Authorization
 
@@ -797,7 +797,7 @@ const { status, data } = await apiInstance.fmGetChairs(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmGetDepartments**
-> Array<FmGetDepartments200ResponseInner> fmGetDepartments()
+> Array<InstitutionListDepartmentsByFaculty200ResponseInner> fmGetDepartments()
 
 
 ### Example
@@ -820,7 +820,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**Array<FmGetDepartments200ResponseInner>**
+**Array<InstitutionListDepartmentsByFaculty200ResponseInner>**
 
 ### Authorization
 
@@ -1041,7 +1041,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmGetStudyPrograms**
-> Array<FmGetStudyPrograms200ResponseInner> fmGetStudyPrograms()
+> Array<InstitutionListStudyProgramsByFaculty200ResponseInner> fmGetStudyPrograms()
 
 
 ### Example
@@ -1064,7 +1064,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**Array<FmGetStudyPrograms200ResponseInner>**
+**Array<InstitutionListStudyProgramsByFaculty200ResponseInner>**
 
 ### Authorization
 
@@ -1088,7 +1088,7 @@ This endpoint does not have any parameters.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmSetStudyProgramActive**
-> FmGetStudyPrograms200ResponseInner fmSetStudyProgramActive(maintenanceStop200Response)
+> InstitutionListStudyProgramsByFaculty200ResponseInner fmSetStudyProgramActive(maintenanceStop200Response)
 
 
 ### Example
@@ -1122,7 +1122,7 @@ const { status, data } = await apiInstance.fmSetStudyProgramActive(
 
 ### Return type
 
-**FmGetStudyPrograms200ResponseInner**
+**InstitutionListStudyProgramsByFaculty200ResponseInner**
 
 ### Authorization
 
@@ -1266,7 +1266,7 @@ const { status, data } = await apiInstance.fmUpdateAssistant(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmUpdateChair**
-> FmGetChairs200ResponseInner fmUpdateChair(fmUpdateDepartmentRequest)
+> InstitutionListChairsByDepartment200ResponseInner fmUpdateChair(fmUpdateDepartmentRequest)
 
 
 ### Example
@@ -1300,7 +1300,7 @@ const { status, data } = await apiInstance.fmUpdateChair(
 
 ### Return type
 
-**FmGetChairs200ResponseInner**
+**InstitutionListChairsByDepartment200ResponseInner**
 
 ### Authorization
 
@@ -1325,7 +1325,7 @@ const { status, data } = await apiInstance.fmUpdateChair(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fmUpdateDepartment**
-> FmGetDepartments200ResponseInner fmUpdateDepartment(fmUpdateDepartmentRequest)
+> InstitutionListDepartmentsByFaculty200ResponseInner fmUpdateDepartment(fmUpdateDepartmentRequest)
 
 
 ### Example
@@ -1359,7 +1359,7 @@ const { status, data } = await apiInstance.fmUpdateDepartment(
 
 ### Return type
 
-**FmGetDepartments200ResponseInner**
+**InstitutionListDepartmentsByFaculty200ResponseInner**
 
 ### Authorization
 

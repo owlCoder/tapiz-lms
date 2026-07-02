@@ -38,18 +38,12 @@ import kotlinx.serialization.Contextual
  * @param lastName 
  * @param firstName 
  * @param email 
- * @param passwordHash 
  * @param grupa 
  * @param isActive 
  * @param isApproved 
- * @param twoFactorEnabled 
- * @param twoFactorMethod 
- * @param totpSecret 
- * @param totpRecoveryCodes 
  * @param createdAt 
  * @param universityId 
  * @param facultyId 
- * @param allowDuplicateIndex 
  */
 @Serializable
 
@@ -76,9 +70,6 @@ data class AdminUserListStudents200ResponseDataInner (
     @SerialName(value = "email")
     val email: kotlin.String,
 
-    @SerialName(value = "passwordHash")
-    val passwordHash: kotlin.String,
-
     @SerialName(value = "grupa")
     val grupa: kotlin.Int?,
 
@@ -88,18 +79,6 @@ data class AdminUserListStudents200ResponseDataInner (
     @SerialName(value = "isApproved")
     val isApproved: kotlin.Boolean,
 
-    @SerialName(value = "twoFactorEnabled")
-    val twoFactorEnabled: kotlin.Boolean,
-
-    @SerialName(value = "twoFactorMethod")
-    val twoFactorMethod: kotlin.String,
-
-    @SerialName(value = "totpSecret")
-    val totpSecret: kotlin.String?,
-
-    @SerialName(value = "totpRecoveryCodes")
-    val totpRecoveryCodes: kotlin.String?,
-
     @SerialName(value = "createdAt")
     val createdAt: kotlin.String,
 
@@ -107,10 +86,7 @@ data class AdminUserListStudents200ResponseDataInner (
     val universityId: kotlin.Int?,
 
     @SerialName(value = "facultyId")
-    val facultyId: kotlin.Int?,
-
-    @SerialName(value = "allowDuplicateIndex")
-    val allowDuplicateIndex: kotlin.Boolean
+    val facultyId: kotlin.Int?
 
 ) {
 

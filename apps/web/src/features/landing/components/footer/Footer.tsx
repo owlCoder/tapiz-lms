@@ -30,19 +30,19 @@ export function Footer() {
           <Brand />
           <p>{t("footer.tagline")}</p>
         </div>
-        <nav aria-label="Footer product links">
+        <nav aria-label={t("footer.aria.productLinks")}>
           <strong>{t("footer.columns.product")}</strong>
           <FooterLink href="#product" icon={<Layers size={16} />}>{t("footer.links.features")}</FooterLink>
           <FooterLink href="#pricing" icon={<CreditCard size={16} />}>{t("footer.links.pricing")}</FooterLink>
           <FooterLink href="#faq" icon={<HelpCircle size={16} />}>{t("footer.links.faq")}</FooterLink>
         </nav>
-        <nav aria-label="Footer access links">
+        <nav aria-label={t("footer.aria.accessLinks")}>
           <strong>{t("footer.columns.access")}</strong>
           <FooterLink href="/login" icon={<LockIcon size={14} />}>{t("footer.links.login")}</FooterLink>
           <FooterLink href="/register" icon={<UserCheck size={14} />}>{t("footer.links.register")}</FooterLink>
           <FooterLink href="/forgot-password" icon={<Mail size={14} />}>{t("footer.links.forgotPassword")}</FooterLink>
         </nav>
-        <nav aria-label="Footer system links">
+        <nav aria-label={t("footer.aria.systemLinks")}>
           <strong>{t("footer.columns.system")}</strong>
           <FooterLink href="/status" icon={<Server size={14} />}>{t("footer.links.statusPage")}</FooterLink>
           <FooterLink href="/changelog" icon={<History size={14} />}>{t("footer.links.changelog")}</FooterLink>

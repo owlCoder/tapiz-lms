@@ -1,8 +1,11 @@
 package rs.tapizlabs.lms.admin.ui.navigation
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,37 +31,53 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
+import rs.tapizlabs.lms.admin.ui.audit.AuditScreen
+import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.institutions.InstitutionsScreen
+import rs.tapizlabs.lms.admin.ui.maintenance.MaintenanceScreen
+import rs.tapizlabs.lms.admin.ui.news.NewsScreen
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
+import rs.tapizlabs.lms.admin.ui.theme.ScreenHeader
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
+import rs.tapizlabs.lms.admin.ui.users.UsersScreen
 
 private data class HubItem(
     val label: String,
     val subtitle: String,
     val icon: ImageVector,
     val route: String,
-    /** When true the icon chip uses the sparing magenta accent instead of lime. */
-    val accented: Boolean = false,
 )
 
+// All chips share the same lime tint — a per-item accent colour read as
+// arbitrary rather than meaningful, so every entry now uses one consistent
+// treatment (icon shape is what differentiates the domains).
 private val hubItems = listOf(
     HubItem("Institucije", "Univerziteti, fakulteti, departmani, katedre", Icons.Filled.AccountBalance, "institutions"),
     HubItem("Korisnici", "Asistenti, studenti, menadžeri", Icons.Filled.Group, "users"),
     HubItem("Vesti", "Sistemska obaveštenja", Icons.AutoMirrored.Filled.Article, "news"),
     HubItem("Audit", "Istorija radnji na platformi", Icons.Filled.History, "audit"),
-    HubItem("Održavanje", "Status i kontrola sistemskog održavanja", Icons.Filled.Build, "maintenance", accented = true),
+    HubItem("Održavanje", "Status i kontrola sistemskog održavanja", Icons.Filled.Build, "maintenance"),
 )
 
-/** Hub landing screen for the "Upravljanje" bottom-nav tab — lists the remaining admin domains. */
+/** Hub landing screen for the "Postavke" bottom-nav tab — lists the remaining admin domains. */
 @Composable
-fun ManagementHubScreen(onNavigate: (String) -> Unit) {
-    AdminGlowBackground {
+fun ManagementHubScreen() {
+    var openSheet by rememberSaveable { mutableStateOf<String?>(null) }
+
+    BlurredBackdrop(blurred = openSheet != null) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -67,39 +86,50 @@ fun ManagementHubScreen(onNavigate: (String) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             item {
-                Spacer(Modifier.height(Spacing.xxl))
-                Text(
-                    "Upravljanje",
-                    style = MaterialTheme.typography.displayMedium,
-                    color = AppColors.textPrimary,
-                )
-                Spacer(Modifier.height(Spacing.xs))
-                Text(
-                    "Administracija platforme",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textSecondary,
-                )
+                ScreenHeader("Postavke", subtitle = "Administracija platforme")
                 Spacer(Modifier.height(Spacing.md))
             }
             items(hubItems, key = { it.route }) { hubItem ->
-                HubCard(hubItem, onClick = { onNavigate(hubItem.route) })
+                HubCard(hubItem, onClick = { openSheet = hubItem.route })
             }
-            item { Spacer(Modifier.height(Spacing.xxl)) }
+            item { Spacer(Modifier.height(NavBarClearance)) }
+        }
+    }
+
+    // scrollable = false: each hosted screen below owns a LazyColumn (or fillMaxSize root)
+    // sized against a bounded parent. Nesting that inside the shell's own default
+    // verticalScroll Column would be a same-direction nested-scroll violation (crash at
+    // layout: "vertically scrollable component was measured with an infinity maximum
+    // height"). See the scrollable param doc on AdminBottomSheet for the full rationale.
+    AdminBottomSheet(visible = openSheet != null, onDismissRequest = { openSheet = null }, scrollable = false) {
+        when (openSheet) {
+            "institutions" -> InstitutionsScreen(onExit = { openSheet = null })
+            "users" -> UsersScreen(onBack = { openSheet = null })
+            "news" -> NewsScreen(onBack = { openSheet = null })
+            "audit" -> AuditScreen(onBack = { openSheet = null })
+            "maintenance" -> MaintenanceScreen(onBack = { openSheet = null })
         }
     }
 }
 
 @Composable
 private fun HubCard(item: HubItem, onClick: () -> Unit) {
-    val chipTint = if (item.accented) AppColors.accent else AppColors.hero
-    val chipContent = if (item.accented) AppColors.textPrimary else AppColors.onHero
+    // Default ripple reads as too faint against the near-black card in dark mode,
+    // so layer in an explicit pressed-state tint (same hero accent used for the
+    // active bottom-nav pill) alongside the ripple instead of relying on it alone.
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val pressAlpha = if (AppColors.isDark) 0.10f else 0.06f
+    val surface by animateColorAsState(if (pressed) AppColors.hero.copy(alpha = pressAlpha) else AppColors.card, label = "hubCardSurface")
+    val borderColor by animateColorAsState(if (pressed) AppColors.hero.copy(alpha = 0.4f) else AppColors.border, label = "hubCardBorder")
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(AppColors.card)
-            .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick)
+            .background(surface)
+            .border(1.dp, borderColor, RoundedCornerShape(20.dp))
+            .clickable(interactionSource = interactionSource, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
             .padding(Spacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -107,10 +137,10 @@ private fun HubCard(item: HubItem, onClick: () -> Unit) {
             modifier = Modifier
                 .size(44.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(chipTint.copy(alpha = if (item.accented) 0.9f else 1f)),
+                .background(AppColors.hero),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(item.icon, contentDescription = null, tint = chipContent, modifier = Modifier.size(22.dp))
+            Icon(item.icon, contentDescription = null, tint = AppColors.onHero, modifier = Modifier.size(22.dp))
         }
         Column(modifier = Modifier.padding(start = Spacing.lg).weight(1f)) {
             Text(item.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)

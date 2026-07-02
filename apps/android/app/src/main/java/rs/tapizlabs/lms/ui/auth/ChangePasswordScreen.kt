@@ -38,6 +38,7 @@ import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SheetOverlay
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -51,6 +52,7 @@ fun ChangePasswordOverlay(
     onDismiss: () -> Unit,
     vm: PasswordViewModel = hiltViewModel(),
 ) {
+    val strings = LocalStrings.current
     val state by vm.state.collectAsStateWithLifecycle()
     var current by remember { mutableStateOf("") }
     var newPass by remember { mutableStateOf("") }
@@ -71,7 +73,7 @@ fun ChangePasswordOverlay(
         }
     }
 
-    SheetOverlay(visible = visible, title = "Promena lozinke", onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(visible = visible, title = strings.changePasswordTitle, onDismiss = onDismiss, heightFraction = null) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -80,24 +82,24 @@ fun ChangePasswordOverlay(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (state.done) {
-                SuccessCard("Lozinka promenjena", "Tvoja lozinka je uspešno ažurirana.", onDismiss)
+                SuccessCard(strings.changePasswordSuccessTitle, strings.changePasswordSuccessMessage, onDismiss)
             } else {
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(
-                            "Unesi trenutnu i novu lozinku (min. 8 karaktera).",
+                            strings.changePasswordDescription,
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textMuted,
                         )
-                        GlassTextField(current, { current = it; vm.clearError() }, "Trenutna lozinka", isPassword = true)
-                        GlassTextField(newPass, { newPass = it; vm.clearError() }, "Nova lozinka", isPassword = true)
-                        GlassTextField(confirm, { confirm = it; vm.clearError() }, "Potvrdi novu lozinku", isPassword = true)
+                        GlassTextField(current, { current = it; vm.clearError() }, strings.currentPasswordLabel, isPassword = true)
+                        GlassTextField(newPass, { newPass = it; vm.clearError() }, strings.newPasswordLabel, isPassword = true)
+                        GlassTextField(confirm, { confirm = it; vm.clearError() }, strings.confirmNewPasswordLabel, isPassword = true)
                         state.error?.let { ErrorBanner(it) }
                         GlassButton(
-                            text = "Sačuvaj lozinku",
+                            text = strings.actionSavePassword,
                             onClick = { vm.changePassword(current, newPass, confirm) },
                             loading = state.loading,
-                            loadingText = "Čuvanje…",
+                            loadingText = strings.savingLabel,
                             icon = Icons.Outlined.Lock,
                         )
                     }
@@ -110,6 +112,7 @@ fun ChangePasswordOverlay(
 /** Shared success confirmation used by the password screens. */
 @Composable
 fun SuccessCard(title: String, message: String, onDone: () -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -125,7 +128,7 @@ fun SuccessCard(title: String, message: String, onDone: () -> Unit) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
             Text(message, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, textAlign = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
-            GlassButton(text = "U redu", onClick = onDone, icon = Icons.Outlined.Check)
+            GlassButton(text = strings.actionOk, onClick = onDone, icon = Icons.Outlined.Check)
         }
     }
 }

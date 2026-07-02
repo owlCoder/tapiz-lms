@@ -50,8 +50,8 @@ import kotlinx.serialization.Contextual
 
 data class AdminUserGetUniversity200Response (
 
-    @Contextual @SerialName(value = "id")
-    val id: java.math.BigDecimal,
+    @SerialName(value = "id")
+    val id: kotlin.Int,
 
     @SerialName(value = "name")
     val name: kotlin.String,
@@ -89,8 +89,8 @@ data class AdminUserGetUniversity200Response (
     @SerialName(value = "createdAt")
     val createdAt: kotlin.String?,
 
-    @Contextual @SerialName(value = "licenseId")
-    val licenseId: java.math.BigDecimal? = null
+    @SerialName(value = "licenseId")
+    val licenseId: kotlin.Int? = null
 
 ) {
 

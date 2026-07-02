@@ -58,6 +58,7 @@ import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.components.ChipTone
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 import dev.chrisbanes.haze.HazeState
@@ -71,13 +72,14 @@ fun QuizAttemptScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val headerHazeState = remember { HazeState() }
+    val strings = LocalStrings.current
     LaunchedEffect(quizId) { vm.start(quizId) }
 
     when {
         state.loading -> Box(Modifier.fillMaxSize().hazeSource(headerHazeState)) {
             SkeletonList(count = 4, modifier = Modifier.padding(top = 132.dp, start = 20.dp, end = 20.dp))
             TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-            AppTopBar(onBack = onBack, title = "Kviz", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+            AppTopBar(onBack = onBack, title = strings.quizDefaultTitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
         }
         state.result != null -> QuizResultView(result = state.result!!, title = state.title, onBack = onBack, headerHazeState = headerHazeState)
         else -> QuizQuestions(state = state, vm = vm, onBack = onBack, headerHazeState = headerHazeState)
@@ -88,6 +90,7 @@ fun QuizAttemptScreen(
 private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, onBack: () -> Unit, headerHazeState: HazeState) {
     var showConfirm by remember { mutableStateOf(false) }
     var showLeaveConfirm by remember { mutableStateOf(false) }
+    val strings = LocalStrings.current
 
     // Back-guard: while the attempt is unfinished, intercept back and warn that
     // leaving won't submit. The server draft is already saved, so confirming just
@@ -117,7 +120,7 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
 
             item {
                 Text(
-                    "Odgovoreno ${state.answeredCount}/${state.questions.size}",
+                    strings.quizAnsweredCountFormat(state.answeredCount, state.questions.size),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                 )
@@ -136,14 +139,14 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
         AppTopBar(
             onBack = onBack,
-            title = state.title.ifBlank { "Kviz" },
+            title = state.title.ifBlank { strings.quizDefaultTitle },
             insetTop = true,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
 
         // Fixed submit button at bottom
         GlassButton(
-            text = "Predaj kviz",
+            text = strings.quizSubmitAction,
             onClick = { showConfirm = true },
             loading = false,
             icon = Icons.Outlined.Check,
@@ -158,12 +161,12 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
         // Confirmation sheet (canonical overlay chrome).
         SheetOverlay(
             visible = showConfirm,
-            title = "Predaj kviz",
+            title = strings.quizSubmitSheetTitle,
             onDismiss = { showConfirm = false },
             heightFraction = null,
         ) {
             QuizSubmitSheet(
-                title = state.title.ifBlank { "Kviz" },
+                title = state.title.ifBlank { strings.quizDefaultTitle },
                 answeredCount = state.answeredCount,
                 totalCount = state.questions.size,
                 submitting = state.submitting,
@@ -175,9 +178,9 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
         // Leave-guard confirmation (canonical destructive overlay, not a native dialog).
         DestructiveConfirmationOverlay(
             visible = showLeaveConfirm,
-            title = "Izlazak iz kviza",
-            message = "Napuštanjem se kviz ne predaje. Izaći?",
-            confirmText = "Izađi",
+            title = strings.quizLeaveConfirmTitle,
+            message = strings.quizLeaveConfirmMessage,
+            confirmText = strings.quizLeaveConfirmAction,
             onConfirm = { showLeaveConfirm = false; onBack() },
             onDismiss = { showLeaveConfirm = false },
         )
@@ -190,6 +193,7 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
  */
 @Composable
 private fun CountdownBar(remainingSeconds: Long) {
+    val strings = LocalStrings.current
     val danger = remainingSeconds < 60
     val tint = if (danger) AppColors.coral else AppColors.primary
     val mm = remainingSeconds / 60
@@ -206,7 +210,7 @@ private fun CountdownBar(remainingSeconds: Long) {
     ) {
         Icon(Icons.Outlined.Timer, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
         Text(
-            "Preostalo vreme",
+            strings.quizTimeRemainingLabel,
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
             modifier = Modifier.weight(1f),
@@ -229,6 +233,7 @@ private fun QuizSubmitSheet(
     onCancel: () -> Unit,
     onConfirm: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -247,7 +252,7 @@ private fun QuizSubmitSheet(
         // Summary
         GlassCard(modifier = Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Odgovoreno pitanja", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                Text(strings.quizAnsweredQuestionsLabel, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                 Text(
                     "$answeredCount / $totalCount",
                     style = MaterialTheme.typography.titleMedium,
@@ -259,7 +264,7 @@ private fun QuizSubmitSheet(
 
         if (answeredCount < totalCount) {
             Text(
-                "Nisi odgovorio/la na sva pitanja. Možeš i dalje predati kviz.",
+                strings.quizIncompleteWarning,
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textMuted,
             )
@@ -268,16 +273,16 @@ private fun QuizSubmitSheet(
         // Actions
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             GlassGhostButton(
-                text = "Odustani",
+                text = strings.actionCancel,
                 onClick = onCancel,
                 icon = Icons.Outlined.Close,
                 modifier = Modifier.weight(1f),
             )
             GlassButton(
-                text = "Predaj",
+                text = strings.formSubmitAction,
                 onClick = onConfirm,
                 loading = submitting,
-                loadingText = "Predaja…",
+                loadingText = strings.quizSubmittingLabel,
                 icon = Icons.Outlined.Check,
                 modifier = Modifier.weight(1f),
             )
@@ -287,6 +292,7 @@ private fun QuizSubmitSheet(
 
 @Composable
 private fun QuestionCard(index: Int, question: AttemptQuestion, selected: List<Int>, onToggle: (Int) -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row {
@@ -295,7 +301,7 @@ private fun QuestionCard(index: Int, question: AttemptQuestion, selected: List<I
                 Text(question.text, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             }
             if (question.type == "multiple") {
-                Text("Moguće više tačnih odgovora", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+                Text(strings.quizMultipleAnswersHint, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
             }
             question.options.sortedBy { it.position }.forEach { opt ->
                 val isSel = opt.id in selected
@@ -330,6 +336,7 @@ private fun QuizResultView(
     onBack: () -> Unit,
     headerHazeState: HazeState,
 ) {
+    val strings = LocalStrings.current
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
@@ -345,7 +352,7 @@ private fun QuizResultView(
                     ) { Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(34.dp)) }
                     Text("${result.percentage.toInt()}%", style = MaterialTheme.typography.headlineLarge, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
                     Text(
-                        "Osvojeno ${trim(result.score)} / ${trim(result.maxScore)} poena",
+                        strings.quizScoreFormat(trim(result.score), trim(result.maxScore)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.textSecondary,
                     )
@@ -361,9 +368,9 @@ private fun QuizResultView(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(a.questionText, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                             Spacer(Modifier.size(8.dp))
-                            StatusChip(if (a.isCorrect) "Tačno" else "Netačno", if (a.isCorrect) ChipTone.Success else ChipTone.Danger)
+                            StatusChip(if (a.isCorrect) strings.quizAnswerCorrect else strings.quizAnswerIncorrect, if (a.isCorrect) ChipTone.Success else ChipTone.Danger)
                         }
-                        Text("${trim(a.earnedPoints)} / ${a.points} poena", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+                        Text(strings.quizPointsFormat(trim(a.earnedPoints), a.points), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
                         a.explanation?.takeIf { it.isNotBlank() }?.let {
                             Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                         }
@@ -373,13 +380,13 @@ private fun QuizResultView(
         }
 
         item {
-            GlassButton(text = "Završi", onClick = onBack, icon = Icons.Outlined.Check)
+            GlassButton(text = strings.quizFinishAction, onClick = onBack, icon = Icons.Outlined.Check)
         }
     }
     TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
     AppTopBar(
         onBack = onBack,
-        title = title.ifBlank { "Rezultat" },
+        title = title.ifBlank { strings.quizResultDefaultTitle },
         insetTop = true,
         modifier = Modifier.padding(horizontal = 20.dp),
     )

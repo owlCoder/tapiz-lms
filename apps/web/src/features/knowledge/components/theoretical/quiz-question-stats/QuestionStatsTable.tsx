@@ -115,13 +115,13 @@ export function QuestionStatsTable({ questions, compact = false }: QuestionStats
     },
     {
       id: "suspect",
-      header: "Quality",
+      header: t("quiz.qstats.colSuspect"),
       cell: (q) => q.suspectFlag ? (
         <span
           className="inline-block border border-warn/25 bg-warn/10 px-1.5 py-0.5 text-[11px] font-medium text-warn"
-          title="Sumnjiva formulacija pitanja"
+          title={t("quiz.qstats.suspectTitle")}
         >
-          ⚠ suspect
+          ⚠ {t("quiz.qstats.suspectBadge")}
         </span>
       ) : null,
     },

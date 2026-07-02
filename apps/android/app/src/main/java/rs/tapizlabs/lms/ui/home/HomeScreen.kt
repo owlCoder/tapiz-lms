@@ -75,6 +75,7 @@ import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import java.time.LocalDate
 
 @Composable
@@ -92,6 +93,7 @@ fun HomeScreen(
     vm: HomeViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     var selectedDay by remember { mutableStateOf(LocalDate.now()) }
     var monthExpanded by remember { mutableStateOf(false) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
@@ -126,7 +128,7 @@ fun HomeScreen(
         // Recent activity — the most recent session, with a relative day
         // ("danas" / "pre 3 dana") so the dashboard always shows what just happened.
         state.latestActivity?.let { latest ->
-            item { SectionHeader("Aktivnosti", Icons.Outlined.History) }
+            item { SectionHeader(strings.homeSectionActivity, Icons.Outlined.History) }
             item { LatestActivityCard(latest) { onOpenSubject(latest.subject) } }
         }
 
@@ -136,9 +138,9 @@ fun HomeScreen(
         val withData = state.perSubjectAttendance.filter { it.total > 0 }
         if (withData.isNotEmpty()) {
             item {
-                SectionHeader("Prisustvo po predmetu", Icons.Outlined.CheckCircle, modifier = Modifier.fillMaxWidth()) {
+                SectionHeader(strings.homeSectionAttendanceBySubject, Icons.Outlined.CheckCircle, modifier = Modifier.fillMaxWidth()) {
                     if (state.atRiskCount > 0) {
-                        StatusChip("${state.atRiskCount} u riziku", ChipTone.Danger)
+                        StatusChip(strings.homeAtRiskCountFormat(state.atRiskCount), ChipTone.Danger)
                     }
                 }
             }
@@ -146,23 +148,23 @@ fun HomeScreen(
         }
 
         // Quick shortcuts — Skener / Moji poeni / Predmeti / Prisustvo (2×2).
-        item { SectionHeader("Brze prečice", Icons.Outlined.QrCodeScanner) }
+        item { SectionHeader(strings.homeSectionQuickActions, Icons.Outlined.QrCodeScanner) }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction("Skener", Icons.Outlined.QrCodeScanner, Modifier.weight(1f), onClick = onScan)
-                    QuickAction("Moji poeni", Icons.Outlined.EmojiEvents, Modifier.weight(1f), onClick = onGoScores)
+                    QuickAction(strings.homeQuickActionScan, Icons.Outlined.QrCodeScanner, Modifier.weight(1f), onClick = onScan)
+                    QuickAction(strings.homeQuickActionMyScores, Icons.Outlined.EmojiEvents, Modifier.weight(1f), onClick = onGoScores)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction("Predmeti", Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onGoSubjects)
-                    QuickAction("Prisustvo", Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onGoAttendance)
+                    QuickAction(strings.homeQuickActionSubjects, Icons.AutoMirrored.Outlined.MenuBook, Modifier.weight(1f), onClick = onGoSubjects)
+                    QuickAction(strings.homeQuickActionAttendance, Icons.Outlined.CheckCircle, Modifier.weight(1f), onClick = onGoAttendance)
                 }
             }
         }
 
         // Calendar + agenda
         item {
-            SectionHeader("Raspored", Icons.Outlined.CalendarMonth, modifier = Modifier.fillMaxWidth()) {
+            SectionHeader(strings.homeSectionSchedule, Icons.Outlined.CalendarMonth, modifier = Modifier.fillMaxWidth()) {
                 ExpandToggle(expanded = monthExpanded, onToggle = { monthExpanded = !monthExpanded })
             }
         }
@@ -195,7 +197,7 @@ fun HomeScreen(
                     item {
                         GlassCard(modifier = Modifier.fillMaxWidth()) {
                             Text(
-                                "Nema evidentiranih sesija za ovaj dan.",
+                                strings.homeNoSessionsForDay,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AppColors.textMuted,
                             )

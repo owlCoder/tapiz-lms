@@ -71,18 +71,21 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.Strings
 import java.time.LocalDate
 
 @Composable
 internal fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
     val c = AppColors
+    val strings = LocalStrings.current
     val missed = (sessions - attended).coerceAtLeast(0)
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AttendanceDonut(attended = attended, missed = missed)
             Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                MiniStat(Icons.Outlined.CheckCircle, "$attended / $sessions", "Evidentirano", c.primary)
-                MiniStat(Icons.AutoMirrored.Outlined.MenuBook, subjects.toString(), "Predmeta", c.mint)
+                MiniStat(Icons.Outlined.CheckCircle, "$attended / $sessions", strings.homeRecordedLabel, c.primary)
+                MiniStat(Icons.AutoMirrored.Outlined.MenuBook, subjects.toString(), strings.homeSubjectsCountLabel, c.mint)
             }
         }
     }
@@ -102,16 +105,21 @@ internal fun MiniStat(icon: ImageVector, value: String, label: String, tint: Col
 }
 
 /** Eyebrow greeting by time of day. */
-internal fun greetingEyebrow(now: java.time.LocalTime = java.time.LocalTime.now()): String = when (now.hour) {
-    in 5..11 -> "DOBRO JUTRO"
-    in 12..17 -> "DOBAR DAN"
-    in 18..21 -> "DOBRO VEČE"
-    else -> "DOBRO DOŠAO"
+@Composable
+internal fun greetingEyebrow(now: java.time.LocalTime = java.time.LocalTime.now(), strings: Strings = LocalStrings.current): String = when (now.hour) {
+    in 5..11 -> strings.greetingMorning
+    in 12..17 -> strings.greetingAfternoon
+    in 18..21 -> strings.greetingEvening
+    else -> strings.greetingNight
 }
 
-/** "subota, 21.06.2026." — lowercase weekday + date, in Serbian. */
-internal fun todayLabel(today: LocalDate = LocalDate.now()): String {
-    val days = listOf("ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota", "nedelja")
+/** "subota, 21.06.2026." — lowercase weekday + date. */
+@Composable
+internal fun todayLabel(today: LocalDate = LocalDate.now(), strings: Strings = LocalStrings.current): String {
+    val days = listOf(
+        strings.homeWeekdayMonday, strings.homeWeekdayTuesday, strings.homeWeekdayWednesday,
+        strings.homeWeekdayThursday, strings.homeWeekdayFriday, strings.homeWeekdaySaturday, strings.homeWeekdaySunday,
+    )
     val name = days.getOrElse(today.dayOfWeek.value - 1) { "" }
     return "$name, ${DateFormat.date(today.toString())}".trimStart(',', ' ')
 }
@@ -147,7 +155,7 @@ internal fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
                     maxLines = 1,
                 )
             }
-            StatusChip("Prisutan", ChipTone.Success)
+            StatusChip(LocalStrings.current.attendancePresent, ChipTone.Success)
         }
     }
 }
@@ -155,6 +163,7 @@ internal fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
 /** Per-subject attendance progress bars; at-risk subjects warm to coral. */
 @Composable
 internal fun AttendanceBars(rows: List<SubjectAttendance>, onOpen: (Subject) -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
         Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
             rows.forEach { row ->
@@ -209,7 +218,7 @@ internal fun AttendanceBars(rows: List<SubjectAttendance>, onOpen: (Subject) -> 
                         )
                     }
                     Text(
-                        "Prisutan ${row.attended} / ${row.total}",
+                        strings.homeAttendedOfTotalFormat(row.attended, row.total),
                         style = MaterialTheme.typography.labelSmall,
                         color = AppColors.textMuted,
                     )

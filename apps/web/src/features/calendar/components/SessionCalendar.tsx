@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNamespace } from "../../../i18n/useNamespace";
 import { SessionType } from "../../../constants/SessionTypes";
 import {
   toDateKey,
@@ -28,6 +29,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
   showAttendance = false,
   loading = false,
 }: SessionCalendarProps<TSession>) {
+  const { t } = useNamespace("calendar");
   const [year, setYear] = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth());
   const [selectedDay, setSelectedDay] = useState<CalendarDay<TSession> | null>(null);
@@ -156,7 +158,7 @@ export function SessionCalendar<TSession extends MinimalSession>({
 
           {loading ? (
             <div className="px-3 py-10 flex items-center justify-center">
-              <span className="text-xs text-txt-3">Učitavanje termina...</span>
+              <span className="text-xs text-txt-3">{t("shared.loading")}</span>
             </div>
           ) : (
             <div className="px-2 pt-2 pb-1.5">

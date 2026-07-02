@@ -70,7 +70,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
     <div className="space-y-4 border-x border-b border-[var(--color-border-hi)] bg-[var(--color-ink-400)] px-4 py-4">
       {activity.description && (
         <div>
-          <p className="mb-1 text-xs font-semibold text-[var(--color-txt-3)]">Opis zadatka</p>
+          <p className="mb-1 text-xs font-semibold text-[var(--color-txt-3)]">{t("practical.taskDescription")}</p>
           {isJsonContent(activity.description) ? (
             <PostEditor content={activity.description} onChange={() => {}} readOnly />
           ) : (
@@ -81,7 +81,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
       {activity.attachments.length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-semibold text-[var(--color-txt-3)]">Fajlovi zadatka</p>
+          <p className="mb-2 text-xs font-semibold text-[var(--color-txt-3)]">{t("practical.taskFiles", { count: activity.attachments.length })}</p>
           <div className="space-y-1">
             {activity.attachments.map((attachment) => (
               <div
@@ -108,7 +108,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-semibold text-[var(--color-txt-3)]">Vaša predaja</p>
+          <p className="text-xs font-semibold text-[var(--color-txt-3)]">{t("practical.yourSubmission")}</p>
           {uploadOpen && (
             <>
               <input
@@ -136,7 +136,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
         {!submission || submission.files.length === 0 ? (
           <p className="border border-dashed border-[var(--color-border-hi)] py-3 text-center text-xs text-[var(--color-txt-4)]">
-            {uploadOpen ? "Niste predali nijedan fajl." : "Predaja je zatvorena."}
+            {uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
           </p>
         ) : (
           <div className="space-y-1">
@@ -175,7 +175,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
         {submission && submission.score !== null && (
           <div className="mt-3 border border-[var(--color-good)] bg-[rgba(77,214,163,0.06)] px-3 py-2">
-            <p className="text-xs font-semibold text-[var(--color-good)]">Ocena: {submission.score} bod.</p>
+            <p className="text-xs font-semibold text-[var(--color-good)]">{t("practical.gradeScore", { score: submission.score })}</p>
             {submission.comment && <p className="mt-0.5 text-xs text-[var(--color-txt-2)]">{submission.comment}</p>}
           </div>
         )}

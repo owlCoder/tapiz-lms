@@ -86,8 +86,34 @@ export const studentSchema = z.object({
   allowDuplicateIndex: z.boolean(),
 });
 
+/**
+ * Mirrors the actual paged projection returned by `getAllStudentsPaged`
+ * (`StudentBaseRepository.findAllPaged`'s `PUBLIC_COLS`) — a `Pick` of
+ * `Student`, not the full model. `studentSchema` above declares fields
+ * (`passwordHash`, `twoFactorEnabled`, `twoFactorMethod`, `totpSecret`,
+ * `totpRecoveryCodes`, `allowDuplicateIndex`) that this paged query never
+ * selects; validating the paged response against the full schema made every
+ * call to this endpoint fail `respond()`'s `safeParse` gate and 500. Follows
+ * the same split `assistantListItemSchema` already uses for assistants.
+ */
+export const studentListItemSchema = z.object({
+  id: z.int(),
+  smer: z.string(),
+  indexNumber: z.int(),
+  enrollmentYear: z.int(),
+  lastName: z.string(),
+  firstName: z.string(),
+  email: z.string(),
+  grupa: z.int().nullable(),
+  isActive: z.boolean(),
+  isApproved: z.boolean(),
+  createdAt: z.string(),
+  universityId: z.int().nullable(),
+  facultyId: z.int().nullable(),
+});
+
 export const studentPageResultSchema = z.object({
-  data: z.array(studentSchema),
+  data: z.array(studentListItemSchema),
   total: z.int(),
   page: z.int(),
   limit: z.int(),

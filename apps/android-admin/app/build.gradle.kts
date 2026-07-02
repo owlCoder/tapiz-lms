@@ -15,8 +15,8 @@ android {
         applicationId = "rs.tapizlabs.lms.admin"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
 
         // Dev API — the backend contracts this app talks to are still being
         // migrated in parallel. Switch to the production URL only when
@@ -96,6 +96,9 @@ dependencies {
 
     // Coil image loading
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // Frosted-glass blur for the floating bottom nav (same recipe as apps/android).
+    implementation("dev.chrisbanes.haze:haze:1.2.2")
 
     // QR code generation for the upcoming admin TOTP setup screen (dependency
     // added now; no usage wired up in this pass).

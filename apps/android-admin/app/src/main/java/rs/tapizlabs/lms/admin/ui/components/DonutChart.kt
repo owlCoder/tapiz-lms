@@ -1,5 +1,7 @@
 package rs.tapizlabs.lms.admin.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +14,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,6 +47,14 @@ fun DonutChart(
     val total = slices.sumOf { it.value }.coerceAtLeast(0L)
     val trackColor = AppColors.mintTint
 
+    var animationStarted by remember(slices) { mutableStateOf(false) }
+    val progress by animateFloatAsState(
+        targetValue = if (animationStarted) 1f else 0f,
+        animationSpec = tween(durationMillis = 700),
+        label = "donutProgress",
+    )
+    LaunchedEffect(slices) { animationStarted = true }
+
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.size(size), contentAlignment = Alignment.Center) {
             Canvas(modifier = Modifier.size(size)) {
@@ -61,7 +76,7 @@ fun DonutChart(
                 if (total > 0L) {
                     var startAngle = -90f
                     slices.forEach { slice ->
-                        val sweep = 360f * (slice.value.toFloat() / total.toFloat())
+                        val sweep = 360f * (slice.value.toFloat() / total.toFloat()) * progress
                         if (sweep > 0f) {
                             drawArc(
                                 color = slice.color,

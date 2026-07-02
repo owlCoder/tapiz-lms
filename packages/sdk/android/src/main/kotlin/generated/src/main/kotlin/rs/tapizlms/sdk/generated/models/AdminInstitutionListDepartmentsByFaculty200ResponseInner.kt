@@ -42,11 +42,11 @@ import kotlinx.serialization.Contextual
 
 data class AdminInstitutionListDepartmentsByFaculty200ResponseInner (
 
-    @Contextual @SerialName(value = "id")
-    val id: java.math.BigDecimal,
+    @SerialName(value = "id")
+    val id: kotlin.Int,
 
-    @Contextual @SerialName(value = "facultyId")
-    val facultyId: java.math.BigDecimal,
+    @SerialName(value = "facultyId")
+    val facultyId: kotlin.Int,
 
     @SerialName(value = "name")
     val name: kotlin.String,

@@ -50,6 +50,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 /**
  * Primary action — solid Tapiz-cyan pill. Always pairs a leading [icon] with the
@@ -63,7 +64,7 @@ fun GlassButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     loading: Boolean = false,
-    loadingText: String = "Sačekaj…",
+    loadingText: String = LocalStrings.current.actionWait,
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowForward,
 ) {
     val c = AppColors
@@ -181,11 +182,12 @@ fun GlassDangerButton(
  */
 @Composable
 fun PasswordStrengthMeter(strength: Int, modifier: Modifier = Modifier) {
+    val strings = LocalStrings.current
     val label = when (strength) {
         0 -> ""
-        1 -> "Slaba"
-        2 -> "Solidna"
-        else -> "Jaka"
+        1 -> strings.passwordStrengthWeak
+        2 -> strings.passwordStrengthFair
+        else -> strings.passwordStrengthStrong
     }
     val tint = when (strength) {
         0, 1 -> AppColors.coral

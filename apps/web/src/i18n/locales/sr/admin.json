@@ -534,6 +534,19 @@
         "activateTitle": "Aktivirati \"{{name}}\"?",
         "activateDesc": "Smer će ponovo biti dostupan pri registraciji."
       }
+    },
+    "kpiDashboard": {
+      "loading": "Učitavanje analitike...",
+      "activeAssistants": "Aktivnih asistenata",
+      "activeStudents": "Aktivnih studenata",
+      "subjects": "Predmeta",
+      "atRiskStudents": "Rizičnih studenata",
+      "subjectActivityTitle": "Aktivnost po predmetima (poslednjih 30 dana)",
+      "colSubject": "Predmet",
+      "colQuizzes": "Kvizovi",
+      "colPosts": "Objave",
+      "atRiskStudentsTitle": "Rizični studenti",
+      "absencesSuffix": "izostanaka"
     }
   },
   "news": {

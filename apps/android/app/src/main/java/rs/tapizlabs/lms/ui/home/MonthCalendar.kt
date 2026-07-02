@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import java.time.LocalDate
 import java.time.YearMonth
@@ -75,7 +76,11 @@ fun MonthCalendar(
 
         // Weekday header (Mon..Sun)
         Row(Modifier.fillMaxWidth()) {
-            val dows = listOf("Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned")
+            val strings = LocalStrings.current
+            val dows = listOf(
+                strings.monthCalMon, strings.monthCalTue, strings.monthCalWed,
+                strings.monthCalThu, strings.monthCalFri, strings.monthCalSat, strings.monthCalSun,
+            )
             dows.forEach { d ->
                 Text(d, style = MaterialTheme.typography.labelSmall, color = c.textMuted,
                     textAlign = TextAlign.Center, modifier = Modifier.weight(1f))

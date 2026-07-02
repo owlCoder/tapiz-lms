@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { materialService } from "../../features/materials";
 import { env } from "../../lib/env";
 import { LogoMark } from "@tapizlabs/ui";
+import { useNamespace } from "../../i18n/useNamespace";
 import styles from "./PublicMaterialPage.module.css";
 
 interface Attachment {
@@ -28,6 +29,7 @@ function formatBytes(bytes: number): string {
 }
 
 export default function PublicMaterialPage() {
+  const { t } = useNamespace("misc");
   const { token } = useParams<{ token: string }>();
   const [material, setMaterial] = useState<PublicMaterial | null>(null);
   const [status, setStatus] = useState<"loading" | "ok" | "expired" | "notfound">("loading");
@@ -56,20 +58,20 @@ export default function PublicMaterialPage() {
 
       <main className={styles.main}>
         {status === "loading" && (
-          <div className={styles.message}>Učitavanje...</div>
+          <div className={styles.message}>{t("publicMaterial.loading")}</div>
         )}
 
         {status === "expired" && (
           <div className={styles.error}>
-            <h2 className={styles.errorTitle}>Link je istekao</h2>
-            <p className={styles.errorMsg}>Ovaj javni link za materijal je istekao i više nije dostupan.</p>
+            <h2 className={styles.errorTitle}>{t("publicMaterial.linkExpiredTitle")}</h2>
+            <p className={styles.errorMsg}>{t("publicMaterial.linkExpiredMsg")}</p>
           </div>
         )}
 
         {status === "notfound" && (
           <div className={styles.error}>
-            <h2 className={styles.errorTitle}>Link ne postoji</h2>
-            <p className={styles.errorMsg}>Javni link koji tražite ne postoji ili je opozvan.</p>
+            <h2 className={styles.errorTitle}>{t("publicMaterial.linkNotFoundTitle")}</h2>
+            <p className={styles.errorMsg}>{t("publicMaterial.linkNotFoundMsg")}</p>
           </div>
         )}
 
@@ -85,7 +87,7 @@ export default function PublicMaterialPage() {
 
             {material.attachments.length > 0 ? (
               <div className={styles.attachments}>
-                <h2 className={styles.attachmentsTitle}>Fajlovi ({material.attachments.length})</h2>
+                <h2 className={styles.attachmentsTitle}>{t("publicMaterial.filesCount", { count: material.attachments.length })}</h2>
                 <div className={styles.attachmentList}>
                   {material.attachments.map(att => (
                     <div key={att.id} className={styles.attachment}>
@@ -98,17 +100,17 @@ export default function PublicMaterialPage() {
                           href={`${env.restApiUrl}/public/materials/${token}/attachments/${att.id}/download`}
                           className={styles.downloadBtn}
                         >
-                          Preuzmi
+                          {t("publicMaterial.download")}
                         </a>
                       ) : (
-                        <span className={styles.noUrl}>Nedostupno</span>
+                        <span className={styles.noUrl}>{t("publicMaterial.unavailable")}</span>
                       )}
                     </div>
                   ))}
                 </div>
               </div>
             ) : (
-              <p className={styles.noAttachments}>Ovaj materijal nema priloženih fajlova.</p>
+              <p className={styles.noAttachments}>{t("publicMaterial.noAttachments")}</p>
             )}
           </div>
         )}

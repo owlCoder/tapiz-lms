@@ -25,6 +25,7 @@
     <string name="auth_totp_code_label">Kod</string>
     <string name="auth_totp_confirm_button">Potvrdi</string>
     <string name="auth_error_missing_totp_code">Unesi kod iz aplikacije za autentifikaciju.</string>
+    <string name="auth_totp_verify_back">Nazad na prijavu</string>
 
     <!-- Auth: TOTP setup -->
     <string name="auth_totp_setup_title">Podešavanje dvofaktorske prijave</string>
@@ -33,6 +34,8 @@
     <string name="auth_totp_setup_manual_key_hint">Ili unesi ključ ručno:</string>
     <string name="auth_totp_setup_code_label">Unesi kod iz aplikacije za autentifikaciju</string>
     <string name="auth_error_session_expired">Sesija je istekla. Pokreni postupak ponovo.</string>
+    <string name="auth_totp_setup_retry">Pokušaj ponovo</string>
+    <string name="auth_totp_setup_cancel">Nazad na prijavu</string>
 
     <!-- Auth: recovery codes -->
     <string name="auth_recovery_title">Rezervni kodovi</string>

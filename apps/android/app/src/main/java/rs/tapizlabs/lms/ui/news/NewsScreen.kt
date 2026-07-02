@@ -33,6 +33,8 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.Strings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -42,6 +44,7 @@ fun NewsScreen(
     onBack: () -> Unit,
     vm: NewsViewModel = hiltViewModel(),
 ) {
+    val strings = LocalStrings.current
     val state by vm.state.collectAsStateWithLifecycle()
     val headerHazeState = remember { HazeState() }
 
@@ -57,7 +60,7 @@ fun NewsScreen(
         when {
             state.loading -> item { SkeletonList(count = 4) }
             state.items.isEmpty() && state.error == null -> item {
-                EmptyState("Nema novosti", "Ovde će se pojaviti vesti i obaveštenja Tapiz platforme.")
+                EmptyState(strings.newsEmptyTitle, strings.newsEmptySubtitle)
             }
             else -> items(state.items, key = { it.id }) { post ->
                 Box(Modifier.animateItem()) { NewsCard(post, expanded = true) }
@@ -65,7 +68,7 @@ fun NewsScreen(
         }
     }
     TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-    AppTopBar(onBack = onBack, title = "Novosti", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+    AppTopBar(onBack = onBack, title = strings.newsTitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
     }
 }
@@ -76,10 +79,11 @@ fun NewsScreen(
  */
 @Composable
 fun NewsCard(post: NewsPost, expanded: Boolean = false, onClick: (() -> Unit)? = null) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Column {
             Row {
-                StatusChip(post.type.newsLabel(), post.type.newsTone())
+                StatusChip(post.type.newsLabel(strings), post.type.newsTone())
                 Spacer(Modifier.weight(1f))
                 newsDate(post)?.let {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
@@ -114,10 +118,10 @@ fun NewsCard(post: NewsPost, expanded: Boolean = false, onClick: (() -> Unit)? =
     }
 }
 
-private fun String.newsLabel(): String = when (this) {
-    "maintenance" -> "Održavanje"
-    "info" -> "Info"
-    else -> "Vest"
+private fun String.newsLabel(strings: Strings): String = when (this) {
+    "maintenance" -> strings.newsTypeMaintenance
+    "info" -> strings.newsTypeInfo
+    else -> strings.newsTypeGeneric
 }
 
 private fun String.newsTone(): ChipTone = when (this) {

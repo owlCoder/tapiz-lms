@@ -54,6 +54,7 @@ import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.components.ConfirmActionOverlay
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -67,6 +68,7 @@ fun SubjectsScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val available = state.browsable.filter { it.allowSelfEnrollment }
     var tab by rememberSaveable { mutableStateOf(SubjectsTab.Enrolled) }
+    val strings = LocalStrings.current
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     // Self-enroll asks for confirmation first (the subject the student tapped).
     var pendingEnroll by remember { mutableStateOf<Subject?>(null) }
@@ -115,8 +117,8 @@ fun SubjectsScreen(
                             state.loading -> SkeletonList(count = 3)
                             state.enrolled.isEmpty() ->
                                 EmptyState(
-                                    "Nema upisanih predmeta",
-                                    "Predmeti će se pojaviti čim te asistent upiše.",
+                                    strings.subjectsEmptyEnrolledTitle,
+                                    strings.subjectsEmptyEnrolledSubtitle,
                                     icon = Icons.Outlined.Info,
                                 )
                             else -> state.enrolled.forEach { subject ->
@@ -127,8 +129,8 @@ fun SubjectsScreen(
                             state.loading -> SkeletonList(count = 3)
                             available.isEmpty() ->
                                 EmptyState(
-                                    "Nema dostupnih predmeta",
-                                    "Trenutno nema predmeta otvorenih za samostalni upis.",
+                                    strings.subjectsEmptyAvailableTitle,
+                                    strings.subjectsEmptyAvailableSubtitle,
                                     icon = Icons.Outlined.Info,
                                 )
                             else -> available.forEach { subject ->
@@ -144,9 +146,9 @@ fun SubjectsScreen(
     val enrolling = pendingEnroll
     ConfirmActionOverlay(
         visible = enrolling != null,
-        title = "Upiši se na predmet",
-        message = enrolling?.let { "Da li želiš da se upišeš na „${it.name}“?" } ?: "",
-        confirmText = "Upiši se",
+        title = strings.subjectsEnrollConfirmTitle,
+        message = enrolling?.let { strings.subjectsEnrollConfirmMessage(it.name) } ?: "",
+        confirmText = strings.subjectsEnrollConfirmAction,
         icon = Icons.Outlined.Add,
         onConfirm = {
             enrolling?.let { vm.selfEnroll(it.id) }
@@ -171,6 +173,7 @@ private fun SubjectsTabs(
     availableCount: Int,
     onSelect: (SubjectsTab) -> Unit,
 ) {
+    val strings = LocalStrings.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -181,14 +184,14 @@ private fun SubjectsTabs(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         TabSegment(
-            label = "Upisano",
+            label = strings.subjectsTabEnrolled,
             count = enrolledCount,
             icon = Icons.AutoMirrored.Outlined.MenuBook,
             selected = selected == SubjectsTab.Enrolled,
             modifier = Modifier.weight(1f),
         ) { onSelect(SubjectsTab.Enrolled) }
         TabSegment(
-            label = "Dostupno",
+            label = strings.subjectsTabAvailable,
             count = availableCount,
             icon = Icons.Outlined.Add,
             selected = selected == SubjectsTab.Available,
@@ -285,8 +288,9 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
                 }
             }
             Spacer(Modifier.size(8.dp))
-            if (subject.isActive) StatusChip("Aktivan", ChipTone.Success)
-            else StatusChip("Neaktivan", ChipTone.Muted)
+            val strings = LocalStrings.current
+            if (subject.isActive) StatusChip(strings.subjectStatusActive, ChipTone.Success)
+            else StatusChip(strings.subjectStatusInactive, ChipTone.Muted)
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
@@ -299,6 +303,7 @@ private fun SubjectCard(subject: Subject, onClick: () -> Unit) {
 
 @Composable
 private fun EnrollableRow(subject: Subject, onEnroll: () -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -319,7 +324,7 @@ private fun EnrollableRow(subject: Subject, onEnroll: () -> Unit) {
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.size(4.dp))
-                Text("Upiši se", color = AppColors.primary, style = MaterialTheme.typography.labelLarge)
+                Text(strings.subjectsEnrollAction, color = AppColors.primary, style = MaterialTheme.typography.labelLarge)
             }
         }
     }

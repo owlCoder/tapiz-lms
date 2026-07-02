@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Moon, Sun } from "@tapizlabs/ui";
 import { SEOHead } from "../../shared/components/seo/SEOHead";
 import { useTheme } from "../../shared/hooks/useTheme";
@@ -43,6 +44,7 @@ export function LegalPageScaffold({
   };
 }) {
   const { theme, setTheme } = useTheme();
+  const { t } = useTranslation("common");
 
   return (
     <>
@@ -59,7 +61,7 @@ export function LegalPageScaffold({
         <header className="lp-header">
           <div className="lp-container lp-nav-shell">
             <Brand />
-            <nav className="hidden justify-self-center md:flex md:items-center md:gap-1" aria-label="Legal navigation">
+            <nav className="hidden justify-self-center md:flex md:items-center md:gap-1" aria-label={t("a11y.legalNavigation")}>
               <NavLink to="/status" label={labels.status} />
               <NavLink to="/privacy-policy" label={labels.privacy} />
               <NavLink to="/terms-of-service" label={labels.terms} />
@@ -70,7 +72,7 @@ export function LegalPageScaffold({
               <button
                 type="button"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                aria-label="Toggle theme"
+                aria-label={t("a11y.toggleTheme")}
                 className="lp-icon-button"
               >
                 {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}

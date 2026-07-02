@@ -108,7 +108,8 @@
     "toastExcelOk": "Excel fajl sa odgovorima kreiran",
     "toastExcelError": "Greška pri izvozu u Excel",
     "toastPdfOk": "PDF sa podacima kreiran",
-    "toastPdfError": "Greška pri izvozu u PDF"
+    "toastPdfError": "Greška pri izvozu u PDF",
+    "loadError": "Greška pri učitavanju odgovora."
   },
   "public": {
     "requiredField": "Ovo polje je obavezno",
@@ -167,7 +168,8 @@
     "toggleError": "Greška pri promeni vidljivosti rezultata.",
     "noResponses": "Nema odgovora.",
     "tabTable": "Tabela",
-    "tabStats": "Statistika"
+    "tabStats": "Statistika",
+    "generatedBy": "Kreirano putem"
   },
   "share": {
     "title": "Deljenje forme",

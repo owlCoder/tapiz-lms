@@ -387,6 +387,12 @@
     "termsTitle": "Terms of Service",
     "legalPrefix": "TAPIZ LMS · LEGAL",
     "lastUpdated": "Last updated: June 8, 2026.",
+    "aria": {
+      "productLinks": "Footer product links",
+      "accessLinks": "Footer access links",
+      "systemLinks": "Footer system links",
+      "backToTop": "Back to top"
+    },
     "privacySections": [
       {
         "title": "1. Introduction and scope",

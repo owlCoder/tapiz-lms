@@ -49,6 +49,8 @@ import rs.tapizlabs.lms.ui.components.SettingsNavRow
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.Strings
 
 /**
  * Profile as a bottom-sheet overlay sharing the canonical [SheetOverlay] chrome
@@ -67,6 +69,7 @@ fun ProfileOverlay(
     onLoggedOut: () -> Unit,
     vm: ProfileViewModel = hiltViewModel(),
 ) {
+    val strings = LocalStrings.current
     val state by vm.state.collectAsStateWithLifecycle()
     val role by vm.role.collectAsStateWithLifecycle(initialValue = null)
     val toast = LocalToast.current
@@ -77,7 +80,7 @@ fun ProfileOverlay(
     // System back closes the edit form first, then the sheet.
     BackHandler(enabled = visible && editing) { editing = false }
 
-    SheetOverlay(visible = visible, title = if (editing) "Izmena podataka" else "Profil", onDismiss = { if (editing) editing = false else onDismiss() }, heightFraction = null) {
+    SheetOverlay(visible = visible, title = if (editing) strings.profileEditTitle else strings.profileTitle, onDismiss = { if (editing) editing = false else onDismiss() }, heightFraction = null) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -100,9 +103,9 @@ fun ProfileOverlay(
                     onLoggedOut = { vm.logout(onLoggedOut) },
                 )
                 else -> {
-                    ErrorBanner(state.error ?: "Greška pri učitavanju profila.")
+                    ErrorBanner(state.error ?: strings.profileLoadErrorFallback)
                     Spacer(Modifier.height(16.dp))
-                    GlassDangerButton(text = "Odjavi se", onClick = { vm.logout(onLoggedOut) }, icon = Icons.AutoMirrored.Outlined.Logout)
+                    GlassDangerButton(text = strings.actionLogout, onClick = { vm.logout(onLoggedOut) }, icon = Icons.AutoMirrored.Outlined.Logout)
                 }
             }
         }
@@ -119,6 +122,7 @@ private fun ProfileIdentity(
     onOpenSecurity: () -> Unit,
     onLoggedOut: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     val profile = state.profile!!
     val initials = profile.displayName.split(" ")
         .mapNotNull { it.firstOrNull()?.uppercaseChar() }
@@ -143,24 +147,24 @@ private fun ProfileIdentity(
         Spacer(Modifier.height(2.dp))
         Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, textAlign = TextAlign.Center)
     }
-    roleLabel(role)?.let {
+    roleLabel(role, strings)?.let {
         Spacer(Modifier.height(2.dp))
         Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, textAlign = TextAlign.Center)
     }
 
     Spacer(Modifier.height(22.dp))
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SettingsNavRow(icon = Icons.Outlined.Edit, title = "Izmena podataka", subtitle = "Ime, prezime i ostalo", onClick = onEdit)
-        SettingsNavRow(icon = Icons.Outlined.Password, title = "Promena lozinke", subtitle = "Ažuriraj lozinku naloga", onClick = onChangePassword)
-        SettingsNavRow(icon = Icons.Outlined.Lock, title = "2FA i nalog", subtitle = "Dvofaktorska zaštita i deaktivacija", onClick = onOpenSecurity)
+        SettingsNavRow(icon = Icons.Outlined.Edit, title = strings.profileEditDataTitle, subtitle = strings.profileEditDataSubtitle, onClick = onEdit)
+        SettingsNavRow(icon = Icons.Outlined.Password, title = strings.changePasswordTitle, subtitle = strings.profileChangePasswordSubtitle, onClick = onChangePassword)
+        SettingsNavRow(icon = Icons.Outlined.Lock, title = strings.profileSecurityTitle, subtitle = strings.profileSecuritySubtitle, onClick = onOpenSecurity)
     }
     Spacer(Modifier.height(18.dp))
-    GlassDangerButton(text = "Odjavi se", onClick = onLoggedOut, icon = Icons.AutoMirrored.Outlined.Logout)
+    GlassDangerButton(text = strings.actionLogout, onClick = onLoggedOut, icon = Icons.AutoMirrored.Outlined.Logout)
 }
 
-private fun roleLabel(role: String?): String? = when (role?.lowercase()) {
-    "student" -> "Student"
-    "assistant" -> "Asistent"
+private fun roleLabel(role: String?, strings: Strings): String? = when (role?.lowercase()) {
+    "student" -> strings.roleStudent
+    "assistant" -> strings.roleAssistant
     null -> null
     else -> role.replaceFirstChar { it.uppercase() }
 }
@@ -168,21 +172,22 @@ private fun roleLabel(role: String?): String? = when (role?.lowercase()) {
 /** The editable account form, shown when "Izmena podataka" is tapped. */
 @Composable
 private fun ProfileEditForm(state: ProfileUiState, vm: ProfileViewModel, onDone: () -> Unit) {
+    val strings = LocalStrings.current
     val dirty = vm.isDirty(state)
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            SectionTitle("Nalog")
-            LabeledField("Ime") {
-                GlassTextField(state.editFirstName, vm::setEditFirstName, "Ime")
+            SectionTitle(strings.profileAccountSectionTitle)
+            LabeledField(strings.firstNameLabel) {
+                GlassTextField(state.editFirstName, vm::setEditFirstName, strings.firstNameLabel)
             }
-            LabeledField("Prezime") {
-                GlassTextField(state.editLastName, vm::setEditLastName, "Prezime")
+            LabeledField(strings.lastNameLabel) {
+                GlassTextField(state.editLastName, vm::setEditLastName, strings.lastNameLabel)
             }
             // Grupa is a student-only field; assistants don't have one, so only show
             // it when the loaded profile actually carries a group.
             if (state.profile?.grupa != null) {
-                LabeledField("Grupa") {
-                    GlassTextField(state.editGrupa, vm::setEditGrupa, "Grupa", keyboardType = KeyboardType.Number)
+                LabeledField(strings.profileGroupLabel) {
+                    GlassTextField(state.editGrupa, vm::setEditGrupa, strings.profileGroupLabel, keyboardType = KeyboardType.Number)
                 }
             }
             state.saveError?.let { ErrorBanner(it) }
@@ -190,14 +195,14 @@ private fun ProfileEditForm(state: ProfileUiState, vm: ProfileViewModel, onDone:
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 // Reset is only meaningful once the form has unsaved changes.
                 if (dirty) {
-                    GlassGhostButton(text = "Poništi", onClick = vm::resetEdits, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
+                    GlassGhostButton(text = strings.actionReset, onClick = vm::resetEdits, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
                 }
                 GlassButton(
-                    text = "Sačuvaj promene",
+                    text = strings.actionSaveChanges,
                     onClick = vm::saveProfile,
                     enabled = dirty,
                     loading = state.saving,
-                    loadingText = "Čuvanje…",
+                    loadingText = strings.savingLabel,
                     icon = Icons.Outlined.Check,
                     modifier = Modifier.weight(1f),
                 )

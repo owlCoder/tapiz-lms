@@ -1,5 +1,6 @@
 package rs.tapizlabs.lms.admin.ui.audit
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,12 +15,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,8 +34,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.core.DateFormat
-import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
+import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.SheetHeader
+import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.apis.AuditApi
 import rs.tapizlms.sdk.generated.models.AuditGetAll200ResponseDataInner
@@ -70,74 +73,73 @@ private fun actionLabel(action: AuditGetAll200ResponseDataInner.Action): String 
 }
 
 @Composable
-fun AuditScreen(vm: AuditViewModel = hiltViewModel()) {
+fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
     val state by vm.uiState.collectAsStateWithLifecycle()
 
-    AdminGlowBackground {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .systemBarsPadding()
-                .padding(horizontal = Spacing.xxl),
-        ) {
-            Spacer(Modifier.height(Spacing.xxl))
-            Text("Audit log", style = MaterialTheme.typography.displayMedium, color = AppColors.textPrimary)
-            Spacer(Modifier.height(Spacing.lg))
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = Spacing.xxl),
+    ) {
+        SheetHeader(icon = Icons.Filled.History, title = "Audit log")
+        Spacer(Modifier.height(Spacing.lg))
 
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-            ) {
-                val commonFilters = listOf(
-                    null,
-                    AuditApi.ActionAuditGetAll.login,
-                    AuditApi.ActionAuditGetAll.license_issued,
-                    AuditApi.ActionAuditGetAll.license_revoked,
-                    AuditApi.ActionAuditGetAll.student_activated,
-                    AuditApi.ActionAuditGetAll.assistant_activated,
-                    AuditApi.ActionAuditGetAll.manager_created,
-                )
-                commonFilters.forEach { filter ->
-                    val selected = state.actionFilter == filter
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(if (selected) AppColors.hero else AppColors.card)
-                            .border(1.dp, if (selected) AppColors.hero else AppColors.border, RoundedCornerShape(999.dp))
-                            .clickable(onClick = { vm.onActionFilterChange(filter) })
-                            .padding(horizontal = Spacing.md, vertical = Spacing.sm),
-                    ) {
-                        Text(
-                            filter?.value?.replace("_", " ")?.replaceFirstChar { it.uppercase() } ?: "Sve",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (selected) AppColors.onHero else AppColors.textSecondary,
-                        )
-                    }
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        ) {
+            val commonFilters = listOf(
+                null,
+                AuditApi.ActionAuditGetAll.login,
+                AuditApi.ActionAuditGetAll.license_issued,
+                AuditApi.ActionAuditGetAll.license_revoked,
+                AuditApi.ActionAuditGetAll.student_activated,
+                AuditApi.ActionAuditGetAll.assistant_activated,
+                AuditApi.ActionAuditGetAll.manager_created,
+            )
+            commonFilters.forEach { filter ->
+                val selected = state.actionFilter == filter
+                val bg by animateColorAsState(if (selected) AppColors.hero else AppColors.card, label = "auditFilterBg")
+                val border by animateColorAsState(if (selected) AppColors.hero else AppColors.border, label = "auditFilterBorder")
+                val fg by animateColorAsState(if (selected) AppColors.onHero else AppColors.textSecondary, label = "auditFilterFg")
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(bg)
+                        .border(1.dp, border, RoundedCornerShape(999.dp))
+                        .clickable(onClick = { vm.onActionFilterChange(filter) })
+                        .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                ) {
+                    Text(
+                        filter?.value?.replace("_", " ")?.replaceFirstChar { it.uppercase() } ?: "Sve",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = fg,
+                    )
                 }
             }
+        }
 
-            Spacer(Modifier.height(Spacing.md))
+        Spacer(Modifier.height(Spacing.md))
 
-            when {
-                state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = AppColors.hero) }
-                state.error != null -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
-                    Text(state.error.orEmpty(), color = AppColors.danger)
-                }
-                state.items.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
-                    Text("Nema zapisa.", color = AppColors.textSecondary)
-                }
-                else -> LazyColumn(
-                    contentPadding = PaddingValues(bottom = Spacing.xxl),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-                ) {
-                    items(state.items, key = { it.id }) { entry -> AuditRow(entry) }
-                    item {
-                        Row(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.sm), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                            TextButton(onClick = { if (state.page > 1) vm.load(state.page - 1) }, enabled = state.page > 1) { Text("Prethodna", color = AppColors.hero) }
-                            Text("${state.page} / ${state.totalPages}", modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
-                            TextButton(onClick = { if (state.page < state.totalPages) vm.load(state.page + 1) }, enabled = state.page < state.totalPages) { Text("Sledeća", color = AppColors.hero) }
-                        }
+        when {
+            state.isLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
+            state.error != null -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
+                Text(state.error.orEmpty(), color = AppColors.danger)
+            }
+            state.items.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
+                Text("Nema zapisa.", color = AppColors.textSecondary)
+            }
+            else -> LazyColumn(
+                contentPadding = PaddingValues(bottom = NavBarClearance),
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+            ) {
+                items(state.items, key = { it.id }) { entry -> AuditRow(entry) }
+                item {
+                    Row(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.sm), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { if (state.page > 1) vm.load(state.page - 1) }, enabled = state.page > 1) { Text("Prethodna", color = AppColors.hero) }
+                        Text("${state.page} / ${state.totalPages}", modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
+                        TextButton(onClick = { if (state.page < state.totalPages) vm.load(state.page + 1) }, enabled = state.page < state.totalPages) { Text("Sledeća", color = AppColors.hero) }
                     }
                 }
             }

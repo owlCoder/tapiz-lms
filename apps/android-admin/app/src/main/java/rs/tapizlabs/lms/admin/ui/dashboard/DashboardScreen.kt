@@ -12,12 +12,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.DonutLarge
+import androidx.compose.material.icons.filled.PieChart
+import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -33,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -43,72 +50,112 @@ import rs.tapizlabs.lms.admin.ui.components.BarChartEntry
 import rs.tapizlabs.lms.admin.ui.components.DonutChart
 import rs.tapizlabs.lms.admin.ui.components.DonutSlice
 import rs.tapizlabs.lms.admin.ui.components.RoundedBarChart
+import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
 import rs.tapizlabs.lms.admin.ui.components.StatTile
 import rs.tapizlabs.lms.admin.ui.components.TransactionRow
 import rs.tapizlabs.lms.admin.ui.components.shortMonthLabel
-import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
+import rs.tapizlabs.lms.admin.ui.profile.ProfileAvatarButton
+import rs.tapizlabs.lms.admin.ui.profile.ProfileViewModel
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
+import rs.tapizlabs.lms.admin.ui.theme.ScreenHeader
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.models.BillingAnalytics200Response
 
 /** Financial analytics home screen — the fintech-dashboard centerpiece of the app. */
 @Composable
-fun DashboardScreen(vm: DashboardViewModel = hiltViewModel()) {
+fun DashboardScreen(
+    vm: DashboardViewModel = hiltViewModel(),
+    profileVm: ProfileViewModel = hiltViewModel(),
+    onOpenProfile: () -> Unit = {},
+) {
     val state by vm.uiState.collectAsStateWithLifecycle()
+    val profileState by profileVm.uiState.collectAsStateWithLifecycle()
 
-    AdminGlowBackground {
-        when {
-            state.isLoading && state.data == null -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = AppColors.hero)
-                }
-            }
-            state.error != null && state.data == null -> {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(Spacing.xxl),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
+    when {
+        state.isLoading && state.data == null -> DashboardSkeleton()
+        state.error != null && state.data == null -> {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(Spacing.xxl),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text(
+                    state.error.orEmpty(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textSecondary,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+                Spacer(Modifier.height(Spacing.md))
+                Button(
+                    onClick = vm::load,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AppColors.hero,
+                        contentColor = AppColors.onHero,
+                    ),
                 ) {
-                    Text(
-                        state.error.orEmpty(),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = AppColors.textSecondary,
-                    )
-                    Spacer(Modifier.height(Spacing.md))
-                    Button(
-                        onClick = vm::load,
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = AppColors.hero,
-                            contentColor = AppColors.onHero,
-                        ),
-                    ) {
-                        Text("Pokušaj ponovo", fontWeight = FontWeight.Bold)
-                    }
+                    Text("Pokušaj ponovo", fontWeight = FontWeight.Bold)
                 }
             }
-            state.data != null -> DashboardContent(state.data!!)
+        }
+        else -> state.data?.let {
+            DashboardContent(
+                it,
+                firstName = profileState.firstName,
+                lastName = profileState.lastName,
+                onOpenProfile = onOpenProfile,
+            )
         }
     }
 }
 
+/** Placeholder shape mirroring [DashboardContent]'s layout — header, hero card, stat grid, section cards. */
 @Composable
-private fun DashboardContent(data: BillingAnalytics200Response) {
+private fun DashboardSkeleton() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .systemBarsPadding()
+            .padding(horizontal = Spacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+    ) {
+        ScreenHeader("Pregled")
+        SkeletonBox(modifier = Modifier.fillMaxWidth().height(140.dp), cornerRadius = 24.dp)
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
+            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
+            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
+        }
+        SkeletonBox(modifier = Modifier.fillMaxWidth().height(220.dp), cornerRadius = 20.dp)
+        SkeletonBox(modifier = Modifier.fillMaxWidth().height(180.dp), cornerRadius = 20.dp)
+    }
+}
+
+@Composable
+private fun DashboardContent(
+    data: BillingAnalytics200Response,
+    firstName: String?,
+    lastName: String?,
+    onOpenProfile: () -> Unit,
+) {
     val currency = data.currency
     val kpis = data.kpis
 
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .systemBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = Spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {
-        Spacer(Modifier.height(Spacing.md))
-        Text(
+        ScreenHeader(
             "Pregled",
-            style = MaterialTheme.typography.displayMedium,
-            color = AppColors.textPrimary,
+            trailing = { ProfileAvatarButton(firstName = firstName, lastName = lastName, onClick = onOpenProfile) },
         )
 
         HeroBalanceCard(kpis.currentMonthPaidMinor, kpis.momGrowthBps, currency)
@@ -123,7 +170,7 @@ private fun DashboardContent(data: BillingAnalytics200Response) {
         }
 
         if (data.months.isNotEmpty()) {
-            SectionCard(title = "Naplata po mesecima") {
+            SectionCard(title = "Naplata po mesecima", icon = Icons.Filled.BarChart) {
                 RoundedBarChart(
                     entries = data.months.map {
                         BarChartEntry(
@@ -137,7 +184,7 @@ private fun DashboardContent(data: BillingAnalytics200Response) {
         }
 
         if (data.byPlan.isNotEmpty()) {
-            SectionCard(title = "Po planu") {
+            SectionCard(title = "Po planu", icon = Icons.Filled.PieChart) {
                 val palette = listOf(AppColors.hero, AppColors.accent, AppColors.variant, AppColors.textSecondary)
                 DonutChart(
                     slices = data.byPlan.mapIndexed { index, entry ->
@@ -152,7 +199,7 @@ private fun DashboardContent(data: BillingAnalytics200Response) {
         }
 
         if (data.byBoundType.isNotEmpty()) {
-            SectionCard(title = "Po tipu institucije") {
+            SectionCard(title = "Po tipu institucije", icon = Icons.Filled.DonutLarge) {
                 val palette = listOf(AppColors.hero, AppColors.accent)
                 DonutChart(
                     slices = data.byBoundType.mapIndexed { index, entry ->
@@ -170,12 +217,7 @@ private fun DashboardContent(data: BillingAnalytics200Response) {
             }
         }
 
-        Text(
-            "Nedavno naplaćeno",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = AppColors.textPrimary,
-        )
+        SectionTitle("Nedavno naplaćeno", icon = Icons.Filled.Receipt)
 
         if (data.recentPaid.isEmpty()) {
             Box(
@@ -223,7 +265,7 @@ private fun DashboardContent(data: BillingAnalytics200Response) {
             }
         }
 
-        Spacer(Modifier.height(Spacing.xxl))
+        Spacer(Modifier.height(NavBarClearance))
     }
 }
 
@@ -286,7 +328,7 @@ private fun MomGrowthChip(momGrowthBps: Int?) {
 }
 
 @Composable
-private fun SectionCard(title: String, content: @Composable () -> Unit) {
+private fun SectionCard(title: String, icon: ImageVector, content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -295,13 +337,35 @@ private fun SectionCard(title: String, content: @Composable () -> Unit) {
             .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
             .padding(Spacing.lg),
     ) {
+        SectionTitle(title, icon)
+        Spacer(Modifier.height(Spacing.md))
+        Box(modifier = Modifier.heightIn(min = 1.dp)) { content() }
+    }
+}
+
+/**
+ * Section header shared by dashboard cards and the standalone "Nedavno
+ * naplaćeno" list: a tinted icon chip + bold title, giving each section
+ * clearer visual weight than a bare label (reference: Boards' SectionHeader).
+ */
+@Composable
+private fun SectionTitle(title: String, icon: ImageVector) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(RoundedCornerShape(9.dp))
+                .background(AppColors.hero.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = AppColors.hero, modifier = Modifier.size(16.dp))
+        }
         Text(
             title,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = AppColors.textPrimary,
+            modifier = Modifier.padding(start = Spacing.sm),
         )
-        Spacer(Modifier.height(Spacing.md))
-        Box(modifier = Modifier.heightIn(min = 1.dp)) { content() }
     }
 }

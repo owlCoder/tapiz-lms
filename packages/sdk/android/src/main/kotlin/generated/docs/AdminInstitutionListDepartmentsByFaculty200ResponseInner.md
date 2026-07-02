@@ -4,8 +4,8 @@
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **id** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
-| **facultyId** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
+| **id** | **kotlin.Int** |  |  |
+| **facultyId** | **kotlin.Int** |  |  |
 | **name** | **kotlin.String** |  |  |
 | **shortName** | **kotlin.String** |  |  |
 | **isActive** | **kotlin.Boolean** |  |  |

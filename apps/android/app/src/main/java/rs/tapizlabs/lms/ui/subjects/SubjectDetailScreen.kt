@@ -74,6 +74,7 @@ import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
 import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -88,6 +89,7 @@ fun SubjectDetailScreen(
 ) {
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     LaunchedEffect(subjectId) { vm.load(subjectId) }
 
     val toast = LocalToast.current
@@ -156,9 +158,9 @@ fun SubjectDetailScreen(
                                         Modifier.padding(start = 18.dp).weight(1f),
                                         verticalArrangement = Arrangement.spacedBy(10.dp),
                                     ) {
-                                        ChartLegendRow(AppColors.mint, "Prisutan", att.attendedCount.toString())
-                                        ChartLegendRow(AppColors.coral, "Izostao", att.missedCount.toString())
-                                        ChartLegendRow(AppColors.primary, "Ukupno", att.totalSessions.toString())
+                                        ChartLegendRow(AppColors.mint, strings.attendancePresent, att.attendedCount.toString())
+                                        ChartLegendRow(AppColors.coral, strings.attendanceAbsent, att.missedCount.toString())
+                                        ChartLegendRow(AppColors.primary, strings.attendanceTotal, att.totalSessions.toString())
                                     }
                                 }
                             }
@@ -180,13 +182,13 @@ fun SubjectDetailScreen(
                         }
                     }
                     if (state.sessions.isEmpty()) {
-                        item { EmptyState("Nema termina", "Za ovaj predmet još nema evidentiranih termina.", icon = Icons.AutoMirrored.Outlined.EventNote) }
+                        item { EmptyState(strings.terminEmptyTitle, strings.terminEmptySubtitle, icon = Icons.AutoMirrored.Outlined.EventNote) }
                     } else {
                         val months = state.sessionsByMonth
                         if (months.isEmpty()) {
                             item {
                                 GlassCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
-                                    Text("Nema termina za izabrani filter.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                                    Text(strings.terminEmptyFiltered, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                                 }
                             }
                         } else {
@@ -213,33 +215,33 @@ fun SubjectDetailScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                                 when (active) {
                                     SubjectTab.Objave -> when {
-                                        state.posts.isEmpty() -> EmptyState("Nema objava", "Asistent još nije objavio nijednu objavu za ovaj predmet.", icon = Icons.Outlined.Campaign)
+                                        state.posts.isEmpty() -> EmptyState(strings.subjectsEmptyPostsTitle, strings.subjectsEmptyPostsSubtitle, icon = Icons.Outlined.Campaign)
                                         else -> PostsContent(posts = state.posts, downloading = state.downloading, onOpenAttachment = vm::openPostAttachment)
                                     }
                                     SubjectTab.Materijali -> when {
                                         !materialsUnlocked -> LockedPanel(
-                                            "Materijali nisu u tvom planu",
-                                            "Nadogradnja se obavlja na tapiz.site.",
+                                            strings.materialsLockedTitle,
+                                            strings.materialsLockedSubtitle,
                                             onUpsell = { upsellFeature = FeatureKeys.MATERIALS },
                                         )
-                                        state.materials.isEmpty() -> EmptyState("Još uvek nema materijala", "Asistent još nije objavio materijale za ovaj predmet.", icon = Icons.Outlined.Description)
+                                        state.materials.isEmpty() -> EmptyState(strings.subjectsEmptyMaterialsTitle, strings.subjectsEmptyMaterialsSubtitle, icon = Icons.Outlined.Description)
                                         else -> state.materials.forEach { material -> MaterialRow(material = material, downloading = state.downloading, onDownload = vm::downloadAttachment) }
                                     }
                                     SubjectTab.Kvizovi -> when {
                                         !quizzesUnlocked -> LockedPanel(
-                                            "Kvizovi nisu u tvom planu",
-                                            "Nadogradnja se obavlja na tapiz.site.",
+                                            strings.quizzesLockedTitle,
+                                            strings.quizzesLockedSubtitle,
                                             onUpsell = { upsellFeature = FeatureKeys.QUIZZES },
                                         )
-                                        state.quizzes.isEmpty() -> EmptyState("Nema kvizova", "Za ovaj predmet trenutno nema kvizova.", icon = Icons.Outlined.Quiz)
+                                        state.quizzes.isEmpty() -> EmptyState(strings.subjectsEmptyQuizzesTitle, strings.subjectsEmptyQuizzesSubtitle, icon = Icons.Outlined.Quiz)
                                         else -> state.quizzes.forEach { quiz -> QuizRow(quiz, onClick = { if (quiz.status == "open") pendingQuiz = quiz }) }
                                     }
                                     SubjectTab.Forme -> when {
-                                        state.forms.isEmpty() -> EmptyState("Nema formi", "Za ovaj predmet trenutno nema otvorenih formi.", icon = Icons.Outlined.Assignment)
+                                        state.forms.isEmpty() -> EmptyState(strings.subjectsEmptyFormsTitle, strings.subjectsEmptyFormsSubtitle, icon = Icons.Outlined.Assignment)
                                         else -> state.forms.forEach { form -> StudentFormRow(form = form, onClick = { pendingForm = form }) }
                                     }
                                     SubjectTab.Konsultacije -> {
-                                        if (state.slots.isEmpty()) EmptyState("Nema konsultacija", "Trenutno nema otvorenih termina za konsultacije.", icon = Icons.Outlined.Schedule)
+                                        if (state.slots.isEmpty()) EmptyState(strings.subjectsEmptyOfficeHoursTitle, strings.subjectsEmptyOfficeHoursSubtitle, icon = Icons.Outlined.Schedule)
                                         else state.slots.forEach { slot ->
                                             SlotRow(slot = slot, booked = slot.id in state.bookedSlotIds, busy = slot.id in state.bookingSlotIds, onToggle = { vm.toggleBooking(slot) })
                                         }
@@ -266,7 +268,7 @@ fun SubjectDetailScreen(
         // ── Quiz start confirmation sheet (canonical overlay chrome) ──
         SheetOverlay(
             visible = pendingQuiz != null,
-            title = "Pokreni kviz",
+            title = strings.quizStartSheetTitle,
             onDismiss = { pendingQuiz = null },
             heightFraction = null,
         ) {
@@ -282,7 +284,7 @@ fun SubjectDetailScreen(
         // ── Form fill / review sheet ──
         SheetOverlay(
             visible = pendingForm != null,
-            title = pendingForm?.title ?: "Forma",
+            title = pendingForm?.title ?: strings.formDefaultTitle,
             onDismiss = { pendingForm = null },
             heightFraction = 0.9f,
         ) {
@@ -312,6 +314,7 @@ enum class SubjectTab(val label: String, val icon: ImageVector) {
 
 @Composable
 private fun QuizStartSheet(quiz: QuizSummary, onCancel: () -> Unit, onConfirm: () -> Unit) {
+    val strings = LocalStrings.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -329,21 +332,21 @@ private fun QuizStartSheet(quiz: QuizSummary, onCancel: () -> Unit, onConfirm: (
         GlassCard(modifier = Modifier.fillMaxWidth()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Broj pitanja", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                    Text(strings.quizQuestionCountLabel, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                     Text("${quiz.questionCount}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
                 }
                 if (quiz.durationMinutes != null) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("Vremenski limit", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                        Text(strings.quizTimeLimitLabel, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Icon(Icons.Outlined.Timer, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(14.dp))
-                            Text("${quiz.durationMinutes} min", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
+                            Text(strings.quizMinutesFormat(quiz.durationMinutes), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
                         }
                     }
                 }
                 if (quiz.maxAttempts > 0) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Dozvoljeni pokušaji", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+                        Text(strings.quizMaxAttemptsLabel, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                         Text("${quiz.maxAttempts}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
                     }
                 }
@@ -351,14 +354,14 @@ private fun QuizStartSheet(quiz: QuizSummary, onCancel: () -> Unit, onConfirm: (
         }
 
         Text(
-            "Nakon pokretanja kviz odmah počinje. Uveri se da si spreman/na pre nego što nastaviš.",
+            strings.quizStartWarning,
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textMuted,
         )
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            GlassGhostButton(text = "Odustani", onClick = onCancel, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
-            GlassButton(text = "Pokreni", onClick = onConfirm, icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
+            GlassGhostButton(text = strings.actionCancel, onClick = onCancel, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
+            GlassButton(text = strings.quizStartAction, onClick = onConfirm, icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))
         }
     }
 }

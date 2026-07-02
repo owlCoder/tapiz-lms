@@ -355,5 +355,9 @@
     "ATTENDANCES_BULK_ADDED_withDuplicates": "Dodato {{added}} prisustva, {{duplicates}} već evidentirano.",
     "STUDENTS_BULK_ENROLLED": "Upisano {{enrolled}} studenata.",
     "STUDENTS_BULK_ENROLLED_withDuplicates": "Upisano {{enrolled}} studenata, {{duplicates}} već upisano."
+  },
+  "a11y": {
+    "toggleTheme": "Promeni temu",
+    "legalNavigation": "Navigacija kroz pravna dokumenta"
   }
 }

@@ -1,5 +1,7 @@
 package rs.tapizlabs.lms.admin.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +11,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -50,6 +57,14 @@ fun RoundedBarChart(
     val primaryColor = AppColors.primary
     val secondaryColor = AppColors.hero
 
+    var animationStarted by remember(entries) { mutableStateOf(false) }
+    val progress by animateFloatAsState(
+        targetValue = if (animationStarted) 1f else 0f,
+        animationSpec = tween(durationMillis = 700),
+        label = "barProgress",
+    )
+    LaunchedEffect(entries) { animationStarted = true }
+
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().height(barHeight),
@@ -63,8 +78,8 @@ fun RoundedBarChart(
                     Canvas(modifier = Modifier.fillMaxWidth().height(barHeight)) {
                         val gap = 4.dp.toPx()
                         val barWidth = (size.width - gap) / 2f
-                        val primaryRatio = (entry.primaryValue.toFloat() / maxValue).coerceIn(0f, 1f)
-                        val secondaryRatio = (entry.secondaryValue.toFloat() / maxValue).coerceIn(0f, 1f)
+                        val primaryRatio = (entry.primaryValue.toFloat() / maxValue).coerceIn(0f, 1f) * progress
+                        val secondaryRatio = (entry.secondaryValue.toFloat() / maxValue).coerceIn(0f, 1f) * progress
                         val corner = CornerRadius(4.dp.toPx(), 4.dp.toPx())
 
                         val primaryHeight = size.height * primaryRatio

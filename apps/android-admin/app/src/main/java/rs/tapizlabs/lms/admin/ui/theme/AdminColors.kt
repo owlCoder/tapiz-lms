@@ -6,27 +6,41 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Semantic colour set for the Tapiz Admin "dark fintech" identity — near-black
- * canvas with a rising olive-lime glow, neon-lime CTAs with near-black text,
- * dark cards, sparing magenta accent. Deliberately distinct from
- * `@tapizlabs/ui` (the shared web design system). Screens read colours via
+ * Semantic colour set for the Tapiz Admin "enterprise console" identity —
+ * near-black canvas with a rising indigo glow, indigo/violet CTAs (`#6366F1`
+ * dark / `#4F46E5` light — deliberate, authoritative admin-console tone,
+ * distinct from both the cyan/lime used elsewhere in the Tapiz ecosystem
+ * AND this app's own prior emerald-green iteration), dark cards, sparing
+ * magenta + violet-cyan secondary accents. Screens read colours via
  * [AppColors] instead of fixed top-level vals, so the whole UI reacts when
  * the theme changes. Dark is the reference/primary theme; light is a derived
- * counterpart.
+ * counterpart — critically, [onHero] flips per-theme (near-black text reads
+ * on the brighter dark-mode indigo; white text reads on the deeper light-mode
+ * indigo), unlike the prior emerald palette which kept a single near-black
+ * onHero in both themes. (Superseded neon-lime, then cyan, then emerald, on
+ * 2026-07-02.)
  */
 data class AdminColors(
     val isDark: Boolean,
     val canvas: Color,
-    /** Olive-lime tint the canvas glow gradient rises into (see AdminGlowBackground). */
+    /** Indigo tint the canvas glow gradient rises into (see AdminGlowBackground). */
     val glow: Color,
     val mintTint: Color,
     val card: Color,
     val cardAlt: Color,
     val primary: Color,
-    /** Neon-lime CTA fill. */
+    /** Indigo CTA fill. Reserved for filled button/badge backgrounds — see [accentOnSurface]
+     *  for the foreground (icon/text) use case, since [hero] itself is too low-contrast against
+     *  a light card. */
     val hero: Color,
-    /** Text/icon colour on top of [hero] — always near-black for contrast. */
+    /** Text/icon colour on top of [hero] — near-black in dark mode (bright indigo hero),
+     *  white in light mode (deeper indigo hero) since [hero] itself changes shade per theme. */
     val onHero: Color,
+    /** Accent colour for icons/text drawn directly on [card]/[canvas] (not on a [hero] fill).
+     *  Same bright indigo as [hero] in dark mode (already high-contrast against the near-black
+     *  card), but a darkened indigo shade in light mode — raw [hero] reads as washed-out on a
+     *  white card. */
+    val accentOnSurface: Color,
     val variant: Color,
     /** Sparing magenta accent (data-viz highlights, featured cards). */
     val accent: Color,
@@ -39,48 +53,56 @@ data class AdminColors(
     val border: Color,
 )
 
-// Dark (reference theme): near-black canvas, dark cards, neon lime CTAs.
+// Dark (reference theme): near-black canvas, dark cards, indigo CTAs.
 val AdminDarkColors = AdminColors(
     isDark = true,
-    canvas = Color(0xFF0B0C07),
-    glow = Color(0xFF32370F),
-    mintTint = Color(0xFF1D1F12),
-    card = Color(0xFF16170E),
-    cardAlt = Color(0xFF1F2114),
-    primary = Color(0xFFD9F62E),
-    hero = Color(0xFFD9F62E),
-    onHero = Color(0xFF101207),
-    variant = Color(0xFFF2E85A),
-    accent = Color(0xFFB3195B),
-    pill = Color(0xFF16170E),
-    textPrimary = Color(0xFFF4F5EE),
-    textSecondary = Color(0xFF98998C),
+    canvas = Color(0xFF0A0A0F),
+    glow = Color(0xFF1D1B3A),
+    mintTint = Color(0xFF19182C),
+    card = Color(0xFF15141F),
+    cardAlt = Color(0xFF1E1D2E),
+    primary = Color(0xFF6366F1),
+    hero = Color(0xFF6366F1),
+    onHero = Color(0xFF0B0A1F),
+    accentOnSurface = Color(0xFF818CF8),
+    // Cyan-violet — a cool complement to the indigo hero.
+    variant = Color(0xFF67E8F9),
+    accent = Color(0xFFD946A0),
+    pill = Color(0xFF15141F),
+    textPrimary = Color(0xFFF3F2FA),
+    textSecondary = Color(0xFF9C99B4),
     textOnDark = Color(0xFFFFFFFF),
-    textOnDarkSecondary = Color(0xFFB9BAAE),
+    textOnDarkSecondary = Color(0xFFC2BFDA),
     danger = Color(0xFFF08B76),
-    border = Color(0xFF262819),
+    border = Color(0xFF29273D),
 )
 
-// Light: derived counterpart — warm off-white canvas, white cards, same lime CTA.
+// Light: derived counterpart — cool off-white canvas, white cards, deeper indigo CTA.
 val AdminLightColors = AdminColors(
     isDark = false,
-    canvas = Color(0xFFF2F1EA),
-    glow = Color(0xFFDDE7A0),
-    mintTint = Color(0xFFEAEDD4),
+    canvas = Color(0xFFF1F0F9),
+    glow = Color(0xFFDBD9F7),
+    mintTint = Color(0xFFE7E6F8),
     card = Color(0xFFFFFFFF),
-    cardAlt = Color(0xFFF7F6F0),
-    primary = Color(0xFF1A1C0E),
-    hero = Color(0xFFD9F62E),
-    onHero = Color(0xFF101207),
-    variant = Color(0xFFF2E85A),
-    accent = Color(0xFFB3195B),
-    pill = Color(0xFF101207),
-    textPrimary = Color(0xFF15170F),
-    textSecondary = Color(0xFF6E7065),
+    cardAlt = Color(0xFFF6F5FB),
+    primary = Color(0xFF17152B),
+    // Deeper indigo than dark mode's hero — light backgrounds need a darker fill to keep
+    // sufficient contrast for white onHero text/icons (raw dark-mode #6366F1 fails against
+    // white foreground text at this weight).
+    hero = Color(0xFF4F46E5),
+    onHero = Color(0xFFFFFFFF),
+    // Darkened indigo — WCAG-legible on white, unlike the brighter hero indigo.
+    accentOnSurface = Color(0xFF4338CA),
+    // Deeper cyan-violet — the light-mode counterpart to dark's variant.
+    variant = Color(0xFF0891B2),
+    accent = Color(0xFFBE185D),
+    pill = Color(0xFF17152B),
+    textPrimary = Color(0xFF16152A),
+    textSecondary = Color(0xFF6C6A85),
     textOnDark = Color(0xFFFFFFFF),
-    textOnDarkSecondary = Color(0xFFBFD0CC),
+    textOnDarkSecondary = Color(0xFFD8D6EC),
     danger = Color(0xFFD9573F),
-    border = Color(0xFFE2E1D6),
+    border = Color(0xFFE2E0F0),
 )
 
 val LocalAdminColors = compositionLocalOf { AdminDarkColors }

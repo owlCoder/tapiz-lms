@@ -58,6 +58,7 @@ import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -77,6 +78,7 @@ fun SearchOverlay(
     val state by vm.state.collectAsStateWithLifecycle()
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
+    val strings = LocalStrings.current
 
     // Auto-focus the field (and lift the keyboard) when the overlay opens; clear
     // the query when it closes so the next open starts fresh.
@@ -131,7 +133,7 @@ fun SearchOverlay(
                         Box(Modifier.weight(1f)) {
                             if (state.query.isEmpty()) {
                                 Text(
-                                    "Pretraži predmete i materijale",
+                                    strings.searchPlaceholder,
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = AppColors.textMuted,
                                 )
@@ -154,7 +156,7 @@ fun SearchOverlay(
                                     if (state.query.isEmpty()) { keyboard?.hide(); onDismiss() } else vm.onQueryChange("")
                                 },
                             contentAlignment = Alignment.Center,
-                        ) { Icon(Icons.Outlined.Close, contentDescription = "Zatvori", tint = AppColors.textMuted, modifier = Modifier.size(16.dp)) }
+                        ) { Icon(Icons.Outlined.Close, contentDescription = strings.actionClose, tint = AppColors.textMuted, modifier = Modifier.size(16.dp)) }
                     }
 
                     Box(Modifier.fillMaxWidth().size(1.dp).background(AppColors.stroke))
@@ -170,7 +172,7 @@ fun SearchOverlay(
                         when {
                             !state.hasQuery -> item {
                                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
-                                    Text("Upiši naziv predmeta ili materijala.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                                    Text(strings.searchPromptEmpty, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                                 }
                             }
                             state.loading && state.isEmpty -> item {
@@ -179,12 +181,12 @@ fun SearchOverlay(
                             state.error != null && state.isEmpty -> Unit
                             state.isEmpty -> item {
                                 Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
-                                    EmptyState("Nema rezultata", "Ništa ne odgovara pretrazi.")
+                                    EmptyState(strings.searchNoResultsTitle, strings.searchNoResultsSubtitle)
                                 }
                             }
                             else -> {
                                 if (state.subjects.isNotEmpty()) {
-                                    item { ResultHeader("Predmeti") }
+                                    item { ResultHeader(strings.searchResultsSubjectsHeader) }
                                     items(state.subjects, key = { "s-${it.id}" }) { subject ->
                                         ResultRow(
                                             icon = Icons.AutoMirrored.Outlined.MenuBook,
@@ -196,7 +198,7 @@ fun SearchOverlay(
                                     }
                                 }
                                 if (state.materials.isNotEmpty()) {
-                                    item { ResultHeader("Materijali") }
+                                    item { ResultHeader(strings.searchResultsMaterialsHeader) }
                                     items(state.materials, key = { "m-${it.materialId}" }) { hit ->
                                         ResultRow(
                                             icon = Icons.Outlined.Description,
