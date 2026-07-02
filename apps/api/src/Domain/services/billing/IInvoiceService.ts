@@ -8,9 +8,11 @@ import type {
   VoidInvoiceDto,
 } from "../../dto/billing/invoiceDtos";
 import type { DownloadResult } from "../../ports/IFileStorageProvider";
+import type { BillingAnalyticsDto } from "../../dto/billing/billingAnalyticsDtos";
 
 export interface IInvoiceService {
   listInvoices(query?: InvoiceListQueryDto): Promise<Result<Invoice[]>>;
+  getBillingAnalytics(months: number): Promise<Result<BillingAnalyticsDto>>;
   getInvoice(id: number): Promise<Result<InvoiceWithLines>>;
   createDraft(input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;
   updateDraft(id: number, input: CreateInvoiceDraftDto, actorId: number): Promise<Result<InvoiceActionResultDto>>;

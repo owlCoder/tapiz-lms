@@ -183,7 +183,7 @@ private fun AvailableStudentRow(student: AvailableStudent, selected: Boolean, on
             modifier = Modifier
                 .size(26.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(if (selected) AppColors.primary else AppColors.surfaceSolid),
+                .background(if (selected) AppColors.primary else AppColors.cardSubtle),
             contentAlignment = Alignment.Center,
         ) {
             if (selected) Icon(Icons.Outlined.Check, contentDescription = "Izabran", tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))

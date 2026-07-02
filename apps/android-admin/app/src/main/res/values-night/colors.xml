@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark canvas (matches AdminColors.canvasDark). -->
+    <color name="window_background">#0E120F</color>
+
+    <!-- Dark splash: near-black canvas + neon-lime glyph (matches AdminDarkColors). -->
+    <color name="splash_background">#0B0C07</color>
+    <color name="splash_glyph">#D9F62E</color>
+</resources>

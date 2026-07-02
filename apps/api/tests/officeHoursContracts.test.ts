@@ -421,18 +421,31 @@ test("officeHoursMyBookings: a student gets a schema-valid list with nullable fi
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("officeHoursContractManifest: exactly 4 routes target android, all 4 are student routes", async () => {
+test("officeHoursContractManifest: all 9 routes target android (student app + apps/android-admin)", async () => {
   const { officeHoursContractManifest } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
 
   const androidRoutes = officeHoursContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
 
-  assert.equal(androidRoutes.length, 4);
+  assert.equal(androidRoutes.length, 9);
   for (const route of androidRoutes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["student"] });
+    assert.equal(route.security.type, "bearer");
   }
 });
 
-test("officeHoursContractManifest: assistant routes are typescript-only (no android target)", async () => {
+test("officeHoursContractManifest: student routes target android with student role", async () => {
+  const { officeHoursContractManifest } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
+
+  const studentRoutes = officeHoursContractManifest.routes.filter(
+    (c) => c.security.type === "bearer" && c.security.roles.includes("student"),
+  );
+
+  assert.equal(studentRoutes.length, 4);
+  for (const route of studentRoutes) {
+    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
+  }
+});
+
+test("officeHoursContractManifest: assistant routes target android too (apps/android-admin)", async () => {
   const { officeHoursContractManifest } = await import("../src/Presentation/contracts/officeHours/officeHoursContracts");
 
   const assistantRoutes = officeHoursContractManifest.routes.filter(
@@ -441,6 +454,6 @@ test("officeHoursContractManifest: assistant routes are typescript-only (no andr
 
   assert.equal(assistantRoutes.length, 5);
   for (const route of assistantRoutes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
+    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
   }
 });

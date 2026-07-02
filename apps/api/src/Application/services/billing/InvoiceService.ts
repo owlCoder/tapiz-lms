@@ -12,6 +12,7 @@ import type {
   VoidInvoiceDto,
 } from "../../../Domain/dto/billing/invoiceDtos";
 import type { IssueLicenseDto } from "../../../Domain/dto/license/licenseDtos";
+import type { BillingAnalyticsDto } from "../../../Domain/dto/billing/billingAnalyticsDtos";
 import { Ok, ErrCode, type Result } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
 import {
@@ -363,5 +364,58 @@ export class InvoiceService implements IInvoiceService {
     // PDF se ne čuva; "regeneracija" znači re-pošalji mejlom (recovery posle pada mejla).
     await this.renderAndMail(found.value);
     return Ok(found.value);
+  }
+
+  async getBillingAnalytics(months: number): Promise<Result<BillingAnalyticsDto>> {
+    const now = new Date();
+    const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (months - 1), 1));
+    const fromMonth = from.toISOString().slice(0, 10);
+    const yearStart = `${now.getUTCFullYear()}-01-01`;
+
+    const raw = await this.invoiceRepo.getRevenueAnalytics(fromMonth, 10);
+    if (!raw.ok) return raw;
+    const { months: buckets, byPlan, byBoundType, outstandingTotalMinor, outstandingCount, overdueTotalMinor, allTimePaidTotalMinor, recentPaid } = raw.value;
+
+    const currentMonthPaidMinor = buckets.at(-1)?.paidTotalMinor ?? 0;
+    const previousMonthPaidMinor = buckets.at(-2)?.paidTotalMinor ?? 0;
+    const momGrowthBps = previousMonthPaidMinor > 0
+      ? Math.round(((currentMonthPaidMinor - previousMonthPaidMinor) * 10000) / previousMonthPaidMinor)
+      : null;
+
+    const ytdBuckets = buckets.filter((b) => `${b.month}-01` >= yearStart);
+    const ytdPaidTotalMinor = ytdBuckets.reduce((sum, b) => sum + b.paidTotalMinor, 0);
+    const ytdPaidCount = ytdBuckets.reduce((sum, b) => sum + b.paidCount, 0);
+
+    return Ok({
+      currency: "RSD",
+      months: buckets,
+      byPlan: byPlan.map((r) => ({ plan: r.key, paidTotalMinor: r.paidTotalMinor, paidCount: r.paidCount })),
+      byBoundType: byBoundType.map((r) => ({
+        boundType: r.key as "faculty" | "university" | null,
+        paidTotalMinor: r.paidTotalMinor,
+        paidCount: r.paidCount,
+      })),
+      kpis: {
+        currentMonthPaidMinor,
+        previousMonthPaidMinor,
+        momGrowthBps,
+        ytdPaidTotalMinor,
+        ytdPaidCount,
+        outstandingTotalMinor,
+        outstandingCount,
+        overdueTotalMinor,
+        allTimePaidTotalMinor,
+      },
+      recentPaid: recentPaid.map((inv) => ({
+        id: inv.id,
+        number: inv.number,
+        buyerName: inv.buyerName,
+        plan: inv.plan,
+        boundType: inv.boundType,
+        totalMinor: inv.totalMinor,
+        currency: inv.currency,
+        paidAt: inv.paidAt ? new Date(inv.paidAt).toISOString() : "",
+      })),
+    });
   }
 }

@@ -11,8 +11,8 @@ import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.DocumentFolderUpdate200Response
 import rs.tapizlms.sdk.generated.models.DocumentFolderUpdateRequest
 import rs.tapizlms.sdk.generated.models.DocumentTree200Response
+import rs.tapizlms.sdk.generated.models.NewsDelete200Response
 import rs.tapizlms.sdk.generated.models.NotificationUnreadCount200Response
-import rs.tapizlms.sdk.generated.models.TodoDelete200Response
 
 interface DocumentsApi {
     /**
@@ -28,10 +28,10 @@ interface DocumentsApi {
      *  - 500: Error
      *
      * @param id 
-     * @return [TodoDelete200Response]
+     * @return [NewsDelete200Response]
      */
     @DELETE("documents/{id}")
-    suspend fun documentDelete(@Path("id") id: kotlin.Int): Response<TodoDelete200Response>
+    suspend fun documentDelete(@Path("id") id: kotlin.Int): Response<NewsDelete200Response>
 
     /**
      * DELETE document-folders/{id}
@@ -46,10 +46,10 @@ interface DocumentsApi {
      *  - 500: Error
      *
      * @param id 
-     * @return [TodoDelete200Response]
+     * @return [NewsDelete200Response]
      */
     @DELETE("document-folders/{id}")
-    suspend fun documentFolderDelete(@Path("id") id: kotlin.Int): Response<TodoDelete200Response>
+    suspend fun documentFolderDelete(@Path("id") id: kotlin.Int): Response<NewsDelete200Response>
 
     /**
      * PATCH document-folders/{id}
@@ -80,10 +80,10 @@ interface DocumentsApi {
      *  - 403: Error
      *  - 500: Error
      *
-     * @return [TodoDelete200Response]
+     * @return [NewsDelete200Response]
      */
     @POST("documents/shared/seen")
-    suspend fun documentMarkSharesSeen(): Response<TodoDelete200Response>
+    suspend fun documentMarkSharesSeen(): Response<NewsDelete200Response>
 
     /**
      * GET documents/subject/{subjectId}/tree

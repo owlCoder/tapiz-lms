@@ -9,6 +9,7 @@ import kotlinx.serialization.Serializable
 
 import rs.tapizlms.sdk.generated.models.AuthChangePasswordRequest
 import rs.tapizlms.sdk.generated.models.AuthDeactivateStudentAccountRequest
+import rs.tapizlms.sdk.generated.models.AuthGetAdminProfile200Response
 import rs.tapizlms.sdk.generated.models.AuthGetStudentProfile200Response
 import rs.tapizlms.sdk.generated.models.AuthLogin200Response
 import rs.tapizlms.sdk.generated.models.AuthLoginRequest
@@ -54,6 +55,20 @@ interface AuthApi {
      */
     @POST("auth/deactivate-student-account")
     suspend fun authDeactivateStudentAccount(@Body authDeactivateStudentAccountRequest: AuthDeactivateStudentAccountRequest): Response<AuthRegister201Response>
+
+    /**
+     * GET auth/admin-profile
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *
+     * @return [AuthGetAdminProfile200Response]
+     */
+    @GET("auth/admin-profile")
+    suspend fun authGetAdminProfile(): Response<AuthGetAdminProfile200Response>
 
     /**
      * GET auth/student-profile

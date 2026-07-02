@@ -336,7 +336,7 @@ private fun AttendanceRow(student: StudentRef, present: Boolean, onToggle: () ->
             modifier = Modifier
                 .size(26.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(if (present) AppColors.mint else AppColors.surfaceSolid),
+                .background(if (present) AppColors.mint else AppColors.cardSubtle),
             contentAlignment = Alignment.Center,
         ) {
             if (present) Icon(Icons.Outlined.Check, contentDescription = "Prisutan", tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))

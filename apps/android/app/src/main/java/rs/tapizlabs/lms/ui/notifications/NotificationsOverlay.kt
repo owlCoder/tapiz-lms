@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.NotificationsNone
@@ -46,7 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.data.model.Notification
-import rs.tapizlabs.lms.ui.components.CircleIconButton
+import rs.tapizlabs.lms.ui.components.BackArrowButton
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.ErrorBanner
@@ -97,7 +96,7 @@ fun NotificationsOverlay(
                         .fillMaxWidth()
                         .fillMaxHeight(0.82f)
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                        .background(AppColors.surfaceSolid)
+                        .background(AppColors.card)
                         .clickableNoRipple { /* consume taps inside the sheet */ },
                 ) {
                     // Header: back arrow + title + "mark all read". No drag handle —
@@ -108,7 +107,7 @@ fun NotificationsOverlay(
                         modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        CircleIconButton(Icons.Outlined.ChevronLeft, onDismiss, contentDescription = "Nazad")
+                        BackArrowButton(onDismiss)
                         Spacer(Modifier.size(12.dp))
                         Text(
                             "Obaveštenja",

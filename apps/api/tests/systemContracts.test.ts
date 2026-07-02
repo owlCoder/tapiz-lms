@@ -404,12 +404,15 @@ test("systemContracts: maintenance mutation routes are super_admin-only, status 
   assert.deepEqual(byId.maintenanceStop?.security, { type: "bearer", roles: ["super_admin"] });
 });
 
-test("systemContracts: all system routes are typescript-only (no Android consumer)", async () => {
+test("systemContracts: health stays typescript-only; all 3 maintenance routes are now Android-targeted", async () => {
   const { healthContractManifest, maintenanceContractManifest } = await import(
     "../src/Presentation/contracts/system/systemContracts"
   );
 
-  for (const route of [...healthContractManifest.routes, ...maintenanceContractManifest.routes]) {
+  for (const route of healthContractManifest.routes) {
     assert.deepEqual(route.clientTargets, ["typescript"]);
+  }
+  for (const route of maintenanceContractManifest.routes) {
+    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
   }
 });

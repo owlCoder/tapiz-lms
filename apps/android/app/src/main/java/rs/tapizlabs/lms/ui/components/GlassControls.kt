@@ -123,7 +123,7 @@ fun GlassGhostButton(
             .alpha(if (enabled) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
-            .background(AppColors.surfaceSolid)
+            .background(AppColors.cardSubtle)
             .border(1.dp, AppColors.stroke, shape)
             .then(clickable),
         contentAlignment = Alignment.Center,

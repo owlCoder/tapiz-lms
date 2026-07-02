@@ -66,7 +66,7 @@ val webService = apiClient.createWebservice(TodosApi::class.java)
 val id : kotlin.Int = 56 // kotlin.Int | 
 
 launch(Dispatchers.IO) {
-    val result : TodoDelete200Response = webService.todoDelete(id)
+    val result : NewsDelete200Response = webService.todoDelete(id)
 }
 ```
 
@@ -77,7 +77,7 @@ launch(Dispatchers.IO) {
 
 ### Return type
 
-[**TodoDelete200Response**](TodoDelete200Response.md)
+[**NewsDelete200Response**](NewsDelete200Response.md)
 
 ### Authorization
 

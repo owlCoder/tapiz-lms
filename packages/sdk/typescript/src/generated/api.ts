@@ -16,6 +16,7 @@
 
 export * from './api/activity-log-api';
 export * from './api/admin-api';
+export * from './api/admin-user-api';
 export * from './api/assistants-api';
 export * from './api/attendance-api';
 export * from './api/audit-api';
@@ -28,12 +29,14 @@ export * from './api/forms-api';
 export * from './api/institutions-api';
 export * from './api/knowledge-api';
 export * from './api/license-api';
+export * from './api/license-admin-api';
 export * from './api/materials-api';
 export * from './api/news-api';
 export * from './api/notifications-api';
 export * from './api/oauth-api';
 export * from './api/office-hours-api';
 export * from './api/plan-api';
+export * from './api/plan-admin-api';
 export * from './api/posts-api';
 export * from './api/reports-api';
 export * from './api/scoresheet-api';

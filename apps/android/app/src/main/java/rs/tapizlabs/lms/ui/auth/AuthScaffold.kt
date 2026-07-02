@@ -71,12 +71,13 @@ internal fun AuthScaffold(
             ) {
                 Column(
                     modifier = Modifier
-                        .widthIn(max = 460.dp)
+                        .widthIn(max = 420.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    TapizLogo(size = 56.dp)
+                    // Boards renders its bare cyan mark here (no tile) — mirror that.
+                    TapizLogo(size = 44.dp, tile = false)
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
                         title,
@@ -90,7 +91,7 @@ internal fun AuthScaffold(
                     Text(
                         subtitle,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = AppColors.textSecondary,
+                        color = AppColors.textMuted,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

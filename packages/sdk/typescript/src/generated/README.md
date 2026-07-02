@@ -69,6 +69,28 @@ Class | Method | HTTP request | Description
 *AdminApi* | [**adminInstitutionUpdateDepartment**](docs/AdminApi.md#admininstitutionupdatedepartment) | **PATCH** /institutions/admin/departments/{id} | 
 *AdminApi* | [**adminInstitutionUpdateFaculty**](docs/AdminApi.md#admininstitutionupdatefaculty) | **PATCH** /institutions/admin/faculties/{id} | 
 *AdminApi* | [**adminInstitutionUpdateUniversity**](docs/AdminApi.md#admininstitutionupdateuniversity) | **PATCH** /institutions/admin/universities/{id} | 
+*AdminUserApi* | [**adminUserActivateAssistant**](docs/AdminUserApi.md#adminuseractivateassistant) | **PATCH** /admin/assistants/{id}/activate | 
+*AdminUserApi* | [**adminUserActivateManager**](docs/AdminUserApi.md#adminuseractivatemanager) | **PATCH** /admin/faculty-managers/{id}/activate | 
+*AdminUserApi* | [**adminUserActivateStudent**](docs/AdminUserApi.md#adminuseractivatestudent) | **PATCH** /admin/students/{id}/activate | 
+*AdminUserApi* | [**adminUserCreateManager**](docs/AdminUserApi.md#adminusercreatemanager) | **POST** /admin/faculty-managers | 
+*AdminUserApi* | [**adminUserCreateUniversity**](docs/AdminUserApi.md#adminusercreateuniversity) | **POST** /admin/universities | 
+*AdminUserApi* | [**adminUserDeleteFacultyLogo**](docs/AdminUserApi.md#adminuserdeletefacultylogo) | **DELETE** /admin/faculties/{id}/logo | 
+*AdminUserApi* | [**adminUserDeleteManager**](docs/AdminUserApi.md#adminuserdeletemanager) | **DELETE** /admin/faculty-managers/{id} | 
+*AdminUserApi* | [**adminUserDeleteUniversity**](docs/AdminUserApi.md#adminuserdeleteuniversity) | **DELETE** /admin/universities/{id} | 
+*AdminUserApi* | [**adminUserGetAssistant**](docs/AdminUserApi.md#adminusergetassistant) | **GET** /admin/assistants/{id} | 
+*AdminUserApi* | [**adminUserGetManagersByFaculty**](docs/AdminUserApi.md#adminusergetmanagersbyfaculty) | **GET** /admin/faculties/{facId}/managers | 
+*AdminUserApi* | [**adminUserGetUniversity**](docs/AdminUserApi.md#adminusergetuniversity) | **GET** /admin/universities/{id} | 
+*AdminUserApi* | [**adminUserListAssistants**](docs/AdminUserApi.md#adminuserlistassistants) | **GET** /admin/assistants | 
+*AdminUserApi* | [**adminUserListFaculties**](docs/AdminUserApi.md#adminuserlistfaculties) | **GET** /admin/faculties | 
+*AdminUserApi* | [**adminUserListManagers**](docs/AdminUserApi.md#adminuserlistmanagers) | **GET** /admin/faculty-managers | 
+*AdminUserApi* | [**adminUserListStudents**](docs/AdminUserApi.md#adminuserliststudents) | **GET** /admin/students | 
+*AdminUserApi* | [**adminUserListUniversities**](docs/AdminUserApi.md#adminuserlistuniversities) | **GET** /admin/universities | 
+*AdminUserApi* | [**adminUserResetManagerPassword**](docs/AdminUserApi.md#adminuserresetmanagerpassword) | **POST** /admin/faculty-managers/{id}/reset-password | 
+*AdminUserApi* | [**adminUserUpdateAssistantInstitution**](docs/AdminUserApi.md#adminuserupdateassistantinstitution) | **PATCH** /admin/assistants/{id}/institution | 
+*AdminUserApi* | [**adminUserUpdateManager**](docs/AdminUserApi.md#adminuserupdatemanager) | **PATCH** /admin/faculty-managers/{id} | 
+*AdminUserApi* | [**adminUserUpdateStudentFaculty**](docs/AdminUserApi.md#adminuserupdatestudentfaculty) | **PATCH** /admin/students/{id}/faculty | 
+*AdminUserApi* | [**adminUserUpdateUniversity**](docs/AdminUserApi.md#adminuserupdateuniversity) | **PATCH** /admin/universities/{id} | 
+*AdminUserApi* | [**adminUserUploadFacultyLogo**](docs/AdminUserApi.md#adminuseruploadfacultylogo) | **POST** /admin/faculties/{id}/logo | 
 *AssistantsApi* | [**assistantGetAll**](docs/AssistantsApi.md#assistantgetall) | **GET** /assistants | 
 *AssistantsApi* | [**assistantUpdateMyInstitution**](docs/AssistantsApi.md#assistantupdatemyinstitution) | **PATCH** /assistants/me/institution | 
 *AttendanceApi* | [**attendanceAll**](docs/AttendanceApi.md#attendanceall) | **GET** /attendance/all | 
@@ -102,6 +124,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**authUpdateAssistantProfile**](docs/AuthApi.md#authupdateassistantprofile) | **PATCH** /auth/assistant-profile | 
 *AuthApi* | [**authUpdateStudentProfile**](docs/AuthApi.md#authupdatestudentprofile) | **PATCH** /auth/student-profile | 
 *AuthApi* | [**authVerify2fa**](docs/AuthApi.md#authverify2fa) | **POST** /auth/verify-2fa | 
+*BillingApi* | [**billingAnalytics**](docs/BillingApi.md#billinganalytics) | **GET** /admin/billing/analytics | 
 *BillingApi* | [**billingCreateDraft**](docs/BillingApi.md#billingcreatedraft) | **POST** /admin/billing | 
 *BillingApi* | [**billingGet**](docs/BillingApi.md#billingget) | **GET** /admin/billing/{id} | 
 *BillingApi* | [**billingIssue**](docs/BillingApi.md#billingissue) | **POST** /admin/billing/{id}/issue | 
@@ -243,6 +266,16 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeTagUpdate**](docs/KnowledgeApi.md#knowledgetagupdate) | **PATCH** /knowledge/tags/{tagId} | 
 *LicenseApi* | [**licenseActivate**](docs/LicenseApi.md#licenseactivate) | **POST** /licenses/activate | 
 *LicenseApi* | [**licenseCurrent**](docs/LicenseApi.md#licensecurrent) | **GET** /licenses/current | 
+*LicenseAdminApi* | [**licenseAdminActivate**](docs/LicenseAdminApi.md#licenseadminactivate) | **POST** /admin/licenses/activate | 
+*LicenseAdminApi* | [**licenseAdminDeactivate**](docs/LicenseAdminApi.md#licenseadmindeactivate) | **POST** /admin/licenses/{id}/deactivate | 
+*LicenseAdminApi* | [**licenseAdminExtend**](docs/LicenseAdminApi.md#licenseadminextend) | **POST** /admin/licenses/{id}/extend | 
+*LicenseAdminApi* | [**licenseAdminGet**](docs/LicenseAdminApi.md#licenseadminget) | **GET** /admin/licenses/{id} | 
+*LicenseAdminApi* | [**licenseAdminIssue**](docs/LicenseAdminApi.md#licenseadminissue) | **POST** /admin/licenses | 
+*LicenseAdminApi* | [**licenseAdminList**](docs/LicenseAdminApi.md#licenseadminlist) | **GET** /admin/licenses | 
+*LicenseAdminApi* | [**licenseAdminReactivate**](docs/LicenseAdminApi.md#licenseadminreactivate) | **POST** /admin/licenses/{id}/reactivate | 
+*LicenseAdminApi* | [**licenseAdminRevoke**](docs/LicenseAdminApi.md#licenseadminrevoke) | **POST** /admin/licenses/{id}/revoke | 
+*LicenseAdminApi* | [**licenseAdminSend**](docs/LicenseAdminApi.md#licenseadminsend) | **POST** /admin/licenses/{id}/send | 
+*LicenseAdminApi* | [**licenseAdminUpgrade**](docs/LicenseAdminApi.md#licenseadminupgrade) | **POST** /admin/licenses/{id}/upgrade | 
 *MaterialsApi* | [**materialCreate**](docs/MaterialsApi.md#materialcreate) | **POST** /materials/subject/{subjectId} | 
 *MaterialsApi* | [**materialCreatePublicToken**](docs/MaterialsApi.md#materialcreatepublictoken) | **POST** /materials/{id}/public-token | 
 *MaterialsApi* | [**materialDelete**](docs/MaterialsApi.md#materialdelete) | **DELETE** /materials/{id} | 
@@ -280,6 +313,10 @@ Class | Method | HTTP request | Description
 *OfficeHoursApi* | [**officeHoursSlotBookings**](docs/OfficeHoursApi.md#officehoursslotbookings) | **GET** /office-hours/slots/{slotId}/bookings | 
 *OfficeHoursApi* | [**officeHoursUpdateSlot**](docs/OfficeHoursApi.md#officehoursupdateslot) | **PATCH** /office-hours/slots/{slotId} | 
 *PlanApi* | [**planCatalog**](docs/PlanApi.md#plancatalog) | **GET** /plans/catalog | 
+*PlanAdminApi* | [**planAdminCreate**](docs/PlanAdminApi.md#planadmincreate) | **POST** /admin/plans | 
+*PlanAdminApi* | [**planAdminGet**](docs/PlanAdminApi.md#planadminget) | **GET** /admin/plans/{id} | 
+*PlanAdminApi* | [**planAdminList**](docs/PlanAdminApi.md#planadminlist) | **GET** /admin/plans | 
+*PlanAdminApi* | [**planAdminUpdate**](docs/PlanAdminApi.md#planadminupdate) | **PUT** /admin/plans/{id} | 
 *PostsApi* | [**postAttachmentDownload**](docs/PostsApi.md#postattachmentdownload) | **GET** /posts/attachments/{attachmentId}/download | 
 *PostsApi* | [**postCreate**](docs/PostsApi.md#postcreate) | **POST** /posts/subject/{subjectId} | 
 *PostsApi* | [**postDelete**](docs/PostsApi.md#postdelete) | **DELETE** /posts/{id} | 
@@ -342,6 +379,7 @@ Class | Method | HTTP request | Description
 *SubjectsApi* | [**subjectGetMy**](docs/SubjectsApi.md#subjectgetmy) | **GET** /subjects/my | 
 *SubjectsApi* | [**subjectGetMyInactive**](docs/SubjectsApi.md#subjectgetmyinactive) | **GET** /subjects/my/inactive | 
 *SubjectsApi* | [**subjectGetStudents**](docs/SubjectsApi.md#subjectgetstudents) | **GET** /subjects/{id}/students | 
+*SubjectsApi* | [**subjectGetStudentsPaged**](docs/SubjectsApi.md#subjectgetstudentspaged) | **GET** /subjects/{id}/students/paged | 
 *SubjectsApi* | [**subjectRemoveAssistant**](docs/SubjectsApi.md#subjectremoveassistant) | **DELETE** /subjects/{id}/assistants/{assistantId} | 
 *SubjectsApi* | [**subjectReorder**](docs/SubjectsApi.md#subjectreorder) | **PATCH** /subjects/reorder | 
 *SubjectsApi* | [**subjectSelfEnroll**](docs/SubjectsApi.md#subjectselfenroll) | **POST** /subjects/{id}/self-enroll | 
@@ -371,6 +409,19 @@ Class | Method | HTTP request | Description
  - [AdminInstitutionUpdateDepartmentRequest](docs/AdminInstitutionUpdateDepartmentRequest.md)
  - [AdminInstitutionUpdateFacultyRequest](docs/AdminInstitutionUpdateFacultyRequest.md)
  - [AdminInstitutionUpdateUniversityRequest](docs/AdminInstitutionUpdateUniversityRequest.md)
+ - [AdminUserCreateManagerRequest](docs/AdminUserCreateManagerRequest.md)
+ - [AdminUserCreateUniversityRequest](docs/AdminUserCreateUniversityRequest.md)
+ - [AdminUserGetAssistant200Response](docs/AdminUserGetAssistant200Response.md)
+ - [AdminUserGetUniversity200Response](docs/AdminUserGetUniversity200Response.md)
+ - [AdminUserListAssistants200Response](docs/AdminUserListAssistants200Response.md)
+ - [AdminUserListAssistants200ResponseDataInner](docs/AdminUserListAssistants200ResponseDataInner.md)
+ - [AdminUserListManagers200ResponseInner](docs/AdminUserListManagers200ResponseInner.md)
+ - [AdminUserListStudents200Response](docs/AdminUserListStudents200Response.md)
+ - [AdminUserResetManagerPassword200Response](docs/AdminUserResetManagerPassword200Response.md)
+ - [AdminUserUpdateManagerRequest](docs/AdminUserUpdateManagerRequest.md)
+ - [AdminUserUpdateStudentFacultyRequest](docs/AdminUserUpdateStudentFacultyRequest.md)
+ - [AdminUserUpdateUniversityRequest](docs/AdminUserUpdateUniversityRequest.md)
+ - [AdminUserUploadFacultyLogoRequest](docs/AdminUserUploadFacultyLogoRequest.md)
  - [AssistantGetAll200ResponseInner](docs/AssistantGetAll200ResponseInner.md)
  - [AssistantUpdateMyInstitutionRequest](docs/AssistantUpdateMyInstitutionRequest.md)
  - [AttendanceAll200Response](docs/AttendanceAll200Response.md)
@@ -425,6 +476,12 @@ Class | Method | HTTP request | Description
  - [AuthUpdateAssistantProfileRequestEmail](docs/AuthUpdateAssistantProfileRequestEmail.md)
  - [AuthUpdateStudentProfileRequest](docs/AuthUpdateStudentProfileRequest.md)
  - [AuthVerify2faRequest](docs/AuthVerify2faRequest.md)
+ - [BillingAnalytics200Response](docs/BillingAnalytics200Response.md)
+ - [BillingAnalytics200ResponseByBoundTypeInner](docs/BillingAnalytics200ResponseByBoundTypeInner.md)
+ - [BillingAnalytics200ResponseByPlanInner](docs/BillingAnalytics200ResponseByPlanInner.md)
+ - [BillingAnalytics200ResponseKpis](docs/BillingAnalytics200ResponseKpis.md)
+ - [BillingAnalytics200ResponseMonthsInner](docs/BillingAnalytics200ResponseMonthsInner.md)
+ - [BillingAnalytics200ResponseRecentPaidInner](docs/BillingAnalytics200ResponseRecentPaidInner.md)
  - [BillingCreateDraft201Response](docs/BillingCreateDraft201Response.md)
  - [BillingCreateDraftRequest](docs/BillingCreateDraftRequest.md)
  - [BillingCreateDraftRequestLinesInner](docs/BillingCreateDraftRequestLinesInner.md)
@@ -564,6 +621,11 @@ Class | Method | HTTP request | Description
  - [LicenseActivate200Response](docs/LicenseActivate200Response.md)
  - [LicenseActivate200ResponseLicense](docs/LicenseActivate200ResponseLicense.md)
  - [LicenseActivateRequest](docs/LicenseActivateRequest.md)
+ - [LicenseAdminActivateRequest](docs/LicenseAdminActivateRequest.md)
+ - [LicenseAdminExtendRequest](docs/LicenseAdminExtendRequest.md)
+ - [LicenseAdminIssueRequest](docs/LicenseAdminIssueRequest.md)
+ - [LicenseAdminRevokeRequest](docs/LicenseAdminRevokeRequest.md)
+ - [LicenseAdminSendRequest](docs/LicenseAdminSendRequest.md)
  - [LicenseCurrent200Response](docs/LicenseCurrent200Response.md)
  - [MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
  - [MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
@@ -599,6 +661,9 @@ Class | Method | HTTP request | Description
  - [OfficeHoursCreateSlotRequest](docs/OfficeHoursCreateSlotRequest.md)
  - [OfficeHoursListSlots200ResponseInner](docs/OfficeHoursListSlots200ResponseInner.md)
  - [OfficeHoursSlotBookings200ResponseInner](docs/OfficeHoursSlotBookings200ResponseInner.md)
+ - [PlanAdminCreateRequest](docs/PlanAdminCreateRequest.md)
+ - [PlanAdminList200ResponseInner](docs/PlanAdminList200ResponseInner.md)
+ - [PlanAdminUpdateRequest](docs/PlanAdminUpdateRequest.md)
  - [PlanCatalog200Response](docs/PlanCatalog200Response.md)
  - [PlanCatalog200ResponseLimitsValue](docs/PlanCatalog200ResponseLimitsValue.md)
  - [PostAttachmentDownload200Response](docs/PostAttachmentDownload200Response.md)
@@ -673,6 +738,7 @@ Class | Method | HTTP request | Description
  - [SubjectGetAvailableStudents200ResponseDataInner](docs/SubjectGetAvailableStudents200ResponseDataInner.md)
  - [SubjectGetStudents200ResponseInner](docs/SubjectGetStudents200ResponseInner.md)
  - [SubjectGetStudents200ResponseInnerStudent](docs/SubjectGetStudents200ResponseInnerStudent.md)
+ - [SubjectGetStudentsPaged200Response](docs/SubjectGetStudentsPaged200Response.md)
  - [SubjectReorderRequest](docs/SubjectReorderRequest.md)
  - [SubjectUpdateRequest](docs/SubjectUpdateRequest.md)
  - [TodoCreateRequest](docs/TodoCreateRequest.md)

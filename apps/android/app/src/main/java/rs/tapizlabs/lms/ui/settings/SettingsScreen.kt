@@ -64,7 +64,7 @@ fun SettingsScreen(
             SettingsNavRow(
                 icon = Icons.Outlined.QrCodeScanner,
                 title = "Skeniraj QR kod za prijavu",
-                subtitle = "Prijavi se na tapiz.site skeniranjem koda",
+                subtitle = "Prijavi se na drugi uređaj",
                 onClick = onScanLogin,
             )
         }

@@ -4,6 +4,7 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**billingAnalytics**](#billinganalytics) | **GET** /admin/billing/analytics | |
 |[**billingCreateDraft**](#billingcreatedraft) | **POST** /admin/billing | |
 |[**billingGet**](#billingget) | **GET** /admin/billing/{id} | |
 |[**billingIssue**](#billingissue) | **POST** /admin/billing/{id}/issue | |
@@ -13,6 +14,60 @@ All URIs are relative to */api*
 |[**billingRegeneratePdf**](#billingregeneratepdf) | **POST** /admin/billing/{id}/regenerate-pdf | |
 |[**billingUpdateDraft**](#billingupdatedraft) | **PUT** /admin/billing/{id} | |
 |[**billingVoid**](#billingvoid) | **POST** /admin/billing/{id}/void | |
+
+# **billingAnalytics**
+> BillingAnalytics200Response billingAnalytics()
+
+
+### Example
+
+```typescript
+import {
+    BillingApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new BillingApi(configuration);
+
+let months: number; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.billingAnalytics(
+    months
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **months** | [**number**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**BillingAnalytics200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **billingCreateDraft**
 > BillingCreateDraft201Response billingCreateDraft(billingCreateDraftRequest)

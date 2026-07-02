@@ -8,12 +8,12 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
+import rs.tapizlms.sdk.generated.models.NewsDelete200Response
 import rs.tapizlms.sdk.generated.models.ScoreSheetGet200Response
 import rs.tapizlms.sdk.generated.models.ScoreSheetList200ResponseInner
 import rs.tapizlms.sdk.generated.models.ScoreSheetSetCellRequest
 import rs.tapizlms.sdk.generated.models.ScoreSheetStudentSheet200Response
 import rs.tapizlms.sdk.generated.models.ScoreSheetStudentSubjects200ResponseInner
-import rs.tapizlms.sdk.generated.models.TodoDelete200Response
 
 interface ScoresheetApi {
     /**
@@ -66,10 +66,10 @@ interface ScoresheetApi {
      *  - 500: Error
      *
      * @param scoreSheetSetCellRequest 
-     * @return [TodoDelete200Response]
+     * @return [NewsDelete200Response]
      */
     @PUT("score-sheets/cells")
-    suspend fun scoreSheetSetCell(@Body scoreSheetSetCellRequest: ScoreSheetSetCellRequest): Response<TodoDelete200Response>
+    suspend fun scoreSheetSetCell(@Body scoreSheetSetCellRequest: ScoreSheetSetCellRequest): Response<NewsDelete200Response>
 
     /**
      * GET score-sheets/student/sheet/{sheetId}

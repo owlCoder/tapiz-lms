@@ -22,8 +22,8 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "3.0.7"
+        versionCode = 23
+        versionName = "3.0.14"
 
         // API base URL — INTENTIONALLY pointed at the dev API for the internal test
         // track (forms CRUD, sessions-by-type, QR overlay polish). This build is NOT
@@ -47,6 +47,10 @@ android {
         }
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
+            // Release builds ALWAYS target the production API, regardless of the
+            // dev URL in defaultConfig (which serves debug/internal-test builds).
+            buildConfigField("String", "API_BASE_URL", "\"https://api.tapiz.site/api/\"")
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -76,7 +80,7 @@ android {
 dependencies {
     implementation(project(":sdk-android"))
 
-    val composeBom = platform("androidx.compose:compose-bom:2024.10.01")
+    val composeBom = platform("androidx.compose:compose-bom:2025.06.01")
     implementation(composeBom)
 
     // Compose
@@ -84,10 +88,10 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
-    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
-    implementation("androidx.navigation:navigation-compose:2.8.4")
+    implementation("androidx.navigation:navigation-compose:2.8.9")
     // Selective iOS-style backdrop blur for pinned headers and bottom chrome.
     implementation("dev.chrisbanes.haze:haze:1.2.2")
 

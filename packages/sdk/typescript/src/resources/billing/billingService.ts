@@ -1,27 +1,37 @@
 import apiClient from "../../client/apiClient";
+import { billingApi } from "../../client/generatedApi";
 import { getTapizSdkConfig } from "../../config/sdkConfig";
 import type {
   CreateInvoiceDraftPayload, InvoiceActionResult, InvoiceDto, InvoiceListParams,
   InvoiceWithLinesDto, MarkInvoicePaidPayload, UpdateInvoiceDraftPayload, VoidInvoicePayload,
 } from "../../contracts/billing/models/invoiceModels";
 
+/**
+ * Delegates to the generated `BillingApi` client (RouteContract migration, Phase 16 + the
+ * `billingAnalytics` addition), unwrapping `.data` since these historically returned the bare
+ * payload, not the raw AxiosResponse. Public method names/signatures are unchanged so existing
+ * `apps/web` consumers need no changes. `billingPdf` stays on a raw `apiClient` blob request —
+ * it's `typescript`-only in `clientTargets` and the generated client's `File` return type isn't
+ * a better fit than the existing blob-download flow.
+ */
 export const billingService = {
   list: (params?: InvoiceListParams) =>
-    apiClient.get<InvoiceDto[]>("/admin/billing", { params }).then((r) => r.data),
+    billingApi.billingList(params?.status, params?.licenseId, params?.boundType, params?.boundId, params?.year, params?.search)
+      .then((r) => r.data as InvoiceDto[]),
   get: (id: number) =>
-    apiClient.get<InvoiceWithLinesDto>(`/admin/billing/${id}`).then((r) => r.data),
+    billingApi.billingGet(id).then((r) => r.data as InvoiceWithLinesDto),
   createDraft: (payload: CreateInvoiceDraftPayload) =>
-    apiClient.post<InvoiceActionResult>("/admin/billing", payload).then((r) => r.data),
+    billingApi.billingCreateDraft(payload as Parameters<typeof billingApi.billingCreateDraft>[0]).then((r) => r.data as unknown as InvoiceActionResult),
   updateDraft: (id: number, payload: UpdateInvoiceDraftPayload) =>
-    apiClient.put<InvoiceActionResult>(`/admin/billing/${id}`, payload).then((r) => r.data),
+    billingApi.billingUpdateDraft(id, payload as Parameters<typeof billingApi.billingUpdateDraft>[1]).then((r) => r.data as unknown as InvoiceActionResult),
   issue: (id: number) =>
-    apiClient.post<InvoiceActionResult>(`/admin/billing/${id}/issue`, {}).then((r) => r.data),
+    billingApi.billingIssue(id).then((r) => r.data as unknown as InvoiceActionResult),
   markPaid: (id: number, payload: MarkInvoicePaidPayload) =>
-    apiClient.post<InvoiceActionResult>(`/admin/billing/${id}/mark-paid`, payload).then((r) => r.data),
+    billingApi.billingMarkPaid(id, payload).then((r) => r.data as unknown as InvoiceActionResult),
   void: (id: number, payload: VoidInvoicePayload) =>
-    apiClient.post<InvoiceActionResult>(`/admin/billing/${id}/void`, payload).then((r) => r.data),
+    billingApi.billingVoid(id, payload).then((r) => r.data as unknown as InvoiceActionResult),
   regeneratePdf: (id: number) =>
-    apiClient.post<InvoiceDto>(`/admin/billing/${id}/regenerate-pdf`, {}).then((r) => r.data),
+    billingApi.billingRegeneratePdf(id).then((r) => r.data as unknown as InvoiceDto),
 
   /** Download sačuvanog PDF-a kroz rest-api (auth-protected). */
   async downloadPdf(id: number, number?: string | null): Promise<void> {

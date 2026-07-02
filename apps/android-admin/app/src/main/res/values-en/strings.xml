@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">Tapiz Admin</string>
+
+    <!-- Auth: login -->
+    <string name="auth_title">Tapiz Admin</string>
+    <string name="auth_login_subtitle">Sign in to your administrator account</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_login_button">Sign in</string>
+    <string name="auth_error_missing_credentials">Enter your email and password.</string>
+    <string name="auth_error_role_rejected">This app is for super administrators only.</string>
+    <string name="auth_error_network">No connection to the server. Check your internet connection.</string>
+    <string name="auth_error_unexpected">Something went wrong. Please try again.</string>
+    <string name="auth_error_unexpected_response">Unexpected server response.</string>
+    <string name="auth_error_401">Incorrect email or password.</string>
+    <string name="auth_error_403">You don\'t have access to this resource.</string>
+    <string name="auth_error_404">No account found with those details.</string>
+    <string name="auth_error_409">The code is incorrect or has expired. Request a new one and try again.</string>
+    <string name="auth_error_5xx">Server error. Please try again.</string>
+    <string name="auth_error_generic_code">Request failed (%1$d).</string>
+
+    <!-- Auth: TOTP verify -->
+    <string name="auth_totp_verify_title">Two-factor sign-in</string>
+    <string name="auth_totp_verify_subtitle">Enter the code from your authenticator app.</string>
+    <string name="auth_totp_code_label">Code</string>
+    <string name="auth_totp_confirm_button">Confirm</string>
+    <string name="auth_error_missing_totp_code">Enter the code from your authenticator app.</string>
+
+    <!-- Auth: TOTP setup -->
+    <string name="auth_totp_setup_title">Set up two-factor sign-in</string>
+    <string name="auth_totp_setup_subtitle">This is required on first sign-in. Scan the QR code with an authenticator app (e.g. Google Authenticator).</string>
+    <string name="auth_totp_setup_qr_description">QR code for two-factor sign-in setup</string>
+    <string name="auth_totp_setup_manual_key_hint">Or enter the key manually:</string>
+    <string name="auth_totp_setup_code_label">Enter the code from your authenticator app</string>
+    <string name="auth_error_session_expired">Session expired. Please start over.</string>
+
+    <!-- Auth: recovery codes -->
+    <string name="auth_recovery_title">Recovery codes</string>
+    <string name="auth_recovery_subtitle">Save these codes somewhere safe. Each one can be used once instead of your authenticator code if you lose access to your device. They won\'t be shown again.</string>
+    <string name="auth_recovery_copy_all">Copy all</string>
+    <string name="auth_recovery_saved_checkbox">I\'ve saved my codes</string>
+    <string name="auth_recovery_continue_button">Continue</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_page1_title">Analytics and revenue</string>
+    <string name="onboarding_page1_description">Track monthly revenue, issued and paid invoices in one place.</string>
+    <string name="onboarding_page2_title">Licenses and invoices</string>
+    <string name="onboarding_page2_description">Issue, renew, or revoke licenses and manage billing.</string>
+    <string name="onboarding_page3_title">Platform management</string>
+    <string name="onboarding_page3_description">Institutions, users, news, and system maintenance — all within reach.</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_tag_analytics">Analytics</string>
+    <string name="onboarding_tag_licenses">Licenses</string>
+    <string name="onboarding_tag_control">Control</string>
+    <string name="onboarding_lang_sr">SRP</string>
+    <string name="onboarding_lang_en">ENG</string>
+    <string name="onboarding_language_label">Language</string>
+    <string name="onboarding_language_title">Choose your language</string>
+    <string name="onboarding_language_subtitle">The app is available in Serbian and English. You can change this later in Profile.</string>
+    <string name="onboarding_language_continue">Continue</string>
+    <string name="onboarding_terms_back">Back</string>
+    <string name="onboarding_terms_accept">I accept</string>
+    <string name="onboarding_privacy_link">Privacy Policy</string>
+</resources>

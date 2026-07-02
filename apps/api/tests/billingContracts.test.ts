@@ -80,6 +80,33 @@ const sampleInvoiceWithLines: InvoiceWithLines = {
   ],
 };
 
+const sampleAnalytics = {
+  currency: "RSD",
+  months: [
+    { month: "2026-05", paidTotalMinor: 500000, paidCount: 2, issuedTotalMinor: 600000, issuedCount: 3 },
+    { month: "2026-06", paidTotalMinor: 700000, paidCount: 3, issuedTotalMinor: 700000, issuedCount: 3 },
+  ],
+  byPlan: [{ plan: "pro", paidTotalMinor: 700000, paidCount: 3 }],
+  byBoundType: [{ boundType: "faculty" as const, paidTotalMinor: 700000, paidCount: 3 }],
+  kpis: {
+    currentMonthPaidMinor: 700000,
+    previousMonthPaidMinor: 500000,
+    momGrowthBps: 4000,
+    ytdPaidTotalMinor: 1200000,
+    ytdPaidCount: 5,
+    outstandingTotalMinor: 120000,
+    outstandingCount: 1,
+    overdueTotalMinor: 0,
+    allTimePaidTotalMinor: 5000000,
+  },
+  recentPaid: [
+    {
+      id: 9, number: "2026-0009", buyerName: "Fakultet", plan: "pro",
+      boundType: "faculty" as const, totalMinor: 120000, currency: "RSD", paidAt: "2026-06-20T00:00:00.000Z",
+    },
+  ],
+};
+
 const draftPayload = {
   boundType: "faculty" as const,
   boundId: 3,
@@ -419,12 +446,88 @@ test("billingPdf: without a bearer token is rejected with 401", async () => {
   assert.equal(res.status, 401);
 });
 
-test("billingContractManifest: all 9 routes are super_admin-only and typescript-only (no Android consumer)", async () => {
+test("billingContractManifest: all 10 routes are super_admin-only; only billingPdf stays typescript-only", async () => {
   const { billingContractManifest } = await import("../src/Presentation/contracts/billing/billingContracts");
 
-  assert.equal(billingContractManifest.routes.length, 9);
+  assert.equal(billingContractManifest.routes.length, 10);
   for (const route of billingContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
     assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
+    if (route.operationId === "billingPdf") {
+      assert.deepEqual(route.clientTargets, ["typescript"]);
+    } else {
+      assert.deepEqual(route.clientTargets, ["typescript", "android"]);
+    }
   }
+});
+
+test("billingAnalytics: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ getBillingAnalytics: async () => ({ ok: true, value: sampleAnalytics }) });
+
+  const res = await app.request("/admin/billing/analytics");
+
+  assert.equal(res.status, 401);
+});
+
+test("billingAnalytics: a non-super_admin role is rejected with 403", async () => {
+  const app = await buildApp({ getBillingAnalytics: async () => ({ ok: true, value: sampleAnalytics }) });
+
+  const res = await app.request("/admin/billing/analytics", {
+    headers: { authorization: `Bearer ${facultyManagerToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("billingAnalytics: a super_admin gets a schema-valid analytics payload as 200, defaulting months to 12", async () => {
+  let receivedMonths: number | undefined;
+  const app = await buildApp({
+    getBillingAnalytics: async (months) => {
+      receivedMonths = months;
+      return { ok: true, value: sampleAnalytics };
+    },
+  });
+
+  const res = await app.request("/admin/billing/analytics", {
+    headers: { authorization: `Bearer ${superAdminToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(receivedMonths, 12);
+  const body = await res.json();
+  assert.deepEqual(body, sampleAnalytics);
+});
+
+test("billingAnalytics: honors an explicit ?months= query override", async () => {
+  let receivedMonths: number | undefined;
+  const app = await buildApp({
+    getBillingAnalytics: async (months) => {
+      receivedMonths = months;
+      return { ok: true, value: sampleAnalytics };
+    },
+  });
+
+  const res = await app.request("/admin/billing/analytics?months=6", {
+    headers: { authorization: `Bearer ${superAdminToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(receivedMonths, 6);
+});
+
+test("billingAnalytics: /analytics is not swallowed by the /:id route (route array order wins)", async () => {
+  let getInvoiceCalled = false;
+  const app = await buildApp({
+    getBillingAnalytics: async () => ({ ok: true, value: sampleAnalytics }),
+    getInvoice: async () => {
+      getInvoiceCalled = true;
+      return { ok: true, value: sampleInvoiceWithLines };
+    },
+  });
+
+  const res = await app.request("/admin/billing/analytics", {
+    headers: { authorization: `Bearer ${superAdminToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.equal(getInvoiceCalled, false);
 });

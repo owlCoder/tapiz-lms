@@ -80,15 +80,23 @@ Decided 2026-06-20. **Not** glassmorphism/liquid-glass (that was tried and
 rejected — translucent surfaces drowned into content). Component names keep the
 `Glass*` prefix for history but are solid. Build every new screen in this style:
 
-- **Surfaces:** `GlassCard` — solid rounded surface (`RoundedCornerShape(20.dp)`),
-  hairline `stroke` border, soft low elevation, light press-scale when tappable.
-  Inner chips/inputs use `cardSubtle`. Never hardcode card colours.
+- **Surfaces:** `GlassCard` — solid rounded surface (`RoundedCornerShape(16.dp)`,
+  Boards recipe), **`card` fill** (never `surfaceSolid` — that reads as a gray
+  slab; Boards doesn't use it for surfaces at all), hairline `stroke` border,
+  elevation dark 4 / light 8, light press-scale when tappable. Overlay panels
+  (sheet/search/notifications/toast) also use `card`; inner chips/inputs/
+  buttons use `cardSubtle`. Never hardcode card colours.
 - **Colour:** read everything from `AppColors.*` (semantic, theme-aware). Accent
-  is **primary (cyan)**; `mint`/`coral` only for success/danger. Dark theme is
-  **pitch black**; light is a neutral cool grey. Don't introduce new hex literals
-  in screens — add a token to `TapizColors` if you truly need one.
-- **Background:** `GradientBackground` = calm base + two faint primary radial
-  glows in opposite corners. Keep it subtle; don't turn it into a mesh-blob.
+  is **primary (cyan)**; `mint`/`coral` only for success/danger. Palette is
+  **byte-for-byte the Tapiz Boards one** (see the sync note in
+  `ui/theme/TapizColors.kt`): dark is a **soft navy** (`#0A0E14 → #0D1117`),
+  **not pitch black** (pitch black was tried and dropped 2026-07-01); light is a
+  cool cyan-tinted grey. Don't introduce new hex literals in screens — add a
+  token to `TapizColors` if you truly need one.
+- **Background:** `GradientBackground` = canvas gradient + two cyan radial
+  corner glows with Boards' geometry (radius 700/600), visible in **both**
+  themes (dark 0.09/0.05, light 0.14/0.10). The dark-mode glow is what keeps
+  the canvas from reading as flat black — don't zero it out.
 - **Auth:** `AuthScaffold` is the shared boards-style centered-card layout —
   `GradientBackground` + a vertically-centered logo/title/subtitle above an
   `AuthFormCard`. (This replaced the previous animated hero + drifting
@@ -97,14 +105,22 @@ rejected — translucent surfaces drowned into content). Component names keep th
   ("Prijavljivanje…"). Use the lime-ish accents sparingly.
 - **Icons:** every primary action and stat has a tinted icon chip
   (`accentSoft`/colour-soft rounded square). `EmptyState(icon = ...)` for empty
-  screens. Bottom-bar + top-bar use `CircleIconButton`.
+  screens. Top-bar *actions* (search/add/edit/delete) use `CircleIconButton`;
+  the **back button is `BackArrowButton`** — a plain Boards-style arrow with no
+  chip (shared by `AppTopBar`, `SheetOverlay`, `NotificationsOverlay`).
 - **Calendar selection:** selected day = soft `accentSoft` fill + primary text,
   **no border**; today keeps a thin primary ring *only when not selected*.
   Attendance markers are small primary dots driven by real `recordedAt`.
 - **Lists:** `SkeletonList` while loading, `EmptyState` when empty, `ErrorBanner`
   on failure; `Refreshable` (pull-to-refresh) bypasses the cache.
-- **Text:** `PageHeader`/`SectionHeader`; long titles are single-line with
-  `TextOverflow.Ellipsis` (e.g. subject name in `AppTopBar`).
+- **Text:** `PageHeader`/`SectionHeader`. Page/top-bar headers are Boards-style:
+  compact 52dp bar, single-line 22sp SemiBold title, **no subtitle**, and
+  **transparent over the canvas** — `TopBarScrim` paints the canvas colour
+  (no frosted/lighter band, no haze); `AboutScreen` is a direct port of the
+  Boards `Scaffold`+`TopAppBar` structure. Long titles ellipsize
+  (`TextOverflow.Ellipsis`, e.g. subject name in `AppTopBar`).
+  The in-app changelog was removed from "O aplikaciji" (2026-07-01) — release
+  notes live on the Play listing + `CHANGELOG.md`; don't reintroduce it.
 
 ### Overlays over full routes (the command-palette pattern)
 

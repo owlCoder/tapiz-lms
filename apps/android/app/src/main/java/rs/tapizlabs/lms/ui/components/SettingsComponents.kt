@@ -1,15 +1,20 @@
 package rs.tapizlabs.lms.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -17,10 +22,12 @@ import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,6 +38,7 @@ import rs.tapizlabs.lms.data.local.ThemePref
 import rs.tapizlabs.lms.ui.i18n.AppLanguage
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
+import rs.tapizlabs.lms.ui.theme.Motion
 
 /**
  * Shared settings primitives so the student and assistant settings screens render
@@ -52,80 +60,100 @@ val ThemePref.icon: ImageVector
         ThemePref.Dark -> Icons.Outlined.DarkMode
     }
 
-/** The three-up theme picker card (icon + label), shared by both settings screens. */
+/** One option of a [SegmentedPickerCard]: an icon and a label on the same row. */
+data class SegmentedOption(val icon: ImageVector, val label: String)
+
+/**
+ * Segmented picker with a sliding highlight: options render as icon + label on a
+ * single row, and the accent pill *slides* between options instead of snapping.
+ * Shared by the theme and language pickers in all Tapiz Android apps.
+ */
 @Composable
-fun ThemePickerCard(selected: ThemePref, onSelect: (ThemePref) -> Unit, modifier: Modifier = Modifier) {
-    GlassCard(modifier = modifier.fillMaxWidth()) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            ThemePref.entries.forEach { mode ->
-                ThemeOption(
-                    mode = mode,
-                    selected = selected == mode,
-                    modifier = Modifier.weight(1f),
-                    onClick = { onSelect(mode) },
-                )
+fun SegmentedPickerCard(
+    options: List<SegmentedOption>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val rowHeight = 40.dp
+    GlassCard(
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        BoxWithConstraints(Modifier.fillMaxWidth().height(rowHeight)) {
+            val gap = 8.dp
+            val optionWidth = (maxWidth - gap * (options.size - 1)) / options.size
+            val pillOffset by animateDpAsState(
+                targetValue = (optionWidth + gap) * selectedIndex,
+                animationSpec = Motion.tabPillSpring(),
+                label = "segmented_pill",
+            )
+            // Sliding highlight behind the selected option.
+            Box(
+                Modifier
+                    .offset(x = pillOffset)
+                    .size(optionWidth, rowHeight)
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(AppColors.accentSoft),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                options.forEachIndexed { index, option ->
+                    val selected = index == selectedIndex
+                    val tint by animateColorAsState(
+                        if (selected) AppColors.primary else AppColors.textMuted,
+                        Motion.enterTween(Motion.Normal),
+                        label = "segmented_tint",
+                    )
+                    Row(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(rowHeight)
+                            .clip(RoundedCornerShape(11.dp))
+                            .clickableNoRipple { onSelect(index) },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        Icon(option.icon, contentDescription = option.label, tint = tint, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(7.dp))
+                        Text(
+                            option.label,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = tint,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                            maxLines = 1,
+                        )
+                    }
+                }
             }
         }
     }
 }
 
+/** The three-up theme picker card (icon + label in one row), shared by both settings screens. */
 @Composable
-private fun ThemeOption(
-    mode: ThemePref,
-    selected: Boolean,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (selected) AppColors.accentSoft else AppColors.cardSubtle)
-            .clickableNoRipple(onClick)
-            .padding(vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(mode.icon, contentDescription = mode.label, tint = if (selected) AppColors.primary else AppColors.textMuted)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            mode.label,
-            style = MaterialTheme.typography.labelLarge,
-            color = if (selected) AppColors.primary else AppColors.textPrimary,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-        )
-    }
+fun ThemePickerCard(selected: ThemePref, onSelect: (ThemePref) -> Unit, modifier: Modifier = Modifier) {
+    SegmentedPickerCard(
+        options = ThemePref.entries.map { SegmentedOption(it.icon, it.label) },
+        selectedIndex = ThemePref.entries.indexOf(selected),
+        onSelect = { onSelect(ThemePref.entries[it]) },
+        modifier = modifier,
+    )
 }
 
 /** Two-up language picker card (Serbian / English), shared by both settings screens. */
 @Composable
 fun LanguagePickerCard(selected: AppLanguage, onSelect: (AppLanguage) -> Unit, modifier: Modifier = Modifier) {
     val strings = LocalStrings.current
-    GlassCard(modifier = modifier.fillMaxWidth()) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            LanguageOption(strings.languageSerbian, selected == AppLanguage.SR, Modifier.weight(1f)) { onSelect(AppLanguage.SR) }
-            LanguageOption(strings.languageEnglish, selected == AppLanguage.EN, Modifier.weight(1f)) { onSelect(AppLanguage.EN) }
-        }
-    }
-}
-
-@Composable
-private fun LanguageOption(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (selected) AppColors.accentSoft else AppColors.cardSubtle)
-            .clickableNoRipple(onClick)
-            .padding(vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(Icons.Outlined.Language, contentDescription = label, tint = if (selected) AppColors.primary else AppColors.textMuted)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            label,
-            style = MaterialTheme.typography.labelLarge,
-            color = if (selected) AppColors.primary else AppColors.textPrimary,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-        )
-    }
+    val languages = listOf(AppLanguage.SR, AppLanguage.EN)
+    SegmentedPickerCard(
+        options = listOf(
+            SegmentedOption(Icons.Outlined.Language, strings.languageSerbian),
+            SegmentedOption(Icons.Outlined.Language, strings.languageEnglish),
+        ),
+        selectedIndex = languages.indexOf(selected),
+        onSelect = { onSelect(languages[it]) },
+        modifier = modifier,
+    )
 }
 
 /** A tappable settings row: tinted icon chip + title/subtitle + chevron. */

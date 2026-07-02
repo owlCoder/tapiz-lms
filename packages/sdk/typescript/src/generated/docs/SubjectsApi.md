@@ -18,6 +18,7 @@ All URIs are relative to */api*
 |[**subjectGetMy**](#subjectgetmy) | **GET** /subjects/my | |
 |[**subjectGetMyInactive**](#subjectgetmyinactive) | **GET** /subjects/my/inactive | |
 |[**subjectGetStudents**](#subjectgetstudents) | **GET** /subjects/{id}/students | |
+|[**subjectGetStudentsPaged**](#subjectgetstudentspaged) | **GET** /subjects/{id}/students/paged | |
 |[**subjectRemoveAssistant**](#subjectremoveassistant) | **DELETE** /subjects/{id}/assistants/{assistantId} | |
 |[**subjectReorder**](#subjectreorder) | **PATCH** /subjects/reorder | |
 |[**subjectSelfEnroll**](#subjectselfenroll) | **POST** /subjects/{id}/self-enroll | |
@@ -757,6 +758,74 @@ const { status, data } = await apiInstance.subjectGetStudents(
 ### Return type
 
 **Array<SubjectGetStudents200ResponseInner>**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subjectGetStudentsPaged**
+> SubjectGetStudentsPaged200Response subjectGetStudentsPaged()
+
+
+### Example
+
+```typescript
+import {
+    SubjectsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new SubjectsApi(configuration);
+
+let id: number; // (default to undefined)
+let page: number; // (optional) (default to 1)
+let limit: number; // (optional) (default to 10)
+let smer: string; // (optional) (default to undefined)
+let enrollmentYear: number; // (optional) (default to undefined)
+let search: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.subjectGetStudentsPaged(
+    id,
+    page,
+    limit,
+    smer,
+    enrollmentYear,
+    search
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+| **page** | [**number**] |  | (optional) defaults to 1|
+| **limit** | [**number**] |  | (optional) defaults to 10|
+| **smer** | [**string**] |  | (optional) defaults to undefined|
+| **enrollmentYear** | [**number**] |  | (optional) defaults to undefined|
+| **search** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**SubjectGetStudentsPaged200Response**
 
 ### Authorization
 

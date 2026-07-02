@@ -83,7 +83,7 @@ fun GlassBottomBar(
             .padding(horizontal = 22.dp)
             .shadow(elevation = 14.dp, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
-            .background(c.surfaceSolid.copy(alpha = barAlpha))
+            .background(c.card.copy(alpha = barAlpha))
             .border(1.dp, c.stroke, shape)
             .padding(horizontal = 6.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,

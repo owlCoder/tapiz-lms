@@ -183,7 +183,7 @@ private fun LoginApproveCard(onApprove: () -> Unit, onCancel: () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             StatusIcon(Icons.AutoMirrored.Outlined.Login, AppColors.primary)
             Text(
-                "Prijava na tapiz.site",
+                "Prijavi se na drugi uređaj",
                 color = AppColors.textPrimary,
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,

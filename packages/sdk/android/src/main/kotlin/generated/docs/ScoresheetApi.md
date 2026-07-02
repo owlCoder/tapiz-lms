@@ -107,7 +107,7 @@ val webService = apiClient.createWebservice(ScoresheetApi::class.java)
 val scoreSheetSetCellRequest : ScoreSheetSetCellRequest =  // ScoreSheetSetCellRequest | 
 
 launch(Dispatchers.IO) {
-    val result : TodoDelete200Response = webService.scoreSheetSetCell(scoreSheetSetCellRequest)
+    val result : NewsDelete200Response = webService.scoreSheetSetCell(scoreSheetSetCellRequest)
 }
 ```
 
@@ -118,7 +118,7 @@ launch(Dispatchers.IO) {
 
 ### Return type
 
-[**TodoDelete200Response**](TodoDelete200Response.md)
+[**NewsDelete200Response**](NewsDelete200Response.md)
 
 ### Authorization
 

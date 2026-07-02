@@ -289,7 +289,7 @@ export const getAdminProfileContract = defineContract({
   path: "/admin-profile",
   security: { type: "bearer", roles: ["super_admin"] },
   requiredFeatures: [],
-  clientTargets: ["typescript"],
+  clientTargets: ["typescript", "android"],
   request: {},
   responses: {
     200: { json: adminProfileSchema },

@@ -379,12 +379,12 @@ test("adminInstitutionListDepartmentsByFaculty: an invalid response shape is rej
 
 // ── Manifest sanity ───────────────────────────────────────────────────────────
 
-test("adminInstitutionContractManifest: all 16 routes are super_admin-only and typescript-only (no Android consumer)", async () => {
+test("adminInstitutionContractManifest: all 16 routes are super_admin-only and now Android-targeted", async () => {
   const { adminInstitutionContractManifest } = await import("../src/Presentation/contracts/admin/adminInstitutionContracts");
 
   assert.equal(adminInstitutionContractManifest.routes.length, 16);
   for (const route of adminInstitutionContractManifest.routes) {
-    assert.deepEqual(route.clientTargets, ["typescript"]);
+    assert.deepEqual(route.clientTargets, ["typescript", "android"]);
     assert.deepEqual(route.security, { type: "bearer", roles: ["super_admin"] });
   }
 });

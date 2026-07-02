@@ -12,10 +12,9 @@
         <item name="android:windowBackground">@color/window_background</item>
     </style>
 
-    <!-- Launch (splash) theme: a flat brand-cyan surface with the white Tapiz
-         wordmark instead of the bare app icon. Brand-coloured (not theme-tied),
-         so it reads as intentional and the app never flashes the wrong theme on
-         cold start. Hands off to Theme.TapizStudent once Compose is ready. -->
+    <!-- Launch (splash) theme: theme-aware brand surface — light canvas + light
+         primary glyph by day, navy + cyan by night (values-night overrides the
+         two splash colours). Hands off to Theme.TapizStudent once Compose is ready. -->
     <style name="Theme.TapizStudent.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>

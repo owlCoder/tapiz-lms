@@ -255,7 +255,7 @@ private fun FilterChip(label: String, active: Boolean, onClick: () -> Unit) {
             .clip(RoundedCornerShape(50))
             // Inactive chips sit on a solid (white on light) surface with a
             // hairline border so they don't blend into the canvas.
-            .background(if (active) AppColors.primary else AppColors.surfaceSolid)
+            .background(if (active) AppColors.primary else AppColors.cardSubtle)
             .then(if (active) Modifier else Modifier.border(1.dp, AppColors.stroke, RoundedCornerShape(50)))
             .clickableNoRipple(onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),

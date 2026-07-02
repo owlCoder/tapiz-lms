@@ -4,7 +4,6 @@ import {
   FAQ,
   ModulesSection,
   OperationsSection,
-  PricingSection,
   ProductSection,
   WorkflowSection,
 } from "./sections";

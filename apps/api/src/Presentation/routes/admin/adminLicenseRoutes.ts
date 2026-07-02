@@ -1,14 +1,21 @@
 import { timingSafeEqual } from "crypto";
 import { Hono } from "hono";
-import { authenticate, authorize } from "../../middleware/auth";
-import { parseBody, parseParams, parseQuery } from "../../middleware/validate";
 import { sendError } from "../../middleware/errorHandler";
 import type { ILicenseService } from "../../../Domain/services/license/ILicenseService";
-import { activateLicenseSchema, extendLicenseSchema, issueLicenseSchema, licenseIdParamSchema, licenseListQuerySchema, revokeLicenseSchema, sendLicenseSchema } from "../../schemas/licenseSchemas";
+import { mountContractRouter } from "../../contracts/mountContractRouter";
+import {
+  licenseAdminActivateContract, licenseAdminContractManifest, licenseAdminDeactivateContract,
+  licenseAdminExtendContract, licenseAdminGetContract, licenseAdminIssueContract, licenseAdminListContract,
+  licenseAdminReactivateContract, licenseAdminRevokeContract, licenseAdminSendContract, licenseAdminUpgradeContract,
+} from "../../contracts/license/licenseAdminContracts";
+import { respond } from "../../contracts/respond";
 
 export function createAdminLicenseRouter(licenseService: ILicenseService): Hono {
   const r = new Hono();
 
+  // CRON_SECRET-bearer secured (timing-safe compare), not user-JWT — can't be expressed by any
+  // `ContractSecurity` variant, so it stays directly registered outside the contract manifest
+  // (same precedent as `oauthToken`'s Basic-or-body-secret check).
   r.post("/expire-due", async (c) => {
     const secret = process.env.CRON_SECRET;
     const provided = Buffer.from(c.req.header("authorization") ?? "");
@@ -22,81 +29,66 @@ export function createAdminLicenseRouter(licenseService: ILicenseService): Hono 
     return c.json({ expired: result.value.length, licenses: result.value });
   });
 
-  r.use("*", authenticate);
-  r.use("*", authorize("super_admin"));
+  mountContractRouter(r, licenseAdminContractManifest, {
+    licenseAdminList: async (c, { query }) => {
+      const result = await licenseService.listLicenses(query);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminListContract, 200, result.value);
+    },
 
-  r.get("/", async (c) => {
-    const query = parseQuery(c, licenseListQuerySchema);
-    const result = await licenseService.listLicenses(query);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    licenseAdminIssue: async (c, { body }) => {
+      const result = await licenseService.issueLicense(body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminIssueContract, 201, result.value);
+    },
 
-  r.post("/", async (c) => {
-    const body = await parseBody(c, issueLicenseSchema);
-    const result = await licenseService.issueLicense(body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
-  });
+    licenseAdminActivate: async (c, { body }) => {
+      const result = await licenseService.adminActivateLicense(body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminActivateContract, 200, result.value);
+    },
 
-  r.get("/:id", async (c) => {
-    const { id } = parseParams(c, licenseIdParamSchema);
-    const result = await licenseService.getLicense(id);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    licenseAdminGet: async (c, { params }) => {
+      const result = await licenseService.getLicense(params.id);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminGetContract, 200, result.value);
+    },
 
-  r.post("/:id/send", async (c) => {
-    const { id } = parseParams(c, licenseIdParamSchema);
-    const body = await parseBody(c, sendLicenseSchema);
-    const result = await licenseService.sendLicense(id, body);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    licenseAdminSend: async (c, { params, body }) => {
+      const result = await licenseService.sendLicense(params.id, body);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminSendContract, 200, result.value);
+    },
 
-  r.post("/activate", async (c) => {
-    const body = await parseBody(c, activateLicenseSchema);
-    const result = await licenseService.adminActivateLicense(body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    licenseAdminRevoke: async (c, { params, body }) => {
+      const result = await licenseService.revokeLicense(params.id, body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminRevokeContract, 200, result.value);
+    },
 
-  r.post("/:id/revoke", async (c) => {
-    const { id } = parseParams(c, licenseIdParamSchema);
-    const body = await parseBody(c, revokeLicenseSchema);
-    const result = await licenseService.revokeLicense(id, body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    licenseAdminDeactivate: async (c, { params }) => {
+      const result = await licenseService.deactivateLicense(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminDeactivateContract, 200, result.value);
+    },
 
-  r.post("/:id/deactivate", async (c) => {
-    const { id } = parseParams(c, licenseIdParamSchema);
-    const result = await licenseService.deactivateLicense(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    licenseAdminReactivate: async (c, { params }) => {
+      const result = await licenseService.reactivateLicense(params.id, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminReactivateContract, 200, result.value);
+    },
 
-  r.post("/:id/reactivate", async (c) => {
-    const { id } = parseParams(c, licenseIdParamSchema);
-    const result = await licenseService.reactivateLicense(id, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
+    licenseAdminExtend: async (c, { params, body }) => {
+      const result = await licenseService.extendLicense(params.id, body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminExtendContract, 200, result.value);
+    },
 
-  r.post("/:id/extend", async (c) => {
-    const { id } = parseParams(c, licenseIdParamSchema);
-    const body = await parseBody(c, extendLicenseSchema);
-    const result = await licenseService.extendLicense(id, body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value);
-  });
-
-  r.post("/:id/upgrade", async (c) => {
-    const { id } = parseParams(c, licenseIdParamSchema);
-    const body = await parseBody(c, issueLicenseSchema);
-    const result = await licenseService.upgradeLicense(id, body, c.get("user").sub);
-    if (!result.ok) return sendError(c, result.error, result.statusCode);
-    return c.json(result.value, 201);
+    licenseAdminUpgrade: async (c, { params, body }) => {
+      const result = await licenseService.upgradeLicense(params.id, body, c.get("user").sub);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, licenseAdminUpgradeContract, 201, result.value);
+    },
   });
 
   return r;
