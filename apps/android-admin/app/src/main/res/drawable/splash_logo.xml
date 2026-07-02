@@ -5,15 +5,22 @@
     android:viewportHeight="108">
     <!-- Unified Tapiz splash recipe (all Android apps): theme-aware @color/splash_background
          window background + the app's logo glyph in @color/splash_glyph, flat,
-         centred in the safe zone. Admin glyph = the "T" mark from TapizLogo.kt
-         (top bar x14 y14 w36 h10 r3, stem x27 y14 w10 h36 r3, on a 64-unit
-         grid), bbox centre (32,32) mapped to viewport centre at 1.15x. -->
+         centred in the safe zone. Admin glyph = the hexagon + node mark from
+         TapizLogo.kt (hexagon inradius 22 centred at 32,32, stem, diamond node,
+         on a 64-unit grid), bbox centre (32,32) mapped to viewport centre at 1.15x. -->
     <group android:scaleX="1.15" android:scaleY="1.15" android:translateX="17.2" android:translateY="17.2">
         <path
-            android:fillColor="@color/splash_glyph"
-            android:pathData="M14,14 h36 a3,3 0 0 1 3,3 v4 a3,3 0 0 1 -3,3 h-36 a3,3 0 0 1 -3,-3 v-4 a3,3 0 0 1 3,-3 z" />
+            android:fillColor="#00000000"
+            android:strokeColor="@color/splash_glyph"
+            android:strokeWidth="5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M32,10 L49.05,20 L49.05,40 L32,50 L14.95,40 L14.95,20 Z" />
         <path
             android:fillColor="@color/splash_glyph"
-            android:pathData="M27,14 h10 a3,3 0 0 1 3,3 v30 a3,3 0 0 1 -3,3 h-10 a3,3 0 0 1 -3,-3 v-30 a3,3 0 0 1 3,-3 z" />
+            android:pathData="M29,14 h6 a3,3 0 0 1 3,3 v6 a3,3 0 0 1 -3,3 h-6 a3,3 0 0 1 -3,-3 v-6 a3,3 0 0 1 3,-3 z" />
+        <path
+            android:fillColor="@color/splash_glyph"
+            android:pathData="M32,24 L40,32 L32,40 L24,32 Z" />
     </group>
 </vector>

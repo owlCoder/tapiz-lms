@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 val LocalChromeHazeState = staticCompositionLocalOf<HazeState?> { null }
 
@@ -102,7 +103,7 @@ fun BackArrowButton(
             .clickableNoRipple(onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Nazad", tint = tint)
+        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = LocalStrings.current.navBackDescription, tint = tint)
     }
 }
 
@@ -258,8 +259,9 @@ fun AppTopBar(
             Spacer(Modifier.weight(1f))
         }
         if (userName != null) {
+            val strings = LocalStrings.current
             if (onSearch != null) {
-                CircleIconButton(Icons.Outlined.Search, onSearch, contentDescription = "Pretraga")
+                CircleIconButton(Icons.Outlined.Search, onSearch, contentDescription = strings.searchDescription)
                 Spacer(Modifier.size(10.dp))
             }
             if (onNotifications != null) {
@@ -267,7 +269,7 @@ fun AppTopBar(
                     Icons.Outlined.Notifications,
                     onNotifications,
                     badgeCount = notificationCount,
-                    contentDescription = "Obaveštenja",
+                    contentDescription = strings.notificationsDescription,
                 )
                 Spacer(Modifier.size(10.dp))
             }

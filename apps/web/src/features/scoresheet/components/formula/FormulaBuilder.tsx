@@ -1,6 +1,7 @@
 // Interactive formula input with column-reference buttons and operator palette.
 import { Column } from "../../../../shared/models/Column";
 import { FORMULA_OPERATORS } from "../../../../config/formulaOperators";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 interface FormulaBuilderProps {
   numCols: Column[];
@@ -9,6 +10,8 @@ interface FormulaBuilderProps {
 }
 
 export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderProps) {
+  const { t } = useNamespace("scoresheet");
+
   const insert = (text: string) => {
     onChange(formula + text);
   };
@@ -18,7 +21,7 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
       {numCols.length > 0 && (
         <div>
           <p className="text-[10px] font-medium text-txt-2 mb-1.5">
-            Klikni kolonu da je dodaš u formulu:
+            {t("formula.clickColumnHint")}
           </p>
           <div className="flex flex-wrap gap-1.5">
             {numCols.map((col) => (
@@ -31,7 +34,7 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
                     ? "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
                     : "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
                 }`}
-                title={`Umetni col${col.id} (${col.name})`}
+                title={t("formula.insertColumnTitle", { id: col.id, name: col.name })}
               >
                 <span className="opacity-60 text-[9px] mr-0.5">
                   {col.type === "formula" ? "fx" : "#"}
@@ -44,7 +47,7 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
       )}
 
       <div>
-        <p className="text-[10px] font-medium text-txt-2 mb-1.5">Operatori:</p>
+        <p className="text-[10px] font-medium text-txt-2 mb-1.5">{t("formula.operatorsLabel")}</p>
         <div className="flex flex-wrap gap-1">
           {FORMULA_OPERATORS.map((op) => (
             <button
@@ -61,7 +64,7 @@ export function FormulaBuilder({ numCols, formula, onChange }: FormulaBuilderPro
 
       <input
         className="input-field font-mono text-xs w-full"
-        placeholder={'npr. col7 + col8 ili IF(col7<>"", col7, "")'}
+        placeholder={t("formula.placeholder")}
         value={formula}
         onChange={(e) => onChange(e.target.value)}
       />

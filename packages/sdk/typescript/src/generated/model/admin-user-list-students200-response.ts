@@ -15,10 +15,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { StudentUpdate200Response } from './student-update200-response';
+import type { AdminUserListStudents200ResponseDataInner } from './admin-user-list-students200-response-data-inner';
 
 export interface AdminUserListStudents200Response {
-    'data': Array<StudentUpdate200Response>;
+    'data': Array<AdminUserListStudents200ResponseDataInner>;
     'total': number;
     'page': number;
     'limit': number;

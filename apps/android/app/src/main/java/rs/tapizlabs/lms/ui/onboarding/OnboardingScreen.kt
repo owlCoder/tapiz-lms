@@ -59,6 +59,7 @@ import rs.tapizlabs.lms.ui.components.GradientBackground
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.AppLanguage
 import rs.tapizlabs.lms.ui.i18n.LanguageViewModel
+import rs.tapizlabs.lms.ui.i18n.stringsFor
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -160,7 +161,10 @@ private fun LanguageStep(
     onSelect: (AppLanguage) -> Unit,
     onNext: () -> Unit,
 ) {
-    val en = selected == AppLanguage.EN
+    // The language step must render in the language being chosen (not the
+    // currently-active app language), so it resolves its own dictionary rather
+    // than reading LocalStrings.current (which reflects the app-wide setting).
+    val strings = stringsFor(selected)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -176,7 +180,7 @@ private fun LanguageStep(
             StepIconChip(Icons.Outlined.Language)
             Spacer(Modifier.height(28.dp))
             Text(
-                if (en) "Choose your language" else "Izaberi jezik",
+                strings.onboardingChooseLanguageTitle,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.textPrimary,
@@ -184,19 +188,18 @@ private fun LanguageStep(
             )
             Spacer(Modifier.height(12.dp))
             Text(
-                if (en) "The app is available in Serbian and English. You can change this later in Settings."
-                else "Aplikacija je dostupna na srpskom i engleskom. Izbor kasnije možeš promeniti u Postavkama.",
+                strings.onboardingLanguageDescription,
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(28.dp))
-            LanguageOptionRow("Srpski", selected == AppLanguage.SR) { onSelect(AppLanguage.SR) }
+            LanguageOptionRow(strings.languageSerbian, selected == AppLanguage.SR) { onSelect(AppLanguage.SR) }
             Spacer(Modifier.height(10.dp))
-            LanguageOptionRow("English", selected == AppLanguage.EN) { onSelect(AppLanguage.EN) }
+            LanguageOptionRow(strings.languageEnglish, selected == AppLanguage.EN) { onSelect(AppLanguage.EN) }
         }
         GlassButton(
-            text = if (en) "Continue" else "Dalje",
+            text = strings.actionContinue,
             icon = Icons.AutoMirrored.Outlined.ArrowForward,
             onClick = onNext,
             modifier = Modifier.fillMaxWidth().widthIn(max = 460.dp),
@@ -240,6 +243,7 @@ private fun TermsStep(
 ) {
     val en = language == AppLanguage.EN
     val terms = if (en) EnTerms else SrTerms
+    val strings = stringsFor(language)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -290,13 +294,13 @@ private fun TermsStep(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             GlassGhostButton(
-                text = if (en) "Back" else "Nazad",
+                text = strings.actionBack,
                 icon = Icons.AutoMirrored.Outlined.ArrowBack,
                 onClick = onBack,
                 modifier = Modifier.weight(1f),
             )
             GlassButton(
-                text = if (en) "I accept" else "Prihvatam",
+                text = strings.actionIAccept,
                 icon = Icons.Outlined.Check,
                 onClick = onAccept,
                 modifier = Modifier.weight(1f),
@@ -314,8 +318,8 @@ private fun PagesStep(
     language: AppLanguage,
     onFinished: () -> Unit,
 ) {
-    val en = language == AppLanguage.EN
     val pages = pagesFor(language)
+    val strings = stringsFor(language)
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
     val isLastPage = pagerState.currentPage == pages.lastIndex
@@ -356,13 +360,13 @@ private fun PagesStep(
         ) {
             if (!isLastPage) {
                 GlassGhostButton(
-                    text = if (en) "Skip" else "Preskoči",
+                    text = strings.actionSkip,
                     icon = Icons.Outlined.SkipNext,
                     onClick = onFinished,
                     modifier = Modifier.weight(1f),
                 )
                 GlassButton(
-                    text = if (en) "Next" else "Dalje",
+                    text = strings.actionNext,
                     icon = Icons.AutoMirrored.Outlined.ArrowForward,
                     onClick = {
                         scope.launch {
@@ -376,7 +380,7 @@ private fun PagesStep(
                 )
             } else {
                 GlassButton(
-                    text = if (en) "Get started" else "Započni",
+                    text = strings.actionGetStarted,
                     icon = Icons.Outlined.Security,
                     onClick = onFinished,
                     modifier = Modifier.fillMaxWidth(),

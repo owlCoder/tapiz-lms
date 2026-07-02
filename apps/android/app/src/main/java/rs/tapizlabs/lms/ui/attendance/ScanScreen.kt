@@ -60,6 +60,7 @@ import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.core.performConfirmationHaptic
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import java.util.concurrent.Executors
 
 /**
@@ -75,6 +76,7 @@ fun ScanSheetContent(
 ) {
     val context = LocalContext.current
     val status by vm.status.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
 
     // A confirm buzz the moment a scan/login succeeds — tactile feedback that the
     // action landed without looking back at the screen.
@@ -142,23 +144,23 @@ fun ScanSheetContent(
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             StatusIcon(Icons.Outlined.CameraAlt, AppColors.primary)
                             Text(
-                                "Potrebna je dozvola za kameru",
+                                strings.scanCameraPermissionNeededTitle,
                                 color = AppColors.textPrimary,
                                 style = MaterialTheme.typography.titleMedium,
                                 textAlign = TextAlign.Center,
                             )
                             Text(
-                                "Kamera se koristi samo za očitavanje QR koda na času.",
+                                strings.scanCameraPermissionBody,
                                 color = AppColors.textMuted,
                                 style = MaterialTheme.typography.bodyMedium,
                                 textAlign = TextAlign.Center,
                             )
-                            GlassButton("Dozvoli kameru", onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, icon = Icons.Outlined.CameraAlt)
+                            GlassButton(strings.scanAllowCameraAction, onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, icon = Icons.Outlined.CameraAlt)
                         }
                     }
                 } else {
                     Text(
-                        "Postavi QR kod unutar okvira",
+                        strings.scanAlignQrPrompt,
                         color = AppColors.textSecondary,
                         style = MaterialTheme.typography.bodyLarge,
                         textAlign = TextAlign.Center,
@@ -166,7 +168,7 @@ fun ScanSheetContent(
                     )
                 }
             }
-            ScanStatus.Submitting -> ResultCard("Obrađujem…", AppColors.primary, Icons.Outlined.HourglassEmpty, onDone, vm::reset, showRetry = false)
+            ScanStatus.Submitting -> ResultCard(strings.scanProcessingLabel, AppColors.primary, Icons.Outlined.HourglassEmpty, onDone, vm::reset, showRetry = false)
             is ScanStatus.LoginPrompt -> LoginApproveCard(
                 onApprove = { vm.confirmLogin(s.token) },
                 onCancel = vm::reset,
@@ -179,23 +181,24 @@ fun ScanSheetContent(
 
 @Composable
 private fun LoginApproveCard(onApprove: () -> Unit, onCancel: () -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             StatusIcon(Icons.AutoMirrored.Outlined.Login, AppColors.primary)
             Text(
-                "Prijavi se na drugi uređaj",
+                strings.scanApproveLoginTitle,
                 color = AppColors.textPrimary,
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
             )
             Text(
-                "Skenirao si QR kod sa veb prijave. Želiš li da odobriš prijavu na svoj nalog?",
+                strings.scanApproveLoginBody,
                 color = AppColors.textMuted,
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
             )
-            GlassButton("Odobri prijavu", onClick = onApprove, icon = Icons.Outlined.CheckCircle)
-            GlassGhostButton("Odustani", onClick = onCancel, icon = Icons.Outlined.Close)
+            GlassButton(strings.scanApproveLoginAction, onClick = onApprove, icon = Icons.Outlined.CheckCircle)
+            GlassGhostButton(strings.actionCancel, onClick = onCancel, icon = Icons.Outlined.Close)
         }
     }
 }
@@ -210,12 +213,13 @@ private fun ResultCard(
     showRetry: Boolean = false,
     showClose: Boolean = false,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             StatusIcon(icon, color)
             Text(message, color = color, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-            if (showRetry) GlassButton("Pokušaj ponovo", onClick = onRetry, icon = Icons.Outlined.Refresh)
-            if (showClose) GlassGhostButton("Zatvori", onClick = onDone, icon = Icons.Outlined.Close)
+            if (showRetry) GlassButton(strings.actionRetry, onClick = onRetry, icon = Icons.Outlined.Refresh)
+            if (showClose) GlassGhostButton(strings.actionClose, onClick = onDone, icon = Icons.Outlined.Close)
         }
     }
 }

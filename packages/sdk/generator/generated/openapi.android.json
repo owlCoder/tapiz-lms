@@ -2083,7 +2083,9 @@
                     "type": "object",
                     "properties": {
                       "id": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "name": {
                         "type": "string"
@@ -2121,7 +2123,9 @@
                       },
                       "licenseId": {
                         "nullable": true,
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "licenseExpiresAt": {
                         "nullable": true,
@@ -2198,10 +2202,14 @@
                     "type": "object",
                     "properties": {
                       "id": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "universityId": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "name": {
                         "type": "string"
@@ -2235,7 +2243,9 @@
                       },
                       "licenseId": {
                         "nullable": true,
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "licenseExpiresAt": {
                         "nullable": true,
@@ -2352,10 +2362,14 @@
                     "type": "object",
                     "properties": {
                       "id": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "facultyId": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "name": {
                         "type": "string"
@@ -25937,7 +25951,9 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -25975,7 +25991,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -26252,7 +26270,9 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -26290,7 +26310,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -26980,10 +27002,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "universityId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -27017,7 +27043,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -27305,10 +27333,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "universityId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -27342,7 +27374,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -27995,10 +28029,14 @@
                     "type": "object",
                     "properties": {
                       "id": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "facultyId": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "name": {
                         "type": "string"
@@ -28233,10 +28271,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "facultyId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -28483,10 +28525,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "facultyId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -28966,10 +29012,14 @@
                     "type": "object",
                     "properties": {
                       "id": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "departmentId": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "name": {
                         "type": "string"
@@ -29204,10 +29254,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "departmentId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -29454,10 +29508,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "departmentId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -32841,9 +32899,6 @@
                           "email": {
                             "type": "string"
                           },
-                          "passwordHash": {
-                            "type": "string"
-                          },
                           "grupa": {
                             "nullable": true,
                             "type": "integer",
@@ -32855,20 +32910,6 @@
                           },
                           "isApproved": {
                             "type": "boolean"
-                          },
-                          "twoFactorEnabled": {
-                            "type": "boolean"
-                          },
-                          "twoFactorMethod": {
-                            "type": "string"
-                          },
-                          "totpSecret": {
-                            "nullable": true,
-                            "type": "string"
-                          },
-                          "totpRecoveryCodes": {
-                            "nullable": true,
-                            "type": "string"
                           },
                           "createdAt": {
                             "type": "string"
@@ -32884,9 +32925,6 @@
                             "type": "integer",
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
-                          },
-                          "allowDuplicateIndex": {
-                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -32897,18 +32935,12 @@
                           "lastName",
                           "firstName",
                           "email",
-                          "passwordHash",
                           "grupa",
                           "isActive",
                           "isApproved",
-                          "twoFactorEnabled",
-                          "twoFactorMethod",
-                          "totpSecret",
-                          "totpRecoveryCodes",
                           "createdAt",
                           "universityId",
-                          "facultyId",
-                          "allowDuplicateIndex"
+                          "facultyId"
                         ],
                         "additionalProperties": false
                       }
@@ -33651,10 +33683,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "universityId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -33688,7 +33724,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -33948,10 +33986,14 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "universityId": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -33985,7 +34027,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -34236,7 +34280,9 @@
                     "type": "object",
                     "properties": {
                       "id": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "name": {
                         "type": "string"
@@ -34274,7 +34320,9 @@
                       },
                       "licenseId": {
                         "nullable": true,
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "licenseExpiresAt": {
                         "nullable": true,
@@ -34479,7 +34527,9 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -34517,7 +34567,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -34740,7 +34792,9 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -34778,7 +34832,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -35029,7 +35085,9 @@
                   "type": "object",
                   "properties": {
                     "id": {
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "name": {
                       "type": "string"
@@ -35067,7 +35125,9 @@
                     },
                     "licenseId": {
                       "nullable": true,
-                      "type": "number"
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
                     },
                     "licenseExpiresAt": {
                       "nullable": true,
@@ -35553,10 +35613,14 @@
                     "type": "object",
                     "properties": {
                       "id": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "universityId": {
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "name": {
                         "type": "string"
@@ -35590,7 +35654,9 @@
                       },
                       "licenseId": {
                         "nullable": true,
-                        "type": "number"
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
                       },
                       "licenseExpiresAt": {
                         "nullable": true,

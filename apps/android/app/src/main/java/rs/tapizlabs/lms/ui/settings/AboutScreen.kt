@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import rs.tapizlabs.lms.BuildConfig
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.TapizLogo
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -46,6 +47,7 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
+    val strings = LocalStrings.current
     Scaffold(
         containerColor = Color.Transparent,
         topBar = {
@@ -53,7 +55,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 expandedHeight = 52.dp,
                 title = {
                     Text(
-                        "O aplikaciji",
+                        strings.aboutTopBarTitle,
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp),
                         fontWeight = FontWeight.SemiBold,
                         color = AppColors.textPrimary,
@@ -63,7 +65,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Nazad",
+                            contentDescription = strings.navBackDescription,
                             tint = AppColors.textPrimary,
                         )
                     }
@@ -85,7 +87,7 @@ fun AboutScreen(onBack: () -> Unit) {
             BuildInfoCard()
 
             Text(
-                text = "© ${java.time.Year.now().value} Tapiz Labs. Sva prava zadržana.",
+                text = strings.aboutCopyrightFormat(java.time.Year.now().value),
                 style = MaterialTheme.typography.labelSmall,
                 color = AppColors.textMuted,
                 textAlign = TextAlign.Center,
@@ -97,6 +99,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
 @Composable
 private fun IdentityCard() {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(4.dp),
@@ -105,13 +108,13 @@ private fun IdentityCard() {
         ) {
             TapizLogo(size = 48.dp, tile = false)
             Text(
-                text = "Tapiz LMS",
+                text = strings.aboutAppName,
                 style = MaterialTheme.typography.titleLarge,
                 color = AppColors.textPrimary,
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                text = "Aplikacija Tapiz LMS ekosistema za studente i asistente — raspored, prisustvo, materijali, bodovi i upravljanje predmetima na jednom mestu.",
+                text = strings.aboutAppDescription,
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textMuted,
                 textAlign = TextAlign.Center,
@@ -132,16 +135,17 @@ private fun IdentityCard() {
 
 @Composable
 private fun BuildInfoCard() {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column {
             // Environment derived from the actual build config (no API host shown —
             // we don't advertise endpoints), so an internal-test build pointed at
             // the dev API can't claim Production.
             val production = BuildConfig.API_BASE_URL.startsWith("https://api.tapiz.site")
-            InfoLine("Verzija", "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-            InfoLine("Okruženje", if (production) "Production" else "Development")
-            InfoLine("Platforma", "Android (Kotlin + Compose)")
-            InfoLine("Autor", "Tapiz Labs", last = true)
+            InfoLine(strings.aboutVersionLabel, "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            InfoLine(strings.aboutEnvironmentLabel, if (production) strings.aboutEnvironmentProduction else strings.aboutEnvironmentDevelopment)
+            InfoLine(strings.aboutPlatformLabel, strings.aboutPlatformValue)
+            InfoLine(strings.aboutAuthorLabel, strings.aboutAuthorValue, last = true)
         }
     }
 }

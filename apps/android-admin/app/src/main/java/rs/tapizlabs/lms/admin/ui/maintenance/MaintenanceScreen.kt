@@ -7,19 +7,20 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,8 +45,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
+import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.SheetHeader
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 
 @Composable
@@ -66,25 +71,28 @@ private fun adminTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.
  * a destructive-styled confirm dialog rather than a stray tap.
  */
 @Composable
-fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel()) {
+fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> Unit = {}) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     var showStartDialog by remember { mutableStateOf(false) }
     var showStopDialog by remember { mutableStateOf(false) }
 
-    AdminGlowBackground {
+    BlurredBackdrop(blurred = showStartDialog || showStopDialog) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .systemBarsPadding()
+                .wrapContentHeight()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = Spacing.xxl),
         ) {
-            Spacer(Modifier.height(Spacing.xxl))
-            Text("Održavanje", style = MaterialTheme.typography.displayMedium, color = AppColors.textPrimary)
+            SheetHeader(icon = Icons.Filled.Build, title = "Održavanje")
             Spacer(Modifier.height(Spacing.xl))
 
             when {
-                state.isLoading -> Box(Modifier.fillMaxWidth().padding(Spacing.xxxl), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = AppColors.hero)
+                state.isLoading -> Column(modifier = Modifier.fillMaxWidth()) {
+                    SkeletonBox(modifier = Modifier.fillMaxWidth().height(96.dp), cornerRadius = 20.dp)
+                    Spacer(Modifier.height(Spacing.xl))
+                    SkeletonBox(modifier = Modifier.fillMaxWidth().height(54.dp), cornerRadius = 14.dp)
+                    Spacer(Modifier.height(Spacing.md))
+                    SkeletonBox(modifier = Modifier.fillMaxWidth().height(54.dp), cornerRadius = 14.dp)
                 }
                 else -> {
                     val active = state.isActive
@@ -178,49 +186,125 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel()) {
 
     if (showStartDialog) {
         var minutes by remember { mutableStateOf("30") }
-        AlertDialog(
-            containerColor = AppColors.card,
-            titleContentColor = AppColors.textPrimary,
-            textContentColor = AppColors.textSecondary,
-            onDismissRequest = { showStartDialog = false },
-            title = { Text("Pokreni održavanje?") },
-            text = {
-                Column {
-                    Text("Platforma će biti nedostupna svim korisnicima dok se održavanje ne zaustavi ili ne istekne vreme.")
-                    Spacer(Modifier.height(Spacing.md))
-                    OutlinedTextField(
-                        value = minutes,
-                        onValueChange = { minutes = it.filter(Char::isDigit) },
-                        label = { Text("Trajanje (minuti)") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        singleLine = true,
+        val inProgress = state.actionInProgress
+        // Stay open with a spinner while the request is in flight, then
+        // auto-close once actionInProgress flips back to false (success or
+        // failure) instead of closing instantly on tap.
+        var actionFired by remember { mutableStateOf(false) }
+        LaunchedEffect(inProgress) {
+            if (actionFired && !inProgress) showStartDialog = false
+        }
+        AdminBottomSheet(visible = showStartDialog, onDismissRequest = { if (!inProgress) showStartDialog = false }) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp),
+            ) {
+                Text("Pokreni održavanje?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+                Spacer(Modifier.height(Spacing.md))
+                Text(
+                    "Platforma će biti nedostupna svim korisnicima dok se održavanje ne zaustavi ili ne istekne vreme.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textSecondary,
+                )
+                Spacer(Modifier.height(Spacing.md))
+                OutlinedTextField(
+                    value = minutes,
+                    onValueChange = { minutes = it.filter(Char::isDigit) },
+                    label = { Text("Trajanje (minuti)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    enabled = !inProgress,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = adminTextFieldColors(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(Spacing.md))
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                    TextButton(
+                        onClick = { showStartDialog = false },
+                        enabled = !inProgress,
+                        colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
+                        modifier = Modifier.weight(1f),
+                    ) { Text("Otkaži") }
+                    Button(
+                        onClick = {
+                            if (inProgress) return@Button
+                            actionFired = true
+                            vm.start(minutes.toIntOrNull() ?: 30)
+                        },
+                        enabled = !inProgress,
                         shape = RoundedCornerShape(14.dp),
-                        colors = adminTextFieldColors(),
-                    )
+                        modifier = Modifier.weight(2f),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = AppColors.danger.copy(alpha = 0.16f),
+                            contentColor = AppColors.danger,
+                            disabledContainerColor = AppColors.danger.copy(alpha = 0.16f),
+                            disabledContentColor = AppColors.danger,
+                        ),
+                    ) {
+                        if (inProgress) {
+                            CircularProgressIndicator(color = AppColors.danger, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        } else {
+                            Icon(Icons.Filled.Build, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.size(6.dp))
+                            Text("Pokreni", fontWeight = FontWeight.Bold)
+                        }
+                    }
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    showStartDialog = false
-                    vm.start(minutes.toIntOrNull() ?: 30)
-                }) { Text("Pokreni", color = AppColors.danger) }
-            },
-            dismissButton = { TextButton(onClick = { showStartDialog = false }) { Text("Otkaži", color = AppColors.textSecondary) } },
-        )
+            }
+        }
     }
 
     if (showStopDialog) {
-        AlertDialog(
-            containerColor = AppColors.card,
-            titleContentColor = AppColors.textPrimary,
-            textContentColor = AppColors.textSecondary,
-            onDismissRequest = { showStopDialog = false },
-            title = { Text("Zaustavi održavanje?") },
-            text = { Text("Platforma će ponovo postati dostupna svim korisnicima.") },
-            confirmButton = {
-                TextButton(onClick = { showStopDialog = false; vm.stop() }) { Text("Zaustavi", color = AppColors.hero) }
-            },
-            dismissButton = { TextButton(onClick = { showStopDialog = false }) { Text("Otkaži", color = AppColors.textSecondary) } },
-        )
+        val inProgress = state.actionInProgress
+        var actionFired by remember { mutableStateOf(false) }
+        LaunchedEffect(inProgress) {
+            if (actionFired && !inProgress) showStopDialog = false
+        }
+        AdminBottomSheet(visible = showStopDialog, onDismissRequest = { if (!inProgress) showStopDialog = false }) {
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+                Text("Zaustavi održavanje?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+                Spacer(Modifier.height(Spacing.md))
+                Text(
+                    "Platforma će ponovo postati dostupna svim korisnicima.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textSecondary,
+                )
+                Spacer(Modifier.height(Spacing.md))
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                    TextButton(
+                        onClick = { showStopDialog = false },
+                        enabled = !inProgress,
+                        colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
+                        modifier = Modifier.weight(1f),
+                    ) { Text("Otkaži") }
+                    Button(
+                        onClick = {
+                            if (inProgress) return@Button
+                            actionFired = true
+                            vm.stop()
+                        },
+                        enabled = !inProgress,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(2f),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = AppColors.hero,
+                            contentColor = AppColors.onHero,
+                            disabledContainerColor = AppColors.hero,
+                            disabledContentColor = AppColors.onHero,
+                        ),
+                    ) {
+                        if (inProgress) {
+                            CircularProgressIndicator(color = AppColors.onHero, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        } else {
+                            Icon(Icons.Filled.PowerSettingsNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.size(6.dp))
+                            Text("Zaustavi", fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
     }
 }

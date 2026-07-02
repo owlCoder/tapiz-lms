@@ -1,4 +1,5 @@
 import { Spinner } from "@tapizlabs/ui";
+import { useTranslation } from "react-i18next";
 
 type QRImagePanelProps = {
   qrDataUrl: string;
@@ -7,6 +8,8 @@ type QRImagePanelProps = {
 };
 
 export function QRImagePanel({ qrDataUrl, rotating, wrapperRef }: QRImagePanelProps) {
+  const { t } = useTranslation("attendance");
+
   return (
     <div ref={wrapperRef} className="relative flex justify-center">
       {rotating && (
@@ -17,7 +20,7 @@ export function QRImagePanel({ qrDataUrl, rotating, wrapperRef }: QRImagePanelPr
       <div className="relative bg-ink-100 p-2 shadow-md">
         <img
           src={qrDataUrl}
-          alt="QR kod"
+          alt={t("qrCard.qrAlt")}
           className={`mx-auto h-56 w-56 transition-opacity duration-300 sm:h-64 sm:w-64 ${rotating ? "opacity-30" : "opacity-100"}`}
         />
       </div>

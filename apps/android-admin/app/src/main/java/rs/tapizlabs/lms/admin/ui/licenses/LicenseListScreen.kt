@@ -1,5 +1,6 @@
 package rs.tapizlabs.lms.admin.ui.licenses
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,17 +13,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -48,7 +48,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.apis.LicenseAdminApi
 import rs.tapizlms.sdk.generated.models.LicenseAdminList200ResponseInner
@@ -117,22 +119,26 @@ private fun maskKey(key: String): String {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LicenseListScreen(vm: LicenseViewModel = hiltViewModel()) {
+fun LicenseListScreen(
+    vm: LicenseViewModel = hiltViewModel(),
+    showIssueSheet: Boolean = false,
+    onIssueSheetHandled: () -> Unit = {},
+    onOverlayVisibleChange: (Boolean) -> Unit = {},
+) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     var showIssueDialog by rememberSaveable { mutableStateOf(false) }
 
+    if (showIssueSheet) {
+        showIssueDialog = true
+        onIssueSheetHandled()
+    }
+
+    androidx.compose.runtime.LaunchedEffect(showIssueDialog, state.selected) {
+        onOverlayVisibleChange(showIssueDialog || state.selected != null)
+    }
+
     Scaffold(
         containerColor = Color.Transparent,
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = { showIssueDialog = true },
-                containerColor = AppColors.hero,
-                contentColor = AppColors.onHero,
-                shape = RoundedCornerShape(18.dp),
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = "Izdaj novu licencu")
-            }
-        },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xxl)) {
@@ -149,7 +155,7 @@ fun LicenseListScreen(vm: LicenseViewModel = hiltViewModel()) {
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 )
 
-                Spacer(Modifier.padding(top = Spacing.md))
+                Spacer(Modifier.height(Spacing.md))
 
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -158,15 +164,14 @@ fun LicenseListScreen(vm: LicenseViewModel = hiltViewModel()) {
                     val options = listOf(null) + LicenseAdminApi.StatusLicenseAdminList.entries
                     options.forEach { opt ->
                         val selected = state.statusFilter == opt
+                        val bg by animateColorAsState(if (selected) AppColors.hero else AppColors.card, label = "filterBg")
+                        val border by animateColorAsState(if (selected) Color.Transparent else AppColors.border, label = "filterBorder")
+                        val fg by animateColorAsState(if (selected) AppColors.onHero else AppColors.textSecondary, label = "filterFg")
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(999.dp))
-                                .background(if (selected) AppColors.hero else AppColors.card)
-                                .border(
-                                    1.dp,
-                                    if (selected) Color.Transparent else AppColors.border,
-                                    RoundedCornerShape(999.dp),
-                                )
+                                .background(bg)
+                                .border(1.dp, border, RoundedCornerShape(999.dp))
                                 .clickable { vm.onStatusFilterChange(opt) }
                                 .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
                         ) {
@@ -174,22 +179,22 @@ fun LicenseListScreen(vm: LicenseViewModel = hiltViewModel()) {
                                 filterLabel(opt),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
-                                color = if (selected) AppColors.onHero else AppColors.textSecondary,
+                                color = fg,
                             )
                         }
                     }
                 }
-                Spacer(Modifier.padding(top = Spacing.md))
+                Spacer(Modifier.height(Spacing.md))
             }
 
             when {
-                state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = AppColors.hero)
+                state.isLoading -> Box(Modifier.fillMaxSize().padding(horizontal = Spacing.xxl, vertical = Spacing.lg).padding(bottom = NavBarClearance)) {
+                    SkeletonList()
                 }
-                state.error != null -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
+                state.error != null -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
                     Text(state.error.orEmpty(), color = AppColors.danger)
                 }
-                state.licenses.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
+                state.licenses.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
                     Text("Nema licenci za prikaz.", color = AppColors.textSecondary)
                 }
                 else -> LazyColumn(
@@ -200,23 +205,22 @@ fun LicenseListScreen(vm: LicenseViewModel = hiltViewModel()) {
                     items(state.licenses, key = { it.id }) { license ->
                         LicenseRow(license = license, onClick = { vm.select(license) })
                     }
-                    item { Spacer(Modifier.padding(top = Spacing.xxxl)) }
+                    item { Spacer(Modifier.height(NavBarClearance)) }
                 }
             }
         }
     }
 
-    if (showIssueDialog) {
-        LicenseIssueDialog(
-            title = "Izdaj novu licencu",
-            onDismiss = { showIssueDialog = false },
-            onConfirm = { body ->
-                vm.issue(body) { ok -> if (ok) showIssueDialog = false }
-            },
-            inProgress = state.actionInProgress,
-            error = state.actionError,
-        )
-    }
+    LicenseIssueSheet(
+        visible = showIssueDialog,
+        title = "Izdaj novu licencu",
+        onDismiss = { showIssueDialog = false },
+        onConfirm = { body ->
+            vm.issue(body) { ok -> if (ok) showIssueDialog = false }
+        },
+        inProgress = state.actionInProgress,
+        error = state.actionError,
+    )
 
     state.selected?.let { license ->
         LicenseDetailSheet(license = license, vm = vm)
@@ -248,10 +252,10 @@ private fun LicenseRow(license: LicenseAdminList200ResponseInner, onClick: () ->
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            Spacer(Modifier.padding(start = Spacing.sm))
+            Spacer(Modifier.width(Spacing.sm))
             StatusPill(text = statusLabel(license.status), color = statusColor(license.status))
         }
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
                 license.plan.name.replaceFirstChar { it.uppercase() },

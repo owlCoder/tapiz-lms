@@ -475,7 +475,8 @@
       },
       "activate": "Activate license",
       "activateError": "License activation failed.",
-      "activateSuccess": "License activated successfully."
+      "activateSuccess": "License activated successfully.",
+      "idActivationText": "The Activation ID is a unique identifier used when applying the license to your account or institution. Share the Activation ID with support if needed."
     },
     "departments": {
       "info": "Manage departments and chairs — create, view and delete organizational units of the faculty.",
@@ -533,6 +534,19 @@
         "activateTitle": "Activate \"{{name}}\"?",
         "activateDesc": "The program will be available for registration again."
       }
+    },
+    "kpiDashboard": {
+      "loading": "Loading analytics...",
+      "activeAssistants": "Active assistants",
+      "activeStudents": "Active students",
+      "subjects": "Subjects",
+      "atRiskStudents": "At-risk students",
+      "subjectActivityTitle": "Activity by subject (last 30 days)",
+      "colSubject": "Subject",
+      "colQuizzes": "Quizzes",
+      "colPosts": "Posts",
+      "atRiskStudentsTitle": "At-risk students",
+      "absencesSuffix": "absences"
     }
   },
   "news": {

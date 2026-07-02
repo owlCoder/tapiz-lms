@@ -162,7 +162,12 @@
     "colAdded": "Kolona {{name}} dodata",
     "colRemoved": "Kolona {{name}} uklonjena",
     "rowAdded": "Dodat",
-    "rowRemoved": "Uklonjen"
+    "rowRemoved": "Uklonjen",
+    "tableSummary": "Tabelarni prikaz razlika • {{rows}} redova, {{cols}} kolona",
+    "legendAdded": "Dodato",
+    "legendRemoved": "Uklonjeno",
+    "legendChanged": "Izmenjeno",
+    "legendUnchanged": "Nepromenjeno"
   },
   "versionTable": {
     "colName": "Naziv",
@@ -198,6 +203,18 @@
     "confirmBtn": "Potvrdi",
     "cancelBtn": "Otkaži",
     "addBtn": "Dodaj"
+  },
+  "formula": {
+    "label": "Formula",
+    "clickColumnHint": "Klikni kolonu da je dodaš u formulu:",
+    "insertColumnTitle": "Umetni col{{id}} ({{name}})",
+    "operatorsLabel": "Operatori:",
+    "placeholder": "npr. col7 + col8 ili IF(col7<>\"\", col7, \"\")",
+    "validFormula": "Formula je validna",
+    "syntaxExamples": "Primeri sintakse ?",
+    "exampleSum": "sabiranje",
+    "exampleSumFn": "isto, zbir",
+    "exampleGrades": "ocene"
   },
   "exportDialog": {
     "title": "Izvoz u PDF",

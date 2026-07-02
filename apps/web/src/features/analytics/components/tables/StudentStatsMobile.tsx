@@ -1,6 +1,7 @@
 // Mobile card layout for a single student attendance row.
 import { Row } from "../../../../shared/types/StatsRow";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function StudentStatsMobile({
   rows,
@@ -9,6 +10,8 @@ export function StudentStatsMobile({
   rows: Row[];
   totalSessions: number;
 }) {
+  const { t } = useNamespace("analytics");
+
   return (
     <div className="block md:hidden">
       {rows.map((student, index) => {
@@ -43,14 +46,14 @@ export function StudentStatsMobile({
 
             <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
               <div>
-                <div className="text-txt-3">Prisustva</div>
+                <div className="text-txt-3">{t("table.attendance")}</div>
                 <div className="font-mono text-txt-2">
                   {student.count}/{totalSessions}
                 </div>
               </div>
 
               <div>
-                <div className="text-txt-3">Procenat</div>
+                <div className="text-txt-3">{t("table.percentLabel")}</div>
                 <div
                   className="font-semibold font-mono"
                   style={{ color: ratioColor }}
@@ -60,7 +63,7 @@ export function StudentStatsMobile({
               </div>
 
               <div>
-                <div className="text-txt-3">Status</div>
+                <div className="text-txt-3">{t("table.status")}</div>
                 <StatusBadge status={student.status} />
               </div>
             </div>

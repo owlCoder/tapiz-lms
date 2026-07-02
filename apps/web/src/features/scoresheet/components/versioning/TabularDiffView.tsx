@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { SheetFull } from "../../../../shared/models/SheetFull";
 import { computeTableDiff } from "../../../../helpers/computeTableDiff";
+import { useNamespace } from "../../../../i18n/useNamespace";
 
 export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
     older: SheetFull;
@@ -8,6 +9,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
     olderLabel: string;
     newerLabel: string;
 }) {
+    const { t } = useNamespace("scoresheet");
     const [showOnlyChanged, setShowOnlyChanged] = useState(false);
     const { columns, rows } = useMemo(() => computeTableDiff(older, newer), [older, newer]);
 
@@ -22,7 +24,7 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
             {/* Toolbar */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
                 <p className="text-[11px]" style={{ color: "var(--color-txt-4)" }}>
-                    Tabelarni prikaz razlika • {rows.length} redova, {columns.length} kolona
+                    {t("diff.tableSummary", { rows: rows.length, cols: columns.length })}
                 </p>
                 <label className="flex items-center gap-1.5 cursor-pointer select-none" onClick={() => setShowOnlyChanged(v => !v)}>
                     <div
@@ -175,10 +177,10 @@ export function TabularDiffView({ older, newer, olderLabel, newerLabel }: {
 
             {/* Legend */}
             <div className="flex flex-wrap gap-3 text-[10px] pt-1" style={{ color: "var(--color-txt-4)" }}>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(77,214,163,0.2)", border: "1px solid rgba(77,214,163,0.4)" }} /> Dodato</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(255,122,77,0.2)", border: "1px solid rgba(255,122,77,0.4)" }} /> Uklonjeno</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(56,212,240,0.12)", border: "1px solid rgba(56,212,240,0.25)" }} /> Izmenjeno</span>
-                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }} /> Nepromenjeno</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(77,214,163,0.2)", border: "1px solid rgba(77,214,163,0.4)" }} /> {t("diff.legendAdded")}</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(255,122,77,0.2)", border: "1px solid rgba(255,122,77,0.4)" }} /> {t("diff.legendRemoved")}</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "rgba(56,212,240,0.12)", border: "1px solid rgba(56,212,240,0.25)" }} /> {t("diff.legendChanged")}</span>
+                <span className="flex items-center gap-1"><span className="w-2.5 h-2.5" style={{ background: "var(--color-ink-300)", border: "1px solid var(--color-border)" }} /> {t("diff.legendUnchanged")}</span>
                 <span className="ml-auto">{olderLabel} → {newerLabel}</span>
             </div>
         </div>

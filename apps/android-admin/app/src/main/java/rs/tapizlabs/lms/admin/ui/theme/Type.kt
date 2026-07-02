@@ -7,28 +7,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * Fintech-leaning type scale: hero/display headlines use a soft serif (the
- * reference's editorial "Your money"-style headlines); everything else stays
- * on the default sans with bold, confident sizes.
+ * Fintech-leaning type scale: one sans family (default system) across every
+ * style, differentiated by weight/size only. A prior version used a serif for
+ * display styles, which made the app read as two different fonts depending on
+ * screen — never mix families again, only weight/size within [FontFamily.Default].
  */
 val AdminTypography = Typography(
     displayLarge = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Medium,
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Bold,
         fontSize = 40.sp,
         lineHeight = 48.sp,
     ),
     displayMedium = TextStyle(
-        fontFamily = FontFamily.Serif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 34.sp,
-        lineHeight = 42.sp,
-    ),
-    displaySmall = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Bold,
         fontSize = 36.sp,
         lineHeight = 44.sp,
+    ),
+    displaySmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Bold,
+        fontSize = 34.sp,
+        lineHeight = 42.sp,
     ),
     headlineLarge = TextStyle(
         fontFamily = FontFamily.Default,

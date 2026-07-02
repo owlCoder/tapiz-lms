@@ -11,14 +11,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,34 +30,45 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.models.PlanAdminList200ResponseInner
 
 @Composable
-fun PlanListScreen(vm: PlanViewModel = hiltViewModel()) {
+fun PlanListScreen(
+    vm: PlanViewModel = hiltViewModel(),
+    showCreateSheet: Boolean = false,
+    onCreateSheetHandled: () -> Unit = {},
+    onOverlayVisibleChange: (Boolean) -> Unit = {},
+) {
     val state by vm.uiState.collectAsStateWithLifecycle()
+
+    if (showCreateSheet) {
+        vm.startCreate()
+        onCreateSheetHandled()
+    }
+
+    val sheetVisible = state.showCreate || state.editing != null
+
+    androidx.compose.runtime.LaunchedEffect(sheetVisible) {
+        onOverlayVisibleChange(sheetVisible)
+    }
 
     Scaffold(
         containerColor = Color.Transparent,
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = vm::startCreate,
-                containerColor = AppColors.hero,
-                contentColor = AppColors.onHero,
-                shape = RoundedCornerShape(18.dp),
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = "Novi plan")
-            }
-        },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             when {
-                state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = AppColors.hero)
+                state.isLoading -> Box(Modifier.fillMaxSize().padding(horizontal = Spacing.xxl, vertical = Spacing.lg).padding(bottom = NavBarClearance)) {
+                    SkeletonList()
                 }
-                state.error != null -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
+                state.error != null -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
                     Text(state.error.orEmpty(), color = AppColors.danger)
+                }
+                state.plans.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
+                    Text("Nema planova za prikaz.", color = AppColors.textSecondary)
                 }
                 else -> LazyColumn(
                     contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
@@ -69,22 +77,21 @@ fun PlanListScreen(vm: PlanViewModel = hiltViewModel()) {
                     items(state.plans, key = { it.id }) { plan ->
                         PlanCard(plan = plan, onClick = { vm.startEdit(plan) })
                     }
-                    item { Spacer(Modifier.padding(top = Spacing.xxxl)) }
+                    item { Spacer(Modifier.height(NavBarClearance)) }
                 }
             }
         }
     }
 
-    if (state.showCreate || state.editing != null) {
-        PlanFormDialog(
-            existing = state.editing,
-            saveError = state.saveError,
-            inProgress = state.saveInProgress,
-            onDismiss = vm::dismissForm,
-            onCreate = vm::create,
-            onUpdate = vm::update,
-        )
-    }
+    PlanFormDialog(
+        visible = sheetVisible,
+        existing = state.editing,
+        saveError = state.saveError,
+        inProgress = state.saveInProgress,
+        onDismiss = vm::dismissForm,
+        onCreate = vm::create,
+        onUpdate = vm::update,
+    )
 }
 
 @Composable
@@ -128,7 +135,7 @@ private fun PlanCard(plan: PlanAdminList200ResponseInner, onClick: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
         )
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         Text(
             "Maks. predmeta: ${plan.maxSubjects?.toString() ?: "neograničeno"} · ${plan.features.size} funkcija",
             style = MaterialTheme.typography.bodyMedium,

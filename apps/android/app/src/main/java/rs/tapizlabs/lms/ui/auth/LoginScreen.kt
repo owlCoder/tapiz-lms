@@ -40,6 +40,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.PersonAdd
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -52,6 +53,7 @@ fun LoginScreen(
     onGoRegister: () -> Unit,
     vm: AuthViewModel = hiltViewModel(),
 ) {
+    val strings = LocalStrings.current
     val state by vm.state.collectAsStateWithLifecycle()
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
@@ -72,7 +74,7 @@ fun LoginScreen(
     Box(Modifier.fillMaxSize().blur(backdropBlur)) {
         AuthScaffold(
             title = "Tapiz LMS",
-            subtitle = "Tvoj studentski prostor, na jednom mestu.",
+            subtitle = strings.loginSubtitle,
         ) {
             AuthFormCard {
                 if (state.twoFactorRequired) {
@@ -107,7 +109,7 @@ fun LoginScreen(
                                 onEmailChange = { email = it; vm.clearError() },
                                 error = state.error,
                                 onNext = {
-                                    if (email.isBlank()) vm.showError("Unesi email.")
+                                    if (email.isBlank()) vm.showError(strings.loginEnterEmailError)
                                     else { vm.clearError(); step = LoginStep.Password }
                                 },
                                 onGoRegister = onGoRegister,
@@ -141,26 +143,27 @@ private fun EmailStep(
     onNext: () -> Unit,
     onGoRegister: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         StepHeader(
-            title = "Dobro došao nazad",
-            subtitle = "Unesi svoj fakultetski email da nastaviš.",
+            title = strings.loginWelcomeBackTitle,
+            subtitle = strings.loginWelcomeBackSubtitle,
         )
         GlassTextField(
             value = email,
             onValueChange = onEmailChange,
-            label = "Email",
+            label = strings.emailLabel,
             keyboardType = KeyboardType.Email,
             imeAction = ImeAction.Next,
             onImeAction = onNext,
         )
         error?.let { ErrorBanner(it) }
         GlassButton(
-            text = "Dalje",
+            text = strings.actionNext,
             onClick = onNext,
             icon = Icons.AutoMirrored.Filled.ArrowForward,
         )
-        GlassGhostButton(text = "Nemaš nalog? Registruj se", onClick = onGoRegister, icon = Icons.Outlined.PersonAdd)
+        GlassGhostButton(text = strings.registerPromptAction, onClick = onGoRegister, icon = Icons.Outlined.PersonAdd)
     }
 }
 
@@ -175,30 +178,31 @@ private fun PasswordStep(
     onSubmit: () -> Unit,
     onForgot: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         StepHeader(
-            title = "Unesi lozinku",
+            title = strings.loginEnterPasswordTitle,
             subtitle = email,
         )
         GlassTextField(
             value = password,
             onValueChange = onPasswordChange,
-            label = "Lozinka",
+            label = strings.passwordLabel,
             isPassword = true,
             imeAction = ImeAction.Done,
             onImeAction = onSubmit,
         )
         error?.let { ErrorBanner(it) }
         GlassButton(
-            text = "Prijavi se",
+            text = strings.actionLogin,
             onClick = onSubmit,
             loading = loading,
-            loadingText = "Prijavljivanje…",
+            loadingText = strings.loginInProgressLabel,
             icon = Icons.AutoMirrored.Filled.Login,
         )
-        GlassGhostButton(text = "Nazad", onClick = onBack, icon = Icons.AutoMirrored.Filled.ArrowBack)
+        GlassGhostButton(text = strings.actionBack, onClick = onBack, icon = Icons.AutoMirrored.Filled.ArrowBack)
         Text(
-            "Zaboravljena lozinka?",
+            strings.forgotPasswordAction,
             style = MaterialTheme.typography.labelLarge,
             color = AppColors.primary,
             fontWeight = FontWeight.SemiBold,
@@ -218,25 +222,26 @@ private fun TwoFactorStep(
     loading: Boolean,
     onVerify: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         StepHeader(
-            title = "Još samo jedan korak",
-            subtitle = "Unesi 6-cifreni kod za potvrdu identiteta.",
+            title = strings.loginOneMoreStepTitle,
+            subtitle = strings.loginTwoFactorSubtitle,
         )
         GlassTextField(
             value = code,
             onValueChange = onCodeChange,
-            label = "Kod",
+            label = strings.twoFactorCodeLabel,
             keyboardType = KeyboardType.Number,
             imeAction = ImeAction.Done,
             onImeAction = onVerify,
         )
         error?.let { ErrorBanner(it) }
         GlassButton(
-            text = "Potvrdi",
+            text = strings.actionConfirm,
             onClick = onVerify,
             loading = loading,
-            loadingText = "Provera…",
+            loadingText = strings.checkingLabel,
             icon = Icons.Outlined.Check,
         )
     }

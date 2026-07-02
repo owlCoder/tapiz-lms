@@ -120,7 +120,9 @@
   "qrCard": {
     "title": "Rotirajući QR",
     "revokeBtn": "Poništi QR kod",
+    "revokeBtnShort": "Invalidacija koda",
     "rotateBtn": "Osveži QR kod",
+    "rotateBtnShort": "Rotacija koda",
     "rotateTitle": "Ručno osveži QR kod",
     "sessionExpired": "TERMIN JE ISTEKAO",
     "sessionNumber": "Termin #{{number}}",
@@ -128,7 +130,8 @@
     "refreshesIn": "osvežava se za",
     "tokenTagline": "Jedinstven · Vremenski ograničen · Vezan za termin i studenta",
     "rotateError": "Greška pri osvežavanju QR koda – pokušajte ručno.",
-    "revokeError": "Greška pri poništavanju QR koda."
+    "revokeError": "Greška pri poništavanju QR koda.",
+    "qrAlt": "QR kod"
   },
   "shared": {
     "present": "Prisutan",

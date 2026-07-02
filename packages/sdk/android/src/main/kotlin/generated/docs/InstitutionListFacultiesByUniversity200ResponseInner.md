@@ -4,8 +4,8 @@
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **id** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
-| **universityId** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
+| **id** | **kotlin.Int** |  |  |
+| **universityId** | **kotlin.Int** |  |  |
 | **name** | **kotlin.String** |  |  |
 | **shortName** | **kotlin.String** |  |  |
 | **city** | **kotlin.String** |  |  |
@@ -18,7 +18,7 @@
 | **isActive** | **kotlin.Boolean** |  |  |
 | **logoUrl** | **kotlin.String** |  |  |
 | **createdAt** | **kotlin.String** |  |  |
-| **licenseId** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  [optional] |
+| **licenseId** | **kotlin.Int** |  |  [optional] |
 
 
 <a id="Plan"></a>

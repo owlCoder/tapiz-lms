@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /** Shared last-chance confirmation for destructive assistant actions. */
@@ -37,6 +38,7 @@ fun DestructiveConfirmationOverlay(
     onDismiss: () -> Unit,
 ) {
     BackHandler(enabled = visible) { onDismiss() }
+    val strings = LocalStrings.current
     SheetOverlay(
         visible = visible,
         title = title,
@@ -62,14 +64,14 @@ fun DestructiveConfirmationOverlay(
                 )
             }
             Text(
-                "Ova radnja se primenjuje odmah.",
+                strings.destructiveActionAppliesImmediately,
                 style = MaterialTheme.typography.labelMedium,
                 color = AppColors.textMuted,
                 fontWeight = FontWeight.Medium,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 GlassGhostButton(
-                    text = "Odustani",
+                    text = strings.actionCancel,
                     icon = Icons.Outlined.Close,
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f),
@@ -102,6 +104,7 @@ fun ConfirmActionOverlay(
     onDismiss: () -> Unit,
 ) {
     BackHandler(enabled = visible) { onDismiss() }
+    val strings = LocalStrings.current
     SheetOverlay(
         visible = visible,
         title = title,
@@ -128,7 +131,7 @@ fun ConfirmActionOverlay(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 GlassGhostButton(
-                    text = "Odustani",
+                    text = strings.actionCancel,
                     icon = Icons.Outlined.Close,
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f),

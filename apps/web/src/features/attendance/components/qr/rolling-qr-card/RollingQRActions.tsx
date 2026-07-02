@@ -8,7 +8,9 @@ type RollingQRActionsProps = {
   isExpired: boolean;
   rotating: boolean;
   revokeLabel: string;
+  revokeLabelShort: string;
   rotateLabel: string;
+  rotateLabelShort: string;
   rotateTitle: string;
   onInvalidate: () => void;
   onRotate: () => void;
@@ -20,7 +22,9 @@ export function RollingQRActions({
   isExpired,
   rotating,
   revokeLabel,
+  revokeLabelShort,
   rotateLabel,
+  rotateLabelShort,
   rotateTitle,
   onInvalidate,
   onRotate,
@@ -36,7 +40,7 @@ export function RollingQRActions({
           icon={<Ban size={16} />}
         >
           <span className="hidden md:block">{revokeLabel}</span>
-          <span className="md:hidden">Invalidacija&nbsp;koda</span>
+          <span className="md:hidden">{revokeLabelShort}</span>
         </Button>
         <Button
           onClick={onRotate}
@@ -47,7 +51,7 @@ export function RollingQRActions({
           icon={<ArrowRight size={16} />}
         >
           <span className="hidden md:block">{rotateLabel}</span>
-          <span className="md:hidden">Rotacija&nbsp;koda</span>
+          <span className="md:hidden">{rotateLabelShort}</span>
         </Button>
       </div>
       <FormError message={error ?? ""} />

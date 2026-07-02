@@ -387,6 +387,12 @@
     "termsTitle": "Uslovi korišćenja",
     "legalPrefix": "TAPIZ LMS · LEGAL",
     "lastUpdated": "Poslednja izmena: 8. jun 2026.",
+    "aria": {
+      "productLinks": "Linkovi ka proizvodu",
+      "accessLinks": "Linkovi za pristup",
+      "systemLinks": "Sistemski linkovi",
+      "backToTop": "Nazad na vrh"
+    },
     "privacySections": [
       {
         "title": "1. Uvod i obim politike",

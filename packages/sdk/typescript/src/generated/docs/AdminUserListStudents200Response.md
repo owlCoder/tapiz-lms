@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;StudentUpdate200Response&gt;**](StudentUpdate200Response.md) |  | [default to undefined]
+**data** | [**Array&lt;AdminUserListStudents200ResponseDataInner&gt;**](AdminUserListStudents200ResponseDataInner.md) |  | [default to undefined]
 **total** | **number** |  | [default to undefined]
 **page** | **number** |  | [default to undefined]
 **limit** | **number** |  | [default to undefined]

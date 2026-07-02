@@ -355,5 +355,9 @@
     "ATTENDANCES_BULK_ADDED_withDuplicates": "Added {{added}} attendance records, {{duplicates}} already recorded.",
     "STUDENTS_BULK_ENROLLED": "Enrolled {{enrolled}} students.",
     "STUDENTS_BULK_ENROLLED_withDuplicates": "Enrolled {{enrolled}} students, {{duplicates}} already enrolled."
+  },
+  "a11y": {
+    "toggleTheme": "Toggle theme",
+    "legalNavigation": "Legal navigation"
   }
 }

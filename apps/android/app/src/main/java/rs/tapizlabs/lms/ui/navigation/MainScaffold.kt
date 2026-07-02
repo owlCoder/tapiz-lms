@@ -42,6 +42,7 @@ import rs.tapizlabs.lms.data.model.FeatureKeys
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.gating.ProvideEntitlements
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.attendance.AttendanceScreen
 import rs.tapizlabs.lms.ui.attendance.ScanSheetContent
 import rs.tapizlabs.lms.ui.auth.ChangePasswordOverlay
@@ -96,11 +97,12 @@ private fun StudentScaffold(
     navController: NavHostController,
     badgeVm: NotificationBadgeViewModel = hiltViewModel(),
 ) {
+    val strings = LocalStrings.current
     val studentTabs = remember { tabsFor(UserRole.Student) }
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in studentTabs.map { it.route }
-    val pageHeader = studentTabPageHeader(currentRoute)
+    val pageHeader = studentTabPageHeader(currentRoute, strings)
     val unreadCount by badgeVm.unread.collectAsStateWithLifecycle()
     val chromeHazeState = remember { HazeState() }
 
@@ -249,7 +251,7 @@ private fun StudentScaffold(
         // attendance check-in and the web-login flows share this one sheet.
         SheetOverlay(
             visible = scanOpen,
-            title = "QR skener",
+            title = strings.qrScannerTitle,
             onDismiss = { scanOpen = false },
             heightFraction = null,  // wrap the compact scanner content (not full height)
         ) {

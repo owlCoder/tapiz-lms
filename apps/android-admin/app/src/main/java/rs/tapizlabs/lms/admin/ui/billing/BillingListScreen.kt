@@ -12,17 +12,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -31,6 +34,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,9 +46,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.core.formatMinor
+import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
+import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.components.StatusBadge
-import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
+import rs.tapizlabs.lms.admin.ui.components.invoiceStatusColor
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
+import rs.tapizlabs.lms.admin.ui.theme.ScreenHeader
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.apis.BillingApi
 import rs.tapizlms.sdk.generated.models.BillingList200ResponseInner
@@ -56,6 +67,16 @@ private val statusFilterOptions = listOf(
     StatusFilterOption(BillingApi.StatusBillingList.paid, "Naplaćeno"),
     StatusFilterOption(BillingApi.StatusBillingList.void, "Stornirano"),
 )
+
+/** Maps a filter's status value to the same semantic colour used on [StatusBadge]; `null` ("Sve") has no dot. */
+@Composable
+private fun filterDotColor(value: BillingApi.StatusBillingList?): Color? = when (value) {
+    null -> null
+    BillingApi.StatusBillingList.draft -> invoiceStatusColor(BillingList200ResponseInner.Status.draft)
+    BillingApi.StatusBillingList.issued -> invoiceStatusColor(BillingList200ResponseInner.Status.issued)
+    BillingApi.StatusBillingList.paid -> invoiceStatusColor(BillingList200ResponseInner.Status.paid)
+    BillingApi.StatusBillingList.void -> invoiceStatusColor(BillingList200ResponseInner.Status.void)
+}
 
 @Composable
 private fun billingTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
@@ -77,34 +98,26 @@ private fun billingTextFieldColors(): TextFieldColors = OutlinedTextFieldDefault
 @Composable
 fun BillingListScreen(
     onOpenInvoice: (Int) -> Unit,
-    onCreateDraft: () -> Unit,
     vm: BillingListViewModel = hiltViewModel(),
 ) {
     val state by vm.uiState.collectAsStateWithLifecycle()
+    var showCreateSheet by rememberSaveable { mutableStateOf(false) }
 
-    AdminGlowBackground {
+    BlurredBackdrop(blurred = showCreateSheet) {
         Scaffold(
             containerColor = Color.Transparent,
-            floatingActionButton = {
-                FloatingActionButton(
-                    onClick = onCreateDraft,
-                    containerColor = AppColors.hero,
-                    contentColor = AppColors.onHero,
-                    shape = RoundedCornerShape(18.dp),
-                ) {
-                    Icon(Icons.Filled.Add, contentDescription = "Nova faktura")
-                }
-            },
         ) { padding ->
             Column(modifier = Modifier.fillMaxSize().padding(padding)) {
                 Column(modifier = Modifier.padding(horizontal = Spacing.xxl)) {
-                    Spacer(Modifier.padding(top = Spacing.md))
-                    Text(
+                    ScreenHeader(
                         "Fakture",
-                        style = MaterialTheme.typography.displayMedium,
-                        color = AppColors.textPrimary,
+                        trailing = {
+                            IconButton(onClick = { showCreateSheet = true }) {
+                                Icon(Icons.Filled.Add, contentDescription = "Nova faktura", tint = AppColors.accentOnSurface)
+                            }
+                        },
                     )
-                    Spacer(Modifier.padding(top = Spacing.lg))
+                    Spacer(Modifier.height(Spacing.lg))
 
                     OutlinedTextField(
                         value = state.search,
@@ -117,7 +130,7 @@ fun BillingListScreen(
                         colors = billingTextFieldColors(),
                     )
 
-                    Spacer(Modifier.padding(top = Spacing.md))
+                    Spacer(Modifier.height(Spacing.md))
 
                     Row(
                         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -125,15 +138,14 @@ fun BillingListScreen(
                     ) {
                         statusFilterOptions.forEach { option ->
                             val selected = state.statusFilter == option.value
+                            val bg by animateColorAsState(if (selected) AppColors.hero else AppColors.card, label = "filterBg")
+                            val borderColor by animateColorAsState(if (selected) Color.Transparent else AppColors.border, label = "filterBorder")
+                            val fg by animateColorAsState(if (selected) AppColors.onHero else AppColors.textSecondary, label = "filterFg")
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(999.dp))
-                                    .background(if (selected) AppColors.hero else AppColors.card)
-                                    .border(
-                                        1.dp,
-                                        if (selected) Color.Transparent else AppColors.border,
-                                        RoundedCornerShape(999.dp),
-                                    )
+                                    .background(bg)
+                                    .border(1.dp, borderColor, RoundedCornerShape(999.dp))
                                     .clickable { vm.onStatusFilterChange(option.value) }
                                     .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
                             ) {
@@ -141,28 +153,44 @@ fun BillingListScreen(
                                     option.label,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (selected) AppColors.onHero else AppColors.textSecondary,
+                                    color = fg,
                                 )
                             }
                         }
                     }
-                    Spacer(Modifier.padding(top = Spacing.md))
+                    Spacer(Modifier.height(Spacing.md))
                 }
 
                 when {
                     state.isLoading && state.invoices.isEmpty() -> {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator(color = AppColors.hero)
+                        Box(modifier = Modifier.fillMaxSize().padding(horizontal = Spacing.xxl)) {
+                            SkeletonList()
                         }
                     }
                     state.error != null && state.invoices.isEmpty() -> {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(state.error.orEmpty(), color = AppColors.textSecondary)
+                        Box(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = Spacing.xxl),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                state.error.orEmpty(),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.textSecondary,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            )
                         }
                     }
                     state.invoices.isEmpty() -> {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("Nema faktura koje odgovaraju pretrazi.", color = AppColors.textSecondary)
+                        Box(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = Spacing.xxl),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                "Nema faktura koje odgovaraju pretrazi.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.textSecondary,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            )
                         }
                     }
                     else -> {
@@ -173,12 +201,16 @@ fun BillingListScreen(
                             items(state.invoices, key = { it.id }) { invoice ->
                                 InvoiceRow(invoice = invoice, onClick = { onOpenInvoice(invoice.id) })
                             }
-                            item { Spacer(Modifier.padding(top = Spacing.xxxl)) }
+                            item { Spacer(Modifier.height(NavBarClearance)) }
                         }
                     }
                 }
             }
         }
+    }
+
+    AdminBottomSheet(visible = showCreateSheet, onDismissRequest = { showCreateSheet = false }) {
+        BillingFormSheetContent(onSaved = { showCreateSheet = false })
     }
 }
 
@@ -206,7 +238,7 @@ private fun InvoiceRow(invoice: BillingList200ResponseInner, onClick: () -> Unit
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )
-            Spacer(Modifier.padding(top = Spacing.xs))
+            Spacer(Modifier.height(Spacing.xs))
             StatusBadge(invoice.status)
         }
         Text(

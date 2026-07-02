@@ -3,29 +3,28 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Base: admin near-black with a diagonal gradient for depth (same
-         structure as the LMS icon, admin dark variant). -->
+    <!-- Base: admin near-black with a diagonal gradient for depth. -->
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
             <gradient
                 android:startX="0" android:startY="0"
                 android:endX="108" android:endY="108"
                 android:type="linear">
-                <item android:offset="0.0" android:color="#FF1B1D0F" />
-                <item android:offset="1.0" android:color="#FF0A0B06" />
+                <item android:offset="0.0" android:color="#FF19182C" />
+                <item android:offset="1.0" android:color="#FF0A0A0F" />
             </gradient>
         </aapt:attr>
     </path>
     <!-- Soft radial glow from the top-left so the surface reads like a lit
-         tile, not a flat fill — lime-tinted for the admin variant. -->
+         tile, not a flat fill — indigo-tinted for the admin variant. -->
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
             <gradient
                 android:centerX="34" android:centerY="30" android:gradientRadius="86"
                 android:type="radial">
-                <item android:offset="0.0" android:color="#3DD9F62E" />
-                <item android:offset="0.55" android:color="#14D9F62E" />
-                <item android:offset="1.0" android:color="#00D9F62E" />
+                <item android:offset="0.0" android:color="#3D6366F1" />
+                <item android:offset="0.55" android:color="#146366F1" />
+                <item android:offset="1.0" android:color="#006366F1" />
             </gradient>
         </aapt:attr>
     </path>

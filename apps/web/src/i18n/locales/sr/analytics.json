@@ -72,6 +72,7 @@
     "index": "Indeks",
     "attendance": "Prisustvo",
     "percent": "%",
+    "percentLabel": "Procenat",
     "status": "Status",
     "searchPlaceholder": "Pretraga po imenu / indeksu...",
     "noResults": "Nema rezultata za uneti filter.",

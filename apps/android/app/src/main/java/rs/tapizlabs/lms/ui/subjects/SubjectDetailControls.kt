@@ -78,6 +78,7 @@ import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -191,11 +192,12 @@ internal fun TerminControls(
 ) {
     val anyActive = typeFilters.isNotEmpty() || statusFilters.isNotEmpty()
     val scrollState = rememberScrollState()
+    val strings = LocalStrings.current
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        SearchField(value = query, onValueChange = onQuery, placeholder = "Pretraži termine…")
+        SearchField(value = query, onValueChange = onQuery, placeholder = strings.terminSearchPlaceholder)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -209,7 +211,7 @@ internal fun TerminControls(
                 ToggleChip(type, type in typeFilters) { onToggleType(type) }
             }
             if (anyActive) {
-                ToggleChip("Poništi", selected = false, isClear = true) { onClear() }
+                ToggleChip(strings.terminClearFilters, selected = false, isClear = true) { onClear() }
             }
         }
     }
@@ -249,6 +251,7 @@ internal fun ToggleChip(label: String, selected: Boolean, isClear: Boolean = fal
 /** Compact rounded search input used by the Termini sticky header. */
 @Composable
 internal fun SearchField(value: String, onValueChange: (String) -> Unit, placeholder: String) {
+    val strings = LocalStrings.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -277,7 +280,7 @@ internal fun SearchField(value: String, onValueChange: (String) -> Unit, placeho
         if (value.isNotEmpty()) {
             Icon(
                 Icons.Outlined.Close,
-                contentDescription = "Obriši",
+                contentDescription = strings.searchClearDescription,
                 tint = AppColors.textMuted,
                 modifier = Modifier.size(18.dp).clickableNoRipple { onValueChange("") },
             )

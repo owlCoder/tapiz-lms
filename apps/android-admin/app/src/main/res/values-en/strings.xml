@@ -25,6 +25,7 @@
     <string name="auth_totp_code_label">Code</string>
     <string name="auth_totp_confirm_button">Confirm</string>
     <string name="auth_error_missing_totp_code">Enter the code from your authenticator app.</string>
+    <string name="auth_totp_verify_back">Back to sign in</string>
 
     <!-- Auth: TOTP setup -->
     <string name="auth_totp_setup_title">Set up two-factor sign-in</string>
@@ -33,6 +34,8 @@
     <string name="auth_totp_setup_manual_key_hint">Or enter the key manually:</string>
     <string name="auth_totp_setup_code_label">Enter the code from your authenticator app</string>
     <string name="auth_error_session_expired">Session expired. Please start over.</string>
+    <string name="auth_totp_setup_retry">Try again</string>
+    <string name="auth_totp_setup_cancel">Back to sign in</string>
 
     <!-- Auth: recovery codes -->
     <string name="auth_recovery_title">Recovery codes</string>

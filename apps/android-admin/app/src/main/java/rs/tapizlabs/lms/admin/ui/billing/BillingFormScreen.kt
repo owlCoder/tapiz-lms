@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -53,8 +54,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.core.formatMinor
-import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.models.BillingCreateDraftRequest
 
@@ -85,71 +86,134 @@ fun BillingFormScreen(
         if (state.saved) onSaved()
     }
 
-    AdminGlowBackground {
-        Scaffold(
-            containerColor = Color.Transparent,
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            if (state.invoiceId != null) "Izmena nacrta" else "Nova faktura",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = AppColors.textPrimary,
+    Scaffold(
+        containerColor = Color.Transparent,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        if (state.invoiceId != null) "Izmena nacrta" else "Nova faktura",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = AppColors.textPrimary,
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Nazad",
+                            tint = AppColors.textPrimary,
                         )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Nazad",
-                                tint = AppColors.textPrimary,
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent,
-                        titleContentColor = AppColors.textPrimary,
-                    ),
-                )
-            },
-        ) { padding ->
-            LazyColumn(
-                modifier = Modifier.padding(padding),
-                contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(Spacing.lg),
-            ) {
-                item { BoundSection(state, vm) }
-                item { BuyerSection(state, vm) }
-                item { LinesSection(state, vm) }
-                item { TotalsSection(state) }
-                if (state.error != null) {
-                    item { Text(state.error.orEmpty(), color = AppColors.danger) }
-                }
-                item {
-                    Button(
-                        onClick = vm::save,
-                        enabled = !state.isSaving,
-                        modifier = Modifier.fillMaxWidth().height(54.dp),
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = AppColors.hero,
-                            contentColor = AppColors.onHero,
-                            disabledContainerColor = AppColors.cardAlt,
-                            disabledContentColor = AppColors.textSecondary,
-                        ),
-                    ) {
-                        if (state.isSaving) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp), color = AppColors.onHero, strokeWidth = 2.dp)
-                        } else {
-                            Text(
-                                if (state.invoiceId != null) "Sačuvaj izmene" else "Sačuvaj nacrt",
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
                     }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    titleContentColor = AppColors.textPrimary,
+                ),
+            )
+        },
+    ) { padding ->
+        BillingFormContent(state = state, vm = vm, modifier = Modifier.padding(padding))
+    }
+}
+
+/**
+ * Reusable form body (fields + save button), shared by the pushed edit screen
+ * ([BillingFormScreen]) and the [rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet]-hosted
+ * create flow wired up in `BillingNavGraph`.
+ */
+@Composable
+fun BillingFormContent(state: BillingFormUiState, vm: BillingFormViewModel, modifier: Modifier = Modifier) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+    ) {
+        item { BoundSection(state, vm) }
+        item { BuyerSection(state, vm) }
+        item { LinesSection(state, vm) }
+        item { TotalsSection(state) }
+        if (state.error != null) {
+            item { Text(state.error.orEmpty(), color = AppColors.danger) }
+        }
+        item {
+            Button(
+                onClick = vm::save,
+                enabled = !state.isSaving,
+                modifier = Modifier.fillMaxWidth().height(54.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppColors.hero,
+                    contentColor = AppColors.onHero,
+                    disabledContainerColor = AppColors.cardAlt,
+                    disabledContentColor = AppColors.textSecondary,
+                ),
+            ) {
+                if (state.isSaving) {
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), color = AppColors.onHero, strokeWidth = 2.dp)
+                } else {
+                    Text(
+                        if (state.invoiceId != null) "Sačuvaj izmene" else "Sačuvaj nacrt",
+                        fontWeight = FontWeight.Bold,
+                    )
                 }
-                item { Spacer(Modifier.padding(top = Spacing.md)) }
+            }
+        }
+        item { Spacer(Modifier.height(NavBarClearance)) }
+    }
+}
+
+/**
+ * Create-flow content, hosted by the caller's [rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet].
+ * Deliberately NOT [BillingFormContent] (that one is a `LazyColumn`, sized for the pushed
+ * [BillingFormScreen]'s bounded [Scaffold] slot) — [AdminBottomSheet] already wraps its
+ * `content` in its own `Column.verticalScroll(...)`, and a `LazyColumn` requires bounded
+ * height, so nesting it in that unbounded-height scrolling column would crash at layout
+ * time. The form is a small fixed set of sections (not a long dynamic list), so a plain
+ * `Column` here is both correct and cheap.
+ */
+@Composable
+fun BillingFormSheetContent(
+    onSaved: () -> Unit,
+    vm: BillingFormViewModel = hiltViewModel(),
+) {
+    val state by vm.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(state.saved) {
+        if (state.saved) onSaved()
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+    ) {
+        BoundSection(state, vm)
+        BuyerSection(state, vm)
+        LinesSection(state, vm)
+        TotalsSection(state)
+        if (state.error != null) {
+            Text(state.error.orEmpty(), color = AppColors.danger)
+        }
+        Button(
+            onClick = vm::save,
+            enabled = !state.isSaving,
+            modifier = Modifier.fillMaxWidth().height(54.dp),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = AppColors.hero,
+                contentColor = AppColors.onHero,
+                disabledContainerColor = AppColors.cardAlt,
+                disabledContentColor = AppColors.textSecondary,
+            ),
+        ) {
+            if (state.isSaving) {
+                CircularProgressIndicator(modifier = Modifier.size(20.dp), color = AppColors.onHero, strokeWidth = 2.dp)
+            } else {
+                Text(
+                    if (state.invoiceId != null) "Sačuvaj izmene" else "Sačuvaj nacrt",
+                    fontWeight = FontWeight.Bold,
+                )
             }
         }
     }
@@ -166,7 +230,7 @@ private fun SectionCard(title: String, content: @Composable androidx.compose.fou
             .padding(Spacing.lg),
     ) {
         Text(title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         content()
     }
 }
@@ -308,14 +372,14 @@ private fun TotalsSection(state: BillingFormUiState) {
             Text("Osnovica", color = AppColors.textSecondary, style = MaterialTheme.typography.bodyMedium)
             Text(formatMinor(state.subtotalMinor, "RSD"), color = AppColors.textPrimary, style = MaterialTheme.typography.bodyMedium)
         }
-        Spacer(Modifier.padding(top = Spacing.xs))
+        Spacer(Modifier.height(Spacing.xs))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("PDV", color = AppColors.textSecondary, style = MaterialTheme.typography.bodyMedium)
             Text(formatMinor(state.vatMinor, "RSD"), color = AppColors.textPrimary, style = MaterialTheme.typography.bodyMedium)
         }
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         HorizontalDivider(color = AppColors.border)
-        Spacer(Modifier.padding(top = Spacing.sm))
+        Spacer(Modifier.height(Spacing.sm))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("Ukupno", fontWeight = FontWeight.Bold, color = AppColors.textPrimary, style = MaterialTheme.typography.titleLarge)
             Text(formatMinor(state.totalMinor, "RSD"), fontWeight = FontWeight.Bold, color = AppColors.hero, style = MaterialTheme.typography.titleLarge)

@@ -53,11 +53,13 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /** A single open form on the subject's Forme tab. */
 @Composable
 fun StudentFormRow(form: StudentFormSummary, onClick: () -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(
@@ -73,7 +75,7 @@ fun StudentFormRow(form: StudentFormSummary, onClick: () -> Unit) {
                 if (!form.closeAt.isNullOrBlank()) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Icon(Icons.Outlined.Schedule, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(12.dp))
-                        Text("Otvoreno do ${DateFormat.dateTime(form.closeAt)}", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+                        Text(strings.formOpenUntilFormat(DateFormat.dateTime(form.closeAt)), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
                     }
                 }
             }
@@ -85,7 +87,7 @@ fun StudentFormRow(form: StudentFormSummary, onClick: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Icon(Icons.Outlined.Check, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(12.dp))
-                    Text("Popunjeno", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = AppColors.primary)
+                    Text(strings.formRespondedBadge, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = AppColors.primary)
                 }
             }
         }
@@ -105,9 +107,10 @@ fun StudentFormField(
     answer: String,
     onChange: (String) -> Unit,
 ) {
+    val strings = LocalStrings.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         Row {
-            Text("${index + 1}. ${question.label}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary, modifier = Modifier.weight(1f))
+            Text(strings.formNumberQuestionFormat(index + 1, question.label), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary, modifier = Modifier.weight(1f))
             if (question.required) Text(" *", style = MaterialTheme.typography.titleSmall, color = AppColors.coral)
         }
 
@@ -118,14 +121,14 @@ fun StudentFormField(
             "number" -> GlassTextField(
                 value = answer,
                 onValueChange = onChange,
-                label = "Unesi broj",
+                label = strings.formAnswerNumberLabel,
                 keyboardType = KeyboardType.Number,
                 modifier = Modifier.fillMaxWidth(),
             )
             else -> GlassTextField(
                 value = answer,
                 onValueChange = onChange,
-                label = "Tvoj odgovor",
+                label = strings.formAnswerTextLabel,
                 singleLine = question.type != "textarea",
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -162,10 +165,11 @@ private fun ChoiceRow(label: String, selected: Boolean, onSelect: () -> Unit) {
 /** Read-only review of the answer a student already submitted. */
 @Composable
 fun StudentFormAnswerView(question: StudentFormQuestion, index: Int, values: List<String>) {
+    val strings = LocalStrings.current
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-        Text("${index + 1}. ${question.label}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textMuted)
+        Text(strings.formNumberQuestionFormat(index + 1, question.label), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = AppColors.textMuted)
         if (values.isEmpty()) {
-            Text("Bez odgovora", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+            Text(strings.formNoAnswer, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
         } else {
             values.forEach { v ->
                 Text(v, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary, modifier = Modifier
@@ -180,12 +184,13 @@ fun StudentFormAnswerView(question: StudentFormQuestion, index: Int, values: Lis
 
 @Composable
 fun StudentFormSubmitButton(loading: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    val strings = LocalStrings.current
     GlassButton(
-        text = "Pošalji",
+        text = strings.formSubmitAction,
         onClick = onClick,
         enabled = enabled,
         loading = loading,
-        loadingText = "Slanje…",
+        loadingText = strings.formSubmittingLabel,
         icon = Icons.Outlined.Check,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -237,6 +242,7 @@ fun StudentFormFillSheet(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
+    val strings = LocalStrings.current
 
     LaunchedEffect(summary.id) { vm.load(summary.id, summary.subjectId, summary.hasResponded) }
     LaunchedEffect(state.error) { state.error?.let { toast.info(it); vm.clearError() } }
@@ -258,7 +264,7 @@ fun StudentFormFillSheet(
                 val submitted = state.submittedAnswers.orEmpty()
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(Icons.Outlined.Check, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
-                    Text("Hvala — tvoj odgovor je sačuvan.", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.primary)
+                    Text(strings.formSubmittedThanks, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = AppColors.primary)
                 }
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().heightIn(max = 460.dp),

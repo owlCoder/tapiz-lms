@@ -47,8 +47,8 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-txt-1 mb-1">Potvrdite kod</h2>
-        <p className="text-sm text-txt-2">Unesite 6-cifreni kod iz vaše autentifikator aplikacije.</p>
+        <h2 className="text-lg font-bold text-txt-1 mb-1">{t("login.totpSetup.verifyTitle")}</h2>
+        <p className="text-sm text-txt-2">{t("login.totpSetup.verifyDesc")}</p>
       </div>
       <FormError message={error} />
       <div className="flex gap-2.5 justify-between">
@@ -78,7 +78,7 @@ export function TotpStepVerify({ digits, loading, error, onDigit, onKeyDown, onC
       </div>
       <div className="flex gap-2">
         <Button variant="secondary" className="w-1/2 sm:w-auto" icon={<ArrowLeft size={16} />} onClick={onBack}>
-          Nazad
+          {t("login.totpSetup.back")}
         </Button>
         <Button
           variant="primary"

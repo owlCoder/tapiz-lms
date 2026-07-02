@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -68,7 +69,7 @@ fun InlineSearchField(
         if (value.isNotEmpty()) {
             Icon(
                 Icons.Outlined.Close,
-                contentDescription = "Obriši",
+                contentDescription = LocalStrings.current.searchClearDescription,
                 tint = AppColors.textMuted,
                 modifier = Modifier.size(20.dp).clip(RoundedCornerShape(50)).clickableNoRipple { onValueChange("") },
             )

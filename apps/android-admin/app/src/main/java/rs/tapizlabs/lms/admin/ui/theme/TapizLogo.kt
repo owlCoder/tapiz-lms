@@ -9,18 +9,26 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.cos
+import kotlin.math.sin
 
 /**
- * The canonical Tapiz LogoMark, geometry identical to the LMS app's
- * `TapizLogo` (and the web `LogoMark` in `@tapizlabs/ui`): a rounded tile
- * with the brand "T" drawn as two bars — a top bar and a centred stem — NOT
- * a typographic letter. Design grid is 64 units: tile rx 14, top bar
- * (14,14,36×10 r3), stem (27,14,10×36 r3). Admin variant colours: near-black
- * tile with a lime glyph (or a bare lime glyph when [tile] is false).
+ * The Tapiz Admin mark — deliberately its own identity, not the ecosystem
+ * `LogoMark` "T" used by the other Tapiz products: a hexagon "control
+ * boundary" (admin/system-perimeter connotation) with a diamond "node" pulse
+ * at its centre, the two connected by a short vertical stem — reads as a
+ * single control point inside a guarded perimeter. Design grid is 64 units,
+ * hexagon inradius 22 centred at (32,32), stem height 10, node half-size 6.
+ * Admin variant colours: near-black tile with an emerald glyph (or a bare
+ * emerald glyph when [tile] is false).
  */
 @Composable
 fun TapizLogo(
@@ -34,6 +42,7 @@ fun TapizLogo(
     Canvas(modifier = modifier.size(size)) {
         val s = this.size.minDimension
         val u = s / 64f // scale: design is on a 64-unit grid
+        val center = Offset(32f * u, 32f * u)
 
         if (tile) {
             drawRoundRect(
@@ -42,20 +51,45 @@ fun TapizLogo(
                 cornerRadius = CornerRadius(14f * u, 14f * u),
             )
         }
-        // Top bar: x14 y14 w36 h10 r3.
+
+        // Hexagon control-boundary: flat-top hexagon, inradius 22, stroke only.
+        val hexRadius = 22f * u
+        val hexPath = Path().apply {
+            for (i in 0 until 6) {
+                val angleDeg = -90.0 + i * 60.0
+                val angleRad = Math.toRadians(angleDeg)
+                val point = Offset(
+                    center.x + hexRadius * cos(angleRad).toFloat(),
+                    center.y + hexRadius * sin(angleRad).toFloat(),
+                )
+                if (i == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y)
+            }
+            close()
+        }
+        drawPath(
+            path = hexPath,
+            color = glyph,
+            style = Stroke(width = 5f * u, cap = StrokeCap.Round, join = StrokeJoin.Round),
+        )
+
+        // Stem: short vertical bar from the top hex edge down to the node.
         drawRoundRect(
             color = glyph,
-            topLeft = Offset(14f * u, 14f * u),
-            size = Size(36f * u, 10f * u),
+            topLeft = Offset(29f * u, 14f * u),
+            size = Size(6f * u, 12f * u),
             cornerRadius = CornerRadius(3f * u, 3f * u),
         )
-        // Stem: x27 y14 w10 h36 r3.
-        drawRoundRect(
-            color = glyph,
-            topLeft = Offset(27f * u, 14f * u),
-            size = Size(10f * u, 36f * u),
-            cornerRadius = CornerRadius(3f * u, 3f * u),
-        )
+
+        // Node: filled diamond pulse at the hexagon's centre.
+        val nodeHalf = 8f * u
+        val nodePath = Path().apply {
+            moveTo(center.x, center.y - nodeHalf)
+            lineTo(center.x + nodeHalf, center.y)
+            lineTo(center.x, center.y + nodeHalf)
+            lineTo(center.x - nodeHalf, center.y)
+            close()
+        }
+        drawPath(path = nodePath, color = glyph)
     }
 }
 

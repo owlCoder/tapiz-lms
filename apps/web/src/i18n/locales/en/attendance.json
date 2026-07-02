@@ -120,7 +120,9 @@
   "qrCard": {
     "title": "Rolling QR",
     "revokeBtn": "Revoke QR code",
+    "revokeBtnShort": "Revoke code",
     "rotateBtn": "Rotate QR code",
+    "rotateBtnShort": "Rotate code",
     "rotateTitle": "Manually refresh QR code",
     "sessionExpired": "SESSION EXPIRED",
     "sessionNumber": "Session #{{number}}",
@@ -128,7 +130,8 @@
     "refreshesIn": "refreshes in",
     "tokenTagline": "Unique · Time-limited · Bound to session and student",
     "rotateError": "Error rotating QR code – please try manually.",
-    "revokeError": "Error revoking QR code."
+    "revokeError": "Error revoking QR code.",
+    "qrAlt": "QR code"
   },
   "shared": {
     "present": "Present",

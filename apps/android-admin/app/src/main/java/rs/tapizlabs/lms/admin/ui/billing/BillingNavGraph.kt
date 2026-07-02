@@ -17,7 +17,6 @@ import rs.tapizlabs.lms.admin.data.remote.PdfDownloader
 
 private const val LIST_ROUTE = "billing/list"
 private const val DETAIL_ROUTE = "billing/detail/{invoiceId}"
-private const val CREATE_ROUTE = "billing/create"
 private const val EDIT_ROUTE = "billing/edit/{invoiceId}"
 
 @EntryPoint
@@ -40,7 +39,6 @@ fun NavGraphBuilder.BillingNavGraph(navController: NavHostController, route: Str
         composable(LIST_ROUTE) {
             BillingListScreen(
                 onOpenInvoice = { id -> navController.navigate("billing/detail/$id") },
-                onCreateDraft = { navController.navigate(CREATE_ROUTE) },
             )
         }
         composable(
@@ -51,12 +49,6 @@ fun NavGraphBuilder.BillingNavGraph(navController: NavHostController, route: Str
                 onBack = { navController.popBackStack() },
                 onEditDraft = { id -> navController.navigate("billing/edit/$id") },
                 pdfDownloader = rememberPdfDownloader(),
-            )
-        }
-        composable(CREATE_ROUTE) {
-            BillingFormScreen(
-                onBack = { navController.popBackStack() },
-                onSaved = { navController.popBackStack() },
             )
         }
         composable(

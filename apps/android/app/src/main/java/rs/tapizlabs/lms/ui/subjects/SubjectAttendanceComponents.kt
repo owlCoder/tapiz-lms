@@ -76,6 +76,7 @@ import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
@@ -129,6 +130,7 @@ internal fun TimelineRow(session: SessionRow, isLast: Boolean, modifier: Modifie
 
 @Composable
 internal fun SessionCard(session: SessionRow) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -140,7 +142,7 @@ internal fun SessionCard(session: SessionRow) {
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 // Title = the session type ("Računarske vežbe", "Predavanja", …).
                 Text(
-                    session.sessionType?.takeIf { it.isNotBlank() } ?: "Termin ${session.sessionNumber}",
+                    session.sessionType?.takeIf { it.isNotBlank() } ?: strings.terminNumberLabel(session.sessionNumber),
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold,
@@ -150,14 +152,14 @@ internal fun SessionCard(session: SessionRow) {
                 val stamp = DateFormat.dateTime(session.recordedAt)
                 if (stamp.isNotBlank()) {
                     Text(
-                        if (session.attended) "Evidentiran · $stamp" else stamp,
+                        if (session.attended) "${strings.terminRecordedPrefix} · $stamp" else stamp,
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.textMuted,
                     )
                 }
             }
-            if (session.attended) StatusChip("Prisutan", ChipTone.Success)
-            else StatusChip("Izostao", ChipTone.Danger)
+            if (session.attended) StatusChip(strings.attendancePresent, ChipTone.Success)
+            else StatusChip(strings.attendanceAbsent, ChipTone.Danger)
         }
     }
 }

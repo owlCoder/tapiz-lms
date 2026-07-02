@@ -3,52 +3,96 @@ package rs.tapizlabs.lms.admin.ui.licenses
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Upgrade
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
+import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.models.LicenseAdminIssueRequest
 import rs.tapizlms.sdk.generated.models.LicenseAdminList200ResponseInner
 
+@Composable
+private fun dialogTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    focusedBorderColor = AppColors.hero,
+    unfocusedBorderColor = AppColors.border,
+    focusedLabelColor = AppColors.hero,
+    unfocusedLabelColor = AppColors.textSecondary,
+    focusedContainerColor = AppColors.cardAlt,
+    unfocusedContainerColor = AppColors.cardAlt,
+    focusedTextColor = AppColors.textPrimary,
+    unfocusedTextColor = AppColors.textPrimary,
+    cursorColor = AppColors.hero,
+)
+
+private data class SheetAction(val key: String, val label: String, val icon: ImageVector)
+
 /** Bottom sheet with the full set of admin actions for a single license. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LicenseDetailSheet(license: LicenseAdminList200ResponseInner, vm: LicenseViewModel) {
     var activeAction by rememberSaveable { mutableStateOf<String?>(null) }
+    val clipboard = LocalClipboardManager.current
 
-    ModalBottomSheet(onDismissRequest = { vm.select(null) }, containerColor = AppColors.card) {
+    AdminBottomSheet(visible = true, onDismissRequest = { vm.select(null) }) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .padding(vertical = 12.dp),
         ) {
-            Text(license.key, style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace, color = AppColors.textPrimary)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    license.key,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontFamily = FontFamily.Monospace,
+                    color = AppColors.textPrimary,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = { clipboard.setText(AnnotatedString(license.key)) }) {
+                    Icon(Icons.Filled.ContentCopy, contentDescription = "Kopiraj ključ", tint = AppColors.hero, modifier = Modifier.size(20.dp))
+                }
+            }
             Text(
                 "${license.plan.name.replaceFirstChar { it.uppercase() }} · ${statusLabelPublic(license.status)}",
                 style = MaterialTheme.typography.bodyMedium,
@@ -58,40 +102,40 @@ fun LicenseDetailSheet(license: LicenseAdminList200ResponseInner, vm: LicenseVie
                 Text(it, style = MaterialTheme.typography.bodySmall, color = AppColors.textSecondary)
             }
             license.notes?.let {
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
+                Spacer(Modifier.height(8.dp))
                 Text("Napomena: $it", style = MaterialTheme.typography.bodySmall, color = AppColors.textSecondary)
             }
 
-            androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 16.dp))
+            Spacer(Modifier.height(16.dp))
 
             val actions = buildList {
-                add("send" to "Pošalji")
-                add("revoke" to "Opozovi")
+                add(SheetAction("send", "Pošalji", Icons.Filled.Send))
+                add(SheetAction("revoke", "Opozovi", Icons.Filled.Block))
                 if (license.status == LicenseAdminList200ResponseInner.Status.deactivated) {
-                    add("reactivate" to "Reaktiviraj")
+                    add(SheetAction("reactivate", "Reaktiviraj", Icons.Filled.CheckCircle))
                 } else {
-                    add("deactivate" to "Deaktiviraj")
+                    add(SheetAction("deactivate", "Deaktiviraj", Icons.Filled.Block))
                 }
-                add("extend" to "Produži")
-                add("upgrade" to "Nadogradi")
+                add(SheetAction("extend", "Produži", Icons.Filled.Schedule))
+                add(SheetAction("upgrade", "Nadogradi", Icons.Filled.Upgrade))
             }
 
             actions.chunked(2).forEach { row ->
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { (key, label) ->
+                    row.forEach { action ->
                         OutlinedButton(
-                            onClick = { activeAction = key },
+                            onClick = { activeAction = action.key },
                             modifier = Modifier.weight(1f),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.primary),
-                        ) { Text(label) }
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.hero),
+                        ) {
+                            Icon(action.icon, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.size(6.dp))
+                            Text(action.label, maxLines = 1)
+                        }
                     }
-                    if (row.size == 1) androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
-            }
-
-            TextButton(onClick = { vm.select(null) }, modifier = Modifier.fillMaxWidth()) {
-                Text("Zatvori", color = AppColors.textSecondary)
+                Spacer(Modifier.height(8.dp))
             }
         }
     }
@@ -159,54 +203,264 @@ private fun SimpleInputDialog(
     onConfirm: (String) -> Unit,
 ) {
     var value by rememberSaveable { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            OutlinedTextField(value = value, onValueChange = { value = it }, label = { Text(label) }, modifier = Modifier.fillMaxWidth())
-        },
-        confirmButton = {
-            Button(
-                onClick = { onConfirm(value) },
-                colors = if (destructive) ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error) else ButtonDefaults.buttonColors(),
-            ) { Text(confirmLabel) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
-    )
+    AdminBottomSheet(visible = true, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Spacer(Modifier.height(Spacing.md))
+            OutlinedTextField(
+                value = value,
+                onValueChange = { value = it },
+                label = { Text(label) },
+                shape = RoundedCornerShape(14.dp),
+                colors = dialogTextFieldColors(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(Spacing.md))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                TextButton(onClick = onDismiss, colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary), modifier = Modifier.weight(1f)) {
+                    Text("Otkaži")
+                }
+                Button(
+                    onClick = { onConfirm(value) },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(2f),
+                    colors = if (destructive) {
+                        ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger)
+                    } else {
+                        ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero)
+                    },
+                ) { Text(confirmLabel, fontWeight = FontWeight.Bold) }
+            }
+        }
+    }
 }
 
 @Composable
 private fun ConfirmDialog(title: String, message: String, confirmLabel: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = { Text(message) },
-        confirmButton = { Button(onClick = onConfirm) { Text(confirmLabel) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
-    )
+    AdminBottomSheet(visible = true, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Spacer(Modifier.height(Spacing.sm))
+            Text(message, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+            Spacer(Modifier.height(Spacing.md))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                TextButton(onClick = onDismiss, colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary), modifier = Modifier.weight(1f)) {
+                    Text("Otkaži")
+                }
+                Button(
+                    onClick = onConfirm,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(2f),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
+                ) { Text(confirmLabel, fontWeight = FontWeight.Bold) }
+            }
+        }
+    }
 }
 
 @Composable
 private fun ExtendDialog(onDismiss: () -> Unit, onConfirm: (Int?) -> Unit) {
     var days by rememberSaveable { mutableStateOf("30") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Produži licencu") },
-        text = {
+    AdminBottomSheet(visible = true, onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+            Text("Produži licencu", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
                 value = days,
                 onValueChange = { days = it.filter(Char::isDigit) },
                 label = { Text("Broj dana") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                shape = RoundedCornerShape(14.dp),
+                colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
             )
-        },
-        confirmButton = { Button(onClick = { onConfirm(days.toIntOrNull()) }) { Text("Produži") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
+            Spacer(Modifier.height(Spacing.md))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
+                TextButton(onClick = onDismiss, colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary), modifier = Modifier.weight(1f)) {
+                    Text("Otkaži")
+                }
+                Button(
+                    onClick = { onConfirm(days.toIntOrNull()) },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(2f),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
+                ) { Text("Produži", fontWeight = FontWeight.Bold) }
+            }
+        }
+    }
+}
+
+/**
+ * Reusable field content (no dialog/sheet chrome) for both "issue new" and "upgrade"
+ * (same request shape). Wrapped in [rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet] by
+ * both [LicenseIssueDialog] (nested "upgrade" call site inside an already-open
+ * [LicenseDetailSheet]) and [LicenseIssueSheet] (top-level "create new license" flow).
+ */
+@Composable
+private fun LicenseIssueFormFields(
+    initialPlan: LicenseAdminIssueRequest.Plan?,
+    error: String?,
+    plan: LicenseAdminIssueRequest.Plan,
+    onPlanChange: (LicenseAdminIssueRequest.Plan) -> Unit,
+    durationDays: String,
+    onDurationDaysChange: (String) -> Unit,
+    maxSubjects: String,
+    onMaxSubjectsChange: (String) -> Unit,
+    issuedToEmail: String,
+    onIssuedToEmailChange: (String) -> Unit,
+    notes: String,
+    onNotesChange: (String) -> Unit,
+    isTrial: Boolean,
+    onIsTrialChange: (Boolean) -> Unit,
+    trialDays: String,
+    onTrialDaysChange: (String) -> Unit,
+) {
+    Column {
+        Text("Plan", style = MaterialTheme.typography.labelMedium, color = AppColors.textSecondary)
+        Spacer(Modifier.height(6.dp))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LicenseAdminIssueRequest.Plan.entries.forEach { p ->
+                val selected = plan == p
+                OutlinedButton(
+                    onClick = { onPlanChange(p) },
+                    modifier = Modifier.weight(1f),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 10.dp),
+                    colors = if (selected) {
+                        ButtonDefaults.outlinedButtonColors(containerColor = AppColors.hero.copy(alpha = 0.16f), contentColor = AppColors.hero)
+                    } else {
+                        ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textSecondary)
+                    },
+                ) {
+                    Text(
+                        p.name,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        OutlinedTextField(
+            value = durationDays,
+            onValueChange = { onDurationDaysChange(it.filter(Char::isDigit)) },
+            label = { Text("Trajanje (dana)") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            shape = RoundedCornerShape(14.dp),
+            colors = dialogTextFieldColors(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = maxSubjects,
+            onValueChange = { onMaxSubjectsChange(it.filter(Char::isDigit)) },
+            label = { Text("Maks. predmeta (opciono)") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            shape = RoundedCornerShape(14.dp),
+            colors = dialogTextFieldColors(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = issuedToEmail,
+            onValueChange = onIssuedToEmailChange,
+            label = { Text("Email primaoca (opciono)") },
+            shape = RoundedCornerShape(14.dp),
+            colors = dialogTextFieldColors(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = notes,
+            onValueChange = onNotesChange,
+            label = { Text("Napomena (opciono)") },
+            shape = RoundedCornerShape(14.dp),
+            colors = dialogTextFieldColors(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(
+                checked = isTrial,
+                onCheckedChange = onIsTrialChange,
+                colors = CheckboxDefaults.colors(checkedColor = AppColors.hero, checkmarkColor = AppColors.onHero),
+            )
+            Text("Probna licenca", color = AppColors.textPrimary)
+        }
+        if (isTrial) {
+            OutlinedTextField(
+                value = trialDays,
+                onValueChange = { onTrialDaysChange(it.filter(Char::isDigit)) },
+                label = { Text("Trajanje probe (dana)") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                shape = RoundedCornerShape(14.dp),
+                colors = dialogTextFieldColors(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (error != null) {
+            Spacer(Modifier.height(8.dp))
+            Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+/** Holds the shared mutable form state so both [LicenseIssueDialog] and [LicenseIssueSheet] can reuse [LicenseIssueFormFields]. */
+@Composable
+private fun rememberLicenseIssueFormState(initialPlan: LicenseAdminIssueRequest.Plan?): LicenseIssueFormState {
+    var plan by rememberSaveable { mutableStateOf(initialPlan ?: LicenseAdminIssueRequest.Plan.starter) }
+    var durationDays by rememberSaveable { mutableStateOf("365") }
+    var maxSubjects by rememberSaveable { mutableStateOf("") }
+    var issuedToEmail by rememberSaveable { mutableStateOf("") }
+    var notes by rememberSaveable { mutableStateOf("") }
+    var isTrial by rememberSaveable { mutableStateOf(false) }
+    var trialDays by rememberSaveable { mutableStateOf("14") }
+    return LicenseIssueFormState(
+        plan = plan,
+        onPlanChange = { plan = it },
+        durationDays = durationDays,
+        onDurationDaysChange = { durationDays = it },
+        maxSubjects = maxSubjects,
+        onMaxSubjectsChange = { maxSubjects = it },
+        issuedToEmail = issuedToEmail,
+        onIssuedToEmailChange = { issuedToEmail = it },
+        notes = notes,
+        onNotesChange = { notes = it },
+        isTrial = isTrial,
+        onIsTrialChange = { isTrial = it },
+        trialDays = trialDays,
+        onTrialDaysChange = { trialDays = it },
     )
 }
 
-/** Shared form for both "issue new" and "upgrade" (same request shape). */
+private class LicenseIssueFormState(
+    val plan: LicenseAdminIssueRequest.Plan,
+    val onPlanChange: (LicenseAdminIssueRequest.Plan) -> Unit,
+    val durationDays: String,
+    val onDurationDaysChange: (String) -> Unit,
+    val maxSubjects: String,
+    val onMaxSubjectsChange: (String) -> Unit,
+    val issuedToEmail: String,
+    val onIssuedToEmailChange: (String) -> Unit,
+    val notes: String,
+    val onNotesChange: (String) -> Unit,
+    val isTrial: Boolean,
+    val onIsTrialChange: (Boolean) -> Unit,
+    val trialDays: String,
+    val onTrialDaysChange: (String) -> Unit,
+) {
+    fun toRequest(): LicenseAdminIssueRequest = LicenseAdminIssueRequest(
+        plan = plan,
+        durationDays = durationDays.toIntOrNull(),
+        maxSubjects = maxSubjects.toIntOrNull(),
+        issuedToEmail = issuedToEmail.ifBlank { null },
+        notes = notes.ifBlank { null },
+        isTrial = isTrial,
+        trialDays = if (isTrial) trialDays.toIntOrNull() else null,
+    )
+}
+
+/** "Upgrade" presentation: [AdminBottomSheet], nested inside an already-open [LicenseDetailSheet]. */
 @Composable
 fun LicenseIssueDialog(
     title: String,
@@ -216,98 +470,113 @@ fun LicenseIssueDialog(
     inProgress: Boolean,
     error: String?,
 ) {
-    var plan by rememberSaveable { mutableStateOf(initialPlan ?: LicenseAdminIssueRequest.Plan.starter) }
-    var durationDays by rememberSaveable { mutableStateOf("365") }
-    var maxSubjects by rememberSaveable { mutableStateOf("") }
-    var issuedToEmail by rememberSaveable { mutableStateOf("") }
-    var notes by rememberSaveable { mutableStateOf("") }
-    var isTrial by rememberSaveable { mutableStateOf(false) }
-    var trialDays by rememberSaveable { mutableStateOf("14") }
+    val form = rememberLicenseIssueFormState(initialPlan)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text("Plan", style = MaterialTheme.typography.labelMedium, color = AppColors.textSecondary)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LicenseAdminIssueRequest.Plan.entries.forEach { p ->
-                        OutlinedButton(
-                            onClick = { plan = p },
-                            colors = if (plan == p) ButtonDefaults.outlinedButtonColors(containerColor = AppColors.mintTint) else ButtonDefaults.outlinedButtonColors(),
-                        ) { Text(p.name) }
-                    }
-                }
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 10.dp))
-                OutlinedTextField(
-                    value = durationDays,
-                    onValueChange = { durationDays = it.filter(Char::isDigit) },
-                    label = { Text("Trajanje (dana)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
-                OutlinedTextField(
-                    value = maxSubjects,
-                    onValueChange = { maxSubjects = it.filter(Char::isDigit) },
-                    label = { Text("Maks. predmeta (opciono)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
-                OutlinedTextField(
-                    value = issuedToEmail,
-                    onValueChange = { issuedToEmail = it },
-                    label = { Text("Email primaoca (opciono)") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
-                OutlinedTextField(
-                    value = notes,
-                    onValueChange = { notes = it },
-                    label = { Text("Napomena (opciono)") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
-                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    androidx.compose.material3.Checkbox(checked = isTrial, onCheckedChange = { isTrial = it })
-                    Text("Probna licenca")
-                }
-                if (isTrial) {
-                    OutlinedTextField(
-                        value = trialDays,
-                        onValueChange = { trialDays = it.filter(Char::isDigit) },
-                        label = { Text("Trajanje probe (dana)") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                if (error != null) {
-                    androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 8.dp))
-                    Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        },
-        confirmButton = {
+    AdminBottomSheet(visible = true, onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+        ) {
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Spacer(Modifier.height(12.dp))
+            LicenseIssueFormFields(
+                initialPlan = initialPlan,
+                error = error,
+                plan = form.plan,
+                onPlanChange = form.onPlanChange,
+                durationDays = form.durationDays,
+                onDurationDaysChange = form.onDurationDaysChange,
+                maxSubjects = form.maxSubjects,
+                onMaxSubjectsChange = form.onMaxSubjectsChange,
+                issuedToEmail = form.issuedToEmail,
+                onIssuedToEmailChange = form.onIssuedToEmailChange,
+                notes = form.notes,
+                onNotesChange = form.onNotesChange,
+                isTrial = form.isTrial,
+                onIsTrialChange = form.onIsTrialChange,
+                trialDays = form.trialDays,
+                onTrialDaysChange = form.onTrialDaysChange,
+            )
+            Spacer(Modifier.height(16.dp))
             Button(
                 enabled = !inProgress,
-                onClick = {
-                    onConfirm(
-                        LicenseAdminIssueRequest(
-                            plan = plan,
-                            durationDays = durationDays.toIntOrNull(),
-                            maxSubjects = maxSubjects.toIntOrNull(),
-                            issuedToEmail = issuedToEmail.ifBlank { null },
-                            notes = notes.ifBlank { null },
-                            isTrial = isTrial,
-                            trialDays = if (isTrial) trialDays.toIntOrNull() else null,
-                        ),
-                    )
-                },
+                onClick = { onConfirm(form.toRequest()) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
             ) {
-                if (inProgress) CircularProgressIndicator(modifier = Modifier.padding(2.dp)) else Text("Sačuvaj")
+                if (inProgress) {
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), color = AppColors.onHero, strokeWidth = 2.dp)
+                } else {
+                    Icon(Icons.Filled.Autorenew, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                }
             }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
-    )
+        }
+    }
+}
+
+/** "Create new license" presentation: [rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet]. */
+@Composable
+fun LicenseIssueSheet(
+    visible: Boolean,
+    title: String,
+    onDismiss: () -> Unit,
+    onConfirm: (LicenseAdminIssueRequest) -> Unit,
+    inProgress: Boolean,
+    error: String?,
+) {
+    val form = rememberLicenseIssueFormState(null)
+
+    rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet(visible = visible, onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+        ) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = AppColors.textPrimary,
+            )
+            Spacer(Modifier.height(12.dp))
+            LicenseIssueFormFields(
+                initialPlan = null,
+                error = error,
+                plan = form.plan,
+                onPlanChange = form.onPlanChange,
+                durationDays = form.durationDays,
+                onDurationDaysChange = form.onDurationDaysChange,
+                maxSubjects = form.maxSubjects,
+                onMaxSubjectsChange = form.onMaxSubjectsChange,
+                issuedToEmail = form.issuedToEmail,
+                onIssuedToEmailChange = form.onIssuedToEmailChange,
+                notes = form.notes,
+                onNotesChange = form.onNotesChange,
+                isTrial = form.isTrial,
+                onIsTrialChange = form.onIsTrialChange,
+                trialDays = form.trialDays,
+                onTrialDaysChange = form.onTrialDaysChange,
+            )
+            Spacer(Modifier.height(16.dp))
+            Button(
+                enabled = !inProgress,
+                onClick = { onConfirm(form.toRequest()) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
+            ) {
+                if (inProgress) {
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), color = AppColors.onHero, strokeWidth = 2.dp)
+                } else {
+                    Icon(Icons.Filled.Autorenew, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
 }

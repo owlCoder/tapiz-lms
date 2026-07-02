@@ -223,7 +223,10 @@
       "discrimPoor": "Slabo / proveriti",
       "empty": "Nema dovoljno podataka za statistiku pitanja.",
       "suspect_one": "{{count}} pitanje ima sumnjiv kvalitet — proverite formulaciju.",
-      "suspect_other": "{{count}} pitanja imaju sumnjiv kvalitet — proverite formulaciju."
+      "suspect_other": "{{count}} pitanja imaju sumnjiv kvalitet — proverite formulaciju.",
+      "colSuspect": "Kvalitet",
+      "suspectTitle": "Sumnjiva formulacija pitanja",
+      "suspectBadge": "sumnjivo"
     },
     "byTags": "Po tagovima",
     "tagDistribTitle": "Balansirani izbor po tagovima",
@@ -292,7 +295,12 @@
     "commentLabel": "Komentar",
     "visibleFrom": "Vidljiv od:",
     "uploadRange": "Otpremanje: {{from}} — {{to}}",
-    "maxSize": "Maks. {{size}} MB"
+    "maxSize": "Maks. {{size}} MB",
+    "taskDescription": "Opis zadatka",
+    "yourSubmission": "Vaša predaja",
+    "noFilesSubmitted": "Niste predali nijedan fajl.",
+    "submissionClosed": "Predaja je zatvorena.",
+    "gradeScore": "Ocena: {{score}} bod."
   },
   "attempt": {
     "loading": "Učitavanje kviza...",

@@ -73,6 +73,7 @@ import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.gating.LockBadge
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import java.time.LocalDate
 
 @Composable
@@ -133,7 +134,7 @@ internal fun AgendaCard(item: AgendaItem, onClick: () -> Unit) {
                 )
             }
             // Every agenda entry is an attended session.
-            StatusChip("Prisutan", ChipTone.Success)
+            StatusChip(LocalStrings.current.attendancePresent, ChipTone.Success)
         }
     }
 }
@@ -177,6 +178,7 @@ internal fun sameDay(iso: String?, day: LocalDate): Boolean =
 /** Small pill toggle that expands/collapses the month view. */
 @Composable
 internal fun ExpandToggle(expanded: Boolean, onToggle: () -> Unit) {
+    val strings = LocalStrings.current
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
@@ -186,7 +188,7 @@ internal fun ExpandToggle(expanded: Boolean, onToggle: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            if (expanded) "Sažmi" else "Mesec",
+            if (expanded) strings.calendarCollapseAction else strings.calendarExpandAction,
             style = MaterialTheme.typography.labelSmall,
             color = AppColors.primary,
             fontWeight = FontWeight.SemiBold,

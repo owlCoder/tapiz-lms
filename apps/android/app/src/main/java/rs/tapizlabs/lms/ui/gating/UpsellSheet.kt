@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.ui.components.SheetOverlay
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -35,9 +36,10 @@ fun UpsellSheet(
     featureKey: String?,
     onDismiss: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     SheetOverlay(
         visible = featureKey != null,
-        title = "Nadogradnja",
+        title = strings.gatingUpsellTitle,
         onDismiss = onDismiss,
         heightFraction = null,
     ) {
@@ -59,8 +61,7 @@ fun UpsellSheet(
                 textAlign = TextAlign.Center,
             )
             Text(
-                "Ova funkcionalnost je dostupna na višem planu. Nadogradnja se obavlja na " +
-                    "tapiz.site — kada se plan aktivira, otključaće se i ovde.",
+                strings.gatingUpsellDescription,
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
                 textAlign = TextAlign.Center,

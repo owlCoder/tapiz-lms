@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.ui.components.GlassCard
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -32,6 +33,7 @@ import rs.tapizlabs.lms.ui.theme.AppColors
  */
 @Composable
 fun LockBadge(modifier: Modifier = Modifier) {
+    val strings = LocalStrings.current
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
@@ -39,9 +41,9 @@ fun LockBadge(modifier: Modifier = Modifier) {
             .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Outlined.Lock, contentDescription = "Zaključano", tint = AppColors.textMuted, modifier = Modifier.size(13.dp))
+        Icon(Icons.Outlined.Lock, contentDescription = strings.gatingLockedDescription, tint = AppColors.textMuted, modifier = Modifier.size(13.dp))
         Spacer(Modifier.width(4.dp))
-        Text("Plan", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+        Text(strings.gatingPlanLabel, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
     }
 }
 

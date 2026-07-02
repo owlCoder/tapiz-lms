@@ -53,6 +53,7 @@ import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.data.model.FeatureKeys
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.settings.AboutScreen
 import rs.tapizlabs.lms.ui.settings.SecurityOverlay
 import rs.tapizlabs.lms.ui.theme.Motion
@@ -70,10 +71,11 @@ internal fun AssistantScaffold(
     onLoggedOut: () -> Unit,
     navController: NavHostController,
 ) {
+    val strings = LocalStrings.current
     val tabs = remember { tabsFor(UserRole.Assistant) }
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
-    val pageHeader = assistantTabPageHeader(currentRoute)
+    val pageHeader = assistantTabPageHeader(currentRoute, strings)
     var dashboardOverlayOpen by remember { mutableStateOf(false) }
     val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
     val chromeHazeState = remember { HazeState() }
@@ -303,7 +305,7 @@ internal fun AssistantScaffold(
         // the tapiz.site web-login QR opened from Postavke.
         SheetOverlay(
             visible = scanOpen,
-            title = "QR skener",
+            title = strings.qrScannerTitle,
             onDismiss = { scanOpen = false },
             heightFraction = null,
         ) {

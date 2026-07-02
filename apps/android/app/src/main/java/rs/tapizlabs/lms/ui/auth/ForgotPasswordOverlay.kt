@@ -36,6 +36,7 @@ import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SheetOverlay
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -50,6 +51,7 @@ fun ForgotPasswordOverlay(
     onDismiss: () -> Unit,
     vm: PasswordViewModel = hiltViewModel(key = "reset-request"),
 ) {
+    val strings = LocalStrings.current
     val state by vm.state.collectAsStateWithLifecycle()
     var email by remember { mutableStateOf("") }
 
@@ -61,7 +63,7 @@ fun ForgotPasswordOverlay(
         }
     }
 
-    SheetOverlay(visible = visible, title = "Reset lozinke", onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(visible = visible, title = strings.resetPasswordTitle, onDismiss = onDismiss, heightFraction = null) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -84,8 +86,7 @@ fun ForgotPasswordOverlay(
                         Icon(Icons.Outlined.MarkEmailRead, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.size(10.dp))
                         Text(
-                            "Ako nalog sa tim email-om postoji, poslali smo link za reset lozinke. " +
-                                "Otvori ga na telefonu ili računaru da postaviš novu lozinku, pa se vrati i prijavi.",
+                            strings.resetPasswordSentMessage,
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textSecondary,
                         )
@@ -93,17 +94,17 @@ fun ForgotPasswordOverlay(
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(
-                            "Unesi email svog naloga. Poslaćemo ti link za reset lozinke na email.",
+                            strings.resetPasswordInstructions,
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textMuted,
                         )
-                        GlassTextField(email, { email = it; vm.clearError() }, "Email", keyboardType = KeyboardType.Email)
+                        GlassTextField(email, { email = it; vm.clearError() }, strings.emailLabel, keyboardType = KeyboardType.Email)
                         state.error?.let { ErrorBanner(it) }
                         GlassButton(
-                            text = "Pošalji link",
+                            text = strings.actionSendLink,
                             onClick = { vm.requestReset(email) },
                             loading = state.loading,
-                            loadingText = "Slanje…",
+                            loadingText = strings.sendingLabel,
                             icon = Icons.AutoMirrored.Outlined.Send,
                         )
                     }
