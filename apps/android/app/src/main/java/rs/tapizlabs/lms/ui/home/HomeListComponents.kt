@@ -105,7 +105,7 @@ internal fun QuickAction(
                     tint = AppColors.primary.copy(alpha = 0.10f),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .offset(x = 6.dp, y = 8.dp)
+                        .offset(x = 16.dp, y = 12.dp)
                         .size(34.dp)
                         .rotate(-10f),
                 )

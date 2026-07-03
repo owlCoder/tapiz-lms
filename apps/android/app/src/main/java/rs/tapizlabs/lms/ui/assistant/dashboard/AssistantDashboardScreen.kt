@@ -381,7 +381,7 @@ private fun CompactQuickAction(
                     tint = AppColors.primary.copy(alpha = 0.10f),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
-                        .offset(x = 6.dp, y = 8.dp)
+                        .offset(x = 16.dp, y = 12.dp)
                         .size(34.dp)
                         .rotate(-10f),
                 )
@@ -430,7 +430,7 @@ private fun KpiPill(
                 tint = accent.copy(alpha = 0.10f),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .offset(x = 10.dp, y = 14.dp)
+                    .offset(x = 20.dp, y = 24.dp)
                     .size(56.dp)
                     .rotate(-10f),
             )
@@ -530,7 +530,7 @@ private fun MiniStat(icon: ImageVector, label: String, value: Int, modifier: Mod
                 tint = AppColors.primary.copy(alpha = 0.08f),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .offset(x = 10.dp, y = 12.dp)
+                    .offset(x = 14.dp, y = 16.dp)
                     .size(52.dp)
                     .rotate(-10f),
             )
