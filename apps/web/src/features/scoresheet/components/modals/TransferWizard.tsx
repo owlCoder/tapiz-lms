@@ -4,6 +4,7 @@ import { SheetFull } from "../../../../shared/models/SheetFull";
 import { SheetSummary } from "../../../../shared/models/SheetSummary";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { subjectService } from "../../../../features/subjects";
+import { mapWithConcurrency } from "../../../../utils/concurrency";
 import { X, Check, ArrowRight, Repeat } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { Skeleton } from "@tapizlabs/ui";
@@ -55,12 +56,10 @@ export function TransferWizard({ isOpen, sheet, onClose, onDone }: {
       setLoadingAll(true);
       try {
         const subjects = await subjectService.getMy().then(r => r.data);
-        const lists = await Promise.all(
-          subjects.map(s =>
-            scoreSheetService.list(s.id)
-              .then(r => r.data.map(sh => ({ sheet: sh, subjectName: s.name, subjectCode: s.code })))
-              .catch(() => [] as SheetOption[]),
-          ),
+        const lists = await mapWithConcurrency(subjects, 4, s =>
+          scoreSheetService.list(s.id)
+            .then(r => r.data.map(sh => ({ sheet: sh, subjectName: s.name, subjectCode: s.code })))
+            .catch(() => [] as SheetOption[]),
         );
         const options = lists.flat().filter(o => o.sheet.id !== sheet.id);
         setAllOptions(options);

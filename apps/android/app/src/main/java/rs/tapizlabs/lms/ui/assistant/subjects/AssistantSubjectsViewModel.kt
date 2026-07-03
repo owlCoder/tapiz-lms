@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.QrSession
 import rs.tapizlabs.lms.data.model.Subject
@@ -245,7 +247,10 @@ class AssistantSubjectsViewModel @Inject constructor(
         }
         _state.update { it.copy(overview = it.overview.copy(loading = true)) }
         val results = coroutineScope {
-            subjects.map { subject -> async { subject to attendanceRepo.stats(subject.id) } }.awaitAll()
+            val semaphore = Semaphore(4)
+            subjects.map { subject ->
+                async { subject to semaphore.withPermit { attendanceRepo.stats(subject.id) } }
+            }.awaitAll()
         }
         if (results.any { (it.second as? Outcome.Failure)?.isFeatureLocked == true }) {
             _state.update { it.copy(overview = DashboardOverview(loading = false, locked = true)) }
@@ -284,9 +289,10 @@ class AssistantSubjectsViewModel @Inject constructor(
             return
         }
         val live = coroutineScope {
+            val semaphore = Semaphore(4)
             subjects.map { subject ->
                 async {
-                    (attendanceRepo.activeSessions(subject.id) as? Outcome.Success)?.data
+                    (semaphore.withPermit { attendanceRepo.activeSessions(subject.id) } as? Outcome.Success)?.data
                         // Drop sessions whose QR window already elapsed — an expired QR isn't
                         // scannable, so it shouldn't count as a live session (matches the web).
                         ?.filter { rs.tapizlabs.lms.core.DateFormat.isFuture(it.expiresAt) }

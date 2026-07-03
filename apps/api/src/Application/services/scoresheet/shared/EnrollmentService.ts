@@ -1,4 +1,5 @@
 import { MessageCode } from "../../../../shared/errorCode";
+import { mapWithConcurrency } from "../../../../shared/mapWithConcurrency";
 import { Ok, Result, ErrCode } from "../../../../shared/result";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { IScoreRowRepository } from "../../../../Domain/repositories/scoresheet/IScoreRowRepository";
@@ -30,17 +31,16 @@ export class EnrollmentService implements IEnrollmentService {
     const existingIds = new Set(existingRows.map(r => r.studentId as number));
     const toAdd = enrolledResult.value.filter(s => !existingIds.has(s.id));
 
-    // Add missing students
-    const addResults = await Promise.all(
-      toAdd.map((s, i) =>
-        this.rowRepo.addRow({
-          sheet,
-          studentId: s.id,
-          studentName: `${s.lastName} ${s.firstName}`,
-          indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
-          position: sheet.rows.length + i,
-        }),
-      ),
+    // Add missing students (bounded concurrency: avoid firing 100+ concurrent
+    // writes at the single-connection pg.Pool on a serverless instance)
+    const addResults = await mapWithConcurrency(toAdd, 5, (s, i) =>
+      this.rowRepo.addRow({
+        sheet,
+        studentId: s.id,
+        studentName: `${s.lastName} ${s.firstName}`,
+        indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
+        position: sheet.rows.length + i,
+      }),
     );
     const failed = addResults.find(r => !r.ok);
     if (failed && !failed.ok) return failed;
@@ -54,15 +54,13 @@ export class EnrollmentService implements IEnrollmentService {
       return r.studentName !== freshName || r.indexNumber !== freshIndex;
     });
 
-    await Promise.all(
-      rowsToSync.map(r => {
-        const s = enrolledById.get(r.studentId as number)!;
-        return this.rowRepo.updateRow(r.id, {
-          studentName: `${s.lastName} ${s.firstName}`,
-          indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
-        });
-      }),
-    );
+    await mapWithConcurrency(rowsToSync, 5, r => {
+      const s = enrolledById.get(r.studentId as number)!;
+      return this.rowRepo.updateRow(r.id, {
+        studentName: `${s.lastName} ${s.firstName}`,
+        indexNumber: `${s.smer} ${s.indexNumber}/${s.enrollmentYear}`,
+      });
+    });
 
     return Ok({ added: toAdd.length, updated: rowsToSync.length });
   }
