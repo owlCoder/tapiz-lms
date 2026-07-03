@@ -16,6 +16,7 @@ import {
   EMPTY_CREATE,
   EMPTY_EDIT,
   type FacultyManager,
+  useAllFaculties,
 } from "../../features/admin";
 import { AdminFacultyManagersDialogs, useFacultyManagersView, type Faculty, type University } from "./admin-faculty-managers-page";
 
@@ -59,15 +60,7 @@ export default function AdminFacultyManagersPage() {
     enabled: !!filterUnivId,
   });
 
-  const { data: allFaculties = [] } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties-all"],
-    queryFn: async () => {
-      const univsRes = await adminService.getUniversities();
-      const univs: University[] = univsRes.data;
-      const results = await Promise.all(univs.map((u) => adminService.getFaculties(u.id).then((r) => r.data as Faculty[])));
-      return results.flat();
-    },
-  });
+  const { data: allFaculties = [] } = useAllFaculties();
 
   const closePanel = () => setPanel(null);
 

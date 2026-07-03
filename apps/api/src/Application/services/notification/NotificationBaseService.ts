@@ -7,6 +7,7 @@ import { IEnrollmentQueryRepository } from "../../../Domain/repositories/subject
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { MessageCode } from "../../../shared/errorCode";
+import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 const UNREAD_TTL = 120;
 const unreadKey = (studentId: number) => `notif:unread:${studentId}`;
@@ -73,7 +74,7 @@ export class NotificationBaseService implements INotificationBaseService {
     // Invalidate cache for all enrolled students
     const enrolled = await this.enrollmentQueryRepo.findEnrolledStudents(dto.subjectId);
     if (enrolled.ok) {
-      await Promise.all(enrolled.value.map((s) => invalidate(unreadKey(s.id))));
+      await mapWithConcurrency(enrolled.value, 10, (s) => invalidate(unreadKey(s.id)));
       return Ok({ sent: enrolled.value.length });
     }
 
