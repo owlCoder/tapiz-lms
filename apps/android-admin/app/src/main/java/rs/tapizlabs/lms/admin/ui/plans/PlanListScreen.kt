@@ -26,10 +26,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
@@ -68,7 +70,7 @@ fun PlanListScreen(
                     Text(state.error.orEmpty(), color = AppColors.danger)
                 }
                 state.plans.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
-                    Text("Nema planova za prikaz.", color = AppColors.textSecondary)
+                    Text(stringResource(R.string.plans_empty), color = AppColors.textSecondary)
                 }
                 else -> LazyColumn(
                     contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
@@ -123,7 +125,7 @@ private fun PlanCard(plan: PlanAdminList200ResponseInner, onClick: () -> Unit) {
                     .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
             ) {
                 Text(
-                    "#${plan.sortOrder}",
+                    stringResource(R.string.plans_sort_order_badge, plan.sortOrder),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.hero,
@@ -137,7 +139,11 @@ private fun PlanCard(plan: PlanAdminList200ResponseInner, onClick: () -> Unit) {
         )
         Spacer(Modifier.height(Spacing.sm))
         Text(
-            "Maks. predmeta: ${plan.maxSubjects?.toString() ?: "neograničeno"} · ${plan.features.size} funkcija",
+            stringResource(
+                R.string.plans_summary_line,
+                plan.maxSubjects?.toString() ?: stringResource(R.string.plans_unlimited),
+                plan.features.size,
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
         )

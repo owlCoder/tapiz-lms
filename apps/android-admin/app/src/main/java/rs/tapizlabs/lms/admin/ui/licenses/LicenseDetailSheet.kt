@@ -11,10 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Upgrade
@@ -43,11 +46,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -91,7 +96,7 @@ fun LicenseDetailSheet(license: LicenseAdminList200ResponseInner, vm: LicenseVie
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(onClick = { clipboard.setText(AnnotatedString(license.key)) }) {
-                    Icon(Icons.Filled.ContentCopy, contentDescription = "Kopiraj ključ", tint = AppColors.hero, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Filled.ContentCopy, contentDescription = stringResource(R.string.licenses_copy_key_cd), tint = AppColors.hero, modifier = Modifier.size(20.dp))
                 }
             }
             Text(
@@ -104,21 +109,27 @@ fun LicenseDetailSheet(license: LicenseAdminList200ResponseInner, vm: LicenseVie
             }
             license.notes?.let {
                 Spacer(Modifier.height(8.dp))
-                Text("Napomena: $it", style = MaterialTheme.typography.bodySmall, color = AppColors.textSecondary)
+                Text(stringResource(R.string.licenses_notes_line, it), style = MaterialTheme.typography.bodySmall, color = AppColors.textSecondary)
             }
 
             Spacer(Modifier.height(16.dp))
 
+            val sendLabel = stringResource(R.string.licenses_action_send)
+            val revokeLabel = stringResource(R.string.licenses_action_revoke)
+            val reactivateLabel = stringResource(R.string.licenses_action_reactivate)
+            val deactivateLabel = stringResource(R.string.licenses_action_deactivate)
+            val extendLabel = stringResource(R.string.licenses_action_extend)
+            val upgradeLabel = stringResource(R.string.licenses_action_upgrade)
             val actions = buildList {
-                add(SheetAction("send", "Pošalji", Icons.Filled.Send))
-                add(SheetAction("revoke", "Opozovi", Icons.Filled.Block))
+                add(SheetAction("send", sendLabel, Icons.Filled.Send))
+                add(SheetAction("revoke", revokeLabel, Icons.Filled.Block))
                 if (license.status == LicenseAdminList200ResponseInner.Status.deactivated) {
-                    add(SheetAction("reactivate", "Reaktiviraj", Icons.Filled.CheckCircle))
+                    add(SheetAction("reactivate", reactivateLabel, Icons.Filled.CheckCircle))
                 } else {
-                    add(SheetAction("deactivate", "Deaktiviraj", Icons.Filled.Block))
+                    add(SheetAction("deactivate", deactivateLabel, Icons.Filled.Block))
                 }
-                add(SheetAction("extend", "Produži", Icons.Filled.Schedule))
-                add(SheetAction("upgrade", "Nadogradi", Icons.Filled.Upgrade))
+                add(SheetAction("extend", extendLabel, Icons.Filled.Schedule))
+                add(SheetAction("upgrade", upgradeLabel, Icons.Filled.Upgrade))
             }
 
             actions.chunked(2).forEach { row ->
@@ -143,31 +154,33 @@ fun LicenseDetailSheet(license: LicenseAdminList200ResponseInner, vm: LicenseVie
 
     when (activeAction) {
         "send" -> SimpleInputDialog(
-            title = "Pošalji licencu",
-            label = "Email primaoca (opciono, podrazumevano issuedToEmail)",
-            confirmLabel = "Pošalji",
+            title = stringResource(R.string.licenses_send_dialog_title),
+            label = stringResource(R.string.licenses_send_email_label),
+            confirmLabel = stringResource(R.string.licenses_action_send),
+            icon = Icons.Filled.Email,
             onDismiss = { activeAction = null },
             onConfirm = { value -> vm.send(license.id, value.ifBlank { null }) { activeAction = null } },
         )
         "revoke" -> SimpleInputDialog(
-            title = "Opozovi licencu",
-            label = "Razlog (opciono)",
-            confirmLabel = "Opozovi",
+            title = stringResource(R.string.licenses_revoke_dialog_title),
+            label = stringResource(R.string.licenses_revoke_reason_label),
+            confirmLabel = stringResource(R.string.licenses_action_revoke),
             destructive = true,
+            icon = Icons.AutoMirrored.Filled.Notes,
             onDismiss = { activeAction = null },
             onConfirm = { value -> vm.revoke(license.id, value.ifBlank { null }) { activeAction = null } },
         )
         "deactivate" -> ConfirmDialog(
-            title = "Deaktiviraj licencu",
-            message = "Licenca ${license.key} će biti deaktivirana.",
-            confirmLabel = "Deaktiviraj",
+            title = stringResource(R.string.licenses_deactivate_dialog_title),
+            message = stringResource(R.string.licenses_deactivate_confirm_message, license.key),
+            confirmLabel = stringResource(R.string.licenses_action_deactivate),
             onDismiss = { activeAction = null },
             onConfirm = { vm.deactivate(license.id) { activeAction = null } },
         )
         "reactivate" -> ConfirmDialog(
-            title = "Reaktiviraj licencu",
-            message = "Licenca ${license.key} će biti ponovo aktivirana.",
-            confirmLabel = "Reaktiviraj",
+            title = stringResource(R.string.licenses_reactivate_dialog_title),
+            message = stringResource(R.string.licenses_reactivate_confirm_message, license.key),
+            confirmLabel = stringResource(R.string.licenses_action_reactivate),
             onDismiss = { activeAction = null },
             onConfirm = { vm.reactivate(license.id) { activeAction = null } },
         )
@@ -176,7 +189,7 @@ fun LicenseDetailSheet(license: LicenseAdminList200ResponseInner, vm: LicenseVie
             onConfirm = { addDays -> vm.extend(license.id, addDays, null) { activeAction = null } },
         )
         "upgrade" -> LicenseIssueDialog(
-            title = "Nadogradi licencu",
+            title = stringResource(R.string.licenses_upgrade_dialog_title),
             initialPlan = null,
             onDismiss = { activeAction = null },
             onConfirm = { body -> vm.upgrade(license.id, body) { activeAction = null } },
@@ -186,12 +199,13 @@ fun LicenseDetailSheet(license: LicenseAdminList200ResponseInner, vm: LicenseVie
     }
 }
 
+@Composable
 private fun statusLabelPublic(status: LicenseAdminList200ResponseInner.Status): String = when (status) {
-    LicenseAdminList200ResponseInner.Status.unused -> "Neiskorišćena"
-    LicenseAdminList200ResponseInner.Status.active -> "Aktivna"
-    LicenseAdminList200ResponseInner.Status.revoked -> "Opozvana"
-    LicenseAdminList200ResponseInner.Status.expired -> "Istekla"
-    LicenseAdminList200ResponseInner.Status.deactivated -> "Deaktivirana"
+    LicenseAdminList200ResponseInner.Status.unused -> stringResource(R.string.license_status_unused)
+    LicenseAdminList200ResponseInner.Status.active -> stringResource(R.string.license_status_active)
+    LicenseAdminList200ResponseInner.Status.revoked -> stringResource(R.string.license_status_revoked)
+    LicenseAdminList200ResponseInner.Status.expired -> stringResource(R.string.license_status_expired)
+    LicenseAdminList200ResponseInner.Status.deactivated -> stringResource(R.string.license_status_deactivated)
 }
 
 @Composable
@@ -200,6 +214,7 @@ private fun SimpleInputDialog(
     label: String,
     confirmLabel: String,
     destructive: Boolean = false,
+    icon: ImageVector? = null,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
@@ -212,6 +227,7 @@ private fun SimpleInputDialog(
                 value = value,
                 onValueChange = { value = it },
                 label = { Text(label) },
+                leadingIcon = icon?.let { { Icon(it, contentDescription = null, tint = AppColors.textSecondary) } },
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
@@ -219,7 +235,7 @@ private fun SimpleInputDialog(
             Spacer(Modifier.height(Spacing.md))
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
                 TextButton(onClick = onDismiss, colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary), modifier = Modifier.weight(1f)) {
-                    Text("Otkaži")
+                    Text(stringResource(R.string.common_cancel))
                 }
                 Button(
                     onClick = { onConfirm(value) },
@@ -246,7 +262,7 @@ private fun ConfirmDialog(title: String, message: String, confirmLabel: String, 
             Spacer(Modifier.height(Spacing.md))
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
                 TextButton(onClick = onDismiss, colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary), modifier = Modifier.weight(1f)) {
-                    Text("Otkaži")
+                    Text(stringResource(R.string.common_cancel))
                 }
                 Button(
                     onClick = onConfirm,
@@ -264,12 +280,13 @@ private fun ExtendDialog(onDismiss: () -> Unit, onConfirm: (Int?) -> Unit) {
     var days by rememberSaveable { mutableStateOf("30") }
     AdminConfirmDialog(visible = true, onDismissRequest = onDismiss) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text("Produži licencu", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Text(stringResource(R.string.licenses_extend_dialog_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
                 value = days,
                 onValueChange = { days = it.filter(Char::isDigit) },
-                label = { Text("Broj dana") },
+                label = { Text(stringResource(R.string.licenses_extend_days_label)) },
+                leadingIcon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
@@ -278,14 +295,14 @@ private fun ExtendDialog(onDismiss: () -> Unit, onConfirm: (Int?) -> Unit) {
             Spacer(Modifier.height(Spacing.md))
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
                 TextButton(onClick = onDismiss, colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary), modifier = Modifier.weight(1f)) {
-                    Text("Otkaži")
+                    Text(stringResource(R.string.common_cancel))
                 }
                 Button(
                     onClick = { onConfirm(days.toIntOrNull()) },
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.weight(2f),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
-                ) { Text("Produži", fontWeight = FontWeight.Bold) }
+                ) { Text(stringResource(R.string.licenses_action_extend), fontWeight = FontWeight.Bold) }
             }
         }
     }
@@ -317,7 +334,7 @@ private fun LicenseIssueFormFields(
     onTrialDaysChange: (String) -> Unit,
 ) {
     Column {
-        Text("Plan", style = MaterialTheme.typography.labelMedium, color = AppColors.textSecondary)
+        Text(stringResource(R.string.common_plan_label), style = MaterialTheme.typography.labelMedium, color = AppColors.textSecondary)
         Spacer(Modifier.height(6.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             LicenseAdminIssueRequest.Plan.entries.forEach { p ->
@@ -345,7 +362,8 @@ private fun LicenseIssueFormFields(
         OutlinedTextField(
             value = durationDays,
             onValueChange = { onDurationDaysChange(it.filter(Char::isDigit)) },
-            label = { Text("Trajanje (dana)") },
+            label = { Text(stringResource(R.string.licenses_duration_days_label)) },
+            leadingIcon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = AppColors.textSecondary) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             shape = RoundedCornerShape(14.dp),
             colors = dialogTextFieldColors(),
@@ -355,7 +373,8 @@ private fun LicenseIssueFormFields(
         OutlinedTextField(
             value = maxSubjects,
             onValueChange = { onMaxSubjectsChange(it.filter(Char::isDigit)) },
-            label = { Text("Maks. predmeta (opciono)") },
+            label = { Text(stringResource(R.string.licenses_max_subjects_label)) },
+            leadingIcon = { Icon(Icons.Filled.Numbers, contentDescription = null, tint = AppColors.textSecondary) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             shape = RoundedCornerShape(14.dp),
             colors = dialogTextFieldColors(),
@@ -365,7 +384,8 @@ private fun LicenseIssueFormFields(
         OutlinedTextField(
             value = issuedToEmail,
             onValueChange = onIssuedToEmailChange,
-            label = { Text("Email primaoca (opciono)") },
+            label = { Text(stringResource(R.string.licenses_recipient_email_label)) },
+            leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null, tint = AppColors.textSecondary) },
             shape = RoundedCornerShape(14.dp),
             colors = dialogTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
@@ -374,7 +394,8 @@ private fun LicenseIssueFormFields(
         OutlinedTextField(
             value = notes,
             onValueChange = onNotesChange,
-            label = { Text("Napomena (opciono)") },
+            label = { Text(stringResource(R.string.licenses_notes_label)) },
+            leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, contentDescription = null, tint = AppColors.textSecondary) },
             shape = RoundedCornerShape(14.dp),
             colors = dialogTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
@@ -386,13 +407,14 @@ private fun LicenseIssueFormFields(
                 onCheckedChange = onIsTrialChange,
                 colors = CheckboxDefaults.colors(checkedColor = AppColors.hero, checkmarkColor = AppColors.onHero),
             )
-            Text("Probna licenca", color = AppColors.textPrimary)
+            Text(stringResource(R.string.licenses_trial_checkbox), color = AppColors.textPrimary)
         }
         if (isTrial) {
             OutlinedTextField(
                 value = trialDays,
                 onValueChange = { onTrialDaysChange(it.filter(Char::isDigit)) },
-                label = { Text("Trajanje probe (dana)") },
+                label = { Text(stringResource(R.string.licenses_trial_days_label)) },
+                leadingIcon = { Icon(Icons.Filled.Schedule, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
@@ -482,7 +504,7 @@ fun LicenseIssueDialog(
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.Filled.Autorenew,
                 title = title,
-                subtitle = "Promeni plan i trajanje licence",
+                subtitle = stringResource(R.string.licenses_upgrade_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
@@ -517,7 +539,7 @@ fun LicenseIssueDialog(
                 } else {
                     Icon(Icons.Filled.Autorenew, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -545,7 +567,7 @@ fun LicenseIssueSheet(
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.Filled.Autorenew,
                 title = title,
-                subtitle = "Definiši plan, trajanje i primaoca",
+                subtitle = stringResource(R.string.licenses_issue_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
@@ -580,7 +602,7 @@ fun LicenseIssueSheet(
                 } else {
                     Icon(Icons.Filled.Autorenew, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }

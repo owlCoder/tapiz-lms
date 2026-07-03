@@ -52,7 +52,7 @@ export function useUpdateSlot() {
     mutationFn: ({ slotId, data }: {
       slotId: number;
       data: {
-        subjectId?: number | null;
+        subjectId: number;
         startsAt: string;
         endsAt: string;
         location?: string;

@@ -34,9 +34,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.plans.PlanListScreen
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -56,20 +58,20 @@ fun LicensesPlansScreen() {
     var pendingCreate by rememberSaveable { mutableStateOf(false) }
     var overlayVisible by rememberSaveable { mutableStateOf(false) }
     val segments = listOf(
-        "Licence" to Icons.Filled.Key,
-        "Planovi" to Icons.Filled.WorkspacePremium,
+        stringResource(R.string.licenses_tab_label) to Icons.Filled.Key,
+        stringResource(R.string.plans_tab_label) to Icons.Filled.WorkspacePremium,
     )
 
     BlurredBackdrop(blurred = overlayVisible) {
         Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
             Column(modifier = Modifier.padding(horizontal = Spacing.xxl)) {
                 ScreenHeader(
-                    "Licence i planovi",
+                    stringResource(R.string.licenses_plans_title),
                     trailing = {
                         IconButton(onClick = { pendingCreate = true }) {
                             Icon(
                                 Icons.Filled.Add,
-                                contentDescription = if (tab == 0) "Izdaj novu licencu" else "Novi plan",
+                                contentDescription = if (tab == 0) stringResource(R.string.licenses_issue_new_title) else stringResource(R.string.plans_new_title),
                                 tint = AppColors.accentOnSurface,
                             )
                         }

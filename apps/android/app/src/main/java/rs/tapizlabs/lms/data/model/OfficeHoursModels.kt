@@ -48,9 +48,13 @@ data class BookSlotRequest(
     val note: String = "",
 )
 
-/** Body for assistant create/update slot — `POST /office-hours/slots`, `PATCH /office-hours/slots/:slotId`. */
+/**
+ * Body for assistant create/update slot — `POST /office-hours/slots`, `PATCH /office-hours/slots/:slotId`.
+ * [subjectId] is required — a slot with no subject is unreachable by students (both web and
+ * Android only ever list office hours scoped to a subject), so the form no longer allows it.
+ */
 data class SlotFormInput(
-    val subjectId: Int? = null,
+    val subjectId: Int,
     val startsAt: String,
     val endsAt: String,
     val location: String = "",

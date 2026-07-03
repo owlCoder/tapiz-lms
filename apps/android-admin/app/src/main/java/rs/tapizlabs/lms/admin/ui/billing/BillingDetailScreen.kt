@@ -19,9 +19,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
@@ -49,11 +51,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.data.remote.PdfDownloader
@@ -101,7 +105,7 @@ fun BillingDetailScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            state.invoice?.number ?: "Faktura",
+                            state.invoice?.number ?: stringResource(R.string.billing_detail_fallback_title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = AppColors.textPrimary,
@@ -111,7 +115,7 @@ fun BillingDetailScreen(
                         IconButton(onClick = onBack) {
                             Icon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Nazad",
+                                contentDescription = stringResource(R.string.billing_back),
                                 tint = AppColors.textPrimary,
                             )
                         }
@@ -123,18 +127,18 @@ fun BillingDetailScreen(
                             when (invoice.status) {
                                 BillingGet200Response.Status.draft -> {
                                     IconButton(onClick = { onEditDraft(invoice.id) }, enabled = !isBusy) {
-                                        Icon(Icons.Filled.Edit, contentDescription = "Izmeni", tint = AppColors.textPrimary)
+                                        Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.billing_edit), tint = AppColors.textPrimary)
                                     }
                                     IconButton(onClick = vm::issue, enabled = !isBusy) {
-                                        Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Izdaj", tint = AppColors.hero)
+                                        Icon(Icons.AutoMirrored.Filled.Send, contentDescription = stringResource(R.string.billing_issue), tint = AppColors.hero)
                                     }
                                 }
                                 BillingGet200Response.Status.issued -> {
                                     IconButton(onClick = { showVoidDialog = true }, enabled = !isBusy) {
-                                        Icon(Icons.Filled.Block, contentDescription = "Storniraj", tint = AppColors.danger)
+                                        Icon(Icons.Filled.Block, contentDescription = stringResource(R.string.billing_void), tint = AppColors.danger)
                                     }
                                     IconButton(onClick = { showMarkPaidDialog = true }, enabled = !isBusy) {
-                                        Icon(Icons.Filled.Check, contentDescription = "Označi plaćenim", tint = AppColors.hero)
+                                        Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.billing_mark_paid), tint = AppColors.hero)
                                     }
                                 }
                                 else -> {}
@@ -148,7 +152,7 @@ fun BillingDetailScreen(
                                             when (val result = pdfDownloader.download(context, invoice.id, fileName)) {
                                                 is PdfDownloader.Result.Success -> {
                                                     if (!pdfDownloader.openFile(context, result.uri)) {
-                                                        pdfError = "PDF je sačuvan u Downloads (${result.displayName}), ali nema instalirane aplikacije za pregled PDF fajlova."
+                                                        pdfError = context.getString(R.string.billing_pdf_no_viewer, result.displayName)
                                                     }
                                                 }
                                                 is PdfDownloader.Result.Failure -> pdfError = result.message
@@ -158,7 +162,7 @@ fun BillingDetailScreen(
                                 ) {
                                     Icon(
                                         Icons.Filled.Download,
-                                        contentDescription = "Preuzmi PDF",
+                                        contentDescription = stringResource(R.string.billing_download_pdf),
                                         tint = AppColors.textPrimary,
                                     )
                                 }
@@ -263,7 +267,7 @@ private fun InvoiceHeaderCard(invoice: BillingGet200Response) {
     DetailCard {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text(
-                invoice.number ?: "Nacrt #${invoice.id}",
+                invoice.number ?: stringResource(R.string.billing_draft_number, invoice.id),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.textSecondary,
@@ -282,34 +286,41 @@ private fun InvoiceHeaderCard(invoice: BillingGet200Response) {
         )
         Spacer(Modifier.height(Spacing.xs))
         Text(
-            "Osnovica ${formatMinor(invoice.subtotalMinor, invoice.currency)} · PDV ${formatMinor(invoice.vatMinor, invoice.currency)} (${invoice.vatRateBps / 100}%)",
+            stringResource(
+                R.string.billing_subtotal_vat_line,
+                formatMinor(invoice.subtotalMinor, invoice.currency),
+                formatMinor(invoice.vatMinor, invoice.currency),
+                invoice.vatRateBps / 100,
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
         )
         if (invoice.issueDate != null) {
             Text(
-                "Izdato ${DateFormat.date(invoice.issueDate)}",
+                stringResource(R.string.billing_issued_on, DateFormat.date(invoice.issueDate)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )
         }
         if (invoice.dueDate != null) {
             Text(
-                "Rok za plaćanje ${DateFormat.date(invoice.dueDate)}",
+                stringResource(R.string.billing_due_on, DateFormat.date(invoice.dueDate)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )
         }
         if (invoice.paidAt != null) {
             Text(
-                "Plaćeno ${DateFormat.date(invoice.paidAt)}" + (invoice.paymentRef?.let { " · $it" } ?: ""),
+                invoice.paymentRef?.let { stringResource(R.string.billing_paid_on_with_ref, DateFormat.date(invoice.paidAt), it) }
+                    ?: stringResource(R.string.billing_paid_on, DateFormat.date(invoice.paidAt)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.hero,
             )
         }
-        if (invoice.status == BillingGet200Response.Status.void && invoice.voidReason != null) {
+        val voidReason = invoice.voidReason
+        if (invoice.status == BillingGet200Response.Status.void && voidReason != null) {
             Text(
-                "Razlog storniranja: ${invoice.voidReason}",
+                stringResource(R.string.billing_void_reason_line, voidReason),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.danger,
             )
@@ -320,16 +331,19 @@ private fun InvoiceHeaderCard(invoice: BillingGet200Response) {
 @Composable
 private fun BuyerCard(invoice: BillingGet200Response) {
     DetailCard {
-        Text("Kupac", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+        Text(stringResource(R.string.billing_buyer_section_title), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
         Spacer(Modifier.height(Spacing.sm))
+        val buyerPibLabel = stringResource(R.string.billing_buyer_pib, invoice.buyerPib.orEmpty())
+        val buyerVatIdLabel = stringResource(R.string.billing_buyer_vat_id, invoice.buyerVatId.orEmpty())
+        val buyerRegistrationNoLabel = stringResource(R.string.billing_buyer_registration_no, invoice.buyerRegistrationNo.orEmpty())
         listOfNotNull(
             invoice.buyerName,
             invoice.buyerLegalName,
             invoice.buyerAddress,
             listOfNotNull(invoice.buyerCity, invoice.buyerCountry).joinToString(", ").ifBlank { null },
-            invoice.buyerPib?.let { "PIB $it" },
-            invoice.buyerVatId?.let { "PDV broj $it" },
-            invoice.buyerRegistrationNo?.let { "MB $it" },
+            invoice.buyerPib?.let { buyerPibLabel },
+            invoice.buyerVatId?.let { buyerVatIdLabel },
+            invoice.buyerRegistrationNo?.let { buyerRegistrationNoLabel },
             invoice.buyerEmail,
         ).forEach {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
@@ -340,7 +354,7 @@ private fun BuyerCard(invoice: BillingGet200Response) {
 @Composable
 private fun LinesCard(invoice: BillingGet200Response) {
     DetailCard {
-        Text("Stavke", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+        Text(stringResource(R.string.billing_lines_section_title), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
         Spacer(Modifier.height(Spacing.sm))
         invoice.lines.sortedBy { it.sortOrder }.forEachIndexed { index, line ->
             InvoiceLineRow(line, invoice.currency)
@@ -357,7 +371,7 @@ private fun InvoiceLineRow(line: BillingGet200ResponseLinesInner, currency: Stri
         Text(line.description, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
-                "${line.quantity} × ${formatMinor(line.unitPriceMinor, currency)}",
+                stringResource(R.string.billing_line_qty_price, line.quantity.toString(), formatMinor(line.unitPriceMinor, currency)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )
@@ -376,12 +390,13 @@ private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (
     var paymentRef by remember { mutableStateOf("") }
     AdminConfirmDialog(visible = visible, onDismissRequest = onDismiss) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text("Označi kao plaćeno", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Text(stringResource(R.string.billing_mark_paid_dialog_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
                 value = paymentRef,
                 onValueChange = { paymentRef = it },
-                label = { Text("Referenca plaćanja") },
+                label = { Text(stringResource(R.string.billing_payment_ref_label)) },
+                leadingIcon = { Icon(Icons.Filled.Receipt, contentDescription = null, tint = AppColors.textSecondary) },
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
@@ -393,7 +408,7 @@ private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (
                     onClick = onDismiss,
                     colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                     modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
+                ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     onClick = { if (paymentRef.isNotBlank()) onConfirm(paymentRef) },
                     shape = RoundedCornerShape(14.dp),
@@ -402,7 +417,7 @@ private fun MarkPaidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (
                 ) {
                     Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Potvrdi", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_confirm), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -414,12 +429,13 @@ private fun VoidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (Stri
     var reason by remember { mutableStateOf("") }
     AdminConfirmDialog(visible = visible, onDismissRequest = onDismiss) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text("Storniraj fakturu", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Text(stringResource(R.string.billing_void_dialog_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             OutlinedTextField(
                 value = reason,
                 onValueChange = { reason = it },
-                label = { Text("Razlog storniranja") },
+                label = { Text(stringResource(R.string.billing_void_reason_label)) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, contentDescription = null, tint = AppColors.textSecondary) },
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
@@ -431,7 +447,7 @@ private fun VoidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (Stri
                     onClick = onDismiss,
                     colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                     modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
+                ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     onClick = { if (reason.isNotBlank()) onConfirm(reason) },
                     shape = RoundedCornerShape(14.dp),
@@ -440,7 +456,7 @@ private fun VoidDialog(visible: Boolean, onDismiss: () -> Unit, onConfirm: (Stri
                 ) {
                     Icon(Icons.Filled.Block, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Potvrdi", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_confirm), fontWeight = FontWeight.Bold)
                 }
             }
         }

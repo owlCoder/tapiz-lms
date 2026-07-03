@@ -235,6 +235,8 @@ internal fun applySr2(s: Strings) {
         assistantSlotLocationLabel = "Lokacija"
         assistantSlotMaxBookingsLabel = "Maksimalan broj prijava"
         assistantSlotNotesLabel = "Napomena (opciono)"
+        assistantSubjectRequiredPlaceholder = "Izaberi predmet"
+        assistantSlotSubjectRequiredError = "Potrebno je da izabereš predmet."
         assistantBookingsSheetTitle = "Prijave"
         assistantNoBookingsTitle = "Nema prijava"
         assistantNoBookingsSubtitle = "Niko se još nije prijavio za ovaj termin."

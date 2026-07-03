@@ -83,11 +83,9 @@ export function toSlotDto(
 
 export async function ensureAssistantCanUseSubject(
   db: Db,
-  subjectId: number | null | undefined,
+  subjectId: number,
   assistantId: number,
 ): Promise<boolean> {
-  if (subjectId == null) return true;
-
   const subjectRows = await db
     .select({ id: subjectAssistants.subject_id })
     .from(subjectAssistants)
@@ -105,7 +103,7 @@ export function buildOfficeHoursSlotInsert(
 ): typeof officeHoursSlots.$inferInsert {
   return {
     assistantId: data.assistantId,
-    subjectId: data.subjectId ?? null,
+    subjectId: data.subjectId,
     startsAt: data.startsAt,
     endsAt: data.endsAt,
     location: data.location ?? "",
@@ -118,7 +116,7 @@ export function buildOfficeHoursSlotUpdate(
   data: OfficeHoursSlotUpdate,
 ): Partial<typeof officeHoursSlots.$inferInsert> {
   return {
-    subjectId: data.subjectId ?? null,
+    subjectId: data.subjectId,
     startsAt: data.startsAt,
     endsAt: data.endsAt,
     location: data.location ?? "",

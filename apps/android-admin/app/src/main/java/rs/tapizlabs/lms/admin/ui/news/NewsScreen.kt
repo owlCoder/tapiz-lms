@@ -20,9 +20,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.ShortText
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -45,11 +47,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
@@ -87,7 +91,7 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
                 .fillMaxSize()
                 ,
         ) {
-            SheetHeader(icon = Icons.AutoMirrored.Filled.Article, title = "Vesti")
+            SheetHeader(icon = Icons.AutoMirrored.Filled.Article, title = stringResource(R.string.news_title))
             Spacer(Modifier.height(Spacing.md))
             Button(
                 onClick = vm::startCreate,
@@ -97,7 +101,7 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
             ) {
                 Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.size(6.dp))
-                Text("Nova vest", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.news_new_button), fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(Spacing.lg))
             when {
@@ -106,7 +110,7 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
                     Text(state.error.orEmpty(), color = AppColors.danger)
                 }
                 state.items.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
-                    Text("Nema vesti.", color = AppColors.textSecondary)
+                    Text(stringResource(R.string.news_empty), color = AppColors.textSecondary)
                 }
                 else -> LazyColumn(
                     contentPadding = PaddingValues(bottom = NavBarClearance),
@@ -132,10 +136,10 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
 
     AdminConfirmDialog(visible = state.pendingDelete != null, onDismissRequest = { vm.requestDelete(null) }) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text("Obriši vest", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Text(stringResource(R.string.news_delete_dialog_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.sm))
             Text(
-                state.pendingDelete?.let { "Da li sigurno želiš da obrišeš \"${it.title}\"?" } ?: "",
+                state.pendingDelete?.let { stringResource(R.string.news_delete_confirm_message, it.title) } ?: "",
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )
@@ -145,7 +149,7 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
                     onClick = { vm.requestDelete(null) },
                     colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                     modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
+                ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
                     shape = RoundedCornerShape(14.dp),
@@ -154,7 +158,7 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
                 ) {
                     Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Obriši", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_delete), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -183,7 +187,7 @@ private fun NewsCard(news: NewsListPublic200ResponseInner, onEdit: () -> Unit, o
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text(DateFormat.dateTime(news.createdAt), style = MaterialTheme.typography.labelSmall, color = AppColors.textSecondary)
             IconButton(onClick = onDelete) {
-                Icon(Icons.Filled.Delete, contentDescription = "Obriši", tint = AppColors.danger, modifier = Modifier.size(20.dp))
+                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.common_delete), tint = AppColors.danger, modifier = Modifier.size(20.dp))
             }
         }
     }
@@ -199,7 +203,7 @@ private fun StatusPill(published: Boolean) {
             .padding(horizontal = Spacing.md, vertical = Spacing.xs),
     ) {
         Text(
-            if (published) "Objavljeno" else "Nacrt",
+            if (published) stringResource(R.string.news_status_published) else "Nacrt",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = tint,
@@ -230,16 +234,16 @@ private fun NewsFormDialog(
         ) {
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.AutoMirrored.Filled.Article,
-                title = if (existing == null) "Nova vest" else "Izmeni vest",
-                subtitle = "Naslov, opis i sadržaj obaveštenja",
+                title = if (existing == null) stringResource(R.string.news_new_button) else stringResource(R.string.news_edit_title),
+                subtitle = stringResource(R.string.news_form_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
-            OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Naslov") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text(stringResource(R.string.news_title_label)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Article, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = summary, onValueChange = { summary = it }, label = { Text("Kratak opis") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = summary, onValueChange = { summary = it }, label = { Text(stringResource(R.string.news_summary_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = body, onValueChange = { body = it }, label = { Text("Sadržaj") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth().heightIn(min = 100.dp))
+            OutlinedTextField(value = body, onValueChange = { body = it }, label = { Text(stringResource(R.string.news_content_label)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Notes, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth().heightIn(min = 100.dp))
             Spacer(Modifier.height(Spacing.sm))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
@@ -247,7 +251,7 @@ private fun NewsFormDialog(
                     onCheckedChange = { published = it },
                     colors = CheckboxDefaults.colors(checkedColor = AppColors.hero, checkmarkColor = AppColors.onHero, uncheckedColor = AppColors.textSecondary),
                 )
-                Text("Objavljeno", color = AppColors.textPrimary)
+                Text(stringResource(R.string.news_status_published), color = AppColors.textPrimary)
             }
             if (error != null) {
                 Spacer(Modifier.height(Spacing.sm))
@@ -268,7 +272,7 @@ private fun NewsFormDialog(
                 } else {
                     Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }

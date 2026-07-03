@@ -46,12 +46,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.data.local.ThemePref
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
@@ -96,11 +98,11 @@ fun ProfileScreen(
             }
 
             Spacer(Modifier.height(Spacing.xxl))
-            SectionCard(title = "Izgled", icon = Icons.Filled.Palette) {
+            SectionCard(title = stringResource(R.string.profile_appearance_title), icon = Icons.Filled.Palette) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
-                    ThemeChoiceChip("Sistem", Icons.Filled.Brightness6, ThemePref.System, theme, vm::setTheme, Modifier.weight(1f))
-                    ThemeChoiceChip("Svetlo", Icons.Filled.LightMode, ThemePref.Light, theme, vm::setTheme, Modifier.weight(1f))
-                    ThemeChoiceChip("Tamno", Icons.Filled.DarkMode, ThemePref.Dark, theme, vm::setTheme, Modifier.weight(1f))
+                    ThemeChoiceChip(stringResource(R.string.profile_theme_system), Icons.Filled.Brightness6, ThemePref.System, theme, vm::setTheme, Modifier.weight(1f))
+                    ThemeChoiceChip(stringResource(R.string.profile_theme_light), Icons.Filled.LightMode, ThemePref.Light, theme, vm::setTheme, Modifier.weight(1f))
+                    ThemeChoiceChip(stringResource(R.string.profile_theme_dark), Icons.Filled.DarkMode, ThemePref.Dark, theme, vm::setTheme, Modifier.weight(1f))
                 }
             }
 
@@ -110,7 +112,7 @@ fun ProfileScreen(
             BuildInfoCard()
             Spacer(Modifier.height(Spacing.sm))
             Text(
-                "© ${java.time.Year.now().value} Tapiz Labs. Sva prava zadržana.",
+                stringResource(R.string.profile_copyright, java.time.Year.now().value),
                 style = MaterialTheme.typography.labelSmall,
                 color = AppColors.textSecondary,
                 textAlign = TextAlign.Center,
@@ -222,7 +224,7 @@ private fun IdentityHeroCard(firstName: String?, lastName: String?, email: Strin
             Spacer(Modifier.height(Spacing.sm))
 
             Text(
-                listOfNotNull(firstName, lastName).joinToString(" ").ifEmpty { "Super Admin" },
+                listOfNotNull(firstName, lastName).joinToString(" ").ifEmpty { stringResource(R.string.profile_super_admin_fallback) },
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.textPrimary,
@@ -243,7 +245,7 @@ private fun IdentityHeroCard(firstName: String?, lastName: String?, email: Strin
             ) {
                 Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.size(Spacing.sm))
-                Text("Odjava", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.profile_logout_button), fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -261,7 +263,7 @@ private fun RolePill() {
     ) {
         Icon(Icons.Filled.Shield, contentDescription = null, tint = AppColors.accentOnSurface, modifier = Modifier.size(14.dp))
         Text(
-            "Super Admin",
+            stringResource(R.string.profile_super_admin_fallback),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = AppColors.accentOnSurface,
@@ -318,10 +320,10 @@ private fun LogoutConfirmSheet(onConfirm: () -> Unit, onCancel: () -> Unit) {
             Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = AppColors.danger, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.height(Spacing.lg))
-        Text("Odjava sa naloga", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+        Text(stringResource(R.string.profile_logout_confirm_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
         Spacer(Modifier.height(Spacing.xs))
         Text(
-            "Bićete odjavljeni sa admin naloga na ovom uređaju. Za nastavak rada moraćete ponovo da se prijavite.",
+            stringResource(R.string.profile_logout_confirm_message),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
         )
@@ -332,7 +334,7 @@ private fun LogoutConfirmSheet(onConfirm: () -> Unit, onCancel: () -> Unit) {
             modifier = Modifier.fillMaxWidth().height(54.dp),
             colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger, contentColor = Color.White),
         ) {
-            Text("Da, odjavi me", fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.profile_logout_confirm_button), fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(Spacing.sm))
         OutlinedButton(
@@ -342,7 +344,7 @@ private fun LogoutConfirmSheet(onConfirm: () -> Unit, onCancel: () -> Unit) {
             colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textPrimary),
             border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.border),
         ) {
-            Text("Otkaži", fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.common_cancel), fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -395,9 +397,9 @@ private fun IdentityCard() {
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         rs.tapizlabs.lms.admin.ui.theme.TapizLogo(size = 48.dp, tile = false)
-        Text("Tapiz Admin", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
         Text(
-            "Administracija Tapiz LMS platforme — institucije, korisnici, licence i fakturisanje na jednom mestu.",
+            stringResource(R.string.profile_app_description),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
             textAlign = TextAlign.Center,
@@ -416,10 +418,20 @@ private fun BuildInfoCard() {
             .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
             .padding(Spacing.lg),
     ) {
-        InfoLine("Verzija", "v${rs.tapizlabs.lms.admin.BuildConfig.VERSION_NAME} (${rs.tapizlabs.lms.admin.BuildConfig.VERSION_CODE})")
-        InfoLine("Okruženje", if (production) "Production" else "Development")
-        InfoLine("Platforma", "Android (Kotlin + Compose)")
-        InfoLine("Autor", "Tapiz Labs", last = true)
+        InfoLine(
+            stringResource(R.string.profile_version_label),
+            stringResource(
+                R.string.profile_version_value,
+                rs.tapizlabs.lms.admin.BuildConfig.VERSION_NAME,
+                rs.tapizlabs.lms.admin.BuildConfig.VERSION_CODE.toString(),
+            ),
+        )
+        InfoLine(
+            stringResource(R.string.profile_environment_label),
+            if (production) stringResource(R.string.profile_environment_production) else stringResource(R.string.profile_environment_development),
+        )
+        InfoLine(stringResource(R.string.profile_platform_label), stringResource(R.string.profile_platform_value))
+        InfoLine(stringResource(R.string.profile_author_label), stringResource(R.string.profile_author_value), last = true)
     }
 }
 

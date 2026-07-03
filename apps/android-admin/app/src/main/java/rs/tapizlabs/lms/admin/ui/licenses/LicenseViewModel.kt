@@ -1,5 +1,6 @@
 package rs.tapizlabs.lms.admin.ui.licenses
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -8,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.Outcome
 import rs.tapizlabs.lms.admin.data.repository.LicenseRepository
 import rs.tapizlms.sdk.generated.apis.LicenseAdminApi
@@ -25,7 +27,7 @@ data class LicenseListUiState(
     val selected: LicenseAdminList200ResponseInner? = null,
     val actionInProgress: Boolean = false,
     val actionError: String? = null,
-    val actionMessage: String? = null,
+    @StringRes val actionMessageRes: Int? = null,
 )
 
 @HiltViewModel
@@ -63,47 +65,47 @@ class LicenseViewModel @Inject constructor(
     }
 
     fun select(license: LicenseAdminList200ResponseInner?) {
-        _uiState.update { it.copy(selected = license, actionError = null, actionMessage = null) }
+        _uiState.update { it.copy(selected = license, actionError = null, actionMessageRes = null) }
     }
 
     fun issue(body: LicenseAdminIssueRequest, onDone: (Boolean) -> Unit) = runAction {
         val outcome = repo.issue(body)
-        finishAction(outcome.toUnitMessage("Licenca izdata."), onDone)
+        finishAction(outcome.toUnitMessage(R.string.licenses_msg_issued), onDone)
     }
 
     fun send(id: Int, to: String?, onDone: (Boolean) -> Unit) = runAction {
-        finishAction(repo.send(id, to).let { if (it is Outcome.Success) Outcome.Success("Licenca poslata.") else it as Outcome.Failure }, onDone)
+        finishAction(repo.send(id, to).toUnitMessage(R.string.licenses_msg_sent), onDone)
     }
 
     fun revoke(id: Int, reason: String?, onDone: (Boolean) -> Unit) = runAction {
-        finishAction(repo.revoke(id, reason).toUnitMessage("Licenca opozvana."), onDone)
+        finishAction(repo.revoke(id, reason).toUnitMessage(R.string.licenses_msg_revoked), onDone)
     }
 
     fun deactivate(id: Int, onDone: (Boolean) -> Unit) = runAction {
-        finishAction(repo.deactivate(id).toUnitMessage("Licenca deaktivirana."), onDone)
+        finishAction(repo.deactivate(id).toUnitMessage(R.string.licenses_msg_deactivated), onDone)
     }
 
     fun reactivate(id: Int, onDone: (Boolean) -> Unit) = runAction {
-        finishAction(repo.reactivate(id).toUnitMessage("Licenca reaktivirana."), onDone)
+        finishAction(repo.reactivate(id).toUnitMessage(R.string.licenses_msg_reactivated), onDone)
     }
 
     fun extend(id: Int, addDays: Int?, expiresAt: OffsetDateTime?, onDone: (Boolean) -> Unit) = runAction {
-        finishAction(repo.extend(id, addDays, expiresAt).toUnitMessage("Licenca produžena."), onDone)
+        finishAction(repo.extend(id, addDays, expiresAt).toUnitMessage(R.string.licenses_msg_extended), onDone)
     }
 
     fun upgrade(id: Int, body: LicenseAdminIssueRequest, onDone: (Boolean) -> Unit) = runAction {
-        finishAction(repo.upgrade(id, body).toUnitMessage("Licenca nadograđena."), onDone)
+        finishAction(repo.upgrade(id, body).toUnitMessage(R.string.licenses_msg_upgraded), onDone)
     }
 
     private fun runAction(block: suspend () -> Unit) {
-        _uiState.update { it.copy(actionInProgress = true, actionError = null, actionMessage = null) }
+        _uiState.update { it.copy(actionInProgress = true, actionError = null, actionMessageRes = null) }
         viewModelScope.launch { block() }
     }
 
-    private fun finishAction(outcome: Outcome<String>, onDone: (Boolean) -> Unit) {
+    private fun finishAction(outcome: Outcome<Int>, onDone: (Boolean) -> Unit) {
         when (outcome) {
             is Outcome.Success -> {
-                _uiState.update { it.copy(actionInProgress = false, actionMessage = outcome.data, selected = null) }
+                _uiState.update { it.copy(actionInProgress = false, actionMessageRes = outcome.data, selected = null) }
                 load()
                 onDone(true)
             }
@@ -114,8 +116,8 @@ class LicenseViewModel @Inject constructor(
         }
     }
 
-    private fun <T> Outcome<T>.toUnitMessage(message: String): Outcome<String> = when (this) {
-        is Outcome.Success -> Outcome.Success(message)
+    private fun <T> Outcome<T>.toUnitMessage(@StringRes messageRes: Int): Outcome<Int> = when (this) {
+        is Outcome.Success -> Outcome.Success(messageRes)
         is Outcome.Failure -> this
     }
 }

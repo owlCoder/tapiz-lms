@@ -15,9 +15,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Label
+import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,10 +44,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlms.sdk.generated.models.PlanAdminCreateRequest
@@ -99,8 +105,8 @@ fun PlanFormDialog(
         ) {
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.Filled.Star,
-                title = if (existing == null) "Novi plan" else "Izmeni plan",
-                subtitle = "Naziv, limiti i uključene funkcije",
+                title = if (existing == null) stringResource(R.string.plans_new_title) else stringResource(R.string.plans_edit_title),
+                subtitle = stringResource(R.string.plans_form_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
@@ -108,11 +114,12 @@ fun PlanFormDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Naziv (npr. pro_plus)") },
+                    label = { Text(stringResource(R.string.plans_name_label)) },
+                    leadingIcon = { Icon(Icons.Filled.Tag, contentDescription = null, tint = AppColors.textSecondary) },
                     isError = name.isNotBlank() && !nameValid,
                     supportingText = {
                         if (name.isNotBlank() && !nameValid) {
-                            Text("Samo mala slova, brojevi i _", color = AppColors.danger)
+                            Text(stringResource(R.string.plans_name_validation_error), color = AppColors.danger)
                         }
                     },
                     shape = RoundedCornerShape(14.dp),
@@ -124,7 +131,8 @@ fun PlanFormDialog(
             OutlinedTextField(
                 value = label,
                 onValueChange = { label = it },
-                label = { Text("Prikazni naziv") },
+                label = { Text(stringResource(R.string.plans_display_name_label)) },
+                leadingIcon = { Icon(Icons.Filled.Label, contentDescription = null, tint = AppColors.textSecondary) },
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
@@ -133,7 +141,8 @@ fun PlanFormDialog(
             OutlinedTextField(
                 value = maxSubjects,
                 onValueChange = { maxSubjects = it.filter(Char::isDigit) },
-                label = { Text("Maks. predmeta (prazno = neograničeno)") },
+                label = { Text(stringResource(R.string.plans_max_subjects_label)) },
+                leadingIcon = { Icon(Icons.Filled.Numbers, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
@@ -143,7 +152,8 @@ fun PlanFormDialog(
             OutlinedTextField(
                 value = sortOrder,
                 onValueChange = { sortOrder = it.filter(Char::isDigit) },
-                label = { Text("Redosled") },
+                label = { Text(stringResource(R.string.plans_sort_order_label)) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = null, tint = AppColors.textSecondary) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 shape = RoundedCornerShape(14.dp),
                 colors = dialogTextFieldColors(),
@@ -151,7 +161,7 @@ fun PlanFormDialog(
             )
             Spacer(Modifier.height(Spacing.md))
             Text(
-                "Funkcije",
+                stringResource(R.string.plans_features_title),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.textPrimary,
@@ -211,7 +221,7 @@ fun PlanFormDialog(
                 } else {
                     Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }

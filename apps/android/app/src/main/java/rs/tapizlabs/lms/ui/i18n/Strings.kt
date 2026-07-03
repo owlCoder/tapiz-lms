@@ -568,6 +568,8 @@ class Strings internal constructor() {
     lateinit var assistantSlotLocationLabel: String
     lateinit var assistantSlotMaxBookingsLabel: String
     lateinit var assistantSlotNotesLabel: String
+    lateinit var assistantSubjectRequiredPlaceholder: String
+    lateinit var assistantSlotSubjectRequiredError: String
     lateinit var assistantBookingsSheetTitle: String
     lateinit var assistantNoBookingsTitle: String
     lateinit var assistantNoBookingsSubtitle: String

@@ -3,6 +3,7 @@ import { officeHoursApi } from "../../client/generatedApi";
 export interface SlotDto {
   id:           number;
   assistantId:  number;
+  /** Nullable only for slots created before the subject became required (2026-07). */
   subjectId:    number | null;
   startsAt:     string;
   endsAt:       string;
@@ -35,7 +36,7 @@ export interface BookingDto {
  */
 export const officeHoursService = {
   createSlot: (data: {
-    subjectId?:   number | null;
+    subjectId:    number;
     startsAt:     string;
     endsAt:       string;
     location?:    string;
@@ -54,7 +55,7 @@ export const officeHoursService = {
   updateSlot: (
     slotId: number,
     data: {
-      subjectId?: number | null;
+      subjectId: number;
       startsAt: string;
       endsAt: string;
       location?: string;

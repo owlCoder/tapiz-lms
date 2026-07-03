@@ -98,7 +98,10 @@ export class AdminService implements IAdminService {
   // ── Students ────────────────────────────────────────────────────────────────
 
   async getAllStudentsPaged(query: PageQuery, search?: string, universityId?: number, facultyId?: number, smer?: string) {
-    return this.studentRepo.findAllPaged(query, search, smer, undefined, undefined, undefined, universityId, facultyId);
+    // Super-admin's global view must include students still pending faculty-manager
+    // approval — unlike the faculty-scoped studentList route, which defaults to
+    // approved-only and has a separate pending-approval endpoint.
+    return this.studentRepo.findAllPaged(query, search, smer, undefined, undefined, undefined, universityId, facultyId, false);
   }
 
   async activateStudent(id: number, isActive: boolean): Promise<Result<void>> {

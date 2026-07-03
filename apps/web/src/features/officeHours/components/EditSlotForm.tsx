@@ -56,6 +56,7 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
   const handleSubmit = () => {
     setError(null);
     if (activeSlotId == null) return;
+    if (!subjectId) { setError(t("officeHours.form.subjectRequired")); return; }
     if (!startsAt || !endsAt) { setError(t("officeHours.form.dateRequired")); return; }
     if (new Date(startsAt) <= new Date()) { setError(t("officeHours.form.startInFuture")); return; }
     if (new Date(endsAt) <= new Date(startsAt)) { setError(t("officeHours.form.endAfterStart")); return; }
@@ -63,7 +64,7 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
       {
         slotId: activeSlotId,
         data: {
-          subjectId: subjectId ? Number(subjectId) : null,
+          subjectId: Number(subjectId),
           startsAt: localDatetimeToIso(startsAt) ?? startsAt,
           endsAt: localDatetimeToIso(endsAt) ?? endsAt,
           location,
@@ -102,19 +103,17 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
       }
     >
       <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
-        {subjects.length > 0 && (
-          <div>
-            <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
-            <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls}>
-              <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
-              {subjects.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
+        <div>
+          <label className={labelCls}>{t("officeHours.form.subjectLabel")}</label>
+          <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className={inputCls} required>
+            <option value="">{t("officeHours.form.subjectPlaceholder")}</option>
+            {subjects.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}{s.academicYear ? ` · ${s.academicYear}` : ""}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>

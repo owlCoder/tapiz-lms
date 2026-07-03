@@ -40,11 +40,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
@@ -89,8 +91,8 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
         ) {
             SheetHeader(
                 icon = Icons.Filled.Build,
-                title = "Održavanje",
-                subtitle = "Status i kontrola sistemskog održavanja",
+                title = stringResource(R.string.maintenance_title),
+                subtitle = stringResource(R.string.maintenance_subtitle),
             )
             Spacer(Modifier.height(Spacing.lg))
 
@@ -130,7 +132,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                             Spacer(Modifier.size(Spacing.lg))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    if (active) "Sistem je u režimu održavanja" else "Sistem radi normalno",
+                                    if (active) stringResource(R.string.maintenance_status_active) else stringResource(R.string.maintenance_status_normal),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = if (active) AppColors.danger else AppColors.textPrimary,
@@ -138,7 +140,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                                 if (active && state.expiresAt != null) {
                                     Spacer(Modifier.height(Spacing.xs))
                                     Text(
-                                        "Automatski se zaustavlja za ${state.expiresAt} min",
+                                        stringResource(R.string.maintenance_expires_in, state.expiresAt ?: 0),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = AppColors.textSecondary,
                                     )
@@ -164,7 +166,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                                 containerColor = AppColors.danger.copy(alpha = 0.16f),
                                 contentColor = AppColors.danger,
                             ),
-                        ) { Text("Pokreni održavanje", fontWeight = FontWeight.Bold) }
+                        ) { Text(stringResource(R.string.maintenance_start_button), fontWeight = FontWeight.Bold) }
                     } else {
                         Button(
                             onClick = { showStopDialog = true },
@@ -172,7 +174,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.fillMaxWidth().height(54.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
-                        ) { Text("Zaustavi održavanje", fontWeight = FontWeight.Bold) }
+                        ) { Text(stringResource(R.string.maintenance_stop_button), fontWeight = FontWeight.Bold) }
                     }
 
                     Spacer(Modifier.height(Spacing.md))
@@ -185,7 +187,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                     ) {
                         Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.size(Spacing.sm))
-                        Text("Osveži", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.maintenance_refresh_button), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -206,14 +208,14 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
             Column(modifier = Modifier.fillMaxWidth()) {
                 SheetHeader(
                     icon = Icons.Filled.Build,
-                    title = "Pokreni održavanje?",
-                    subtitle = "Platforma će biti nedostupna svim korisnicima dok se održavanje ne zaustavi ili ne istekne vreme.",
+                    title = stringResource(R.string.maintenance_start_dialog_title),
+                    subtitle = stringResource(R.string.maintenance_start_dialog_message),
                 )
                 Spacer(Modifier.height(Spacing.md))
                 OutlinedTextField(
                     value = minutes,
                     onValueChange = { minutes = it.filter(Char::isDigit) },
-                    label = { Text("Trajanje (minuti)") },
+                    label = { Text(stringResource(R.string.maintenance_duration_minutes_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     enabled = !inProgress,
@@ -228,7 +230,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                         enabled = !inProgress,
                         colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                         modifier = Modifier.weight(1f),
-                    ) { Text("Otkaži") }
+                    ) { Text(stringResource(R.string.common_cancel)) }
                     Button(
                         onClick = {
                             if (inProgress) return@Button
@@ -250,7 +252,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                         } else {
                             Icon(Icons.Filled.Build, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.size(6.dp))
-                            Text("Pokreni", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.maintenance_start_confirm), fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -268,8 +270,8 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
             Column(modifier = Modifier.fillMaxWidth()) {
                 SheetHeader(
                     icon = Icons.Filled.PowerSettingsNew,
-                    title = "Zaustavi održavanje?",
-                    subtitle = "Platforma će ponovo postati dostupna svim korisnicima.",
+                    title = stringResource(R.string.maintenance_stop_dialog_title),
+                    subtitle = stringResource(R.string.maintenance_stop_dialog_message),
                 )
                 Spacer(Modifier.height(Spacing.md))
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {
@@ -278,7 +280,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                         enabled = !inProgress,
                         colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                         modifier = Modifier.weight(1f),
-                    ) { Text("Otkaži") }
+                    ) { Text(stringResource(R.string.common_cancel)) }
                     Button(
                         onClick = {
                             if (inProgress) return@Button
@@ -300,7 +302,7 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                         } else {
                             Icon(Icons.Filled.PowerSettingsNew, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.size(6.dp))
-                            Text("Zaustavi", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.maintenance_stop_confirm), fontWeight = FontWeight.Bold)
                         }
                     }
                 }

@@ -1,5 +1,6 @@
 package rs.tapizlabs.lms.admin.ui.navigation
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -47,8 +48,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.audit.AuditScreen
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
@@ -62,8 +65,8 @@ import rs.tapizlabs.lms.admin.ui.theme.Spacing
 import rs.tapizlabs.lms.admin.ui.users.UsersScreen
 
 private data class HubItem(
-    val label: String,
-    val subtitle: String,
+    @StringRes val labelRes: Int,
+    @StringRes val subtitleRes: Int,
     val icon: ImageVector,
     val route: String,
 )
@@ -72,11 +75,11 @@ private data class HubItem(
 // arbitrary rather than meaningful, so every entry now uses one consistent
 // treatment (icon shape is what differentiates the domains).
 private val hubItems = listOf(
-    HubItem("Institucije", "Univerziteti, fakulteti, departmani, katedre", Icons.Filled.AccountBalance, "institutions"),
-    HubItem("Korisnici", "Asistenti, studenti, menadžeri", Icons.Filled.Group, "users"),
-    HubItem("Vesti", "Sistemska obaveštenja", Icons.AutoMirrored.Filled.Article, "news"),
-    HubItem("Audit", "Istorija radnji na platformi", Icons.Filled.History, "audit"),
-    HubItem("Održavanje", "Status i kontrola sistemskog održavanja", Icons.Filled.Build, "maintenance"),
+    HubItem(R.string.navigation_hub_institutions_label, R.string.navigation_hub_institutions_subtitle, Icons.Filled.AccountBalance, "institutions"),
+    HubItem(R.string.navigation_hub_users_label, R.string.navigation_hub_users_subtitle, Icons.Filled.Group, "users"),
+    HubItem(R.string.news_title, R.string.navigation_hub_news_subtitle, Icons.AutoMirrored.Filled.Article, "news"),
+    HubItem(R.string.navigation_hub_audit_label, R.string.navigation_hub_audit_subtitle, Icons.Filled.History, "audit"),
+    HubItem(R.string.maintenance_title, R.string.maintenance_subtitle, Icons.Filled.Build, "maintenance"),
 )
 
 /** Hub landing screen for the "Postavke" bottom-nav tab — lists the remaining admin domains. */
@@ -98,7 +101,7 @@ fun ManagementHubScreen() {
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             item {
-                ScreenHeader("Postavke", subtitle = "Administracija platforme")
+                ScreenHeader(stringResource(R.string.navigation_tab_settings), subtitle = stringResource(R.string.navigation_hub_subtitle))
                 Spacer(Modifier.height(Spacing.md))
             }
             items(hubItems, key = { it.route }) { hubItem ->
@@ -174,9 +177,9 @@ private fun HubCard(item: HubItem, onClick: () -> Unit) {
             Icon(item.icon, contentDescription = null, tint = AppColors.onHero, modifier = Modifier.size(22.dp))
         }
         Column(modifier = Modifier.padding(start = Spacing.lg).weight(1f)) {
-            Text(item.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
+            Text(stringResource(item.labelRes), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.xs))
-            Text(item.subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
+            Text(stringResource(item.subtitleRes), style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
         }
         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = AppColors.textSecondary)
     }

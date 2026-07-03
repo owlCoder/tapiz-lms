@@ -5,7 +5,7 @@ const isoDateTime = z.string().datetime({ offset: true });
 
 export const createSlotBodySchema = z
   .object({
-    subjectId: z.number().int().positive().optional().nullable(),
+    subjectId: z.number().int().positive(),
     startsAt: isoDateTime,
     endsAt: isoDateTime,
     location: z.string().max(200).optional().default(""),
@@ -18,7 +18,7 @@ export const createSlotBodySchema = z
 
 export const updateSlotBodySchema = z
   .object({
-    subjectId: z.number().int().positive().optional().nullable(),
+    subjectId: z.number().int().positive(),
     startsAt: isoDateTime,
     endsAt: isoDateTime,
     location: z.string().max(200).optional().default(""),
