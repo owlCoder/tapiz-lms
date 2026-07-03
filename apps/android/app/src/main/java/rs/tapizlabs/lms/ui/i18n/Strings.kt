@@ -4,8 +4,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
  * Supported UI languages. Serbian (Latin) is the shipped default; English is
- * scaffolded and translated incrementally. The in-app picker stays hidden
- * (see [LANGUAGE_SELECTION_ENABLED]) until [EnStrings] is complete.
+ * fully translated, so the in-app picker is enabled (see [LANGUAGE_SELECTION_ENABLED]).
  */
 enum class AppLanguage(val code: String) {
     SR("sr"),
@@ -14,11 +13,9 @@ enum class AppLanguage(val code: String) {
 
 /**
  * i18n foundation for the app. Strings are resolved from the active
- * [AppLanguage] through [LocalStrings]. Only the first slice of the UI
- * (settings) is wired up so far — the rest of the app is still inline Serbian
- * and gets migrated into this dictionary key-by-key. Add a field here, then a
- * value in both [SrStrings] and [EnStrings], and read it via
- * `LocalStrings.current` in the composable.
+ * [AppLanguage] through [LocalStrings]. Add a field here, then a value in both
+ * [SrStrings] and [EnStrings], and read it via `LocalStrings.current` in the
+ * composable.
  *
  * NOT a data class on purpose: with 400+ entries a primary constructor exceeds
  * the DEX 255-register limit for a single invoke — the build succeeds but ART's
@@ -870,8 +867,7 @@ class Strings internal constructor() {
 }
 
 /**
- * Reveal the in-app language picker once [EnStrings] is fully translated.
- * Until then the mechanism is wired but the UI stays hidden (ships Serbian).
+ * [EnStrings] is fully translated, so the in-app language picker is enabled.
  */
 const val LANGUAGE_SELECTION_ENABLED = true
 

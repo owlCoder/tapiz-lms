@@ -1,13 +1,17 @@
 package rs.tapizlabs.lms.ui.components
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -15,13 +19,18 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import kotlin.math.cos
+import kotlin.math.sin
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -33,7 +42,6 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 @Composable
 fun GradientBackground(
     modifier: Modifier = Modifier,
-    pulse: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
@@ -44,30 +52,13 @@ fun GradientBackground(
     val spec = rs.tapizlabs.lms.ui.theme.Motion.enterTween<Float>(rs.tapizlabs.lms.ui.theme.Motion.Slow)
     val baseTopGlow = if (c.isDark) 0.09f else 0.14f
     val baseBottomGlow = if (c.isDark) 0.05f else 0.10f
-    // Optional slow "breathing" pulse for full-screen loading states (session
-    // resolve on cold start) — off by default so every other screen keeps the
-    // static glow.
-    val pulseFactor = if (pulse) {
-        val transition = rememberInfiniteTransition(label = "backgroundGlowPulse")
-        transition.animateFloat(
-            initialValue = 0.7f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(3600, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "backgroundGlowPulseFactor",
-        ).value
-    } else {
-        1f
-    }
     val topGlow = animateFloatAsState(
-        targetValue = baseTopGlow * pulseFactor,
+        targetValue = baseTopGlow,
         animationSpec = spec,
         label = "backgroundGlowTop",
     ).value
     val bottomGlow = animateFloatAsState(
-        targetValue = baseBottomGlow * pulseFactor,
+        targetValue = baseBottomGlow,
         animationSpec = spec,
         label = "backgroundGlowBottom",
     ).value
@@ -92,6 +83,76 @@ fun GradientBackground(
                 )
             ),
     ) {
+        content()
+    }
+}
+
+/**
+ * Full-screen animated canvas for the brand loading screen: the same base
+ * gradient as [GradientBackground], plus one oversized, low-alpha [TapizLogo]
+ * that slowly drifts around the canvas while continuously rotating in 3D
+ * (rotationY, with a touch of rotationX so it doesn't read as a flat spin) —
+ * an ambient watermark rather than a static or purely alpha-pulsing gradient.
+ * Distinct from [GradientBackground] so ordinary screens keep the calm, static
+ * glow; only the loading screen gets this busier motion.
+ */
+@Composable
+fun AnimatedLoadingBackground(
+    modifier: Modifier = Modifier,
+    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit,
+) {
+    val c = AppColors
+    val transition = rememberInfiniteTransition(label = "loadingBackgroundDrift")
+    // Continuous 3D spin — a touch of X-tilt riding on the Y-turn so it reads as
+    // a tumbling glyph rather than a flat card flip.
+    val spinY by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(animation = tween(9_000, easing = LinearEasing)),
+        label = "loadingLogoSpinY",
+    )
+    val tiltT by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(6_000, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "loadingLogoTilt",
+    )
+    // Slow orbit around the canvas centre — the "lagano se pomera" drift.
+    val driftT by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(animation = tween(22_000, easing = LinearEasing)),
+        label = "loadingLogoDrift",
+    )
+
+    Box(
+        modifier = modifier.background(Brush.verticalGradient(listOf(c.canvasTop, c.canvasBottom))),
+        contentAlignment = Alignment.Center,
+    ) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val logoSize = maxWidth * 0.68f
+            val orbitR = maxWidth * 0.10f
+            val driftAngle = driftT * 2f * Math.PI.toFloat()
+            val offsetX = (cos(driftAngle) * orbitR.value).dp
+            val offsetY = (sin(driftAngle) * orbitR.value * 0.6f).dp
+
+            TapizLogo(
+                size = logoSize,
+                tile = false,
+                glyphColor = c.primary.copy(alpha = if (c.isDark) 0.16f else 0.14f),
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .offset(x = offsetX, y = offsetY)
+                    .graphicsLayer {
+                        rotationY = spinY
+                        rotationX = sin(tiltT * 2f * Math.PI.toFloat()) * 12f
+                        cameraDistance = 24f * density
+                    },
+            )
+        }
         content()
     }
 }

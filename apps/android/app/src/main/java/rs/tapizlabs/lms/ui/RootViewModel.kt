@@ -49,6 +49,7 @@ class RootViewModel @Inject constructor(
                     UserRole.Student -> studentRepo.enrolledSubjects()
                     UserRole.Assistant -> assistantSubjectsRepo.subjects(archived = false)
                 }
+                kotlinx.coroutines.delay(15_000) // TEMP: hold loading screen to preview the animated background
                 emit(loggedIn)
             }
         }
