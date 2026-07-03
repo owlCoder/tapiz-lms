@@ -31,9 +31,9 @@ import rs.tapizlabs.lms.ui.theme.AppColors
  * first fetch (primed in RootViewModel before MainScaffold mounts), so this is
  * the only loading surface seen between app launch and a fully-populated
  * dashboard: no second skeleton, no overlap with the bottom nav bar. Sits on top
- * of the shared [GradientBackground] so the handoff from the native cold-start
- * splash reads as one continuous screen instead of a jump between two static
- * states.
+ * of the shared [AnimatedLoadingBackground] so the handoff from the native
+ * cold-start splash reads as one continuous screen instead of a jump between two
+ * static states.
  */
 @Composable
 fun SessionLoadingScreen(modifier: Modifier = Modifier) {
@@ -59,7 +59,7 @@ fun SessionLoadingScreen(modifier: Modifier = Modifier) {
         label = "pulseAlpha",
     )
 
-    Box(modifier.fillMaxSize()) {
+    AnimatedLoadingBackground(modifier.fillMaxSize()) {
         Canvas(
             modifier = Modifier
                 .align(Alignment.BottomEnd)

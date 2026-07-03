@@ -135,13 +135,13 @@ not new nav destinations:
   content behind them gets an animated `Modifier.blur(backdropBlur)` (≈14.dp,
   no-op below API 31). Reuse this pattern for any new quick-access surface.
 
-Localisation: UI strings are Serbian (Latin, `sr-Latn`) — keep that voice. There
-is now an i18n scaffold in `ui/i18n/` (`AppLanguage` SR/EN, `Strings` +
-`SrStrings`/`EnStrings`, `LocalStrings`, `stringsFor`, `const
-LANGUAGE_SELECTION_ENABLED = false`), a `LanguageStore` pref (DataStore), and
-`LocalStrings` is provided in `MainActivity`. A language picker exists in both
-student & assistant Settings but stays hidden behind `LANGUAGE_SELECTION_ENABLED`.
-SR ships as default; EN is scaffolded/translated incrementally and revealed later.
+Localisation: UI strings are Serbian (Latin, `sr-Latn`) by default, with a full
+English translation available. i18n lives in `ui/i18n/` (`AppLanguage` SR/EN,
+`Strings` + `SrStrings`/`EnStrings`, `LocalStrings`, `stringsFor`, `const
+LANGUAGE_SELECTION_ENABLED = true`), a `LanguageStore` pref (DataStore), and
+`LocalStrings` is provided in `MainActivity`. The language picker in both
+student & assistant Settings is live. `EnStrings` is fully translated — keep it
+in sync whenever a new field is added to `Strings`.
 
 ## Navigation
 

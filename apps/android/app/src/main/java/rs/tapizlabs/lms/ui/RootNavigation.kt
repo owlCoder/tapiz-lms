@@ -36,11 +36,14 @@ fun RootNavigation(
 
     val session by vm.session.collectAsStateWithLifecycle()
 
-    GradientBackground(pulse = session is SessionState.Loading) {
-        when (val s = session) {
-            SessionState.Loading -> SessionLoadingScreen()
-            SessionState.LoggedOut -> AuthGraph()
-            is SessionState.LoggedIn -> {
+    when (val s = session) {
+        // Owns its own animated background (busier drift than the static
+        // GradientBackground every other screen uses), so it sits outside that
+        // shared wrapper rather than nested inside it.
+        SessionState.Loading -> SessionLoadingScreen()
+        SessionState.LoggedOut -> GradientBackground { AuthGraph() }
+        is SessionState.LoggedIn -> {
+            GradientBackground {
                 // MainScaffold owns the whole authenticated area, including the QR
                 // scanner (now an overlay), so no extra nav graph is needed here.
                 MainScaffold(
