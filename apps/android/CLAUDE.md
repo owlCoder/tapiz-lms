@@ -160,4 +160,5 @@ unset ANDROID_HOME && ./gradlew :app:installDebug                          # smo
 
 Keep warnings at zero (prune unused imports). Commit per logical change with
 Conventional Commit messages; verify on the emulator before pushing to `main`.
-Update `ROADMAP.md` / `README.md` / `docs/PROJECT_MEMORY.md` when scope changes.
+Update `README.md` / `docs/PROJECT_MEMORY.md` when scope changes (no `ROADMAP.md`
+currently exists in `docs/`).

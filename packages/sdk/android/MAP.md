@@ -4,7 +4,7 @@
 > A real `com.android.library` Gradle module (`:sdk-android`), included from
 > `apps/android/settings.gradle.kts` and depended on by `apps/android/app`.
 > Consumed so far by `NewsRepository` (news domain), `NotificationRepository` (notification domain), and `EntitlementsRepository` (plan + license domains) — see `apps/android/MAP.md`.
-> `oauth`/`system`/`billing` (apps/api Phase 14–16) added zero new generated APIs here — none of those contracts declare `clientTargets: [..., "android"]`, so the Android-filtered OpenAPI spec is unchanged and no `OauthApi.kt`/`SystemApi.kt`/`BillingApi.kt` exists.
+> The Android-filtered OpenAPI spec (`packages/sdk/generator/generated/openapi.android.json`, built by `filterAndroidSpec.ts` keeping only operations tagged `x-tapiz-clients: [..., "android"]`) currently yields 23 generated API files: `AdminApi.kt`, `AdminUserApi.kt`, `AttendanceApi.kt`, `AuditApi.kt`, `AuthApi.kt`, `BillingApi.kt`, `DocumentsApi.kt`, `FormsApi.kt`, `InstitutionsApi.kt`, `LicenseAdminApi.kt`, `LicenseApi.kt`, `MaterialsApi.kt`, `NewsApi.kt`, `NotificationsApi.kt`, `OfficeHoursApi.kt`, `PlanAdminApi.kt`, `PlanApi.kt`, `PostsApi.kt`, `ScoresheetApi.kt`, `SessionApi.kt`, `SubjectsApi.kt`, `SystemApi.kt`, `TodosApi.kt` — i.e. `oauth`/`system`/`billing` are generated here too (`AuthApi.kt`/`SystemApi.kt`/`BillingApi.kt`). The one domain still without a generated Android client is `student` (`StudentsApi` exists only in the TypeScript SDK).
 
 ## Structure
 
