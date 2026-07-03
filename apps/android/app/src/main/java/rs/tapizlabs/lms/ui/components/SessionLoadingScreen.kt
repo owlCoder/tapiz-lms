@@ -27,9 +27,13 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
  * Brand loading screen shown while [rs.tapizlabs.lms.ui.SessionState.Loading] is
- * resolving. Sits on top of the shared [GradientBackground] so the handoff from
- * the native cold-start splash reads as one continuous screen instead of a jump
- * between two static states.
+ * resolving — which, for an already-logged-in user, also covers the dashboard's
+ * first fetch (primed in RootViewModel before MainScaffold mounts), so this is
+ * the only loading surface seen between app launch and a fully-populated
+ * dashboard: no second skeleton, no overlap with the bottom nav bar. Sits on top
+ * of the shared [GradientBackground] so the handoff from the native cold-start
+ * splash reads as one continuous screen instead of a jump between two static
+ * states.
  */
 @Composable
 fun SessionLoadingScreen(modifier: Modifier = Modifier) {
@@ -58,8 +62,8 @@ fun SessionLoadingScreen(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize()) {
         Canvas(
             modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(top = 28.dp, start = 24.dp)
+                .align(Alignment.BottomEnd)
+                .padding(end = 24.dp, bottom = 56.dp)
                 .size(36.dp)
                 .scale(pulseScale),
         ) {

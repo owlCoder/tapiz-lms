@@ -72,7 +72,6 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
-import rs.tapizlabs.lms.ui.components.SessionLoadingScreen
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.TopBarScrim
@@ -107,14 +106,6 @@ fun HomeScreen(
         onPauseOrDispose { }
     }
 
-    // First-ever load this session (nothing fetched yet): the brand pulse screen,
-    // not the skeleton — the skeleton is reserved for re-loads of an already-seen
-    // dashboard (e.g. resume-refresh) so it doesn't flash on cold start.
-    if (state.loading && state.subjects.isEmpty()) {
-        SessionLoadingScreen()
-        return
-    }
-
     Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
@@ -127,8 +118,8 @@ fun HomeScreen(
         state.error?.let { message -> item { ErrorBanner(message) } }
         state.notice?.let { message -> item { NoticeBanner(message) } }
 
-        // Any other loading pass (e.g. loadJob retriggered while data already
-        // exists) still gets the in-place skeleton, not the full pulse screen.
+        // While the dashboard's data loads, show one full-page skeleton (not a
+        // half-built layout) so the whole screen settles in together.
         if (state.loading) {
             item { SkeletonList(count = 6) }
             return@LazyColumn

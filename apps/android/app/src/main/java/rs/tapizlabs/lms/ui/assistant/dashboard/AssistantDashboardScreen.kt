@@ -73,7 +73,6 @@ import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
-import rs.tapizlabs.lms.ui.components.SessionLoadingScreen
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StackedAttendanceBar
 import rs.tapizlabs.lms.ui.components.TopBarScrim
@@ -136,14 +135,6 @@ fun AssistantDashboardScreen(
         label = "dashboardOverlayBlur",
     )
 
-    // First-ever load this session (nothing fetched yet): the brand pulse screen,
-    // not the skeleton — the skeleton is reserved for re-loads of an already-seen
-    // dashboard so it doesn't flash on cold start.
-    if (state.loading && state.active.isEmpty() && state.archived.isEmpty()) {
-        SessionLoadingScreen()
-        return
-    }
-
     Refreshable(
         refreshing = state.refreshing,
         onRefresh = vm::refresh,
@@ -158,8 +149,8 @@ fun AssistantDashboardScreen(
 
             state.error?.let { item { ErrorBanner(it) } }
 
-            // Any other loading pass (e.g. re-triggered while data already exists)
-            // still gets the in-place skeleton, not the full pulse screen.
+            // While the dashboard loads, show one full-page skeleton (not a
+            // half-built layout) so the whole screen settles in together.
             if (state.loading) {
                 item { SkeletonList(count = 6) }
                 return@LazyColumn
@@ -379,21 +370,38 @@ private fun CompactQuickAction(
         onClick = onClick,
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
+        Box(Modifier.fillMaxSize()) {
+            // Mini decorative doodle bleeding off the bottom-right corner — low-alpha,
+            // clipped to the card, well behind the Row content. Skipped when locked:
+            // the lock badge already occupies that corner's visual weight.
+            if (!locked) {
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    tint = AppColors.primary.copy(alpha = 0.10f),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 6.dp, y = 8.dp)
+                        .size(34.dp)
+                        .rotate(-10f),
+                )
             }
-            Text(
-                text = label,
-                modifier = Modifier.padding(start = 10.dp).weight(1f),
-                style = MaterialTheme.typography.labelLarge,
-                color = labelColor,
-                maxLines = 1,
-            )
-            if (locked) LockBadge()
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
+                }
+                Text(
+                    text = label,
+                    modifier = Modifier.padding(start = 10.dp).weight(1f),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = labelColor,
+                    maxLines = 1,
+                )
+                if (locked) LockBadge()
+            }
         }
     }
 }
@@ -413,7 +421,7 @@ private fun KpiPill(
     onClick: (() -> Unit)? = null,
 ) {
     GlassCard(modifier = modifier, onClick = onClick) {
-        Box {
+        Box(Modifier.fillMaxSize()) {
             // Oversized decorative doodle bleeding off the bottom-right corner — low-alpha,
             // clipped to the card, well behind the Column content below it.
             Icon(

@@ -34,7 +34,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Brand splash (cyan + wordmark) instead of the bare launcher icon; it
         // also covers the cold-start window so there's no theme flash. Must be
-        // installed before super.onCreate().
+        // installed before super.onCreate(). Hands off straight into the in-app
+        // SessionLoadingScreen (pulsing brand circle), which stays up until the
+        // dashboard's first fetch settles — same canvas colour on both sides of
+        // the handoff, so it reads as one continuous screen, not a jump.
         installSplashScreen()
         super.onCreate(savedInstanceState)
         // Paint the window in the persisted in-app theme's canvas colour, so when
