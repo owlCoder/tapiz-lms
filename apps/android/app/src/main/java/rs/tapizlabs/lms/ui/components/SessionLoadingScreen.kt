@@ -7,7 +7,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,9 +30,9 @@ import rs.tapizlabs.lms.ui.theme.AppColors
  * first fetch (primed in RootViewModel before MainScaffold mounts), so this is
  * the only loading surface seen between app launch and a fully-populated
  * dashboard: no second skeleton, no overlap with the bottom nav bar. Sits on top
- * of the shared [AnimatedLoadingBackground] so the handoff from the native
- * cold-start splash reads as one continuous screen instead of a jump between two
- * static states.
+ * of [AnimatedLetterBackground] (the tilting brand "T") so the handoff from the
+ * native cold-start splash reads as one continuous screen instead of a jump
+ * between two static states.
  */
 @Composable
 fun SessionLoadingScreen(modifier: Modifier = Modifier) {
@@ -59,7 +58,7 @@ fun SessionLoadingScreen(modifier: Modifier = Modifier) {
         label = "pulseAlpha",
     )
 
-    AnimatedLoadingBackground(modifier.fillMaxSize()) {
+    AnimatedLetterBackground(modifier.fillMaxSize()) {
         Canvas(
             modifier = Modifier
                 .align(Alignment.BottomEnd)

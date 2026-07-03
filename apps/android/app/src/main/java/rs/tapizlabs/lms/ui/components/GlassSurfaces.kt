@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.unit.dp
 import kotlin.math.cos
 import kotlin.math.sin
@@ -84,14 +85,11 @@ fun GradientBackground(
 }
 
 /**
- * Full-screen animated canvas for the brand loading screen: the same base
- * gradient as [GradientBackground], plus a large tilted "glass pane" — a
- * skewed quad with a couple of internal fold lines and a bright highlight
- * edge sweeping along it — slowly turning and drifting across the canvas.
- * Reads as an ambient 3D panel catching light, not a static or purely
- * alpha-pulsing gradient. Distinct from [GradientBackground] so ordinary
- * screens keep the calm, static glow; only the loading screen gets this
- * busier motion.
+ * Full-screen animated canvas, sibling of [AnimatedLetterBackground]: the same
+ * base gradient as [GradientBackground], plus a large tilted "glass pane" — a
+ * skewed quad slowly turning and drifting across the canvas. Kept around as
+ * the plain-shape option; the brand loading screen currently uses the "T"
+ * glyph variant instead.
  */
 @Composable
 fun AnimatedLoadingBackground(
@@ -107,14 +105,6 @@ fun AnimatedLoadingBackground(
         targetValue = 1f,
         animationSpec = infiniteRepeatable(animation = tween(14_000, easing = LinearEasing)),
         label = "loadingPaneTurn",
-    )
-    // Highlight edge sweeping along the pane's long axis, its own cycle so it
-    // doesn't feel locked to the turn.
-    val sweep by transition.animateFloat(
-        initialValue = -0.3f,
-        targetValue = 1.3f,
-        animationSpec = infiniteRepeatable(animation = tween(3_200, easing = LinearEasing)),
-        label = "loadingPaneSweep",
     )
     // Gentle drift of the whole pane's centre across the canvas.
     val driftT by transition.animateFloat(
@@ -183,22 +173,95 @@ fun AnimatedLoadingBackground(
                     strokeWidth = 1.dp.toPx(),
                 )
             }
-            // Bright highlight edge sweeping along the pane's long axis.
-            if (sweep in -0.05f..1.05f) {
-                val hlTop = Offset(
-                    topLeft.x + (topRight.x - topLeft.x) * sweep,
-                    topLeft.y + (topRight.y - topLeft.y) * sweep,
+        }
+        content()
+    }
+}
+
+/**
+ * Full-screen animated canvas, sibling of [AnimatedLoadingBackground]: instead
+ * of a rectangular pane, the same skew/turn/drift motion is applied to a large
+ * "T" shape (the brand glyph — top bar + stem, same proportions as
+ * [TapizLogo]) so the glyph itself appears to tilt in 3D, rather than a
+ * separate watermark spinning behind an unrelated panel.
+ */
+@Composable
+fun AnimatedLetterBackground(
+    modifier: Modifier = Modifier,
+    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit,
+) {
+    val c = AppColors
+    val transition = rememberInfiniteTransition(label = "loadingLetterDrift")
+    val turn by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(animation = tween(14_000, easing = LinearEasing)),
+        label = "loadingLetterTurn",
+    )
+    val driftT by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(animation = tween(19_000, easing = LinearEasing)),
+        label = "loadingLetterDriftT",
+    )
+
+    val glyphAlpha = if (c.isDark) 0.30f else 0.22f
+
+    Box(modifier = modifier.background(Brush.verticalGradient(listOf(c.canvasTop, c.canvasBottom)))) {
+        Canvas(Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            val turnAngle = turn * 2f * Math.PI.toFloat()
+            // Shear factors — same recipe as the tilted pane, expressed as
+            // ratios so they plug straight into a Matrix instead of raw pixels.
+            val shearX = cos(turnAngle) * 0.55f
+            val shearY = sin(turnAngle * 0.5f) * 0.12f
+            val driftAngle = driftT * 2f * Math.PI.toFloat()
+            val cx = w * 0.5f + cos(driftAngle) * w * 0.10f
+            val cy = h * 0.42f + sin(driftAngle) * h * 0.08f
+
+            // "T" glyph on a 64-unit grid (mirrors TapizLogo): top bar
+            // (14,14,36×10 r3) + stem (27,14,10×36 r3), built centred on the
+            // origin so the shear transform below pivots around the glyph's
+            // own centre, then translated out to (cx, cy).
+            val glyphSize = size.minDimension * 1.15f
+            val u = glyphSize / 64f
+            val half = 32f * u
+
+            fun rect(x: Float, y: Float, w0: Float, h0: Float, r: Float) = Path().apply {
+                addRoundRect(
+                    androidx.compose.ui.geometry.RoundRect(
+                        left = x - half, top = y - half,
+                        right = x - half + w0, bottom = y - half + h0,
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(r, r),
+                    ),
                 )
-                val hlBottom = Offset(
-                    bottomLeft.x + (bottomRight.x - bottomLeft.x) * sweep,
-                    bottomLeft.y + (bottomRight.y - bottomLeft.y) * sweep,
+            }
+
+            val topBar = rect(14f * u, 14f * u, 36f * u, 10f * u, 3f * u)
+            val stem = rect(27f * u, 14f * u, 10f * u, 36f * u, 3f * u)
+
+            val brush = Brush.linearGradient(
+                colors = listOf(
+                    c.primary.copy(alpha = glyphAlpha * 0.5f),
+                    c.primary.copy(alpha = glyphAlpha),
+                    c.primary.copy(alpha = glyphAlpha * 0.5f),
+                ),
+                start = Offset(-half, -half),
+                end = Offset(half, half),
+            )
+
+            withTransform({
+                translate(cx, cy)
+                transform(
+                    androidx.compose.ui.graphics.Matrix().apply {
+                        this[1, 0] = shearX
+                        this[0, 1] = -shearY
+                    },
                 )
-                drawLine(
-                    color = c.primary.copy(alpha = 0.55f),
-                    start = hlTop,
-                    end = hlBottom,
-                    strokeWidth = 2.dp.toPx(),
-                )
+            }) {
+                drawPath(topBar, brush = brush)
+                drawPath(stem, brush = brush)
             }
         }
         content()
