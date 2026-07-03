@@ -6,6 +6,11 @@
     "empty": "Select a subject to view analytics",
     "emptyType": "No data for the selected session type."
   },
+  "pdfExport": {
+    "error": "Error generating PDF",
+    "printError": "Error generating PDF for printing"
+  },
+  "reportsLoadError": "Error loading reports. Please try again.",
   "tabs": {
     "overview": "Overview",
     "ranking": "Ranking",

@@ -7,11 +7,13 @@ import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/su
 import { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
 import { Attendance } from "../../../Domain/models/Attendance";
-import { Result, Ok } from "../../../shared/result";
+import { Result, Ok, ErrCode } from "../../../shared/result";
+import { MessageCode } from "../../../shared/errorCode";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { AttendanceAccessService } from "./AttendanceAccessService";
 import { AttendanceScanService } from "./AttendanceScanService";
+import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
   private readonly accessService: AttendanceAccessService;
@@ -19,7 +21,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
 
   constructor(
     private attendanceBaseRepo: IAttendanceBaseRepository,
-    enrollmentChecker: IEnrollmentChecker,
+    private readonly enrollmentChecker: IEnrollmentChecker,
     private readonly sessionRepo: ISessionBaseRepository,
     private studentRepo: IStudentBaseRepository,
     logger: ILogger,
@@ -65,14 +67,17 @@ export class AttendanceBaseService implements IAttendanceBaseService {
   }
 
   async manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> {
-    const [accessResult, sessionResult, studentResult] = await Promise.all([
+    const [accessResult, sessionResult, studentResult, enrolledResult] = await Promise.all([
       this.accessService.ensureAssistantSubjectAccess(assistantId, subjectId),
       this.accessService.ensureSessionBelongsToSubject(sessionId, subjectId),
       this.studentRepo.findByIdFull(studentId),
+      this.enrollmentChecker.isStudentEnrolled(studentId, subjectId),
     ]);
     if (!accessResult.ok) return accessResult;
     if (!sessionResult.ok) return sessionResult;
     if (!studentResult.ok) return studentResult;
+    if (!enrolledResult.ok) return enrolledResult;
+    if (!enrolledResult.value) return ErrCode(MessageCode.NOT_ENROLLED);
     return this.attendanceBaseRepo.saveOrSkipDuplicate(studentResult.value, sessionResult.value);
   }
 
@@ -83,9 +88,17 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     ]);
     if (!accessResult.ok) return accessResult;
     if (!sessionResult.ok) return sessionResult;
-    const result = await this.attendanceBaseRepo.saveBulk(studentIds, sessionId);
+
+    const enrollmentChecks = await mapWithConcurrency(studentIds, 5, async (studentId) => {
+      const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(studentId, subjectId);
+      return { studentId, enrolled: enrolledResult.ok && enrolledResult.value };
+    });
+    const invalidStudents = enrollmentChecks.filter((c) => !c.enrolled).map((c) => c.studentId);
+    const validStudentIds = enrollmentChecks.filter((c) => c.enrolled).map((c) => c.studentId);
+
+    const result = await this.attendanceBaseRepo.saveBulk(validStudentIds, sessionId);
     if (!result.ok) return result;
-    return Ok({ ...result.value, invalidStudents: [] });
+    return Ok({ ...result.value, invalidStudents });
   }
 
   async manualDelete(attendanceId: number, subjectId: number, assistantId: number): Promise<Result<void>> {

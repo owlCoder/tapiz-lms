@@ -77,6 +77,14 @@ export async function invalidate(key: string): Promise<void> {
   } catch {}
 }
 
+/** Invalidates multiple keys in a single round-trip instead of one DEL per key. */
+export async function invalidateMany(keys: string[]): Promise<void> {
+  if (keys.length === 0) return;
+  try {
+    await getValkeyClient().del(...keys);
+  } catch {}
+}
+
 // O(N) over all Valkey keys — use only on cold/admin paths, never on hot paths.
 export async function invalidatePattern(pattern: string): Promise<void> {
   const redis = getValkeyClient();

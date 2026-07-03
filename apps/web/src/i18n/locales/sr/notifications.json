@@ -3,7 +3,8 @@
     "title": "Obaveštenja",
     "new": "novo",
     "markAll": "Označi sve",
-    "empty": "Nemate novih obaveštenja"
+    "empty": "Nemate novih obaveštenja",
+    "markReadError": "Greška pri označavanju obaveštenja. Pokušajte ponovo."
   },
   "modal": {
     "title": "Slanje obaveštenja",

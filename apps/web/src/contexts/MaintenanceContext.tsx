@@ -2,21 +2,14 @@
 // polled every 10 s so all clients reflect the real server state.
 import { useState, useEffect, useCallback, ReactNode } from "react";
 import { Ctx } from "../features/dashboard";
-import { env } from "../lib/env";
+import { systemService } from "@tapizlabs/sdk/system";
 
-const API_BASE = env.restApiUrl;
 const POLL_INTERVAL_MS = 10_000;
 
 interface StatusResponse {
   isActive: boolean;
   expiresAt: number | null;
   activatedBy: number | null;
-}
-
-async function fetchStatus(): Promise<StatusResponse> {
-  const res = await fetch(`${API_BASE}/maintenance/status`);
-  if (!res.ok) throw new Error("maintenance status fetch failed");
-  return res.json() as Promise<StatusResponse>;
 }
 
 export function MaintenanceProvider({ children }: { children: ReactNode }) {
@@ -28,8 +21,8 @@ export function MaintenanceProvider({ children }: { children: ReactNode }) {
 
   const poll = useCallback(async () => {
     try {
-      const data = await fetchStatus();
-      setState(data);
+      const res = await systemService.getMaintenanceStatus();
+      setState(res.data);
     } catch {
       // Network/server error — leave last known state, don't crash
     }
@@ -46,38 +39,18 @@ export function MaintenanceProvider({ children }: { children: ReactNode }) {
   }, [poll]);
 
   const start = useCallback(async (durationMinutes: number) => {
-    const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`${API_BASE}/maintenance/start`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ durationMinutes }),
-      });
-      if (res.ok) {
-        const data: StatusResponse = await res.json();
-        setState(data);
-      }
+      const res = await systemService.startMaintenance(durationMinutes);
+      setState(res.data);
     } catch {
       // ignore
     }
   }, []);
 
   const stop = useCallback(async () => {
-    const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`${API_BASE}/maintenance/stop`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      });
-      if (res.ok) {
-        setState({ isActive: false, expiresAt: null, activatedBy: null });
-      }
+      await systemService.stopMaintenance();
+      setState({ isActive: false, expiresAt: null, activatedBy: null });
     } catch {
       // ignore
     }

@@ -1,11 +1,13 @@
 // Hook encapsulating PDF export and print logic for the analytics page.
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { usePdfExport } from "./usePdfExport";
 import { useToast } from "../../../shared/hooks/useToast";
 import type { AttendanceStats, AttendanceMatrix } from "../../../shared/models/AttendanceStats";
 import type { Subject } from "../../../shared/models/Subject";
 
 export function usePdfActions() {
+  const { t } = useTranslation("analytics");
   const [exporting, setExporting] = useState(false);
   const [printing, setPrinting]   = useState(false);
   const { exportStats, getStatsPdfBlob } = usePdfExport();
@@ -20,7 +22,7 @@ export function usePdfActions() {
     try {
       await exportStats(statsRaw, matrixRaw, selectedSubject);
     } catch {
-      showToast("Greška pri generisanju PDF-a", false);
+      showToast(t("pdfExport.error"), false);
     } finally {
       setExporting(false);
     }
@@ -61,7 +63,7 @@ export function usePdfActions() {
         }, 15000);
       };
     } catch {
-      showToast("Greška pri generisanju PDF-a za štampanje", false);
+      showToast(t("pdfExport.printError"), false);
       setPrinting(false);
       if (url) URL.revokeObjectURL(url);
       if (iframe && document.body.contains(iframe)) document.body.removeChild(iframe);

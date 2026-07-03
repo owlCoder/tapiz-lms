@@ -19,6 +19,8 @@ import rs.tapizlabs.lms.admin.data.model.AdminTotpConfirmResult
 import rs.tapizlabs.lms.admin.data.model.AdminTotpSetupResult
 import rs.tapizlabs.lms.admin.data.model.AdminVerify2faRequest
 import rs.tapizlabs.lms.admin.data.remote.AdminAuthApi
+import rs.tapizlabs.lms.admin.core.friendlyForErrorBody
+import retrofit2.Response
 import java.io.IOException
 import javax.inject.Inject
 
@@ -145,7 +147,7 @@ class LoginViewModel @Inject constructor(
                 val response = authApi.login(AdminLoginRequest(email = state.email, password = state.password))
                 if (!response.isSuccessful) {
                     _uiState.update {
-                        it.copy(isLoading = false, error = friendlyAuthError(response.code()))
+                        it.copy(isLoading = false, error = friendlyAuthError(response))
                     }
                     return@launch
                 }
@@ -207,7 +209,7 @@ class LoginViewModel @Inject constructor(
             try {
                 val response = authApi.initTotpSetup("Bearer $tempToken")
                 if (!response.isSuccessful) {
-                    _uiState.update { it.copy(isSettingUp = false, setupError = friendlyAuthError(response.code())) }
+                    _uiState.update { it.copy(isSettingUp = false, setupError = friendlyAuthError(response)) }
                     return@launch
                 }
                 val body: AdminTotpSetupResult? = response.body()
@@ -241,7 +243,7 @@ class LoginViewModel @Inject constructor(
             try {
                 val response = authApi.verify2fa(AdminVerify2faRequest(email = state.email, code = state.verifyCode))
                 if (!response.isSuccessful) {
-                    _uiState.update { it.copy(isVerifying = false, verifyError = friendlyAuthError(response.code())) }
+                    _uiState.update { it.copy(isVerifying = false, verifyError = friendlyAuthError(response)) }
                     return@launch
                 }
                 val body = response.body()
@@ -274,7 +276,7 @@ class LoginViewModel @Inject constructor(
             try {
                 val response = authApi.confirmTotpSetup("Bearer $tempToken", AdminTotpConfirmRequest(code = state.setupCode))
                 if (!response.isSuccessful) {
-                    _uiState.update { it.copy(isSettingUp = false, setupError = friendlyAuthError(response.code())) }
+                    _uiState.update { it.copy(isSettingUp = false, setupError = friendlyAuthError(response)) }
                     return@launch
                 }
                 val body: AdminTotpConfirmResult? = response.body()
@@ -322,6 +324,16 @@ class LoginViewModel @Inject constructor(
     private fun displayNameOf(firstName: String?, lastName: String?): String? {
         val name = listOfNotNull(firstName, lastName).joinToString(" ").trim()
         return name.ifBlank { null }
+    }
+
+    /**
+     * Prefers the backend's stable `code` field (e.g. `INVALID_TOTP_CODE`) over a
+     * generic per-status message, so a wrong 2FA code shows actionable copy instead
+     * of a raw "Zahtev nije uspeo (400)." — see `friendlyForErrorBody`/`friendlyForCode`.
+     */
+    private fun friendlyAuthError(response: Response<*>): String {
+        val rawBody = runCatching { response.errorBody()?.string() }.getOrNull()
+        return friendlyForErrorBody(rawBody) ?: friendlyAuthError(response.code())
     }
 
     private fun friendlyAuthError(code: Int): String = when (code) {

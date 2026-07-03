@@ -3,7 +3,8 @@
     "title": "Értesítések",
     "new": "új",
     "markAll": "Összes megjelölése",
-    "empty": "Nincs új értesítés"
+    "empty": "Nincs új értesítés",
+    "markReadError": "Hiba az értesítések megjelölésekor. Próbálja újra."
   },
   "modal": {
     "title": "Értesítés küldése",

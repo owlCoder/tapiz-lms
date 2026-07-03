@@ -6,6 +6,11 @@
     "empty": "Sélectionnez une matière pour voir l'analytique",
     "emptyType": "Aucune donnée pour le type de séance sélectionné."
   },
+  "pdfExport": {
+    "error": "Erreur lors de la génération du PDF",
+    "printError": "Erreur lors de la génération du PDF pour l'impression"
+  },
+  "reportsLoadError": "Erreur lors du chargement des rapports. Veuillez réessayer.",
   "tabs": {
     "overview": "Aperçu",
     "ranking": "Classement",

@@ -135,6 +135,10 @@
       "types": "./dist/resources/subjects/index.d.ts",
       "import": "./dist/resources/subjects/index.js"
     },
+    "./system": {
+      "types": "./dist/resources/system/index.d.ts",
+      "import": "./dist/resources/system/index.js"
+    },
     "./todos": {
       "types": "./dist/resources/todos/index.d.ts",
       "import": "./dist/resources/todos/index.js"

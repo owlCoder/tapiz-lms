@@ -6,6 +6,11 @@
     "empty": "Válasszon tárgyat az analitika megtekintéséhez",
     "emptyType": "Nincs adat a kiválasztott foglalkozástípushoz."
   },
+  "pdfExport": {
+    "error": "Hiba a PDF létrehozása közben",
+    "printError": "Hiba a nyomtatáshoz szükséges PDF létrehozása közben"
+  },
+  "reportsLoadError": "Hiba a jelentések betöltésekor. Próbálja újra.",
   "tabs": {
     "overview": "Áttekintés",
     "ranking": "Rangsor",
