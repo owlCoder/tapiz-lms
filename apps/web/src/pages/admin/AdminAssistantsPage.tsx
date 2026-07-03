@@ -6,7 +6,7 @@ import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader, SidePanel, Button, ConfirmDialog, Users, UserCheck, UserMinus, Check, X } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { Pagination } from "../../shared/components/shared/Pagination";
-import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS } from "../../features/admin";
+import { adminService, AdminSearchInput, FilterBar, InfoBanner, Field, adminInputClass as iS, useAllFaculties } from "../../features/admin";
 import { AssistantTableRow, type AssistantRow } from "../../features/admin";
 import { AssistantSkeletonRows } from "../../features/admin";
 
@@ -50,15 +50,7 @@ export default function AdminAssistantsPage() {
     enabled: !!instForm.universityId,
   });
 
-  const { data: allFaculties = [] } = useQuery<Faculty[]>({
-    queryKey: ["admin", "faculties-all"],
-    queryFn: async () => {
-      const univsRes = await adminService.getUniversities();
-      const univs: University[] = univsRes.data;
-      const results = await Promise.all(univs.map((u) => adminService.getFaculties(u.id).then((r) => r.data as Faculty[])));
-      return results.flat();
-    },
-  });
+  const { data: allFaculties = [] } = useAllFaculties();
 
   const activateMutation = useMutation({
     mutationFn: ({ id, isActive }: { id: number; isActive: boolean }) => adminService.activateAssistant(id, isActive),

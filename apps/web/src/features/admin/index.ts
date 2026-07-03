@@ -2,3 +2,4 @@
 export { adminInputClass, adminLabelClass, AdminSearchInput, Field, FilterBar, InfoBanner, PlanBadge, AssistantSkeletonRows, AssistantTableRow, AdminKpiCard, ChairCard, DepartmentCard, NameForm, FacultyLogoFormCell, FacultyRow, FacultySkeletonRows, EMPTY_CREATE, EMPTY_EDIT, ManagerSkeletonRows, ManagerTableRow, StudentSkeletonRows, StudentTableRow, UniversityRow, UniversitySkeletonRows } from "./components";
 export type { AssistantRow, Chair, Department, Faculty, FacultyManager, StudentRow, University } from "./components";
 export { adminService } from "@tapizlabs/sdk/admin";
+export { useAllFaculties } from "./hooks";

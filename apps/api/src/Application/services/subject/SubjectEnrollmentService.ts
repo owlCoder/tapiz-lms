@@ -13,6 +13,7 @@ import { StudentAvailabilityFiltersDto } from "../../../Domain/dto/subject/Stude
 import { addEnrolledStudent, removeEnrolledStudent } from "../../../Infrastructure/cache/scanCache";
 import { getOrSet, invalidate } from "../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../shared/cacheKey";
+import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 const ENROLLED_SUBJECTS_TTL = 120;
 const enrolledSubjectsKey = (studentId: number) => cacheKey("subjects", "student", studentId);
@@ -72,10 +73,10 @@ export class SubjectEnrollmentService implements ISubjectEnrollmentService {
     if (!accessResult.ok || !accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
     const result = await this.subjectEnrollmentRepo.enrollStudentsBulk(studentIds, subjectId);
     if (!result.ok) return result;
-    await Promise.all(result.value.enrolled.map(id => Promise.all([
+    await mapWithConcurrency(result.value.enrolled, 10, id => Promise.all([
       addEnrolledStudent(id, subjectId).catch(() => {}),
       invalidate(enrolledSubjectsKey(id)).catch(() => {}),
-    ])));
+    ]));
     return result;
   }
 

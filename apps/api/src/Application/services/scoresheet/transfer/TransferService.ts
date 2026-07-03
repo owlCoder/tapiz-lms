@@ -1,5 +1,6 @@
 import { MessageCode } from "../../../../shared/errorCode";
 import { Ok, Result, ErrCode } from "../../../../shared/result";
+import { mapWithConcurrency } from "../../../../shared/mapWithConcurrency";
 import { IAccessHelper } from "../../../../Domain/services/scoresheet/access_helper/IAccessHelper";
 import { ITransferService } from "../../../../Domain/services/scoresheet/transfer/ITransferService";
 import { IScoreCellRepository } from "../../../../Domain/repositories/scoresheet/IScoreCellRepository";
@@ -54,10 +55,10 @@ export class TransferService implements ITransferService {
     const upsertResult = await this.cellRepo.upsertCells(cellsToUpsert);
     if (!upsertResult.ok) return upsertResult;
 
-    await Promise.all(
-      Array.from(rowIdsToUpdate).map(id =>
-        this.rowRepo.updateRow(id, { transferredFromYear: src.academicYear }),
-      ),
+    await mapWithConcurrency(
+      Array.from(rowIdsToUpdate),
+      5,
+      id => this.rowRepo.updateRow(id, { transferredFromYear: src.academicYear }),
     );
 
     return Ok({ transferred: cellsToUpsert.length });

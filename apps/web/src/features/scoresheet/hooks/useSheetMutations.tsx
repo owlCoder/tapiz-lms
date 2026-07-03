@@ -8,6 +8,7 @@ import type { SheetSummary } from "../../../shared/models/SheetSummary";
 import { scoreSheetService } from "@tapizlabs/sdk/score-sheets";
 import { excelService } from "@tapizlabs/sdk/score-sheets";
 import { applyFormulas, exportScoreSheetPdf } from "../../../utils/scoreSheet";
+import { mapWithConcurrency } from "../../../utils/concurrency";
 import { qk } from "../../../shared/queryKeys";
 import { useToast } from "../../../shared/hooks/useToast";
 import { env } from "../../../lib/env";
@@ -132,7 +133,7 @@ export function useSheetMutations({
   const handleUnhideAll = useCallback(async () => {
     if (!sheet) return;
     try {
-      await Promise.all(sheet.columns.filter((c) => c.isHidden).map((c) => scoreSheetService.updateColumn(c.id, { isHidden: false })));
+      await mapWithConcurrency(sheet.columns.filter((c) => c.isHidden), 4, (c) => scoreSheetService.updateColumn(c.id, { isHidden: false }));
       qc.setQueryData<SheetFull>(qk.sheet(activeSheetId!), (p) =>
         p ? { ...p, columns: p.columns.map((c) => ({ ...c, isHidden: false })) } : p);
     } catch (err) { reportError(err); }
