@@ -4,30 +4,26 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import kotlin.math.cos
 import kotlin.math.sin
@@ -70,7 +66,7 @@ fun GradientBackground(
             .background(
                 Brush.radialGradient(
                     colors = listOf(c.primary.copy(alpha = topGlow), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(0f, 0f),
+                    center = Offset(0f, 0f),
                     radius = 700f,
                 )
             )
@@ -78,7 +74,7 @@ fun GradientBackground(
             .background(
                 Brush.radialGradient(
                     colors = listOf(c.primary.copy(alpha = bottomGlow), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
+                    center = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
                     radius = 600f,
                 )
             ),
@@ -89,12 +85,13 @@ fun GradientBackground(
 
 /**
  * Full-screen animated canvas for the brand loading screen: the same base
- * gradient as [GradientBackground], plus one oversized, low-alpha [TapizLogo]
- * that slowly drifts around the canvas while continuously rotating in 3D
- * (rotationY, with a touch of rotationX so it doesn't read as a flat spin) —
- * an ambient watermark rather than a static or purely alpha-pulsing gradient.
- * Distinct from [GradientBackground] so ordinary screens keep the calm, static
- * glow; only the loading screen gets this busier motion.
+ * gradient as [GradientBackground], plus a large tilted "glass pane" — a
+ * skewed quad with a couple of internal fold lines and a bright highlight
+ * edge sweeping along it — slowly turning and drifting across the canvas.
+ * Reads as an ambient 3D panel catching light, not a static or purely
+ * alpha-pulsing gradient. Distinct from [GradientBackground] so ordinary
+ * screens keep the calm, static glow; only the loading screen gets this
+ * busier motion.
  */
 @Composable
 fun AnimatedLoadingBackground(
@@ -103,55 +100,106 @@ fun AnimatedLoadingBackground(
 ) {
     val c = AppColors
     val transition = rememberInfiniteTransition(label = "loadingBackgroundDrift")
-    // Continuous 3D spin — a touch of X-tilt riding on the Y-turn so it reads as
-    // a tumbling glyph rather than a flat card flip.
-    val spinY by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(animation = tween(9_000, easing = LinearEasing)),
-        label = "loadingLogoSpinY",
-    )
-    val tiltT by transition.animateFloat(
+    // Slow full cycle of the pane's skew — what reads as the panel "turning"
+    // in 3D without an actual 3D engine.
+    val turn by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(6_000, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "loadingLogoTilt",
+        animationSpec = infiniteRepeatable(animation = tween(14_000, easing = LinearEasing)),
+        label = "loadingPaneTurn",
     )
-    // Slow orbit around the canvas centre — the "lagano se pomera" drift.
+    // Highlight edge sweeping along the pane's long axis, its own cycle so it
+    // doesn't feel locked to the turn.
+    val sweep by transition.animateFloat(
+        initialValue = -0.3f,
+        targetValue = 1.3f,
+        animationSpec = infiniteRepeatable(animation = tween(3_200, easing = LinearEasing)),
+        label = "loadingPaneSweep",
+    )
+    // Gentle drift of the whole pane's centre across the canvas.
     val driftT by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(animation = tween(22_000, easing = LinearEasing)),
-        label = "loadingLogoDrift",
+        animationSpec = infiniteRepeatable(animation = tween(19_000, easing = LinearEasing)),
+        label = "loadingPaneDrift",
     )
 
-    Box(
-        modifier = modifier.background(Brush.verticalGradient(listOf(c.canvasTop, c.canvasBottom))),
-        contentAlignment = Alignment.Center,
-    ) {
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val logoSize = maxWidth * 0.68f
-            val orbitR = maxWidth * 0.10f
-            val driftAngle = driftT * 2f * Math.PI.toFloat()
-            val offsetX = (cos(driftAngle) * orbitR.value).dp
-            val offsetY = (sin(driftAngle) * orbitR.value * 0.6f).dp
+    val paneAlpha = if (c.isDark) 0.22f else 0.16f
 
-            TapizLogo(
-                size = logoSize,
-                tile = false,
-                glyphColor = c.primary.copy(alpha = if (c.isDark) 0.16f else 0.14f),
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .offset(x = offsetX, y = offsetY)
-                    .graphicsLayer {
-                        rotationY = spinY
-                        rotationX = sin(tiltT * 2f * Math.PI.toFloat()) * 12f
-                        cameraDistance = 24f * density
-                    },
+    Box(modifier = modifier.background(Brush.verticalGradient(listOf(c.canvasTop, c.canvasBottom)))) {
+        Canvas(Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            val turnAngle = turn * 2f * Math.PI.toFloat()
+            // Skew factors cycle through a full turn so the quad appears to
+            // rotate through face-on and edge-on, like a card turning in space.
+            val skewX = cos(turnAngle) * w * 0.55f
+            val skewTop = sin(turnAngle * 0.5f) * h * 0.12f
+            val driftAngle = driftT * 2f * Math.PI.toFloat()
+            val cx = w * 0.5f + cos(driftAngle) * w * 0.18f
+            val cy = h * 0.42f + sin(driftAngle) * h * 0.10f
+            val paneW = w * 1.3f
+            val paneH = h * 0.62f
+
+            val topLeft = Offset(cx - paneW / 2f + skewX * 0.5f, cy - paneH / 2f + skewTop)
+            val topRight = Offset(cx + paneW / 2f + skewX * 0.5f, cy - paneH / 2f - skewTop)
+            val bottomRight = Offset(cx + paneW / 2f - skewX * 0.5f, cy + paneH / 2f - skewTop)
+            val bottomLeft = Offset(cx - paneW / 2f - skewX * 0.5f, cy + paneH / 2f + skewTop)
+
+            val panePath = Path().apply {
+                moveTo(topLeft.x, topLeft.y)
+                lineTo(topRight.x, topRight.y)
+                lineTo(bottomRight.x, bottomRight.y)
+                lineTo(bottomLeft.x, bottomLeft.y)
+                close()
+            }
+
+            drawPath(
+                path = panePath,
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        c.primary.copy(alpha = paneAlpha * 0.4f),
+                        c.primary.copy(alpha = paneAlpha),
+                        c.primary.copy(alpha = paneAlpha * 0.4f),
+                    ),
+                    start = topLeft,
+                    end = bottomRight,
+                ),
             )
+            // A couple of internal fold lines suggest facets on the pane.
+            listOf(0.35f, 0.68f).forEach { f ->
+                val a = Offset(
+                    topLeft.x + (topRight.x - topLeft.x) * f,
+                    topLeft.y + (topRight.y - topLeft.y) * f,
+                )
+                val b = Offset(
+                    bottomLeft.x + (bottomRight.x - bottomLeft.x) * f,
+                    bottomLeft.y + (bottomRight.y - bottomLeft.y) * f,
+                )
+                drawLine(
+                    color = c.primary.copy(alpha = paneAlpha * 0.5f),
+                    start = a,
+                    end = b,
+                    strokeWidth = 1.dp.toPx(),
+                )
+            }
+            // Bright highlight edge sweeping along the pane's long axis.
+            if (sweep in -0.05f..1.05f) {
+                val hlTop = Offset(
+                    topLeft.x + (topRight.x - topLeft.x) * sweep,
+                    topLeft.y + (topRight.y - topLeft.y) * sweep,
+                )
+                val hlBottom = Offset(
+                    bottomLeft.x + (bottomRight.x - bottomLeft.x) * sweep,
+                    bottomLeft.y + (bottomRight.y - bottomLeft.y) * sweep,
+                )
+                drawLine(
+                    color = c.primary.copy(alpha = 0.55f),
+                    start = hlTop,
+                    end = hlBottom,
+                    strokeWidth = 2.dp.toPx(),
+                )
+            }
         }
         content()
     }
