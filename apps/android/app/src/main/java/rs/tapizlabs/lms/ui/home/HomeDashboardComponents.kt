@@ -83,7 +83,7 @@ internal fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
     val strings = LocalStrings.current
     val missed = (sessions - attended).coerceAtLeast(0)
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
-        Box {
+        Box(Modifier.fillMaxSize()) {
             // Oversized decorative doodle bleeding off the bottom-right corner — low-alpha,
             // clipped to the card, well behind the Row content below it.
             Icon(

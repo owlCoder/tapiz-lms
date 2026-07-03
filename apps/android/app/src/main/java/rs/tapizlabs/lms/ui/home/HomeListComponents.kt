@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -51,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -92,20 +94,37 @@ internal fun QuickAction(
         onClick = onClick,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
-                contentAlignment = Alignment.Center,
-            ) { Icon(icon, contentDescription = label, tint = iconTint, modifier = Modifier.size(18.dp)) }
-            Text(
-                label,
-                modifier = Modifier.padding(start = 10.dp).weight(1f),
-                style = MaterialTheme.typography.labelLarge,
-                color = labelColor,
-                maxLines = 1,
-            )
-            if (locked) {
-                LockBadge()
+        Box(Modifier.fillMaxSize()) {
+            // Mini decorative doodle bleeding off the bottom-right corner — low-alpha,
+            // clipped to the card, well behind the Row content. Skipped when locked:
+            // the lock badge already occupies that corner's visual weight.
+            if (!locked) {
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    tint = AppColors.primary.copy(alpha = 0.10f),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 6.dp, y = 8.dp)
+                        .size(34.dp)
+                        .rotate(-10f),
+                )
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(iconBg),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(icon, contentDescription = label, tint = iconTint, modifier = Modifier.size(18.dp)) }
+                Text(
+                    label,
+                    modifier = Modifier.padding(start = 10.dp).weight(1f),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = labelColor,
+                    maxLines = 1,
+                )
+                if (locked) {
+                    LockBadge()
+                }
             }
         }
     }
