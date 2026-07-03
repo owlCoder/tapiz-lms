@@ -19,6 +19,8 @@ export function createNewsRouter(newsService: INewsService): Hono {
     newsListPublic: async (c) => {
       const result = await newsService.listPublic();
       if (!result.ok) return sendError(c, result.error, result.statusCode);
+      // Public, rarely-changing feed: let Vercel's edge serve it without invoking the function.
+      c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
       return respond(c, listPublicNewsContract, 200, result.value);
     },
 

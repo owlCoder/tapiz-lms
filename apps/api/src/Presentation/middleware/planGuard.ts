@@ -1,7 +1,8 @@
 import { createMiddleware } from "hono/factory";
 import type { FeatureKey, PlanType } from "../../Domain/types";
 import { PLAN_RANK } from "../../Domain/types";
-import { getLicenseSnapshot, snapshotIsUsable, strongestSnapshot } from "../../Infrastructure/cache/licenseCache";
+import type { LicenseBoundType } from "../../Domain/models/License";
+import { getLicenseSnapshots, snapshotIsUsable, strongestSnapshot } from "../../Infrastructure/cache/licenseCache";
 import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDefinitionService";
 
 declare module "hono" {
@@ -19,13 +20,14 @@ export const requireFeature = (feature: FeatureKey) =>
     const user = c.get("user");
     let plan: PlanType = user.plan;
 
-    const [facultySnapshot, universitySnapshot] = await Promise.all([
-      user.facultyId ? getLicenseSnapshot("faculty", user.facultyId) : Promise.resolve(null),
-      user.universityId ? getLicenseSnapshot("university", user.universityId) : Promise.resolve(null),
-    ]);
+    const bindings: Array<{ boundType: LicenseBoundType; boundId: number }> = [];
+    if (user.facultyId) bindings.push({ boundType: "faculty", boundId: user.facultyId });
+    if (user.universityId) bindings.push({ boundType: "university", boundId: user.universityId });
 
-    if (facultySnapshot || universitySnapshot) {
-      const snapshot = strongestSnapshot([facultySnapshot, universitySnapshot]);
+    const snapshots = await getLicenseSnapshots(bindings);
+
+    if (snapshots.some((s) => s)) {
+      const snapshot = strongestSnapshot(snapshots);
       // Real-time revocation: when a cache entry is present, it is authoritative for that binding.
       // If both entries are absent we keep the verified JWT plan to avoid adding DB work to hot paths.
       plan = snapshotIsUsable(snapshot) ? strongestPlan(snapshot.plan, "starter") : "starter";

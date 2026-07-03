@@ -17,6 +17,8 @@ export function createPlanRouter(planDefinitionService: IPlanDefinitionService):
       for (const p of plans) {
         limits[p.name] = { maxSubjects: p.maxSubjects, features: p.features };
       }
+      // Public, rarely-changing catalog: let Vercel's edge serve it without invoking the function.
+      c.header("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
       return respond(c, planCatalogContract, 200, { plans: plans.map((p) => p.name), features: [...FEATURE_KEYS], limits });
     },
   });

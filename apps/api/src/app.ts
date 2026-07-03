@@ -116,6 +116,10 @@ const effectiveOrigins = resolveAllowedOrigins();
 app.use("*", cors({
   origin: (origin) => effectiveOrigins.length === 0 ? null : (effectiveOrigins.includes(origin) ? origin : null),
   credentials: true,
+  // Chrome caps preflight caching at 2h regardless of a larger value; without this,
+  // hono/cors omits Access-Control-Max-Age and browsers default to ~5s, so nearly
+  // every authenticated request pays a second OPTIONS invocation.
+  maxAge: 7200,
 }));
 
 registerRoutes(app, db);
