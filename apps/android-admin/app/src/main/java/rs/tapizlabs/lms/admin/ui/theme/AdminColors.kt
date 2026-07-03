@@ -6,17 +6,15 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Semantic colour set for the Tapiz Admin "enterprise console" identity —
- * near-black canvas with a rising indigo glow, indigo/violet CTAs (`#6366F1`
- * dark / `#4F46E5` light — deliberate, authoritative admin-console tone,
- * distinct from both the cyan/lime used elsewhere in the Tapiz ecosystem
- * AND this app's own prior emerald-green iteration), dark cards, sparing
- * magenta + violet-cyan secondary accents. Screens read colours via
- * [AppColors] instead of fixed top-level vals, so the whole UI reacts when
- * the theme changes. Dark is the reference/primary theme; light is a derived
- * counterpart — [onHero] is white in both themes (indigo at both themes'
- * brightness levels doesn't give near-black text enough contrast to read
- * well). (Superseded neon-lime, then cyan, then emerald, on 2026-07-02.)
+ * Semantic colour set for Tapiz Admin. The primary/CTA accent
+ * ([primary]/[hero]/[accentOnSurface]) now matches the shared Tapiz LMS/Boards
+ * cyan (`#22D3EE` dark / `#0891B2` light) instead of the app's prior indigo —
+ * same accent family as the rest of the Android ecosystem. Canvas/glow and the
+ * secondary magenta/violet accents are unchanged (Admin keeps its own
+ * near-black console backdrop). Screens read colours via [AppColors] instead
+ * of fixed top-level vals, so the whole UI reacts when the theme changes.
+ * (Superseded neon-lime, then cyan, then emerald, then indigo, back to cyan
+ * on 2026-07-04 for the primary accent only.)
  */
 data class AdminColors(
     val isDark: Boolean,
@@ -51,7 +49,7 @@ data class AdminColors(
     val border: Color,
 )
 
-// Dark (reference theme): near-black canvas, dark cards, indigo CTAs.
+// Dark (reference theme): near-black canvas, dark cards, cyan CTAs.
 val AdminDarkColors = AdminColors(
     isDark = true,
     canvas = Color(0xFF0A0A0F),
@@ -59,14 +57,13 @@ val AdminDarkColors = AdminColors(
     mintTint = Color(0xFF19182C),
     card = Color(0xFF15141F),
     cardAlt = Color(0xFF1E1D2E),
-    primary = Color(0xFF6366F1),
-    hero = Color(0xFF6366F1),
-    // White reads more reliably here than near-black — #6366F1 is a mid-brightness
-    // indigo, not bright enough for dark text to pop the way it would against a
-    // lime/yellow hero (previous palette iteration).
-    onHero = Color(0xFFFFFFFF),
-    accentOnSurface = Color(0xFF818CF8),
-    // Cyan-violet — a cool complement to the indigo hero.
+    primary = Color(0xFF22D3EE),
+    hero = Color(0xFF22D3EE),
+    // Dark ink reads more reliably here — #22D3EE is a bright cyan, high
+    // enough contrast for dark text to pop (same recipe as Tapiz LMS/Boards).
+    onHero = Color(0xFF003344),
+    accentOnSurface = Color(0xFF67E8F9),
+    // Cyan-violet — a cool complement to the cyan hero.
     variant = Color(0xFF67E8F9),
     accent = Color(0xFFD946A0),
     pill = Color(0xFF15141F),
@@ -78,7 +75,7 @@ val AdminDarkColors = AdminColors(
     border = Color(0xFF29273D),
 )
 
-// Light: derived counterpart — cool off-white canvas, white cards, deeper indigo CTA.
+// Light: derived counterpart — cool off-white canvas, white cards, deeper cyan CTA.
 val AdminLightColors = AdminColors(
     isDark = false,
     canvas = Color(0xFFF1F0F9),
@@ -86,14 +83,13 @@ val AdminLightColors = AdminColors(
     mintTint = Color(0xFFE7E6F8),
     card = Color(0xFFFFFFFF),
     cardAlt = Color(0xFFF6F5FB),
-    primary = Color(0xFF17152B),
-    // Deeper indigo than dark mode's hero — light backgrounds need a darker fill to keep
-    // sufficient contrast for white onHero text/icons (raw dark-mode #6366F1 fails against
-    // white foreground text at this weight).
-    hero = Color(0xFF4F46E5),
+    primary = Color(0xFF0891B2),
+    // Deeper cyan than dark mode's hero — light backgrounds need a darker fill to keep
+    // sufficient contrast for white onHero text/icons (same recipe as Tapiz LMS/Boards).
+    hero = Color(0xFF0891B2),
     onHero = Color(0xFFFFFFFF),
-    // Darkened indigo — WCAG-legible on white, unlike the brighter hero indigo.
-    accentOnSurface = Color(0xFF4338CA),
+    // Deeper cyan — WCAG-legible on white, unlike the brighter hero cyan.
+    accentOnSurface = Color(0xFF0E7490),
     // Deeper cyan-violet — the light-mode counterpart to dark's variant.
     variant = Color(0xFF0891B2),
     accent = Color(0xFFBE185D),

@@ -15,8 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 
 /** Derives up to two initials from a buyer's name, or "?" when unknown. */
@@ -62,7 +64,7 @@ fun TransactionRow(
             modifier = Modifier.weight(1f).padding(start = 12.dp),
         ) {
             Text(
-                buyerName ?: "Nepoznat kupac",
+                buyerName ?: stringResource(R.string.billing_unknown_buyer),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = AppColors.textPrimary,

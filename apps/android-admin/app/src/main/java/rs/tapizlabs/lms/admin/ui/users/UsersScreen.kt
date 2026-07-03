@@ -26,8 +26,11 @@ import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Group
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.ManageAccounts
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Button
@@ -63,9 +66,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
@@ -124,13 +129,13 @@ fun UsersScreen(vm: UsersViewModel = hiltViewModel(), onBack: () -> Unit = {}, o
                 .wrapContentHeight()
                 ,
         ) {
-            SheetHeader(icon = Icons.Filled.Group, title = "Korisnici")
+            SheetHeader(icon = Icons.Filled.Group, title = stringResource(R.string.users_title))
             Spacer(Modifier.height(Spacing.md))
             TabStrip(
                 tabs = listOf(
-                    "Asistenti" to Icons.Filled.Badge,
-                    "Studenti" to Icons.Filled.School,
-                    "Menadžeri" to Icons.Filled.ManageAccounts,
+                    stringResource(R.string.users_tab_assistants) to Icons.Filled.Badge,
+                    stringResource(R.string.users_tab_students) to Icons.Filled.School,
+                    stringResource(R.string.users_tab_managers) to Icons.Filled.ManageAccounts,
                 ),
                 selected = state.tab,
                 onSelect = vm::selectTab,
@@ -146,7 +151,7 @@ fun UsersScreen(vm: UsersViewModel = hiltViewModel(), onBack: () -> Unit = {}, o
 
     ManagerFormDialog(
         visible = showCreateManager,
-        title = "Novi menadžer",
+        title = stringResource(R.string.users_new_manager_title),
         error = state.actionError,
         inProgress = state.actionInProgress,
         onDismiss = { showCreateManager = false; vm.clearActionError() },
@@ -207,7 +212,7 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit, onSearch
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        placeholder = { Text("Pretraga…") },
+        placeholder = { Text(stringResource(R.string.users_search_placeholder)) },
         singleLine = true,
         shape = RoundedCornerShape(14.dp),
         colors = adminTextFieldColors(),
@@ -228,7 +233,7 @@ private fun AssistantsTab(state: UsersUiState, vm: UsersViewModel, onOverlayVisi
         when {
             state.assistantsLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
             state.assistantsError != null -> ErrorBox(state.assistantsError)
-            state.assistants.isEmpty() -> EmptyBox("Nema asistenata.")
+            state.assistants.isEmpty() -> EmptyBox(stringResource(R.string.users_empty_assistants))
             else -> LazyColumn(contentPadding = PaddingValues(bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 items(state.assistants, key = { it.id }) { a ->
                     UserRow(
@@ -248,7 +253,7 @@ private fun AssistantsTab(state: UsersUiState, vm: UsersViewModel, onOverlayVisi
 
     InstitutionReassignDialog(
         visible = editing != null,
-        title = editing?.let { "Institucija — ${it.firstName} ${it.lastName}" } ?: "",
+        title = editing?.let { stringResource(R.string.users_reassign_institution_title, it.firstName, it.lastName) } ?: "",
         universities = state.universities,
         error = state.actionError,
         inProgress = state.actionInProgress,
@@ -271,7 +276,7 @@ private fun StudentsTab(state: UsersUiState, vm: UsersViewModel, onOverlayVisibl
         when {
             state.studentsLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
             state.studentsError != null -> ErrorBox(state.studentsError)
-            state.students.isEmpty() -> EmptyBox("Nema studenata.")
+            state.students.isEmpty() -> EmptyBox(stringResource(R.string.users_empty_students))
             else -> LazyColumn(contentPadding = PaddingValues(bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 items(state.students, key = { it.id }) { s ->
                     UserRow(
@@ -291,7 +296,7 @@ private fun StudentsTab(state: UsersUiState, vm: UsersViewModel, onOverlayVisibl
 
     InstitutionReassignDialog(
         visible = editing != null,
-        title = editing?.let { "Fakultet — ${it.firstName} ${it.lastName}" } ?: "",
+        title = editing?.let { stringResource(R.string.users_reassign_faculty_title, it.firstName, it.lastName) } ?: "",
         universities = state.universities,
         error = state.actionError,
         inProgress = state.actionInProgress,
@@ -318,14 +323,14 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
     ) {
         Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
         Spacer(Modifier.size(6.dp))
-        Text("Novi menadžer", fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.users_new_manager_title), fontWeight = FontWeight.Bold)
     }
     Spacer(Modifier.height(Spacing.sm))
 
     when {
         state.managersLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
         state.managersError != null -> ErrorBox(state.managersError)
-        state.managers.isEmpty() -> EmptyBox("Nema menadžera.")
+        state.managers.isEmpty() -> EmptyBox(stringResource(R.string.users_empty_managers))
         else -> LazyColumn(contentPadding = PaddingValues(top = Spacing.sm, bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             items(state.managers, key = { it.id }) { m ->
                 Column(
@@ -345,8 +350,8 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
                     }
                     Spacer(Modifier.height(Spacing.sm))
                     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                        TextButton(onClick = { vm.resetManagerPassword(m.id) }) { Text("Resetuj lozinku", color = AppColors.hero) }
-                        TextButton(onClick = { pendingDelete = m }) { Text("Obriši", color = AppColors.danger) }
+                        TextButton(onClick = { vm.resetManagerPassword(m.id) }) { Text(stringResource(R.string.users_reset_password_button), color = AppColors.hero) }
+                        TextButton(onClick = { pendingDelete = m }) { Text(stringResource(R.string.common_delete), color = AppColors.danger) }
                     }
                 }
             }
@@ -355,7 +360,7 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
 
     ManagerFormDialog(
         visible = editing != null,
-        title = "Izmeni menadžera",
+        title = stringResource(R.string.users_edit_manager_title),
         initial = editing,
         error = state.actionError,
         inProgress = state.actionInProgress,
@@ -368,10 +373,10 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
 
     AdminConfirmDialog(visible = pendingDelete != null, onDismissRequest = { pendingDelete = null }) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text("Obriši menadžera", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Text(stringResource(R.string.users_delete_manager_dialog_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.sm))
             Text(
-                pendingDelete?.let { "Da li sigurno želiš da obrišeš ${it.firstName} ${it.lastName}?" } ?: "",
+                pendingDelete?.let { stringResource(R.string.users_delete_manager_confirm_message, it.firstName, it.lastName) } ?: "",
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )
@@ -381,7 +386,7 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
                     onClick = { pendingDelete = null },
                     colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                     modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
+                ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
                     shape = RoundedCornerShape(14.dp),
@@ -390,7 +395,7 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
                 ) {
                     Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Obriši", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_delete), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -431,9 +436,9 @@ private fun UserRow(title: String, subtitle: String, isActive: Boolean, onClick:
 private fun PagerRow(page: Int, totalPages: Int, onPage: (Int) -> Unit) {
     if (totalPages <= 1) return
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.sm), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        TextButton(onClick = { if (page > 1) onPage(page - 1) }, enabled = page > 1) { Text("Prethodna", color = AppColors.hero) }
-        Text("$page / $totalPages", modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
-        TextButton(onClick = { if (page < totalPages) onPage(page + 1) }, enabled = page < totalPages) { Text("Sledeća", color = AppColors.hero) }
+        TextButton(onClick = { if (page > 1) onPage(page - 1) }, enabled = page > 1) { Text(stringResource(R.string.common_previous_page), color = AppColors.hero) }
+        Text(stringResource(R.string.common_page_indicator, page, totalPages), modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
+        TextButton(onClick = { if (page < totalPages) onPage(page + 1) }, enabled = page < totalPages) { Text(stringResource(R.string.common_next_page), color = AppColors.hero) }
     }
 }
 
@@ -459,11 +464,11 @@ private fun InstitutionReassignDialog(
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.Filled.SwapHoriz,
                 title = title,
-                subtitle = "Premesti korisnika u drugu ustanovu",
+                subtitle = stringResource(R.string.users_reassign_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
-            Text("Univerzitet", style = MaterialTheme.typography.labelMedium, color = AppColors.textSecondary)
+            Text(stringResource(R.string.common_university), style = MaterialTheme.typography.labelMedium, color = AppColors.textSecondary)
             Column {
                 universities.forEach { uni ->
                     Row(
@@ -483,7 +488,8 @@ private fun InstitutionReassignDialog(
             OutlinedTextField(
                 value = facultyIdText,
                 onValueChange = { facultyIdText = it.filter(Char::isDigit) },
-                label = { Text("ID fakulteta (opciono)") },
+                label = { Text(stringResource(R.string.users_faculty_id_optional_label)) },
+                leadingIcon = { Icon(Icons.Filled.Badge, contentDescription = null, tint = AppColors.textSecondary) },
                 shape = RoundedCornerShape(14.dp),
                 colors = adminTextFieldColors(),
                 modifier = Modifier.fillMaxWidth(),
@@ -505,7 +511,7 @@ private fun InstitutionReassignDialog(
                 } else {
                     Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -537,22 +543,22 @@ private fun ManagerFormDialog(
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.Filled.ManageAccounts,
                 title = title,
-                subtitle = "Podaci menadžera fakulteta",
+                subtitle = stringResource(R.string.users_manager_form_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
             if (initial == null) {
-                OutlinedTextField(value = facultyId, onValueChange = { facultyId = it.filter(Char::isDigit) }, label = { Text("ID fakulteta") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = facultyId, onValueChange = { facultyId = it.filter(Char::isDigit) }, label = { Text(stringResource(R.string.users_faculty_id_label)) }, leadingIcon = { Icon(Icons.Filled.Badge, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(Spacing.sm))
             }
-            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Email") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text(stringResource(R.string.common_email_label)) }, leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = firstName, onValueChange = { firstName = it }, label = { Text("Ime") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = firstName, onValueChange = { firstName = it }, label = { Text(stringResource(R.string.users_first_name_label)) }, leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = lastName, onValueChange = { lastName = it }, label = { Text("Prezime") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = lastName, onValueChange = { lastName = it }, label = { Text(stringResource(R.string.users_last_name_label)) }, leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             if (initial == null) {
                 Spacer(Modifier.height(Spacing.sm))
-                OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text("Lozinka (opciono)") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text(stringResource(R.string.users_password_optional_label)) }, leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             }
             if (error != null) {
                 Spacer(Modifier.height(Spacing.sm))
@@ -571,7 +577,7 @@ private fun ManagerFormDialog(
                 } else {
                     Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -583,12 +589,12 @@ private fun TemporaryPasswordDialog(visible: Boolean, password: String, onDismis
     val clipboard = LocalClipboardManager.current
     AdminConfirmDialog(visible = visible, onDismissRequest = onDismiss) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text("Privremena lozinka", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Text(stringResource(R.string.users_temp_password_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.md))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(password, style = MaterialTheme.typography.labelLarge, fontFamily = FontFamily.Monospace, color = AppColors.textPrimary, modifier = Modifier.weight(1f))
                 IconButton(onClick = { clipboard.setText(AnnotatedString(password)) }) {
-                    Icon(Icons.Filled.ContentCopy, contentDescription = "Kopiraj", tint = AppColors.hero)
+                    Icon(Icons.Filled.ContentCopy, contentDescription = stringResource(R.string.users_copy_password_cd), tint = AppColors.hero)
                 }
             }
             Spacer(Modifier.height(Spacing.md))
@@ -597,7 +603,7 @@ private fun TemporaryPasswordDialog(visible: Boolean, password: String, onDismis
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
-            ) { Text("U redu", fontWeight = FontWeight.Bold) }
+            ) { Text(stringResource(R.string.users_ok_button), fontWeight = FontWeight.Bold) }
         }
     }
 }

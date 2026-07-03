@@ -235,6 +235,8 @@ internal fun applyEn2(s: Strings) {
         assistantSlotLocationLabel = "Location"
         assistantSlotMaxBookingsLabel = "Maximum bookings"
         assistantSlotNotesLabel = "Note (optional)"
+        assistantSubjectRequiredPlaceholder = "Select a subject"
+        assistantSlotSubjectRequiredError = "You need to select a subject."
         assistantBookingsSheetTitle = "Bookings"
         assistantNoBookingsTitle = "No bookings"
         assistantNoBookingsSubtitle = "No one has booked this slot yet."

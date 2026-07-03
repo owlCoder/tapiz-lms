@@ -1,5 +1,6 @@
 package rs.tapizlabs.lms.admin.ui.navigation
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -40,6 +41,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -51,6 +53,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.billing.BillingNavGraph
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
@@ -67,11 +70,11 @@ import rs.tapizlabs.lms.admin.ui.theme.AppColors
  * pattern as [ManagementHubScreen]'s sub-screens), matching `tapiz-boards/android`'s
  * "no dedicated profile tab" convention.
  */
-private sealed class BottomTab(val route: String, val label: String, val icon: ImageVector) {
-    data object Home : BottomTab("home", "Početna", Icons.Filled.Home)
-    data object Billing : BottomTab("billing", "Fakture", Icons.Filled.Receipt)
-    data object Licenses : BottomTab("licenses", "Licence", Icons.Filled.Key)
-    data object Management : BottomTab("management", "Postavke", Icons.Filled.Settings)
+private sealed class BottomTab(val route: String, @StringRes val labelRes: Int, val icon: ImageVector) {
+    data object Home : BottomTab("home", R.string.navigation_tab_home, Icons.Filled.Home)
+    data object Billing : BottomTab("billing", R.string.navigation_tab_billing, Icons.Filled.Receipt)
+    data object Licenses : BottomTab("licenses", R.string.navigation_tab_licenses, Icons.Filled.Key)
+    data object Management : BottomTab("management", R.string.navigation_tab_settings, Icons.Filled.Settings)
 }
 
 private val bottomTabs = listOf(BottomTab.Home, BottomTab.Billing, BottomTab.Licenses, BottomTab.Management)
@@ -200,11 +203,12 @@ private fun TabPill(tab: BottomTab, selected: Boolean, onClick: () -> Unit, modi
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        Icon(tab.icon, contentDescription = tab.label, tint = fg, modifier = Modifier.size(23.dp))
+        val label = stringResource(tab.labelRes)
+        Icon(tab.icon, contentDescription = label, tint = fg, modifier = Modifier.size(23.dp))
         AnimatedVisibility(visible = selected, modifier = Modifier.align(Alignment.CenterVertically)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(8.dp))
-                Text(tab.label, color = fg, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
+                Text(label, color = fg, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
             }
         }
     }

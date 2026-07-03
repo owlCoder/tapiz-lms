@@ -26,8 +26,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 
 data class DonutSlice(
@@ -117,7 +119,7 @@ fun ChartLegendRow(color: Color, label: String, percent: Int, modifier: Modifier
                 .background(color),
         )
         Text(
-            "$label · $percent%",
+            stringResource(R.string.chart_legend_row, label, percent),
             style = MaterialTheme.typography.bodySmall,
             color = AppColors.textPrimary,
         )

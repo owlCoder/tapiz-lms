@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -146,6 +147,7 @@ fun CreateQrOverlay(
                     onValueChange = { v -> number = v.filter { it.isDigit() } },
                     label = strings.assistantSessionNumberLabel,
                     keyboardType = KeyboardType.Number,
+                    leadingIcon = Icons.Outlined.Tag,
                 )
                 val valid = subject != null && !type.isNullOrBlank() && number.toIntOrNull() != null
                 GlassButton(

@@ -33,9 +33,9 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
-  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number): Promise<Result<PageResult<Student>>> {
+  async findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number, approvedOnly = true): Promise<Result<PageResult<Student>>> {
     try {
-      const conditions: ReturnType<typeof eq>[] = [eq(students.isApproved, true)];
+      const conditions: ReturnType<typeof eq>[] = approvedOnly ? [eq(students.isApproved, true)] : [];
       if (universityId) conditions.push(eq(students.universityId, universityId));
       if (facultyId) conditions.push(eq(students.facultyId, facultyId));
       if (smer?.trim()) conditions.push(eq(students.smer, smer.trim().toUpperCase()));

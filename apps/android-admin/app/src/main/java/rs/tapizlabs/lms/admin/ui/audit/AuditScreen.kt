@@ -29,10 +29,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -43,32 +45,33 @@ import rs.tapizlms.sdk.generated.apis.AuditApi
 import rs.tapizlms.sdk.generated.models.AuditGetAll200ResponseDataInner
 
 /** Serbian-friendly labels for the more common audit actions; falls back to the raw enum name. */
+@Composable
 private fun actionLabel(action: AuditGetAll200ResponseDataInner.Action): String = when (action) {
-    AuditGetAll200ResponseDataInner.Action.login -> "Prijava"
-    AuditGetAll200ResponseDataInner.Action.logout -> "Odjava"
-    AuditGetAll200ResponseDataInner.Action.password_reset -> "Reset lozinke"
-    AuditGetAll200ResponseDataInner.Action.student_activated -> "Student aktiviran"
-    AuditGetAll200ResponseDataInner.Action.student_deactivated -> "Student deaktiviran"
-    AuditGetAll200ResponseDataInner.Action.assistant_activated -> "Asistent aktiviran"
-    AuditGetAll200ResponseDataInner.Action.assistant_deactivated -> "Asistent deaktiviran"
-    AuditGetAll200ResponseDataInner.Action.license_issued -> "Licenca izdata"
-    AuditGetAll200ResponseDataInner.Action.license_activated -> "Licenca aktivirana"
-    AuditGetAll200ResponseDataInner.Action.license_revoked -> "Licenca opozvana"
-    AuditGetAll200ResponseDataInner.Action.license_deactivated -> "Licenca deaktivirana"
-    AuditGetAll200ResponseDataInner.Action.license_reactivated -> "Licenca reaktivirana"
-    AuditGetAll200ResponseDataInner.Action.license_extended -> "Licenca produžena"
-    AuditGetAll200ResponseDataInner.Action.license_upgraded -> "Licenca nadograđena"
-    AuditGetAll200ResponseDataInner.Action.license_expired -> "Licenca istekla"
-    AuditGetAll200ResponseDataInner.Action.license_sent -> "Licenca poslata"
-    AuditGetAll200ResponseDataInner.Action.university_created -> "Univerzitet kreiran"
-    AuditGetAll200ResponseDataInner.Action.university_deleted -> "Univerzitet obrisan"
-    AuditGetAll200ResponseDataInner.Action.faculty_created -> "Fakultet kreiran"
-    AuditGetAll200ResponseDataInner.Action.faculty_deleted -> "Fakultet obrisan"
-    AuditGetAll200ResponseDataInner.Action.manager_created -> "Menadžer kreiran"
-    AuditGetAll200ResponseDataInner.Action.manager_deleted -> "Menadžer obrisan"
-    AuditGetAll200ResponseDataInner.Action.invoice_created -> "Faktura kreirana"
-    AuditGetAll200ResponseDataInner.Action.invoice_paid -> "Faktura plaćena"
-    AuditGetAll200ResponseDataInner.Action.invoice_voided -> "Faktura poništena"
+    AuditGetAll200ResponseDataInner.Action.login -> stringResource(R.string.audit_action_login)
+    AuditGetAll200ResponseDataInner.Action.logout -> stringResource(R.string.audit_action_logout)
+    AuditGetAll200ResponseDataInner.Action.password_reset -> stringResource(R.string.audit_action_password_reset)
+    AuditGetAll200ResponseDataInner.Action.student_activated -> stringResource(R.string.audit_action_student_activated)
+    AuditGetAll200ResponseDataInner.Action.student_deactivated -> stringResource(R.string.audit_action_student_deactivated)
+    AuditGetAll200ResponseDataInner.Action.assistant_activated -> stringResource(R.string.audit_action_assistant_activated)
+    AuditGetAll200ResponseDataInner.Action.assistant_deactivated -> stringResource(R.string.audit_action_assistant_deactivated)
+    AuditGetAll200ResponseDataInner.Action.license_issued -> stringResource(R.string.audit_action_license_issued)
+    AuditGetAll200ResponseDataInner.Action.license_activated -> stringResource(R.string.audit_action_license_activated)
+    AuditGetAll200ResponseDataInner.Action.license_revoked -> stringResource(R.string.audit_action_license_revoked)
+    AuditGetAll200ResponseDataInner.Action.license_deactivated -> stringResource(R.string.audit_action_license_deactivated)
+    AuditGetAll200ResponseDataInner.Action.license_reactivated -> stringResource(R.string.audit_action_license_reactivated)
+    AuditGetAll200ResponseDataInner.Action.license_extended -> stringResource(R.string.audit_action_license_extended)
+    AuditGetAll200ResponseDataInner.Action.license_upgraded -> stringResource(R.string.audit_action_license_upgraded)
+    AuditGetAll200ResponseDataInner.Action.license_expired -> stringResource(R.string.audit_action_license_expired)
+    AuditGetAll200ResponseDataInner.Action.license_sent -> stringResource(R.string.audit_action_license_sent)
+    AuditGetAll200ResponseDataInner.Action.university_created -> stringResource(R.string.audit_action_university_created)
+    AuditGetAll200ResponseDataInner.Action.university_deleted -> stringResource(R.string.audit_action_university_deleted)
+    AuditGetAll200ResponseDataInner.Action.faculty_created -> stringResource(R.string.audit_action_faculty_created)
+    AuditGetAll200ResponseDataInner.Action.faculty_deleted -> stringResource(R.string.audit_action_faculty_deleted)
+    AuditGetAll200ResponseDataInner.Action.manager_created -> stringResource(R.string.audit_action_manager_created)
+    AuditGetAll200ResponseDataInner.Action.manager_deleted -> stringResource(R.string.audit_action_manager_deleted)
+    AuditGetAll200ResponseDataInner.Action.invoice_created -> stringResource(R.string.audit_action_invoice_created)
+    AuditGetAll200ResponseDataInner.Action.invoice_paid -> stringResource(R.string.audit_action_invoice_paid)
+    AuditGetAll200ResponseDataInner.Action.invoice_voided -> stringResource(R.string.audit_action_invoice_voided)
     else -> action.value.replace("_", " ").replaceFirstChar { it.uppercase() }
 }
 
@@ -81,7 +84,7 @@ fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}, o
             .fillMaxSize()
             ,
     ) {
-        SheetHeader(icon = Icons.Filled.History, title = "Audit log")
+        SheetHeader(icon = Icons.Filled.History, title = stringResource(R.string.audit_title))
         Spacer(Modifier.height(Spacing.lg))
 
         Row(
@@ -111,7 +114,7 @@ fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}, o
                         .padding(horizontal = Spacing.md, vertical = Spacing.sm),
                 ) {
                     Text(
-                        filter?.value?.replace("_", " ")?.replaceFirstChar { it.uppercase() } ?: "Sve",
+                        filter?.value?.replace("_", " ")?.replaceFirstChar { it.uppercase() } ?: stringResource(R.string.licenses_filter_all),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = fg,
@@ -128,7 +131,7 @@ fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}, o
                 Text(state.error.orEmpty(), color = AppColors.danger)
             }
             state.items.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
-                Text("Nema zapisa.", color = AppColors.textSecondary)
+                Text(stringResource(R.string.audit_empty), color = AppColors.textSecondary)
             }
             else -> LazyColumn(
                 contentPadding = PaddingValues(bottom = NavBarClearance),
@@ -137,9 +140,9 @@ fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}, o
                 items(state.items, key = { it.id }) { entry -> AuditRow(entry) }
                 item {
                     Row(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.sm), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { if (state.page > 1) vm.load(state.page - 1) }, enabled = state.page > 1) { Text("Prethodna", color = AppColors.hero) }
-                        Text("${state.page} / ${state.totalPages}", modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
-                        TextButton(onClick = { if (state.page < state.totalPages) vm.load(state.page + 1) }, enabled = state.page < state.totalPages) { Text("Sledeća", color = AppColors.hero) }
+                        TextButton(onClick = { if (state.page > 1) vm.load(state.page - 1) }, enabled = state.page > 1) { Text(stringResource(R.string.common_previous_page), color = AppColors.hero) }
+                        Text(stringResource(R.string.common_page_indicator, state.page, state.totalPages), modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
+                        TextButton(onClick = { if (state.page < state.totalPages) vm.load(state.page + 1) }, enabled = state.page < state.totalPages) { Text(stringResource(R.string.common_next_page), color = AppColors.hero) }
                     }
                 }
             }
@@ -163,7 +166,11 @@ private fun AuditRow(entry: AuditGetAll200ResponseDataInner) {
         }
         Spacer(Modifier.height(Spacing.xs))
         Text(
-            "Akter #${entry.actorId} (${entry.actorRole})" + (entry.entityType?.let { " · $it${entry.entityId?.let { id -> " #$id" } ?: ""}" } ?: ""),
+            stringResource(R.string.audit_actor_line, entry.actorId, entry.actorRole) +
+                (entry.entityType?.let {
+                    stringResource(R.string.audit_actor_entity_suffix, it) +
+                        (entry.entityId?.let { id -> stringResource(R.string.audit_actor_entity_id_suffix, id) } ?: "")
+                } ?: ""),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
         )

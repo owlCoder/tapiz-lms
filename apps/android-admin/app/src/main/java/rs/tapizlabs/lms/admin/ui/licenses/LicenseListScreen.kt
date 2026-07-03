@@ -46,8 +46,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
@@ -95,21 +97,23 @@ private fun statusColor(status: LicenseAdminList200ResponseInner.Status): Color 
     LicenseAdminList200ResponseInner.Status.deactivated -> AppColors.textSecondary
 }
 
+@Composable
 private fun statusLabel(status: LicenseAdminList200ResponseInner.Status): String = when (status) {
-    LicenseAdminList200ResponseInner.Status.unused -> "Neiskorišćena"
-    LicenseAdminList200ResponseInner.Status.active -> "Aktivna"
-    LicenseAdminList200ResponseInner.Status.revoked -> "Opozvana"
-    LicenseAdminList200ResponseInner.Status.expired -> "Istekla"
-    LicenseAdminList200ResponseInner.Status.deactivated -> "Deaktivirana"
+    LicenseAdminList200ResponseInner.Status.unused -> stringResource(R.string.license_status_unused)
+    LicenseAdminList200ResponseInner.Status.active -> stringResource(R.string.license_status_active)
+    LicenseAdminList200ResponseInner.Status.revoked -> stringResource(R.string.license_status_revoked)
+    LicenseAdminList200ResponseInner.Status.expired -> stringResource(R.string.license_status_expired)
+    LicenseAdminList200ResponseInner.Status.deactivated -> stringResource(R.string.license_status_deactivated)
 }
 
+@Composable
 private fun filterLabel(status: LicenseAdminApi.StatusLicenseAdminList?): String = when (status) {
-    null -> "Sve"
-    LicenseAdminApi.StatusLicenseAdminList.unused -> "Neiskorišćena"
-    LicenseAdminApi.StatusLicenseAdminList.active -> "Aktivna"
-    LicenseAdminApi.StatusLicenseAdminList.revoked -> "Opozvana"
-    LicenseAdminApi.StatusLicenseAdminList.expired -> "Istekla"
-    LicenseAdminApi.StatusLicenseAdminList.deactivated -> "Deaktivirana"
+    null -> stringResource(R.string.licenses_filter_all)
+    LicenseAdminApi.StatusLicenseAdminList.unused -> stringResource(R.string.license_status_unused)
+    LicenseAdminApi.StatusLicenseAdminList.active -> stringResource(R.string.license_status_active)
+    LicenseAdminApi.StatusLicenseAdminList.revoked -> stringResource(R.string.license_status_revoked)
+    LicenseAdminApi.StatusLicenseAdminList.expired -> stringResource(R.string.license_status_expired)
+    LicenseAdminApi.StatusLicenseAdminList.deactivated -> stringResource(R.string.license_status_deactivated)
 }
 
 private fun maskKey(key: String): String {
@@ -148,7 +152,7 @@ fun LicenseListScreen(
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
-                    placeholder = { Text("Pretraga (ključ, email, ustanova)…") },
+                    placeholder = { Text(stringResource(R.string.licenses_search_placeholder)) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     colors = adminTextFieldColors(),
                     keyboardActions = KeyboardActions(onSearch = { vm.onSearchSubmit() }),
@@ -195,7 +199,7 @@ fun LicenseListScreen(
                     Text(state.error.orEmpty(), color = AppColors.danger)
                 }
                 state.licenses.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
-                    Text("Nema licenci za prikaz.", color = AppColors.textSecondary)
+                    Text(stringResource(R.string.licenses_empty), color = AppColors.textSecondary)
                 }
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
@@ -213,7 +217,7 @@ fun LicenseListScreen(
 
     LicenseIssueSheet(
         visible = showIssueDialog,
-        title = "Izdaj novu licencu",
+        title = stringResource(R.string.licenses_issue_new_title),
         onDismiss = { showIssueDialog = false },
         onConfirm = { body ->
             vm.issue(body) { ok -> if (ok) showIssueDialog = false }
@@ -264,7 +268,7 @@ private fun LicenseRow(license: LicenseAdminList200ResponseInner, onClick: () ->
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
-                license.boundName ?: "Nije vezana",
+                license.boundName ?: stringResource(R.string.licenses_not_bound),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
                 maxLines = 1,

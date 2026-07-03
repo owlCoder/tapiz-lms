@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -74,6 +75,7 @@ fun SessionLoadingScreen(modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
+                .fillMaxWidth(0.62f)
                 .padding(start = 24.dp, end = 24.dp, bottom = 56.dp),
         ) {
             Text(
@@ -86,6 +88,7 @@ fun SessionLoadingScreen(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = c.textPrimary,
+                maxLines = 3,
             )
         }
     }

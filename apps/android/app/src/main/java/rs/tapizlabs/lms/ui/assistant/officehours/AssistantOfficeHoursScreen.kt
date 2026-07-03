@@ -19,7 +19,9 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.automirrored.outlined.EventNote
+import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.Room
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
@@ -227,8 +229,18 @@ private fun SlotFormSheet(
     onSave: (SlotFormInput) -> Unit,
 ) {
     val strings = LocalStrings.current
-    SheetOverlay(visible = visible, title = if (editing != null) strings.assistantEditSlotTitle else strings.assistantNewSlotTitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.CalendarMonth) {
-        var subject by remember(editing?.id) { mutableStateOf(subjects.firstOrNull { it.id == editing?.subjectId }) }
+    var subject by remember(editing?.id) { mutableStateOf(subjects.firstOrNull { it.id == editing?.subjectId }) }
+    // Selected subject (name · academic year) as the sheet subtitle — updates live as the
+    // assistant picks one, so the form has context beyond the "New slot"/"Edit slot" title.
+    val subtitle = subject?.let { s -> listOfNotNull(s.name.ifBlank { null }, s.academicYear.ifBlank { null }).joinToString(" · ") }
+    SheetOverlay(
+        visible = visible,
+        title = if (editing != null) strings.assistantEditSlotTitle else strings.assistantNewSlotTitle,
+        subtitle = subtitle,
+        onDismiss = onDismiss,
+        heightFraction = null,
+        icon = Icons.Outlined.CalendarMonth,
+    ) {
         var startsAt by remember(editing?.id) { mutableStateOf<OffsetDateTime?>(editing?.startsAt?.let(::parseIso)) }
         var endsAt by remember(editing?.id) { mutableStateOf<OffsetDateTime?>(editing?.endsAt?.let(::parseIso)) }
         var location by remember(editing?.id) { mutableStateOf(editing?.location.orEmpty()) }
@@ -236,48 +248,68 @@ private fun SlotFormSheet(
         var notes by remember(editing?.id) { mutableStateOf(editing?.notes.orEmpty()) }
         var pickingStart by remember { mutableStateOf(false) }
         var pickingEnd by remember { mutableStateOf(false) }
+        var subjectTouched by remember(editing?.id) { mutableStateOf(false) }
 
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassDropdown(
-                options = subjects,
-                selected = subject,
-                onSelect = { subject = it },
-                label = { it.name },
-                placeholder = strings.assistantSubjectOptionalPlaceholder,
-            )
-            GlassGhostButton(
-                text = startsAt?.let(::formatPickerLabel) ?: strings.assistantSlotPickStartPlaceholder,
-                icon = Icons.Outlined.CalendarMonth,
-                onClick = { pickingStart = true },
-            )
-            GlassGhostButton(
-                text = endsAt?.let(::formatPickerLabel) ?: strings.assistantSlotPickEndPlaceholder,
-                icon = Icons.Outlined.CalendarMonth,
-                onClick = { pickingEnd = true },
-            )
-            GlassTextField(value = location, onValueChange = { location = it }, label = strings.assistantSlotLocationLabel)
-            GlassTextField(
-                value = maxBookings,
-                onValueChange = { v -> maxBookings = v.filter { it.isDigit() } },
-                label = strings.assistantSlotMaxBookingsLabel,
-            )
-            GlassTextField(value = notes, onValueChange = { notes = it }, label = strings.assistantSlotNotesLabel)
+            LabeledField(strings.assistantSubjectRequiredPlaceholder) {
+                GlassDropdown(
+                    options = subjects,
+                    selected = subject,
+                    onSelect = { subject = it; subjectTouched = true },
+                    label = { listOfNotNull(it.name.ifBlank { null }, it.academicYear.ifBlank { null }).joinToString(" · ") },
+                    placeholder = strings.assistantSubjectRequiredPlaceholder,
+                )
+            }
+            if (subjectTouched && subject == null) {
+                ErrorBanner(strings.assistantSlotSubjectRequiredError)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                GlassGhostButton(
+                    text = startsAt?.let(::formatPickerLabel) ?: strings.assistantSlotPickStartPlaceholder,
+                    icon = Icons.Outlined.CalendarMonth,
+                    onClick = { pickingStart = true },
+                    modifier = Modifier.weight(1f),
+                )
+                GlassGhostButton(
+                    text = endsAt?.let(::formatPickerLabel) ?: strings.assistantSlotPickEndPlaceholder,
+                    icon = Icons.Outlined.CalendarMonth,
+                    onClick = { pickingEnd = true },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            LabeledField(strings.assistantSlotLocationLabel) {
+                GlassTextField(value = location, onValueChange = { location = it }, label = strings.assistantSlotLocationLabel, leadingIcon = Icons.Outlined.Room)
+            }
+            LabeledField(strings.assistantSlotMaxBookingsLabel) {
+                GlassTextField(
+                    value = maxBookings,
+                    onValueChange = { v -> maxBookings = v.filter { it.isDigit() } },
+                    label = strings.assistantSlotMaxBookingsLabel,
+                    keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                    leadingIcon = Icons.Outlined.Groups,
+                )
+            }
+            LabeledField(strings.assistantSlotNotesLabel) {
+                GlassTextField(value = notes, onValueChange = { notes = it }, label = strings.assistantSlotNotesLabel, leadingIcon = Icons.AutoMirrored.Outlined.Notes)
+            }
             error?.let { ErrorBanner(it) }
             GlassButton(
                 text = strings.actionSave,
                 icon = Icons.Outlined.Save,
-                enabled = startsAt != null && endsAt != null && !busy,
+                enabled = subject != null && startsAt != null && endsAt != null && !busy,
                 loading = busy,
                 loadingText = strings.savingLabel,
                 onClick = {
+                    subjectTouched = true
+                    val subj = subject ?: return@GlassButton
                     val s = startsAt ?: return@GlassButton
                     val e = endsAt ?: return@GlassButton
                     onSave(
                         SlotFormInput(
-                            subjectId = subject?.id,
+                            subjectId = subj.id,
                             startsAt = s.toString(),
                             endsAt = e.toString(),
                             location = location.trim(),
@@ -394,9 +426,19 @@ private fun BookingRow(booking: OfficeHoursBooking) {
     }
 }
 
+/** Small caption above a field so its purpose stays visible once the user has typed content. */
+@Composable
+private fun LabeledField(label: String, field: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted)
+        field()
+    }
+}
+
 private fun parseIso(iso: String): OffsetDateTime? = runCatching { OffsetDateTime.parse(iso) }.getOrNull()
 
+/** Short "dd.MM HH:mm" (no year) so the label fits a half-width button next to its sibling. */
 private fun formatPickerLabel(odt: OffsetDateTime): String {
     val local = odt.atZoneSameInstant(ZoneId.systemDefault())
-    return "%02d.%02d.%04d. %02d:%02d".format(local.dayOfMonth, local.monthValue, local.year, local.hour, local.minute)
+    return "%02d.%02d %02d:%02d".format(local.dayOfMonth, local.monthValue, local.hour, local.minute)
 }

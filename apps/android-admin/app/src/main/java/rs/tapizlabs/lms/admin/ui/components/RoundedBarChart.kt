@@ -26,14 +26,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 
-private val monthNamesSr = listOf(
-    "Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec",
-)
-
-/** Parses a "YYYY-MM" month key into a short Serbian month label. */
-fun shortMonthLabel(monthKey: String): String {
+/** Parses a "YYYY-MM" month key into a short month label using the given localized abbreviations. */
+fun shortMonthLabel(monthKey: String, monthNames: List<String>): String {
     val month = monthKey.substringAfter('-').toIntOrNull() ?: return monthKey
-    return monthNamesSr.getOrElse(month - 1) { monthKey }
+    return monthNames.getOrElse(month - 1) { monthKey }
 }
 
 data class BarChartEntry(

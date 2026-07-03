@@ -55,11 +55,14 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.ui.components.BarChartEntry
@@ -120,7 +123,7 @@ fun DashboardScreen(
                     }
                     Spacer(Modifier.height(Spacing.md))
                     Text(
-                        "Učitavanje nije uspelo",
+                        stringResource(R.string.dashboard_load_error_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = AppColors.textPrimary,
@@ -141,7 +144,7 @@ fun DashboardScreen(
                             contentColor = AppColors.onHero,
                         ),
                     ) {
-                        Text("Pokušaj ponovo", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.dashboard_retry), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -167,7 +170,7 @@ private fun DashboardSkeleton() {
             .padding(horizontal = Spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {
-        ScreenHeader("Pregled")
+        ScreenHeader(stringResource(R.string.dashboard_title))
         SkeletonBox(modifier = Modifier.fillMaxWidth().height(140.dp), cornerRadius = 24.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             SkeletonBox(modifier = Modifier.weight(1f).height(112.dp), cornerRadius = 20.dp)
@@ -203,7 +206,7 @@ private fun DashboardContent(
         verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {
         ScreenHeader(
-            "Pregled",
+            stringResource(R.string.dashboard_title),
             trailing = { ProfileAvatarButton(firstName = firstName, lastName = lastName, onClick = onOpenProfile) },
         )
 
@@ -215,22 +218,23 @@ private fun DashboardContent(
                 HeroBalanceCard(kpis.currentMonthPaidMinor, kpis.momGrowthBps, currency)
 
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                    KpiTile("YTD ukupno", formatMinor(kpis.ytdPaidTotalMinor, currency), Icons.AutoMirrored.Filled.TrendingUp, modifier = Modifier.weight(1f))
-                    KpiTile("Nenaplaćeno", formatMinor(kpis.outstandingTotalMinor, currency), Icons.Filled.Receipt, modifier = Modifier.weight(1f))
+                    KpiTile(stringResource(R.string.dashboard_kpi_ytd_total), formatMinor(kpis.ytdPaidTotalMinor, currency), Icons.AutoMirrored.Filled.TrendingUp, modifier = Modifier.weight(1f))
+                    KpiTile(stringResource(R.string.dashboard_kpi_outstanding), formatMinor(kpis.outstandingTotalMinor, currency), Icons.Filled.Receipt, modifier = Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                    KpiTile("Dospelo", formatMinor(kpis.overdueTotalMinor, currency), Icons.Filled.Schedule, modifier = Modifier.weight(1f))
-                    KpiTile("Sve vreme", formatMinor(kpis.allTimePaidTotalMinor, currency), Icons.Filled.AccountBalanceWallet, modifier = Modifier.weight(1f))
+                    KpiTile(stringResource(R.string.dashboard_kpi_overdue), formatMinor(kpis.overdueTotalMinor, currency), Icons.Filled.Schedule, modifier = Modifier.weight(1f))
+                    KpiTile(stringResource(R.string.dashboard_kpi_all_time), formatMinor(kpis.allTimePaidTotalMinor, currency), Icons.Filled.AccountBalanceWallet, modifier = Modifier.weight(1f))
                 }
             }
         }
 
         if (data.months.isNotEmpty()) {
-            SectionCard(title = "Naplata po mesecima", icon = Icons.Filled.BarChart) {
+            SectionCard(title = stringResource(R.string.dashboard_section_monthly_revenue), icon = Icons.Filled.BarChart) {
+                val monthNames = stringArrayResource(R.array.dashboard_month_abbreviations).toList()
                 RoundedBarChart(
                     entries = data.months.map {
                         BarChartEntry(
-                            label = shortMonthLabel(it.month),
+                            label = shortMonthLabel(it.month, monthNames),
                             primaryValue = it.paidTotalMinor.toLong(),
                             secondaryValue = it.issuedTotalMinor.toLong(),
                         )
@@ -240,12 +244,13 @@ private fun DashboardContent(
         }
 
         if (data.byPlan.isNotEmpty()) {
-            SectionCard(title = "Po planu", icon = Icons.Filled.PieChart) {
+            SectionCard(title = stringResource(R.string.dashboard_section_by_plan), icon = Icons.Filled.PieChart) {
                 val palette = listOf(AppColors.hero, AppColors.accent, AppColors.variant, AppColors.textSecondary)
+                val unknownLabel = stringResource(R.string.common_unknown)
                 DonutChart(
                     slices = data.byPlan.mapIndexed { index, entry ->
                         DonutSlice(
-                            label = entry.plan ?: "Nepoznato",
+                            label = entry.plan ?: unknownLabel,
                             value = entry.paidTotalMinor.toLong(),
                             color = palette[index % palette.size],
                         )
@@ -255,15 +260,18 @@ private fun DashboardContent(
         }
 
         if (data.byBoundType.isNotEmpty()) {
-            SectionCard(title = "Po tipu institucije", icon = Icons.Filled.DonutLarge) {
+            SectionCard(title = stringResource(R.string.dashboard_section_by_bound_type), icon = Icons.Filled.DonutLarge) {
                 val palette = listOf(AppColors.hero, AppColors.accent)
+                val facultyLabel = stringResource(R.string.common_faculty)
+                val universityLabel = stringResource(R.string.common_university)
+                val unknownLabel = stringResource(R.string.common_unknown)
                 DonutChart(
                     slices = data.byBoundType.mapIndexed { index, entry ->
                         DonutSlice(
                             label = when (entry.boundType) {
-                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseByBoundTypeInner.BoundType.faculty -> "Fakultet"
-                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseByBoundTypeInner.BoundType.university -> "Univerzitet"
-                                null -> "Nepoznato"
+                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseByBoundTypeInner.BoundType.faculty -> facultyLabel
+                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseByBoundTypeInner.BoundType.university -> universityLabel
+                                null -> unknownLabel
                             },
                             value = entry.paidTotalMinor.toLong(),
                             color = palette[index % palette.size],
@@ -273,7 +281,7 @@ private fun DashboardContent(
             }
         }
 
-        SectionTitle("Nedavno naplaćeno", icon = Icons.Filled.Receipt)
+        SectionTitle(stringResource(R.string.dashboard_section_recent_paid), icon = Icons.Filled.Receipt)
 
         if (data.recentPaid.isEmpty()) {
             Column(
@@ -301,14 +309,14 @@ private fun DashboardContent(
                 }
                 Spacer(Modifier.height(Spacing.md))
                 Text(
-                    "Nema još naplaćenih faktura",
+                    stringResource(R.string.dashboard_empty_recent_title),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.textPrimary,
                 )
                 Spacer(Modifier.height(Spacing.xs))
                 Text(
-                    "Naplaćene fakture će se pojaviti ovde.",
+                    stringResource(R.string.dashboard_empty_recent_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = AppColors.textSecondary,
                 )
@@ -322,17 +330,21 @@ private fun DashboardContent(
                     .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
                     .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
             ) {
+                val facultyLabel = stringResource(R.string.common_faculty)
+                val universityLabel = stringResource(R.string.common_university)
                 data.recentPaid.forEachIndexed { index, item ->
                     TransactionRow(
                         buyerName = item.buyerName,
                         subtitle = listOfNotNull(
                             item.plan,
                             when (item.boundType) {
-                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseRecentPaidInner.BoundType.faculty -> "Fakultet"
-                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseRecentPaidInner.BoundType.university -> "Univerzitet"
+                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseRecentPaidInner.BoundType.faculty -> facultyLabel
+                                rs.tapizlms.sdk.generated.models.BillingAnalytics200ResponseRecentPaidInner.BoundType.university -> universityLabel
                                 null -> null
                             },
-                        ).joinToString(" · ").ifBlank { item.number ?: "Faktura #${item.id}" },
+                        ).joinToString(" · ").ifBlank {
+                            item.number ?: stringResource(R.string.dashboard_invoice_number_fallback, item.id)
+                        },
                         amount = formatMinor(item.totalMinor, item.currency),
                         date = DateFormat.date(item.paidAt),
                     )
@@ -388,7 +400,7 @@ private fun HeroBalanceCard(currentMonthPaidMinor: Int, momGrowthBps: Int?, curr
         )
         Column(modifier = Modifier.padding(Spacing.xxl)) {
             Text(
-                "Priliv ovog meseca",
+                stringResource(R.string.dashboard_hero_month_inflow),
                 style = MaterialTheme.typography.labelLarge,
                 color = AppColors.onHero.copy(alpha = 0.7f),
             )
@@ -408,7 +420,7 @@ private fun HeroBalanceCard(currentMonthPaidMinor: Int, momGrowthBps: Int?, curr
 @Composable
 private fun MomGrowthChip(momGrowthBps: Int?) {
     val (icon, label) = when {
-        momGrowthBps == null -> Icons.Filled.Remove to "—"
+        momGrowthBps == null -> Icons.Filled.Remove to stringResource(R.string.dashboard_growth_unknown)
         momGrowthBps >= 0 -> Icons.AutoMirrored.Filled.TrendingUp to ("+" + "%.1f".format(momGrowthBps / 100.0) + "%")
         else -> Icons.AutoMirrored.Filled.TrendingDown to ("%.1f".format(momGrowthBps / 100.0) + "%")
     }
@@ -475,7 +487,7 @@ private fun SectionTitle(title: String, icon: ImageVector) {
 }
 
 /**
- * Dashboard KPI card (Boards-style): a circular indigo icon chip above a bold
+ * Dashboard KPI card (Boards-style): a circular cyan icon chip above a bold
  * value + muted label. Replaces the generic [rs.tapizlabs.lms.admin.ui.components.StatTile]
  * on this screen for a clearer visual hierarchy in the 2×2 grid.
  */

@@ -19,6 +19,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.ManageAccounts
+import androidx.compose.material.icons.outlined.Pin
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Security
@@ -143,7 +144,7 @@ private fun TwoFactorTab(state: SecurityUiState, vm: SecurityViewModel) {
             if (state.totpSecret != null) {
                 Text(strings.securityTotpSetupInstructions, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                 SelectableMono(state.totpSecret!!)
-                GlassTextField(state.totpCode, vm::setTotpCode, strings.securityTotpCodeLabel, keyboardType = KeyboardType.Number)
+                GlassTextField(state.totpCode, vm::setTotpCode, strings.securityTotpCodeLabel, keyboardType = KeyboardType.Number, leadingIcon = Icons.Outlined.Pin)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassGhostButton(strings.actionCancel, onClick = vm::cancelTotpSetup, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
                     GlassButton(strings.securityTotpConfirmAction, onClick = vm::confirmTotpSetup, loading = state.working, loadingText = strings.securityTotpCheckingLabel, icon = Icons.Outlined.Check, modifier = Modifier.weight(1f))

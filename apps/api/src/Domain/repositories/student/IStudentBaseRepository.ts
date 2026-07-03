@@ -9,7 +9,7 @@ export interface StudentFilterOptions {
 
 export interface IStudentBaseRepository {
   findAll(): Promise<Result<Student[]>>;
-  findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number): Promise<Result<PageResult<Student>>>;
+  findAllPaged(query: PageQuery, search?: string, smer?: string, enrollmentYear?: number, sortField?: string, sortDir?: "asc" | "desc", universityId?: number, facultyId?: number, approvedOnly?: boolean): Promise<Result<PageResult<Student>>>;
   findFilterOptions(facultyId: number): Promise<Result<StudentFilterOptions>>;
   findById(id: number): Promise<Result<Student>>;
   findByIdFull(id: number): Promise<Result<Student>>;

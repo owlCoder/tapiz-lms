@@ -20,8 +20,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AttachMoney
+import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.LocationCity
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Numbers
+import androidx.compose.material.icons.filled.Percent
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Receipt
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -50,10 +61,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
@@ -93,7 +107,7 @@ fun BillingFormScreen(
             TopAppBar(
                 title = {
                     Text(
-                        if (state.invoiceId != null) "Izmena nacrta" else "Nova faktura",
+                        stringResource(if (state.invoiceId != null) R.string.billing_form_edit_title else R.string.billing_form_new_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = AppColors.textPrimary,
@@ -103,7 +117,7 @@ fun BillingFormScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Nazad",
+                            contentDescription = stringResource(R.string.billing_back),
                             tint = AppColors.textPrimary,
                         )
                     }
@@ -155,7 +169,7 @@ fun BillingFormContent(state: BillingFormUiState, vm: BillingFormViewModel, modi
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), color = AppColors.onHero, strokeWidth = 2.dp)
                 } else {
                     Text(
-                        if (state.invoiceId != null) "Sačuvaj izmene" else "Sačuvaj nacrt",
+                        stringResource(if (state.invoiceId != null) R.string.billing_save_changes else R.string.billing_save_draft),
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -191,8 +205,8 @@ fun BillingFormSheetContent(
     ) {
         rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
             icon = Icons.Filled.Receipt,
-            title = if (state.invoiceId != null) "Izmena nacrta" else "Nova faktura",
-            subtitle = "Kupac, stavke i ukupan iznos",
+            title = stringResource(if (state.invoiceId != null) R.string.billing_form_edit_title else R.string.billing_form_new_title),
+            subtitle = stringResource(R.string.billing_form_sheet_subtitle),
         )
         BoundSection(state, vm)
         BuyerSection(state, vm)
@@ -217,7 +231,7 @@ fun BillingFormSheetContent(
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), color = AppColors.onHero, strokeWidth = 2.dp)
             } else {
                 Text(
-                    if (state.invoiceId != null) "Sačuvaj izmene" else "Sačuvaj nacrt",
+                    stringResource(if (state.invoiceId != null) R.string.billing_save_changes else R.string.billing_save_draft),
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -242,11 +256,12 @@ private fun SectionCard(title: String, content: @Composable androidx.compose.fou
 }
 
 @Composable
-private fun FormField(label: String, value: String, onValueChange: (String) -> Unit) {
+private fun FormField(label: String, value: String, onValueChange: (String) -> Unit, icon: ImageVector? = null) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },
+        leadingIcon = icon?.let { { Icon(it, contentDescription = null, tint = AppColors.textSecondary) } },
         singleLine = true,
         shape = RoundedCornerShape(14.dp),
         modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
@@ -256,14 +271,16 @@ private fun FormField(label: String, value: String, onValueChange: (String) -> U
 
 @Composable
 private fun BoundSection(state: BillingFormUiState, vm: BillingFormViewModel) {
-    SectionCard("Institucija i plan") {
+    SectionCard(stringResource(R.string.billing_section_institution_plan)) {
         var boundTypeExpanded by remember { mutableStateOf(false) }
+        val facultyLabel = stringResource(R.string.common_faculty)
+        val universityLabel = stringResource(R.string.common_university)
         ExposedDropdownMenuBox(expanded = boundTypeExpanded, onExpandedChange = { boundTypeExpanded = it }) {
             OutlinedTextField(
-                value = if (state.boundType == BillingCreateDraftRequest.BoundType.faculty) "Fakultet" else "Univerzitet",
+                value = if (state.boundType == BillingCreateDraftRequest.BoundType.faculty) facultyLabel else universityLabel,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Tip institucije") },
+                label = { Text(stringResource(R.string.billing_bound_type_label)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = boundTypeExpanded) },
                 shape = RoundedCornerShape(14.dp),
                 colors = formTextFieldColors(),
@@ -273,12 +290,12 @@ private fun BoundSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                     .menuAnchor(MenuAnchorType.PrimaryNotEditable),
             )
             ExposedDropdownMenu(expanded = boundTypeExpanded, onDismissRequest = { boundTypeExpanded = false }) {
-                DropdownMenuItem(text = { Text("Fakultet") }, onClick = { vm.onBoundTypeChange(BillingCreateDraftRequest.BoundType.faculty); boundTypeExpanded = false })
-                DropdownMenuItem(text = { Text("Univerzitet") }, onClick = { vm.onBoundTypeChange(BillingCreateDraftRequest.BoundType.university); boundTypeExpanded = false })
+                DropdownMenuItem(text = { Text(facultyLabel) }, onClick = { vm.onBoundTypeChange(BillingCreateDraftRequest.BoundType.faculty); boundTypeExpanded = false })
+                DropdownMenuItem(text = { Text(universityLabel) }, onClick = { vm.onBoundTypeChange(BillingCreateDraftRequest.BoundType.university); boundTypeExpanded = false })
             }
         }
 
-        FormField("ID institucije", state.boundId, vm::onBoundIdChange)
+        FormField(stringResource(R.string.billing_bound_id_label), state.boundId, vm::onBoundIdChange, icon = Icons.Filled.Tag)
 
         var planExpanded by remember { mutableStateOf(false) }
         ExposedDropdownMenuBox(expanded = planExpanded, onExpandedChange = { planExpanded = it }) {
@@ -286,7 +303,7 @@ private fun BoundSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                 value = state.plan.value,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Plan") },
+                label = { Text(stringResource(R.string.common_plan_label)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = planExpanded) },
                 shape = RoundedCornerShape(14.dp),
                 colors = formTextFieldColors(),
@@ -302,38 +319,39 @@ private fun BoundSection(state: BillingFormUiState, vm: BillingFormViewModel) {
             }
         }
 
-        FormField("Trajanje (dana, opciono)", state.durationDays, vm::onDurationDaysChange)
-        FormField("Stopa PDV-a (bps, npr. 2000 = 20%)", state.vatRateBps, vm::onVatRateBpsChange)
+        FormField(stringResource(R.string.billing_duration_days_label), state.durationDays, vm::onDurationDaysChange, icon = Icons.Filled.Schedule)
+        FormField(stringResource(R.string.billing_vat_rate_label), state.vatRateBps, vm::onVatRateBpsChange, icon = Icons.Filled.Percent)
     }
 }
 
 @Composable
 private fun BuyerSection(state: BillingFormUiState, vm: BillingFormViewModel) {
-    SectionCard("Podaci o kupcu") {
-        FormField("Naziv", state.buyerName, vm::onBuyerNameChange)
-        FormField("Pravni naziv", state.buyerLegalName, vm::onBuyerLegalNameChange)
-        FormField("Adresa", state.buyerAddress, vm::onBuyerAddressChange)
-        FormField("Grad", state.buyerCity, vm::onBuyerCityChange)
-        FormField("Država", state.buyerCountry, vm::onBuyerCountryChange)
-        FormField("PIB", state.buyerPib, vm::onBuyerPibChange)
-        FormField("PDV broj", state.buyerVatId, vm::onBuyerVatIdChange)
-        FormField("Matični broj", state.buyerRegistrationNo, vm::onBuyerRegistrationNoChange)
-        FormField("Email", state.buyerEmail, vm::onBuyerEmailChange)
+    SectionCard(stringResource(R.string.billing_section_buyer)) {
+        FormField(stringResource(R.string.billing_buyer_name_label), state.buyerName, vm::onBuyerNameChange, icon = Icons.Filled.Business)
+        FormField(stringResource(R.string.billing_buyer_legal_name_label), state.buyerLegalName, vm::onBuyerLegalNameChange, icon = Icons.Filled.Business)
+        FormField(stringResource(R.string.billing_buyer_address_label), state.buyerAddress, vm::onBuyerAddressChange, icon = Icons.Filled.LocationOn)
+        FormField(stringResource(R.string.billing_buyer_city_label), state.buyerCity, vm::onBuyerCityChange, icon = Icons.Filled.LocationCity)
+        FormField(stringResource(R.string.billing_buyer_country_label), state.buyerCountry, vm::onBuyerCountryChange, icon = Icons.Filled.Public)
+        FormField(stringResource(R.string.billing_buyer_pib_label), state.buyerPib, vm::onBuyerPibChange, icon = Icons.Filled.Tag)
+        FormField(stringResource(R.string.billing_buyer_vat_id_label), state.buyerVatId, vm::onBuyerVatIdChange, icon = Icons.Filled.Tag)
+        FormField(stringResource(R.string.billing_buyer_registration_no_label), state.buyerRegistrationNo, vm::onBuyerRegistrationNoChange, icon = Icons.Filled.Tag)
+        FormField(stringResource(R.string.common_email_label), state.buyerEmail, vm::onBuyerEmailChange, icon = Icons.Filled.Email)
     }
 }
 
 @Composable
 private fun LinesSection(state: BillingFormUiState, vm: BillingFormViewModel) {
-    SectionCard("Stavke") {
+    SectionCard(stringResource(R.string.billing_lines_section_title)) {
         state.lines.forEachIndexed { index, line ->
             Row(modifier = Modifier.fillMaxWidth().padding(top = if (index == 0) 0.dp else Spacing.md)) {
                 Column(modifier = Modifier.weight(1f)) {
-                    FormField("Opis", line.description) { vm.updateLine(index, line.copy(description = it)) }
+                    FormField(stringResource(R.string.billing_line_description_label), line.description, { vm.updateLine(index, line.copy(description = it)) }, icon = Icons.Filled.Description)
                     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                         OutlinedTextField(
                             value = line.quantity,
                             onValueChange = { vm.updateLine(index, line.copy(quantity = it.filter(Char::isDigit))) },
-                            label = { Text("Količina") },
+                            label = { Text(stringResource(R.string.billing_line_quantity_label)) },
+                            leadingIcon = { Icon(Icons.Filled.Numbers, contentDescription = null, tint = AppColors.textSecondary) },
                             singleLine = true,
                             shape = RoundedCornerShape(14.dp),
                             colors = formTextFieldColors(),
@@ -342,7 +360,8 @@ private fun LinesSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                         OutlinedTextField(
                             value = line.unitPriceMajor,
                             onValueChange = { vm.updateLine(index, line.copy(unitPriceMajor = it)) },
-                            label = { Text("Cena (RSD)") },
+                            label = { Text(stringResource(R.string.billing_line_price_label)) },
+                            leadingIcon = { Icon(Icons.Filled.AttachMoney, contentDescription = null, tint = AppColors.textSecondary) },
                             singleLine = true,
                             shape = RoundedCornerShape(14.dp),
                             colors = formTextFieldColors(),
@@ -351,7 +370,7 @@ private fun LinesSection(state: BillingFormUiState, vm: BillingFormViewModel) {
                     }
                 }
                 IconButton(onClick = { vm.removeLine(index) }, modifier = Modifier.padding(top = Spacing.sm)) {
-                    Icon(Icons.Filled.Delete, contentDescription = "Ukloni stavku", tint = AppColors.danger)
+                    Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.billing_remove_line), tint = AppColors.danger)
                 }
             }
             if (index != state.lines.lastIndex) {
@@ -366,28 +385,28 @@ private fun LinesSection(state: BillingFormUiState, vm: BillingFormViewModel) {
             colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textPrimary),
         ) {
             Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
-            Text("Dodaj stavku", fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.billing_add_line), fontWeight = FontWeight.SemiBold)
         }
     }
 }
 
 @Composable
 private fun TotalsSection(state: BillingFormUiState) {
-    SectionCard("Ukupno") {
+    SectionCard(stringResource(R.string.billing_totals_section_title)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Osnovica", color = AppColors.textSecondary, style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.billing_subtotal_label), color = AppColors.textSecondary, style = MaterialTheme.typography.bodyMedium)
             Text(formatMinor(state.subtotalMinor, "RSD"), color = AppColors.textPrimary, style = MaterialTheme.typography.bodyMedium)
         }
         Spacer(Modifier.height(Spacing.xs))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("PDV", color = AppColors.textSecondary, style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.billing_vat_label), color = AppColors.textSecondary, style = MaterialTheme.typography.bodyMedium)
             Text(formatMinor(state.vatMinor, "RSD"), color = AppColors.textPrimary, style = MaterialTheme.typography.bodyMedium)
         }
         Spacer(Modifier.height(Spacing.sm))
         HorizontalDivider(color = AppColors.border)
         Spacer(Modifier.height(Spacing.sm))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Ukupno", fontWeight = FontWeight.Bold, color = AppColors.textPrimary, style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.billing_total_label), fontWeight = FontWeight.Bold, color = AppColors.textPrimary, style = MaterialTheme.typography.titleLarge)
             Text(formatMinor(state.totalMinor, "RSD"), fontWeight = FontWeight.Bold, color = AppColors.hero, style = MaterialTheme.typography.titleLarge)
         }
     }

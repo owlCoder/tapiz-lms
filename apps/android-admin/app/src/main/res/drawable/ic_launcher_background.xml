@@ -3,16 +3,16 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Base: brand indigo with a diagonal gradient for depth (hero-500 → -700),
-         matching the tapiz-boards launcher's solid-brand-tile convention. -->
+    <!-- Base: brand cyan with a diagonal gradient for depth (primary-500 → -700),
+         matching the Tapiz LMS launcher's solid-brand-tile convention. -->
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
             <gradient
                 android:startX="0" android:startY="0"
                 android:endX="108" android:endY="108"
                 android:type="linear">
-                <item android:offset="0.0" android:color="#FF7477F3" />
-                <item android:offset="1.0" android:color="#FF4143C4" />
+                <item android:offset="0.0" android:color="#FF1EB5D4" />
+                <item android:offset="1.0" android:color="#FF0E7088" />
             </gradient>
         </aapt:attr>
     </path>

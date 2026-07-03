@@ -9,18 +9,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlms.sdk.generated.models.BillingList200ResponseInner
 
-/** Serbian label + semantic colour for an invoice [BillingList200ResponseInner.Status]. */
+/** Localized label + semantic colour for an invoice [BillingList200ResponseInner.Status]. */
 @Composable
 fun invoiceStatusLabel(status: BillingList200ResponseInner.Status): String = when (status) {
-    BillingList200ResponseInner.Status.draft -> "Nacrt"
-    BillingList200ResponseInner.Status.issued -> "Izdato"
-    BillingList200ResponseInner.Status.paid -> "Naplaćeno"
-    BillingList200ResponseInner.Status.void -> "Stornirano"
+    BillingList200ResponseInner.Status.draft -> stringResource(R.string.invoice_status_draft)
+    BillingList200ResponseInner.Status.issued -> stringResource(R.string.invoice_status_issued)
+    BillingList200ResponseInner.Status.paid -> stringResource(R.string.invoice_status_paid)
+    BillingList200ResponseInner.Status.void -> stringResource(R.string.invoice_status_void)
 }
 
 @Composable

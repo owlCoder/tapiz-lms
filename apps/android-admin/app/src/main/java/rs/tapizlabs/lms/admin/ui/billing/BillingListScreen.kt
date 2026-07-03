@@ -41,10 +41,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
@@ -60,12 +62,13 @@ import rs.tapizlms.sdk.generated.models.BillingList200ResponseInner
 
 private data class StatusFilterOption(val value: BillingApi.StatusBillingList?, val label: String)
 
-private val statusFilterOptions = listOf(
-    StatusFilterOption(null, "Sve"),
-    StatusFilterOption(BillingApi.StatusBillingList.draft, "Nacrt"),
-    StatusFilterOption(BillingApi.StatusBillingList.issued, "Izdato"),
-    StatusFilterOption(BillingApi.StatusBillingList.paid, "Naplaćeno"),
-    StatusFilterOption(BillingApi.StatusBillingList.void, "Stornirano"),
+@Composable
+private fun statusFilterOptions() = listOf(
+    StatusFilterOption(null, stringResource(R.string.billing_filter_all)),
+    StatusFilterOption(BillingApi.StatusBillingList.draft, stringResource(R.string.invoice_status_draft)),
+    StatusFilterOption(BillingApi.StatusBillingList.issued, stringResource(R.string.invoice_status_issued)),
+    StatusFilterOption(BillingApi.StatusBillingList.paid, stringResource(R.string.invoice_status_paid)),
+    StatusFilterOption(BillingApi.StatusBillingList.void, stringResource(R.string.invoice_status_void)),
 )
 
 /** Maps a filter's status value to the same semantic colour used on [StatusBadge]; `null` ("Sve") has no dot. */
@@ -110,10 +113,10 @@ fun BillingListScreen(
             Column(modifier = Modifier.fillMaxSize().padding(padding)) {
                 Column(modifier = Modifier.padding(horizontal = Spacing.xxl)) {
                     ScreenHeader(
-                        "Fakture",
+                        stringResource(R.string.billing_list_title),
                         trailing = {
                             IconButton(onClick = { showCreateSheet = true }) {
-                                Icon(Icons.Filled.Add, contentDescription = "Nova faktura", tint = AppColors.accentOnSurface)
+                                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.billing_new_invoice_cd), tint = AppColors.accentOnSurface)
                             }
                         },
                     )
@@ -122,7 +125,7 @@ fun BillingListScreen(
                     OutlinedTextField(
                         value = state.search,
                         onValueChange = vm::onSearchChange,
-                        placeholder = { Text("Pretraga po kupcu ili broju fakture") },
+                        placeholder = { Text(stringResource(R.string.billing_search_placeholder)) },
                         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                         singleLine = true,
                         shape = RoundedCornerShape(16.dp),
@@ -136,7 +139,7 @@ fun BillingListScreen(
                         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                     ) {
-                        statusFilterOptions.forEach { option ->
+                        statusFilterOptions().forEach { option ->
                             val selected = state.statusFilter == option.value
                             val bg by animateColorAsState(if (selected) AppColors.hero else AppColors.card, label = "filterBg")
                             val borderColor by animateColorAsState(if (selected) Color.Transparent else AppColors.border, label = "filterBorder")
@@ -186,7 +189,7 @@ fun BillingListScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                "Nema faktura koje odgovaraju pretrazi.",
+                                stringResource(R.string.billing_empty_search),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AppColors.textSecondary,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -228,13 +231,13 @@ private fun InvoiceRow(invoice: BillingList200ResponseInner, onClick: () -> Unit
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                invoice.number ?: "Nacrt #${invoice.id}",
+                invoice.number ?: stringResource(R.string.billing_draft_number, invoice.id),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = AppColors.textPrimary,
             )
             Text(
-                invoice.buyerName ?: "Nepoznat kupac",
+                invoice.buyerName ?: stringResource(R.string.billing_unknown_buyer),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )

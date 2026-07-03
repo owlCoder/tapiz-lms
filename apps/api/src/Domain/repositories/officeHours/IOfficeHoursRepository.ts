@@ -3,7 +3,7 @@ import type { Result } from "../../../shared/result";
 
 export interface OfficeHoursSlotInput {
   assistantId: number;
-  subjectId?: number | null;
+  subjectId: number;
   startsAt: Date;
   endsAt: Date;
   location?: string;
@@ -12,7 +12,7 @@ export interface OfficeHoursSlotInput {
 }
 
 export interface OfficeHoursSlotUpdate {
-  subjectId?: number | null;
+  subjectId: number;
   startsAt: Date;
   endsAt: Date;
   location?: string;

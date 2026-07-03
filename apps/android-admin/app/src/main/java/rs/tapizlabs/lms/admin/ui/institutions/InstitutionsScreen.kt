@@ -36,7 +36,9 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.HideImage
 import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.LocationCity
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.ShortText
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -62,11 +64,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
@@ -143,7 +147,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
                 ,
         ) {
             val title = when (level) {
-                is InstitutionsLevel.Universities -> "Univerziteti"
+                is InstitutionsLevel.Universities -> stringResource(R.string.institutions_title_universities)
                 is InstitutionsLevel.Faculties -> level.university.name
                 is InstitutionsLevel.Departments -> level.faculty.name
                 is InstitutionsLevel.Chairs -> level.department.name
@@ -158,7 +162,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
             ) {
                 Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.size(6.dp))
-                Text("Dodaj", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.institutions_add), fontWeight = FontWeight.Bold)
             }
             when {
                 state.isLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
@@ -202,10 +206,10 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
     ) {
         val target = pendingDelete
         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-            Text("Obriši ${target?.kind ?: ""}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
+            Text(stringResource(R.string.institutions_delete_dialog_title, target?.kind ?: ""), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
             Spacer(Modifier.height(Spacing.sm))
             Text(
-                target?.let { "Da li sigurno želiš da obrišeš \"${it.label}\"? Ova radnja se ne može poništiti." } ?: "",
+                target?.let { stringResource(R.string.institutions_delete_confirm_message, it.label) } ?: "",
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textSecondary,
             )
@@ -216,7 +220,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
                     enabled = !deleteInProgress,
                     colors = ButtonDefaults.textButtonColors(contentColor = AppColors.textSecondary),
                     modifier = Modifier.weight(1f),
-                ) { Text("Otkaži") }
+                ) { Text(stringResource(R.string.common_cancel)) }
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger.copy(alpha = 0.16f), contentColor = AppColors.danger),
                     shape = RoundedCornerShape(14.dp),
@@ -237,7 +241,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
                         Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                     }
                     Spacer(Modifier.size(6.dp))
-                    Text("Obriši", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.institutions_delete_confirm_button), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -260,7 +264,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
         )
         is InstitutionsLevel.Departments -> NameFormDialog(
             visible = showCreateDialog,
-            title = "Novi odsek",
+            title = stringResource(R.string.institutions_new_department_title),
             onDismiss = { showCreateDialog = false },
             error = state.formError,
             inProgress = state.formInProgress,
@@ -268,7 +272,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
         )
         is InstitutionsLevel.Chairs -> NameFormDialog(
             visible = showCreateDialog,
-            title = "Nova katedra",
+            title = stringResource(R.string.institutions_new_chair_title),
             onDismiss = { showCreateDialog = false },
             error = state.formError,
             inProgress = state.formInProgress,
@@ -291,11 +295,12 @@ private fun InstitutionsLevel.isEmpty(state: InstitutionsUiState): Boolean = whe
     is InstitutionsLevel.Chairs -> state.chairs.isEmpty()
 }
 
+@Composable
 private fun InstitutionsLevel.emptyMessage(): String = when (this) {
-    is InstitutionsLevel.Universities -> "Nema univerziteta."
-    is InstitutionsLevel.Faculties -> "Nema fakulteta."
-    is InstitutionsLevel.Departments -> "Nema odseka."
-    is InstitutionsLevel.Chairs -> "Nema katedri."
+    is InstitutionsLevel.Universities -> stringResource(R.string.institutions_empty_universities)
+    is InstitutionsLevel.Faculties -> stringResource(R.string.institutions_empty_faculties)
+    is InstitutionsLevel.Departments -> stringResource(R.string.institutions_empty_departments)
+    is InstitutionsLevel.Chairs -> stringResource(R.string.institutions_empty_chairs)
 }
 
 @Composable
@@ -358,15 +363,15 @@ private fun FacultyList(
                     Text(faculty.shortName, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 IconButton(onClick = { pendingLogoTarget = faculty; pickMedia.launch("image/*") }) {
-                    Icon(Icons.Filled.Image, contentDescription = "Postavi logo", tint = AppColors.hero, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Filled.Image, contentDescription = stringResource(R.string.institutions_set_logo), tint = AppColors.hero, modifier = Modifier.size(20.dp))
                 }
                 if (faculty.logoUrl != null) {
                     IconButton(onClick = { onDeleteLogo(faculty) }) {
-                        Icon(Icons.Filled.HideImage, contentDescription = "Obriši logo", tint = AppColors.textSecondary, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Filled.HideImage, contentDescription = stringResource(R.string.institutions_delete_logo), tint = AppColors.textSecondary, modifier = Modifier.size(20.dp))
                     }
                 }
                 IconButton(onClick = { onDelete(faculty) }) {
-                    Icon(Icons.Filled.Delete, contentDescription = "Obriši", tint = AppColors.danger, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.institutions_delete_cd), tint = AppColors.danger, modifier = Modifier.size(20.dp))
                 }
                 Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = AppColors.textSecondary)
             }
@@ -428,7 +433,7 @@ private fun RowCard(title: String, subtitle: String?, onClick: () -> Unit, onDel
             if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, contentDescription = "Obriši", tint = AppColors.danger, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.institutions_delete_cd), tint = AppColors.danger, modifier = Modifier.size(20.dp))
         }
         Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = AppColors.textSecondary)
     }
@@ -450,7 +455,7 @@ private fun ArchivableRow(title: String, subtitle: String?, isActive: Boolean, o
             Text(title, style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Text(if (isActive) "Aktivno" else "Arhivirano", style = MaterialTheme.typography.labelSmall, color = AppColors.textSecondary, maxLines = 1)
+        Text(if (isActive) stringResource(R.string.institutions_status_active) else stringResource(R.string.institutions_status_archived), style = MaterialTheme.typography.labelSmall, color = AppColors.textSecondary, maxLines = 1)
         Spacer(Modifier.width(Spacing.sm))
         Switch(checked = isActive, onCheckedChange = onToggleActive, colors = adminSwitchColors())
     }
@@ -458,12 +463,12 @@ private fun ArchivableRow(title: String, subtitle: String?, isActive: Boolean, o
 
 @Composable
 private fun UniversityFormDialog(visible: Boolean, onDismiss: () -> Unit, error: String?, inProgress: Boolean, onSave: (String, String, String?) -> Unit) {
-    NameShortNameCityDialog(visible, "Novi univerzitet", onDismiss, error, inProgress, onSave)
+    NameShortNameCityDialog(visible, stringResource(R.string.institutions_new_university_title), onDismiss, error, inProgress, onSave)
 }
 
 @Composable
 private fun FacultyFormDialog(visible: Boolean, onDismiss: () -> Unit, error: String?, inProgress: Boolean, onSave: (String, String, String?) -> Unit) {
-    NameShortNameCityDialog(visible, "Novi fakultet", onDismiss, error, inProgress, onSave)
+    NameShortNameCityDialog(visible, stringResource(R.string.institutions_new_faculty_title), onDismiss, error, inProgress, onSave)
 }
 
 @Composable
@@ -480,15 +485,15 @@ private fun NameShortNameCityDialog(visible: Boolean, title: String, onDismiss: 
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.Filled.AccountBalance,
                 title = title,
-                subtitle = "Naziv, skraćenica i grad ustanove",
+                subtitle = stringResource(R.string.institutions_form_name_short_city_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
-            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Naziv") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.common_name_label)) }, leadingIcon = { Icon(Icons.Filled.AccountBalance, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text("Skraćeni naziv") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text(stringResource(R.string.institutions_short_name_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text("Grad (opciono)") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = city, onValueChange = { city = it }, label = { Text(stringResource(R.string.institutions_city_label)) }, leadingIcon = { Icon(Icons.Filled.LocationCity, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             if (error != null) {
                 Spacer(Modifier.height(Spacing.sm))
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
@@ -506,7 +511,7 @@ private fun NameShortNameCityDialog(visible: Boolean, title: String, onDismiss: 
                 } else {
                     Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -526,13 +531,13 @@ private fun NameFormDialog(visible: Boolean, title: String, onDismiss: () -> Uni
             rs.tapizlabs.lms.admin.ui.theme.SheetHeader(
                 icon = Icons.Filled.AccountBalance,
                 title = title,
-                subtitle = "Naziv i skraćenica jedinice",
+                subtitle = stringResource(R.string.institutions_form_name_short_subtitle),
 
             )
             Spacer(Modifier.height(16.dp))
-            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Naziv") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.common_name_label)) }, leadingIcon = { Icon(Icons.Filled.AccountBalance, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(Spacing.sm))
-            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text("Skraćeni naziv (opciono)") }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = shortName, onValueChange = { shortName = it }, label = { Text(stringResource(R.string.institutions_short_name_optional_label)) }, leadingIcon = { Icon(Icons.Filled.ShortText, contentDescription = null, tint = AppColors.textSecondary) }, shape = RoundedCornerShape(14.dp), colors = adminTextFieldColors(), modifier = Modifier.fillMaxWidth())
             if (error != null) {
                 Spacer(Modifier.height(Spacing.sm))
                 Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
@@ -550,7 +555,7 @@ private fun NameFormDialog(visible: Boolean, title: String, onDismiss: () -> Uni
                 } else {
                     Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Sačuvaj", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold)
                 }
             }
         }

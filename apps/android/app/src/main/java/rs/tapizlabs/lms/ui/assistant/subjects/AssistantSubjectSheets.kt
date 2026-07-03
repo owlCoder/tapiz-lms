@@ -15,11 +15,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.DriveFileRenameOutline
+import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -70,16 +75,27 @@ fun EditSubjectSheet(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassTextField(value = name, onValueChange = { name = it }, label = strings.assistantSubjectNameLabel)
-            GlassTextField(value = code, onValueChange = { code = it }, label = strings.assistantSubjectCodeLabel)
-            GlassTextField(value = year, onValueChange = { year = it }, label = strings.assistantSubjectYearLabel)
-            GlassTextField(value = smer, onValueChange = { smer = it }, label = strings.studyProgramLabel)
-            GlassTextField(
-                value = threshold,
-                onValueChange = { v -> threshold = v.filter { it.isDigit() } },
-                label = strings.assistantAbsenceThresholdLabel,
-                keyboardType = KeyboardType.Number,
-            )
+            LabeledField(strings.assistantSubjectNameLabel) {
+                GlassTextField(value = name, onValueChange = { name = it }, label = strings.assistantSubjectNameLabel, leadingIcon = Icons.AutoMirrored.Outlined.MenuBook)
+            }
+            LabeledField(strings.assistantSubjectCodeLabel) {
+                GlassTextField(value = code, onValueChange = { code = it }, label = strings.assistantSubjectCodeLabel, leadingIcon = Icons.Outlined.Tag)
+            }
+            LabeledField(strings.assistantSubjectYearLabel) {
+                GlassTextField(value = year, onValueChange = { year = it }, label = strings.assistantSubjectYearLabel, leadingIcon = Icons.Outlined.CalendarToday)
+            }
+            LabeledField(strings.studyProgramLabel) {
+                GlassTextField(value = smer, onValueChange = { smer = it }, label = strings.studyProgramLabel, leadingIcon = Icons.Outlined.School)
+            }
+            LabeledField(strings.assistantAbsenceThresholdLabel) {
+                GlassTextField(
+                    value = threshold,
+                    onValueChange = { v -> threshold = v.filter { it.isDigit() } },
+                    label = strings.assistantAbsenceThresholdLabel,
+                    keyboardType = KeyboardType.Number,
+                    leadingIcon = Icons.Outlined.Tag,
+                )
+            }
             GlassButton(
                 text = strings.actionSave,
                 icon = Icons.Outlined.Save,
@@ -215,15 +231,19 @@ fun RenameDocumentSheet(
         icon = Icons.Outlined.DriveFileRenameOutline,
     ) {
         var name by remember(current) { mutableStateOf(current) }
+        val fieldLabel = if (isFolder) strings.assistantFolderNameLabel else strings.assistantDocumentNameLabel
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = if (isFolder) strings.assistantFolderNameLabel else strings.assistantDocumentNameLabel,
-            )
+            LabeledField(fieldLabel) {
+                GlassTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = fieldLabel,
+                    leadingIcon = if (isFolder) Icons.Outlined.Folder else Icons.Outlined.Description,
+                )
+            }
             GlassButton(
                 text = strings.actionSave,
                 icon = Icons.Outlined.Save,
@@ -231,5 +251,14 @@ fun RenameDocumentSheet(
                 onClick = { onConfirm(name.trim()) },
             )
         }
+    }
+}
+
+/** Small caption above a field so its purpose stays visible once the user has typed content. */
+@Composable
+private fun LabeledField(label: String, field: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted)
+        field()
     }
 }

@@ -3,7 +3,7 @@
     <!-- Dark canvas (matches AdminColors.canvasDark). -->
     <color name="window_background">#0A0A0F</color>
 
-    <!-- Dark splash: near-black canvas + indigo glyph (matches AdminDarkColors.hero). -->
+    <!-- Dark splash: near-black canvas + cyan glyph (matches AdminDarkColors.hero). -->
     <color name="splash_background">#0A0A0F</color>
-    <color name="splash_glyph">#6366F1</color>
+    <color name="splash_glyph">#22D3EE</color>
 </resources>
