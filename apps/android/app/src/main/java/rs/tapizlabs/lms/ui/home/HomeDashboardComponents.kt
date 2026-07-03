@@ -89,7 +89,7 @@ internal fun OverviewCard(attended: Int, sessions: Int, subjects: Int) {
             Icon(
                 Icons.Outlined.CheckCircle,
                 contentDescription = null,
-                tint = c.primary.copy(alpha = 0.08f),
+                tint = c.primary.copy(alpha = if (c.isDark) 0.16f else 0.08f),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .offset(x = 16.dp, y = 18.dp)

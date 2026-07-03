@@ -102,7 +102,7 @@ internal fun QuickAction(
                 Icon(
                     icon,
                     contentDescription = null,
-                    tint = AppColors.primary.copy(alpha = 0.10f),
+                    tint = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.20f else 0.10f),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .offset(x = 16.dp, y = 12.dp)
