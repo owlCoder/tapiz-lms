@@ -98,7 +98,7 @@ private fun StudentScaffold(
     badgeVm: NotificationBadgeViewModel = hiltViewModel(),
 ) {
     val strings = LocalStrings.current
-    val studentTabs = remember { tabsFor(UserRole.Student) }
+    val studentTabs = tabsFor(UserRole.Student)
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val showBar = currentRoute in studentTabs.map { it.route }

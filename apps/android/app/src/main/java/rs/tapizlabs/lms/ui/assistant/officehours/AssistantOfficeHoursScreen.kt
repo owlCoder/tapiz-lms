@@ -18,7 +18,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.EventNote
+import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -68,6 +68,7 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 import java.time.Instant
@@ -84,6 +85,7 @@ fun AssistantOfficeHoursScreen(
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
+    val strings = LocalStrings.current
     var pendingDelete by remember { mutableStateOf<OfficeHoursSlot?>(null) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
@@ -109,7 +111,7 @@ fun AssistantOfficeHoursScreen(
                 when {
                     state.loading -> item { SkeletonList(count = 4) }
                     state.slots.isEmpty() -> item {
-                        EmptyState("Nema termina", "Zakaži prvi termin konsultacija dugmetom u zaglavlju.", icon = Icons.Outlined.EventNote)
+                        EmptyState(strings.assistantNoSlotsTitle, strings.assistantNoSlotsSubtitle, icon = Icons.AutoMirrored.Outlined.EventNote)
                     }
                     else -> items(state.slots, key = { it.id }) { slot ->
                         SlotCard(
@@ -130,8 +132,8 @@ fun AssistantOfficeHoursScreen(
             modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppTopBar(onBack = onBack, title = "Konsultacije", subtitle = "Termini i prijave", modifier = Modifier.weight(1f))
-            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = "Novi termin")
+            AppTopBar(onBack = onBack, title = strings.assistantOfficeHoursTitle, subtitle = strings.assistantOfficeHoursSubtitle, modifier = Modifier.weight(1f))
+            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewSlotTitle)
         }
     }
 
@@ -154,9 +156,9 @@ fun AssistantOfficeHoursScreen(
 
     DestructiveConfirmationOverlay(
         visible = pendingDelete != null,
-        title = "Obriši termin?",
-        message = "Ova radnja se ne može opozvati. Studenti koji su prijavljeni gube rezervaciju.",
-        confirmText = "Obriši",
+        title = strings.assistantDeleteSlotConfirmTitle,
+        message = strings.assistantDeleteSlotConfirmMessage,
+        confirmText = strings.actionDelete,
         onConfirm = { pendingDelete?.let { vm.delete(it) }; pendingDelete = null },
         onDismiss = { pendingDelete = null },
     )
@@ -171,6 +173,7 @@ private fun SlotCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -185,19 +188,19 @@ private fun SlotCard(
                         listOfNotNull(
                             subjectName,
                             slot.location.ifBlank { null },
-                        ).joinToString(" · ").ifBlank { "Bez predmeta" },
+                        ).joinToString(" · ").ifBlank { strings.assistantSlotNoSubjectLabel },
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.textMuted,
                         maxLines = 1,
                     )
                 }
-                CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = "Izmeni")
-                CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = "Obriši")
+                CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.actionEdit)
+                CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = strings.actionDelete)
             }
             Row(modifier = Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Groups, contentDescription = null, tint = AppColors.primary, modifier = Modifier.padding(end = 6.dp))
                 Text(
-                    "${slot.bookingCount}/${slot.maxBookings} prijavljeno",
+                    strings.assistantSlotBookedCountFormat(slot.bookingCount, slot.maxBookings),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (slot.isFull) AppColors.coral else AppColors.textSecondary,
                 )
@@ -223,7 +226,8 @@ private fun SlotFormSheet(
     onDismiss: () -> Unit,
     onSave: (SlotFormInput) -> Unit,
 ) {
-    SheetOverlay(visible = visible, title = if (editing != null) "Izmeni termin" else "Novi termin", onDismiss = onDismiss, heightFraction = null) {
+    val strings = LocalStrings.current
+    SheetOverlay(visible = visible, title = if (editing != null) strings.assistantEditSlotTitle else strings.assistantNewSlotTitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.CalendarMonth) {
         var subject by remember(editing?.id) { mutableStateOf(subjects.firstOrNull { it.id == editing?.subjectId }) }
         var startsAt by remember(editing?.id) { mutableStateOf<OffsetDateTime?>(editing?.startsAt?.let(::parseIso)) }
         var endsAt by remember(editing?.id) { mutableStateOf<OffsetDateTime?>(editing?.endsAt?.let(::parseIso)) }
@@ -242,32 +246,32 @@ private fun SlotFormSheet(
                 selected = subject,
                 onSelect = { subject = it },
                 label = { it.name },
-                placeholder = "Predmet (opciono)",
+                placeholder = strings.assistantSubjectOptionalPlaceholder,
             )
             GlassGhostButton(
-                text = startsAt?.let(::formatPickerLabel) ?: "Izaberi početak",
+                text = startsAt?.let(::formatPickerLabel) ?: strings.assistantSlotPickStartPlaceholder,
                 icon = Icons.Outlined.CalendarMonth,
                 onClick = { pickingStart = true },
             )
             GlassGhostButton(
-                text = endsAt?.let(::formatPickerLabel) ?: "Izaberi kraj",
+                text = endsAt?.let(::formatPickerLabel) ?: strings.assistantSlotPickEndPlaceholder,
                 icon = Icons.Outlined.CalendarMonth,
                 onClick = { pickingEnd = true },
             )
-            GlassTextField(value = location, onValueChange = { location = it }, label = "Lokacija")
+            GlassTextField(value = location, onValueChange = { location = it }, label = strings.assistantSlotLocationLabel)
             GlassTextField(
                 value = maxBookings,
                 onValueChange = { v -> maxBookings = v.filter { it.isDigit() } },
-                label = "Maksimalan broj prijava",
+                label = strings.assistantSlotMaxBookingsLabel,
             )
-            GlassTextField(value = notes, onValueChange = { notes = it }, label = "Napomena (opciono)")
+            GlassTextField(value = notes, onValueChange = { notes = it }, label = strings.assistantSlotNotesLabel)
             error?.let { ErrorBanner(it) }
             GlassButton(
-                text = "Sačuvaj",
+                text = strings.actionSave,
                 icon = Icons.Outlined.Save,
                 enabled = startsAt != null && endsAt != null && !busy,
                 loading = busy,
-                loadingText = "Čuvanje…",
+                loadingText = strings.savingLabel,
                 onClick = {
                     val s = startsAt ?: return@GlassButton
                     val e = endsAt ?: return@GlassButton
@@ -310,6 +314,7 @@ private fun DateTimePickerDialog(
     onDismiss: () -> Unit,
     onConfirm: (OffsetDateTime) -> Unit,
 ) {
+    val strings = LocalStrings.current
     var pickedDate by remember { mutableStateOf<LocalDate?>(null) }
     val zone = ZoneId.systemDefault()
     val datePickerState = rememberDatePickerState(
@@ -323,9 +328,9 @@ private fun DateTimePickerDialog(
                 TextButton(onClick = {
                     val millis = datePickerState.selectedDateMillis ?: return@TextButton
                     pickedDate = Instant.ofEpochMilli(millis).atZone(ZoneId.of("UTC")).toLocalDate()
-                }) { Text("Dalje") }
+                }) { Text(strings.actionNext) }
             },
-            dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(strings.actionCancel) } },
         ) {
             DatePicker(state = datePickerState)
         }
@@ -334,16 +339,16 @@ private fun DateTimePickerDialog(
         val timePickerState = rememberTimePickerState(initialHour = initialTime.hour, initialMinute = initialTime.minute, is24Hour = true)
         AlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text("Izaberi vreme") },
+            title = { Text(strings.timePickerTitle) },
             text = { TimePicker(state = timePickerState) },
             confirmButton = {
                 TextButton(onClick = {
                     val date = pickedDate ?: return@TextButton
                     val time = LocalTime.of(timePickerState.hour, timePickerState.minute)
                     onConfirm(date.atTime(time).atZone(zone).toOffsetDateTime())
-                }) { Text("Potvrdi") }
+                }) { Text(strings.actionConfirm) }
             },
-            dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(strings.actionCancel) } },
         )
     }
 }
@@ -355,11 +360,12 @@ private fun BookingsSheet(
     loading: Boolean,
     onDismiss: () -> Unit,
 ) {
-    SheetOverlay(visible = slot != null, title = "Prijave", onDismiss = onDismiss, heightFraction = 0.7f) {
+    val strings = LocalStrings.current
+    SheetOverlay(visible = slot != null, title = strings.assistantBookingsSheetTitle, onDismiss = onDismiss, heightFraction = 0.7f, icon = Icons.Outlined.Groups) {
         Box(Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 420.dp).padding(horizontal = 20.dp)) {
             when {
                 loading -> SkeletonLines(lines = 4, modifier = Modifier.padding(vertical = 8.dp))
-                bookings.isEmpty() -> EmptyState("Nema prijava", "Niko se još nije prijavio za ovaj termin.", icon = Icons.Outlined.Groups)
+                bookings.isEmpty() -> EmptyState(strings.assistantNoBookingsTitle, strings.assistantNoBookingsSubtitle, icon = Icons.Outlined.Groups)
                 else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(bookings, key = { it.id }) { booking -> BookingRow(booking) }
                 }
@@ -370,13 +376,14 @@ private fun BookingsSheet(
 
 @Composable
 private fun BookingRow(booking: OfficeHoursBooking) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column {
             Text(
                 listOfNotNull(
                     booking.indexNumber?.let { "#$it" },
                     booking.smer?.ifBlank { null },
-                ).joinToString(" · ").ifBlank { "Student #${booking.studentId}" },
+                ).joinToString(" · ").ifBlank { strings.assistantBookingStudentFallbackFormat(booking.studentId) },
                 style = MaterialTheme.typography.titleMedium,
                 color = AppColors.textPrimary,
             )

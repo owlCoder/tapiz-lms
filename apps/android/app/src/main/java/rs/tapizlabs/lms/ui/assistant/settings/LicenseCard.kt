@@ -30,6 +30,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.gating.planLabel
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /** Effective license status, derived once from [Entitlements] (web parity). */
@@ -49,6 +50,7 @@ private fun effectiveStatus(entitlements: Entitlements): String {
 fun LicenseSummaryCard(entitlements: Entitlements, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val snapshot = entitlements.snapshot
     val status = effectiveStatus(entitlements)
+    val strings = LocalStrings.current
     GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -56,14 +58,14 @@ fun LicenseSummaryCard(entitlements: Entitlements, onClick: () -> Unit, modifier
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(planLabel(entitlements.plan) + " plan", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                Text("Detalji licence", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                Text(strings.licensePlanFormat(planLabel(entitlements.plan)), style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
+                Text(strings.licenseDetailsLabel, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             if (snapshot?.isTrial == true) {
-                StatusChip("Probni", ChipTone.Info)
+                StatusChip(strings.licenseTrialBadge, ChipTone.Info)
                 Spacer(Modifier.size(8.dp))
             }
-            StatusChip(statusLabel(status), statusTone(status))
+            StatusChip(statusLabel(status, strings), statusTone(status))
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
@@ -81,8 +83,9 @@ fun LicenseDetailOverlay(entitlements: Entitlements, visible: Boolean, onDismiss
     val features = rs.tapizlabs.lms.ui.gating.PlanMarketing.featuresFor(entitlements.plan)
     val status = effectiveStatus(entitlements)
     val expiresIso = snapshot?.licenseExpiresAt ?: entitlements.planExpiresAt
+    val strings = LocalStrings.current
 
-    SheetOverlay(visible = visible, title = "Licenca", onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(visible = visible, title = strings.sectionLicense, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.WorkspacePremium) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -93,28 +96,28 @@ fun LicenseDetailOverlay(entitlements: Entitlements, visible: Boolean, onDismiss
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
                 Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                    Text(planLabel(entitlements.plan) + " plan", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
+                    Text(strings.licensePlanFormat(planLabel(entitlements.plan)), style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
                 }
-                if (snapshot?.isTrial == true) StatusChip("Probni", ChipTone.Info)
+                if (snapshot?.isTrial == true) StatusChip(strings.licenseTrialBadge, ChipTone.Info)
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-                StatusChip(statusLabel(status), statusTone(status))
+                StatusChip(statusLabel(status, strings), statusTone(status))
                 val expires = expiresIso?.let { DateFormat.date(it) }?.takeIf { it.isNotBlank() }
                 if (expires != null) {
                     Spacer(Modifier.size(8.dp))
-                    Text("važi do $expires", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                    Text(strings.licenseValidUntilFormat(expires), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                 }
             }
             snapshot?.graceUntil?.let { grace ->
                 Text(
-                    "Grejs period do ${DateFormat.date(grace)}",
+                    strings.licenseGraceUntilFormat(DateFormat.date(grace)),
                     style = MaterialTheme.typography.bodySmall,
                     color = AppColors.coral,
                 )
             }
 
-            Text("Uključeno", style = MaterialTheme.typography.titleSmall, color = AppColors.textSecondary, fontWeight = FontWeight.SemiBold)
+            Text(strings.licenseIncludedLabel, style = MaterialTheme.typography.titleSmall, color = AppColors.textSecondary, fontWeight = FontWeight.SemiBold)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 features.forEach { FeatureRow(it) }
             }
@@ -136,13 +139,13 @@ private fun FeatureRow(label: String) {
     }
 }
 
-private fun statusLabel(status: String): String = when (status) {
-    "active" -> "Aktivna"
-    "expired" -> "Istekla"
-    "revoked" -> "Opozvana"
-    "deactivated" -> "Deaktivirana"
-    "unused" -> "Neiskorišćena"
-    else -> "Nema licence"
+private fun statusLabel(status: String, strings: rs.tapizlabs.lms.ui.i18n.Strings): String = when (status) {
+    "active" -> strings.licenseStatusActive
+    "expired" -> strings.licenseStatusExpired
+    "revoked" -> strings.licenseStatusRevoked
+    "deactivated" -> strings.licenseStatusDeactivated
+    "unused" -> strings.licenseUnusedLabel
+    else -> strings.licenseNoneLabel
 }
 
 private fun statusTone(status: String): ChipTone = when (status) {

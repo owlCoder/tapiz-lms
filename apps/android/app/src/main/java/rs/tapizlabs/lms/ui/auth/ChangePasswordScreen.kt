@@ -73,7 +73,7 @@ fun ChangePasswordOverlay(
         }
     }
 
-    SheetOverlay(visible = visible, title = strings.changePasswordTitle, onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(visible = visible, title = strings.changePasswordTitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.Lock) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -91,9 +91,9 @@ fun ChangePasswordOverlay(
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textMuted,
                         )
-                        GlassTextField(current, { current = it; vm.clearError() }, strings.currentPasswordLabel, isPassword = true)
-                        GlassTextField(newPass, { newPass = it; vm.clearError() }, strings.newPasswordLabel, isPassword = true)
-                        GlassTextField(confirm, { confirm = it; vm.clearError() }, strings.confirmNewPasswordLabel, isPassword = true)
+                        GlassTextField(current, { current = it; vm.clearError() }, strings.currentPasswordLabel, isPassword = true, leadingIcon = Icons.Outlined.Lock)
+                        GlassTextField(newPass, { newPass = it; vm.clearError() }, strings.newPasswordLabel, isPassword = true, leadingIcon = Icons.Outlined.Lock)
+                        GlassTextField(confirm, { confirm = it; vm.clearError() }, strings.confirmNewPasswordLabel, isPassword = true, leadingIcon = Icons.Outlined.Lock)
                         state.error?.let { ErrorBanner(it) }
                         GlassButton(
                             text = strings.actionSavePassword,

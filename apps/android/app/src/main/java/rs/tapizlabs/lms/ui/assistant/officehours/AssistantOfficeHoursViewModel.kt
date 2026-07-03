@@ -15,6 +15,7 @@ import rs.tapizlabs.lms.data.model.SlotFormInput
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.AssistantSubjectsRepository
 import rs.tapizlabs.lms.data.repository.OfficeHoursRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class AssistantOfficeHoursUiState(
@@ -82,7 +83,7 @@ class AssistantOfficeHoursViewModel @Inject constructor(
                     _state.update {
                         it.copy(
                             busy = false, createOpen = false, editingSlot = null,
-                            message = if (editing != null) "Termin izmenjen" else "Termin kreiran",
+                            message = if (editing != null) CurrentStrings.value.assistantSlotEditedToast else CurrentStrings.value.assistantSlotCreatedToast,
                         )
                     }
                     fetchSlots()
@@ -96,7 +97,7 @@ class AssistantOfficeHoursViewModel @Inject constructor(
         _state.update { s -> s.copy(slots = s.slots.filterNot { it.id == slot.id }) }
         viewModelScope.launch {
             if (repo.deleteSlot(slot.id) is Outcome.Failure) fetchSlots()
-            else _state.update { it.copy(message = "Termin obrisan") }
+            else _state.update { it.copy(message = CurrentStrings.value.assistantSlotDeletedToast) }
         }
     }
 

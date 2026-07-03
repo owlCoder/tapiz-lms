@@ -79,8 +79,19 @@ import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.Strings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
+
+/** Localized display label for a [SubjectTab]. */
+private fun subjectTabLabel(tab: SubjectTab, strings: Strings): String = when (tab) {
+    SubjectTab.Termini -> strings.subjectTabTermini
+    SubjectTab.Objave -> strings.subjectTabPosts
+    SubjectTab.Materijali -> strings.subjectTabMaterials
+    SubjectTab.Kvizovi -> strings.subjectTabQuizzes
+    SubjectTab.Forme -> strings.subjectTabForms
+    SubjectTab.Konsultacije -> strings.subjectTabOfficeHours
+}
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
 @Composable
@@ -92,6 +103,7 @@ internal fun SubjectTabBar(
     onSelect: (SubjectTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = LocalStrings.current
     val tabs = SubjectTab.entries.filter {
         when (it) {
             SubjectTab.Kvizovi -> showQuizzes
@@ -137,9 +149,10 @@ internal fun SubjectTabBar(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val tabLabel = subjectTabLabel(t, strings)
                 Icon(
                     t.icon,
-                    contentDescription = t.label,
+                    contentDescription = tabLabel,
                     tint = content,
                     modifier = Modifier.size(16.dp),
                 )
@@ -147,7 +160,7 @@ internal fun SubjectTabBar(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Spacer(Modifier.size(6.dp))
                         Text(
-                            t.label,
+                            tabLabel,
                             style = MaterialTheme.typography.labelSmall,
                             color = content,
                             fontWeight = FontWeight.SemiBold,
@@ -205,10 +218,14 @@ internal fun TerminControls(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             TerminStatus.entries.forEach { s ->
-                ToggleChip(s.label, s in statusFilters) { onToggleStatus(s) }
+                val label = when (s) {
+                    TerminStatus.Present -> strings.attendancePresent
+                    TerminStatus.Absent -> strings.attendanceAbsent
+                }
+                ToggleChip(label, s in statusFilters) { onToggleStatus(s) }
             }
             types.forEach { type ->
-                ToggleChip(type, type in typeFilters) { onToggleType(type) }
+                ToggleChip(strings.sessionTypeLabel(type), type in typeFilters) { onToggleType(type) }
             }
             if (anyActive) {
                 ToggleChip(strings.terminClearFilters, selected = false, isClear = true) { onClear() }

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
@@ -54,7 +53,7 @@ internal fun TotpVerifyScreen(vm: LoginViewModel) {
             onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) vm.onVerifyCodeChange(it) },
             label = { Text(stringResource(R.string.auth_totp_code_label)) },
             singleLine = true,
-            shape = RoundedCornerShape(16.dp),
+            shape = AuthFieldShape,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
             modifier = Modifier.fillMaxWidth(),
             colors = authTextFieldColors(),

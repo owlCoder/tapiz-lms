@@ -16,6 +16,7 @@ import rs.tapizlabs.lms.data.model.QrSession
 import rs.tapizlabs.lms.data.model.StudentRef
 import rs.tapizlabs.lms.data.repository.AssistantAttendanceRepository
 import rs.tapizlabs.lms.data.repository.AssistantSubjectsRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class AttendanceUiState(
@@ -73,7 +74,7 @@ class AssistantAttendanceViewModel @Inject constructor(
 
     fun activeQrSessionId(): Int? = _state.value.activeQr?.sessionId
 
-    fun generate(sessionNumber: Int?, sessionType: String?) = mutate("QR generisan") {
+    fun generate(sessionNumber: Int?, sessionType: String?) = mutate(CurrentStrings.value.assistantQrGeneratedToast) {
         attendanceRepo.generateSession(subjectId, sessionNumber, sessionType).also {
             if (it is Outcome.Success) {
                 _state.update { s -> s.copy(activeQr = it.data) }
@@ -82,13 +83,13 @@ class AssistantAttendanceViewModel @Inject constructor(
         }
     }
 
-    fun rotate(sessionId: Int) = mutate("QR rotiran") {
+    fun rotate(sessionId: Int) = mutate(CurrentStrings.value.assistantQrRotatedToast) {
         attendanceRepo.rotateSession(subjectId, sessionId).also {
             if (it is Outcome.Success) _state.update { s -> s.copy(activeQr = it.data) }
         }
     }
 
-    fun invalidate(sessionId: Int) = mutate("Sesija deaktivirana") {
+    fun invalidate(sessionId: Int) = mutate(CurrentStrings.value.assistantSessionDeactivatedToast) {
         attendanceRepo.invalidateSession(subjectId, sessionId).also {
             if (it is Outcome.Success) {
                 _state.update { s -> if (s.activeQr?.sessionId == sessionId) s.copy(activeQr = null) else s }
@@ -172,7 +173,7 @@ class AssistantAttendanceViewModel @Inject constructor(
         viewModelScope.launch {
             attendanceMutex.withLock {
                 when (val r = attendanceRepo.markBulk(subjectId, sessionId, ids)) {
-                    is Outcome.Success -> _state.update { it.copy(busy = false, message = "Svi označeni kao prisutni") }
+                    is Outcome.Success -> _state.update { it.copy(busy = false, message = CurrentStrings.value.assistantAllMarkedPresentToast) }
                     is Outcome.Failure -> _state.update { it.copy(busy = false, error = r.message) }
                 }
                 reconcilePresent(sessionId)

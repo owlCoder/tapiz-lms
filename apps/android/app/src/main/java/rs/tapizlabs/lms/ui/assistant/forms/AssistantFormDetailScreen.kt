@@ -57,6 +57,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @Composable
@@ -68,6 +69,7 @@ fun AssistantFormDetailScreen(
 ) {
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     // 0 = Odgovori (raw responses, default), 1 = Statistika (aggregates).
     var tab by rememberSaveable(formId) { mutableIntStateOf(0) }
 
@@ -90,8 +92,8 @@ fun AssistantFormDetailScreen(
             } else if (state.locked) {
                 item {
                     EmptyState(
-                        "Forme nisu u tvom planu",
-                        "Nadogradnja se obavlja na tapiz.site.",
+                        strings.assistantFormsLockedTitle,
+                        strings.assistantFormsLockedSubtitle,
                         icon = Icons.Outlined.Lock,
                     )
                 }
@@ -99,8 +101,8 @@ fun AssistantFormDetailScreen(
                 item {
                     SegmentedTabs(
                         tabs = listOf(
-                            SegmentTab("Odgovori", Icons.AutoMirrored.Outlined.ListAlt, count = state.responseCount),
-                            SegmentTab("Statistika", Icons.Outlined.BarChart),
+                            SegmentTab(strings.assistantFormTabResponses, Icons.AutoMirrored.Outlined.ListAlt, count = state.responseCount),
+                            SegmentTab(strings.assistantFormTabStats, Icons.Outlined.BarChart),
                         ),
                         selectedIndex = tab,
                         onSelect = { tab = it },
@@ -112,7 +114,7 @@ fun AssistantFormDetailScreen(
                     val questions = state.responses?.questions.orEmpty()
                     val responses = state.responses?.responses.orEmpty()
                     if (responses.isEmpty()) {
-                        item { EmptyState("Nema odgovora", "Odgovori će se pojaviti kada studenti popune formu.", icon = Icons.Outlined.Inbox) }
+                        item { EmptyState(strings.assistantFormNoResponsesTitle, strings.assistantFormNoResponsesSubtitle, icon = Icons.Outlined.Inbox) }
                     } else {
                         itemsIndexed(responses, key = { _, r -> r.id }) { i, r ->
                             ResponseCard(index = i, response = r, questions = questions)
@@ -121,7 +123,7 @@ fun AssistantFormDetailScreen(
                 } else {
                     val stats = state.stats?.questions.orEmpty()
                     if (stats.isEmpty()) {
-                        item { EmptyState("Nema odgovora", "Statistika će se pojaviti kada stignu odgovori.", icon = Icons.AutoMirrored.Outlined.Assignment) }
+                        item { EmptyState(strings.assistantFormNoResponsesTitle, strings.assistantFormNoStatsSubtitle, icon = Icons.AutoMirrored.Outlined.Assignment) }
                     } else {
                         items(stats, key = { it.id }) { q -> QuestionStatCard(q) }
                     }
@@ -133,7 +135,7 @@ fun AssistantFormDetailScreen(
         AppTopBar(
             onBack = onBack,
             title = state.form?.title ?: formTitle,
-            subtitle = if (tab == 0) "Odgovori" else "Statistika",
+            subtitle = if (tab == 0) strings.assistantFormTabResponses else strings.assistantFormTabStats,
             insetTop = true,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
@@ -143,10 +145,11 @@ fun AssistantFormDetailScreen(
 /** One submitted response: every question with this student's answer. */
 @Composable
 private fun ResponseCard(index: Int, response: FormResponse, questions: List<FormQuestion>) {
+    val strings = LocalStrings.current
     GlassCard(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Odgovor #${index + 1}", style = MaterialTheme.typography.titleSmall, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text(strings.assistantFormResponseNumberFormat(index + 1), style = MaterialTheme.typography.titleSmall, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 response.submittedAt?.let { Text(DateFormat.dateTime(it), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted) }
             }
             questions.forEach { q ->
@@ -154,7 +157,7 @@ private fun ResponseCard(index: Int, response: FormResponse, questions: List<For
                     Text(q.label, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold)
                     val values = answerStrings(response.answers[q.id.toString()])
                     if (values.isEmpty()) {
-                        Text("Bez odgovora", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                        Text(strings.formNoAnswer, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                     } else {
                         Text(values.joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary)
                     }
@@ -174,10 +177,11 @@ private fun answerStrings(value: JsonElement?): List<String> = when (value) {
 
 @Composable
 private fun QuestionStatCard(q: FormQuestionStat) {
+    val strings = LocalStrings.current
     GlassCard(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(q.text, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-            Text("${q.totalResponses} odgovora", style = MaterialTheme.typography.bodySmall, color = AppColors.textMuted)
+            Text(strings.assistantFormResponsesCountFormat(q.totalResponses), style = MaterialTheme.typography.bodySmall, color = AppColors.textMuted)
 
             val options = q.options
             val answers = q.answers
@@ -194,7 +198,7 @@ private fun QuestionStatCard(q: FormQuestionStat) {
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                     ) { Text(ans, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary) }
                 }
-                else -> Text("Nema odgovora", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                else -> Text(strings.assistantFormNoResponsesTitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
         }
     }

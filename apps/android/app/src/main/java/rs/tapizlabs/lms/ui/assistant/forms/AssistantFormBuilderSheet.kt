@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Delete
@@ -55,6 +56,8 @@ import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SkeletonLines
 import rs.tapizlabs.lms.ui.components.SheetOverlay
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.Strings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import java.time.Instant
 import java.time.LocalDate
@@ -65,11 +68,11 @@ import java.time.ZoneId
 /** Question types the mobile builder offers — mirrors the web FormQuestionCard set. */
 private data class QuestionType(val value: String, val label: String)
 
-private val QUESTION_TYPES = listOf(
-    QuestionType("text", "Kratak odgovor"),
-    QuestionType("textarea", "Dugačak odgovor"),
-    QuestionType("number", "Broj"),
-    QuestionType("select", "Padajući izbor"),
+private fun questionTypes(strings: Strings) = listOf(
+    QuestionType("text", strings.assistantFormTypeText),
+    QuestionType("textarea", strings.assistantFormTypeTextarea),
+    QuestionType("number", strings.assistantFormTypeNumber),
+    QuestionType("select", strings.assistantFormTypeSelect),
 )
 
 private fun typeHasOptions(type: String) = type == "select"
@@ -100,11 +103,13 @@ fun FormBuilderSheet(
     onDismiss: () -> Unit,
     onSave: (FormInput) -> Unit,
 ) {
+    val strings = LocalStrings.current
     SheetOverlay(
         visible = visible,
-        title = if (editing != null) "Izmeni formu" else "Nova forma",
+        title = if (editing != null) strings.assistantFormEditTitle else strings.assistantNewFormTitle,
         onDismiss = onDismiss,
         heightFraction = null,
+        icon = Icons.AutoMirrored.Outlined.Assignment,
     ) {
         if (loadingDetail) {
             SkeletonLines(lines = 5, modifier = Modifier.padding(vertical = 8.dp))
@@ -140,8 +145,8 @@ fun FormBuilderSheet(
                 .padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassTextField(value = title, onValueChange = { title = it }, label = "Naziv forme")
-            GlassTextField(value = description, onValueChange = { description = it }, label = "Opis (opciono)")
+            GlassTextField(value = title, onValueChange = { title = it }, label = strings.assistantFormNameLabel)
+            GlassTextField(value = description, onValueChange = { description = it }, label = strings.assistantFormDescriptionLabel)
 
             if (editing == null) {
                 GlassDropdown(
@@ -149,22 +154,22 @@ fun FormBuilderSheet(
                     selected = subject,
                     onSelect = { subject = it },
                     label = { "${it.academicYear} ${it.name}".trim() },
-                    placeholder = "Predmet (opciono)",
+                    placeholder = strings.assistantSubjectOptionalPlaceholder,
                 )
             }
 
             GlassGhostButton(
-                text = openAt?.let(::formatPickerLabel) ?: "Otvori od (opciono)",
+                text = openAt?.let(::formatPickerLabel) ?: strings.assistantFormOpenFromPlaceholder,
                 icon = Icons.Outlined.CalendarMonth,
                 onClick = { pickingOpen = true },
             )
             GlassGhostButton(
-                text = closeAt?.let(::formatPickerLabel) ?: "Zatvori u (opciono)",
+                text = closeAt?.let(::formatPickerLabel) ?: strings.assistantFormCloseAtPlaceholder,
                 icon = Icons.Outlined.CalendarMonth,
                 onClick = { pickingClose = true },
             )
 
-            Text("Pitanja", style = MaterialTheme.typography.titleSmall, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+            Text(strings.assistantFormQuestionsHeader, style = MaterialTheme.typography.titleSmall, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
 
             questions.forEachIndexed { idx, q ->
                 QuestionEditor(
@@ -174,7 +179,7 @@ fun FormBuilderSheet(
             }
 
             GlassGhostButton(
-                text = "Dodaj pitanje",
+                text = strings.assistantFormAddQuestionAction,
                 icon = Icons.Outlined.Add,
                 onClick = { questions.add(QuestionDraft(null, "", "text", false, emptyList())) },
             )
@@ -182,13 +187,13 @@ fun FormBuilderSheet(
             (localError ?: error)?.let { ErrorBanner(it) }
 
             GlassButton(
-                text = "Sačuvaj",
+                text = strings.actionSave,
                 icon = Icons.Outlined.Save,
                 enabled = title.isNotBlank() && !busy,
                 loading = busy,
-                loadingText = "Čuvanje…",
+                loadingText = strings.savingLabel,
                 onClick = {
-                    localError = validate(title, questions)
+                    localError = validate(title, questions, strings)
                     if (localError != null) return@GlassButton
                     onSave(
                         FormInput(
@@ -225,22 +230,24 @@ fun FormBuilderSheet(
 
 @Composable
 private fun QuestionEditor(draft: QuestionDraft, onRemove: () -> Unit) {
+    val strings = LocalStrings.current
+    val types = remember(strings) { questionTypes(strings) }
     GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Pitanje", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                CircleIconButton(Icons.Outlined.Delete, onRemove, contentDescription = "Ukloni pitanje")
+                Text(strings.assistantFormQuestionLabel, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                CircleIconButton(Icons.Outlined.Delete, onRemove, contentDescription = strings.assistantFormRemoveQuestionDescription)
             }
-            GlassTextField(value = draft.label, onValueChange = { draft.label = it }, label = "Tekst pitanja")
+            GlassTextField(value = draft.label, onValueChange = { draft.label = it }, label = strings.assistantFormQuestionTextLabel)
             GlassDropdown(
-                options = QUESTION_TYPES,
-                selected = QUESTION_TYPES.firstOrNull { it.value == draft.type },
+                options = types,
+                selected = types.firstOrNull { it.value == draft.type },
                 onSelect = { draft.type = it.value },
                 label = { it.label },
-                placeholder = "Tip pitanja",
+                placeholder = strings.assistantFormQuestionTypePlaceholder,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Obavezno", style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, modifier = Modifier.weight(1f))
+                Text(strings.assistantFormRequiredLabel, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, modifier = Modifier.weight(1f))
                 Switch(
                     checked = draft.required,
                     onCheckedChange = { draft.required = it },
@@ -252,31 +259,31 @@ private fun QuestionEditor(draft: QuestionDraft, onRemove: () -> Unit) {
             }
 
             if (typeHasOptions(draft.type)) {
-                Text("Opcije", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold)
+                Text(strings.assistantFormOptionsHeader, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold)
                 draft.options.forEachIndexed { i, opt ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         GlassTextField(
                             value = opt,
                             onValueChange = { draft.options[i] = it },
-                            label = "Opcija ${i + 1}",
+                            label = strings.assistantFormOptionNumberFormat(i + 1),
                             modifier = Modifier.weight(1f),
                         )
                         Box(modifier = Modifier.size(8.dp))
-                        CircleIconButton(Icons.Outlined.Delete, { draft.options.removeAt(i) }, contentDescription = "Ukloni opciju")
+                        CircleIconButton(Icons.Outlined.Delete, { draft.options.removeAt(i) }, contentDescription = strings.assistantFormRemoveOptionDescription)
                     }
                 }
-                GlassGhostButton(text = "Dodaj opciju", icon = Icons.Outlined.Add, onClick = { draft.options.add("") })
+                GlassGhostButton(text = strings.assistantFormAddOptionAction, icon = Icons.Outlined.Add, onClick = { draft.options.add("") })
             }
         }
     }
 }
 
 /** Builder-side validation, mirrors the web FormBuilder rules. Returns an error or null. */
-private fun validate(title: String, questions: List<QuestionDraft>): String? {
-    if (title.isBlank()) return "Naziv forme je obavezan."
-    if (questions.any { it.label.isBlank() }) return "Svako pitanje mora imati tekst."
+private fun validate(title: String, questions: List<QuestionDraft>, strings: Strings): String? {
+    if (title.isBlank()) return strings.assistantFormTitleRequiredError
+    if (questions.any { it.label.isBlank() }) return strings.assistantFormQuestionTextRequiredError
     if (questions.any { typeHasOptions(it.type) && it.options.none { o -> o.isNotBlank() } }) {
-        return "Pitanja sa izborom moraju imati bar jednu opciju."
+        return strings.assistantFormSelectNeedsOptionError
     }
     return null
 }
@@ -289,6 +296,7 @@ private fun DateTimePickerDialog(
     onDismiss: () -> Unit,
     onConfirm: (OffsetDateTime) -> Unit,
 ) {
+    val strings = LocalStrings.current
     var pickedDate by remember { mutableStateOf<LocalDate?>(null) }
     val zone = ZoneId.systemDefault()
     val datePickerState = rememberDatePickerState(
@@ -302,9 +310,9 @@ private fun DateTimePickerDialog(
                 TextButton(onClick = {
                     val millis = datePickerState.selectedDateMillis ?: return@TextButton
                     pickedDate = Instant.ofEpochMilli(millis).atZone(ZoneId.of("UTC")).toLocalDate()
-                }) { Text("Dalje") }
+                }) { Text(strings.actionNext) }
             },
-            dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(strings.actionCancel) } },
         ) {
             DatePicker(state = datePickerState)
         }
@@ -313,16 +321,16 @@ private fun DateTimePickerDialog(
         val timePickerState = rememberTimePickerState(initialHour = initialTime.hour, initialMinute = initialTime.minute, is24Hour = true)
         AlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text("Izaberi vreme") },
+            title = { Text(strings.timePickerTitle) },
             text = { TimePicker(state = timePickerState) },
             confirmButton = {
                 TextButton(onClick = {
                     val date = pickedDate ?: return@TextButton
                     val time = LocalTime.of(timePickerState.hour, timePickerState.minute)
                     onConfirm(date.atTime(time).atZone(zone).toOffsetDateTime())
-                }) { Text("Potvrdi") }
+                }) { Text(strings.actionConfirm) }
             },
-            dismissButton = { TextButton(onClick = onDismiss) { Text("Otkaži") } },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(strings.actionCancel) } },
         )
     }
 }

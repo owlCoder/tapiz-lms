@@ -6,6 +6,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import retrofit2.HttpException
 import rs.tapizlabs.lms.BuildConfig
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import java.io.IOException
 
 /** Lightweight result type so the UI never deals with raw exceptions. */
@@ -36,20 +37,24 @@ private val errorJson = Json { ignoreUnknownKeys = true }
  * still never leak server-side prose to the student.
  */
 suspend fun <T> apiCall(
-    unauthorizedMessage: String = "Sesija je istekla. Prijavi se ponovo.",
+    unauthorizedMessage: String? = null,
     block: suspend () -> T,
 ): Outcome<T> = try {
     Outcome.Success(block())
 } catch (e: HttpException) {
-    Outcome.Failure(extractApiError(e, e.code()) ?: defaultHttpMessage(e.code(), unauthorizedMessage), e.code())
+    val strings = CurrentStrings.value
+    Outcome.Failure(
+        extractApiError(e, e.code()) ?: defaultHttpMessage(e.code(), unauthorizedMessage ?: strings.errorSessionExpired),
+        e.code(),
+    )
 } catch (e: IOException) {
-    Outcome.Failure("Nema veze sa serverom. Proveri internet konekciju.")
+    Outcome.Failure(CurrentStrings.value.errorNoConnection)
 } catch (e: Exception) {
     // Unexpected (e.g. a serialization mismatch) — the student sees a generic
     // message, but in debug we surface the real cause so it isn't silent. Guarded
     // so it never affects production output or breaks JVM unit tests (Log is a stub).
     if (BuildConfig.DEBUG) runCatching { Log.w("apiCall", "Unexpected error", e) }
-    Outcome.Failure("Došlo je do neočekivane greške. Pokušaj ponovo.")
+    Outcome.Failure(CurrentStrings.value.errorUnexpectedGeneric)
 }
 
 private fun extractApiError(e: HttpException, status: Int): String? = try {
@@ -78,31 +83,37 @@ private fun extractApiError(e: HttpException, status: Int): String? = try {
  * Returns `null` for codes we don't translate, so the caller falls back to a
  * generic per-status message instead of the English dev-hint.
  */
-private fun friendlyForCode(code: String?): String? = when (code) {
-    "INVALID_CREDENTIALS" -> "Pogrešan email ili lozinka."
-    "USER_NOT_FOUND" -> "Nalog sa tim podacima ne postoji."
-    "INVALID_OR_EXPIRED_CODE" -> "Kod je netačan ili je istekao. Zatraži novi i pokušaj ponovo."
-    "INVALID_TOTP_CODE" -> "Kod nije ispravan — proveri da li je vreme na uređaju tačno."
-    "SETUP_SESSION_EXPIRED" -> "Sesija je istekla. Pokreni postupak ponovo."
-    "EMAIL_ALREADY_IN_USE" -> "Taj email je već u upotrebi."
-    "INDEX_ALREADY_REGISTERED" -> "Taj broj indeksa je već registrovan."
-    "EMAIL_DOMAIN_RESTRICTED" -> "Koristi svoj fakultetski email da bi se registrovao."
-    "PASSWORD_TOO_SHORT" -> "Lozinka mora imati najmanje 8 karaktera."
-    "INDEX_RANGE_INVALID" -> "Broj indeksa mora biti između 1 i 300."
-    "GROUP_RANGE_INVALID" -> "Broj grupe mora biti između 1 i 100."
-    "ENROLLMENT_YEAR_INVALID" -> "Godina upisa je van dozvoljenog opsega."
-    "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE" -> "Izabrani smer nije pronađen ili nije aktivan."
-    "INVALID_PASSWORD" -> "Pogrešna trenutna lozinka."
-    "INVALID_TOKEN", "INVALID_TOKEN_FOR_ACCOUNT" -> "Link nije važeći ili je istekao."
-    "SESSION_EXPIRED", "TOKEN_EXPIRED" -> "Sesija je istekla. Prijavi se ponovo."
-    "ACCESS_DENIED" -> "Nemaš pristup ovom resursu."
-    else -> null
+private fun friendlyForCode(code: String?): String? {
+    val strings = CurrentStrings.value
+    return when (code) {
+        "INVALID_CREDENTIALS" -> strings.errorInvalidCredentials
+        "USER_NOT_FOUND" -> strings.errorUserNotFound
+        "INVALID_OR_EXPIRED_CODE" -> strings.errorInvalidOrExpiredCode
+        "INVALID_TOTP_CODE" -> strings.errorInvalidTotpCode
+        "SETUP_SESSION_EXPIRED" -> strings.errorSetupSessionExpired
+        "EMAIL_ALREADY_IN_USE" -> strings.errorEmailAlreadyInUse
+        "INDEX_ALREADY_REGISTERED" -> strings.errorIndexAlreadyRegistered
+        "EMAIL_DOMAIN_RESTRICTED" -> strings.errorEmailDomainRestricted
+        "PASSWORD_TOO_SHORT" -> strings.errorPasswordTooShort
+        "INDEX_RANGE_INVALID" -> strings.errorIndexRangeInvalid
+        "GROUP_RANGE_INVALID" -> strings.errorGroupRangeInvalid
+        "ENROLLMENT_YEAR_INVALID" -> strings.errorEnrollmentYearInvalid
+        "SELECTED_PROGRAM_NOT_FOUND_OR_INACTIVE" -> strings.errorProgramNotFound
+        "INVALID_PASSWORD" -> strings.errorInvalidPassword
+        "INVALID_TOKEN", "INVALID_TOKEN_FOR_ACCOUNT" -> strings.errorInvalidToken
+        "SESSION_EXPIRED", "TOKEN_EXPIRED" -> strings.errorSessionExpired
+        "ACCESS_DENIED" -> strings.errorAccessDenied
+        else -> null
+    }
 }
 
-private fun defaultHttpMessage(code: Int, unauthorizedMessage: String): String = when (code) {
-    401 -> unauthorizedMessage
-    403 -> "Nemaš pristup ovom resursu."
-    404 -> "Traženi podatak ne postoji."
-    in 500..599 -> "Greška na serveru. Pokušaj ponovo."
-    else -> "Zahtev nije uspeo ($code)."
+private fun defaultHttpMessage(code: Int, unauthorizedMessage: String): String {
+    val strings = CurrentStrings.value
+    return when (code) {
+        401 -> unauthorizedMessage
+        403 -> strings.errorAccessDenied
+        404 -> strings.errorNotFoundGeneric
+        in 500..599 -> strings.errorServerGeneric
+        else -> strings.errorRequestFailedFormat(code)
+    }
 }

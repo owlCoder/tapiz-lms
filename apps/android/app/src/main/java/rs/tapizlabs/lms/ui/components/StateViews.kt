@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 @Composable
 fun LoadingState(modifier: Modifier = Modifier) {
@@ -142,7 +143,7 @@ fun OfflineBanner(modifier: Modifier = Modifier) {
         Icon(Icons.Outlined.CloudOff, contentDescription = null, tint = AppColors.coral, modifier = Modifier.size(16.dp))
         Spacer(Modifier.size(8.dp))
         Text(
-            "Nema internet veze",
+            LocalStrings.current.stateNoInternetConnection,
             color = AppColors.coral,
             style = MaterialTheme.typography.labelMedium,
         )

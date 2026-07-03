@@ -67,24 +67,24 @@ fun AssistantSettingsScreen(
         }
 
         // Account — QR login to tapiz.site, mirroring the student settings.
-        item { SectionHeader("Nalog", Icons.Outlined.AccountCircle) }
+        item { SectionHeader(strings.sectionAccount, Icons.Outlined.AccountCircle) }
         item {
             SettingsNavRow(
                 icon = Icons.Outlined.QrCodeScanner,
-                title = "Skeniraj QR kod za prijavu",
-                subtitle = "Prijavi se na drugi uređaj",
+                title = strings.scanQrLoginTitle,
+                subtitle = strings.scanQrLoginSubtitle,
                 onClick = onScanLogin,
             )
         }
 
         // License (assistant-only) — summary row; full details open in a sheet
         // (rendered by the scaffold so it gets the shared blurred backdrop).
-        item { SectionHeader("Licenca", Icons.Outlined.WorkspacePremium) }
+        item { SectionHeader(strings.sectionLicense, Icons.Outlined.WorkspacePremium) }
         item { LicenseSummaryCard(entitlements, onClick = onOpenLicense) }
 
         // More.
-        item { SectionHeader("Više", Icons.Outlined.Info) }
-        item { SettingsNavRow(Icons.Outlined.Info, "O aplikaciji", "Verzija i informacije", onOpenAbout) }
+        item { SectionHeader(strings.sectionMore, Icons.Outlined.Info) }
+        item { SettingsNavRow(Icons.Outlined.Info, strings.aboutAppTitle, strings.aboutAppSubtitle, onOpenAbout) }
     }
     }
 }

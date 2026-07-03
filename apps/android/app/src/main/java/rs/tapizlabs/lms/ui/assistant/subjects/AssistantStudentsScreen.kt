@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Grading
 import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -71,6 +72,7 @@ import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -89,6 +91,7 @@ fun AssistantStudentsScreen(
     vm: AssistantStudentsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     val toast = LocalToast.current
     var tab by remember { mutableIntStateOf(0) }
     var detail by remember { mutableStateOf<StudentRef?>(null) }
@@ -123,8 +126,8 @@ fun AssistantStudentsScreen(
             item {
                 SegmentedTabs(
                     tabs = listOf(
-                        SegmentTab("Upisani", Icons.Outlined.Group, state.enrolled.size),
-                        SegmentTab("Dostupni", Icons.Outlined.PersonSearch, state.availableTotal),
+                        SegmentTab(strings.assistantStudentsTabEnrolled, Icons.Outlined.Group, state.enrolled.size),
+                        SegmentTab(strings.assistantStudentsTabAvailable, Icons.Outlined.PersonSearch, state.availableTotal),
                     ),
                     selectedIndex = tab,
                     onSelect = { tab = it },
@@ -136,7 +139,7 @@ fun AssistantStudentsScreen(
                     InlineSearchField(
                         value = state.enrolledQuery,
                         onValueChange = vm::setEnrolledQuery,
-                        placeholder = "Pretraži upisane (ime ili indeks)",
+                        placeholder = strings.assistantSearchEnrolledPlaceholder,
                     )
                 }
                 // Sticky year-filter chips (only when more than one year is present).
@@ -149,10 +152,10 @@ fun AssistantStudentsScreen(
                 when {
                     state.loading -> item { SkeletonList(count = 5) }
                     state.enrolled.isEmpty() -> item {
-                        EmptyState("Nema upisanih", "Upiši studente sa kartice „Dostupni\".", icon = Icons.Outlined.Group)
+                        EmptyState(strings.assistantNoEnrolledTitle, strings.assistantNoEnrolledSubtitle, icon = Icons.Outlined.Group)
                     }
                     enrolled.isEmpty() -> item {
-                        EmptyState("Nema rezultata", "Nijedan upisani student ne odgovara pretrazi.", icon = Icons.Outlined.Group)
+                        EmptyState(strings.searchNoResultsTitle, strings.assistantNoResultsEnrolledSubtitle, icon = Icons.Outlined.Group)
                     }
                     else -> items(enrolled, key = { it.student.id }) { e ->
                         StudentRow(
@@ -173,13 +176,13 @@ fun AssistantStudentsScreen(
                     InlineSearchField(
                         value = state.availableQuery,
                         onValueChange = vm::setAvailableQuery,
-                        placeholder = "Pretraži dostupne (ime ili indeks)",
+                        placeholder = strings.assistantSearchAvailablePlaceholder,
                     )
                 }
                 when {
                     state.availableLoading -> item { SkeletonList(count = 5) }
                     state.available.isEmpty() -> item {
-                        EmptyState("Nema dostupnih", "Svi studenti su upisani ili nema rezultata pretrage.", icon = Icons.Outlined.PersonSearch)
+                        EmptyState(strings.assistantNoAvailableTitle, strings.assistantNoAvailableSubtitle, icon = Icons.Outlined.PersonSearch)
                     }
                     else -> {
                         items(state.available, key = { it.id }) { a ->
@@ -209,7 +212,7 @@ fun AssistantStudentsScreen(
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Studenti" }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { strings.assistantStudentsLabel }, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
       }
 
       // Per-student Poeni overlay (blurred backdrop above).
@@ -225,9 +228,9 @@ fun AssistantStudentsScreen(
       StudentDetailSheet(student = detail, onDismiss = { detail = null })
       DestructiveConfirmationOverlay(
           visible = pendingUnenroll != null,
-          title = "Ispiši studenta?",
-          message = pendingUnenroll?.let { "${it.fullName} će biti ispisan/a sa ovog predmeta." }.orEmpty(),
-          confirmText = "Ispiši",
+          title = strings.assistantUnenrollConfirmTitle,
+          message = pendingUnenroll?.let { strings.assistantUnenrollConfirmMessageFormat(it.fullName) }.orEmpty(),
+          confirmText = strings.assistantUnenrollAction,
           onDismiss = { pendingUnenroll = null },
           onConfirm = {
               pendingUnenroll?.let { vm.unenroll(it.id) }
@@ -243,7 +246,7 @@ private fun YearFilterChips(years: List<Int>, selected: Int?, onSelect: (Int?) -
     androidx.compose.foundation.lazy.LazyRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        item { FilterChip("Sve godine", active = selected == null, onClick = { onSelect(null) }) }
+        item { FilterChip(LocalStrings.current.assistantAllYearsChip, active = selected == null, onClick = { onSelect(null) }) }
         items(years, key = { it }) { y -> FilterChip(y.toString(), active = selected == y, onClick = { onSelect(y) }) }
     }
 }
@@ -325,7 +328,7 @@ private fun StudentRow(
                         .background(AppColors.accentSoft)
                         .clickableNoRipple { onScores() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.AutoMirrored.Outlined.Grading, contentDescription = "Poeni", tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
+                ) { Icon(Icons.AutoMirrored.Outlined.Grading, contentDescription = LocalStrings.current.assistantStudentScoresDescription, tint = AppColors.primary, modifier = Modifier.size(20.dp)) }
             }
             Spacer(Modifier.size(10.dp))
             Box(
@@ -343,7 +346,8 @@ private fun StudentRow(
 /** Read-only student detail sheet (blurred backdrop via SheetOverlay). */
 @Composable
 private fun StudentDetailSheet(student: StudentRef?, onDismiss: () -> Unit) {
-    SheetOverlay(visible = student != null, title = "Student", onDismiss = onDismiss, heightFraction = null) {
+    val strings = LocalStrings.current
+    SheetOverlay(visible = student != null, title = strings.studentDetailSheetTitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.Person) {
         if (student == null) return@SheetOverlay
         val initials = student.fullName.split(" ").mapNotNull { it.firstOrNull()?.uppercaseChar() }.take(2).joinToString("").ifBlank { "?" }
         Column(
@@ -364,10 +368,10 @@ private fun StudentDetailSheet(student: StudentRef?, onDismiss: () -> Unit) {
             Spacer(Modifier.height(16.dp))
             GlassCard(Modifier.fillMaxWidth()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DetailRow("Indeks", student.indexNumber.takeIf { it > 0 }?.toString() ?: "—")
-                    DetailRow("Smer", student.smer.ifBlank { "—" })
-                    DetailRow("Godina upisa", student.enrollmentYear.takeIf { it > 0 }?.toString() ?: "—")
-                    DetailRow("Grupa", student.grupa?.toString() ?: "—")
+                    DetailRow(strings.assistantStudentIndexLabel, student.indexNumber.takeIf { it > 0 }?.toString() ?: "—")
+                    DetailRow(strings.studyProgramLabel, student.smer.ifBlank { "—" })
+                    DetailRow(strings.enrollmentYearLabel, student.enrollmentYear.takeIf { it > 0 }?.toString() ?: "—")
+                    DetailRow(strings.profileGroupLabel, student.grupa?.toString() ?: "—")
                 }
             }
         }
@@ -396,8 +400,9 @@ private fun LoadMoreButton(loading: Boolean, onClick: () -> Unit) {
                 Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.size(6.dp))
+            val strings = LocalStrings.current
             Text(
-                if (loading) "Učitavam…" else "Učitaj još",
+                if (loading) strings.notificationsLoadingMoreLabel else strings.notificationsLoadMoreAction,
                 style = MaterialTheme.typography.labelMedium,
                 color = AppColors.primary,
             )

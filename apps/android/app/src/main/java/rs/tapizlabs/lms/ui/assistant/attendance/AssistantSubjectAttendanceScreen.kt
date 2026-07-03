@@ -60,6 +60,7 @@ import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.outlined.History
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @Composable
@@ -73,6 +74,7 @@ fun AssistantSubjectAttendanceScreen(
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
+    val strings = LocalStrings.current
     var generateOpen by remember { mutableStateOf(false) }
     var tab by remember { mutableStateOf(0) }   // 0 = active sessions, 1 = closed
     var query by remember { mutableStateOf("") }
@@ -131,8 +133,8 @@ fun AssistantSubjectAttendanceScreen(
             } else if (state.sessions.isEmpty()) {
                 item {
                     EmptyState(
-                        "Nema sesija",
-                        "Generiši QR dugmetom u zaglavlju da pokreneš prvu sesiju.",
+                        strings.assistantNoSessionsTitle,
+                        strings.assistantNoSessionsSubtitle,
                         icon = Icons.Outlined.QrCode2,
                     )
                 }
@@ -141,8 +143,8 @@ fun AssistantSubjectAttendanceScreen(
                 item {
                     SegmentedTabs(
                         tabs = listOf(
-                            SegmentTab("Aktivne", Icons.AutoMirrored.Outlined.EventNote, activeCount),
-                            SegmentTab("Zatvorene", Icons.Outlined.History, closedCount),
+                            SegmentTab(strings.assistantTabActive, Icons.AutoMirrored.Outlined.EventNote, activeCount),
+                            SegmentTab(strings.assistantTabClosed, Icons.Outlined.History, closedCount),
                         ),
                         selectedIndex = tab,
                         onSelect = { tab = it },
@@ -153,15 +155,15 @@ fun AssistantSubjectAttendanceScreen(
                         InlineSearchField(
                             value = query,
                             onValueChange = { query = it },
-                            placeholder = "Pretraži sesije (tip ili broj)",
+                            placeholder = strings.assistantSearchSessionsPlaceholder,
                         )
                     }
                 }
                 if (visible.isEmpty()) {
                     item {
                         EmptyState(
-                            if (query.isNotBlank()) "Nema rezultata" else if (tab == 0) "Nema aktivnih sesija" else "Nema zatvorenih sesija",
-                            if (query.isNotBlank()) "Nijedna sesija ne odgovara pretrazi." else "Sesije će se ovde pojaviti.",
+                            if (query.isNotBlank()) strings.searchNoResultsTitle else if (tab == 0) strings.assistantLiveSessionsEmptyTitle else strings.assistantNoClosedSessionsTitle,
+                            if (query.isNotBlank()) strings.assistantNoResultsSessionSubtitle else strings.assistantSessionsWillAppearHint,
                             icon = Icons.Outlined.QrCode2,
                         )
                     }
@@ -185,8 +187,8 @@ fun AssistantSubjectAttendanceScreen(
             modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { "Prisustvo" }, modifier = Modifier.weight(1f))
-            CircleIconButton(Icons.Outlined.Add, onClick = { generateOpen = true }, contentDescription = "Generiši QR")
+            AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { strings.navAttendanceTitle }, modifier = Modifier.weight(1f))
+            CircleIconButton(Icons.Outlined.Add, onClick = { generateOpen = true }, contentDescription = strings.assistantGenerateQrDescription)
         }
     }
 
@@ -227,6 +229,7 @@ private fun SessionCard(
     onInvalidate: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -238,26 +241,26 @@ private fun SessionCard(
                 }
                 Column(Modifier.padding(start = 12.dp).weight(1f)) {
                     Text(
-                        session.sessionType.ifBlank { "Sesija ${session.sessionNumber}" },
+                        session.sessionType.ifBlank { null }?.let { strings.sessionTypeLabel(it) } ?: strings.assistantSessionNumberFormat(session.sessionNumber),
                         style = MaterialTheme.typography.titleMedium,
                         color = AppColors.textPrimary,
                         maxLines = 1,
                     )
                     Text(
-                        "Sesija ${session.sessionNumber}",
+                        strings.assistantSessionNumberFormat(session.sessionNumber),
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.textMuted,
                     )
                 }
-                if (session.isLive) StatusChip("Aktivna", ChipTone.Success)
-                else StatusChip("Zatvorena", ChipTone.Muted)
+                if (session.isLive) StatusChip(strings.assistantStatusActive, ChipTone.Success)
+                else StatusChip(strings.assistantStatusClosed, ChipTone.Muted)
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SmallAction(Icons.Outlined.EditNote, "Prisustvo", AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onManual)
+                SmallAction(Icons.Outlined.EditNote, strings.assistantAttendanceAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onManual)
                 if (session.isLive) {
-                    SmallAction(Icons.Outlined.QrCode2, "Novi QR", AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onShowQr)
-                    SmallAction(Icons.Outlined.Close, "Zatvori", AppColors.coral, Modifier.weight(1f), enabled = !busy, onClick = onInvalidate)
+                    SmallAction(Icons.Outlined.QrCode2, strings.assistantNewQrAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onShowQr)
+                    SmallAction(Icons.Outlined.Close, strings.actionClose, AppColors.coral, Modifier.weight(1f), enabled = !busy, onClick = onInvalidate)
                 }
             }
         }

@@ -7,7 +7,10 @@ import androidx.compose.material.icons.outlined.Home
 import android.net.Uri
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
+import rs.tapizlabs.lms.ui.i18n.Strings
 
 object Routes {
     const val LOGIN = "login"
@@ -72,22 +75,26 @@ object Routes {
  */
 data class TabItem(val route: String, val label: String, val icon: ImageVector)
 
-/** The bottom-bar tabs shown for a given [UserRole]. */
-fun tabsFor(role: UserRole): List<TabItem> = when (role) {
-    UserRole.Student -> StudentTabs
-    UserRole.Assistant -> AssistantTabs
+/** The bottom-bar tabs shown for a given [UserRole], labeled from the active dictionary. */
+@Composable
+fun tabsFor(role: UserRole): List<TabItem> {
+    val strings = LocalStrings.current
+    return when (role) {
+        UserRole.Student -> studentTabs(strings)
+        UserRole.Assistant -> assistantTabs(strings)
+    }
 }
 
-private val StudentTabs = listOf(
-    TabItem(Routes.HOME, "Početna", Icons.Outlined.Home),
-    TabItem(Routes.SUBJECTS, "Predmeti", Icons.AutoMirrored.Outlined.MenuBook),
-    TabItem(Routes.ATTENDANCE, "Prisustvo", Icons.Outlined.CheckCircle),
-    TabItem(Routes.SETTINGS, "Postavke", Icons.Outlined.Settings),
+private fun studentTabs(strings: Strings) = listOf(
+    TabItem(Routes.HOME, strings.navHomeTab, Icons.Outlined.Home),
+    TabItem(Routes.SUBJECTS, strings.navSubjectsTab, Icons.AutoMirrored.Outlined.MenuBook),
+    TabItem(Routes.ATTENDANCE, strings.navAttendanceTitle, Icons.Outlined.CheckCircle),
+    TabItem(Routes.SETTINGS, strings.navSettingsTitle, Icons.Outlined.Settings),
 )
 
-private val AssistantTabs = listOf(
-    TabItem(Routes.A_DASHBOARD, "Pregled", Icons.Outlined.Home),
-    TabItem(Routes.A_SUBJECTS, "Predmeti", Icons.AutoMirrored.Outlined.MenuBook),
-    TabItem(Routes.A_ATTENDANCE, "Prisustvo", Icons.Outlined.QrCode2),
-    TabItem(Routes.A_SETTINGS, "Postavke", Icons.Outlined.Settings),
+private fun assistantTabs(strings: Strings) = listOf(
+    TabItem(Routes.A_DASHBOARD, strings.assistantDashboardTab, Icons.Outlined.Home),
+    TabItem(Routes.A_SUBJECTS, strings.navSubjectsTab, Icons.AutoMirrored.Outlined.MenuBook),
+    TabItem(Routes.A_ATTENDANCE, strings.navAttendanceTitle, Icons.Outlined.QrCode2),
+    TabItem(Routes.A_SETTINGS, strings.navSettingsTitle, Icons.Outlined.Settings),
 )

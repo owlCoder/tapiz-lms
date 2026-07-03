@@ -19,6 +19,7 @@ import rs.tapizlabs.lms.data.model.TwoFactorStatus
 import rs.tapizlabs.lms.data.model.StudentProfile
 import rs.tapizlabs.lms.data.model.Verify2faRequest
 import rs.tapizlabs.lms.data.remote.TapizApi
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import rs.tapizlms.sdk.generated.apis.AuthApi
 import rs.tapizlms.sdk.generated.models.AuthChangePasswordRequest as GeneratedChangePasswordRequest
 import rs.tapizlms.sdk.generated.models.AuthDeactivateStudentAccountRequest as GeneratedDeactivateAccountRequest
@@ -46,7 +47,7 @@ class AuthRepository @Inject constructor(
     val role: Flow<String?> = tokenStore.role
 
     suspend fun login(email: String, password: String): Outcome<LoginResponse> {
-        val result = apiCall(unauthorizedMessage = "Pogrešan email ili lozinka.") {
+        val result = apiCall(unauthorizedMessage = CurrentStrings.value.authUnauthorizedMessage) {
             api.login(LoginRequest(email.trim(), password))
         }
         if (result is Outcome.Success) persistSession(result.data)?.let { return it }
@@ -70,9 +71,9 @@ class AuthRepository @Inject constructor(
      */
     private suspend fun persistSession(data: LoginResponse): Outcome.Failure? {
         if (data.twoFactorRequired) return null // caller handles the 2FA step
-        val token = data.token ?: return Outcome.Failure("Nije dobijen token za prijavu.")
+        val token = data.token ?: return Outcome.Failure(CurrentStrings.value.authNoLoginTokenError)
         if (data.role != null && data.role !in SUPPORTED_ROLES) {
-            return Outcome.Failure("Ova aplikacija je za studente i asistente.")
+            return Outcome.Failure(CurrentStrings.value.authRoleNotSupportedError)
         }
         tokenStore.save(token, data.refreshToken, data.displayName, data.role)
         return null
@@ -159,7 +160,7 @@ class AuthRepository @Inject constructor(
 
     suspend fun refresh(): Outcome<LoginResponse> {
         val refreshToken = tokenStore.currentRefreshToken()
-            ?: return Outcome.Failure("Sesija je istekla. Prijavi se ponovo.", 401)
+            ?: return Outcome.Failure(CurrentStrings.value.errorSessionExpired, 401)
         val result = apiCall { api.refresh(RefreshSessionRequest(refreshToken)) }
         if (result is Outcome.Success) {
             result.data.token?.let { tokenStore.save(it, result.data.refreshToken, result.data.displayName, result.data.role) }

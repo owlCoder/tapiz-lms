@@ -1,5 +1,12 @@
 package rs.tapizlabs.lms.admin.ui.auth
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -14,28 +21,45 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -43,7 +67,6 @@ import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.theme.AdminAnimatedBackground
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
-import rs.tapizlabs.lms.admin.ui.theme.TapizAdminWordmark
 import rs.tapizlabs.lms.admin.ui.theme.TapizLogo
 
 /**
@@ -70,74 +93,183 @@ fun AuthScreen(onLoggedIn: () -> Unit, vm: LoginViewModel = hiltViewModel()) {
     }
 }
 
-/** Email + password credentials step. */
+private enum class LoginStep { Email, Password }
+
+/**
+ * Email + password credentials step — split into two sub-steps (email, then
+ * password) with a slide/fade transition between them, matching the Tapiz
+ * Boards login flow. No SSO or registration entry points here: this app is
+ * for existing super-admins only.
+ */
 @Composable
 private fun LoginScreen(vm: LoginViewModel) {
     val state by vm.uiState.collectAsStateWithLifecycle()
+    var step by rememberSaveable { mutableStateOf(LoginStep.Email) }
 
     AuthScaffold {
         Text(
             stringResource(R.string.auth_title),
-            style = MaterialTheme.typography.displayMedium,
+            style = MaterialTheme.typography.headlineMedium,
             color = AppColors.textPrimary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(Spacing.sm))
         Text(
             stringResource(R.string.auth_login_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
 
         Spacer(Modifier.height(Spacing.xl))
 
+        AnimatedContent(
+            targetState = step,
+            transitionSpec = {
+                val forward = targetState == LoginStep.Password
+                val dir = if (forward) 1 else -1
+                (slideInHorizontally(tween(220)) { it * dir } + fadeIn(tween(220)))
+                    .togetherWith(slideOutHorizontally(tween(160)) { -it * dir } + fadeOut(tween(160)))
+            },
+            label = "adminLoginStep",
+        ) { current ->
+            when (current) {
+                LoginStep.Email -> EmailStep(
+                    email = state.email,
+                    onEmailChange = vm::onEmailChange,
+                    error = state.error,
+                    onNext = {
+                        if (state.email.isNotBlank()) step = LoginStep.Password
+                    },
+                )
+                LoginStep.Password -> PasswordStep(
+                    email = state.email,
+                    password = state.password,
+                    onPasswordChange = vm::onPasswordChange,
+                    error = state.error,
+                    loading = state.isLoading,
+                    onBack = { step = LoginStep.Email },
+                    onSubmit = vm::login,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmailStep(
+    email: String,
+    onEmailChange: (String) -> Unit,
+    error: String?,
+    onNext: () -> Unit,
+) {
+    Column {
         OutlinedTextField(
-            value = state.email,
-            onValueChange = vm::onEmailChange,
+            value = email,
+            onValueChange = onEmailChange,
             label = { Text(stringResource(R.string.auth_email_label)) },
+            leadingIcon = {
+                Icon(Icons.Filled.Email, contentDescription = null, tint = AppColors.textSecondary)
+            },
             singleLine = true,
-            shape = RoundedCornerShape(16.dp),
+            shape = AuthFieldShape,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+            keyboardActions = KeyboardActions(onNext = { onNext() }),
             modifier = Modifier.fillMaxWidth(),
             colors = authTextFieldColors(),
         )
 
-        Spacer(Modifier.height(Spacing.md))
+        if (error != null) {
+            Spacer(Modifier.height(Spacing.md))
+            Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
+        }
 
+        Spacer(Modifier.height(Spacing.xl))
+
+        AuthPrimaryButton(
+            label = stringResource(R.string.auth_next),
+            onClick = onNext,
+            icon = Icons.AutoMirrored.Filled.ArrowForward,
+        )
+    }
+}
+
+@Composable
+private fun PasswordStep(
+    email: String,
+    password: String,
+    onPasswordChange: (String) -> Unit,
+    error: String?,
+    loading: Boolean,
+    onBack: () -> Unit,
+    onSubmit: () -> Unit,
+) {
+    Column {
+        Text(
+            email,
+            style = MaterialTheme.typography.bodySmall,
+            color = AppColors.textSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(Spacing.sm))
         OutlinedTextField(
-            value = state.password,
-            onValueChange = vm::onPasswordChange,
+            value = password,
+            onValueChange = onPasswordChange,
             label = { Text(stringResource(R.string.auth_password_label)) },
+            leadingIcon = {
+                Icon(Icons.Filled.Lock, contentDescription = null, tint = AppColors.textSecondary)
+            },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            shape = RoundedCornerShape(16.dp),
+            shape = AuthFieldShape,
+            enabled = !loading,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { onSubmit() }),
             modifier = Modifier.fillMaxWidth(),
             colors = authTextFieldColors(),
         )
 
-        if (state.error != null) {
+        if (error != null) {
             Spacer(Modifier.height(Spacing.md))
-            Text(
-                state.error.orEmpty(),
-                color = AppColors.danger,
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            Text(error, color = AppColors.danger, style = MaterialTheme.typography.bodyMedium)
         }
 
         Spacer(Modifier.height(Spacing.xl))
 
         AuthPrimaryButton(
             label = stringResource(R.string.auth_login_button),
-            onClick = vm::login,
-            loading = state.isLoading,
+            onClick = onSubmit,
+            loading = loading,
             icon = Icons.AutoMirrored.Filled.Login,
         )
+
+        Spacer(Modifier.height(Spacing.sm))
+
+        OutlinedButton(
+            onClick = onBack,
+            enabled = !loading,
+            shape = AuthFieldShape,
+            modifier = Modifier.fillMaxWidth().height(54.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.border),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = AppColors.textSecondary),
+        ) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(Spacing.sm))
+            Text(stringResource(R.string.auth_back), fontWeight = FontWeight.Bold)
+        }
     }
 }
 
 /**
  * Shared dark-fintech shell used by every step of the auth flow: the
- * full-bleed [AdminAnimatedBackground] canvas with the brand row pinned at the
- * top and the step content sitting in the centre-lower area. The whole thing
- * scrolls so small screens / the keyboard never clip the form.
+ * full-bleed [AdminAnimatedBackground] canvas with a centred brand mark above
+ * a glass card that holds the step's title/subtitle/form — matching the
+ * reference login layout shared across the Tapiz ecosystem apps (logo, app
+ * name, short description, then all fields/buttons inside one rounded card).
+ * The whole thing scrolls so small screens / the keyboard never clip the form.
  */
 @Composable
 internal fun AuthScaffold(content: @Composable ColumnScope.() -> Unit) {
@@ -160,18 +292,25 @@ internal fun AuthScaffold(content: @Composable ColumnScope.() -> Unit) {
                         .widthIn(max = 420.dp)
                         .fillMaxWidth()
                         .heightIn(min = viewportHeight),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Spacer(Modifier.height(Spacing.xxl))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        TapizLogo(size = 40.dp)
-                        Spacer(Modifier.width(Spacing.sm))
-                        TapizAdminWordmark()
-                    }
-                    Spacer(Modifier.height(Spacing.xl))
                     // Flexible gaps: 1f above / 0.7f below drop the form into
                     // the centre-lower area of the viewport.
                     Spacer(Modifier.weight(1f))
-                    content()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(AppColors.card)
+                            .border(1.dp, AppColors.border, RoundedCornerShape(24.dp))
+                            .padding(Spacing.xl),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        TapizLogo(size = 56.dp, tile = false)
+                        Spacer(Modifier.height(Spacing.md))
+                        content()
+                    }
                     Spacer(Modifier.weight(0.7f))
                     Spacer(Modifier.height(Spacing.xxl))
                 }
@@ -184,15 +323,18 @@ internal fun AuthScaffold(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 internal fun authTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
     focusedBorderColor = AppColors.hero,
-    unfocusedBorderColor = AppColors.border,
+    unfocusedBorderColor = AppColors.border.copy(alpha = 0.6f),
     focusedLabelColor = AppColors.hero,
     unfocusedLabelColor = AppColors.textSecondary,
-    focusedContainerColor = AppColors.card,
-    unfocusedContainerColor = AppColors.card,
+    focusedContainerColor = AppColors.cardAlt,
+    unfocusedContainerColor = AppColors.cardAlt,
     focusedTextColor = AppColors.textPrimary,
     unfocusedTextColor = AppColors.textPrimary,
     cursorColor = AppColors.hero,
 )
+
+/** Shared corner radius for every auth-step input/button — kept in one place so it's easy to keep in sync across steps. */
+internal val AuthFieldShape = RoundedCornerShape(12.dp)
 
 /**
  * Full-width neon-lime primary CTA shared by every auth step. When [icon] is
@@ -211,7 +353,7 @@ internal fun AuthPrimaryButton(
         // visible) and swallow clicks instead of disabling the button.
         onClick = { if (!loading) onClick() },
         enabled = enabled,
-        shape = RoundedCornerShape(14.dp),
+        shape = AuthFieldShape,
         modifier = Modifier
             .fillMaxWidth()
             .height(54.dp),

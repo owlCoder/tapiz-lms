@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.outlined.MarkEmailRead
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -63,7 +64,7 @@ fun ForgotPasswordOverlay(
         }
     }
 
-    SheetOverlay(visible = visible, title = strings.resetPasswordTitle, onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(visible = visible, title = strings.resetPasswordTitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.MarkEmailRead) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -98,7 +99,7 @@ fun ForgotPasswordOverlay(
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textMuted,
                         )
-                        GlassTextField(email, { email = it; vm.clearError() }, strings.emailLabel, keyboardType = KeyboardType.Email)
+                        GlassTextField(email, { email = it; vm.clearError() }, strings.emailLabel, keyboardType = KeyboardType.Email, leadingIcon = Icons.Filled.Email)
                         state.error?.let { ErrorBanner(it) }
                         GlassButton(
                             text = strings.actionSendLink,

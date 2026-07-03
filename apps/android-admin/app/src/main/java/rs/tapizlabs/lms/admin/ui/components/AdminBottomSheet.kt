@@ -1,6 +1,7 @@
 package rs.tapizlabs.lms.admin.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -204,6 +205,9 @@ fun AdminBottomSheet(
                             // of the screen — padding it on the outside instead left a
                             // scrim-colored gap under the sheet.
                             .heightIn(max = maxSheetHeight + bottomCut)
+                            // Smooths the height jump when the hosted content changes size
+                            // (drill-down levels, form/list swaps) instead of snapping.
+                            .animateContentSize(tween(220))
                             .clip(sheetShape)
                             .background(AppColors.card)
                             .border(1.dp, AppColors.border.copy(alpha = AppColors.border.alpha * chromeAlpha), sheetShape)

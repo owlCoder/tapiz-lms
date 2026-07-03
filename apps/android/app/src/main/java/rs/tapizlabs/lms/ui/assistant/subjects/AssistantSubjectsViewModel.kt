@@ -16,6 +16,7 @@ import rs.tapizlabs.lms.data.model.QrSession
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.AssistantAttendanceRepository
 import rs.tapizlabs.lms.data.repository.AssistantSubjectsRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 /** One active subject's turnout, used for the dashboard top-subjects leaderboard. */
@@ -158,7 +159,7 @@ class AssistantSubjectsViewModel @Inject constructor(
                         createdQrSubjectId = subjectId,
                         createdQrSubject = subject,
                         liveSessions = nextLive,
-                        message = "QR kod kreiran",
+                        message = CurrentStrings.value.assistantQrCreatedToast,
                     )
                 }
                 is Outcome.Failure -> _state.update { it.copy(qrCreating = false, error = r.message) }
@@ -173,7 +174,7 @@ class AssistantSubjectsViewModel @Inject constructor(
         _state.update { it.copy(qrBusy = true) }
         viewModelScope.launch {
             when (val r = attendanceRepo.rotateSession(subjectId, sessionId)) {
-                is Outcome.Success -> _state.update { it.copy(qrBusy = false, createdQr = r.data, message = "QR kod rotiran") }
+                is Outcome.Success -> _state.update { it.copy(qrBusy = false, createdQr = r.data, message = CurrentStrings.value.assistantQrRotatedShortToast) }
                 is Outcome.Failure -> _state.update { it.copy(qrBusy = false, error = r.message) }
             }
         }
@@ -192,7 +193,7 @@ class AssistantSubjectsViewModel @Inject constructor(
                     // dashboard count/strip update without a manual refresh.
                     _state.update { s ->
                         s.copy(
-                            message = "Sesija zatvorena",
+                            message = CurrentStrings.value.assistantSessionClosedToast,
                             liveSessions = s.liveSessions.filterNot { it.qr.sessionId == sessionId },
                         )
                     }

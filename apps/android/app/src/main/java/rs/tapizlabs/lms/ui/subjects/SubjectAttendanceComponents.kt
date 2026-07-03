@@ -142,7 +142,7 @@ internal fun SessionCard(session: SessionRow) {
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 // Title = the session type ("Računarske vežbe", "Predavanja", …).
                 Text(
-                    session.sessionType?.takeIf { it.isNotBlank() } ?: strings.terminNumberLabel(session.sessionNumber),
+                    session.sessionType?.takeIf { it.isNotBlank() }?.let { strings.sessionTypeLabel(it) } ?: strings.terminNumberLabel(session.sessionNumber),
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold,

@@ -38,6 +38,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Pin
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.PersonAdd
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -156,6 +159,7 @@ private fun EmailStep(
             keyboardType = KeyboardType.Email,
             imeAction = ImeAction.Next,
             onImeAction = onNext,
+            leadingIcon = Icons.Filled.Email,
         )
         error?.let { ErrorBanner(it) }
         GlassButton(
@@ -191,6 +195,7 @@ private fun PasswordStep(
             isPassword = true,
             imeAction = ImeAction.Done,
             onImeAction = onSubmit,
+            leadingIcon = Icons.Filled.Lock,
         )
         error?.let { ErrorBanner(it) }
         GlassButton(
@@ -235,6 +240,7 @@ private fun TwoFactorStep(
             keyboardType = KeyboardType.Number,
             imeAction = ImeAction.Done,
             onImeAction = onVerify,
+            leadingIcon = Icons.Filled.Pin,
         )
         error?.let { ErrorBanner(it) }
         GlassButton(

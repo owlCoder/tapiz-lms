@@ -11,7 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import rs.tapizlabs.lms.ui.auth.LoginScreen
 import rs.tapizlabs.lms.ui.auth.RegisterScreen
 import rs.tapizlabs.lms.ui.components.GradientBackground
-import rs.tapizlabs.lms.ui.components.LoadingState
+import rs.tapizlabs.lms.ui.components.SessionLoadingScreen
 import rs.tapizlabs.lms.ui.navigation.MainScaffold
 import rs.tapizlabs.lms.ui.navigation.Routes
 import rs.tapizlabs.lms.ui.onboarding.OnboardingScreen
@@ -36,9 +36,9 @@ fun RootNavigation(
 
     val session by vm.session.collectAsStateWithLifecycle()
 
-    GradientBackground {
+    GradientBackground(pulse = session is SessionState.Loading) {
         when (val s = session) {
-            SessionState.Loading -> LoadingState()
+            SessionState.Loading -> SessionLoadingScreen()
             SessionState.LoggedOut -> AuthGraph()
             is SessionState.LoggedIn -> {
                 // MainScaffold owns the whole authenticated area, including the QR

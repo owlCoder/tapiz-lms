@@ -21,6 +21,7 @@ import rs.tapizlabs.lms.data.repository.AssistantAttendanceRepository
 import rs.tapizlabs.lms.data.repository.AssistantSubjectsRepository
 import rs.tapizlabs.lms.data.repository.DocumentRepository
 import rs.tapizlabs.lms.data.repository.toUnit
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class AssistantSubjectDetailUiState(
@@ -113,19 +114,19 @@ class AssistantSubjectDetailViewModel @Inject constructor(
     fun consumeMessage() = _state.update { it.copy(message = null) }
 
     // ── Shared-document mutations (rename / delete) ──────────────────────────
-    fun renameDocument(documentId: Int, title: String) = mutate("Dokument preimenovan") {
+    fun renameDocument(documentId: Int, title: String) = mutate(CurrentStrings.value.assistantDocumentRenamedToast) {
         documentRepo.renameDocument(subjectId, documentId, title).also { if (it is Outcome.Success) reloadDocuments() }
     }
 
-    fun deleteDocument(documentId: Int) = mutate("Dokument obrisan") {
+    fun deleteDocument(documentId: Int) = mutate(CurrentStrings.value.assistantDocumentDeletedToast) {
         documentRepo.deleteDocument(subjectId, documentId).also { if (it is Outcome.Success) reloadDocuments() }
     }
 
-    fun renameFolder(folderId: Int, name: String) = mutate("Folder preimenovan") {
+    fun renameFolder(folderId: Int, name: String) = mutate(CurrentStrings.value.assistantFolderRenamedToast) {
         documentRepo.renameFolder(subjectId, folderId, name).also { if (it is Outcome.Success) reloadDocuments() }
     }
 
-    fun deleteFolder(folderId: Int) = mutate("Folder obrisan") {
+    fun deleteFolder(folderId: Int) = mutate(CurrentStrings.value.assistantFolderDeletedToast) {
         documentRepo.deleteFolder(subjectId, folderId).also { if (it is Outcome.Success) reloadDocuments() }
     }
 
@@ -135,15 +136,15 @@ class AssistantSubjectDetailViewModel @Inject constructor(
         }
     }
 
-    fun save(req: UpdateSubjectRequest) = mutate("Predmet sačuvan") { repo.updateSubject(subjectId, req).toUnit() }
+    fun save(req: UpdateSubjectRequest) = mutate(CurrentStrings.value.assistantSubjectSavedToast) { repo.updateSubject(subjectId, req).toUnit() }
 
-    fun archive(onArchived: () -> Unit) = mutate("Predmet arhiviran", onDone = onArchived) { repo.archiveSubject(subjectId) }
+    fun archive(onArchived: () -> Unit) = mutate(CurrentStrings.value.assistantSubjectArchivedToast, onDone = onArchived) { repo.archiveSubject(subjectId) }
 
-    fun activate() = mutate("Predmet aktiviran") {
+    fun activate() = mutate(CurrentStrings.value.assistantSubjectActivatedToast) {
         repo.activateSubject(subjectId).also { if (it is Outcome.Success) load() }
     }
 
-    fun unenroll(studentId: Int) = mutate("Student otpisan") {
+    fun unenroll(studentId: Int) = mutate(CurrentStrings.value.assistantStudentUnenrolledToast) {
         repo.unenroll(subjectId, studentId).also { if (it is Outcome.Success) reloadRoster() }
     }
 
@@ -173,7 +174,7 @@ class AssistantSubjectDetailViewModel @Inject constructor(
     fun enrollSelected(onDone: () -> Unit) {
         val ids = _state.value.selectedToEnroll.toList()
         if (ids.isEmpty()) return
-        mutate(onDone = { resetPicker(); onDone() }, successText = "Upisano ${ids.size} studenata") {
+        mutate(onDone = { resetPicker(); onDone() }, successText = CurrentStrings.value.assistantEnrolledCountToast(ids.size)) {
             val result = if (ids.size == 1) repo.enroll(subjectId, ids.first()).toUnit()
             else repo.enrollBulk(subjectId, ids).toUnit()
             result.also { if (it is Outcome.Success) reloadRoster() }

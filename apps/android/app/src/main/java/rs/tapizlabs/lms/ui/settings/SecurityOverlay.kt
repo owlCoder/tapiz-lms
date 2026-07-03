@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.QrCode2
@@ -79,7 +80,7 @@ fun SecurityOverlay(
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
     LaunchedEffect(state.deactivated) { if (state.deactivated) vm.logout(onDeactivated) }
 
-    SheetOverlay(visible = visible, title = strings.securityTitle, onDismiss = onDismiss, heightFraction = 0.86f) {
+    SheetOverlay(visible = visible, title = strings.securityTitle, onDismiss = onDismiss, heightFraction = 0.86f, icon = Icons.Outlined.Security) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -173,7 +174,7 @@ private fun AccountTab(state: SecurityUiState, vm: SecurityViewModel) {
             if (state.showDeactivate) {
                 Text(strings.securityDeactivateTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.coral, fontWeight = FontWeight.Bold)
                 Text(strings.securityDeactivateConfirmDescription, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                GlassTextField(state.deactivatePassword, vm::setDeactivatePassword, strings.securityPasswordLabel, isPassword = true)
+                GlassTextField(state.deactivatePassword, vm::setDeactivatePassword, strings.securityPasswordLabel, isPassword = true, leadingIcon = Icons.Outlined.Lock)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GlassGhostButton(strings.actionCancel, onClick = vm::closeDeactivate, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
                     GlassButton(strings.securityDeactivateAction, onClick = vm::confirmDeactivate, loading = state.working, loadingText = strings.securityDeactivateSendingLabel, icon = Icons.Outlined.PersonRemove, modifier = Modifier.weight(1f))

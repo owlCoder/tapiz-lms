@@ -17,6 +17,7 @@ import rs.tapizlabs.lms.data.model.StudyProgram
 import rs.tapizlabs.lms.data.model.University
 import rs.tapizlabs.lms.data.repository.AuthRepository
 import rs.tapizlabs.lms.data.repository.InstitutionRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import java.util.Calendar
 import javax.inject.Inject
 
@@ -146,21 +147,22 @@ class RegisterViewModel @Inject constructor(
      */
     fun validateStep(step: Int): String? {
         val s = _state.value
+        val strings = CurrentStrings.value
         val msg = when (step) {
             0 -> when {
-                s.university == null -> "Izaberi univerzitet."
-                s.faculty == null -> "Izaberi fakultet."
-                s.studyProgram == null -> "Izaberi smer."
+                s.university == null -> strings.registerChooseUniversityError
+                s.faculty == null -> strings.registerChooseFacultyError
+                s.studyProgram == null -> strings.registerChooseProgramError
                 else -> null
             }
             1 -> when {
-                s.indexNumber.isBlank() -> "Unesi broj indeksa."
-                s.enrollmentYear.isBlank() -> "Izaberi godinu upisa."
+                s.indexNumber.isBlank() -> strings.registerEnterIndexError
+                s.enrollmentYear.isBlank() -> strings.registerChooseEnrollmentYearError
                 else -> null
             }
             2 -> when {
-                s.firstName.isBlank() || s.lastName.isBlank() -> "Unesi ime i prezime."
-                s.email.isBlank() -> "Email nije generisan — proveri podatke iz prethodnih koraka."
+                s.firstName.isBlank() || s.lastName.isBlank() -> strings.registerEnterNameError
+                s.email.isBlank() -> strings.registerEmailNotGeneratedStepError
                 else -> null
             }
             else -> null
@@ -194,16 +196,19 @@ class RegisterViewModel @Inject constructor(
         }
     }
 
-    private fun validate(s: RegisterUiState): String? = when {
-        s.university == null -> "Izaberi univerzitet."
-        s.faculty == null -> "Izaberi fakultet."
-        s.studyProgram == null -> "Izaberi smer."
-        s.firstName.isBlank() || s.lastName.isBlank() -> "Unesi ime i prezime."
-        s.indexNumber.isBlank() -> "Unesi broj indeksa."
-        s.email.isBlank() -> "Email nije generisan — proveri podatke."
-        s.password.length < 8 -> "Lozinka mora imati najmanje 8 karaktera."
-        s.password != s.confirmPassword -> "Lozinke se ne poklapaju."
-        else -> null
+    private fun validate(s: RegisterUiState): String? {
+        val strings = CurrentStrings.value
+        return when {
+            s.university == null -> strings.registerChooseUniversityError
+            s.faculty == null -> strings.registerChooseFacultyError
+            s.studyProgram == null -> strings.registerChooseProgramError
+            s.firstName.isBlank() || s.lastName.isBlank() -> strings.registerEnterNameError
+            s.indexNumber.isBlank() -> strings.registerEnterIndexError
+            s.email.isBlank() -> strings.registerEmailNotGeneratedError
+            s.password.length < 8 -> strings.registerPasswordLengthErrorMessage
+            s.password != s.confirmPassword -> strings.registerPasswordMismatchError
+            else -> null
+        }
     }
 }
 

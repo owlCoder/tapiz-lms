@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Password
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -80,7 +81,7 @@ fun ProfileOverlay(
     // System back closes the edit form first, then the sheet.
     BackHandler(enabled = visible && editing) { editing = false }
 
-    SheetOverlay(visible = visible, title = if (editing) strings.profileEditTitle else strings.profileTitle, onDismiss = { if (editing) editing = false else onDismiss() }, heightFraction = null) {
+    SheetOverlay(visible = visible, title = if (editing) strings.profileEditTitle else strings.profileTitle, onDismiss = { if (editing) editing = false else onDismiss() }, heightFraction = null, icon = Icons.Outlined.Person) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -178,10 +179,10 @@ private fun ProfileEditForm(state: ProfileUiState, vm: ProfileViewModel, onDone:
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             SectionTitle(strings.profileAccountSectionTitle)
             LabeledField(strings.firstNameLabel) {
-                GlassTextField(state.editFirstName, vm::setEditFirstName, strings.firstNameLabel)
+                GlassTextField(state.editFirstName, vm::setEditFirstName, strings.firstNameLabel, leadingIcon = Icons.Outlined.Person)
             }
             LabeledField(strings.lastNameLabel) {
-                GlassTextField(state.editLastName, vm::setEditLastName, strings.lastNameLabel)
+                GlassTextField(state.editLastName, vm::setEditLastName, strings.lastNameLabel, leadingIcon = Icons.Outlined.Person)
             }
             // Grupa is a student-only field; assistants don't have one, so only show
             // it when the loaded profile actually carries a group.

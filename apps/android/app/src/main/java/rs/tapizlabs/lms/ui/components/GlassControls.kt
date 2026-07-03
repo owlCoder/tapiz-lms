@@ -237,6 +237,7 @@ fun GlassTextField(
     imeAction: ImeAction = ImeAction.Default,
     onImeAction: (() -> Unit)? = null,
     enabled: Boolean = true,
+    leadingIcon: ImageVector? = null,
 ) {
     var visible by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
@@ -271,6 +272,11 @@ fun GlassTextField(
             onGo = { onImeAction?.invoke() },
             onSend = { onImeAction?.invoke() },
         ),
+        leadingIcon = leadingIcon?.let {
+            {
+                Icon(imageVector = it, contentDescription = null, tint = AppColors.textMuted)
+            }
+        },
         trailingIcon = if (isPassword) {
             {
                 IconButton(onClick = { visible = !visible }) {

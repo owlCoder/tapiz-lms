@@ -90,7 +90,7 @@ internal fun RecoveryCodesScreen(vm: LoginViewModel) {
 
         Button(
             onClick = { clipboard.setText(AnnotatedString(state.recoveryCodes.joinToString("\n"))) },
-            shape = RoundedCornerShape(14.dp),
+            shape = AuthFieldShape,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(54.dp),

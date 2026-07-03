@@ -17,6 +17,7 @@ import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.AssistantReadRepository
 import rs.tapizlabs.lms.data.repository.AssistantSubjectsRepository
 import rs.tapizlabs.lms.data.repository.FormInput
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class FormsListUiState(
@@ -95,7 +96,7 @@ class AssistantFormsViewModel @Inject constructor(
                     _state.update {
                         it.copy(
                             busy = false, createOpen = false, editingForm = null,
-                            message = if (editing != null) "Forma izmenjena" else "Forma kreirana",
+                            message = if (editing != null) CurrentStrings.value.assistantFormEditedToast else CurrentStrings.value.assistantFormCreatedToast,
                         )
                     }
                     fetchForms()
@@ -109,7 +110,7 @@ class AssistantFormsViewModel @Inject constructor(
         _state.update { s -> s.copy(forms = s.forms.filterNot { it.id == formId }) }
         viewModelScope.launch {
             if (repo.deleteForm(formId) is Outcome.Failure) fetchForms()
-            else _state.update { it.copy(message = "Forma obrisana") }
+            else _state.update { it.copy(message = CurrentStrings.value.assistantFormDeletedToast) }
         }
     }
 }

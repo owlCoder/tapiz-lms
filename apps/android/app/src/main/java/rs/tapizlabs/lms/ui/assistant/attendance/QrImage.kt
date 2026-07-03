@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 /**
  * Renders a `data:image/png;base64,…` QR produced by the backend. The PNG is
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 fun QrImage(dataUrl: String, modifier: Modifier = Modifier) {
+    val strings = LocalStrings.current
     val bitmap = remember(dataUrl) { decodeDataUrl(dataUrl) }
     Box(
         modifier = modifier
@@ -38,7 +40,7 @@ fun QrImage(dataUrl: String, modifier: Modifier = Modifier) {
         if (bitmap != null) {
             Image(
                 bitmap = bitmap.asImageBitmap(),
-                contentDescription = "QR kod za prisustvo",
+                contentDescription = strings.assistantQrContentDescription,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize(),
             )

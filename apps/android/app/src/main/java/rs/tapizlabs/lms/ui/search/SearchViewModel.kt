@@ -18,6 +18,7 @@ import kotlinx.coroutines.sync.withPermit
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.repository.StudentRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 /** A material match, carrying the subject it belongs to so it can be opened. */
@@ -103,7 +104,7 @@ class SearchViewModel @Inject constructor(
                         MaterialHit(
                             subject = subject,
                             materialId = m.id,
-                            title = m.title.ifBlank { "Materijal" },
+                            title = m.title.ifBlank { CurrentStrings.value.materialDefaultTitle },
                             subtitle = listOfNotNull(subject.name, m.category?.takeIf { it.isNotBlank() })
                                 .joinToString(" · "),
                         )

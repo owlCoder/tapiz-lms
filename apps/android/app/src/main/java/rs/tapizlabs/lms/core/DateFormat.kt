@@ -1,5 +1,6 @@
 package rs.tapizlabs.lms.core
 
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import java.time.Instant
 import java.time.LocalDate
 
@@ -47,19 +48,21 @@ object DateFormat {
     }
 
     /**
-     * Human relative day in Serbian: "danas" / "juče" / "pre N dana" / "za N dana",
-     * falling back to the formatted date for anything beyond a week. Returns "" when
-     * the timestamp can't be parsed.
+     * Human relative day in the active language ("today" / "yesterday" / "N days
+     * ago" / "in N days"), falling back to the formatted date for anything beyond
+     * a week. Returns "" when the timestamp can't be parsed. Not a composable, so
+     * it reads the active language snapshot via [CurrentStrings].
      */
     fun relativeDay(iso: String?, today: LocalDate = LocalDate.now()): String {
         val d = localDate(iso) ?: return ""
         val days = today.toEpochDay() - d.toEpochDay()
+        val strings = CurrentStrings.value
         return when {
-            days == 0L -> "danas"
-            days == 1L -> "juče"
-            days == -1L -> "sutra"
-            days in 2..6 -> "pre $days dana"
-            days in -6..-2 -> "za ${-days} dana"
+            days == 0L -> strings.dateToday
+            days == 1L -> strings.dateYesterday
+            days == -1L -> strings.dateTomorrow
+            days in 2..6 -> strings.dateDaysAgoFormat(days)
+            days in -6..-2 -> strings.dateInDaysFormat(-days)
             else -> date(iso)
         }
     }

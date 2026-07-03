@@ -23,6 +23,7 @@ import rs.tapizlabs.lms.data.repository.OfficeHoursRepository
 import rs.tapizlabs.lms.data.repository.PostRepository
 import rs.tapizlabs.lms.data.repository.QuizRepository
 import rs.tapizlabs.lms.data.repository.StudentRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 /**
@@ -40,8 +41,12 @@ data class SessionRow(
     val recordedAt: String?,
 )
 
-/** A selectable attendance-status facet for the Termini list (multi-select). */
-enum class TerminStatus(val label: String) { Present("Prisutan"), Absent("Izostao") }
+/**
+ * A selectable attendance-status facet for the Termini list (multi-select).
+ * `label` is resolved at the call site from [rs.tapizlabs.lms.ui.i18n.LocalStrings]
+ * (attendancePresent / attendanceAbsent) since enums can't hold a composable value.
+ */
+enum class TerminStatus { Present, Absent }
 
 data class SubjectDetailUiState(
     val loading: Boolean = true,
@@ -112,14 +117,11 @@ private fun monthKey(iso: String?): String = iso?.take(7) ?: "0000-00"
 
 /** "jun 2026" from a "yyyy-MM" key. */
 private fun monthLabel(key: String): String {
-    val months = listOf(
-        "januar", "februar", "mart", "april", "maj", "jun",
-        "jul", "avgust", "septembar", "oktobar", "novembar", "decembar",
-    )
+    val strings = CurrentStrings.value
     val parts = key.split("-")
-    if (parts.size != 2) return "Bez datuma"
-    val m = parts[1].toIntOrNull() ?: return "Bez datuma"
-    val name = months.getOrNull(m - 1) ?: return "Bez datuma"
+    if (parts.size != 2) return strings.noDateLabel
+    val m = parts[1].toIntOrNull() ?: return strings.noDateLabel
+    val name = strings.monthsFull.getOrNull(m - 1) ?: return strings.noDateLabel
     return "$name ${parts[0]}"
 }
 
@@ -149,8 +151,8 @@ class SubjectDetailViewModel @Inject constructor(
                 is Outcome.Success -> {
                     val file = downloader.save(att.fileName, r.data)
                     when {
-                        file == null -> "Greška pri čuvanju fajla."
-                        !downloader.open(file, att.mimeType) -> "Sačuvano, ali nema aplikacije za otvaranje."
+                        file == null -> CurrentStrings.value.errorSavingFile
+                        !downloader.open(file, att.mimeType) -> CurrentStrings.value.errorNoAppToOpenSaved
                         else -> null
                     }
                 }
@@ -168,7 +170,7 @@ class SubjectDetailViewModel @Inject constructor(
             val msg = when (val r = postRepo.attachmentUrl(att.id)) {
                 is Outcome.Success ->
                     if (downloader.openUrl(r.data)) null
-                    else "Nema aplikacije za otvaranje priloga."
+                    else CurrentStrings.value.errorNoAppToOpenAttachment
                 is Outcome.Failure -> r.message
             }
             _state.update { it.copy(downloading = it.downloading - att.id, message = msg) }
@@ -272,8 +274,8 @@ class SubjectDetailViewModel @Inject constructor(
             val r = if (isBooked) officeHoursRepo.cancel(slot.id) else officeHoursRepo.book(slot.id, "")
             val msg = when {
                 r is Outcome.Failure -> r.message
-                isBooked -> "Prijava otkazana"
-                else -> "Uspešno prijavljen"
+                isBooked -> CurrentStrings.value.officeHoursBookingCancelledToast
+                else -> CurrentStrings.value.officeHoursBookingSuccessToast
             }
             if (r is Outcome.Success) loadOfficeHours(currentSubjectId)
             _state.update { it.copy(bookingSlotIds = it.bookingSlotIds - slot.id, message = msg) }
