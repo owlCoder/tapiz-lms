@@ -13,7 +13,7 @@ import {
   ITwoFactorService, TotpSetupResult, TwoFactorMethod,
 } from "../../../../Domain/services/auth/twofa/ITwoFactorService";
 import type { ITotpSetupService } from "../../../../Domain/services/auth/twofa/ITotpSetupService";
-import { getValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
+import { getReadyValkeyClient } from "../../../../Infrastructure/cache/valkeyClient";
 import { TwoFaEntry, TwoFaIdentity } from "../../../../Domain/types";
 import { generateCode } from "../../../../Domain/utils/generateCode";
 import type { ILogger } from "../../../../Domain/ports/ILogger";
@@ -51,9 +51,11 @@ export class TwoFactorService implements ITwoFactorService {
 
   private async _storeEntry(email: string, entry: TwoFaEntry): Promise<Result<void>> {
     try {
-      await getValkeyClient().setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
+      const c = await getReadyValkeyClient();
+      await c.setex(cacheKey("2fa", email), TWO_FA_TTL, JSON.stringify(entry));
       return Ok(undefined);
-    } catch {
+    } catch (e) {
+      this.logger.error("Greška pri upisu 2FA koda u Valkey", e);
       return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
     }
   }
@@ -62,10 +64,13 @@ export class TwoFactorService implements ITwoFactorService {
 
   async verifyCode(email: string, code: string): Promise<Result<TwoFaIdentity | null>> {
     let cachedEntry: TwoFaEntry | null = null;
+    let valkey: Awaited<ReturnType<typeof getReadyValkeyClient>>;
     try {
-      const raw = await getValkeyClient().get(cacheKey("2fa", email));
+      valkey = await getReadyValkeyClient();
+      const raw = await valkey.get(cacheKey("2fa", email));
       if (raw) cachedEntry = JSON.parse(raw);
-    } catch {
+    } catch (e) {
+      this.logger.error("Greška pri čitanju 2FA koda iz Valkey-a", e);
       return ErrCode(MessageCode.TWO_FA_INTERNAL_ERROR);
     }
 
@@ -75,7 +80,7 @@ export class TwoFactorService implements ITwoFactorService {
       const match = expected.length === provided.length && crypto.timingSafeEqual(expected, provided);
       if (!match)
         return ErrCode(MessageCode.INVALID_OR_EXPIRED_CODE);
-      await getValkeyClient().del(cacheKey("2fa", email));
+      await valkey.del(cacheKey("2fa", email));
       return Ok({ id: cachedEntry.id, role: cachedEntry.role });
     }
 
@@ -83,7 +88,7 @@ export class TwoFactorService implements ITwoFactorService {
       const identity = { id: cachedEntry.id, role: cachedEntry.role };
       const totpResult = await this._verifyTotpCode(identity, code);
       if (totpResult === "ok") {
-        await getValkeyClient().del(cacheKey("2fa", email));
+        await valkey.del(cacheKey("2fa", email));
         return Ok(identity);
       }
       if (totpResult === "invalid")

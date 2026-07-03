@@ -10,6 +10,7 @@ import { sessionService } from "../../../features/attendance";
 import { subjectService } from "../../../features/subjects";
 import { SkeletonCalendarPage } from "../../../shared/components/ui/skeleton/CalendarSkeleton";
 import { InfoBanner } from "@tapizlabs/ui";
+import { mapWithConcurrency } from "../../../utils/concurrency";
 
 export default function CalendarPage() {
   const { t } = useTranslation("calendar");
@@ -17,11 +18,9 @@ export default function CalendarPage() {
     queryKey: ["calendar-sessions"],
     queryFn: async () => {
       const subjects = await subjectService.getMy();
-      const arrays = await Promise.all(
-        subjects.data.map((s) =>
-          sessionService.getAll(s.id).then((r) =>
-            r.data.map((session) => ({ ...session, subjectName: s.name }))
-          )
+      const arrays = await mapWithConcurrency(subjects.data, 4, (s) =>
+        sessionService.getAll(s.id).then((r) =>
+          r.data.map((session) => ({ ...session, subjectName: s.name }))
         )
       );
       return arrays.flat();

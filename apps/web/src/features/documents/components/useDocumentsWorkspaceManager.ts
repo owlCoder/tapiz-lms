@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
 import type { Subject } from "../../../shared/models/Subject";
 import { useToast } from "../../../shared/hooks/useToast";
+import { createConcurrencyLimiter } from "../../../utils/concurrency";
 import { documentTreeKey } from "../hooks/useDocumentTree";
 import { useMarkSharedSeen } from "../hooks/useSharedBadge";
 import type { DocumentNodeDto, SharePermission } from "../models/DocumentDto";
@@ -25,6 +26,12 @@ export interface ShareTarget {
 
 const EMPTY_BUCKET: DocumentTreeBucket = { folders: [], documents: [] };
 
+// Throttles the actual network fan-out across all subject document-tree
+// queries to at most 4 in flight at once, regardless of how many subjects
+// the user has (each fetch still gets its own react-query cache entry/loading
+// state — only the underlying request is throttled).
+const treeFetchLimiter = createConcurrencyLimiter(4);
+
 /** Orchestrates the documents workspace: tabs, selection, subject-grouped trees and share dialog. */
 export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   const { t } = useTranslation("documents");
@@ -34,7 +41,7 @@ export function useDocumentsWorkspaceManager(subjects: Subject[]) {
   const treeQueries = useQueries({
     queries: subjects.map((subject) => ({
       queryKey: documentTreeKey(subject.id),
-      queryFn: () => documentService.tree(subject.id).then((r) => r.data as DocumentTreeDto),
+      queryFn: () => treeFetchLimiter(() => documentService.tree(subject.id).then((r) => r.data as DocumentTreeDto)),
       staleTime: 15 * 1000,
     })),
   });
