@@ -15,7 +15,7 @@ import {
   BulkGradePreviewResult,
   BulkGradePreviewRow,
 } from "../../../../Domain/dto/scoresheet/BulkGradeImportDto";
-import { invalidate } from "../../../../Infrastructure/cache/cacheHelper";
+import { invalidateMany } from "../../../../Infrastructure/cache/cacheHelper";
 import { cacheKey } from "../../../../shared/cacheKey";
 import {
   ColumnSpec, RawGradeRow, StudentLookup,
@@ -169,9 +169,7 @@ export class BulkGradeImportService implements IBulkGradeImportService {
       const sid = studentIdByRow.get(w.rowId);
       if (sid != null) studentIds.add(sid);
     }
-    await Promise.all(
-      Array.from(studentIds).map(sid => invalidate(cacheKey("sheet", sheet.id, "student", sid))),
-    );
+    await invalidateMany(Array.from(studentIds).map(sid => cacheKey("sheet", sheet.id, "student", sid)));
   }
 }
 

@@ -10,12 +10,16 @@ import { qk } from "../../../shared/queryKeys";
 import { notificationService } from "@tapizlabs/sdk/notifications";
 import { AppNotification } from "../../../models/notifications/AppNotification";
 import { useAuth } from "../../auth/hooks/useAuth";
+import { useToast } from "../../../shared/hooks/useToast";
+import { useNamespace } from "../../../i18n/useNamespace";
 import type { PageResult } from "../../../types/pagination";
 
 export function useNotifications() {
   const { user } = useAuth();
   const isStudent = user?.role === "student";
   const qc = useQueryClient();
+  const { showToast } = useToast();
+  const { t } = useNamespace("notifications");
 
   const { data: pageResult, isLoading: loading } = useNotificationsQuery(isStudent);
   const notifications: AppNotification[] = pageResult?.data ?? [];
@@ -29,7 +33,9 @@ export function useNotifications() {
         (prev) => prev ? { ...prev, data: prev.data.map((n) => ({ ...n, isRead: true })) } : prev,
       );
       qc.setQueryData(qk.notifUnread(), 0);
-    } catch { void 0; }
+    } catch {
+      showToast(t("bell.markReadError"), false);
+    }
   };
 
   const markOneRead = async (id: number) => {
@@ -42,7 +48,9 @@ export function useNotifications() {
       qc.setQueryData<number>(qk.notifUnread(), (prev) =>
         Math.max(0, (prev ?? 0) - 1),
       );
-    } catch { void 0; }
+    } catch {
+      showToast(t("bell.markReadError"), false);
+    }
   };
 
   return {

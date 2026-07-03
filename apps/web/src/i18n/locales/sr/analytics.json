@@ -6,6 +6,11 @@
     "empty": "Odaberite predmet da vidite analitiku",
     "emptyType": "Nema podataka za izabrani tip termina."
   },
+  "pdfExport": {
+    "error": "Greška pri generisanju PDF-a",
+    "printError": "Greška pri generisanju PDF-a za štampanje"
+  },
+  "reportsLoadError": "Greška pri učitavanju izveštaja. Pokušajte ponovo.",
   "tabs": {
     "overview": "Pregled",
     "ranking": "Rang lista",

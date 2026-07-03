@@ -12,6 +12,7 @@ import { IScoreRowRepository } from "../../../Domain/repositories/scoresheet/ISc
 import { ISheetService } from "../../../Domain/services/scoresheet/ISheetService";
 import { ISubjectBaseRepository } from "../../../Domain/repositories/subject/ISubjectBaseRepository";
 import { FormulaHelper } from "../../../Domain/utils/formulaHelper";
+import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 export class SheetService implements ISheetService {
   constructor(
@@ -116,8 +117,8 @@ export class SheetService implements ISheetService {
     const snapColIds  = new Set(snapshot.columns.map(c => c.id));
 
     // Delete live columns absent from snapshot
-    const colDeleteResults = await Promise.all(
-      sheet.columns.filter(c => !snapColIds.has(c.id)).map(c => this.columnRepo.deleteColumn(c.id)),
+    const colDeleteResults = await mapWithConcurrency(
+      sheet.columns.filter(c => !snapColIds.has(c.id)), 5, c => this.columnRepo.deleteColumn(c.id),
     );
     const failedColDelete = colDeleteResults.find(r => !r.ok);
     if (failedColDelete && !failedColDelete.ok) return failedColDelete;
@@ -129,24 +130,20 @@ export class SheetService implements ISheetService {
     const existingCols = snapshot.columns.filter(c => liveColIds.has(c.id));
     const newCols = snapshot.columns.filter(c => !liveColIds.has(c.id));
 
-    // Existing columns: update in parallel
-    const updateResults = await Promise.all(
-      existingCols.map(c => this.columnRepo.updateColumn(c.id, {
-        name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
-        formula: c.formula, position: c.position,
-      })),
-    );
+    // Existing columns: update in parallel (bounded)
+    const updateResults = await mapWithConcurrency(existingCols, 5, c => this.columnRepo.updateColumn(c.id, {
+      name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
+      formula: c.formula, position: c.position,
+    }));
     const failedUpdate = updateResults.find(r => !r.ok);
     if (failedUpdate && !failedUpdate.ok) return failedUpdate;
     for (const c of existingCols) colIdRemap.set(c.id, c.id);
 
-    // New columns: create in parallel
-    const createResults = await Promise.all(
-      newCols.map(c => this.columnRepo.addColumn({
-        name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
-        formula: c.formula, position: c.position, sheet: { id: sheetId } as ScoreSheet,
-      })),
-    );
+    // New columns: create in parallel (bounded)
+    const createResults = await mapWithConcurrency(newCols, 5, c => this.columnRepo.addColumn({
+      name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
+      formula: c.formula, position: c.position, sheet: { id: sheetId } as ScoreSheet,
+    }));
     for (let i = 0; i < newCols.length; i++) {
       const r = createResults[i];
       if (!r.ok) return r;
@@ -161,8 +158,8 @@ export class SheetService implements ISheetService {
     const liveRowByKey = new Map(sheet.rows.map(r => [liveRowKey(r), r]));
 
     // Delete live rows absent from snapshot
-    const rowDeleteResults = await Promise.all(
-      sheet.rows.filter(r => !snapRowByKey.has(liveRowKey(r))).map(r => this.rowRepo.deleteRow(r.id)),
+    const rowDeleteResults = await mapWithConcurrency(
+      sheet.rows.filter(r => !snapRowByKey.has(liveRowKey(r))), 5, r => this.rowRepo.deleteRow(r.id),
     );
     const failedRowDelete = rowDeleteResults.find(r => !r.ok);
     if (failedRowDelete && !failedRowDelete.ok) return failedRowDelete;
@@ -172,15 +169,13 @@ export class SheetService implements ISheetService {
 
     // Create all missing rows in parallel, then build a key→id map
     const missingSnapRows = snapshot.rows.filter(r => !liveRowByKey.has(snapRowKey(r)));
-    const createdRowResults = await Promise.all(
-      missingSnapRows.map(snapRow => this.rowRepo.addRow({
-        studentId:   snapRow.studentId,
-        studentName: snapRow.studentName,
-        indexNumber: snapRow.indexNumber,
-        position:    snapRow.position,
-        sheet:       { id: sheetId } as ScoreSheet,
-      })),
-    );
+    const createdRowResults = await mapWithConcurrency(missingSnapRows, 5, snapRow => this.rowRepo.addRow({
+      studentId:   snapRow.studentId,
+      studentName: snapRow.studentName,
+      indexNumber: snapRow.indexNumber,
+      position:    snapRow.position,
+      sheet:       { id: sheetId } as ScoreSheet,
+    }));
     const newRowIdByKey = new Map<string, number>();
     for (let i = 0; i < missingSnapRows.length; i++) {
       const r = createdRowResults[i];

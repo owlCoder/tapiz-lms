@@ -9,6 +9,7 @@ import { useToast } from "../../../shared/hooks/useToast";
 import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { subjectService } from "@tapizlabs/sdk/subjects";
+import { mapWithConcurrency } from "../../../utils/concurrency";
 import type { AvailableFilters, PanelTab, SubjectTab } from "../types";
 import { useSubjectForm } from "./useSubjectForm";
 import {
@@ -177,15 +178,13 @@ export function useSubjectsPageController() {
     const subjectId = selectedSubject.id;
     setBatchUnenrollLoading(true);
     // Run every unenroll regardless of individual failures, then report how many succeeded.
-    const outcomes = await Promise.all(
-      studentIds.map((studentId) =>
-        new Promise<boolean>((resolve) => {
-          unenrollStudent.mutate(
-            { subjectId, studentId },
-            { onSuccess: () => resolve(true), onError: () => resolve(false) },
-          );
-        }),
-      ),
+    const outcomes = await mapWithConcurrency(studentIds, 4, (studentId) =>
+      new Promise<boolean>((resolve) => {
+        unenrollStudent.mutate(
+          { subjectId, studentId },
+          { onSuccess: () => resolve(true), onError: () => resolve(false) },
+        );
+      }),
     );
     const succeeded = outcomes.filter(Boolean).length;
     queryClient.invalidateQueries({ queryKey: qk.subjectStudents(subjectId) });

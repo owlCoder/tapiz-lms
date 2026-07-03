@@ -72,12 +72,28 @@ private fun extractApiError(e: HttpException, status: Int): String? = try {
 }
 
 /**
+ * Same `code`-first extraction as [extractApiError], but for callers holding a raw
+ * Retrofit [retrofit2.Response] error body string instead of a thrown [HttpException]
+ * (e.g. `LoginViewModel`, which doesn't route its auth calls through [apiCall]).
+ */
+fun friendlyForErrorBody(rawErrorBody: String?): String? = try {
+    if (rawErrorBody.isNullOrBlank()) null
+    else {
+        val obj = errorJson.parseToJsonElement(rawErrorBody) as? JsonObject
+        val code = obj?.get("code")?.jsonPrimitive?.content
+        friendlyForCode(code)
+    }
+} catch (_: Exception) {
+    null
+}
+
+/**
  * Maps known backend `MessageCode`s (see `tapiz-rest-api/src/shared/errorCode.ts`)
  * to friendly Serbian copy for the auth flows the admin app exercises.
  * Returns `null` for codes we don't translate, so the caller falls back to a
  * generic per-status message instead of the English dev-hint.
  */
-private fun friendlyForCode(code: String?): String? = when (code) {
+fun friendlyForCode(code: String?): String? = when (code) {
     "INVALID_CREDENTIALS" -> "Pogrešan email ili lozinka."
     "USER_NOT_FOUND" -> "Nalog sa tim podacima ne postoji."
     "INVALID_OR_EXPIRED_CODE" -> "Kod je netačan ili je istekao. Zatraži novi i pokušaj ponovo."

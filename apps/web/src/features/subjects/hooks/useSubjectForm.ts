@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { subjectService } from "@tapizlabs/sdk/subjects";
 import { Subject } from "../../../shared/models/Subject";
 import { getCurrentAcademicYear } from "../../../utils/academicYear";
@@ -27,6 +28,7 @@ interface UseSubjectFormReturn {
 }
 
 export function useSubjectForm(): UseSubjectFormReturn {
+  const { t } = useTranslation("common");
   const [formName, setFormName]               = useState("");
   const [formCode, setFormCode]               = useState("");
   const [formAcademicYear, setFormAcademicYear] = useState(DEFAULT_YEAR);
@@ -65,7 +67,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
       cancelForm(); onDone(res.data);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      onError(err.response?.data?.message ?? "Greška");
+      onError(err.response?.data?.message ?? t("common.error"));
     } finally { setFormLoading(false); }
   };
 
@@ -84,7 +86,7 @@ export function useSubjectForm(): UseSubjectFormReturn {
       cancelForm(); onDone(res.data, selectedSubjectId === editingSubject.id);
     } catch (e) {
       const err = e as import("axios").AxiosError<{ message?: string }>;
-      onError(err.response?.data?.message ?? "Greška");
+      onError(err.response?.data?.message ?? t("common.error"));
     } finally { setFormLoading(false); }
   };
 

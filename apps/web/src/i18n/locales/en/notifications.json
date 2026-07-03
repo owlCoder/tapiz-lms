@@ -3,7 +3,8 @@
     "title": "Notifications",
     "new": "new",
     "markAll": "Mark all",
-    "empty": "No new notifications"
+    "empty": "No new notifications",
+    "markReadError": "Error marking notifications. Please try again."
   },
   "modal": {
     "title": "Send notification",

@@ -92,8 +92,10 @@ class UsersViewModel @Inject constructor(
 
     fun toggleAssistantActive(id: Int, isActive: Boolean) {
         viewModelScope.launch {
-            userRepo.activateAssistant(id, isActive)
-            loadAssistants(page = _uiState.value.assistantsPage)
+            when (val result = userRepo.activateAssistant(id, isActive)) {
+                is Outcome.Success -> loadAssistants(page = _uiState.value.assistantsPage)
+                is Outcome.Failure -> _uiState.update { it.copy(actionError = result.message) }
+            }
         }
     }
 
@@ -132,8 +134,10 @@ class UsersViewModel @Inject constructor(
 
     fun toggleStudentActive(id: Int, isActive: Boolean) {
         viewModelScope.launch {
-            userRepo.activateStudent(id, isActive)
-            loadStudents(page = _uiState.value.studentsPage)
+            when (val result = userRepo.activateStudent(id, isActive)) {
+                is Outcome.Success -> loadStudents(page = _uiState.value.studentsPage)
+                is Outcome.Failure -> _uiState.update { it.copy(actionError = result.message) }
+            }
         }
     }
 
@@ -201,8 +205,10 @@ class UsersViewModel @Inject constructor(
 
     fun toggleManagerActive(id: Int, isActive: Boolean) {
         viewModelScope.launch {
-            userRepo.activateManager(id, isActive)
-            loadManagers()
+            when (val result = userRepo.activateManager(id, isActive)) {
+                is Outcome.Success -> loadManagers()
+                is Outcome.Failure -> _uiState.update { it.copy(actionError = result.message) }
+            }
         }
     }
 

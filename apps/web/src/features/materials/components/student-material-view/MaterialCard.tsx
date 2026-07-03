@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { MaterialAttachmentList } from "../MaterialAttachmentList";
 import * as Icon from "@tapizlabs/ui";
 import { materialService } from "@tapizlabs/sdk/materials";
@@ -10,6 +11,7 @@ interface MaterialCardProps {
 }
 
 export function MaterialCard({ material }: MaterialCardProps) {
+  const { t } = useTranslation("subjects");
   const { showToast } = useToast();
 
   const handleDownload = async (attachmentId: number) => {
@@ -17,7 +19,7 @@ export function MaterialCard({ material }: MaterialCardProps) {
       const response = await materialService.getDownloadUrl(attachmentId);
       if (response.data?.url) window.open(response.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast(t("materials.downloadError"), false);
     }
   };
 

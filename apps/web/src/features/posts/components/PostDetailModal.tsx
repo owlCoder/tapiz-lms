@@ -30,7 +30,7 @@ export function PostDetailModal({ postId, onClose }: PostDetailModalProps) {
       const res = await postService.getDownloadUrl(attachmentId);
       if (res.data?.url) window.open(res.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast(t("posts.downloadError"), false);
     }
   };
 

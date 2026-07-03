@@ -27,7 +27,7 @@ export const restoreSnapshotSchema = z.object({
       passThreshold: z.number().nullable().optional().default(null),
       position: z.number().int(),
       formula: z.string().nullable(),
-    })),
+    })).max(200, "Previše kolona u snapshotu"),
     rows: z.array(z.object({
       id: z.number().int(),
       position: z.number().int(),
@@ -36,7 +36,7 @@ export const restoreSnapshotSchema = z.object({
       indexNumber: z.string().nullable(),
       transferredFromYear: z.string().nullable(),
       computedCells: z.record(z.string(), z.string()),
-    })),
+    })).max(2000, "Previše redova u snapshotu"),
   }),
 });
 

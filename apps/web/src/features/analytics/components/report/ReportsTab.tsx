@@ -5,7 +5,7 @@ import { SubjectReportCard } from "../report/SubjectReportCard";
 import { Skeleton } from "@tapizlabs/ui";
 import { SubjectReport } from "../../../../shared/models/SubjectReport";
 import { reportService } from "@tapizlabs/sdk/reports";
-import { Info, CalendarWeek, CalendarMonth, Repeat, FileText } from "@tapizlabs/ui";
+import { Info, CalendarWeek, CalendarMonth, Repeat, FileText, FormError } from "@tapizlabs/ui";
 import { SessionType, ALL_SESSION_TYPES, TYPE_COLORS, TYPE_ACTIVE_COLORS } from "../../../../constants/SessionTypes";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import {
@@ -22,12 +22,14 @@ export function ReportsTab() {
   const [reports, setReports] = useState<SubjectReport[]>([]);
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
   const [sessionTypeFilter, setSessionTypeFilter] = useState<SessionType | null>(null);
 
   const load = useCallback(async (p: Period) => {
     setLoading(true);
     setLoaded(false);
+    setError(false);
     setReports([]);
     setExpandedIds(new Set());
     setSessionTypeFilter(null);
@@ -38,6 +40,7 @@ export function ReportsTab() {
       setExpandedIds(riskIds.size > 0 ? riskIds : new Set(res.data.reports.slice(0, 1).map((r) => r.subjectId)));
     } catch {
       setReports([]);
+      setError(true);
     } finally {
       setLoading(false);
       setLoaded(true);
@@ -175,6 +178,8 @@ export function ReportsTab() {
           </div>
         </div>
       )}
+
+      {error && <FormError message={t("reportsLoadError")} />}
 
       {filteredReports.length === 0 ? (
         <div className="card text-center py-12 text-txt-3">

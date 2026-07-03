@@ -33,7 +33,7 @@ export function AssistantPostRow({
       const response = await postService.getDownloadUrl(attachmentId);
       if (response.data?.url) window.open(response.data.url, "_blank", "noopener");
     } catch {
-      showToast("Greška pri preuzimanju fajla", false);
+      showToast(t("posts.downloadError"), false);
     }
   };
 
