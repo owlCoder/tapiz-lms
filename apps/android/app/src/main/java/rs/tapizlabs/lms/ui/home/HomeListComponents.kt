@@ -126,7 +126,10 @@ internal fun AgendaCard(item: AgendaItem, onClick: () -> Unit) {
                 // Session type + the time it was recorded — concrete evidence.
                 val time = DateFormat.time(item.recordedAt)
                 Text(
-                    listOfNotNull(item.sessionType, time.takeIf { it.isNotBlank() })
+                    listOfNotNull(
+                        item.sessionType?.ifBlank { null }?.let { LocalStrings.current.sessionTypeLabel(it) },
+                        time.takeIf { it.isNotBlank() },
+                    )
                         .joinToString(" · ").ifBlank { item.subject.code },
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,

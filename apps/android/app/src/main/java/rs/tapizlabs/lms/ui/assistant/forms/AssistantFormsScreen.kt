@@ -54,6 +54,7 @@ import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -66,6 +67,7 @@ fun AssistantFormsScreen(
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
+    val strings = LocalStrings.current
     var pendingDelete by remember { mutableStateOf<FormSummary?>(null) }
     var tab by rememberSaveable { mutableStateOf(0) }
     val formsUnlocked = LocalEntitlements.current.hasFeature(FeatureKeys.FORMS)
@@ -98,8 +100,8 @@ fun AssistantFormsScreen(
                 item("tabs") {
                     SegmentedTabs(
                         tabs = listOf(
-                            SegmentTab("Aktivne", Icons.Outlined.CheckCircle, count = active.size),
-                            SegmentTab("Zatvorene", Icons.Outlined.Inventory2, count = closed.size),
+                            SegmentTab(strings.assistantTabActive, Icons.Outlined.CheckCircle, count = active.size),
+                            SegmentTab(strings.assistantTabClosed, Icons.Outlined.Inventory2, count = closed.size),
                         ),
                         selectedIndex = tab,
                         onSelect = { tab = it },
@@ -112,9 +114,9 @@ fun AssistantFormsScreen(
                 state.loading -> item { SkeletonList(count = 4) }
                 shown.isEmpty() -> item("empty") {
                     if (tab == 0) {
-                        EmptyState("Nema aktivnih formi", "Dodaj formu dugmetom u zaglavlju.", icon = Icons.AutoMirrored.Outlined.Assignment)
+                        EmptyState(strings.assistantNoActiveFormsTitle, strings.assistantNoActiveFormsSubtitle, icon = Icons.AutoMirrored.Outlined.Assignment)
                     } else {
-                        EmptyState("Nema zatvorenih formi", "Zatvorene forme se pojavljuju ovde.", icon = Icons.AutoMirrored.Outlined.Assignment)
+                        EmptyState(strings.assistantNoClosedFormsTitle, strings.assistantNoClosedFormsSubtitle, icon = Icons.AutoMirrored.Outlined.Assignment)
                     }
                 }
                 else -> items(shown, key = { it.id }) { form ->
@@ -134,9 +136,9 @@ fun AssistantFormsScreen(
             modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppTopBar(onBack = onBack, title = "Forme", subtitle = "Pregled i statistika", modifier = Modifier.weight(1f))
+            AppTopBar(onBack = onBack, title = strings.assistantFormsTitle, subtitle = strings.assistantFormsSubtitle, modifier = Modifier.weight(1f))
             if (formsUnlocked) {
-                CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = "Nova forma")
+                CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewFormTitle)
             }
         }
     }
@@ -156,9 +158,9 @@ fun AssistantFormsScreen(
 
     DestructiveConfirmationOverlay(
         visible = pendingDelete != null,
-        title = "Obriši formu?",
-        message = "Ova radnja se ne može opozvati. Svi prikupljeni odgovori se trajno brišu.",
-        confirmText = "Obriši",
+        title = strings.assistantDeleteFormConfirmTitle,
+        message = strings.assistantDeleteFormConfirmMessage,
+        confirmText = strings.actionDelete,
         onConfirm = { pendingDelete?.let { vm.delete(it.id) }; pendingDelete = null },
         onDismiss = { pendingDelete = null },
     )
@@ -172,6 +174,7 @@ private fun FormCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -183,13 +186,13 @@ private fun FormCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    "${form.responses} odgovora",
+                    strings.assistantFormResponsesCountFormat(form.responses),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                 )
             }
-            CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = "Izmeni")
-            CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = "Obriši")
+            CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.actionEdit)
+            CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = strings.actionDelete)
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,

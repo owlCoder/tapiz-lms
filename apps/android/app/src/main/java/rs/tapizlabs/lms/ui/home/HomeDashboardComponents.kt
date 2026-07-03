@@ -161,7 +161,7 @@ internal fun LatestActivityCard(item: AgendaItem, onClick: () -> Unit) {
                 Text(
                     listOfNotNull(
                         item.subject.academicYear.ifBlank { null },
-                        item.sessionType,
+                        item.sessionType?.ifBlank { null }?.let { LocalStrings.current.sessionTypeLabel(it) },
                         rel.takeIf { it.isNotBlank() },
                         time.takeIf { it.isNotBlank() },
                     )

@@ -3,6 +3,13 @@ package rs.tapizlabs.lms.admin.ui.institutions
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -114,23 +121,33 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
         onOverlayVisibleChange(showCreateDialog || pendingDelete != null)
     }
 
-    val title = when (val level = state.level) {
-        is InstitutionsLevel.Universities -> "Univerziteti"
-        is InstitutionsLevel.Faculties -> level.university.name
-        is InstitutionsLevel.Departments -> level.faculty.name
-        is InstitutionsLevel.Chairs -> level.department.name
-    }
-
     // No visible back arrow in sheet headers (design decision) — system back steps one
     // drill level up instead of dismissing the whole sheet while inside the hierarchy.
     androidx.activity.compose.BackHandler(enabled = state.level !is InstitutionsLevel.Universities) { vm.back() }
 
     BlurredBackdrop(blurred = showCreateDialog || pendingDelete != null) {
+        // Directional drill transition: going deeper slides in from the right,
+        // stepping back slides in from the left — mirrors the hierarchy.
+        AnimatedContent(
+            targetState = state.level,
+            transitionSpec = {
+                val dir = if (targetState.depth() >= initialState.depth()) 1 else -1
+                (fadeIn(tween(200, delayMillis = 40)) + slideInHorizontally(tween(220, delayMillis = 40)) { dir * it / 6 }) togetherWith
+                    (fadeOut(tween(100)) + slideOutHorizontally(tween(100)) { -dir * it / 6 })
+            },
+            label = "institutionsLevel",
+        ) { level ->
         Column(
             modifier = Modifier
                 .wrapContentHeight()
                 ,
         ) {
+            val title = when (level) {
+                is InstitutionsLevel.Universities -> "Univerziteti"
+                is InstitutionsLevel.Faculties -> level.university.name
+                is InstitutionsLevel.Departments -> level.faculty.name
+                is InstitutionsLevel.Chairs -> level.department.name
+            }
             SheetHeader(icon = Icons.Filled.AccountBalance, title = title)
             Spacer(Modifier.height(Spacing.md))
             Button(
@@ -148,10 +165,10 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
                 state.error != null -> Box(Modifier.fillMaxWidth().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
                     Text(state.error.orEmpty(), color = AppColors.danger)
                 }
-                state.level.isEmpty(state) -> Box(Modifier.fillMaxWidth().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
-                    Text(state.level.emptyMessage(), color = AppColors.textSecondary)
+                level.isEmpty(state) -> Box(Modifier.fillMaxWidth().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
+                    Text(level.emptyMessage(), color = AppColors.textSecondary)
                 }
-                else -> when (val level = state.level) {
+                else -> when (level) {
                     is InstitutionsLevel.Universities -> UniversityList(
                         state.universities,
                         onClick = vm::openFaculties,
@@ -175,6 +192,7 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
                     )
                 }
             }
+        }
         }
     }
 
@@ -257,6 +275,13 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
             onSave = { name, shortName -> vm.createChair(level.department.id.toInt(), name, shortName) { showCreateDialog = false } },
         )
     }
+}
+
+private fun InstitutionsLevel.depth(): Int = when (this) {
+    is InstitutionsLevel.Universities -> 0
+    is InstitutionsLevel.Faculties -> 1
+    is InstitutionsLevel.Departments -> 2
+    is InstitutionsLevel.Chairs -> 3
 }
 
 private fun InstitutionsLevel.isEmpty(state: InstitutionsUiState): Boolean = when (this) {

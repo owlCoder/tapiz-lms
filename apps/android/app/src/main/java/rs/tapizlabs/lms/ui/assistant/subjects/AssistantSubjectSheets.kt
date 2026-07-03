@@ -14,7 +14,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.DriveFileRenameOutline
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Search
@@ -40,6 +42,7 @@ import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SkeletonLines
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -55,7 +58,8 @@ fun EditSubjectSheet(
     onDismiss: () -> Unit,
     onSave: (UpdateSubjectRequest) -> Unit,
 ) {
-    SheetOverlay(visible = visible, title = "Izmeni predmet", onDismiss = onDismiss, heightFraction = null) {
+    val strings = LocalStrings.current
+    SheetOverlay(visible = visible, title = strings.assistantEditSubjectTitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.AutoMirrored.Outlined.MenuBook) {
         var name by remember(subject?.id) { mutableStateOf(subject?.name.orEmpty()) }
         var code by remember(subject?.id) { mutableStateOf(subject?.code.orEmpty()) }
         var year by remember(subject?.id) { mutableStateOf(subject?.academicYear.orEmpty()) }
@@ -66,21 +70,21 @@ fun EditSubjectSheet(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassTextField(value = name, onValueChange = { name = it }, label = "Naziv")
-            GlassTextField(value = code, onValueChange = { code = it }, label = "Šifra")
-            GlassTextField(value = year, onValueChange = { year = it }, label = "Akademska godina (npr. 2024/2025)")
-            GlassTextField(value = smer, onValueChange = { smer = it }, label = "Smer")
+            GlassTextField(value = name, onValueChange = { name = it }, label = strings.assistantSubjectNameLabel)
+            GlassTextField(value = code, onValueChange = { code = it }, label = strings.assistantSubjectCodeLabel)
+            GlassTextField(value = year, onValueChange = { year = it }, label = strings.assistantSubjectYearLabel)
+            GlassTextField(value = smer, onValueChange = { smer = it }, label = strings.studyProgramLabel)
             GlassTextField(
                 value = threshold,
                 onValueChange = { v -> threshold = v.filter { it.isDigit() } },
-                label = "Prag izostanaka",
+                label = strings.assistantAbsenceThresholdLabel,
                 keyboardType = KeyboardType.Number,
             )
             GlassButton(
-                text = "Sačuvaj",
+                text = strings.actionSave,
                 icon = Icons.Outlined.Save,
                 loading = busy,
-                loadingText = "Čuvanje…",
+                loadingText = strings.savingLabel,
                 onClick = {
                     onSave(
                         UpdateSubjectRequest(
@@ -111,7 +115,8 @@ fun AddStudentsSheet(
     onToggle: (Int) -> Unit,
     onConfirm: () -> Unit,
 ) {
-    SheetOverlay(visible = visible, title = "Dodaj studente", onDismiss = onDismiss, heightFraction = 0.82f) {
+    val strings = LocalStrings.current
+    SheetOverlay(visible = visible, title = strings.assistantAddStudentsTitle, onDismiss = onDismiss, heightFraction = 0.82f, icon = Icons.Outlined.PersonAdd) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -119,15 +124,16 @@ fun AddStudentsSheet(
             GlassTextField(
                 value = state.pickerQuery,
                 onValueChange = onQuery,
-                label = "Pretraži po imenu ili indeksu",
+                label = strings.assistantSearchNameIndexPlaceholder,
+                leadingIcon = Icons.Outlined.Search,
             )
 
             Box(Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 360.dp)) {
                 when {
                     state.pickerLoading -> SkeletonLines(lines = 5, modifier = Modifier.padding(vertical = 8.dp))
                     state.pickerResults.isEmpty() -> EmptyState(
-                        "Nema rezultata",
-                        if (state.pickerQuery.isBlank()) "Počni da kucaš da pronađeš studente." else "Nijedan student ne odgovara pretrazi.",
+                        strings.searchNoResultsTitle,
+                        if (state.pickerQuery.isBlank()) strings.assistantTypeToSearchHint else strings.assistantNoResultsStudentSubtitle,
                         icon = Icons.Outlined.Search,
                     )
                     else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -143,12 +149,12 @@ fun AddStudentsSheet(
             }
 
             GlassButton(
-                text = if (state.selectedToEnroll.isEmpty()) "Izaberi studente"
-                else "Upiši (${state.selectedToEnroll.size})",
+                text = if (state.selectedToEnroll.isEmpty()) strings.assistantSelectStudentsAction
+                else strings.assistantEnrollCountFormat(state.selectedToEnroll.size),
                 icon = Icons.Outlined.PersonAdd,
                 enabled = state.selectedToEnroll.isNotEmpty() && !state.busy,
                 loading = state.busy,
-                loadingText = "Upisivanje…",
+                loadingText = strings.assistantEnrollingLabel,
                 onClick = onConfirm,
             )
         }
@@ -186,7 +192,7 @@ private fun AvailableStudentRow(student: AvailableStudent, selected: Boolean, on
                 .background(if (selected) AppColors.primary else AppColors.cardSubtle),
             contentAlignment = Alignment.Center,
         ) {
-            if (selected) Icon(Icons.Outlined.Check, contentDescription = "Izabran", tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
+            if (selected) Icon(Icons.Outlined.Check, contentDescription = LocalStrings.current.assistantSelectedDescription, tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -200,11 +206,13 @@ fun RenameDocumentSheet(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
+    val strings = LocalStrings.current
     SheetOverlay(
         visible = visible,
-        title = if (isFolder) "Preimenuj folder" else "Preimenuj dokument",
+        title = if (isFolder) strings.assistantRenameFolderTitle else strings.assistantRenameDocumentTitle,
         onDismiss = onDismiss,
         heightFraction = null,
+        icon = Icons.Outlined.DriveFileRenameOutline,
     ) {
         var name by remember(current) { mutableStateOf(current) }
         Column(
@@ -214,10 +222,10 @@ fun RenameDocumentSheet(
             GlassTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = if (isFolder) "Naziv foldera" else "Naziv dokumenta",
+                label = if (isFolder) strings.assistantFolderNameLabel else strings.assistantDocumentNameLabel,
             )
             GlassButton(
-                text = "Sačuvaj",
+                text = strings.actionSave,
                 icon = Icons.Outlined.Save,
                 enabled = name.trim().isNotBlank() && name.trim() != current.trim(),
                 onClick = { onConfirm(name.trim()) },

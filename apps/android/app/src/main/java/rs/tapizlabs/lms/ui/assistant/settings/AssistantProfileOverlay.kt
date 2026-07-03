@@ -18,7 +18,9 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Password
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -62,6 +64,8 @@ import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SettingsNavRow
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import javax.inject.Inject
 
@@ -132,7 +136,7 @@ class AssistantAccountViewModel @Inject constructor(
                     _state.update {
                         it.copy(
                             saving = false,
-                            message = "Podaci sačuvani",
+                            message = CurrentStrings.value.assistantProfileSavedToast,
                             profile = it.profile?.copy(firstName = body.firstName, lastName = body.lastName, email = body.email),
                         )
                     }
@@ -169,6 +173,7 @@ fun AssistantProfileOverlay(
     vm: AssistantAccountViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     val toast = LocalToast.current
     var editing by rememberSaveable(visible) { mutableStateOf(false) }
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
@@ -185,11 +190,12 @@ fun AssistantProfileOverlay(
 
     SheetOverlay(
         visible = visible,
-        title = if (editing) "Izmena podataka" else "Profil",
+        title = if (editing) strings.profileEditDataTitle else strings.profileTitle,
         // Back arrow returns to the identity view from the edit form; otherwise
         // closes the sheet.
         onDismiss = { if (editing) editing = false else onDismiss() },
         heightFraction = null,
+        icon = Icons.Outlined.Person,
     ) {
         Column(
             modifier = Modifier
@@ -199,7 +205,7 @@ fun AssistantProfileOverlay(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (editing) {
-                EditForm(state, vm)
+                EditForm(state, vm, strings)
             } else {
                 // Identity header.
                 Box(
@@ -220,23 +226,23 @@ fun AssistantProfileOverlay(
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.height(2.dp))
-                Text("Asistent", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, textAlign = TextAlign.Center)
+                Text(strings.roleAssistant, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted, textAlign = TextAlign.Center)
 
                 Spacer(Modifier.height(22.dp))
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SettingsNavRow(Icons.Outlined.Edit, "Izmena podataka", "Ime, prezime i email", onClick = { editing = true })
-                    SettingsNavRow(Icons.Outlined.Password, "Promena lozinke", "Ažuriraj lozinku naloga", onClick = onChangePassword)
-                    SettingsNavRow(Icons.Outlined.Lock, "2FA i nalog", "Dvofaktorska zaštita i deaktivacija", onClick = onOpenSecurity)
+                    SettingsNavRow(Icons.Outlined.Edit, strings.profileEditDataTitle, strings.assistantProfileNameSubtitle, onClick = { editing = true })
+                    SettingsNavRow(Icons.Outlined.Password, strings.changePasswordTitle, strings.profileChangePasswordSubtitle, onClick = onChangePassword)
+                    SettingsNavRow(Icons.Outlined.Lock, strings.profileSecurityTitle, strings.profileSecuritySubtitle, onClick = onOpenSecurity)
                 }
                 Spacer(Modifier.height(18.dp))
-                GlassDangerButton(text = "Odjavi se", onClick = { vm.logout(onLoggedOut) }, icon = Icons.AutoMirrored.Outlined.Logout)
+                GlassDangerButton(text = strings.actionLogout, onClick = { vm.logout(onLoggedOut) }, icon = Icons.AutoMirrored.Outlined.Logout)
             }
         }
     }
 }
 
 @Composable
-private fun EditForm(state: AssistantAccountUiState, vm: AssistantAccountViewModel) {
+private fun EditForm(state: AssistantAccountUiState, vm: AssistantAccountViewModel, strings: rs.tapizlabs.lms.ui.i18n.Strings) {
     if (state.loading || state.profile == null) {
         Spacer(Modifier.height(8.dp))
         SkeletonList(count = 2, modifier = Modifier.fillMaxWidth())
@@ -245,21 +251,21 @@ private fun EditForm(state: AssistantAccountUiState, vm: AssistantAccountViewMod
     val dirty = vm.isDirty()
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            LabeledField("Ime") { GlassTextField(state.editFirstName, vm::setFirstName, "Ime") }
-            LabeledField("Prezime") { GlassTextField(state.editLastName, vm::setLastName, "Prezime") }
-            LabeledField("Email") { GlassTextField(state.editEmail, vm::setEmail, "Email", keyboardType = KeyboardType.Email) }
+            LabeledField(strings.firstNameLabel) { GlassTextField(state.editFirstName, vm::setFirstName, strings.firstNameLabel, leadingIcon = Icons.Outlined.Person) }
+            LabeledField(strings.lastNameLabel) { GlassTextField(state.editLastName, vm::setLastName, strings.lastNameLabel, leadingIcon = Icons.Outlined.Person) }
+            LabeledField(strings.emailLabel) { GlassTextField(state.editEmail, vm::setEmail, strings.emailLabel, keyboardType = KeyboardType.Email, leadingIcon = Icons.Outlined.Email) }
             state.saveError?.let { ErrorBanner(it) }
             Spacer(Modifier.height(2.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (dirty) {
-                    GlassGhostButton(text = "Poništi", onClick = vm::resetEdits, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
+                    GlassGhostButton(text = strings.actionReset, onClick = vm::resetEdits, icon = Icons.Outlined.Close, modifier = Modifier.weight(1f))
                 }
                 GlassButton(
-                    text = "Sačuvaj promene",
+                    text = strings.actionSaveChanges,
                     onClick = vm::save,
                     enabled = dirty,
                     loading = state.saving,
-                    loadingText = "Čuvanje…",
+                    loadingText = strings.savingLabel,
                     icon = Icons.Outlined.Check,
                     modifier = Modifier.weight(1f),
                 )

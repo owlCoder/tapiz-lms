@@ -271,6 +271,7 @@ fun SubjectDetailScreen(
             title = strings.quizStartSheetTitle,
             onDismiss = { pendingQuiz = null },
             heightFraction = null,
+            icon = Icons.Outlined.Quiz,
         ) {
             pendingQuiz?.let { quiz ->
                 QuizStartSheet(
@@ -287,6 +288,7 @@ fun SubjectDetailScreen(
             title = pendingForm?.title ?: strings.formDefaultTitle,
             onDismiss = { pendingForm = null },
             heightFraction = 0.9f,
+            icon = Icons.Outlined.Assignment,
         ) {
             pendingForm?.let { form ->
                 StudentFormFillSheet(
@@ -302,14 +304,19 @@ fun SubjectDetailScreen(
     }
 }
 
-/** Sections of a subject, shown as an icon tab bar. */
-enum class SubjectTab(val label: String, val icon: ImageVector) {
-    Termini("Termini", Icons.AutoMirrored.Outlined.EventNote),
-    Objave("Objave", Icons.Outlined.Campaign),
-    Materijali("Materijali", Icons.Outlined.Description),
-    Kvizovi("Kvizovi", Icons.Outlined.Quiz),
-    Forme("Forme", Icons.Outlined.Assignment),
-    Konsultacije("Konsultacije", Icons.Outlined.Schedule),
+/**
+ * Sections of a subject, shown as an icon tab bar. The display label is resolved
+ * from [rs.tapizlabs.lms.ui.i18n.LocalStrings] at the call site (see
+ * `SubjectDetailControls.kt`'s `subjectTabLabel`) since enum entries can't hold a
+ * composable/language-dependent value.
+ */
+enum class SubjectTab(val icon: ImageVector) {
+    Termini(Icons.AutoMirrored.Outlined.EventNote),
+    Objave(Icons.Outlined.Campaign),
+    Materijali(Icons.Outlined.Description),
+    Kvizovi(Icons.Outlined.Quiz),
+    Forme(Icons.Outlined.Assignment),
+    Konsultacije(Icons.Outlined.Schedule),
 }
 
 @Composable

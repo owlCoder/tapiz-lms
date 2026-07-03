@@ -7,6 +7,8 @@
     <string name="auth_email_label">Email</string>
     <string name="auth_password_label">Password</string>
     <string name="auth_login_button">Sign in</string>
+    <string name="auth_back">Back</string>
+    <string name="auth_next">Next</string>
     <string name="auth_error_missing_credentials">Enter your email and password.</string>
     <string name="auth_error_role_rejected">This app is for super administrators only.</string>
     <string name="auth_error_network">No connection to the server. Check your internet connection.</string>
@@ -57,8 +59,8 @@
     <string name="onboarding_tag_analytics">Analytics</string>
     <string name="onboarding_tag_licenses">Licenses</string>
     <string name="onboarding_tag_control">Control</string>
-    <string name="onboarding_lang_sr">SRP</string>
-    <string name="onboarding_lang_en">ENG</string>
+    <string name="onboarding_lang_sr">Srpski</string>
+    <string name="onboarding_lang_en">English</string>
     <string name="onboarding_language_label">Language</string>
     <string name="onboarding_language_title">Choose your language</string>
     <string name="onboarding_language_subtitle">The app is available in Serbian and English. You can change this later in Profile.</string>

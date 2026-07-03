@@ -2,6 +2,7 @@ import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
+import { sql } from "drizzle-orm";
 import { db } from "./Infrastructure/db/index";
 import { buildContainer } from "./Infrastructure/di/container";
 import { errorHandler } from "./Presentation/middleware/errorHandler";
@@ -11,6 +12,7 @@ import { swaggerUI } from "@hono/swagger-ui";
 import { buildSwaggerDocsHtml } from "./Presentation/docsSwagger";
 import { buildOpenApiDocument } from "./Presentation/openapi/buildOpenApiDocument";
 import { resolveAllowedOrigins } from "./shared/config";
+import { getReadyValkeyClient } from "./Infrastructure/cache/valkeyClient";
 
 const API_VERSION = process.env.API_VERSION ?? "0.0.0";
 
@@ -46,9 +48,22 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   // Canonical public health alias — GET /api/health returns 200 without auth.
   // Registered before the health router so it shadows the super_admin-only
   // root health route; /api/health/live, /api/health/ready stay unchanged.
-  app.get("/health", (c) =>
-    c.json({ status: "ok", service: "tapiz-rest-api", timestamp: new Date().toISOString() }),
-  );
+  //
+  // Also used by mobile clients (see android-admin's LoginViewModel/AdminAuthApi.warmUp)
+  // as a pre-login warm-up ping to absorb Vercel cold-start latency before the user
+  // submits credentials/TOTP code. A bare c.json() here only wakes the Node process —
+  // it leaves the Valkey connection (lazyConnect: true) and DB pool cold, so the actual
+  // first auth request (login/verify-2fa, both on the Valkey+DB path) still paid the
+  // full connect cost, which could burn enough of the 2FA code's validity window to
+  // make a just-typed, still-valid TOTP code get rejected. Touch both here, best-effort
+  // and time-boxed, so they're warm by the time the real request lands.
+  app.get("/health", async (c) => {
+    await Promise.allSettled([
+      getReadyValkeyClient().then((client) => client.ping()),
+      db.execute(sql`SELECT 1`),
+    ]);
+    return c.json({ status: "ok", service: "tapiz-rest-api", timestamp: new Date().toISOString() });
+  });
   app.route("/health", routers.health);
   app.route("/maintenance", routers.maintenance);
   app.route("/oauth", routers.oauth);

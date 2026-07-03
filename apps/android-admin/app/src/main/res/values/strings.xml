@@ -7,6 +7,8 @@
     <string name="auth_email_label">Email</string>
     <string name="auth_password_label">Lozinka</string>
     <string name="auth_login_button">Prijavi se</string>
+    <string name="auth_back">Nazad</string>
+    <string name="auth_next">Dalje</string>
     <string name="auth_error_missing_credentials">Unesi email i lozinku.</string>
     <string name="auth_error_role_rejected">Ova aplikacija je namenjena isključivo super administratorima.</string>
     <string name="auth_error_network">Nema veze sa serverom. Proveri internet konekciju.</string>
@@ -57,8 +59,8 @@
     <string name="onboarding_tag_analytics">Analitika</string>
     <string name="onboarding_tag_licenses">Licence</string>
     <string name="onboarding_tag_control">Kontrola</string>
-    <string name="onboarding_lang_sr">SRP</string>
-    <string name="onboarding_lang_en">ENG</string>
+    <string name="onboarding_lang_sr">Srpski</string>
+    <string name="onboarding_lang_en">English</string>
     <string name="onboarding_language_label">Jezik</string>
     <string name="onboarding_language_title">Izaberi jezik</string>
     <string name="onboarding_language_subtitle">Aplikacija je dostupna na srpskom i engleskom. Izbor kasnije možeš promeniti u Profilu.</string>

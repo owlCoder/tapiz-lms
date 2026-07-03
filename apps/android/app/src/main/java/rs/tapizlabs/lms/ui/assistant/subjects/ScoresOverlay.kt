@@ -43,6 +43,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.SkeletonLines
 import rs.tapizlabs.lms.ui.components.SheetOverlay
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -61,11 +62,13 @@ fun StudentScoresOverlay(
     onSave: (Int, Map<Int, String>) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     SheetOverlay(
         visible = student != null,
-        title = "Izmena poena studenta",
+        title = strings.assistantStudentScoresTitle,
         onDismiss = onDismiss,
         heightFraction = 0.85f,
+        icon = Icons.AutoMirrored.Outlined.Grading,
     ) {
         if (student == null) return@SheetOverlay
         Column(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 20.dp)) {
@@ -91,8 +94,8 @@ fun StudentScoresOverlay(
             when {
                 loading -> SkeletonLines(lines = 4, modifier = Modifier.padding(vertical = 8.dp))
                 scores.isEmpty() -> EmptyState(
-                    "Nema poena",
-                    "Ovaj student nije u tabelama poena ovog predmeta.",
+                    strings.assistantNoScoresTitle,
+                    strings.assistantNoScoresSubtitle,
                     icon = Icons.AutoMirrored.Outlined.Grading,
                 )
                 else -> LazyColumn(
@@ -130,6 +133,7 @@ private fun SheetScoreCard(
         mutableStateOf(editableColumns.associate { it.id to cells[it.id].orEmpty() })
     }
     val dirty = editableColumns.any { values[it.id].orEmpty().trim() != cells[it.id].orEmpty().trim() }
+    val strings = LocalStrings.current
 
     GlassCard(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -144,7 +148,7 @@ private fun SheetScoreCard(
             if (score.isLocked) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(18.dp))
-                    Text("Tabela je zaključana", style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, modifier = Modifier.padding(start = 8.dp))
+                    Text(strings.assistantSheetLockedLabel, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, modifier = Modifier.padding(start = 8.dp))
                 }
             }
             sortedCols.forEach { col ->
@@ -163,12 +167,12 @@ private fun SheetScoreCard(
             }
             if (editableColumns.isNotEmpty() && !score.isLocked) {
                 GlassButton(
-                    text = "Sačuvaj izmene",
+                    text = strings.assistantSaveScoresAction,
                     onClick = { onSave(values) },
                     modifier = Modifier.padding(top = 8.dp),
                     enabled = dirty,
                     loading = saving,
-                    loadingText = "Čuvanje…",
+                    loadingText = strings.savingLabel,
                     icon = Icons.Outlined.Save,
                 )
             }
@@ -185,11 +189,12 @@ private fun EditableScoreRow(
     onValueChange: (String) -> Unit,
     enabled: Boolean,
 ) {
+    val strings = LocalStrings.current
     val labelBlock: @Composable () -> Unit = {
         Column {
             Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Medium)
             maxPoints?.let {
-                Text("Maksimalno ${formatScore(it.toString())}", style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
+                Text(strings.assistantMaxPointsFormat(formatScore(it.toString())), style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
             }
         }
     }

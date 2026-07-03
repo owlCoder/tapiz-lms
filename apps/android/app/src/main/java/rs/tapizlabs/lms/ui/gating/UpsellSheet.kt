@@ -42,6 +42,7 @@ fun UpsellSheet(
         title = strings.gatingUpsellTitle,
         onDismiss = onDismiss,
         heightFraction = null,
+        icon = Icons.Outlined.Lock,
     ) {
         val feature = featureKey?.let { FeatureLabels.label(it) } ?: ""
         Column(

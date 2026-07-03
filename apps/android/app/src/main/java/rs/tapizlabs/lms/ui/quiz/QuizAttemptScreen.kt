@@ -164,6 +164,7 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
             title = strings.quizSubmitSheetTitle,
             onDismiss = { showConfirm = false },
             heightFraction = null,
+            icon = Icons.Outlined.Quiz,
         ) {
             QuizSubmitSheet(
                 title = state.title.ifBlank { strings.quizDefaultTitle },

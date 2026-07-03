@@ -87,8 +87,12 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
                 .verticalScroll(rememberScrollState())
                 ,
         ) {
-            SheetHeader(icon = Icons.Filled.Build, title = "Održavanje")
-            Spacer(Modifier.height(Spacing.xl))
+            SheetHeader(
+                icon = Icons.Filled.Build,
+                title = "Održavanje",
+                subtitle = "Status i kontrola sistemskog održavanja",
+            )
+            Spacer(Modifier.height(Spacing.lg))
 
             when {
                 state.isLoading -> Column(modifier = Modifier.fillMaxWidth()) {
@@ -200,12 +204,10 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
         }
         AdminConfirmDialog(visible = showStartDialog, onDismissRequest = { if (!inProgress) showStartDialog = false }) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text("Pokreni održavanje?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-                Spacer(Modifier.height(Spacing.md))
-                Text(
-                    "Platforma će biti nedostupna svim korisnicima dok se održavanje ne zaustavi ili ne istekne vreme.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textSecondary,
+                SheetHeader(
+                    icon = Icons.Filled.Build,
+                    title = "Pokreni održavanje?",
+                    subtitle = "Platforma će biti nedostupna svim korisnicima dok se održavanje ne zaustavi ili ne istekne vreme.",
                 )
                 Spacer(Modifier.height(Spacing.md))
                 OutlinedTextField(
@@ -264,12 +266,10 @@ fun MaintenanceScreen(vm: MaintenanceViewModel = hiltViewModel(), onBack: () -> 
         }
         AdminConfirmDialog(visible = showStopDialog, onDismissRequest = { if (!inProgress) showStopDialog = false }) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text("Zaustavi održavanje?", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = AppColors.textPrimary)
-                Spacer(Modifier.height(Spacing.md))
-                Text(
-                    "Platforma će ponovo postati dostupna svim korisnicima.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textSecondary,
+                SheetHeader(
+                    icon = Icons.Filled.PowerSettingsNew,
+                    title = "Zaustavi održavanje?",
+                    subtitle = "Platforma će ponovo postati dostupna svim korisnicima.",
                 )
                 Spacer(Modifier.height(Spacing.md))
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.fillMaxWidth()) {

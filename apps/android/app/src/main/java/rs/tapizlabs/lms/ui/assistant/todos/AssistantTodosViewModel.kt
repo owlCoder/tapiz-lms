@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.Todo
 import rs.tapizlabs.lms.data.repository.TodoRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class AssistantTodosUiState(
@@ -70,7 +71,7 @@ class AssistantTodosViewModel @Inject constructor(
         viewModelScope.launch {
             when (val r = repo.create(content.trim())) {
                 is Outcome.Success -> _state.update {
-                    it.copy(busy = false, createOpen = false, todos = it.todos + r.data, message = "Zadatak dodat")
+                    it.copy(busy = false, createOpen = false, todos = it.todos + r.data, message = CurrentStrings.value.assistantTodoAddedToast)
                 }
                 is Outcome.Failure -> _state.update { it.copy(busy = false, error = r.message) }
             }
@@ -95,7 +96,7 @@ class AssistantTodosViewModel @Inject constructor(
         viewModelScope.launch {
             when (val r = repo.update(id, content = content.trim())) {
                 is Outcome.Success -> _state.update { s ->
-                    s.copy(busy = false, editingTodo = null, todos = s.todos.map { if (it.id == id) r.data else it }, message = "Zadatak izmenjen")
+                    s.copy(busy = false, editingTodo = null, todos = s.todos.map { if (it.id == id) r.data else it }, message = CurrentStrings.value.assistantTodoEditedToast)
                 }
                 is Outcome.Failure -> _state.update { it.copy(busy = false, error = r.message) }
             }
@@ -106,7 +107,7 @@ class AssistantTodosViewModel @Inject constructor(
         _state.update { s -> s.copy(todos = s.todos.filterNot { it.id == id }) }
         viewModelScope.launch {
             if (repo.delete(id) is Outcome.Failure) load()
-            else _state.update { it.copy(message = "Zadatak obrisan") }
+            else _state.update { it.copy(message = CurrentStrings.value.assistantTodoDeletedToast) }
         }
     }
 }

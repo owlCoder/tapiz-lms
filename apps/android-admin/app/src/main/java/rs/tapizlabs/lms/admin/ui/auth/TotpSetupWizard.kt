@@ -90,7 +90,7 @@ internal fun TotpSetupWizard(vm: LoginViewModel) {
                         Spacer(Modifier.height(Spacing.lg))
                         Button(
                             onClick = vm::retryTotpSetup,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = AuthFieldShape,
                             modifier = Modifier.fillMaxWidth().height(50.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = AppColors.hero, contentColor = AppColors.onHero),
                         ) {
@@ -167,7 +167,7 @@ internal fun TotpSetupWizard(vm: LoginViewModel) {
             onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) vm.onSetupCodeChange(it) },
             label = { Text(stringResource(R.string.auth_totp_setup_code_label)) },
             singleLine = true,
-            shape = RoundedCornerShape(16.dp),
+            shape = AuthFieldShape,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
             modifier = Modifier.fillMaxWidth(),
             colors = authTextFieldColors(),

@@ -72,7 +72,7 @@ internal fun AssistantScaffold(
     navController: NavHostController,
 ) {
     val strings = LocalStrings.current
-    val tabs = remember { tabsFor(UserRole.Assistant) }
+    val tabs = tabsFor(UserRole.Assistant)
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val pageHeader = assistantTabPageHeader(currentRoute, strings)

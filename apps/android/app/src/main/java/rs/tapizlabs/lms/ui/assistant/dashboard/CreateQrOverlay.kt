@@ -35,6 +35,7 @@ import rs.tapizlabs.lms.ui.components.GlassDropdown
 import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SheetOverlay
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -56,24 +57,35 @@ fun CreateQrOverlay(
     onInvalidate: () -> Unit = {},
     onDismiss: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     var pendingClose by remember { mutableStateOf(false) }
     // While a QR is on display, title the sheet with the subject + year and put the session
     // type · number as the subtitle; otherwise it's the picker ("Kreiraj QR", no subtitle).
     val showingQr = createdQr != null
     val headerTitle = if (showingQr && qrSubject != null) {
-        listOfNotNull(qrSubject.name.ifBlank { null }, qrSubject.academicYear.ifBlank { null }).joinToString(" · ").ifBlank { "Sesija" }
+        listOfNotNull(qrSubject.name.ifBlank { null }, qrSubject.academicYear.ifBlank { null }).joinToString(" · ").ifBlank { strings.assistantDefaultSessionTitle }
     } else {
-        "Kreiraj QR"
+        strings.assistantQuickActionCreateQr
     }
     val headerSubtitle = if (showingQr) {
         listOfNotNull(
             createdQr?.sessionType?.ifBlank { null },
-            "Sesija ${createdQr?.sessionNumber}".takeIf { (createdQr?.sessionNumber ?: 0) > 0 },
+            strings.assistantSessionNumberFormat(createdQr?.sessionNumber ?: 0).takeIf { (createdQr?.sessionNumber ?: 0) > 0 },
         ).joinToString(" · ").ifBlank { null }
     } else {
         null
     }
-    SheetOverlay(visible = visible, title = headerTitle, subtitle = headerSubtitle, onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(
+        visible = visible,
+        title = headerTitle,
+        subtitle = headerSubtitle,
+        onDismiss = onDismiss,
+        heightFraction = null,
+        // Once a QR is generated, the back arrow lets the assistant step back
+        // to the subject/type/number picker instead of closing the sheet.
+        showBackArrow = showingQr,
+        icon = Icons.Outlined.QrCode2,
+    ) {
         val focus = LocalFocusManager.current
         val keyboard = LocalSoftwareKeyboardController.current
         var subject by remember(visible) { mutableStateOf<Subject?>(null) }
@@ -89,7 +101,7 @@ fun CreateQrOverlay(
                 QrImage(dataUrl = createdQr.qrDataUrl)
                 QrCountdown(createdQr)
                 Text(
-                    "Studenti skeniraju ovaj kod da evidentiraju prisustvo.",
+                    strings.assistantScanHint,
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppColors.textMuted,
                     textAlign = TextAlign.Center,
@@ -100,14 +112,14 @@ fun CreateQrOverlay(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     GlassGhostButton(
-                        text = "Rotiraj",
+                        text = strings.assistantRotateAction,
                         icon = Icons.Outlined.Autorenew,
                         enabled = !busy,
                         onClick = onRotate,
                         modifier = Modifier.weight(1f),
                     )
                     GlassDangerButton(
-                        text = "Zatvori sesiju",
+                        text = strings.assistantCloseSessionAction,
                         icon = Icons.Outlined.Close,
                         enabled = !busy,
                         onClick = { pendingClose = true },
@@ -120,28 +132,28 @@ fun CreateQrOverlay(
                     selected = subject,
                     onSelect = { subject = it },
                     label = { it.name },
-                    placeholder = "Predmet",
+                    placeholder = strings.assistantSubjectPlaceholder,
                 )
                 GlassDropdown(
                     options = SESSION_TYPES,
                     selected = type,
                     onSelect = { type = it },
-                    label = { it },
-                    placeholder = "Tip sesije",
+                    label = { strings.sessionTypeLabel(it) },
+                    placeholder = strings.assistantSessionTypePlaceholder,
                 )
                 GlassTextField(
                     value = number,
                     onValueChange = { v -> number = v.filter { it.isDigit() } },
-                    label = "Broj sesije",
+                    label = strings.assistantSessionNumberLabel,
                     keyboardType = KeyboardType.Number,
                 )
                 val valid = subject != null && !type.isNullOrBlank() && number.toIntOrNull() != null
                 GlassButton(
-                    text = "Generiši",
+                    text = strings.assistantGenerateAction,
                     icon = Icons.Outlined.QrCode2,
                     enabled = valid && !creating,
                     loading = creating,
-                    loadingText = "Generisanje…",
+                    loadingText = strings.assistantGeneratingLabel,
                     onClick = {
                         // Drop keyboard focus first so the IME collapsing doesn't
                         // swallow this tap (it otherwise needs a second press).
@@ -155,9 +167,9 @@ fun CreateQrOverlay(
     }
     DestructiveConfirmationOverlay(
         visible = pendingClose,
-        title = "Zatvoriti sesiju?",
-        message = "QR kod više neće važiti i studenti ga neće moći skenirati za evidentiranje prisustva.",
-        confirmText = "Zatvori sesiju",
+        title = strings.assistantCloseSessionConfirmTitle,
+        message = strings.assistantCloseSessionConfirmMessage,
+        confirmText = strings.assistantCloseSessionAction,
         onDismiss = { pendingClose = false },
         onConfirm = {
             pendingClose = false

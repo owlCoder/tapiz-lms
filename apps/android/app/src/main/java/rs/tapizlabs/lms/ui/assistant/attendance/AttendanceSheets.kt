@@ -48,6 +48,7 @@ import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.InlineSearchField
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /** Sheet to start a new session: optional session number + type → generate QR. */
@@ -58,7 +59,8 @@ fun GenerateQrSheet(
     onDismiss: () -> Unit,
     onGenerate: (sessionNumber: Int?, sessionType: String?) -> Unit,
 ) {
-    SheetOverlay(visible = visible, title = "Generiši QR", onDismiss = onDismiss, heightFraction = null) {
+    val strings = LocalStrings.current
+    SheetOverlay(visible = visible, title = strings.assistantGenerateQrDescription, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.QrCode2) {
         var number by remember(visible) { mutableStateOf("") }
         var type by remember(visible) { mutableStateOf<String?>(null) }
         // Session number + type are required — no QR without both.
@@ -71,21 +73,21 @@ fun GenerateQrSheet(
                 options = SESSION_TYPES,
                 selected = type,
                 onSelect = { type = it },
-                label = { it },
-                placeholder = "Tip sesije",
+                label = { strings.sessionTypeLabel(it) },
+                placeholder = strings.assistantSessionTypePlaceholder,
             )
             GlassTextField(
                 value = number,
                 onValueChange = { v -> number = v.filter { it.isDigit() } },
-                label = "Broj sesije",
+                label = strings.assistantSessionNumberLabel,
                 keyboardType = KeyboardType.Number,
             )
             GlassButton(
-                text = "Generiši",
+                text = strings.assistantGenerateAction,
                 icon = Icons.Outlined.QrCode2,
                 enabled = valid && !busy,
                 loading = busy,
-                loadingText = "Generisanje…",
+                loadingText = strings.assistantGeneratingLabel,
                 onClick = { onGenerate(number.toIntOrNull(), type) },
             )
         }
@@ -103,16 +105,17 @@ fun QrDisplaySheet(
     onRotate: () -> Unit,
     onInvalidate: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     var pendingClose by remember { mutableStateOf(false) }
     val headerTitle = listOfNotNull(subjectName.ifBlank { null }, academicYear.ifBlank { null })
-        .joinToString(" · ").ifBlank { "QR kod" }
+        .joinToString(" · ").ifBlank { strings.assistantQrCodeDefaultTitle }
     val headerSubtitle = qr?.let {
         listOfNotNull(
             it.sessionType.ifBlank { null },
-            "Sesija ${it.sessionNumber}".takeIf { _ -> it.sessionNumber > 0 },
+            strings.assistantSessionNumberFormat(it.sessionNumber).takeIf { _ -> it.sessionNumber > 0 },
         ).joinToString(" · ").ifBlank { null }
     }
-    SheetOverlay(visible = qr != null, title = headerTitle, subtitle = headerSubtitle, onDismiss = onDismiss, heightFraction = null) {
+    SheetOverlay(visible = qr != null, title = headerTitle, subtitle = headerSubtitle, onDismiss = onDismiss, heightFraction = null, icon = Icons.Outlined.QrCode2) {
         if (qr == null) return@SheetOverlay
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
@@ -124,7 +127,7 @@ fun QrDisplaySheet(
             // Live countdown to expiry (web parity), driven by expiresAt/expiresInSeconds.
             QrCountdown(qr)
             Text(
-                "Studenti skeniraju ovaj kod da evidentiraju prisustvo.",
+                strings.assistantScanHint,
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppColors.textMuted,
                 textAlign = TextAlign.Center,
@@ -135,14 +138,14 @@ fun QrDisplaySheet(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             ) {
                 GlassGhostButton(
-                    text = "Rotiraj",
+                    text = strings.assistantRotateAction,
                     icon = Icons.Outlined.Autorenew,
                     enabled = !busy,
                     onClick = onRotate,
                     modifier = Modifier.weight(1f),
                 )
                 GlassDangerButton(
-                    text = "Zatvori sesiju",
+                    text = strings.assistantCloseSessionAction,
                     icon = Icons.Outlined.Close,
                     enabled = !busy,
                     onClick = { pendingClose = true },
@@ -153,9 +156,9 @@ fun QrDisplaySheet(
     }
     DestructiveConfirmationOverlay(
         visible = pendingClose,
-        title = "Zatvoriti sesiju?",
-        message = "QR kod više neće važiti i studenti ga neće moći skenirati za evidentiranje prisustva.",
-        confirmText = "Zatvori sesiju",
+        title = strings.assistantCloseSessionConfirmTitle,
+        message = strings.assistantCloseSessionConfirmMessage,
+        confirmText = strings.assistantCloseSessionAction,
         onDismiss = { pendingClose = false },
         onConfirm = {
             pendingClose = false
@@ -172,6 +175,7 @@ fun QrDisplaySheet(
  */
 @Composable
 internal fun QrCountdown(qr: rs.tapizlabs.lms.data.model.QrSession) {
+    val strings = LocalStrings.current
     val total = qr.expiresInSeconds.coerceAtLeast(1)
     val expiryMs = remember(qr.qrDataUrl) {
         runCatching { java.time.Instant.parse(qr.expiresAt).toEpochMilli() }.getOrNull()
@@ -196,7 +200,7 @@ internal fun QrCountdown(qr: rs.tapizlabs.lms.data.model.QrSession) {
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            if (expired) "QR je istekao — rotiraj za novi" else "Ističe za ${remaining / 60}:${(remaining % 60).toString().padStart(2, '0')}",
+            if (expired) strings.assistantQrExpiredHint else strings.assistantQrExpiresInFormat("${remaining / 60}:${(remaining % 60).toString().padStart(2, '0')}"),
             style = MaterialTheme.typography.labelLarge,
             color = if (expired) AppColors.coral else AppColors.textSecondary,
         )
@@ -226,8 +230,9 @@ fun ManualAttendanceSheet(
     onToggle: (Int) -> Unit,
     onMarkAll: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     var pendingRemoval by remember(state.sheetSessionId) { mutableStateOf<StudentRef?>(null) }
-    SheetOverlay(visible = state.sheetSessionId != null, title = "Ručno prisustvo", onDismiss = onDismiss, heightFraction = 0.9f) {
+    SheetOverlay(visible = state.sheetSessionId != null, title = strings.assistantManualAttendanceTitle, onDismiss = onDismiss, heightFraction = 0.9f, icon = Icons.Outlined.DoneAll) {
         // Reset the filter each time a sheet opens for a fresh session.
         var query by remember(state.sheetSessionId) { mutableStateOf("") }
         val roster = remember(state.roster, query) {
@@ -247,13 +252,13 @@ fun ManualAttendanceSheet(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Prisutno: ${state.present.size}/${state.roster.size}",
+                    strings.assistantPresentCountFormat(state.present.size, state.roster.size),
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textSecondary,
                     modifier = Modifier.weight(1f),
                 )
                 GlassGhostButton(
-                    text = "Svi prisutni",
+                    text = strings.assistantMarkAllPresentAction,
                     icon = Icons.Outlined.DoneAll,
                     enabled = !state.busy && state.roster.isNotEmpty(),
                     onClick = onMarkAll,
@@ -266,15 +271,15 @@ fun ManualAttendanceSheet(
                 InlineSearchField(
                     value = query,
                     onValueChange = { query = it },
-                    placeholder = "Pretraži studenta (ime ili indeks)",
+                    placeholder = strings.assistantSearchStudentPlaceholder,
                 )
             }
 
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 if (state.roster.isEmpty()) {
-                    EmptyState("Nema upisanih studenata", "Upiši studente na predmet da bi vodio prisustvo.", icon = Icons.Outlined.Check)
+                    EmptyState(strings.assistantNoStudentsTitle, strings.assistantNoStudentsSubtitle, icon = Icons.Outlined.Check)
                 } else if (roster.isEmpty()) {
-                    EmptyState("Nema rezultata", "Nijedan student ne odgovara pretrazi.", icon = Icons.Outlined.Check)
+                    EmptyState(strings.searchNoResultsTitle, strings.assistantNoResultsStudentSubtitle, icon = Icons.Outlined.Check)
                 } else {
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(roster, key = { it.id }) { student ->
@@ -294,9 +299,9 @@ fun ManualAttendanceSheet(
     }
     DestructiveConfirmationOverlay(
         visible = pendingRemoval != null,
-        title = "Ukloni prisustvo?",
-        message = pendingRemoval?.let { "Evidentirano prisustvo za ${it.fullName} biće uklonjeno iz ove sesije." }.orEmpty(),
-        confirmText = "Ukloni",
+        title = strings.assistantRemoveAttendanceTitle,
+        message = pendingRemoval?.let { strings.assistantRemoveAttendanceMessageFormat(it.fullName) }.orEmpty(),
+        confirmText = strings.assistantRemoveAction,
         onDismiss = { pendingRemoval = null },
         onConfirm = {
             pendingRemoval?.let { onToggle(it.id) }
@@ -307,6 +312,7 @@ fun ManualAttendanceSheet(
 
 @Composable
 private fun AttendanceRow(student: StudentRef, present: Boolean, onToggle: () -> Unit) {
+    val strings = LocalStrings.current
     val initials = student.fullName.split(" ").mapNotNull { it.firstOrNull()?.uppercaseChar() }.take(2).joinToString("").ifBlank { "?" }
     Row(
         modifier = Modifier
@@ -339,7 +345,7 @@ private fun AttendanceRow(student: StudentRef, present: Boolean, onToggle: () ->
                 .background(if (present) AppColors.mint else AppColors.cardSubtle),
             contentAlignment = Alignment.Center,
         ) {
-            if (present) Icon(Icons.Outlined.Check, contentDescription = "Prisutan", tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
+            if (present) Icon(Icons.Outlined.Check, contentDescription = strings.attendancePresent, tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
         }
     }
 }

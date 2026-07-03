@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -71,6 +72,7 @@ fun AssistantSearchOverlay(
     onOpenSubject: (Subject) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     var query by remember { mutableStateOf("") }
@@ -131,7 +133,7 @@ fun AssistantSearchOverlay(
                         Box(Modifier.weight(1f)) {
                             if (query.isEmpty()) {
                                 Text(
-                                    "Pretraži predmete",
+                                    strings.assistantSearchPlaceholder,
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = AppColors.textMuted,
                                 )
@@ -154,7 +156,7 @@ fun AssistantSearchOverlay(
                                     if (query.isEmpty()) { keyboard?.hide(); onDismiss() } else query = ""
                                 },
                             contentAlignment = Alignment.Center,
-                        ) { Icon(Icons.Outlined.Close, contentDescription = "Zatvori", tint = AppColors.textMuted, modifier = Modifier.size(16.dp)) }
+                        ) { Icon(Icons.Outlined.Close, contentDescription = strings.actionClose, tint = AppColors.textMuted, modifier = Modifier.size(16.dp)) }
                     }
 
                     Box(Modifier.fillMaxWidth().size(1.dp).background(AppColors.stroke))
@@ -166,12 +168,12 @@ fun AssistantSearchOverlay(
                         when {
                             query.isBlank() -> item {
                                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
-                                    Text("Upiši naziv predmeta.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                                    Text(strings.assistantSearchPrompt, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                                 }
                             }
                             results.isEmpty() -> item {
                                 Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
-                                    EmptyState("Nema rezultata", "Nijedan predmet ne odgovara pretrazi.")
+                                    EmptyState(strings.searchNoResultsTitle, strings.assistantSearchEmptySubtitle)
                                 }
                             }
                             else -> items(results, key = { it.id }) { subject ->

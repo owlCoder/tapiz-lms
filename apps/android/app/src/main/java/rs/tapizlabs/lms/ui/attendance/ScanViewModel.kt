@@ -14,6 +14,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.repository.AuthRepository
 import rs.tapizlabs.lms.data.repository.StudentRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 sealed interface ScanStatus {
@@ -69,7 +70,7 @@ class ScanViewModel @Inject constructor(
         _status.update { ScanStatus.Submitting }
         viewModelScope.launch {
             when (val r = repo.scan(sessionId, token)) {
-                is Outcome.Success -> _status.update { ScanStatus.Success("Prisustvo zabeleženo!") }
+                is Outcome.Success -> _status.update { ScanStatus.Success(CurrentStrings.value.attendanceRecordedToast) }
                 is Outcome.Failure -> fail(r.message)
             }
         }
@@ -80,7 +81,7 @@ class ScanViewModel @Inject constructor(
         _status.update { ScanStatus.Submitting }
         viewModelScope.launch {
             when (val r = authRepo.qrConfirm(token)) {
-                is Outcome.Success -> _status.update { ScanStatus.Success("Prijava na sajtu je odobrena.") }
+                is Outcome.Success -> _status.update { ScanStatus.Success(CurrentStrings.value.scanLoginApprovedToast) }
                 is Outcome.Failure -> fail(r.message)
             }
         }

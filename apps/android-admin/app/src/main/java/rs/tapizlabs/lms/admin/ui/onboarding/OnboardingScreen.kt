@@ -74,8 +74,6 @@ import rs.tapizlabs.lms.admin.data.local.AppLanguage
 import rs.tapizlabs.lms.admin.ui.theme.AdminGlowBackground
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.Spacing
-import rs.tapizlabs.lms.admin.ui.theme.TapizAdminWordmark
-import rs.tapizlabs.lms.admin.ui.theme.TapizLogo
 
 private const val PRIVACY_POLICY_URL = "https://tapiz.site/privacy-policy"
 
@@ -174,11 +172,6 @@ private fun LanguageStep(
             .padding(horizontal = Spacing.xxl, vertical = Spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            TapizLogo(size = 36.dp)
-            Spacer(Modifier.width(Spacing.sm))
-            TapizAdminWordmark()
-        }
         Column(
             modifier = Modifier.weight(1f).widthIn(max = 460.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -401,16 +394,9 @@ private fun PagesStep(onFinished: () -> Unit) {
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-            ) {
-                TapizLogo(size = 36.dp)
-                TapizAdminWordmark()
-            }
             if (!isLastPage) {
                 TextButton(
                     onClick = onFinished,

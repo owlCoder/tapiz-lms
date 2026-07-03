@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.model.StudentProfile
 import rs.tapizlabs.lms.data.repository.AuthRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class ProfileUiState(
@@ -95,7 +96,7 @@ class ProfileViewModel @Inject constructor(
     fun saveProfile() {
         val s = _state.value
         if (s.editFirstName.isBlank() || s.editLastName.isBlank()) {
-            _state.update { it.copy(saveError = "Ime i prezime su obavezni.") }
+            _state.update { it.copy(saveError = CurrentStrings.value.profileNameRequiredError) }
             return
         }
         _state.update { it.copy(saving = true, saveError = null) }
@@ -103,7 +104,7 @@ class ProfileViewModel @Inject constructor(
             val grupa = s.editGrupa.trim().toIntOrNull()
             when (val r = repo.updateProfile(s.editFirstName, s.editLastName, grupa)) {
                 is Outcome.Success -> {
-                    _state.update { it.copy(saving = false, message = "Profil ažuriran") }
+                    _state.update { it.copy(saving = false, message = CurrentStrings.value.profileUpdatedToast) }
                     load()
                 }
                 is Outcome.Failure -> _state.update { it.copy(saving = false, saveError = r.message) }

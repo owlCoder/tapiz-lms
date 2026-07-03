@@ -73,6 +73,7 @@ import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
+import rs.tapizlabs.lms.ui.components.SessionLoadingScreen
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StackedAttendanceBar
 import rs.tapizlabs.lms.ui.components.TopBarScrim
@@ -135,6 +136,14 @@ fun AssistantDashboardScreen(
         label = "dashboardOverlayBlur",
     )
 
+    // First-ever load this session (nothing fetched yet): the brand pulse screen,
+    // not the skeleton — the skeleton is reserved for re-loads of an already-seen
+    // dashboard so it doesn't flash on cold start.
+    if (state.loading && state.active.isEmpty() && state.archived.isEmpty()) {
+        SessionLoadingScreen()
+        return
+    }
+
     Refreshable(
         refreshing = state.refreshing,
         onRefresh = vm::refresh,
@@ -149,8 +158,8 @@ fun AssistantDashboardScreen(
 
             state.error?.let { item { ErrorBanner(it) } }
 
-            // While the dashboard loads, show one full-page skeleton (not a
-            // half-built layout) so the whole screen settles in together.
+            // Any other loading pass (e.g. re-triggered while data already exists)
+            // still gets the in-place skeleton, not the full pulse screen.
             if (state.loading) {
                 item { SkeletonList(count = 6) }
                 return@LazyColumn
@@ -304,9 +313,10 @@ private fun LiveSessionsOverlay(
     onPick: (rs.tapizlabs.lms.ui.assistant.subjects.LiveSession) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = LocalStrings.current
     rs.tapizlabs.lms.ui.components.SheetOverlay(
         visible = visible,
-        title = "Aktivne sesije",
+        title = strings.assistantActiveSessionsLabel,
         onDismiss = onDismiss,
         heightFraction = null,
     ) {
@@ -315,7 +325,7 @@ private fun LiveSessionsOverlay(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (sessions.isEmpty()) {
-                EmptyState("Nema aktivnih sesija", "Kreiraj QR da pokreneš sesiju.", icon = Icons.Outlined.QrCode2)
+                EmptyState(strings.assistantLiveSessionsEmptyTitle, strings.assistantLiveSessionsEmptySubtitle, icon = Icons.Outlined.QrCode2)
             } else {
                 sessions.forEach { session ->
                     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = { onPick(session) }) {
@@ -328,7 +338,7 @@ private fun LiveSessionsOverlay(
                                 // Session type leads so a subject running several types at once
                                 // (Predavanja, Auditorne vežbe…) reads as distinct rows.
                                 Text(
-                                    session.qr.sessionType.ifBlank { "Sesija ${session.qr.sessionNumber}" },
+                                    session.qr.sessionType.ifBlank { null }?.let { strings.sessionTypeLabel(it) } ?: strings.assistantSessionNumberFormat(session.qr.sessionNumber),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = AppColors.textPrimary,
                                     fontWeight = FontWeight.SemiBold,
@@ -337,7 +347,7 @@ private fun LiveSessionsOverlay(
                                 Text(
                                     listOfNotNull(
                                         session.subject.name.ifBlank { null },
-                                        "Sesija ${session.qr.sessionNumber}".takeIf { session.qr.sessionNumber > 0 },
+                                        strings.assistantSessionNumberFormat(session.qr.sessionNumber).takeIf { session.qr.sessionNumber > 0 },
                                     ).joinToString(" · "),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = AppColors.textMuted,
@@ -403,14 +413,28 @@ private fun KpiPill(
     onClick: (() -> Unit)? = null,
 ) {
     GlassCard(modifier = modifier, onClick = onClick) {
-        Column {
-            Box(
-                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(accent.copy(alpha = 0.16f)),
-                contentAlignment = Alignment.Center,
-            ) { Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp)) }
-            Spacer(Modifier.height(10.dp))
-            Text(value, style = MaterialTheme.typography.headlineMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+        Box {
+            // Oversized decorative doodle bleeding off the bottom-right corner — low-alpha,
+            // clipped to the card, well behind the Column content below it.
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = accent.copy(alpha = 0.10f),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .offset(x = 10.dp, y = 14.dp)
+                    .size(56.dp)
+                    .rotate(-10f),
+            )
+            Column {
+                Box(
+                    modifier = Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(accent.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp)) }
+                Spacer(Modifier.height(10.dp))
+                Text(value, style = MaterialTheme.typography.headlineMedium, color = AppColors.textPrimary, fontWeight = FontWeight.Bold)
+                Text(label, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+            }
         }
     }
 }
@@ -423,17 +447,18 @@ private fun KpiPill(
  */
 @Composable
 private fun OverviewSection(overview: DashboardOverview) {
+    val strings = LocalStrings.current
     when {
         overview.loading -> GlassCard(modifier = Modifier.fillMaxWidth()) { SkeletonList(count = 1) }
         overview.locked -> GlassCard(modifier = Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.cardSubtle),
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
+                ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(22.dp)) }
                 Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                    Text("Statistika prisustva", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                    Text("Analitika nije u tvom planu. Nadogradnja na tapiz.site.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                    Text(strings.assistantStatsLockedTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textSecondary, fontWeight = FontWeight.SemiBold)
+                    Text(strings.assistantStatsLockedSubtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                 }
             }
         }
@@ -444,8 +469,8 @@ private fun OverviewSection(overview: DashboardOverview) {
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Outlined.BarChart, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
                 Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                    Text("Još nema statistike", style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                    Text("Prikazaće se čim počneš da beležiš prisustvo.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                    Text(strings.assistantStatsEmptyTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                    Text(strings.assistantStatsEmptySubtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
                 }
             }
         }
@@ -461,7 +486,7 @@ private fun OverviewSection(overview: DashboardOverview) {
                         ratio = ratio,
                         modifier = Modifier.weight(1.05f),
                         stroke = 12.dp,
-                        caption = "popunjenost",
+                        caption = strings.chartOccupancyCaption,
                         compact = true,
                     )
                     Spacer(Modifier.size(16.dp))
@@ -469,16 +494,16 @@ private fun OverviewSection(overview: DashboardOverview) {
                         modifier = Modifier.weight(0.95f),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        ChartLegendRow(AppColors.mint, "Prisutni", overview.present.toString())
-                        ChartLegendRow(AppColors.coral, "Odsutni", overview.absent.toString())
-                        ChartLegendRow(AppColors.primary, "Maksimum", overview.maxPossible.toString())
+                        ChartLegendRow(AppColors.mint, strings.attendancePresentPluralLabel, overview.present.toString())
+                        ChartLegendRow(AppColors.coral, strings.attendanceAbsentPluralLabel, overview.absent.toString())
+                        ChartLegendRow(AppColors.primary, strings.attendanceMaxLabel, overview.maxPossible.toString())
                     }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MiniStat(Icons.Outlined.Groups, "Studenti", overview.totalStudents, Modifier.weight(1f))
-                MiniStat(Icons.AutoMirrored.Outlined.EventNote, "Sesije", overview.totalSessions, Modifier.weight(1f))
-                MiniStat(Icons.Outlined.BarChart, "Prisustva", overview.totalAttendances, Modifier.weight(1f))
+                MiniStat(Icons.Outlined.Groups, strings.assistantStudentsLabel, overview.totalStudents, Modifier.weight(1f))
+                MiniStat(Icons.AutoMirrored.Outlined.EventNote, strings.assistantSessionsLabel, overview.totalSessions, Modifier.weight(1f))
+                MiniStat(Icons.Outlined.BarChart, strings.assistantAttendancesLabel, overview.totalAttendances, Modifier.weight(1f))
             }
         }
     }
@@ -549,6 +574,7 @@ private fun SubjectTurnoutRow(t: SubjectTurnout, onClick: () -> Unit) {
 /** A highlight pill shown when one or more subjects has a live QR session right now. */
 @Composable
 private fun LiveSessionsStrip(count: Int, onClick: () -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -557,12 +583,12 @@ private fun LiveSessionsStrip(count: Int, onClick: () -> Unit) {
             ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.mint, modifier = Modifier.size(20.dp)) }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(
-                    if (count == 1) "1 aktivna sesija" else "$count aktivne sesije",
+                    strings.assistantLiveSessionsCountFormat(count),
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold,
                 )
-                Text("QR je trenutno aktivan — otvori prisustvo.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                Text(strings.assistantLiveSessionsHint, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             Box(modifier = Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(AppColors.mint))
         }
@@ -576,6 +602,7 @@ private fun LiveSessionsStrip(count: Int, onClick: () -> Unit) {
  */
 @Composable
 private fun StartSessionCta(onClick: () -> Unit) {
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -584,12 +611,12 @@ private fun StartSessionCta(onClick: () -> Unit) {
             ) { Icon(Icons.Outlined.QrCode2, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
             Column(Modifier.padding(start = 14.dp).weight(1f)) {
                 Text(
-                    "Pokreni sesiju",
+                    strings.assistantStartSessionTitle,
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold,
                 )
-                Text("Generiši QR kod koji studenti skeniraju za prisustvo.", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                Text(strings.assistantStartSessionSubtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
             }
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = AppColors.textMuted)
         }

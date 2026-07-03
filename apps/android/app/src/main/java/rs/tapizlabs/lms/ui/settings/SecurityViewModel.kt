@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.repository.AuthRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class SecurityUiState(
@@ -59,7 +60,7 @@ class SecurityViewModel @Inject constructor(
         _state.update { it.copy(working = true, error = null) }
         viewModelScope.launch {
             when (val r = repo.toggle2fa(enable, if (enable) "email" else null)) {
-                is Outcome.Success -> { _state.update { it.copy(working = false, message = if (enable) "2FA uključena" else "2FA isključena") }; load() }
+                is Outcome.Success -> { _state.update { it.copy(working = false, message = if (enable) CurrentStrings.value.security2faEnabledToast else CurrentStrings.value.security2faDisabledToast) }; load() }
                 is Outcome.Failure -> _state.update { it.copy(working = false, error = r.message) }
             }
         }
@@ -69,7 +70,7 @@ class SecurityViewModel @Inject constructor(
         _state.update { it.copy(working = true, error = null) }
         viewModelScope.launch {
             when (val r = repo.toggle2fa(false, null)) {
-                is Outcome.Success -> { _state.update { it.copy(working = false, message = "2FA isključena", recoveryCodes = emptyList()) }; load() }
+                is Outcome.Success -> { _state.update { it.copy(working = false, message = CurrentStrings.value.security2faDisabledToast, recoveryCodes = emptyList()) }; load() }
                 is Outcome.Failure -> _state.update { it.copy(working = false, error = r.message) }
             }
         }
@@ -93,12 +94,12 @@ class SecurityViewModel @Inject constructor(
 
     fun confirmTotpSetup() {
         val code = _state.value.totpCode
-        if (code.length < 6) { _state.update { it.copy(error = "Unesi 6-cifreni kod.") }; return }
+        if (code.length < 6) { _state.update { it.copy(error = CurrentStrings.value.securityEnter6DigitCodeError) }; return }
         _state.update { it.copy(working = true, error = null) }
         viewModelScope.launch {
             when (val r = repo.confirmTotp(code)) {
                 is Outcome.Success -> {
-                    _state.update { it.copy(working = false, totpSecret = null, totpOtpauthUrl = null, totpCode = "", recoveryCodes = r.data.recoveryCodes, message = "TOTP aktiviran") }
+                    _state.update { it.copy(working = false, totpSecret = null, totpOtpauthUrl = null, totpCode = "", recoveryCodes = r.data.recoveryCodes, message = CurrentStrings.value.securityTotpActivatedToast) }
                     load()
                 }
                 is Outcome.Failure -> _state.update { it.copy(working = false, error = r.message) }
@@ -113,7 +114,7 @@ class SecurityViewModel @Inject constructor(
 
     fun confirmDeactivate() {
         val pw = _state.value.deactivatePassword
-        if (pw.isBlank()) { _state.update { it.copy(error = "Unesi lozinku za potvrdu.") }; return }
+        if (pw.isBlank()) { _state.update { it.copy(error = CurrentStrings.value.securityEnterPasswordConfirmError) }; return }
         _state.update { it.copy(working = true, error = null) }
         viewModelScope.launch {
             when (val r = repo.deactivateAccount(pw)) {

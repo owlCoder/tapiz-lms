@@ -50,6 +50,7 @@ import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @Composable
@@ -58,6 +59,7 @@ fun AssistantSubjectsScreen(
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
@@ -92,8 +94,8 @@ fun AssistantSubjectsScreen(
             item {
                 SegmentedTabs(
                     tabs = listOf(
-                        SegmentTab("Aktivni", Icons.AutoMirrored.Outlined.MenuBook, state.active.size),
-                        SegmentTab("Arhivirani", Icons.Outlined.Archive, state.archived.size),
+                        SegmentTab(strings.assistantSubjectsTabActive, Icons.AutoMirrored.Outlined.MenuBook, state.active.size),
+                        SegmentTab(strings.assistantSubjectsTabArchived, Icons.Outlined.Archive, state.archived.size),
                     ),
                     selectedIndex = tab,
                     onSelect = { tab = it },
@@ -106,7 +108,7 @@ fun AssistantSubjectsScreen(
                     InlineSearchField(
                         value = query,
                         onValueChange = { query = it },
-                        placeholder = "Pretraži predmete",
+                        placeholder = strings.assistantSearchPlaceholder,
                     )
                 }
             }
@@ -116,16 +118,16 @@ fun AssistantSubjectsScreen(
             } else if (list.isEmpty()) {
                 item {
                     EmptyState(
-                        if (showArchived) "Nema arhiviranih predmeta" else "Nema aktivnih predmeta",
-                        if (showArchived) "Arhivirani predmeti će se ovde pojaviti." else "Predmeti koje vodiš pojaviće se ovde.",
+                        if (showArchived) strings.assistantNoArchivedSubjectsTitle else strings.assistantNoSubjectsEmptyTitle,
+                        if (showArchived) strings.assistantNoArchivedSubjectsSubtitle else strings.assistantNoSubjectsYetSubtitle,
                         icon = Icons.Outlined.Info,
                     )
                 }
             } else if (filtered.isEmpty()) {
                 item {
                     EmptyState(
-                        "Nema rezultata",
-                        "Nijedan predmet ne odgovara pretrazi „$query“.",
+                        strings.searchNoResultsTitle,
+                        strings.assistantNoResultsSubjectFormat(query),
                         icon = Icons.Outlined.Info,
                     )
                 }
@@ -178,8 +180,9 @@ private fun AssistantSubjectCard(subject: Subject, onClick: () -> Unit) {
                 )
             }
             Spacer(Modifier.size(8.dp))
-            if (subject.isActive) StatusChip("Aktivan", ChipTone.Success)
-            else StatusChip("Arhiviran", ChipTone.Muted)
+            val strings = LocalStrings.current
+            if (subject.isActive) StatusChip(strings.subjectStatusActive, ChipTone.Success)
+            else StatusChip(strings.assistantSubjectStatusArchived, ChipTone.Muted)
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,

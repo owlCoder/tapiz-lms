@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.repository.AuthRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class AuthUiState(
@@ -33,7 +34,7 @@ class AuthViewModel @Inject constructor(
 
     fun login(email: String, password: String, onLoggedIn: () -> Unit) {
         if (email.isBlank() || password.isBlank()) {
-            _state.update { it.copy(error = "Unesi email i lozinku.") }
+            _state.update { it.copy(error = CurrentStrings.value.authEnterEmailPasswordError) }
             return
         }
         _state.update { it.copy(loading = true, error = null) }

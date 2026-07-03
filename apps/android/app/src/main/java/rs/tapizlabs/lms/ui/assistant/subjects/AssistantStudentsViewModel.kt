@@ -17,6 +17,7 @@ import rs.tapizlabs.lms.data.model.EnrolledStudent
 import rs.tapizlabs.lms.data.model.StudentRef
 import rs.tapizlabs.lms.data.repository.AssistantReadRepository
 import rs.tapizlabs.lms.data.repository.AssistantSubjectsRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 /** One subject sheet's contribution to a single student's points. */
@@ -160,11 +161,11 @@ class AssistantStudentsViewModel @Inject constructor(
         }
     }
 
-    fun enroll(studentId: Int) = mutate("Student upisan") {
+    fun enroll(studentId: Int) = mutate(CurrentStrings.value.assistantStudentEnrolledToast) {
         repo.enroll(subjectId, studentId).also { if (it is Outcome.Success) refreshBoth() }
     }
 
-    fun unenroll(studentId: Int) = mutate("Student otpisan") {
+    fun unenroll(studentId: Int) = mutate(CurrentStrings.value.assistantStudentUnenrolledToast) {
         repo.unenroll(subjectId, studentId).also { if (it is Outcome.Success) refreshBoth() }
     }
 
@@ -226,7 +227,7 @@ class AssistantStudentsViewModel @Inject constructor(
                     _state.update { current ->
                         current.copy(
                             scoresSavingSheetId = null,
-                            message = "Poeni su sačuvani",
+                            message = CurrentStrings.value.assistantScoresSavedToast,
                             studentScores = current.studentScores.map { item ->
                                 if (item.sheetId != sheetId || refreshed == null) item
                                 else item.copy(

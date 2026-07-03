@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import rs.tapizlabs.lms.core.Outcome
 import rs.tapizlabs.lms.data.repository.AuthRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import javax.inject.Inject
 
 data class PasswordUiState(
@@ -34,12 +35,12 @@ class PasswordViewModel @Inject constructor(
 
     fun changePassword(current: String, new: String, confirm: String) {
         validate(new, confirm)?.let { msg -> _state.update { it.copy(error = msg) }; return }
-        if (current.isBlank()) { _state.update { it.copy(error = "Unesi trenutnu lozinku.") }; return }
+        if (current.isBlank()) { _state.update { it.copy(error = CurrentStrings.value.passwordEnterCurrentError) }; return }
         run { repo.changePassword(current, new) }
     }
 
     fun requestReset(email: String) {
-        if (email.isBlank()) { _state.update { it.copy(error = "Unesi email.") }; return }
+        if (email.isBlank()) { _state.update { it.copy(error = CurrentStrings.value.loginEnterEmailError) }; return }
         run { repo.requestPasswordReset(email) }
     }
 
@@ -55,9 +56,12 @@ class PasswordViewModel @Inject constructor(
     }
 
     /** New-password rules mirror the backend (min 8) plus a match check. */
-    private fun validate(new: String, confirm: String): String? = when {
-        new.length < 8 -> "Nova lozinka mora imati najmanje 8 karaktera."
-        new != confirm -> "Lozinke se ne poklapaju."
-        else -> null
+    private fun validate(new: String, confirm: String): String? {
+        val strings = CurrentStrings.value
+        return when {
+            new.length < 8 -> strings.passwordNewLengthErrorMessage
+            new != confirm -> strings.registerPasswordMismatchError
+            else -> null
+        }
     }
 }

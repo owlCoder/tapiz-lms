@@ -42,6 +42,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /** A pending rename target (document or folder) driving the rename sheet. */
@@ -75,14 +76,15 @@ fun DocumentsOverlay(
 ) {
     var renameTarget by remember { mutableStateOf<RenameTarget?>(null) }
     var deleteTarget by remember { mutableStateOf<DeleteTarget?>(null) }
+    val strings = LocalStrings.current
 
-    SheetOverlay(visible = visible, title = "Dokumenti", onDismiss = onDismiss) {
+    SheetOverlay(visible = visible, title = strings.assistantDocumentsTitle, onDismiss = onDismiss, icon = Icons.Outlined.Folder) {
         val isEmpty = (mine == null || (mine.folders.isEmpty() && mine.documents.isEmpty())) &&
             (shared == null || (shared.folders.isEmpty() && shared.documents.isEmpty()))
         if (isEmpty) {
             EmptyState(
-                "Nema dokumenata",
-                "Za ovaj predmet još nema deljenih dokumenata.",
+                strings.assistantNoDocumentsTitle,
+                strings.assistantNoDocumentsSubtitle,
                 icon = Icons.Outlined.Description,
             )
             return@SheetOverlay
@@ -93,7 +95,7 @@ fun DocumentsOverlay(
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
             mine?.takeIf { it.folders.isNotEmpty() || it.documents.isNotEmpty() }?.let { side ->
-                item { SectionHeader("Moji dokumenti", Icons.Outlined.Folder) }
+                item { SectionHeader(strings.assistantMyDocumentsHeader, Icons.Outlined.Folder) }
                 item {
                     DocumentTreeView(
                         side = side,
@@ -103,7 +105,7 @@ fun DocumentsOverlay(
                 }
             }
             shared?.takeIf { it.folders.isNotEmpty() || it.documents.isNotEmpty() }?.let { side ->
-                item { SectionHeader("Deljeno sa mnom", Icons.Outlined.Folder) }
+                item { SectionHeader(strings.assistantSharedWithMeHeader, Icons.Outlined.Folder) }
                 item {
                     DocumentTreeView(
                         side = side,
@@ -131,14 +133,15 @@ fun DocumentsOverlay(
 
     // Delete confirmation (canonical destructive overlay).
     deleteTarget?.let { target ->
+        val strings = LocalStrings.current
         DestructiveConfirmationOverlay(
             visible = true,
-            title = if (target.isFolder) "Obriši folder" else "Obriši dokument",
+            title = if (target.isFolder) strings.assistantDeleteFolderTitle else strings.assistantDeleteDocumentTitle,
             message = if (target.isFolder)
-                "Folder „${target.name}\" i sav njegov sadržaj biće trajno obrisani. Ova akcija je nepovratna."
+                strings.assistantDeleteFolderMessageFormat(target.name)
             else
-                "Dokument „${target.name}\" biće trajno obrisan. Ova akcija je nepovratna.",
-            confirmText = "Obriši",
+                strings.assistantDeleteDocumentMessageFormat(target.name),
+            confirmText = strings.actionDelete,
             onConfirm = {
                 if (target.isFolder) onDeleteFolder(target.id) else onDeleteDocument(target.id)
                 deleteTarget = null
@@ -180,6 +183,7 @@ private fun FolderBranch(
     var expanded by rememberSaveable(folder.id) { mutableStateOf(depth == 0) }
     val children = foldersByParent[folder.id].orEmpty()
     val docs = docsByFolder[folder.id].orEmpty()
+    val strings = LocalStrings.current
     Column {
         Row(
             modifier = Modifier
@@ -194,7 +198,7 @@ private fun FolderBranch(
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Folder, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(17.dp)) }
             Text(
-                folder.name.ifBlank { "Folder" },
+                folder.name.ifBlank { strings.assistantFolderFallbackName },
                 style = MaterialTheme.typography.bodyLarge,
                 color = AppColors.textPrimary,
                 fontWeight = FontWeight.SemiBold,
@@ -205,11 +209,11 @@ private fun FolderBranch(
                 canEdit = canEdit(folder.permission),
                 canDelete = canDelete(folder.permission),
                 onRename = { onRename(RenameTarget(isFolder = true, id = folder.id, current = folder.name)) },
-                onDelete = { onDelete(DeleteTarget(isFolder = true, id = folder.id, name = folder.name.ifBlank { "Folder" })) },
+                onDelete = { onDelete(DeleteTarget(isFolder = true, id = folder.id, name = folder.name.ifBlank { strings.assistantFolderFallbackName })) },
             )
             Icon(
                 if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                contentDescription = if (expanded) "Skupi" else "Proširi",
+                contentDescription = if (expanded) strings.assistantCollapseDescription else strings.assistantExpandDescription,
                 tint = AppColors.textMuted,
                 modifier = Modifier.size(20.dp),
             )
@@ -240,8 +244,9 @@ private fun DocumentLeaf(
             modifier = Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(AppColors.cardSubtle),
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Outlined.Description, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(17.dp)) }
+        val strings = LocalStrings.current
         Text(
-            doc.title.ifBlank { "Dokument" },
+            doc.title.ifBlank { strings.assistantDocumentFallbackName },
             style = MaterialTheme.typography.bodyMedium,
             color = AppColors.textSecondary,
             maxLines = 1,
@@ -251,7 +256,7 @@ private fun DocumentLeaf(
             canEdit = canEdit(doc.permission),
             canDelete = canDelete(doc.permission),
             onRename = { onRename(RenameTarget(isFolder = false, id = doc.id, current = doc.title)) },
-            onDelete = { onDelete(DeleteTarget(isFolder = false, id = doc.id, name = doc.title.ifBlank { "Dokument" })) },
+            onDelete = { onDelete(DeleteTarget(isFolder = false, id = doc.id, name = doc.title.ifBlank { strings.assistantDocumentFallbackName })) },
         )
     }
 }
@@ -265,18 +270,19 @@ private fun NodeActions(
     onDelete: () -> Unit,
 ) {
     if (!canEdit && !canDelete) return
+    val strings = LocalStrings.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         if (canEdit) {
             Box(
                 modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).clickableNoRipple(onRename),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.DriveFileRenameOutline, contentDescription = "Preimenuj", tint = AppColors.textMuted, modifier = Modifier.size(18.dp)) }
+            ) { Icon(Icons.Outlined.DriveFileRenameOutline, contentDescription = strings.assistantRenameDescription, tint = AppColors.textMuted, modifier = Modifier.size(18.dp)) }
         }
         if (canDelete) {
             Box(
                 modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).clickableNoRipple(onDelete),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.Delete, contentDescription = "Obriši", tint = AppColors.coral, modifier = Modifier.size(18.dp)) }
+            ) { Icon(Icons.Outlined.Delete, contentDescription = strings.actionDelete, tint = AppColors.coral, modifier = Modifier.size(18.dp)) }
         }
     }
 }

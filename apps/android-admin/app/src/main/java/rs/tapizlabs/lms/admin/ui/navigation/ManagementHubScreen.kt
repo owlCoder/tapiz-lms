@@ -1,6 +1,12 @@
 package rs.tapizlabs.lms.admin.ui.navigation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -107,18 +113,32 @@ fun ManagementHubScreen() {
     // verticalScroll Column would be a same-direction nested-scroll violation (crash at
     // layout: "vertically scrollable component was measured with an infinity maximum
     // height"). See the scrollable param doc on AdminBottomSheet for the full rationale.
+    // Hold the last non-null route so the sheet's slide-out exit still shows its
+    // content instead of collapsing to an empty shell the moment openSheet clears.
+    var lastRoute by remember { mutableStateOf<String?>(null) }
+    if (openSheet != null && openSheet != lastRoute) lastRoute = openSheet
+
     AdminBottomSheet(
         visible = openSheet != null,
         onDismissRequest = { openSheet = null },
         scrollable = false,
         dimmed = childOverlayOpen,
     ) {
-        when (openSheet) {
-            "institutions" -> InstitutionsScreen(onExit = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
-            "users" -> UsersScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
-            "news" -> NewsScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
-            "audit" -> AuditScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
-            "maintenance" -> MaintenanceScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+        AnimatedContent(
+            targetState = openSheet ?: lastRoute,
+            transitionSpec = {
+                (fadeIn(tween(220, delayMillis = 60)) + slideInHorizontally(tween(220, delayMillis = 60)) { it / 10 }) togetherWith
+                    fadeOut(tween(90))
+            },
+            label = "hubSheetContent",
+        ) { route ->
+            when (route) {
+                "institutions" -> InstitutionsScreen(onExit = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+                "users" -> UsersScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+                "news" -> NewsScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+                "audit" -> AuditScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+                "maintenance" -> MaintenanceScreen(onBack = { openSheet = null }, onOverlayVisibleChange = { childOverlayOpen = it })
+            }
         }
     }
 }

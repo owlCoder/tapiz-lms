@@ -68,6 +68,7 @@ import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.gating.LockableNavRow
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @Composable
@@ -84,6 +85,7 @@ fun AssistantSubjectDetailScreen(
 ) {
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     val toast = LocalToast.current
     val entitlements = rs.tapizlabs.lms.ui.gating.LocalEntitlements.current
     val analyticsUnlocked = entitlements.hasFeature(rs.tapizlabs.lms.data.model.FeatureKeys.ANALYTICS)
@@ -129,7 +131,7 @@ fun AssistantSubjectDetailScreen(
             }
 
             // Detalji — subject info card + edit / archive actions.
-            item { SectionHeader("Detalji", Icons.Outlined.Tune) }
+            item { SectionHeader(strings.assistantSubjectDetailsHeader, Icons.Outlined.Tune) }
             item {
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -141,8 +143,8 @@ fun AssistantSubjectDetailScreen(
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f),
                             )
-                            if (archived) StatusChip("Arhiviran", ChipTone.Muted)
-                            else StatusChip("Aktivan", ChipTone.Success)
+                            if (archived) StatusChip(strings.assistantSubjectStatusArchived, ChipTone.Muted)
+                            else StatusChip(strings.subjectStatusActive, ChipTone.Success)
                         }
                         Text(
                             listOfNotNull(
@@ -159,14 +161,14 @@ fun AssistantSubjectDetailScreen(
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     GlassGhostButton(
-                        text = "Izmeni",
+                        text = strings.actionEdit,
                         icon = Icons.Outlined.Edit,
                         onClick = { editOpen = true },
                         modifier = Modifier.weight(1f),
                     )
                     if (archived) {
                         GlassGhostButton(
-                            text = "Aktiviraj",
+                            text = strings.assistantActivateAction,
                             icon = Icons.Outlined.Unarchive,
                             onClick = { vm.activate() },
                             enabled = !state.busy,
@@ -174,7 +176,7 @@ fun AssistantSubjectDetailScreen(
                         )
                     } else {
                         GlassGhostButton(
-                            text = "Arhiviraj",
+                            text = strings.assistantArchiveAction,
                             icon = Icons.Outlined.Archive,
                             onClick = { archiveConfirmOpen = true },
                             enabled = !state.busy,
@@ -187,32 +189,32 @@ fun AssistantSubjectDetailScreen(
             // Attendance charts — present/absent donut + counts. Only when the
             // analytics stats resolved (gated 'analytics'); otherwise hidden.
             state.stats?.takeIf { it.totalSessions > 0 }?.let { stats ->
-                item { SectionHeader("Grafici", Icons.Outlined.BarChart) }
+                item { SectionHeader(strings.assistantChartsHeader, Icons.Outlined.BarChart) }
                 item { AttendanceSummaryCard(stats) }
             }
 
             // Quick views: students, attendance, scores, forms, analytics.
-            item { SectionHeader("Pregledi", Icons.Outlined.Dashboard) }
+            item { SectionHeader(strings.assistantViewsHeader, Icons.Outlined.Dashboard) }
             item {
-                ViewRow(Icons.Outlined.Group, "Studenti", "Upisani i dostupni studenti", unlocked = true, onClick = { onOpenStudents(year) }, onLocked = {}, count = state.roster.size.takeIf { it > 0 })
+                ViewRow(Icons.Outlined.Group, strings.assistantStudentsLabel, strings.assistantViewStudentsSubtitle, unlocked = true, onClick = { onOpenStudents(year) }, onLocked = {}, count = state.roster.size.takeIf { it > 0 })
             }
             item {
                 // Poeni i roster su spojeni — "Prisustvo i QR" i "Studenti" su
                 // ulazi; poeni se otvaraju iz Studenti ekrana (dugme "Poeni").
-                ViewRow(Icons.Outlined.QrCode2, "Prisustvo i QR", "Sesije, QR i ručni unos", unlocked = true, onClick = { onOpenAttendance(year) }, onLocked = {})
+                ViewRow(Icons.Outlined.QrCode2, strings.assistantViewAttendanceTitle, strings.assistantViewAttendanceSubtitle, unlocked = true, onClick = { onOpenAttendance(year) }, onLocked = {})
             }
             // Forme aren't strictly subject-scoped — they live as a shortcut on the
             // assistant home screen, not in the subject menu.
             item {
-                ViewRow(Icons.Outlined.BarChart, "Analitika", "Grafici prisustva", unlocked = analyticsUnlocked, onClick = onOpenAnalytics, onLocked = onAnalyticsLocked)
+                ViewRow(Icons.Outlined.BarChart, strings.assistantViewAnalyticsTitle, strings.assistantViewAnalyticsSubtitle, unlocked = analyticsUnlocked, onClick = onOpenAnalytics, onLocked = onAnalyticsLocked)
             }
             item {
                 // Read-only browser for the subject's shared documents (gated
                 // 'documents'); the badge counts documents newly shared with me.
                 ViewRow(
                     Icons.Outlined.Description,
-                    "Dokumenti",
-                    "Deljeni dokumenti predmeta",
+                    strings.assistantDocumentsTitle,
+                    strings.assistantViewDocumentsSubtitle,
                     unlocked = !state.documentsLocked,
                     onClick = { vm.markDocumentsSeen(); documentsOpen = true },
                     onLocked = onDocumentsLocked,
@@ -226,7 +228,7 @@ fun AssistantSubjectDetailScreen(
             onBack = onBack,
             title = subject?.name.orEmpty().ifBlank { subjectName },
             // Subtitle shows the academic year (more useful than a static label).
-            subtitle = subject?.academicYear?.ifBlank { null } ?: "Predmet",
+            subtitle = subject?.academicYear?.ifBlank { null } ?: strings.subjectFallbackLabel,
             insetTop = true,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
@@ -251,9 +253,9 @@ fun AssistantSubjectDetailScreen(
     )
     DestructiveConfirmationOverlay(
         visible = archiveConfirmOpen,
-        title = "Arhiviraj predmet?",
-        message = "Predmet će biti uklonjen iz aktivnih predmeta. Kasnije ga možeš ponovo aktivirati.",
-        confirmText = "Arhiviraj",
+        title = strings.assistantArchiveConfirmTitle,
+        message = strings.assistantArchiveConfirmMessage,
+        confirmText = strings.assistantArchiveAction,
         onDismiss = { archiveConfirmOpen = false },
         onConfirm = {
             archiveConfirmOpen = false
@@ -282,13 +284,14 @@ private fun AttendanceSummaryCard(stats: AttendanceStats) {
     val maxPossible = (stats.totalSessions * stats.totalStudents).coerceAtLeast(0)
     val present = stats.totalAttendances.coerceAtLeast(0)
     val absent = (maxPossible - present).coerceAtLeast(0)
+    val strings = LocalStrings.current
     GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AttendanceDonut(attended = present, missed = absent, caption = "popunjenost")
+            AttendanceDonut(attended = present, missed = absent, caption = strings.chartOccupancyCaption)
             Column(Modifier.padding(start = 18.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                ChartLegendRow(AppColors.mint, "Prisutni", present.toString())
-                ChartLegendRow(AppColors.coral, "Odsutni", absent.toString())
-                ChartLegendRow(AppColors.primary, "Sesije", stats.totalSessions.toString())
+                ChartLegendRow(AppColors.mint, strings.attendancePresentPluralLabel, present.toString())
+                ChartLegendRow(AppColors.coral, strings.attendanceAbsentPluralLabel, absent.toString())
+                ChartLegendRow(AppColors.primary, strings.assistantSessionsLabel, stats.totalSessions.toString())
             }
         }
     }

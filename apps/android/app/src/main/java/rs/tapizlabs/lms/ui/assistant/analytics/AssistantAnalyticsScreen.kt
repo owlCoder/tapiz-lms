@@ -47,6 +47,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StackedAttendanceBar
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 @Composable
@@ -58,6 +59,7 @@ fun AssistantAnalyticsScreen(
 ) {
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
 
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
 
@@ -72,7 +74,7 @@ fun AssistantAnalyticsScreen(
             when {
                 state.loading -> item { SkeletonList(count = 3) }
                 state.stats == null || state.stats!!.totalSessions == 0 -> item {
-                    EmptyState("Nema podataka", "Analitika će se pojaviti kada bude prisustva.", icon = Icons.Outlined.BarChart)
+                    EmptyState(strings.assistantNoDataTitle, strings.assistantNoDataSubtitle, icon = Icons.Outlined.BarChart)
                 }
                 else -> {
                     val stats = state.stats!!
@@ -86,14 +88,14 @@ fun AssistantAnalyticsScreen(
                     item {
                         GlassCard(modifier = Modifier.fillMaxWidth(), strong = true) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                AttendanceDonut(attended = present, missed = absent, caption = "popunjenost")
+                                AttendanceDonut(attended = present, missed = absent, caption = strings.chartOccupancyCaption)
                                 Column(
                                     Modifier.padding(start = 18.dp).weight(1f),
                                     verticalArrangement = Arrangement.spacedBy(10.dp),
                                 ) {
-                                    ChartLegendRow(AppColors.mint, "Prisutni", present.toString())
-                                    ChartLegendRow(AppColors.coral, "Odsutni", absent.toString())
-                                    ChartLegendRow(AppColors.primary, "Maksimum", maxPossible.toString())
+                                    ChartLegendRow(AppColors.mint, strings.attendancePresentPluralLabel, present.toString())
+                                    ChartLegendRow(AppColors.coral, strings.attendanceAbsentPluralLabel, absent.toString())
+                                    ChartLegendRow(AppColors.primary, strings.attendanceMaxLabel, maxPossible.toString())
                                 }
                             }
                         }
@@ -102,14 +104,14 @@ fun AssistantAnalyticsScreen(
                     // Compact summary stats.
                     item {
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            StatBox(Icons.Outlined.Groups, "Studenti", stats.totalStudents, Modifier.weight(1f))
-                            StatBox(Icons.AutoMirrored.Outlined.EventNote, "Sesije", stats.totalSessions, Modifier.weight(1f))
-                            StatBox(Icons.Outlined.BarChart, "Prisustva", stats.totalAttendances, Modifier.weight(1f))
+                            StatBox(Icons.Outlined.Groups, strings.assistantStudentsLabel, stats.totalStudents, Modifier.weight(1f))
+                            StatBox(Icons.AutoMirrored.Outlined.EventNote, strings.assistantSessionsLabel, stats.totalSessions, Modifier.weight(1f))
+                            StatBox(Icons.Outlined.BarChart, strings.assistantAttendancesLabel, stats.totalAttendances, Modifier.weight(1f))
                         }
                     }
 
                     if (stats.perSession.isNotEmpty()) {
-                        item { SectionHeader("Po sesiji", Icons.AutoMirrored.Outlined.EventNote, modifier = Modifier.fillMaxWidth()) }
+                        item { SectionHeader(strings.assistantPerSessionHeader, Icons.AutoMirrored.Outlined.EventNote, modifier = Modifier.fillMaxWidth()) }
                         items(stats.perSession, key = { it.sessionId }) { row ->
                             SessionAttendanceCard(row, stats.totalStudents)
                         }
@@ -119,7 +121,7 @@ fun AssistantAnalyticsScreen(
         }
 
         TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = "Analitika prisustva", insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        AppTopBar(onBack = onBack, title = subjectName, subtitle = strings.assistantAnalyticsSubtitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 }
 
@@ -145,6 +147,7 @@ private fun StatBox(icon: androidx.compose.ui.graphics.vector.ImageVector, label
  */
 @Composable
 private fun SessionAttendanceCard(row: SessionAttendanceCount, totalStudents: Int) {
+    val strings = LocalStrings.current
     val present = row.count.toIntOrNull() ?: 0
     val absent = (totalStudents - present).coerceAtLeast(0)
     GlassCard(Modifier.fillMaxWidth()) {
@@ -163,16 +166,19 @@ private fun SessionAttendanceCard(row: SessionAttendanceCount, totalStudents: In
                 }
                 Column(Modifier.padding(start = 12.dp).weight(1f)) {
                     Text(
-                        row.sessionType.ifBlank { "Sesija ${row.sessionNumber}" },
+                        row.sessionType.ifBlank { null }?.let { strings.sessionTypeLabel(it) } ?: (
+                            row.sessionNumber.toIntOrNull()?.let(strings.assistantSessionNumberFormat)
+                                ?: strings.assistantDefaultSessionTitle
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         color = AppColors.textPrimary,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                     )
                     Row {
-                        Text("Prisutni $present", style = MaterialTheme.typography.bodyMedium, color = AppColors.mint, fontWeight = FontWeight.Medium)
+                        Text(strings.assistantPresentCountLabelFormat(present), style = MaterialTheme.typography.bodyMedium, color = AppColors.mint, fontWeight = FontWeight.Medium)
                         Text(" · ", style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                        Text("odsutni $absent", style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
+                        Text(strings.assistantAbsentCountLabelFormat(absent), style = MaterialTheme.typography.bodyMedium, color = AppColors.coral, fontWeight = FontWeight.Medium)
                     }
                 }
                 Text(

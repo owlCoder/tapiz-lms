@@ -40,6 +40,7 @@ import rs.tapizlabs.lms.ui.components.InlineSearchField
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
 /**
@@ -54,6 +55,7 @@ fun AssistantAttendancePickerScreen(
     vm: AssistantSubjectsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val strings = LocalStrings.current
     val headerContentTopPadding = stickyPageHeaderContentTopPadding()
     var query by remember { mutableStateOf("") }
     val filtered = remember(state.active, query) {
@@ -77,7 +79,7 @@ fun AssistantAttendancePickerScreen(
                     InlineSearchField(
                         value = query,
                         onValueChange = { query = it },
-                        placeholder = "Pretraži predmete",
+                        placeholder = strings.assistantSearchPlaceholder,
                     )
                 }
             }
@@ -87,16 +89,16 @@ fun AssistantAttendancePickerScreen(
             } else if (state.active.isEmpty()) {
                 item {
                     EmptyState(
-                        "Nema aktivnih predmeta",
-                        "Prisustvo se vodi po predmetu — dodaj ili aktiviraj predmet.",
+                        strings.assistantNoActiveSubjectsTitle,
+                        strings.assistantNoActiveSubjectsSubtitle,
                         icon = Icons.Outlined.QrCode2,
                     )
                 }
             } else if (filtered.isEmpty()) {
                 item {
                     EmptyState(
-                        "Nema rezultata",
-                        "Nijedan predmet ne odgovara pretrazi „$query“.",
+                        strings.searchNoResultsTitle,
+                        strings.assistantNoResultsSubjectFormat(query),
                         icon = Icons.Outlined.QrCode2,
                     )
                 }

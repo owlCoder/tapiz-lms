@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import rs.tapizlabs.lms.data.repository.AuthRepository
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import rs.tapizlabs.lms.ui.navigation.UserRole
 import javax.inject.Inject
 
@@ -27,6 +28,6 @@ class RootViewModel @Inject constructor(
     // before the profile loads.
     val session: StateFlow<SessionState> = combine(repo.token, repo.displayName, repo.role) { token, name, role ->
         if (token.isNullOrBlank()) SessionState.LoggedOut
-        else SessionState.LoggedIn(displayName = name ?: "Korisnik", role = UserRole.from(role))
+        else SessionState.LoggedIn(displayName = name ?: CurrentStrings.value.userFallbackName, role = UserRole.from(role))
     }.stateIn(viewModelScope, SharingStarted.Eagerly, SessionState.Loading)
 }

@@ -16,6 +16,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -220,14 +223,14 @@ private fun StepPersonal(state: RegisterUiState, vm: RegisterViewModel) {
     val strings = LocalStrings.current
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Field(strings.firstNameLabel, Modifier.weight(1f)) {
-            GlassTextField(state.firstName, vm::setFirstName, strings.firstNamePlaceholder, imeAction = ImeAction.Next)
+            GlassTextField(state.firstName, vm::setFirstName, strings.firstNamePlaceholder, imeAction = ImeAction.Next, leadingIcon = Icons.Filled.Person)
         }
         Field(strings.lastNameLabel, Modifier.weight(1f)) {
-            GlassTextField(state.lastName, vm::setLastName, strings.lastNamePlaceholder, imeAction = ImeAction.Next)
+            GlassTextField(state.lastName, vm::setLastName, strings.lastNamePlaceholder, imeAction = ImeAction.Next, leadingIcon = Icons.Filled.Person)
         }
     }
     Field(strings.emailGeneratedLabel) {
-        GlassTextField(state.email, vm::setEmail, "ime.smer.godina@uns.ac.rs", keyboardType = KeyboardType.Email)
+        GlassTextField(state.email, vm::setEmail, "ime.smer.godina@uns.ac.rs", keyboardType = KeyboardType.Email, leadingIcon = Icons.Filled.Email)
     }
 }
 
@@ -235,7 +238,7 @@ private fun StepPersonal(state: RegisterUiState, vm: RegisterViewModel) {
 private fun StepPassword(state: RegisterUiState, vm: RegisterViewModel) {
     val strings = LocalStrings.current
     Field(strings.passwordLabel) {
-        GlassTextField(state.password, vm::setPassword, strings.passwordMinCharsPlaceholder, isPassword = true)
+        GlassTextField(state.password, vm::setPassword, strings.passwordMinCharsPlaceholder, isPassword = true, leadingIcon = Icons.Filled.Lock)
     }
     PasswordStrengthMeter(strength = passwordStrength(state.password))
     Field(strings.confirmPasswordLabel) {
@@ -246,6 +249,7 @@ private fun StepPassword(state: RegisterUiState, vm: RegisterViewModel) {
             isPassword = true,
             imeAction = ImeAction.Done,
             onImeAction = vm::submit,
+            leadingIcon = Icons.Filled.Lock,
         )
     }
 }

@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,16 +28,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
 /**
  * Generic bottom-sheet overlay (dimmed + slide-up panel) matching the
- * notifications/search overlay language: tap the scrim or the back arrow to
- * dismiss; taps inside the panel are consumed. The panel carries a back-arrow +
- * title header and hosts arbitrary [content]. Extracted from NotificationsOverlay
+ * Tapiz Boards sheet chrome: a grey drag-handle pill at the top (tap the scrim
+ * to dismiss); taps inside the panel are consumed. Set [showBackArrow] only
+ * when this sheet is itself a drill-down the user needs to step back out of
+ * (e.g. a QR code detail opened from a list of QR codes) — most sheets are a
+ * single dead-end surface and don't need it. Extracted from NotificationsOverlay
  * so other quick surfaces (e.g. change password) reuse the same chrome.
  */
 @Composable
@@ -47,6 +53,10 @@ fun SheetOverlay(
     subtitle: String? = null,
     /** Fixed sheet height as a fraction of the screen, or null to wrap content. */
     heightFraction: Float? = 0.82f,
+    /** Show a back arrow next to the title, for sheets that are a drill-down step (e.g. list → detail). */
+    showBackArrow: Boolean = false,
+    /** Round icon chip shown before the title, matching the Tapiz Boards sheet header. */
+    icon: ImageVector? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     AnimatedVisibility(
@@ -76,12 +86,49 @@ fun SheetOverlay(
                         .background(AppColors.card)
                         .clickableNoRipple { /* consume taps inside the sheet */ },
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 12.dp),
+                        contentAlignment = Alignment.TopCenter,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(width = 36.dp, height = 4.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(AppColors.stroke),
+                        )
+                    }
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+                        modifier = Modifier.fillMaxWidth().padding(
+                            start = if (showBackArrow) 14.dp else 20.dp,
+                            end = 16.dp,
+                            top = 12.dp,
+                            bottom = 8.dp,
+                        ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        BackArrowButton(onDismiss)
-                        Spacer(Modifier.size(12.dp))
+                        if (showBackArrow) {
+                            BackArrowButton(onDismiss)
+                            Spacer(Modifier.size(12.dp))
+                        }
+                        if (icon != null) {
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .clip(CircleShape)
+                                    .background(AppColors.accentSoft),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    tint = AppColors.primary,
+                                    modifier = Modifier.size(22.dp),
+                                )
+                            }
+                            Spacer(Modifier.size(14.dp))
+                        }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 title,

@@ -8,7 +8,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -27,6 +33,7 @@ import rs.tapizlabs.lms.ui.theme.AppColors
 @Composable
 fun GradientBackground(
     modifier: Modifier = Modifier,
+    pulse: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val c = AppColors
@@ -35,13 +42,32 @@ fun GradientBackground(
     // reading as soft navy instead of pitch black). Animated so theme flips
     // glide; one drawing structure avoids a one-frame flash from tree swaps.
     val spec = rs.tapizlabs.lms.ui.theme.Motion.enterTween<Float>(rs.tapizlabs.lms.ui.theme.Motion.Slow)
+    val baseTopGlow = if (c.isDark) 0.09f else 0.14f
+    val baseBottomGlow = if (c.isDark) 0.05f else 0.10f
+    // Optional slow "breathing" pulse for full-screen loading states (session
+    // resolve on cold start) — off by default so every other screen keeps the
+    // static glow.
+    val pulseFactor = if (pulse) {
+        val transition = rememberInfiniteTransition(label = "backgroundGlowPulse")
+        transition.animateFloat(
+            initialValue = 0.7f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(3600, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "backgroundGlowPulseFactor",
+        ).value
+    } else {
+        1f
+    }
     val topGlow = animateFloatAsState(
-        targetValue = if (c.isDark) 0.09f else 0.14f,
+        targetValue = baseTopGlow * pulseFactor,
         animationSpec = spec,
         label = "backgroundGlowTop",
     ).value
     val bottomGlow = animateFloatAsState(
-        targetValue = if (c.isDark) 0.05f else 0.10f,
+        targetValue = baseBottomGlow * pulseFactor,
         animationSpec = spec,
         label = "backgroundGlowBottom",
     ).value

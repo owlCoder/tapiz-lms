@@ -1,5 +1,9 @@
 package rs.tapizlabs.lms.admin.ui.dashboard
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +19,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
@@ -23,7 +28,9 @@ import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.DonutLarge
+import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.PieChart
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Remove
@@ -36,7 +43,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +56,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,7 +67,6 @@ import rs.tapizlabs.lms.admin.ui.components.DonutChart
 import rs.tapizlabs.lms.admin.ui.components.DonutSlice
 import rs.tapizlabs.lms.admin.ui.components.RoundedBarChart
 import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
-import rs.tapizlabs.lms.admin.ui.components.StatTile
 import rs.tapizlabs.lms.admin.ui.components.TransactionRow
 import rs.tapizlabs.lms.admin.ui.components.shortMonthLabel
 import rs.tapizlabs.lms.admin.ui.profile.ProfileAvatarButton
@@ -84,22 +95,54 @@ fun DashboardScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text(
-                    state.error.orEmpty(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AppColors.textSecondary,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                )
-                Spacer(Modifier.height(Spacing.md))
-                Button(
-                    onClick = vm::load,
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = AppColors.hero,
-                        contentColor = AppColors.onHero,
-                    ),
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(AppColors.card)
+                        .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
+                        .padding(Spacing.xxl),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text("Pokušaj ponovo", fontWeight = FontWeight.Bold)
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(AppColors.danger.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            Icons.Filled.CloudOff,
+                            contentDescription = null,
+                            tint = AppColors.danger,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Spacer(Modifier.height(Spacing.md))
+                    Text(
+                        "Učitavanje nije uspelo",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = AppColors.textPrimary,
+                    )
+                    Spacer(Modifier.height(Spacing.xs))
+                    Text(
+                        state.error.orEmpty(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = AppColors.textSecondary,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(Spacing.lg))
+                    Button(
+                        onClick = vm::load,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = AppColors.hero,
+                            contentColor = AppColors.onHero,
+                        ),
+                    ) {
+                        Text("Pokušaj ponovo", fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
@@ -127,12 +170,12 @@ private fun DashboardSkeleton() {
         ScreenHeader("Pregled")
         SkeletonBox(modifier = Modifier.fillMaxWidth().height(140.dp), cornerRadius = 24.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
-            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
+            SkeletonBox(modifier = Modifier.weight(1f).height(112.dp), cornerRadius = 20.dp)
+            SkeletonBox(modifier = Modifier.weight(1f).height(112.dp), cornerRadius = 20.dp)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
-            SkeletonBox(modifier = Modifier.weight(1f).height(76.dp), cornerRadius = 20.dp)
+            SkeletonBox(modifier = Modifier.weight(1f).height(112.dp), cornerRadius = 20.dp)
+            SkeletonBox(modifier = Modifier.weight(1f).height(112.dp), cornerRadius = 20.dp)
         }
         SkeletonBox(modifier = Modifier.fillMaxWidth().height(220.dp), cornerRadius = 20.dp)
         SkeletonBox(modifier = Modifier.fillMaxWidth().height(180.dp), cornerRadius = 20.dp)
@@ -148,6 +191,8 @@ private fun DashboardContent(
 ) {
     val currency = data.currency
     val kpis = data.kpis
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { entered = true }
 
     Column(
         modifier = Modifier
@@ -162,15 +207,22 @@ private fun DashboardContent(
             trailing = { ProfileAvatarButton(firstName = firstName, lastName = lastName, onClick = onOpenProfile) },
         )
 
-        HeroBalanceCard(kpis.currentMonthPaidMinor, kpis.momGrowthBps, currency)
+        AnimatedVisibility(
+            visible = entered,
+            enter = fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 12 },
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                HeroBalanceCard(kpis.currentMonthPaidMinor, kpis.momGrowthBps, currency)
 
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            StatTile("YTD ukupno", formatMinor(kpis.ytdPaidTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.AutoMirrored.Filled.TrendingUp)
-            StatTile("Nenaplaćeno", formatMinor(kpis.outstandingTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.Filled.Receipt)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            StatTile("Dospelo", formatMinor(kpis.overdueTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.Filled.Schedule)
-            StatTile("Sve vreme", formatMinor(kpis.allTimePaidTotalMinor, currency), modifier = Modifier.weight(1f), decorationIcon = Icons.Filled.AccountBalanceWallet)
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    KpiTile("YTD ukupno", formatMinor(kpis.ytdPaidTotalMinor, currency), Icons.AutoMirrored.Filled.TrendingUp, modifier = Modifier.weight(1f))
+                    KpiTile("Nenaplaćeno", formatMinor(kpis.outstandingTotalMinor, currency), Icons.Filled.Receipt, modifier = Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    KpiTile("Dospelo", formatMinor(kpis.overdueTotalMinor, currency), Icons.Filled.Schedule, modifier = Modifier.weight(1f))
+                    KpiTile("Sve vreme", formatMinor(kpis.allTimePaidTotalMinor, currency), Icons.Filled.AccountBalanceWallet, modifier = Modifier.weight(1f))
+                }
+            }
         }
 
         if (data.months.isNotEmpty()) {
@@ -224,18 +276,40 @@ private fun DashboardContent(
         SectionTitle("Nedavno naplaćeno", icon = Icons.Filled.Receipt)
 
         if (data.recentPaid.isEmpty()) {
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
                     .background(AppColors.card)
                     .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
                     .padding(Spacing.xxl),
-                contentAlignment = Alignment.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(AppColors.hero.copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.Filled.Inbox,
+                        contentDescription = null,
+                        tint = AppColors.accentOnSurface,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(Modifier.height(Spacing.md))
                 Text(
-                    "Nema još naplaćenih faktura.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    "Nema još naplaćenih faktura",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = AppColors.textPrimary,
+                )
+                Spacer(Modifier.height(Spacing.xs))
+                Text(
+                    "Naplaćene fakture će se pojaviti ovde.",
+                    style = MaterialTheme.typography.bodySmall,
                     color = AppColors.textSecondary,
                 )
             }
@@ -246,7 +320,7 @@ private fun DashboardContent(
                     .clip(RoundedCornerShape(20.dp))
                     .background(AppColors.card)
                     .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
-                    .padding(horizontal = Spacing.lg),
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.xs),
             ) {
                 data.recentPaid.forEachIndexed { index, item ->
                     TransactionRow(
@@ -263,7 +337,7 @@ private fun DashboardContent(
                         date = DateFormat.date(item.paidAt),
                     )
                     if (index != data.recentPaid.lastIndex) {
-                        HorizontalDivider(color = AppColors.border)
+                        HorizontalDivider(color = AppColors.border.copy(alpha = 0.6f))
                     }
                 }
             }
@@ -286,7 +360,8 @@ private fun HeroBalanceCard(currentMonthPaidMinor: Int, momGrowthBps: Int?, curr
                 Brush.linearGradient(
                     listOf(Color.Transparent, AppColors.onHero.copy(alpha = 0.08f)),
                 ),
-            ),
+            )
+            .border(1.dp, AppColors.onHero.copy(alpha = 0.10f), RoundedCornerShape(24.dp)),
     ) {
         // Oversized decorative doodles bleeding off the top/bottom-right corners —
         // low-alpha, well behind the text, purely for a "premium" textured feel
@@ -373,20 +448,21 @@ private fun SectionCard(title: String, icon: ImageVector, content: @Composable (
 
 /**
  * Section header shared by dashboard cards and the standalone "Nedavno
- * naplaćeno" list: a tinted icon chip + bold title, giving each section
- * clearer visual weight than a bare label (reference: Boards' SectionHeader).
+ * naplaćeno" list: a tinted circular icon chip + bold title, giving each
+ * section clearer visual weight than a bare label (reference: Boards'
+ * SectionHeader).
  */
 @Composable
 private fun SectionTitle(title: String, icon: ImageVector) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(28.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(AppColors.hero.copy(alpha = 0.14f)),
+                .size(30.dp)
+                .clip(CircleShape)
+                .background(AppColors.hero.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = AppColors.hero, modifier = Modifier.size(16.dp))
+            Icon(icon, contentDescription = null, tint = AppColors.accentOnSurface, modifier = Modifier.size(16.dp))
         }
         Text(
             title,
@@ -394,6 +470,53 @@ private fun SectionTitle(title: String, icon: ImageVector) {
             fontWeight = FontWeight.Bold,
             color = AppColors.textPrimary,
             modifier = Modifier.padding(start = Spacing.sm),
+        )
+    }
+}
+
+/**
+ * Dashboard KPI card (Boards-style): a circular indigo icon chip above a bold
+ * value + muted label. Replaces the generic [rs.tapizlabs.lms.admin.ui.components.StatTile]
+ * on this screen for a clearer visual hierarchy in the 2×2 grid.
+ */
+@Composable
+private fun KpiTile(
+    label: String,
+    value: String,
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(AppColors.card)
+            .border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
+            .padding(Spacing.lg),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .background(AppColors.hero.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = AppColors.accentOnSurface, modifier = Modifier.size(18.dp))
+        }
+        Text(
+            value,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = AppColors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = Spacing.md),
+        )
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = AppColors.textSecondary,
+            modifier = Modifier.padding(top = 2.dp),
         )
     }
 }

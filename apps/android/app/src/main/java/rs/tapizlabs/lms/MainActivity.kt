@@ -18,6 +18,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import rs.tapizlabs.lms.data.local.ThemePref
 import rs.tapizlabs.lms.data.local.ThemeStore
 import rs.tapizlabs.lms.ui.RootNavigation
+import rs.tapizlabs.lms.ui.i18n.CurrentStrings
 import rs.tapizlabs.lms.ui.i18n.LanguageViewModel
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.i18n.stringsFor
@@ -69,6 +70,9 @@ class MainActivity : ComponentActivity() {
             val pref by themeVm.theme.collectAsStateWithLifecycle()
             val languageVm: LanguageViewModel = hiltViewModel()
             val language by languageVm.language.collectAsStateWithLifecycle()
+            // Keep the non-composable snapshot (ViewModel/repository/core error
+            // messages) in sync with the active language.
+            CurrentStrings.value = stringsFor(language)
             TapizStudentTheme(pref = pref) {
                 CompositionLocalProvider(LocalStrings provides stringsFor(language)) {
                     RootNavigation(appNavController = appNavController)

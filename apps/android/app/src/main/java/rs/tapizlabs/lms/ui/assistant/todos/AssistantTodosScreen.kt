@@ -60,6 +60,7 @@ import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
+import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -71,6 +72,7 @@ fun AssistantTodosScreen(
     val headerHazeState = remember { HazeState() }
     val state by vm.state.collectAsStateWithLifecycle()
     val toast = LocalToast.current
+    val strings = LocalStrings.current
     var tab by rememberSaveable { mutableStateOf(0) }
 
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
@@ -99,8 +101,8 @@ fun AssistantTodosScreen(
                     item("tabs") {
                         SegmentedTabs(
                             tabs = listOf(
-                                SegmentTab("U toku", Icons.Outlined.RadioButtonUnchecked, count = active.size),
-                                SegmentTab("Završeno", Icons.Outlined.CheckCircle, count = done.size),
+                                SegmentTab(strings.assistantTabInProgress, Icons.Outlined.RadioButtonUnchecked, count = active.size),
+                                SegmentTab(strings.assistantTabDone, Icons.Outlined.CheckCircle, count = done.size),
                             ),
                             selectedIndex = tab,
                             onSelect = { tab = it },
@@ -113,9 +115,9 @@ fun AssistantTodosScreen(
                     state.loading -> item { SkeletonList(count = 4) }
                     shown.isEmpty() -> item("empty") {
                         if (tab == 0) {
-                            EmptyState("Nema zadataka u toku", "Dodaj zadatak dugmetom u zaglavlju.", icon = Icons.Outlined.CheckCircle)
+                            EmptyState(strings.assistantNoActiveTodosTitle, strings.assistantNoActiveTodosSubtitle, icon = Icons.Outlined.CheckCircle)
                         } else {
-                            EmptyState("Nema završenih", "Završeni zadaci se pojavljuju ovde.", icon = Icons.Outlined.CheckCircle)
+                            EmptyState(strings.assistantNoDoneTodosTitle, strings.assistantNoDoneTodosSubtitle, icon = Icons.Outlined.CheckCircle)
                         }
                     }
                     else -> items(shown, key = { it.id }) { todo ->
@@ -136,8 +138,8 @@ fun AssistantTodosScreen(
             modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppTopBar(onBack = onBack, title = "Zadaci", subtitle = "Tvoja lična lista", modifier = Modifier.weight(1f))
-            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = "Novi zadatak")
+            AppTopBar(onBack = onBack, title = strings.assistantTodosTitle, subtitle = strings.assistantTodosSubtitle, modifier = Modifier.weight(1f))
+            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewTodoDescription)
         }
     }
 
@@ -159,6 +161,7 @@ private fun TodoRow(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = LocalStrings.current
     GlassCard(modifier = modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -170,7 +173,7 @@ private fun TodoRow(
                 contentAlignment = Alignment.Center,
             ) {
                 if (todo.isDone) {
-                    Icon(Icons.Outlined.Check, contentDescription = "Završeno", tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Outlined.Check, contentDescription = strings.assistantTodoDoneDescription, tint = AppColors.onPrimary, modifier = Modifier.size(16.dp))
                 }
             }
             Text(
@@ -182,8 +185,8 @@ private fun TodoRow(
                 maxLines = 3,
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             )
-            CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = "Izmeni")
-            CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = "Obriši")
+            CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.assistantEditTodoDescription)
+            CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = strings.assistantDeleteTodoDescription)
         }
     }
 }
@@ -197,24 +200,26 @@ private fun TodoSheet(
     onCreate: (String) -> Unit,
     onSave: (String) -> Unit,
 ) {
+    val strings = LocalStrings.current
     SheetOverlay(
         visible = visible,
-        title = if (editing != null) "Izmeni zadatak" else "Novi zadatak",
+        title = if (editing != null) strings.assistantEditTodoTitle else strings.assistantNewTodoTitle,
         onDismiss = onDismiss,
         heightFraction = null,
+        icon = Icons.Outlined.CheckCircle,
     ) {
         var content by remember(editing?.id, visible) { mutableStateOf(editing?.content.orEmpty()) }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassTextField(value = content, onValueChange = { content = it }, label = "Sadržaj zadatka")
+            GlassTextField(value = content, onValueChange = { content = it }, label = strings.assistantTodoContentLabel)
             GlassButton(
-                text = "Sačuvaj",
+                text = strings.actionSave,
                 icon = Icons.Outlined.Save,
                 enabled = content.isNotBlank() && !busy,
                 loading = busy,
-                loadingText = "Čuvanje…",
+                loadingText = strings.savingLabel,
                 onClick = { if (editing != null) onSave(content) else onCreate(content) },
             )
         }
