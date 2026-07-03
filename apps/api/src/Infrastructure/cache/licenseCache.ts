@@ -64,6 +64,29 @@ export async function getLicenseSnapshot(boundType: LicenseBoundType, boundId: n
   } catch { return null; }
 }
 
+/**
+ * Batched lookup for multiple bindings (e.g. a user's faculty + university) via a single
+ * MGET instead of N parallel GETs, per the Valkey round-trip rule. Order of the result
+ * matches `bindings`; a missing/unparsable entry is `null` at that index.
+ */
+export async function getLicenseSnapshots(
+  bindings: Array<{ boundType: LicenseBoundType; boundId: number }>,
+): Promise<Array<EffectiveLicenseSnapshot | null>> {
+  if (bindings.length === 0) return [];
+  try {
+    const keys = bindings.map(({ boundType, boundId }) => licenseCacheKey(boundType, boundId));
+    const raws = await getValkeyClient().mget(...keys);
+    return raws.map((raw) => {
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw) as EffectiveLicenseSnapshot;
+      } catch { return null; }
+    });
+  } catch {
+    return bindings.map(() => null);
+  }
+}
+
 export async function invalidateLicenseSnapshot(boundType: LicenseBoundType, boundId: number): Promise<void> {
   try {
     await getValkeyClient().setex(

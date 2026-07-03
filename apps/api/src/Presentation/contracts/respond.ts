@@ -40,13 +40,35 @@ type PayloadOf<D extends ContractResponseDescriptor> = D extends { json: infer S
             ? BodyInit
             : never;
 
-/** Recursively converts `Date` instances to ISO strings so the payload matches the wire/schema shape before validation. */
+/**
+ * Recursively converts `Date` instances to ISO strings so the payload matches the wire/schema
+ * shape before validation. Copy-on-write: if no descendant actually contains a `Date`, returns
+ * the exact same reference instead of allocating a full deep clone — most payloads have no
+ * `Date` fields, so this avoids a full-tree copy on every response.
+ */
 export function serializeDates<T>(value: T): T {
   if (value instanceof Date) return value.toISOString() as unknown as T;
-  if (Array.isArray(value)) return value.map(serializeDates) as unknown as T;
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, serializeDates(v)])) as T;
+
+  if (Array.isArray(value)) {
+    let changed = false;
+    const mapped = value.map((item) => {
+      const next = serializeDates(item);
+      if (next !== item) changed = true;
+      return next;
+    });
+    return (changed ? mapped : value) as unknown as T;
   }
+
+  if (value && typeof value === "object") {
+    let changed = false;
+    const entries = Object.entries(value).map(([k, v]) => {
+      const next = serializeDates(v);
+      if (next !== v) changed = true;
+      return [k, next] as const;
+    });
+    return (changed ? Object.fromEntries(entries) : value) as T;
+  }
+
   return value;
 }
 

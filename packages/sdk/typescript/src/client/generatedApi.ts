@@ -1,4 +1,23 @@
-import { ActivityLogApi, AdminUserApi, AssistantsApi, AuditApi, AuthApi, BillingApi, DraftsApi, InstitutionsApi, LicenseAdminApi, LicenseApi, NewsApi, NotificationsApi, OauthApi, OfficeHoursApi, PlanAdminApi, PlanApi, ReportsApi, SessionApi, StudentsApi, TodosApi } from "../generated/api";
+import { ActivityLogApi } from "../generated/api/activity-log-api";
+import { AdminUserApi } from "../generated/api/admin-user-api";
+import { AssistantsApi } from "../generated/api/assistants-api";
+import { AuditApi } from "../generated/api/audit-api";
+import { AuthApi } from "../generated/api/auth-api";
+import { BillingApi } from "../generated/api/billing-api";
+import { DraftsApi } from "../generated/api/drafts-api";
+import { InstitutionsApi } from "../generated/api/institutions-api";
+import { LicenseAdminApi } from "../generated/api/license-admin-api";
+import { LicenseApi } from "../generated/api/license-api";
+import { NewsApi } from "../generated/api/news-api";
+import { NotificationsApi } from "../generated/api/notifications-api";
+import { OauthApi } from "../generated/api/oauth-api";
+import { OfficeHoursApi } from "../generated/api/office-hours-api";
+import { PlanAdminApi } from "../generated/api/plan-admin-api";
+import { PlanApi } from "../generated/api/plan-api";
+import { ReportsApi } from "../generated/api/reports-api";
+import { SessionApi } from "../generated/api/session-api";
+import { StudentsApi } from "../generated/api/students-api";
+import { TodosApi } from "../generated/api/todos-api";
 import apiClient from "./apiClient";
 
 /**
@@ -6,24 +25,28 @@ import apiClient from "./apiClient";
  * (its interceptors handle baseURL, bearer auth, and token refresh — see `apiClient.ts`).
  * `Configuration` is omitted: bearer auth is already attached by `apiClient`'s request
  * interceptor, not via the generated client's own auth config.
+ *
+ * Each class is imported from its own generated file (not the `../generated/api` barrel) and
+ * instantiation is marked `@__PURE__` so bundlers can tree-shake an unused client instead of
+ * needing to prove the constructor has no side effects through a barrel re-export.
  */
-export const authApi = new AuthApi(undefined, "", apiClient);
-export const institutionsApi = new InstitutionsApi(undefined, "", apiClient);
-export const newsApi = new NewsApi(undefined, "", apiClient);
-export const notificationsApi = new NotificationsApi(undefined, "", apiClient);
-export const planApi = new PlanApi(undefined, "", apiClient);
-export const todosApi = new TodosApi(undefined, "", apiClient);
-export const draftsApi = new DraftsApi(undefined, "", apiClient);
-export const activityLogApi = new ActivityLogApi(undefined, "", apiClient);
-export const officeHoursApi = new OfficeHoursApi(undefined, "", apiClient);
-export const auditApi = new AuditApi(undefined, "", apiClient);
-export const assistantsApi = new AssistantsApi(undefined, "", apiClient);
-export const licenseApi = new LicenseApi(undefined, "", apiClient);
-export const reportsApi = new ReportsApi(undefined, "", apiClient);
-export const studentsApi = new StudentsApi(undefined, "", apiClient);
-export const sessionApi = new SessionApi(undefined, "", apiClient);
-export const oauthApi = new OauthApi(undefined, "", apiClient);
-export const billingApi = new BillingApi(undefined, "", apiClient);
-export const planAdminApi = new PlanAdminApi(undefined, "", apiClient);
-export const licenseAdminApi = new LicenseAdminApi(undefined, "", apiClient);
-export const adminUserApi = new AdminUserApi(undefined, "", apiClient);
+export const authApi = /* @__PURE__ */ new AuthApi(undefined, "", apiClient);
+export const institutionsApi = /* @__PURE__ */ new InstitutionsApi(undefined, "", apiClient);
+export const newsApi = /* @__PURE__ */ new NewsApi(undefined, "", apiClient);
+export const notificationsApi = /* @__PURE__ */ new NotificationsApi(undefined, "", apiClient);
+export const planApi = /* @__PURE__ */ new PlanApi(undefined, "", apiClient);
+export const todosApi = /* @__PURE__ */ new TodosApi(undefined, "", apiClient);
+export const draftsApi = /* @__PURE__ */ new DraftsApi(undefined, "", apiClient);
+export const activityLogApi = /* @__PURE__ */ new ActivityLogApi(undefined, "", apiClient);
+export const officeHoursApi = /* @__PURE__ */ new OfficeHoursApi(undefined, "", apiClient);
+export const auditApi = /* @__PURE__ */ new AuditApi(undefined, "", apiClient);
+export const assistantsApi = /* @__PURE__ */ new AssistantsApi(undefined, "", apiClient);
+export const licenseApi = /* @__PURE__ */ new LicenseApi(undefined, "", apiClient);
+export const reportsApi = /* @__PURE__ */ new ReportsApi(undefined, "", apiClient);
+export const studentsApi = /* @__PURE__ */ new StudentsApi(undefined, "", apiClient);
+export const sessionApi = /* @__PURE__ */ new SessionApi(undefined, "", apiClient);
+export const oauthApi = /* @__PURE__ */ new OauthApi(undefined, "", apiClient);
+export const billingApi = /* @__PURE__ */ new BillingApi(undefined, "", apiClient);
+export const planAdminApi = /* @__PURE__ */ new PlanAdminApi(undefined, "", apiClient);
+export const licenseAdminApi = /* @__PURE__ */ new LicenseAdminApi(undefined, "", apiClient);
+export const adminUserApi = /* @__PURE__ */ new AdminUserApi(undefined, "", apiClient);
