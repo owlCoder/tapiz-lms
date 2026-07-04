@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -50,7 +51,7 @@ import rs.tapizlabs.lms.data.model.FormQuestion
 import rs.tapizlabs.lms.data.model.FormQuestionStat
 import rs.tapizlabs.lms.data.model.FormResponse
 import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
@@ -75,10 +76,24 @@ fun AssistantFormDetailScreen(
 
     LaunchedEffect(formId) { vm.bind(formId) }
 
-    Box(Modifier.fillMaxSize()) {
+    androidx.compose.material3.Scaffold(
+        containerColor = Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(headerHazeState) {
+                AppTopBar(
+                    onBack = onBack,
+                    title = state.form?.title ?: formTitle,
+                    subtitle = if (tab == 0) strings.assistantFormTabResponses else strings.assistantFormTabStats,
+                    insetTop = true,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+        },
+    ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -130,15 +145,6 @@ fun AssistantFormDetailScreen(
                 }
             }
         }
-
-        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(
-            onBack = onBack,
-            title = state.form?.title ?: formTitle,
-            subtitle = if (tab == 0) strings.assistantFormTabResponses else strings.assistantFormTabStats,
-            insetTop = true,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
     }
 }
 

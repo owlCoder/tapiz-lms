@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -38,7 +39,7 @@ import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.AttendanceStats
 import rs.tapizlabs.lms.data.model.SessionAttendanceCount
 import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.AttendanceDonut
 import rs.tapizlabs.lms.ui.components.ChartLegendRow
 import rs.tapizlabs.lms.ui.components.EmptyState
@@ -63,10 +64,18 @@ fun AssistantAnalyticsScreen(
 
     LaunchedEffect(subjectId) { vm.bind(subjectId) }
 
-    Box(Modifier.fillMaxSize()) {
+    androidx.compose.material3.Scaffold(
+        containerColor = Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(headerHazeState) {
+                AppTopBar(onBack = onBack, title = subjectName, subtitle = strings.assistantAnalyticsSubtitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+            }
+        },
+    ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -119,9 +128,6 @@ fun AssistantAnalyticsScreen(
                 }
             }
         }
-
-        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(onBack = onBack, title = subjectName, subtitle = strings.assistantAnalyticsSubtitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
 }
 

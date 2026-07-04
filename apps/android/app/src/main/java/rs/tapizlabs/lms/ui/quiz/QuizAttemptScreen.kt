@@ -52,10 +52,10 @@ import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassGhostButton
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.StatusChip
-import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.components.ChipTone
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -76,10 +76,18 @@ fun QuizAttemptScreen(
     LaunchedEffect(quizId) { vm.start(quizId) }
 
     when {
-        state.loading -> Box(Modifier.fillMaxSize().hazeSource(headerHazeState)) {
-            SkeletonList(count = 4, modifier = Modifier.padding(top = 132.dp, start = 20.dp, end = 20.dp))
-            TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-            AppTopBar(onBack = onBack, title = strings.quizDefaultTitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+        state.loading -> androidx.compose.material3.Scaffold(
+            containerColor = androidx.compose.ui.graphics.Color.Transparent,
+            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+            topBar = {
+                FrostedTopBar(headerHazeState) {
+                    AppTopBar(onBack = onBack, title = strings.quizDefaultTitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+                }
+            },
+        ) { innerPadding ->
+            Box(Modifier.fillMaxSize().hazeSource(headerHazeState)) {
+                SkeletonList(count = 4, modifier = Modifier.padding(top = innerPadding.calculateTopPadding() + 6.dp, start = 20.dp, end = 20.dp))
+            }
         }
         state.result != null -> QuizResultView(result = state.result!!, title = state.title, onBack = onBack, headerHazeState = headerHazeState)
         else -> QuizQuestions(state = state, vm = vm, onBack = onBack, headerHazeState = headerHazeState)
@@ -107,9 +115,24 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
 
     Box(Modifier.fillMaxSize()) {
       Box(Modifier.fillMaxSize().blur(backdropBlur)) {
+      androidx.compose.material3.Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(headerHazeState) {
+                AppTopBar(
+                    onBack = onBack,
+                    title = state.title.ifBlank { strings.quizDefaultTitle },
+                    insetTop = true,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+        },
+      ) { innerPadding ->
+        Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -136,14 +159,6 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
             }
         }
 
-        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(
-            onBack = onBack,
-            title = state.title.ifBlank { strings.quizDefaultTitle },
-            insetTop = true,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
-
         // Fixed submit button at bottom
         GlassButton(
             text = strings.quizSubmitAction,
@@ -156,6 +171,8 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
                 .padding(horizontal = 20.dp, vertical = 16.dp)
                 .navigationBarsPadding(),
         )
+        }
+      }
       }
 
         // Confirmation sheet (canonical overlay chrome).
@@ -338,10 +355,23 @@ private fun QuizResultView(
     headerHazeState: HazeState,
 ) {
     val strings = LocalStrings.current
-    Box(Modifier.fillMaxSize()) {
+    androidx.compose.material3.Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(headerHazeState) {
+                AppTopBar(
+                    onBack = onBack,
+                    title = title.ifBlank { strings.quizResultDefaultTitle },
+                    insetTop = true,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+        },
+    ) { innerPadding ->
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
@@ -384,13 +414,6 @@ private fun QuizResultView(
             GlassButton(text = strings.quizFinishAction, onClick = onBack, icon = Icons.Outlined.Check)
         }
     }
-    TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-    AppTopBar(
-        onBack = onBack,
-        title = title.ifBlank { strings.quizResultDefaultTitle },
-        insetTop = true,
-        modifier = Modifier.padding(horizontal = 20.dp),
-    )
     }
 }
 

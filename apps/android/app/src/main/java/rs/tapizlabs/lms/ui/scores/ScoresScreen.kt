@@ -45,7 +45,7 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
-import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import dev.chrisbanes.haze.HazeState
@@ -61,11 +61,25 @@ fun ScoresScreen(
     val strings = LocalStrings.current
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
-      Box(Modifier.fillMaxSize()) {
+      androidx.compose.material3.Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(headerHazeState) {
+                AppTopBar(
+                    onBack = onBack,
+                    title = strings.scoresTitle,
+                    subtitle = strings.scoresSubtitle,
+                    insetTop = true,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+        },
+      ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                start = 20.dp, end = 20.dp, top = 132.dp, bottom = 40.dp,
+                start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 40.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -92,14 +106,6 @@ fun ScoresScreen(
                 }
             }
         }
-        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        AppTopBar(
-            onBack = onBack,
-            title = strings.scoresTitle,
-            subtitle = strings.scoresSubtitle,
-            insetTop = true,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
       }
     }
 }
