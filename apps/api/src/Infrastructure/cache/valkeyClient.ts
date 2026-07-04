@@ -57,9 +57,12 @@ export function getValkeyClient(): Redis {
       enableOfflineQueue: false,
       maxRetriesPerRequest: 2,
       connectTimeout: 4000,
-      // Tighter command timeout: under burst a 3s wait blocks the event loop.
+      // Command timeout: under burst a long wait blocks the event loop, but on a
+      // cold/recycled serverless instance the lazy TLS handshake alone can eat most
+      // of a short budget before the command itself even starts, causing spurious
+      // timeouts on the very first request (e.g. verify-2fa right after login).
       // Callers that need resilience (flushAll, cron) catch and retry at a higher level.
-      commandTimeout: 1500,
+      commandTimeout: 3500,
       retryStrategy: (times: number) => {
         // Exponential backoff capped at 5s; stop retrying after 8 attempts (~30s total).
         if (times > 8) return null;
