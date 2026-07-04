@@ -72,30 +72,39 @@ fun GlassButton(
     val shape = RoundedCornerShape(14.dp)
     // On the bright dark-theme cyan, black text reads far better than white.
     val onPrimary = c.onPrimary
+    // Disabled = an actually muted neutral fill (cardSubtle + muted content), not
+    // the vivid primary dimmed via Modifier.alpha — that alpha blend made the
+    // content's bounding box read as its own darker rectangle sitting on top of
+    // the pill instead of a flat inactive button (reported 2026-07-04).
+    val active = enabled && !loading
+    val fill = if (active) c.primary else c.cardSubtle
+    val contentColor = if (active) onPrimary else c.textMuted
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(46.dp)
             .pressScale(0.985f)
-            .shadow(3.dp, shape, spotColor = c.primary.copy(alpha = 0.22f))
+            .let {
+                if (active) it.shadow(3.dp, shape, ambientColor = c.primary.copy(alpha = 0.22f), spotColor = c.primary.copy(alpha = 0.22f)) else it
+            }
             .clip(shape)
-            .alpha(if (enabled && !loading) 1f else 0.55f)
-            .background(c.primary)
-            .let { if (enabled && !loading) it.clickableNoRipple(onClick) else it },
+            .background(fill)
+            .let { if (!active) it.border(1.dp, c.stroke, shape) else it }
+            .let { if (active) it.clickableNoRipple(onClick) else it },
         contentAlignment = Alignment.Center,
     ) {
         // Loading and idle share the same icon+label layout, so the button keeps
         // its size; only the leading glyph swaps to a small spinner.
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (loading) {
-                CircularProgressIndicator(color = onPrimary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                CircularProgressIndicator(color = contentColor, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
             } else {
-                Icon(icon, contentDescription = null, tint = onPrimary, modifier = Modifier.size(18.dp))
+                Icon(icon, contentDescription = null, tint = contentColor, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(8.dp))
             Text(
                 if (loading) loadingText else text,
-                color = onPrimary,
+                color = contentColor,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.SemiBold,
             )

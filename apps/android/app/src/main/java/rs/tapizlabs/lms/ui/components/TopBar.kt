@@ -36,9 +36,45 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.hazeEffect
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 
 val LocalChromeHazeState = staticCompositionLocalOf<HazeState?> { null }
+
+/**
+ * Frosted container for a Scaffold `topBar` slot: blurs the content scrolling
+ * beneath it (same haze recipe as [rs.tapizlabs.lms.ui.navigation.GlassBottomBar],
+ * which is proven to render) with a canvas tint so the header is never see-through.
+ * No mask/fade tail — the frost ends exactly at the topBar's measured bottom edge,
+ * so it can't cast a band over the content below.
+ */
+@Composable
+fun FrostedTopBar(
+    hazeState: HazeState?,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val c = AppColors
+    val tintAlpha = if (c.isDark) 0.52f else 0.62f
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(
+                if (hazeState != null) {
+                    Modifier.hazeEffect(hazeState) {
+                        backgroundColor = c.canvasTop
+                        blurRadius = 20.dp
+                        noiseFactor = 0.035f
+                        tints = listOf(HazeTint(c.canvasTop.copy(alpha = tintAlpha)))
+                        fallbackTint = HazeTint(c.canvasTop.copy(alpha = 0.96f))
+                    }
+                } else {
+                    Modifier.background(c.canvasTop)
+                },
+            ),
+    ) { content() }
+}
 
 /**
  * A soft top scrim that sits behind an overlaid [AppTopBar]: a solid canvas band
@@ -54,19 +90,6 @@ fun TopBarScrim(
     height: androidx.compose.ui.unit.Dp = 100.dp,
     hazeState: HazeState? = null,
 ) {
-    // Boards' top bars are transparent over the gradient canvas — no frosted
-    // band. The scrim therefore paints the canvas colour itself: opaque over the
-    // header footprint (so content scrolling under the title fades out cleanly)
-    // and dissolving into the page below. No haze/blur — plain canvas.
-    //
-    // [height] is the header's own footprint (status bar + title block) and is
-    // meant to be fully opaque — callers position scrolling content well below
-    // it. The fade-to-transparent tail is therefore drawn in an *extra* band
-    // appended after [height], not carved out of it: on devices where
-    // Modifier.blur/haze doesn't render (RenderEffect unsupported), a fade
-    // starting inside the declared height left part of the header itself only
-    // partially opaque, so list text scrolling under the title showed through
-    // instead of being fully hidden.
     val frost = AppColors.canvasTop
     val fadeTail = 32.dp
     Box(

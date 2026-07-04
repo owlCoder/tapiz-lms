@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -5,6 +7,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
+}
+
+// Release signing — loaded from keystore.properties (gitignored, never committed).
+// Falls back to no release signing config if the file is absent (e.g. CI without secrets),
+// so `assembleDebug` and general dev work never break because of this.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
 }
 
 android {
@@ -24,15 +36,30 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
     }
 
+    signingConfigs {
+        if (keystorePropertiesFile.exists()) {
+            create("release") {
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
         }
         release {
             isMinifyEnabled = true
-            // Release builds target the production API regardless of the dev URL above.
-            buildConfigField("String", "API_BASE_URL", "\"https://api.tapiz.site/api/\"")
-            // TODO: signing config before release
+            // TEMPORARY: release builds point at the dev API while this build is
+            // under test. Switch back to "https://api.tapiz.site/api/" before
+            // promoting a build to a real release track.
+            buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

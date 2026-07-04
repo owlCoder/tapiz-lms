@@ -48,10 +48,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import androidx.compose.ui.graphics.Color
@@ -67,6 +65,7 @@ import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.ChipTone
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.NoticeBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
@@ -74,7 +73,6 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
-import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import java.time.LocalDate
 
@@ -107,11 +105,41 @@ fun HomeScreen(
     }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
+    // A real Scaffold measures topBar itself and hands the content the exact
+    // padding it needs — no more manually guessing/measuring the header's
+    // height (that approach kept drifting from the header's real size across
+    // devices/status-bar heights; same pattern Tapiz Boards uses, 2026-07-04).
+    androidx.compose.material3.Scaffold(
+        containerColor = Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(dashboardHazeState) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+            ) {
+                AppTopBar(
+                    title = displayName,
+                    subtitle = todayLabel(),
+                    userName = displayName,
+                    notificationCount = notificationCount,
+                    onSearch = onSearch,
+                    onNotifications = onNotifications,
+                    onAvatar = onAvatar,
+                )
+            }
+            }
+        },
+    ) { innerPadding ->
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = 132.dp, bottom = 116.dp,
+            start = 20.dp, end = 20.dp,
+            top = innerPadding.calculateTopPadding() + 6.dp,
+            bottom = 116.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -213,30 +241,6 @@ fun HomeScreen(
         }
 
     }
-
-    TopBarScrim(
-        modifier = Modifier.align(Alignment.TopCenter),
-        height = 116.dp,
-        hazeState = dashboardHazeState,
-    )
-    Box(
-        modifier = Modifier
-            .align(Alignment.TopStart)
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .statusBarsPadding()
-            .padding(vertical = 8.dp)
-            .zIndex(2f),
-    ) {
-        AppTopBar(
-            title = displayName,
-            subtitle = todayLabel(),
-            userName = displayName,
-            notificationCount = notificationCount,
-            onSearch = onSearch,
-            onNotifications = onNotifications,
-            onAvatar = onAvatar,
-        )
     }
     }
     }

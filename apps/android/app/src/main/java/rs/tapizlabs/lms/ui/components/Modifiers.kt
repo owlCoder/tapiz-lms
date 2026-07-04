@@ -2,16 +2,13 @@ package rs.tapizlabs.lms.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import rs.tapizlabs.lms.ui.theme.Motion
 
 /** Click without the default Material ripple — keeps the glass look clean. */
@@ -25,25 +22,23 @@ fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = composed {
 }
 
 /**
- * Springy press feedback: the element scales down slightly while pressed and pops
- * back on release. Gives every tappable surface a tactile, interactive feel.
+ * Press feedback: the element scales down slightly while pressed and eases back
+ * on release. Matches Tapiz Boards' tween-based feel (no spring bounce) so the
+ * two apps' tappable surfaces read the same (aligned 2026-07-04).
  */
-fun Modifier.pressScale(pressedScale: Float = 0.96f): Modifier = composed {
-    var pressed by remember { mutableStateOf(false) }
+fun Modifier.pressScale(pressedScale: Float = 0.97f): Modifier = composed {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = Motion.pressSpring(),
+        targetValue = if (isPressed) pressedScale else 1f,
+        animationSpec = Motion.enterTween(Motion.Fast),
         label = "pressScale",
     )
     this
+        .clickable(
+            interactionSource = interactionSource,
+            indication = null,
+            onClick = {},
+        )
         .graphicsLayer { scaleX = scale; scaleY = scale }
-        .pointerInput(Unit) {
-            detectTapGestures(
-                onPress = {
-                    pressed = true
-                    tryAwaitRelease()
-                    pressed = false
-                },
-            )
-        }
 }

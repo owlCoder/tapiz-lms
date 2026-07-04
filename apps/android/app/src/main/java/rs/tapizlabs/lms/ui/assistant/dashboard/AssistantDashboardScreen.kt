@@ -67,6 +67,7 @@ import rs.tapizlabs.lms.ui.components.ChartLegendRow
 import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.InitialsAvatar
 import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
@@ -75,7 +76,6 @@ import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StackedAttendanceBar
-import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.gating.LockBadge
 import rs.tapizlabs.lms.ui.home.greetingEyebrow
@@ -140,10 +140,51 @@ fun AssistantDashboardScreen(
         onRefresh = vm::refresh,
         modifier = Modifier.blur(backdropBlur),
     ) {
+        // A real Scaffold measures topBar itself and hands the content the exact
+        // padding it needs — no more manually guessing/measuring the greeting
+        // header's height (that approach kept drifting from the header's real
+        // size across devices/status-bar heights; same pattern Tapiz Boards
+        // uses, 2026-07-04).
+        androidx.compose.material3.Scaffold(
+            containerColor = Color.Transparent,
+            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+            topBar = {
+                FrostedTopBar(dashboardHazeState) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(horizontal = 20.dp, vertical = 8.dp),
+                ) {
+                    Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(3.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            displayName,
+                            modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = AppColors.textPrimary,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                        Spacer(Modifier.size(12.dp))
+                        CircleIconButton(Icons.Outlined.Search, onClick = { searchOpen = true }, contentDescription = strings.searchDescription)
+                        Spacer(Modifier.size(10.dp))
+                        InitialsAvatar(name = displayName, onClick = onAvatar, size = 44.dp)
+                    }
+                    Text(todayLabel(), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
+                }
+                }
+            },
+        ) { innerPadding ->
         Box(Modifier.fillMaxSize()) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 158.dp, bottom = 116.dp),
+                contentPadding = PaddingValues(
+                    start = 20.dp, end = 20.dp,
+                    top = innerPadding.calculateTopPadding() + 6.dp,
+                    bottom = 116.dp,
+                ),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
 
@@ -230,39 +271,7 @@ fun AssistantDashboardScreen(
             item { OverviewSection(state.overview) }
 
             }
-
-            TopBarScrim(
-                modifier = Modifier.align(Alignment.TopCenter),
-                height = 146.dp,
-                hazeState = dashboardHazeState,
-            )
-            Column(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .statusBarsPadding()
-                    .padding(vertical = 8.dp)
-                    .zIndex(2f),
-            ) {
-                Text(greetingEyebrow(), style = MaterialTheme.typography.labelSmall, color = AppColors.primary, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(3.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        displayName,
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = AppColors.textPrimary,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                    Spacer(Modifier.size(12.dp))
-                    CircleIconButton(Icons.Outlined.Search, onClick = { searchOpen = true }, contentDescription = strings.searchDescription)
-                    Spacer(Modifier.size(10.dp))
-                    InitialsAvatar(name = displayName, onClick = onAvatar, size = 44.dp)
-                }
-                Text(todayLabel(), style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-            }
+        }
         }
     }
 
