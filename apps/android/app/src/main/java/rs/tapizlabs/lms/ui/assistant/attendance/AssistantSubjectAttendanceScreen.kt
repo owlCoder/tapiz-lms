@@ -34,9 +34,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 
 
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -45,7 +45,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import rs.tapizlabs.lms.data.model.ManagedSession
 import rs.tapizlabs.lms.ui.components.AppTopBar
-import rs.tapizlabs.lms.ui.components.TopBarScrim
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.ChipTone
 import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.EmptyState
@@ -120,10 +120,25 @@ fun AssistantSubjectAttendanceScreen(
     }
 
     Box(Modifier.fillMaxSize().blur(backdropBlur)) {
+        androidx.compose.material3.Scaffold(
+            containerColor = Color.Transparent,
+            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+            topBar = {
+                FrostedTopBar(headerHazeState) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { strings.navAttendanceTitle }, modifier = Modifier.weight(1f))
+                        CircleIconButton(Icons.Outlined.Add, onClick = { generateOpen = true }, contentDescription = strings.assistantGenerateQrDescription)
+                    }
+                }
+            },
+        ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
             // Extra top gap so content "breathes" below the floating header.
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -181,14 +196,6 @@ fun AssistantSubjectAttendanceScreen(
                 }
             }
         }
-
-        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        Row(
-            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AppTopBar(onBack = onBack, title = subjectName, subtitle = academicYear.ifBlank { strings.navAttendanceTitle }, modifier = Modifier.weight(1f))
-            CircleIconButton(Icons.Outlined.Add, onClick = { generateOpen = true }, contentDescription = strings.assistantGenerateQrDescription)
         }
     }
 

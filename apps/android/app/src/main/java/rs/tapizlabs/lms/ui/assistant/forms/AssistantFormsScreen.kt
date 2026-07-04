@@ -35,9 +35,9 @@ import rs.tapizlabs.lms.ui.gating.UpsellSheet
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
@@ -48,12 +48,12 @@ import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
@@ -89,9 +89,26 @@ fun AssistantFormsScreen(
     )
 
     Box(Modifier.fillMaxSize().blur(backdropBlur)) {
+        androidx.compose.material3.Scaffold(
+            containerColor = Color.Transparent,
+            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+            topBar = {
+                FrostedTopBar(headerHazeState) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    AppTopBar(onBack = onBack, title = strings.assistantFormsTitle, subtitle = strings.assistantFormsSubtitle, modifier = Modifier.weight(1f))
+                    if (formsUnlocked) {
+                        CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewFormTitle)
+                    }
+                }
+                }
+            },
+        ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -130,16 +147,6 @@ fun AssistantFormsScreen(
                 }
             }
         }
-
-        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        Row(
-            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AppTopBar(onBack = onBack, title = strings.assistantFormsTitle, subtitle = strings.assistantFormsSubtitle, modifier = Modifier.weight(1f))
-            if (formsUnlocked) {
-                CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewFormTitle)
-            }
         }
     }
 

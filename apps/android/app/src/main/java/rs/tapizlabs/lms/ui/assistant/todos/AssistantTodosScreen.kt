@@ -36,10 +36,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
@@ -49,6 +49,7 @@ import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassTextField
@@ -58,7 +59,6 @@ import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
@@ -89,10 +89,25 @@ fun AssistantTodosScreen(
     )
 
     Box(Modifier.fillMaxSize().blur(backdropBlur)) {
+        androidx.compose.material3.Scaffold(
+            containerColor = Color.Transparent,
+            contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+            topBar = {
+                FrostedTopBar(headerHazeState) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    AppTopBar(onBack = onBack, title = strings.assistantTodosTitle, subtitle = strings.assistantTodosSubtitle, modifier = Modifier.weight(1f))
+                    CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewTodoDescription)
+                }
+                }
+            },
+        ) { innerPadding ->
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 120.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
@@ -132,14 +147,6 @@ fun AssistantTodosScreen(
                 }
             }
         }
-
-        TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-        Row(
-            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().zIndex(2f).statusBarsPadding().padding(horizontal = 20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AppTopBar(onBack = onBack, title = strings.assistantTodosTitle, subtitle = strings.assistantTodosSubtitle, modifier = Modifier.weight(1f))
-            CircleIconButton(Icons.Outlined.Add, onClick = vm::openCreate, contentDescription = strings.assistantNewTodoDescription)
         }
     }
 

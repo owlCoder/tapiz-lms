@@ -17,7 +17,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -30,9 +29,9 @@ import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.Refreshable
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
-import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.i18n.Strings
 import rs.tapizlabs.lms.ui.theme.AppColors
@@ -49,10 +48,18 @@ fun NewsScreen(
     val headerHazeState = remember { HazeState() }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
-    Box(Modifier.fillMaxSize()) {
+    androidx.compose.material3.Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(headerHazeState) {
+                AppTopBar(onBack = onBack, title = strings.newsTitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
+            }
+        },
+    ) { innerPadding ->
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 132.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         state.error?.let { item { ErrorBanner(it) } }
@@ -67,8 +74,6 @@ fun NewsScreen(
             }
         }
     }
-    TopBarScrim(Modifier.align(Alignment.TopCenter), hazeState = headerHazeState)
-    AppTopBar(onBack = onBack, title = strings.newsTitle, insetTop = true, modifier = Modifier.padding(horizontal = 20.dp))
     }
     }
 }

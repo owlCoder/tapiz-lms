@@ -70,10 +70,9 @@ import rs.tapizlabs.lms.ui.components.GlassButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.LocalToast
+import rs.tapizlabs.lms.ui.components.FrostedTopBar
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
-import rs.tapizlabs.lms.ui.components.TopBarScrim
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
@@ -119,13 +118,28 @@ fun SubjectDetailScreen(
 
     Box(modifier = Modifier.fillMaxSize()) {
       Box(modifier = Modifier.fillMaxSize().blur(backdropBlur)) {
+      androidx.compose.material3.Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+        contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
+        topBar = {
+            FrostedTopBar(headerHazeState) {
+                AppTopBar(
+                    onBack = onBack,
+                    title = subjectName,
+                    subtitle = state.subtitle.ifBlank { null },
+                    insetTop = true,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+        },
+      ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .hazeSource(headerHazeState),
             // Match the spacing under the sticky header used by the tab pages, so
             // the gap between header and content is consistent across screens.
-            contentPadding = PaddingValues(top = stickyPageHeaderContentTopPadding(), bottom = 40.dp),
+            contentPadding = PaddingValues(top = innerPadding.calculateTopPadding() + 6.dp, bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (!state.loading) {
@@ -254,15 +268,7 @@ fun SubjectDetailScreen(
                 }
             }
         }
-
-        TopBarScrim(Modifier.align(Alignment.TopCenter), height = 104.dp, hazeState = headerHazeState)
-        AppTopBar(
-            onBack = onBack,
-            title = subjectName,
-            subtitle = state.subtitle.ifBlank { null },
-            insetTop = true,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
+      }
       }
 
         // ── Quiz start confirmation sheet (canonical overlay chrome) ──
