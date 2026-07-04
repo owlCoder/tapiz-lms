@@ -22,8 +22,8 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 35
-        versionCode = 23
-        versionName = "3.0.14"
+        versionCode = 25
+        versionName = "3.0.16"
 
         // API base URL — INTENTIONALLY pointed at the dev API for the internal test
         // track (forms CRUD, sessions-by-type, QR overlay polish). This build is NOT
@@ -48,9 +48,10 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            // Release builds ALWAYS target the production API, regardless of the
-            // dev URL in defaultConfig (which serves debug/internal-test builds).
-            buildConfigField("String", "API_BASE_URL", "\"https://api.tapiz.site/api/\"")
+            // TEMPORARY: release builds point at the dev API while this build is
+            // under test. Switch back to "https://api.tapiz.site/api/" before
+            // promoting a build to the public/production track.
+            buildConfigField("String", "API_BASE_URL", "\"https://tapiz-rest-api-git-dev-danijel-jovanovis-projects.vercel.app/api/\"")
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
