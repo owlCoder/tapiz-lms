@@ -76,6 +76,7 @@ internal fun AssistantScaffold(
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val pageHeader = assistantTabPageHeader(currentRoute, strings)
+    var pageHeaderHeight by remember { mutableStateOf(0.dp) }
     var dashboardOverlayOpen by remember { mutableStateOf(false) }
     val showBar = currentRoute in tabs.map { it.route } && !dashboardOverlayOpen
     val chromeHazeState = remember { HazeState() }
@@ -116,7 +117,10 @@ internal fun AssistantScaffold(
 
     fun openSubject(id: Int, name: String) = navController.navigate(Routes.assistantSubjectDetail(id, name))
 
-    CompositionLocalProvider(LocalChromeHazeState provides chromeHazeState) {
+    CompositionLocalProvider(
+        LocalChromeHazeState provides chromeHazeState,
+        LocalTabPageHeaderHeight provides pageHeaderHeight,
+    ) {
       Box(modifier = Modifier.fillMaxSize()) {
        // One blurred layer for the whole backdrop (content + header + nav bar) so
        // opening an overlay blurs everything in a single smooth pass. Overlays
@@ -260,6 +264,7 @@ internal fun AssistantScaffold(
                 spec = it,
                 hazeState = chromeHazeState,
                 modifier = Modifier.align(Alignment.TopCenter),
+                onHeightMeasured = { pageHeaderHeight = it },
             )
         }
 

@@ -120,7 +120,7 @@ fun AssistantOfficeHoursScreen(
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
@@ -204,7 +204,7 @@ private fun SlotCard(
                     )
                 }
                 CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.actionEdit)
-                CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = strings.actionDelete)
+                CircleIconButton(Icons.Outlined.Delete, onDelete, tint = AppColors.coral, contentDescription = strings.actionDelete)
             }
             Row(modifier = Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Groups, contentDescription = null, tint = AppColors.primary, modifier = Modifier.padding(end = 6.dp))

@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Password
 import androidx.compose.material.icons.outlined.Person
@@ -139,7 +140,7 @@ private fun ProfileIdentity(
             modifier = Modifier.size(78.dp).clip(CircleShape).background(AppColors.primary),
             contentAlignment = Alignment.Center,
         ) {
-            Text(initials, style = MaterialTheme.typography.headlineSmall, color = Color.White, fontWeight = FontWeight.Bold)
+            Text(initials, style = MaterialTheme.typography.headlineSmall, color = AppColors.onPrimary, fontWeight = FontWeight.Bold)
         }
     }
     Spacer(Modifier.height(12.dp))
@@ -188,7 +189,7 @@ private fun ProfileEditForm(state: ProfileUiState, vm: ProfileViewModel, onDone:
             // it when the loaded profile actually carries a group.
             if (state.profile?.grupa != null) {
                 LabeledField(strings.profileGroupLabel) {
-                    GlassTextField(state.editGrupa, vm::setEditGrupa, strings.profileGroupLabel, keyboardType = KeyboardType.Number)
+                    GlassTextField(state.editGrupa, vm::setEditGrupa, strings.profileGroupLabel, keyboardType = KeyboardType.Number, leadingIcon = Icons.Outlined.Group)
                 }
             }
             state.saveError?.let { ErrorBanner(it) }

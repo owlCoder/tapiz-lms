@@ -50,7 +50,7 @@ import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.components.ConfirmActionOverlay
@@ -69,7 +69,7 @@ fun SubjectsScreen(
     val available = state.browsable.filter { it.allowSelfEnrollment }
     var tab by rememberSaveable { mutableStateOf(SubjectsTab.Enrolled) }
     val strings = LocalStrings.current
-    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
+    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     // Self-enroll asks for confirmation first (the subject the student tapped).
     var pendingEnroll by remember { mutableStateOf<Subject?>(null) }
 
@@ -78,7 +78,7 @@ fun SubjectsScreen(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {

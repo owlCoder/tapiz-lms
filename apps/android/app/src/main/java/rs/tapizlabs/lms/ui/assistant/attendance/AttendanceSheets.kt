@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -81,6 +82,7 @@ fun GenerateQrSheet(
                 onValueChange = { v -> number = v.filter { it.isDigit() } },
                 label = strings.assistantSessionNumberLabel,
                 keyboardType = KeyboardType.Number,
+                leadingIcon = Icons.Outlined.Tag,
             )
             GlassButton(
                 text = strings.assistantGenerateAction,

@@ -18,7 +18,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.ui.components.LanguagePickerCard
 import rs.tapizlabs.lms.ui.components.SectionHeader
-import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
 import rs.tapizlabs.lms.ui.components.SettingsNavRow
 import rs.tapizlabs.lms.ui.components.ThemePickerCard
 import rs.tapizlabs.lms.ui.i18n.LANGUAGE_SELECTION_ENABLED
@@ -36,13 +36,13 @@ fun SettingsScreen(
     val theme by themeVm.theme.collectAsStateWithLifecycle()
     val language by languageVm.language.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
-    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
+    val headerContentTopPadding = LocalTabPageHeaderHeight.current
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp,
+            start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {

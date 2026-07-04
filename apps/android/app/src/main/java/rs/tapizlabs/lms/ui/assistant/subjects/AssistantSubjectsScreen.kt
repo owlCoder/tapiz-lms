@@ -49,7 +49,7 @@ import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
-import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
@@ -60,7 +60,7 @@ fun AssistantSubjectsScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
-    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
+    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var handledInitialResume by rememberSaveable { mutableStateOf(false) }
 
@@ -86,7 +86,7 @@ fun AssistantSubjectsScreen(
       Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }

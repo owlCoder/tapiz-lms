@@ -1,6 +1,7 @@
 package rs.tapizlabs.lms.ui.assistant.todos
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Save
@@ -107,7 +109,7 @@ fun AssistantTodosScreen(
         Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 state.error?.let { item { ErrorBanner(it) } }
@@ -176,6 +178,9 @@ private fun TodoRow(
                     .size(26.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .background(if (todo.isDone) AppColors.primary else AppColors.cardSubtle)
+                    .then(
+                        if (!todo.isDone) Modifier.border(1.dp, AppColors.stroke, RoundedCornerShape(8.dp)) else Modifier,
+                    )
                     .clickableNoRipple(onToggle),
                 contentAlignment = Alignment.Center,
             ) {
@@ -193,7 +198,7 @@ private fun TodoRow(
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             )
             CircleIconButton(Icons.Outlined.Edit, onEdit, contentDescription = strings.assistantEditTodoDescription)
-            CircleIconButton(Icons.Outlined.Delete, onDelete, contentDescription = strings.assistantDeleteTodoDescription)
+            CircleIconButton(Icons.Outlined.Delete, onDelete, tint = AppColors.coral, contentDescription = strings.assistantDeleteTodoDescription)
         }
     }
 }
@@ -220,7 +225,7 @@ private fun TodoSheet(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassTextField(value = content, onValueChange = { content = it }, label = strings.assistantTodoContentLabel)
+            GlassTextField(value = content, onValueChange = { content = it }, label = strings.assistantTodoContentLabel, leadingIcon = Icons.AutoMirrored.Outlined.Notes)
             GlassButton(
                 text = strings.actionSave,
                 icon = Icons.Outlined.Save,

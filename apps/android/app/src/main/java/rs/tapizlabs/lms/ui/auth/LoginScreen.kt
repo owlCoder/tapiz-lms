@@ -35,7 +35,7 @@ import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.Email
@@ -205,7 +205,7 @@ private fun PasswordStep(
             loadingText = strings.loginInProgressLabel,
             icon = Icons.AutoMirrored.Filled.Login,
         )
-        GlassGhostButton(text = strings.actionBack, onClick = onBack, icon = Icons.AutoMirrored.Filled.ArrowBack)
+        GlassGhostButton(text = strings.actionBack, onClick = onBack, icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft)
         Text(
             strings.forgotPasswordAction,
             style = MaterialTheme.typography.labelLarge,

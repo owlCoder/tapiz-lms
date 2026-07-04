@@ -59,7 +59,7 @@ fun NewsScreen(
     ) { innerPadding ->
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         state.error?.let { item { ErrorBanner(it) } }
