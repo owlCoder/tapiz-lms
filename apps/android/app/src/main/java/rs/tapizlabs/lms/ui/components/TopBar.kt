@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
@@ -76,36 +76,6 @@ fun FrostedTopBar(
     ) { content() }
 }
 
-/**
- * A soft top scrim that sits behind an overlaid [AppTopBar]: a solid canvas band
- * covering the status bar + header row, fading to transparent below it so list
- * content scrolling up reads as sliding *under* a frosted header rather than
- * bleeding through it. The top ~70% stays opaque (the header footprint) so titles
- * and the back arrow never collide with scrolled content. Cheap and device-safe
- * (no RenderEffect/haze — `Modifier.blur` does not render on this device).
- */
-@Composable
-fun TopBarScrim(
-    modifier: Modifier = Modifier,
-    height: androidx.compose.ui.unit.Dp = 100.dp,
-    hazeState: HazeState? = null,
-) {
-    val frost = AppColors.canvasTop
-    val fadeTail = 32.dp
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height + fadeTail)
-            .zIndex(1f)
-            .background(
-                Brush.verticalGradient(
-                    0f to frost,
-                    (height / (height + fadeTail)) to frost,
-                    1f to frost.copy(alpha = 0f),
-                ),
-            ),
-    )
-}
 
 /**
  * Plain back arrow without a chip background — the Boards-style top-bar back
@@ -126,7 +96,7 @@ fun BackArrowButton(
             .clickableNoRipple(onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = LocalStrings.current.navBackDescription, tint = tint)
+        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = LocalStrings.current.navBackDescription, tint = tint)
     }
 }
 

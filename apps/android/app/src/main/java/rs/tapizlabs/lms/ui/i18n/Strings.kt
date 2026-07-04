@@ -285,6 +285,12 @@ class Strings internal constructor() {
     lateinit var navSubjectsTitle: String
     lateinit var navAttendanceTitle: String
     lateinit var navSettingsTitle: String
+    lateinit var navSubjectsSubtitle: String
+    lateinit var navAttendanceSubtitle: String
+    lateinit var navSettingsSubtitle: String
+    lateinit var navSubjectsSubtitleAssistant: String
+    lateinit var navAttendanceSubtitleAssistant: String
+    lateinit var navSettingsSubtitleAssistant: String
     lateinit var qrScannerTitle: String
     // Charts — captions
     lateinit var chartAttendanceCaption: String

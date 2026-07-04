@@ -22,7 +22,7 @@ import rs.tapizlabs.lms.ui.components.LanguagePickerCard
 import rs.tapizlabs.lms.ui.components.SectionHeader
 import rs.tapizlabs.lms.ui.components.SettingsNavRow
 import rs.tapizlabs.lms.ui.components.ThemePickerCard
-import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.i18n.LANGUAGE_SELECTION_ENABLED
 import rs.tapizlabs.lms.ui.i18n.LanguageViewModel
@@ -46,13 +46,13 @@ fun AssistantSettingsScreen(
     val theme by themeVm.theme.collectAsStateWithLifecycle()
     val language by languageVm.language.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
-    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
+    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     val entitlements = LocalEntitlements.current
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         // Appearance — shared theme picker (icon + label), identical to the student.

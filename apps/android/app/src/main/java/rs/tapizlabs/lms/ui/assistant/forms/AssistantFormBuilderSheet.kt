@@ -14,9 +14,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
+import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Quiz
+import androidx.compose.material.icons.outlined.Title
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
@@ -145,8 +148,8 @@ fun FormBuilderSheet(
                 .padding(horizontal = 20.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            GlassTextField(value = title, onValueChange = { title = it }, label = strings.assistantFormNameLabel)
-            GlassTextField(value = description, onValueChange = { description = it }, label = strings.assistantFormDescriptionLabel)
+            GlassTextField(value = title, onValueChange = { title = it }, label = strings.assistantFormNameLabel, leadingIcon = Icons.Outlined.Title)
+            GlassTextField(value = description, onValueChange = { description = it }, label = strings.assistantFormDescriptionLabel, leadingIcon = Icons.AutoMirrored.Outlined.Notes)
 
             if (editing == null) {
                 GlassDropdown(
@@ -236,9 +239,9 @@ private fun QuestionEditor(draft: QuestionDraft, onRemove: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(strings.assistantFormQuestionLabel, style = MaterialTheme.typography.labelMedium, color = AppColors.textMuted, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                CircleIconButton(Icons.Outlined.Delete, onRemove, contentDescription = strings.assistantFormRemoveQuestionDescription)
+                CircleIconButton(Icons.Outlined.Delete, onRemove, tint = AppColors.coral, contentDescription = strings.assistantFormRemoveQuestionDescription)
             }
-            GlassTextField(value = draft.label, onValueChange = { draft.label = it }, label = strings.assistantFormQuestionTextLabel)
+            GlassTextField(value = draft.label, onValueChange = { draft.label = it }, label = strings.assistantFormQuestionTextLabel, leadingIcon = Icons.Outlined.Quiz)
             GlassDropdown(
                 options = types,
                 selected = types.firstOrNull { it.value == draft.type },
@@ -269,7 +272,7 @@ private fun QuestionEditor(draft: QuestionDraft, onRemove: () -> Unit) {
                             modifier = Modifier.weight(1f),
                         )
                         Box(modifier = Modifier.size(8.dp))
-                        CircleIconButton(Icons.Outlined.Delete, { draft.options.removeAt(i) }, contentDescription = strings.assistantFormRemoveOptionDescription)
+                        CircleIconButton(Icons.Outlined.Delete, { draft.options.removeAt(i) }, tint = AppColors.coral, contentDescription = strings.assistantFormRemoveOptionDescription)
                     }
                 }
                 GlassGhostButton(text = strings.assistantFormAddOptionAction, icon = Icons.Outlined.Add, onClick = { draft.options.add("") })

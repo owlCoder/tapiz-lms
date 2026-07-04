@@ -86,7 +86,7 @@ fun QuizAttemptScreen(
             },
         ) { innerPadding ->
             Box(Modifier.fillMaxSize().hazeSource(headerHazeState)) {
-                SkeletonList(count = 4, modifier = Modifier.padding(top = innerPadding.calculateTopPadding() + 6.dp, start = 20.dp, end = 20.dp))
+                SkeletonList(count = 4, modifier = Modifier.padding(top = innerPadding.calculateTopPadding() + 12.dp, start = 20.dp, end = 20.dp))
             }
         }
         state.result != null -> QuizResultView(result = state.result!!, title = state.title, onBack = onBack, headerHazeState = headerHazeState)
@@ -132,7 +132,7 @@ private fun QuizQuestions(state: QuizAttemptUiState, vm: QuizAttemptViewModel, o
         Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }
@@ -371,7 +371,7 @@ private fun QuizResultView(
     ) { innerPadding ->
     LazyColumn(
         modifier = Modifier.fillMaxSize().hazeSource(headerHazeState),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 6.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = innerPadding.calculateTopPadding() + 12.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {

@@ -103,6 +103,8 @@ private fun Segment(
                     style = MaterialTheme.typography.labelMedium,
                     color = if (selected) AppColors.onPrimary else AppColors.textMuted,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }

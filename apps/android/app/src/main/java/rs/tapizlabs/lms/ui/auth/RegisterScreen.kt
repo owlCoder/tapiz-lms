@@ -13,13 +13,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.PersonAdd
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -119,7 +121,7 @@ fun RegisterScreen(
                                 GlassGhostButton(
                                     text = strings.actionBack,
                                     onClick = { vm.clearError(); step-- },
-                                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                                    icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                                 )
                             }
                         }
@@ -155,7 +157,7 @@ fun RegisterScreen(
                     GlassGhostButton(
                         text = strings.backToLoginAction,
                         onClick = onBackToLogin,
-                        icon = Icons.AutoMirrored.Outlined.ArrowBack,
+                        icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
                     )
                 }
             }
@@ -201,7 +203,7 @@ private fun StepStudies(state: RegisterUiState, vm: RegisterViewModel) {
     val strings = LocalStrings.current
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Field(strings.indexNumberLabel, Modifier.weight(1f)) {
-            GlassTextField(state.indexNumber, vm::setIndexNumber, strings.indexNumberPlaceholder, keyboardType = KeyboardType.Number)
+            GlassTextField(state.indexNumber, vm::setIndexNumber, strings.indexNumberPlaceholder, keyboardType = KeyboardType.Number, leadingIcon = Icons.Outlined.Tag)
         }
         Field(strings.enrollmentYearLabel, Modifier.weight(1f)) {
             GlassDropdown(
@@ -214,7 +216,7 @@ private fun StepStudies(state: RegisterUiState, vm: RegisterViewModel) {
         }
     }
     Field(strings.groupOptionalLabel) {
-        GlassTextField(state.grupa, vm::setGrupa, strings.groupPlaceholder, keyboardType = KeyboardType.Number)
+        GlassTextField(state.grupa, vm::setGrupa, strings.groupPlaceholder, keyboardType = KeyboardType.Number, leadingIcon = Icons.Outlined.Group)
     }
 }
 

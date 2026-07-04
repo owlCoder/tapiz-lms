@@ -91,13 +91,12 @@ fun LicenseDetailOverlay(entitlements: Entitlements, visible: Boolean, onDismiss
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(AppColors.accentSoft),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Outlined.WorkspacePremium, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
-                Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                    Text(strings.licensePlanFormat(planLabel(entitlements.plan)), style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary)
-                }
+                Text(
+                    strings.licensePlanFormat(planLabel(entitlements.plan)),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = AppColors.textPrimary,
+                    modifier = Modifier.weight(1f),
+                )
                 if (snapshot?.isTrial == true) StatusChip(strings.licenseTrialBadge, ChipTone.Info)
             }
 

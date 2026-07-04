@@ -139,7 +139,7 @@ fun SubjectDetailScreen(
                 .hazeSource(headerHazeState),
             // Match the spacing under the sticky header used by the tab pages, so
             // the gap between header and content is consistent across screens.
-            contentPadding = PaddingValues(top = innerPadding.calculateTopPadding() + 6.dp, bottom = 40.dp),
+            contentPadding = PaddingValues(top = innerPadding.calculateTopPadding() + 12.dp, bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (!state.loading) {

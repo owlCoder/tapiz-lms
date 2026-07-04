@@ -39,7 +39,7 @@ import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.InlineSearchField
 import rs.tapizlabs.lms.ui.components.Refreshable
 import rs.tapizlabs.lms.ui.components.SkeletonList
-import rs.tapizlabs.lms.ui.components.stickyPageHeaderContentTopPadding
+import rs.tapizlabs.lms.ui.navigation.LocalTabPageHeaderHeight
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 
@@ -56,7 +56,7 @@ fun AssistantAttendancePickerScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val strings = LocalStrings.current
-    val headerContentTopPadding = stickyPageHeaderContentTopPadding()
+    val headerContentTopPadding = LocalTabPageHeaderHeight.current
     var query by remember { mutableStateOf("") }
     val filtered = remember(state.active, query) {
         if (query.isBlank()) state.active
@@ -69,7 +69,7 @@ fun AssistantAttendancePickerScreen(
       Box(Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding, bottom = 120.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = headerContentTopPadding + 12.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             state.error?.let { item { ErrorBanner(it) } }

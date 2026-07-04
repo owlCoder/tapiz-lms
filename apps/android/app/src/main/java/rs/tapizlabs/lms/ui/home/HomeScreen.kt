@@ -138,7 +138,7 @@ fun HomeScreen(
         modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = 20.dp, end = 20.dp,
-            top = innerPadding.calculateTopPadding() + 6.dp,
+            top = innerPadding.calculateTopPadding() + 12.dp,
             bottom = 116.dp,
         ),
         verticalArrangement = Arrangement.spacedBy(16.dp),

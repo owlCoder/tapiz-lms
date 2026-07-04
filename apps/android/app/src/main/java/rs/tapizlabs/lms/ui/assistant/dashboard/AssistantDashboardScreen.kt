@@ -182,7 +182,7 @@ fun AssistantDashboardScreen(
                 modifier = Modifier.fillMaxSize().hazeSource(dashboardHazeState),
                 contentPadding = PaddingValues(
                     start = 20.dp, end = 20.dp,
-                    top = innerPadding.calculateTopPadding() + 6.dp,
+                    top = innerPadding.calculateTopPadding() + 12.dp,
                     bottom = 116.dp,
                 ),
                 verticalArrangement = Arrangement.spacedBy(16.dp),

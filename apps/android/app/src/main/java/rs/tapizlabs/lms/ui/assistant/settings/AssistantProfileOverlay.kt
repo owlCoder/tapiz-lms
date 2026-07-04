@@ -216,7 +216,7 @@ fun AssistantProfileOverlay(
                         modifier = Modifier.size(78.dp).clip(CircleShape).background(AppColors.primary),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(initials, style = MaterialTheme.typography.headlineSmall, color = Color.White, fontWeight = FontWeight.Bold)
+                        Text(initials, style = MaterialTheme.typography.headlineSmall, color = AppColors.onPrimary, fontWeight = FontWeight.Bold)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
