@@ -18,10 +18,10 @@
 import type { ScoreSheetGet200ResponseSubject } from './score-sheet-get200-response-subject';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ScoreSheetRestoreSnapshotRequestSnapshotRowsInner } from './score-sheet-restore-snapshot-request-snapshot-rows-inner';
+import type { ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner } from './score-sheet-restore-snapshot-request-snapshot-columns-inner';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ScoreSheetStudentSheet200ResponseColumnsInner } from './score-sheet-student-sheet200-response-columns-inner';
+import type { ScoreSheetRestoreSnapshotRequestSnapshotRowsInner } from './score-sheet-restore-snapshot-request-snapshot-rows-inner';
 
 export interface ScoreSheetRestoreSnapshotRequestSnapshot {
     'id': number;
@@ -29,7 +29,7 @@ export interface ScoreSheetRestoreSnapshotRequestSnapshot {
     'academicYear': string;
     'isLocked'?: boolean;
     'subject': ScoreSheetGet200ResponseSubject;
-    'columns': Array<ScoreSheetStudentSheet200ResponseColumnsInner>;
+    'columns': Array<ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner>;
     'rows': Array<ScoreSheetRestoreSnapshotRequestSnapshotRowsInner>;
 }
 

@@ -38,6 +38,7 @@ import kotlinx.serialization.Contextual
  * @param passThreshold 
  * @param position 
  * @param formula 
+ * @param isHidden 
  */
 @Serializable
 
@@ -62,7 +63,10 @@ data class ScoreSheetStudentSheet200ResponseColumnsInner (
     val position: kotlin.Int,
 
     @SerialName(value = "formula")
-    val formula: kotlin.String?
+    val formula: kotlin.String?,
+
+    @SerialName(value = "isHidden")
+    val isHidden: kotlin.Boolean
 
 ) {
 

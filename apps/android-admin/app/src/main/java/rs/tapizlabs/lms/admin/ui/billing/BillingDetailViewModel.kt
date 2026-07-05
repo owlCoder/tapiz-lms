@@ -18,6 +18,7 @@ import javax.inject.Inject
 
 data class BillingDetailUiState(
     val isLoading: Boolean = true,
+    val refreshing: Boolean = false,
     val invoice: BillingGet200Response? = null,
     val error: String? = null,
     val isActionInProgress: Boolean = false,
@@ -42,12 +43,25 @@ class BillingDetailViewModel @Inject constructor(
 
     fun load() {
         _uiState.update { it.copy(isLoading = true, error = null) }
-        viewModelScope.launch {
-            when (val outcome = repository.get(invoiceId)) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, invoice = outcome.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = outcome.message) }
-            }
+        viewModelScope.launch { fetch() }
+    }
+
+    /** Pull-to-refresh — keeps the existing invoice visible, shows only the spinner. */
+    fun refresh() {
+        _uiState.update { it.copy(refreshing = true, error = null) }
+        viewModelScope.launch { fetch() }
+    }
+
+    private suspend fun fetch() {
+        when (val outcome = repository.get(invoiceId)) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, invoice = outcome.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = outcome.message) }
         }
+    }
+
+    /** Re-fetches after a mutation without re-showing the skeleton over an already-loaded invoice. */
+    private fun reloadQuietly() {
+        if (_uiState.value.invoice == null) load() else refresh()
     }
 
     fun issue() {
@@ -81,7 +95,7 @@ class BillingDetailViewModel @Inject constructor(
             when (val outcome = block()) {
                 is Outcome.Success -> {
                     _uiState.update { it.copy(isActionInProgress = false) }
-                    load()
+                    reloadQuietly()
                 }
                 is Outcome.Failure -> _uiState.update { it.copy(isActionInProgress = false, actionError = outcome.message) }
             }

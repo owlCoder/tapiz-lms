@@ -359,20 +359,12 @@
 
     <!-- Maintenance -->
     <string name="maintenance_title">Održavanje</string>
-    <string name="maintenance_subtitle">Status i kontrola sistemskog održavanja</string>
+    <string name="maintenance_subtitle">Status sistemskog održavanja</string>
     <string name="maintenance_status_active">Sistem je u režimu održavanja</string>
     <string name="maintenance_status_normal">Sistem radi normalno</string>
     <string name="maintenance_expires_in">Automatski se zaustavlja za %1$d min</string>
-    <string name="maintenance_start_button">Pokreni održavanje</string>
-    <string name="maintenance_stop_button">Zaustavi održavanje</string>
     <string name="maintenance_refresh_button">Osveži</string>
-    <string name="maintenance_start_dialog_title">Pokreni održavanje?</string>
-    <string name="maintenance_start_dialog_message">Platforma će biti nedostupna svim korisnicima dok se održavanje ne zaustavi ili ne istekne vreme.</string>
-    <string name="maintenance_duration_minutes_label">Trajanje (minuti)</string>
-    <string name="maintenance_start_confirm">Pokreni</string>
-    <string name="maintenance_stop_dialog_title">Zaustavi održavanje?</string>
-    <string name="maintenance_stop_dialog_message">Platforma će ponovo postati dostupna svim korisnicima.</string>
-    <string name="maintenance_stop_confirm">Zaustavi</string>
+    <string name="maintenance_web_only_notice">Pokretanje i zaustavljanje održavanja moguće je samo preko web aplikacije.</string>
 
     <!-- News -->
     <string name="news_title">Vesti</string>

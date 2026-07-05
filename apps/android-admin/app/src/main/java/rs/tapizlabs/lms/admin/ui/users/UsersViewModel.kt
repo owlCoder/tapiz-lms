@@ -25,6 +25,7 @@ data class UsersUiState(
     val assistantsPage: Int = 1,
     val assistantsSearch: String = "",
     val assistantsLoading: Boolean = false,
+    val assistantsRefreshing: Boolean = false,
     val assistantsError: String? = null,
     // Students
     val students: List<AdminUserListStudents200ResponseDataInner> = emptyList(),
@@ -32,10 +33,12 @@ data class UsersUiState(
     val studentsPage: Int = 1,
     val studentsSearch: String = "",
     val studentsLoading: Boolean = false,
+    val studentsRefreshing: Boolean = false,
     val studentsError: String? = null,
     // Managers
     val managers: List<AdminUserListManagers200ResponseInner> = emptyList(),
     val managersLoading: Boolean = false,
+    val managersRefreshing: Boolean = false,
     val managersError: String? = null,
     // Shared
     val universities: List<InstitutionListUniversities200ResponseInner> = emptyList(),
@@ -79,21 +82,35 @@ class UsersViewModel @Inject constructor(
 
     fun loadAssistants(page: Int = 1, universityId: Int? = null, facultyId: Int? = null) {
         _uiState.update { it.copy(assistantsLoading = true, assistantsError = null) }
-        viewModelScope.launch {
-            val state = _uiState.value
-            when (val result = userRepo.listAssistants(page = page, search = state.assistantsSearch.ifBlank { null }, universityId = universityId, facultyId = facultyId)) {
-                is Outcome.Success -> _uiState.update {
-                    it.copy(assistantsLoading = false, assistants = result.data.data, assistantsPage = result.data.page, assistantsTotalPages = result.data.totalPages)
-                }
-                is Outcome.Failure -> _uiState.update { it.copy(assistantsLoading = false, assistantsError = result.message) }
+        viewModelScope.launch { fetchAssistants(page, universityId, facultyId) }
+    }
+
+    /** Pull-to-refresh — keeps the existing list visible, shows only the spinner. */
+    fun refreshAssistants() {
+        _uiState.update { it.copy(assistantsRefreshing = true, assistantsError = null) }
+        viewModelScope.launch { fetchAssistants(page = _uiState.value.assistantsPage) }
+    }
+
+    private suspend fun fetchAssistants(page: Int, universityId: Int? = null, facultyId: Int? = null) {
+        val state = _uiState.value
+        when (val result = userRepo.listAssistants(page = page, search = state.assistantsSearch.ifBlank { null }, universityId = universityId, facultyId = facultyId)) {
+            is Outcome.Success -> _uiState.update {
+                it.copy(assistantsLoading = false, assistantsRefreshing = false, assistants = result.data.data, assistantsPage = result.data.page, assistantsTotalPages = result.data.totalPages)
             }
+            is Outcome.Failure -> _uiState.update { it.copy(assistantsLoading = false, assistantsRefreshing = false, assistantsError = result.message) }
         }
+    }
+
+    /** Re-fetches after a mutation without re-showing the skeleton over an already-populated list. */
+    private fun reloadAssistantsQuietly() {
+        val page = _uiState.value.assistantsPage
+        if (_uiState.value.assistants.isEmpty()) loadAssistants(page = page) else refreshAssistants()
     }
 
     fun toggleAssistantActive(id: Int, isActive: Boolean) {
         viewModelScope.launch {
             when (val result = userRepo.activateAssistant(id, isActive)) {
-                is Outcome.Success -> loadAssistants(page = _uiState.value.assistantsPage)
+                is Outcome.Success -> reloadAssistantsQuietly()
                 is Outcome.Failure -> _uiState.update { it.copy(actionError = result.message) }
             }
         }
@@ -105,7 +122,7 @@ class UsersViewModel @Inject constructor(
             when (val result = userRepo.updateAssistantInstitution(id, universityId, facultyId, departmentId, chairId)) {
                 is Outcome.Success -> {
                     _uiState.update { it.copy(actionInProgress = false) }
-                    loadAssistants(page = _uiState.value.assistantsPage)
+                    reloadAssistantsQuietly()
                     onDone(true)
                 }
                 is Outcome.Failure -> {
@@ -121,21 +138,35 @@ class UsersViewModel @Inject constructor(
 
     fun loadStudents(page: Int = 1, universityId: Int? = null, facultyId: Int? = null) {
         _uiState.update { it.copy(studentsLoading = true, studentsError = null) }
-        viewModelScope.launch {
-            val state = _uiState.value
-            when (val result = userRepo.listStudents(page = page, search = state.studentsSearch.ifBlank { null }, universityId = universityId, facultyId = facultyId)) {
-                is Outcome.Success -> _uiState.update {
-                    it.copy(studentsLoading = false, students = result.data.data, studentsPage = result.data.page, studentsTotalPages = result.data.totalPages)
-                }
-                is Outcome.Failure -> _uiState.update { it.copy(studentsLoading = false, studentsError = result.message) }
+        viewModelScope.launch { fetchStudents(page, universityId, facultyId) }
+    }
+
+    /** Pull-to-refresh — keeps the existing list visible, shows only the spinner. */
+    fun refreshStudents() {
+        _uiState.update { it.copy(studentsRefreshing = true, studentsError = null) }
+        viewModelScope.launch { fetchStudents(page = _uiState.value.studentsPage) }
+    }
+
+    private suspend fun fetchStudents(page: Int, universityId: Int? = null, facultyId: Int? = null) {
+        val state = _uiState.value
+        when (val result = userRepo.listStudents(page = page, search = state.studentsSearch.ifBlank { null }, universityId = universityId, facultyId = facultyId)) {
+            is Outcome.Success -> _uiState.update {
+                it.copy(studentsLoading = false, studentsRefreshing = false, students = result.data.data, studentsPage = result.data.page, studentsTotalPages = result.data.totalPages)
             }
+            is Outcome.Failure -> _uiState.update { it.copy(studentsLoading = false, studentsRefreshing = false, studentsError = result.message) }
         }
+    }
+
+    /** Re-fetches after a mutation without re-showing the skeleton over an already-populated list. */
+    private fun reloadStudentsQuietly() {
+        val page = _uiState.value.studentsPage
+        if (_uiState.value.students.isEmpty()) loadStudents(page = page) else refreshStudents()
     }
 
     fun toggleStudentActive(id: Int, isActive: Boolean) {
         viewModelScope.launch {
             when (val result = userRepo.activateStudent(id, isActive)) {
-                is Outcome.Success -> loadStudents(page = _uiState.value.studentsPage)
+                is Outcome.Success -> reloadStudentsQuietly()
                 is Outcome.Failure -> _uiState.update { it.copy(actionError = result.message) }
             }
         }
@@ -147,7 +178,7 @@ class UsersViewModel @Inject constructor(
             when (val result = userRepo.updateStudentFaculty(id, universityId, facultyId)) {
                 is Outcome.Success -> {
                     _uiState.update { it.copy(actionInProgress = false) }
-                    loadStudents(page = _uiState.value.studentsPage)
+                    reloadStudentsQuietly()
                     onDone(true)
                 }
                 is Outcome.Failure -> {
@@ -161,12 +192,25 @@ class UsersViewModel @Inject constructor(
     // --- Managers ---
     fun loadManagers() {
         _uiState.update { it.copy(managersLoading = true, managersError = null) }
-        viewModelScope.launch {
-            when (val result = userRepo.listManagers()) {
-                is Outcome.Success -> _uiState.update { it.copy(managersLoading = false, managers = result.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(managersLoading = false, managersError = result.message) }
-            }
+        viewModelScope.launch { fetchManagers() }
+    }
+
+    /** Pull-to-refresh — keeps the existing list visible, shows only the spinner. */
+    fun refreshManagers() {
+        _uiState.update { it.copy(managersRefreshing = true, managersError = null) }
+        viewModelScope.launch { fetchManagers() }
+    }
+
+    private suspend fun fetchManagers() {
+        when (val result = userRepo.listManagers()) {
+            is Outcome.Success -> _uiState.update { it.copy(managersLoading = false, managersRefreshing = false, managers = result.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(managersLoading = false, managersRefreshing = false, managersError = result.message) }
         }
+    }
+
+    /** Re-fetches after a mutation without re-showing the skeleton over an already-populated list. */
+    private fun reloadManagersQuietly() {
+        if (_uiState.value.managers.isEmpty()) loadManagers() else refreshManagers()
     }
 
     fun createManager(facultyId: Int, email: String, firstName: String, lastName: String, password: String, onDone: (Boolean) -> Unit) {
@@ -175,7 +219,7 @@ class UsersViewModel @Inject constructor(
             when (val result = userRepo.createManager(facultyId, email, firstName, lastName, password)) {
                 is Outcome.Success -> {
                     _uiState.update { it.copy(actionInProgress = false) }
-                    loadManagers()
+                    reloadManagersQuietly()
                     onDone(true)
                 }
                 is Outcome.Failure -> {
@@ -192,7 +236,7 @@ class UsersViewModel @Inject constructor(
             when (val result = userRepo.updateManager(id, firstName, lastName, email, null)) {
                 is Outcome.Success -> {
                     _uiState.update { it.copy(actionInProgress = false) }
-                    loadManagers()
+                    reloadManagersQuietly()
                     onDone(true)
                 }
                 is Outcome.Failure -> {
@@ -206,7 +250,7 @@ class UsersViewModel @Inject constructor(
     fun toggleManagerActive(id: Int, isActive: Boolean) {
         viewModelScope.launch {
             when (val result = userRepo.activateManager(id, isActive)) {
-                is Outcome.Success -> loadManagers()
+                is Outcome.Success -> reloadManagersQuietly()
                 is Outcome.Failure -> _uiState.update { it.copy(actionError = result.message) }
             }
         }
@@ -227,7 +271,7 @@ class UsersViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = userRepo.deleteManager(id)) {
                 is Outcome.Success -> {
-                    loadManagers()
+                    reloadManagersQuietly()
                     onDone(true)
                 }
                 is Outcome.Failure -> {

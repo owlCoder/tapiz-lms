@@ -68,6 +68,7 @@ import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.ui.components.BarChartEntry
 import rs.tapizlabs.lms.admin.ui.components.DonutChart
 import rs.tapizlabs.lms.admin.ui.components.DonutSlice
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.RoundedBarChart
 import rs.tapizlabs.lms.admin.ui.components.SkeletonBox
 import rs.tapizlabs.lms.admin.ui.components.TransactionRow
@@ -150,12 +151,14 @@ fun DashboardScreen(
             }
         }
         else -> state.data?.let {
-            DashboardContent(
-                it,
-                firstName = profileState.firstName,
-                lastName = profileState.lastName,
-                onOpenProfile = onOpenProfile,
-            )
+            Refreshable(refreshing = state.refreshing, onRefresh = vm::pullRefresh) {
+                DashboardContent(
+                    it,
+                    firstName = profileState.firstName,
+                    lastName = profileState.lastName,
+                    onOpenProfile = onOpenProfile,
+                )
+            }
         }
     }
 }

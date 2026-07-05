@@ -17,6 +17,7 @@ import javax.inject.Inject
 
 data class NewsUiState(
     val isLoading: Boolean = false,
+    val refreshing: Boolean = false,
     val items: List<NewsListPublic200ResponseInner> = emptyList(),
     val error: String? = null,
     val editing: NewsListPublic200ResponseInner? = null,
@@ -40,12 +41,25 @@ class NewsViewModel @Inject constructor(
 
     fun load() {
         _uiState.update { it.copy(isLoading = true, error = null) }
-        viewModelScope.launch {
-            when (val result = repo.listAll()) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, items = result.data.sortedByDescending { n -> n.createdAt }) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
-            }
+        viewModelScope.launch { fetch() }
+    }
+
+    /** Pull-to-refresh — keeps the existing list visible, shows only the spinner. */
+    fun refresh() {
+        _uiState.update { it.copy(refreshing = true, error = null) }
+        viewModelScope.launch { fetch() }
+    }
+
+    private suspend fun fetch() {
+        when (val result = repo.listAll()) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, items = result.data.sortedByDescending { n -> n.createdAt }) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = result.message) }
         }
+    }
+
+    /** Re-fetches after a mutation without re-showing the skeleton over an already-populated list. */
+    private fun reloadQuietly() {
+        if (_uiState.value.items.isEmpty()) load() else refresh()
     }
 
     fun startCreate() = _uiState.update { it.copy(showCreate = true, editing = null, saveError = null) }
@@ -60,7 +74,7 @@ class NewsViewModel @Inject constructor(
             when (val result = repo.create(body)) {
                 is Outcome.Success -> {
                     _uiState.update { it.copy(saveInProgress = false, showCreate = false) }
-                    load()
+                    reloadQuietly()
                 }
                 is Outcome.Failure -> _uiState.update { it.copy(saveInProgress = false, saveError = result.message) }
             }
@@ -74,7 +88,7 @@ class NewsViewModel @Inject constructor(
             when (val result = repo.update(id, body)) {
                 is Outcome.Success -> {
                     _uiState.update { it.copy(saveInProgress = false, editing = null) }
-                    load()
+                    reloadQuietly()
                 }
                 is Outcome.Failure -> _uiState.update { it.copy(saveInProgress = false, saveError = result.message) }
             }
@@ -85,7 +99,7 @@ class NewsViewModel @Inject constructor(
         viewModelScope.launch {
             repo.delete(id)
             _uiState.update { it.copy(pendingDelete = null) }
-            load()
+            reloadQuietly()
         }
     }
 }

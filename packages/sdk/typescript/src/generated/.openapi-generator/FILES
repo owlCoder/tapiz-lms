@@ -360,6 +360,7 @@ docs/ScoreSheetRenameRequest.md
 docs/ScoreSheetReorderColumnsRequest.md
 docs/ScoreSheetRestoreSnapshotRequest.md
 docs/ScoreSheetRestoreSnapshotRequestSnapshot.md
+docs/ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner.md
 docs/ScoreSheetRestoreSnapshotRequestSnapshotRowsInner.md
 docs/ScoreSheetSetCellRequest.md
 docs/ScoreSheetStudentSheet200Response.md
@@ -710,6 +711,7 @@ model/score-sheet-list200-response-inner-columns-inner.ts
 model/score-sheet-list200-response-inner.ts
 model/score-sheet-rename-request.ts
 model/score-sheet-reorder-columns-request.ts
+model/score-sheet-restore-snapshot-request-snapshot-columns-inner.ts
 model/score-sheet-restore-snapshot-request-snapshot-rows-inner.ts
 model/score-sheet-restore-snapshot-request-snapshot.ts
 model/score-sheet-restore-snapshot-request.ts

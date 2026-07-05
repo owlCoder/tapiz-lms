@@ -297,6 +297,7 @@ export * from './score-sheet-rename-request';
 export * from './score-sheet-reorder-columns-request';
 export * from './score-sheet-restore-snapshot-request';
 export * from './score-sheet-restore-snapshot-request-snapshot';
+export * from './score-sheet-restore-snapshot-request-snapshot-columns-inner';
 export * from './score-sheet-restore-snapshot-request-snapshot-rows-inner';
 export * from './score-sheet-set-cell-request';
 export * from './score-sheet-student-sheet200-response';

@@ -16,6 +16,7 @@ const sheetColumnViewSchema = z.object({
   passThreshold: z.number().nullable(),
   position: z.int(),
   formula: z.string().nullable(),
+  isHidden: z.boolean(),
 });
 
 const sheetRowViewSchema = z.object({

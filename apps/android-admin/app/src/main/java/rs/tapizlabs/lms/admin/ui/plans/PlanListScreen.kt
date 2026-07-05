@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
@@ -72,14 +73,16 @@ fun PlanListScreen(
                 state.plans.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.plans_empty), color = AppColors.textSecondary)
                 }
-                else -> LazyColumn(
-                    contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
-                ) {
-                    items(state.plans, key = { it.id }) { plan ->
-                        PlanCard(plan = plan, onClick = { vm.startEdit(plan) })
+                else -> Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+                    LazyColumn(
+                        contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                    ) {
+                        items(state.plans, key = { it.id }) { plan ->
+                            PlanCard(plan = plan, onClick = { vm.startEdit(plan) })
+                        }
+                        item { Spacer(Modifier.height(NavBarClearance)) }
                     }
-                    item { Spacer(Modifier.height(NavBarClearance)) }
                 }
             }
         }

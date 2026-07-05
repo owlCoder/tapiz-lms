@@ -31,16 +31,19 @@ import kotlinx.serialization.Contextual
 /**
  * 
  *
+ * @param subjectId 
  * @param startsAt 
  * @param endsAt 
  * @param location 
  * @param maxBookings 
  * @param notes 
- * @param subjectId 
  */
 @Serializable
 
 data class OfficeHoursCreateSlotRequest (
+
+    @SerialName(value = "subjectId")
+    val subjectId: kotlin.Int,
 
     @Contextual @SerialName(value = "startsAt")
     val startsAt: java.time.OffsetDateTime,
@@ -55,10 +58,7 @@ data class OfficeHoursCreateSlotRequest (
     val maxBookings: kotlin.Int = 1,
 
     @SerialName(value = "notes")
-    val notes: kotlin.String = "",
-
-    @SerialName(value = "subjectId")
-    val subjectId: kotlin.Int? = null
+    val notes: kotlin.String = ""
 
 ) {
 

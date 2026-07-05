@@ -50,6 +50,7 @@ import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.components.StatusBadge
 import rs.tapizlabs.lms.admin.ui.components.invoiceStatusColor
@@ -197,14 +198,16 @@ fun BillingListScreen(
                         }
                     }
                     else -> {
-                        LazyColumn(
-                            contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.md),
-                        ) {
-                            items(state.invoices, key = { it.id }) { invoice ->
-                                InvoiceRow(invoice = invoice, onClick = { onOpenInvoice(invoice.id) })
+                        Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+                            LazyColumn(
+                                contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
+                                verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                            ) {
+                                items(state.invoices, key = { it.id }) { invoice ->
+                                    InvoiceRow(invoice = invoice, onClick = { onOpenInvoice(invoice.id) })
+                                }
+                                item { Spacer(Modifier.height(NavBarClearance)) }
                             }
-                            item { Spacer(Modifier.height(NavBarClearance)) }
                         }
                     }
                 }

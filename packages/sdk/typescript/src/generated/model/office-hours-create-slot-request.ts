@@ -15,7 +15,7 @@
 
 
 export interface OfficeHoursCreateSlotRequest {
-    'subjectId'?: number | null;
+    'subjectId': number;
     'startsAt': string;
     'endsAt': string;
     'location': string;

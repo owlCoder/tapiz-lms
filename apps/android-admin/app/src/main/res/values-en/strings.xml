@@ -359,20 +359,12 @@
 
     <!-- Maintenance -->
     <string name="maintenance_title">Maintenance</string>
-    <string name="maintenance_subtitle">System maintenance status and control</string>
+    <string name="maintenance_subtitle">System maintenance status</string>
     <string name="maintenance_status_active">The system is in maintenance mode</string>
     <string name="maintenance_status_normal">The system is running normally</string>
     <string name="maintenance_expires_in">Automatically stops in %1$d min</string>
-    <string name="maintenance_start_button">Start maintenance</string>
-    <string name="maintenance_stop_button">Stop maintenance</string>
     <string name="maintenance_refresh_button">Refresh</string>
-    <string name="maintenance_start_dialog_title">Start maintenance?</string>
-    <string name="maintenance_start_dialog_message">The platform will be unavailable to all users until maintenance is stopped or the time expires.</string>
-    <string name="maintenance_duration_minutes_label">Duration (minutes)</string>
-    <string name="maintenance_start_confirm">Start</string>
-    <string name="maintenance_stop_dialog_title">Stop maintenance?</string>
-    <string name="maintenance_stop_dialog_message">The platform will become available to all users again.</string>
-    <string name="maintenance_stop_confirm">Stop</string>
+    <string name="maintenance_web_only_notice">Starting and stopping maintenance is only possible from the web app.</string>
 
     <!-- News -->
     <string name="news_title">News</string>

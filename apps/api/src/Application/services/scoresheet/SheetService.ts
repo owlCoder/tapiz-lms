@@ -57,7 +57,7 @@ export class SheetService implements ISheetService {
       subject: { id: sheet.subject.id, name: sheet.subject.name, code: sheet.subject.code },
       columns: sheet.columns.map(c => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
-        position: c.position, formula: c.formula,
+        position: c.position, formula: c.formula, isHidden: c.isHidden,
       })),
       rows,
     });
@@ -133,7 +133,7 @@ export class SheetService implements ISheetService {
     // Existing columns: update in parallel (bounded)
     const updateResults = await mapWithConcurrency(existingCols, 5, c => this.columnRepo.updateColumn(c.id, {
       name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
-      formula: c.formula, position: c.position,
+      formula: c.formula, position: c.position, isHidden: c.isHidden,
     }));
     const failedUpdate = updateResults.find(r => !r.ok);
     if (failedUpdate && !failedUpdate.ok) return failedUpdate;
@@ -142,7 +142,7 @@ export class SheetService implements ISheetService {
     // New columns: create in parallel (bounded)
     const createResults = await mapWithConcurrency(newCols, 5, c => this.columnRepo.addColumn({
       name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
-      formula: c.formula, position: c.position, sheet: { id: sheetId } as ScoreSheet,
+      formula: c.formula, position: c.position, isHidden: c.isHidden, sheet: { id: sheetId } as ScoreSheet,
     }));
     for (let i = 0; i < newCols.length; i++) {
       const r = createResults[i];

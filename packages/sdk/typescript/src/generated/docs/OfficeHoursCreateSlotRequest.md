@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**subjectId** | **number** |  | [optional] [default to undefined]
+**subjectId** | **number** |  | [default to undefined]
 **startsAt** | **string** |  | [default to undefined]
 **endsAt** | **string** |  | [default to undefined]
 **location** | **string** |  | [default to '']

@@ -74,7 +74,7 @@ const sampleSheetFull = {
   isLocked: false,
   subject: { id: 3, name: "Math", code: "MTH101" },
   columns: [
-    { id: 1, name: "Test 1", type: "number" as const, maxPoints: 10, passThreshold: null, position: 0, formula: null },
+    { id: 1, name: "Test 1", type: "number" as const, maxPoints: 10, passThreshold: null, position: 0, formula: null, isHidden: false },
   ],
   rows: [
     {
@@ -91,7 +91,7 @@ const sampleStudentSheetView = {
   subjectName: "Math",
   subjectCode: "MTH101",
   columns: [
-    { id: 1, name: "Test 1", type: "number" as const, maxPoints: 10, passThreshold: null, position: 0, formula: null },
+    { id: 1, name: "Test 1", type: "number" as const, maxPoints: 10, passThreshold: null, position: 0, formula: null, isHidden: false },
   ],
   row: { studentName: "Petar Petrović", indexNumber: "2020/0001", computedCells: { "1": "8" } },
 };

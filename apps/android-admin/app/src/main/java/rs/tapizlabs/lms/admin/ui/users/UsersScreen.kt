@@ -74,6 +74,7 @@ import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.SheetHeader
@@ -234,18 +235,20 @@ private fun AssistantsTab(state: UsersUiState, vm: UsersViewModel, onOverlayVisi
             state.assistantsLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
             state.assistantsError != null -> ErrorBox(state.assistantsError)
             state.assistants.isEmpty() -> EmptyBox(stringResource(R.string.users_empty_assistants))
-            else -> LazyColumn(contentPadding = PaddingValues(bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                items(state.assistants, key = { it.id }) { a ->
-                    UserRow(
-                        title = "${a.firstName} ${a.lastName}",
-                        subtitle = a.email,
-                        isActive = a.isActive,
-                        onClick = { editing = a },
-                        onToggleActive = { vm.toggleAssistantActive(a.id, it) },
-                    )
-                }
-                item {
-                    PagerRow(page = state.assistantsPage, totalPages = state.assistantsTotalPages, onPage = { vm.loadAssistants(page = it) })
+            else -> Refreshable(refreshing = state.assistantsRefreshing, onRefresh = vm::refreshAssistants) {
+                LazyColumn(contentPadding = PaddingValues(bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    items(state.assistants, key = { it.id }) { a ->
+                        UserRow(
+                            title = "${a.firstName} ${a.lastName}",
+                            subtitle = a.email,
+                            isActive = a.isActive,
+                            onClick = { editing = a },
+                            onToggleActive = { vm.toggleAssistantActive(a.id, it) },
+                        )
+                    }
+                    item {
+                        PagerRow(page = state.assistantsPage, totalPages = state.assistantsTotalPages, onPage = { vm.loadAssistants(page = it) })
+                    }
                 }
             }
         }
@@ -277,18 +280,20 @@ private fun StudentsTab(state: UsersUiState, vm: UsersViewModel, onOverlayVisibl
             state.studentsLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
             state.studentsError != null -> ErrorBox(state.studentsError)
             state.students.isEmpty() -> EmptyBox(stringResource(R.string.users_empty_students))
-            else -> LazyColumn(contentPadding = PaddingValues(bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                items(state.students, key = { it.id }) { s ->
-                    UserRow(
-                        title = "${s.firstName} ${s.lastName}",
-                        subtitle = "${s.email} · ${s.smer} #${s.indexNumber}",
-                        isActive = s.isActive,
-                        onClick = { editing = s },
-                        onToggleActive = { vm.toggleStudentActive(s.id, it) },
-                    )
-                }
-                item {
-                    PagerRow(page = state.studentsPage, totalPages = state.studentsTotalPages, onPage = { vm.loadStudents(page = it) })
+            else -> Refreshable(refreshing = state.studentsRefreshing, onRefresh = vm::refreshStudents) {
+                LazyColumn(contentPadding = PaddingValues(bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    items(state.students, key = { it.id }) { s ->
+                        UserRow(
+                            title = "${s.firstName} ${s.lastName}",
+                            subtitle = "${s.email} · ${s.smer} #${s.indexNumber}",
+                            isActive = s.isActive,
+                            onClick = { editing = s },
+                            onToggleActive = { vm.toggleStudentActive(s.id, it) },
+                        )
+                    }
+                    item {
+                        PagerRow(page = state.studentsPage, totalPages = state.studentsTotalPages, onPage = { vm.loadStudents(page = it) })
+                    }
                 }
             }
         }
@@ -331,27 +336,29 @@ private fun ManagersTab(state: UsersUiState, vm: UsersViewModel, onAddManager: (
         state.managersLoading -> SkeletonList(modifier = Modifier.padding(top = Spacing.sm))
         state.managersError != null -> ErrorBox(state.managersError)
         state.managers.isEmpty() -> EmptyBox(stringResource(R.string.users_empty_managers))
-        else -> LazyColumn(contentPadding = PaddingValues(top = Spacing.sm, bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            items(state.managers, key = { it.id }) { m ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(AppColors.card)
-                        .border(1.dp, AppColors.border, RoundedCornerShape(16.dp))
-                        .padding(Spacing.lg),
-                ) {
-                    Row(modifier = Modifier.fillMaxWidth().clickable { editing = m }, verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text("${m.firstName} ${m.lastName}", style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                            Text(m.email, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        else -> Refreshable(refreshing = state.managersRefreshing, onRefresh = vm::refreshManagers) {
+            LazyColumn(contentPadding = PaddingValues(top = Spacing.sm, bottom = NavBarClearance), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                items(state.managers, key = { it.id }) { m ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(AppColors.card)
+                            .border(1.dp, AppColors.border, RoundedCornerShape(16.dp))
+                            .padding(Spacing.lg),
+                    ) {
+                        Row(modifier = Modifier.fillMaxWidth().clickable { editing = m }, verticalAlignment = Alignment.CenterVertically) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("${m.firstName} ${m.lastName}", style = MaterialTheme.typography.labelLarge, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                Text(m.email, style = MaterialTheme.typography.bodyMedium, color = AppColors.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                            }
+                            Switch(checked = m.isActive != false, onCheckedChange = { vm.toggleManagerActive(m.id, it) }, colors = adminSwitchColors())
                         }
-                        Switch(checked = m.isActive != false, onCheckedChange = { vm.toggleManagerActive(m.id, it) }, colors = adminSwitchColors())
-                    }
-                    Spacer(Modifier.height(Spacing.sm))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                        TextButton(onClick = { vm.resetManagerPassword(m.id) }) { Text(stringResource(R.string.users_reset_password_button), color = AppColors.hero) }
-                        TextButton(onClick = { pendingDelete = m }) { Text(stringResource(R.string.common_delete), color = AppColors.danger) }
+                        Spacer(Modifier.height(Spacing.sm))
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            TextButton(onClick = { vm.resetManagerPassword(m.id) }) { Text(stringResource(R.string.users_reset_password_button), color = AppColors.hero) }
+                            TextButton(onClick = { pendingDelete = m }) { Text(stringResource(R.string.common_delete), color = AppColors.danger) }
+                        }
                     }
                 }
             }
