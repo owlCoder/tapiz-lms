@@ -5481,7 +5481,6 @@
                 "type": "object",
                 "properties": {
                   "subjectId": {
-                    "nullable": true,
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
@@ -5515,6 +5514,7 @@
                   }
                 },
                 "required": [
+                  "subjectId",
                   "startsAt",
                   "endsAt",
                   "location",
@@ -6274,7 +6274,6 @@
                 "type": "object",
                 "properties": {
                   "subjectId": {
-                    "nullable": true,
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
@@ -6308,6 +6307,7 @@
                   }
                 },
                 "required": [
+                  "subjectId",
                   "startsAt",
                   "endsAt",
                   "location",
@@ -23150,6 +23150,9 @@
                           "formula": {
                             "nullable": true,
                             "type": "string"
+                          },
+                          "isHidden": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -23159,7 +23162,8 @@
                           "maxPoints",
                           "passThreshold",
                           "position",
-                          "formula"
+                          "formula",
+                          "isHidden"
                         ],
                         "additionalProperties": false
                       }
@@ -24111,6 +24115,9 @@
                           "formula": {
                             "nullable": true,
                             "type": "string"
+                          },
+                          "isHidden": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -24120,7 +24127,8 @@
                           "maxPoints",
                           "passThreshold",
                           "position",
-                          "formula"
+                          "formula",
+                          "isHidden"
                         ],
                         "additionalProperties": false
                       }

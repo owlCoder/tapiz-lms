@@ -63,6 +63,7 @@ import rs.tapizlabs.lms.admin.core.formatMinor
 import rs.tapizlabs.lms.admin.data.remote.PdfDownloader
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.components.StatusBadge
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
@@ -198,30 +199,32 @@ fun BillingDetailScreen(
                     }
                     state.invoice != null -> {
                         val invoice = state.invoice!!
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.lg),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
-                        ) {
-                            item { InvoiceHeaderCard(invoice) }
-                            item { BuyerCard(invoice) }
-                            item { LinesCard(invoice) }
-                            if (state.actionError != null) {
-                                item {
-                                    Text(
-                                        state.actionError.orEmpty(),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = AppColors.danger,
-                                    )
+                        Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.lg),
+                                verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+                            ) {
+                                item { InvoiceHeaderCard(invoice) }
+                                item { BuyerCard(invoice) }
+                                item { LinesCard(invoice) }
+                                if (state.actionError != null) {
+                                    item {
+                                        Text(
+                                            state.actionError.orEmpty(),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = AppColors.danger,
+                                        )
+                                    }
                                 }
-                            }
-                            if (pdfError != null) {
-                                item {
-                                    Text(
-                                        pdfError.orEmpty(),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = AppColors.danger,
-                                    )
+                                if (pdfError != null) {
+                                    item {
+                                        Text(
+                                            pdfError.orEmpty(),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = AppColors.danger,
+                                        )
+                                    }
                                 }
                             }
                         }

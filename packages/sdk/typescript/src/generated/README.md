@@ -698,6 +698,7 @@ Class | Method | HTTP request | Description
  - [ScoreSheetReorderColumnsRequest](docs/ScoreSheetReorderColumnsRequest.md)
  - [ScoreSheetRestoreSnapshotRequest](docs/ScoreSheetRestoreSnapshotRequest.md)
  - [ScoreSheetRestoreSnapshotRequestSnapshot](docs/ScoreSheetRestoreSnapshotRequestSnapshot.md)
+ - [ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner](docs/ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner.md)
  - [ScoreSheetRestoreSnapshotRequestSnapshotRowsInner](docs/ScoreSheetRestoreSnapshotRequestSnapshotRowsInner.md)
  - [ScoreSheetSetCellRequest](docs/ScoreSheetSetCellRequest.md)
  - [ScoreSheetStudentSheet200Response](docs/ScoreSheetStudentSheet200Response.md)

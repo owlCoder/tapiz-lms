@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **academicYear** | **string** |  | [default to undefined]
 **isLocked** | **boolean** |  | [optional] [default to undefined]
 **subject** | [**ScoreSheetGet200ResponseSubject**](ScoreSheetGet200ResponseSubject.md) |  | [default to undefined]
-**columns** | [**Array&lt;ScoreSheetStudentSheet200ResponseColumnsInner&gt;**](ScoreSheetStudentSheet200ResponseColumnsInner.md) |  | [default to undefined]
+**columns** | [**Array&lt;ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner&gt;**](ScoreSheetRestoreSnapshotRequestSnapshotColumnsInner.md) |  | [default to undefined]
 **rows** | [**Array&lt;ScoreSheetRestoreSnapshotRequestSnapshotRowsInner&gt;**](ScoreSheetRestoreSnapshotRequestSnapshotRowsInner.md) |  | [default to undefined]
 
 ## Example

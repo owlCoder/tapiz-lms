@@ -8,6 +8,7 @@ export interface SheetColumnView {
   passThreshold: number | null;
   position: number;
   formula: string | null;
+  isHidden: boolean;
 }
 
 export interface SheetRowView {

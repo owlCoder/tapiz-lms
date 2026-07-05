@@ -16,6 +16,7 @@ import javax.inject.Inject
 
 data class BillingListUiState(
     val isLoading: Boolean = true,
+    val refreshing: Boolean = false,
     val invoices: List<BillingList200ResponseInner> = emptyList(),
     val statusFilter: BillingApi.StatusBillingList? = null,
     val search: String = "",
@@ -45,13 +46,21 @@ class BillingListViewModel @Inject constructor(
     }
 
     fun load() {
-        val state = _uiState.value
         _uiState.update { it.copy(isLoading = true, error = null) }
-        viewModelScope.launch {
-            when (val outcome = repository.list(status = state.statusFilter, search = state.search.ifBlank { null })) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, invoices = outcome.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = outcome.message) }
-            }
+        viewModelScope.launch { fetch() }
+    }
+
+    /** Pull-to-refresh — keeps the existing list visible, shows only the spinner. */
+    fun refresh() {
+        _uiState.update { it.copy(refreshing = true, error = null) }
+        viewModelScope.launch { fetch() }
+    }
+
+    private suspend fun fetch() {
+        val state = _uiState.value
+        when (val outcome = repository.list(status = state.statusFilter, search = state.search.ifBlank { null })) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, invoices = outcome.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = outcome.message) }
         }
     }
 }

@@ -22,6 +22,7 @@ export interface ScoreSheetStudentSheet200ResponseColumnsInner {
     'passThreshold': number | null;
     'position': number;
     'formula': string | null;
+    'isHidden': boolean;
 }
 
 export const ScoreSheetStudentSheet200ResponseColumnsInnerTypeEnum = {

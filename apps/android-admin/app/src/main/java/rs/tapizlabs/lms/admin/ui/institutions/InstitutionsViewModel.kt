@@ -28,6 +28,7 @@ sealed interface InstitutionsLevel {
 data class InstitutionsUiState(
     val level: InstitutionsLevel = InstitutionsLevel.Universities,
     val isLoading: Boolean = false,
+    val refreshing: Boolean = false,
     val error: String? = null,
     val universities: List<InstitutionListUniversities200ResponseInner> = emptyList(),
     val faculties: List<InstitutionListFacultiesByUniversity200ResponseInner> = emptyList(),
@@ -51,41 +52,83 @@ class InstitutionsViewModel @Inject constructor(
 
     fun loadUniversities() {
         _uiState.update { it.copy(isLoading = true, error = null, level = InstitutionsLevel.Universities) }
-        viewModelScope.launch {
-            when (val result = repo.listUniversities()) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, universities = result.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
-            }
-        }
+        viewModelScope.launch { fetchUniversities() }
     }
 
     fun openFaculties(university: InstitutionListUniversities200ResponseInner) {
         _uiState.update { it.copy(isLoading = true, error = null, level = InstitutionsLevel.Faculties(university)) }
-        viewModelScope.launch {
-            when (val result = repo.listFaculties(university.id.toInt())) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, faculties = result.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
-            }
-        }
+        viewModelScope.launch { fetchFaculties(university) }
     }
 
     fun openDepartments(faculty: InstitutionListFacultiesByUniversity200ResponseInner) {
         _uiState.update { it.copy(isLoading = true, error = null, level = InstitutionsLevel.Departments(faculty)) }
-        viewModelScope.launch {
-            when (val result = repo.listDepartments(faculty.id.toInt())) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, departments = result.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
-            }
-        }
+        viewModelScope.launch { fetchDepartments(faculty) }
     }
 
     fun openChairs(department: AdminInstitutionListDepartmentsByFaculty200ResponseInner) {
         _uiState.update { it.copy(isLoading = true, error = null, level = InstitutionsLevel.Chairs(department)) }
+        viewModelScope.launch { fetchChairs(department) }
+    }
+
+    /** Pull-to-refresh — re-fetches whichever level is currently visible, keeps existing content. */
+    fun refresh() {
+        _uiState.update { it.copy(refreshing = true, error = null) }
         viewModelScope.launch {
-            when (val result = repo.listChairs(department.id.toInt())) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, chairs = result.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
+            when (val level = _uiState.value.level) {
+                is InstitutionsLevel.Universities -> fetchUniversities()
+                is InstitutionsLevel.Faculties -> fetchFaculties(level.university)
+                is InstitutionsLevel.Departments -> fetchDepartments(level.faculty)
+                is InstitutionsLevel.Chairs -> fetchChairs(level.department)
             }
+        }
+    }
+
+    /** Re-fetches the current level after a mutation without re-showing the skeleton over already-populated content. */
+    private fun reloadCurrentLevelQuietly() {
+        val level = _uiState.value.level
+        val isEmpty = when (level) {
+            is InstitutionsLevel.Universities -> _uiState.value.universities.isEmpty()
+            is InstitutionsLevel.Faculties -> _uiState.value.faculties.isEmpty()
+            is InstitutionsLevel.Departments -> _uiState.value.departments.isEmpty()
+            is InstitutionsLevel.Chairs -> _uiState.value.chairs.isEmpty()
+        }
+        if (isEmpty) {
+            when (level) {
+                is InstitutionsLevel.Universities -> loadUniversities()
+                is InstitutionsLevel.Faculties -> openFaculties(level.university)
+                is InstitutionsLevel.Departments -> openDepartments(level.faculty)
+                is InstitutionsLevel.Chairs -> openChairs(level.department)
+            }
+        } else {
+            refresh()
+        }
+    }
+
+    private suspend fun fetchUniversities() {
+        when (val result = repo.listUniversities()) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, universities = result.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = result.message) }
+        }
+    }
+
+    private suspend fun fetchFaculties(university: InstitutionListUniversities200ResponseInner) {
+        when (val result = repo.listFaculties(university.id.toInt())) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, faculties = result.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = result.message) }
+        }
+    }
+
+    private suspend fun fetchDepartments(faculty: InstitutionListFacultiesByUniversity200ResponseInner) {
+        when (val result = repo.listDepartments(faculty.id.toInt())) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, departments = result.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = result.message) }
+        }
+    }
+
+    private suspend fun fetchChairs(department: AdminInstitutionListDepartmentsByFaculty200ResponseInner) {
+        when (val result = repo.listChairs(department.id.toInt())) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, chairs = result.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = result.message) }
         }
     }
 
@@ -139,20 +182,20 @@ class InstitutionsViewModel @Inject constructor(
     fun createUniversity(name: String, shortName: String, city: String?, onDone: (Boolean) -> Unit) {
         setFormBusy()
         viewModelScope.launch {
-            finishForm(repo.createUniversity(name, shortName, city).toUnit()) { loadUniversities(); onDone(it) }
+            finishForm(repo.createUniversity(name, shortName, city).toUnit()) { reloadCurrentLevelQuietly(); onDone(it) }
         }
     }
 
     fun updateUniversity(id: Int, name: String?, shortName: String?, city: String?, onDone: (Boolean) -> Unit) {
         setFormBusy()
         viewModelScope.launch {
-            finishForm(repo.updateUniversity(id, name, shortName, city, null).toUnit()) { loadUniversities(); onDone(it) }
+            finishForm(repo.updateUniversity(id, name, shortName, city, null).toUnit()) { reloadCurrentLevelQuietly(); onDone(it) }
         }
     }
 
     fun deleteUniversity(id: Int, onDone: (Boolean) -> Unit) {
         setFormBusy()
-        viewModelScope.launch { finishForm(repo.deleteUniversity(id)) { loadUniversities(); onDone(it) } }
+        viewModelScope.launch { finishForm(repo.deleteUniversity(id)) { reloadCurrentLevelQuietly(); onDone(it) } }
     }
 
     // --- Faculty CRUD ---
@@ -160,7 +203,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.createFaculty(universityId, name, shortName, city).toUnit()) {
-                (_uiState.value.level as? InstitutionsLevel.Faculties)?.university?.let(::openFaculties)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }
@@ -170,7 +213,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.deleteFaculty(id)) {
-                (_uiState.value.level as? InstitutionsLevel.Faculties)?.university?.let(::openFaculties)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }
@@ -180,7 +223,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.uploadFacultyLogo(id, base64).toUnit()) {
-                (_uiState.value.level as? InstitutionsLevel.Faculties)?.university?.let(::openFaculties)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }
@@ -190,7 +233,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.deleteFacultyLogo(id).toUnit()) {
-                (_uiState.value.level as? InstitutionsLevel.Faculties)?.university?.let(::openFaculties)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }
@@ -201,7 +244,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.createDepartment(facultyId, name, shortName).toUnit()) {
-                (_uiState.value.level as? InstitutionsLevel.Departments)?.faculty?.let(::openDepartments)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }
@@ -211,7 +254,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.updateDepartment(id, null, null, isActive).toUnit()) {
-                (_uiState.value.level as? InstitutionsLevel.Departments)?.faculty?.let(::openDepartments)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }
@@ -222,7 +265,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.createChair(departmentId, name, shortName).toUnit()) {
-                (_uiState.value.level as? InstitutionsLevel.Chairs)?.department?.let(::openChairs)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }
@@ -232,7 +275,7 @@ class InstitutionsViewModel @Inject constructor(
         setFormBusy()
         viewModelScope.launch {
             finishForm(repo.updateChair(id, null, null, isActive).toUnit()) {
-                (_uiState.value.level as? InstitutionsLevel.Chairs)?.department?.let(::openChairs)
+                reloadCurrentLevelQuietly()
                 onDone(it)
             }
         }

@@ -20,6 +20,7 @@ import javax.inject.Inject
 
 data class LicenseListUiState(
     val isLoading: Boolean = false,
+    val refreshing: Boolean = false,
     val licenses: List<LicenseAdminList200ResponseInner> = emptyList(),
     val statusFilter: LicenseAdminApi.StatusLicenseAdminList? = null,
     val search: String = "",
@@ -55,13 +56,26 @@ class LicenseViewModel @Inject constructor(
 
     fun load() {
         _uiState.update { it.copy(isLoading = true, error = null) }
-        viewModelScope.launch {
-            val state = _uiState.value
-            when (val result = repo.list(status = state.statusFilter, search = state.search.ifBlank { null })) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, licenses = result.data) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
-            }
+        viewModelScope.launch { fetch() }
+    }
+
+    /** Pull-to-refresh — keeps the existing list visible, shows only the spinner. */
+    fun refresh() {
+        _uiState.update { it.copy(refreshing = true, error = null) }
+        viewModelScope.launch { fetch() }
+    }
+
+    private suspend fun fetch() {
+        val state = _uiState.value
+        when (val result = repo.list(status = state.statusFilter, search = state.search.ifBlank { null })) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, licenses = result.data) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = result.message) }
         }
+    }
+
+    /** Re-fetches after a mutation without re-showing the skeleton over an already-populated list. */
+    private fun reloadQuietly() {
+        if (_uiState.value.licenses.isEmpty()) load() else refresh()
     }
 
     fun select(license: LicenseAdminList200ResponseInner?) {
@@ -106,7 +120,7 @@ class LicenseViewModel @Inject constructor(
         when (outcome) {
             is Outcome.Success -> {
                 _uiState.update { it.copy(actionInProgress = false, actionMessageRes = outcome.data, selected = null) }
-                load()
+                reloadQuietly()
                 onDone(true)
             }
             is Outcome.Failure -> {

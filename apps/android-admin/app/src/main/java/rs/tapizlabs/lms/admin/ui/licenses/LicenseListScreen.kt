@@ -50,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
@@ -201,15 +202,17 @@ fun LicenseListScreen(
                 state.licenses.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl).padding(bottom = NavBarClearance), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.licenses_empty), color = AppColors.textSecondary)
                 }
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
-                ) {
-                    items(state.licenses, key = { it.id }) { license ->
-                        LicenseRow(license = license, onClick = { vm.select(license) })
+                else -> Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = Spacing.xxl, vertical = Spacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                    ) {
+                        items(state.licenses, key = { it.id }) { license ->
+                            LicenseRow(license = license, onClick = { vm.select(license) })
+                        }
+                        item { Spacer(Modifier.height(NavBarClearance)) }
                     }
-                    item { Spacer(Modifier.height(NavBarClearance)) }
                 }
             }
         }

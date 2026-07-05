@@ -16,6 +16,7 @@ import javax.inject.Inject
 
 data class AuditUiState(
     val isLoading: Boolean = false,
+    val refreshing: Boolean = false,
     val items: List<AuditGetAll200ResponseDataInner> = emptyList(),
     val page: Int = 1,
     val totalPages: Int = 1,
@@ -42,12 +43,20 @@ class AuditViewModel @Inject constructor(
 
     fun load(page: Int = 1) {
         _uiState.update { it.copy(isLoading = true, error = null) }
-        viewModelScope.launch {
-            val state = _uiState.value
-            when (val result = repo.getAll(page = page, action = state.actionFilter)) {
-                is Outcome.Success -> _uiState.update { it.copy(isLoading = false, items = result.data.data, page = result.data.page, totalPages = result.data.totalPages) }
-                is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
-            }
+        viewModelScope.launch { fetch(page) }
+    }
+
+    /** Pull-to-refresh — re-fetches the current page, keeps the existing list visible. */
+    fun refresh() {
+        _uiState.update { it.copy(refreshing = true, error = null) }
+        viewModelScope.launch { fetch(_uiState.value.page) }
+    }
+
+    private suspend fun fetch(page: Int) {
+        val state = _uiState.value
+        when (val result = repo.getAll(page = page, action = state.actionFilter)) {
+            is Outcome.Success -> _uiState.update { it.copy(isLoading = false, refreshing = false, items = result.data.data, page = result.data.page, totalPages = result.data.totalPages) }
+            is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, refreshing = false, error = result.message) }
         }
     }
 }

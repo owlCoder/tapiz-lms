@@ -58,6 +58,7 @@ import rs.tapizlabs.lms.admin.core.DateFormat
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.AdminConfirmDialog
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.SheetHeader
@@ -112,12 +113,14 @@ fun NewsScreen(vm: NewsViewModel = hiltViewModel(), onBack: () -> Unit = {}, onO
                 state.items.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.news_empty), color = AppColors.textSecondary)
                 }
-                else -> LazyColumn(
-                    contentPadding = PaddingValues(bottom = NavBarClearance),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
-                ) {
-                    items(state.items, key = { it.id }) { news ->
-                        NewsCard(news, onEdit = { vm.startEdit(news) }, onDelete = { vm.requestDelete(news) })
+                else -> Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+                    LazyColumn(
+                        contentPadding = PaddingValues(bottom = NavBarClearance),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                    ) {
+                        items(state.items, key = { it.id }) { news ->
+                            NewsCard(news, onEdit = { vm.startEdit(news) }, onDelete = { vm.requestDelete(news) })
+                        }
                     }
                 }
             }

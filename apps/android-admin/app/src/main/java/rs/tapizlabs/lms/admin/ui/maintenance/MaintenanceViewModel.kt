@@ -17,9 +17,13 @@ data class MaintenanceUiState(
     val isActive: Boolean = false,
     val expiresAt: Int? = null,
     val error: String? = null,
-    val actionInProgress: Boolean = false,
 )
 
+/**
+ * Read-only maintenance status. Starting/stopping maintenance mode is
+ * web-app-only (Console) — this screen only displays current status and
+ * lets the admin refresh it.
+ */
 @HiltViewModel
 class MaintenanceViewModel @Inject constructor(
     private val repo: MaintenanceRepository,
@@ -28,9 +32,9 @@ class MaintenanceViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(MaintenanceUiState())
     val uiState: StateFlow<MaintenanceUiState> = _uiState.asStateFlow()
 
-    init { refresh() }
+    init { load() }
 
-    fun refresh() {
+    fun load() {
         _uiState.update { it.copy(isLoading = true, error = null) }
         viewModelScope.launch {
             when (val result = repo.status()) {
@@ -38,28 +42,6 @@ class MaintenanceViewModel @Inject constructor(
                     it.copy(isLoading = false, isActive = result.data.isActive, expiresAt = result.data.expiresAt)
                 }
                 is Outcome.Failure -> _uiState.update { it.copy(isLoading = false, error = result.message) }
-            }
-        }
-    }
-
-    fun start(durationMinutes: Int) {
-        _uiState.update { it.copy(actionInProgress = true, error = null) }
-        viewModelScope.launch {
-            when (val result = repo.start(durationMinutes)) {
-                is Outcome.Success -> _uiState.update {
-                    it.copy(actionInProgress = false, isActive = result.data.isActive, expiresAt = result.data.expiresAt)
-                }
-                is Outcome.Failure -> _uiState.update { it.copy(actionInProgress = false, error = result.message) }
-            }
-        }
-    }
-
-    fun stop() {
-        _uiState.update { it.copy(actionInProgress = true, error = null) }
-        viewModelScope.launch {
-            when (val result = repo.stop()) {
-                is Outcome.Success -> _uiState.update { it.copy(actionInProgress = false, isActive = false, expiresAt = null) }
-                is Outcome.Failure -> _uiState.update { it.copy(actionInProgress = false, error = result.message) }
             }
         }
     }

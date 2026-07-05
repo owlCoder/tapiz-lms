@@ -36,6 +36,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.core.DateFormat
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.SheetHeader
@@ -133,16 +134,18 @@ fun AuditScreen(vm: AuditViewModel = hiltViewModel(), onBack: () -> Unit = {}, o
             state.items.isEmpty() -> Box(Modifier.fillMaxSize().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
                 Text(stringResource(R.string.audit_empty), color = AppColors.textSecondary)
             }
-            else -> LazyColumn(
-                contentPadding = PaddingValues(bottom = NavBarClearance),
-                verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-            ) {
-                items(state.items, key = { it.id }) { entry -> AuditRow(entry) }
-                item {
-                    Row(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.sm), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { if (state.page > 1) vm.load(state.page - 1) }, enabled = state.page > 1) { Text(stringResource(R.string.common_previous_page), color = AppColors.hero) }
-                        Text(stringResource(R.string.common_page_indicator, state.page, state.totalPages), modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
-                        TextButton(onClick = { if (state.page < state.totalPages) vm.load(state.page + 1) }, enabled = state.page < state.totalPages) { Text(stringResource(R.string.common_next_page), color = AppColors.hero) }
+            else -> Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
+                LazyColumn(
+                    contentPadding = PaddingValues(bottom = NavBarClearance),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+                ) {
+                    items(state.items, key = { it.id }) { entry -> AuditRow(entry) }
+                    item {
+                        Row(modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.sm), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                            TextButton(onClick = { if (state.page > 1) vm.load(state.page - 1) }, enabled = state.page > 1) { Text(stringResource(R.string.common_previous_page), color = AppColors.hero) }
+                            Text(stringResource(R.string.common_page_indicator, state.page, state.totalPages), modifier = Modifier.padding(horizontal = Spacing.sm), color = AppColors.textSecondary)
+                            TextButton(onClick = { if (state.page < state.totalPages) vm.load(state.page + 1) }, enabled = state.page < state.totalPages) { Text(stringResource(R.string.common_next_page), color = AppColors.hero) }
+                        }
                     }
                 }
             }

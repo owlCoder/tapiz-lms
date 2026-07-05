@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **passThreshold** | **number** |  | [default to undefined]
 **position** | **number** |  | [default to undefined]
 **formula** | **string** |  | [default to undefined]
+**isHidden** | **boolean** |  | [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: ScoreSheetStudentSheet200ResponseColumnsInner = {
     passThreshold,
     position,
     formula,
+    isHidden,
 };
 ```
 

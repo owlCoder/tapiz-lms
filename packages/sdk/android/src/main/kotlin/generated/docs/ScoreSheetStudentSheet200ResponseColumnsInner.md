@@ -11,6 +11,7 @@
 | **passThreshold** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
 | **position** | **kotlin.Int** |  |  |
 | **formula** | **kotlin.String** |  |  |
+| **isHidden** | **kotlin.Boolean** |  |  |
 
 
 <a id="Type"></a>

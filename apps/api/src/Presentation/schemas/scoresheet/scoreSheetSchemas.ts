@@ -27,6 +27,7 @@ export const restoreSnapshotSchema = z.object({
       passThreshold: z.number().nullable().optional().default(null),
       position: z.number().int(),
       formula: z.string().nullable(),
+      isHidden: z.boolean().optional().default(false),
     })).max(200, "Previše kolona u snapshotu"),
     rows: z.array(z.object({
       id: z.number().int(),

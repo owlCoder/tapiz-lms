@@ -94,7 +94,7 @@ export class StudentSheetQueryService implements IStudentSheetQueryService {
       .filter((c) => !c.isHidden)
       .map((c) => ({
         id: c.id, name: c.name, type: c.type, maxPoints: c.maxPoints, passThreshold: c.passThreshold,
-        position: c.position, formula: c.formula,
+        position: c.position, formula: c.formula, isHidden: false,
       }));
     const computedCells = studentRow
       ? FormulaHelper.buildComputedCells(studentRow.cells, sheet.columns)

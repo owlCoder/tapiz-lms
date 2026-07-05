@@ -73,6 +73,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.admin.R
 import rs.tapizlabs.lms.admin.ui.components.AdminBottomSheet
 import rs.tapizlabs.lms.admin.ui.components.BlurredBackdrop
+import rs.tapizlabs.lms.admin.ui.components.Refreshable
 import rs.tapizlabs.lms.admin.ui.components.SkeletonList
 import rs.tapizlabs.lms.admin.ui.theme.AppColors
 import rs.tapizlabs.lms.admin.ui.theme.NavBarClearance
@@ -172,28 +173,30 @@ fun InstitutionsScreen(vm: InstitutionsViewModel = hiltViewModel(), onExit: () -
                 level.isEmpty(state) -> Box(Modifier.fillMaxWidth().padding(Spacing.xxl), contentAlignment = Alignment.Center) {
                     Text(level.emptyMessage(), color = AppColors.textSecondary)
                 }
-                else -> when (level) {
-                    is InstitutionsLevel.Universities -> UniversityList(
-                        state.universities,
-                        onClick = vm::openFaculties,
-                        onDelete = { uni -> pendingDelete = PendingDelete(uni.id.toInt(), uni.name, "univerzitet") },
-                    )
-                    is InstitutionsLevel.Faculties -> FacultyList(
-                        state.faculties,
-                        onClick = { vm.openDepartments(it) },
-                        onDelete = { faculty -> pendingDelete = PendingDelete(faculty.id.toInt(), faculty.name, "fakultet") },
-                        onLogoPicked = { faculty, base64 -> vm.uploadFacultyLogo(faculty.id.toInt(), base64) {} },
-                        onDeleteLogo = { vm.deleteFacultyLogo(it.id.toInt()) {} },
-                    )
-                    is InstitutionsLevel.Departments -> DepartmentList(
-                        state.departments,
-                        onClick = { dept -> vm.openChairsFrom(level.faculty, dept) },
-                        onToggleActive = { dept, active -> vm.toggleDepartmentActive(dept.id.toInt(), active) {} },
-                    )
-                    is InstitutionsLevel.Chairs -> ChairList(
-                        state.chairs,
-                        onToggleActive = { chair, active -> vm.toggleChairActive(chair.id.toInt(), active) {} },
-                    )
+                else -> Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.wrapContentHeight()) {
+                    when (level) {
+                        is InstitutionsLevel.Universities -> UniversityList(
+                            state.universities,
+                            onClick = vm::openFaculties,
+                            onDelete = { uni -> pendingDelete = PendingDelete(uni.id.toInt(), uni.name, "univerzitet") },
+                        )
+                        is InstitutionsLevel.Faculties -> FacultyList(
+                            state.faculties,
+                            onClick = { vm.openDepartments(it) },
+                            onDelete = { faculty -> pendingDelete = PendingDelete(faculty.id.toInt(), faculty.name, "fakultet") },
+                            onLogoPicked = { faculty, base64 -> vm.uploadFacultyLogo(faculty.id.toInt(), base64) {} },
+                            onDeleteLogo = { vm.deleteFacultyLogo(it.id.toInt()) {} },
+                        )
+                        is InstitutionsLevel.Departments -> DepartmentList(
+                            state.departments,
+                            onClick = { dept -> vm.openChairsFrom(level.faculty, dept) },
+                            onToggleActive = { dept, active -> vm.toggleDepartmentActive(dept.id.toInt(), active) {} },
+                        )
+                        is InstitutionsLevel.Chairs -> ChairList(
+                            state.chairs,
+                            onToggleActive = { chair, active -> vm.toggleChairActive(chair.id.toInt(), active) {} },
+                        )
+                    }
                 }
             }
         }
