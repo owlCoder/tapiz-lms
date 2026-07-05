@@ -444,7 +444,11 @@
         "empty": "Aucun compte en attente",
         "approveLabel": "Approuver",
         "approving": "Approbation...",
-        "approveSuccess": "Compte étudiant approuvé"
+        "approveSuccess": "Compte étudiant approuvé",
+        "deleteLabel": "Supprimer",
+        "deleting": "Suppression...",
+        "deleteSuccess": "Compte étudiant supprimé",
+        "deleteError": "Erreur lors de la suppression du compte"
       },
       "confirm": {
         "deactivateTitle": "Désactiver {{firstName}} {{lastName}} ?",
@@ -455,7 +459,10 @@
         "activateLabel": "Activer",
         "approveTitle": "Approuver le compte de {{firstName}} {{lastName}} ?",
         "approveDesc": "L'étudiant pourra se connecter après l'approbation.",
-        "approveLabel": "Approuver"
+        "approveLabel": "Approuver",
+        "deleteTitle": "Supprimer le compte de {{firstName}} {{lastName}} ?",
+        "deleteDesc": "Le compte sera définitivement supprimé de la base de données. Cette action est irréversible.",
+        "deleteLabel": "Supprimer"
       }
     },
     "license": {

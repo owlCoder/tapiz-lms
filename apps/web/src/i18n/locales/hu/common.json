@@ -225,6 +225,8 @@
     "SHEET_ID_REQUIRED": "A pontozótábla azonosítója kötelező.",
     "VERSION_ID_REQUIRED": "A verzióazonosító kötelező.",
     "SHEET_ROW_ID_REQUIRED": "A sor azonosítója kötelező.",
+    "STUDENT_NOT_PENDING": "A hallgató fiókja már jóváhagyott, így ily módon nem törölhető.",
+    "STUDENT_STILL_REFERENCED": "A hallgatóhoz kapcsolódó adatok vannak, ezért nem törölhető.",
     "ACCOUNT_DEACTIVATED": "A fiók inaktív. Forduljon a rendszergazdához.",
     "ACCOUNT_PENDING_APPROVAL": "A fiók jóváhagyásra vár.",
     "ACCOUNT_ALREADY_APPROVED": "A hallgató fiókja már jóváhagyott.",

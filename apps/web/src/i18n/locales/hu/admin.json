@@ -444,7 +444,11 @@
         "empty": "Nincs függő fiók",
         "approveLabel": "Jóváhagyás",
         "approving": "Jóváhagyás...",
-        "approveSuccess": "A hallgató fiókja jóváhagyva"
+        "approveSuccess": "A hallgató fiókja jóváhagyva",
+        "deleteLabel": "Törlés",
+        "deleting": "Törlés...",
+        "deleteSuccess": "A hallgató fiókja törölve",
+        "deleteError": "Hiba a fiók törlésekor"
       },
       "confirm": {
         "deactivateTitle": "Deaktiválja {{firstName}} {{lastName}}?",
@@ -455,7 +459,10 @@
         "activateLabel": "Aktiválás",
         "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
         "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni.",
-        "approveLabel": "Jóváhagyás"
+        "approveLabel": "Jóváhagyás",
+        "deleteTitle": "Törli {{firstName}} {{lastName}} fiókját?",
+        "deleteDesc": "A fiók véglegesen törlődik az adatbázisból. Ez a művelet nem vonható vissza.",
+        "deleteLabel": "Törlés"
       }
     },
     "license": {

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { UserCheck } from "@tapizlabs/ui";
+import { UserCheck, Trash } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { DataTable, type Column } from "@tapizlabs/ui";
 import type { FMStudentRow } from "../../../../features/facultyManager";
@@ -7,6 +7,7 @@ import type { FMStudentRow } from "../../../../features/facultyManager";
 interface Props {
   students: FMStudentRow[];
   onApprove: (student: FMStudentRow) => void;
+  onDelete: (student: FMStudentRow) => void;
 }
 
 function smerLabel(s: FMStudentRow): string {
@@ -15,7 +16,7 @@ function smerLabel(s: FMStudentRow): string {
     : "—";
 }
 
-export function PendingStudentsTable({ students, onApprove }: Props) {
+export function PendingStudentsTable({ students, onApprove, onDelete }: Props) {
   const { t: tSubjects } = useTranslation("subjects");
   const { t: tAdmin } = useTranslation("admin");
 
@@ -60,14 +61,24 @@ export function PendingStudentsTable({ students, onApprove }: Props) {
       columns={columns}
       rowKey={(s) => String(s.id)}
       rowActions={(s) => (
-        <Button
-          variant="outline-success"
-          size="xs"
-          icon={<UserCheck size={12} />}
-          onClick={() => onApprove(s)}
-        >
-          {tSubjects("studentsPage.approveLabel")}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline-success"
+            size="xs"
+            icon={<UserCheck size={12} />}
+            onClick={() => onApprove(s)}
+          >
+            {tSubjects("studentsPage.approveLabel")}
+          </Button>
+          <Button
+            variant="outline-danger"
+            size="xs"
+            icon={<Trash size={12} />}
+            onClick={() => onDelete(s)}
+          >
+            {tSubjects("studentsPage.deleteLabel")}
+          </Button>
+        </div>
       )}
       mobileCard={(s) => (
         <div className="flex flex-col gap-2 border-t border-border px-4 py-3 text-xs">
@@ -85,7 +96,7 @@ export function PendingStudentsTable({ students, onApprove }: Props) {
               {tAdmin("fm.students.pending.tab").toUpperCase()}
             </span>
           </div>
-          <div>
+          <div className="flex items-center gap-2">
             <Button
               variant="outline-success"
               size="xs"
@@ -93,6 +104,14 @@ export function PendingStudentsTable({ students, onApprove }: Props) {
               onClick={() => onApprove(s)}
             >
               {tSubjects("studentsPage.approveLabel")}
+            </Button>
+            <Button
+              variant="outline-danger"
+              size="xs"
+              icon={<Trash size={12} />}
+              onClick={() => onDelete(s)}
+            >
+              {tSubjects("studentsPage.deleteLabel")}
             </Button>
           </div>
         </div>

@@ -444,7 +444,11 @@
         "empty": "Нема налога на чекању",
         "approveLabel": "Одобри",
         "approving": "Одобравање...",
-        "approveSuccess": "Налог студента је одобрен"
+        "approveSuccess": "Налог студента је одобрен",
+        "deleteLabel": "Обриши",
+        "deleting": "Брисање...",
+        "deleteSuccess": "Налог студента је обрисан",
+        "deleteError": "Грешка при брисању налога"
       },
       "confirm": {
         "deactivateTitle": "Деактивирати {{firstName}} {{lastName}}?",
@@ -455,7 +459,10 @@
         "activateLabel": "Активирај",
         "approveTitle": "Одобрити налог {{firstName}} {{lastName}}?",
         "approveDesc": "Студент ће моћи да се пријави на систем након одобрења.",
-        "approveLabel": "Одобри"
+        "approveLabel": "Одобри",
+        "deleteTitle": "Обрисати налог {{firstName}} {{lastName}}?",
+        "deleteDesc": "Налог ће бити трајно обрисан из базе. Ова акција се не може поништити.",
+        "deleteLabel": "Обриши"
       }
     },
     "license": {

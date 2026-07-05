@@ -34,4 +34,14 @@ export class StudentBaseService implements IStudentBaseService {
     ));
     return this.studentRepo.update(updated);
   }
+
+  // Deletion is restricted to still-pending accounts (spam/bot registrations that were
+  // never approved) — an already-approved student must be deactivated instead, not deleted.
+  async deleteStudent(id: number, facultyId: number): Promise<Result<void>> {
+    const found = await this.studentRepo.findByIdFull(id);
+    if (!found.ok) return found;
+    if (found.value.facultyId !== facultyId) return ErrCode(MessageCode.STUDENT_NOT_IN_FACULTY);
+    if (found.value.isApproved) return ErrCode(MessageCode.STUDENT_NOT_PENDING);
+    return this.studentRepo.deleteStudent(id);
+  }
 }

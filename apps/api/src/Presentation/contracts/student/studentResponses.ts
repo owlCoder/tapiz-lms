@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const okResultSchema = z.object({ ok: z.literal(true) });
+
 /**
  * Public projection of `Domain/models/Student` as actually selected by
  * `StudentBaseRepository`'s `PUBLIC_COLS`/`findById` queries (used by `filter-options` list/me/

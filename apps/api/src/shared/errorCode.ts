@@ -94,6 +94,8 @@ export const MessageCode = {
   SHEET_ROW_ID_REQUIRED: "SHEET_ROW_ID_REQUIRED",
 
   // — Auth / account —————————————————————————————————————————————————————
+  STUDENT_NOT_PENDING: "STUDENT_NOT_PENDING",
+  STUDENT_STILL_REFERENCED: "STUDENT_STILL_REFERENCED",
   ACCOUNT_DEACTIVATED: "ACCOUNT_DEACTIVATED",
   ACCOUNT_PENDING_APPROVAL: "ACCOUNT_PENDING_APPROVAL",
   ACCOUNT_ALREADY_APPROVED: "ACCOUNT_ALREADY_APPROVED",
@@ -315,6 +317,8 @@ export const StatusByMessageCode: Record<MessageCode, number> = {
   VERSION_ID_REQUIRED: 400,
   SHEET_ROW_ID_REQUIRED: 400,
   // Auth / account
+  STUDENT_NOT_PENDING: 409,
+  STUDENT_STILL_REFERENCED: 409,
   ACCOUNT_DEACTIVATED: 403,
   ACCOUNT_PENDING_APPROVAL: 403,
   ACCOUNT_ALREADY_APPROVED: 409,
@@ -520,6 +524,8 @@ export const DevHintByMessageCode: Record<MessageCode, string> = {
   VERSION_ID_REQUIRED: "Version ID is required",
   SHEET_ROW_ID_REQUIRED: "Sheet row ID is required",
   // Auth / account
+  STUDENT_NOT_PENDING: "Student account is already approved — cannot be deleted this way",
+  STUDENT_STILL_REFERENCED: "Student has related records and cannot be deleted",
   ACCOUNT_DEACTIVATED: "Account is deactivated",
   ACCOUNT_PENDING_APPROVAL: "Account is pending approval",
   ACCOUNT_ALREADY_APPROVED: "Student account is already approved",

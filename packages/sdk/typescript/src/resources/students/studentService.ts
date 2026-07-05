@@ -17,4 +17,5 @@ export const studentService = {
   approve: (id: number) => apiClient.patch(`/auth/approve-student/${id}`),
   update: (id: number, data: Partial<Student>) => studentsApi.studentUpdate(id, data) as Promise<AxiosResponse<Student>>,
   create: (data: RegisterDto) => apiClient.post<{ message: string }>("/auth/register", data),
+  remove: (id: number) => studentsApi.studentDelete(id),
 };

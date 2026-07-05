@@ -5,7 +5,7 @@ import Layout from "../../shared/components/layout/UILayout";
 import { PageHeader } from "@tapizlabs/ui";
 import { SectionHeader } from "../../features/dashboard";
 import { ConfirmDialog } from "@tapizlabs/ui";
-import { UserCheck, UserMinus, Clock } from "@tapizlabs/ui";
+import { UserCheck, UserMinus, Clock, Trash } from "@tapizlabs/ui";
 import { facultyManagerService } from "../../features/facultyManager";
 import { AdminSearchInput } from "../../features/admin";
 import { InfoBanner } from "../../features/admin";
@@ -13,6 +13,7 @@ import { FMStudentTableRow, type FMStudentRow } from "../../features/facultyMana
 import { FMStudentSkeletonRows } from "../../features/facultyManager";
 import { FMPendingStudentTableRow } from "../../features/facultyManager";
 import { useToast } from "../../shared/hooks/useToast";
+import { useApiError } from "../../shared/hooks/useApiError";
 import { SegmentedTabs } from "../../shared/components/ui/segmentedTabs";
 
 type Tab = "active" | "pending";
@@ -21,9 +22,11 @@ export default function FMStudentsPage() {
   const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
   const [tab, setTab] = useState<Tab>("active");
   const [confirmToggle, setConfirmToggle] = useState<FMStudentRow | null>(null);
   const [confirmApprove, setConfirmApprove] = useState<FMStudentRow | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<FMStudentRow | null>(null);
   const [search, setSearch] = useState("");
 
   const { data: students = [], isLoading: loadingActive } = useQuery<FMStudentRow[]>({
@@ -52,6 +55,20 @@ export default function FMStudentsPage() {
       qc.invalidateQueries({ queryKey: ["fm", "students", "pending"] });
       setConfirmApprove(null);
       showToast(t("fm.students.pending.approveSuccess"), true);
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: number) => facultyManagerService.deleteStudent(id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["fm", "students"] });
+      qc.invalidateQueries({ queryKey: ["fm", "students", "pending"] });
+      setConfirmDelete(null);
+      showToast(t("fm.students.pending.deleteSuccess"), true);
+    },
+    onError: (error: unknown) => {
+      showToast(resolveApiError(error, t("fm.students.pending.deleteError")), false);
+      setConfirmDelete(null);
     },
   });
 
@@ -143,6 +160,7 @@ export default function FMStudentsPage() {
                       key={s.id}
                       s={s}
                       onApprove={setConfirmApprove}
+                      onDelete={setConfirmDelete}
                     />
                   ))
                 )}
@@ -201,6 +219,22 @@ export default function FMStudentsPage() {
           loading={approveMutation.isPending}
           onConfirm={() => approveMutation.mutate(confirmApprove.id)}
           onCancel={() => setConfirmApprove(null)}
+        />
+      )}
+
+      {confirmDelete && (
+        <ConfirmDialog
+          title={t("fm.students.confirm.deleteTitle", {
+            firstName: confirmDelete.firstName,
+            lastName: confirmDelete.lastName,
+          })}
+          description={t("fm.students.confirm.deleteDesc")}
+          confirmLabel={t("fm.students.confirm.deleteLabel")}
+          danger
+          icon={<Trash size={16} />}
+          loading={deleteMutation.isPending}
+          onConfirm={() => deleteMutation.mutate(confirmDelete.id)}
+          onCancel={() => setConfirmDelete(null)}
         />
       )}
     </Layout>

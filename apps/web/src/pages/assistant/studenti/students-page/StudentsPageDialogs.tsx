@@ -3,7 +3,7 @@ import { EditStudentModal } from "../../../../features/students";
 import { Button } from "@tapizlabs/ui";
 import { BaseModal } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
-import { Refresh, UserCheck } from "@tapizlabs/ui";
+import { Refresh, UserCheck, Trash } from "@tapizlabs/ui";
 import type { Student } from "../../../../shared/models/Student";
 import type { FMStudentRow } from "../../../../features/facultyManager";
 
@@ -17,6 +17,10 @@ interface Props {
   approveLoading: boolean;
   onApproveConfirm: () => void;
   onApproveCancel: () => void;
+  confirmDelete: FMStudentRow | null;
+  deleteLoading: boolean;
+  onDeleteConfirm: () => void;
+  onDeleteCancel: () => void;
   confirmStudent: Student | null;
   resetLoading: boolean;
   onResetConfirm: () => void;
@@ -36,6 +40,10 @@ export function StudentsPageDialogs({
   approveLoading,
   onApproveConfirm,
   onApproveCancel,
+  confirmDelete,
+  deleteLoading,
+  onDeleteConfirm,
+  onDeleteCancel,
   confirmStudent,
   resetLoading,
   onResetConfirm,
@@ -63,6 +71,19 @@ export function StudentsPageDialogs({
           loading={approveLoading}
           onConfirm={onApproveConfirm}
           onCancel={onApproveCancel}
+        />
+      )}
+
+      {confirmDelete && (
+        <ConfirmDialog
+          title={t("studentsPage.deleteTitle", { firstName: confirmDelete.firstName, lastName: confirmDelete.lastName })}
+          description={t("studentsPage.deleteDesc")}
+          confirmLabel={t("studentsPage.deleteLabel")}
+          danger
+          icon={<Trash size={16} />}
+          loading={deleteLoading}
+          onConfirm={onDeleteConfirm}
+          onCancel={onDeleteCancel}
         />
       )}
 

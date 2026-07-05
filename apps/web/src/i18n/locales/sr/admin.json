@@ -444,7 +444,11 @@
         "empty": "Nema naloga na čekanju",
         "approveLabel": "Odobri",
         "approving": "Odobravanje...",
-        "approveSuccess": "Nalog studenta je odobren"
+        "approveSuccess": "Nalog studenta je odobren",
+        "deleteLabel": "Obriši",
+        "deleting": "Brisanje...",
+        "deleteSuccess": "Nalog studenta je obrisan",
+        "deleteError": "Greška pri brisanju naloga"
       },
       "confirm": {
         "deactivateTitle": "Deaktivirati {{firstName}} {{lastName}}?",
@@ -455,7 +459,10 @@
         "activateLabel": "Aktiviraj",
         "approveTitle": "Odobriti nalog {{firstName}} {{lastName}}?",
         "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja.",
-        "approveLabel": "Odobri"
+        "approveLabel": "Odobri",
+        "deleteTitle": "Obrisati nalog {{firstName}} {{lastName}}?",
+        "deleteDesc": "Nalog će biti trajno obrisan iz baze. Ova akcija se ne može poništiti.",
+        "deleteLabel": "Obriši"
       }
     },
     "license": {

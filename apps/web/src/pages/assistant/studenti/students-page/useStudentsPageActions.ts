@@ -2,8 +2,9 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AxiosError } from "axios";
 import { useToast } from "../../../../shared/hooks/useToast";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import type { Student } from "../../../../shared/models/Student";
-import { useApproveStudent, useCreateStudent, useResetStudentPassword, useUpdateStudent, type AddStudentPayload } from "../../../../features/students";
+import { useApproveStudent, useCreateStudent, useDeleteStudent, useResetStudentPassword, useUpdateStudent, type AddStudentPayload } from "../../../../features/students";
 import type { FMStudentRow } from "../../../../features/facultyManager";
 
 type ResetResult = {
@@ -14,13 +15,16 @@ type ResetResult = {
 export function useStudentsPageActions() {
   const { t } = useTranslation("subjects");
   const { showToast } = useToast();
+  const { resolveApiError } = useApiError();
   const updateStudent = useUpdateStudent();
   const resetPassword = useResetStudentPassword();
   const createStudent = useCreateStudent();
   const approveStudent = useApproveStudent();
+  const deleteStudent = useDeleteStudent();
 
   const [confirmStudent, setConfirmStudent] = useState<Student | null>(null);
   const [confirmApprove, setConfirmApprove] = useState<FMStudentRow | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<FMStudentRow | null>(null);
   const [editStudent, setEditStudent] = useState<Student | null>(null);
   const [addStudentOpen, setAddStudentOpen] = useState(false);
   const [resetResult, setResetResult] = useState<ResetResult | null>(null);
@@ -95,15 +99,33 @@ export function useStudentsPageActions() {
     });
   };
 
+  const handleDeleteConfirm = () => {
+    if (!confirmDelete) return;
+
+    deleteStudent.mutate(confirmDelete.id, {
+      onSuccess: () => {
+        showToast(t("studentsPage.deleteSuccess"), true);
+        setConfirmDelete(null);
+      },
+      onError: (error: unknown) => {
+        showToast(resolveApiError(error, t("studentsPage.deleteError")), false);
+        setConfirmDelete(null);
+      },
+    });
+  };
+
   return {
     updateStudent,
     resetPassword,
     createStudent,
     approveStudent,
+    deleteStudent,
     confirmStudent,
     setConfirmStudent,
     confirmApprove,
     setConfirmApprove,
+    confirmDelete,
+    setConfirmDelete,
     editStudent,
     setEditStudent,
     addStudentOpen,
@@ -116,5 +138,6 @@ export function useStudentsPageActions() {
     handleEditSave,
     handleAddStudent,
     handleApproveConfirm,
+    handleDeleteConfirm,
   };
 }

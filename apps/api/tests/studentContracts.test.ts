@@ -483,12 +483,135 @@ test("studentUpdate: a service error (STUDENT_NOT_FOUND) surfaces with its mappe
   assert.equal(res.status, 404);
 });
 
+// ── studentDelete ────────────────────────────────────────────────────────────
+
+test("studentDelete: without a bearer token is rejected with 401", async () => {
+  const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/students/1", { method: "DELETE" });
+
+  assert.equal(res.status, 401);
+});
+
+test("studentDelete: a student role is rejected with 403", async () => {
+  const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/students/1", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${studentToken()}` },
+  });
+
+  assert.equal(res.status, 403);
+});
+
+test("studentDelete: an assistant without a facultyId gets the NO_FACULTY_ASSIGNED 400 guard", async () => {
+  const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/students/1", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken(null)}` },
+  });
+
+  assert.equal(res.status, 400);
+  const body = (await res.json()) as { code?: string };
+  assert.equal(body.code, "NO_FACULTY_ASSIGNED");
+});
+
+test("studentDelete: an assistant deleting a pending student gets { ok: true } as 200", async () => {
+  let receivedId: number | undefined;
+  let receivedFacultyId: number | undefined;
+  const app = await buildApp({
+    deleteStudent: async (id, facultyId) => {
+      receivedId = id;
+      receivedFacultyId = facultyId;
+      return { ok: true, value: undefined };
+    },
+  });
+
+  const res = await app.request("/students/1", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.equal(receivedId, 1);
+  assert.equal(receivedFacultyId, 3);
+});
+
+test("studentDelete: a faculty_manager deleting a pending student gets { ok: true } as 200", async () => {
+  const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/students/1", {
+    method: "DELETE",
+    headers: {
+      authorization: `Bearer ${signToken({ sub: 9, email: "fm@example.com", role: "faculty_manager", facultyId: 4 })}`,
+    },
+  });
+
+  assert.equal(res.status, 200);
+});
+
+test("studentDelete: a non-numeric id param is rejected with 400 before reaching the service", async () => {
+  const app = await buildApp({ deleteStudent: async () => ({ ok: true, value: undefined }) });
+
+  const res = await app.request("/students/not-a-number", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 400);
+});
+
+test("studentDelete: an already-approved student surfaces as 409 STUDENT_NOT_PENDING", async () => {
+  const { ErrCode } = await import("../src/shared/result");
+  const { MessageCode } = await import("../src/shared/errorCode");
+  const app = await buildApp({ deleteStudent: async () => ErrCode(MessageCode.STUDENT_NOT_PENDING) });
+
+  const res = await app.request("/students/1", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 409);
+  const body = (await res.json()) as { code?: string };
+  assert.equal(body.code, "STUDENT_NOT_PENDING");
+});
+
+test("studentDelete: a student with related records surfaces as 409 STUDENT_STILL_REFERENCED", async () => {
+  const { ErrCode } = await import("../src/shared/result");
+  const { MessageCode } = await import("../src/shared/errorCode");
+  const app = await buildApp({ deleteStudent: async () => ErrCode(MessageCode.STUDENT_STILL_REFERENCED) });
+
+  const res = await app.request("/students/1", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 409);
+  const body = (await res.json()) as { code?: string };
+  assert.equal(body.code, "STUDENT_STILL_REFERENCED");
+});
+
+test("studentDelete: a service error (STUDENT_NOT_FOUND) surfaces with its mapped 404 status code", async () => {
+  const { ErrCode } = await import("../src/shared/result");
+  const { MessageCode } = await import("../src/shared/errorCode");
+  const app = await buildApp({ deleteStudent: async () => ErrCode(MessageCode.STUDENT_NOT_FOUND) });
+
+  const res = await app.request("/students/1", {
+    method: "DELETE",
+    headers: { authorization: `Bearer ${assistantToken()}` },
+  });
+
+  assert.equal(res.status, 404);
+});
+
 // ── manifest ──────────────────────────────────────────────────────────────────
 
-test("studentContractManifest: all 5 routes are typescript-only (no android target)", async () => {
+test("studentContractManifest: all 6 routes are typescript-only (no android target)", async () => {
   const { studentContractManifest } = await import("../src/Presentation/contracts/student/studentContracts");
 
-  assert.equal(studentContractManifest.routes.length, 5);
+  assert.equal(studentContractManifest.routes.length, 6);
   for (const route of studentContractManifest.routes) {
     assert.deepEqual(route.clientTargets, ["typescript"]);
   }
