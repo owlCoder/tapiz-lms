@@ -225,6 +225,8 @@
     "SHEET_ID_REQUIRED": "Sheet ID is required.",
     "VERSION_ID_REQUIRED": "Version ID is required.",
     "SHEET_ROW_ID_REQUIRED": "Sheet row ID is required.",
+    "STUDENT_NOT_PENDING": "Student account is already approved and cannot be deleted this way.",
+    "STUDENT_STILL_REFERENCED": "Student has related records and cannot be deleted.",
     "ACCOUNT_DEACTIVATED": "Account is deactivated. Contact an administrator.",
     "ACCOUNT_PENDING_APPROVAL": "Account is awaiting faculty approval.",
     "ACCOUNT_ALREADY_APPROVED": "Student account is already approved.",

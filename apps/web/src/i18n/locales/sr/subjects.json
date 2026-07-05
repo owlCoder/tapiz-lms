@@ -463,7 +463,12 @@
     "approving": "Odobravanje...",
     "approveSuccess": "Nalog studenta je odobren",
     "approveTitle": "Odobriti nalog {{firstName}} {{lastName}}?",
-    "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja."
+    "approveDesc": "Student će moći da se prijavi na sistem nakon odobrenja.",
+    "deleteLabel": "Obriši",
+    "deleteTitle": "Obrisati nalog {{firstName}} {{lastName}}?",
+    "deleteDesc": "Nalog će biti trajno obrisan iz baze. Ova akcija se ne može poništiti.",
+    "deleteSuccess": "Nalog studenta je obrisan",
+    "deleteError": "Greška pri brisanju naloga"
   },
   "trendPage": {
     "title": "Pregled detalja o studentu",

@@ -459,7 +459,12 @@
     "approving": "Approbation...",
     "approveSuccess": "Compte étudiant approuvé",
     "approveTitle": "Approuver le compte de {{firstName}} {{lastName}} ?",
-    "approveDesc": "L'étudiant pourra se connecter après l'approbation."
+    "approveDesc": "L'étudiant pourra se connecter après l'approbation.",
+    "deleteLabel": "Supprimer",
+    "deleteTitle": "Supprimer le compte de {{firstName}} {{lastName}} ?",
+    "deleteDesc": "Le compte sera définitivement supprimé de la base de données. Cette action est irréversible.",
+    "deleteSuccess": "Compte étudiant supprimé",
+    "deleteError": "Erreur lors de la suppression du compte"
   },
   "trendPage": {
     "title": "Vue détaillée de l'étudiant",

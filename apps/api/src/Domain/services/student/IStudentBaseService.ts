@@ -10,4 +10,5 @@ export interface IStudentBaseService {
   getPendingStudents(facultyId: number): Promise<Result<Student[]>>;
   getProfile(studentId: number): Promise<Result<Student>>;
   updateStudent(id: number, data: Partial<Student>, facultyId: number): Promise<Result<Student>>;
+  deleteStudent(id: number, facultyId: number): Promise<Result<void>>;
 }

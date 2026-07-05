@@ -431,7 +431,12 @@
     "approving": "Jóváhagyás...",
     "approveSuccess": "A hallgató fiókja jóváhagyva",
     "approveTitle": "Jóváhagyja {{firstName}} {{lastName}} fiókját?",
-    "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni."
+    "approveDesc": "A hallgató a jóváhagyás után tud bejelentkezni.",
+    "deleteLabel": "Törlés",
+    "deleteTitle": "Törli {{firstName}} {{lastName}} fiókját?",
+    "deleteDesc": "A fiók véglegesen törlődik az adatbázisból. Ez a művelet nem vonható vissza.",
+    "deleteSuccess": "A hallgató fiókja törölve",
+    "deleteError": "Hiba a fiók törlésekor"
   },
   "trendPage": {
     "title": "Hallgatói részletes nézet",

@@ -4,11 +4,68 @@ All URIs are relative to */api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**studentDelete**](#studentdelete) | **DELETE** /students/{id} | |
 |[**studentFilterOptions**](#studentfilteroptions) | **GET** /students/filter-options | |
 |[**studentList**](#studentlist) | **GET** /students | |
 |[**studentMe**](#studentme) | **GET** /students/me | |
 |[**studentPending**](#studentpending) | **GET** /students/pending | |
 |[**studentUpdate**](#studentupdate) | **PUT** /students/{id} | |
+
+# **studentDelete**
+> NewsDelete200Response studentDelete()
+
+
+### Example
+
+```typescript
+import {
+    StudentsApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new StudentsApi(configuration);
+
+let id: number; // (default to undefined)
+
+const { status, data } = await apiInstance.studentDelete(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**number**] |  | defaults to undefined|
+
+
+### Return type
+
+**NewsDelete200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studentFilterOptions**
 > StudentFilterOptions200Response studentFilterOptions()

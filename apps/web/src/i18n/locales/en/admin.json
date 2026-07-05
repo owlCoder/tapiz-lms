@@ -444,7 +444,11 @@
         "empty": "No pending accounts",
         "approveLabel": "Approve",
         "approving": "Approving...",
-        "approveSuccess": "Student account approved"
+        "approveSuccess": "Student account approved",
+        "deleteLabel": "Delete",
+        "deleting": "Deleting...",
+        "deleteSuccess": "Student account deleted",
+        "deleteError": "Error deleting account"
       },
       "confirm": {
         "deactivateTitle": "Deactivate {{firstName}} {{lastName}}?",
@@ -455,7 +459,10 @@
         "activateLabel": "Activate",
         "approveTitle": "Approve account for {{firstName}} {{lastName}}?",
         "approveDesc": "The student will be able to sign in after approval.",
-        "approveLabel": "Approve"
+        "approveLabel": "Approve",
+        "deleteTitle": "Delete account for {{firstName}} {{lastName}}?",
+        "deleteDesc": "The account will be permanently deleted from the database. This action cannot be undone.",
+        "deleteLabel": "Delete"
       }
     },
     "license": {

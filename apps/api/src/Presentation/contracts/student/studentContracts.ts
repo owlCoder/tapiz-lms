@@ -1,7 +1,7 @@
 import { defineContract, defineContractRouter } from "../defineContract";
 import { errorEnvelopeSchema } from "../envelopes";
 import { studentIdParamSchema, studentListQuerySchema, updateStudentBodySchema } from "../../schemas/studentSchemas";
-import { studentFilterOptionsSchema, studentFullSchema, studentPageSchema, studentPublicListSchema, studentPublicSchema } from "./studentResponses";
+import { studentFilterOptionsSchema, studentFullSchema, studentPageSchema, studentPublicListSchema, studentPublicSchema, okResultSchema } from "./studentResponses";
 
 export const studentFilterOptionsContract = defineContract({
   operationId: "studentFilterOptions",
@@ -93,6 +93,26 @@ export const studentUpdateContract = defineContract({
   },
 });
 
+export const studentDeleteContract = defineContract({
+  operationId: "studentDelete",
+  tags: ["students"],
+  method: "delete",
+  path: "/:id",
+  security: { type: "bearer", roles: ["assistant", "faculty_manager"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript"],
+  request: { params: studentIdParamSchema },
+  responses: {
+    200: { json: okResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 export const studentContractManifest = defineContractRouter({
   prefix: "/students",
   routes: [
@@ -101,5 +121,6 @@ export const studentContractManifest = defineContractRouter({
     studentPendingContract,
     studentMeContract,
     studentUpdateContract,
+    studentDeleteContract,
   ],
 });

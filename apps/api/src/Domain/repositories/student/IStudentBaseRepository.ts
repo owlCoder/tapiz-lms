@@ -20,6 +20,7 @@ export interface IStudentBaseRepository {
   count(): Promise<Result<number>>;
   setActive(id: number, isActive: boolean): Promise<Result<void>>;
   setApproved(id: number, isApproved: boolean): Promise<Result<void>>;
+  deleteStudent(id: number): Promise<Result<void>>;
   updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>>;
   findByFaculty(facultyId: number): Promise<Result<Student[]>>;
   findPendingByFaculty(facultyId: number): Promise<Result<Student[]>>;

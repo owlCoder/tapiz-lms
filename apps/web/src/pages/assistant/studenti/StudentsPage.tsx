@@ -73,6 +73,10 @@ export default function StudentsPage() {
         approveLoading={actions.approveStudent.isPending}
         onApproveConfirm={actions.handleApproveConfirm}
         onApproveCancel={() => actions.setConfirmApprove(null)}
+        confirmDelete={actions.confirmDelete}
+        deleteLoading={actions.deleteStudent.isPending}
+        onDeleteConfirm={actions.handleDeleteConfirm}
+        onDeleteCancel={() => actions.setConfirmDelete(null)}
         confirmStudent={actions.confirmStudent}
         resetLoading={actions.resetPassword.isPending}
         onResetConfirm={actions.handleResetConfirm}
@@ -142,7 +146,7 @@ export default function StudentsPage() {
               ) : pendingRows.length === 0 ? (
                 <EmptyState message={t("studentsPage.pendingEmpty")} />
               ) : (
-                <PendingStudentsTable students={pendingRows} onApprove={actions.setConfirmApprove} />
+                <PendingStudentsTable students={pendingRows} onApprove={actions.setConfirmApprove} onDelete={actions.setConfirmDelete} />
               )
             ) : students.length === 0 ? (
               <EmptyState message={t("studentsPage.empty")} />

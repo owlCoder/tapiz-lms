@@ -7,6 +7,7 @@ import { mountContractRouter } from "../../contracts/mountContractRouter";
 import { respond } from "../../contracts/respond";
 import {
   studentContractManifest,
+  studentDeleteContract,
   studentFilterOptionsContract,
   studentListContract,
   studentMeContract,
@@ -60,6 +61,14 @@ export function createStudentRouter(studentService: IStudentBaseService): Hono {
       const result = await svc.updateStudent(params.id, body, facultyId);
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, studentUpdateContract, 200, result.value);
+    },
+
+    studentDelete: async (c, { params }) => {
+      const facultyId = c.get("user").facultyId;
+      if (!facultyId) return sendError(c, structuredError(MessageCode.NO_FACULTY_ASSIGNED), 400);
+      const result = await svc.deleteStudent(params.id, facultyId);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, studentDeleteContract, 200, { ok: true });
     },
   });
 

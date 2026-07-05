@@ -463,7 +463,12 @@
     "approving": "Approving...",
     "approveSuccess": "Student account approved",
     "approveTitle": "Approve account for {{firstName}} {{lastName}}?",
-    "approveDesc": "The student will be able to sign in after approval."
+    "approveDesc": "The student will be able to sign in after approval.",
+    "deleteLabel": "Delete",
+    "deleteTitle": "Delete account for {{firstName}} {{lastName}}?",
+    "deleteDesc": "The account will be permanently deleted from the database. This action cannot be undone.",
+    "deleteSuccess": "Student account deleted",
+    "deleteError": "Error deleting account"
   },
   "trendPage": {
     "title": "Student detail view",

@@ -83,3 +83,14 @@ export function useApproveStudent() {
     },
   });
 }
+
+export function useDeleteStudent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (studentId: number) => studentService.remove(studentId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: qk.studentsPending() });
+      qc.invalidateQueries({ queryKey: qk.students() });
+    },
+  });
+}

@@ -360,6 +360,7 @@ Class | Method | HTTP request | Description
 *SessionApi* | [**sessionList**](docs/SessionApi.md#sessionlist) | **GET** /sessions | 
 *SessionApi* | [**sessionRotate**](docs/SessionApi.md#sessionrotate) | **POST** /sessions/rotate/{id} | 
 *SessionApi* | [**sessionStudent**](docs/SessionApi.md#sessionstudent) | **GET** /sessions/student | 
+*StudentsApi* | [**studentDelete**](docs/StudentsApi.md#studentdelete) | **DELETE** /students/{id} | 
 *StudentsApi* | [**studentFilterOptions**](docs/StudentsApi.md#studentfilteroptions) | **GET** /students/filter-options | 
 *StudentsApi* | [**studentList**](docs/StudentsApi.md#studentlist) | **GET** /students | 
 *StudentsApi* | [**studentMe**](docs/StudentsApi.md#studentme) | **GET** /students/me | 

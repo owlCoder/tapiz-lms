@@ -201,6 +201,22 @@ export class StudentBaseRepository implements IStudentBaseRepository {
     }
   }
 
+  async deleteStudent(id: number): Promise<Result<void>> {
+    try {
+      await this.db.delete(students).where(eq(students.id, id));
+      return Ok(undefined);
+    } catch (err: unknown) {
+      // Postgres foreign_key_violation: student still has related rows (e.g. subject
+      // enrollments) with no ON DELETE CASCADE — surface as a distinct, actionable error
+      // instead of a generic 500. Drizzle wraps the raw pg error in a DrizzleQueryError,
+      // so the pg error code lives on `err.cause`, not on `err` itself.
+      const pgCode = (err as { cause?: { code?: string } })?.cause?.code;
+      if (pgCode === "23503")
+        return ErrCode(MessageCode.STUDENT_STILL_REFERENCED);
+      return Err("Greška pri brisanju studenta", StatusByCode[ErrorCode.INTERNAL]);
+    }
+  }
+
   async updateFaculty(id: number, universityId: number | null, facultyId: number | null): Promise<Result<void>> {
     try {
       await this.db.update(students).set({ universityId, facultyId }).where(eq(students.id, id));

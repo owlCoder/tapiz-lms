@@ -1,30 +1,43 @@
 import { useTranslation } from "react-i18next";
-import { UserCheck } from "@tapizlabs/ui";
+import { UserCheck, Trash } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import type { FMStudentRow } from "./FMStudentTableRow";
 
 interface Props {
   s: FMStudentRow;
   onApprove: (s: FMStudentRow) => void;
+  onDelete: (s: FMStudentRow) => void;
   approving?: boolean;
+  deleting?: boolean;
 }
 
-export function FMPendingStudentTableRow({ s, onApprove, approving }: Props) {
+export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, deleting }: Props) {
   const { t } = useTranslation("admin");
   const smerLabel = s.smer
     ? `${s.smer}${s.indexNumber ? ` · ${s.indexNumber}` : ""}${s.enrollmentYear ? `/${s.enrollmentYear}` : ""}`
     : "—";
 
-  const approveBtn = (
-    <Button
-      variant="outline-success"
-      size="xs"
-      icon={<UserCheck size={12} />}
-      loading={approving}
-      onClick={() => onApprove(s)}
-    >
-      {approving ? t("fm.students.pending.approving") : t("fm.students.pending.approveLabel")}
-    </Button>
+  const actionBtns = (
+    <div className="flex items-center gap-2">
+      <Button
+        variant="outline-success"
+        size="xs"
+        icon={<UserCheck size={12} />}
+        loading={approving}
+        onClick={() => onApprove(s)}
+      >
+        {approving ? t("fm.students.pending.approving") : t("fm.students.pending.approveLabel")}
+      </Button>
+      <Button
+        variant="outline-danger"
+        size="xs"
+        icon={<Trash size={12} />}
+        loading={deleting}
+        onClick={() => onDelete(s)}
+      >
+        {deleting ? t("fm.students.pending.deleting") : t("fm.students.pending.deleteLabel")}
+      </Button>
+    </div>
   );
 
   return (
@@ -35,11 +48,11 @@ export function FMPendingStudentTableRow({ s, onApprove, approving }: Props) {
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{smerLabel}</td>
         <td className="px-4 py-3">
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono tracking-[.1em] text-primary-300 bg-primary-300/10 px-2 py-0.5">
+          <span className="inline-flex items-center gap-1 text-[10px] font-mono tracking-widest text-primary-300 bg-primary-300/10 px-2 py-0.5">
             {t("fm.students.pending.tab").toUpperCase()}
           </span>
         </td>
-        <td className="px-4 py-3">{approveBtn}</td>
+        <td className="px-4 py-3">{actionBtns}</td>
       </tr>
       {/* Mobile card */}
       <tr className="md:hidden border-t border-border">
@@ -52,7 +65,7 @@ export function FMPendingStudentTableRow({ s, onApprove, approving }: Props) {
             </div>
             <span className="text-[10px] font-mono text-primary-300 shrink-0">{t("fm.students.pending.tab").toUpperCase()}</span>
           </div>
-          <div className="mt-2">{approveBtn}</div>
+          <div className="mt-2">{actionBtns}</div>
         </td>
       </tr>
     </>

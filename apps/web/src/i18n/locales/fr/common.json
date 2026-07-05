@@ -225,6 +225,8 @@
     "SHEET_ID_REQUIRED": "L'identifiant de la feuille est requis.",
     "VERSION_ID_REQUIRED": "L'identifiant de version est requis.",
     "SHEET_ROW_ID_REQUIRED": "L'identifiant de la ligne est requis.",
+    "STUDENT_NOT_PENDING": "Le compte étudiant est déjà approuvé et ne peut pas être supprimé de cette façon.",
+    "STUDENT_STILL_REFERENCED": "L'étudiant a des données associées et ne peut pas être supprimé.",
     "ACCOUNT_DEACTIVATED": "Compte désactivé. Contactez un administrateur.",
     "ACCOUNT_PENDING_APPROVAL": "Le compte est en attente d'approbation.",
     "ACCOUNT_ALREADY_APPROVED": "Le compte étudiant est déjà approuvé.",
