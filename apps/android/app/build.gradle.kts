@@ -22,8 +22,8 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 35
-        versionCode = 26
-        versionName = "3.0.17"
+        versionCode = 27
+        versionName = "3.1.0"
 
         // API base URL — INTENTIONALLY pointed at the dev API for the internal test
         // track (forms CRUD, sessions-by-type, QR overlay polish). This build is NOT
