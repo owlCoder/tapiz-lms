@@ -3,13 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "description": "Tapiz serverless microservices monorepo (PDF, Excel, Mail, Storage).",
-  "workspaces": ["pdf", "excel", "mail", "storage"],
+  "workspaces": ["pdf", "excel", "mail", "storage", "mailbox"],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "dev:pdf": "npm run dev -w tapiz-pdf-service",
     "dev:excel": "npm run dev -w tapiz-excel-service",
     "dev:mail": "npm run dev -w tapiz-mail-service",
-    "dev:storage": "npm run dev -w tapiz-storage-service"
+    "dev:storage": "npm run dev -w tapiz-storage-service",
+    "dev:mailbox": "npm run dev -w tapiz-mailbox-service"
   }
 }

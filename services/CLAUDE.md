@@ -1,6 +1,6 @@
 # tapiz-services — Claude Code Rules
 
-Monorepo serverless mikroservisa (npm workspaces): `pdf/`, `excel/`, `mail/`, `storage/`.
+Monorepo serverless mikroservisa (npm workspaces): `pdf/`, `excel/`, `mail/`, `storage/`, `mailbox/`.
 
 * Svaki servis je samostalan Hono app, deploy na Vercel iz svog podfoldera (Root Directory).
 * Edituj samo servis koji zadatak zahteva; ne menjaj zajednički obrazac bez potrebe.
