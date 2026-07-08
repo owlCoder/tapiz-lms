@@ -1,4 +1,4 @@
-import { Book, Check, FormIcon, Mail } from "@tapizlabs/ui";
+import { Book, Check, CheckSquare, FormIcon, Mail } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { Eyebrow } from "../primitives/Eyebrow";
@@ -36,6 +36,15 @@ export function ModulesSection() {
       points: t("modules.docs.points", { returnObjects: true }) as string[],
       href: "/assistant/documents",
       cta: t("modules.docs.cta"),
+    },
+    {
+      icon: <CheckSquare size={22} />,
+      badge: t("modules.knowledge.badge"),
+      title: t("modules.knowledge.title"),
+      description: t("modules.knowledge.description"),
+      points: t("modules.knowledge.points", { returnObjects: true }) as string[],
+      href: "/assistant/knowledge",
+      cta: t("modules.knowledge.cta"),
     },
   ];
 

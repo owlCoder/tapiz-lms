@@ -256,7 +256,7 @@
   "modules": {
     "kicker": "// modulok",
     "headline": "Terjessze ki a platformot az egész intézményre.",
-    "description": "A Mail, a Forms és a Docs a Tapizt nyilvántartásból operációs réteggé alakítja kommunikációhoz, adatgyűjtéshez, dokumentációhoz és intézményi tudáshoz.",
+    "description": "A Mail, a Forms, a Docs és a Knowledge a Tapizt nyilvántartásból operációs réteggé alakítja kommunikációhoz, adatgyűjtéshez, dokumentációhoz és tudásméréshez.",
     "mail": {
       "badge": "TAPIZ MAIL",
       "title": "Olvassa és küldje az egyetemi e-maileket a Tapiz elhagyása nélkül.",
@@ -289,6 +289,17 @@
         "Gyorsabb hozzáférés az intézményi tudáshoz szétszórt fájlok nélkül"
       ],
       "cta": "Docs kipróbálása"
+    },
+    "knowledge": {
+      "badge": "TAPIZ KNOWLEDGE",
+      "title": "Készítsen kvízeket, és kövesse nyomon a gyakorlati tevékenységeket.",
+      "description": "Hozzon létre kérdésbankokat, indítson kvízeket és tudásméréseket, és rögzítse a gyakorlati tevékenységeket — mindezt egy helyen osztályozva és nyomon követve.",
+      "points": [
+        "Újrafelhasználható kérdésbankok kvízekhez és tudásmérésekhez",
+        "Automatikus értékelés azonnali visszajelzéssel a hallgatóknak",
+        "Gyakorlati tevékenységek nyomon követése az írásbeli értékelés mellett"
+      ],
+      "cta": "Knowledge kipróbálása"
     }
   },
   "whyTapiz": {

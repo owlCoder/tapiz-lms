@@ -256,7 +256,7 @@
   "modules": {
     "kicker": "// modules",
     "headline": "Extend the platform across the institution.",
-    "description": "Mail, Forms and Docs turn Tapiz from a record system into an operating layer for communication, data collection, documentation and institutional knowledge.",
+    "description": "Mail, Forms, Docs and Knowledge turn Tapiz from a record system into an operating layer for communication, data collection, documentation and assessment.",
     "mail": {
       "badge": "TAPIZ MAIL",
       "title": "Read and send university email without leaving Tapiz.",
@@ -289,6 +289,17 @@
         "Faster access to institutional knowledge without scattered files"
       ],
       "cta": "Start with Docs"
+    },
+    "knowledge": {
+      "badge": "TAPIZ KNOWLEDGE",
+      "title": "Build quizzes and track practical activities.",
+      "description": "Create question banks, run quizzes and knowledge checks, and record practical activities — all graded and tracked in one place.",
+      "points": [
+        "Reusable question banks for quizzes and knowledge checks",
+        "Automatic grading with instant student feedback",
+        "Practical activity tracking alongside written assessment"
+      ],
+      "cta": "Start with Knowledge"
     }
   },
   "whyTapiz": {

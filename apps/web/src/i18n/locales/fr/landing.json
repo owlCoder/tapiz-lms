@@ -256,7 +256,7 @@
   "modules": {
     "kicker": "// modules",
     "headline": "Étendez la plateforme à toute l’institution.",
-    "description": "Mail, Forms et Docs font de Tapiz une couche opérationnelle pour la communication, la collecte de données, la documentation et la connaissance institutionnelle.",
+    "description": "Mail, Forms, Docs et Knowledge font de Tapiz une couche opérationnelle pour la communication, la collecte de données, la documentation et l'évaluation.",
     "mail": {
       "badge": "TAPIZ MAIL",
       "title": "Lisez et envoyez vos e-mails universitaires sans quitter Tapiz.",
@@ -289,6 +289,17 @@
         "Accès plus rapide au savoir institutionnel sans fichiers dispersés"
       ],
       "cta": "Découvrir Docs"
+    },
+    "knowledge": {
+      "badge": "TAPIZ KNOWLEDGE",
+      "title": "Créez des quiz et suivez les activités pratiques.",
+      "description": "Créez des banques de questions, lancez des quiz et des évaluations de connaissances, et enregistrez les activités pratiques — le tout noté et suivi en un seul endroit.",
+      "points": [
+        "Banques de questions réutilisables pour quiz et évaluations",
+        "Correction automatique avec retour instantané aux étudiants",
+        "Suivi des activités pratiques en complément de l'évaluation écrite"
+      ],
+      "cta": "Découvrir Knowledge"
     }
   },
   "whyTapiz": {
