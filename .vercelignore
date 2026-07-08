@@ -1,0 +1,7 @@
+node_modules
+apps/android
+apps/android-admin
+packages/sdk/android
+.git
+.claude
+*.tsbuildinfo
