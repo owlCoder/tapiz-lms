@@ -414,8 +414,8 @@ html:not(.dark) .lp-page {
   border: 0;
   cursor: pointer;
   background: color-mix(in srgb, var(--color-ink-000) 55%, transparent);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   animation: lpScrimIn .2s ease;
 }
 
