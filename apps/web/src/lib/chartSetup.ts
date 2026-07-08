@@ -1,4 +1,5 @@
-// One-time ChartJS plugin registration run at app boot.
+// One-time ChartJS registration. Imported as a side effect by every chart
+// component so chart.js ships only with the chunks that actually render charts.
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -6,6 +7,9 @@ import {
   BarElement,
   PointElement,
   LineElement,
+  BarController,
+  LineController,
+  DoughnutController,
   Title,
   Tooltip,
   Legend,
@@ -19,6 +23,9 @@ ChartJS.register(
   BarElement,
   PointElement,
   LineElement,
+  BarController,
+  LineController,
+  DoughnutController,
   Title,
   Tooltip,
   Legend,

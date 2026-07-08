@@ -24,10 +24,10 @@ export function AttemptTopBar({
   const lowTime = remaining !== null && remaining < 300;
 
   return (
-    <div className="shrink-0 flex items-center justify-between border-b border-b-[var(--color-border-hi)] bg-[var(--color-ink-200)] px-6 py-3">
+    <div className="shrink-0 flex items-center justify-between border-b border-b-border-hi bg-ink-200 px-6 py-3">
       <div>
-        <p className="text-sm font-semibold font-[var(--font-display)] text-[var(--color-txt-1)]">{title}</p>
-        <p className="text-xs text-[var(--color-txt-4)]">{t("attempt.answered", { answered, total })}</p>
+        <p className="text-sm font-semibold font-[var(--font-display)] text-txt-1">{title}</p>
+        <p className="text-xs text-txt-4">{t("attempt.answered", { answered, total })}</p>
       </div>
 
       <div className="flex items-center gap-4">
@@ -35,8 +35,8 @@ export function AttemptTopBar({
           <div
             className={`flex items-center gap-1.5 border px-3 py-1.5 ${
               lowTime
-                ? "border-[var(--color-warn)] bg-[rgba(255,122,77,0.1)] text-[var(--color-warn)]"
-                : "border-[var(--color-border-hi)] bg-[var(--color-ink-300)] text-[var(--color-txt-2)]"
+                ? "border-warn bg-[rgba(255,122,77,0.1)] text-warn"
+                : "border-border-hi bg-ink-300 text-txt-2"
             }`}
           >
             <Icon.Clock size={13} />

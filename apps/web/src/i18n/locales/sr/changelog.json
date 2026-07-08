@@ -1,4 +1,9 @@
 {
+  "v26_7_8_mail_feature": "Nova funkcija Pošta — povežite svoj univerzitetski (ili Gmail/Outlook) imejl nalog i čitajte i šaljite poruke direktno iz Tapiz-a, bez posebne aplikacije.",
+  "v26_7_8_mail_assistant_access": "Pošta je sada dostupna i predmetnim asistentima, ne samo studentima.",
+  "v26_7_8_mail_attachments": "Pošta sada podržava slanje i prijem priloga.",
+  "v26_7_8_mail_reply_quote": "Odgovaranje na poruku ili prosleđivanje sada citira tekst originalne poruke.",
+  "v26_7_8_mail_sync_fix": "Ispravljen problem gde klik na Osveži u Pošti nije povlačio nove poruke.",
   "v26_6_20_invoice_icon": "Fakture sada imaju zasebnu ikonicu u meniju i na stranici (umesto generičke).",
   "v26_6_20_license_institution_name": "Lista licenci prikazuje pun naziv institucije umesto „Fakultet #1“.",
   "v26_6_20_license_details": "Nova akcija „Detalji“ u listi licenci — pregled kome je i za koju instituciju licenca izdata.",

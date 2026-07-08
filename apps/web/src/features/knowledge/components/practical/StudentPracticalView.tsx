@@ -35,23 +35,23 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
         return (
           <div key={activity.id}>
             <div
-              className="cursor-pointer border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-4 py-3"
+              className="cursor-pointer border border-border-hi bg-ink-300 px-4 py-3"
               onClick={() => setOpenId(expanded ? null : activity.id)}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="mb-1 flex items-center gap-2">
-                    <p className="text-sm font-semibold text-[var(--color-txt-1)]">{activity.title}</p>
-                    <span className="border border-[var(--color-border-hi)] bg-[var(--color-ink-400)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-txt-3)]">
+                    <p className="text-sm font-semibold text-txt-1">{activity.title}</p>
+                    <span className="border border-border-hi bg-ink-400 px-1.5 py-0.5 font-mono text-[10px] text-txt-3">
                       {activity.activityType}
                     </span>
                     {openUploads && (
-                      <span className="border border-[var(--color-good)] bg-[rgba(77,214,163,0.1)] px-1.5 py-0.5 text-[10px] text-[var(--color-good)]">
+                      <span className="border border-good bg-[rgba(77,214,163,0.1)] px-1.5 py-0.5 text-[10px] text-good">
                         Upload otvoren
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs text-[var(--color-txt-4)]">
+                  <div className="flex flex-wrap gap-3 text-xs text-txt-4">
                     <span>
                       Upload: {formatDate(activity.uploadsOpenAt)} - {formatDate(activity.uploadsCloseAt)}
                     </span>
@@ -60,7 +60,7 @@ export function StudentPracticalView({ subjectId }: StudentPracticalViewProps) {
                 </div>
                 <Icon.ChevronDown
                   size={14}
-                  className={`text-[var(--color-txt-4)] transition-transform duration-150 ${
+                  className={`text-txt-4 transition-transform duration-150 ${
                     expanded ? "rotate-180" : "rotate-0"
                   }`}
                 />

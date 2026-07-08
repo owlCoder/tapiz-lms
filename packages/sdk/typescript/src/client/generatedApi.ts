@@ -8,6 +8,7 @@ import { DraftsApi } from "../generated/api/drafts-api";
 import { InstitutionsApi } from "../generated/api/institutions-api";
 import { LicenseAdminApi } from "../generated/api/license-admin-api";
 import { LicenseApi } from "../generated/api/license-api";
+import { MailboxApi } from "../generated/api/mailbox-api";
 import { NewsApi } from "../generated/api/news-api";
 import { NotificationsApi } from "../generated/api/notifications-api";
 import { OauthApi } from "../generated/api/oauth-api";
@@ -52,3 +53,4 @@ export const planAdminApi = /* @__PURE__ */ new PlanAdminApi(undefined, "", apiC
 export const licenseAdminApi = /* @__PURE__ */ new LicenseAdminApi(undefined, "", apiClient);
 export const adminUserApi = /* @__PURE__ */ new AdminUserApi(undefined, "", apiClient);
 export const systemApi = /* @__PURE__ */ new SystemApi(undefined, "", apiClient);
+export const mailboxApi = /* @__PURE__ */ new MailboxApi(undefined, "", apiClient);

@@ -1,0 +1,109 @@
+{
+  "page": {
+    "title": "Pošta",
+    "subtitle": "Povežite svoj imejl nalog i čitajte/šaljite poruke direktno iz Tapiz-a.",
+    "info": "Kada otvorite tab pošte, klikom na Osveži se sinhronizuju nove poruke sa servera — nema automatskog osvežavanja u pozadini."
+  },
+  "empty": {
+    "title": "Nemate povezan nalog",
+    "description": "Povežite svoj univerzitetski, Gmail, Outlook ili drugi imejl nalog da biste počeli."
+  },
+  "accounts": {
+    "title": "Nalozi",
+    "add": "Dodaj nalog",
+    "empty": "Nema povezanih naloga.",
+    "remove": "Ukloni",
+    "reauthNeeded": "Potrebna ponovna prijava",
+    "deleteTitle": "Ukloni nalog",
+    "deleteDescription": "Da li ste sigurni da želite da uklonite ovaj imejl nalog? Ova radnja se ne može poništiti."
+  },
+  "folders": {
+    "title": "Folderi",
+    "empty": "Nema foldera.",
+    "selectPrompt": "Izaberite folder da biste videli poruke."
+  },
+  "messages": {
+    "title": "Poruke",
+    "sync": "Osveži",
+    "emptyTitle": "Nema poruka",
+    "emptyDescription": "Ovaj folder je prazan ili još nije sinhronizovan.",
+    "noSubject": "(bez naslova)",
+    "selectedCount": "Izabrano: {{count}}",
+    "bulkDelete": "Obriši",
+    "bulkDeleteForever": "Obriši trajno",
+    "bulkDeleteForeverTitle": "Trajno obriši poruke",
+    "bulkDeleteForeverDescription": "Da li ste sigurni da želite trajno da obrišete {{count}} poruka(e)? Ova radnja se ne može poništiti."
+  },
+  "detail": {
+    "emptyTitle": "Izaberite poruku",
+    "emptyDescription": "Izaberite poruku iz liste da biste videli sadržaj.",
+    "reply": "Odgovori",
+    "forward": "Prosledi",
+    "delete": "Obriši",
+    "deleteForever": "Obriši trajno",
+    "deleteForeverTitle": "Trajno obriši poruku",
+    "deleteForeverDescription": "Da li ste sigurni da želite trajno da obrišete ovu poruku? Ova radnja se ne može poništiti.",
+    "attachments": "Prilozi"
+  },
+  "compose": {
+    "new": "Nova poruka",
+    "title": "Nova poruka",
+    "toLabel": "Prima",
+    "toPlaceholder": "adresa@primer.com, druga@primer.com",
+    "ccLabel": "CC",
+    "ccPlaceholder": "opciono",
+    "subjectLabel": "Naslov",
+    "bodyLabel": "Poruka",
+    "attachmentsLabel": "Prilozi",
+    "attachFile": "Dodaj prilog",
+    "removeAttachment": "Ukloni prilog",
+    "cancel": "Otkaži",
+    "send": "Pošalji",
+    "sending": "Slanje...",
+    "close": "Zatvori",
+    "sentTitle": "Poruka poslata",
+    "sentDescription": "Vaša poruka je uspešno poslata.",
+    "wrote": "je napisao/la",
+    "errors": {
+      "toRequired": "Unesite bar jednog primaoca.",
+      "subjectRequired": "Naslov je obavezan.",
+      "bodyRequired": "Poruka je obavezna.",
+      "sendError": "Greška pri slanju poruke."
+    }
+  },
+  "addAccount": {
+    "title": "Dodaj imejl nalog",
+    "subtitle": "Povežite univerzitetski, Gmail, Outlook ili proizvoljni IMAP/SMTP nalog.",
+    "privacyNotice": "Vaša lozinka je šifrovana i bezbedno čuvana, vezana isključivo za vaš Tapiz LMS nalog. Niko drugi — ni drugi korisnici, ni Tapiz osoblje — nema pristup vašoj lozinci ni vašoj pošti.",
+    "presetLabel": "Provajder",
+    "presetPlaceholder": "Izaberite provajdera...",
+    "emailLabel": "Imejl adresa",
+    "displayNameLabel": "Prikazano ime",
+    "usernameLabel": "Korisničko ime",
+    "imapHostLabel": "IMAP server",
+    "imapPortLabel": "IMAP port",
+    "smtpHostLabel": "SMTP server",
+    "smtpPortLabel": "SMTP port",
+    "passwordLabel": "Lozinka",
+    "smtpPasswordLabel": "SMTP lozinka",
+    "smtpPasswordPlaceholder": "Ostavite prazno da koristite istu lozinku",
+    "testConnection": "Testiraj konekciju",
+    "testing": "Testiranje...",
+    "imapStatus": "IMAP: {{status}}",
+    "smtpStatus": "SMTP: {{status}}",
+    "ok": "uspešno",
+    "failed": "neuspešno",
+    "save": "Sačuvaj",
+    "saving": "Čuvanje...",
+    "cancel": "Otkaži",
+    "errors": {
+      "emailRequired": "Imejl adresa je obavezna.",
+      "hostRequired": "IMAP i SMTP server su obavezni.",
+      "usernameRequired": "Korisničko ime je obavezno.",
+      "passwordRequired": "Lozinka je obavezna.",
+      "testFailed": "Konekcija nije uspela. Proverite podatke i pokušajte ponovo.",
+      "testRequired": "Testirajte konekciju pre čuvanja naloga.",
+      "createError": "Greška pri dodavanju naloga."
+    }
+  }
+}

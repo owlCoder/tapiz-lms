@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import type { ApiSuccessBody } from "@tapizlabs/sdk/contracts";
 import { qk } from "../../../shared/queryKeys";
 import { attendanceService } from "@tapizlabs/sdk/attendance";
+import { useApiError } from "../../../shared/hooks/useApiError";
 
 interface UseAttendancePageActionsParams {
   subjectId: number | null;
@@ -13,6 +14,7 @@ interface UseAttendancePageActionsParams {
 
 export function useAttendancePageActions({ subjectId, t, showToast, resolveApiSuccess }: UseAttendancePageActionsParams) {
   const queryClient = useQueryClient();
+  const { resolveApiError } = useApiError();
 
   const invalidateAttendances = () => {
     if (!subjectId) return;
@@ -28,8 +30,7 @@ export function useAttendancePageActions({ subjectId, t, showToast, resolveApiSu
       invalidateAttendances();
       showToast(t("toasts.added"), true);
     } catch (error: unknown) {
-      const axiosError = error as import("axios").AxiosError<{ message?: string }>;
-      showToast(axiosError.response?.data?.message ?? t("toasts.addError"), false);
+      showToast(resolveApiError(error, t("toasts.addError")), false);
     }
   };
 
@@ -40,8 +41,7 @@ export function useAttendancePageActions({ subjectId, t, showToast, resolveApiSu
       invalidateAttendances();
       showToast(resolveApiSuccess(response.data, t("toasts.added")), true);
     } catch (error: unknown) {
-      const axiosError = error as import("axios").AxiosError<{ message?: string }>;
-      showToast(axiosError.response?.data?.message ?? t("toasts.bulkAddError"), false);
+      showToast(resolveApiError(error, t("toasts.bulkAddError")), false);
     }
   };
 

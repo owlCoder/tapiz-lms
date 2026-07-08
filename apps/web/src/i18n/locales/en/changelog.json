@@ -1,4 +1,9 @@
 {
+  "v26_7_8_mail_feature": "New Mail feature — connect your university (or Gmail/Outlook) email account and read and send messages directly from Tapiz, no separate app required.",
+  "v26_7_8_mail_assistant_access": "Mail is now also available to teaching assistants, not just students.",
+  "v26_7_8_mail_attachments": "Mail now supports sending and receiving file attachments.",
+  "v26_7_8_mail_reply_quote": "Replying to or forwarding a message now quotes the original message text.",
+  "v26_7_8_mail_sync_fix": "Fixed an issue where clicking Sync in Mail would not fetch new messages.",
   "v26_6_20_invoice_icon": "Invoices now have a dedicated icon in the menu and on the page (instead of a generic one).",
   "v26_6_20_license_institution_name": "The license list shows the full institution name instead of \"Faculty #1\".",
   "v26_6_20_license_details": "New \"Details\" action in the license list — see who and which institution a license was issued for.",

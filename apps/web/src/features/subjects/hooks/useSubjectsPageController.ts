@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { qk } from "../../../shared/queryKeys";
 import type { Subject } from "../../../shared/models/Subject";
 import type { StudentSubject } from "../../../shared/models/StudentSubject";
@@ -10,6 +9,7 @@ import { useApiSuccess } from "../../../shared/hooks/useApiSuccess";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { subjectService } from "@tapizlabs/sdk/subjects";
 import { mapWithConcurrency } from "../../../utils/concurrency";
+import { useApiError } from "../../../shared/hooks/useApiError";
 import type { AvailableFilters, PanelTab, SubjectTab } from "../types";
 import { useSubjectForm } from "./useSubjectForm";
 import {
@@ -26,17 +26,12 @@ import {
 const STUDENTS_PER_PAGE = 10;
 const EMPTY_AVAILABLE_FILTERS: AvailableFilters = { smer: "", enrollmentYear: "", search: "" };
 
-type ApiMessageError = AxiosError<{ message?: string }>;
-
-function getErrorMessage(error: unknown, fallback: string) {
-  return (error as ApiMessageError).response?.data?.message ?? fallback;
-}
-
 export function useSubjectsPageController() {
   const { t } = useTranslation("subjects");
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const { resolveApiSuccess } = useApiSuccess();
+  const { resolveApiError } = useApiError();
   const form = useSubjectForm();
   const { data: rawSubjects = [], isLoading } = useMySubjects();
   const { data: inactiveSubjects = [] } = useInactiveSubjects();
@@ -110,7 +105,7 @@ export function useSubjectsPageController() {
         setConfirmActivate(null);
       },
       onError: (error) => {
-        showToast(getErrorMessage(error, t("toasts.activateError")), false);
+        showToast(resolveApiError(error, t("toasts.activateError")), false);
         setConfirmActivate(null);
       },
     });
@@ -125,7 +120,7 @@ export function useSubjectsPageController() {
         setConfirmDeactivate(null);
       },
       onError: (error) => {
-        showToast(getErrorMessage(error, t("toasts.deactivateError")), false);
+        showToast(resolveApiError(error, t("toasts.deactivateError")), false);
         setConfirmDeactivate(null);
       },
     });
@@ -139,7 +134,7 @@ export function useSubjectsPageController() {
         showToast(t("toasts.studentEnrolled"), true);
         invalidateAvailableStudents();
       },
-      onError: (error) => showToast(getErrorMessage(error, t("toasts.bulkEnrollError")), false),
+      onError: (error) => showToast(resolveApiError(error, t("toasts.bulkEnrollError")), false),
       onSettled: () => setEnrollLoading(null),
     });
   };
@@ -153,7 +148,7 @@ export function useSubjectsPageController() {
       invalidateAvailableStudents();
       showToast(resolveApiSuccess(response.data, t("toasts.bulkEnrolled", { defaultValue: "" })), true);
     } catch (error) {
-      showToast(getErrorMessage(error, t("toasts.bulkEnrollError")), false);
+      showToast(resolveApiError(error, t("toasts.bulkEnrollError")), false);
     } finally {
       setBatchEnrollLoading(false);
     }
@@ -168,7 +163,7 @@ export function useSubjectsPageController() {
         invalidateAvailableStudents();
         showToast(t("toasts.studentUnenrolled"), true);
       },
-      onError: (error) => showToast(getErrorMessage(error, t("toasts.bulkUnenrollError")), false),
+      onError: (error) => showToast(resolveApiError(error, t("toasts.bulkUnenrollError")), false),
       onSettled: () => setEnrollLoading(null),
     });
   };

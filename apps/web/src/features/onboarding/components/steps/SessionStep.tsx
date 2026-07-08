@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { sessionService } from "../../../../features/attendance";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import { ChevronRight } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 
@@ -12,6 +13,7 @@ interface SessionStepProps {
 
 export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps) {
   const { t } = useTranslation("onboarding");
+  const { resolveApiError } = useApiError();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -22,8 +24,7 @@ export function SessionStep({ subjectId, subjectName, onNext }: SessionStepProps
       const res = await sessionService.generate(subjectId, 1, "Računarske vežbe");
       onNext(res.data.sessionId);
     } catch (e: unknown) {
-      const ax = e as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? t("session.errorDefault"));
+      setError(resolveApiError(e, t("session.errorDefault")));
     } finally {
       setLoading(false);
     }

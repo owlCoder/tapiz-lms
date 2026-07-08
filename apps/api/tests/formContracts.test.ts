@@ -535,15 +535,26 @@ test("formUnshare: a successful unshare returns the preserved Serbian message as
 
 // ── Client targeting ──────────────────────────────────────────────────────────
 
-test("formContractManifest: exactly 1 route targets android (formListOpenForSubject; the other 3 student routes are excluded for dynamic-answer Kotlin codegen limitations)", async () => {
+test("formContractManifest: android targets are formListOpenForSubject (student) + 6 assistant CRUD/stats routes (the other 3 student routes stay excluded for dynamic-answer Kotlin codegen limitations)", async () => {
   const { formContractManifest } = await import("../src/Presentation/contracts/form/formContracts");
 
   const androidRoutes = formContractManifest.routes.filter((c) => c.clientTargets.includes("android"));
 
-  assert.equal(androidRoutes.length, 1);
-  assert.deepEqual(androidRoutes.map((c) => c.operationId), ["formListOpenForSubject"]);
+  assert.deepEqual(
+    androidRoutes.map((c) => c.operationId).sort(),
+    [
+      "formCreate",
+      "formDelete",
+      "formGetForAssistant",
+      "formGetResponseStats",
+      "formListForAssistant",
+      "formListOpenForSubject",
+      "formUpdate",
+    ],
+  );
   for (const route of androidRoutes) {
-    assert.deepEqual(route.security, { type: "bearer", roles: ["student"] });
+    const expectedRole = route.operationId === "formListOpenForSubject" ? "student" : "assistant";
+    assert.deepEqual(route.security, { type: "bearer", roles: [expectedRole] });
   }
 });
 

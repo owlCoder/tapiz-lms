@@ -3,7 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import type { AuthUser } from "../models/auth/AuthUser";
 import { storedAuthUserSchema } from "../models/auth/authUserSchema";
 import type { UserRole } from "../types/UserRole";
-import { AuthContext } from "../features/auth";
+import { AuthContext } from "../features/auth/hooks/useAuth";
 
 interface JwtClaims {
   sub: number;

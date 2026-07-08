@@ -25,13 +25,13 @@ export function PostAttachmentList({ attachments, onDownload, onDelete, deleting
       {attachments.map((att) => (
         <div
           key={att.id}
-          className="flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-ink-300)] px-2.5 py-1.5"
+          className="flex items-center gap-2 border border-border bg-ink-300 px-2.5 py-1.5"
         >
-          <Icon.FileText size={13} className="shrink-0 text-[var(--color-primary-300)]" />
-          <span className="flex-1 truncate text-xs text-[var(--color-txt-2)]">
+          <Icon.FileText size={13} className="shrink-0 text-primary-300" />
+          <span className="flex-1 truncate text-xs text-txt-2">
             {att.fileName}
           </span>
-          <span className="shrink-0 text-[10px] text-[var(--color-txt-4)]">
+          <span className="shrink-0 text-[10px] text-txt-4">
             {formatSize(att.size)}
           </span>
           <div className="flex items-center gap-1 shrink-0">

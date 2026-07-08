@@ -8,6 +8,7 @@ import { X, Check, User, Mail, Hash } from "@tapizlabs/ui";
 import { useUpdateStudentProfile, useUpdateAssistantProfile } from "../hooks/useProfileQueries";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { profileStudentSchema, profileAssistantSchema, type ProfileStudentFields, type ProfileAssistantFields } from "../schemas/settingsSchemas";
+import { useApiError } from "../../../shared/hooks/useApiError";
 
 const labelStyle = {
   display: "block",
@@ -51,6 +52,7 @@ interface Props {
 
 function AssistantProfileForm({ initialFirstName, initialLastName, initialEmail, onBack, onSuccess }: Omit<Props, "isAssistant" | "initialGrupa">) {
   const { t } = useNamespace('settings');
+  const { resolveApiError } = useApiError();
   const [serverError, setServerError] = useState<string | null>(null);
   const updateAssistant = useUpdateAssistantProfile();
 
@@ -65,8 +67,7 @@ function AssistantProfileForm({ initialFirstName, initialLastName, initialEmail,
       await updateAssistant.mutateAsync({ firstName: data.firstName.trim(), lastName: data.lastName.trim(), email: data.email?.trim() || undefined });
       onSuccess();
     } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setServerError(ax.response?.data?.message ?? t("profile.errors.updateError"));
+      setServerError(resolveApiError(err, t("profile.errors.updateError")));
     }
   };
 
@@ -101,6 +102,7 @@ function AssistantProfileForm({ initialFirstName, initialLastName, initialEmail,
 
 function StudentProfileForm({ initialFirstName, initialLastName, initialGrupa, onBack, onSuccess }: Omit<Props, "isAssistant" | "initialEmail">) {
   const { t } = useNamespace('settings');
+  const { resolveApiError } = useApiError();
   const [serverError, setServerError] = useState<string | null>(null);
   const updateStudent = useUpdateStudentProfile();
 
@@ -116,8 +118,7 @@ function StudentProfileForm({ initialFirstName, initialLastName, initialGrupa, o
       await updateStudent.mutateAsync({ firstName: data.firstName.trim(), lastName: data.lastName.trim(), grupa: grupaNum });
       onSuccess();
     } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setServerError(ax.response?.data?.message ?? t("profile.errors.updateError"));
+      setServerError(resolveApiError(err, t("profile.errors.updateError")));
     }
   };
 

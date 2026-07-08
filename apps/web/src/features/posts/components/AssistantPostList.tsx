@@ -8,11 +8,11 @@ import * as Icon from "@tapizlabs/ui";
 import {
   AssistantPostRow,
   PAGE_SIZE,
-  PostsEmptyState,
   PostsHeader,
   type AssistantPostListProps,
   useAssistantPostListManager,
 } from "./assistant-post-list";
+import { PostsEmptyState } from "./post-list/PostsEmptyState";
 
 export function AssistantPostList({ subjectId }: AssistantPostListProps) {
   const { t } = useTranslation("subjects");
@@ -43,7 +43,7 @@ export function AssistantPostList({ subjectId }: AssistantPostListProps) {
       </DeferredPanel>
 
       {manager.listPending && <SkeletonPostList count={PAGE_SIZE} />}
-      {!manager.isLoading && manager.posts.length === 0 && <PostsEmptyState />}
+      {!manager.isLoading && manager.posts.length === 0 && <PostsEmptyState isAssistant />}
 
       {manager.posts.length > 0 && (
         <div

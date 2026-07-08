@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../../features/auth";
+import { useAuth } from "../../features/auth/hooks/useAuth";
 import { roleHome } from "../../utils/roleHome";
 
 interface PublicOnlyRouteProps {

@@ -21,7 +21,7 @@ const menuStyle: React.CSSProperties = {
   boxShadow: "0 16px 48px -8px rgba(0,0,0,0.45)",
 };
 
-const itemBase = "w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-colors duration-100 disabled:opacity-40 disabled:cursor-not-allowed border-l-2 border-transparent hover:border-[var(--color-primary-300)] hover:text-[var(--color-txt-1)]";
+const itemBase = "w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-colors duration-100 disabled:opacity-40 disabled:cursor-not-allowed border-l-2 border-transparent hover:border-primary-300 hover:text-txt-1";
 
 export function ExportDropdown({
   onExcelExport, onPdfExport, onBulkImport, onTransfer, onHistory,

@@ -52,6 +52,8 @@ import type { IPlanDefinitionService } from "../../Domain/services/plan/IPlanDef
 import { PlanDefinitionService } from "../../Application/services/plan/PlanDefinitionService";
 import type { IInvoiceService } from "../../Domain/services/billing/IInvoiceService";
 import { buildBillingServices } from "./services/buildBillingServices";
+import type { IMailboxServiceClient } from "../../Domain/ports/IMailboxServiceClient";
+import { HttpMailboxServiceClient } from "../mailbox/HttpMailboxServiceClient";
 
 export interface AppServices {
   logger:                  ILogger;
@@ -93,6 +95,7 @@ export interface AppServices {
   licenseService:          ILicenseService;
   planDefinitionService:   IPlanDefinitionService;
   invoiceService:          IInvoiceService;
+  mailboxClient:           IMailboxServiceClient;
 }
 
 export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger()): AppServices {
@@ -103,6 +106,10 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
   const storageService = new HttpFileStorageService({
     baseUrl: process.env.STORAGE_SERVICE_URL    ?? "",
     secret:  process.env.STORAGE_SERVICE_SECRET ?? "",
+  });
+  const mailboxClient = new HttpMailboxServiceClient({
+    baseUrl: process.env.MAILBOX_SERVICE_URL    ?? "",
+    secret:  process.env.MAILBOX_SERVICE_SECRET ?? "",
   });
   const planDefinitionService = new PlanDefinitionService(r.planDefinitionRepo);
   const auth = buildAuthServices(r, logger, emailService);
@@ -131,5 +138,6 @@ export function buildServices(r: AppRepositories, logger: ILogger = getAppLogger
     licenseService,
     planDefinitionService,
     ...billing,
+    mailboxClient,
   };
 }

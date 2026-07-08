@@ -8,6 +8,7 @@ import { FormError } from "@tapizlabs/ui";
 import { X, Check, LockIcon } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { passwordChangeSchema, type PasswordChangeFields } from "../schemas/settingsSchemas";
+import { useApiError } from "../../../shared/hooks/useApiError";
 
 const fieldStyle = {
   display: "block",
@@ -44,6 +45,7 @@ interface PasswordFormProps {
 
 export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
   const { t } = useNamespace('settings');
+  const { resolveApiError } = useApiError();
   const [serverError, setServerError] = useState<string | null>(null);
 
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm<PasswordChangeFields>({
@@ -58,8 +60,7 @@ export function PasswordChangeForm({ onBack, isAssistant }: PasswordFormProps) {
       reset();
       onBack();
     } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setServerError(ax.response?.data?.message ?? t("password.errors.changeError"));
+      setServerError(resolveApiError(err, t("password.errors.changeError")));
     }
   };
 

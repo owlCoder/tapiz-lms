@@ -1,7 +1,7 @@
 // Server-side maintenance mode — state is stored in Valkey (via REST API),
 // polled every 10 s so all clients reflect the real server state.
 import { useState, useEffect, useCallback, ReactNode } from "react";
-import { Ctx } from "../features/dashboard";
+import { Ctx } from "../features/dashboard/hooks/useMaintenance";
 import { systemService } from "@tapizlabs/sdk/system";
 
 const POLL_INTERVAL_MS = 10_000;

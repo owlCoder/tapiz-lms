@@ -43,6 +43,10 @@ vi.mock("../../../shared/components/ui/skeleton/StudentsTrendSkeleton", () => ({
   SkeletonStudentsTrendPage: () => <div>loading</div>,
 }));
 
+vi.mock("../../../features/plan", () => ({
+  PlanGate: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}));
+
 
 vi.mock("../../../features/students", () => ({
   useStudents: () => ({

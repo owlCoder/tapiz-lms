@@ -3,7 +3,7 @@ export { AssistantPostList } from "./AssistantPostList";
 export { PostAttachmentList } from "./PostAttachmentList";
 export { PostDetailModal } from "./PostDetailModal";
 export { PostEditor } from "./PostEditor";
-export { AssistantPostRow, PostsEmptyState, PostsHeader, useAssistantPostListManager, PAGE_SIZE, timeAgo } from "./assistant-post-list";
+export { AssistantPostRow, PostsHeader, useAssistantPostListManager, PAGE_SIZE, timeAgo } from "./assistant-post-list";
 export type { AssistantPostListProps, AssistantPostRowProps } from "./assistant-post-list";
 export { PostCard, PostCardContent, PostCardFooter, PostCardHeader } from "./post-card";
 export type { PostCardProps } from "./post-card";

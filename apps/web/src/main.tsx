@@ -7,7 +7,6 @@ import App from "./App";
 import { AppProviders } from "./app/providers";
 import { initTelemetry } from "./lib/telemetry";
 import "./index.css";
-import("./lib/chartSetup");
 
 // Install error telemetry before the React tree renders so uncaught browser
 // errors and unhandled rejections are captured from the start.

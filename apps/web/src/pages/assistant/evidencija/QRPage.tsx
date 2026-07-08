@@ -17,10 +17,12 @@ import { RollingQRCard } from "../../../features/attendance";
 import { SESSION_TYPES, type SessionType } from "../../../shared/models/Session";
 import { InfoBanner } from "@tapizlabs/ui";
 import { useMySubjects } from "../../../features/subjects";
+import { useApiError } from "../../../shared/hooks/useApiError";
 
 export default function QRPage() {
   const { t } = useTranslation("attendance");
   const qc = useQueryClient();
+  const { resolveApiError } = useApiError();
   const [subjectId, setSubjectId]         = useState<number | null>(null);
   const [sessionNumber, setSessionNumber] = useState("");
   const [sessionType, setSessionType]     = useState<SessionType>("Računarske vežbe");
@@ -55,8 +57,7 @@ export default function QRPage() {
       qc.invalidateQueries({ queryKey: qk.sessions(effectiveSubjectId) });
       qc.invalidateQueries({ queryKey: qk.sessionsActive(effectiveSubjectId) });
     } catch (e: unknown) {
-      const err = e as import("axios").AxiosError<{ message?: string }>;
-      setError(err.response?.data?.message ?? t("qr.page.errGenerate"));
+      setError(resolveApiError(e, t("qr.page.errGenerate")));
     } finally { setLoading(false); }
   };
 

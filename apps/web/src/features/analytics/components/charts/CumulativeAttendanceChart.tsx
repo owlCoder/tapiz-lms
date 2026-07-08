@@ -1,12 +1,11 @@
 // Line chart showing cumulative attendance totals across sessions.
 import { useRef, useEffect } from "react";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
-import { Chart, registerables } from "chart.js";
+import { Chart } from "chart.js";
+import "../../../../lib/chartSetup";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { Info } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
-
-Chart.register(...registerables);
 
 export function CumulativeAttendanceChart({ stats }: { stats: AttendanceStats }) {
   const { t } = useNamespace('analytics');

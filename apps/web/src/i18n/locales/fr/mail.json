@@ -1,0 +1,109 @@
+{
+  "page": {
+    "title": "Messagerie",
+    "subtitle": "Connectez votre compte email et lisez/envoyez des messages directement depuis Tapiz.",
+    "info": "Lorsque vous ouvrez l'onglet messagerie, cliquer sur Synchroniser récupère les nouveaux messages du serveur — il n'y a pas d'actualisation automatique en arrière-plan."
+  },
+  "empty": {
+    "title": "Aucun compte connecté",
+    "description": "Connectez votre compte universitaire, Gmail, Outlook ou autre pour commencer."
+  },
+  "accounts": {
+    "title": "Comptes",
+    "add": "Ajouter un compte",
+    "empty": "Aucun compte connecté.",
+    "remove": "Supprimer",
+    "reauthNeeded": "Ré-authentification requise",
+    "deleteTitle": "Supprimer le compte",
+    "deleteDescription": "Êtes-vous sûr de vouloir supprimer ce compte email ? Cette action est irréversible."
+  },
+  "folders": {
+    "title": "Dossiers",
+    "empty": "Aucun dossier.",
+    "selectPrompt": "Sélectionnez un dossier pour voir les messages."
+  },
+  "messages": {
+    "title": "Messages",
+    "sync": "Synchroniser",
+    "emptyTitle": "Aucun message",
+    "emptyDescription": "Ce dossier est vide ou n'a pas encore été synchronisé.",
+    "noSubject": "(sans objet)",
+    "selectedCount": "{{count}} sélectionné(s)",
+    "bulkDelete": "Supprimer",
+    "bulkDeleteForever": "Supprimer définitivement",
+    "bulkDeleteForeverTitle": "Supprimer définitivement les messages",
+    "bulkDeleteForeverDescription": "Êtes-vous sûr de vouloir supprimer définitivement {{count}} message(s) ? Cette action est irréversible."
+  },
+  "detail": {
+    "emptyTitle": "Sélectionnez un message",
+    "emptyDescription": "Choisissez un message dans la liste pour voir son contenu.",
+    "reply": "Répondre",
+    "forward": "Transférer",
+    "delete": "Supprimer",
+    "deleteForever": "Supprimer définitivement",
+    "deleteForeverTitle": "Supprimer définitivement le message",
+    "deleteForeverDescription": "Êtes-vous sûr de vouloir supprimer définitivement ce message ? Cette action est irréversible.",
+    "attachments": "Pièces jointes"
+  },
+  "compose": {
+    "new": "Nouveau message",
+    "title": "Nouveau message",
+    "toLabel": "À",
+    "toPlaceholder": "adresse@exemple.com, autre@exemple.com",
+    "ccLabel": "CC",
+    "ccPlaceholder": "optionnel",
+    "subjectLabel": "Objet",
+    "bodyLabel": "Message",
+    "attachmentsLabel": "Pièces jointes",
+    "attachFile": "Joindre un fichier",
+    "removeAttachment": "Supprimer la pièce jointe",
+    "cancel": "Annuler",
+    "send": "Envoyer",
+    "sending": "Envoi...",
+    "close": "Fermer",
+    "sentTitle": "Message envoyé",
+    "sentDescription": "Votre message a été envoyé avec succès.",
+    "wrote": "a écrit",
+    "errors": {
+      "toRequired": "Saisissez au moins un destinataire.",
+      "subjectRequired": "L'objet est requis.",
+      "bodyRequired": "Le contenu du message est requis.",
+      "sendError": "Échec de l'envoi du message."
+    }
+  },
+  "addAccount": {
+    "title": "Ajouter un compte email",
+    "subtitle": "Connectez votre compte universitaire, Gmail, Outlook ou IMAP/SMTP personnalisé.",
+    "privacyNotice": "Votre mot de passe est chiffré et stocké en toute sécurité, lié uniquement à votre compte Tapiz LMS. Personne d'autre — ni les autres utilisateurs, ni le personnel de Tapiz — n'a accès à votre mot de passe ni à vos emails.",
+    "presetLabel": "Fournisseur",
+    "presetPlaceholder": "Sélectionnez un fournisseur...",
+    "emailLabel": "Adresse email",
+    "displayNameLabel": "Nom affiché",
+    "usernameLabel": "Nom d'utilisateur",
+    "imapHostLabel": "Serveur IMAP",
+    "imapPortLabel": "Port IMAP",
+    "smtpHostLabel": "Serveur SMTP",
+    "smtpPortLabel": "Port SMTP",
+    "passwordLabel": "Mot de passe",
+    "smtpPasswordLabel": "Mot de passe SMTP",
+    "smtpPasswordPlaceholder": "Laissez vide pour utiliser le même mot de passe",
+    "testConnection": "Tester la connexion",
+    "testing": "Test en cours...",
+    "imapStatus": "IMAP : {{status}}",
+    "smtpStatus": "SMTP : {{status}}",
+    "ok": "réussi",
+    "failed": "échoué",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "cancel": "Annuler",
+    "errors": {
+      "emailRequired": "L'adresse email est requise.",
+      "hostRequired": "Les serveurs IMAP et SMTP sont requis.",
+      "usernameRequired": "Le nom d'utilisateur est requis.",
+      "passwordRequired": "Le mot de passe est requis.",
+      "testFailed": "La connexion a échoué. Vérifiez vos informations et réessayez.",
+      "testRequired": "Testez la connexion avant d'enregistrer le compte.",
+      "createError": "Échec de l'ajout du compte."
+    }
+  }
+}

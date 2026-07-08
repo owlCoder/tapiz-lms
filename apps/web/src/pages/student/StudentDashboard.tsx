@@ -1,10 +1,7 @@
 import { useNamespace } from "../../i18n/useNamespace";
 import { useMemo, useState, useCallback } from "react";
 import { useAuth } from "../../features/auth";
-import {
-  Chart as ChartJS, CategoryScale, LinearScale, BarElement,
-  PointElement, LineElement, Title, Tooltip, Legend, ArcElement,
-} from "chart.js";
+import "../../lib/chartSetup";
 import Layout from "../../shared/components/layout/UILayout";
 import { SubjectSelector } from "../../shared/components/ui/forms/SubjectSelector";
 import { getPrimaryColor, buildChartData, computeStats } from "../../utils/attendance";
@@ -31,8 +28,6 @@ import { DashboardTabs } from "./dashboard/DashboardTabs";
 import type { DashboardTab } from "./dashboard/DashboardTabs";
 import { AttendanceByTypePanel } from "./dashboard/AttendanceByTypePanel";
 import type { PerTypeData } from "./dashboard/types";
-
-ChartJS.register(CategoryScale, LinearScale, BarElement, PointElement, LineElement, Title, Tooltip, Legend, ArcElement);
 
 function pad(n: number) {
   return String(n).padStart(2, "0");

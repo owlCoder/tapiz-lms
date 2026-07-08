@@ -7,7 +7,7 @@ interface TypeBadgeProps {
 
 export function TypeBadge({ type }: TypeBadgeProps) {
   const { t } = useTranslation("attendance");
-  const cls = TYPE_COLORS[type] ?? "border border-[var(--color-border-hi)] text-[var(--color-txt-3)]";
+  const cls = TYPE_COLORS[type] ?? "border border-border-hi text-txt-3";
   const label = t(`sessionTypes.${type}`, { defaultValue: type });
   return (
     <span

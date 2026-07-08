@@ -62,12 +62,12 @@ export function PostFormAttachmentsSection({
             deletingId={deletingId}
           />
         ) : (
-          <p className="text-xs text-[var(--color-txt-4)]">{t("posts.noAttachments")}</p>
+          <p className="text-xs text-txt-4">{t("posts.noAttachments")}</p>
         )
       ) : pendingFiles.length > 0 ? (
         <PendingPostFileList files={pendingFiles} onRemove={onRemovePendingFile} />
       ) : (
-        <p className="text-xs text-[var(--color-txt-4)]">{t("posts.noAttachments")}</p>
+        <p className="text-xs text-txt-4">{t("posts.noAttachments")}</p>
       )}
     </div>
   );

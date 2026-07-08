@@ -2,13 +2,12 @@
 import { useRef, useEffect } from "react";
 import { resolveTotalStudents } from "../../../../utils/math";
 import { getCssVar } from "../../../../utils/theme";
-import { Chart, registerables } from "chart.js";
+import { Chart } from "chart.js";
+import "../../../../lib/chartSetup";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";
 import { BarChart } from "@tapizlabs/ui";
 import { NoStudentsState } from "../../../../shared/components/shared/NoStudentsState";
 import { useNamespace } from "../../../../i18n/useNamespace";
-
-Chart.register(...registerables);
 
 interface Props {
   stats: AttendanceStats;

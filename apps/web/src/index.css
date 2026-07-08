@@ -3,6 +3,7 @@
 @import "@tapizlabs/ui/tailwind-theme.css";
 @import "./css/login-form.css";
 @import "./css/news.css";
+@import "./css/mail.css";
 @import "./css/admin-tables.css";
 @import "./features/landing/styles/effects.css";
 

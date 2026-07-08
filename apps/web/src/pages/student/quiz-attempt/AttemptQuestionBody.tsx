@@ -23,7 +23,7 @@ export function AttemptQuestionBody({
     <div className="flex-1 overflow-y-auto px-6 py-6">
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-txt-4)]">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-txt-4">
             {t("attempt.questionOf", {
               current: currentQ + 1,
               total: totalQ,
@@ -31,10 +31,10 @@ export function AttemptQuestionBody({
               label: question.points === 1 ? t("attempt.pointSingular") : t("attempt.pointPlural"),
             })}
           </p>
-          <p className="font-[var(--font-display)] text-base leading-[1.6] text-[var(--color-txt-1)]">
+          <p className="font-[var(--font-display)] text-base leading-[1.6] text-txt-1">
             {question.text}
           </p>
-          <p className="mt-1 text-xs text-[var(--color-txt-4)]">
+          <p className="mt-1 text-xs text-txt-4">
             {question.type === "single"
               ? t("attempt.hintSingle")
               : question.type === "truefalse"
@@ -55,8 +55,8 @@ export function AttemptQuestionBody({
                 onClick={() => onToggleOption(question.id, option.id, question.type)}
                 className={`flex w-full items-center gap-3 border px-4 py-3 text-left transition-colors duration-150 ${
                   selected
-                    ? "border-[var(--color-primary-300)] bg-[rgba(94,231,255,0.08)]"
-                    : "border-[var(--color-border-hi)] bg-[var(--color-ink-300)]"
+                    ? "border-primary-300 bg-[rgba(94,231,255,0.08)]"
+                    : "border-border-hi bg-ink-300"
                 }`}
               >
                 <span
@@ -64,13 +64,13 @@ export function AttemptQuestionBody({
                     radioLike ? "rounded-full" : "rounded-sm"
                   } ${
                     selected
-                      ? "border-[var(--color-primary-300)] bg-[var(--color-primary-300)]"
-                      : "border-[var(--color-border-hi)] bg-transparent"
+                      ? "border-primary-300 bg-primary-300"
+                      : "border-border-hi bg-transparent"
                   }`}
                 >
                   {selected && <Icon.Check size={10} className="text-black" />}
                 </span>
-                <span className={`text-sm ${selected ? "text-[var(--color-txt-1)]" : "text-[var(--color-txt-2)]"}`}>
+                <span className={`text-sm ${selected ? "text-txt-1" : "text-txt-2"}`}>
                   {option.text}
                 </span>
               </button>

@@ -8,6 +8,7 @@ import { FormError } from "@tapizlabs/ui";
 import { X, Info, Ban } from "@tapizlabs/ui";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { deactivationSchema, type DeactivationFields } from "../schemas/settingsSchemas";
+import { useApiError } from "../../../shared/hooks/useApiError";
 
 interface DeactivationFormProps {
   onBack: () => void;
@@ -16,6 +17,7 @@ interface DeactivationFormProps {
 
 export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps) {
   const { t } = useNamespace('settings');
+  const { resolveApiError } = useApiError();
   const [serverError, setServerError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -38,8 +40,7 @@ export function DeactivationForm({ onBack, isAssistant }: DeactivationFormProps)
       localStorage.removeItem("user");
       window.location.assign("/login");
     } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setServerError(ax.response?.data?.message ?? t("deactivation.errors.deactivateError"));
+      setServerError(resolveApiError(err, t("deactivation.errors.deactivateError")));
     }
   };
 

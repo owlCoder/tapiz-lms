@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { NavEntry } from "../types/NavItem";
-import { Icons, SectionIcons } from "@tapizlabs/ui";
+import { Icons, Mail, SectionIcons } from "@tapizlabs/ui";
 import { LicenseIcon } from "../features/license/components/LicenseIcon";
 
 export function getStudentNav(t: TFunction): NavEntry[] {
@@ -25,6 +25,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
         ],
       },
     },
+    { kind: "item", item: { label: t("nav.mail"), to: "/dashboard/mail", icon: Mail({ size: 16 }) } },
   ];
 }
 
@@ -142,6 +143,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
 
     { kind: "item", item: { label: t("nav.documents"), to: "/assistant/documents", icon: Icons.fileText, requiredFeature: "documents" } },
     { kind: "item", item: { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon, requiredFeature: "forms" } },
+    { kind: "item", item: { label: t("nav.mail"), to: "/assistant/mail", icon: Mail({ size: 16 }) } },
 
   ];
 }

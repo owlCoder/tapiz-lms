@@ -10,6 +10,7 @@ import { Check, ArrowLeft, ArrowRight, LogoMark } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
+import { useApiError } from "../../shared/hooks/useApiError";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -19,6 +20,7 @@ const APP_VERSION = __APP_VERSION__;
 
 export default function RegisterPage() {
   const { t } = useNamespace("auth");
+  const { resolveApiError } = useApiError();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<RegisterForm>(defaultForm);
   const [showPw, setShowPw] = useState(false);
@@ -72,8 +74,7 @@ export default function RegisterPage() {
       await authService.register({ studyProgramId: parseInt(form.studyProgramId), indexNumber: parseInt(form.indexNumber), enrollmentYear: parseInt(form.enrollmentYear), lastName: form.lastName.trim(), firstName: form.firstName.trim(), email: form.email.trim().toLowerCase(), password: form.password, grupa: grupaNum, universityId: univId, facultyId: facId });
       setSuccess(true);
     } catch (err: unknown) {
-      const ax = err as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? t("register.error")); setLoading(false);
+      setError(resolveApiError(err, t("register.error"))); setLoading(false);
     }
   };
 

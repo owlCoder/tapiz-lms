@@ -1,6 +1,5 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { AxiosError } from "axios";
 import { useToast } from "../../../../shared/hooks/useToast";
 import { useApiError } from "../../../../shared/hooks/useApiError";
 import type { Student } from "../../../../shared/models/Student";
@@ -41,8 +40,7 @@ export function useStudentsPageActions() {
         setCopied(false);
       },
       onError: (error: unknown) => {
-        const axiosError = error as AxiosError<{ message?: string }>;
-        showToast(axiosError.response?.data?.message ?? t("studentsPage.toastResetError"), false);
+        showToast(resolveApiError(error, t("studentsPage.toastResetError")), false);
         setConfirmStudent(null);
       },
     });
@@ -68,8 +66,7 @@ export function useStudentsPageActions() {
           setEditStudent(null);
         },
         onError: (error: unknown) => {
-          const axiosError = error as AxiosError<{ message?: string }>;
-          showToast(axiosError.response?.data?.message ?? t("studentsPage.toastUpdateError"), false);
+          showToast(resolveApiError(error, t("studentsPage.toastUpdateError")), false);
         },
       },
     );
@@ -82,8 +79,7 @@ export function useStudentsPageActions() {
         setAddStudentOpen(false);
       },
       onError: (error: unknown) => {
-        const axiosError = error as AxiosError<{ message?: string }>;
-        showToast(axiosError.response?.data?.message ?? t("studentsPage.toastAddError"), false);
+        showToast(resolveApiError(error, t("studentsPage.toastAddError")), false);
       },
     });
   };

@@ -13,7 +13,7 @@ export function MaterialsHeader({ total, showNew, onShowNew }: MaterialsHeaderPr
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <p className="mt-0.5 text-xs text-[var(--color-txt-4)]">
+      <p className="mt-0.5 text-xs text-txt-4">
         {t("materials.item_other", { count: total })}
       </p>
       {!showNew && (

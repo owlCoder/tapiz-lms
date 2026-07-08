@@ -30,6 +30,7 @@ export * from './api/institutions-api';
 export * from './api/knowledge-api';
 export * from './api/license-api';
 export * from './api/license-admin-api';
+export * from './api/mailbox-api';
 export * from './api/materials-api';
 export * from './api/news-api';
 export * from './api/notifications-api';

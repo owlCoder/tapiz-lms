@@ -46,16 +46,16 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
   const showFull = !isLong || expanded;
 
   return (
-    <div className="flex flex-col border border-[var(--color-border-hi)] bg-[var(--color-ink-200)] [animation:var(--animate-fade-in-up)]">
+    <div className="flex flex-col border border-border-hi bg-ink-200 [animation:var(--animate-fade-in-up)]">
       <div className="h-0.5 bg-[rgba(94,231,255,0.25)]" />
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.08)] p-2">
-            <Icon.FileText size={14} className="text-[var(--color-primary-300)]" />
+            <Icon.FileText size={14} className="text-primary-300" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-[var(--color-txt-1)]">{post.title}</p>
-            <p className="mt-0.5 text-[11px] text-[var(--color-txt-4)]">
+            <p className="text-sm font-semibold text-txt-1">{post.title}</p>
+            <p className="mt-0.5 text-[11px] text-txt-4">
               {new Date(post.createdAt).toLocaleDateString(locale, { dateStyle: "long" })}
               {post.updatedAt !== post.createdAt && (
                 <span> · {t("posts.edited", { date: new Date(post.updatedAt).toLocaleDateString(locale) })}</span>
@@ -68,16 +68,16 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
           {showFull ? (
             <PostEditor content={post.content} onChange={() => {}} readOnly />
           ) : (
-            <p className="text-sm leading-relaxed text-[var(--color-txt-2)]">
+            <p className="text-sm leading-relaxed text-txt-2">
               {plainText.slice(0, PREVIEW_LIMIT)}
-              <span className="text-[var(--color-txt-4)]">…</span>
+              <span className="text-txt-4">…</span>
             </p>
           )}
           {isLong && (
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="mt-1 bg-transparent p-0 text-xs font-medium text-[var(--color-primary-300)] transition-opacity duration-150 hover:opacity-80"
+              className="mt-1 bg-transparent p-0 text-xs font-medium text-primary-300 transition-opacity duration-150 hover:opacity-80"
             >
               {expanded ? t("posts.readLess") : t("posts.readMore")}
             </button>
@@ -86,7 +86,7 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
 
         {post.attachments.length > 0 && (
           <div className="flex flex-col gap-1.5 pl-9">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-txt-4)]">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-txt-4">
               {t("posts.attachments", { count: post.attachments.length })}
             </p>
             <PostAttachmentList attachments={post.attachments} onDownload={handleDownload} />

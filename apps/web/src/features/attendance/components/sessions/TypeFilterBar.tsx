@@ -6,7 +6,7 @@ import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
 const TYPE_ICON_CLS: Record<SessionType, string> = {
   "Predavanja":           "text-txt-3",
   "Računarske vežbe":     "text-primary-300",
-  "Auditorne vežbe":      "text-[var(--color-signal-400)]",
+  "Auditorne vežbe":      "text-signal-400",
   "Laboratorijske vežbe": "text-warn",
   "Konsultacije":         "text-good",
 };

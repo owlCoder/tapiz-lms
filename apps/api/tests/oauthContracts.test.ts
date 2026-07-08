@@ -422,7 +422,9 @@ test("oauthToken: Redis outage while consuming code returns OAuth temporarily_un
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
       grant_type: "authorization_code",
-      code: "stale-code",
+      // Schema-valid (AUTH_CODE_RE requires 20-128 chars) but never-issued code,
+      // so the handler reaches the Redis consume step and hits the outage path.
+      code: "stale-code-stale-code-stale-code",
       code_verifier: CODE_VERIFIER,
       client_id: "boards",
       client_secret: "boards-secret",
