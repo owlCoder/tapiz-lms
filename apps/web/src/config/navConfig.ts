@@ -25,7 +25,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
         ],
       },
     },
-    { kind: "item", item: { label: t("nav.mail"), to: "/dashboard/mail", icon: Mail({ size: 16 }) } },
+    { kind: "item", item: { label: t("nav.mail"), to: "/dashboard/mail", icon: Mail({ size: 16 }), requiredFeature: "mail" } },
   ];
 }
 
@@ -143,7 +143,7 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
 
     { kind: "item", item: { label: t("nav.documents"), to: "/assistant/documents", icon: Icons.fileText, requiredFeature: "documents" } },
     { kind: "item", item: { label: t("nav.forms"), to: "/assistant/forms", icon: Icons.formIcon, requiredFeature: "forms" } },
-    { kind: "item", item: { label: t("nav.mail"), to: "/assistant/mail", icon: Mail({ size: 16 }) } },
+    { kind: "item", item: { label: t("nav.mail"), to: "/assistant/mail", icon: Mail({ size: 16 }), requiredFeature: "mail" } },
 
   ];
 }

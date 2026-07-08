@@ -641,6 +641,7 @@
       "admin_panel": "Admin Panel",
       "sso": "SSO",
       "sla": "SLA",
+      "mail": "Mail",
       "all": "All (unlimited)"
     }
   }

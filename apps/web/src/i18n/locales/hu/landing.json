@@ -232,6 +232,7 @@
           "Gyakorlati aktivitások",
           "Értesítések",
           "PDF export",
+          "Egyetemi e-mail a Tapizban (Mail)",
           "Prioritásos támogatás"
         ],
         "cta": "Pro fiók létrehozása"
@@ -255,7 +256,18 @@
   "modules": {
     "kicker": "// modulok",
     "headline": "Terjessze ki a platformot az egész intézményre.",
-    "description": "A Forms és a Docs a Tapizt nyilvántartásból operációs réteggé alakítja adatgyűjtéshez, dokumentációhoz és intézményi tudáshoz.",
+    "description": "A Mail, a Forms és a Docs a Tapizt nyilvántartásból operációs réteggé alakítja kommunikációhoz, adatgyűjtéshez, dokumentációhoz és intézményi tudáshoz.",
+    "mail": {
+      "badge": "TAPIZ MAIL",
+      "title": "Olvassa és küldje az egyetemi e-maileket a Tapiz elhagyása nélkül.",
+      "description": "Csatlakoztassa egyetemi, Gmail vagy Outlook fiókját, és kezelje postafiókját közvetlenül az LMS-ből — külön alkalmazás nélkül.",
+      "points": [
+        "Bármely IMAP/SMTP fiók csatlakoztatása, beleértve az egyetemi webmailt",
+        "Olvasás, válasz, továbbítás és mellékletküldés egyetlen munkatérből",
+        "Titkosított hitelesítő adatok — senki más nem fér hozzá jelszavához vagy leveleihez"
+      ],
+      "cta": "Mail megnyitása"
+    },
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Készítsen űrlapokat, gyűjtsön válaszokat, tegye közzé az eredményeket.",

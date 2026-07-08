@@ -32,9 +32,10 @@ import {
  * model, same pattern as `MAIL_SERVICE_URL`/`STORAGE_SERVICE_URL`). Every route requires any
  * authenticated LMS role (like `licenseCurrent` — `ContractSecurity` has no bare
  * "authenticate-only" variant, so all 4 `UserRole`s are listed explicitly): a personal mailbox
- * is not role-gated. `lmsUserId` is always taken from the verified JWT (`c.get("user").sub`),
- * never from the request body/query — see `mailboxRoutes.ts` for the account-ownership check
- * enforced before relaying any account-scoped call.
+ * is not role-gated, only plan-gated via `requiredFeatures: ["mail"]` (Pro tier and above —
+ * see `Domain/plan/planCatalog.ts`). `lmsUserId` is always taken from the verified JWT
+ * (`c.get("user").sub`), never from the request body/query — see `mailboxRoutes.ts` for the
+ * account-ownership check enforced before relaying any account-scoped call.
  */
 const ANY_ROLE = ["student", "assistant", "faculty_manager", "super_admin"] as const;
 
@@ -44,7 +45,7 @@ export const mailboxPresetsContract = defineContract({
   method: "get",
   path: "/presets",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -61,7 +62,7 @@ export const mailboxCreateAccountContract = defineContract({
   method: "post",
   path: "/accounts",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: createMailboxAccountBodySchema, contentType: "application/json" },
   responses: {
@@ -79,7 +80,7 @@ export const mailboxListAccountsContract = defineContract({
   method: "get",
   path: "/accounts",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: {},
   responses: {
@@ -96,7 +97,7 @@ export const mailboxDeleteAccountContract = defineContract({
   method: "delete",
   path: "/accounts/:id",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxAccountIdParamSchema },
   responses: {
@@ -114,7 +115,7 @@ export const mailboxTestConnectionContract = defineContract({
   method: "post",
   path: "/accounts/test-connection",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: mailboxTestConnectionBodySchema, contentType: "application/json" },
   responses: {
@@ -133,7 +134,7 @@ export const mailboxListFoldersContract = defineContract({
   method: "get",
   path: "/folders",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { query: mailboxAccountIdQuerySchema },
   responses: {
@@ -152,7 +153,7 @@ export const mailboxSyncContract = defineContract({
   method: "post",
   path: "/sync",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: mailboxSyncBodySchema, contentType: "application/json" },
   responses: {
@@ -172,7 +173,7 @@ export const mailboxListMessagesContract = defineContract({
   method: "get",
   path: "/messages",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { query: mailboxListMessagesQuerySchema },
   responses: {
@@ -191,7 +192,7 @@ export const mailboxGetMessageBodyContract = defineContract({
   method: "get",
   path: "/messages/:uid/body",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxUidParamSchema, query: mailboxMessageRefQuerySchema },
   responses: {
@@ -210,7 +211,7 @@ export const mailboxGetAttachmentContract = defineContract({
   method: "get",
   path: "/messages/:uid/attachments/:index",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxAttachmentParamSchema, query: mailboxMessageRefQuerySchema },
   responses: {
@@ -229,7 +230,7 @@ export const mailboxSetFlagsContract = defineContract({
   method: "patch",
   path: "/messages/:uid/flags",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxUidParamSchema, query: mailboxMessageRefQuerySchema, body: mailboxSetFlagsBodySchema, contentType: "application/json" },
   responses: {
@@ -249,7 +250,7 @@ export const mailboxDeleteMessageContract = defineContract({
   method: "delete",
   path: "/messages/:uid",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { params: mailboxUidParamSchema, query: mailboxDeleteMessageQuerySchema },
   responses: {
@@ -268,7 +269,7 @@ export const mailboxSendContract = defineContract({
   method: "post",
   path: "/send",
   security: { type: "bearer", roles: [...ANY_ROLE] },
-  requiredFeatures: [],
+  requiredFeatures: ["mail"],
   clientTargets: ["typescript"],
   request: { body: mailboxSendBodySchema, contentType: "application/json" },
   responses: {
