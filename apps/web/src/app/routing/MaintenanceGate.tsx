@@ -1,5 +1,5 @@
-import { useAuth } from "../../features/auth";
-import { useMaintenance } from "../../features/dashboard";
+import { useAuth } from "../../features/auth/hooks/useAuth";
+import { useMaintenance } from "../../features/dashboard/hooks/useMaintenance";
 import MaintenancePage from "../../pages/public/MaintenancePage";
 
 interface MaintenanceGateProps {

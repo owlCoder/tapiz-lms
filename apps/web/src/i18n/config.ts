@@ -22,6 +22,7 @@ export type Namespace =
   | 'changelog'
   | 'audit'
   | 'documents'
+  | 'mail'
 
 type NsLoaders = Record<Namespace, () => Promise<unknown>>
 
@@ -46,6 +47,7 @@ const loaders: Record<Lang, NsLoaders> = {
     changelog:     () => import('./locales/sr/changelog.json'),
     audit:         () => import('./locales/sr/audit.json'),
     documents:     () => import('./locales/sr/documents.json'),
+    mail:          () => import('./locales/sr/mail.json'),
   },
   'sr-Cyrl': {
     common:        () => import('./locales/sr-Cyrl/common.json'),
@@ -67,6 +69,7 @@ const loaders: Record<Lang, NsLoaders> = {
     changelog:     () => import('./locales/sr-Cyrl/changelog.json'),
     audit:         () => import('./locales/sr-Cyrl/audit.json'),
     documents:     () => import('./locales/sr-Cyrl/documents.json'),
+    mail:          () => import('./locales/sr-Cyrl/mail.json'),
   },
   en: {
     common:        () => import('./locales/en/common.json'),
@@ -88,6 +91,7 @@ const loaders: Record<Lang, NsLoaders> = {
     changelog:     () => import('./locales/en/changelog.json'),
     audit:         () => import('./locales/en/audit.json'),
     documents:     () => import('./locales/en/documents.json'),
+    mail:          () => import('./locales/en/mail.json'),
   },
   hu: {
   common:        () => import('./locales/hu/common.json'),
@@ -109,6 +113,7 @@ const loaders: Record<Lang, NsLoaders> = {
   changelog:     () => import('./locales/hu/changelog.json'),
   audit:         () => import('./locales/hu/audit.json'),
   documents:     () => import('./locales/hu/documents.json'),
+  mail:          () => import('./locales/hu/mail.json'),
 },
 fr: {
   common:        () => import('./locales/fr/common.json'),
@@ -130,6 +135,7 @@ fr: {
   changelog:     () => import('./locales/fr/changelog.json'),
   audit:         () => import('./locales/fr/audit.json'),
   documents:     () => import('./locales/fr/documents.json'),
+  mail:          () => import('./locales/fr/mail.json'),
 },
 }
 
@@ -175,7 +181,7 @@ async function loadNamespace(lang: Lang, ns: Namespace) {
 const ALL_NAMESPACES: Namespace[] = [
   'common', 'landing', 'auth', 'dashboard', 'analytics', 'attendance',
   'scoresheet', 'subjects', 'knowledge', 'forms', 'admin', 'settings',
-  'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents',
+  'onboarding', 'notifications', 'calendar', 'misc', 'changelog', 'audit', 'documents', 'mail',
 ]
 
 export async function loadAndSwitch(lang: Lang, namespaces: Namespace[] = ALL_NAMESPACES) {

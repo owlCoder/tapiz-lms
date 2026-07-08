@@ -57,7 +57,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
   if (activityLoading || submissionLoading) {
     return (
-      <div className="space-y-3 border-x border-b border-[var(--color-border-hi)] bg-[var(--color-ink-400)] px-4 py-4 animate-pulse">
+      <div className="space-y-3 border-x border-b border-border-hi bg-ink-400 px-4 py-4 animate-pulse">
         <Skeleton className="h-3 w-48" />
         <Skeleton className="h-8 w-full" />
       </div>
@@ -67,30 +67,30 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
   if (!activity) return null;
 
   return (
-    <div className="space-y-4 border-x border-b border-[var(--color-border-hi)] bg-[var(--color-ink-400)] px-4 py-4">
+    <div className="space-y-4 border-x border-b border-border-hi bg-ink-400 px-4 py-4">
       {activity.description && (
         <div>
-          <p className="mb-1 text-xs font-semibold text-[var(--color-txt-3)]">{t("practical.taskDescription")}</p>
+          <p className="mb-1 text-xs font-semibold text-txt-3">{t("practical.taskDescription")}</p>
           {isJsonContent(activity.description) ? (
             <PostEditor content={activity.description} onChange={() => {}} readOnly />
           ) : (
-            <p className="whitespace-pre-wrap text-sm text-[var(--color-txt-2)]">{activity.description}</p>
+            <p className="whitespace-pre-wrap text-sm text-txt-2">{activity.description}</p>
           )}
         </div>
       )}
 
       {activity.attachments.length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-semibold text-[var(--color-txt-3)]">{t("practical.taskFiles", { count: activity.attachments.length })}</p>
+          <p className="mb-2 text-xs font-semibold text-txt-3">{t("practical.taskFiles", { count: activity.attachments.length })}</p>
           <div className="space-y-1">
             {activity.attachments.map((attachment) => (
               <div
                 key={attachment.id}
-                className="flex items-center justify-between border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-3 py-2"
+                className="flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
               >
                 <div>
-                  <p className="text-xs font-medium text-[var(--color-txt-1)]">{attachment.fileName}</p>
-                  <p className="text-[10px] text-[var(--color-txt-4)]">{formatBytes(attachment.size)}</p>
+                  <p className="text-xs font-medium text-txt-1">{attachment.fileName}</p>
+                  <p className="text-[10px] text-txt-4">{formatBytes(attachment.size)}</p>
                 </div>
                 <Button
                   size="xs"
@@ -108,7 +108,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-semibold text-[var(--color-txt-3)]">{t("practical.yourSubmission")}</p>
+          <p className="text-xs font-semibold text-txt-3">{t("practical.yourSubmission")}</p>
           {uploadOpen && (
             <>
               <input
@@ -135,7 +135,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         </div>
 
         {!submission || submission.files.length === 0 ? (
-          <p className="border border-dashed border-[var(--color-border-hi)] py-3 text-center text-xs text-[var(--color-txt-4)]">
+          <p className="border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
             {uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
           </p>
         ) : (
@@ -143,11 +143,11 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
             {submission.files.map((file) => (
               <div
                 key={file.id}
-                className="flex items-center justify-between border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-3 py-2"
+                className="flex items-center justify-between border border-border-hi bg-ink-300 px-3 py-2"
               >
                 <div>
-                  <p className="text-xs font-medium text-[var(--color-txt-1)]">{file.fileName}</p>
-                  <p className="text-[10px] text-[var(--color-txt-4)]">{formatBytes(file.size)}</p>
+                  <p className="text-xs font-medium text-txt-1">{file.fileName}</p>
+                  <p className="text-[10px] text-txt-4">{formatBytes(file.size)}</p>
                 </div>
                 <div className="flex gap-1.5">
                   <Button
@@ -174,9 +174,9 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         )}
 
         {submission && submission.score !== null && (
-          <div className="mt-3 border border-[var(--color-good)] bg-[rgba(77,214,163,0.06)] px-3 py-2">
-            <p className="text-xs font-semibold text-[var(--color-good)]">{t("practical.gradeScore", { score: submission.score })}</p>
-            {submission.comment && <p className="mt-0.5 text-xs text-[var(--color-txt-2)]">{submission.comment}</p>}
+          <div className="mt-3 border border-good bg-[rgba(77,214,163,0.06)] px-3 py-2">
+            <p className="text-xs font-semibold text-good">{t("practical.gradeScore", { score: submission.score })}</p>
+            {submission.comment && <p className="mt-0.5 text-xs text-txt-2">{submission.comment}</p>}
           </div>
         )}
       </div>

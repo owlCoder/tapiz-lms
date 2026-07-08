@@ -10,9 +10,9 @@ export function SendNotificationSuccess({ sent }: SendNotificationSuccessProps) 
 
   return (
     <div className="flex flex-col items-center gap-3 py-6 text-center">
-      <CheckCircle size={36} className="text-[var(--color-good)]" />
-      <p className="text-sm font-semibold text-[var(--color-txt-1)]">{t("modal.successTitle")}</p>
-      <p className="text-xs text-[var(--color-txt-3)]">
+      <CheckCircle size={36} className="text-good" />
+      <p className="text-sm font-semibold text-txt-1">{t("modal.successTitle")}</p>
+      <p className="text-xs text-txt-3">
         {t("modal.successMessage", { count: sent, label: t("modal.studentLabel", { count: sent }) })}
       </p>
     </div>

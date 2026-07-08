@@ -1,0 +1,109 @@
+{
+  "page": {
+    "title": "Пошта",
+    "subtitle": "Повежите свој имејл налог и читајте/шаљите поруке директно из Tapiz-а.",
+    "info": "Када отворите таб поште, кликом на Освежи се синхронизују нове поруке са сервера — нема аутоматског освежавања у позадини."
+  },
+  "empty": {
+    "title": "Немате повезан налог",
+    "description": "Повежите свој универзитетски, Gmail, Outlook или други имејл налог да бисте почели."
+  },
+  "accounts": {
+    "title": "Налози",
+    "add": "Додај налог",
+    "empty": "Нема повезаних налога.",
+    "remove": "Уклони",
+    "reauthNeeded": "Потребна поновна пријава",
+    "deleteTitle": "Уклони налог",
+    "deleteDescription": "Да ли сте сигурни да желите да уклоните овај имејл налог? Ова радња се не може поништити."
+  },
+  "folders": {
+    "title": "Фолдери",
+    "empty": "Нема фолдера.",
+    "selectPrompt": "Изаберите фолдер да бисте видели поруке."
+  },
+  "messages": {
+    "title": "Поруке",
+    "sync": "Освежи",
+    "emptyTitle": "Нема порука",
+    "emptyDescription": "Овај фолдер је празан или још није синхронизован.",
+    "noSubject": "(без наслова)",
+    "selectedCount": "Изабрано: {{count}}",
+    "bulkDelete": "Обриши",
+    "bulkDeleteForever": "Обриши трајно",
+    "bulkDeleteForeverTitle": "Трајно обриши поруке",
+    "bulkDeleteForeverDescription": "Да ли сте сигурни да желите трајно да обришете {{count}} порука(е)? Ова радња се не може поништити."
+  },
+  "detail": {
+    "emptyTitle": "Изаберите поруку",
+    "emptyDescription": "Изаберите поруку из листе да бисте видели садржај.",
+    "reply": "Одговори",
+    "forward": "Проследи",
+    "delete": "Обриши",
+    "deleteForever": "Обриши трајно",
+    "deleteForeverTitle": "Трајно обриши поруку",
+    "deleteForeverDescription": "Да ли сте сигурни да желите трајно да обришете ову поруку? Ова радња се не може поништити.",
+    "attachments": "Прилози"
+  },
+  "compose": {
+    "new": "Нова порука",
+    "title": "Нова порука",
+    "toLabel": "Прима",
+    "toPlaceholder": "адреса@пример.com, друга@пример.com",
+    "ccLabel": "CC",
+    "ccPlaceholder": "опционо",
+    "subjectLabel": "Наслов",
+    "bodyLabel": "Порука",
+    "attachmentsLabel": "Прилози",
+    "attachFile": "Додај прилог",
+    "removeAttachment": "Уклони прилог",
+    "cancel": "Откажи",
+    "send": "Пошаљи",
+    "sending": "Слање...",
+    "close": "Затвори",
+    "sentTitle": "Порука послата",
+    "sentDescription": "Ваша порука је успешно послата.",
+    "wrote": "је написао/ла",
+    "errors": {
+      "toRequired": "Унесите бар једног примаоца.",
+      "subjectRequired": "Наслов је обавезан.",
+      "bodyRequired": "Порука је обавезна.",
+      "sendError": "Грешка при слању поруке."
+    }
+  },
+  "addAccount": {
+    "title": "Додај имејл налог",
+    "subtitle": "Повежите универзитетски, Gmail, Outlook или произвољни IMAP/SMTP налог.",
+    "privacyNotice": "Ваша лозинка је шифрована и безбедно чувана, везана искључиво за ваш Tapiz LMS налог. Нико други — ни други корисници, ни Tapiz особље — нема приступ вашој лозинци ни вашој пошти.",
+    "presetLabel": "Провајдер",
+    "presetPlaceholder": "Изаберите провајдера...",
+    "emailLabel": "Имејл адреса",
+    "displayNameLabel": "Приказано име",
+    "usernameLabel": "Корисничко име",
+    "imapHostLabel": "IMAP сервер",
+    "imapPortLabel": "IMAP порт",
+    "smtpHostLabel": "SMTP сервер",
+    "smtpPortLabel": "SMTP порт",
+    "passwordLabel": "Лозинка",
+    "smtpPasswordLabel": "SMTP лозинка",
+    "smtpPasswordPlaceholder": "Оставите празно да користите исту лозинку",
+    "testConnection": "Тестирај конекцију",
+    "testing": "Тестирање...",
+    "imapStatus": "IMAP: {{status}}",
+    "smtpStatus": "SMTP: {{status}}",
+    "ok": "успешно",
+    "failed": "неуспешно",
+    "save": "Сачувај",
+    "saving": "Чување...",
+    "cancel": "Откажи",
+    "errors": {
+      "emailRequired": "Имејл адреса је обавезна.",
+      "hostRequired": "IMAP и SMTP сервер су обавезни.",
+      "usernameRequired": "Корисничко име је обавезно.",
+      "passwordRequired": "Лозинка је обавезна.",
+      "testFailed": "Конекција није успела. Проверите податке и покушајте поново.",
+      "testRequired": "Тестирајте конекцију пре чувања налога.",
+      "createError": "Грешка при додавању налога."
+    }
+  }
+}

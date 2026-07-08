@@ -1,8 +1,8 @@
 import { useState } from "react";
-import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { useCreateSlot } from "../hooks/useOfficeHours";
 import { localDatetimeToIso } from "../../../utils/date";
+import { useApiError } from "../../../shared/hooks/useApiError";
 import { useMySubjects } from "../../subjects";
 import { Button } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
@@ -19,6 +19,7 @@ const inputCls = "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm te
 
 export function CreateSlotForm({ isOpen, onDone }: CreateSlotFormProps) {
   const { t } = useTranslation("subjects");
+  const { resolveApiError } = useApiError();
   const { data: subjects = [] } = useMySubjects();
   const [subjectId,    setSubjectId]    = useState("");
   const [startsAt,     setStartsAt]     = useState("");
@@ -58,9 +59,7 @@ export function CreateSlotForm({ isOpen, onDone }: CreateSlotFormProps) {
       {
         onSuccess: () => onDone(true),
         onError: (err) => {
-          setError(axios.isAxiosError(err)
-            ? (err.response?.data?.message ?? t("officeHours.form.createError"))
-            : t("officeHours.form.createError"));
+          setError(resolveApiError(err, t("officeHours.form.createError")));
         },
       },
     );

@@ -9,6 +9,7 @@ import { Check, X, Scan, ArrowLeft, QrCode } from "@tapizlabs/ui";
 import { PageHeader } from "@tapizlabs/ui";
 import { InfoBanner } from "@tapizlabs/ui";
 import { qrScanPayloadSchema } from "./scanSchema";
+import { useApiError } from "../../../shared/hooks/useApiError";
 
 type ScanState = "idle" | "scanning" | "success" | "error";
 
@@ -38,6 +39,7 @@ async function readQRFrame(
 
 export default function ScanPage() {
   const { t } = useTranslation("misc");
+  const { resolveApiError } = useApiError();
   const [scanState, setScanState] = useState<ScanState>("idle");
   const [message, setMessage] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -78,8 +80,7 @@ export default function ScanPage() {
             setMessage(res.data.message);
           } catch (e: unknown) {
             setScanState("error");
-            const axiosErr = e as import("axios").AxiosError<{ message?: string }>;
-            setMessage(axiosErr.response?.data?.message ?? t("scan.camera.scanFailed"));
+            setMessage(resolveApiError(e, t("scan.camera.scanFailed")));
           }
           return;
         }

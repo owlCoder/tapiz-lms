@@ -1,4 +1,9 @@
 {
+  "v26_7_8_mail_feature": "Új Levelezés funkció — kapcsold össze egyetemi (vagy Gmail/Outlook) email fiókodat, és olvasd, illetve küldd az üzeneteket közvetlenül a Tapizból, külön alkalmazás nélkül.",
+  "v26_7_8_mail_assistant_access": "A Levelezés mostantól a tanársegédek számára is elérhető, nem csak a hallgatóknak.",
+  "v26_7_8_mail_attachments": "A Levelezés mostantól támogatja a fájlmellékletek küldését és fogadását.",
+  "v26_7_8_mail_reply_quote": "Válaszoláskor vagy továbbításkor az eredeti üzenet szövege mostantól idézve jelenik meg.",
+  "v26_7_8_mail_sync_fix": "Javítottuk a hibát, amely miatt a Szinkronizálás gombra kattintva nem érkeztek új üzenetek.",
   "v26_6_20_invoice_icon": "A számláknak mostantól külön ikonja van a menüben és az oldalon (az általános helyett).",
   "v26_6_20_license_institution_name": "A licenclista a teljes intézménynevet mutatja a „Kar #1” helyett.",
   "v26_6_20_license_details": "Új „Részletek” művelet a licenclistában — látható, kinek és melyik intézménynek állították ki a licencet.",

@@ -4,12 +4,12 @@ TypeScript Hono REST API with Clean Architecture running on **Vercel Serverless*
 
 ## Structure
 
-- `src/Presentation`: Hono routes (legacy), `contracts/` (RouteContract pattern, pilot), middleware, OpenAPI, request schemas.
+- `src/Presentation`: Hono routes (thin factories calling `mountContractRouter`), `contracts/` (RouteContract pattern — all 28 domains migrated), middleware, OpenAPI, request schemas.
 - `src/Domain`: DTOs, models, ports, repository/service interfaces, domain utils.
 - `src/Application`: service implementations and orchestration.
 - `src/Infrastructure`: db, repositories, cache, config, logging, DI, external adapters.
 
-## RouteContract pattern (use for new domains; `auth`/`institution`/`news`/`notification`/`plan`/`todo`/`draft`/`activityLog`/`officeHours`/`audit`/`assistant` are migrated — see `MAP.md` for full per-domain migration status)
+## RouteContract pattern (use for new domains; all 28 domains are migrated — see `MAP.md` for full per-domain Phase 0–28 record)
 
 A domain's routing + OpenAPI doc come from **one** declarative source: a contract manifest, not a hand-written route file plus a hand-maintained OpenAPI doc.
 
@@ -20,11 +20,13 @@ A domain's routing + OpenAPI doc come from **one** declarative source: a contrac
 - `clientTargets`/`x-tapiz-clients` is how Android gets a trimmed SDK: `packages/sdk/generator/scripts/filterAndroidSpec.ts` keeps only operations tagged `"android"` (plus their transitively-referenced schemas) before Kotlin codegen. If you add a contract that the Android app should NOT see, omit `"android"` from `clientTargets`.
 - Migrate one domain at a time: write the contract file(s) + manifest, replace manual registrations inside the existing router factory with `mountContractRouter(r, manifest, handlers)`, regenerate OpenAPI + both SDKs, diff the generated SDK against the existing hand-written SDK resource/oracle before trusting it.
 
-## Legacy route pattern (everything not yet migrated)
+## Legacy route pattern (remaining exceptions only)
+
+No legacy route surface remains except `auth`'s `authTotpRoutes.ts` (TOTP/QR sub-router) and a handful of deliberate non-contract registrations documented in `MAP.md`: CRON-secret-authenticated routes (`attendance`/`knowledge` `/flush`), the shadowed `system` `healthFull` route, and binary/multipart routes that don't fit `respond()`'s descriptor (material's public attachment download, multipart upload routes). If you touch one of these:
 
 - Route validates `params`, `query`, and `body` with Zod, then calls service.
 - Route must not contain business logic, SQL/ORM details, or complex branching.
-- OpenAPI for these domains is hand-maintained / not generated — do not assume `buildOpenApiDocument.ts` covers them.
+- OpenAPI for these routes is hand-maintained / not generated — do not assume `buildOpenApiDocument.ts` covers them.
 
 ## Rules (both patterns)
 

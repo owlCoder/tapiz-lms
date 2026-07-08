@@ -1,5 +1,6 @@
 // Line chart tracking per-session attendance counts over time.
 import { Line } from "react-chartjs-2";
+import "../../../../lib/chartSetup";
 import { resolveTotalStudents } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceStats } from "../../../../shared/models/AttendanceStats";

@@ -2,7 +2,7 @@ import { useNamespace } from '../../../../i18n/useNamespace';
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Bell, CheckCircle, X } from "@tapizlabs/ui";
-import { useNotifications } from "../../../../features/dashboard";
+import { useNotifications } from "../../../../features/dashboard/hooks/useNotifications";
 import { timeAgo } from "../../../../utils/date";
 
 export function NotificationBell({ className = "" }: { className?: string }) {

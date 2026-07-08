@@ -276,6 +276,19 @@ Class | Method | HTTP request | Description
 *LicenseAdminApi* | [**licenseAdminRevoke**](docs/LicenseAdminApi.md#licenseadminrevoke) | **POST** /admin/licenses/{id}/revoke | 
 *LicenseAdminApi* | [**licenseAdminSend**](docs/LicenseAdminApi.md#licenseadminsend) | **POST** /admin/licenses/{id}/send | 
 *LicenseAdminApi* | [**licenseAdminUpgrade**](docs/LicenseAdminApi.md#licenseadminupgrade) | **POST** /admin/licenses/{id}/upgrade | 
+*MailboxApi* | [**mailboxCreateAccount**](docs/MailboxApi.md#mailboxcreateaccount) | **POST** /mailbox/accounts | 
+*MailboxApi* | [**mailboxDeleteAccount**](docs/MailboxApi.md#mailboxdeleteaccount) | **DELETE** /mailbox/accounts/{id} | 
+*MailboxApi* | [**mailboxDeleteMessage**](docs/MailboxApi.md#mailboxdeletemessage) | **DELETE** /mailbox/messages/{uid} | 
+*MailboxApi* | [**mailboxGetAttachment**](docs/MailboxApi.md#mailboxgetattachment) | **GET** /mailbox/messages/{uid}/attachments/{index} | 
+*MailboxApi* | [**mailboxGetMessageBody**](docs/MailboxApi.md#mailboxgetmessagebody) | **GET** /mailbox/messages/{uid}/body | 
+*MailboxApi* | [**mailboxListAccounts**](docs/MailboxApi.md#mailboxlistaccounts) | **GET** /mailbox/accounts | 
+*MailboxApi* | [**mailboxListFolders**](docs/MailboxApi.md#mailboxlistfolders) | **GET** /mailbox/folders | 
+*MailboxApi* | [**mailboxListMessages**](docs/MailboxApi.md#mailboxlistmessages) | **GET** /mailbox/messages | 
+*MailboxApi* | [**mailboxPresets**](docs/MailboxApi.md#mailboxpresets) | **GET** /mailbox/presets | 
+*MailboxApi* | [**mailboxSend**](docs/MailboxApi.md#mailboxsend) | **POST** /mailbox/send | 
+*MailboxApi* | [**mailboxSetFlags**](docs/MailboxApi.md#mailboxsetflags) | **PATCH** /mailbox/messages/{uid}/flags | 
+*MailboxApi* | [**mailboxSync**](docs/MailboxApi.md#mailboxsync) | **POST** /mailbox/sync | 
+*MailboxApi* | [**mailboxTestConnection**](docs/MailboxApi.md#mailboxtestconnection) | **POST** /mailbox/accounts/test-connection | 
 *MaterialsApi* | [**materialCreate**](docs/MaterialsApi.md#materialcreate) | **POST** /materials/subject/{subjectId} | 
 *MaterialsApi* | [**materialCreatePublicToken**](docs/MaterialsApi.md#materialcreatepublictoken) | **POST** /materials/{id}/public-token | 
 *MaterialsApi* | [**materialDelete**](docs/MaterialsApi.md#materialdelete) | **DELETE** /materials/{id} | 
@@ -626,6 +639,29 @@ Class | Method | HTTP request | Description
  - [LicenseAdminRevokeRequest](docs/LicenseAdminRevokeRequest.md)
  - [LicenseAdminSendRequest](docs/LicenseAdminSendRequest.md)
  - [LicenseCurrent200Response](docs/LicenseCurrent200Response.md)
+ - [MailboxCreateAccount201Response](docs/MailboxCreateAccount201Response.md)
+ - [MailboxCreateAccountRequest](docs/MailboxCreateAccountRequest.md)
+ - [MailboxGetMessageBody200Response](docs/MailboxGetMessageBody200Response.md)
+ - [MailboxGetMessageBody200ResponseAttachmentsInner](docs/MailboxGetMessageBody200ResponseAttachmentsInner.md)
+ - [MailboxListAccounts200Response](docs/MailboxListAccounts200Response.md)
+ - [MailboxListAccounts200ResponseAccountsInner](docs/MailboxListAccounts200ResponseAccountsInner.md)
+ - [MailboxListFolders200Response](docs/MailboxListFolders200Response.md)
+ - [MailboxListFolders200ResponseFoldersInner](docs/MailboxListFolders200ResponseFoldersInner.md)
+ - [MailboxListMessages200Response](docs/MailboxListMessages200Response.md)
+ - [MailboxListMessages200ResponseMessagesInner](docs/MailboxListMessages200ResponseMessagesInner.md)
+ - [MailboxPresets200Response](docs/MailboxPresets200Response.md)
+ - [MailboxPresets200ResponsePresetsInner](docs/MailboxPresets200ResponsePresetsInner.md)
+ - [MailboxSend200Response](docs/MailboxSend200Response.md)
+ - [MailboxSendRequest](docs/MailboxSendRequest.md)
+ - [MailboxSendRequestAttachmentsInner](docs/MailboxSendRequestAttachmentsInner.md)
+ - [MailboxSetFlags200Response](docs/MailboxSetFlags200Response.md)
+ - [MailboxSetFlagsRequest](docs/MailboxSetFlagsRequest.md)
+ - [MailboxSync200Response](docs/MailboxSync200Response.md)
+ - [MailboxSyncRequest](docs/MailboxSyncRequest.md)
+ - [MailboxTestConnection200Response](docs/MailboxTestConnection200Response.md)
+ - [MailboxTestConnectionRequest](docs/MailboxTestConnectionRequest.md)
+ - [MailboxTestConnectionRequestOneOf](docs/MailboxTestConnectionRequestOneOf.md)
+ - [MailboxTestConnectionRequestOneOf1](docs/MailboxTestConnectionRequestOneOf1.md)
  - [MaintenanceStartRequest](docs/MaintenanceStartRequest.md)
  - [MaintenanceStatus200Response](docs/MaintenanceStatus200Response.md)
  - [MaintenanceStop200Response](docs/MaintenanceStop200Response.md)

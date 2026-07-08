@@ -39,6 +39,7 @@
     "reports": "Reports",
     "comparison": "Comparison",
     "docs": "Docs",
+    "mail": "Mail",
     "groups": {
       "teaching": "teaching",
       "attendance": "attendance",

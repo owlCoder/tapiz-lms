@@ -77,6 +77,7 @@ export function registerRoutes(app: Hono, db: Parameters<typeof buildContainer>[
   app.route("/document-folders", routers.documentFolders);
   app.route("/plans", routers.plans);
   app.route("/licenses", routers.licenses);
+  app.route("/mailbox", routers.mailbox);
 
   app.get("/openapi.json", (c) => {
     const reqUrl = new URL(c.req.url);

@@ -1,12 +1,13 @@
 {
   "name": "tapiz-client",
   "private": true,
-  "version": "26.6.26",
+  "version": "26.7.8",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "prebuild": "npm run build --workspace=@tapizlabs/sdk",
     "build": "tsc -b && vite build",
+    "build:analyze": "tsc -b && vite build --mode analyze",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
@@ -14,6 +15,7 @@
     "test:watch": "vitest",
     "audit:locales": "node scripts/audit-locales.mjs",
     "audit:cycles": "madge --extensions ts,tsx --circular src",
+    "audit:dead": "node scripts/audit-dead.mjs",
     "audit:plan-catalog": "node scripts/audit-plan-catalog.mjs"
   },
   "dependencies": {

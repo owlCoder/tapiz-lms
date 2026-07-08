@@ -1,5 +1,6 @@
 // Bar chart showing how many students fall into each attendance-rate bucket.
 import { Bar } from "react-chartjs-2";
+import "../../../../lib/chartSetup";
 import { pct } from "../../../../utils/math";
 import { getPrimary, getCssVar } from "../../../../utils/theme";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";

@@ -38,6 +38,7 @@ import {
   PrivacyPolicyPage,
   TermsOfServicePage,
   LoginPage,
+  MailPage,
   MaterialsPage,
   OfficeHoursPage,
   NewsPage,
@@ -129,6 +130,7 @@ export function AppRoutes() {
       <Route path="/dashboard/grades" element={protectedElement("student", <GradesPage />)} />
       <Route path="/dashboard/calendar" element={protectedElement("student", <StudentCalendarPage />)} />
       <Route path="/dashboard/quiz/:quizId" element={protectedElement("student", <QuizAttemptPage />)} />
+      <Route path="/dashboard/mail" element={protectedElement("student", <MailPage />)} />
 
       <Route path="/assistant" element={protectedElement("assistant", <AssistantDashboard />)} />
       <Route path="/assistant/students" element={protectedElement("assistant", <StudentsPage />)} />
@@ -151,6 +153,7 @@ export function AppRoutes() {
       <Route path="/assistant/office-hours" element={protectedElement("assistant", <OfficeHoursPage />)} />
       <Route path="/assistant/knowledge" element={protectedElement("assistant", <KnowledgePage />)} />
       <Route path="/assistant/todos" element={protectedElement("assistant", <TodosPage />)} />
+      <Route path="/assistant/mail" element={protectedElement("assistant", <MailPage />)} />
 
       <Route path="/super-admin" element={protectedElement("super_admin", <AdminDashboardPage />)} />
       <Route path="/super-admin/universities" element={protectedElement("super_admin", <AdminUniversitiesPage />)} />

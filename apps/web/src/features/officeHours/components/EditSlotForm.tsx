@@ -1,8 +1,8 @@
 import { useState } from "react";
-import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { useUpdateSlot } from "../hooks/useOfficeHours";
 import { isoToLocalDatetimeInput, localDatetimeToIso } from "../../../utils/date";
+import { useApiError } from "../../../shared/hooks/useApiError";
 import { useMySubjects } from "../../subjects";
 import type { SlotDto } from "@tapizlabs/sdk/office-hours";
 import { Button } from "@tapizlabs/ui";
@@ -22,6 +22,7 @@ const inputCls = "w-full border border-border-hi bg-ink-400 px-3 py-2 text-sm te
 
 export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
   const { t } = useTranslation("subjects");
+  const { resolveApiError } = useApiError();
   const { data: subjects = [] } = useMySubjects();
 
   const [subjectId,   setSubjectId]   = useState("");
@@ -75,9 +76,7 @@ export function EditSlotForm({ slot, isOpen, onDone }: EditSlotFormProps) {
       {
         onSuccess: () => onDone(true),
         onError: (err) => {
-          setError(axios.isAxiosError(err)
-            ? (err.response?.data?.message ?? t("officeHours.form.updateError"))
-            : t("officeHours.form.updateError"));
+          setError(resolveApiError(err, t("officeHours.form.updateError")));
         },
       },
     );

@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Bar } from "react-chartjs-2";
+import "../../../../lib/chartSetup";
 import { getPrimaryColor } from "../../../../utils/comparisonHelpers";
 import type { AttendanceMatrix } from "../../../../shared/models/AttendanceStats";
 import { BarChart as BarChartIcon } from "@tapizlabs/ui";

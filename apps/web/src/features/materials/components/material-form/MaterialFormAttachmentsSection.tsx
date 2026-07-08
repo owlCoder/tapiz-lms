@@ -62,12 +62,12 @@ export function MaterialFormAttachmentsSection({
             deletingId={deletingId}
           />
         ) : (
-          <p className="text-xs text-[var(--color-txt-4)]">{t("materials.noFiles")}</p>
+          <p className="text-xs text-txt-4">{t("materials.noFiles")}</p>
         )
       ) : pendingFiles.length > 0 ? (
         <PendingFileList files={pendingFiles} onRemove={onRemovePendingFile} />
       ) : (
-        <p className="text-xs text-[var(--color-txt-4)]">{t("materials.noFiles")}</p>
+        <p className="text-xs text-txt-4">{t("materials.noFiles")}</p>
       )}
     </div>
   );

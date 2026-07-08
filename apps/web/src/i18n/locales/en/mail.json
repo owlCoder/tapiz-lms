@@ -1,0 +1,109 @@
+{
+  "page": {
+    "title": "Mail",
+    "subtitle": "Connect your email account and read/send messages directly from Tapiz.",
+    "info": "When you open the mail tab, clicking Sync fetches new messages from the server — there is no automatic background refresh."
+  },
+  "empty": {
+    "title": "No connected account",
+    "description": "Connect your university, Gmail, Outlook, or other email account to get started."
+  },
+  "accounts": {
+    "title": "Accounts",
+    "add": "Add account",
+    "empty": "No connected accounts.",
+    "remove": "Remove",
+    "reauthNeeded": "Re-authentication needed",
+    "deleteTitle": "Remove account",
+    "deleteDescription": "Are you sure you want to remove this email account? This action cannot be undone."
+  },
+  "folders": {
+    "title": "Folders",
+    "empty": "No folders.",
+    "selectPrompt": "Select a folder to view messages."
+  },
+  "messages": {
+    "title": "Messages",
+    "sync": "Sync",
+    "emptyTitle": "No messages",
+    "emptyDescription": "This folder is empty or hasn't been synced yet.",
+    "noSubject": "(no subject)",
+    "selectedCount": "{{count}} selected",
+    "bulkDelete": "Delete",
+    "bulkDeleteForever": "Delete forever",
+    "bulkDeleteForeverTitle": "Delete messages forever",
+    "bulkDeleteForeverDescription": "Are you sure you want to permanently delete {{count}} message(s)? This cannot be undone."
+  },
+  "detail": {
+    "emptyTitle": "Select a message",
+    "emptyDescription": "Choose a message from the list to view its content.",
+    "reply": "Reply",
+    "forward": "Forward",
+    "delete": "Delete",
+    "deleteForever": "Delete forever",
+    "deleteForeverTitle": "Delete message forever",
+    "deleteForeverDescription": "Are you sure you want to permanently delete this message? This cannot be undone.",
+    "attachments": "Attachments"
+  },
+  "compose": {
+    "new": "New message",
+    "title": "New message",
+    "toLabel": "To",
+    "toPlaceholder": "address@example.com, other@example.com",
+    "ccLabel": "CC",
+    "ccPlaceholder": "optional",
+    "subjectLabel": "Subject",
+    "bodyLabel": "Message",
+    "attachmentsLabel": "Attachments",
+    "attachFile": "Attach file",
+    "removeAttachment": "Remove attachment",
+    "cancel": "Cancel",
+    "send": "Send",
+    "sending": "Sending...",
+    "close": "Close",
+    "sentTitle": "Message sent",
+    "sentDescription": "Your message was sent successfully.",
+    "wrote": "wrote",
+    "errors": {
+      "toRequired": "Enter at least one recipient.",
+      "subjectRequired": "Subject is required.",
+      "bodyRequired": "Message body is required.",
+      "sendError": "Failed to send message."
+    }
+  },
+  "addAccount": {
+    "title": "Add email account",
+    "subtitle": "Connect your university, Gmail, Outlook, or custom IMAP/SMTP account.",
+    "privacyNotice": "Your password is encrypted and stored securely, tied only to your Tapiz LMS account. No one else — not other users, not Tapiz staff — has access to your password or your email.",
+    "presetLabel": "Provider",
+    "presetPlaceholder": "Select a provider...",
+    "emailLabel": "Email address",
+    "displayNameLabel": "Display name",
+    "usernameLabel": "Username",
+    "imapHostLabel": "IMAP host",
+    "imapPortLabel": "IMAP port",
+    "smtpHostLabel": "SMTP host",
+    "smtpPortLabel": "SMTP port",
+    "passwordLabel": "Password",
+    "smtpPasswordLabel": "SMTP password",
+    "smtpPasswordPlaceholder": "Leave empty to use the same password",
+    "testConnection": "Test connection",
+    "testing": "Testing...",
+    "imapStatus": "IMAP: {{status}}",
+    "smtpStatus": "SMTP: {{status}}",
+    "ok": "OK",
+    "failed": "failed",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "errors": {
+      "emailRequired": "Email address is required.",
+      "hostRequired": "IMAP and SMTP host are required.",
+      "usernameRequired": "Username is required.",
+      "passwordRequired": "Password is required.",
+      "testFailed": "Connection failed. Check your details and try again.",
+      "testRequired": "Test the connection before saving the account.",
+      "createError": "Failed to add account."
+    }
+  }
+}

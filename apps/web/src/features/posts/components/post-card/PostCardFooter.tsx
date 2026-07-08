@@ -23,7 +23,7 @@ export function PostCardFooter({
   const { t } = useTranslation("subjects");
 
   return (
-    <div className="flex items-center justify-between border-t border-[var(--color-border)] px-4 py-2">
+    <div className="flex items-center justify-between border-t border-border px-4 py-2">
       <Button variant="ghost" size="xs" iconRight={<Icon.ChevronRight size={11} />} onClick={onView}>
         {t("posts.readMore")}
       </Button>

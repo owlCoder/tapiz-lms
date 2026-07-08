@@ -4,7 +4,7 @@ import { ReactNode, Suspense, lazy, useState, useEffect, useCallback, useRef } f
 import { CommandPalette } from "../../../features/search";
 import { useCommandPalette } from "../../../features/search";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../../../features/auth";
+import { useAuth } from "../../../features/auth/hooks/useAuth";
 import { LogoSection } from "./logo/LogoSection";
 import { MobileDrawerMenu } from "./mobile/MobileDrawerMenu";
 import { NotificationBell } from "../ui/feedback/NotificationBell";

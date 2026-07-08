@@ -14,7 +14,7 @@ export function EditableQuestionField({
   onToggleCheckbox,
 }: EditableQuestionFieldProps) {
   const label = (
-    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-txt-4)]">{question.label}</p>
+    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-txt-4">{question.label}</p>
   );
 
   if (question.type === "checkbox") {
@@ -29,9 +29,9 @@ export function EditableQuestionField({
                 type="checkbox"
                 checked={selected.includes(option)}
                 onChange={() => onToggleCheckbox(question.id, option)}
-                className="accent-[var(--color-primary-400)]"
+                className="accent-primary-400"
               />
-              <span className="text-sm text-[var(--color-txt-2)]">{option}</span>
+              <span className="text-sm text-txt-2">{option}</span>
             </label>
           ))}
         </div>
@@ -47,7 +47,7 @@ export function EditableQuestionField({
         <select
           value={strVal}
           onChange={(event) => onSetField(question.id, event.target.value)}
-          className="w-full border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-2.5 py-1.5 text-sm text-[var(--color-txt-1)] outline-none"
+          className="w-full border border-border-hi bg-ink-300 px-2.5 py-1.5 text-sm text-txt-1 outline-none"
         >
           <option value="">— odaberi —</option>
           {(question.options ?? []).map((option) => (
@@ -68,7 +68,7 @@ export function EditableQuestionField({
           value={(value as string | undefined) ?? ""}
           onChange={(event) => onSetField(question.id, event.target.value)}
           rows={3}
-          className="w-full resize-none border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-2.5 py-1.5 text-sm text-[var(--color-txt-1)] outline-none"
+          className="w-full resize-none border border-border-hi bg-ink-300 px-2.5 py-1.5 text-sm text-txt-1 outline-none"
         />
       </div>
     );
@@ -81,7 +81,7 @@ export function EditableQuestionField({
         type={question.type === "number" ? "number" : "text"}
         value={(value as string | undefined) ?? ""}
         onChange={(event) => onSetField(question.id, event.target.value)}
-        className="w-full border border-[var(--color-border-hi)] bg-[var(--color-ink-300)] px-2.5 py-1.5 text-sm text-[var(--color-txt-1)] outline-none"
+        className="w-full border border-border-hi bg-ink-300 px-2.5 py-1.5 text-sm text-txt-1 outline-none"
       />
     </div>
   );

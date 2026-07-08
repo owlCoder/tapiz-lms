@@ -10,7 +10,7 @@ export function PostCardContent({ post, onDownload }: PostCardContentProps) {
   return (
     <>
       {post.contentPreview && (
-        <p className="line-clamp-3 pl-9 text-xs leading-relaxed text-[var(--color-txt-3)]">
+        <p className="line-clamp-3 pl-9 text-xs leading-relaxed text-txt-3">
           {post.contentPreview}
         </p>
       )}

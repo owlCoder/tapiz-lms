@@ -89,7 +89,7 @@ test("officeHoursCreateSlot: a schema-valid body from an assistant is created as
   const res = await app.request("/office-hours/slots", {
     method: "POST",
     headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ startsAt: "2026-01-01T10:00:00.000Z", endsAt: "2026-01-01T11:00:00.000Z" }),
+    body: JSON.stringify({ subjectId: 3, startsAt: "2026-01-01T10:00:00.000Z", endsAt: "2026-01-01T11:00:00.000Z" }),
   });
 
   assert.equal(res.status, 201);
@@ -192,7 +192,7 @@ test("officeHoursUpdateSlot: a schema-valid body returns the updated slot as 200
   const res = await app.request("/office-hours/slots/1", {
     method: "PATCH",
     headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ startsAt: "2026-01-01T10:00:00.000Z", endsAt: "2026-01-01T11:00:00.000Z", location: "Room 99" }),
+    body: JSON.stringify({ subjectId: 3, startsAt: "2026-01-01T10:00:00.000Z", endsAt: "2026-01-01T11:00:00.000Z", location: "Room 99" }),
   });
 
   assert.equal(res.status, 200);
@@ -208,7 +208,7 @@ test("officeHoursUpdateSlot: a not-found/not-owned slot surfaces as 404 SLOT_NOT
   const res = await app.request("/office-hours/slots/1", {
     method: "PATCH",
     headers: { authorization: `Bearer ${assistantToken()}`, "content-type": "application/json" },
-    body: JSON.stringify({ startsAt: "2026-01-01T10:00:00.000Z", endsAt: "2026-01-01T11:00:00.000Z" }),
+    body: JSON.stringify({ subjectId: 3, startsAt: "2026-01-01T10:00:00.000Z", endsAt: "2026-01-01T11:00:00.000Z" }),
   });
 
   assert.equal(res.status, 404);

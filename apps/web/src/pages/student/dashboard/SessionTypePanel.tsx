@@ -1,5 +1,6 @@
 import { memo, useMemo } from "react";
 import { Doughnut } from "react-chartjs-2";
+import "../../../lib/chartSetup";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { RadialProgress } from "../../../features/attendance";
 import { getCssVar } from "../../../utils/theme";

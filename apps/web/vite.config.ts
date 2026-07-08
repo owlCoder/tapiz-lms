@@ -1,11 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "fs";
-// import { visualizer } from "rollup-plugin-visualizer";
+import { visualizer } from "rollup-plugin-visualizer";
 
 const { version } = JSON.parse(readFileSync("./package.json", "utf-8"));
 
-export default defineConfig({
+// `npm run build:analyze` builds with mode "analyze" and emits dist/stats.html.
+export default defineConfig(({ mode }) => ({
   resolve: {
     dedupe: ["react", "react-dom", "@tiptap/core", "@tiptap/pm"],
   },
@@ -19,11 +20,9 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    // visualizer({
-    //   filename: "dist/stats.html",
-    //   open: false,
-    //   gzipSize: true,
-    // }),
+    ...(mode === "analyze"
+      ? [visualizer({ filename: "dist/stats.html", open: false, gzipSize: true })]
+      : []),
   ],
   build: {
     sourcemap: false,
@@ -59,4 +58,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

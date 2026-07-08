@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { subjectService } from "../../../../features/subjects";
 import { getCurrentAcademicYear } from "../../../../utils/academicYear";
+import { useApiError } from "../../../../shared/hooks/useApiError";
 import { CheckCircle, ChevronRight } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 
@@ -13,6 +14,7 @@ interface SubjectStepProps {
 
 export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: SubjectStepProps) {
   const { t } = useTranslation("onboarding");
+  const { resolveApiError } = useApiError();
   const [name, setName]           = useState("");
   const [code, setCode]           = useState("");
   const [threshold, setThreshold] = useState(30);
@@ -27,8 +29,7 @@ export function SubjectStep({ onNext, existingSubjectId, existingSubjectName }: 
       const res = await subjectService.create(name, code, getCurrentAcademicYear(), threshold);
       onNext(res.data.id, res.data.name);
     } catch (e: unknown) {
-      const ax = e as import("axios").AxiosError<{ message?: string }>;
-      setError(ax.response?.data?.message ?? t("subject.errorDefault"));
+      setError(resolveApiError(e, t("subject.errorDefault")));
     } finally { setLoading(false); }
   };
 

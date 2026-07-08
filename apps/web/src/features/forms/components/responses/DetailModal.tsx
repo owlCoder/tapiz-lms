@@ -34,7 +34,7 @@ export function DetailModal({
   return createPortal(
     <div className="fixed inset-0 z-9999 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={manager.editing ? undefined : onClose} />
-      <div className="relative flex max-h-[90vh] w-full max-w-lg flex-col border border-[var(--color-border-hi)] bg-[var(--color-ink-200)]">
+      <div className="relative flex max-h-[90vh] w-full max-w-lg flex-col border border-border-hi bg-ink-200">
         <DetailModalHeader
           title={t("modal.responseTitle", { index: index + 1 })}
           submittedAt={formatSubmittedAt(response.submittedAt, i18n.language)}

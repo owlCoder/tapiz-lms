@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ErrorBoundary } from "@tapizlabs/ui";
-import { ProtectedRoute } from "../../features/auth";
+import ProtectedRoute from "../../features/auth/components/ProtectedRoute";
 
 interface ProtectedPageRouteProps {
   requiredRole: "student" | "assistant" | "super_admin" | "faculty_manager";
