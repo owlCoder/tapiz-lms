@@ -232,6 +232,7 @@
           "Praktične aktivnosti",
           "Obaveštenja",
           "PDF izvoz",
+          "Univerzitetski imejl u Tapiz-u (Pošta)",
           "Prioritetna podrška"
         ],
         "cta": "Kreirajte Pro nalog"
@@ -255,7 +256,18 @@
   "modules": {
     "kicker": "// moduli",
     "headline": "Proširite platformu preko cele institucije.",
-    "description": "Forms i Docs pretvaraju Tapiz iz evidencije u operativni sloj za prikupljanje podataka, dokumentaciju i institucionalno znanje.",
+    "description": "Pošta, Forms i Docs pretvaraju Tapiz iz evidencije u operativni sloj za komunikaciju, prikupljanje podataka, dokumentaciju i institucionalno znanje.",
+    "mail": {
+      "badge": "TAPIZ POŠTA",
+      "title": "Čitajte i šaljite univerzitetski imejl bez napuštanja Tapiz-a.",
+      "description": "Povežite univerzitetski, Gmail ili Outlook nalog i upravljajte poštom direktno iz LMS-a — bez posebne aplikacije.",
+      "points": [
+        "Povežite bilo koji IMAP/SMTP nalog, uključujući univerzitetski webmail",
+        "Čitajte, odgovarajte, prosleđujte i šaljite priloge iz jednog prostora",
+        "Šifrovani kredencijali — niko drugi nema pristup vašoj lozinci ni pošti"
+      ],
+      "cta": "Otvori Poštu"
+    },
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Pravite forme, skupljajte odgovore, objavite rezultate.",

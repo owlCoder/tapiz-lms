@@ -232,6 +232,7 @@
           "Practical activities",
           "Notifications",
           "PDF export",
+          "University email inside Tapiz (Mail)",
           "Priority support"
         ],
         "cta": "Create Pro account"
@@ -255,7 +256,18 @@
   "modules": {
     "kicker": "// modules",
     "headline": "Extend the platform across the institution.",
-    "description": "Forms and Docs turn Tapiz from a record system into an operating layer for data collection, documentation and institutional knowledge.",
+    "description": "Mail, Forms and Docs turn Tapiz from a record system into an operating layer for communication, data collection, documentation and institutional knowledge.",
+    "mail": {
+      "badge": "TAPIZ MAIL",
+      "title": "Read and send university email without leaving Tapiz.",
+      "description": "Connect your university, Gmail or Outlook account and manage your inbox directly from the LMS — no separate app required.",
+      "points": [
+        "Connect any IMAP/SMTP account, including your university webmail",
+        "Read, reply, forward and send attachments from one workspace",
+        "Encrypted credentials — no one else has access to your password or your mail"
+      ],
+      "cta": "Open Mail"
+    },
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Build forms, collect responses, publish results.",

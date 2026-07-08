@@ -232,6 +232,7 @@
           "Activités pratiques",
           "Notifications",
           "Export PDF",
+          "Messagerie universitaire dans Tapiz (Mail)",
           "Support prioritaire"
         ],
         "cta": "Créer un compte Pro"
@@ -255,7 +256,18 @@
   "modules": {
     "kicker": "// modules",
     "headline": "Étendez la plateforme à toute l’institution.",
-    "description": "Forms et Docs font de Tapiz une couche opérationnelle pour la collecte de données, la documentation et la connaissance institutionnelle.",
+    "description": "Mail, Forms et Docs font de Tapiz une couche opérationnelle pour la communication, la collecte de données, la documentation et la connaissance institutionnelle.",
+    "mail": {
+      "badge": "TAPIZ MAIL",
+      "title": "Lisez et envoyez vos e-mails universitaires sans quitter Tapiz.",
+      "description": "Connectez votre compte universitaire, Gmail ou Outlook et gérez votre messagerie directement depuis le LMS — sans application séparée.",
+      "points": [
+        "Connectez n'importe quel compte IMAP/SMTP, y compris votre webmail universitaire",
+        "Lisez, répondez, transférez et envoyez des pièces jointes depuis un seul espace",
+        "Identifiants chiffrés — personne d'autre n'a accès à votre mot de passe ni à vos e-mails"
+      ],
+      "cta": "Ouvrir Mail"
+    },
     "forms": {
       "badge": "TAPIZ FORMS",
       "title": "Créez des formulaires, collectez les réponses, publiez les résultats.",

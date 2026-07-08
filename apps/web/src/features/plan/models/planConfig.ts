@@ -6,7 +6,7 @@ export type FeatureKey =
   | "qr_attendance" | "score_sheets" | "pdf_export" | "two_fa"
   | "materials" | "posts" | "notifications" | "analytics" | "quizzes"
   | "practical_activities" | "forms" | "csv_export" | "documents"
-  | "absence_reports" | "admin_panel" | "sso" | "sla" | "specs";
+  | "absence_reports" | "admin_panel" | "sso" | "sla" | "specs" | "mail";
 
 export type PlanFeature = FeatureKey | "*";
 
@@ -42,6 +42,7 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
     "sso",
     "sla",
     "specs",
+    "mail",
   ],
   limits: {
     starter: {
@@ -60,6 +61,7 @@ export const FALLBACK_PLAN_CATALOG: PlanCatalog = {
         "notifications",
         "quizzes",
         "practical_activities",
+        "mail",
       ],
     },
     institution: {

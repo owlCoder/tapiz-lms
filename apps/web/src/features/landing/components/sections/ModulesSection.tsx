@@ -1,4 +1,4 @@
-import { Book, Check, FormIcon } from "@tapizlabs/ui";
+import { Book, Check, FormIcon, Mail } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { Eyebrow } from "../primitives/Eyebrow";
@@ -10,6 +10,15 @@ export function ModulesSection() {
   const { t } = useNamespace("landing");
 
   const modules: ModuleCard[] = [
+    {
+      icon: <Mail size={22} />,
+      badge: t("modules.mail.badge"),
+      title: t("modules.mail.title"),
+      description: t("modules.mail.description"),
+      points: t("modules.mail.points", { returnObjects: true }) as string[],
+      href: "/assistant/mail",
+      cta: t("modules.mail.cta"),
+    },
     {
       icon: <FormIcon size={22} />,
       badge: t("modules.forms.badge"),
