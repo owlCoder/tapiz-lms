@@ -256,7 +256,7 @@
   "modules": {
     "kicker": "// moduli",
     "headline": "Proširite platformu preko cele institucije.",
-    "description": "Pošta, Forms i Docs pretvaraju Tapiz iz evidencije u operativni sloj za komunikaciju, prikupljanje podataka, dokumentaciju i institucionalno znanje.",
+    "description": "Pošta, Forms, Docs i Knowledge pretvaraju Tapiz iz evidencije u operativni sloj za komunikaciju, prikupljanje podataka, dokumentaciju i proveru znanja.",
     "mail": {
       "badge": "TAPIZ POŠTA",
       "title": "Čitajte i šaljite univerzitetski imejl bez napuštanja Tapiz-a.",
@@ -289,6 +289,17 @@
         "Brži pristup institucionalnom znanju bez rasutih fajlova"
       ],
       "cta": "Pokreni Docs"
+    },
+    "knowledge": {
+      "badge": "TAPIZ KNOWLEDGE",
+      "title": "Kreirajte kvizove i pratite praktične aktivnosti.",
+      "description": "Kreirajte banke pitanja, pokrećite kvizove i provere znanja, i beležite praktične aktivnosti — sve ocenjeno i praćeno na jednom mestu.",
+      "points": [
+        "Ponovo iskoristive banke pitanja za kvizove i provere znanja",
+        "Automatsko ocenjivanje sa trenutnom povratnom informacijom studentima",
+        "Praćenje praktičnih aktivnosti pored pismene provere znanja"
+      ],
+      "cta": "Pokreni Knowledge"
     }
   },
   "whyTapiz": {
