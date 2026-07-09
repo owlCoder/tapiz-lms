@@ -84,7 +84,7 @@ export default function RegisterPage() {
   return (
     <>
     <SEOHead title="Registracija" description="Kreirajte nalog na Tapiz LMS platformi." canonical="/register" noIndex />
-    <div className="auth-page">
+    <div className="auth-page lp-page">
       <RegisterSidePanel step={step} stepsCount={STEPS.length} appVersion={APP_VERSION} />
 
       {/* -- Right form panel ----------------------------------- */}

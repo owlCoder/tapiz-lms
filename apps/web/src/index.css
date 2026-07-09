@@ -97,9 +97,9 @@ html.dark {
 html:not(.dark) .app-info-banner,
 html:not(.dark) [class*="InfoBanner"],
 html:not(.dark) :where(.tapiz-info-banner) {
-  border-color: color-mix(in srgb, var(--color-primary-600, #0f7f98) 36%, var(--color-border-hi)) !important;
+  border-color: color-mix(in srgb, var(--color-primary-600, #654aa8) 36%, var(--color-border-hi)) !important;
   background: color-mix(in srgb, var(--color-primary-300) 10%, white) !important;
-  color: var(--color-primary-700, #075c70) !important;
+  color: var(--color-primary-700, #533c8c) !important;
 }
 
 .kicker {
@@ -141,37 +141,9 @@ html:not(.dark) .faculty-logo {
   }
 }
 
-/* Brand button signature (cross-product standard, see DESIGN.md §7):
-   primary & secondary are FLAT at rest and reveal a signal-colored offset edge
-   on the bottom + right only on hover. No even ring, no glow, no translate lift.
-   Applies app-wide; landing (.lp-page) and auth (.auth-page) define identical
-   scoped rules of their own. */
-.btn-primary,
-button.btn-primary,
-a.btn-primary,
-.btn-secondary,
-button.btn-secondary,
-a.btn-secondary {
-  box-shadow: none;
-  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
-}
-
-.btn-primary:hover,
-button.btn-primary:hover,
-a.btn-primary:hover,
-.btn-secondary:hover,
-button.btn-secondary:hover,
-a.btn-secondary:hover {
-  transform: none;
-  box-shadow: 4px 4px 0 0 var(--color-signal-400);
-}
-
-.btn-primary:active,
-button.btn-primary:active,
-a.btn-primary:active {
-  transform: none;
-  box-shadow: 2px 2px 0 0 var(--color-signal-400);
-}
+/* 2.0 brand buttons: the old signal-colored offset-edge hover signature is
+   retired. @tapizlabs/ui@2 defines the button language (inverse-surface fill,
+   4px radius, soft hover) — no app-level box-shadow overrides needed. */
 
 /* Make scrollbars fit the brutal/enterprise UI instead of the browser default. */
 * {
@@ -244,15 +216,8 @@ html:not(.dark) aside [class*="DesktopSidebarBrand"] {
   color: var(--color-txt-1);
 }
 
-:root {
-  --tapiz-shadow-brutal: 4px 4px 0 var(--color-signal-400);
-  --tapiz-shadow-brutal-lg: 8px 8px 0 var(--color-signal-400);
-}
-
-html.dark {
-  --tapiz-shadow-brutal: 4px 4px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
-  --tapiz-shadow-brutal-lg: 8px 8px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
-}
+/* 2.0: --tapiz-shadow-brutal* now ship as soft elevation in @tapizlabs/ui@2 —
+   the old signal/cyan offset overrides are removed. */
 
 .skeleton,
 [aria-hidden="true"].skeleton {
