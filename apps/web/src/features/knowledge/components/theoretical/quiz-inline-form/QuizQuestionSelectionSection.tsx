@@ -1,6 +1,6 @@
 import { Button } from "@tapizlabs/ui";
 import { Checkbox } from "@tapizlabs/ui";
-import { Check, Refresh, X } from "@tapizlabs/ui";
+import { Check, RefreshCw, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto, QuestionTagDto } from "../../../models/QuestionBank";
 import type { QuizFormState } from "./types";
 
@@ -76,13 +76,13 @@ export function QuizQuestionSelectionSection({
       )}
 
       {banks.length === 0 && (
-        <p className="border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
+        <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
           {t("quiz.noBanks")}
         </p>
       )}
 
       {banks.length > 0 && allQuestionsInBank.length === 0 && (
-        <div className="rounded-xl border border-dashed border-border-hi bg-ink-300/20 px-4 py-6 text-center">
+        <div className="rounded-xl rounded-lg border border-dashed border-border-hi bg-ink-300/20 px-4 py-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.bankQuestions")}</p>
           <p className="mt-2 text-sm text-txt-4">{t("banks.noQuestionsEmpty")}</p>
         </div>
@@ -146,7 +146,7 @@ export function QuizQuestionSelectionSection({
                     size="xs"
                     variant="secondary"
                     fullWidth
-                    icon={<Refresh size={11} />}
+                    icon={<RefreshCw size={11} />}
                     onClick={onSelectRandom}
                     className="w-1/2 justify-start"
                   >
@@ -244,7 +244,7 @@ export function QuizQuestionSelectionSection({
                 <Button
                   size="xs"
                   variant="ghost"
-                  icon={<Refresh size={11} />}
+                  icon={<RefreshCw size={11} />}
                   onClick={() => void onDrawByTagDistribution()}
                 >
                   {t("quiz.tagDistribApply")}

@@ -9,7 +9,7 @@ import { TwoFactorRow } from "./TwoFactorRow";
 import { useProfile } from "../hooks/useProfile";
 import { useFacultyManagerProfile, useAdminProfile } from "../hooks/useProfileQueries";
 import { AssistantProfile, StudentProfile, FacultyManagerProfile, SuperAdminProfile } from "../../../types/SettingsDialog";
-import { Ban, ChevronRight, Edit, LockIcon, QrCode, Shield } from "@tapizlabs/ui";
+import { Ban, ChevronRight, Edit, Lock, QrCode, Shield } from "@tapizlabs/ui";
 import { SRow } from "./shared/SRow";
 import { SettingsCard } from "./shared/SettingsCard";
 import { DeactivationForm } from "./DeactivationForm";
@@ -130,7 +130,7 @@ export function AccountSection() {
         </h3>
         <div className="space-y-3">
           <SRow
-            icon={<LockIcon size={18} />}
+            icon={<Lock size={18} />}
             label={t("account.changePassword")}
             desc={t("account.changePasswordDesc")}
             onClick={() => setPwView("form")}

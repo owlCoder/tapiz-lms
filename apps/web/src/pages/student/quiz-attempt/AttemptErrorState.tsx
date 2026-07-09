@@ -15,7 +15,7 @@ export function AttemptErrorState({ error, onBack }: AttemptErrorStateProps) {
     <div className="fixed inset-0 flex items-center justify-center bg-ink-100 p-4">
       <div
         className={`w-full max-w-sm space-y-4 border bg-ink-200 p-6 text-center border-border-hi ${
-          isAttemptsExceeded ? "border-t-2 border-t-primary-300" : "border-t-2 border-t-warn"
+          isAttemptsExceeded ? "rounded-lg" : "border-t-2 border-t-warn"
         }`}
       >
         {isAttemptsExceeded ? (

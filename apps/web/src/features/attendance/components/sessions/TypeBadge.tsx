@@ -11,7 +11,7 @@ export function TypeBadge({ type }: TypeBadgeProps) {
   const label = t(`sessionTypes.${type}`, { defaultValue: type });
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 font-mono text-[9px] tracking-[0.15em] uppercase font-medium ${cls}`}
+      className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium ${cls}`}
     >
       {label}
     </span>

@@ -60,7 +60,7 @@ export function DashboardHero({
   return (
     <section className="grid grid-cols-1 gap-7 pb-7 pt-2 lg:grid-cols-2">
       <div>
-        <div className="mb-3.5 flex items-center gap-3 font-mono text-[10.5px] tracking-[.18em] text-txt-3 uppercase">
+        <div className="mb-3.5 flex items-center gap-3 text-[11px] font-semibold text-txt-3">
           <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
           <span>{dayName} - {dateStr} - {pad(now.getHours())}:{pad(now.getMinutes())}</span>
         </div>
@@ -72,7 +72,7 @@ export function DashboardHero({
           </span>
           <span className="text-signal-400">.</span>
         </h1>
-        <div className="mt-3.5 flex flex-wrap gap-5 font-mono text-sm tracking-[.02em] text-txt-2">
+        <div className="font-semibold mt-3.5 flex flex-wrap gap-5 text-sm text-txt-2">
           <span>
             <b className="font-semibold text-txt-1">{activeSubjCount ?? "-"}</b>{" "}
             {t("assistant.kpi.activeSubjects").toLowerCase()}
@@ -104,20 +104,20 @@ export function DashboardHero({
             <div className="flex min-w-0 flex-col justify-center">
               {(universityName || universityShortName) && (
                 <>
-                  <span className="hidden font-mono text-[8px] leading-tight tracking-[.14em] text-txt-4 uppercase sm:block">
+                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-4 sm:block">
                     {label(universityName)}
                   </span>
-                  <span className="font-mono text-[8px] leading-tight tracking-[.14em] text-txt-4 uppercase sm:hidden">
+                  <span className="text-[11px] font-semibold leading-tight text-txt-4 sm:hidden">
                     {shortLabel(universityShortName, universityName)}
                   </span>
                 </>
               )}
               {(facultyName || facultyShortName) && (
                 <>
-                  <span className="hidden font-mono text-[8.5px] font-semibold leading-tight tracking-[.06em] text-txt-3 sm:block">
+                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-3 sm:block">
                     {label(facultyName)}
                   </span>
-                  <span className="font-mono text-[8.5px] font-semibold leading-tight tracking-[.06em] text-txt-3 sm:hidden">
+                  <span className="text-[11px] font-semibold leading-tight text-txt-3 sm:hidden">
                     {shortLabel(facultyShortName, facultyName)}
                   </span>
                 </>
@@ -127,7 +127,7 @@ export function DashboardHero({
         ) : (
           pillData.slice(0, 1).map(({ label: lbl, value, cls }) => (
             <div key={0} className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 text-txt-1 ${cls}`}>
-              <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{lbl}</div>
+              <div className="text-[11px] font-semibold text-txt-3">{lbl}</div>
               <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
             </div>
           ))
@@ -137,7 +137,7 @@ export function DashboardHero({
             key={index + 1}
             className={`flex flex-1 flex-col border-r border-border p-3.5 px-4 text-txt-1 last:border-r-0 ${cls}`}
           >
-            <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3 uppercase">{lbl}</div>
+            <div className="text-[11px] font-semibold text-txt-3">{lbl}</div>
             <div className="mt-1.5 font-display text-[22px] font-semibold leading-none">{value}</div>
           </div>
         ))}

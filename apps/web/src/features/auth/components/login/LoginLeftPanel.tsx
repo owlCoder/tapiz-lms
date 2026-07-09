@@ -18,7 +18,7 @@ export default function LoginLeftPanel() {
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">
             Tapiz LMS
           </div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">
+          <div className="text-[11px] font-semibold text-txt-4 mt-0.5">
             RELEASE · v{APP_VERSION}
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function LoginLeftPanel() {
               <div className="font-display font-semibold text-[13px] text-txt-1">
                 {a}
               </div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-1">
+              <div className="text-[11px] font-semibold text-txt-4 mt-1">
                 {b}
               </div>
             </div>

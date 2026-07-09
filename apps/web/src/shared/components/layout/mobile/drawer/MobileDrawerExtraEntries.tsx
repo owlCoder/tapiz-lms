@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LockIcon } from "@tapizlabs/ui";
+import { Lock } from "@tapizlabs/ui";
 import type { NavEntry } from "../../../../../types/NavItem";
 import { usePlan } from "../../../../../features/plan";
 import { MobileNavIcon } from "./MobileNavIcon";
@@ -56,10 +56,10 @@ export function MobileDrawerExtraEntries({
           <div key={entry.group.key} className="mb-5">
             <div className="flex items-center gap-2 px-4 pb-2 pt-2">
               {entry.group.icon && <span className="text-txt-3">{entry.group.icon}</span>}
-              <p className="font-mono text-[10px] font-semibold tracking-widest text-txt-3 uppercase">
+              <p className="text-[11px] font-semibold text-txt-3">
                 {entry.group.label}
               </p>
-              {groupLocked && <span className="ml-auto text-txt-4"><LockIcon size={11} /></span>}
+              {groupLocked && <span className="ml-auto text-txt-4"><Lock size={11} /></span>}
             </div>
             <div className="grid grid-cols-3 gap-x-2 gap-y-2 px-4">
               {entry.group.items.map((item) => {

@@ -40,7 +40,7 @@ export function AuditActionBadge({ action }: Props) {
     "border-gray-300 bg-gray-100 text-gray-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400";
   return (
     <span
-      className={`inline-block rounded border px-2 py-0.5 text-[10px] font-mono font-semibold tracking-wide ${cls}`}
+      className={`inline-block rounded border px-2 py-0.5 text-[11px] font-semibold ${cls}`}
     >
       {action.replace(/_/g, " ")}
     </span>

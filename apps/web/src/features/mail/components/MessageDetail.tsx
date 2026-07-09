@@ -73,7 +73,7 @@ export function MessageDetail({ accountId, folderId, message, onDeleted, onReply
           </div>
         </div>
         <div className="flex shrink-0 gap-1.5">
-          <Button type="button" size="sm" variant="secondary" icon={<Icon.Refresh size={14} className="rotate-180" />} onClick={() => onReply(message, body, "reply")}>
+          <Button type="button" size="sm" variant="secondary" icon={<Icon.RefreshCw size={14} className="rotate-180" />} onClick={() => onReply(message, body, "reply")}>
             {t("detail.reply")}
           </Button>
           <Button type="button" size="sm" variant="secondary" icon={<Icon.ExternalLink size={14} />} onClick={() => onReply(message, body, "forward")}>

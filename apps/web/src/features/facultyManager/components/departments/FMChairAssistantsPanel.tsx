@@ -73,7 +73,7 @@ export function FMChairAssistantsPanel({
   return (
     <section className="animate-fade-in-up">
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[.12em] text-txt-4">
+        <h3 className="text-[11px] font-semibold text-txt-4">
           {title} · {selectedChairName}
         </h3>
       </div>

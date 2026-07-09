@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Column } from "../../../shared/models/Column";
-import { FileUpload, Check, Info, LockIcon, X } from "@tapizlabs/ui";
+import { FileUpload, Check, Info, Lock, X } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
 import { useBulkGradeImport } from "../hooks/useBulkGradeImport";
@@ -66,7 +66,7 @@ export function BulkGradeImportDialog({ isOpen, onClose, sheetId, columns }: Bul
             <Button
               variant="primary"
               fullWidth
-              icon={<LockIcon size={13} />}
+              icon={<Lock size={13} />}
               onClick={handleCommit}
               disabled={!canCommit}
               loading={isCommitting}

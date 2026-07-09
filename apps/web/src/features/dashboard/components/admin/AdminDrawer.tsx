@@ -34,7 +34,7 @@ function DrawerSystemStatus() {
     <div className="bg-ink-200 border border-border-hi py-1.5 px-3">
       <div className="flex items-center gap-1.5 mb-2">
         <span className="text-primary-300">{icon}</span>
-        <span className="font-mono text-[9px] tracking-[.2em] uppercase text-txt-3">{label}</span>
+        <span className="text-[11px] font-semibold text-txt-3">{label}</span>
       </div>
       <div className="font-mono text-[13px] font-semibold text-txt-1 leading-snug">{value}</div>
       {sub && <div className="font-mono text-[10px] text-txt-4 mt-1 leading-snug">{sub}</div>}
@@ -139,7 +139,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
           <Shield size={26} />
         </div>
         <div>
-          <div className={`font-mono text-[9.5px] tracking-[.2em] uppercase mb-1 ${isActive ? "text-warn" : "text-primary-300"}`}>
+          <div className={`text-[11px] font-semibold mb-1 ${isActive ? "text-warn" : "text-primary-300"}`}>
             {isActive ? t("adminDrawer.maintenanceActiveTag") : t("adminDrawer.maintenanceInactiveTag")}
           </div>
           <div className="font-display text-[17px] font-semibold text-txt-1 leading-tight">
@@ -187,7 +187,7 @@ function DrawerMaintenance({ userId }: { userId: number }) {
         <>
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center">
-              <span className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{t("adminDrawer.durationLabel")}</span>
+              <span className="text-[11px] font-semibold text-txt-3">{t("adminDrawer.durationLabel")}</span>
               <span className="font-mono text-[13px] font-semibold text-primary-300">{t("adminDrawer.durationValue", { count: duration })}</span>
             </div>
             <input
@@ -231,7 +231,7 @@ export function AdminDrawer({ open, onClose, userId }: AdminDrawerProps) {
       <aside className="fixed top-0 right-0 z-50 h-full w-full lg:w-130 bg-ink-100 border-l border-border flex flex-col">
         <header className="flex items-start justify-between px-5 py-4 border-b border-border shrink-0">
           <div>
-            <div className="font-mono text-[9.5px] tracking-[.2em] uppercase text-txt-3 mb-0.5">{t("adminDrawer.header")}</div>
+            <div className="text-[11px] font-semibold text-txt-3 mb-0.5">{t("adminDrawer.header")}</div>
             <div className="font-display text-[19px] font-semibold text-txt-1">{t("adminDrawer.title")}</div>
           </div>
           <button

@@ -118,7 +118,7 @@ export function SubjectForm({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {ALL_SESSION_TYPES.map((type) => (
               <div key={type}>
-                <label className="font-mono text-[9.5px] tracking-widest uppercase text-txt-4 block mb-1 truncate" title={type}>{type}</label>
+                <label className="text-[11px] font-semibold text-txt-4 block mb-1 truncate" title={type}>{type}</label>
                 <input
                   className="input-field w-full"
                   type="number"

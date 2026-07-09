@@ -1,5 +1,5 @@
 import { Button } from "@tapizlabs/ui";
-import { Refresh, X } from "@tapizlabs/ui";
+import { RefreshCw, X } from "@tapizlabs/ui";
 import type { QuestionBankSummaryDto } from "../../../models/QuestionBank";
 
 interface ExamDrawControlsProps {
@@ -30,7 +30,7 @@ export function ExamDrawControls({
   onReset,
 }: ExamDrawControlsProps) {
   return (
-    <div className="flex flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4 lg:flex-row lg:items-end">
+    <div className="rounded-lg flex flex-col gap-3 border border-border-hi bg-ink-300 p-4 lg:flex-row lg:items-end">
       <div className="flex flex-col gap-1 lg:flex-1">
         <label className="text-xs font-semibold uppercase tracking-wide text-txt-4">
           {t("examDraw.bankLabel")}
@@ -65,7 +65,7 @@ export function ExamDrawControls({
       <div className="grid grid-cols-2 gap-2 lg:flex lg:gap-2 text-nowrap">
         <Button
           size="sm"
-          icon={<Refresh size={13} spinning={loading} />}
+          icon={<RefreshCw size={13} className={loading ? "animate-spin" : undefined} />}
           onClick={onDraw}
           disabled={loading || !activeBankId || activeBankQuestionCount === 0}
           className="w-full"

@@ -16,7 +16,7 @@ export function SubjectRow({ name, code, terms, pct, enrolled, isAtRisk = false 
       style={{ gridTemplateColumns: "1fr 90px 60px" }}>
       <div>
         <div className="font-display text-sm font-semibold text-txt-1">{name}</div>
-        <div className="font-mono text-[10.5px] text-txt-3 tracking-[.06em] mt-0.5">
+        <div className="text-[11px] font-semibold text-txt-3 mt-0.5">
           {code} · {enrolled} upisanih
           {isAtRisk && <span className="text-warn ml-2">u riziku</span>}
         </div>

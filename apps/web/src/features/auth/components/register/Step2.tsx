@@ -1,6 +1,6 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
 
-import { Eye, EyeOff, LockIcon } from "@tapizlabs/ui";
+import { Eye, EyeOff, Lock } from "@tapizlabs/ui";
 import { type RegisterForm, passwordStrength } from "../../../../utils/register";
 
 export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfirm }: {
@@ -15,7 +15,7 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
       <div>
         <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("resetPassword.newPassword")}</label>
         <div className="relative">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none"><LockIcon /></span>
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none"><Lock /></span>
           <input type={showPw ? "text" : "password"} className="input-field pl-10 pr-10" placeholder={t("resetPassword.minChars", "Min. 8 characters")} value={form.password} onChange={e => set("password", e.target.value)} autoFocus autoComplete="new-password" />
           <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-txt-3 hover:text-txt-2 transition-colors" tabIndex={-1}>
             {showPw ? <EyeOff /> : <Eye />}
@@ -35,7 +35,7 @@ export function Step2({ form, set, showPw, setShowPw, showConfirm, setShowConfir
       <div>
         <label className="block text-sm font-medium text-txt-1 mb-1.5">{t("resetPassword.confirmPassword")}</label>
         <div className="relative">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none"><LockIcon /></span>
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-3 pointer-events-none"><Lock /></span>
           <input type={showConfirm ? "text" : "password"}
             className={`input-field pl-10 pr-10 transition-colors ${form.confirmPassword && form.password !== form.confirmPassword ? "border-red-300" : form.confirmPassword && form.password === form.confirmPassword ? "border-emerald-400" : ""}`}
             placeholder={t("register.fields.repeatPassword", "Repeat password")} value={form.confirmPassword} onChange={e => set("confirmPassword", e.target.value)} autoComplete="new-password" />

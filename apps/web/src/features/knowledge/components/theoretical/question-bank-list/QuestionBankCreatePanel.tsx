@@ -15,7 +15,7 @@ export function QuestionBankCreatePanel({ newName, creating, onNameChange, onCre
   const canCreate = Boolean(newName.trim());
 
   return (
-    <div className="flex h-full flex-col gap-4 border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-4">
+    <div className="rounded-lg flex h-full flex-col gap-4 border border-border-hi bg-ink-200 p-4">
       <div className="flex items-center gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-300/8 ring-1 ring-inset ring-primary-300/15">
           <Icon.Book size={16} className="text-primary-300" />

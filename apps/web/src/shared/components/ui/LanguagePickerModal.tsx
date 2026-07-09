@@ -50,7 +50,7 @@ function SuccessAnimation() {
         </svg>
       </div>
       <p
-        className="font-mono text-[10px] tracking-[.2em] uppercase"
+        className="text-[11px] font-semibold"
         style={{ color: "var(--color-primary-300)", opacity: 0, animation: "lp-fade-in 0.25s ease 0.72s forwards" }}
       >
         Language set
@@ -136,7 +136,7 @@ export function LanguagePickerModal() {
             <div className="relative px-6 pt-6 pb-5">
               <div className="flex items-center gap-2 mb-3">
                 <span
-                  className="font-mono text-[9px] tracking-[.22em] uppercase px-1.5 py-0.5"
+                  className="text-[11px] font-semibold px-1.5 py-0.5"
                   style={{
                     color: "var(--color-primary-300)",
                     border: "1px solid rgba(94,231,255,0.2)",
@@ -150,7 +150,7 @@ export function LanguagePickerModal() {
               <p className="text-base font-semibold" style={{ color: "var(--color-txt-1)" }}>
                 Izaberite jezik
               </p>
-              <p className="font-mono text-[10px] mt-1 tracking-wide" style={{ color: "var(--color-txt-3)" }}>
+              <p className="text-[11px] font-semibold mt-1" style={{ color: "var(--color-txt-3)" }}>
                 Choose your language · Выберите язык
               </p>
             </div>
@@ -195,7 +195,7 @@ export function LanguagePickerModal() {
                       <div className="text-sm font-semibold leading-tight" style={{ color: "inherit" }}>
                         {opt.native}
                       </div>
-                      <div className="font-mono text-[10px] mt-0.5 tracking-wide" style={{ color: "var(--color-txt-3)" }}>
+                      <div className="text-[11px] font-semibold mt-0.5" style={{ color: "var(--color-txt-3)" }}>
                         {opt.label}
                       </div>
                     </div>

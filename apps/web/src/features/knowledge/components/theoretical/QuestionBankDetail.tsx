@@ -196,7 +196,7 @@ export function QuestionBankDetail({
           {showQuestionList && manager.isQuestionsLoading ? (
             <QuestionListSkeleton />
           ) : showQuestionList && manager.totalQuestions === 0 ? (
-            <div className="border border-dashed border-border-hi py-10 text-center">
+            <div className="rounded-lg border border-dashed border-border-hi py-10 text-center">
               <p className="text-sm text-txt-3">
                 {manager.search ? t("banks.noQuestionsSearch") : t("banks.noQuestionsEmpty")}
               </p>

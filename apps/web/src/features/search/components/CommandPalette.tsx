@@ -100,33 +100,33 @@ export function CommandPalette({ navItems }: Props) {
       style={{ background: "rgba(5,6,8,0.80)", backdropFilter: "blur(2px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
-      <div className="cmd-panel w-full max-w-130 bg-ink-200 border border-border-hi border-t-2 border-t-primary-300 shadow-2xl animate-scale-in">
+      <div className="cmd-panel w-full max-w-130 overflow-hidden rounded-xl bg-ink-200 border border-border-hi shadow-2xl animate-scale-in">
 
         {/* Input row */}
-        <div className="flex items-center gap-3 px-4 h-13 border-b border-border-hi bg-ink-100 focus-within:outline-none focus-within:ring-0 focus-within:shadow-none">
-          <Search size={15} className="shrink-0 text-primary-400" />
+        <div className="flex items-center gap-3 px-4 h-13 border-b border-border bg-ink-100 focus-within:outline-none focus-within:ring-0 focus-within:shadow-none">
+          <Search size={15} className="shrink-0 text-txt-4" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("commandPalette.placeholder")}
-            className="cmd-input flex-1 bg-transparent border-none outline-none ring-0 focus:outline-none focus:ring-0 font-mono text-[13px] text-txt-1 tracking-tight"
+            className="cmd-input flex-1 bg-transparent border-none outline-none ring-0 focus:outline-none focus:ring-0 text-[14px] text-txt-1"
           />
           {query && (
-            <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none">
+            <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none hover:text-txt-2">
               <X size={13} />
             </button>
           )}
-          <kbd className="font-mono text-[9px] text-txt-4 bg-ink-300 border border-border-hi px-1.5 py-0.5 shrink-0 tracking-widest">
-            ESC
+          <kbd className="rounded-xs text-[10px] font-medium text-txt-4 bg-ink-300 border border-border px-1.5 py-0.5 shrink-0">
+            Esc
           </kbd>
         </div>
 
         {/* Section label */}
         {sectionLabel && (
           <div className="flex items-center justify-between px-4 pt-3 pb-1">
-            <span className="font-mono text-[9px] font-bold tracking-[0.14em] uppercase text-primary-400">
+            <span className="text-[11px] font-semibold text-txt-3">
               {sectionLabel}
             </span>
             {showRecent && (
@@ -138,9 +138,9 @@ export function CommandPalette({ navItems }: Props) {
         )}
 
         {/* Results */}
-        <div className="max-h-90 overflow-y-auto">
+        <div className="max-h-90 overflow-y-auto p-1.5">
           {displayItems.length === 0 && (
-            <div className="py-9 text-center font-mono text-[11px] text-txt-4">
+            <div className="py-9 text-center text-[13px] text-txt-4">
               {t("commandPalette.noResults")}
             </div>
           )}
@@ -153,35 +153,35 @@ export function CommandPalette({ navItems }: Props) {
                 key={item.to || item.label}
                 onMouseEnter={() => setActiveIdx(i)}
                 onClick={() => navigate_to(item)}
-                className={`flex items-center gap-3 w-full px-4 py-2.5 text-left cursor-pointer border-l-2 transition-none ${isActive ? "bg-ink-300 border-l-primary-400" : "bg-transparent border-l-transparent"}`}
+                className={`flex items-center gap-3 w-full rounded-md px-3 py-2.5 text-left cursor-pointer transition-none ${isActive ? "bg-ink-300" : "bg-transparent"}`}
               >
-                <span className={`shrink-0 ${isActive ? "text-primary-400" : "text-txt-4"}`}>
+                <span className={`shrink-0 ${isActive ? "text-primary-300" : "text-txt-4"}`}>
                   {icon}
                 </span>
                 <span className="flex-1 flex items-baseline gap-2">
-                  <span className={`font-mono text-[12px] ${isActive ? "text-txt-1" : "text-txt-2"}`}>
+                  <span className={`text-[13px] font-medium ${isActive ? "text-txt-1" : "text-txt-2"}`}>
                     {item.label}
                   </span>
                   {item.group && (
-                    <span className="font-mono text-[10px] text-txt-4 tracking-wide">
+                    <span className="text-[11px] text-txt-4">
                       {item.group}
                     </span>
                   )}
                 </span>
-                {isActive && <ArrowRight size={11} className="shrink-0 text-primary-400" />}
+                {isActive && <ArrowRight size={11} className="shrink-0 text-primary-300" />}
               </button>
             );
           })}
         </div>
 
         {/* Footer */}
-        <div className="flex items-center gap-4 px-4 py-2 border-t border-border bg-ink-300">
-          {[["UP/DN", t("commandPalette.navigate")], ["ENTER", t("commandPalette.select")]].map(([key, label]) => (
+        <div className="flex items-center gap-4 px-4 py-2 border-t border-border bg-ink-100">
+          {[["↑↓", t("commandPalette.navigate")], ["↵", t("commandPalette.select")]].map(([key, label]) => (
             <span key={key} className="flex items-center gap-1.5">
-              <kbd className="font-mono text-[9px] text-txt-4 bg-ink-400 border border-border-hi px-1.5 py-0.5 tracking-wide">
+              <kbd className="rounded-xs text-[10px] font-medium text-txt-4 bg-ink-300 border border-border px-1.5 py-0.5">
                 {key}
               </kbd>
-              <span className="font-mono text-[10px] text-txt-4">{label}</span>
+              <span className="text-[11px] text-txt-4">{label}</span>
             </span>
           ))}
         </div>

@@ -1,5 +1,5 @@
 // Toolbar inside the sheet grid with search, hide-columns, and import controls.
-import { Search, X, Eye, UserPlus, Plus, Info, LockIcon, Intersect, ChevronDown, ChevronUp } from "@tapizlabs/ui";
+import { Search, X, Eye, UserPlus, Plus, Info, Lock, Intersect, ChevronDown, ChevronUp } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 
@@ -109,7 +109,7 @@ export function SheetToolbar({
           onClick={onLockToggle}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-all"
         >
-          <LockIcon size={14} />{isLocked ? t("unlock") : t("lock")}
+          <Lock size={14} />{isLocked ? t("unlock") : t("lock")}
         </Button>
         <button
           onClick={onAddCol}

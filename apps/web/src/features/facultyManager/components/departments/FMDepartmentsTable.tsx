@@ -40,7 +40,7 @@ export function FMDepartmentsTable({
       id: "shortName",
       header: shortNameColumnLabel,
       cell: (dept) => (
-        <span className="font-mono text-[10px] uppercase tracking-wide text-txt-4">
+        <span className="text-[11px] font-semibold text-txt-4">
           {dept.shortName ?? "—"}
         </span>
       ),
@@ -81,7 +81,7 @@ export function FMDepartmentsTable({
             <div>
               <p className="text-[13px] font-semibold text-txt-1">{dept.name}</p>
               {dept.shortName && (
-                <p className="font-mono text-[10px] uppercase tracking-wide text-txt-4">
+                <p className="text-[11px] font-semibold text-txt-4">
                   {dept.shortName}
                 </p>
               )}

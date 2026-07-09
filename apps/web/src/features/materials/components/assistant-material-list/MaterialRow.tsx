@@ -60,7 +60,7 @@ export function MaterialRow({
   };
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300">
+    <div className="rounded-lg border border-border-hi bg-ink-300">
       <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start">
         <div className="shrink-0 self-start pt-0.5 flex flex-col gap-0.5">
           <button
@@ -104,7 +104,7 @@ export function MaterialRow({
                 </span>
               )}
               {material.publishAt && new Date(material.publishAt) > new Date() && (
-                <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[.12em] uppercase px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
                   {t("materials.scheduled")} &middot;{" "}
                   {new Date(material.publishAt).toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                 </span>

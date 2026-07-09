@@ -22,7 +22,7 @@ export function AdminGuide({ open, onClose }: Props) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
           <div>
-            <div className="font-mono text-[9px] tracking-[.18em] uppercase text-primary-300 mb-0.5">{t("adminGuide.badge")}</div>
+            <div className="text-[11px] font-semibold text-primary-300 mb-0.5">{t("adminGuide.badge")}</div>
             <div className="font-display font-bold text-sm text-txt-1">{t("adminGuide.title")}</div>
           </div>
           <button onClick={onClose} className="text-txt-4 hover:text-txt-1 bg-none border-none cursor-pointer p-1">
@@ -49,7 +49,7 @@ export function AdminGuide({ open, onClose }: Props) {
           ))}
 
           <div className="border border-warn/40 bg-warn/5 p-3.5">
-            <div className="font-mono text-[10px] tracking-widest uppercase text-warn mb-1">{t("adminGuide.note")}</div>
+            <div className="text-[11px] font-semibold text-warn mb-1">{t("adminGuide.note")}</div>
             <p className="font-mono text-[11px] text-txt-3 leading-relaxed">
               {t("adminGuide.noteText")}
             </p>

@@ -29,7 +29,7 @@ export function AppIdentityPanel({ version }: AppIdentityPanelProps) {
             ))}
           </div>
         </div>
-        <span className="ml-auto shrink-0 px-2 py-0.5 font-mono text-[9px] font-bold tracking-widest text-primary-300 border border-primary-300/30 bg-primary-300/8">
+        <span className="ml-auto shrink-0 px-2 py-0.5 text-[11px] font-bold text-primary-300 border border-primary-300/30 bg-primary-300/8">
           RELEASE
         </span>
       </div>

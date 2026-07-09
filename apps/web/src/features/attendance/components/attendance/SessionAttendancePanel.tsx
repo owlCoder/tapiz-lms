@@ -130,7 +130,7 @@ export function SessionAttendancePanel({
   const selectedSession = sessions.find((s) => s.id === selectedSessionId) ?? null;
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 p-5 space-y-4">
+    <div className="rounded-lg border border-border-hi bg-ink-200 p-5 space-y-4">
       {/* Header */}
       <div className="flex items-center gap-3">
         <div className="flex items-center justify-center w-9 h-9 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">

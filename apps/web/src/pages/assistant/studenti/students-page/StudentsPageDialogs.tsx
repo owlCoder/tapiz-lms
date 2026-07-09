@@ -3,7 +3,7 @@ import { EditStudentModal } from "../../../../features/students";
 import { Button } from "@tapizlabs/ui";
 import { BaseModal } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
-import { Refresh, UserCheck, Trash } from "@tapizlabs/ui";
+import { RefreshCw, UserCheck, Trash } from "@tapizlabs/ui";
 import type { Student } from "../../../../shared/models/Student";
 import type { FMStudentRow } from "../../../../features/facultyManager";
 
@@ -95,12 +95,12 @@ export function StudentsPageDialogs({
           loading={resetLoading}
           onConfirm={onResetConfirm}
           onCancel={onResetCancel}
-          icon={<Refresh size={22} />}
+          icon={<RefreshCw size={22} />}
         />
       )}
 
       {resetResult && (
-        <BaseModal isOpen onClose={onCloseResetResult} title={t("studentsPage.resetSuccessTitle")} icon={<Refresh size={22} />} xShown size="sm">
+        <BaseModal isOpen onClose={onCloseResetResult} title={t("studentsPage.resetSuccessTitle")} icon={<RefreshCw size={22} />} xShown size="sm">
           <div className="space-y-4">
             <p className="text-sm text-ink-600">
               {t("studentsPage.resetSuccessDesc", {

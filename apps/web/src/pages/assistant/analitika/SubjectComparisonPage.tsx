@@ -81,7 +81,7 @@ export default function SubjectComparisonPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {matrixA && matrixB && (
-            <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-5">
+            <div className="rounded-lg border border-border-hi bg-ink-300 p-5">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex h-8 w-8 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
                   <BarChart size={16} />
@@ -96,7 +96,7 @@ export default function SubjectComparisonPage() {
           )}
 
           {statsA && statsB && (
-            <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-5">
+            <div className="rounded-lg border border-border-hi bg-ink-300 p-5">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex h-8 w-8 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
                   <Activity size={16} />
@@ -112,7 +112,7 @@ export default function SubjectComparisonPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
+          <div className="rounded-lg border border-border-hi bg-ink-300 p-4">
             <div className="flex items-center gap-2 mb-3">
               <div className="flex h-8 w-8 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
                 <Info size={16} />
@@ -124,7 +124,7 @@ export default function SubjectComparisonPage() {
             </div>
             <AtRiskList stats={statsA!} threshold={kpiData.threshA} colorTheme="primary" />
           </div>
-          <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
+          <div className="rounded-lg border border-border-hi bg-ink-300 p-4">
             <div className="flex items-center gap-2 mb-3">
               <div className="flex h-8 w-8 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
                 <Info size={16} />
@@ -153,7 +153,7 @@ export default function SubjectComparisonPage() {
 
         <InfoBanner text={t("comparePage.info")} />
 
-        <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-5">
+        <div className="rounded-lg border border-border-hi bg-ink-300 p-5">
           <div className="flex items-center gap-3 mb-5">
             <div className="flex h-10 w-10 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
               <Compare size={18} />
@@ -189,7 +189,7 @@ export default function SubjectComparisonPage() {
         </div>
 
         {subjectA && subjectB && ready && kpiData && (
-          <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
+          <div className="rounded-lg border border-border-hi bg-ink-300 p-4">
             <div className="flex gap-3">
               <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
                 <Info size={16} />

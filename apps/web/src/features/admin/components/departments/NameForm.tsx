@@ -18,7 +18,7 @@ export function NameForm({ title, form, onChange, onSave, onCancel, isPending, b
   const { t } = useTranslation("admin");
   return (
     <div className={`border-2 ${borderColor} bg-ink-200 p-4 space-y-3 animate-fade-in-up`}>
-      <p className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4">{title}</p>
+      <p className="text-[11px] font-semibold text-txt-4">{title}</p>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("departments.nameLabel")}>
           <input className={iS} value={form.name} onChange={(e) => onChange({ ...form, name: e.target.value })} placeholder={t("departments.nameLabel")} />

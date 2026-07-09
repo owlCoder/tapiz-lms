@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { env } from "../../../../lib/env";
 import { Link } from "react-router-dom";
-import { Info, Mail, Eye, EyeOff, ArrowRight, LockIcon, QrCode } from "@tapizlabs/ui";
+import { Info, Mail, Eye, EyeOff, ArrowRight, Lock, QrCode } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { loginSchema, type LoginFields } from "../../schemas/authSchemas";
@@ -48,7 +48,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
           onClick={() => setTab("password")}
           className={`login-tab-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 transition-colors ${tab === "password" ? "is-active" : ""}`}
         >
-          <LockIcon size={14} />
+          <Lock size={14} />
           {t("login.tabPassword", "Lozinka")}
         </button>
         <button
@@ -118,7 +118,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
               <p className="pb-1">{t("login.passwordLabel", "Lozinka")}</p>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none">
-                  <LockIcon />
+                  <Lock />
                 </span>
                 <input
                   type={showPw ? "text" : "password"}
@@ -145,7 +145,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
                 size="lg"
                 onClick={handleSubmit(onValid)}
                 loading={loading}
-                icon={<LockIcon size={15} />}
+                icon={<Lock size={15} />}
                 iconRight={!loading ? <ArrowRight size={15} /> : undefined}
               >
                 {loading ? t("login.loggingIn", "Signing in...") : t("login.submit", "Sign in")}

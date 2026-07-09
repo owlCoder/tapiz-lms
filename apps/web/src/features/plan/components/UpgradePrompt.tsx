@@ -18,12 +18,12 @@ export function UpgradePrompt({ feature: _f }: { feature: FeatureKey }) {
           </svg>
         </div>
         <div>
-          <div className="font-mono text-[11px] tracking-[.16em] text-txt-2 font-medium uppercase">{t("plan.upgradePrompt.title")}</div>
+          <div className="text-[11px] text-txt-2 font-medium">{t("plan.upgradePrompt.title")}</div>
           <div className="mt-1.5 font-mono text-[11px] text-txt-4">{t("plan.upgradePrompt.subtitle")}</div>
         </div>
         <button
           onClick={() => setOpen(true)}
-          className="bg-primary-400 font-mono text-[11px] tracking-[.08em] uppercase px-4 py-2 text-ink-100 hover:bg-primary-300 transition-colors"
+          className="bg-primary-400 text-[11px] font-semibold px-4 py-2 text-ink-100 hover:bg-primary-300 transition-colors"
         >
           {t("plan.upgradePrompt.cta")}
         </button>

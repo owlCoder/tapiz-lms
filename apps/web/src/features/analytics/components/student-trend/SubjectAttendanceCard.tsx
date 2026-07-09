@@ -32,14 +32,14 @@ function TypeTabs({ available, active, onChange }: TypeTabsProps) {
   return (
     <div className={`${segmentedTabContainerClass} mb-4`}>
       <button onClick={() => onChange(null)}
-        className={`${segmentedTabButtonClass({ active: active === null, size: "sm" })} font-(--font-mono) tracking-widest uppercase`}>
+        className={`font-semibold ${segmentedTabButtonClass({ active: active === null, size: "sm" })}`}>
         {t("subjectAttendance.all")}
       </button>
       {ALL_SESSION_TYPES.filter((tp) => available.includes(tp)).map((tp) => {
         const isActive = active === tp;
         return (
           <button key={tp} onClick={() => onChange(isActive ? null : tp)}
-            className={`${segmentedTabButtonClass({ active: isActive, size: "sm" })} font-(--font-mono) tracking-widest uppercase`}>
+            className={`font-semibold ${segmentedTabButtonClass({ active: isActive, size: "sm" })}`}>
             {tp.toUpperCase()}
           </button>
         );
@@ -135,8 +135,8 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
           </div>
         </div>
         <div className="text-right shrink-0">
-          <div className={`font-(--font-mono) text-xl ${atRisk ? "text-warn" : "text-signal-400"}`}>{pctVal}%</div>
-          <div className="font-(--font-mono) text-[10px] text-txt-4">{present}/{total} termina</div>
+          <div className={`font-mono text-xl ${atRisk ? "text-warn" : "text-signal-400"}`}>{pctVal}%</div>
+          <div className="font-mono text-[10px] text-txt-4">{present}/{total} termina</div>
           {activeType && <div className="kicker text-txt-4 mt-0.5">{activeType}</div>}
         </div>
       </div>
@@ -149,11 +149,11 @@ function SubjectAttendanceCard({ subject, stats, matrix, student, sessions }: Su
 
         <div>
           {atRisk ? (
-            <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 bg-warn/10 text-warn border border-warn/30">
               <Info size={10} /> {t("subjectAttendance.atRisk", { absences: overallAbsences, threshold: subject.absenceThreshold })}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 font-(--font-mono) text-[10px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 bg-signal-400/10 text-signal-400 border border-signal-400/30">
               <CheckCircle size={10} /> {t("subjectAttendance.inNorm", { absences: overallAbsences })}
             </span>
           )}

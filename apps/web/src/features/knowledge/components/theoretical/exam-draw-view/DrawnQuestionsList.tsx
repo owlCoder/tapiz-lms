@@ -7,9 +7,9 @@ interface DrawnQuestionsListProps {
 
 export function DrawnQuestionsList({ t, drawn }: DrawnQuestionsListProps) {
   return (
-    <div className="flex flex-col gap-3 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
+    <div className="rounded-lg flex flex-col gap-3 border border-border-hi bg-ink-300 p-4">
       {drawn.length === 0 ? (
-        <div className="border border-dashed border-border-hi py-8 text-center">
+        <div className="rounded-lg border border-dashed border-border-hi py-8 text-center">
           <p className="text-sm text-txt-3">{t("examDraw.notEnough")}</p>
         </div>
       ) : (

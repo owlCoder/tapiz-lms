@@ -69,7 +69,7 @@ export function StudentQuizViewEmpty() {
   const { t } = useTranslation("knowledge");
 
   return (
-    <div className="border border-dashed border-border-hi py-10 text-center">
+    <div className="rounded-lg border border-dashed border-border-hi py-10 text-center">
       <CheckSquare size={24} className="mx-auto mb-2 text-txt-4" />
       <p className="text-sm text-txt-3">{t("quiz.empty")}</p>
     </div>

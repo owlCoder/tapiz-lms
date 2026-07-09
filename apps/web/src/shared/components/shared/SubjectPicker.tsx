@@ -50,7 +50,7 @@ export function SubjectPicker({
 
   return (
     <div className={`w-full ${className}`.trim()}>
-      <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 px-4 py-3">
+      <div className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
             <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] text-primary-300">
@@ -58,7 +58,7 @@ export function SubjectPicker({
             </div>
 
             <div className="min-w-0">
-              <p className="text-[10px] font-mono uppercase tracking-[0.24em] text-txt-4">
+              <p className="text-[11px] font-semibold text-txt-4">
                 {t("selector.activeLabel")}
               </p>
               <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -103,7 +103,7 @@ export function SubjectPicker({
           </label>
 
           {filteredSubjects.length === 0 ? (
-            <div className="border border-dashed border-border-hi px-4 py-8 text-center text-sm text-txt-4">
+            <div className="rounded-lg border border-dashed border-border-hi px-4 py-8 text-center text-sm text-txt-4">
               {t("selector.noResults")}
             </div>
           ) : (

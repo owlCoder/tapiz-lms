@@ -113,7 +113,7 @@ export default function AdminFacultiesPage() {
         <section>
           <SectionHeader num="00" title={t("faculties.sectionUniversity")} />
           <div className="border border-border bg-ink-200 px-4 py-3 flex items-center gap-4">
-            <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">{t("faculties.universityLabel")}</label>
+            <label className="text-[11px] font-semibold text-txt-4 shrink-0">{t("faculties.universityLabel")}</label>
             <select
               className="flex-1 max-w-xs px-3 py-2 text-sm bg-ink-300 border border-border text-txt-1 outline-none focus:border-primary-300"
               value={selectedUnivId ?? ""}
@@ -133,7 +133,7 @@ export default function AdminFacultiesPage() {
                 <thead className="hidden md:table-header-group">
                   <tr className="border-b border-border bg-ink-300">
                     {[t("faculties.columns.name"), t("faculties.columns.short"), t("faculties.columns.plan"), t("faculties.columns.license"), t("faculties.columns.actions")].map((h) => (
-                      <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                      <th key={h} className="px-4 py-2.5 text-left text-[11px] text-txt-4 font-semibold">{h}</th>
                     ))}
                   </tr>
                 </thead>

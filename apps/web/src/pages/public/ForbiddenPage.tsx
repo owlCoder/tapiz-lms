@@ -69,7 +69,7 @@ export default function ForbiddenPage() {
 
         {/* Kicker tag */}
         <div
-          className="font-mono text-[9px] tracking-[.2em] uppercase px-2 py-1"
+          className="text-[11px] font-semibold px-2 py-1"
           style={{
             color: "var(--color-warn)",
             border: "1px solid rgba(255,122,77,0.25)",

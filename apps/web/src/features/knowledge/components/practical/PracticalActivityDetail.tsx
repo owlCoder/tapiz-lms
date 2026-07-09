@@ -125,7 +125,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
         </div>
 
         {activity.attachments.length === 0 ? (
-          <p className="border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
+          <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
             {t("practical.noAttachments")}
           </p>
         ) : (
@@ -210,7 +210,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
             ))}
           </div>
         ) : submissions.length === 0 ? (
-          <p className="border border-dashed border-border-hi py-4 text-center text-xs text-txt-4">
+          <p className="rounded-lg border border-dashed border-border-hi py-4 text-center text-xs text-txt-4">
             {t("practical.noSubmissions")}
           </p>
         ) : (

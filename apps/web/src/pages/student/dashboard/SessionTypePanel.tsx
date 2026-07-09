@@ -43,7 +43,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
-            <p className="font-mono text-[10px] mt-1.5 tracking-widest text-txt-3">{k.label}</p>
+            <p className="text-[11px] font-semibold mt-1.5 text-txt-3">{k.label}</p>
             <p className="text-xs mt-0.5 text-txt-4">{k.sub}</p>
           </div>
         ))}
@@ -52,7 +52,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:60ms]">
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.attendanceCard")}</span>
+            <span className="text-[11px] font-semibold text-txt-3">{t("student.attendance.attendanceCard")}</span>
             <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
           </div>
           <div className="p-5 flex flex-col sm:flex-row items-center gap-6">
@@ -87,7 +87,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
 
         <div className="flex flex-col border border-border bg-ink-200 animate-fade-in-up animate-delay-100">
           <div className="border-b border-border px-4 py-2.5">
-            <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.presentAbsent")}</span>
+            <span className="text-[11px] font-semibold text-txt-3">{t("student.attendance.presentAbsent")}</span>
           </div>
           <div className="flex-1 p-4 flex flex-col items-center justify-center">
             <div className="w-40 h-40 sm:w-44 sm:h-44">
@@ -112,7 +112,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
 
       <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:140ms]">
         <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest text-txt-3">{t("student.attendance.recordedSessions")}</span>
+          <span className="text-[11px] font-semibold text-txt-3">{t("student.attendance.recordedSessions")}</span>
           {attended > 0 && (
             <span className="font-mono text-[10px] text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
               {attended}

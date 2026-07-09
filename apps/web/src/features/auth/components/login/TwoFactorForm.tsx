@@ -76,7 +76,7 @@ export default function TwoFactorForm({ email, method = "email", loading, error,
         <FormError message={error} className="mb-4" />
         <div className="mb-4">
           <label className="text-sm font-medium text-txt-1 mb-2 block">{t("login.twoFactor.recovery.label")}</label>
-          <input autoFocus className="input-field font-mono tracking-widest text-center text-lg"
+          <input autoFocus className="font-semibold input-field text-center text-lg"
             placeholder="A3F2C1B4E7" value={recoveryCode} maxLength={10}
             onChange={(e) => { onErrorClear(); setRecoveryCode(e.target.value.toUpperCase()); }}
             onKeyDown={(e) => { if (e.key === "Enter" && recoveryCode.length > 0) onSubmit(recoveryCode); }} />

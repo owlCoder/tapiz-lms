@@ -82,7 +82,7 @@ export function MessageList({
             type="button"
             size="sm"
             variant="ghost"
-            icon={<Icon.Refresh size={14} spinning={isSyncing} />}
+            icon={<Icon.RefreshCw size={14} className={isSyncing ? "animate-spin" : undefined} />}
             loading={isSyncing}
             onClick={onSync}
           >

@@ -47,7 +47,7 @@ export function AbsenceStatsBar({ totalEnrolled, noShowCount, totalSessions, fil
       value: totalSessions,
       sub: undefined,
       color: "text-sky-600",
-      icon: <span className="font-(--font-mono) text-sm">#</span>,
+      icon: <span className="font-mono text-sm">#</span>,
       iconClass: "text-primary-300",
     },
   ];

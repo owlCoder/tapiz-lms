@@ -116,24 +116,24 @@ export default function AdminPlansPage() {
                       t("plans.columns.maxSubjects"),
                       t("plans.columns.actions"),
                     ].map((h) => (
-                      <th key={h} className="px-3 py-2 font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{h}</th>
+                      <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {(plans.data ?? []).map((plan) => (
                     <tr key={plan.id} className="border-b border-border last:border-b-0 hover:bg-ink-300/40 transition-colors">
-                      <td className="px-3 py-3 font-mono text-xs text-txt-1 uppercase whitespace-nowrap">{plan.name}</td>
+                      <td className="font-semibold px-3 py-3 text-xs text-txt-1 whitespace-nowrap">{plan.name}</td>
                       <td className="px-3 py-3 font-mono text-sm font-medium text-txt-1 whitespace-nowrap">{plan.label}</td>
                       <td className="px-3 py-3 max-w-xs">
                         <div className="flex flex-wrap gap-1">
                           {plan.features.includes("*") ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] uppercase bg-signal-400/15 text-signal-400 border border-signal-400/30">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-signal-400/15 text-signal-400 border border-signal-400/30">
                               <Check size={10} />
                               {t("plans.features.all")}
                             </span>
                           ) : plan.features.map((f) => (
-                            <span key={f} className="px-2 py-0.5 rounded font-mono text-[10px] uppercase bg-ink-400/60 text-txt-2 border border-border">
+                            <span key={f} className="px-2 py-0.5 rounded text-[11px] font-semibold bg-ink-400/60 text-txt-2 border border-border">
                               {t(`plans.features.${f}`, { defaultValue: f })}
                             </span>
                           ))}
@@ -179,7 +179,7 @@ export default function AdminPlansPage() {
           >
             <div className="space-y-5">
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-1.5">
+                <label className="block text-[11px] font-semibold text-txt-4 mb-1.5">
                   {t("plans.labelField")}
                 </label>
                 <input
@@ -190,7 +190,7 @@ export default function AdminPlansPage() {
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-1.5">
+                <label className="block text-[11px] font-semibold text-txt-4 mb-1.5">
                   {t("plans.maxSubjectsField")}
                 </label>
                 <input
@@ -204,7 +204,7 @@ export default function AdminPlansPage() {
               </div>
 
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4 mb-2">
+                <div className="text-[11px] font-semibold text-txt-4 mb-2">
                   {t("plans.featureSection")}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-1 gap-x-3 border border-border bg-ink-300/40 rounded p-3">

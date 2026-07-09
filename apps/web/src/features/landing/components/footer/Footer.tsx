@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ExternalLink, FileText, HelpCircle, History, Layers, LockIcon, Mail, Server, Shield, UserCheck } from "@tapizlabs/ui";
+import { ExternalLink, FileText, HelpCircle, History, Layers, Lock, Mail, Server, Shield, UserCheck } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { Brand } from "../primitives/Brand";
@@ -56,7 +56,7 @@ export function Footer() {
         </nav>
         <nav aria-label={t("footer.aria.accessLinks")}>
           <strong>{t("footer.columns.access")}</strong>
-          <FooterLink href="/login" icon={<LockIcon size={14} />}>{t("footer.links.login")}</FooterLink>
+          <FooterLink href="/login" icon={<Lock size={14} />}>{t("footer.links.login")}</FooterLink>
           <FooterLink href="/register" icon={<UserCheck size={14} />}>{t("footer.links.register")}</FooterLink>
           <FooterLink href="/forgot-password" icon={<Mail size={14} />}>{t("footer.links.forgotPassword")}</FooterLink>
         </nav>

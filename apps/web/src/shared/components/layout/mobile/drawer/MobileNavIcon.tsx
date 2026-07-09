@@ -1,4 +1,4 @@
-import { LockIcon } from "@tapizlabs/ui";
+import { Lock } from "@tapizlabs/ui";
 import type { ReactNode } from "react";
 
 interface MobileNavIconProps {
@@ -13,7 +13,7 @@ export function MobileNavIcon({ icon, locked, sizeClassName, active = false }: M
 
   return (
     <span className={`flex items-center justify-center ${sizeClassName} ${iconTone}`}>
-      {locked ? <LockIcon aria-hidden="true" /> : icon}
+      {locked ? <Lock aria-hidden="true" /> : icon}
     </span>
   );
 }

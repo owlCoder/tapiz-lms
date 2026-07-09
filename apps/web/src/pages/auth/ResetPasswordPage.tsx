@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { authService } from "@tapizlabs/sdk/auth";
-import { LockIcon, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Info } from "@tapizlabs/ui";
+import { Lock, Eye, EyeOff, ArrowLeft, ArrowRight, CheckCircle, Info } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
@@ -97,7 +97,7 @@ export default function ResetPasswordPage() {
                   <p className="pb-1">{t("resetPassword.newPassword")}</p>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
-                      <LockIcon />
+                      <Lock />
                     </span>
                     <input
                       type={showNew ? "text" : "password"}
@@ -122,7 +122,7 @@ export default function ResetPasswordPage() {
                   <p className="pb-1">{t("resetPassword.confirmPassword")}</p>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
-                      <LockIcon />
+                      <Lock />
                     </span>
                     <input
                       type={showConfirm ? "text" : "password"}
@@ -155,7 +155,7 @@ export default function ResetPasswordPage() {
                     size="lg"
                     onClick={handleSubmit(onValid)}
                     loading={isSubmitting}
-                    icon={<LockIcon size={15} />}
+                    icon={<Lock size={15} />}
                     iconRight={!isSubmitting ? <ArrowRight size={15} /> : undefined}
                   >
                     {isSubmitting ? t("resetPassword.saving") : t("resetPassword.submit")}
