@@ -119,7 +119,7 @@ export function SubjectPicker({
                       onSelect(subject.id);
                       closePanel();
                     }}
-                    className={`flex min-w-0 items-start justify-between gap-3 border px-3 py-3 text-left transition-colors ${
+                    className={`flex min-w-0 items-start justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors ${
                       active
                         ? "border-primary-300 bg-primary-300/8"
                         : "border-border bg-ink-300 hover:border-primary-300 hover:bg-ink-300/60"
@@ -147,7 +147,7 @@ export function SubjectPicker({
                           <Check size={14} />
                         </span>
                       ) : (
-                        <span className="block h-8 w-8 border border-border-hi bg-ink-400" />
+                        <span className="block h-8 w-8 rounded-md border border-border-hi bg-ink-400" />
                       )}
                     </div>
                   </button>
