@@ -95,7 +95,7 @@ export function QrScannerModal({ onClose }: Props) {
   return createPortal(
     <div
       className="fixed inset-0 z-200 flex items-end sm:items-center justify-center p-0 sm:p-4"
-      style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(3px)" }}
+      style={{ background: "color-mix(in srgb, var(--color-ink-000) 70%, transparent)", backdropFilter: "blur(3px)" }}
       onClick={(e) => e.target === e.currentTarget && handleClose()}
     >
       <div className="rounded-lg w-full sm:max-w-sm bg-ink-100 border border-border-hi overflow-hidden"

@@ -59,7 +59,7 @@
     "label": "Les produits de l'écosystème Tapiz"
   },
   "ecosystem": {
-    "kicker": "// écosystème",
+    "kicker": "écosystème",
     "headline": "Une plateforme complète, produit par produit.",
     "description": "Chaque produit Tapiz fonctionne de manière autonome et excelle dans une seule mission — tout en partageant la même identité, le même forfait et le même modèle de sécurité. Commencez par l'outil dont vous avez besoin aujourd'hui et évoluez à votre rythme.",
     "visit": "Visiter",
@@ -95,7 +95,7 @@
     }
   },
   "features": {
-    "kicker": "// pourquoi tapiz",
+    "kicker": "pourquoi tapiz",
     "headline": "Pensé comme un seul système. Conçu pour inspirer confiance.",
     "description": "Chaque produit repose sur la même fondation — un compte, un modèle de droits et un standard de sécurité — si bien qu'adopter un nouvel outil prend quelques minutes, pas des migrations.",
     "learnMore": "En savoir plus",

@@ -17,7 +17,7 @@ export function AdminGuide({ open, onClose }: Props) {
   ];
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4" style={{ background: "rgba(0,0,0,0.7)" }}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4" style={{ background: "color-mix(in srgb, var(--color-ink-000) 55%, transparent)" }}>
       <div className="w-full max-w-lg bg-ink-200 border border-border flex flex-col" style={{ maxHeight: "80vh" }}>
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">

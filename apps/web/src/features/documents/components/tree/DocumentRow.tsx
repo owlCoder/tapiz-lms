@@ -67,7 +67,7 @@ export function DocumentRow({ doc, selected, ownerActions, actions }: Props) {
         )}
         {ownerActions && actions.onDeleteDocument && (
           <button type="button" title={t("actions.delete")} onClick={() => actions.onDeleteDocument!(doc)}>
-            <Icon.Trash size={13} style={{ color: "var(--color-danger, #d9534f)" }} />
+            <Icon.Trash size={13} style={{ color: "var(--color-warn)" }} />
           </button>
         )}
       </div>

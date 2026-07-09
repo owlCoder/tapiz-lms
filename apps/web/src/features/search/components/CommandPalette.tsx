@@ -97,7 +97,7 @@ export function CommandPalette({ navItems }: Props) {
   return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-start sm:items-start justify-center px-4 sm:px-0"
-      style={{ background: "rgba(5,6,8,0.80)", backdropFilter: "blur(2px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
+      style={{ background: "color-mix(in srgb, var(--color-ink-000) 65%, transparent)", backdropFilter: "blur(2px)", paddingTop: "clamp(5vh, 10vh, 12vh)" }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
     >
       <div className="cmd-panel w-full max-w-130 overflow-hidden rounded-xl bg-ink-200 border border-border-hi shadow-2xl animate-scale-in">

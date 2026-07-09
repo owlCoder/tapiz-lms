@@ -59,7 +59,7 @@
     "label": "A Tapiz ökoszisztéma termékei"
   },
   "ecosystem": {
-    "kicker": "// ökoszisztéma",
+    "kicker": "ökoszisztéma",
     "headline": "Teljes platform, termékről termékre.",
     "description": "Minden Tapiz termék önállóan működik, és egyetlen feladatban nyújt kiemelkedőt — miközben közös identitást, csomagot és biztonsági modellt használnak. Kezdje azzal az eszközzel, amelyre ma szüksége van, és bővítsen a saját tempójában.",
     "visit": "Megnyitás",
@@ -95,7 +95,7 @@
     }
   },
   "features": {
-    "kicker": "// miért a tapiz",
+    "kicker": "miért a tapiz",
     "headline": "Egy rendszerként megálmodva. Bizalomra építve.",
     "description": "Minden termék ugyanarra az alapra épül — egy fiók, egy jogosultsági modell, egy biztonsági szabvány —, így egy új eszköz bevezetése perceket vesz igénybe, nem migrációkat.",
     "learnMore": "Tudjon meg többet",
