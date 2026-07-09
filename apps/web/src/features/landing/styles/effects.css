@@ -54,8 +54,8 @@ html {
   --lp-shadow-stack: 0 -4px 20px rgba(0, 0, 0, 0.08);
   --lp-shadow-card-hover: 0 6px 10px rgba(0, 0, 0, 0.15);
 
-  /* explicit IBM Plex Sans everywhere on this page (display + body) */
-  --lp-font: "IBM Plex Sans", system-ui, sans-serif;
+  /* explicit Inter Variable everywhere on this page (display + body) */
+  --lp-font: "Inter Variable", system-ui, sans-serif;
 
   background: var(--lp-bg);
   color: var(--lp-text);
