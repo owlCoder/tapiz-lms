@@ -1,7 +1,7 @@
 import type { ProgressBarProps } from "./types";
 
 export function ProgressBar({ value }: ProgressBarProps) {
-  const color = value >= 70 ? "var(--color-good)" : value >= 40 ? "var(--color-warn)" : "var(--color-danger, #f87171)";
+  const color = value >= 70 ? "var(--color-good)" : value >= 40 ? "var(--color-warn)" : "var(--color-warn)";
 
   return (
     <div className="flex items-center gap-2 min-w-0">

@@ -79,8 +79,8 @@ export function VersionDiffModal({
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]">
-      <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden border border-border-hi bg-ink-200 shadow-[0_24px_64px_rgba(0,0,0,0.5)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-xs" style={{ background: "color-mix(in srgb, var(--color-ink-000) 45%, transparent)" }}>
+      <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border-hi bg-ink-200 shadow-2xl">
         <VersionDiffModalHeader title={t("diff.title")} subtitle={t("diff.subtitle")} onClose={onClose} />
 
         {/* -- Scrollable content -- */}

@@ -92,7 +92,7 @@ export function LanguagePickerModal() {
     <div
       className="fixed inset-0 z-9999 flex items-center justify-center px-4"
       style={{
-        background: "rgba(5,6,8,0.55)",
+        background: "color-mix(in srgb, var(--color-ink-000) 55%, transparent)",
         backdropFilter: "blur(12px)",
         ...(leaving ? { animation: "lp-backdrop-out 0.3s ease 0.78s forwards" } : {}),
       }}

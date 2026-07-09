@@ -79,7 +79,7 @@ export function UpgradePlanDialog({ onClose }: Props) {
   return createPortal(
     <div
       className="fixed inset-0 z-300 flex items-center justify-center px-4"
-      style={{ background: "rgba(5,6,8,0.5)", backdropFilter: "blur(10px)" }}
+      style={{ background: "color-mix(in srgb, var(--color-ink-000) 45%, transparent)", backdropFilter: "blur(10px)" }}
       onClick={onClose}
     >
       <div

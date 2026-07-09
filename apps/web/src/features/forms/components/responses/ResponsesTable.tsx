@@ -149,7 +149,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                 <button
                   onClick={() => onDeleteResponse(r.id)}
                   className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                  style={{ color: "var(--color-danger, #f87171)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                  style={{ color: "var(--color-warn)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
                 >
                   <Icon.Trash size={12} />
                 </button>
@@ -197,7 +197,7 @@ export function ResponsesTable({ responses, questions, onViewDetails, onEditResp
                     <button
                       onClick={() => onDeleteResponse(r.id)}
                       className="flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors"
-                      style={{ color: "var(--color-danger, #f87171)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
+                      style={{ color: "var(--color-warn)", border: "1px solid var(--color-border-hi)", background: "var(--color-ink-300)" }}
                     >
                       <Icon.Trash size={12} />
                     </button>

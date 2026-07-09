@@ -45,7 +45,7 @@ export function OnboardingWizard({ open, onClose }: OnboardingWizardProps) {
   return createPortal(
     <div
       className="fixed inset-0 z-200 flex items-end sm:items-center justify-center p-0 sm:p-4"
-      style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(5px)" }}
+      style={{ background: "color-mix(in srgb, var(--color-ink-000) 55%, transparent)", backdropFilter: "blur(5px)" }}
     >
       <div
         className="bg-ink-100 w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl"

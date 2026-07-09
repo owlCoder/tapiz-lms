@@ -82,13 +82,13 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                 </p>
               </div>
               <div className="text-center p-2 bg-ink-100 rounded-lg">
-                <p className="text-lg font-bold" style={{ color: "var(--color-good, #4ade80)" }}>{formatNumber(max)}</p>
+                <p className="text-lg font-bold" style={{ color: "var(--color-good)" }}>{formatNumber(max)}</p>
                 <p className="text-[10px] text-txt-3 uppercase tracking-wide">
                   {t("stats.max")}
                 </p>
               </div>
               <div className="text-center p-2 bg-ink-100 rounded-lg">
-                <p className="text-lg font-bold" style={{ color: "var(--color-warn, #fb923c)" }}>{formatNumber(min)}</p>
+                <p className="text-lg font-bold" style={{ color: "var(--color-warn)" }}>{formatNumber(min)}</p>
                 <p className="text-[10px] text-txt-3 uppercase tracking-wide">
                   {t("stats.min")}
                 </p>
@@ -128,10 +128,10 @@ export function StatsPanel({ sheet }: { sheet: SheetFull }) {
                   {buckets.map((b, i) => {
                     const rangeKeys = ["stats.range0","stats.range1","stats.range2","stats.range3"] as const;
                     const colors = [
-                      "var(--color-danger, #f87171)",
-                      "var(--color-warn, #fb923c)",
-                      "#a3c4a0",
-                      "var(--color-good, #4ade80)",
+                      "var(--color-warn)",
+                      "var(--color-signal-400)",
+                      "var(--color-primary-400)",
+                      "var(--color-good)",
                     ];
                     const barH = Math.round((b / maxB) * 56) + 4;
                     return (

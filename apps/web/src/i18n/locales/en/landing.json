@@ -59,7 +59,7 @@
     "label": "The products of the Tapiz ecosystem"
   },
   "ecosystem": {
-    "kicker": "// ecosystem",
+    "kicker": "ecosystem",
     "headline": "A complete platform, one product at a time.",
     "description": "Each Tapiz product stands on its own and excels at a single job — yet all of them share the same identity, plan and security model. Start with the tool you need today and grow at your own pace.",
     "visit": "Visit",
@@ -95,7 +95,7 @@
     }
   },
   "features": {
-    "kicker": "// why tapiz",
+    "kicker": "why tapiz",
     "headline": "Designed as one system. Engineered for trust.",
     "description": "Every product is built on the same foundation — one account, one entitlement model, one security standard — so adopting a new tool takes minutes, not migrations.",
     "learnMore": "Learn more",
