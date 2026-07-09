@@ -103,7 +103,7 @@ export function CommandPalette({ navItems }: Props) {
       <div className="cmd-panel w-full max-w-130 overflow-hidden rounded-xl bg-ink-200 border border-border-hi shadow-2xl animate-scale-in">
 
         {/* Input row */}
-        <div className="flex items-center gap-3 px-4 h-13 border-b border-border bg-ink-100 focus-within:outline-none focus-within:ring-0 focus-within:shadow-none">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border bg-ink-100">
           <Search size={15} className="shrink-0 text-txt-4" />
           <input
             ref={inputRef}
@@ -111,7 +111,7 @@ export function CommandPalette({ navItems }: Props) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={t("commandPalette.placeholder")}
-            className="cmd-input flex-1 bg-transparent border-none outline-none ring-0 focus:outline-none focus:ring-0 text-[14px] text-txt-1"
+            className="cmd-input flex-1 bg-transparent border-none outline-none text-[14px] text-txt-1"
           />
           {query && (
             <button onClick={() => setQuery("")} className="shrink-0 text-txt-4 leading-none hover:text-txt-2">

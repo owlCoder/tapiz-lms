@@ -8,6 +8,7 @@ import { SheetGrid } from "../sheetgrid/SheetGrid";
 import { StatsPanel } from "../StatsPanel";
 import { InfoBanner } from "@tapizlabs/ui";
 import { SidePanel } from "@tapizlabs/ui";
+import { SegmentedTabs } from "../../../../shared/components/ui/segmentedTabs";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
 import { SheetLockedBanner } from "./SheetLockedBanner";
 import { SheetFilterPanel } from "./SheetFilterPanel";
@@ -90,23 +91,14 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
       {filter.filterState.active && <InfoBanner text={t("filter.activeModeBanner")} />}
 
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex gap-1 bg-ink-300 border border-border p-1">
-          {(["grid", "stats"] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => layout.onTabChange(tab)}
-              className={`px-4 py-1.5 text-sm font-medium transition-all ${
-                layout.activeTab === tab ? "bg-ink-100 text-txt-1" : "text-txt-3 hover:text-txt-2"
-              }`}
-            >
-              {tab === "grid" ? (
-                <div className="flex"><Table className="mr-1" />{t("sheetTab")}</div>
-              ) : (
-                <div className="flex"><BarChart className="mr-1" />{t("statsTab")}</div>
-              )}
-            </button>
-          ))}
-        </div>
+        <SegmentedTabs
+          activeId={layout.activeTab}
+          onChange={layout.onTabChange}
+          items={[
+            { id: "grid", label: t("sheetTab"), icon: <Table size={14} /> },
+            { id: "stats", label: t("statsTab"), icon: <BarChart size={14} /> },
+          ]}
+        />
         {layout.actionBarSlot ?? null}
       </div>
 
@@ -116,7 +108,7 @@ export function SheetContent({ sheet, visibleCols, numberCols, savingCell, isLoc
           onClose={() => setIsFilterOpen(false)}
           title={t("filter.title")}
           subtitle={t("filter.subtitle")}
-          width="lg"
+          width="md"
           icon={<Intersect size={18} className="text-primary-300" />}
           closeLabel={t("filter.reset")}
         >
