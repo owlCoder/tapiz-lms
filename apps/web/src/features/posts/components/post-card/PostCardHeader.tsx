@@ -14,7 +14,7 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
 
   return (
     <div className="flex items-start gap-3">
-      <div className="mt-0.5 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.08)] p-2">
+      <div className="mt-0.5 shrink-0 rounded-md border border-primary-300/12 bg-primary-300/8 p-2">
         <Icon.FileText size={14} className="text-primary-300" />
       </div>
 
@@ -22,9 +22,9 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
         <div className="flex flex-wrap items-center gap-2">
           <p className="truncate text-sm font-semibold text-txt-1">{post.title}</p>
           <span
-            className={`shrink-0 border px-1.5 py-0.5 text-[10px] font-semibold ${
+            className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
               post.isPublished
-                ? "border-[rgba(77,214,163,0.25)] bg-[rgba(77,214,163,0.1)] text-good"
+                ? "border-good/25 bg-good/10 text-good"
                 : "border-border-hi bg-transparent text-txt-4"
             }`}
           >
@@ -41,7 +41,7 @@ export function PostCardHeader({ post }: PostCardHeaderProps) {
             </span>
           )}
           {post.publishAt && new Date(post.publishAt) > new Date() && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
+            <span className="inline-flex items-center gap-1 rounded-md text-[11px] font-semibold px-1.5 py-0.5 bg-signal-400/15 text-signal-400 border border-signal-400/30">
               {t("posts.scheduled")} &middot;{" "}
               {new Date(post.publishAt).toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
             </span>

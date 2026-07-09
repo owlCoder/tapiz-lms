@@ -55,7 +55,7 @@ export function AttemptQuestionBody({
                 onClick={() => onToggleOption(question.id, option.id, question.type)}
                 className={`flex w-full items-center gap-3 border px-4 py-3 text-left transition-colors duration-150 ${
                   selected
-                    ? "border-primary-300 bg-[rgba(94,231,255,0.08)]"
+                    ? "border-primary-300 bg-primary-300/8"
                     : "border-border-hi bg-ink-300"
                 }`}
               >

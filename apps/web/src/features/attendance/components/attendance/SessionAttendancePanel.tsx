@@ -133,7 +133,7 @@ export function SessionAttendancePanel({
     <div className="rounded-lg border border-border-hi bg-ink-200 p-5 space-y-4">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="flex items-center justify-center w-9 h-9 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+        <div className="flex items-center justify-center w-9 h-9 shrink-0 rounded-md border border-primary-300/12 bg-primary-300/6">
           <Calendar size={16} className="text-primary-300" />
         </div>
         <div>

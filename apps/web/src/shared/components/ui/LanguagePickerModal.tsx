@@ -102,18 +102,18 @@ export function LanguagePickerModal() {
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(94,231,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(94,231,255,0.03) 1px, transparent 1px)",
+            "linear-gradient(color-mix(in srgb, var(--color-primary-300) 3%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-primary-300) 3%, transparent) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       />
 
       <div
-        className="relative w-full max-w-110 overflow-hidden"
+        className="relative w-full max-w-110 overflow-hidden rounded-2xl"
         style={{
           background: "var(--color-ink-200)",
           border: "1px solid var(--color-border-hi)",
           borderTop: "2px solid var(--color-primary-300)",
-          boxShadow: "0 0 0 1px rgba(94,231,255,0.06), 0 24px 64px -12px rgba(0,0,0,0.6)",
+          boxShadow: "0 0 0 1px color-mix(in srgb, var(--color-primary-300) 6%, transparent), 0 24px 64px -12px rgba(0,0,0,0.6)",
           animation: leaving
             ? "lp-modal-out 0.3s cubic-bezier(0.4,0,0.2,1) 0.78s forwards"
             : "var(--animate-scale-in)",
@@ -124,7 +124,7 @@ export function LanguagePickerModal() {
           className="absolute top-0 left-0 right-0 pointer-events-none"
           style={{
             height: 120,
-            background: "radial-gradient(ellipse 60% 80px at 50% 0%, rgba(94,231,255,0.08) 0%, transparent 100%)",
+            background: "radial-gradient(ellipse 60% 80px at 50% 0%, color-mix(in srgb, var(--color-primary-300) 8%, transparent) 0%, transparent 100%)",
           }}
         />
 
@@ -136,16 +136,16 @@ export function LanguagePickerModal() {
             <div className="relative px-6 pt-6 pb-5">
               <div className="flex items-center gap-2 mb-3">
                 <span
-                  className="text-[11px] font-semibold px-1.5 py-0.5"
+                  className="rounded-md text-[11px] font-semibold px-1.5 py-0.5"
                   style={{
                     color: "var(--color-primary-300)",
-                    border: "1px solid rgba(94,231,255,0.2)",
-                    background: "rgba(94,231,255,0.06)",
+                    border: "1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent)",
+                    background: "color-mix(in srgb, var(--color-primary-300) 6%, transparent)",
                   }}
                 >
                   TAPIZ LMS
                 </span>
-                <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, rgba(94,231,255,0.2), transparent)" }} />
+                <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, color-mix(in srgb, var(--color-primary-300) 20%, transparent), transparent)" }} />
               </div>
               <p className="text-base font-semibold" style={{ color: "var(--color-txt-1)" }}>
                 Izaberite jezik
@@ -171,7 +171,7 @@ export function LanguagePickerModal() {
                     className="relative w-full flex items-center gap-4 px-4 py-3 text-left"
                     style={{
                       color: isHovered ? "var(--color-txt-1)" : "var(--color-txt-2)",
-                      background: isHovered ? "rgba(94,231,255,0.05)" : "transparent",
+                      background: isHovered ? "color-mix(in srgb, var(--color-primary-300) 5%, transparent)" : "transparent",
                       borderLeft: isHovered ? "2px solid var(--color-primary-300)" : "2px solid transparent",
                       transition: "all 0.1s ease",
                       animationDelay: `${i * 40}ms`,
@@ -179,10 +179,12 @@ export function LanguagePickerModal() {
                   >
                     {/* Short code badge */}
                     <div
-                      className="flex items-center justify-center w-8 h-8 shrink-0 font-mono text-[11px] font-bold"
+                      className="flex items-center justify-center w-8 h-8 shrink-0 rounded-md font-mono text-[11px] font-bold"
                       style={{
-                        background: isHovered ? "rgba(94,231,255,0.12)" : "rgba(94,231,255,0.06)",
-                        border: `1px solid ${isHovered ? "rgba(94,231,255,0.35)" : "rgba(94,231,255,0.12)"}`,
+                        background: isHovered
+                          ? "color-mix(in srgb, var(--color-primary-300) 12%, transparent)"
+                          : "color-mix(in srgb, var(--color-primary-300) 6%, transparent)",
+                        border: `1px solid color-mix(in srgb, var(--color-primary-300) ${isHovered ? "35%" : "12%"}, transparent)`,
                         color: "var(--color-primary-300)",
                         transition: "all 0.1s ease",
                       }}
@@ -221,11 +223,11 @@ export function LanguagePickerModal() {
 
             {/* Footer */}
             <div
-              className="px-6 py-3 font-mono text-[10px] text-center"
+              className="px-6 py-3 text-[10px] text-center"
               style={{
                 color: "var(--color-txt-4)",
                 borderTop: "1px solid var(--color-border)",
-                background: "rgba(94,231,255,0.02)",
+                background: "color-mix(in srgb, var(--color-primary-300) 2%, transparent)",
               }}
             >
               Možete promeniti u Podešavanjima · Settings

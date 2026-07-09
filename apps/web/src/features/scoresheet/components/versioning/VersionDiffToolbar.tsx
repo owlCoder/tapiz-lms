@@ -33,7 +33,7 @@ export function VersionDiffToolbar({
   return (
     <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 pb-0 pt-3">
       <div className="flex flex-wrap gap-1">
-        {cellCount > 0 && <Badge label={badgeCellsLabel} count={cellCount} color="#38d4f0" />}
+        {cellCount > 0 && <Badge label={badgeCellsLabel} count={cellCount} color="#4d8fd6" />}
         {rowAddedCount > 0 && <Badge label={badgeRowAddedLabel} count={rowAddedCount} color="#4dd6a3" />}
         {rowRemovedCount > 0 && <Badge label={badgeRowRemovedLabel} count={rowRemovedCount} color="#ff7a4d" />}
         {colCount > 0 && <Badge label={badgeColsLabel} count={colCount} color="#a78bfa" />}

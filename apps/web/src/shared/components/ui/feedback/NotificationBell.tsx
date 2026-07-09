@@ -153,7 +153,7 @@ export function NotificationBell({ className = "" }: { className?: string }) {
                   onClick={() => !n.isRead && markOneRead(n.id)}
                   className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors"
                   style={{
-                    background: !n.isRead ? "rgba(94,231,255,0.03)" : "transparent",
+                    background: !n.isRead ? "color-mix(in srgb, var(--color-primary-300) 3%, transparent)" : "transparent",
                     borderBottom: "1px solid var(--color-border)",
                   }}
                 >

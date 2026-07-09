@@ -65,7 +65,7 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
     <>
       <div className="group border border-border-hi bg-ink-300 px-4 py-4 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
           <span className="font-mono text-xs font-semibold text-primary-300">
             K{String(index).padStart(2, "0")}
           </span>
@@ -98,10 +98,10 @@ export function SlotCard({ slot, index, role, isBooked, onEdit, onBook, onCancel
 
               <div className="flex shrink-0 items-center gap-2 self-start">
                 {role === "assistant" && (
-                  <span className={`inline-flex items-center gap-1 border px-2 py-1 text-[11px] font-mono ${
+                  <span className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-mono ${
                     isFull
                       ? "border-warn/50 bg-warn/10 text-warn"
-                      : "border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] text-primary-300"
+                      : "border-primary-300/16 bg-primary-300/8 text-primary-300"
                   }`}>
                     <Icon.Users size={11} className="shrink-0" />
                     {slot.bookingCount}/{slot.maxBookings}

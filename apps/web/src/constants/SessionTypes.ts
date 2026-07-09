@@ -14,19 +14,19 @@ export const ALL_SESSION_TYPES: SessionType[] = [
 ];
 
 export const TYPE_COLORS: Record<SessionType, string> = {
-  "Predavanja":            "border border-txt-3 text-txt-2 bg-[rgba(255,255,255,0.04)]",
-  "Računarske vežbe":      "border border-primary-300 text-primary-300 bg-[rgba(94,231,255,0.08)]",
-  "Auditorne vežbe":       "border border-signal-400 text-signal-400 bg-[rgba(212,255,58,0.06)]",
-  "Laboratorijske vežbe":  "border border-warn text-warn bg-[rgba(255,122,77,0.08)]",
-  "Konsultacije":          "border border-good text-good bg-[rgba(77,214,163,0.08)]",
+  "Predavanja":            "rounded-md border border-txt-3 text-txt-2 bg-txt-3/5",
+  "Računarske vežbe":      "rounded-md border border-primary-300 text-primary-300 bg-primary-300/8",
+  "Auditorne vežbe":       "rounded-md border border-signal-400 text-signal-400 bg-signal-400/6",
+  "Laboratorijske vežbe":  "rounded-md border border-warn text-warn bg-warn/8",
+  "Konsultacije":          "rounded-md border border-good text-good bg-good/8",
 };
 
 export const TYPE_ACTIVE_COLORS: Record<SessionType, string> = {
-  "Predavanja":            "border-2 border-txt-2 text-txt-1 bg-[rgba(255,255,255,0.08)]",
-  "Računarske vežbe":      "border-2 border-primary-300 text-primary-300 bg-[rgba(94,231,255,0.15)]",
-  "Auditorne vežbe":       "border-2 border-signal-400 text-signal-400 bg-[rgba(212,255,58,0.12)]",
-  "Laboratorijske vežbe":  "border-2 border-warn text-warn bg-[rgba(255,122,77,0.15)]",
-  "Konsultacije":          "border-2 border-good text-good bg-[rgba(77,214,163,0.15)]",
+  "Predavanja":            "rounded-md border-2 border-txt-2 text-txt-1 bg-txt-2/8",
+  "Računarske vežbe":      "rounded-md border-2 border-primary-300 text-primary-300 bg-primary-300/15",
+  "Auditorne vežbe":       "rounded-md border-2 border-signal-400 text-signal-400 bg-signal-400/12",
+  "Laboratorijske vežbe":  "rounded-md border-2 border-warn text-warn bg-warn/15",
+  "Konsultacije":          "rounded-md border-2 border-good text-good bg-good/15",
 };
 
 export const TYPE_DOT_LEGEND: Record<SessionType, string> = {

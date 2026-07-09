@@ -47,10 +47,10 @@ export function StudentPostCard({ postId }: StudentPostCardProps) {
 
   return (
     <div className="flex flex-col border border-border-hi bg-ink-200 [animation:var(--animate-fade-in-up)]">
-      <div className="h-0.5 bg-[rgba(94,231,255,0.25)]" />
+      <div className="h-0.5 bg-primary-300/25" />
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 shrink-0 border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.08)] p-2">
+          <div className="mt-0.5 shrink-0 rounded-md border border-primary-300/12 bg-primary-300/8 p-2">
             <Icon.FileText size={14} className="text-primary-300" />
           </div>
           <div className="min-w-0 flex-1">

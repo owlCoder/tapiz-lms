@@ -20,7 +20,7 @@ export function AttemptQuestionNav({ questions, currentQ, answers, onSelect }: A
               current
                 ? "border-primary-300 bg-primary-300 text-black"
                 : answered
-                  ? "border-primary-300 bg-[rgba(94,231,255,0.15)] text-primary-300"
+                  ? "border-primary-300 bg-primary-300/15 text-primary-300"
                   : "border-border-hi bg-ink-400 text-txt-3"
             }`}
           >

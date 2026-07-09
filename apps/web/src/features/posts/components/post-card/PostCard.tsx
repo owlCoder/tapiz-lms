@@ -21,7 +21,7 @@ export function PostCard({ post, isAssistant, onView, onEdit, onDelete, onToggle
 
   return (
     <div className="flex flex-col border border-border-hi bg-ink-200 [animation:var(--animate-fade-in-up)]">
-      <div className={post.isPublished ? "h-0.5 bg-[rgba(77,214,163,0.35)]" : "h-0.5 bg-[rgba(94,231,255,0.18)]"} />
+      <div className={post.isPublished ? "h-0.5 bg-good/35" : "h-0.5 bg-primary-300/18"} />
 
       <div className="flex flex-col gap-3 p-4">
         <PostCardHeader post={post} />

@@ -171,7 +171,7 @@ export default function SessionComparisonPage() {
 
           {bothSelected && sessionAMeta && sessionBMeta && (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-              <span className="border border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] px-2.5 py-1 text-xs font-medium text-primary-300">
+              <span className="rounded-md border border-primary-300/16 bg-primary-300/8 px-2.5 py-1 text-xs font-medium text-primary-300">
                 A: #{sessionAMeta.sessionNumber} — {sessionAMeta.sessionType}
               </span>
               <span className="text-xs font-bold text-txt-4">vs</span>

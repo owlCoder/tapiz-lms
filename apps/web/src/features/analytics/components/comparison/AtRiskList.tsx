@@ -25,7 +25,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
   const paginatedStudents = allAtRisk.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
 
   const borderColorClass = colorTheme === "primary" ? "border-primary-300/40" : "border-amber-400/30";
-  const bgColorClass = colorTheme === "primary" ? "bg-[rgba(94,231,255,0.04)]" : "bg-amber-400/5";
+  const bgColorClass = colorTheme === "primary" ? "bg-primary-300/4" : "bg-amber-400/5";
   const textColorClass = colorTheme === "primary" ? "text-primary-300" : "text-amber-300";
 
   if (totalItems === 0) {

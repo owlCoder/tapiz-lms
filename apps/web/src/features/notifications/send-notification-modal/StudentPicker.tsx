@@ -49,7 +49,7 @@ export function StudentPicker({
                 onClick={() => onSelectStudent(enrolledStudent.student.id)}
                 className={`flex items-center gap-3 border px-3 py-2 text-left text-xs text-txt-1 transition-colors duration-150 ${
                   isSelected
-                    ? "border-primary-300 bg-[rgba(94,231,255,0.06)]"
+                    ? "border-primary-300 bg-primary-300/6"
                     : "border-border-hi bg-ink-300 hover:border-border"
                 }`}
               >

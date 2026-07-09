@@ -1,4 +1,3 @@
-// App logo — Grid Brutalism variant
 import { Link } from "react-router-dom";
 import { LogoMark } from "@tapizlabs/ui";
 

@@ -55,7 +55,7 @@ export function LegalPageScaffold({
           className="pointer-events-none fixed inset-0 -z-10 opacity-80"
           style={{
             background:
-              "radial-gradient(circle at 15% 0%, rgba(56,212,240,0.12), transparent 32rem), linear-gradient(180deg, var(--color-ink-200), var(--color-ink-000) 18rem)",
+              "radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--color-signal-400) 12%, transparent), transparent 32rem), linear-gradient(180deg, var(--color-ink-200), var(--color-ink-000) 18rem)",
           }}
         />
         <header className="lp-header">
@@ -82,9 +82,9 @@ export function LegalPageScaffold({
         </header>
 
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <div className="mb-6 border border-border border-t-primary-300 bg-[color-mix(in_srgb,var(--color-ink-200)_84%,transparent)] p-5 shadow-[6px_6px_0_rgba(56,212,240,0.10)] sm:p-7">
+          <div className="mb-6 rounded-2xl border border-border border-t-primary-300 bg-[color-mix(in_srgb,var(--color-ink-200)_84%,transparent)] p-5 shadow-sm sm:p-7">
             <div className="max-w-3xl">
-              <div className="text-[11px] font-bold text-primary-300">// legal</div>
+              <div className="text-[11px] font-bold uppercase tracking-wide text-primary-300">Legal</div>
               <h1 className="mt-3 text-3xl font-black tracking-[-0.01em] text-txt-1 md:text-5xl">{title}</h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-txt-2">{intro}</p>
               <p className="mt-4 text-[11px] font-semibold text-txt-3">{lastUpdated}</p>

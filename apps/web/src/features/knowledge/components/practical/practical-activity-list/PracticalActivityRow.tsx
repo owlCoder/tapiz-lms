@@ -17,7 +17,7 @@ export function PracticalActivityRow({
   return (
     <div className="group border border-border-hi bg-ink-300 px-4 py-3 transition-colors hover:border-primary-300/40 hover:bg-ink-200">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
           <span className="font-mono text-xs font-semibold text-primary-300">
             A{String(index).padStart(2, "0")}
           </span>

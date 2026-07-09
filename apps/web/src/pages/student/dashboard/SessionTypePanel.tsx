@@ -39,7 +39,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
         {statCards.map((k, i) => (
           <div
             key={k.label}
-            className="border border-border bg-ink-200 py-5 text-center transition-colors hover:border-border-hi hover:bg-ink-300 animate-count-up"
+            className="rounded-lg border border-border bg-ink-200 py-5 text-center transition-colors hover:border-border-hi hover:bg-ink-300 animate-count-up"
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <p className={`text-2xl font-bold font-mono ${k.color}`}>{k.value}</p>
@@ -50,7 +50,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:60ms]">
+        <div className="rounded-lg border border-border bg-ink-200 animate-fade-in-up [animation-delay:60ms]">
           <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
             <span className="text-[11px] font-semibold text-txt-3">{t("student.attendance.attendanceCard")}</span>
             <ThresholdBadge meetsRequirement={meetsRequirement} remainingAbsences={remainingAbsences} />
@@ -60,23 +60,23 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
               <RadialProgress pct={pct} size={120} />
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-xl font-bold font-mono text-txt-1">{pct}%</span>
-                <span className="font-mono text-[10px] text-txt-4">{t("student.attendance.attendanceCard")}</span>
+                <span className="text-[10px] text-txt-4">{t("student.attendance.attendanceCard")}</span>
               </div>
             </div>
             <div className="flex-1 w-full space-y-3">
-              <div className="w-full bg-ink-400 h-2 overflow-hidden">
+              <div className="w-full rounded-full bg-ink-400 h-2 overflow-hidden">
                 <div
-                  className="h-2"
+                  className="h-2 rounded-full"
                   style={{
                     width: `${pct}%`,
                     backgroundColor: meetsRequirement
                       ? "var(--color-good)"
-                      : missing > absenceThreshold + 2 ? "#ef4444" : "var(--color-warn)",
+                      : missing > absenceThreshold + 2 ? "var(--color-warn)" : "var(--color-signal-400)",
                     transition: "width 1.2s ease",
                   }}
                 />
               </div>
-              <div className="flex justify-between font-mono text-[10px] text-txt-4">
+              <div className="flex justify-between text-[10px] text-txt-4">
                 <span>{t("student.attendance.absent0")}</span>
                 <span className="text-warn">{t("student.attendance.threshold", { count: absenceThreshold })}</span>
                 <span>{totalSessions} {t("student.kpi.sessions")}</span>
@@ -85,7 +85,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
           </div>
         </div>
 
-        <div className="flex flex-col border border-border bg-ink-200 animate-fade-in-up animate-delay-100">
+        <div className="flex flex-col rounded-lg border border-border bg-ink-200 animate-fade-in-up animate-delay-100">
           <div className="border-b border-border px-4 py-2.5">
             <span className="text-[11px] font-semibold text-txt-3">{t("student.attendance.presentAbsent")}</span>
           </div>
@@ -110,11 +110,11 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
         </div>
       </div>
 
-      <div className="border border-border bg-ink-200 animate-fade-in-up [animation-delay:140ms]">
+      <div className="rounded-lg border border-border bg-ink-200 animate-fade-in-up [animation-delay:140ms]">
         <div className="border-b border-border px-4 py-2.5 flex items-center justify-between">
           <span className="text-[11px] font-semibold text-txt-3">{t("student.attendance.recordedSessions")}</span>
           {attended > 0 && (
-            <span className="font-mono text-[10px] text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
+            <span className="rounded-md text-[11px] font-medium text-primary-400 border border-primary-400/30 px-1.5 py-0.5">
               {attended}
             </span>
           )}
@@ -134,7 +134,7 @@ export const SessionTypePanel = memo(function SessionTypePanel({ data }: Props) 
                     + " "
                     + new Date(e.recordedAt).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" })
                   }
-                  className="w-7 h-7 font-mono text-[11px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
+                  className="w-7 h-7 rounded-md font-mono text-[11px] flex items-center justify-center border border-good/30 bg-good/10 text-good cursor-default hover:border-good/60 transition-colors"
                 >
                   {e.sessionNumber}
                 </div>

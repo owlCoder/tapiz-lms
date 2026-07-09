@@ -47,7 +47,7 @@ export function SegmentedTabs<T extends string>({
     <div className={`${segmentedTabContainerClass} relative ${className}`}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1 top-1 rounded-[8px] border border-primary-300/50 bg-primary-300/12 shadow-[0_0_0_1px_rgba(94,231,255,0.08)] transition-[left,width] duration-300 ease-out"
+        className="pointer-events-none absolute bottom-1 top-1 rounded-md border border-primary-300/50 bg-primary-300/12 shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-primary-300)_10%,transparent)] transition-[left,width] duration-300 ease-out"
         style={{ left: indicator.left, width: indicator.width }}
       />
       {items.map((item, index) => {
