@@ -42,7 +42,7 @@ export default function ResetPasswordPage() {
   const noToken = !token;
 
   return (
-    <div className="auth-page">
+    <div className="auth-page lp-page">
       <LoginLeftPanel />
 
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">

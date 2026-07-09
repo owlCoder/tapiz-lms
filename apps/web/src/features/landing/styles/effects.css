@@ -167,6 +167,19 @@ html.dark .lp-page {
   border-color: var(--lp-ink-3) !important;
 }
 
+/* dark theme: an ink button disappears on dark surfaces — invert to white */
+html.dark .lp-page .btn-primary {
+  background: #ffffff !important;
+  color: var(--lp-ink) !important;
+  border-color: #ffffff !important;
+}
+
+html.dark .lp-page .btn-primary:hover {
+  background: #d1d0d3 !important;
+  color: var(--lp-ink) !important;
+  border-color: #d1d0d3 !important;
+}
+
 .lp-page .btn-secondary {
   background: var(--lp-surface) !important;
   color: var(--lp-text) !important;
@@ -1509,5 +1522,22 @@ html.dark .lp-page .lp-stack-card-visual-icon {
   .lp-page .lp-back-to-top,
   .lp-page .lp-stack-card-visual-icon {
     border-radius: 50% !important;
+  }
+
+  /* auth pages carry `auth-page lp-page` and reuse this skin (login-form.css) */
+  .lp-page.auth-page .input-field,
+  .lp-page.auth-page .login-dev-banner {
+    border-radius: 4px !important;
+  }
+
+  .lp-page.auth-page .auth-card {
+    border-radius: 20px !important;
+  }
+
+  .lp-page.auth-page .auth-chip,
+  .lp-page.auth-page .auth-badge,
+  .lp-page.auth-page .login-tablist,
+  .lp-page.auth-page .login-tab-btn {
+    border-radius: 999px !important;
   }
 }

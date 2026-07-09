@@ -76,14 +76,14 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
       {tab === "password" && (
         <div role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
           {env.devEnv === "true" && (
-            <div className="login-dev-banner mb-4 flex items-start gap-2.5 px-4 py-3 bg-primary-50 border border-primary-200 rounded-xl text-sm text-primary-800">
-              <div className="pt-0.5 shrink-0"><Info size={15} className="text-primary-500" /></div>
-              <div className='text-primary-500'>
+            <div className="login-dev-banner mb-4 flex items-start gap-2.5 px-4 py-3 text-sm">
+              <div className="pt-0.5 shrink-0"><Info size={15} /></div>
+              <div>
                 <p className="font-semibold">{t("login.devEnv", "Test environment")}</p>
-                <p className="text-primary-700 text-xs mt-0.5">
+                <p className="text-xs mt-0.5 opacity-80">
                   {t("login.devEnvDesc", "This is a development version. Data is not real.")}
                 </p>
-                <p className="text-primary-700 text-xs mt-2">
+                <p className="text-xs mt-2 opacity-80">
                   {t("login.devEnvLink", "If you are here by mistake, go to the production version")} <a className="underline" href={env.prodUrl ?? "https://tapiz.site"}>Tapiz LMS</a>.
                 </p>
                 <br />
@@ -101,7 +101,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
             <div className="login-fade-step step-1">
               <p className="pb-1">{t("forgotPassword.emailLabel")}</p>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none">
                   <Mail />
                 </span>
                 <input
@@ -117,7 +117,7 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
             <div className="login-fade-step step-2">
               <p className="pb-1">{t("login.passwordLabel", "Lozinka")}</p>
               <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-600 pointer-events-none">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-txt-4 pointer-events-none">
                   <LockIcon />
                 </span>
                 <input
@@ -157,13 +157,13 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
 
       <p className="login-fade-link login-fade-link-1 mt-6 text-center text-sm text-txt-3">
         {t("login.noAccount", "Don't have an account?")}{" "}
-        <Link to="/register" className="font-semibold text-primary-300 hover:text-primary-400 transition-colors">
+        <Link to="/register" className="auth-link font-semibold transition-colors">
           {t("login.registerLink", "Sign up")}
         </Link>
       </p>
 
       <p className="login-fade-link login-fade-link-2 mt-3 text-center text-sm text-txt-3">
-        <Link to="/forgot-password" className="font-medium text-txt-3 hover:text-primary-300 transition-colors">
+        <Link to="/forgot-password" className="font-medium text-txt-3 hover:text-txt-1 transition-colors">
           {t("forgotPassword.headline")}
         </Link>
       </p>
