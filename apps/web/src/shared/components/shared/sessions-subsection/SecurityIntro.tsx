@@ -7,7 +7,7 @@ type SecurityIntroProps = {
 
 export function SecurityIntro({ t }: SecurityIntroProps) {
   return (
-    <div className="border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4">
+    <div className="rounded-lg border border-border bg-ink-200 p-4">
       <div className="flex items-start gap-3">
         <div className="grid h-9 w-9 shrink-0 place-items-center border border-primary-300 bg-(--color-icon-bg) text-primary-300">
           <Shield size={17} />

@@ -28,7 +28,7 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
         <LogoMark size={46} />
         <div>
           <div className="font-display text-[22px] font-bold tracking-tight text-txt-1">Tapiz LMS</div>
-          <div className="text-[11px] font-mono uppercase tracking-wider text-txt-4 mt-0.5">RELEASE · v{appVersion}</div>
+          <div className="text-[11px] font-semibold text-txt-4 mt-0.5">RELEASE · v{appVersion}</div>
         </div>
       </div>
 
@@ -79,9 +79,9 @@ export function RegisterSidePanel({ step, stepsCount, appVersion }: RegisterSide
       </div>
 
       <div className="flex items-center justify-between border-t border-border px-10 py-4 animate-fade-in-up animate-delay-300">
-        <span className="text-[10px] tracking-[0.15em] text-txt-4 font-mono">{t("register.copyright")}</span>
+        <span className="text-[11px] font-semibold text-txt-4">{t("register.copyright")}</span>
 
-        <Link to="/login" className="border-b border-primary-300 pb-px text-[10px] tracking-[0.12em] text-primary-300 no-underline font-mono">
+        <Link to="/login" className="border-b border-primary-300 pb-px text-[11px] font-semibold text-primary-300 no-underline">
           {t("register.signIn")}
         </Link>
       </div>

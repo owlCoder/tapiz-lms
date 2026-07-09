@@ -43,7 +43,7 @@ export function FMChairsTable({
       id: "shortName",
       header: shortNameColumnLabel,
       cell: (chair) => (
-        <span className="font-mono text-[10px] uppercase tracking-wide text-txt-4">
+        <span className="text-[11px] font-semibold text-txt-4">
           {chair.shortName ?? "—"}
         </span>
       ),
@@ -96,7 +96,7 @@ export function FMChairsTable({
             <div>
               <p className="text-[13px] font-semibold text-txt-1">{chair.name}</p>
               {chair.shortName && (
-                <p className="font-mono text-[10px] uppercase tracking-wide text-txt-4">
+                <p className="text-[11px] font-semibold text-txt-4">
                   {chair.shortName}
                 </p>
               )}

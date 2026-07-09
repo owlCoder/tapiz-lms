@@ -84,10 +84,10 @@ export function LegalPageScaffold({
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
           <div className="mb-6 border border-border border-t-primary-300 bg-[color-mix(in_srgb,var(--color-ink-200)_84%,transparent)] p-5 shadow-[6px_6px_0_rgba(56,212,240,0.10)] sm:p-7">
             <div className="max-w-3xl">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-primary-300">// legal</div>
+              <div className="text-[11px] font-bold text-primary-300">// legal</div>
               <h1 className="mt-3 text-3xl font-black tracking-[-0.01em] text-txt-1 md:text-5xl">{title}</h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-txt-2">{intro}</p>
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-txt-3">{lastUpdated}</p>
+              <p className="mt-4 text-[11px] font-semibold text-txt-3">{lastUpdated}</p>
             </div>
           </div>
 
@@ -95,7 +95,7 @@ export function LegalPageScaffold({
             {sections.map((section, index) => (
               <section key={section.title} className="border border-border bg-[color-mix(in_srgb,var(--color-ink-200)_86%,transparent)] p-5 sm:p-6">
                 <div className="mb-3 flex items-center gap-3">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-primary-300">
+                  <span className="text-[11px] font-bold text-primary-300">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h2 className="font-display text-lg font-bold text-txt-1">{legalTitle(section.title)}</h2>

@@ -1,5 +1,5 @@
 import { Button } from "@tapizlabs/ui";
-import { Refresh, X } from "@tapizlabs/ui";
+import { RefreshCw, X } from "@tapizlabs/ui";
 import type { QuestionTagDto } from "../../../models/QuestionBank";
 
 interface TagDistributionPanelProps {
@@ -22,7 +22,7 @@ export function TagDistributionPanel({
   onReset,
 }: TagDistributionPanelProps) {
   return (
-    <div className="space-y-4 border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-4">
+    <div className="rounded-lg space-y-4 border border-border-hi bg-ink-300 p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-txt-3">{t("quiz.tagDistribTitle")}</p>
 
       {bankTags.length === 0 ? (
@@ -56,7 +56,7 @@ export function TagDistributionPanel({
         <Button
           size="sm"
           variant="primary"
-          icon={<Refresh size={12} />}
+          icon={<RefreshCw size={12} />}
           onClick={onApply}
           disabled={loading || bankTags.length === 0}
           className="w-full lg:w-auto"

@@ -52,7 +52,7 @@ export function DirectComparison({
   const moreLabel = t("compare.more");
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-5">
+    <div className="rounded-lg border border-border-hi bg-ink-300 p-5">
       <div className="flex items-center gap-3 mb-5">
         <div className="grid size-8 shrink-0 place-items-center border border-border-hi bg-ink-300 text-primary-300">
           <Compare size={16} />

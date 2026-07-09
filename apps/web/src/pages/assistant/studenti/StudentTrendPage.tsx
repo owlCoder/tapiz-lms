@@ -148,7 +148,7 @@ export default function StudentTrendPage() {
                         <select
                           value={selectedSmer}
                           onChange={(e) => handleFilterChange(() => setSelectedSmer(e.target.value))}
-                          className="flex-1 px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
+                          className="flex-1 rounded-sm px-2 py-1.5 bg-ink-300 border border-border text-[11px] text-txt-2"
                         >
                           <option value="">{t("trendPage.allMajors")}</option>
                           {smerOptions.map((s) => (<option key={s} value={s}>{s}</option>))}
@@ -156,7 +156,7 @@ export default function StudentTrendPage() {
                         <select
                           value={selectedYear}
                           onChange={(e) => handleFilterChange(() => setSelectedYear(e.target.value))}
-                          className="flex-1 px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
+                          className="flex-1 rounded-sm px-2 py-1.5 bg-ink-300 border border-border text-[11px] text-txt-2"
                         >
                           <option value="">{t("trendPage.allYears")}</option>
                           {yearOptions.map((y) => (<option key={y} value={y}>{y}</option>))}
@@ -170,7 +170,7 @@ export default function StudentTrendPage() {
                             setSelectedSubjectForStudentFilter(e.target.value ? Number(e.target.value) : null)
                           )
                         }
-                        className="w-full px-2 py-1.5 bg-ink-300 border border-border text-[11px] font-(--font-mono) text-txt-2"
+                        className="w-full rounded-sm px-2 py-1.5 bg-ink-300 border border-border text-[11px] text-txt-2"
                       >
                         <option value="">{t("trendPage.allSubjects")}</option>
                         {subjectOptions.map((sub) => (<option key={sub.id} value={sub.id}>{sub.name} {sub.academicYear}</option>))}
@@ -201,7 +201,7 @@ export default function StudentTrendPage() {
                             <div className="font-display text-sm font-semibold text-txt-1 truncate">
                               {selectedStudent.firstName} {selectedStudent.lastName}
                             </div>
-                            <div className="font-(--font-mono) text-[10px] text-primary-300 mt-0.5">
+                            <div className="font-mono text-[10px] text-primary-300 mt-0.5">
                               {selectedStudent.smer} {selectedStudent.indexNumber}/{selectedStudent.enrollmentYear}
                             </div>
                             <div className="text-txt-4 truncate text-xs">{selectedStudent.email}</div>

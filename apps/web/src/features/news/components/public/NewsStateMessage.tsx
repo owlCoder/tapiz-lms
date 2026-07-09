@@ -8,7 +8,7 @@ interface NewsStateMessageProps {
 
 export function NewsStateMessage({ message, actionHref, actionLabel }: NewsStateMessageProps) {
   return (
-    <div className="border border-dashed border-border-hi p-8 text-center text-sm text-txt-3">
+    <div className="rounded-lg border border-dashed border-border-hi p-8 text-center text-sm text-txt-3">
       {message}
       {actionHref && actionLabel && (
         <>

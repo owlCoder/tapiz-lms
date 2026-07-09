@@ -156,7 +156,7 @@ export function ProfileEditForm({ isAssistant, initialFirstName, initialLastName
 
   return (
     <div style={{ animation: "var(--animate-fade-in-up)" }}>
-      <div className="mb-5 flex items-center gap-3 border border-border border-t-2 border-t-primary-300 bg-ink-200 p-4">
+      <div className="rounded-lg mb-5 flex items-center gap-3 border border-border bg-ink-200 p-4">
         <div style={{ width: 40, height: 40, display: "grid", placeItems: "center", flexShrink: 0, background: "var(--color-icon-bg)", border: "1px solid var(--color-primary-300)", color: "var(--color-primary-300)" }}>
           <User size={18} />
         </div>

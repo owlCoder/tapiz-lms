@@ -71,7 +71,7 @@ export function QuizList({ subjectId }: Props) {
       )}
 
       {manager.quizzes.length === 0 && !manager.formMode ? (
-        <div className="py-10 text-center border border-dashed border-border-hi">
+        <div className="py-10 text-center rounded-lg border border-dashed border-border-hi">
           <CheckSquare size={24} className="mx-auto mb-2 text-txt-4" />
           <p className="text-sm text-txt-3">{t("quiz.emptyAssistant")}</p>
         </div>

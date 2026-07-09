@@ -48,7 +48,7 @@ export function FMPendingStudentTableRow({ s, onApprove, onDelete, approving, de
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{s.email}</td>
         <td className="px-4 py-3 text-txt-3 font-mono text-[11px]">{smerLabel}</td>
         <td className="px-4 py-3">
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono tracking-widest text-primary-300 bg-primary-300/10 px-2 py-0.5">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary-300 bg-primary-300/10 px-2 py-0.5">
             {t("fm.students.pending.tab").toUpperCase()}
           </span>
         </td>

@@ -24,16 +24,16 @@ export function MobileDrawerHeader({ user, roleLabel, onClose }: MobileDrawerHea
         <p className="text-base font-semibold text-txt-1">
           {user?.firstName} {user?.lastName}
         </p>
-        <span className="inline-flex items-center border border-primary-300 px-2 py-0.5 font-mono text-[10px] tracking-widest text-primary-300 uppercase">
+        <span className="inline-flex items-center border border-primary-300 px-2 py-0.5 text-[11px] font-semibold text-primary-300">
           {roleLabel}
         </span>
         {(user?.facultyName || user?.facultyShortName) && (
           <div className="mt-1 flex flex-col gap-0.5">
-            <span className="inline-flex self-start border border-border px-1.5 py-px font-mono text-[9px] tracking-[.12em] text-txt-3 uppercase">
+            <span className="inline-flex self-start border border-border px-1.5 py-px text-[11px] font-semibold text-txt-3">
               {user.facultyName ?? user.facultyShortName}
             </span>
             {(user.universityName || user.universityShortName) && (
-              <span className="inline-flex self-start border border-border px-1.5 py-px font-mono text-[9px] tracking-[.12em] text-txt-4 uppercase">
+              <span className="inline-flex self-start border border-border px-1.5 py-px text-[11px] font-semibold text-txt-4">
                 {user.universityName ?? user.universityShortName}
               </span>
             )}

@@ -1,7 +1,7 @@
 // Table of registered students with edit and password-reset actions.
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Edit, Refresh } from "@tapizlabs/ui";
+import { Edit, RefreshCw } from "@tapizlabs/ui";
 import { Pagination } from "../../../shared/components/shared/Pagination";
 import { NoStudentsState } from "../../../shared/components/shared/NoStudentsState";
 import { Student } from "../../../shared/models/Student";
@@ -134,7 +134,7 @@ export const StudentTable = memo(function StudentTable({
             disabled={resetting === s.id}
             className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap border border-good/30 px-2.5 py-1 text-[11px] font-semibold text-good transition-colors hover:bg-good/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {resetting === s.id ? <Spinner color="border-current" /> : <Refresh size={13} />}
+            {resetting === s.id ? <Spinner color="border-current" /> : <RefreshCw size={13} />}
             {t("students.table.resetPassword")}
           </button>
         </div>
@@ -176,7 +176,7 @@ export const StudentTable = memo(function StudentTable({
               disabled={resetting === s.id}
               className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-good/30 px-2.5 py-1 text-[11px] font-semibold text-good transition-colors hover:bg-good/10 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {resetting === s.id ? <Spinner color="border-current" /> : <Refresh size={13} />}
+              {resetting === s.id ? <Spinner color="border-current" /> : <RefreshCw size={13} />}
               {t("students.table.resetPassword")}
             </button>
           </div>

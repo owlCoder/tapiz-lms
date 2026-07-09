@@ -95,7 +95,7 @@ export default function StatusPage() {
             <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${overallColor}, transparent)` }} />
             <div className="flex items-center gap-2.5 flex-wrap">
               <span className="h-2.5 w-2.5 shrink-0 animate-pulse" style={{ background: overallColor }} />
-              <span className="font-mono text-[11px] font-bold tracking-widest" style={{ color: overallColor }}>
+              <span className="text-[11px] font-bold" style={{ color: overallColor }}>
                 {allOk ? "OPERATIONAL" : "OUTAGE"}
               </span>
             </div>

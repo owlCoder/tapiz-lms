@@ -5,7 +5,7 @@ import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../../auth/hooks/useAuth";
 import { SRow } from "./shared/SRow";
 import { FormError } from "@tapizlabs/ui";
-import { FingerprintIcon, TwoFAIcon, Gear } from "@tapizlabs/ui";
+import { Fingerprint, TwoFAIcon, Gear } from "@tapizlabs/ui";
 import TotpSetupWizard from "../../auth/components/TotpSetupWizard";
 import { Button } from "@tapizlabs/ui";
 
@@ -166,7 +166,7 @@ export function TwoFactorRow({ twoFactorEnabled, twoFactorMethod }: { twoFactorE
   return (
     <>
       <SRow
-        icon={<FingerprintIcon size={18} />}
+        icon={<Fingerprint size={18} />}
         label={t("twoFactor.label")}
         desc={desc}
         right={toggleEl}

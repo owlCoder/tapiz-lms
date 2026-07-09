@@ -70,8 +70,8 @@ export default function AdminDashboardPage() {
 
         {/* Hero */}
         <section className="pb-7 pt-2 border-b border-border">
-          <div className="font-mono text-[10.5px] tracking-[.18em] uppercase text-txt-3 flex items-center gap-3 mb-3.5">
-            <span className="w-2 h-2 bg-primary-300 shrink-0" />
+          <div className=" text-[11px] font-semibold text-txt-3 flex items-center gap-3 mb-3.5">
+            <span className="w-2 h-2 rounded-full bg-primary-300 shrink-0" />
             <span>{dayName} · {dateStr} · {pad(now.getHours())}:{pad(now.getMinutes())}</span>
           </div>
           <h1 className="font-display font-semibold leading-[1.02] tracking-tight" style={{ fontSize: "clamp(32px, 5vw, 52px)" }}>
@@ -82,8 +82,8 @@ export default function AdminDashboardPage() {
             </span>
             <span className="text-signal-400">.</span>
           </h1>
-          <div className="flex gap-5 flex-wrap font-mono text-sm text-txt-2 tracking-[.02em] mt-3.5">
-            <span className="font-mono text-[10.5px] tracking-[.12em] uppercase text-primary-300">{t("admin.label")}</span>
+          <div className="font-semibold flex gap-5 flex-wrap text-sm text-txt-2 mt-3.5">
+            <span className=" text-[11px] font-semibold text-primary-300">{t("admin.label")}</span>
           </div>
           <p className="font-mono text-[11px] text-txt-4 mt-2">
             {t("admin.description")}
@@ -115,7 +115,7 @@ export default function AdminDashboardPage() {
                     <div key={label} className="bg-ink-200 p-4.5 flex flex-col gap-1.5">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-primary-300">{icon}</span>
-                        <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">{label}</div>
+                        <div className=" text-[11px] font-semibold text-txt-3">{label}</div>
                       </div>
                       <Skeleton className="h-8 w-16 mt-1" />
                     </div>
@@ -149,7 +149,7 @@ export default function AdminDashboardPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display font-semibold text-sm text-txt-1">{label}</span>
-                    <span className="block mt-0.5 font-mono text-[10.5px] tracking-[.06em] uppercase text-txt-3 truncate">{desc}</span>
+                    <span className="block mt-0.5 text-[11px] font-semibold text-txt-3 truncate">{desc}</span>
                   </span>
                   <span className="ml-auto text-txt-4 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

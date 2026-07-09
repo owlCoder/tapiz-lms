@@ -55,7 +55,7 @@ export function PlanStatusCard() {
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div className="flex items-center gap-3">
           <div
-            className="font-mono text-[9px] tracking-[.2em] uppercase px-2 py-0.5 font-bold"
+            className="text-[11px] px-2 py-0.5 font-bold"
             style={{
               color: accent,
               background: `color-mix(in srgb, ${accent} 12%, transparent)`,
@@ -68,7 +68,7 @@ export function PlanStatusCard() {
         </div>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-good tz-pulse shrink-0" />
-          <span className="font-mono text-[10px] text-good tracking-[.06em]">{t("plan.active")}</span>
+          <span className="text-[11px] font-semibold text-good">{t("plan.active")}</span>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export function PlanStatusCard() {
         {/* Left — plan info */}
         <div className="px-5 py-4 border-b sm:border-b-0 sm:border-r border-border flex flex-col gap-3">
           <div>
-            <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-4 mb-1">{t("plan.planLabel")}</div>
+            <div className="text-[11px] font-semibold text-txt-4 mb-1">{t("plan.planLabel")}</div>
             <div className="font-display text-[22px] font-bold leading-none text-txt-1">{planName}</div>
             {canSeePrice && (
               <div className="mt-2">
@@ -92,7 +92,7 @@ export function PlanStatusCard() {
           {isStarter && (
             <button
               onClick={() => setShowUpgradeDialog(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border text-txt-3 hover:text-txt-1 hover:border-primary-300 transition-colors font-mono text-[10px] tracking-[.08em] uppercase self-start"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border text-txt-3 hover:text-txt-1 hover:border-primary-300 transition-colors text-[11px] font-semibold self-start"
             >
               {t("plan.upgradeBtn")}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -102,14 +102,14 @@ export function PlanStatusCard() {
           )}
           {!isStarter && (
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-[.08em] text-txt-2">
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-txt-2">
                 <ClockIcon className="shrink-0 text-signal-400" />
                 <span>
                   {hasPlanExpiry ? `${t("plan.expiryDate", "Istek")}: ${planExpiresAt?.toLocaleDateString()}` : t("plan.expiry")}
                 </span>
               </div>
               {hasGraceUntil && (
-                <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-[.08em] text-primary-300">
+                <div className="flex items-center gap-2 text-[11px] font-semibold text-primary-300">
                   <ClockIcon className="shrink-0" />
                   <span>{t("plan.graceUntil", "Grace until")}: {graceUntil?.toLocaleDateString()}</span>
                 </div>
@@ -120,7 +120,7 @@ export function PlanStatusCard() {
 
         {/* Right — features */}
         <div className="px-5 py-4 flex flex-col gap-2">
-          <div className="font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-4 mb-1">{t("plan.featuresLabel")}</div>
+          <div className="text-[11px] font-semibold text-txt-4 mb-1">{t("plan.featuresLabel")}</div>
           <ul className="flex flex-col gap-2">
             {Array.isArray(features) && features.map((f) => (
               <li key={f} className="flex items-center gap-2 text-[12px] text-txt-2">

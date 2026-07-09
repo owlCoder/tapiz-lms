@@ -17,7 +17,7 @@ export function ExamDrawLoadingState() {
 
 export function ExamDrawEmptyState({ message }: EmptyStateProps) {
   return (
-    <div className="border border-dashed border-border-hi py-12 text-center">
+    <div className="rounded-lg border border-dashed border-border-hi py-12 text-center">
       <GraduationCap size={28} className="mx-auto mb-2 text-txt-4" />
       <p className="text-sm text-txt-3">{message}</p>
     </div>

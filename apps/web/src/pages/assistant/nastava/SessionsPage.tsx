@@ -18,7 +18,7 @@ import { Pagination } from "../../../shared/components/shared/Pagination";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { useToast } from "../../../shared/hooks/useToast";
 import { ActionMenu, Gear } from "@tapizlabs/ui";
-import { Pdf, Refresh, Trash } from "@tapizlabs/ui";
+import { Pdf, RefreshCw, Trash } from "@tapizlabs/ui";
 import { SessionsMobileCards } from "../../../features/attendance";
 import { useDeleteSession, useSessions } from "../../../features/attendance";
 import { useQueryClient } from "@tanstack/react-query";
@@ -185,7 +185,7 @@ export default function SessionsPage() {
                   {
                     key: "refresh",
                     label: t("sessions.page.refresh"),
-                    icon: <Refresh size={14} />,
+                    icon: <RefreshCw size={14} />,
                     disabled: !resolvedId,
                     loading: isFetching,
                     onSelect: () => resolvedId && queryClient.invalidateQueries({ queryKey: qk.sessions(resolvedId) }),

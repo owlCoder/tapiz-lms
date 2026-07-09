@@ -70,7 +70,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
           </p>
         </div>
       ) : (
-        <div className="flex items-start gap-3 rounded-xl border border-border border-t-2 border-t-primary-300 bg-ink-200 px-4 py-3.5">
+        <div className="flex items-start gap-3 rounded-xl border border-border bg-ink-200 px-4 py-3.5">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary-300/10 text-primary-300 ring-1 ring-inset ring-primary-300/20">
             <FileText size={18} />
           </div>
@@ -120,7 +120,7 @@ export function QuizResults({ quizId, quizTitle, quizStatus, inPanel = false }: 
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl border border-border bg-ink-200 px-4 py-4 text-center">
                 <p className="font-display text-3xl font-bold tabular-nums text-primary-300">{stat.value}</p>
-                <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{stat.label}</p>
+                <p className="mt-1.5 text-[11px] font-semibold text-txt-4">{stat.label}</p>
               </div>
             ))}
           </div>

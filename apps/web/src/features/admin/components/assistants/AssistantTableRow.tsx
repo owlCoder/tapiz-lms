@@ -45,7 +45,7 @@ export function AssistantTableRow({ a, allFaculties, allUniversities, onInst, on
 
   const instInfo = facultyLabel || univLabel ? (
     <div className="flex flex-col gap-0.5">
-      {facultyLabel && <span className="font-mono text-[10px] font-semibold text-txt-2 uppercase tracking-wide">{facultyLabel}</span>}
+      {facultyLabel && <span className="text-[11px] font-semibold text-txt-2">{facultyLabel}</span>}
       {a.departmentName && <span className="font-mono text-[9px] text-txt-4 truncate max-w-35" title={a.departmentName}>{a.departmentName}</span>}
       {a.chairName && <span className="font-mono text-[9px] text-primary-300 truncate max-w-35" title={a.chairName}>{a.chairName}</span>}
       {univLabel && !a.departmentName && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}

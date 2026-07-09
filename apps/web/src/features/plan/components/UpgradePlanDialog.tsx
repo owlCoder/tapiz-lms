@@ -23,7 +23,7 @@ function PlanCard({ plan }: { plan: PlanDef }) {
     >
       {plan.badge && (
         <div
-          className="font-mono text-[9px] tracking-[.2em] uppercase px-2 py-0.5 font-bold w-fit"
+          className="text-[11px] px-2 py-0.5 font-bold w-fit"
           style={{
             color: plan.badgeColor ?? plan.accent,
             background: `color-mix(in srgb, ${plan.badgeColor ?? plan.accent} 12%, transparent)`,
@@ -34,7 +34,7 @@ function PlanCard({ plan }: { plan: PlanDef }) {
         </div>
       )}
       <div>
-        <div className="font-mono text-[10px] tracking-[.15em] uppercase text-txt-4">{plan.name}</div>
+        <div className="text-[11px] font-semibold text-txt-4">{plan.name}</div>
         <div className="font-display text-2xl font-bold text-txt-1 mt-0.5">{plan.price}</div>
         {plan.period && <div className="font-mono text-[10px] text-txt-4 mt-0.5">{plan.period}</div>}
       </div>
@@ -53,7 +53,7 @@ function PlanCard({ plan }: { plan: PlanDef }) {
         {isContact ? (
           <a
             href={plan.ctaLink}
-            className="block text-center border font-mono text-[11px] tracking-[.08em] uppercase px-3 py-2 no-underline hover:text-txt-1 transition-colors"
+            className="block text-center border text-[11px] font-semibold px-3 py-2 no-underline hover:text-txt-1 transition-colors"
             style={{ borderColor: plan.accent, color: plan.accent }}
           >
             {plan.cta}
@@ -61,7 +61,7 @@ function PlanCard({ plan }: { plan: PlanDef }) {
         ) : (
           <a
             href={plan.ctaLink}
-            className="block text-center border font-mono text-[11px] tracking-[.08em] uppercase px-3 py-2 no-underline hover:opacity-80 transition-opacity"
+            className="block text-center border text-[11px] font-semibold px-3 py-2 no-underline hover:opacity-80 transition-opacity"
             style={{ background: plan.accent, borderColor: plan.accent, color: "var(--btn-primary-color)" }}
           >
             {plan.cta}

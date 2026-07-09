@@ -26,7 +26,7 @@ export function DepartmentCard({ d, isSelected, onSelect, onEdit, onArchive }: P
           <div className="text-sm font-semibold text-txt-1 truncate">{d.name}</div>
           {d.shortName && <div className="font-mono text-[10px] text-txt-4 mt-0.5">{d.shortName}</div>}
           {!d.isActive && (
-            <span className="inline-block mt-1 font-mono text-[9px] tracking-widest uppercase text-warn">{t("shared.status.archived")}</span>
+            <span className="inline-block mt-1 text-[11px] font-semibold text-warn">{t("shared.status.archived")}</span>
           )}
         </div>
         <div className="flex gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>

@@ -223,7 +223,7 @@ export default function AdminBillingPage() {
                   t("billing.columns.issued"),
                   t("billing.columns.due"),
                   t("billing.columns.actions"),
-                ].map((h) => <th key={h} className="px-3 py-2 font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{h}</th>)}</tr>
+                ].map((h) => <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {invoices.isLoading ? (

@@ -18,7 +18,7 @@ export function AttemptAnswerPanel({ attemptId, onClose }: AttemptAnswerPanelPro
   });
 
   return (
-    <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-200">
+    <div className="rounded-lg border border-border-hi bg-ink-200">
       <div className="flex items-center justify-between border-b border-border-hi px-4 py-2.5">
         <div className="flex items-center gap-2">
           <CheckSquare size={13} className="text-primary-300" />

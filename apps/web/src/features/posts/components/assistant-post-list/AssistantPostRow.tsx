@@ -86,7 +86,7 @@ export function AssistantPostRow({
                 </span>
               )}
               {post.publishAt && new Date(post.publishAt) > new Date() && (
-                <span className="inline-flex items-center gap-1 border border-signal-400/30 bg-signal-400/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[.12em] text-signal-400">
+                <span className="inline-flex items-center gap-1 border border-signal-400/30 bg-signal-400/15 px-1.5 py-0.5 text-[11px] font-semibold text-signal-400">
                   {t("posts.scheduled")} &middot;{" "}
                   {new Date(post.publishAt).toLocaleString(locale, {
                     day: "2-digit",

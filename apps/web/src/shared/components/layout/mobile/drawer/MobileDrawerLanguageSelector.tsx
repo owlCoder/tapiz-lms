@@ -22,7 +22,7 @@ export function MobileDrawerLanguageSelector({
   return (
     <div className="mt-4 px-4">
       <div className="flex items-center gap-1.5 pb-2">
-        <p className="font-mono text-[10px] font-semibold tracking-widest text-txt-3 uppercase">
+        <p className="text-[11px] font-semibold text-txt-3">
           {label}
         </p>
       </div>

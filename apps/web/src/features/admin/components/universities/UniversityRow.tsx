@@ -19,7 +19,7 @@ export function UniversityRow({ u, onEdit, onLicense, onDelete }: Props) {
   const { t } = useNamespace('admin');
 
   const licenseCell = u.licenseActive
-    ? <span className="font-mono text-[9px] tracking-widest uppercase text-signal-400">{t("shared.status.licenseActive")}</span>
+    ? <span className="text-[11px] font-semibold text-signal-400">{t("shared.status.licenseActive")}</span>
     : <span className="text-txt-4 text-xs">—</span>;
 
   const actions = (

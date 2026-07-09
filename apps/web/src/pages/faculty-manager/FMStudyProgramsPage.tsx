@@ -112,7 +112,7 @@ export default function FMStudyProgramsPage() {
                     t("fm.studyPrograms.columns.status"),
                     t("fm.studyPrograms.columns.actions"),
                   ].map((h) => (
-                    <th key={h} className="px-4 py-2.5 text-left font-mono text-[9px] tracking-[.12em] text-txt-4 font-semibold">{h}</th>
+                    <th key={h} className="px-4 py-2.5 text-left text-[11px] text-txt-4 font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -123,12 +123,12 @@ export default function FMStudyProgramsPage() {
                   <tr><td colSpan={6} className="px-4 py-10 text-center text-txt-4 text-sm font-mono">{t("fm.studyPrograms.empty")}</td></tr>
                 ) : programs.map((sp) => (
                   <tr key={sp.id} className="border-t border-border transition-colors hover:bg-ink-300/50">
-                    <td className={`px-4 py-3 font-mono text-[11px] font-bold text-primary-300 uppercase tracking-wider ${!sp.isActive ? "opacity-50" : ""}`}>{sp.shortName}</td>
+                    <td className={`px-4 py-3 text-[11px] font-bold text-primary-300 ${!sp.isActive ? "opacity-50" : ""}`}>{sp.shortName}</td>
                     <td className={`px-4 py-3 font-semibold text-txt-1 text-[13px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.name}</td>
                     <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.fullName ?? "—"}</td>
                     <td className={`px-4 py-3 text-txt-3 text-[12px] ${!sp.isActive ? "opacity-50" : ""}`}>{sp.englishName ?? "—"}</td>
                     <td className={`px-4 py-3 ${!sp.isActive ? "opacity-50" : ""}`}>
-                      <span className={`font-mono text-[9px] tracking-[.12em] uppercase px-2 py-0.5 ${sp.isActive ? "bg-emerald-500/15 text-emerald-400" : "bg-ink-400 text-txt-4"}`}>
+                      <span className={`text-[11px] font-semibold px-2 py-0.5 ${sp.isActive ? "bg-emerald-500/15 text-emerald-400" : "bg-ink-400 text-txt-4"}`}>
                         {sp.isActive ? t("shared.status.active") : t("shared.status.inactive")}
                       </span>
                     </td>

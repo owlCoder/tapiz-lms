@@ -69,7 +69,7 @@ export default function NotFoundPage() {
 
         {/* Kicker tag */}
         <div
-          className="font-mono text-[9px] tracking-[.2em] uppercase px-2 py-1"
+          className="text-[11px] font-semibold px-2 py-1"
           style={{
             color: "var(--color-primary-300)",
             border: "1px solid rgba(94,231,255,0.2)",

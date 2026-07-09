@@ -1,5 +1,5 @@
 import { useNamespace } from '../../../../i18n/useNamespace';
-import { Edit, Refresh, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { Edit, RefreshCw, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { StatusBadge } from "../../../../shared/components/ui/feedback/StatusBadge";
 
@@ -40,7 +40,7 @@ export function ManagerTableRow({ m, facultyLabel, universities, allFaculties, o
 
   const instInfo = (
     <div className="flex flex-col gap-0.5">
-      <span className="font-mono text-[10px] font-semibold text-txt-2 uppercase tracking-wide">{facLabel}</span>
+      <span className="text-[11px] font-semibold text-txt-2">{facLabel}</span>
       {univLabel && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}
     </div>
   );
@@ -53,7 +53,7 @@ export function ManagerTableRow({ m, facultyLabel, universities, allFaculties, o
         onClick={() => onToggleActive(m)}>
         {m.isActive ? t("shared.actions.deactivate") : t("shared.actions.activate")}
       </Button>
-      <Button variant="outline-secondary" size="xs" icon={<Refresh size={12} />} onClick={() => onResetPassword(m)}>{t("facultyManagers.confirm.resetLabel")}</Button>
+      <Button variant="outline-secondary" size="xs" icon={<RefreshCw size={12} />} onClick={() => onResetPassword(m)}>{t("facultyManagers.confirm.resetLabel")}</Button>
       <Button variant="outline-danger" size="xs" icon={<Trash size={12} />} onClick={() => onDelete(m)}>{t("shared.actions.delete")}</Button>
     </div>
   );

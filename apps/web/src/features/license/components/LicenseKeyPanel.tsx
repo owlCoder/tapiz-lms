@@ -48,7 +48,7 @@ export function LicenseKeyPanel() {
   };
 
   return (
-    <div className="min-w-0 border border-border border-t-2 border-t-primary-300 bg-ink-200 animate-fade-in-up">
+    <div className="rounded-lg min-w-0 border border-border bg-ink-200 animate-fade-in-up">
       <div className="flex flex-col gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex min-w-0 items-start gap-3">
           <div className="mt-0.5 shrink-0 border border-primary-300/30 bg-primary-300/10 p-2">
@@ -59,20 +59,20 @@ export function LicenseKeyPanel() {
             <div className="mt-1 font-mono text-[11px] leading-relaxed text-txt-3">{t("fm.license.panelSubtitle")}</div>
           </div>
         </div>
-        {snapshot?.isTrial && <span className="font-mono text-[9px] uppercase tracking-[.14em] text-signal-400 border border-signal-400/40 px-2 py-1">{t("licenses.labels.trial")}</span>}
+        {snapshot?.isTrial && <span className=" text-[11px] font-semibold text-signal-400 border border-signal-400/40 px-2 py-1">{t("licenses.labels.trial")}</span>}
       </div>
       <div className="grid min-w-0 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
         <div className="border border-border bg-ink-300 px-4 py-3">
           <div>
-            <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
+            <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.plan")}</div>
             <div className="font-display text-xl font-semibold text-txt-1 uppercase">{t(`shared.plans.${snapshot?.plan ?? "starter"}`)}</div>
           </div>
         </div>
 
         <div className="border border-border bg-ink-300 px-4 py-3">
           <div>
-            <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4 mb-2">{t("fm.license.fields.status")}</div>
-            <div className={`inline-flex items-center gap-2 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[.12em] border ${statusTone}`}>
+            <div className=" text-[11px] font-semibold text-txt-4 mb-2">{t("fm.license.fields.status")}</div>
+            <div className={`inline-flex items-center gap-2 px-2.5 py-1 text-[11px] font-semibold border ${statusTone}`}>
               {isActive ? <CheckCircle size={12} /> : <Info size={12} />}
               {statusLabel}
             </div>
@@ -117,13 +117,13 @@ export function LicenseKeyPanel() {
         )}
 
         <div className="border border-border bg-ink-300 px-4 py-3 space-y-2">
-          <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4">{t("fm.license.fields.expires")}</div>
-          <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-[.08em] text-txt-2">
+          <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.expires")}</div>
+          <div className="flex items-center gap-2 text-[11px] font-semibold text-txt-2">
             <Clock size={13} className="text-signal-400 shrink-0" />
             <span>{formatDate(snapshot?.licenseExpiresAt)}</span>
           </div>
-          <div className="pt-1 font-mono text-[9px] uppercase tracking-[.16em] text-txt-4">{t("fm.license.fields.graceUntil")}</div>
-          <div className="flex items-center gap-2 font-mono text-[10.5px] tracking-[.08em] text-primary-300">
+          <div className="pt-1 text-[11px] font-semibold text-txt-4">{t("fm.license.fields.graceUntil")}</div>
+          <div className="flex items-center gap-2 text-[11px] font-semibold text-primary-300">
             <Clock size={13} className="shrink-0" />
             <span>{snapshot?.graceUntil ? formatDate(snapshot.graceUntil) : "—"}</span>
           </div>
@@ -133,7 +133,7 @@ export function LicenseKeyPanel() {
           className="min-w-0 space-y-2 border border-border bg-ink-300 px-4 py-4 md:col-span-2 xl:col-span-1"
           onSubmit={(e) => { e.preventDefault(); activate.mutate(); }}
         >
-          <div className="font-mono text-[9px] uppercase tracking-[.16em] text-txt-4">{t("fm.license.fields.key")}</div>
+          <div className=" text-[11px] font-semibold text-txt-4">{t("fm.license.fields.key")}</div>
           <div className="flex flex-col gap-3">
             <div className="relative min-w-0 flex-1">
               <input

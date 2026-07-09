@@ -10,7 +10,7 @@ import { PageHeader, InfoBanner, FormError, Skeleton, QrCode } from "@tapizlabs/
 import { qk } from "../../../shared/queryKeys";
 import { buildQrDataUrl } from "../../../utils/qrDataUrl";
 
-// Refresh this long before the token expires so the shown QR is never stale.
+// RefreshCw this long before the token expires so the shown QR is never stale.
 const REFRESH_MARGIN_S = 30;
 
 export default function MyQrPage() {

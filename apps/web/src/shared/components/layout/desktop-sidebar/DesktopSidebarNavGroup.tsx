@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LockIcon } from "@tapizlabs/ui";
+import { Lock } from "@tapizlabs/ui";
 import type { NavGroup } from "../../../../types/NavItem";
 import { usePlan } from "../../../../features/plan";
 
@@ -45,7 +45,7 @@ export function DesktopSidebarNavGroup({
           <span className="flex-1 text-left tracking-[0.01em]">{group.label}</span>
           {groupLocked && (
             <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
-              <LockIcon size={12} />
+              <Lock size={12} />
             </span>
           )}
           <svg
@@ -99,7 +99,7 @@ export function DesktopSidebarNavGroup({
                     </span>
                     {itemLocked && (
                       <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-txt-4">
-                        <LockIcon size={11} />
+                        <Lock size={11} />
                       </span>
                     )}
                     {active && !itemLocked && <span className="ml-auto h-1.25 w-1.25 shrink-0 bg-signal-400" />}

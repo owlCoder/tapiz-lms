@@ -118,7 +118,7 @@ export default function AdminDepartmentsPage() {
           <SectionHeader num="00" title={t("departments.sectionContext")} />
           <div className="border border-border bg-ink-200 px-4 py-3 flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-3">
-              <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">{t("departments.universityLabel")}</label>
+              <label className="text-[11px] font-semibold text-txt-4 shrink-0">{t("departments.universityLabel")}</label>
               <select
                 className="min-w-55 border border-border bg-ink-300 px-3 py-2 text-sm text-txt-1 outline-none focus:border-primary-300"
                 value={selectedUnivId ?? ""}
@@ -130,7 +130,7 @@ export default function AdminDepartmentsPage() {
             </div>
             {selectedUnivId && (
               <div className="flex items-center gap-3">
-                <label className="font-mono text-[9px] tracking-[.12em] uppercase text-txt-4 shrink-0">{t("departments.facultyLabel")}</label>
+                <label className="text-[11px] font-semibold text-txt-4 shrink-0">{t("departments.facultyLabel")}</label>
                 {loadingFac ? (
                   <Skeleton className="h-9 w-48" />
                 ) : (

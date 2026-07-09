@@ -21,15 +21,15 @@ export function FacultyKpiDashboard() {
 
       {data.subjectActivity.length > 0 && (
         <div>
-          <div className="mb-2 font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">
+          <div className="mb-2 text-[11px] font-semibold text-txt-3">
             {t("fm.kpiDashboard.subjectActivityTitle")}
           </div>
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-border text-txt-3">
-                <th className="py-2 pr-4 text-left font-mono text-[10px] tracking-widest uppercase">{t("fm.kpiDashboard.colSubject")}</th>
-                <th className="py-2 pr-4 text-right font-mono text-[10px] tracking-widest uppercase">{t("fm.kpiDashboard.colQuizzes")}</th>
-                <th className="py-2 text-right font-mono text-[10px] tracking-widest uppercase">{t("fm.kpiDashboard.colPosts")}</th>
+                <th className="py-2 pr-4 text-left text-[11px] font-semibold">{t("fm.kpiDashboard.colSubject")}</th>
+                <th className="py-2 pr-4 text-right text-[11px] font-semibold">{t("fm.kpiDashboard.colQuizzes")}</th>
+                <th className="py-2 text-right text-[11px] font-semibold">{t("fm.kpiDashboard.colPosts")}</th>
               </tr>
             </thead>
             <tbody>
@@ -47,7 +47,7 @@ export function FacultyKpiDashboard() {
 
       {data.atRiskStudents.length > 0 && (
         <div>
-          <div className="mb-2 font-mono text-[9.5px] tracking-[.18em] uppercase text-txt-3">
+          <div className="mb-2 text-[11px] font-semibold text-txt-3">
             {t("fm.kpiDashboard.atRiskStudentsTitle")}
           </div>
           <div className="space-y-1">
@@ -68,7 +68,7 @@ function KpiCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="bg-ink-200 p-4">
       <div className="font-display text-2xl font-bold text-txt-1">{value}</div>
-      <div className="mt-1 font-mono text-[10px] tracking-widest uppercase text-txt-3">{label}</div>
+      <div className="mt-1 text-[11px] font-semibold text-txt-3">{label}</div>
     </div>
   );
 }

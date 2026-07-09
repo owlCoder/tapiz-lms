@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LockIcon } from "@tapizlabs/ui";
+import { Lock } from "@tapizlabs/ui";
 import type { NavItem } from "../../../../types/NavItem";
 import { usePlan } from "../../../../features/plan";
 
@@ -40,7 +40,7 @@ export function DesktopSidebarNavItem({ item, collapsed, active }: DesktopSideba
       {!collapsed && <span>{item.label}</span>}
       {!collapsed && locked && (
         <span className="ml-auto inline-flex h-4 w-4 shrink-0 items-center justify-center text-txt-4">
-          <LockIcon size={12} />
+          <Lock size={12} />
         </span>
       )}
       {!collapsed && active && !locked && <span className="ml-auto h-1.25 w-1.25 shrink-0 bg-signal-400" />}

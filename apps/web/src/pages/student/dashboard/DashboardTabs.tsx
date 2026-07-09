@@ -23,7 +23,7 @@ export function DashboardTabs({ items, activeId, onChange }: Props) {
   const active = items.find((t) => t.id === activeId);
 
   return (
-    <div className="overflow-hidden border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)]">
+    <div className="rounded-lg overflow-hidden border border-border-hi bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)]">
       <div
         role="tablist"
         className="flex flex-wrap gap-1.5 border-b border-border bg-ink-300/40 p-2"

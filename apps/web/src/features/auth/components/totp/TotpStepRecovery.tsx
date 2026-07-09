@@ -28,7 +28,7 @@ export function TotpStepRecovery({ recoveryCodes, onDone }: Props) {
       <div className="bg-ink-300 border border-ink-500 rounded-2xl p-4">
         <div className="grid grid-cols-2 gap-2">
           {recoveryCodes.map((code) => (
-            <code key={code} className="font-mono text-sm text-txt-1 bg-ink-400 px-3 py-2 rounded-lg border border-ink-500 text-center tracking-widest">{code}</code>
+            <code key={code} className="font-semibold text-sm text-txt-1 bg-ink-400 px-3 py-2 rounded-lg border border-ink-500 text-center">{code}</code>
           ))}
         </div>
       </div>

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { BaseModal } from "@tapizlabs/ui";
 import { ConfirmDialog } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
-import { Refresh, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
+import { RefreshCw, Trash, UserCheck, UserMinus } from "@tapizlabs/ui";
 import type { FacultyManager } from "../../../features/admin";
 
 type ResetResult = {
@@ -86,7 +86,7 @@ export function AdminFacultyManagersDialogs({
           title={t("facultyManagers.confirm.resetTitle")}
           description={t("facultyManagers.confirm.resetDesc", { firstName: resetTarget.firstName, lastName: resetTarget.lastName })}
           confirmLabel={t("facultyManagers.confirm.resetLabel")}
-          icon={<Refresh size={16} />}
+          icon={<RefreshCw size={16} />}
           loading={resetPending}
           onConfirm={onConfirmReset}
           onCancel={onCancelReset}
@@ -94,7 +94,7 @@ export function AdminFacultyManagersDialogs({
       )}
 
       {resetResult && (
-        <BaseModal isOpen onClose={onCloseResetResult} title={t("facultyManagers.confirm.resetSuccessTitle")} icon={<Refresh size={22} />} xShown size="sm">
+        <BaseModal isOpen onClose={onCloseResetResult} title={t("facultyManagers.confirm.resetSuccessTitle")} icon={<RefreshCw size={22} />} xShown size="sm">
           <div className="space-y-4">
             <p className="text-sm text-ink-600">
               {t("facultyManagers.confirm.resetSuccessDesc", {

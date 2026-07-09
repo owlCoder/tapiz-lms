@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart, LockIcon, QrCode } from "@tapizlabs/ui";
+import { ArrowRight, BarChart, Lock, QrCode } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import type { MegaMenuLink } from "../../models/navigation.types";
@@ -14,7 +14,7 @@ export function MegaMenu({ id, variant }: { id: string; variant: MegaMenuVariant
   const featureLinks: MegaMenuLink[] = [
     { href: "#features", icon: <QrCode size={16} />, title: t("megaMenu.solutions.oneAccount.title"), description: t("megaMenu.solutions.oneAccount.description") },
     { href: "#features", icon: <BarChart size={16} />, title: t("megaMenu.solutions.insights.title"), description: t("megaMenu.solutions.insights.description") },
-    { href: "#features", icon: <LockIcon size={16} />, title: t("megaMenu.solutions.security.title"), description: t("megaMenu.solutions.security.description") },
+    { href: "#features", icon: <Lock size={16} />, title: t("megaMenu.solutions.security.title"), description: t("megaMenu.solutions.security.description") },
   ];
 
   const isProducts = variant === "products";

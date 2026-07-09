@@ -49,7 +49,7 @@ export function SelfEnrollmentPanel() {
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <UserPlus size={14} className="text-primary-300 shrink-0" />
-        <h2 className="font-mono text-[11px] font-semibold tracking-widest text-txt-2 uppercase">
+        <h2 className="text-[11px] font-semibold text-txt-2">
           {t("selfEnrollment.title")}
         </h2>
       </div>

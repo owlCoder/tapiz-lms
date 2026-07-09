@@ -135,7 +135,7 @@ export function ActivityDetailExpanded({ activityId, uploadOpen }: ActivityDetai
         </div>
 
         {!submission || submission.files.length === 0 ? (
-          <p className="border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
+          <p className="rounded-lg border border-dashed border-border-hi py-3 text-center text-xs text-txt-4">
             {uploadOpen ? t("practical.noFilesSubmitted") : t("practical.submissionClosed")}
           </p>
         ) : (

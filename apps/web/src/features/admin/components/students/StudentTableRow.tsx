@@ -29,7 +29,7 @@ export function StudentTableRow({ s, universities, allFaculties, onFaculty, onTo
 
   const instInfo = facultyLabel || univLabel ? (
     <div className="flex flex-col gap-0.5">
-      {facultyLabel && <span className="font-mono text-[10px] font-semibold text-txt-2 uppercase tracking-wide">{facultyLabel}</span>}
+      {facultyLabel && <span className="text-[11px] font-semibold text-txt-2">{facultyLabel}</span>}
       {univLabel && <span className="font-mono text-[9px] text-txt-4">{univLabel}</span>}
     </div>
   ) : <span className="font-mono text-[10px] text-txt-4">—</span>;

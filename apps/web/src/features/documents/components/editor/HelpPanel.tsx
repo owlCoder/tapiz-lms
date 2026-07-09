@@ -42,7 +42,7 @@ export function HelpPanel() {
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-2xl font-bold" style={{ color: "var(--color-txt-1)" }}>{t("help.appName")}</h2>
                 <span
-                  className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-[0.18em]"
+                  className="inline-flex items-center px-2 py-0.5 text-[11px] font-bold"
                   style={{ border: "1px solid var(--color-primary-500)", color: "var(--color-primary-500)" }}
                 >
                   {t("help.docsBadge")}
@@ -52,7 +52,7 @@ export function HelpPanel() {
                 {t("help.description")}
               </p>
               <span
-                className="mt-3 inline-flex px-3 py-1 text-xs font-mono font-bold tracking-[0.18em] border"
+                className="mt-3 inline-flex px-3 py-1 text-xs font-bold border"
                 style={{ borderColor: "var(--color-border-hi)", color: "var(--color-primary-500)", background: "var(--color-ink-000)" }}
               >
                 {t("help.release", { version: "1.0.2", core: APP_VERSION })}

@@ -112,7 +112,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
 
           <div className="space-y-3">
             <div>
-              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">{t("institutionSetup.universityLabel")}</label>
+              <label className="block text-[11px] font-semibold text-txt-3 mb-1.5">{t("institutionSetup.universityLabel")}</label>
               <SelectWrap>
                 <select className={sS} value={univId} onChange={(e) => setUnivId(e.target.value)}>
                   <option value="">{t("institutionSetup.universityPlaceholder")}</option>
@@ -124,7 +124,7 @@ export function InstitutionSetupDialog({ isAssistant, onDone }: Props) {
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] tracking-widest uppercase text-txt-3 mb-1.5">{t("institutionSetup.facultyLabel")}</label>
+              <label className="block text-[11px] font-semibold text-txt-3 mb-1.5">{t("institutionSetup.facultyLabel")}</label>
               <SelectWrap>
                 <select
                   className={sS}

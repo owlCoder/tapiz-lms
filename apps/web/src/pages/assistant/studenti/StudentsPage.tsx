@@ -9,7 +9,7 @@ import { EmptyState } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { SkeletonPageHeader } from "@tapizlabs/ui";
 import { SkeletonTable } from "@tapizlabs/ui";
-import { Refresh, Users, UserPlus } from "@tapizlabs/ui";
+import { RefreshCw, Users, UserPlus } from "@tapizlabs/ui";
 import { qk } from "../../../shared/queryKeys";
 import { useDebounce } from "../../../shared/hooks/useDebounce";
 import { AddStudentModal, useStudents, usePendingStudents, StudentTable } from "../../../features/students";
@@ -124,7 +124,7 @@ export default function StudentsPage() {
                   variant="secondary"
                   onClick={() => qc.invalidateQueries({ queryKey: qk.students() })}
                   loading={isFetching}
-                  icon={<Refresh size={15} />}
+                  icon={<RefreshCw size={15} />}
                 >
                   {t("studentsPage.refresh")}
                 </Button>

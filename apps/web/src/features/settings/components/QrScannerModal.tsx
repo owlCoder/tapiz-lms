@@ -98,7 +98,7 @@ export function QrScannerModal({ onClose }: Props) {
       style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(3px)" }}
       onClick={(e) => e.target === e.currentTarget && handleClose()}
     >
-      <div className="w-full sm:max-w-sm bg-ink-100 border border-border-hi border-t-2 border-t-primary-300 overflow-hidden"
+      <div className="rounded-lg w-full sm:max-w-sm bg-ink-100 border border-border-hi overflow-hidden"
         style={{ animation: "var(--animate-scale-in)" }}
       >
         {/* Header */}

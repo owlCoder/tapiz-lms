@@ -50,7 +50,7 @@ export function StudentDashboardHero({
   return (
     <section className="grid grid-cols-1 gap-7 border-b border-border pb-7 pt-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
       <div>
-        <div className="mb-3.5 flex items-center gap-3 font-mono text-[10.5px] tracking-[.18em] text-txt-3">
+        <div className="mb-3.5 flex items-center gap-3 text-[11px] font-semibold text-txt-3">
           <span className="h-2 w-2 shrink-0 bg-signal-400 tz-pulse" />
           <span>{dayName} - {dateStr} - {timeStr}</span>
         </div>
@@ -63,7 +63,7 @@ export function StudentDashboardHero({
           <span className="text-signal-400">.</span>
         </h1>
       </div>
-      <div className="flex self-end overflow-hidden border border-border-hi border-t-2 border-t-primary-300 bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)]">
+      <div className="rounded-lg flex self-end overflow-hidden border border-border-hi bg-ink-200 shadow-[0_1px_0_rgba(0,0,0,0.03)]">
         {facultyLogoUrl ? (
           <div className="flex flex-1 items-center gap-2 border-r border-border bg-ink-300/45 p-3.5 px-4">
             <img
@@ -74,20 +74,20 @@ export function StudentDashboardHero({
             <div className="flex min-w-0 flex-col justify-center">
               {(universityName || universityShortName) && (
                 <>
-                  <span className="hidden font-mono text-[8px] leading-tight tracking-[.14em] text-txt-4 uppercase sm:block">
+                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-4 sm:block">
                     {label(universityName)}
                   </span>
-                  <span className="font-mono text-[8px] leading-tight tracking-[.14em] text-txt-4 uppercase sm:hidden">
+                  <span className="text-[11px] font-semibold leading-tight text-txt-4 sm:hidden">
                     {shortLabel(universityShortName, universityName)}
                   </span>
                 </>
               )}
               {(facultyName || facultyShortName) && (
                 <>
-                  <span className="hidden font-mono text-[8.5px] font-semibold leading-tight tracking-[.06em] text-txt-3 sm:block">
+                  <span className="hidden text-[11px] font-semibold leading-tight text-txt-3 sm:block">
                     {label(facultyName)}
                   </span>
-                  <span className="font-mono text-[8.5px] font-semibold leading-tight tracking-[.06em] text-txt-3 sm:hidden">
+                  <span className="text-[11px] font-semibold leading-tight text-txt-3 sm:hidden">
                     {shortLabel(facultyShortName, facultyName)}
                   </span>
                 </>
@@ -96,14 +96,14 @@ export function StudentDashboardHero({
           </div>
         ) : (
           <div className="flex flex-1 flex-col border-r border-border bg-ink-300/45 p-3.5 px-4">
-            <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">{enrollmentLabel}</div>
+            <div className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</div>
             <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
               {enrolledSubjectsCount}
             </div>
           </div>
         )}
         <div className="flex flex-1 flex-col border-r border-border p-3.5 px-4">
-          <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">{attendanceLabel}</div>
+          <div className="text-[11px] font-semibold text-txt-3">{attendanceLabel}</div>
           <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
             {overallAttendancePct !== null ? `${overallAttendancePct}%` : "-"}
           </div>
@@ -113,7 +113,7 @@ export function StudentDashboardHero({
         </div>
         {facultyLogoUrl && (
           <div className="flex flex-1 flex-col border-r border-border bg-ink-300/25 p-3.5 px-4 last:border-r-0">
-            <div className="font-mono text-[9.5px] tracking-[.18em] text-txt-3">{enrollmentLabel}</div>
+            <div className="text-[11px] font-semibold text-txt-3">{enrollmentLabel}</div>
             <div className="mt-1.5 font-mono text-[22px] font-semibold leading-none text-primary-300">
               {enrolledSubjectsCount}
             </div>

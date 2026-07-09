@@ -53,7 +53,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
           <select
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="px-2 py-1 text-[11px] font-(--font-mono) shrink-0 max-w-40 truncate"
+            className="px-2 py-1 text-[11px] font-mono shrink-0 max-w-40 truncate"
           >
             <option value="all">{t("attendanceChart.allSubjects")}</option>
             {reports.map((r) => <option key={r.subjectId} value={r.subjectId}>{r.subjectName}</option>)}
@@ -63,7 +63,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
           <div className="flex gap-1 flex-wrap">
             <button
               onClick={() => setSelectedType("all")}
-              className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === "all"
+              className={`px-2.5 py-1 text-[11px] font-semibold border ${selectedType === "all"
                 ? "bg-primary-300 border-primary-300 text-black"
                 : "bg-transparent border-border-hi text-txt-3"}`}
             >{t("attendanceChart.allTypes")}</button>
@@ -71,7 +71,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
               <button
                 key={t}
                 onClick={() => setSelectedType(t)}
-                className={`px-2.5 py-1 font-(--font-mono) text-[10px] tracking-widest border ${selectedType === t
+                className={`px-2.5 py-1 text-[11px] font-semibold border ${selectedType === t
                   ? "bg-primary-300 border-primary-300 text-black"
                   : "bg-transparent border-border-hi text-txt-3"}`}
               >{t.toUpperCase()}</button>
@@ -93,7 +93,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
                 const barH = Math.max(4, Math.round((s.pct / maxPct) * 104));
                 return (
                   <div key={i} className="flex flex-col items-center flex-1 gap-0.75">
-                    <span className={`font-(--font-mono) text-[9px] ${isHighest ? "text-signal-400" : "text-txt-3"}`}>
+                    <span className={`font-mono text-[9px] ${isHighest ? "text-signal-400" : "text-txt-3"}`}>
                       {Math.round(s.pct)}%
                     </span>
                     <div
@@ -105,7 +105,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
                       }}
                       title={`Termin ${s.sessionNumber}: ${Math.round(s.pct)}% (${s.count} prisutnih)`}
                     />
-                    <span className="font-(--font-mono) text-[9px] text-txt-4">T{s.sessionNumber}</span>
+                    <span className="font-mono text-[9px] text-txt-4">T{s.sessionNumber}</span>
                   </div>
                 );
               })}
@@ -120,7 +120,7 @@ export function AttendanceChart({ reports }: { reports: SubjectReport[] }) {
               ].map(([k, v], i) => (
                 <div key={i} className={`p-2.5 px-3 ${i > 0 ? "border-l border-border" : ""}`}>
                   <div className="kicker text-txt-4">{k}</div>
-                  <div className="font-(--font-mono) text-lg text-txt-1 mt-0.75">{v}</div>
+                  <div className="font-mono text-lg text-txt-1 mt-0.75">{v}</div>
                 </div>
               ))}
             </div>

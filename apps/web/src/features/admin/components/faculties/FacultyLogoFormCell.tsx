@@ -123,7 +123,7 @@ export function FacultyLogoFormCell({ facultyId, currentLogoUrl, onClose }: Prop
 
         {!preview && (
           <div
-            className="flex items-center gap-2 px-3 py-4 border border-dashed border-border text-txt-4 text-xs cursor-pointer hover:border-primary-300 transition-colors"
+            className="flex items-center gap-2 px-3 py-4 rounded-lg border border-dashed border-border text-txt-4 text-xs cursor-pointer hover:border-primary-300 transition-colors"
             onClick={() => inputRef.current?.click()}
           >
             <Image />

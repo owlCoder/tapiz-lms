@@ -75,13 +75,13 @@ export default function AdminLicensesPage() {
                 t("licenses.columns.binding"),
                 t("licenses.columns.expires"),
                 t("licenses.columns.actions"),
-              ].map((h) => <th key={h} className="px-3 py-2 font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{h}</th>)}</tr>
+              ].map((h) => <th key={h} className="px-3 py-2 text-[11px] font-semibold text-txt-4">{h}</th>)}</tr>
             </thead>
             <tbody>
               {licenses.isLoading ? <tr><td colSpan={7} className="px-3 py-8 text-center font-mono text-xs text-txt-4">{tc("common.loading")}</td></tr> : rows.map((l) => (
                 <tr key={l.id} className="border-b border-border last:border-b-0">
                   <td className="px-3 py-3 font-mono text-xs text-txt-1">{l.key}</td>
-                  <td className="px-3 py-3 font-mono text-xs uppercase text-txt-2">{t(`shared.plans.${l.plan}`)}{l.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}</td>
+                  <td className="font-semibold px-3 py-3 text-xs text-txt-2">{t(`shared.plans.${l.plan}`)}{l.isTrial ? ` · ${t("licenses.labels.trial")}` : ""}</td>
                   <td className="px-3 py-3"><AdminLicenseStatusBadge status={l.status} /></td>
                   <td className="px-3 py-3 font-mono text-xs text-txt-3">{l.issuedToEmail ?? "—"}</td>
                   <td className="px-3 py-3 font-mono text-xs text-txt-3">{l.boundType ? (l.boundName ?? `${t(`licenses.binding.${l.boundType}`)} #${l.boundId}`) : "—"}</td>
@@ -248,12 +248,12 @@ export default function AdminLicensesPage() {
               [t("licenses.detailLabels.discountNote"), details.discountNote ?? "—"],
             ] as const).map(([label, value]) => (
               <div key={label} className="flex flex-col gap-0.5 border-b border-border pb-2 last:border-b-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{label}</dt>
+                <dt className="text-[11px] font-semibold text-txt-4">{label}</dt>
                 <dd className="font-mono text-xs text-txt-1 wrap-break-word">{value}</dd>
               </div>
             ))}
             <div className="flex flex-col gap-0.5">
-              <dt className="font-mono text-[10px] uppercase tracking-[.14em] text-txt-4">{t("licenses.columns.status")}</dt>
+              <dt className="text-[11px] font-semibold text-txt-4">{t("licenses.columns.status")}</dt>
               <dd><AdminLicenseStatusBadge status={details.status} /></dd>
             </div>
           </dl>

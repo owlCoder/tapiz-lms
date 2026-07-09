@@ -130,7 +130,7 @@ export default function SessionComparisonPage() {
         />
 
         {/* Selector card */}
-        <div className="border border-border-hi border-t-2 border-t-primary-300 bg-ink-300 p-5">
+        <div className="rounded-lg border border-border-hi bg-ink-300 p-5">
           <div className="flex items-center gap-3 mb-5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-border-hi bg-ink-200 text-primary-300">
               <Compare size={16} />

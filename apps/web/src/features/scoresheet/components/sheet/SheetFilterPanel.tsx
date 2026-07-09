@@ -1,5 +1,5 @@
 import { useNamespace } from "../../../../i18n/useNamespace";
-import { Check, Plus, Refresh } from "@tapizlabs/ui";
+import { Check, Plus, RefreshCw } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import type { Column } from "../../../../shared/models/Column";
 import type { FilterCondition, FilterLogic, SheetFilterState } from "../../hooks/useSheetFilter";
@@ -154,7 +154,7 @@ export function SheetFilterPanel({
               }}
             >
               <span className={`h-2 w-2 shrink-0 rounded-full ${matchCount > 0 ? "bg-primary-300 tz-pulse" : "bg-warn"}`} />
-              <span className="font-(--font-mono) text-[11px] tracking-[0.14em] uppercase">
+              <span className="text-[11px] font-semibold">
                 {matchCount > 0 ? t("filter.matchCount", { count: matchCount }) : t("filter.matchCountZero")}
               </span>
             </div>
@@ -172,7 +172,7 @@ export function SheetFilterPanel({
                 <button
                   type="button"
                   onClick={() => onSetLogic("AND")}
-                  className={`px-3 py-1 text-[11px] font-(--font-mono) tracking-[0.14em] ${
+                  className={`px-3 py-1 text-[11px] font-semibold ${
                     filterState.logic === "AND" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
@@ -181,7 +181,7 @@ export function SheetFilterPanel({
                 <button
                   type="button"
                   onClick={() => onSetLogic("OR")}
-                  className={`px-3 py-1 text-[11px] font-(--font-mono) tracking-[0.14em] ${
+                  className={`px-3 py-1 text-[11px] font-semibold ${
                     filterState.logic === "OR" ? "bg-primary-300 text-black" : "text-txt-3 hover:text-txt-1"
                   }`}
                 >
@@ -254,7 +254,7 @@ export function SheetFilterPanel({
                 <Button
                   variant="outline-secondary"
                   onClick={onReset}
-                  icon={<Refresh size={14} />}
+                  icon={<RefreshCw size={14} />}
                   className="w-full sm:w-auto"
                 >
                   {t("filter.reset")}

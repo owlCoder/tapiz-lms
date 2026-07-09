@@ -11,7 +11,7 @@ export function PlanBadge({ plan }: { plan: string }) {
   const label = t(`shared.plans.${plan}`, { defaultValue: plan });
 
   return (
-    <span className={`inline-block font-semibold font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 ${cls}`}>
+    <span className={`inline-block font-semibold text-[11px] px-2 py-0.5 ${cls}`}>
       {label}
     </span>
   );

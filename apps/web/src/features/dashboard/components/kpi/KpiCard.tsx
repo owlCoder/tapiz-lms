@@ -20,7 +20,7 @@ export function DashboardKpiCard({ label, value, sub, spark, color, trend }: Das
   return (
     <div className="bg-ink-200 border border-border p-5 flex flex-col gap-0 animate-fade-in-up">
       <div className="flex justify-between items-start gap-2">
-        <div className="font-mono text-[10px] tracking-[.18em] text-txt-3 font-medium">{label}</div>
+        <div className="text-[11px] text-txt-3 font-medium">{label}</div>
         {trend && (
           <span className={`font-mono text-[10px] inline-flex items-center gap-1 px-2 py-0.5 ${!trend?.dir || trend.dir === "flat" ? "text-txt-3" : ""}`} style={trendStyle}>
             {trend.val}
@@ -31,7 +31,7 @@ export function DashboardKpiCard({ label, value, sub, spark, color, trend }: Das
         {value}
       </div>
       <div className="flex justify-between items-end mt-4 gap-2">
-        {sub && <div className="font-mono text-[11px] text-txt-3 tracking-[.04em]">{sub}</div>}
+        {sub && <div className="text-[11px] font-semibold text-txt-3">{sub}</div>}
         <Sparkline
           data={spark}
           color={color === "text-warn" ? "var(--color-warn)" : color === "text-good" ? "var(--color-good)" : "var(--color-primary-300)"}
