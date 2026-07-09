@@ -4,8 +4,12 @@ import { IEnrollmentChecker } from "../../../Domain/repositories/student_subject
 import { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
 import { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
+import { ScanStudentQRDto } from "../../../Domain/dto/attendance/ScanStudentQRDto";
+import { ScanStudentResult } from "../../../Domain/dto/attendance/ScanStudentResult";
+import { StudentQrTokenResult } from "../../../Domain/dto/attendance/StudentQrTokenResult";
 import { Attendance } from "../../../Domain/models/Attendance";
 import { Result, Ok, ErrCode } from "../../../shared/result";
 import { MessageCode } from "../../../shared/errorCode";
@@ -13,6 +17,7 @@ import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import { AttendanceAccessService } from "./AttendanceAccessService";
 import { AttendanceScanService } from "./AttendanceScanService";
+import { issueStudentQrToken } from "./studentQrToken";
 import { mapWithConcurrency } from "../../../shared/mapWithConcurrency";
 
 export class AttendanceBaseService implements IAttendanceBaseService {
@@ -26,6 +31,7 @@ export class AttendanceBaseService implements IAttendanceBaseService {
     private studentRepo: IStudentBaseRepository,
     logger: ILogger,
     subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    subjectEnrollmentRepo: ISubjectEnrollmentRepository,
   ) {
     this.accessService = new AttendanceAccessService(subjectAssistantRepo, this.sessionRepo, this.attendanceBaseRepo);
     this.scanService = new AttendanceScanService(
@@ -34,11 +40,21 @@ export class AttendanceBaseService implements IAttendanceBaseService {
       this.sessionRepo,
       this.studentRepo,
       logger,
+      subjectAssistantRepo,
+      subjectEnrollmentRepo,
     );
   }
 
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {
     return this.scanService.scan(studentId, dto);
+  }
+
+  async issueStudentQr(studentId: number, firstName: string, lastName: string): Promise<Result<StudentQrTokenResult>> {
+    return Ok(issueStudentQrToken({ studentId, firstName, lastName }));
+  }
+
+  async scanStudent(assistantId: number, dto: ScanStudentQRDto): Promise<Result<ScanStudentResult>> {
+    return this.scanService.scanStudent(assistantId, dto);
   }
 
   async getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> {

@@ -66,6 +66,10 @@ internal fun applySr3(s: Strings) {
         errorInvalidToken = "Link nije važeći ili je istekao."
         errorAccessDenied = "Nemaš pristup ovom resursu."
         errorNotFoundGeneric = "Traženi podatak ne postoji."
+        errorAttendanceDuplicate = "Prisustvo je već evidentirano za ovaj termin."
+        errorNotEnrolled = "Student nije upisan na ovaj predmet."
+        errorQrInvalid = "QR kod nije važeći."
+        errorQrExpired = "QR kod je istekao — osveži ga i pokušaj ponovo."
         errorServerGeneric = "Greška na serveru. Pokušaj ponovo."
         errorRequestFailedFormat = { code -> "Zahtev nije uspeo ($code)." }
 
@@ -207,7 +211,7 @@ internal fun applySr3(s: Strings) {
 
         // ui/components/SessionLoadingScreen.kt
         sessionLoadingEyebrow = "Učitavamo tvoj sadržaj"
-        sessionLoadingTitle = "Sve će biti spremno za nekoliko trenutaka."
+        sessionLoadingTitle = "Još samo koji trenutak"
 
         // ui/auth/ChangePasswordScreen.kt / AuthViewModel.kt
         authEnterEmailPasswordError = "Unesi email i lozinku."

@@ -44,6 +44,7 @@ import rs.tapizlabs.lms.ui.gating.ProvideEntitlements
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.attendance.AttendanceScreen
+import rs.tapizlabs.lms.ui.attendance.MyQrSheetContent
 import rs.tapizlabs.lms.ui.attendance.ScanSheetContent
 import rs.tapizlabs.lms.ui.auth.ChangePasswordOverlay
 import rs.tapizlabs.lms.ui.components.LocalChromeHazeState
@@ -113,10 +114,12 @@ private fun StudentScaffold(
     // QR scanner + change-password are overlays (full-bleed / bottom-sheet) rather
     // than nav destinations, so they float above the current tab.
     var scanOpen by rememberSaveable { mutableStateOf(false) }
+    var myQrOpen by rememberSaveable { mutableStateOf(false) }
     var changePasswordOpen by rememberSaveable { mutableStateOf(false) }
     var profileOpen by rememberSaveable { mutableStateOf(false) }
     var securityOpen by rememberSaveable { mutableStateOf(false) }
     val onScan = { scanOpen = true }
+    val onMyQr = { myQrOpen = true }
 
     // Notifications are plan-gated (web parity): on a plan without them the bell
     // opens the upsell instead of the overlay.
@@ -126,6 +129,7 @@ private fun StudentScaffold(
     // System back closes any open overlay first (in priority order) instead of
     // popping the nav back-stack, so back behaves as "dismiss this surface".
     BackHandler(enabled = scanOpen) { scanOpen = false }
+    BackHandler(enabled = myQrOpen) { myQrOpen = false }
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
     BackHandler(enabled = securityOpen) { securityOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
@@ -158,7 +162,7 @@ private fun StudentScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || scanOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || scanOpen || myQrOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -181,6 +185,7 @@ private fun StudentScaffold(
                 chromeHazeState = chromeHazeState,
                 showBottomBar = showBar && currentRoute != Routes.HOME,
                 onScan = onScan,
+                onMyQr = onMyQr,
                 onSelectTab = ::selectTab,
                 onOpenNotifications = {
                     if (notificationsUnlocked) notifOpen = true
@@ -261,6 +266,18 @@ private fun StudentScaffold(
             heightFraction = null,  // wrap the compact scanner content (not full height)
         ) {
             ScanSheetContent(onDone = { scanOpen = false })
+        }
+
+        // "Moj QR" — the student's personal attendance QR (assistant scans it),
+        // opened from the Attendance check-in tab.
+        SheetOverlay(
+            visible = myQrOpen,
+            title = strings.myQrSheetTitle,
+            subtitle = strings.myQrSheetSubtitle,
+            onDismiss = { myQrOpen = false },
+            heightFraction = null,  // wrap the compact QR content
+        ) {
+            MyQrSheetContent(displayName = displayName)
         }
 
         // Upsell for a plan-gated quick action (e.g. notifications bell).

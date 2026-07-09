@@ -34,3 +34,12 @@ data class ScanRequest(
     val sessionId: Int,
     val token: String,
 )
+
+/**
+ * `GET /attendance/my-qr-token` — the short-lived signed identity token behind the
+ * student's personal "Moj QR" code. Transient (never cached): [expiresIn] seconds.
+ */
+data class StudentQrToken(
+    val token: String,
+    val expiresIn: Int,
+)

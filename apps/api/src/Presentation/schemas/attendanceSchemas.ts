@@ -35,6 +35,11 @@ export const scanAttendanceBodySchema = z.object({
   token: z.string().trim().min(1),
 });
 
+export const scanStudentBodySchema = z.object({
+  sessionId: id,
+  studentToken: z.string().trim().min(1),
+});
+
 export const manualAttendanceBodySchema = z.object({
   subjectId: id,
   studentId: id,

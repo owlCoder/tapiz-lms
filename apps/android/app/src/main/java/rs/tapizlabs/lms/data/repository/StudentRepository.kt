@@ -9,6 +9,7 @@ import rs.tapizlabs.lms.data.model.Material
 import rs.tapizlabs.lms.data.model.MyAttendanceResponse
 import rs.tapizlabs.lms.data.model.Session
 import rs.tapizlabs.lms.data.model.SessionRef
+import rs.tapizlabs.lms.data.model.StudentQrToken
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.data.remote.TapizApi
 import rs.tapizlabs.lms.data.local.OfflineCache
@@ -149,6 +150,18 @@ class StudentRepository @Inject constructor(
                     )
                 }
             }
+        }
+
+    /**
+     * Fresh short-lived identity token for the personal "Moj QR" code. Never
+     * cached — the whole point is that it rotates; the sheet refreshes it itself.
+     */
+    suspend fun myQrToken(): Outcome<StudentQrToken> =
+        apiCall {
+            val response = attendanceApi.attendanceMyQrToken()
+            if (!response.isSuccessful) throw HttpException(response)
+            val body = requireNotNull(response.body()) { "attendanceMyQrToken: successful response with null body" }
+            StudentQrToken(token = body.token, expiresIn = body.expiresIn)
         }
 
     suspend fun scan(sessionId: Int, token: String): Outcome<Unit> =

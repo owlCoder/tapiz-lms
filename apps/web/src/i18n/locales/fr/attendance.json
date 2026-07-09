@@ -182,6 +182,23 @@
       "noActiveQRsHint": "Créez un nouveau code"
     }
   },
+  "scanStudents": {
+    "page": {
+      "title": "Scanner les étudiants",
+      "subtitle": "Scannez les codes QR personnels des étudiants pour enregistrer les présences",
+      "info": "Choisissez la matière et la séance, puis scannez le code \"Mon QR\" de chaque étudiant avec la caméra. La présence est enregistrée immédiatement — les étudiants déjà enregistrés sont signalés comme doublons.",
+      "sessionLabel": "Séance",
+      "startBtn": "Démarrer le scan",
+      "stopBtn": "Arrêter",
+      "noSessions": "Aucune séance pour cette matière — créez-en d'abord une sur la page Code QR.",
+      "cameraIdle": "Caméra inactive",
+      "cameraError": "Impossible d'accéder à la caméra",
+      "feedTitle": "Scannés",
+      "feedEmpty": "Aucun scan pour l'instant.",
+      "scannedCount": "{{count}} enregistré(s)"
+    },
+    "scanFailed": "Échec du scan. Veuillez réessayer."
+  },
   "sessionTypes": {
     "Predavanja": "Cours",
     "Računarske vežbe": "Travaux informatiques",

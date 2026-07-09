@@ -22,6 +22,7 @@ export function getStudentNav(t: TFunction): NavEntry[] {
         key: "evidencija", label: t("nav.attendance"), icon: SectionIcons.evidencijaS,
         items: [
           { label: t("nav.scanQr"), to: "/dashboard/scan", icon: Icons.scan },
+          { label: t("nav.myQr"),   to: "/dashboard/my-qr", icon: Icons.qrCode },
         ],
       },
     },
@@ -123,7 +124,8 @@ export function getAssistantNav(t: TFunction): NavEntry[] {
           { label: t("nav.absences"),    to: "/assistant/absences",         icon: Icons.userMinus, requiredFeature: "absence_reports" },
           { label: t("nav.calendar"),    to: "/assistant/calendar",         icon: Icons.calendarAlt },
           { label: t("nav.compare"),     to: "/assistant/sessions/compare", icon: Icons.intersect, requiredFeature: "analytics" },
-          { label: t("nav.qrCode"),      to: "/assistant/qr",               icon: Icons.qrCode },
+          { label: t("nav.qrCode"),       to: "/assistant/qr",               icon: Icons.qrCode },
+          { label: t("nav.scanStudents"), to: "/assistant/scan-students",    icon: Icons.scan },
         ],
       },
     },

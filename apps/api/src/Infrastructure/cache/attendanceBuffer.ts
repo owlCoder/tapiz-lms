@@ -5,10 +5,13 @@ export {
   sessionPendingSetKey,
   dedupKey,
   atomicScan,
+  atomicAssistantScan,
   hasPendingOrCommitted,
   type PendingAttendance,
   type AtomicScanResult,
   type AtomicScanParams,
+  type AtomicAssistantScanResult,
+  type AtomicAssistantScanParams,
 } from "./attendanceScan";
 
 export {

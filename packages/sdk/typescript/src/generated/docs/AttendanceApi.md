@@ -11,7 +11,9 @@ All URIs are relative to */api*
 |[**attendanceManualBulkAdd**](#attendancemanualbulkadd) | **POST** /attendance/manual-bulk | |
 |[**attendanceMatrix**](#attendancematrix) | **GET** /attendance/matrix | |
 |[**attendanceMy**](#attendancemy) | **GET** /attendance/my | |
+|[**attendanceMyQrToken**](#attendancemyqrtoken) | **GET** /attendance/my-qr-token | |
 |[**attendanceScan**](#attendancescan) | **POST** /attendance/scan | |
+|[**attendanceScanStudent**](#attendancescanstudent) | **POST** /attendance/scan-student | |
 |[**attendanceStats**](#attendancestats) | **GET** /attendance/stats | |
 |[**attendanceStudentStats**](#attendancestudentstats) | **GET** /attendance/student-stats | |
 
@@ -407,6 +409,52 @@ const { status, data } = await apiInstance.attendanceMy(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **attendanceMyQrToken**
+> AttendanceMyQrToken200Response attendanceMyQrToken()
+
+
+### Example
+
+```typescript
+import {
+    AttendanceApi,
+    Configuration
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AttendanceApi(configuration);
+
+const { status, data } = await apiInstance.attendanceMyQrToken();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**AttendanceMyQrToken200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **attendanceScan**
 > AttendanceScan200Response attendanceScan(attendanceScanRequest)
 
@@ -459,6 +507,63 @@ const { status, data } = await apiInstance.attendanceScan(
 |**401** | Error |  -  |
 |**403** | Error |  -  |
 |**404** | Error |  -  |
+|**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **attendanceScanStudent**
+> AttendanceScanStudent200Response attendanceScanStudent(attendanceScanStudentRequest)
+
+
+### Example
+
+```typescript
+import {
+    AttendanceApi,
+    Configuration,
+    AttendanceScanStudentRequest
+} from '@tapizlabs/sdk-generated-ts';
+
+const configuration = new Configuration();
+const apiInstance = new AttendanceApi(configuration);
+
+let attendanceScanStudentRequest: AttendanceScanStudentRequest; //
+
+const { status, data } = await apiInstance.attendanceScanStudent(
+    attendanceScanStudentRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **attendanceScanStudentRequest** | **AttendanceScanStudentRequest**|  | |
+
+
+### Return type
+
+**AttendanceScanStudent200Response**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success |  -  |
+|**400** | Error |  -  |
+|**401** | Error |  -  |
+|**403** | Error |  -  |
+|**404** | Error |  -  |
+|**409** | Error |  -  |
 |**500** | Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

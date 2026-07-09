@@ -185,6 +185,23 @@
       "noActiveQRsHint": "Create a new code"
     }
   },
+  "scanStudents": {
+    "page": {
+      "title": "Scan students",
+      "subtitle": "Scan students' personal QR codes to record attendance",
+      "info": "Pick the subject and session, then scan each student's \"My QR\" code with the camera. Attendance is recorded instantly — already-recorded students are reported as duplicates.",
+      "sessionLabel": "Session",
+      "startBtn": "Start scanning",
+      "stopBtn": "Stop",
+      "noSessions": "No sessions for this subject yet — create one on the QR Code page first.",
+      "cameraIdle": "Camera not active",
+      "cameraError": "Unable to access camera",
+      "feedTitle": "Scanned",
+      "feedEmpty": "No scans yet.",
+      "scannedCount": "{{count}} recorded"
+    },
+    "scanFailed": "Scan failed. Please try again."
+  },
   "sessionTypes": {
     "Predavanja": "Lectures",
     "Računarske vežbe": "Computer Lab",

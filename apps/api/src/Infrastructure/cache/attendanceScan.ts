@@ -95,6 +95,63 @@ export async function atomicScan(p: AtomicScanParams): Promise<AtomicScanResult>
   return result as AtomicScanResult;
 }
 
+// Assistant-driven scan (assistant scans a student's personal QR). The assistant is already
+// authorized for the session's subject before this runs, so there is no session-token/expiry
+// gate — only the enrollment check (optional), dedup, and the buffered write, kept in one
+// atomic Lua round-trip like the student self-scan above.
+//   KEYS[1] = enrollment set key         (enrollment:<subjectId>)
+//   KEYS[2] = pending key                (attendance:pending:<sessionId>:<studentId>)
+//   KEYS[3] = dedup key                  (attendance:dedup:<sessionId>:<studentId>)
+//   KEYS[4] = global sessions set key    (attendance:pending:sessions)
+//   KEYS[5] = per-session pending set    (attendance:pending:keys:<sessionId>)
+//   ARGV[1] = studentId (string)
+//   ARGV[2] = serialised PendingAttendance JSON
+//   ARGV[3] = pending TTL seconds
+//   ARGV[4] = session_id (string)
+//   ARGV[5] = "1" if the enrollment set is populated and must be enforced
+const ASSISTANT_SCAN_SCRIPT = `
+if ARGV[5] == "1" then
+  local enrolled = redis.call('SISMEMBER', KEYS[1], ARGV[1])
+  if enrolled == 0 then return "not_enrolled" end
+end
+
+if redis.call('EXISTS', KEYS[3], KEYS[2]) > 0 then return "duplicate" end
+
+local ttl = tonumber(ARGV[3])
+redis.call('SET', KEYS[2], ARGV[2], 'EX', ttl)
+redis.call('SADD', KEYS[4], ARGV[4])
+redis.call('SADD', KEYS[5], KEYS[2])
+redis.call('EXPIRE', KEYS[5], ttl)
+return "ok"
+`;
+
+export type AtomicAssistantScanResult = "ok" | "duplicate" | "not_enrolled";
+
+export interface AtomicAssistantScanParams {
+  entry: PendingAttendance;
+  enrollmentKey: string;
+  enforceEnrollment: boolean;
+}
+
+export async function atomicAssistantScan(p: AtomicAssistantScanParams): Promise<AtomicAssistantScanResult> {
+  const valkey = getValkeyClient();
+  const result = await valkey.eval(
+    ASSISTANT_SCAN_SCRIPT,
+    5,
+    p.enrollmentKey,
+    pendingKey(p.entry.sessionId, p.entry.studentId),
+    dedupKey(p.entry.sessionId, p.entry.studentId),
+    sessionsSetKey(),
+    sessionPendingSetKey(p.entry.sessionId),
+    String(p.entry.studentId),
+    JSON.stringify(p.entry),
+    String(SESSION_BUFFER_TTL_S),
+    String(p.entry.sessionId),
+    p.enforceEnrollment ? "1" : "0",
+  ) as string;
+  return result as AtomicAssistantScanResult;
+}
+
 // Kept for the DB-fallback path only.
 export async function hasPendingOrCommitted(sessionId: number, studentId: number): Promise<boolean> {
   const valkey = getValkeyClient();

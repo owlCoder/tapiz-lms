@@ -29,6 +29,16 @@ data class BulkAttendanceResponse(
     val message: String = "",
 )
 
+/**
+ * Result of `POST /attendance/scan-student` — the assistant scanned a student's
+ * personal "Moj QR" code. Transient (never cached), so not serializable.
+ */
+data class StudentScanResult(
+    val firstName: String,
+    val lastName: String,
+    val sessionNumber: Int,
+)
+
 // ── Analytics (gated 'analytics') ───────────────────────────────────────────
 
 /** `GET /attendance/stats?subjectId` — summary + per-session/per-student counts. */

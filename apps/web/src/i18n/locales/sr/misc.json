@@ -14,6 +14,17 @@
       "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
     }
   },
+  "myQr": {
+    "page": {
+      "title": "Moj QR kod",
+      "subtitle": "Pokažite ovaj kod asistentu da evidentira vaše prisustvo",
+      "info": "Ovo je vaš lični QR kod. Asistent ga skenira svojim uređajem da evidentira vaše prisustvo — kod se automatski osvežava i drugi ne mogu da ga iskoriste.",
+      "loadError": "Nije moguće učitati QR kod. Proverite konekciju i pokušajte ponovo.",
+      "refreshesIn": "Osvežava se za {{seconds}}s",
+      "refreshing": "Osvežavanje…",
+      "hint": "Držite ekran osvetljen i miran dok asistent skenira."
+    }
+  },
   "status": {
     "label": "// status sistema",
     "loading": "Učitavanje…",

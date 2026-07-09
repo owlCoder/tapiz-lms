@@ -20,6 +20,7 @@ export const qk = {
   attendanceStats:   (sid: number)    => ["attendances", sid, "stats"]        as const,
   attendanceMatrix:  (sid: number)    => ["attendances", sid, "matrix"]       as const,
   attendanceMy:      (sid: number)    => ["attendances", "my", sid]           as const,
+  myQrToken:         ()               => ["attendances", "my-qr-token"]       as const,
   attendanceStudentStats: (sid: number, page: number, limit: number, search: string | undefined, sortKey: string, sortDir: string, threshold: number) =>
     ["attendances", sid, "student-stats", page, limit, search, sortKey, sortDir, threshold] as const,
   sheets:            (sid: number)    => ["sheets", sid]                      as const,

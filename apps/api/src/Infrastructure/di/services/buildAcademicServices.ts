@@ -45,6 +45,7 @@ export function buildAcademicServices(
     r.studentRepo,
     logger,
     r.subjectAssistantRepo,
+    r.subjectEnrollmentRepo,
   );
   const attendanceStatsSvc = new AttendanceStatisticsService(r.attendanceStatsRepo, r.subjectAssistantRepo);
   const attendanceService = new AttendanceService(attendanceCoreSvc, attendanceStatsSvc);

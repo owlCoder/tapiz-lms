@@ -52,6 +52,16 @@ internal fun applySr2(s: Strings) {
         scanApproveLoginTitle = "Prijavi se na drugi uređaj"
         scanApproveLoginBody = "Skenirao si QR kod sa veb prijave. Želiš li da odobriš prijavu na svoj nalog?"
         scanApproveLoginAction = "Odobri prijavu"
+        myQrAction = "Moj QR"
+        myQrSheetTitle = "Moj QR"
+        myQrSheetSubtitle = "Pokaži asistentu da evidentira prisustvo"
+        myQrRefreshFormat = { n -> "Osvežava se za ${n}s" }
+        myQrLoadError = "Nije moguće učitati QR kod. Proveri konekciju i pokušaj ponovo."
+        myQrHint = "Kod se automatski osvežava i drugi ne mogu da ga iskoriste. Drži ekran osvetljen dok asistent skenira."
+        assistantScanStudentsAction = "Skeniraj"
+        assistantScanStudentsTitle = "Skeniraj studente"
+        assistantScanScannedCountFormat = { n -> "Evidentirano: $n" }
+        assistantScanEmptyHint = "Uperi kameru na \"Moj QR\" kod studenta — prisustvo se beleži odmah."
         attendancePartiallyUnavailableError = "Neki podaci o prisustvu trenutno nisu dostupni."
         scoresEmptyTitle = "Još nema bodova"
         scoresEmptySubtitle = "Poeni će se pojaviti čim ih asistent unese."

@@ -31,6 +31,7 @@ internal fun AuthenticatedNavHost(
     chromeHazeState: HazeState,
     showBottomBar: Boolean,
     onScan: () -> Unit,
+    onMyQr: () -> Unit,
     onSelectTab: (String) -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenSearch: () -> Unit,
@@ -66,7 +67,7 @@ internal fun AuthenticatedNavHost(
         composable(Routes.SUBJECTS) {
             SubjectsScreen(onOpenSubject = { openSubject(it.id, it.name) })
         }
-        composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan) }
+        composable(Routes.ATTENDANCE) { AttendanceScreen(onScan = onScan, onMyQr = onMyQr) }
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },

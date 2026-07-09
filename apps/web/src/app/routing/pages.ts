@@ -9,6 +9,7 @@ export const OAuthAuthorizePage = lazyWithNs(() => import("../../pages/auth/OAut
 
 export const StudentDashboard = lazyWithNs(() => import("../../pages/student/StudentDashboard"), ["dashboard", "subjects"]);
 export const ScanPage = lazyWithNs(() => import("../../pages/student/evidencija/ScanPage"), ["misc"]);
+export const MyQrPage = lazyWithNs(() => import("../../pages/student/evidencija/MyQrPage"), ["misc"]);
 export const GradesPage = lazyWithNs(() => import("../../pages/student/nastava/GradesPage"), ["subjects"]);
 export const StudentCalendarPage = lazyWithNs(() => import("../../pages/student/nastava/StudentCalendarPage"), ["calendar"]);
 export const QuizAttemptPage = lazyWithNs(() => import("../../pages/student/QuizAttemptPage"), ["knowledge"]);
@@ -30,6 +31,7 @@ export const AbsencesReportPage = lazyWithNs(() => import("../../pages/assistant
 export const CalendarPage = lazyWithNs(() => import("../../pages/assistant/evidencija/CalendarPage"), ["calendar"]);
 export const SessionComparisonPage = lazyWithNs(() => import("../../pages/assistant/evidencija/SessionComparisonPage"), ["attendance", "analytics"]);
 export const QRPage = lazyWithNs(() => import("../../pages/assistant/evidencija/QRPage"), ["attendance"]);
+export const ScanStudentsPage = lazyWithNs(() => import("../../pages/assistant/evidencija/ScanStudentsPage"), ["attendance"]);
 export const AnalyticsPage = lazyWithNs(() => import("../../pages/assistant/analitika/AnalyticsPage"), ["analytics"]);
 export const ReportsPage = lazyWithNs(() => import("../../pages/assistant/analitika/ReportsPage"), ["analytics"]);
 export const SubjectComparisonPage = lazyWithNs(() => import("../../pages/assistant/analitika/SubjectComparisonPage"), ["analytics"]);

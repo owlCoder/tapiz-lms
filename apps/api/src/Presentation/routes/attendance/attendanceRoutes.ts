@@ -15,7 +15,9 @@ import {
   deleteAttendanceContract,
   manualAttendanceContract,
   myAttendanceContract,
+  myQrTokenContract,
   scanAttendanceContract,
+  scanStudentContract,
   studentStatsContract,
 } from "../../contracts/attendance/attendanceContracts";
 
@@ -46,6 +48,24 @@ export function createAttendanceRouter(attendanceService: IAttendanceService): H
       });
       if (!result.ok) return sendError(c, result.error, result.statusCode);
       return respond(c, scanAttendanceContract, 200, result.value);
+    },
+
+    // GET /my-qr-token — student: short-lived signed identity token for the personal "Moj QR" code
+    attendanceMyQrToken: async (c) => {
+      const user = c.get("user");
+      const result = await attendanceService.issueStudentQr(user.sub, user.firstName, user.lastName);
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, myQrTokenContract, 200, result.value);
+    },
+
+    // POST /scan-student — assistant scans a student's personal QR to record attendance
+    attendanceScanStudent: async (c, { body }) => {
+      const result = await attendanceService.scanStudent(c.get("user").sub, {
+        sessionId: body.sessionId,
+        studentToken: body.studentToken,
+      });
+      if (!result.ok) return sendError(c, result.error, result.statusCode);
+      return respond(c, scanStudentContract, 200, result.value);
     },
 
     // GET /my?subjectId=N — student's own attendance

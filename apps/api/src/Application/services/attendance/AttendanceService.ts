@@ -7,6 +7,9 @@ import type { AttendanceStats, AttendanceMatrix } from "../../../Domain/dto/atte
 import type { StudentStatsRow } from "../../../Domain/dto/attendance/StudentStatsRow";
 import type { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import type { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
+import type { ScanStudentQRDto } from "../../../Domain/dto/attendance/ScanStudentQRDto";
+import type { ScanStudentResult } from "../../../Domain/dto/attendance/ScanStudentResult";
+import type { StudentQrTokenResult } from "../../../Domain/dto/attendance/StudentQrTokenResult";
 import type { PageQuery, PageResult } from "../../../shared/pagination";
 
 export class AttendanceService implements IAttendanceService {
@@ -16,6 +19,8 @@ export class AttendanceService implements IAttendanceService {
   ) {}
 
   scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> { return this.core.scan(studentId, dto); }
+  issueStudentQr(studentId: number, firstName: string, lastName: string): Promise<Result<StudentQrTokenResult>> { return this.core.issueStudentQr(studentId, firstName, lastName); }
+  scanStudent(assistantId: number, dto: ScanStudentQRDto): Promise<Result<ScanStudentResult>> { return this.core.scanStudent(assistantId, dto); }
   getMyAttendance(studentId: number, subjectId: number): Promise<Result<{ attendances: Attendance[]; totalSessions: number }>> { return this.core.getMyAttendance(studentId, subjectId); }
   getAllBySubjectPaged(subjectId: number, assistantId: number, query: PageQuery): Promise<Result<PageResult<Attendance>>> { return this.core.getAllBySubjectPaged(subjectId, assistantId, query); }
   manualAdd(subjectId: number, studentId: number, sessionId: number, assistantId: number): Promise<Result<Attendance>> { return this.core.manualAdd(subjectId, studentId, sessionId, assistantId); }

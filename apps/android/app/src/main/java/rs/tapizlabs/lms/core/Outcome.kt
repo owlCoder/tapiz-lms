@@ -103,6 +103,10 @@ private fun friendlyForCode(code: String?): String? {
         "INVALID_TOKEN", "INVALID_TOKEN_FOR_ACCOUNT" -> strings.errorInvalidToken
         "SESSION_EXPIRED", "TOKEN_EXPIRED" -> strings.errorSessionExpired
         "ACCESS_DENIED" -> strings.errorAccessDenied
+        "ATTENDANCE_ALREADY_RECORDED" -> strings.errorAttendanceDuplicate
+        "NOT_ENROLLED" -> strings.errorNotEnrolled
+        "INVALID_QR_CODE" -> strings.errorQrInvalid
+        "QR_CODE_EXPIRED" -> strings.errorQrExpired
         else -> null
     }
 }

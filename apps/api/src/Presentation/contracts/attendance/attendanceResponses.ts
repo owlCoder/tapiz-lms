@@ -11,6 +11,28 @@ export const scanResultSchema = z.object({
   recordedAt: z.string(),
 });
 
+/** Mirrors `Domain/dto/attendance/StudentQrTokenResult.ts` (issued by `issueStudentQrToken`). */
+export const studentQrTokenResultSchema = z.object({
+  token: z.string(),
+  expiresIn: z.int(),
+});
+
+/**
+ * Mirrors `Domain/dto/attendance/ScanStudentResult.ts`. Deliberately flat (no `.loose()`, no
+ * records, no nested enums) so the Kotlin generator handles it — see the `manualAttendance`
+ * codegen note below for the failure class this avoids.
+ */
+export const scanStudentResultSchema = z.object({
+  message: z.string(),
+  sessionNumber: z.int(),
+  recordedAt: z.string(),
+  student: z.object({
+    id: z.int(),
+    firstName: z.string(),
+    lastName: z.string(),
+  }),
+});
+
 /**
  * Mirrors the `STUDENT_SAFE_COLS` projection in `AttendanceBaseRepository.buildAttendance` —
  * never includes `passwordHash`/`totpSecret`/etc. Used for the `student` field on attendances

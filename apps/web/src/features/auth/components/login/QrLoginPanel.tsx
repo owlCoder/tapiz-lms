@@ -1,36 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import QRCode from "qrcode-generator";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { roleHome } from "../../../../utils/roleHome";
+import { buildQrDataUrl } from "../../../../utils/qrDataUrl";
 import type { UserRole } from "../../../../types/UserRole";
 
 const POLL_INTERVAL = 2000;
-
-function buildQrDataUrl(text: string): string {
-  const qr = QRCode(0, "M");
-  qr.addData(text);
-  qr.make();
-  const cellSize = 5, margin = cellSize * 2;
-  const size = qr.getModuleCount() * cellSize + margin * 2;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    throw new Error("Canvas context is not available");
-  }
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = "#000000";
-  for (let row = 0; row < qr.getModuleCount(); row++)
-    for (let col = 0; col < qr.getModuleCount(); col++)
-      if (qr.isDark(row, col))
-        ctx.fillRect(margin + col * cellSize, margin + row * cellSize, cellSize, cellSize);
-  return canvas.toDataURL();
-}
 
 export default function QrLoginPanel() {
   const { t } = useNamespace("auth");

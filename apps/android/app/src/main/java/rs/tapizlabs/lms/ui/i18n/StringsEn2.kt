@@ -52,6 +52,16 @@ internal fun applyEn2(s: Strings) {
         scanApproveLoginTitle = "Log in on another device"
         scanApproveLoginBody = "You scanned the QR code from the web login. Do you want to approve the login to your account?"
         scanApproveLoginAction = "Approve login"
+        myQrAction = "My QR"
+        myQrSheetTitle = "My QR"
+        myQrSheetSubtitle = "Show it to the assistant to record attendance"
+        myQrRefreshFormat = { n -> "Refreshes in ${n}s" }
+        myQrLoadError = "Unable to load your QR code. Check your connection and try again."
+        myQrHint = "The code refreshes automatically and can't be reused by others. Keep the screen bright while the assistant scans."
+        assistantScanStudentsAction = "Scan"
+        assistantScanStudentsTitle = "Scan students"
+        assistantScanScannedCountFormat = { n -> "Recorded: $n" }
+        assistantScanEmptyHint = "Point the camera at a student's \"My QR\" code — attendance is recorded instantly."
         attendancePartiallyUnavailableError = "Some attendance data is currently unavailable."
         scoresEmptyTitle = "No scores yet"
         scoresEmptySubtitle = "Scores will appear once an assistant enters them."
