@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { CreditCard, ExternalLink, FileText, HelpCircle, History, Layers, LockIcon, Mail, Server, Shield, UserCheck } from "@tapizlabs/ui";
+import { ExternalLink, FileText, HelpCircle, History, Layers, LockIcon, Mail, Server, Shield, UserCheck } from "@tapizlabs/ui";
 import { useNamespace } from "../../../../i18n/useNamespace";
+import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
 import { Brand } from "../primitives/Brand";
+import { LogoMarkTile } from "../primitives/LogoMarkTile";
 import { isExternalLink } from "../primitives/landingUtils";
 
 function FooterLink({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
@@ -22,6 +24,7 @@ function FooterLink({ href, icon, children }: { href: string; icon: ReactNode; c
 
 export function Footer() {
   const { t } = useNamespace("landing");
+  const products = useEcosystemProducts();
 
   return (
     <footer className="lp-footer">
@@ -32,15 +35,17 @@ export function Footer() {
         </div>
         <nav aria-label={t("footer.aria.productLinks")}>
           <strong>{t("footer.columns.product")}</strong>
-          <FooterLink href="#product" icon={<Layers size={16} />}>{t("footer.links.features")}</FooterLink>
-          <FooterLink href="#pricing" icon={<CreditCard size={16} />}>{t("footer.links.pricing")}</FooterLink>
+          <FooterLink href="#features" icon={<Layers size={16} />}>{t("footer.links.features")}</FooterLink>
+          <FooterLink href="#ecosystem" icon={<ExternalLink size={16} />}>{t("footer.links.ecosystem")}</FooterLink>
           <FooterLink href="#faq" icon={<HelpCircle size={16} />}>{t("footer.links.faq")}</FooterLink>
         </nav>
-        <nav aria-label={t("footer.aria.accessLinks")}>
-          <strong>{t("footer.columns.access")}</strong>
-          <FooterLink href="/login" icon={<LockIcon size={14} />}>{t("footer.links.login")}</FooterLink>
-          <FooterLink href="/register" icon={<UserCheck size={14} />}>{t("footer.links.register")}</FooterLink>
-          <FooterLink href="/forgot-password" icon={<Mail size={14} />}>{t("footer.links.forgotPassword")}</FooterLink>
+        <nav aria-label={t("footer.aria.ecosystemLinks")}>
+          <strong>{t("footer.columns.ecosystem")}</strong>
+          {products.map((product) => (
+            <FooterLink key={product.key} href={product.url} icon={<LogoMarkTile variant={product.logoVariant} size={14} tone="outline" />}>
+              {product.name}
+            </FooterLink>
+          ))}
         </nav>
         <nav aria-label={t("footer.aria.systemLinks")}>
           <strong>{t("footer.columns.system")}</strong>
@@ -48,6 +53,12 @@ export function Footer() {
           <FooterLink href="/changelog" icon={<History size={14} />}>{t("footer.links.changelog")}</FooterLink>
           <FooterLink href="/privacy-policy" icon={<Shield size={14} />}>{t("footer.privacy")}</FooterLink>
           <FooterLink href="/terms-of-service" icon={<FileText size={14} />}>{t("footer.terms")}</FooterLink>
+        </nav>
+        <nav aria-label={t("footer.aria.accessLinks")}>
+          <strong>{t("footer.columns.access")}</strong>
+          <FooterLink href="/login" icon={<LockIcon size={14} />}>{t("footer.links.login")}</FooterLink>
+          <FooterLink href="/register" icon={<UserCheck size={14} />}>{t("footer.links.register")}</FooterLink>
+          <FooterLink href="/forgot-password" icon={<Mail size={14} />}>{t("footer.links.forgotPassword")}</FooterLink>
         </nav>
       </div>
       <div className="lp-container lp-footer-bottom">

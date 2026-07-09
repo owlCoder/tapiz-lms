@@ -1,0 +1,126 @@
+import { Fragment, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
+import { ArrowRight, ChevronDown, Menu, X } from "@tapizlabs/ui";
+import { useNamespace } from "../../../../i18n/useNamespace";
+import { useEcosystemProducts } from "../../hooks/useEcosystemProducts";
+import { LandingButton } from "../primitives/LandingButton";
+import { LogoMarkTile } from "../primitives/LogoMarkTile";
+import { useAuthTarget } from "../../hooks/useAuthTarget";
+import { useAuth } from "../../../auth";
+
+type FlatItem = { label: string; href: string };
+
+export function MobileNavDrawer({ items }: { items: FlatItem[] }) {
+  const { t } = useNamespace("landing");
+  const { isAuthenticated } = useAuth();
+  const authTarget = useAuthTarget();
+  const products = useEcosystemProducts();
+  const [open, setOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const solutions = [
+    { label: t("megaMenu.solutions.oneAccount.title"), href: "#features" },
+    { label: t("megaMenu.solutions.insights.title"), href: "#features" },
+    { label: t("megaMenu.solutions.security.title"), href: "#features" },
+  ];
+
+  return (
+    <Fragment>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={t("navbar.menu")}
+        aria-expanded={open}
+        className="lp-icon-button lp-mobile-trigger"
+      >
+        <Menu size={18} />
+      </button>
+
+      {open && createPortal(
+        <div className="lp-page lp-mobile-drawer" role="dialog" aria-label={t("navbar.menu")} aria-modal="true">
+          <div className="lp-mobile-drawer-scrim" onClick={close} />
+          <div className="lp-mobile-drawer-panel">
+            <button type="button" onClick={close} aria-label={t("navbar.closeMenu")} className="lp-icon-button lp-mobile-close">
+              <X size={18} />
+            </button>
+
+            <nav aria-label={t("navbar.menu")} className="lp-mobile-drawer-links">
+              {items.map((item) => (
+                <a key={item.href} href={item.href} onClick={close}>{item.label}</a>
+              ))}
+            </nav>
+
+            <div className="lp-mobile-drawer-group">
+              <button
+                type="button"
+                onClick={() => setProductsOpen((current) => !current)}
+                aria-expanded={productsOpen}
+                className="lp-mobile-drawer-group-toggle"
+              >
+                <span>{t("navbar.products")}</span>
+                <ChevronDown size={14} className={productsOpen ? "is-open" : ""} />
+              </button>
+              {productsOpen && (
+                <div className="lp-mobile-drawer-group-body">
+                  {products.map((product) => (
+                    <a key={product.key} href={product.url} target="_blank" rel="noopener noreferrer">
+                      <LogoMarkTile variant={product.logoVariant} size={18} />
+                      <span>{product.name}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="lp-mobile-drawer-group">
+              <button
+                type="button"
+                onClick={() => setSolutionsOpen((current) => !current)}
+                aria-expanded={solutionsOpen}
+                className="lp-mobile-drawer-group-toggle"
+              >
+                <span>{t("navbar.solutions")}</span>
+                <ChevronDown size={14} className={solutionsOpen ? "is-open" : ""} />
+              </button>
+              {solutionsOpen && (
+                <div className="lp-mobile-drawer-group-body">
+                  {solutions.map((item) => (
+                    <a key={item.label} href={item.href} onClick={close}>
+                      <span>{item.label}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="lp-mobile-drawer-actions">
+              {!isAuthenticated && (
+                <Link to="/login" onClick={close} className="lp-login-link gap-2">
+                  {t("navbar.login")}<ArrowRight size={15} />
+                </Link>
+              )}
+              <LandingButton href={authTarget.primaryHref} className="lp-full-button">{authTarget.primaryLabel}</LandingButton>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
+    </Fragment>
+  );
+}

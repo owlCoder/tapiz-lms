@@ -1,402 +1,191 @@
 {
   "navbar": {
-    "product": "Produit",
-    "pricing": "Tarifs",
-    "faq": "FAQ",
-    "docs": "Documentation",
-    "login": "Se connecter",
-    "register": "S'inscrire",
-    "dashboard": "Tableau de bord →",
     "menu": "Menu",
-    "viewPlans": "Voir les forfaits →",
-    "sections": {
-      "product": "PRODUIT",
-      "navigation": "NAVIGATION"
-    },
+    "products": "Produits",
+    "solutions": "Solutions",
     "features": "Fonctionnalités",
-    "newsroom": "Actualités"
+    "faq": "FAQ",
+    "login": "Se connecter",
+    "dashboard": "Tableau de bord →",
+    "closeMenu": "Fermer le menu",
+    "toggleTheme": "Changer de thème"
   },
   "hero": {
-    "badge": "PRÊT ENTREPRISE",
-    "subtitle": "Opérations campus · présence QR · analytique en direct",
-    "headline": "Un campus qui tient ses registres tout seul.",
-    "description": "Tapiz réunit présence, notation, supports de cours, quiz et analytique dans un espace de travail sécurisé pour assistants, étudiants et équipes facultaires.",
+    "badge": "UN ÉCOSYSTÈME, HUIT PRODUITS",
+    "headlinePrefix": "Tout ce dont votre équipe a besoin.",
+    "headlineHighlight": "Une seule plateforme.",
+    "headlineSuffix": "Un seul compte.",
+    "description": "Tapiz réunit l'enseignement, la planification, la collaboration et la supervision dans un écosystème connecté. Connectez-vous une fois et chaque produit est prêt quand vous l'êtes — sans configuration séparée ni comptes dispersés.",
     "goToDashboard": "Aller au tableau de bord",
     "createAccount": "Créer un compte",
     "haveAccount": "Se connecter",
     "ctaPlayStore": "Disponible sur Google Play",
-    "chips": {
-      "qr": "Scan QR",
-      "scoresheets": "Feuilles de notes",
-      "security": "Sécurité 2FA",
-      "analytics": "Analytique"
-    },
-    "metrics": [
+    "tiles": [
       {
-        "value": "<2s",
-        "label": "présence par étudiant"
+        "title": "Une seule plateforme",
+        "body": "Huit produits conçus sur mesure qui partagent un même compte, un même forfait et une même connexion — votre équipe passe son temps à travailler, pas à configurer des outils."
       },
       {
-        "value": "500+",
-        "label": "utilisateurs par séance"
+        "title": "Droits partagés",
+        "body": "Votre forfait et vos autorisations vous suivent dans tout l'écosystème. Mettez à niveau une fois et chaque produit se débloque instantanément, sur tous vos appareils."
+      },
+      {
+        "title": "Sécurité intégrée",
+        "body": "Authentification à deux facteurs, sessions chiffrées et journaux d'audit complets protègent chaque produit — un seul standard de sécurité, partout où vous travaillez."
+      }
+    ]
+  },
+  "stats": {
+    "items": [
+      {
+        "value": "8",
+        "label": "Produits conçus sur mesure dans un écosystème connecté"
+      },
+      {
+        "value": "1",
+        "label": "Compte pour débloquer toute la plateforme"
+      },
+      {
+        "value": "99,9%",
+        "label": "Disponibilité, suivie en toute transparence sur Tapiz Cloud"
       },
       {
         "value": "2FA",
-        "label": "protection du compte"
+        "label": "Protection activée sur chaque produit"
       }
-    ],
-    "mockup": {
-      "days": [
-        "L",
-        "M",
-        "M",
-        "J",
-        "V",
-        "S",
-        "D"
-      ],
-      "nav": [
-        "Étudiants",
-        "Cours",
-        "Analytique"
-      ],
-      "stats": [
-        {
-          "label": "Présence",
-          "value": "92%"
-        },
-        {
-          "label": "Étudiants",
-          "value": "234"
-        },
-        {
-          "label": "Points",
-          "value": "1 284"
-        }
-      ],
-      "attendanceTrend": "Présence cette semaine",
-      "qrSession": "Session QR",
-      "scanReady": "Prêt à scanner",
-      "activity": "Activité en direct",
-      "activities": [
-        "Marko Petrović enregistré en travaux pratiques",
-        "Feuille de points mise à jour automatiquement",
-        "Nouveau quiz prêt pour le groupe SI-2"
-      ],
-      "systemHealth": "stabilité du service",
-      "commandCenter": "centre de contrôle",
-      "workspace": "Vue des opérations pédagogiques",
-      "live": "En direct"
-    },
-    "trustPoints": {
-      "operations": "Un espace pour l’enseignement",
-      "security": "2FA, journal d’audit et QR rotatif",
-      "rollout": "Prêt pour un déploiement facultaire"
+    ]
+  },
+  "trust": {
+    "label": "Les produits de l'écosystème Tapiz"
+  },
+  "ecosystem": {
+    "kicker": "// écosystème",
+    "headline": "Une plateforme complète, produit par produit.",
+    "description": "Chaque produit Tapiz fonctionne de manière autonome et excelle dans une seule mission — tout en partageant la même identité, le même forfait et le même modèle de sécurité. Commencez par l'outil dont vous avez besoin aujourd'hui et évoluez à votre rythme.",
+    "visit": "Visiter",
+    "products": {
+      "lms": {
+        "name": "Tapiz LMS",
+        "description": "Présence, notation, supports et analytique pour les équipes pédagogiques — avec Docs, Forms et l'intégration Mail universitaire inclus."
+      },
+      "boards": {
+        "name": "Tapiz Boards",
+        "description": "Tableaux de projet façon Kanban pour les équipes qui planifient et livrent ensemble."
+      },
+      "whiteboard": {
+        "name": "Tapiz Whiteboard",
+        "description": "Tableau blanc collaboratif en temps réel pour le brainstorming et les schémas."
+      },
+      "playground": {
+        "name": "Tapiz Playground",
+        "description": "Bac à sable de code pour des expérimentations et démonstrations rapides."
+      },
+      "cloud": {
+        "name": "Tapiz Cloud",
+        "description": "Pages de statut en direct et surveillance de la disponibilité de l'écosystème."
+      },
+      "specsgen": {
+        "name": "Tapiz Specs",
+        "description": "Génère des spécifications techniques structurées à partir d'un court brief."
+      },
+      "sentinel": {
+        "name": "Tapiz Sentinel",
+        "description": "Surveillance des erreurs et alertes pour les applications en production."
+      }
     }
   },
   "features": {
-    "kicker": "// fonctionnalités",
-    "headline": "Une plateforme pour tout le flux pédagogique.",
-    "description": "Du premier scan QR au rapport final, Tapiz réduit le travail manuel et donne aux équipes un contrôle clair sur chaque cours.",
-    "tabs": {
-      "assistants": "Assistants",
-      "students": "Étudiants",
-      "security": "Sécurité"
+    "kicker": "// pourquoi tapiz",
+    "headline": "Pensé comme un seul système. Conçu pour inspirer confiance.",
+    "description": "Chaque produit repose sur la même fondation — un compte, un modèle de droits et un standard de sécurité — si bien qu'adopter un nouvel outil prend quelques minutes, pas des migrations.",
+    "learnMore": "En savoir plus",
+    "account": {
+      "title": "Un seul compte",
+      "body": "Connectez-vous une fois avec Tapiz Identity et chaque produit vous reconnaît instantanément."
     },
-    "assistants": {
-      "headline": "Gérez les cours sans tracas.",
-      "description": "Présence QR, feuilles de notes et analytique — tout en un seul endroit. L'installation prend moins d'une minute.",
-      "qr": {
-        "label": "PRÉSENCE PAR QR",
-        "title": "Scan en 2 secondes",
-        "body": "QR dynamique rafraîchi toutes les 30 secondes."
-      },
-      "scores": {
-        "label": "FEUILLES DE NOTES",
-        "title": "Saisie directe, calcul auto",
-        "body": "Somme automatique, seuil et export CSV/PDF."
-      },
-      "analytics": {
-        "label": "ANALYTIQUE",
-        "title": "Tendances en temps réel",
-        "body": "Tableau de bord par matière, groupe et étudiant."
-      },
-      "calendar": {
-        "label": "CALENDRIER",
-        "title": "Vue des séances",
-        "body": "Planifiez les séances — les étudiants savent toujours la prochaine."
-      },
-      "status": {
-        "active": "ACTIF",
-        "attendance": "PRÉSENCE · TEMPS RÉEL",
-        "present": "présent",
-        "waiting": "en attente",
-        "refresh": "Code de rafraîchissement"
-      }
-    },
-    "students": {
-      "headline": "Suivez votre propre progression.",
-      "description": "Tous les relevés et résultats toujours disponibles, toujours précis — depuis n'importe quel appareil sans installation.",
-      "progress": "Votre progression · Semestre 2",
-      "qr": {
-        "label": "PRÉSENCE PAR QR",
-        "title": "Présence en 2 secondes",
-        "body": "Ouvrez Tapiz, pointez la caméra — confirmé instantanément."
-      },
-      "results": {
-        "label": "FEUILLES DE NOTES",
-        "title": "Notes et présence en direct",
-        "body": "Voir les résultats dès leur saisie."
-      },
-      "calendar": {
-        "label": "CALENDRIER",
-        "title": "Calendrier des séances",
-        "body": "Toutes les prochaines séances en un seul endroit."
-      },
-      "notif": {
-        "label": "NOTIFICATIONS",
-        "title": "Notifications de séance",
-        "body": "Alertes sur les nouvelles séances et notes."
-      }
+    "billing": {
+      "title": "Droits partagés",
+      "body": "Votre plan et vos fonctionnalités vous suivent dans tout l'écosystème."
     },
     "security": {
-      "headline": "La sécurité d'abord.",
-      "description": "Tapiz est conçu avec la sécurité au cœur — de l'authentification à la protection des données des étudiants.",
-      "twofa": {
-        "label": "2FA",
-        "title": "Authentification à deux facteurs",
-        "body": "TOTP via Google Authenticator."
-      },
-      "qr": {
-        "label": "QR DYNAMIQUE",
-        "title": "QR non falsifiable",
-        "body": "Rafraîchissement 30 secondes, lié à l'étudiant et à la séance."
-      },
-      "audit": {
-        "label": "JOURNAL D'AUDIT",
-        "title": "Transparence des actions",
-        "body": "Qui, quand et quoi a changé — toujours visible."
-      },
-      "privacy": {
-        "label": "CONFIDENTIALITÉ",
-        "title": "Rôles et permissions",
-        "body": "Séparation stricte — les assistants ne voient que leurs étudiants."
-      },
-      "twoFactor": "Protection à deux facteurs",
-      "active": "ACTIF",
-      "activeSessions": "SESSIONS ACTIVES",
-      "current": "ACTUELLE",
-      "logout": "Se déconnecter",
-      "auditLog": "JOURNAL D'AUDIT",
-      "events": {
-        "login": "Connexion",
-        "passwordChange": "Changement de mot de passe",
-        "twoFactor": "2FA activée",
-        "today": "aujourd'hui",
-        "ago3": "il y a 3 jours",
-        "ago7": "il y a 7 jours"
-      }
+      "title": "Sécurité avant tout",
+      "body": "2FA, journaux d'audit et sessions chiffrées protègent chaque produit que vous utilisez."
+    },
+    "sync": {
+      "title": "Toujours synchronisé",
+      "body": "Un produit dépend de Tapiz uniquement à la connexion — rapide, résilient, jamais bloquant."
     }
   },
-  "pricing": {
-    "badge": "TARIFS",
-    "headline": "Des plans qui évoluent avec l’institution.",
-    "description": "Commencez avec un cours, étendez à une équipe, puis introduisez Tapiz comme système central pour toute la faculté sans changer le flux de travail.",
-    "footer": "Tous les forfaits incluent le chiffrement SSL, les sauvegardes automatiques et les mises à jour de sécurité prioritaires.",
-    "plans": {
-      "starter": {
-        "name": "Starter",
-        "price": "Gratuit",
-        "badge": "TOUJOURS GRATUIT",
-        "description": "Tout ce qu'il faut pour une matière ou pour essayer le système.",
-        "features": [
-          "Jusqu'à 2 matières",
-          "Suivi des présences par QR",
-          "Feuilles de notes",
-          "Export PDF",
-          "Protection 2FA"
-        ],
-        "cta": "Commencer"
+  "megaMenu": {
+    "ecosystem": {
+      "heading": "Écosystème Tapiz",
+      "viewAllLabel": "Voir tous les produits"
+    },
+    "solutions": {
+      "heading": "Pourquoi Tapiz",
+      "viewAllLabel": "Voir toutes les fonctionnalités",
+      "oneAccount": {
+        "title": "Un seul compte",
+        "description": "Authentification unique sur tous les produits Tapiz."
       },
-      "pro": {
-        "name": "Pro",
-        "price": "39 EUR",
-        "period": "par mois ou 300 EUR par an",
-        "badge": "LE PLUS POPULAIRE",
-        "description": "Espace de travail pédagogique central pour les assistants et enseignants actifs.",
-        "features": [
-          "Matières illimitées",
-          "Publications et supports pédagogiques",
-          "Gestion des étudiants et des groupes",
-          "Quiz et évaluations des connaissances",
-          "Activités pratiques",
-          "Notifications",
-          "Export PDF",
-          "Messagerie universitaire dans Tapiz (Mail)",
-          "Support prioritaire"
-        ],
-        "cta": "Créer un compte Pro"
+      "insights": {
+        "title": "Droits partagés",
+        "description": "Votre plan s'applique partout où vous allez."
       },
-      "institution": {
-        "name": "Campus",
-        "price": "Sur devis",
-        "description": "Pour les facultés et les universités qui souhaitent une gestion centralisée.",
-        "features": [
-          "Tout du forfait Pro",
-          "Suite analytique complète et rapports avancés",
-          "Comparaison de séances et de matières",
-          "Tapiz Forms à l'échelle des départements et des équipes",
-          "Espace Tapiz Docs pour les documents institutionnels",
-          "Export CSV et rapports d'absence"
-        ],
-        "cta": "Nous contacter"
+      "security": {
+        "title": "Sécurité avant tout",
+        "description": "2FA et journaux d'audit sur chaque produit."
       }
     }
-  },
-  "modules": {
-    "kicker": "// modules",
-    "headline": "Étendez la plateforme à toute l’institution.",
-    "description": "Mail, Forms, Docs et Knowledge font de Tapiz une couche opérationnelle pour la communication, la collecte de données, la documentation et l'évaluation.",
-    "mail": {
-      "badge": "TAPIZ MAIL",
-      "title": "Lisez et envoyez vos e-mails universitaires sans quitter Tapiz.",
-      "description": "Connectez votre compte universitaire, Gmail ou Outlook et gérez votre messagerie directement depuis le LMS — sans application séparée.",
-      "points": [
-        "Connectez n'importe quel compte IMAP/SMTP, y compris votre webmail universitaire",
-        "Lisez, répondez, transférez et envoyez des pièces jointes depuis un seul espace",
-        "Identifiants chiffrés — personne d'autre n'a accès à votre mot de passe ni à vos e-mails"
-      ],
-      "cta": "Ouvrir Mail"
-    },
-    "forms": {
-      "badge": "TAPIZ FORMS",
-      "title": "Créez des formulaires, collectez les réponses, publiez les résultats.",
-      "description": "Créez des enquêtes, des évaluations et des workflows internes sans passer d’un environnement à l’autre.",
-      "points": [
-        "Créateur avancé de formulaires pour enquêtes, évaluations et workflows",
-        "Liens publics de réponse et pages de résultats optionnelles",
-        "Partage, revue des réponses et export dans un seul espace"
-      ],
-      "cta": "Découvrir Forms"
-    },
-    "docs": {
-      "badge": "TAPIZ DOCS",
-      "title": "Organisez la documentation dans un seul espace.",
-      "description": "Gardez les supports, notes et documents structurés avec le reste du flux d'enseignement.",
-      "points": [
-        "Arborescence partagée par matière, département et équipe pédagogique",
-        "Édition enrichie pour supports, notes et guides internes",
-        "Accès plus rapide au savoir institutionnel sans fichiers dispersés"
-      ],
-      "cta": "Découvrir Docs"
-    },
-    "knowledge": {
-      "badge": "TAPIZ KNOWLEDGE",
-      "title": "Créez des quiz et suivez les activités pratiques.",
-      "description": "Créez des banques de questions, lancez des quiz et des évaluations de connaissances, et enregistrez les activités pratiques — le tout noté et suivi en un seul endroit.",
-      "points": [
-        "Banques de questions réutilisables pour quiz et évaluations",
-        "Correction automatique avec retour instantané aux étudiants",
-        "Suivi des activités pratiques en complément de l'évaluation écrite"
-      ],
-      "cta": "Découvrir Knowledge"
-    }
-  },
-  "whyTapiz": {
-    "kicker": "// comparaison",
-    "headline": "Pourquoi les institutions choisissent Tapiz ?",
-    "description": "Tapiz est conçu pour les opérations académiques réelles : rapide en cours, clair pour les étudiants, contrôlé pour les assistants et prêt pour la gestion facultaire.",
-    "columns": {
-      "tapiz": "Tapiz",
-      "old": "Anciennes méthodes",
-      "others": "Autres"
-    },
-    "legend": {
-      "yes": "Oui",
-      "partial": "Partiel",
-      "no": "Non"
-    },
-    "meta": {
-      "capability": "Capacité",
-      "edge": "Avantage",
-      "matchScore": "Score",
-      "yesShort": "Oui",
-      "partialShort": "Part",
-      "noShort": "Non"
-    },
-    "rows": [
-      {
-        "label": "Présence QR en temps réel",
-        "note": "Personne dans la région n'a de QR évolutif lié à l'étudiant"
-      },
-      {
-        "label": "Feuilles de notes avec formules automatiques",
-        "note": "Somme automatique, seuil, export CSV/PDF en un clic"
-      },
-      {
-        "label": "Analytique avancée et tendances",
-        "note": "Tableau de bord par matière, groupe et étudiant"
-      },
-      {
-        "label": "Authentification à deux facteurs",
-        "note": "TOTP + codes de récupération, sans services externes"
-      },
-      {
-        "label": "Versionnage des notes",
-        "note": "Qui, quand et quoi a été modifié — toujours visible"
-      },
-      {
-        "label": "Application mobile",
-        "note": "Scan QR directement depuis le navigateur, sans installation"
-      }
-    ]
   },
   "faq": {
     "badge": "FAQ",
-    "headline": "Foire aux questions",
-    "description": "Tout ce que vous devez savoir avant de commencer.",
+    "headline": "Questions fréquentes",
+    "description": "Tout ce que vous devez savoir sur l'écosystème Tapiz.",
     "items": [
       {
-        "question": "Tapiz est-il gratuit ?",
-        "answer": "Starter est gratuit. Pro coûte 39 EUR par mois ou 300 EUR par an, tandis que Campus est défini directement avec les facultés et les universités selon l'ampleur du déploiement."
+        "question": "Ai-je besoin d'un compte séparé pour chaque produit ?",
+        "answer": "Non. Un seul compte Tapiz fonctionne sur tous les produits de l'écosystème — connectez-vous une fois et accédez à ce à quoi vous avez droit."
       },
       {
-        "question": "Comment fonctionne le scan QR de présence ?",
-        "answer": "L'assistant démarre une séance pour le cours et affiche un code QR sur le projecteur ou l'écran. Les étudiants scannent le code avec leur appareil photo mobile via le navigateur — aucune installation d'application requise. Le code se rafraîchit toutes les 30 secondes, et l'ensemble du processus de pointage prend moins de 2 secondes par étudiant."
+        "question": "Que se passe-t-il si Tapiz LMS est hors service ?",
+        "answer": "Les autres produits continuent de fonctionner. Chacun ne vérifie vos droits qu'à la connexion (mis en cache quelques minutes) et revient à son niveau gratuit si cette vérification échoue — rien ne dépend de Tapiz en temps réel."
       },
       {
-        "question": "Les étudiants peuvent-ils simuler une présence ?",
-        "answer": "Non. Le code QR est unique pour chaque séance et se rafraîchit toutes les 30 secondes. De plus, il est lié à l'étudiant et à la séance spécifiques — copier ou partager le code ne fonctionne pas."
+        "question": "Mes données sont-elles partagées entre les produits ?",
+        "answer": "Non. Chaque produit conserve ses propres données. Seuls votre identité et votre plan/droits sont partagés, afin que vous n'ayez pas à vous connecter ou vous abonner séparément partout."
       },
       {
-        "question": "Où les données sont-elles stockées ?",
-        "answer": "Toutes les données sont chiffrées et stockées sur des serveurs dans l'UE, conformément au RGPD. L'accès aux données est réservé exclusivement aux utilisateurs autorisés de l'institution."
+        "question": "Quels produits sont gratuits à essayer ?",
+        "answer": "La plupart des produits Tapiz ont un niveau gratuit que vous pouvez utiliser immédiatement. Les droits payants débloquent des fonctionnalités avancées et sont gérés de manière centralisée depuis votre compte."
       },
       {
-        "question": "Tapiz fonctionne-t-il sur mobile ?",
-        "answer": "Oui. Tapiz est optimisé pour le mobile — les étudiants utilisent le navigateur pour scanner le QR, et les assistants ont un accès complet à toutes les fonctionnalités sur tablettes et téléphones."
+        "question": "Puis-je utiliser un seul produit sans les autres ?",
+        "answer": "Oui. Chaque produit fonctionne de manière autonome — utilisez seulement ce dont vous avez besoin. Le compte partagé est une commodité, pas une obligation."
       },
       {
-        "question": "Comment les étudiants sont-ils ajoutés au système ?",
-        "answer": "Les assistants peuvent inscrire manuellement les étudiants aux matières, ou utiliser l'importation massive. Les étudiants s'inscrivent avec leur adresse e-mail académique et sont automatiquement vérifiés via le système de l'institution."
-      },
-      {
-        "question": "Puis-je exporter les données ?",
-        "answer": "Oui. Les relevés de présence et les feuilles de notes peuvent être exportés au format PDF et CSV en un clic. L'export est disponible par matière, groupe ou pour tous les étudiants."
+        "question": "L'écosystème est-il sécurisé ?",
+        "answer": "Oui. L'authentification est protégée par une connexion à deux facteurs, des sessions chiffrées et une journalisation d'audit, appliquées de manière cohérente sur tous les produits."
       }
     ]
   },
+  "cta": {
+    "eyebrow": "Commencer",
+    "title": "Commencez avec Tapiz dès aujourd'hui.",
+    "description": "Créez votre compte une seule fois et débloquez tout l'écosystème — enseignement, planification, collaboration et supervision, prêts en quelques minutes."
+  },
   "footer": {
-    "tagline": "Suivi numérique des présences et des notes pour les établissements d'enseignement. Rapide, précis, sécurisé.",
+    "tagline": "Un écosystème de produits connectés pour enseigner, planifier, construire et surveiller — basé sur une identité partagée.",
     "status": "STATUT · OPÉRATIONNEL",
     "columns": {
       "product": "Produit",
+      "ecosystem": "Écosystème",
       "access": "Accès",
       "system": "Système"
     },
     "links": {
       "features": "Fonctionnalités",
-      "pricing": "Tarifs",
+      "ecosystem": "Écosystème",
       "faq": "FAQ",
       "login": "Se connecter",
       "register": "S'inscrire",
@@ -408,172 +197,113 @@
     "terms": "Conditions d'utilisation",
     "privacyTitle": "Politique de confidentialité",
     "termsTitle": "Conditions d'utilisation",
-    "legalPrefix": "TAPIZ LMS · MENTIONS LÉGALES",
+    "legalPrefix": "TAPIZ · MENTIONS LÉGALES",
     "lastUpdated": "Dernière mise à jour : 8 juin 2026.",
+    "aria": {
+      "productLinks": "Liens du footer produit",
+      "ecosystemLinks": "Liens du footer écosystème",
+      "accessLinks": "Liens du footer accès",
+      "systemLinks": "Liens du footer système",
+      "backToTop": "Retour en haut"
+    },
     "privacySections": [
       {
-        "title": "1. Introduction et champ d’application",
-        "text": "Cette Politique de confidentialité explique comment Tapiz Labs traite les données lorsque vous utilisez Tapiz LMS, notamment le site public, l’application, les panneaux d’administration, la présence par QR, les feuilles de notes, Tapiz Forms, Tapiz Docs et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nTapiz LMS est conçu pour les établissements d’enseignement. Dans la plupart des déploiements, l’établissement définit la finalité du traitement académique, tandis que Tapiz Labs fournit la plateforme technique, la sécurité, l’hébergement, l’assistance et les fonctionnalités nécessaires au déroulement de l’enseignement."
+        "title": "1. Introduction et champ d'application",
+        "text": "Cette Politique de confidentialité explique comment Tapiz Labs traite les données lorsque vous utilisez l'écosystème Tapiz, notamment le site public, les produits individuels (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), les panneaux d'administration et les services associés. Elle précise les données collectées, les finalités, les durées de conservation et les droits des utilisateurs.\n\nLes produits Tapiz sont conçus pour les particuliers comme pour les établissements. Selon le produit et le déploiement, c'est vous ou votre établissement qui définit la finalité du traitement, tandis que Tapiz Labs fournit la plateforme technique, la sécurité, l'hébergement, l'assistance et les fonctionnalités nécessaires au fonctionnement de chaque service."
       },
       {
         "title": "2. Données traitées",
-        "text": "Nous traitons les données nécessaires au fonctionnement fiable du service : nom, adresse email académique ou professionnelle, rôle, département, groupe, cours, identifiant étudiant ou institutionnel, séances, présence, notes, résultats d’activités, commentaires de l’équipe pédagogique et données d’organisation interne.\n\nNous traitons également des données techniques telles que l’heure de connexion, l’adresse IP, le type de navigateur, les événements d’audit, les tentatives d’authentification, les préférences de langue et de thème, ainsi que les journaux nécessaires à la sécurité, à la stabilité et au diagnostic."
+        "text": "Nous traitons les données nécessaires au fonctionnement fiable du service : nom, adresse email, rôle du compte, ainsi que des données propres à chaque produit telles que les séances d'enseignement, les relevés de présence, les tableaux de projet, le contenu des tableaux blancs, les applications surveillées et les incidents de statut, selon les produits que vous utilisez.\n\nNous traitons également des données techniques telles que l'heure de connexion, l'adresse IP, le type de navigateur, les événements d'audit, les tentatives d'authentification réussies ou échouées, les préférences de langue et de thème, ainsi que les journaux nécessaires à la sécurité, à la stabilité et au diagnostic."
       },
       {
         "title": "3. Finalités du traitement",
-        "text": "Les données servent au suivi de présence, à la notation, à la gestion des cours, à la publication de supports, à l’organisation des groupes et séances, à l’analyse de progression, aux exports de rapports, aux contrôles de sécurité et à l’administration des comptes. Tapiz n’utilise pas les données académiques pour la publicité, le profilage marketing ou la vente à des tiers.\n\nLes tableaux de bord sont visibles uniquement par les utilisateurs autorisés. Un étudiant voit ses propres données, un assistant voit les groupes qu’il gère et un administrateur peut disposer d’une vue plus large selon les permissions attribuées."
+        "text": "Les données servent à faire fonctionner les fonctionnalités essentielles de chaque produit, à gérer votre compte partagé et vos droits à travers l'écosystème, à fournir de l'analytique aux utilisateurs autorisés, à générer des exports/rapports et à maintenir la sécurité du compte. Tapiz n'utilise pas vos données pour la publicité, le profilage marketing ou la vente à des tiers.\n\nL'analytique et les relevés ne sont visibles que par les utilisateurs autorisés du produit concerné — par exemple, un étudiant voit sa propre progression dans Tapiz LMS, tandis qu'un utilisateur de Tapiz Boards ne voit que les tableaux auxquels il a accès."
       },
       {
         "title": "4. Base juridique et rôles",
-        "text": "Le traitement peut reposer sur un contrat avec l’établissement, l’intérêt légitime d’exploiter une plateforme sûre et fiable, les obligations légales applicables ou le consentement lorsque la loi ou l’établissement l’exige. La base exacte dépend du pays, du type d’établissement et des règles internes.\n\nLorsque Tapiz est utilisé pour l’enseignement, l’établissement est généralement responsable du traitement et Tapiz Labs agit comme sous-traitant. Pour l’assistance, la sécurité de la plateforme, les communications de service et le site public, Tapiz Labs peut agir comme responsable de traitement indépendant."
+        "text": "Le traitement peut reposer sur un contrat avec vous ou votre établissement, l'intérêt légitime d'exploiter une plateforme sûre et fiable, les obligations légales applicables ou le consentement lorsque cela est requis. La base juridique exacte peut dépendre du pays, du produit et du type de compte.\n\nLorsqu'un établissement utilise un produit Tapiz pour ses propres opérations, l'établissement est généralement responsable du traitement et Tapiz Labs agit comme sous-traitant. Pour la sécurité du compte, l'identité à l'échelle de la plateforme, l'assistance et le site public, Tapiz Labs agit comme responsable de traitement indépendant."
       },
       {
         "title": "5. Partage et sous-traitants",
-        "text": "Nous ne vendons pas les données. Elles ne sont partagées que pour fournir le service, suivre les instructions de l’établissement, assurer l’assistance, l’hébergement, la sécurité, les notifications de service, les sauvegardes ou respecter une obligation légale. L’accès est limité aux personnes et systèmes qui en ont besoin.\n\nLorsque nous utilisons des sous-traitants pour l’infrastructure, le monitoring, l’envoi d’emails ou le stockage, nous choisissons des prestataires offrant des garanties techniques et organisationnelles appropriées."
+        "text": "Nous ne vendons pas les données. Elles ne sont partagées que pour fournir le service, suivre vos instructions ou celles de votre établissement, assurer l'assistance technique, l'hébergement, la sécurité, les notifications de service, les sauvegardes ou respecter une obligation légale. L'accès est limité aux personnes et systèmes qui en ont besoin.\n\nLorsque nous utilisons des sous-traitants pour l'infrastructure, le monitoring, l'envoi d'emails ou le stockage, nous choisissons des prestataires offrant des garanties techniques et organisationnelles appropriées, liés par des obligations de confidentialité, de sécurité et de limitation des finalités."
       },
       {
-        "title": "6. Sécurité et contrôle d’accès",
-        "text": "Tapiz applique des mesures techniques et organisationnelles : chiffrement en transit, contrôle d’accès par rôle, authentification à deux facteurs, journaux d’audit, privilèges administratifs limités, sauvegardes et supervision des flux critiques.\n\nAucun système n’est totalement exempt de risque. Nous améliorons régulièrement les contrôles, surveillons les signaux d’incident, limitons l’accès aux données et encourageons les établissements à utiliser des mots de passe forts, la 2FA et des procédures claires de gestion des rôles."
+        "title": "6. Sécurité et contrôle d'accès",
+        "text": "Tapiz applique des mesures techniques et organisationnelles : chiffrement en transit, contrôle d'accès par rôle, authentification à deux facteurs, journaux d'audit, privilèges administratifs limités, sauvegardes et supervision des flux critiques, appliquées de manière cohérente dans tout l'écosystème.\n\nAucun système n'est totalement exempt de risque. Nous améliorons régulièrement les contrôles, surveillons les signaux d'incident, limitons l'accès aux données et encourageons des mots de passe forts, la 2FA et des procédures internes claires pour l'attribution et le retrait des accès."
       },
       {
         "title": "7. Conservation, archivage et suppression",
-        "text": "Les données sont conservées aussi longtemps que nécessaire pour fournir le service, exécuter les obligations contractuelles, maintenir les dossiers académiques, effectuer des contrôles de sécurité, résoudre des litiges et respecter les obligations légales.\n\nSur demande de l’établissement ou selon les paramètres du compte, les données peuvent être supprimées, anonymisées ou exportées. Les sauvegardes peuvent conserver des données pendant une période limitée uniquement pour la reprise, la continuité et la sécurité."
+        "text": "Les données sont conservées aussi longtemps que nécessaire pour fournir chaque produit, exécuter les obligations contractuelles, effectuer des contrôles de sécurité, résoudre des litiges et respecter les obligations légales. Les durées de conservation peuvent dépendre du produit, du type de compte et du droit local.\n\nSur demande ou selon les paramètres du compte, les données peuvent être supprimées, anonymisées ou exportées. Les sauvegardes peuvent conserver des données pendant une période limitée uniquement pour la reprise, la continuité et la sécurité."
       },
       {
         "title": "8. Cookies et stockage local",
-        "text": "Nous utilisons des cookies et du stockage local nécessaires à la connexion, à la session, à la prévention des abus, aux préférences de langue et de thème et au fonctionnement de base de l’application. Ces mécanismes ne servent pas à vendre des données ni à diffuser de la publicité de tiers.\n\nSi des outils analytiques ou marketing supplémentaires sont ajoutés, ils seront clairement identifiés et utilisés uniquement conformément au droit applicable et aux paramètres de consentement requis."
+        "text": "Nous utilisons des cookies et du stockage local nécessaires à la connexion, à la continuité de session entre les produits, à la prévention des abus, aux préférences de langue et de thème et au fonctionnement de base de l'application. Ces mécanismes ne servent pas à vendre des données ni à diffuser de la publicité de tiers.\n\nSi des outils analytiques ou marketing supplémentaires sont introduits à l'avenir, ils seront clairement identifiés et utilisés uniquement conformément au droit applicable et aux paramètres de consentement requis."
       },
       {
         "title": "9. Droits des utilisateurs",
-        "text": "Selon la loi applicable, vous pouvez disposer de droits d’accès, de rectification, de suppression, de limitation, de portabilité, d’opposition et de retrait du consentement. Pour les données académiques, le premier contact est généralement l’administrateur de votre établissement.\n\nLorsque la demande concerne des données contrôlées par l’établissement, Tapiz Labs fournit une assistance technique raisonnable. Lorsque la demande concerne des données contrôlées par Tapiz Labs, nous la traitons dans un délai raisonnable conformément au droit applicable."
+        "text": "Selon la loi applicable, vous pouvez disposer de droits d'accès, de rectification, de suppression, de limitation du traitement, d'exportation, d'opposition et de retrait du consentement lorsque celui-ci constitue la base juridique. Pour les données contrôlées par un établissement, le premier contact est généralement l'administrateur de votre établissement.\n\nLorsque la demande concerne des données contrôlées par un établissement, Tapiz Labs fournit une assistance technique raisonnable à cet établissement. Lorsque la demande concerne des données contrôlées par Tapiz Labs, nous la traitons dans un délai raisonnable conformément au droit applicable."
       },
       {
         "title": "10. Transferts internationaux et conformité",
-        "text": "Selon l’infrastructure et le contrat, les données peuvent être traitées dans différentes juridictions. Lorsqu’un transfert a lieu hors de votre pays ou région, nous appliquons des garanties contractuelles, techniques et organisationnelles appropriées.\n\nTapiz est conçu autour de la minimisation des données, de la limitation des finalités, de l’accès contrôlé et de la traçabilité. Les établissements ayant des exigences de résidence des données, DPA, SLA ou sécurité supplémentaire peuvent les définir par contrat."
+        "text": "Selon l'infrastructure et l'accord de compte ou d'établissement, les données peuvent être traitées dans différentes juridictions. Lorsqu'un transfert a lieu hors de votre pays ou région, nous appliquons des garanties contractuelles, techniques et organisationnelles appropriées.\n\nTapiz est conçu autour de la minimisation des données, de la limitation des finalités, de l'accès contrôlé et de la traçabilité. Les établissements ayant des exigences spécifiques de résidence des données, DPA, SLA ou sécurité supplémentaire peuvent les définir dans un accord séparé."
       },
       {
         "title": "11. Modifications et contact",
-        "text": "Cette politique peut être mise à jour lors de l’ajout de fonctionnalités, d’un changement de traitement, d’une évolution réglementaire ou d’une amélioration des procédures de sécurité. Les changements importants seront annoncés dans l’application, par email ou sur le site.\n\nPour toute question relative à la confidentialité, à la sécurité ou aux demandes de données, contactez l’administrateur de votre établissement ou le canal d’assistance officiel de Tapiz Labs."
+        "text": "Cette politique peut être mise à jour lors de l'introduction de nouveaux produits ou fonctionnalités, d'un changement de traitement, d'une évolution réglementaire ou d'une amélioration des procédures de sécurité. Les changements importants seront annoncés dans l'application, par email ou via un avis sur le site public.\n\nPour toute question relative à la confidentialité, à la sécurité ou aux demandes de données, contactez l'administrateur de votre établissement (le cas échéant) ou le canal d'assistance officiel de Tapiz Labs."
       }
     ],
     "termsSections": [
       {
         "title": "1. Acceptation des conditions",
-        "text": "En utilisant Tapiz LMS, en créant un compte, en vous connectant ou en accédant aux fonctionnalités via un établissement, vous acceptez ces Conditions d’utilisation. Si vous ne les acceptez pas, vous ne devez pas utiliser la plateforme.\n\nCes conditions s’appliquent au site public, à l’application, aux panneaux d’administration, à la présence QR, aux feuilles de notes, aux rapports, à Tapiz Forms, à Tapiz Docs et aux services associés."
+        "text": "En utilisant un produit Tapiz quel qu'il soit, en créant un compte, en vous connectant ou en accédant à des fonctionnalités, vous acceptez ces Conditions d'utilisation. Si vous ne les acceptez pas, vous ne devez pas utiliser la plateforme.\n\nCes conditions s'appliquent au site public, au système de compte/identité partagé et à chaque produit individuel de l'écosystème (Tapiz LMS, Boards, Whiteboard, Playground, Cloud, Specs, Sentinel), ainsi qu'aux autres services associés mis à disposition par Tapiz Labs."
       },
       {
         "title": "2. Rôles et responsabilités",
-        "text": "Tapiz prend en charge plusieurs rôles : étudiants, assistants, enseignants et administrateurs. Chaque rôle dispose de permissions différentes et l’utilisateur doit respecter le cadre d’autorisation qui lui est attribué.\n\nL’établissement est responsable de l’attribution correcte des rôles, de la vérification de l’identité, de l’exactitude des données académiques saisies et des décisions internes prises à partir du système."
+        "text": "Tapiz prend en charge plusieurs rôles selon le produit et le type de compte. Chaque rôle dispose de permissions différentes et l'utilisateur doit se limiter au cadre d'autorisation qui lui est attribué.\n\nLorsqu'un établissement gère un compte, il est responsable de l'attribution correcte des rôles, de la vérification de l'identité des utilisateurs et des décisions internes prises à partir des informations du système."
       },
       {
         "title": "3. Comptes, authentification et sécurité",
-        "text": "L’utilisateur est responsable de la protection de ses identifiants, de l’utilisation d’un mot de passe fort et de l’activation des mesures de sécurité disponibles. Le partage de compte ou l’accès par un tiers n’est pas autorisé.\n\nTapiz peut restreindre temporairement l’accès en cas de soupçon d’abus, d’accès non autorisé, de contournement, de risque de sécurité ou de violation des présentes conditions."
+        "text": "L'utilisateur est responsable de la protection de ses identifiants, de l'utilisation d'un mot de passe fort et de l'activation des mesures de sécurité supplémentaires disponibles. Le partage de compte, le prêt d'accès ou l'utilisation par un tiers n'est pas autorisé.\n\nTapiz peut restreindre temporairement l'accès en cas de soupçon d'abus, d'accès non autorisé, de tentative de contournement, de risque de sécurité ou de violation des présentes conditions."
       },
       {
         "title": "4. Utilisation autorisée",
-        "text": "La plateforme peut être utilisée à des fins éducatives, administratives et institutionnelles licites : présence, notation, communication pédagogique, organisation des supports, exports de rapports et analyses.\n\nIl est interdit d’attaquer les systèmes, d’extraire des données sans autorisation, de perturber les utilisateurs, d’introduire du code malveillant, de contourner les permissions, d’usurper une identité ou de compromettre l’intégrité des dossiers académiques."
+        "text": "La plateforme peut être utilisée à des fins personnelles, éducatives et organisationnelles licites, adaptées à chaque produit : relevés d'enseignement, planification de projets, schémas collaboratifs, surveillance et flux de travail associés.\n\nIl est interdit d'utiliser la plateforme pour attaquer des systèmes, extraire des données sans autorisation, perturber d'autres utilisateurs, introduire du code malveillant, contourner les permissions, usurper l'identité d'une autre personne ou compromettre l'intégrité d'un produit quelconque."
       },
       {
-        "title": "5. Intégrité académique",
-        "text": "Tapiz vise à soutenir des enregistrements exacts et vérifiables. Les fausses présences, le partage de QR codes, la manipulation de notes, la saisie non autorisée de résultats ou les modifications non autorisées sont interdites.\n\nLes conséquences disciplinaires relèvent de l’établissement. Tapiz Labs peut fournir des journaux techniques pour vérifier un événement, analyser la sécurité ou résoudre un incident."
+        "title": "5. Intégrité du contenu",
+        "text": "Tapiz vise à soutenir des enregistrements exacts et vérifiables à travers ses produits. La falsification de relevés, la manipulation de données partagées, la saisie non autorisée ou les modifications non autorisées sont interdites.\n\nLes conséquences d'un abus au sein d'un compte géré par un établissement sont déterminées par cet établissement selon ses propres règles. Tapiz Labs peut fournir des journaux techniques lorsque cela est nécessaire pour vérifier un événement, analyser la sécurité ou résoudre un incident."
       },
       {
         "title": "6. Contenu des utilisateurs et établissements",
-        "text": "Les utilisateurs et établissements conservent leurs droits sur les supports, documents, formulaires, réponses, commentaires et autres données ajoutés à la plateforme. Tapiz Labs n’en devient pas propriétaire.\n\nVous accordez à Tapiz Labs un droit limité de traiter ce contenu uniquement pour fournir le service, l’afficher dans l’application, générer des rapports, maintenir les sauvegardes, fournir l’assistance et assurer la maintenance technique."
+        "text": "Les utilisateurs et établissements conservent leurs droits sur le contenu qu'ils ajoutent à tout produit Tapiz — documents, tableaux, tableaux blancs, formulaires, réponses, commentaires et autres données. Tapiz Labs n'en devient pas propriétaire.\n\nVous accordez à Tapiz Labs un droit limité de traiter ce contenu uniquement pour fournir le service, l'afficher dans l'application, générer des rapports, maintenir les sauvegardes, fournir l'assistance et assurer la maintenance technique."
       },
       {
         "title": "7. Disponibilité et maintenance",
-        "text": "Tapiz Labs vise une plateforme stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter le service.\n\nLes maintenances planifiées sont annoncées à l’avance lorsque cela est possible. Les engagements SLA distincts ne s’appliquent que lorsqu’ils sont convenus avec un établissement."
+        "text": "Tapiz Labs vise à maintenir chaque produit stable, rapide et disponible. Des maintenances planifiées, interruptions temporaires, problèmes réseau, dépendances de tiers ou autres événements peuvent toutefois affecter la disponibilité d'un ou plusieurs produits.\n\nLes maintenances planifiées sont annoncées à l'avance lorsque cela est possible, via la page de statut de Tapiz Cloud, l'application ou un autre canal approprié. Les engagements SLA distincts ne s'appliquent que lorsqu'ils sont convenus avec un établissement."
       },
       {
         "title": "8. Abonnements, plans et paiement",
-        "text": "Certaines fonctionnalités peuvent dépendre de plans payants ou de contrats institutionnels. Les plans, limites, prix, périodes d’essai et règles d’annulation sont indiqués dans l’application, l’offre commerciale ou le contrat.\n\nEn cas de non-paiement, Tapiz Labs peut limiter l’accès aux fonctionnalités payantes, suspendre le renouvellement ou placer l’espace de travail en lecture seule jusqu’à régularisation."
+        "text": "Certaines fonctionnalités de l'écosystème peuvent n'être disponibles que via des plans payants ou des accords institutionnels. Les plans, limites, prix, périodes d'essai et règles d'annulation sont indiqués dans l'application, l'offre commerciale ou l'accord institutionnel.\n\nEn cas de non-respect des obligations de paiement, Tapiz Labs peut limiter l'accès aux fonctionnalités payantes des produits concernés, suspendre le renouvellement ou placer l'espace de travail concerné en lecture seule jusqu'à régularisation."
       },
       {
         "title": "9. Intégrations et services tiers",
-        "text": "Tapiz peut prendre en charge SSO, SAML, API, exports PDF/CSV/Excel et connexions aux systèmes institutionnels. L’utilisation dépend des paramètres de l’établissement et des règles des tiers.\n\nTapiz Labs n’est pas responsable de la disponibilité, de la sécurité ou des changements des services tiers non contrôlés, mais s’efforce de maintenir des intégrations stables et documentées."
+        "text": "Tapiz peut prendre en charge des intégrations telles que le SSO, SAML, des connexions API ou des formats d'export. L'utilisation des intégrations peut dépendre des paramètres du compte et des règles des tiers.\n\nTapiz Labs n'est pas responsable de la disponibilité, de la sécurité ou des changements des services tiers qu'elle ne contrôle pas, mais s'efforce de maintenir des intégrations stables et clairement documentées."
       },
       {
         "title": "10. Propriété intellectuelle",
-        "text": "Le logiciel, le design, l’interface, l’identité visuelle, la documentation, les logos et les solutions techniques de Tapiz appartiennent à Tapiz Labs ou à ses concédants. La copie, la rétro-ingénierie, la revente ou la création d’un produit concurrent à partir d’un accès non autorisé est interdite.\n\nCes conditions accordent un droit limité, révocable et non transférable d’utiliser la plateforme selon votre rôle, votre plan et le contrat institutionnel."
+        "text": "Le logiciel, le design, l'interface utilisateur, les éléments de marque, la documentation, les logos et les solutions techniques de chaque produit Tapiz appartiennent à Tapiz Labs ou à ses concédants. La copie, la décompilation, la revente ou la création d'un produit concurrent à partir d'un accès non autorisé à la plateforme n'est pas permise.\n\nCes conditions accordent un droit limité, révocable et non transférable d'utiliser la plateforme selon votre rôle, votre plan et tout accord institutionnel applicable."
       },
       {
         "title": "11. Limitation de responsabilité",
-        "text": "Tapiz est une plateforme technique de gestion de l’enseignement. L’établissement reste responsable des décisions académiques, des règles internes, de l’interprétation finale des notes, des décisions de présence et de la communication avec les étudiants.\n\nDans la mesure permise par la loi, Tapiz Labs n’est pas responsable des dommages indirects, pertes de profit, pertes de données dues à une mauvaise utilisation, décisions institutionnelles ou événements hors de son contrôle raisonnable."
+        "text": "Les produits Tapiz sont fournis en tant que plateformes techniques. Lorsqu'un établissement utilise un produit pour ses propres opérations, l'établissement reste responsable de ses propres décisions, de l'exactitude de ses règles et de la communication avec ses utilisateurs.\n\nDans la mesure permise par la loi, Tapiz Labs n'est pas responsable des dommages indirects, pertes de profit, pertes de données dues à une mauvaise utilisation, décisions institutionnelles ou événements hors du contrôle raisonnable de la plateforme."
       },
       {
         "title": "12. Modifications, résiliation et contact",
-        "text": "Tapiz Labs peut mettre à jour ces conditions lorsque le produit évolue, que de nouvelles fonctionnalités sont ajoutées, que la réglementation change ou que les procédures de sécurité sont améliorées.\n\nUn utilisateur ou établissement peut cesser d’utiliser la plateforme selon le plan, le contrat et les règles d’export. Pour toute question, contactez le canal officiel d’assistance de Tapiz Labs."
+        "text": "Tapiz Labs peut mettre à jour ces conditions lorsqu'un produit évolue, que de nouvelles fonctionnalités sont introduites, que la réglementation change ou que les procédures de sécurité sont améliorées. Les changements importants seront annoncés dans l'application, par email ou par avis public.\n\nUn utilisateur ou un établissement peut cesser d'utiliser un produit selon son plan, son accord et les règles d'export de données. Pour toute question relative à ces conditions, à un compte ou à un accord institutionnel, contactez le canal officiel d'assistance de Tapiz Labs."
       }
     ],
-    "legalIntro": "Ces documents expliquent comment Tapiz LMS traite les données, comment la plateforme peut être utilisée et quelles obligations s’appliquent aux utilisateurs, aux équipes pédagogiques et aux établissements.",
-    "backToLanding": "Retour au landing",
-    "copyright": "© 2026 Tapiz LMS by Tapiz Labs | Tous droits réservés."
-  },
-  "workflow": {
-    "eyebrow": "Fonctionnement",
-    "title": "Moins d’administration. Plus de visibilité.",
-    "description": "Tapiz relie la journée d’enseignement dans un flux clair : séances, présence, notes, supports et rapports restent dans un seul système.",
-    "steps": [
-      {
-        "title": "La séance s’ouvre",
-        "body": "L’assistant choisit le cours, le groupe et le type d’activité avant le début."
-      },
-      {
-        "title": "Le signal QR démarre",
-        "body": "Le code est limité dans le temps et lié à la séance et à l’utilisateur."
-      },
-      {
-        "title": "L’étudiant confirme sa présence",
-        "body": "Le scan prend quelques secondes et le système valide immédiatement l’action."
-      },
-      {
-        "title": "Les notes se mettent à jour",
-        "body": "Les tableaux de points et les formules restent alignés avec le déroulé pédagogique."
-      },
-      {
-        "title": "L’analytique affiche la tendance",
-        "body": "Le cours, le groupe et l’étudiant disposent d’une vue actualisée en temps réel."
-      },
-      {
-        "title": "L’audit conserve la trace",
-        "body": "Chaque modification reste visible pour une administration fiable."
-      }
-    ]
-  },
-  "operations": {
-    "eyebrow": "Couche opérationnelle",
-    "title": "Un LMS au lieu de cinq outils déconnectés",
-    "description": "Tapiz retire le travail manuel des opérations pédagogiques quotidiennes : présence, notes, supports et rapports fonctionnent comme un seul système.",
-    "cards": [
-      {
-        "title": "Plan des séances",
-        "body": "Cours, groupes et planning sont connectés avant le début du cours."
-      },
-      {
-        "title": "Présence",
-        "body": "Le QR évolutif limite le partage de liens et les fausses validations."
-      },
-      {
-        "title": "Notation",
-        "body": "Points, seuils et formules restent dans le même espace de travail."
-      },
-      {
-        "title": "Tendances",
-        "body": "L’assistant voit les écarts pendant qu’il est encore possible d’agir."
-      }
-    ]
-  },
-  "ctaScale": {
-    "eyebrow": "Plan de déploiement",
-    "title": "Prêt pour les départements, les équipes et les campus.",
-    "description": "Tapiz offre aux institutions un espace pédagogique stable avec des rôles clairs, une authentification sécurisée, des exports fiables et un déploiement maîtrisé entre les équipes.",
-    "pillars": [
-      "Lancement pilote",
-      "Démo institution",
-      "Flux assistant",
-      "Salle de données",
-      "Plan de déploiement"
-    ]
+    "legalIntro": "Ces documents expliquent comment l'écosystème Tapiz traite les données, comment la plateforme peut être utilisée et quelles obligations s'appliquent aux utilisateurs, aux équipes et aux établissements.",
+    "backToLanding": "Retour à l'accueil",
+    "copyright": "© 2026 Tapiz Labs | Tous droits réservés."
   }
 }

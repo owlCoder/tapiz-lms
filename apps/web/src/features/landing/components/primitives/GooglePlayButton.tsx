@@ -42,7 +42,7 @@ export function GooglePlayButton({ label }: { label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex items-center justify-center transition-opacity duration-150 hover:opacity-90"
+      className="lp-playstore-button transition-opacity duration-150 hover:opacity-90"
     >
       <GooglePlayBadgeArtwork />
     </a>

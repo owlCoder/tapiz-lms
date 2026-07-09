@@ -238,33 +238,6 @@ a.btn-primary:active {
   height: 0;
 }
 
-/* Landing readability fixes for both themes. */
-.tapiz-landing-shell {
-  background:
-    radial-gradient(circle at 16% 0%, color-mix(in srgb, var(--color-primary-300) 16%, transparent), transparent 32rem),
-    radial-gradient(circle at 86% 4%, color-mix(in srgb, var(--color-signal-400) 10%, transparent), transparent 28rem),
-    var(--color-ink-000);
-  color: var(--color-txt-1);
-}
-
-.tapiz-landing-shell :is(h1, h2, h3, h4, .tapiz-heading) {
-  color: var(--color-txt-1) !important;
-}
-
-.tapiz-landing-shell p,
-.tapiz-landing-shell .tapiz-description {
-  color: var(--color-txt-2);
-}
-
-.tapiz-landing-nav a {
-  color: inherit;
-}
-
-.tapiz-landing-shell .tapiz-hero,
-.tapiz-landing-shell [class*="hero"] {
-  color: var(--color-txt-1);
-}
-
 /* Sidebar brand title should stay readable on light theme. */
 html:not(.dark) aside .font-display,
 html:not(.dark) aside [class*="DesktopSidebarBrand"] {
@@ -279,44 +252,6 @@ html:not(.dark) aside [class*="DesktopSidebarBrand"] {
 html.dark {
   --tapiz-shadow-brutal: 4px 4px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
   --tapiz-shadow-brutal-lg: 8px 8px 0 color-mix(in srgb, var(--color-primary-300) 46%, var(--color-border-hi));
-}
-
-/* Additional UI polish after landing refresh */
-.tapiz-landing-shell {
-  background:
-    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-primary-300) 14%, transparent), transparent 30rem),
-    radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--color-signal-400) 10%, transparent), transparent 28rem),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-ink-100) 38%, transparent), transparent 14rem),
-    var(--color-ink-000);
-}
-
-html:not(.dark) .tapiz-landing-shell {
-  background:
-    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--color-primary-300) 12%, white), transparent 28rem),
-    radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--color-signal-400) 8%, white), transparent 24rem),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-primary-300) 4%, white), white 14rem),
-    white;
-}
-
-.tapiz-landing-nav {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
-}
-
-.tapiz-landing-shell .kicker {
-  color: var(--color-primary-300);
-}
-
-.tapiz-landing-shell table th {
-  color: var(--color-txt-1);
-}
-
-.tapiz-landing-shell table td {
-  vertical-align: top;
-}
-
-.tapiz-landing-shell .tapiz-button,
-.tapiz-landing-shell .btn-primary {
-  box-shadow: var(--tapiz-shadow-brutal);
 }
 
 .skeleton,
@@ -467,83 +402,4 @@ html.dark textarea[class*="bg-white"] {
 
 html {
   scroll-behavior: smooth;
-}
-
-.tapiz-faq-plus {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.25rem;
-  transition: transform 220ms ease, color 220ms ease;
-}
-
-.tapiz-faq-plus.is-open {
-  transform: rotate(45deg);
-  color: var(--color-primary-300);
-}
-
-.tapiz-faq-answer {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 260ms ease, opacity 220ms ease;
-}
-
-.tapiz-faq-answer.is-open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.tapiz-back-to-top {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 45;
-  display: grid;
-  height: 3rem;
-  width: 3rem;
-  place-items: center;
-  border: 1px solid var(--color-border-hi);
-  background: color-mix(in srgb, var(--color-ink-100) 82%, transparent);
-  color: var(--color-txt-1);
-  box-shadow: var(--tapiz-shadow-brutal);
-  opacity: 0;
-  transform: translateY(0.75rem);
-  pointer-events: none;
-  transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
-  backdrop-filter: blur(12px);
-}
-
-.tapiz-back-to-top.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.tapiz-back-to-top:hover {
-  border-color: var(--color-primary-300);
-}
-
-.tapiz-step-card,
-.tapiz-faq-item {
-  transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
-}
-
-.tapiz-step-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-border-hi);
-}
-
-/* Landing v6 shared control sizing. */
-.tapiz-back-to-top {
-  width: 2.35rem !important;
-  height: 2.35rem !important;
-  right: 1.15rem !important;
-  bottom: 1.15rem !important;
-  box-shadow: 3px 3px 0 color-mix(in srgb, var(--color-primary-300) 34%, var(--color-border-hi)) !important;
-}
-
-.tapiz-back-to-top svg {
-  width: 0.85rem !important;
-  height: 0.85rem !important;
 }
