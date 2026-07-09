@@ -85,22 +85,8 @@ html.dark {
 
 /* The theme-switching transition guard now ships in @tapizlabs/ui >= 0.2.4 (theme.css). */
 
-/* Softer information banners. The previous border was too bright in dark mode and too weak in light mode. */
-.app-info-banner,
-[class*="InfoBanner"],
-:where(.tapiz-info-banner) {
-  border-color: color-mix(in srgb, var(--color-primary-300) 42%, var(--color-border)) !important;
-  background: color-mix(in srgb, var(--color-primary-300) 7%, var(--color-ink-100)) !important;
-  color: var(--color-primary-300) !important;
-}
-
-html:not(.dark) .app-info-banner,
-html:not(.dark) [class*="InfoBanner"],
-html:not(.dark) :where(.tapiz-info-banner) {
-  border-color: color-mix(in srgb, var(--color-primary-600, #654aa8) 36%, var(--color-border-hi)) !important;
-  background: color-mix(in srgb, var(--color-primary-300) 10%, white) !important;
-  color: var(--color-primary-700, #533c8c) !important;
-}
+/* 2.0: InfoBanner styling now lives in @tapizlabs/ui — the old app-level
+   !important color overrides are removed so the component's look applies. */
 
 .kicker {
   font-size: 11px;

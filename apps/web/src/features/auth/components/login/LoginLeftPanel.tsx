@@ -67,10 +67,10 @@ export default function LoginLeftPanel() {
 
       {/* Footer */}
       <div className="relative z-10 py-4 px-10 border-t border-border flex justify-between items-center animate-fade-in-up animate-delay-300">
-        <span className="font-mono text-[10px] tracking-[0.15em] text-txt-4">
+        <span className="text-[11px] font-semibold tracking-wide text-txt-3">
           {t("login.leftPanel.copyright")}
         </span>
-        <span className="flex items-center gap-2 font-mono text-[10px] text-txt-4">
+        <span className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-txt-3">
           <span className="w-1.5 h-1.5 bg-good rounded-full animate-pulse" />
           {t("login.leftPanel.status")}
         </span>
