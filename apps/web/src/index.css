@@ -8,6 +8,10 @@
 @import "./features/landing/styles/effects.css";
 
 @source "./**/*.{ts,tsx}";
+/* Design-system components carry their own Tailwind classes (rounded-md,
+   rounded-full, …) — scan the built package too so those utilities are
+   actually generated, not only the ones that happen to appear in src/. */
+@source "../../../node_modules/@tapizlabs/ui/dist/index.js";
 
 /* Theme is toggled via the `dark` class on <html> (see theme.css token swaps),
    so bind Tailwind's `dark:` variant to that class instead of the OS preference. */
