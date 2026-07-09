@@ -1,24 +1,19 @@
 import {
-  ComparisonSection,
-  CTA,
-  FAQ,
-  ModulesSection,
-  OperationsSection,
-  ProductSection,
-  WorkflowSection,
+  CTASection,
+  EcosystemSection,
+  FAQSection,
+  FeaturesSection,
+  TrustSection,
 } from "./sections";
 
 export function LandingSectionsStack() {
   return (
     <>
-      <OperationsSection />
-      <ProductSection />
-      <WorkflowSection />
-      <ModulesSection />
-      <ComparisonSection />
-      {/* <PricingSection /> */}
-      <FAQ />
-      <CTA />
+      <TrustSection />
+      <FeaturesSection />
+      <EcosystemSection />
+      <FAQSection />
+      <CTASection />
     </>
   );
 }

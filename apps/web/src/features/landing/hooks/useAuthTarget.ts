@@ -1,5 +1,6 @@
 import { useAuth } from "../../auth";
 import { useNamespace } from "../../../i18n/useNamespace";
+import { roleHome } from "../../../utils/roleHome";
 
 type AuthTarget = {
   primaryHref: string;
@@ -11,7 +12,7 @@ type AuthTarget = {
 export function useAuthTarget(): AuthTarget {
   const { t } = useNamespace("landing");
   const { user, isAuthenticated } = useAuth();
-  const dashboardHref = user?.role === "assistant" ? "/assistant" : "/dashboard";
+  const dashboardHref = roleHome(user?.role);
 
   return {
     primaryHref: isAuthenticated ? dashboardHref : "/register",

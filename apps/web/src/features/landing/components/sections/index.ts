@@ -1,8 +1,6 @@
-export { ComparisonSection } from "./ComparisonSection";
-export { CTA } from "./CTA";
-export { FAQ } from "./FAQ";
-export { ModulesSection } from "./ModulesSection";
-export { OperationsSection } from "./OperationsSection";
-export { PricingSection } from "./PricingSection";
-export { ProductSection } from "./ProductSection";
-export { WorkflowSection } from "./WorkflowSection";
+export { StatsSection } from "./StatsSection";
+export { TrustSection } from "./TrustSection";
+export { EcosystemSection } from "./EcosystemSection";
+export { FeaturesSection } from "./FeaturesSection";
+export { FAQSection } from "./FAQSection";
+export { CTASection } from "./CTASection";

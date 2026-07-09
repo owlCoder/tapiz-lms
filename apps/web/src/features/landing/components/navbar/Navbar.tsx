@@ -1,66 +1,92 @@
-import { Fragment } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Book, CheckSquare, CreditCard, HelpCircle, LandingNavbarShell, Layers } from "@tapizlabs/ui";
+import { ArrowRight, ChevronDown } from "@tapizlabs/ui";
 import { useAuth } from "../../../auth";
-import { useTheme } from "../../../../shared/hooks/useTheme";
 import { LanguageSwitcher } from "../../../../shared/components/ui/LanguageSwitcher";
 import { useNamespace } from "../../../../i18n/useNamespace";
 import { Brand } from "../primitives/Brand";
 import { LandingButton } from "../primitives/LandingButton";
-import { titleCaseFirst } from "../primitives/landingUtils";
 import { useAuthTarget } from "../../hooks/useAuthTarget";
+import { useMegaMenu } from "../../hooks/useMegaMenu";
+import { MegaMenu, type MegaMenuVariant } from "./MegaMenu";
+import { NavThemeToggle } from "./NavThemeToggle";
+import { MobileNavDrawer } from "./MobileNavDrawer";
+
+type DropdownItem = { id: string; label: string; variant: MegaMenuVariant };
 
 export function Navbar() {
   const { t } = useNamespace("landing");
-  const { theme, setTheme } = useTheme();
   const { isAuthenticated } = useAuth();
   const authTarget = useAuthTarget();
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const megaMenu = useMegaMenu(wrapperRef);
 
-  const navItems = [
-    { label: t("navbar.product"), href: "#product", icon: <Layers size={16} /> },
-    { label: t("navbar.features", { defaultValue: titleCaseFirst(t("features.kicker").replace(/^\/\/\s*/, "")) }), href: "#features", icon: <CheckSquare size={16} /> },
-    { label: t("navbar.docs"), href: "#modules", icon: <Book size={16} /> },
-    { label: t("navbar.pricing"), href: "#pricing", icon: <CreditCard size={16} /> },
-    { label: t("navbar.faq"), href: "#faq", icon: <HelpCircle size={16} /> },
+  const dropdowns: DropdownItem[] = [
+    { id: "products", label: t("navbar.products"), variant: "products" },
+    { id: "solutions", label: t("navbar.solutions"), variant: "solutions" },
   ];
 
-  const handleThemeToggle = () => {
-    const root = document.documentElement;
-    root.classList.add("tapiz-theme-silent");
-    setTheme(theme === "dark" ? "light" : "dark");
-    window.setTimeout(() => root.classList.remove("tapiz-theme-silent"), 180);
-  };
+  const flatItems = [
+    { label: t("navbar.features"), href: "#features" },
+    { label: t("navbar.faq"), href: "#faq" },
+  ];
 
   return (
-    <LandingNavbarShell
-      ariaNavLabel="Landing navigation"
-      brand={<Brand />}
-      containerClassName="lp-container"
-      closeMenuLabel="Close menu"
-      desktopActions={(
-        <Fragment>
-          {!isAuthenticated ? <Link to="/login" className="lp-login-link gap-2">{t("navbar.login")}<ArrowRight size={15} /></Link> : null}
-          <LandingButton href={authTarget.primaryHref} className="lp-nav-primary">{authTarget.primaryLabel}</LandingButton>
-        </Fragment>
-      )}
-      desktopLanguageSwitcher={<LanguageSwitcher variant="full" />}
-      items={navItems}
-      menuLabel={t("navbar.menu")}
-      mobileActions={(
-        <Fragment>
-          {!isAuthenticated ? <LandingButton href="/login" variant="secondary">{t("navbar.login")}</LandingButton> : null}
-          <LandingButton href={authTarget.primaryHref}>{authTarget.primaryLabel}</LandingButton>
-        </Fragment>
-      )}
-      mobileDialogLabel={t("navbar.menu")}
-      mobileLanguageSwitcher={<LanguageSwitcher variant="full" />}
-      mobileNavLabel="Mobile landing navigation"
-      onThemeToggle={handleThemeToggle}
-      theme={theme}
-      themeLabels={{
-        dark: "Switch to dark theme",
-        light: "Switch to light theme",
-      }}
-    />
+    <header className="lp-header">
+      <div className="lp-container lp-nav-shell" ref={wrapperRef}>
+        <Brand />
+
+        <nav aria-label={t("navbar.menu")} className="lp-nav-links">
+          {dropdowns.map((item) => {
+            const isOpen = megaMenu.activeMenu === item.id;
+            const panelId = `lp-mega-panel-${item.id}`;
+            return (
+              <div key={item.id} className="lp-nav-dropdown">
+                <button
+                  type="button"
+                  ref={(node) => megaMenu.registerTrigger(item.id, node)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => megaMenu.toggle(item.id)}
+                  onMouseEnter={() => megaMenu.scheduleOpen(item.id)}
+                  onMouseLeave={() => megaMenu.scheduleClose()}
+                  className={`lp-nav-link lp-nav-trigger ${isOpen ? "is-open" : ""}`}
+                >
+                  <span>{item.label}</span>
+                  <ChevronDown size={14} />
+                </button>
+
+                {isOpen && (
+                  <div
+                    onMouseEnter={() => megaMenu.open(item.id)}
+                    onMouseLeave={() => megaMenu.scheduleClose()}
+                  >
+                    <MegaMenu id={panelId} variant={item.variant} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {flatItems.map((item) => (
+            item.href.startsWith("#")
+              ? <a key={item.href} href={item.href} className="lp-nav-link">{item.label}</a>
+              : <Link key={item.href} to={item.href} className="lp-nav-link">{item.label}</Link>
+          ))}
+        </nav>
+
+        <div className="lp-nav-actions">
+          <LanguageSwitcher variant="full" />
+          <NavThemeToggle label={t("navbar.toggleTheme")} />
+          <div className="lp-nav-desktop-actions">
+            {!isAuthenticated && (
+              <Link to="/login" className="lp-login-link gap-2">{t("navbar.login")}<ArrowRight size={15} /></Link>
+            )}
+            <LandingButton href={authTarget.primaryHref} className="lp-nav-primary">{authTarget.primaryLabel}</LandingButton>
+          </div>
+          <MobileNavDrawer items={flatItems} />
+        </div>
+      </div>
+    </header>
   );
 }
