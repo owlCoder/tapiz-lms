@@ -185,6 +185,23 @@
       "noActiveQRsHint": "Kreirajte novi kod"
     }
   },
+  "scanStudents": {
+    "page": {
+      "title": "Skeniraj studente",
+      "subtitle": "Skenirajte lične QR kodove studenata za evidenciju prisustva",
+      "info": "Izaberite predmet i termin, a zatim kamerom skenirajte \"Moj QR\" kod svakog studenta. Prisustvo se evidentira odmah — već evidentirani studenti se prijavljuju kao duplikati.",
+      "sessionLabel": "Termin",
+      "startBtn": "Pokreni skeniranje",
+      "stopBtn": "Zaustavi",
+      "noSessions": "Još nema termina za ovaj predmet — prvo ga kreirajte na strani QR Kod.",
+      "cameraIdle": "Kamera nije aktivna",
+      "cameraError": "Nije moguće pristupiti kameri",
+      "feedTitle": "Skenirano",
+      "feedEmpty": "Još nema skeniranja.",
+      "scannedCount": "{{count}} evidentirano"
+    },
+    "scanFailed": "Skeniranje nije uspelo. Pokušajte ponovo."
+  },
   "sessionTypes": {
     "Predavanja": "Predavanja",
     "Računarske vežbe": "Računarske vežbe",

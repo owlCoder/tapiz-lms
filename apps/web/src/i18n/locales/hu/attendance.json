@@ -182,6 +182,23 @@
       "noActiveQRsHint": "Hozzon létre új kódot"
     }
   },
+  "scanStudents": {
+    "page": {
+      "title": "Hallgatók beolvasása",
+      "subtitle": "Olvassa be a hallgatók személyes QR-kódjait a jelenlét rögzítéséhez",
+      "info": "Válassza ki a tantárgyat és az alkalmat, majd olvassa be a kamerával minden hallgató \"Saját QR\" kódját. A jelenlét azonnal rögzül — a már rögzített hallgatók duplikátumként jelennek meg.",
+      "sessionLabel": "Alkalom",
+      "startBtn": "Beolvasás indítása",
+      "stopBtn": "Leállítás",
+      "noSessions": "Ehhez a tantárgyhoz még nincs alkalom — először hozza létre a QR-kód oldalon.",
+      "cameraIdle": "A kamera nem aktív",
+      "cameraError": "Nem sikerült hozzáférni a kamerához",
+      "feedTitle": "Beolvasva",
+      "feedEmpty": "Még nincs beolvasás.",
+      "scannedCount": "{{count}} rögzítve"
+    },
+    "scanFailed": "A beolvasás nem sikerült. Próbálja újra."
+  },
   "sessionTypes": {
     "Predavanja": "Előadások",
     "Računarske vežbe": "Számítógépes gyakorlat",

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.InsertChartOutlined
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.WifiTethering
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
@@ -58,6 +59,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import rs.tapizlabs.lms.ui.home.OverviewCard
 import rs.tapizlabs.lms.ui.components.GlassButton
+import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.SectionHeader
@@ -72,6 +74,7 @@ import rs.tapizlabs.lms.ui.i18n.LocalStrings
 @Composable
 fun AttendanceScreen(
     onScan: () -> Unit,
+    onMyQr: () -> Unit,
     vm: AttendanceOverviewViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -132,7 +135,7 @@ fun AttendanceScreen(
                 label = "attendanceTab",
             ) { current ->
                 when (current) {
-                    AttendanceTab.Skener -> ScanHero(onScan = onScan)
+                    AttendanceTab.Skener -> ScanHero(onScan = onScan, onMyQr = onMyQr)
                     AttendanceTab.Pregled -> Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         SectionHeader(strings.attendanceSectionDetails, Icons.Outlined.InsertChartOutlined)
                         // Warning sits inside the Detalji section, above the donut.
@@ -173,7 +176,7 @@ private data class ScanStep(val icon: ImageVector, val label: String)
  * Uperi na kod → Zabeleženo" (each step lights up in turn), then the scan CTA.
  */
 @Composable
-private fun ScanHero(onScan: () -> Unit) {
+private fun ScanHero(onScan: () -> Unit, onMyQr: () -> Unit) {
     val c = AppColors
     val strings = LocalStrings.current
     val scanSteps = remember(strings) {
@@ -238,6 +241,9 @@ private fun ScanHero(onScan: () -> Unit) {
 
             Spacer(Modifier.height(20.dp))
             GlassButton(text = strings.attendanceOpenScannerAction, onClick = onScan, icon = Icons.Outlined.QrCodeScanner, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(10.dp))
+            // Reverse flow: the assistant scans the student's personal code instead.
+            GlassGhostButton(text = strings.myQrAction, onClick = onMyQr, icon = Icons.Outlined.QrCode2, modifier = Modifier.fillMaxWidth())
         }
     }
 

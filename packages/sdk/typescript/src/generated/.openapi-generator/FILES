@@ -82,8 +82,12 @@ docs/AttendanceMatrix200ResponseRowsInner.md
 docs/AttendanceMy200Response.md
 docs/AttendanceMy200ResponseAttendancesInner.md
 docs/AttendanceMy200ResponseAttendancesInnerSession.md
+docs/AttendanceMyQrToken200Response.md
 docs/AttendanceScan200Response.md
 docs/AttendanceScanRequest.md
+docs/AttendanceScanStudent200Response.md
+docs/AttendanceScanStudent200ResponseStudent.md
+docs/AttendanceScanStudentRequest.md
 docs/AttendanceStats200Response.md
 docs/AttendanceStats200ResponsePerSessionInner.md
 docs/AttendanceStats200ResponsePerStudentInner.md
@@ -475,10 +479,14 @@ model/attendance-manual-bulk-add-request.ts
 model/attendance-manual-bulk-add201-response.ts
 model/attendance-matrix200-response-rows-inner.ts
 model/attendance-matrix200-response.ts
+model/attendance-my-qr-token200-response.ts
 model/attendance-my200-response-attendances-inner-session.ts
 model/attendance-my200-response-attendances-inner.ts
 model/attendance-my200-response.ts
 model/attendance-scan-request.ts
+model/attendance-scan-student-request.ts
+model/attendance-scan-student200-response-student.ts
+model/attendance-scan-student200-response.ts
 model/attendance-scan200-response.ts
 model/attendance-stats200-response-per-session-inner.ts
 model/attendance-stats200-response-per-student-inner.ts

@@ -2,9 +2,16 @@ import { getValkeyClient } from "./valkeyClient";
 import { cacheKey } from "../../shared/cacheKey";
 
 const ENROLLMENT_TTL_S = 24 * 3600;
+// Session meta (subjectId/sessionNumber) is immutable for a session's lifetime — the TTL only
+// bounds Valkey memory, not correctness.
+const SESSION_META_TTL_S = 12 * 3600;
+const ASSISTANT_ACCESS_TTL_S = 6 * 3600;
 
 export const sessionScanKey = (sessionId: number) => cacheKey("session", "scan", sessionId);
 export const enrollmentSetKey = (subjectId: number) => cacheKey("enrollment", subjectId);
+export const sessionMetaKey = (sessionId: number) => cacheKey("session", "meta", sessionId);
+export const assistantAccessKey = (assistantId: number, subjectId: number) =>
+  cacheKey("subject", "assistant-access", subjectId, assistantId);
 
 export interface SessionScanCache {
   token: string;
@@ -33,6 +40,43 @@ export async function getSessionScanCache(sessionId: number): Promise<SessionSca
 
 export async function deleteSessionScanCache(sessionId: number): Promise<void> {
   try { await getValkeyClient().del(sessionScanKey(sessionId)); } catch { /* non-fatal */ }
+}
+
+export interface SessionMetaCache {
+  subjectId: number;
+  sessionNumber: number;
+}
+
+export async function setSessionMetaCache(sessionId: number, data: SessionMetaCache): Promise<void> {
+  await getValkeyClient().setex(sessionMetaKey(sessionId), SESSION_META_TTL_S, JSON.stringify(data));
+}
+
+export async function getSessionMetaCache(sessionId: number): Promise<SessionMetaCache | null> {
+  try {
+    const raw = await getValkeyClient().get(sessionMetaKey(sessionId));
+    if (!raw) return null;
+    return JSON.parse(raw) as SessionMetaCache;
+  } catch {
+    return null;
+  }
+}
+
+/** Positive-only cache of "assistant has access to subject" — misses always re-check the DB. */
+export async function isAssistantAccessCached(assistantId: number, subjectId: number): Promise<boolean> {
+  try {
+    return (await getValkeyClient().get(assistantAccessKey(assistantId, subjectId))) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export async function cacheAssistantAccess(assistantId: number, subjectId: number): Promise<void> {
+  await getValkeyClient().setex(assistantAccessKey(assistantId, subjectId), ASSISTANT_ACCESS_TTL_S, "1");
+}
+
+/** Throws on Valkey errors — callers use the failure to trigger their DB fallback. */
+export async function enrollmentCacheExists(subjectId: number): Promise<boolean> {
+  return (await getValkeyClient().exists(enrollmentSetKey(subjectId))) === 1;
 }
 
 export async function warmEnrollmentCache(subjectId: number, studentIds: number[]): Promise<void> {

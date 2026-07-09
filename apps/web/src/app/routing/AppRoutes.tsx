@@ -40,6 +40,7 @@ import {
   LoginPage,
   MailPage,
   MaterialsPage,
+  MyQrPage,
   OfficeHoursPage,
   NewsPage,
   NotFoundPage,
@@ -55,6 +56,7 @@ import {
   ReportsPage,
   ResetPasswordPage,
   ScanPage,
+  ScanStudentsPage,
   ScoreSheetsPage,
   SessionComparisonPage,
   SessionsPage,
@@ -127,6 +129,7 @@ export function AppRoutes() {
 
       <Route path="/dashboard" element={protectedElement("student", <StudentDashboard />)} />
       <Route path="/dashboard/scan" element={protectedElement("student", <ScanPage />)} />
+      <Route path="/dashboard/my-qr" element={protectedElement("student", <MyQrPage />)} />
       <Route path="/dashboard/grades" element={protectedElement("student", <GradesPage />)} />
       <Route path="/dashboard/calendar" element={protectedElement("student", <StudentCalendarPage />)} />
       <Route path="/dashboard/quiz/:quizId" element={protectedElement("student", <QuizAttemptPage />)} />
@@ -144,6 +147,7 @@ export function AppRoutes() {
       <Route path="/assistant/students/trend" element={protectedElement("assistant", <StudentTrendPage />)} />
       <Route path="/assistant/score-sheets" element={protectedElement("assistant", <ScoreSheetsPage />)} />
       <Route path="/assistant/qr" element={protectedElement("assistant", <QRPage />)} />
+      <Route path="/assistant/scan-students" element={protectedElement("assistant", <ScanStudentsPage />)} />
       <Route path="/assistant/forms" element={protectedElement("assistant", <FormsPage />)} />
       <Route path="/assistant/absences" element={protectedElement("assistant", <AbsencesReportPage />)} />
       <Route path="/assistant/reports" element={protectedElement("assistant", <ReportsPage />)} />

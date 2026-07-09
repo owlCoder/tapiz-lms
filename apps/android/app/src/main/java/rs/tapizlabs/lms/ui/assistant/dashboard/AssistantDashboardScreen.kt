@@ -530,17 +530,21 @@ private fun OverviewSection(overview: DashboardOverview) {
 private fun MiniStat(icon: ImageVector, label: String, value: Int, modifier: Modifier = Modifier) {
     val animated by animateIntAsState(targetValue = value, animationSpec = tween(700), label = "miniStat")
     GlassCard(modifier) {
-        Box {
-            // Oversized decorative doodle bleeding off the bottom-right corner — low-alpha,
-            // clipped to the card, well behind the Column content below it.
+        // fillMaxWidth matters: without it the Box wraps the Column and BottomEnd
+        // anchors to the *content*, not the card — the doodle floated mid-card.
+        Box(Modifier.fillMaxWidth()) {
+            // Decorative doodle in the bottom-right corner — the exact quick-action
+            // recipe (34dp, ~4dp/2dp bleed past the card edge). BottomEnd anchors to
+            // the *content* box, so the offset adds this card's 20dp contentPadding on
+            // top of the quick-action card's (16−12, 12−10) past-the-edge geometry.
             Icon(
                 icon,
                 contentDescription = null,
-                tint = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.16f else 0.08f),
+                tint = AppColors.primary.copy(alpha = if (AppColors.isDark) 0.20f else 0.10f),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .offset(x = 14.dp, y = 16.dp)
-                    .size(52.dp)
+                    .offset(x = 24.dp, y = 22.dp)
+                    .size(34.dp)
                     .rotate(-10f),
             )
             Column {

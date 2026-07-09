@@ -100,7 +100,9 @@ Class | Method | HTTP request | Description
 *AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** /attendance/manual-bulk | 
 *AttendanceApi* | [**attendanceMatrix**](docs/AttendanceApi.md#attendancematrix) | **GET** /attendance/matrix | 
 *AttendanceApi* | [**attendanceMy**](docs/AttendanceApi.md#attendancemy) | **GET** /attendance/my | 
+*AttendanceApi* | [**attendanceMyQrToken**](docs/AttendanceApi.md#attendancemyqrtoken) | **GET** /attendance/my-qr-token | 
 *AttendanceApi* | [**attendanceScan**](docs/AttendanceApi.md#attendancescan) | **POST** /attendance/scan | 
+*AttendanceApi* | [**attendanceScanStudent**](docs/AttendanceApi.md#attendancescanstudent) | **POST** /attendance/scan-student | 
 *AttendanceApi* | [**attendanceStats**](docs/AttendanceApi.md#attendancestats) | **GET** /attendance/stats | 
 *AttendanceApi* | [**attendanceStudentStats**](docs/AttendanceApi.md#attendancestudentstats) | **GET** /attendance/student-stats | 
 *AuditApi* | [**auditGetAll**](docs/AuditApi.md#auditgetall) | **GET** /audit | 
@@ -453,8 +455,12 @@ Class | Method | HTTP request | Description
  - [AttendanceMy200Response](docs/AttendanceMy200Response.md)
  - [AttendanceMy200ResponseAttendancesInner](docs/AttendanceMy200ResponseAttendancesInner.md)
  - [AttendanceMy200ResponseAttendancesInnerSession](docs/AttendanceMy200ResponseAttendancesInnerSession.md)
+ - [AttendanceMyQrToken200Response](docs/AttendanceMyQrToken200Response.md)
  - [AttendanceScan200Response](docs/AttendanceScan200Response.md)
  - [AttendanceScanRequest](docs/AttendanceScanRequest.md)
+ - [AttendanceScanStudent200Response](docs/AttendanceScanStudent200Response.md)
+ - [AttendanceScanStudent200ResponseStudent](docs/AttendanceScanStudent200ResponseStudent.md)
+ - [AttendanceScanStudentRequest](docs/AttendanceScanStudentRequest.md)
  - [AttendanceStats200Response](docs/AttendanceStats200Response.md)
  - [AttendanceStats200ResponsePerSessionInner](docs/AttendanceStats200ResponsePerSessionInner.md)
  - [AttendanceStats200ResponsePerStudentInner](docs/AttendanceStats200ResponsePerStudentInner.md)

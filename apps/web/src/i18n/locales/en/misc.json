@@ -14,6 +14,17 @@
       "scanFailed": "Scan failed. Please try again."
     }
   },
+  "myQr": {
+    "page": {
+      "title": "My QR code",
+      "subtitle": "Show this code to the assistant to record your attendance",
+      "info": "This is your personal QR code. The assistant scans it with their device to record your attendance — the code refreshes automatically and cannot be reused by others.",
+      "loadError": "Unable to load your QR code. Check your connection and try again.",
+      "refreshesIn": "Refreshes in {{seconds}}s",
+      "refreshing": "Refreshing…",
+      "hint": "Keep the screen bright and steady while the assistant scans."
+    }
+  },
   "status": {
     "label": "// system status",
     "loading": "Loading…",

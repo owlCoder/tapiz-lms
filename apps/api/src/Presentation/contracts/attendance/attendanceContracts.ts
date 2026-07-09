@@ -7,6 +7,7 @@ import {
   manualAttendanceBodySchema,
   manualBulkAttendanceBodySchema,
   scanAttendanceBodySchema,
+  scanStudentBodySchema,
   sessionIdParamSchema,
   subjectIdQuerySchema,
 } from "../../schemas/attendanceSchemas";
@@ -20,6 +21,8 @@ import {
   manualBulkAttendanceResultSchema,
   myAttendanceResponseSchema,
   scanResultSchema,
+  scanStudentResultSchema,
+  studentQrTokenResultSchema,
   studentStatsPageResultSchema,
 } from "./attendanceResponses";
 
@@ -62,7 +65,53 @@ export const myAttendanceContract = defineContract({
   },
 });
 
+/**
+ * "Moj QR" — a short-lived signed identity token the student renders as a personal QR code,
+ * for the assistant-scans-student flow (`attendanceScanStudent`). Pure JWT signing, no DB.
+ */
+export const myQrTokenContract = defineContract({
+  operationId: "attendanceMyQrToken",
+  tags: ["attendance"],
+  method: "get",
+  path: "/my-qr-token",
+  security: { type: "bearer", roles: ["student"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: {},
+  responses: {
+    200: { json: studentQrTokenResultSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
+
 // ── Assistant routes ──────────────────────────────────────────────────────────
+
+/**
+ * Assistant scans a student's personal "Moj QR" code (see `attendanceMyQrToken`) to record that
+ * student's attendance for a session — the complement of the student self-scan flow. 409 =
+ * already recorded (either flow), 400 = invalid/expired student QR, 404 = session not found.
+ */
+export const scanStudentContract = defineContract({
+  operationId: "attendanceScanStudent",
+  tags: ["attendance"],
+  method: "post",
+  path: "/scan-student",
+  security: { type: "bearer", roles: ["assistant"] },
+  requiredFeatures: [],
+  clientTargets: ["typescript", "android"],
+  request: { body: scanStudentBodySchema, contentType: "application/json" },
+  responses: {
+    200: { json: scanStudentResultSchema },
+    400: { json: errorEnvelopeSchema },
+    401: { json: errorEnvelopeSchema },
+    403: { json: errorEnvelopeSchema },
+    404: { json: errorEnvelopeSchema },
+    409: { json: errorEnvelopeSchema },
+    500: { json: errorEnvelopeSchema },
+  },
+});
 
 export const attendanceBySessionContract = defineContract({
   operationId: "attendanceBySession",
@@ -234,6 +283,8 @@ export const attendanceContractManifest = defineContractRouter({
   routes: [
     scanAttendanceContract,
     myAttendanceContract,
+    myQrTokenContract,
+    scanStudentContract,
     attendanceBySessionContract,
     allAttendanceContract,
     attendanceStatsContract,

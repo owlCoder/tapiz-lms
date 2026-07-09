@@ -17,12 +17,14 @@ import rs.tapizlabs.lms.data.model.QrSession
 import rs.tapizlabs.lms.data.model.SessionAttendanceCount
 import rs.tapizlabs.lms.data.model.StudentAttendanceCount
 import rs.tapizlabs.lms.data.model.StudentRef
+import rs.tapizlabs.lms.data.model.StudentScanResult
 import rs.tapizlabs.lms.data.remote.AssistantApi
 import rs.tapizlms.sdk.generated.apis.AttendanceApi
 import rs.tapizlms.sdk.generated.apis.SessionApi
 import rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInner
 import rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInnerStudent
 import rs.tapizlms.sdk.generated.models.AttendanceManualBulkAddRequest
+import rs.tapizlms.sdk.generated.models.AttendanceScanStudentRequest
 import rs.tapizlms.sdk.generated.models.AttendanceStats200Response
 import rs.tapizlms.sdk.generated.models.AttendanceStats200ResponsePerSessionInner
 import rs.tapizlms.sdk.generated.models.AttendanceStats200ResponsePerStudentInner
@@ -136,6 +138,29 @@ class AssistantAttendanceRepository @Inject constructor(
     suspend fun mark(subjectId: Int, sessionId: Int, studentId: Int): Outcome<Unit> =
         apiCall { api.markAttendance(ManualAttendanceRequest(subjectId, studentId, sessionId)) }.toUnit()
             .also { if (it is Outcome.Success) sessionAttendanceCache.invalidate(sessionId) }
+
+    /**
+     * Records attendance by scanning a student's personal "Moj QR" code (the raw QR
+     * payload is the signed student token; the backend verifies it). Live mutation,
+     * never cached; a success invalidates that session's attendance list.
+     */
+    suspend fun scanStudent(sessionId: Int, studentToken: String): Outcome<StudentScanResult> =
+        apiCall {
+            val response = attendanceApi.attendanceScanStudent(AttendanceScanStudentRequest(sessionId, studentToken))
+            if (!response.isSuccessful) throw HttpException(response)
+            val body = requireNotNull(response.body()) { "attendanceScanStudent: successful response with null body" }
+            StudentScanResult(
+                firstName = body.student.firstName,
+                lastName = body.student.lastName,
+                sessionNumber = body.sessionNumber,
+            )
+        }
+            .also {
+                if (it is Outcome.Success) {
+                    sessionAttendanceCache.invalidate(sessionId)
+                    offlineCache.invalidate("assistant:att:session:$sessionId")
+                }
+            }
 
     suspend fun markBulk(subjectId: Int, sessionId: Int, studentIds: List<Int>): Outcome<BulkAttendanceResponse> =
         apiCall {

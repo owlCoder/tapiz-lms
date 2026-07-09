@@ -66,6 +66,10 @@ internal fun applyEn3(s: Strings) {
         errorInvalidToken = "The link is invalid or has expired."
         errorAccessDenied = "You don't have access to this resource."
         errorNotFoundGeneric = "The requested item doesn't exist."
+        errorAttendanceDuplicate = "Attendance is already recorded for this session."
+        errorNotEnrolled = "The student isn't enrolled in this subject."
+        errorQrInvalid = "Invalid QR code."
+        errorQrExpired = "The QR code has expired — refresh it and try again."
         errorServerGeneric = "Server error. Please try again."
         errorRequestFailedFormat = { code -> "Request failed ($code)." }
 
@@ -207,7 +211,7 @@ internal fun applyEn3(s: Strings) {
 
         // ui/components/SessionLoadingScreen.kt
         sessionLoadingEyebrow = "Loading your content"
-        sessionLoadingTitle = "Everything will be ready in a few moments."
+        sessionLoadingTitle = "Just a moment more"
 
         // ui/auth/ChangePasswordScreen.kt / AuthViewModel.kt
         authEnterEmailPasswordError = "Enter your email and password."

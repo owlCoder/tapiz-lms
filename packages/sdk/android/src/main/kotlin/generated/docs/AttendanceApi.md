@@ -8,7 +8,9 @@ All URIs are relative to */api*
 | [**attendanceDelete**](AttendanceApi.md#attendanceDelete) | **DELETE** attendance/{id} |  |
 | [**attendanceManualBulkAdd**](AttendanceApi.md#attendanceManualBulkAdd) | **POST** attendance/manual-bulk |  |
 | [**attendanceMy**](AttendanceApi.md#attendanceMy) | **GET** attendance/my |  |
+| [**attendanceMyQrToken**](AttendanceApi.md#attendanceMyQrToken) | **GET** attendance/my-qr-token |  |
 | [**attendanceScan**](AttendanceApi.md#attendanceScan) | **POST** attendance/scan |  |
+| [**attendanceScanStudent**](AttendanceApi.md#attendanceScanStudent) | **POST** attendance/scan-student |  |
 | [**attendanceStats**](AttendanceApi.md#attendanceStats) | **GET** attendance/stats |  |
 
 
@@ -187,6 +189,43 @@ Configure bearerAuth:
 val apiClient = ApiClient()
 apiClient.setBearerToken("TOKEN")
 val webService = apiClient.createWebservice(AttendanceApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : AttendanceMyQrToken200Response = webService.attendanceMyQrToken()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AttendanceMyQrToken200Response**](AttendanceMyQrToken200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AttendanceApi::class.java)
 val attendanceScanRequest : AttendanceScanRequest =  // AttendanceScanRequest | 
 
 launch(Dispatchers.IO) {
@@ -202,6 +241,46 @@ launch(Dispatchers.IO) {
 ### Return type
 
 [**AttendanceScan200Response**](AttendanceScan200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+
+
+### Example
+```kotlin
+// Import classes:
+//import rs.tapizlms.sdk.generated.*
+//import rs.tapizlms.sdk.generated.infrastructure.*
+//import rs.tapizlms.sdk.generated.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AttendanceApi::class.java)
+val attendanceScanStudentRequest : AttendanceScanStudentRequest =  // AttendanceScanStudentRequest | 
+
+launch(Dispatchers.IO) {
+    val result : AttendanceScanStudent200Response = webService.attendanceScanStudent(attendanceScanStudentRequest)
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **attendanceScanStudentRequest** | [**AttendanceScanStudentRequest**](AttendanceScanStudentRequest.md)|  | |
+
+### Return type
+
+[**AttendanceScanStudent200Response**](AttendanceScanStudent200Response.md)
 
 ### Authorization
 

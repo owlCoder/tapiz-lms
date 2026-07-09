@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,6 +56,7 @@ import rs.tapizlabs.lms.ui.components.InlineSearchField
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
+import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
@@ -76,6 +78,7 @@ fun AssistantSubjectAttendanceScreen(
     val toast = LocalToast.current
     val strings = LocalStrings.current
     var generateOpen by remember { mutableStateOf(false) }
+    var scanSessionId by remember { mutableStateOf<Int?>(null) }
     var tab by remember { mutableStateOf(0) }   // 0 = active sessions, 1 = closed
     var query by remember { mutableStateOf("") }
 
@@ -83,12 +86,13 @@ fun AssistantSubjectAttendanceScreen(
     LaunchedEffect(state.message) { state.message?.let { toast.success(it); vm.consumeMessage() } }
 
     BackHandler(enabled = generateOpen) { generateOpen = false }
+    BackHandler(enabled = scanSessionId != null) { scanSessionId = null }
     BackHandler(enabled = state.activeQr != null) { vm.dismissQr() }
     BackHandler(enabled = state.sheetSessionId != null) { vm.closeManual() }
 
     // Frosted backdrop while any sheet (generate QR / QR display / manual
-    // attendance) is open — mirrors the command-palette overlay pattern.
-    val anySheetOpen = generateOpen || state.activeQr != null || state.sheetSessionId != null
+    // attendance / scan students) is open — mirrors the command-palette overlay pattern.
+    val anySheetOpen = generateOpen || scanSessionId != null || state.activeQr != null || state.sheetSessionId != null
 
     val backdropBlur by androidx.compose.animation.core.animateDpAsState(
         targetValue = if (anySheetOpen) 14.dp else 0.dp,
@@ -190,6 +194,7 @@ fun AssistantSubjectAttendanceScreen(
                             modifier = Modifier.animateItem(),
                             onShowQr = { vm.rotate(session.id) },
                             onManual = { vm.openManual(session.id) },
+                            onScanStudents = { scanSessionId = session.id },
                             onInvalidate = { vm.invalidate(session.id) },
                         )
                     }
@@ -225,6 +230,24 @@ fun AssistantSubjectAttendanceScreen(
         onToggle = vm::togglePresent,
         onMarkAll = vm::markAllPresent,
     )
+
+    // Continuous scan of students' personal "Moj QR" codes for one session —
+    // complements the projected session QR (e.g. a student with a dead camera).
+    val scanSession = state.sessions.firstOrNull { it.id == scanSessionId }
+    SheetOverlay(
+        visible = scanSessionId != null,
+        title = strings.assistantScanStudentsTitle,
+        subtitle = scanSession?.let { s ->
+            val typeLabel = s.sessionType.ifBlank { null }?.let { strings.sessionTypeLabel(it) }
+            listOfNotNull(typeLabel, strings.assistantSessionNumberFormat(s.sessionNumber)).joinToString(" · ")
+        },
+        // No reload needed on dismiss: each successful scan already invalidated that
+        // session's attendance cache, so the manual sheet re-fetches fresh data.
+        onDismiss = { scanSessionId = null },
+        heightFraction = null,  // wrap the compact scanner content
+    ) {
+        scanSessionId?.let { AssistantScanSheetContent(sessionId = it) }
+    }
 }
 
 @Composable
@@ -233,6 +256,7 @@ private fun SessionCard(
     busy: Boolean,
     onShowQr: () -> Unit,
     onManual: () -> Unit,
+    onScanStudents: () -> Unit,
     onInvalidate: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -263,9 +287,14 @@ private fun SessionCard(
                 else StatusChip(strings.assistantStatusClosed, ChipTone.Muted)
             }
 
+            // Manual entry + scan-students work for any session (the reverse-QR flow
+            // doesn't depend on a live projected QR); QR rotation/close are live-only.
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SmallAction(Icons.Outlined.EditNote, strings.assistantAttendanceAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onManual)
-                if (session.isLive) {
+                SmallAction(Icons.Outlined.QrCodeScanner, strings.assistantScanStudentsAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onScanStudents)
+            }
+            if (session.isLive) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SmallAction(Icons.Outlined.QrCode2, strings.assistantNewQrAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onShowQr)
                     SmallAction(Icons.Outlined.Close, strings.actionClose, AppColors.coral, Modifier.weight(1f), enabled = !busy, onClick = onInvalidate)
                 }

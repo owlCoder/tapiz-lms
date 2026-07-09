@@ -374,6 +374,18 @@ class Strings internal constructor() {
     lateinit var scanApproveLoginTitle: String
     lateinit var scanApproveLoginBody: String
     lateinit var scanApproveLoginAction: String
+    // "Moj QR" — the student's personal attendance QR sheet
+    lateinit var myQrAction: String
+    lateinit var myQrSheetTitle: String
+    lateinit var myQrSheetSubtitle: String
+    lateinit var myQrRefreshFormat: (Int) -> String
+    lateinit var myQrLoadError: String
+    lateinit var myQrHint: String
+    // Assistant — scan students' personal QR codes
+    lateinit var assistantScanStudentsAction: String
+    lateinit var assistantScanStudentsTitle: String
+    lateinit var assistantScanScannedCountFormat: (Int) -> String
+    lateinit var assistantScanEmptyHint: String
     // Attendance overview — errors
     lateinit var attendancePartiallyUnavailableError: String
     // Scores screen
@@ -676,6 +688,11 @@ class Strings internal constructor() {
     lateinit var errorInvalidToken: String
     lateinit var errorAccessDenied: String
     lateinit var errorNotFoundGeneric: String
+    // Attendance scan error codes (both self-scan and assistant scan-student)
+    lateinit var errorAttendanceDuplicate: String
+    lateinit var errorNotEnrolled: String
+    lateinit var errorQrInvalid: String
+    lateinit var errorQrExpired: String
     lateinit var errorServerGeneric: String
     lateinit var errorRequestFailedFormat: (Int) -> String
 

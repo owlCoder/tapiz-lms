@@ -236,8 +236,10 @@ private fun StatusIcon(icon: ImageVector, color: Color) {
     }
 }
 
+// Internal (not private): the assistant's scan-students sheet reuses the same
+// CameraX preview + QR analyzer wiring.
 @Composable
-private fun CameraPreview(onQr: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun CameraPreview(onQr: (String) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }

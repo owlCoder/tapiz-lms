@@ -12,6 +12,17 @@ export const attendanceService = {
     apiClient.post<{ message: string; sessionNumber: number; recordedAt: string }>(
       "/attendance/scan", { sessionId, token },
     ),
+  // "Moj QR": short-lived signed identity token the student renders as a personal QR code.
+  myQrToken: () =>
+    apiClient.get<{ token: string; expiresIn: number }>("/attendance/my-qr-token"),
+  // Assistant scans a student's personal QR to record that student's attendance.
+  scanStudent: (sessionId: number, studentToken: string) =>
+    apiClient.post<{
+      message: string;
+      sessionNumber: number;
+      recordedAt: string;
+      student: { id: number; firstName: string; lastName: string };
+    }>("/attendance/scan-student", { sessionId, studentToken }),
   getMy: (subjectId: number) =>
     apiClient.get<{ attendances: MyAttendance[]; totalSessions: number }>(
       `/attendance/my?subjectId=${subjectId}`,

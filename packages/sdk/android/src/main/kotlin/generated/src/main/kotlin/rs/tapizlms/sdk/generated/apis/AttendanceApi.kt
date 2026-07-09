@@ -11,8 +11,11 @@ import rs.tapizlms.sdk.generated.models.AttendanceBySession200ResponseInner
 import rs.tapizlms.sdk.generated.models.AttendanceManualBulkAdd201Response
 import rs.tapizlms.sdk.generated.models.AttendanceManualBulkAddRequest
 import rs.tapizlms.sdk.generated.models.AttendanceMy200Response
+import rs.tapizlms.sdk.generated.models.AttendanceMyQrToken200Response
 import rs.tapizlms.sdk.generated.models.AttendanceScan200Response
 import rs.tapizlms.sdk.generated.models.AttendanceScanRequest
+import rs.tapizlms.sdk.generated.models.AttendanceScanStudent200Response
+import rs.tapizlms.sdk.generated.models.AttendanceScanStudentRequest
 import rs.tapizlms.sdk.generated.models.AttendanceStats200Response
 import rs.tapizlms.sdk.generated.models.AuthRegister400Response
 import rs.tapizlms.sdk.generated.models.NotificationMarkAllRead200Response
@@ -90,6 +93,21 @@ interface AttendanceApi {
     suspend fun attendanceMy(@Query("subjectId") subjectId: kotlin.Int): Response<AttendanceMy200Response>
 
     /**
+     * GET attendance/my-qr-token
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 401: Error
+     *  - 403: Error
+     *  - 500: Error
+     *
+     * @return [AttendanceMyQrToken200Response]
+     */
+    @GET("attendance/my-qr-token")
+    suspend fun attendanceMyQrToken(): Response<AttendanceMyQrToken200Response>
+
+    /**
      * POST attendance/scan
      * 
      * 
@@ -106,6 +124,25 @@ interface AttendanceApi {
      */
     @POST("attendance/scan")
     suspend fun attendanceScan(@Body attendanceScanRequest: AttendanceScanRequest): Response<AttendanceScan200Response>
+
+    /**
+     * POST attendance/scan-student
+     * 
+     * 
+     * Responses:
+     *  - 200: Success
+     *  - 400: Error
+     *  - 401: Error
+     *  - 403: Error
+     *  - 404: Error
+     *  - 409: Error
+     *  - 500: Error
+     *
+     * @param attendanceScanStudentRequest 
+     * @return [AttendanceScanStudent200Response]
+     */
+    @POST("attendance/scan-student")
+    suspend fun attendanceScanStudent(@Body attendanceScanStudentRequest: AttendanceScanStudentRequest): Response<AttendanceScanStudent200Response>
 
     /**
      * GET attendance/stats

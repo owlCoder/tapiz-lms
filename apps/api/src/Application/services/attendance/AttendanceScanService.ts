@@ -2,10 +2,15 @@ import type { IAttendanceBaseRepository } from "../../../Domain/repositories/att
 import type { IEnrollmentChecker } from "../../../Domain/repositories/student_subject/IEnrollmentChecker";
 import type { ISessionBaseRepository } from "../../../Domain/repositories/session/ISessionBaseRepository";
 import type { IStudentBaseRepository } from "../../../Domain/repositories/student/IStudentBaseRepository";
+import type { ISubjectAssistantBaseRepository } from "../../../Domain/repositories/subject_assistant/ISubjectAssistantBaseRepository";
+import type { ISubjectEnrollmentRepository } from "../../../Domain/repositories/subject/ISubjectEnrollmentRepository";
 import type { ScanQRDto } from "../../../Domain/dto/attendance/ScanQRDto";
 import type { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
+import type { ScanStudentQRDto } from "../../../Domain/dto/attendance/ScanStudentQRDto";
+import type { ScannedStudent, ScanStudentResult } from "../../../Domain/dto/attendance/ScanStudentResult";
 import type { ILogger } from "../../../Domain/ports/ILogger";
 import {
+  atomicAssistantScan,
   atomicScan,
   FLUSH_THRESHOLD,
   flushForSession,
@@ -14,14 +19,20 @@ import {
 } from "../../../Infrastructure/cache/attendanceBuffer";
 import {
   addEnrolledStudent,
+  cacheAssistantAccess,
+  enrollmentCacheExists,
   enrollmentSetKey,
+  getSessionMetaCache,
   getSessionScanCache,
+  isAssistantAccessCached,
   isEnrolledCached,
   sessionScanKey,
+  setSessionMetaCache,
   setSessionScanCache,
+  warmEnrollmentCache,
 } from "../../../Infrastructure/cache/scanCache";
 import type { Result } from "../../../shared/result";
-import { Err, ErrCode } from "../../../shared/result";
+import { Err, ErrCode, Ok } from "../../../shared/result";
 import { ErrorCode, StatusByCode, MessageCode } from "../../../shared/errorCode";
 import {
   duplicateAttendance,
@@ -29,7 +40,9 @@ import {
   invalidQr,
   notEnrolled,
   successScan,
+  successStudentScan,
 } from "./attendanceShared";
+import { verifyStudentQrToken } from "./studentQrToken";
 
 export class AttendanceScanService {
   constructor(
@@ -38,6 +51,8 @@ export class AttendanceScanService {
     private readonly sessionRepo: ISessionBaseRepository,
     private readonly studentRepo: IStudentBaseRepository,
     private readonly logger: ILogger,
+    private readonly subjectAssistantRepo: ISubjectAssistantBaseRepository,
+    private readonly subjectEnrollmentRepo: ISubjectEnrollmentRepository,
   ) {}
 
   async scan(studentId: number, dto: ScanQRDto): Promise<Result<ScanResult>> {
@@ -147,6 +162,128 @@ export class AttendanceScanService {
     const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionFallback.value);
     if (!saveResult.ok) return saveResult;
     return successScan(sessionFallback.value.sessionNumber, saveResult.value.recordedAt);
+  }
+
+  /**
+   * Assistant scans a student's personal "Moj QR" code to record that student's attendance.
+   * Complements (does not replace) the student self-scan above: both flows share the same
+   * Valkey pending buffer + dedup keys, so a student can never be recorded twice regardless
+   * of which flow runs first, and the DB insert stays `ON CONFLICT DO NOTHING` on flush.
+   */
+  async scanStudent(assistantId: number, dto: ScanStudentQRDto): Promise<Result<ScanStudentResult>> {
+    const verified = verifyStudentQrToken(dto.studentToken);
+    if (!verified.ok) return verified.reason === "expired" ? expiredQr() : invalidQr();
+    const student: ScannedStudent = {
+      id: verified.claims.studentId,
+      firstName: verified.claims.firstName,
+      lastName: verified.claims.lastName,
+    };
+
+    const metaResult = await this.resolveSessionMeta(dto.sessionId);
+    if (!metaResult.ok) return metaResult;
+    const { subjectId, sessionNumber } = metaResult.value;
+
+    const accessResult = await this.ensureAssistantAccessCached(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+
+    const recordedAt = new Date().toISOString();
+    const entry = {
+      sessionId: dto.sessionId,
+      studentId: student.id,
+      tokenAtScan: `assistant:${assistantId}`,
+      recordedAt,
+    };
+
+    try {
+      const enrollmentReady = await this.ensureEnrollmentWarm(subjectId);
+      if (!enrollmentReady) {
+        const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(student.id, subjectId);
+        if (!enrolledResult.ok) return enrolledResult;
+        if (!enrolledResult.value) return notEnrolled();
+      }
+      const result = await atomicAssistantScan({
+        entry,
+        enrollmentKey: enrollmentSetKey(subjectId),
+        enforceEnrollment: enrollmentReady,
+      });
+      if (result === "not_enrolled") return notEnrolled();
+      if (result === "duplicate") return duplicateAttendance();
+      // Fire-and-forget launched before the response; a missed threshold flush is non-critical —
+      // the external cron flush is the authoritative trigger (see attendanceFlush.ts).
+      pendingCountForSession(dto.sessionId)
+        .then((count) => { if (count >= FLUSH_THRESHOLD) flushForSession(dto.sessionId).catch(() => {}); })
+        .catch(() => {});
+      return successStudentScan(sessionNumber, new Date(), student);
+    } catch (e) {
+      this.logger.warn("[AttendanceScanService.scanStudent] Valkey unavailable, falling back to DB path", {
+        sessionId: dto.sessionId,
+        assistantId,
+        studentId: student.id,
+        error: e,
+      });
+    }
+
+    // DB fallback — same shape as the self-scan fallback below.
+    const enrolledResult = await this.enrollmentChecker.isStudentEnrolled(student.id, subjectId);
+    if (!enrolledResult.ok) return enrolledResult;
+    if (!enrolledResult.value) return notEnrolled();
+
+    const existingResult = await this.attendanceBaseRepo.findByStudentAndSession(student.id, dto.sessionId);
+    if (!existingResult.ok) return existingResult;
+    if (existingResult.value) return duplicateAttendance();
+
+    const studentResult = await this.studentRepo.findByIdFull(student.id);
+    if (!studentResult.ok) return studentResult;
+    const sessionResult = await this.sessionRepo.findById(dto.sessionId);
+    if (!sessionResult.ok) return sessionResult;
+    if (!sessionResult.value) return ErrCode(MessageCode.SLOT_NOT_FOUND);
+
+    const saveResult = await this.attendanceBaseRepo.save(studentResult.value, sessionResult.value);
+    if (!saveResult.ok) return saveResult;
+    return successStudentScan(sessionResult.value.sessionNumber, saveResult.value.recordedAt, student);
+  }
+
+  /**
+   * subjectId/sessionNumber for a session, cheap on repeat scans: the rolling-QR scan cache when
+   * the projector is live, otherwise a dedicated meta key warmed from the DB once per session.
+   */
+  private async resolveSessionMeta(sessionId: number): Promise<Result<{ subjectId: number; sessionNumber: number }>> {
+    const cachedScan = await getSessionScanCache(sessionId).catch(() => null);
+    if (cachedScan) return Ok({ subjectId: cachedScan.subjectId, sessionNumber: cachedScan.sessionNumber });
+
+    const cachedMeta = await getSessionMetaCache(sessionId);
+    if (cachedMeta) return Ok(cachedMeta);
+
+    const sessionResult = await this.sessionRepo.findById(sessionId);
+    if (!sessionResult.ok) return sessionResult;
+    const session = sessionResult.value;
+    if (!session || session.subject?.id === undefined) return ErrCode(MessageCode.SLOT_NOT_FOUND);
+
+    const meta = { subjectId: session.subject.id, sessionNumber: session.sessionNumber };
+    setSessionMetaCache(sessionId, meta).catch(() => {});
+    return Ok(meta);
+  }
+
+  private async ensureAssistantAccessCached(assistantId: number, subjectId: number): Promise<Result<void>> {
+    if (await isAssistantAccessCached(assistantId, subjectId)) return Ok(undefined);
+    const accessResult = await this.subjectAssistantRepo.hasAccess(assistantId, subjectId);
+    if (!accessResult.ok) return accessResult;
+    if (!accessResult.value) return ErrCode(MessageCode.SUBJECT_ACCESS_DENIED);
+    cacheAssistantAccess(assistantId, subjectId).catch(() => {});
+    return Ok(undefined);
+  }
+
+  /**
+   * True when the enrollment set exists (warming it from the DB if needed) so the Lua script can
+   * enforce it; false when warming failed and the caller must DB-check enrollment itself.
+   * Throws only on Valkey errors — that triggers the caller's full DB fallback.
+   */
+  private async ensureEnrollmentWarm(subjectId: number): Promise<boolean> {
+    if (await enrollmentCacheExists(subjectId)) return true;
+    const studentsResult = await this.subjectEnrollmentRepo.findSubjectStudents(subjectId);
+    if (!studentsResult.ok) return false;
+    await warmEnrollmentCache(subjectId, studentsResult.value.map((ss) => ss.student.id));
+    return true;
   }
 
   private handleAtomicResult(result: string, sessionNumber: number): Result<ScanResult> {

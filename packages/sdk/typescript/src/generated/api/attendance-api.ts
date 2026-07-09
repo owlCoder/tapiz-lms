@@ -38,9 +38,15 @@ import type { AttendanceMatrix200Response } from '../model';
 // @ts-ignore
 import type { AttendanceMy200Response } from '../model';
 // @ts-ignore
+import type { AttendanceMyQrToken200Response } from '../model';
+// @ts-ignore
 import type { AttendanceScan200Response } from '../model';
 // @ts-ignore
 import type { AttendanceScanRequest } from '../model';
+// @ts-ignore
+import type { AttendanceScanStudent200Response } from '../model';
+// @ts-ignore
+import type { AttendanceScanStudentRequest } from '../model';
 // @ts-ignore
 import type { AttendanceStats200Response } from '../model';
 // @ts-ignore
@@ -343,6 +349,39 @@ export const AttendanceApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceMyQrToken: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/attendance/my-qr-token`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {AttendanceScanRequest} attendanceScanRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -373,6 +412,44 @@ export const AttendanceApiAxiosParamCreator = function (configuration?: Configur
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(attendanceScanRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {AttendanceScanStudentRequest} attendanceScanStudentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceScanStudent: async (attendanceScanStudentRequest: AttendanceScanStudentRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'attendanceScanStudentRequest' is not null or undefined
+            assertParamExists('attendanceScanStudent', 'attendanceScanStudentRequest', attendanceScanStudentRequest)
+            const localVarPath = `/attendance/scan-student`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(attendanceScanStudentRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -587,6 +664,17 @@ export const AttendanceApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async attendanceMyQrToken(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttendanceMyQrToken200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceMyQrToken(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceMyQrToken']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {AttendanceScanRequest} attendanceScanRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -595,6 +683,18 @@ export const AttendanceApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceScan(attendanceScanRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceScan']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {AttendanceScanStudentRequest} attendanceScanStudentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async attendanceScanStudent(attendanceScanStudentRequest: AttendanceScanStudentRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AttendanceScanStudent200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.attendanceScanStudent(attendanceScanStudentRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AttendanceApi.attendanceScanStudent']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -704,12 +804,29 @@ export const AttendanceApiFactory = function (configuration?: Configuration, bas
         },
         /**
          * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceMyQrToken(options?: RawAxiosRequestConfig): AxiosPromise<AttendanceMyQrToken200Response> {
+            return localVarFp.attendanceMyQrToken(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {AttendanceScanRequest} attendanceScanRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         attendanceScan(attendanceScanRequest: AttendanceScanRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceScan200Response> {
             return localVarFp.attendanceScan(attendanceScanRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {AttendanceScanStudentRequest} attendanceScanStudentRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        attendanceScanStudent(attendanceScanStudentRequest: AttendanceScanStudentRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceScanStudent200Response> {
+            return localVarFp.attendanceScanStudent(attendanceScanStudentRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -803,11 +920,26 @@ export interface AttendanceApiInterface {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    attendanceMyQrToken(options?: RawAxiosRequestConfig): AxiosPromise<AttendanceMyQrToken200Response>;
+
+    /**
+     * 
      * @param {AttendanceScanRequest} attendanceScanRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     attendanceScan(attendanceScanRequest: AttendanceScanRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceScan200Response>;
+
+    /**
+     * 
+     * @param {AttendanceScanStudentRequest} attendanceScanStudentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    attendanceScanStudent(attendanceScanStudentRequest: AttendanceScanStudentRequest, options?: RawAxiosRequestConfig): AxiosPromise<AttendanceScanStudent200Response>;
 
     /**
      * 
@@ -912,12 +1044,31 @@ export class AttendanceApi extends BaseAPI implements AttendanceApiInterface {
 
     /**
      * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public attendanceMyQrToken(options?: RawAxiosRequestConfig) {
+        return AttendanceApiFp(this.configuration).attendanceMyQrToken(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {AttendanceScanRequest} attendanceScanRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public attendanceScan(attendanceScanRequest: AttendanceScanRequest, options?: RawAxiosRequestConfig) {
         return AttendanceApiFp(this.configuration).attendanceScan(attendanceScanRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {AttendanceScanStudentRequest} attendanceScanStudentRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public attendanceScanStudent(attendanceScanStudentRequest: AttendanceScanStudentRequest, options?: RawAxiosRequestConfig) {
+        return AttendanceApiFp(this.configuration).attendanceScanStudent(attendanceScanStudentRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

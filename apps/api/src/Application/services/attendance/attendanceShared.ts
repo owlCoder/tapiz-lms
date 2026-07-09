@@ -1,4 +1,5 @@
 import type { ScanResult } from "../../../Domain/dto/attendance/ScanResult";
+import type { ScannedStudent, ScanStudentResult } from "../../../Domain/dto/attendance/ScanStudentResult";
 import { MessageCode } from "../../../shared/errorCode";
 import { ErrCode, Ok, type Result } from "../../../shared/result";
 
@@ -23,5 +24,18 @@ export function successScan(sessionNumber: number, recordedAt: Date): Result<Sca
     message: "Prisustvo je uspešno evidentirano!",
     sessionNumber,
     recordedAt,
+  });
+}
+
+export function successStudentScan(
+  sessionNumber: number,
+  recordedAt: Date,
+  student: ScannedStudent,
+): Result<ScanStudentResult> {
+  return Ok({
+    message: "Prisustvo je uspešno evidentirano!",
+    sessionNumber,
+    recordedAt,
+    student,
   });
 }

@@ -87,7 +87,9 @@ All URIs are relative to */api*
 | *AttendanceApi* | [**attendanceDelete**](docs/AttendanceApi.md#attendancedelete) | **DELETE** attendance/{id} |  |
 | *AttendanceApi* | [**attendanceManualBulkAdd**](docs/AttendanceApi.md#attendancemanualbulkadd) | **POST** attendance/manual-bulk |  |
 | *AttendanceApi* | [**attendanceMy**](docs/AttendanceApi.md#attendancemy) | **GET** attendance/my |  |
+| *AttendanceApi* | [**attendanceMyQrToken**](docs/AttendanceApi.md#attendancemyqrtoken) | **GET** attendance/my-qr-token |  |
 | *AttendanceApi* | [**attendanceScan**](docs/AttendanceApi.md#attendancescan) | **POST** attendance/scan |  |
+| *AttendanceApi* | [**attendanceScanStudent**](docs/AttendanceApi.md#attendancescanstudent) | **POST** attendance/scan-student |  |
 | *AttendanceApi* | [**attendanceStats**](docs/AttendanceApi.md#attendancestats) | **GET** attendance/stats |  |
 | *AuditApi* | [**auditGetAll**](docs/AuditApi.md#auditgetall) | **GET** audit |  |
 | *AuthApi* | [**authChangePassword**](docs/AuthApi.md#authchangepassword) | **POST** auth/change-password |  |
@@ -247,8 +249,12 @@ All URIs are relative to */api*
  - [rs.tapizlms.sdk.generated.models.AttendanceMy200Response](docs/AttendanceMy200Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInner](docs/AttendanceMy200ResponseAttendancesInner.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceMy200ResponseAttendancesInnerSession](docs/AttendanceMy200ResponseAttendancesInnerSession.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceMyQrToken200Response](docs/AttendanceMyQrToken200Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceScan200Response](docs/AttendanceScan200Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceScanRequest](docs/AttendanceScanRequest.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceScanStudent200Response](docs/AttendanceScanStudent200Response.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceScanStudent200ResponseStudent](docs/AttendanceScanStudent200ResponseStudent.md)
+ - [rs.tapizlms.sdk.generated.models.AttendanceScanStudentRequest](docs/AttendanceScanStudentRequest.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceStats200Response](docs/AttendanceStats200Response.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceStats200ResponsePerSessionInner](docs/AttendanceStats200ResponsePerSessionInner.md)
  - [rs.tapizlms.sdk.generated.models.AttendanceStats200ResponsePerStudentInner](docs/AttendanceStats200ResponsePerStudentInner.md)

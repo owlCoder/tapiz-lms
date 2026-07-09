@@ -14,6 +14,17 @@
       "scanFailed": "A beolvasás nem sikerült. Kérjük, próbálja újra."
     }
   },
+  "myQr": {
+    "page": {
+      "title": "Saját QR-kód",
+      "subtitle": "Mutassa meg ezt a kódot az asszisztensnek a jelenlét rögzítéséhez",
+      "info": "Ez az Ön személyes QR-kódja. Az asszisztens az eszközével beolvassa a jelenlét rögzítéséhez — a kód automatikusan frissül, és mások nem használhatják fel.",
+      "loadError": "A QR-kód nem tölthető be. Ellenőrizze a kapcsolatot, és próbálja újra.",
+      "refreshesIn": "Frissül {{seconds}} mp múlva",
+      "refreshing": "Frissítés…",
+      "hint": "Tartsa a képernyőt fényesen és mozdulatlanul, amíg az asszisztens beolvassa."
+    }
+  },
   "status": {
     "label": "// rendszer állapota",
     "loading": "Betöltés…",
