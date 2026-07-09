@@ -24,8 +24,8 @@ export function DistributionChart({ distribution, title }: DistributionChartProp
               {
                 label: "Broj studenata",
                 data: distribution.map((item) => item.count),
-                backgroundColor: "rgba(94,231,255,0.3)",
-                borderColor: "rgba(94,231,255,0.8)",
+                backgroundColor: "color-mix(in srgb, var(--color-primary-300) 30%, transparent)",
+                borderColor: "color-mix(in srgb, var(--color-primary-300) 80%, transparent)",
                 borderWidth: 1,
               },
             ],

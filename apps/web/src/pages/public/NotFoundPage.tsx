@@ -35,7 +35,7 @@ export default function NotFoundPage() {
           transform: "translateX(-50%)",
           width: 480,
           height: 240,
-          background: "radial-gradient(ellipse at center, rgba(94,231,255,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse at center, color-mix(in srgb, var(--color-primary-300) 7%, transparent) 0%, transparent 70%)",
         }}
       />
 
@@ -72,8 +72,8 @@ export default function NotFoundPage() {
           className="text-[11px] font-semibold px-2 py-1"
           style={{
             color: "var(--color-primary-300)",
-            border: "1px solid rgba(94,231,255,0.2)",
-            background: "rgba(94,231,255,0.04)",
+            border: "1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent)",
+            background: "color-mix(in srgb, var(--color-primary-300) 4%, transparent)",
           }}
         >
           TAPIZ LMS · {t("notFound.tag")}

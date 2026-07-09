@@ -40,8 +40,8 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
       {/* Header */}
       <div className="flex items-start gap-3">
         <div
-          className="p-2.5 shrink-0"
-          style={{ background: "rgba(94,231,255,0.08)", border: "1px solid rgba(94,231,255,0.15)" }}
+          className="rounded-md p-2.5 shrink-0"
+          style={{ background: "color-mix(in srgb, var(--color-primary-300) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 15%, transparent)" }}
         >
           <Icon.FormIcon size={18} style={{ color: "var(--color-primary-300)" }} />
         </div>
@@ -53,7 +53,7 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
             <span
               className="text-[10px] font-semibold px-2 py-0.5 shrink-0"
               style={form.isActive
-                ? { background: "rgba(77,214,163,0.1)", color: "var(--color-good)", border: "1px solid rgba(77,214,163,0.25)" }
+                ? { background: "color-mix(in srgb, var(--color-good) 10%, transparent)", color: "var(--color-good)", border: "1px solid color-mix(in srgb, var(--color-good) 25%, transparent)" }
                 : { background: "transparent", color: "var(--color-txt-4)", border: "1px solid var(--color-border-hi)" }
               }
             >
@@ -61,8 +61,8 @@ export function FormCard({ form, isOwner, canEdit, canToggleActive, onEdit, onRe
             </span>
             {!isOwner && (
               <span
-                className="text-[10px] font-semibold px-2 py-0.5 shrink-0"
-                style={{ background: "rgba(94,231,255,0.08)", color: "var(--color-primary-300)", border: "1px solid rgba(94,231,255,0.2)" }}
+                className="rounded-md text-[10px] font-semibold px-2 py-0.5 shrink-0"
+                style={{ background: "color-mix(in srgb, var(--color-primary-300) 8%, transparent)", color: "var(--color-primary-300)", border: "1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent)" }}
               >
                 {form.permission === "edit" ? t("share.badgeEdit") : t("share.badgeView")}
               </span>

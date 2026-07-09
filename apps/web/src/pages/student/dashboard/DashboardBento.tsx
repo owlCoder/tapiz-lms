@@ -10,8 +10,8 @@ interface Props {
 }
 
 /**
- * Compact at-a-glance summary for the selected subject, in the dashboard's terminal/brutalist
- * style. Sits above the tabbed content so the key status is visible without scrolling.
+ * Compact at-a-glance summary for the selected subject.
+ * Sits above the tabbed content so the key status is visible without scrolling.
  */
 export const DashboardBento = React.memo(function DashboardBento({
   subject,
@@ -43,8 +43,8 @@ export const DashboardBento = React.memo(function DashboardBento({
         <span className="font-mono text-[22px] font-semibold leading-none text-primary-300">
           {attendancePct !== null ? `${attendancePct}%` : "-"}
         </span>
-        <div className="mt-1 h-1 w-full bg-border">
-          <div className={`h-1 transition-all duration-700 ${barColor}`} style={{ width: `${Math.min(pct, 100)}%` }} />
+        <div className="mt-1 h-1 w-full rounded-full bg-border">
+          <div className={`h-1 rounded-full transition-all duration-700 ${barColor}`} style={{ width: `${Math.min(pct, 100)}%` }} />
         </div>
       </div>
 

@@ -164,7 +164,7 @@ export function PracticalActivityDetail({ activityId, subjectId }: PracticalActi
 
       <div className="flex items-center justify-between border border-border-hi bg-ink-300 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.12)] bg-[rgba(94,231,255,0.06)]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/12 bg-primary-300/6">
             <Icon.FileText size={15} className="text-primary-300" />
           </div>
           <div className="min-w-0">

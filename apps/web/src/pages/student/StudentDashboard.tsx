@@ -33,11 +33,6 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-function makeSectionCounter() {
-  let n = 0;
-  return () => String(n++).padStart(2, "0");
-}
-
 export default function StudentDashboard() {
   const { t } = useNamespace("dashboard");
   const { user } = useAuth();
@@ -210,8 +205,6 @@ export default function StudentDashboard() {
     content: d.id === activeContent ? d.render() : null,
   }));
 
-  const sectionNumber = makeSectionCounter();
-
   return (
     <Layout wide>
       <div className="flex flex-col gap-0">
@@ -236,12 +229,12 @@ export default function StudentDashboard() {
 
         <div className="flex flex-col gap-7 py-7">
           <section>
-            <SectionHeader number={sectionNumber()} title={t("student.sections.enrollment")} />
+            <SectionHeader title={t("student.sections.enrollment")} />
             <SelfEnrollmentPanel />
           </section>
 
           <section>
-            <SectionHeader number={sectionNumber()} title={t("student.sections.subject")} />
+            <SectionHeader title={t("student.sections.subject")} />
             <SubjectSelector
               value={subjectId}
               onChange={handleSubjectChange}
@@ -255,7 +248,7 @@ export default function StudentDashboard() {
 
           {subjectId && !loading && (
             <section>
-              <SectionHeader number={sectionNumber()} title={t("student.sections.overview")} />
+              <SectionHeader title={t("student.sections.overview")} />
               <div className="flex flex-col gap-4">
                 <DashboardBento
                   subject={selectedSubject}
@@ -274,7 +267,7 @@ export default function StudentDashboard() {
           )}
 
           <section>
-            <SectionHeader number={sectionNumber()} title={t("student.sections.about")} />
+            <SectionHeader title={t("student.sections.about")} />
             <AppInfoCard />
           </section>
         </div>

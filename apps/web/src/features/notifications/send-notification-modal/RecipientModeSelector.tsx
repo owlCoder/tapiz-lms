@@ -26,7 +26,7 @@ export function RecipientModeSelector({ mode, onChange }: RecipientModeSelectorP
               onClick={() => onChange(currentMode)}
               className={`border px-3 py-1.5 text-xs transition-colors duration-150 ${
                 isActive
-                  ? "border-primary-300 bg-[rgba(94,231,255,0.08)] text-primary-300"
+                  ? "border-primary-300 bg-primary-300/8 text-primary-300"
                   : "border-border-hi bg-ink-300 text-txt-3 hover:border-border"
               }`}
             >

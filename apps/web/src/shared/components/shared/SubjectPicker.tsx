@@ -53,7 +53,7 @@ export function SubjectPicker({
       <div className="rounded-lg border border-border-hi bg-ink-300 px-4 py-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-[rgba(94,231,255,0.16)] bg-[rgba(94,231,255,0.08)] text-primary-300">
+            <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-primary-300/16 bg-primary-300/8 text-primary-300">
               <Grid size={16} />
             </div>
 
@@ -121,7 +121,7 @@ export function SubjectPicker({
                     }}
                     className={`flex min-w-0 items-start justify-between gap-3 border px-3 py-3 text-left transition-colors ${
                       active
-                        ? "border-primary-300 bg-[rgba(94,231,255,0.08)]"
+                        ? "border-primary-300 bg-primary-300/8"
                         : "border-border bg-ink-300 hover:border-primary-300 hover:bg-ink-300/60"
                     }`}
                   >
@@ -143,7 +143,7 @@ export function SubjectPicker({
 
                     <div className="shrink-0">
                       {active ? (
-                        <span className="flex h-8 w-8 items-center justify-center border border-primary-300 bg-[rgba(94,231,255,0.08)] text-primary-300">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-md border border-primary-300 bg-primary-300/8 text-primary-300">
                           <Check size={14} />
                         </span>
                       ) : (

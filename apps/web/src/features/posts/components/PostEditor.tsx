@@ -26,11 +26,11 @@ function ToolbarButton({ active, onClick, title, children }: ToolbarButtonProps)
       type="button"
       title={title}
       onClick={onClick}
-      className="w-7 h-7 flex items-center justify-center text-xs font-medium transition-colors"
+      className="w-7 h-7 rounded-md flex items-center justify-center text-xs font-medium transition-colors"
       style={{
         color: active ? "var(--color-primary-300)" : "var(--color-txt-3)",
-        background: active ? "rgba(94,231,255,0.1)" : "transparent",
-        border: active ? "1px solid rgba(94,231,255,0.2)" : "1px solid transparent",
+        background: active ? "color-mix(in srgb, var(--color-primary-300) 10%, transparent)" : "transparent",
+        border: active ? "1px solid color-mix(in srgb, var(--color-primary-300) 20%, transparent)" : "1px solid transparent",
       }}
       onMouseEnter={e => {
         if (!active) (e.currentTarget as HTMLElement).style.color = "var(--color-txt-1)";
