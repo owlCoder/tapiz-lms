@@ -44,13 +44,13 @@ function ConditionCard({
 }: ConditionCardProps) {
   return (
     <div
-      className="flex flex-wrap items-end gap-2 border border-border-hi bg-ink-100 p-2.5 sm:flex-nowrap"
+      className="grid grid-cols-2 items-end gap-2 border border-border-hi bg-ink-100 p-2.5 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_auto]"
       style={{
         animation: "var(--animate-slide-up-fade)",
         animationDelay: `${delayMs}ms`,
       }}
     >
-      <label className="min-w-0 flex-1 space-y-1">
+      <label className="col-span-2 min-w-0 space-y-1 sm:col-span-1">
         <span className="label mb-0 block text-[11px]">{t("filter.columnLabel")}</span>
         <select
           value={condition.columnId}
@@ -65,7 +65,7 @@ function ConditionCard({
         </select>
       </label>
 
-      <label className="w-24 shrink-0 space-y-1">
+      <label className="min-w-0 space-y-1">
         <span className="label mb-0 block text-[11px]">{t("filter.operatorLabel")}</span>
         <select
           value={condition.operator}
@@ -80,7 +80,7 @@ function ConditionCard({
         </select>
       </label>
 
-      <label className="w-20 shrink-0 space-y-1">
+      <label className="min-w-0 space-y-1">
         <span className="label mb-0 block text-[11px]">{t("filter.valueLabel")}</span>
         <input
           type="number"
@@ -94,7 +94,7 @@ function ConditionCard({
       <button
         type="button"
         onClick={() => onRemove(condition.id)}
-        className="h-10 w-9 shrink-0 border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-warn/30 hover:bg-warn/8 hover:text-warn"
+        className="h-10 w-9 shrink-0 justify-self-end border border-border bg-ink-400 text-lg text-txt-2 transition-colors hover:border-warn/30 hover:bg-warn/8 hover:text-warn"
         aria-label={t("filter.reset")}
       >
         ×

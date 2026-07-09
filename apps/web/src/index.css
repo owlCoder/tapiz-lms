@@ -209,6 +209,15 @@ html:not(.dark) aside [class*="DesktopSidebarBrand"] {
 /* 2.0: --tapiz-shadow-brutal* now ship as soft elevation in @tapizlabs/ui@2 —
    the old signal/cyan offset overrides are removed. */
 
+/* @tapizlabs/ui's global `input:focus` rule (theme.css) forces a border-color +
+   box-shadow ring with !important on every <input>. The command palette's search
+   field is meant to sit borderless/ringless inside its own row, so it needs an
+   equally-specific override here rather than fighting it with more Tailwind classes. */
+.cmd-input:focus {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
 .skeleton,
 [aria-hidden="true"].skeleton {
   border: none !important;
