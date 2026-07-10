@@ -11,6 +11,20 @@ import { useState, lazy, Suspense } from "react";
 
 const QrLoginPanel = lazy(() => import("./QrLoginPanel"));
 
+// Mirrors QrLoginPanel's layout (instruction line + white card with a 48x48
+// slot) so the lazy-load fallback and the panel's own "loading" state look
+// identical — the chunk load and QR generation cause no layout shift.
+function QrPanelPlaceholder() {
+  return (
+    <div className="login-tabpanel flex flex-col items-center gap-4 py-2" aria-hidden>
+      <div className="h-5 w-56 max-w-full rounded bg-ink-100 animate-pulse" />
+      <div className="p-3 bg-white rounded-2xl shadow border border-gray-100">
+        <div className="w-48 h-48 bg-ink-100 rounded-xl animate-pulse" />
+      </div>
+    </div>
+  );
+}
+
 type LoginTab = "password" | "qr";
 
 interface LoginFormProps {
@@ -66,15 +80,15 @@ export default function LoginForm({ loading, error, shake, onSubmit, onErrorClea
       </div>
 
       {tab === "qr" && (
-        <Suspense fallback={<div className="w-full h-64 bg-ink-100 rounded-2xl animate-pulse" />}>
-          <div role="tabpanel" id="login-qr-panel" aria-labelledby="login-qr-tab">
+        <Suspense fallback={<QrPanelPlaceholder />}>
+          <div key="qr" className="login-tabpanel" role="tabpanel" id="login-qr-panel" aria-labelledby="login-qr-tab">
             <QrLoginPanel />
           </div>
         </Suspense>
       )}
 
       {tab === "password" && (
-        <div role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
+        <div key="password" className="login-tabpanel" role="tabpanel" id="login-password-panel" aria-labelledby="login-password-tab">
           {env.devEnv === "true" && (
             <div className="login-dev-banner mb-4 flex items-start gap-2.5 px-4 py-3 text-sm">
               <div className="pt-0.5 shrink-0"><Info size={15} /></div>

@@ -22,7 +22,7 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 35
-        versionCode = 30
+        versionCode = 31
         // Versioning scheme: major is always 1, followed by build date DDMMYY —
         // e.g. "1.100726" for 2026-07-10. versionCode still increments normally
         // (Play Store requires a monotonically increasing integer regardless of

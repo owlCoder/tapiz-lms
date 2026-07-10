@@ -56,15 +56,43 @@
     </style>
     <script>
       (function () {
+        var root = document.documentElement;
         try {
           var theme = localStorage.getItem("ev-theme");
           if (theme === "dark") {
-            document.documentElement.classList.add("dark");
+            root.classList.add("dark");
           } else {
-            document.documentElement.classList.remove("dark");
+            root.classList.remove("dark");
           }
         } catch (_) {
-          document.documentElement.classList.remove("dark");
+          root.classList.remove("dark");
+        }
+
+        // Apply the chosen skin synchronously, before React boots, so the app
+        // never flashes the default brand for a frame and then swaps to the
+        // user's skin (see useApplySkin — that runs post-hydration). Skins only
+        // apply where useApplySkin is mounted (app shell + auth pages), NOT on
+        // landing/public routes which keep the fixed brand, so gate on path.
+        try {
+          var p = location.pathname;
+          var publicRoute =
+            p === "/" ||
+            p === "/privacy-policy" ||
+            p === "/terms-of-service" ||
+            p === "/status" ||
+            p === "/changelog" ||
+            p.indexOf("/news") === 0 ||
+            p.indexOf("/forms/") === 0 ||
+            p.indexOf("/public/") === 0;
+          var skin = localStorage.getItem("ev-skin");
+          // "default" (or unset on a public route) means no skin = brand.
+          if (!publicRoute && skin && skin !== "default") {
+            root.setAttribute("data-skin", skin);
+          } else {
+            root.removeAttribute("data-skin");
+          }
+        } catch (_) {
+          root.removeAttribute("data-skin");
         }
       })();
     </script>

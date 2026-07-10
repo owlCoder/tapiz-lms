@@ -36,7 +36,7 @@ export function HelpPanel() {
               className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border"
               style={{ borderColor: "var(--color-border-hi)", background: "var(--color-ink-000)", color: "var(--color-primary-300)" }}
             >
-              <LogoMark size={36} />
+              <LogoMark size={36} bgFill="var(--color-primary-500)" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">

@@ -11,6 +11,7 @@ import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { PendingApprovalView, RegisterSidePanel } from "../../features/auth";
 import { useApiError } from "../../shared/hooks/useApiError";
+import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 function pad(n: number) { return String(n).padStart(2, "0"); }
 
@@ -21,6 +22,7 @@ const APP_VERSION = __APP_VERSION__;
 export default function RegisterPage() {
   const { t } = useNamespace("auth");
   const { resolveApiError } = useApiError();
+  useApplySkin();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<RegisterForm>(defaultForm);
   const [showPw, setShowPw] = useState(false);
@@ -88,7 +90,7 @@ export default function RegisterPage() {
       <RegisterSidePanel step={step} stepsCount={STEPS.length} appVersion={APP_VERSION} />
 
       {/* -- Right form panel ----------------------------------- */}
-      <div className="flex flex-1 flex-col lg:border-l lg:border-border">
+      <div className="auth-page-content flex flex-col lg:border-l lg:border-border">
         {/* Progress bar */}
         <div className="h-1 shrink-0 rounded-full bg-ink-400 overflow-hidden">
           <div
