@@ -301,7 +301,6 @@ fun GlassCard(
             .shadow(elevation = elevation, shape = shape, spotColor = c.shadow, ambientColor = c.shadow)
             .clip(shape)
             .background(c.card)
-            .border(1.dp, c.stroke, shape)
             .then(click)
             .padding(contentPadding),
     ) {

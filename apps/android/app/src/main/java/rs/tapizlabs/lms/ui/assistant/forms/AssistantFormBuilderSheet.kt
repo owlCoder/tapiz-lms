@@ -25,7 +25,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,6 +52,7 @@ import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.GlassTextField
 import rs.tapizlabs.lms.ui.components.SkeletonLines
 import rs.tapizlabs.lms.ui.components.SheetOverlay
+import rs.tapizlabs.lms.ui.components.tapizSwitchColors
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.i18n.Strings
 import rs.tapizlabs.lms.ui.theme.AppColors
@@ -245,10 +245,7 @@ private fun QuestionEditor(draft: QuestionDraft, onRemove: () -> Unit) {
                 Switch(
                     checked = draft.required,
                     onCheckedChange = { draft.required = it },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = AppColors.onPrimary,
-                        checkedTrackColor = AppColors.primary,
-                    ),
+                    colors = tapizSwitchColors(),
                 )
             }
 

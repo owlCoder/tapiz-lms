@@ -28,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -108,7 +109,7 @@ fun GlassButton(
             Text(
                 if (loading) loadingText else text,
                 color = contentColor,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
             )
         }
@@ -127,8 +128,9 @@ fun GlassGhostButton(
     // Match GlassButton's geometry for a consistent button language.
     val shape = RoundedCornerShape(4.dp)
     val clickable = if (enabled) Modifier.clickableNoRipple(onClick) else Modifier
-    // Web btn-secondary: surface fill + border-hi (strong border), not the
-    // subtle card stroke — that's what keeps it legible against the canvas.
+    // Web btn-secondary: `card` fill (not `cardSubtle`, which reads as a flat grey
+    // box against the mostly-white screens this button sits on) + a subtle
+    // `stroke` border — just enough definition to read as a distinct button.
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -136,8 +138,8 @@ fun GlassGhostButton(
             .alpha(if (enabled) 1f else 0.55f)
             .pressScale(0.985f)
             .clip(shape)
-            .background(AppColors.cardSubtle)
-            .border(1.dp, AppColors.strokeStrong, shape)
+            .background(AppColors.card)
+            .border(1.dp, AppColors.stroke, shape)
             .then(clickable),
         contentAlignment = Alignment.Center,
     ) {
@@ -147,7 +149,7 @@ fun GlassGhostButton(
         ) {
             Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelLarge)
+            Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelMedium)
         }
     }
 }
@@ -222,9 +224,32 @@ fun GlassDangerButton(
                 Icon(icon, contentDescription = null, tint = c.coral, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(8.dp))
-            Text(if (loading) loadingText else text, color = c.coral, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+            Text(if (loading) loadingText else text, color = c.coral, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
         }
     }
+}
+
+/**
+ * Full Ink & Ember theming for [androidx.compose.material3.Switch] — the default
+ * `SwitchDefaults.colors()` only gets overridden for the checked state at most
+ * call sites, so unchecked/disabled thumbs and tracks fall back to stock
+ * Material3 purple. Use this everywhere instead of a partial override.
+ */
+@Composable
+fun tapizSwitchColors(): androidx.compose.material3.SwitchColors {
+    val c = AppColors
+    return SwitchDefaults.colors(
+        checkedThumbColor = c.onPrimary,
+        checkedTrackColor = c.primary,
+        checkedBorderColor = c.primary,
+        uncheckedThumbColor = c.card,
+        uncheckedTrackColor = c.cardSubtle,
+        uncheckedBorderColor = c.stroke,
+        disabledCheckedThumbColor = c.onPrimary.copy(alpha = 0.55f),
+        disabledCheckedTrackColor = c.primary.copy(alpha = 0.35f),
+        disabledUncheckedThumbColor = c.textMuted.copy(alpha = 0.55f),
+        disabledUncheckedTrackColor = c.cardSubtle,
+    )
 }
 
 /**
