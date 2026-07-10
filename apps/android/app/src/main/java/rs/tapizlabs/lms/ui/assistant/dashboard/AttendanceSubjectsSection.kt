@@ -241,11 +241,14 @@ private fun SessionTypeBarChart(entries: List<SessionAttendanceEntry>, modifier:
                     // Position in this chart's own sequence (1-based), not the raw
                     // `sessionNumber` field — test/incomplete data can leave that at 0
                     // for every entry, which made every label read as a bare "Sesija".
+                    // Bare index (no "Sesija N" prefix) — 6 narrow columns don't have
+                    // room for the full localized phrase without clipping the number.
                     Text(
-                        strings.assistantSessionNumberFormat(index + 1),
+                        "${index + 1}",
                         style = MaterialTheme.typography.labelSmall,
                         color = AppColors.textMuted,
                         maxLines = 1,
+                        softWrap = false,
                     )
                 }
             }
