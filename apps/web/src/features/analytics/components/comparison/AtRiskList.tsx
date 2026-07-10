@@ -24,9 +24,9 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
   const paginatedStudents = allAtRisk.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
 
-  const borderColorClass = colorTheme === "primary" ? "border-primary-300/40" : "border-amber-400/30";
-  const bgColorClass = colorTheme === "primary" ? "bg-primary-300/4" : "bg-amber-400/5";
-  const textColorClass = colorTheme === "primary" ? "text-primary-300" : "text-amber-300";
+  const borderColorClass = colorTheme === "primary" ? "border-primary-300/40" : "border-signal-400/30";
+  const bgColorClass = colorTheme === "primary" ? "bg-primary-300/4" : "bg-signal-400/5";
+  const textColorClass = colorTheme === "primary" ? "text-primary-300" : "text-signal-400";
 
   if (totalItems === 0) {
     return <AllPresentState message={t("atRisk.allOk")} sub={t("atRisk.allOkSub")} />;
@@ -58,7 +58,7 @@ export function AtRiskList({ stats, threshold, colorTheme }: AtRiskListProps) {
                 <span className="text-[11px] text-txt-3">
                   {student.count}/{stats.totalSessions} {t("atRisk.absShort")}
                 </span>
-                <span className="text-sm font-bold text-red-500">{attendancePct}%</span>
+                <span className="text-sm font-bold text-warn">{attendancePct}%</span>
               </div>
               <p className={`text-[9px] ${textColorClass}`}>
                 {t("atRisk.remaining", { count: remainingAllowed < 0 ? 0 : remainingAllowed })}

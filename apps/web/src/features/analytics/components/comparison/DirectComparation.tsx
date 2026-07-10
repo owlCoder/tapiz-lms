@@ -77,12 +77,12 @@ export function DirectComparison({
               <div className="flex items-stretch gap-2">
                 <div className="flex-1 text-center pr-2">
                   <div className="truncate text-[10px] text-txt-4" title={nameA}>{shortNameA}</div>
-                  <div className={`mt-1 text-base font-bold ${metric.danger ? "text-red-500" : "text-txt-1"}`}>
+                  <div className={`mt-1 text-base font-bold ${metric.danger ? "text-warn" : "text-txt-1"}`}>
                     {metric.valueA}{metric.unit}
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelA && (
-                      <span className={`px-1.5 py-0.5 ${labelA === moreLabel ? "bg-emerald-500/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}>
+                      <span className={`px-1.5 py-0.5 ${labelA === moreLabel ? "rounded-full bg-good/10 text-good" : "rounded-full bg-signal-400/10 text-signal-400"}`}>
                         {labelA}
                       </span>
                     )}
@@ -95,12 +95,12 @@ export function DirectComparison({
 
                 <div className="flex-1 text-center pl-2">
                   <div className="truncate text-[10px] text-txt-4" title={nameB}>{shortNameB}</div>
-                  <div className={`mt-1 text-base font-bold ${metric.danger ? "text-red-500" : "text-txt-1"}`}>
+                  <div className={`mt-1 text-base font-bold ${metric.danger ? "text-warn" : "text-txt-1"}`}>
                     {metric.valueB}{metric.unit}
                   </div>
                   <div className="text-[10px] font-medium mt-0.5">
                     {labelB && (
-                      <span className={`px-1.5 py-0.5 ${labelB === moreLabel ? "bg-emerald-500/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}>
+                      <span className={`px-1.5 py-0.5 ${labelB === moreLabel ? "rounded-full bg-good/10 text-good" : "rounded-full bg-signal-400/10 text-signal-400"}`}>
                         {labelB}
                       </span>
                     )}

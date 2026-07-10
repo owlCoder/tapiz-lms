@@ -36,7 +36,7 @@ function Panel({ icon, title, subtitle, children }: PanelProps) {
         </div>
         <div>
           <h3 className="text-base font-semibold text-txt-1">{title}</h3>
-          <p className="text-xs text-primary-600 mt-0.5">{subtitle}</p>
+          <p className="text-xs text-txt-4 mt-0.5">{subtitle}</p>
         </div>
       </div>
       <div className="h-72">{children}</div>
@@ -73,7 +73,7 @@ export function StudentProgressDashboard({
   }
 
   const rateColor =
-    summary.rate >= 75 ? "text-signal-400" : summary.rate >= 50 ? "text-primary-600" : "text-warn";
+    summary.rate >= 75 ? "text-signal-400" : summary.rate >= 50 ? "text-primary-300" : "text-warn";
 
   return (
     <div className="space-y-5 animate-fade-in-up">

@@ -13,7 +13,7 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
 
   if (scopedAtRisk.length === 0) {
     return (
-      <div className="flex items-center gap-2 rounded-xl bg-primary-100 px-4 py-3 text-sm text-primary-700">
+      <div className="flex items-center gap-2 rounded-xl border border-primary-300/15 bg-tint-lavender px-4 py-3 text-sm text-primary-300">
         <Check size={16} />
         {activeSessionType
           ? t("reportCard.allOkType", { type: activeSessionType })
@@ -47,7 +47,7 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-primary-50">
+          <tbody className="divide-y divide-border">
             {scopedAtRisk.map((student) => {
               const exceeded = student.remainingAllowed < 0;
               const remaining = Math.max(0, student.remainingAllowed);
@@ -70,12 +70,12 @@ export function AtRiskTab({ scopedAtRisk, activeSessionType }: AtRiskTabProps) {
                   </td>
                   <td className="px-3 py-2.5 text-center">
                     {exceeded ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-warn/10 px-2.5 py-1 text-xs font-semibold text-warn">
                         <Info size={10} />
                         {t("reportCard.exceeded")}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-600">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-signal-400/10 px-2.5 py-1 text-xs font-semibold text-signal-400">
                         <Info size={10} />
                         {t("reportCard.remaining", { count: remaining })}
                       </span>

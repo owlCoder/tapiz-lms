@@ -2,10 +2,13 @@ import React from "react";
 import { useNamespace } from "../../../i18n/useNamespace";
 import { Link } from "react-router-dom";
 import { LogoMark } from "@tapizlabs/ui";
+import { dateLocale } from "../../../utils/date";
 
 declare const __APP_VERSION__: string;
+declare const __BUILD_DATE__: string;
 
-const VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "26.12.18";
+const VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "dev";
+const BUILD_DATE = typeof __BUILD_DATE__ !== "undefined" ? __BUILD_DATE__ : new Date().toISOString();
 
 interface InfoRowProps {
   label: string;
@@ -44,7 +47,7 @@ export function AboutSection() {
         <p className="text-sm text-txt-2 max-w-xs leading-relaxed">
           {t("aboutSection.appDesc")}
         </p>
-        <span className="mt-3 px-2.5 py-1 rounded-full text-xs font-bold tracking-[0.12em] text-primary-700 bg-primary-50 border border-primary-200">
+        <span className="mt-3 px-2.5 py-1 rounded-full text-xs font-bold tracking-[0.12em] text-primary-300 bg-tint-lavender border border-primary-300/20">
           v{VERSION} · RELEASE
         </span>
       </div>
@@ -55,7 +58,10 @@ export function AboutSection() {
         <InfoRow label={t("aboutSection.environment")} value="Production" />
         <InfoRow label={t("aboutSection.platform")} value="Web (React + Vite)" />
         <InfoRow label={t("aboutSection.author")} value="Tapiz Labs" />
-        <InfoRow label={t("aboutSection.lastUpdate")} value="18. maj 2026." />
+        <InfoRow
+          label={t("aboutSection.lastUpdate")}
+          value={new Date(BUILD_DATE).toLocaleDateString(dateLocale(), { day: "numeric", month: "long", year: "numeric" })}
+        />
       </div>
 
       {/* Links */}
@@ -63,7 +69,7 @@ export function AboutSection() {
         <Link
           to="/changelog"
           target="_blank"
-          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
+          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-300 transition-colors"
         >
           <span>{t("aboutSection.changelog")}</span>
           <ExternalLinkIcon />
@@ -71,12 +77,9 @@ export function AboutSection() {
         <Link
           to="/status"
           target="_blank"
-          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-700 transition-colors"
+          className="rounded-lg flex items-center justify-between px-4 py-3 text-sm font-medium text-txt-1 bg-ink-100 border border-border hover:border-primary-300 hover:text-primary-300 transition-colors"
         >
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse inline-block" />
-            {t("aboutSection.statusSystem")}
-          </span>
+          <span>{t("aboutSection.statusSystem")}</span>
           <ExternalLinkIcon />
         </Link>
       </div>
@@ -85,7 +88,7 @@ export function AboutSection() {
       <p className="text-center text-xs text-txt-3 leading-relaxed">
         {t("aboutSection.copyright", { year: new Date().getFullYear() })}<br />
         {t("aboutSection.terms") && (
-          <Link target="_blank" to="/terms-of-service" className="underline hover:text-primary-600 transition-colors">{t("aboutSection.terms")}</Link>
+          <Link target="_blank" to="/terms-of-service" className="underline hover:text-primary-300 transition-colors">{t("aboutSection.terms")}</Link>
         )}
       </p>
     </div>

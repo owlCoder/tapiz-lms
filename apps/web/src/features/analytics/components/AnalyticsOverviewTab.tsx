@@ -27,7 +27,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
             </div>
             <div>
               <h3 className="text-base font-semibold text-txt-1">{t("charts.trend.title")}</h3>
-              <p className="text-xs text-primary-600 mt-0.5">{t("charts.trend.subtitle")}</p>
+              <p className="text-xs text-txt-4 mt-0.5">{t("charts.trend.subtitle")}</p>
             </div>
           </div>
           <div className={chartHeight}>
@@ -41,7 +41,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
             </div>
             <div>
               <h3 className="text-base font-semibold text-txt-1">{t("charts.distribution.title")}</h3>
-              <p className="text-xs text-primary-600 mt-0.5">{t("charts.distribution.subtitle", { threshold: absenceThreshold })}</p>
+              <p className="text-xs text-txt-4 mt-0.5">{t("charts.distribution.subtitle", { threshold: absenceThreshold })}</p>
             </div>
           </div>
           <div className={chartHeight}>
@@ -57,7 +57,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
             </div>
             <div>
               <h3 className="text-base font-semibold text-txt-1">{t("charts.cumulative.title")}</h3>
-              <p className="text-xs text-primary-600 mt-0.5">{t("charts.cumulative.subtitle")}</p>
+              <p className="text-xs text-txt-4 mt-0.5">{t("charts.cumulative.subtitle")}</p>
             </div>
           </div>
           <div className={chartHeight}>
@@ -71,7 +71,7 @@ export function AnalyticsOverviewTab({ stats, matrix, absenceThreshold }: Props)
             </div>
             <div>
               <h3 className="text-base font-semibold text-txt-1">{t("charts.absenceSpikes.title")}</h3>
-              <p className="text-xs text-primary-600 mt-0.5">{t("charts.absenceSpikes.subtitle")}</p>
+              <p className="text-xs text-txt-4 mt-0.5">{t("charts.absenceSpikes.subtitle")}</p>
             </div>
           </div>
           <div className={chartHeight}>

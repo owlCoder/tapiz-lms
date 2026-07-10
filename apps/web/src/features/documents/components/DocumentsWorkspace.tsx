@@ -225,7 +225,7 @@ export function DocumentsWorkspace({ subjects }: Props) {
           {wm.selectedId ? (
             <DocumentEditor key={wm.selectedId} documentId={wm.selectedId} />
           ) : (
-            <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border-hi bg-ink-300/40 px-6 text-center">
+            <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border-hi bg-ink-300/40 px-6 py-12 text-center">
               <span className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-xl border border-primary-300/15 bg-tint-lavender text-primary-300">
                 <Icon.FileText size={20} />
               </span>
