@@ -28,15 +28,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.PersonSearch
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,6 +64,7 @@ import rs.tapizlabs.lms.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
 import rs.tapizlabs.lms.ui.components.InlineSearchField
+import rs.tapizlabs.lms.ui.components.LoadMoreButton
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SegmentTab
 import rs.tapizlabs.lms.ui.components.SegmentedTabs
@@ -213,7 +211,9 @@ fun AssistantStudentsScreen(
                                 enter = fadeIn(tween(180)),
                                 exit = fadeOut(tween(120)),
                             ) {
-                                LoadMoreButton(loading = state.availableLoadingMore, onClick = vm::loadMoreAvailable)
+                                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                    LoadMoreButton(loading = state.availableLoadingMore, onClick = vm::loadMoreAvailable)
+                                }
                             }
                         }
                     }
@@ -394,26 +394,3 @@ private fun DetailRow(label: String, value: String) {
     }
 }
 
-@Composable
-private fun LoadMoreButton(loading: Boolean, onClick: () -> Unit) {
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        TextButton(onClick = { if (!loading) onClick() }) {
-            if (loading) {
-                CircularProgressIndicator(
-                    color = AppColors.primary,
-                    strokeWidth = 2.dp,
-                    modifier = Modifier.size(16.dp),
-                )
-            } else {
-                Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
-            }
-            Spacer(Modifier.size(6.dp))
-            val strings = LocalStrings.current
-            Text(
-                if (loading) strings.notificationsLoadingMoreLabel else strings.notificationsLoadMoreAction,
-                style = MaterialTheme.typography.labelMedium,
-                color = AppColors.primary,
-            )
-        }
-    }
-}

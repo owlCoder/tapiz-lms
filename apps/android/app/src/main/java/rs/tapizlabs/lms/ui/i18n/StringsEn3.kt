@@ -282,7 +282,6 @@ internal fun applyEn3(s: Strings) {
         pagedTableNextDescription = "Next page"
 
         // ui/assistant/dashboard/MonthlyAtRiskSection.kt
-        dashboardMonthlyOverviewTitle = "Monthly overview"
         dashboardMonthlyNoData = "No monthly data"
         dashboardMonthlyColSessions = "Sessions"
         dashboardMonthlyColAvg = "Average"

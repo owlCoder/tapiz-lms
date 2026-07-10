@@ -9,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -85,7 +86,8 @@ fun GlassBottomBar(
             .clip(shape)
             .background(c.card.copy(alpha = barAlpha))
             .border(1.dp, c.stroke, shape)
-            .padding(horizontal = 6.dp, vertical = 6.dp),
+            .height(68.dp)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -115,7 +117,9 @@ private fun TabPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(20.dp)
+    // Same radius as the outer bar's pill shape — mismatched inner/outer radii
+    // read as two different button families instead of one nested pill.
+    val shape = RoundedCornerShape(30.dp)
     val activeAlpha by animateFloatAsState(
         targetValue = if (AppColors.isDark) 0.22f else 0.14f,
         animationSpec = Motion.enterTween(Motion.Slow),
@@ -135,7 +139,7 @@ private fun TabPill(
 
     Row(
         modifier = modifier
-            .height(44.dp)
+            .fillMaxHeight()
             .clip(shape)
             .background(bg)
             .then(if (selected) Modifier.border(1.dp, AppColors.primary.copy(alpha = 0.24f), shape) else Modifier)

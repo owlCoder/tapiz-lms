@@ -24,17 +24,10 @@ import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Room
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
-import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,6 +49,7 @@ import rs.tapizlabs.lms.data.model.SlotFormInput
 import rs.tapizlabs.lms.data.model.Subject
 import rs.tapizlabs.lms.ui.components.AppTopBar
 import rs.tapizlabs.lms.ui.components.CircleIconButton
+import rs.tapizlabs.lms.ui.components.DateTimePickerDialog
 import rs.tapizlabs.lms.ui.components.DestructiveConfirmationOverlay
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
@@ -73,9 +67,6 @@ import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
 import rs.tapizlabs.lms.ui.theme.AppColors
 import rs.tapizlabs.lms.ui.theme.Motion
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 
@@ -342,53 +333,6 @@ private fun SlotFormSheet(
                 onConfirm = { endsAt = it; pickingEnd = false },
             )
         }
-    }
-}
-
-/** Two-step date then time picker, combined into one [OffsetDateTime] in the device zone. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun DateTimePickerDialog(
-    initial: OffsetDateTime?,
-    onDismiss: () -> Unit,
-    onConfirm: (OffsetDateTime) -> Unit,
-) {
-    val strings = LocalStrings.current
-    var pickedDate by remember { mutableStateOf<LocalDate?>(null) }
-    val zone = ZoneId.systemDefault()
-    val datePickerState = rememberDatePickerState(
-        initialSelectedDateMillis = (initial?.toInstant() ?: Instant.now()).toEpochMilli(),
-    )
-
-    if (pickedDate == null) {
-        DatePickerDialog(
-            onDismissRequest = onDismiss,
-            confirmButton = {
-                TextButton(onClick = {
-                    val millis = datePickerState.selectedDateMillis ?: return@TextButton
-                    pickedDate = Instant.ofEpochMilli(millis).atZone(ZoneId.of("UTC")).toLocalDate()
-                }) { Text(strings.actionNext) }
-            },
-            dismissButton = { TextButton(onClick = onDismiss) { Text(strings.actionCancel) } },
-        ) {
-            DatePicker(state = datePickerState)
-        }
-    } else {
-        val initialTime = initial?.toLocalTime() ?: LocalTime.of(10, 0)
-        val timePickerState = rememberTimePickerState(initialHour = initialTime.hour, initialMinute = initialTime.minute, is24Hour = true)
-        AlertDialog(
-            onDismissRequest = onDismiss,
-            title = { Text(strings.timePickerTitle) },
-            text = { TimePicker(state = timePickerState) },
-            confirmButton = {
-                TextButton(onClick = {
-                    val date = pickedDate ?: return@TextButton
-                    val time = LocalTime.of(timePickerState.hour, timePickerState.minute)
-                    onConfirm(date.atTime(time).atZone(zone).toOffsetDateTime())
-                }) { Text(strings.actionConfirm) }
-            },
-            dismissButton = { TextButton(onClick = onDismiss) { Text(strings.actionCancel) } },
-        )
     }
 }
 

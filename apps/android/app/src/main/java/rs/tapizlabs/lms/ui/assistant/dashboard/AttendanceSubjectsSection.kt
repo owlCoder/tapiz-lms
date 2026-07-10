@@ -152,24 +152,7 @@ private fun SubjectAttendanceRow(report: SubjectReport) {
             )
         }
         Spacer(Modifier.height(8.dp))
-        AttendanceFillBar(ratio = report.avgAttendancePct / 100f)
-    }
-}
-
-/** A simple single-colour filled progress bar for a plain turnout percentage (no attended/missed split like [rs.tapizlabs.lms.ui.components.StackedAttendanceBar] needs). */
-@Composable
-private fun AttendanceFillBar(ratio: Float, modifier: Modifier = Modifier) {
-    val c = AppColors
-    Box(
-        modifier = modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(c.cardSubtle),
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(ratio.coerceIn(0f, 1f))
-                .height(8.dp)
-                .clip(RoundedCornerShape(50))
-                .background(c.primary),
-        )
+        rs.tapizlabs.lms.ui.components.LinearFillBar(ratio = report.avgAttendancePct / 100f)
     }
 }
 

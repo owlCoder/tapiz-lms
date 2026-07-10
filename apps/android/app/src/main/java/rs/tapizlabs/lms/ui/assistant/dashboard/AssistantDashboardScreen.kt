@@ -305,10 +305,6 @@ fun AssistantDashboardScreen(
                 )
             }
 
-            // Aggregated attendance overview — the graphics hero (gauge + legend).
-            item { SectionHeader(strings.attendanceTabOverview, Icons.Outlined.Insights, modifier = Modifier.fillMaxWidth()) }
-            item { OverviewSection(state.overview) }
-
             }
         }
         }
@@ -455,72 +451,8 @@ private fun CompactQuickAction(
 }
 
 /**
- * Aggregated attendance hero: a donut of overall present-vs-absent fill across all
- * active subjects, with a legend and three count-up mini stats. Degrades to a
- * skeleton while loading, an upsell when 'analytics' is locked, and an empty hint
- * when there's no attendance yet — so the dashboard always shows something sane.
- */
-@Composable
-private fun OverviewSection(overview: DashboardOverview) {
-    val strings = LocalStrings.current
-    when {
-        overview.loading -> GlassCard(modifier = Modifier.fillMaxWidth()) { SkeletonList(count = 1) }
-        overview.locked -> GlassCard(modifier = Modifier.fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.cardSubtle),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Outlined.Lock, contentDescription = null, tint = AppColors.textMuted, modifier = Modifier.size(22.dp)) }
-                Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                    Text(strings.assistantStatsLockedTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textSecondary, fontWeight = FontWeight.SemiBold)
-                    Text(strings.assistantStatsLockedSubtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                }
-            }
-        }
-        !overview.hasData -> GlassCard(modifier = Modifier.fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.accentSoft),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Outlined.BarChart, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(22.dp)) }
-                Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                    Text(strings.assistantStatsEmptyTitle, style = MaterialTheme.typography.titleMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                    Text(strings.assistantStatsEmptySubtitle, style = MaterialTheme.typography.bodyMedium, color = AppColors.textMuted)
-                }
-            }
-        }
-        else -> GlassCard(
-            modifier = Modifier.fillMaxWidth(),
-            strong = true,
-            contentPadding = PaddingValues(16.dp),
-        ) {
-            val ratio = if (overview.maxPossible > 0) overview.present.toFloat() / overview.maxPossible else 0f
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                AttendanceGauge(
-                    ratio = ratio,
-                    modifier = Modifier.weight(1.05f),
-                    stroke = 12.dp,
-                    caption = strings.chartOccupancyCaption,
-                    compact = true,
-                )
-                Spacer(Modifier.size(16.dp))
-                Column(
-                    modifier = Modifier.weight(0.95f),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    ChartLegendRow(AppColors.mint, strings.attendancePresentPluralLabel, overview.present.toString())
-                    ChartLegendRow(AppColors.coral, strings.attendanceAbsentPluralLabel, overview.absent.toString())
-                    ChartLegendRow(AppColors.primary, strings.attendanceMaxLabel, overview.maxPossible.toString())
-                }
-            }
-        }
-    }
-}
-
-/**
  * Shown in place of the KPI/attendance/monthly sections when 'analytics' isn't in
- * the plan — mirrors [OverviewSection]'s existing `locked` treatment so the two
- * gated surfaces read consistently.
+ * the plan.
  */
 @Composable
 private fun AnalyticsLockedCard() {

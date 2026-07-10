@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -146,6 +148,38 @@ fun GlassGhostButton(
             Icon(icon, contentDescription = null, tint = AppColors.textPrimary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(text, color = AppColors.textPrimary, style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+/**
+ * Text-only "load more" affordance for paginated lists (notifications, assistant
+ * student rosters, …). Ink & Ember styling: primary-tinted icon/label, no
+ * Material3 default ripple/colours — swaps to a small spinner while [loading].
+ * Centered in whatever width the caller gives it (typically `fillMaxWidth()`
+ * wrapping a centered Box), so it doesn't stretch like the full-width buttons.
+ */
+@Composable
+fun LoadMoreButton(loading: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val strings = LocalStrings.current
+    Box(
+        modifier = modifier
+            .let { if (!loading) it.clickableNoRipple(onClick) else it }
+            .padding(vertical = 8.dp, horizontal = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (loading) {
+                CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            } else {
+                Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
+            }
+            Spacer(Modifier.width(6.dp))
+            Text(
+                if (loading) strings.notificationsLoadingMoreLabel else strings.notificationsLoadMoreAction,
+                style = MaterialTheme.typography.labelMedium,
+                color = AppColors.primary,
+            )
         }
     }
 }

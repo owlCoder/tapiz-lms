@@ -79,6 +79,16 @@ fun AssistantSubjectsScreen(
                 it.smer.contains(query, ignoreCase = true)
         }
     }
+    // Newest academic year first, then by subject name — same grouping as the
+    // Attendance tab's subject picker, so a long subject list scans in sections
+    // instead of one flat, unordered list.
+    val grouped = remember(filtered) {
+        filtered
+            .groupBy { it.academicYear.ifBlank { strings.assistantNoAcademicYearLabel } }
+            .toList()
+            .sortedByDescending { (year, _) -> year }
+            .map { (year, subjects) -> year to subjects.sortedBy { it.name } }
+    }
 
     Refreshable(refreshing = state.refreshing, onRefresh = vm::refresh) {
       Box(Modifier.fillMaxSize()) {
@@ -130,9 +140,20 @@ fun AssistantSubjectsScreen(
                     )
                 }
             } else {
-                items(filtered, key = { it.id }) { subject ->
-                    Box(Modifier.animateItem()) {
-                        AssistantSubjectCard(subject) { onOpenSubject(subject) }
+                grouped.forEach { (year, subjects) ->
+                    item(key = "header:$year") {
+                        Text(
+                            year,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AppColors.textMuted,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
+                    }
+                    items(subjects, key = { it.id }) { subject ->
+                        Box(Modifier.animateItem()) {
+                            AssistantSubjectCard(subject) { onOpenSubject(subject) }
+                        }
                     }
                 }
             }

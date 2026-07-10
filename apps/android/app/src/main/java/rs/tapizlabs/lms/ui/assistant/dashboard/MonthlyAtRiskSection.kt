@@ -41,59 +41,53 @@ fun MonthlyAtRiskSection(
 ) {
     val strings = LocalStrings.current
 
+    // No repeated "Mesečni pregled" title here — the SectionHeader above this
+    // composable already says it; a second title inside the card just duplicated it.
     GlassCard(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                strings.dashboardMonthlyOverviewTitle,
-                style = MaterialTheme.typography.titleMedium,
-                color = AppColors.textPrimary,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(12.dp))
-            PagedTable(
-                items = monthlyReports,
-                page = monthlyPage,
-                pageSize = DASHBOARD_PAGE_SIZE,
-                onPageChange = onMonthlyPageChange,
-                emptyMessage = strings.dashboardMonthlyNoData,
-                header = {},
-                row = { report ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(AppColors.cardSubtle)
-                            .padding(12.dp),
-                    ) {
-                        Text(
-                            report.subjectName,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = AppColors.textPrimary,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                        )
-                        Text(
-                            report.subjectCode,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AppColors.textMuted,
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                            StatPair(strings.dashboardMonthlyColSessions, report.totalSessions.toString())
-                            StatPair(strings.dashboardMonthlyColAvg, "${report.avgAttendancePct}%")
-                        }
-                    }
-                },
-            )
-        }
+        PagedTable(
+            items = monthlyReports,
+            page = monthlyPage,
+            pageSize = DASHBOARD_PAGE_SIZE,
+            onPageChange = onMonthlyPageChange,
+            emptyMessage = strings.dashboardMonthlyNoData,
+            header = {},
+            // Same name/%/fill-bar row style as AttendanceSubjectsSection's
+            // SubjectAttendanceRow, for visual consistency between the two
+            // per-subject lists on this dashboard (instead of the flatter,
+            // low-contrast label/value pair cards this used before).
+            row = { report -> MonthlySubjectRow(report) },
+        )
     }
 }
 
-/** One label-over-value stat, used inside the monthly-report mobile cards. */
 @Composable
-private fun StatPair(label: String, value: String) {
-    Column {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = AppColors.textMuted)
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = AppColors.textPrimary, fontWeight = FontWeight.SemiBold)
+private fun MonthlySubjectRow(report: SubjectReport) {
+    val strings = LocalStrings.current
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    report.subjectName,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                )
+                Text(
+                    "${report.subjectCode} · ${strings.dashboardMonthlyColSessions}: ${report.totalSessions}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = AppColors.textMuted,
+                    maxLines = 1,
+                )
+            }
+            Text(
+                "${report.avgAttendancePct}%",
+                style = MaterialTheme.typography.titleSmall,
+                color = AppColors.primary,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        rs.tapizlabs.lms.ui.components.LinearFillBar(ratio = report.avgAttendancePct / 100f)
     }
 }

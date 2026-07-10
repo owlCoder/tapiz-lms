@@ -52,6 +52,8 @@ import rs.tapizlabs.lms.ui.components.CircleIconButton
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.ErrorBanner
 import rs.tapizlabs.lms.ui.components.GlassCard
+import rs.tapizlabs.lms.ui.components.GlassDangerButton
+import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.InlineSearchField
 import rs.tapizlabs.lms.ui.components.LocalToast
 import rs.tapizlabs.lms.ui.components.SegmentTab
@@ -59,7 +61,6 @@ import rs.tapizlabs.lms.ui.components.SegmentedTabs
 import rs.tapizlabs.lms.ui.components.SheetOverlay
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.StatusChip
-import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.outlined.History
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -290,39 +291,39 @@ private fun SessionCard(
             // Manual entry + scan-students work for any session (the reverse-QR flow
             // doesn't depend on a live projected QR); QR rotation/close are live-only.
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SmallAction(Icons.Outlined.EditNote, strings.assistantAttendanceAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onManual)
-                SmallAction(Icons.Outlined.QrCodeScanner, strings.assistantScanStudentsAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onScanStudents)
+                GlassGhostButton(
+                    text = strings.assistantAttendanceAction,
+                    onClick = onManual,
+                    modifier = Modifier.weight(1f),
+                    enabled = !busy,
+                    icon = Icons.Outlined.EditNote,
+                )
+                GlassGhostButton(
+                    text = strings.assistantScanStudentsAction,
+                    onClick = onScanStudents,
+                    modifier = Modifier.weight(1f),
+                    enabled = !busy,
+                    icon = Icons.Outlined.QrCodeScanner,
+                )
             }
             if (session.isLive) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SmallAction(Icons.Outlined.QrCode2, strings.assistantNewQrAction, AppColors.primary, Modifier.weight(1f), enabled = !busy, onClick = onShowQr)
-                    SmallAction(Icons.Outlined.Close, strings.actionClose, AppColors.coral, Modifier.weight(1f), enabled = !busy, onClick = onInvalidate)
+                    GlassGhostButton(
+                        text = strings.assistantNewQrAction,
+                        onClick = onShowQr,
+                        modifier = Modifier.weight(1f),
+                        enabled = !busy,
+                        icon = Icons.Outlined.QrCode2,
+                    )
+                    GlassDangerButton(
+                        text = strings.actionClose,
+                        onClick = onInvalidate,
+                        modifier = Modifier.weight(1f),
+                        enabled = !busy,
+                        icon = Icons.Outlined.Close,
+                    )
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun SmallAction(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    label: String,
-    tint: androidx.compose.ui.graphics.Color,
-    modifier: Modifier = Modifier,
-    enabled: Boolean,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(tint.copy(alpha = 0.10f))
-            .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
-            .padding(vertical = 10.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.size(6.dp))
-        Text(label, color = tint, style = MaterialTheme.typography.labelLarge)
     }
 }

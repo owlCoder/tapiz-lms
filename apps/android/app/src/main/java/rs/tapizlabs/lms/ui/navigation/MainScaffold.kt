@@ -55,10 +55,10 @@ import rs.tapizlabs.lms.ui.news.NewsScreen
 import rs.tapizlabs.lms.ui.notifications.NotificationBadgeViewModel
 import rs.tapizlabs.lms.ui.notifications.NotificationsOverlay
 import rs.tapizlabs.lms.ui.profile.ProfileOverlay
+import rs.tapizlabs.lms.ui.settings.AboutOverlay
 import rs.tapizlabs.lms.ui.quiz.QuizAttemptScreen
 import rs.tapizlabs.lms.ui.scores.ScoresScreen
 import rs.tapizlabs.lms.ui.search.SearchOverlay
-import rs.tapizlabs.lms.ui.settings.AboutScreen
 import rs.tapizlabs.lms.ui.settings.SecurityOverlay
 import rs.tapizlabs.lms.ui.settings.SettingsScreen
 import rs.tapizlabs.lms.ui.subjects.SubjectDetailScreen
@@ -118,6 +118,7 @@ private fun StudentScaffold(
     var changePasswordOpen by rememberSaveable { mutableStateOf(false) }
     var profileOpen by rememberSaveable { mutableStateOf(false) }
     var securityOpen by rememberSaveable { mutableStateOf(false) }
+    var aboutOpen by rememberSaveable { mutableStateOf(false) }
     val onScan = { scanOpen = true }
     val onMyQr = { myQrOpen = true }
 
@@ -132,6 +133,7 @@ private fun StudentScaffold(
     BackHandler(enabled = myQrOpen) { myQrOpen = false }
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
     BackHandler(enabled = securityOpen) { securityOpen = false }
+    BackHandler(enabled = aboutOpen) { aboutOpen = false }
     BackHandler(enabled = profileOpen) { profileOpen = false }
     BackHandler(enabled = notifOpen) { notifOpen = false }
     BackHandler(enabled = searchOpen) { searchOpen = false }
@@ -162,7 +164,7 @@ private fun StudentScaffold(
     // command palette feels like it floats above a frosted backdrop (blur is a
     // no-op below API 31, where it simply stays sharp).
     val backdropBlur by animateDpAsState(
-        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || scanOpen || myQrOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (searchOpen || notifOpen || changePasswordOpen || securityOpen || aboutOpen || scanOpen || myQrOpen || profileOpen || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "overlayBackdropBlur",
     )
@@ -193,6 +195,7 @@ private fun StudentScaffold(
                 },
                 onOpenSearch = { searchOpen = true },
                 onOpenProfile = { profileOpen = true },
+                onOpenAbout = { aboutOpen = true },
             )
 
             pageHeader?.let {
@@ -255,6 +258,9 @@ private fun StudentScaffold(
             onDismiss = { securityOpen = false },
             onDeactivated = onLoggedOut,
         )
+
+        // "O aplikaciji" bottom-sheet, opened from Settings.
+        AboutOverlay(visible = aboutOpen, onDismiss = { aboutOpen = false })
 
         // QR scanner — a bottom-sheet overlay (bounded camera + status cards),
         // opened from Home / Attendance check-in / Settings login QR. Both the

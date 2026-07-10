@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,20 +20,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material.icons.outlined.DoneAll
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.NotificationsNone
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,7 +45,9 @@ import rs.tapizlabs.lms.data.model.Notification
 import rs.tapizlabs.lms.ui.components.BackArrowButton
 import rs.tapizlabs.lms.ui.components.EmptyState
 import rs.tapizlabs.lms.ui.components.GlassCard
+import rs.tapizlabs.lms.ui.components.GlassGhostButton
 import rs.tapizlabs.lms.ui.components.ErrorBanner
+import rs.tapizlabs.lms.ui.components.LoadMoreButton
 import rs.tapizlabs.lms.ui.components.SkeletonList
 import rs.tapizlabs.lms.ui.components.clickableNoRipple
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
@@ -119,17 +118,15 @@ fun NotificationsOverlay(
                             modifier = Modifier.weight(1f),
                         )
                         if (state.unread > 0) {
-                            Row(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .background(AppColors.accentSoft)
-                                    .clickableNoRipple(vm::markAllRead)
-                                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Icon(Icons.Outlined.DoneAll, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.size(6.dp))
-                                Text(strings.notificationsMarkAllReadAction, style = MaterialTheme.typography.labelLarge, color = AppColors.primary, fontWeight = FontWeight.SemiBold)
+                            // GlassGhostButton defaults to fillMaxWidth(); wrap it in a
+                            // Box sized to its own content so it sits snugly next to the
+                            // title instead of stretching across the header row.
+                            Box(modifier = Modifier.width(IntrinsicSize.Min)) {
+                                GlassGhostButton(
+                                    text = strings.notificationsMarkAllReadAction,
+                                    onClick = vm::markAllRead,
+                                    icon = Icons.Outlined.DoneAll,
+                                )
                             }
                         }
                     }
@@ -158,19 +155,7 @@ fun NotificationsOverlay(
                                 item {
                                     AnimatedVisibility(visible = state.hasMore) {
                                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                            TextButton(onClick = vm::loadMore) {
-                                                if (state.loadingMore) {
-                                                    CircularProgressIndicator(color = AppColors.primary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
-                                                } else {
-                                                    Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = AppColors.primary, modifier = Modifier.size(18.dp))
-                                                }
-                                                Spacer(Modifier.size(6.dp))
-                                                Text(
-                                                    if (state.loadingMore) strings.notificationsLoadingMoreLabel else strings.notificationsLoadMoreAction,
-                                                    style = MaterialTheme.typography.labelMedium,
-                                                    color = AppColors.primary,
-                                                )
-                                            }
+                                            LoadMoreButton(loading = state.loadingMore, onClick = vm::loadMore)
                                         }
                                     }
                                 }

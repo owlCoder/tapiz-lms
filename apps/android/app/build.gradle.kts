@@ -22,8 +22,12 @@ android {
         applicationId = "rs.tapizlabs.lms"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "3.2.0"
+        versionCode = 29
+        // Versioning scheme: major is always 1, followed by build date DDMMYY —
+        // e.g. "1.100726" for 2026-07-10. versionCode still increments normally
+        // (Play Store requires a monotonically increasing integer regardless of
+        // versionName format).
+        versionName = "1.100726"
 
         // API base URL — INTENTIONALLY pointed at the dev API for the internal test
         // track (forms CRUD, sessions-by-type, QR overlay polish). This build is NOT

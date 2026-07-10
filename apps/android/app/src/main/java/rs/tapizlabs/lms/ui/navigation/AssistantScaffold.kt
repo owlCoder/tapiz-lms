@@ -54,7 +54,7 @@ import rs.tapizlabs.lms.data.model.FeatureKeys
 import rs.tapizlabs.lms.ui.gating.LocalEntitlements
 import rs.tapizlabs.lms.ui.gating.UpsellSheet
 import rs.tapizlabs.lms.ui.i18n.LocalStrings
-import rs.tapizlabs.lms.ui.settings.AboutScreen
+import rs.tapizlabs.lms.ui.settings.AboutOverlay
 import rs.tapizlabs.lms.ui.settings.SecurityOverlay
 import rs.tapizlabs.lms.ui.theme.Motion
 
@@ -90,6 +90,7 @@ internal fun AssistantScaffold(
     var profileOpen by remember { mutableStateOf(false) }
     var scanOpen by remember { mutableStateOf(false) }
     var licenseOpen by remember { mutableStateOf(false) }
+    var aboutOpen by remember { mutableStateOf(false) }
     var upsellFeature by remember { mutableStateOf<String?>(null) }
 
     BackHandler(enabled = changePasswordOpen) { changePasswordOpen = false }
@@ -97,12 +98,13 @@ internal fun AssistantScaffold(
     BackHandler(enabled = profileOpen) { profileOpen = false }
     BackHandler(enabled = scanOpen) { scanOpen = false }
     BackHandler(enabled = licenseOpen) { licenseOpen = false }
+    BackHandler(enabled = aboutOpen) { aboutOpen = false }
     BackHandler(enabled = upsellFeature != null) { upsellFeature = null }
 
     // Soft blur on the content behind any open overlay (student-parity), animated
     // in/out so sheets float over a frosted backdrop (no-op below API 31).
     val backdropBlur by animateDpAsState(
-        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || licenseOpen || upsellFeature != null) 14.dp else 0.dp,
+        targetValue = if (changePasswordOpen || securityOpen || profileOpen || scanOpen || licenseOpen || aboutOpen || upsellFeature != null) 14.dp else 0.dp,
         animationSpec = Motion.enterTween(200),
         label = "assistantBackdropBlur",
     )
@@ -162,7 +164,7 @@ internal fun AssistantScaffold(
             }
             composable(Routes.A_SETTINGS) {
                 AssistantSettingsScreen(
-                    onOpenAbout = { navController.navigate(Routes.A_ABOUT) },
+                    onOpenAbout = { aboutOpen = true },
                     onScanLogin = { scanOpen = true },
                     onOpenLicense = { licenseOpen = true },
                 )
@@ -255,8 +257,7 @@ internal fun AssistantScaffold(
                 AssistantOfficeHoursScreen(onBack = { navController.popBackStack() })
             }
 
-            slideComposable(Routes.A_ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
-            // (Security is now a bottom-sheet overlay opened from the Profile sheet.)
+            // (Security and About are now bottom-sheet overlays opened from Profile/Settings.)
         }
 
         pageHeader?.let {
@@ -324,6 +325,9 @@ internal fun AssistantScaffold(
             visible = licenseOpen,
             onDismiss = { licenseOpen = false },
         )
+
+        // "O aplikaciji" bottom-sheet, opened from Postavke.
+        AboutOverlay(visible = aboutOpen, onDismiss = { aboutOpen = false })
 
         val online by rememberIsOnline()
         AnimatedVisibility(
