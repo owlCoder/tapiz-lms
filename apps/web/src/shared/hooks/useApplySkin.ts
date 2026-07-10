@@ -3,9 +3,10 @@ import { applyTapizSkin, clearTapizSkin } from "@tapizlabs/ui";
 import { useTheme } from "./useTheme";
 
 /**
- * Applies the chosen skin (`data-skin` on <html>) while the app shell is
- * mounted and clears it on unmount. Skins are an in-app concern only: the
- * landing/public pages never mount this hook, so they keep the default brand.
+ * Applies the chosen skin (`data-skin` on <html>) while the mounting page is
+ * shown and clears it on unmount. Mounted by the app shell (UILayout) and by
+ * the auth pages; the landing/public pages never mount this hook, so they
+ * keep the default brand.
  */
 export function useApplySkin() {
   const { skin } = useTheme();

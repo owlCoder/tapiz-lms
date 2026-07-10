@@ -41,7 +41,7 @@ export function AboutSection() {
       {/* App identity */}
       <div className="flex flex-col items-center text-center mb-8 pt-2">
         <div className="mb-4">
-          <LogoMark size={56} />
+          <LogoMark size={56} bgFill="var(--color-primary-500)" />
         </div>
         <h2 className="text-xl font-bold text-txt-1 mb-1">Tapiz LMS</h2>
         <p className="text-sm text-txt-2 max-w-xs leading-relaxed">

@@ -3,16 +3,69 @@
    Roots carry `auth-page lp-page`, so all --lp-* tokens from effects.css are
    available and the landing button/typography rules apply automatically.
    Scoped via `.auth-page` so it never leaks into the app shell.
+
+   Unlike the landing page (brand deliberately fixed regardless of theme),
+   auth pages must follow the chosen skin (data-skin on the html element): the
+   accent/purple/orange tokens below are overridden to read the skin-aware
+   color-primary / color-signal primitives instead of the landing
+   hardcoded hex, so switching skin visibly changes login/register/forgot/
+   reset accents, the dev banner, tab pills and the left-panel headline/mesh.
+
+   BUILD GOTCHA — do not reintroduce either of these in the comments here:
+     1. A slash-star-slash-style token: writing the two token names with a
+        wildcard-slash between them puts a comment-close delimiter mid-sentence,
+        so postcss-import ends the comment early and errors on the next word.
+     2. A lone apostrophe: the Tailwind v4 lexer can read it as an unterminated
+        string and silently drop the very next rule from the bundle.
+   Either one makes the .auth-page rule below vanish from production CSS.
    ========================================================================== */
 
 .auth-page {
   position: relative;
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
   isolation: isolate;
   color: var(--lp-text);
   font-family: var(--lp-font);
   background: var(--lp-bg);
+  overflow: hidden;
+}
+
+.auth-page > .auth-aside {
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.auth-page > .auth-page-content {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Compound selector (0,2,0) so this beats the effects.css plain `.lp-page`
+   (0,1,0) regardless of import order — index.css imports effects.css after
+   this file, so a same-specificity override here would otherwise lose. */
+.auth-page.lp-page {
+  --lp-purple: var(--color-primary-500);
+  --lp-purple-soft: var(--color-primary-300);
+  --lp-orange: var(--color-signal-400);
+  --lp-orange-deep: var(--color-signal-500);
+  --lp-accent: var(--lp-orange);
+
+  /* The landing ink/tint scale is a fixed indigo-black; on auth it must follow
+     the skin too, otherwise the tab pills (var(--lp-ink)) and the dev banner
+     (var(--lp-tint-1)) stay landing-indigo while the mesh/accents recolor. Map
+     them onto the skin-aware ink ramp + a primary-tinted surface. */
+  --lp-ink: var(--color-ink-500);
+  --lp-ink-2: var(--color-ink-300);
+  --lp-ink-3: var(--color-ink-200);
+  --lp-tint-1: color-mix(in srgb, var(--color-primary-500) 8%, var(--color-ink-100));
+  --lp-tint-2: color-mix(in srgb, var(--color-primary-500) 14%, var(--color-ink-100));
+}
+
+html.dark .auth-page.lp-page {
+  --lp-purple: var(--color-primary-400);
+  --lp-purple-soft: var(--color-primary-300);
 }
 
 /* rounded flat inputs with an ink focus ring (radius restored in effects.css) */
@@ -56,7 +109,10 @@ html.dark .auth-page .auth-link {
   color: var(--lp-purple-soft);
 }
 
-/* side / brand panel — the landing hero mesh, vertical edition */
+/* side / brand panel — the landing hero mesh, vertical edition.
+   Stops use color-mix() against the skin-aware --lp-orange/--lp-purple
+   (see .auth-page above) instead of fixed hex, so the mesh recolors with
+   the chosen skin. */
 .auth-aside {
   position: relative;
   overflow: hidden;
@@ -65,29 +121,29 @@ html.dark .auth-page .auth-link {
   background-image:
     radial-gradient(
       85% 55% at 110% 78%,
-      rgba(238, 92, 18, 0.85) 0%,
-      rgba(244, 125, 55, 0.55) 24%,
-      rgba(250, 185, 140, 0.22) 48%,
-      rgba(252, 205, 170, 0) 68%
+      color-mix(in srgb, var(--lp-orange-deep) 85%, transparent) 0%,
+      color-mix(in srgb, var(--lp-orange) 55%, transparent) 24%,
+      color-mix(in srgb, var(--lp-orange) 22%, transparent) 48%,
+      color-mix(in srgb, var(--lp-orange) 0%, transparent) 68%
     ),
     radial-gradient(
       60% 45% at 96% 10%,
-      rgba(252, 215, 175, 0.5) 0%,
-      rgba(253, 228, 200, 0.2) 40%,
-      rgba(255, 240, 220, 0) 65%
+      color-mix(in srgb, var(--lp-orange) 50%, transparent) 0%,
+      color-mix(in srgb, var(--lp-orange) 20%, transparent) 40%,
+      color-mix(in srgb, var(--lp-orange) 0%, transparent) 65%
     ),
     radial-gradient(
       70% 50% at -8% 100%,
-      rgba(246, 95, 110, 0.75) 0%,
-      rgba(248, 120, 135, 0.45) 22%,
-      rgba(252, 185, 190, 0.16) 46%,
-      rgba(255, 220, 220, 0) 68%
+      color-mix(in srgb, var(--lp-purple) 75%, transparent) 0%,
+      color-mix(in srgb, var(--lp-purple) 45%, transparent) 22%,
+      color-mix(in srgb, var(--lp-purple) 16%, transparent) 46%,
+      color-mix(in srgb, var(--lp-purple) 0%, transparent) 68%
     ),
     radial-gradient(
       45% 60% at -5% 30%,
-      rgba(248, 130, 145, 0.3) 0%,
-      rgba(251, 175, 185, 0.12) 35%,
-      rgba(255, 220, 220, 0) 62%
+      color-mix(in srgb, var(--lp-purple) 30%, transparent) 0%,
+      color-mix(in srgb, var(--lp-purple) 12%, transparent) 35%,
+      color-mix(in srgb, var(--lp-purple) 0%, transparent) 62%
     );
 }
 
@@ -96,17 +152,17 @@ html.dark .auth-aside {
   background-image:
     radial-gradient(
       85% 55% at 110% 78%,
-      rgba(238, 92, 18, 0.45) 0%,
-      rgba(244, 125, 55, 0.28) 24%,
-      rgba(250, 185, 140, 0.1) 48%,
-      rgba(252, 205, 170, 0) 68%
+      color-mix(in srgb, var(--lp-orange-deep) 45%, transparent) 0%,
+      color-mix(in srgb, var(--lp-orange) 28%, transparent) 24%,
+      color-mix(in srgb, var(--lp-orange) 10%, transparent) 48%,
+      color-mix(in srgb, var(--lp-orange) 0%, transparent) 68%
     ),
     radial-gradient(
       70% 50% at -8% 100%,
-      rgba(246, 95, 110, 0.4) 0%,
-      rgba(248, 120, 135, 0.24) 22%,
-      rgba(252, 185, 190, 0.08) 46%,
-      rgba(255, 220, 220, 0) 68%
+      color-mix(in srgb, var(--lp-purple) 40%, transparent) 0%,
+      color-mix(in srgb, var(--lp-purple) 24%, transparent) 22%,
+      color-mix(in srgb, var(--lp-purple) 8%, transparent) 46%,
+      color-mix(in srgb, var(--lp-purple) 0%, transparent) 68%
     );
 }
 
@@ -237,3 +293,22 @@ html.dark .login-tab-btn.is-active {
 .login-fade-link { animation: var(--animate-fade-in); }
 .login-fade-link.login-fade-link-1 { animation-delay: 400ms; }
 .login-fade-link.login-fade-link-2 { animation-delay: 460ms; }
+
+/* --------------------------------------------------------------------------
+   Tab panel cross-fade (password <-> QR)
+   The two panels differ in height; animating the wrapper max-height/opacity
+   keeps the swap smooth instead of snapping. Keyed by `tab` in React so each
+   switch remounts the panel and replays the fade. Respects reduced-motion.
+   -------------------------------------------------------------------------- */
+.login-tabpanel {
+  animation: login-tabpanel-in 0.28s ease both;
+}
+
+@keyframes login-tabpanel-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-tabpanel { animation: none; }
+}

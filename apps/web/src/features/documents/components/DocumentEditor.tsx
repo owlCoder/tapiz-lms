@@ -190,7 +190,7 @@ export function DocumentEditor({ documentId }: Props) {
         <div className="flex items-center gap-2.5 px-3 py-1.5" style={{ color: "var(--color-txt-1)" }}>
           <div className="flex items-center gap-2 min-w-0">
             <span className="flex items-center gap-1.5" title={t("help.appName")}>
-              <LogoMark size={20} />
+              <LogoMark size={20} bgFill="var(--color-primary-500)" />
               <span className="hidden text-[11px] font-semibold tracking-tight sm:inline" style={{ color: "var(--color-txt-2)" }}>{t("help.docsBadge")}</span>
             </span>
             <div

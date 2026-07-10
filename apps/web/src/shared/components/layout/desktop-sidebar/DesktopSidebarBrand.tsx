@@ -14,14 +14,14 @@ export function DesktopSidebarBrand({ collapsed, versionLabel }: DesktopSidebarB
     >
       {!collapsed && (
         <div className="flex items-center gap-2.5">
-          <LogoMark size={32} />
+          <LogoMark size={32} bgFill="var(--color-primary-500)" />
           <div>
             <div className="font-display text-[17px] font-bold tracking-[-0.02em] text-txt-1">Tapiz LMS</div>
             <div className="font-mono text-[10px] font-semibold text-primary-300">{versionLabel}</div>
           </div>
         </div>
       )}
-      {collapsed && <LogoMark />}
+      {collapsed && <LogoMark bgFill="var(--color-primary-500)" />}
     </div>
   );
 }

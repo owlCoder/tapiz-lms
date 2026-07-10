@@ -7,10 +7,12 @@ import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "@tapizlabs/ui";
 import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, TapizCaptcha, forgotPasswordSchema, type ForgotPasswordFields } from "../../features/auth";
+import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import { useState } from "react";
 
 export default function ForgotPasswordPage() {
   const { t } = useNamespace('auth');
+  useApplySkin();
   const [captchaPassed, setCaptchaPassed] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -34,7 +36,7 @@ export default function ForgotPasswordPage() {
     <div className="auth-page lp-page">
       <LoginLeftPanel />
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
+      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
         <div className="w-full max-w-90 animate-fade-in-up [animation-delay:100ms]">
           {success ? (
             <div className="text-center animate-scale-in">

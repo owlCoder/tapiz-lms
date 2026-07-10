@@ -10,6 +10,7 @@ import { LogoMark } from "@tapizlabs/ui";
 import { LoginForm, LoginLeftPanel, TwoFactorForm, TotpSetupWizard } from "../../features/auth";
 import { roleHome } from "../../utils/roleHome";
 import { consumePostLoginRedirect } from "../../features/auth/postLoginRedirect";
+import { useApplySkin } from "../../shared/hooks/useApplySkin";
 import type { UserRole } from "../../types/UserRole";
 
 type View = "login" | "2fa" | "totp-setup";
@@ -30,6 +31,7 @@ export default function LoginPage() {
 
   const { t } = useNamespace('auth');
   const { login } = useAuth();
+  useApplySkin();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -165,7 +167,7 @@ export default function LoginPage() {
     <SEOHead title="Prijava" description="Prijavite se na Tapiz LMS." canonical="/login" noIndex />
     <div className="auth-page lp-page">
       <LoginLeftPanel />
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
+      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
         {view === "login" && (
           <div className="lg:hidden mb-8 text-center animate-fade-in-down">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3">

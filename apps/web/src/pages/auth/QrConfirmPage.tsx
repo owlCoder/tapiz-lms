@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { authService } from "@tapizlabs/sdk/auth";
 import { useNamespace } from "../../i18n/useNamespace";
+import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function QrConfirmPage() {
   const { t } = useNamespace("auth");
+  useApplySkin();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const token = params.get("token") ?? "";

@@ -9,9 +9,11 @@ import { FormError } from "@tapizlabs/ui";
 import { Button } from "@tapizlabs/ui";
 import { LoginLeftPanel, resetPasswordSchema, type ResetPasswordFields } from "../../features/auth";
 import { PasswordStrength } from "../../helpers/resetPasswordHelper";
+import { useApplySkin } from "../../shared/hooks/useApplySkin";
 
 export default function ResetPasswordPage() {
   const { t } = useNamespace('auth');
+  useApplySkin();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token") ?? "";
 
@@ -45,7 +47,7 @@ export default function ResetPasswordPage() {
     <div className="auth-page lp-page">
       <LoginLeftPanel />
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
+      <div className="auth-page-content flex flex-col items-center justify-center px-6 py-12 lg:border-l lg:border-border">
         <div className="w-full max-w-90" style={{ animation: "var(--animate-fade-in-up)", animationDelay: "100ms" }}>
 
           {success ? (

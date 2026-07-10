@@ -16,10 +16,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   });
 
   // Skin choice is only *stored* here; the `data-skin` attribute is applied by
-  // the app shell (useApplySkin in UILayout), so landing/public pages always
-  // keep the default Ink & Ember brand.
+  // useApplySkin (app shell UILayout + auth pages), so landing/public pages
+  // always keep the default Ink & Ember brand.
   const [skin, setSkinState] = useState<Skin>(() => {
-    return skinSchema.catch("default").parse(localStorage.getItem("ev-skin"));
+    return skinSchema.catch("ocean").parse(localStorage.getItem("ev-skin"));
   });
 
   const setSkin = useCallback((s: Skin) => {
