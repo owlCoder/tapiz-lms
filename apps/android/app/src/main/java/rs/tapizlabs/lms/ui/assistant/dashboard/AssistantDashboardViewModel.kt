@@ -10,12 +10,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import rs.tapizlabs.lms.core.JwtClaims
 import rs.tapizlabs.lms.core.Outcome
-import rs.tapizlabs.lms.core.apiCall
+import rs.tapizlabs.lms.data.local.TokenStore
 import rs.tapizlabs.lms.data.model.ActivityLogEntry
 import rs.tapizlabs.lms.data.model.FeatureKeys
 import rs.tapizlabs.lms.data.model.SubjectReport
-import rs.tapizlabs.lms.data.remote.AssistantApi
 import rs.tapizlabs.lms.data.repository.ActivityLogRepository
 import rs.tapizlabs.lms.data.repository.AssistantReportRepository
 import rs.tapizlabs.lms.data.repository.AssistantSubjectsRepository
@@ -68,7 +68,7 @@ class AssistantDashboardViewModel @Inject constructor(
     private val activityRepo: ActivityLogRepository,
     private val entitlementsRepo: EntitlementsRepository,
     private val subjectsRepo: AssistantSubjectsRepository,
-    private val assistantApi: AssistantApi,
+    private val tokenStore: TokenStore,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AssistantDashboardUiState())
@@ -89,16 +89,18 @@ class AssistantDashboardViewModel @Inject constructor(
             val studentsDeferred = async { subjectsRepo.registeredStudentsCount() }
             val activeDeferred = async { subjectsRepo.subjects(archived = false) }
             val inactiveDeferred = async { subjectsRepo.subjects(archived = true) }
-            val profileDeferred = async { apiCall { assistantApi.profile() } }
 
             val weeklyOutcome = weeklyDeferred.await()
             val monthlyOutcome = monthlyDeferred.await()
             val studentsOutcome = studentsDeferred.await()
             val activeOutcome = activeDeferred.await()
             val inactiveOutcome = inactiveDeferred.await()
-            val profileOutcome = profileDeferred.await()
-            val universityName = (profileOutcome as? Outcome.Success)?.data?.universityName
-            val facultyName = (profileOutcome as? Outcome.Success)?.data?.facultyName
+            // Same source as web's AuthContext: universityName/facultyName are JWT
+            // claims set at login/token-refresh time, decoded locally — no extra
+            // network round trip (mirrors EntitlementsRepository's own JwtClaims use).
+            val claims = JwtClaims.decode(tokenStore.current())
+            val universityName = claims.universityName
+            val facultyName = claims.facultyName
 
             // A locked 'analytics' feature surfaces as a 403 on either report call —
             // matches the existing DashboardOverview.locked pattern in

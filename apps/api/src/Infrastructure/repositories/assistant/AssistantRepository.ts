@@ -1,7 +1,7 @@
 import { eq, asc, ilike, or, and, sql, SQL } from "drizzle-orm";
 import { PageQuery, PageResult } from "../../../shared/pagination";
 import type { Db } from "../../db/index";
-import { assistants, faculties, universities } from "../../db/schema";
+import { assistants } from "../../db/schema";
 import { Assistant } from "../../../Domain/models/Assistant";
 import { IAssistantRepository } from "../../../Domain/repositories/assistant/IAssistantRepository";
 import { ErrorCode, MessageCode, StatusByCode } from "../../../shared/errorCode";
@@ -163,19 +163,8 @@ export class AssistantRepository implements IAssistantRepository {
   async getProfile(id: number): Promise<Result<AssistantProfileDto | null>> {
     try {
       const rows = await this.db
-        .select({
-          email: assistants.email,
-          firstName: assistants.firstName,
-          lastName: assistants.lastName,
-          lastLoginAt: assistants.lastLoginAt,
-          createdAt: assistants.createdAt,
-          universityName: universities.name,
-          facultyName: faculties.name,
-        })
-        .from(assistants)
-        .leftJoin(faculties, eq(assistants.facultyId, faculties.id))
-        .leftJoin(universities, eq(assistants.universityId, universities.id))
-        .where(eq(assistants.id, id)).limit(1);
+        .select({ email: assistants.email, firstName: assistants.firstName, lastName: assistants.lastName, lastLoginAt: assistants.lastLoginAt, createdAt: assistants.createdAt })
+        .from(assistants).where(eq(assistants.id, id)).limit(1);
       return Ok(rows[0] ?? null);
     } catch {
       return Err("Greška pri učitavanju profila", StatusByCode[ErrorCode.INTERNAL]);
